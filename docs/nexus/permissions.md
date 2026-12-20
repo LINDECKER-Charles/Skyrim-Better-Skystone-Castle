@@ -1,0 +1,53 @@
+# Permissions ledger
+
+This is a working record, not legal advice. **One row per upstream mod**: author, Nexus id, URL, permissions
+(quoted from the page), date checked, status. Re-check a row before each release. Where a permission says "ask", ask and
+archive the answer here; no answer means do not use.
+
+## Decision (2026-12-20)
+
+- Better Skystone Castle ships **only its own plugin and scripts**, with `SkystoneCastle.esp` as a master. No Skystone
+  Castle file, and no third-party file, is committed (CI enforces the file types).
+- Better Skystone Castle is a **patch** on Skystone Castle SE (owner's call, 2026-12-20). In Lazz's terms a "fork /
+  parallel version" is a duplicate or alternate copy of his mod; a master-dependent patch is not one. His written
+  permission therefore does **not** gate publishing the repository or a Nexus patch page. The hard rule is unchanged: no
+  file or asset of Skystone Castle, and no third-party file whose permissions forbid it, is ever committed or shipped.
+- A message to Lazz is an optional courtesy notice ([`permission-request-lazz.md`](permission-request-lazz.md)), not a
+  gate. If he objects, the project complies. The steps to go public are in [`go-public-checklist.md`](go-public-checklist.md).
+- The GPL-3.0-or-later of this repository covers its own files only. It cannot transfer rights over Lazz's work or over the
+  assets he embeds.
+
+## Ledger
+
+Status values: `to ask`, `asked (date)`, `granted`, `denied`, `not needed` (we only require it, nothing of it is used or
+shipped), `candidate` (not decided).
+
+| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
+|---|---|---|---|---|---|---|
+| Skystone Castle SE (v1.6) | Lazz (skyrimlazz) | SSE 2323 | https://www.nexusmods.com/skyrimspecialedition/mods/2323 | Other users' assets: "Some assets in this file belong to other authors. You will need to seek permission from these authors before you can use their assets". Upload: "You are not allowed to upload this file to other sites under any circumstances". Modification: "You must get permission from me before you are allowed to modify my files to improve it". Conversion: "You are not allowed to convert this file to work on other games under any circumstances". Asset use: "You must get permission from me before you are allowed to use any of the assets in this file". Forks: "You must ask me before using my files to create forks/parallel versions". Assets in mods being sold: not allowed. Donation Points: must get permission. AI: must ask. | 2026-12-20 | **not needed**: required master (patch model, 2026-12-20). Nothing of it is shipped; permission does not gate publication. Optional courtesy notice, see the decision above |
+| Skystone Castle (LE original) | Lazz | LE 54703 | https://www.nexusmods.com/skyrim/mods/54703 | Same restrictive profile (upload no, modify ask, conversion no, assets from others) | 2026-12-20 | `not needed` (LE, not used) |
+| Resources embedded in Skystone Castle | Zairaam, Natterforme (Tribunal Robes and Masks); Artisanix (Paintings and Frames); Blary (Open Books Resource; Ingredients Wall Art and Alchemy Clutter); stoverjm (Open Books Library); Oaristys, Tony67 (Modders Resource Pack); Eldiabs (WeaponRacks-Bookshelves-Plaques-Mannequins); berticus0001 (Berts Bits And Bobs); gutmaw (Snazzy HD Noble Beds); Tamira; Jokerine; Kalilies (KS Hairdos SSE); jpitner (treasure maps); icecreamassassin (Project Havok) | ? | ? | Each has its own permissions: not collected | - | `not needed`: reachable only through the master, never copied |
+| General Stores - Auto Sorting Cloud Storage Resource for packrats SE Convert | Harvey2112, Draco1122 | SSE 4322 | https://www.nexusmods.com/skyrimspecialedition/mods/4322 | "Permission are the same as they are on original mod": modify with credit, asset use ask, no upload, no conversion | 2026-12-20 | `candidate`; see [`../mods/general-stores.md`](../mods/general-stores.md) |
+| General Stores - original (LE) | Harvey2112 | LE 18340 | https://www.nexusmods.com/skyrim/mods/18340 | Upload no; modification allowed with credit (bug fixes and improvements OK); conversion no; asset use ask; forks ask | 2026-12-20 | reference for the SE convert |
+| General Stores Collection of Home Addons (`GSSkystoneCastlePatch.esp`) | Draco1122 | SSE 95585 | https://www.nexusmods.com/skyrimspecialedition/mods/95585 | Modify ask, asset use ask, no upload, no conversion | 2026-12-20 | `candidate`; lists Skystone Castle; file contents not inspected |
+| Diziet's Player Home Bath Undressing for SkyrimSE (`dz_skystone.esp`) | ? (Diziet?) | ? | ? | ? | - | `candidate`, unverified: author, id and permissions to find |
+| Skald's Mail for Skystone Castle | Henrikof501 | SSE 158840 | https://www.nexusmods.com/skyrimspecialedition/mods/158840 | No modify (even fixes), no asset use, no conversion, no upload | 2026-12-20 | `candidate` (require only) |
+| Skystone Castle SE - Botox Patch - NPC Overhaul | TigerV2 | SSE 115842 | https://www.nexusmods.com/skyrimspecialedition/mods/115842 | Modify ask, asset use ask, no upload, no conversion | 2026-12-20 | `candidate` (require only) |
+| Skystone Castle SE - CHS - With Light | GUNDAMmk2 | SSE 181925 | https://www.nexusmods.com/skyrimspecialedition/mods/181925 | Modify allowed with credit, asset use allowed with credit, no upload | 2026-12-20 | `candidate`; Chinese translation, lighting content unverified |
+| Skystone Castle Vampire Underkeep | Saint Grimm Productions | LE 100075 | https://www.nexusmods.com/skyrim/mods/100075 | Modify ask, asset use ask | 2026-12-20 | `candidate`, LE only |
+| Interior Vs Exterior Brightness Settings SSE | Dylbill | SSE 34760 | https://www.nexusmods.com/skyrimspecialedition/mods/34760 | Asset use allowed with credit | 2026-12-20 | `candidate` (lighting) |
+| SLID - Skyrim Linked Item Distribution | Ohfor | SSE 172801 | https://www.nexusmods.com/skyrimspecialedition/mods/172801 | MIT (GitHub https://github.com/ohfor/slid) | 2026-12-20 | `candidate`; INI preset for Skystone |
+| SCIE - Skyrim Crafting Inventory Extender | Ohfor | SSE 170497 | https://www.nexusmods.com/skyrimspecialedition/mods/170497 | ? | - | `candidate` |
+| Base Object Swapper, SPID, Papyrus Extender | powerof3 | SSE 60805 (BOS) | https://github.com/powerof3 | README MIT, sidebar GPL-3.0 on some (inconsistent): verify per repo | 2026-12-20 | `candidate` |
+| Legacy of the Dragonborn and patches | LOTD team | SSE 11802, 30980 | https://www.nexusmods.com/skyrimspecialedition/mods/11802 | ? (patches must use the LOTD developer kit) | - | `candidate` |
+
+Other candidates from the research (Quartermaster 180327, Aetherial Link 180174, Alternate Fast Travel 21047,
+Crossroads Cellar 9367, shrines 10024, My Home Is Your Home SKSE NG 186323, Amazing Follower Tweaks 80675, ...) are listed
+in [`../research/features.md`](../research/features.md) with `?` permissions: add a row here when one is chosen.
+
+## Nexus settings for a future page
+
+To fill in when the page exists: third-party content (yes, with permission), re-upload not
+allowed, conversion not allowed, modification and asset use under our terms with credit, no donation points from assets,
+AI "ask me". Credits field: Lazz and every integrated author, with Nexus links. Additional instructions: "This mod needs
+Skystone Castle SE and ships none of its files. Records and assets of other mods remain their authors' work."
