@@ -1,0 +1,35 @@
+name: Feature or mod-integration request
+description: Suggest a feature, or a mod that Better Skystone Castle should integrate
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New feature or room
+        - Integrate an existing mod
+        - Patch or compatibility
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: input
+    id: mod
+    attributes:
+      label: Mod to integrate (Nexus URL), if any
+      description: The author's permissions are checked before anything is integrated (docs/nexus/permissions.md).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

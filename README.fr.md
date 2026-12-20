@@ -1,0 +1,76 @@
+# Better Skystone Castle
+
+[English](README.md) | **Français**
+
+![Statut](https://img.shields.io/badge/statut-pr%C3%A9--alpha-red) ![Jeu](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-green)](LICENSE)
+
+Une couche d'overhaul pour **Skystone Castle SE** de Lazz : en faire la player home la plus *utile* de Skyrim, pas
+seulement la plus belle. Marchands et services, aile d'artisanat complète, stockage lié avec tri automatique, salles de
+collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
+
+> **Statut : pré-alpha.** Il n'y a pas de release. Le dépôt est un environnement de développement et
+> sa documentation ; aucun contenu de jeu n'a encore été créé. Voir la [feuille de route](docs/ROADMAP.md) et la [checklist de publication](docs/nexus/go-public-checklist.md).
+
+## Avis sur les permissions
+
+Better Skystone Castle est un **patch** pour Skystone Castle SE : un plugin séparé qui **requiert** `SkystoneCastle.esp`
+(et son BSA) comme master et ne livre que ses propres records, scripts et assets. Il ne contient **aucun fichier de
+Skystone Castle** ni d'aucun autre mod ; les joueurs installent Skystone Castle SE depuis la page de son auteur. Les
+permissions de l'auteur (upload interdit ; modification et forks soumis à permission) sont consignées dans
+[`docs/nexus/permissions.md`](docs/nexus/permissions.md) ; un patch n'est ni un upload, ni un fork ou une version
+parallèle. Une notification de courtoisie à l'auteur est rédigée dans
+[`docs/nexus/permission-request-lazz.md`](docs/nexus/permission-request-lazz.md). S'il s'y oppose, le projet s'y conforme.
+
+## Objectifs
+
+- **Marchands et services** : biens généraux, forgeron, alchimiste, vendeur de sorts, livres, receleur, entraîneurs.
+- **Artisanat** : toutes les stations dans une aile, craft depuis les conteneurs proches.
+- **Stockage** : conteneurs liés avec tri automatique (preset pour le château).
+- **Collections** : expositions façon musée et patchs pour les mods de collectibles.
+- **Agrégation** : réutiliser les mods existants ; une page par mod dans [`docs/mods/`](docs/mods/README.md).
+- **Confort** : éclairage et décor corrigés, hub de portails, logement des suivants, arène, sanctuaires.
+
+## Prérequis (prévus)
+
+- Skyrim Special Edition / Anniversary Edition (développé sur 1.7.104), SKSE64, Address Library.
+- **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installé depuis Nexus.
+- Dawnguard, Hearthfire, Dragonborn.
+- Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
+
+## Démarrage développeur
+
+Windows, Mod Organizer 2, Creation Kit, Spriggit. Guide complet : [`docs/SDK.md`](docs/SDK.md).
+
+```powershell
+Copy-Item local.settings.example.json local.settings.json   # renseigner vos chemins
+.\tools\setup-dev.ps1     # une fois : work/Data + jonction MO2
+.\tools\build.ps1         # plugins/ (texte Spriggit) -> work/Data/*.esp, scripts -> work/Data/Scripts
+# éditer dans le Creation Kit via MO2 (profil BSC-Dev), sauvegarder, puis :
+.\tools\sync.ps1          # work/Data/*.esp -> plugins/ (texte Spriggit), relire le diff, commiter
+```
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Roadmap](docs/ROADMAP.md) ·
+[Recherche : Skystone Castle](docs/research/skystone-castle.md) · [Recherche : fonctionnalités](docs/research/features.md) ·
+[Contribuer](.github/CONTRIBUTING.md)
+
+## Crédits et licence
+
+- **Lazz** : [Skystone Castle SE](https://www.nexusmods.com/skyrimspecialedition/mods/2323), la home sur laquelle ce projet
+  s'appuie ([original LE](https://www.nexusmods.com/skyrim/mods/54703)).
+- Auteurs des ressources embarquées dans Skystone Castle, créditées sur sa page : Zairaam et Natterforme (Tribunal Robes and
+  Masks), Artisanix (Paintings and Frames), Blary (Open Books Resource, Ingredients Wall Art and Alchemy Clutter), stoverjm
+  (Open Books Library), Oaristys et Tony67 (Modders Resource Pack), Eldiabs (WeaponRacks-Bookshelves-Plaques-Mannequins),
+  berticus0001 (Berts Bits And Bobs), gutmaw (Snazzy HD Noble Beds), Tamira, Jokerine, Kalilies (KS Hairdos SSE), jpitner
+  (cartes au trésor), icecreamassassin (Project Havok).
+- Chaque mod intégré par la suite est crédité ici et dans [`docs/mods/`](docs/mods/README.md).
+
+Signaler une faille en privé : voir [SECURITY.md](SECURITY.md).
+
+**NOTICE.** Better Skystone Castle est un logiciel libre sous [GNU GPL v3.0 ou ultérieure](LICENSE). La licence couvre
+**uniquement les fichiers de ce dépôt**, ni Skystone Castle, ni les ressources embarquées ci-dessus, ni aucun mod tiers,
+qui restent l'œuvre de leurs auteurs sous leurs propres permissions.
+
+<sub>Projet de fan non officiel, sans lien avec Bethesda Softworks ni ZeniMax Media. The Elder Scrolls et Skyrim sont des
+marques de leurs propriétaires.</sub>
