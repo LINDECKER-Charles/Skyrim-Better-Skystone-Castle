@@ -1,0 +1,48 @@
+# Local workspace: MO2 junction target (work/Data), compiled output, vanilla script sources
+work/
+
+# Machine-specific settings (copy local.settings.example.json)
+local.settings.json
+
+# Third-party and built binaries: never versioned (plugins live as Spriggit text in plugins/)
+*.esp
+*.esm
+*.esl
+*.bsa
+*.ba2
+*.pex
+*.nif
+*.dds
+*.fuz
+*.xwm
+*.hkx
+*.7z
+*.zip
+*.rar
+*.bak
+*.esp.save.*
+*.esm.save.*
+*.esl.save.*
+
+# Local working folder: downloads, BSA extractions, other authors' files (never published)
+/local/*
+!/local/README.md
+
+# Extracted or downloaded upstream content (legacy path, prefer local/extracted/)
+extracted/
+
+# Tooling noise
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local assistant state
+.claude/settings.local.json
