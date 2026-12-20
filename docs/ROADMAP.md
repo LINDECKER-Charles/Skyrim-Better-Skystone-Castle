@@ -1,0 +1,57 @@
+# Roadmap
+
+Ranked backlog from [`research/features.md`](research/features.md), grouped in milestones. Approach: **N** native plugin
+edit, **R** require and patch an existing mod, **F** SKSE/INI framework. Effort S/M/L. Legal model: a patch that requires
+Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch-with-skystone-castle-as-master)).
+
+## M0 - Environment (done)
+
+- [x] Repository, standards, CI guard, documentation ([`ARCHITECTURE.md`](ARCHITECTURE.md))
+- [x] Toolchain: Creation Kit + CKPE, xEdit, Spriggit, Papyrus compiler ([`SDK.md`](SDK.md))
+- [x] Dev loop: MO2 junction, `build`, `sync` ([`WORKFLOW.md`](WORKFLOW.md))
+- [ ] Acceptance test run end to end on a clean dev setup ([`SDK.md`](SDK.md#acceptance-test))
+- [ ] Optional: courtesy notice sent to Lazz ([draft](nexus/permission-request-lazz.md))
+
+## M1 - Utility core
+
+| # | Feature | Approach | Effort | Research |
+|---|---|---|---|---|
+| 1 | Complete crafting wing: forge, smelter, tanning rack, grindstone, workbench, arcane enchanter, alchemy lab, cooking, Atronach Forge, staff enchanter | N | M | [features](research/features.md#2-crafting) |
+| 2 | Linked storage with auto-sort preset for the castle | F (INI preset) | S | [SLID](research/features.md#3-storage-and-sorting), [General Stores](mods/general-stores.md) |
+| 3 | Craft from storage | R | S | [SCIE](research/features.md#2-crafting) |
+| 4 | Merchant hall: general, blacksmith, alchemist, spell vendor, books, fence | N | M | [features](research/features.md#1-merchants-trainers-services) |
+| 5 | Trainers (all skills, level cap) | N | M | [features](research/features.md#1-merchants-trainers-services) |
+
+## M2 - Services
+
+| # | Feature | Approach | Effort | Research |
+|---|---|---|---|---|
+| 6 | Auto-sell / vendor sweep | F | S | [SLID](research/features.md#1-merchants-trainers-services) |
+| 7 | Portal hub / fast-travel room | R or N | M | [QoL](research/features.md#5-quality-of-life-and-utility) |
+| 9 | Combat arena and training dummies | R/N | M | [QoL](research/features.md#5-quality-of-life-and-utility) |
+| 10 | Shrine room | R | S | [QoL](research/features.md#5-quality-of-life-and-utility) |
+| 11 | Follower housing and assignment (replaces the unwanted 6-kids room use) | R | M | [QoL](research/features.md#5-quality-of-life-and-utility), [skystone](research/skystone-castle.md#3-known-bugs-and-complaints-from-the-posts-tab-page-1-of-10-2025-11-to-2026-12-unverified-beyond-the-quoted-comments) |
+| 12 | Bedroom with rested bonus | N | S | research needed |
+| 13 | Hearthfire planters / garden room (DLC master) | N | M | [features](research/features.md#2-crafting) |
+| 14 | Map/board room | N | M | research needed |
+
+## M3 - Collections and displays
+
+| # | Feature | Approach | Effort | Research |
+|---|---|---|---|---|
+| 8 | Museum / display integration (LOTD-style) | R | L | [Collection](research/features.md#4-collection-and-display) |
+| 17 | Creation Club / DLC collectible racks and patches for collectible mods | R | M | [Collection](research/features.md#4-collection-and-display) |
+| 18 | Mannequin, weapon rack and bookshelf fixes | N + BOS | S | research needed |
+
+Constraint: LOTD requires display-space patches to use its developer kit; reading its rules comes first.
+
+## M4 - Polish
+
+| # | Feature | Approach | Effort | Research |
+|---|---|---|---|---|
+| 15 | Lighting and clutter fixes (dark interiors, flickering stair textures) | F (Base Object Swapper) + N | S | [frameworks](research/features.md#6-enabling-frameworks), [bugs](research/skystone-castle.md#3-known-bugs-and-complaints-from-the-posts-tab-page-1-of-10-2025-11-to-2026-12-unverified-beyond-the-quoted-comments) |
+| 16 | NPC loadout and perks through INI | F (SPID) | S | [frameworks](research/features.md#6-enabling-frameworks) |
+| 19 | Pets and stables | N | M | none found |
+| 20 | Spell research room | R | M | none found |
+
+Cross-cutting: a decision on ESL flagging, a Lux patch, and a performance pass once content exists.
