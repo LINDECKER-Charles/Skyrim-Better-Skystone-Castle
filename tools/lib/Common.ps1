@@ -1,0 +1,109 @@
+# Shared helpers for the tools/ scripts. Dot-source it: . "$PSScriptRoot\lib\Common.ps1"
+# PowerShell 5.1 compatible. Nothing here deletes or edits anything outside the repository.
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+# Name of the plugin this repository owns. Its Spriggit text lives in plugins/<PluginName>/.
+$script:PluginFileName = 'BetterSkystoneCastle.esp'
+$script:GameRelease = 'SkyrimSE'
+$script:SpriggitPackageName = 'Spriggit.Yaml'
+
+function Get-RepoRoot {
+    (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+}
+
+# Reads local.settings.json (git-ignored). Fails with an actionable message when it is missing or incomplete.
+function Get-LocalSettings {
+    param([string[]] $Required)
+
+    $root = Get-RepoRoot
+    $file = Join-Path $root 'local.settings.json'
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        throw "local.settings.json not found. Copy local.settings.example.json to local.settings.json and fill in your paths."
+    }
+
+    $settings = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($key in $Required) {
+        $value = $settings.PSObject.Properties[$key]
+        if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value.Value) -or [string]$value.Value -like 'C:\Path\To\*') {
+            throw "local.settings.json: '$key' is missing or still holds the example value."
+        }
+    }
+    $settings
+}
+
+function Get-OptionalSetting {
+    param($Settings, [string] $Name, [string] $Default)
+    $property = $Settings.PSObject.Properties[$Name]
+    if ($null -eq $property -or [string]::IsNullOrWhiteSpace([string]$property.Value)) { return $Default }
+    [string]$property.Value
+}
+
+function Assert-Directory {
+    param([string] $Path, [string] $Label)
+    if (-not (Test-Path -LiteralPath $Path -PathType Container)) { throw "$Label not found: $Path" }
+}
+
+function Assert-File {
+    param([string] $Path, [string] $Label)
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "$Label not found: $Path" }
+}
+
+# Paths derived from the repository layout. work/Data is the MO2 mod folder (junction target).
+function Get-RepoLayout {
+    $root = Get-RepoRoot
+    [pscustomobject]@{
+        Root           = $root
+        PluginSource   = Join-Path $root ('plugins\' + [IO.Path]::GetFileNameWithoutExtension($script:PluginFileName))
+        PluginsDir     = Join-Path $root 'plugins'
+        PapyrusSource  = Join-Path $root 'scripts\Source'
+        WorkData       = Join-Path $root 'work\Data'
+        WorkScripts    = Join-Path $root 'work\Data\Scripts'
+        WorkVanilla    = Join-Path $root 'work\vanilla-scripts'
+        PluginBinary   = Join-Path $root ('work\Data\' + $script:PluginFileName)
+    }
+}
+
+# Single place that knows the Spriggit CLI syntax (verified against Spriggit.CLI 0.41.0 --help and a round trip).
+#   serialize   : -i <plugin file>   -o <text folder>  -g <GameRelease> -p <package> -v <package version>
+#   deserialize : -i <text folder>   -o <plugin file>  (package and version are read from spriggit-meta.json)
+function Invoke-Spriggit {
+    param(
+        [Parameter(Mandatory)] [ValidateSet('serialize', 'deserialize')] [string] $Mode,
+        [Parameter(Mandatory)] [string] $SpriggitPath,
+        [Parameter(Mandatory)] [string] $InputPath,
+        [Parameter(Mandatory)] [string] $OutputPath,
+        [string] $PackageVersion
+    )
+
+    Assert-File $SpriggitPath 'Spriggit CLI (spriggitPath)'
+
+    if ($Mode -eq 'serialize') {
+        if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
+            throw "Spriggit serialize requires a package version (spriggitPackageVersion in local.settings.json, e.g. 0.41.0)."
+        }
+        $arguments = @('serialize', '-i', $InputPath, '-o', $OutputPath, '-g', $script:GameRelease,
+            '-p', $script:SpriggitPackageName, '-v', $PackageVersion, '-c')
+    }
+    else {
+        $arguments = @('deserialize', '-i', $InputPath, '-o', $OutputPath)
+    }
+
+    & $SpriggitPath @arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "Spriggit $Mode failed with exit code $LASTEXITCODE (input: $InputPath)."
+    }
+}
+
+# True when $Path is a directory reparse point (junction or symlink) whose target is $Target.
+function Test-JunctionTo {
+    param([string] $Path, [string] $Target)
+    if (-not (Test-Path -LiteralPath $Path)) { return $false }
+    $item = Get-Item -LiteralPath $Path -Force
+    if (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $false }
+    $linkTarget = @($item.Target)[0]
+    if ([string]::IsNullOrWhiteSpace($linkTarget)) { return $false }
+    $normalize = { param($p) [IO.Path]::GetFullPath($p).TrimEnd('\').ToLowerInvariant() }
+    (& $normalize $linkTarget) -eq (& $normalize $Target)
+}

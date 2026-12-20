@@ -1,0 +1,40 @@
+<#
+.SYNOPSIS
+    Fails when a forbidden binary or third-party file is tracked, or when local settings are tracked.
+
+.DESCRIPTION
+    The repository never holds mod binaries: plugins are versioned as Spriggit text (plugins/), the rest is built.
+    Files that must be tracked despite their extension are listed in .github/binary-allowlist.txt (one path per line,
+    '#' starts a comment). Used by CI and runnable locally. Works on Windows PowerShell 5.1 and PowerShell 7.
+#>
+[CmdletBinding()]
+param()
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$forbidden = '.esp', '.esm', '.esl', '.bsa', '.ba2', '.pex', '.nif', '.dds', '.fuz', '.xwm', '.hkx', '.7z', '.zip', '.rar'
+
+$allowFile = Join-Path $root '.github\binary-allowlist.txt'
+$allowed = @()
+if (Test-Path -LiteralPath $allowFile) {
+    $allowed = @(Get-Content -LiteralPath $allowFile -Encoding UTF8 |
+            ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+}
+
+$tracked = @(& git -C $root ls-files)
+if ($LASTEXITCODE -ne 0) { throw 'git ls-files failed.' }
+
+$violations = @()
+foreach ($path in $tracked) {
+    $extension = [IO.Path]::GetExtension($path).ToLowerInvariant()
+    if ($forbidden -contains $extension -and $allowed -notcontains $path) { $violations += "forbidden file type: $path" }
+    if ($path -eq 'local.settings.json') { $violations += 'local.settings.json must not be tracked' }
+}
+
+if ($violations.Count -gt 0) {
+    $violations | ForEach-Object { Write-Host "::error::$_" }
+    throw "$($violations.Count) violation(s): see above."
+}
+Write-Host "check-repo: $($tracked.Count) tracked files, no forbidden file."
