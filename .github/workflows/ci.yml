@@ -1,0 +1,36 @@
+name: CI
+
+# No plugin is built here: Spriggit, the game masters and Bethesda's script sources are not available on a runner
+# (docs/ARCHITECTURE.md, decision 5). CI only guards the legal boundary: no mod binary or third-party file is tracked.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repo-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Actions pinned by commit: a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: No forbidden binary or local settings tracked
+        shell: pwsh
+        run: ./tools/check-repo.ps1
+
+      - name: JSON files parse
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse -Filter *.json -File | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } |
+            ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json | Out-Null; "ok $($_.Name)" }

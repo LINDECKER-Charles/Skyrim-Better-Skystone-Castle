@@ -1,0 +1,26 @@
+# Weekly version updates. The repository has no package manifest: only the pinned GitHub Actions are tracked.
+#
+# - Monday 06:00 Europe/Paris; minor and patch updates grouped, each major update gets its own pull request.
+# - `cooldown`: a version is proposed one week after its publication. Security updates do not wait.
+# - Commit prefix `ci` follows the Conventional Commits map (.github/CONTRIBUTING.md).
+
+version: 2
+
+updates:
+  # Actions are pinned by commit SHA; Dependabot moves the SHA and its version comment together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

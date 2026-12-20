@@ -1,0 +1,2 @@
+# Tracked files allowed despite a forbidden extension (see tools/check-repo.ps1), one repository path per line.
+# Keep this list empty unless a file is our own work and its licence is documented in docs/nexus/permissions.md.
