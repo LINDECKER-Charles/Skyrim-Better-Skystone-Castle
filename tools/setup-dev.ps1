@@ -6,7 +6,8 @@
     Creates <mo2ModsPath>\<devModName> as a directory junction to <repo>\work\Data so that the Creation Kit,
     launched through MO2, saves BetterSkystoneCastle.esp inside the repository workspace.
     Never deletes anything. Refuses when the MO2 folder exists and is not already the expected junction.
-    Does not touch modlist.txt, plugins.txt or any MO2 profile: enable the mod by hand in the BSC-Dev profile.
+    Does not touch modlist.txt, plugins.txt or any MO2 profile: enable the mod by hand in the dev instance's profile.
+    mo2ModsPath is the mods folder of the dedicated dev MO2 instance, not of your main one.
 #>
 [CmdletBinding()]
 param()
@@ -45,4 +46,4 @@ else {
 }
 
 Write-Host ''
-Write-Host 'Next (manual, in MO2): refresh the mod list, enable the mod in the BSC-Dev profile, see docs/SDK.md.'
+Write-Host 'Next (manual, in MO2): refresh the mod list, enable the mod in the dev instance''s profile, see docs/SDK.md.'

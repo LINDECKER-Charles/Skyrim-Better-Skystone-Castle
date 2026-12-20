@@ -18,5 +18,5 @@
 - Embedded third-party assets (Zairaam, Natterforme, Artisanix, Blary, stoverjm, Oaristys, Tony67, Eldiabs, berticus0001,
   gutmaw, Tamira, Jokerine, Kalilies, jpitner, icecreamassassin) are reachable only through the master and must be credited
   in the README.
-- Skystone-specific plugins from other mods, integration candidates and excluded from the minimal `BSC-Dev` profile: `GSSkystoneCastlePatch.esp`
+- Skystone-specific plugins from other mods, integration candidates and excluded from the minimal dev instance: `GSSkystoneCastlePatch.esp`
   (General Stores Collection of Home Addons, Draco1122, SSE 95585) and `dz_skystone.esp` (author and id unverified).

@@ -60,10 +60,14 @@ the record count is known; flagging is a cheap late step, un-flagging a plugin i
 
 ## 3. Dev loop: an MO2 directory junction into the repository
 
-**Decision.** The MO2 mod folder `<MO2 mods>\Better Skystone Castle [dev]` is a directory **junction** to the
-repository's `work/Data` (git-ignored). The Creation Kit, launched through MO2 (CKPE loader) with profile `BSC-Dev`,
+**Decision.** The mod folder `<dev instance mods>\Better Skystone Castle [dev]`, in a **separate MO2 instance dedicated to development**, is a directory **junction** to the
+repository's `work/Data` (git-ignored). The Creation Kit, launched through that dev instance (CKPE loader),
 therefore saves `BetterSkystoneCastle.esp` in place inside the repository workspace, and `tools/sync.ps1` serializes it
 to `plugins/`.
+
+**Why a separate instance.** The player's own MO2 instance and profiles stay untouched, and both instances can be open
+at the same time (`--multiple`, see [`SDK.md`](SDK.md#mod-organizer-2)). Skystone Castle SE is shared with the main
+instance by a directory junction, so nothing is duplicated.
 
 **Why not the copy-based deploy of `mod-skyshard-marker`.** That repository only *produces* a plugin and copies it into
 MO2: data flows one way. Here the CK must **write back**: a copied folder would lose every edit as soon as it is

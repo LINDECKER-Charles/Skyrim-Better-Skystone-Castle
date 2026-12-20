@@ -1,6 +1,6 @@
 {
   "gamePath": "C:\\Path\\To\\Steam\\steamapps\\common\\Skyrim Special Edition",
-  "mo2ModsPath": "C:\\Path\\To\\MO2\\Instance\\mods",
+  "mo2ModsPath": "C:\\Path\\To\\MO2\\DevInstance\\mods",
   "spriggitPath": "C:\\Path\\To\\SpriggitCLI\\Spriggit.CLI.exe",
   "papyrusCompilerPath": "C:\\Path\\To\\Steam\\steamapps\\common\\Skyrim Special Edition\\Papyrus Compiler\\PapyrusCompiler.exe",
   "devModName": "Better Skystone Castle [dev]",

@@ -43,9 +43,9 @@ Windows, Mod Organizer 2, Creation Kit, Spriggit. Guide complet : [`docs/SDK.md`
 
 ```powershell
 Copy-Item local.settings.example.json local.settings.json   # renseigner vos chemins
-.\tools\setup-dev.ps1     # une fois : work/Data + jonction MO2
+.\tools\setup-dev.ps1     # une fois : work/Data + jonction dans l'instance MO2 de dev
 .\tools\build.ps1         # plugins/ (texte Spriggit) -> work/Data/*.esp, scripts -> work/Data/Scripts
-# éditer dans le Creation Kit via MO2 (profil BSC-Dev), sauvegarder, puis :
+# éditer dans le Creation Kit via l'instance MO2 de dev, sauvegarder, puis :
 .\tools\sync.ps1          # work/Data/*.esp -> plugins/ (texte Spriggit), relire le diff, commiter
 ```
 
