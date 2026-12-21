@@ -506,7 +506,23 @@ public class AuditTests
     public void Rents_that_do_not_line_up_with_the_guests()
     {
         MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, "Rents").Data.Add(10);
-        Finds("rents, gifts or messages do not line up with the guests");
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
+    }
+
+    [Theory]
+    [InlineData("Spendings")]
+    [InlineData("Tips")]
+    public void A_guest_who_may_spend_nobody_knows_how_much(string amounts)
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, amounts).Data.Clear();
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
+    }
+
+    [Fact]
+    public void Food_and_drink_sold_by_someone_who_cannot_be_hired()
+    {
+        castle.Household.Quest.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Caterers").Objects[0].Object.SetTo(castle.Household.Guest.FormKey);
+        Finds("nobody who can be hired sells food and drink to the guests");
     }
 
     [Fact]

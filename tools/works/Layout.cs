@@ -44,8 +44,10 @@ static class Layout
 
     /// <param name="Face">NPC of the game whose face, voice and race they borrow.</param>
     /// <param name="Rent">Gold per day.</param>
+    /// <param name="Spending">Gold per day on food and drink, when someone sells them.</param>
+    /// <param name="Tip">Most gold they may leave on top of that in a day. 0 for the ones who never do.</param>
     /// <param name="Gift">Leveled list, drawn <paramref name="GiftCount"/> times a day.</param>
-    public record Guest(string Key, string Name, string Trade, string Face, string Outfit, int Rent, string Gift, int GiftCount, string GiftName);
+    public record Guest(string Key, string Name, string Trade, string Face, string Outfit, int Rent, int Spending, int Tip, string Gift, int GiftCount, string GiftName);
 
     public static T Read<T>(string name)
     {

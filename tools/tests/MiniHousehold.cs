@@ -41,13 +41,13 @@ sealed class MiniHousehold
         CookHired = plugin.PlaceHidden(hall, here, "ref:PersonCook", "BSC_PersonCookRef");
         CookHired.VirtualMachineAdapter = Scripts.Attach("BSC_Person", plugin.Priced("PersonCook", "Cook", 100, "Hungry?", "Hire", "Not now").Concat(new[]
         {
-            Scripts.Of("Shown", Cook.FormKey), Scripts.Of("Who", Cook.FormKey), Scripts.Of("Wage", 5), Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait),
+            Scripts.Of("Shown", Cook.FormKey), Scripts.Of("Who", Cook.FormKey), Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait),
         }).ToArray());
         Contract = Place("contract", "BSC_Contract", Scripts.Of("Person", CookHired.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuCook", "The cook.", "Cook", "Send for them", "Let them go", "Leave")),
             Scripts.Of("MeetingPlace", Table.FormKey), Scripts.Of("AwayMessage", plugin.Message("BSC_Away", "Away.")));
 
         Guest = plugin.PlacePerson(hall, "guest:Bed", "BSC_GuestBed", npc, here, 0);
-        GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }),
+        GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }), Scripts.Of("Spendings", new[] { 5 }), Scripts.Of("Tips", new[] { 0 }),
             Scripts.Of("Gifts", new[] { gift }), Scripts.Of("GiftCounts", new[] { 1 }), Scripts.Of("Menu", plugin.Message("BSC_MenuRoom", "Who?", "Room", "A guest", "Nobody", "Leave")),
             Scripts.Of("LivingMessages", new[] { plugin.Message("BSC_Lives", "A guest lives here.", "Room", "Choose someone else", "Leave") }),
             Scripts.Of("WelcomeMessage", plugin.Message("BSC_Welcome", "Welcome.")), Scripts.Of("HangingKey", Table.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Room", "BSC_OccupantRoom")));
@@ -55,7 +55,7 @@ sealed class MiniHousehold
         Stroll = plugin.Add(PackageFactory.Sandbox(plugin.Key("pack:Stroll"), "BSC_PackStroll", PackageArea.Near(Table.FormKey, 500)));
         Quest = plugin.Add(new Quest(plugin.Key("household"), Release) { EditorID = "BSC_HouseholdQuest", VirtualMachineAdapter = new QuestAdapter() });
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household", Scripts.Of("Staff", new[] { CookHired.FormKey }), Scripts.Of("Rooms", new[] { GuestRoom.FormKey }),
-            Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("UnpaidMessage", plugin.Message("BSC_Unpaid", "Unpaid."))));
+            Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("Caterers", new[] { CookHired.FormKey })));
         var alias = new QuestAlias { ID = 0, Name = "Guest", Flags = QuestAlias.Flag.Optional };
         alias.ForcedReference.SetTo(Guest);
         alias.PackageData.Add(Stroll);

@@ -52,10 +52,11 @@ sealed class GuestWriter
         var guests = room.Guests.Select(g => plugin.PlacePerson(cell, "guest:" + g.Key, "BSC_" + g.Key, npcs.Guest(g).FormKey, at, room.Turn * Geometry.Degree).FormKey).ToList();
         Guests.AddRange(guests);
 
-        string wishes = string.Join("\n\n", room.Guests.Select(g => $"{g.Name}, {g.Trade}: {g.Rent} gold per day. Leaves {g.GiftName} every day."));
-        var menu = plugin.Message("BSC_MenuGuest" + room.Key, "Who gets this room?\n\n" + wishes + "\n\nThe rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.", room.Title, room.Guests.Select(g => g.Name).Append("Nobody").Append("Leave").ToArray());
+        string wishes = string.Join("\n\n", room.Guests.Select(g => $"{g.Name}, {g.Trade}\n{Terms(g)}"));
+        var menu = plugin.Message("BSC_MenuGuest" + room.Key, "Who gets this room?\n\n" + wishes, room.Title, room.Guests.Select(g => g.Name).Append("Nobody").Append("Leave").ToArray());
 
-        var living = room.Guests.Select(g => plugin.Message("BSC_Lives" + g.Key, $"{g.Name} lives here, and pays {g.Rent} gold per day.", room.Title, "Choose someone else", "Leave"));
+        var living = room.Guests.Select(g => plugin.Message("BSC_Lives" + g.Key, $"{g.Name} lives here.\n\n{Terms(g)}\n\n" +
+            "The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.", room.Title, "Choose someone else", "Leave"));
 
         var plaque = rooms.Use(Hall, $"room:{number}");
         rooms.PlaceUse(Hall, plaque);
@@ -64,9 +65,12 @@ sealed class GuestWriter
         var control = plugin.PlaceBox(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueMiddle, PlaqueBox, 0, BoxLayer.Trigger, persistent: true);
         control.VirtualMachineAdapter = Scripts.Attach("BSC_GuestRoom",
             Scripts.Of("Quarters", sections[room.Section]), Scripts.Of("NoQuartersMessage", people.NoQuarters(room.Section)), Scripts.Of("Guests", guests),
-            Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),
+            Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Spendings", room.Guests.Select(g => g.Spending)), Scripts.Of("Tips", room.Guests.Select(g => g.Tip)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),
             Scripts.Of("GiftCounts", room.Guests.Select(g => g.GiftCount)), Scripts.Of("Menu", menu), Scripts.Of("LivingMessages", living), Scripts.Of("WelcomeMessage", welcome),
             Scripts.Of("HangingKey", key.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Guest" + room.Key, "BSC_Occupant" + room.Key)));
         Rooms.Add(control.FormKey);
     }
+
+    static string Terms(Layout.Guest guest) =>
+        $"Rent {guest.Rent}, food and drink {guest.Spending}, {(guest.Tip > 0 ? $"tip up to {guest.Tip}" : "no tip")} (gold per day). Gift: {guest.GiftName}.";
 }

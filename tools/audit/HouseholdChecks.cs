@@ -35,6 +35,7 @@ sealed class HouseholdChecks
         var people = staff.Select(checks.CheckPerson).Concat(checks.household.Many("Rooms").SelectMany(checks.CheckRoom)).ToList();
         foreach (var twice in people.GroupBy(p => p).Where(g => g.Count() > 1)) report.Problem($"{plugins.Records[twice.Key]} is hired or invited in two ways");
         checks.CheckAliases(people);
+        if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
         checks.CheckServices(staff);
         checks.CheckMenus();
         report.Note($"{staff.Count} people for hire, {people.Count - staff.Count} guests, {checks.quest.Aliases.Count} of them with a day of their own");
@@ -57,8 +58,8 @@ sealed class HouseholdChecks
     {
         var script = plugins.OnlyScript(key);
         var guests = script.Many("Guests");
-        if (new[] { script.Numbers("Rents").Count, script.Many("Gifts").Count, script.Numbers("GiftCounts").Count, script.Many("LivingMessages").Count }.Any(count => count != guests.Count))
-            report.Problem($"{plugins.Records[key]}: rents, gifts or messages do not line up with the guests");
+        if (new[] { script.Numbers("Rents").Count, script.Numbers("Spendings").Count, script.Numbers("Tips").Count, script.Many("Gifts").Count, script.Numbers("GiftCounts").Count, script.Many("LivingMessages").Count }.Any(count => count != guests.Count))
+            report.Problem($"{plugins.Records[key]}: rents, spendings, tips, gifts or messages do not line up with the guests");
         foreach (var living in script.Many("LivingMessages")) CheckButtons(plugins.Records[key], living, 2);
         foreach (var guest in guests.Where(g => !PurchaseChecks.StartsDisabled(plugins, g))) report.Problem($"{plugins.Records[guest]} is there before being invited");
         CheckMenu(plugins.Records[key], script, "Menu", guests.Count + 2);

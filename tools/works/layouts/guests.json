@@ -7,9 +7,9 @@
     "at": [-2246.6, -2262.5, 1.0],
     "turn": 271,
     "guests": [
-      {"key": "Guest01", "name": "Livia Marcello", "trade": "noble", "face": "102D63:Skyrim.esm", "outfit": "0F8716:Skyrim.esm", "rent": 60, "gift": "0F961E:Skyrim.esm", "giftCount": 1, "giftName": "a silver or gold ring"},
-      {"key": "Guest02", "name": "Burzub gro-Shatur", "trade": "miner", "face": "0D9448:Skyrim.esm", "outfit": "09595B:Skyrim.esm", "rent": 20, "gift": "09BC32:Skyrim.esm", "giftCount": 4, "giftName": "ore and charcoal"},
-      {"key": "Guest03", "name": "Hjalda Frost-Step", "trade": "pilgrim", "face": "015D2B:Skyrim.esm", "outfit": "0C2A5B:Skyrim.esm", "rent": 15, "gift": "065A72:Skyrim.esm", "giftCount": 2, "giftName": "cures and restoring potions"}
+      {"key": "Guest01", "name": "Livia Marcello", "trade": "noble", "face": "102D63:Skyrim.esm", "outfit": "0F8716:Skyrim.esm", "rent": 60, "spending": 30, "tip": 40, "gift": "0F961E:Skyrim.esm", "giftCount": 1, "giftName": "a silver or gold ring"},
+      {"key": "Guest02", "name": "Burzub gro-Shatur", "trade": "miner", "face": "0D9448:Skyrim.esm", "outfit": "09595B:Skyrim.esm", "rent": 20, "spending": 25, "tip": 5, "gift": "09BC32:Skyrim.esm", "giftCount": 4, "giftName": "ore and charcoal"},
+      {"key": "Guest03", "name": "Hjalda Frost-Step", "trade": "pilgrim", "face": "015D2B:Skyrim.esm", "outfit": "0C2A5B:Skyrim.esm", "rent": 15, "spending": 10, "tip": 0, "gift": "065A72:Skyrim.esm", "giftCount": 2, "giftName": "cures and restoring potions"}
     ]
   },
   {
@@ -20,9 +20,9 @@
     "at": [-1904.6, -2262.5, 1.0],
     "turn": 89,
     "guests": [
-      {"key": "Guest04", "name": "Calindor", "trade": "scholar", "face": "045801:Skyrim.esm", "outfit": "0E9AC4:Skyrim.esm", "rent": 25, "gift": "03FFFD:Skyrim.esm", "giftCount": 1, "giftName": "a book"},
-      {"key": "Guest05", "name": "Ezzariq", "trade": "sailor", "face": "0C6016:Skyrim.esm", "outfit": "045698:Skyrim.esm", "rent": 25, "gift": "098E5E:Skyrim.esm", "giftCount": 3, "giftName": "bottles from the last port"},
-      {"key": "Guest06", "name": "Faelwen", "trade": "hunter", "face": "0BFB46:Skyrim.esm", "outfit": "106988:Skyrim.esm", "rent": 20, "gift": "10D9D3:Skyrim.esm", "giftCount": 3, "giftName": "game"}
+      {"key": "Guest04", "name": "Calindor", "trade": "scholar", "face": "045801:Skyrim.esm", "outfit": "0E9AC4:Skyrim.esm", "rent": 25, "spending": 10, "tip": 5, "gift": "03FFFD:Skyrim.esm", "giftCount": 1, "giftName": "a book"},
+      {"key": "Guest05", "name": "Ezzariq", "trade": "sailor", "face": "0C6016:Skyrim.esm", "outfit": "045698:Skyrim.esm", "rent": 25, "spending": 30, "tip": 15, "gift": "098E5E:Skyrim.esm", "giftCount": 3, "giftName": "bottles from the last port"},
+      {"key": "Guest06", "name": "Faelwen", "trade": "hunter", "face": "0BFB46:Skyrim.esm", "outfit": "106988:Skyrim.esm", "rent": 20, "spending": 10, "tip": 5, "gift": "10D9D3:Skyrim.esm", "giftCount": 3, "giftName": "game"}
     ]
   },
   {
@@ -33,9 +33,9 @@
     "at": [-2904.5, -2750.6, 1.0],
     "turn": 179,
     "guests": [
-      {"key": "Guest07", "name": "Corentin Montclair", "trade": "bard", "face": "017146:Skyrim.esm", "outfit": "0DAB74:Skyrim.esm", "rent": 20, "gift": "0D9F89:Skyrim.esm", "giftCount": 1, "giftName": "a book of songs and tales"},
-      {"key": "Guest08", "name": "Nirelle", "trade": "alchemist", "face": "106117:Skyrim.esm", "outfit": "07144A:Skyrim.esm", "rent": 30, "gift": "09CD49:Skyrim.esm", "giftCount": 4, "giftName": "uncommon ingredients"},
-      {"key": "Guest09", "name": "Holgar", "trade": "farmer", "face": "1034E4:Skyrim.esm", "outfit": "02D75E:Skyrim.esm", "rent": 15, "gift": "10BF68:Skyrim.esm", "giftCount": 2, "giftName": "a crate of vegetables"}
+      {"key": "Guest07", "name": "Corentin Montclair", "trade": "bard", "face": "017146:Skyrim.esm", "outfit": "0DAB74:Skyrim.esm", "rent": 20, "spending": 20, "tip": 10, "gift": "0D9F89:Skyrim.esm", "giftCount": 1, "giftName": "a book of songs and tales"},
+      {"key": "Guest08", "name": "Nirelle", "trade": "alchemist", "face": "106117:Skyrim.esm", "outfit": "07144A:Skyrim.esm", "rent": 30, "spending": 10, "tip": 10, "gift": "09CD49:Skyrim.esm", "giftCount": 4, "giftName": "uncommon ingredients"},
+      {"key": "Guest09", "name": "Holgar", "trade": "farmer", "face": "1034E4:Skyrim.esm", "outfit": "02D75E:Skyrim.esm", "rent": 15, "spending": 15, "tip": 5, "gift": "10BF68:Skyrim.esm", "giftCount": 2, "giftName": "a crate of vegetables"}
     ]
   },
   {
@@ -46,9 +46,9 @@
     "at": [-2246.6, -3411.5, 1.0],
     "turn": 271,
     "guests": [
-      {"key": "Guest10", "name": "Tilvura Dralas", "trade": "priest", "face": "10C44E:Skyrim.esm", "outfit": "0C2A5A:Skyrim.esm", "rent": 15, "gift": "03A1BE:Skyrim.esm", "giftCount": 2, "giftName": "blessed restoring potions"},
-      {"key": "Guest11", "name": "Cassius Varo", "trade": "merchant", "face": "0BBCD2:Skyrim.esm", "outfit": "095921:Skyrim.esm", "rent": 45, "gift": "0C44A8:Skyrim.esm", "giftCount": 1, "giftName": "a piece of jewelry"},
-      {"key": "Guest12", "name": "Reeds-At-Dawn", "trade": "fisher", "face": "0457FB:Skyrim.esm", "outfit": "01DC10:Skyrim.esm", "rent": 15, "gift": "10CD5E:Skyrim.esm", "giftCount": 1, "giftName": "the catch of the day"}
+      {"key": "Guest10", "name": "Tilvura Dralas", "trade": "priest", "face": "10C44E:Skyrim.esm", "outfit": "0C2A5A:Skyrim.esm", "rent": 15, "spending": 10, "tip": 0, "gift": "03A1BE:Skyrim.esm", "giftCount": 2, "giftName": "blessed restoring potions"},
+      {"key": "Guest11", "name": "Cassius Varo", "trade": "merchant", "face": "0BBCD2:Skyrim.esm", "outfit": "095921:Skyrim.esm", "rent": 45, "spending": 25, "tip": 25, "gift": "0C44A8:Skyrim.esm", "giftCount": 1, "giftName": "a piece of jewelry"},
+      {"key": "Guest12", "name": "Reeds-At-Dawn", "trade": "fisher", "face": "0457FB:Skyrim.esm", "outfit": "01DC10:Skyrim.esm", "rent": 15, "spending": 15, "tip": 5, "gift": "10CD5E:Skyrim.esm", "giftCount": 1, "giftName": "the catch of the day"}
     ]
   },
   {
@@ -59,9 +59,9 @@
     "at": [-1904.6, -3411.5, 1.0],
     "turn": 89,
     "guests": [
-      {"key": "Guest13", "name": "Rahim", "trade": "armourer", "face": "017144:Skyrim.esm", "outfit": "06A15C:Skyrim.esm", "rent": 30, "gift": "0173D2:Skyrim.esm", "giftCount": 1, "giftName": "a weapon to sell or break down"},
-      {"key": "Guest14", "name": "Ingrith", "trade": "jeweller", "face": "0457F5:Skyrim.esm", "outfit": "09D5E0:Skyrim.esm", "rent": 40, "gift": "0F961D:Skyrim.esm", "giftCount": 1, "giftName": "a small gem"},
-      {"key": "Guest15", "name": "Bjarte", "trade": "brewer", "face": "0E76CA:Skyrim.esm", "outfit": "05FB81:Skyrim.esm", "rent": 25, "gift": "101C89:Skyrim.esm", "giftCount": 2, "giftName": "Honningbrew mead"}
+      {"key": "Guest13", "name": "Rahim", "trade": "armourer", "face": "017144:Skyrim.esm", "outfit": "06A15C:Skyrim.esm", "rent": 30, "spending": 15, "tip": 10, "gift": "0173D2:Skyrim.esm", "giftCount": 1, "giftName": "a weapon to sell or break down"},
+      {"key": "Guest14", "name": "Ingrith", "trade": "jeweller", "face": "0457F5:Skyrim.esm", "outfit": "09D5E0:Skyrim.esm", "rent": 40, "spending": 15, "tip": 20, "gift": "0F961D:Skyrim.esm", "giftCount": 1, "giftName": "a small gem"},
+      {"key": "Guest15", "name": "Bjarte", "trade": "brewer", "face": "0E76CA:Skyrim.esm", "outfit": "05FB81:Skyrim.esm", "rent": 25, "spending": 35, "tip": 15, "gift": "101C89:Skyrim.esm", "giftCount": 2, "giftName": "Honningbrew mead"}
     ]
   },
   {
@@ -72,9 +72,9 @@
     "at": [1737.4, -2262.5, 1.0],
     "turn": 89,
     "guests": [
-      {"key": "Guest16", "name": "Edmond Lavoie", "trade": "enchanter", "face": "0457F6:Skyrim.esm", "outfit": "10FB26:Skyrim.esm", "rent": 35, "gift": "06852C:Skyrim.esm", "giftCount": 1, "giftName": "a soul gem"},
-      {"key": "Guest17", "name": "Sigrunn", "trade": "trapper", "face": "0BFB48:Skyrim.esm", "outfit": "10698A:Skyrim.esm", "rent": 20, "gift": "10D9D1:Skyrim.esm", "giftCount": 3, "giftName": "pelts, hides and tusks"},
-      {"key": "Guest18", "name": "Swims-With-Lanterns", "trade": "herbalist", "face": "0C1A9F:Skyrim.esm", "outfit": "09D5DF:Skyrim.esm", "rent": 20, "gift": "087131:Skyrim.esm", "giftCount": 5, "giftName": "common ingredients"}
+      {"key": "Guest16", "name": "Edmond Lavoie", "trade": "enchanter", "face": "0457F6:Skyrim.esm", "outfit": "10FB26:Skyrim.esm", "rent": 35, "spending": 15, "tip": 15, "gift": "06852C:Skyrim.esm", "giftCount": 1, "giftName": "a soul gem"},
+      {"key": "Guest17", "name": "Sigrunn", "trade": "trapper", "face": "0BFB48:Skyrim.esm", "outfit": "10698A:Skyrim.esm", "rent": 20, "spending": 20, "tip": 5, "gift": "10D9D1:Skyrim.esm", "giftCount": 3, "giftName": "pelts, hides and tusks"},
+      {"key": "Guest18", "name": "Swims-With-Lanterns", "trade": "herbalist", "face": "0C1A9F:Skyrim.esm", "outfit": "09D5DF:Skyrim.esm", "rent": 20, "spending": 10, "tip": 5, "gift": "087131:Skyrim.esm", "giftCount": 5, "giftName": "common ingredients"}
     ]
   },
   {
@@ -85,9 +85,9 @@
     "at": [2419.4, -2262.5, 1.0],
     "turn": 271,
     "guests": [
-      {"key": "Guest19", "name": "Caranwe", "trade": "mage", "face": "05AE91:Skyrim.esm", "outfit": "10FB24:Skyrim.esm", "rent": 35, "gift": "0A44CC:Skyrim.esm", "giftCount": 1, "giftName": "a scroll"},
-      {"key": "Guest20", "name": "Drusilla Terent", "trade": "tailor", "face": "0B5D5A:Skyrim.esm", "outfit": "0E40DD:Skyrim.esm", "rent": 25, "gift": "0FFE9F:Skyrim.esm", "giftCount": 5, "giftName": "leather and strips"},
-      {"key": "Guest21", "name": "Dar'vasha", "trade": "caravaneer", "face": "0C3CAA:Skyrim.esm", "outfit": "09593C:Skyrim.esm", "rent": 35, "gift": "10962D:Skyrim.esm", "giftCount": 2, "giftName": "moon sugar"}
+      {"key": "Guest19", "name": "Caranwe", "trade": "mage", "face": "05AE91:Skyrim.esm", "outfit": "10FB24:Skyrim.esm", "rent": 35, "spending": 15, "tip": 10, "gift": "0A44CC:Skyrim.esm", "giftCount": 1, "giftName": "a scroll"},
+      {"key": "Guest20", "name": "Drusilla Terent", "trade": "tailor", "face": "0B5D5A:Skyrim.esm", "outfit": "0E40DD:Skyrim.esm", "rent": 25, "spending": 15, "tip": 10, "gift": "0FFE9F:Skyrim.esm", "giftCount": 5, "giftName": "leather and strips"},
+      {"key": "Guest21", "name": "Dar'vasha", "trade": "caravaneer", "face": "0C3CAA:Skyrim.esm", "outfit": "09593C:Skyrim.esm", "rent": 35, "spending": 20, "tip": 20, "gift": "10962D:Skyrim.esm", "giftCount": 2, "giftName": "moon sugar"}
     ]
   },
   {
@@ -98,9 +98,9 @@
     "at": [2903.5, -2920.6, 1.0],
     "turn": 1,
     "guests": [
-      {"key": "Guest22", "name": "Kisharra", "trade": "fortune teller", "face": "0CE081:Skyrim.esm", "outfit": "0DAB78:Skyrim.esm", "rent": 20, "gift": "0E3E99:Skyrim.esm", "giftCount": 1, "giftName": "a potion or a poison"},
-      {"key": "Guest23", "name": "Torleik", "trade": "smelter", "face": "106A61:Skyrim.esm", "outfit": "057C4C:Skyrim.esm", "rent": 20, "gift": "087138:Skyrim.esm", "giftCount": 3, "giftName": "ingots"},
-      {"key": "Guest24", "name": "Decimus Albin", "trade": "courier", "face": "1065F0:Skyrim.esm", "outfit": "0DAB77:Skyrim.esm", "rent": 20, "gift": "03FFFB:Skyrim.esm", "giftCount": 1, "giftName": "a book found on the road"}
+      {"key": "Guest22", "name": "Kisharra", "trade": "fortune teller", "face": "0CE081:Skyrim.esm", "outfit": "0DAB78:Skyrim.esm", "rent": 20, "spending": 15, "tip": 15, "gift": "0E3E99:Skyrim.esm", "giftCount": 1, "giftName": "a potion or a poison"},
+      {"key": "Guest23", "name": "Torleik", "trade": "smelter", "face": "106A61:Skyrim.esm", "outfit": "057C4C:Skyrim.esm", "rent": 20, "spending": 25, "tip": 5, "gift": "087138:Skyrim.esm", "giftCount": 3, "giftName": "ingots"},
+      {"key": "Guest24", "name": "Decimus Albin", "trade": "courier", "face": "1065F0:Skyrim.esm", "outfit": "0DAB77:Skyrim.esm", "rent": 20, "spending": 15, "tip": 10, "gift": "03FFFB:Skyrim.esm", "giftCount": 1, "giftName": "a book found on the road"}
     ]
   },
   {
@@ -111,9 +111,9 @@
     "at": [1907.4, -3411.5, 1.0],
     "turn": 271,
     "guests": [
-      {"key": "Guest25", "name": "Ulagra gra-Mog", "trade": "cook", "face": "045806:Skyrim.esm", "outfit": "01BC5E:Skyrim.esm", "rent": 20, "gift": "087135:Skyrim.esm", "giftCount": 3, "giftName": "prepared food"},
-      {"key": "Guest26", "name": "Father Marius", "trade": "priest", "face": "0457F8:Skyrim.esm", "outfit": "0C2A5B:Skyrim.esm", "rent": 15, "gift": "03A16A:Skyrim.esm", "giftCount": 2, "giftName": "healing potions"},
-      {"key": "Guest27", "name": "Hallfrid", "trade": "beekeeper", "face": "1034E6:Skyrim.esm", "outfit": "0DAB76:Skyrim.esm", "rent": 15, "gift": "10C1EB:Skyrim.esm", "giftCount": 1, "giftName": "honeycombs"}
+      {"key": "Guest25", "name": "Ulagra gra-Mog", "trade": "cook", "face": "045806:Skyrim.esm", "outfit": "01BC5E:Skyrim.esm", "rent": 20, "spending": 15, "tip": 5, "gift": "087135:Skyrim.esm", "giftCount": 3, "giftName": "prepared food"},
+      {"key": "Guest26", "name": "Father Marius", "trade": "priest", "face": "0457F8:Skyrim.esm", "outfit": "0C2A5B:Skyrim.esm", "rent": 15, "spending": 10, "tip": 0, "gift": "03A16A:Skyrim.esm", "giftCount": 2, "giftName": "healing potions"},
+      {"key": "Guest27", "name": "Hallfrid", "trade": "beekeeper", "face": "1034E6:Skyrim.esm", "outfit": "0DAB76:Skyrim.esm", "rent": 15, "spending": 15, "tip": 5, "gift": "10C1EB:Skyrim.esm", "giftCount": 1, "giftName": "honeycombs"}
     ]
   },
   {
@@ -124,9 +124,9 @@
     "at": [2249.4, -3411.5, 1.0],
     "turn": 89,
     "guests": [
-      {"key": "Guest28", "name": "Thaerin", "trade": "fletcher", "face": "0C49DE:Skyrim.esm", "outfit": "10698B:Skyrim.esm", "rent": 20, "gift": "068839:Skyrim.esm", "giftCount": 1, "giftName": "a sheaf of arrows"},
-      {"key": "Guest29", "name": "Velas Ondren", "trade": "wine merchant", "face": "045800:Skyrim.esm", "outfit": "0F8717:Skyrim.esm", "rent": 45, "gift": "098E5E:Skyrim.esm", "giftCount": 3, "giftName": "wine, ale and mead"},
-      {"key": "Guest30", "name": "Samira", "trade": "spice merchant", "face": "048117:Skyrim.esm", "outfit": "06A15B:Skyrim.esm", "rent": 45, "gift": "10F5E7:Skyrim.esm", "giftCount": 2, "giftName": "salt"}
+      {"key": "Guest28", "name": "Thaerin", "trade": "fletcher", "face": "0C49DE:Skyrim.esm", "outfit": "10698B:Skyrim.esm", "rent": 20, "spending": 15, "tip": 5, "gift": "068839:Skyrim.esm", "giftCount": 1, "giftName": "a sheaf of arrows"},
+      {"key": "Guest29", "name": "Velas Ondren", "trade": "wine merchant", "face": "045800:Skyrim.esm", "outfit": "0F8717:Skyrim.esm", "rent": 45, "spending": 30, "tip": 25, "gift": "098E5E:Skyrim.esm", "giftCount": 3, "giftName": "wine, ale and mead"},
+      {"key": "Guest30", "name": "Samira", "trade": "spice merchant", "face": "048117:Skyrim.esm", "outfit": "06A15B:Skyrim.esm", "rent": 45, "spending": 20, "tip": 20, "gift": "10F5E7:Skyrim.esm", "giftCount": 2, "giftName": "salt"}
     ]
   }
 ]

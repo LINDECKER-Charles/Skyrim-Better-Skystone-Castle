@@ -384,10 +384,9 @@ public class CatalogTests
     }
 
     [Fact]
-    public void Everyone_for_hire_expects_a_wage_and_waits_for_a_section_that_exists()
+    public void Everyone_for_hire_waits_for_a_section_that_exists()
     {
         var sections = Catalog.Sections.Select(s => s.Key).ToHashSet();
-        Assert.All(People.All, p => Assert.True(p.Wage > 0, p.Key));
         Assert.All(People.All.Where(p => p.Quarters != null), p => Assert.Contains(p.Quarters, sections));
         Assert.All(People.Adventurers, p => Assert.Contains(p.Home, sections));
         Assert.Equal(People.All.Where(p => p.Reference == null).Select(p => p.Key).Order(), People.Newcomers.Select(p => p.Key).Order());
@@ -408,7 +407,8 @@ public class CatalogTests
         Assert.All(rooms, r => Assert.InRange(r.Guests.Length, 2, MostButtons - 2));
         var names = rooms.SelectMany(r => r.Guests).Select(g => g.Name).ToList();
         Assert.Equal(names.Count, names.Distinct().Count());
-        Assert.All(rooms.SelectMany(r => r.Guests), g => Assert.True(g.Rent > 0 && g.GiftCount > 0, g.Name));
+        Assert.All(rooms.SelectMany(r => r.Guests), g => Assert.True(g.Rent > 0 && g.Spending > 0 && g.Tip >= 0 && g.GiftCount > 0, g.Name));
+        Assert.Contains(rooms.SelectMany(r => r.Guests), g => g.Tip > 0);
     }
 
     [Fact]

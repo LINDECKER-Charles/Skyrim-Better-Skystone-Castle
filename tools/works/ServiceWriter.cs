@@ -25,7 +25,7 @@ sealed class ServiceWriter
     readonly FormKey tooPoor;
 
     /// <param name="served">Global that is 1 while a meal is on the table.</param>
-    /// <param name="household">Quest that pays the staff.</param>
+    /// <param name="household">Quest that collects what the guests pay.</param>
     /// <param name="office">Cell that holds the markers.</param>
     public ServiceWriter(PluginBuilder plugin, RoomWriter rooms, PeopleWriter people, FormKey served, FormKey household, Cell office, P3Float officeOrigin)
     {
@@ -60,13 +60,13 @@ sealed class ServiceWriter
         var dishes = Services.Dishes.Select(d => Hidden("Dish" + d.Key)).ToList();
         var menu = Menu("Kitchen", "What should the chef cook?\n\nFeast: health, magicka and stamina +40. Stew: stamina +40, and it comes back faster. Pie: carry weight +50. " +
             "Soups: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls: magicka +40. Tart: health +40.\n\n" +
-            "Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours.",
+            "Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.",
             "Order Book", Services.Dishes.Select(d => $"{d.Name} ({d.Price} gold)"));
         var kitchen = Place(new("DiningHall", "orders", "Order Book", "Read", "BSC_Kitchen")
             {
                 Workers = ["Chef", "Server"], Nobody = "It takes a chef and a server to serve a meal.", Hours = 8, NotYet = "The chef is not ready for another meal. Hours left: %.0f.",
             },
-            Scripts.Of("Menu", menu), Scripts.Of("Prices", Services.Dishes.Select(d => d.Price)), Scripts.Of("Dishes", dishes), Scripts.Of("Laid", laid), Scripts.Of("Served", served),
+            Scripts.Of("Household", household), Scripts.Of("Menu", menu), Scripts.Of("Prices", Services.Dishes.Select(d => d.Price)), Scripts.Of("Dishes", dishes), Scripts.Of("Laid", laid), Scripts.Of("Served", served),
             Scripts.Of("Meals", Services.Dishes.Select(d => goods.Potion("Meal" + d.Key, d.Name, d.Benefits, Plate(d.Plates[0])))), Scripts.Of("TooPoorMessage", tooPoor),
             Scripts.Of("OrderedMessage", plugin.Message("BSC_MealOrdered", "The chef gets to work.")),
             Scripts.Of("ServedMessage", plugin.Message("BSC_MealServed", "The meal is served in the Dining Hall.")),
@@ -198,7 +198,7 @@ sealed class ServiceWriter
         var activator = plugin.Activator("service:" + name, "BSC_Service" + name, service.Title, service.Verb, place.Object);
         var control = plugin.Place(rooms.CellOf(service.Room), service.Room, place, default, activator, persistent: true);
 
-        var all = properties.Append(Scripts.Of("Household", household)).Append(Scripts.Of("RestHours", (float)service.Hours)).ToList();
+        var all = properties.Append(Scripts.Of("RestHours", (float)service.Hours)).ToList();
         if (service.Workers.Length > 0)
         {
             all.Add(Scripts.Of("Workers", service.Workers.Select(w => people.Controllers[w])));

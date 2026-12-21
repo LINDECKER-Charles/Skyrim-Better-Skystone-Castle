@@ -60,9 +60,9 @@ sealed class PeopleWriter
             : PlaceNewcomer(person);
 
         string key = "Person" + person.Key;
-        var properties = plugin.Priced(key, person.Title, person.Price, $"{person.Duties}\n\nWage: {person.Wage} gold per day.", "Hire", "Not now").Concat(new[]
+        var properties = plugin.Priced(key, person.Title, person.Price, person.Duties, "Hire", "Not now").Concat(new[]
         {
-            Scripts.Of("Shown", actor), Scripts.Of("Who", actor), Scripts.Of("Wage", person.Wage),
+            Scripts.Of("Shown", actor), Scripts.Of("Who", actor),
             Scripts.Of("IsCompanion", person is People.Adventurer or { Key: "Housecarl" }), Scripts.Of("Followers", Followers), Scripts.Of("FollowingMessage", following), Scripts.Of("DismissMessage", dismiss),
         });
         if (person.Quarters is { } quarters) properties = properties.Append(Scripts.Of("Quarters", sections[quarters])).Append(Scripts.Of("NoQuartersMessage", NoQuarters(quarters)));
@@ -88,7 +88,7 @@ sealed class PeopleWriter
         var page = rooms.Use(Hall, "page:" + person.Key);
         rooms.PlaceUse(Hall, page);
         var activator = plugin.Activator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", null);
-        var menu = plugin.Message("BSC_MenuPerson" + person.Key, $"{person.Duties}\n\nWage: %.0f gold per day.", person.Title, "Send for them", "End the contract", "Leave");
+        var menu = plugin.Message("BSC_MenuPerson" + person.Key, person.Duties, person.Title, "Send for them", "End the contract", "Leave");
         plugin.PlaceBox(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageMiddle, PageBox, 0, BoxLayer.Trigger).VirtualMachineAdapter =
             Scripts.Attach("BSC_Contract", Scripts.Of("Person", control), Scripts.Of("Menu", menu), Scripts.Of("MeetingPlace", rooms.Marker(Hall, "meeting")), Scripts.Of("AwayMessage", away));
     }

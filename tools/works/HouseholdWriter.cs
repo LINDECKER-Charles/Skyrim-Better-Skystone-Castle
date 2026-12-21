@@ -32,6 +32,9 @@ sealed class HouseholdWriter
     static readonly (string Package, string Section)[] Restricted =
         { ("6B9EE6", "DiningHall"), ("6CE314", "DiningHall"), ("71F50C", "Garden"), ("6B9EE7", "GuardHouse"), ("6B9EE8", "Underkeep"), ("71F50A", "Garden") };
 
+    /// They work where the guests spend their day.
+    static readonly string[] Caterers = { "Baker", "Barmaid" };
+
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
     readonly PeopleWriter people;
@@ -82,14 +85,13 @@ sealed class HouseholdWriter
         quest.VirtualMachineAdapter = new QuestAdapter { Version = 5, ObjectFormat = 2 };
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household",
             Scripts.Of("Staff", People.All.Select(p => people.Controllers[p.Key])), Scripts.Of("Rooms", guests.Rooms), Scripts.Of("Entertainer", people.Controllers["Bard"]),
-            Scripts.Of("Strongbox", strongbox.FormKey), Scripts.Of("GiftChest", gifts.FormKey),
-            Scripts.Of("UnpaidMessage", plugin.Message("BSC_WagesUnpaid", "The staff is owed %.0f gold and will not work. The strongbox of the Company Hall is empty."))));
+            Scripts.Of("Caterers", Caterers.Select(c => people.Controllers[c])), Scripts.Of("Strongbox", strongbox.FormKey), Scripts.Of("GiftChest", gifts.FormKey)));
 
         var book = rooms.Use(hall, "accounts");
         var activator = plugin.Activator("accounts", "BSC_Accounts", "Castle Accounts", "Read", book.Object);
         var summary = plugin.Message("BSC_AccountsSummary",
-            "People hired: %.0f\nWages: %.0f gold per day\n\nGuests: %.0f\nRents: %.0f gold per day\n\nIn the strongbox: %.0f gold\nWages owed: %.0f gold\n\n" +
-            "The rents pay the wages. The strongbox pays the rest, and keeps what is left.", "Castle Accounts", "Close");
+            "People hired: %.0f\nGuests: %.0f\nRents: %.0f gold per day\nFood and drink sold to the guests: %.0f gold per day\n\n" +
+            "Since the last reading\nRents: %.0f gold\nTips: %.0f gold\nFood and drink: %.0f gold\n\nIn the strongbox: %.0f gold", "Castle Accounts", "Close");
         plugin.Place(rooms.CellOf(hall), hall, book, default, activator).VirtualMachineAdapter =
             Scripts.Attach("BSC_AccountBook", Scripts.Of("Household", Key), Scripts.Of("Summary", summary));
     }
