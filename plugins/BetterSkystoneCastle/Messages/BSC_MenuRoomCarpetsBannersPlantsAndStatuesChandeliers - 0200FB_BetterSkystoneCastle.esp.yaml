@@ -1,0 +1,27 @@
+FormKey: 0200FB:BetterSkystoneCastle.esp
+EditorID: BSC_MenuRoomCarpetsBannersPlantsAndStatuesChandeliers
+Description:
+  TargetLanguage: English
+  Value: What should be changed in this room?
+Name:
+  TargetLanguage: English
+  Value: Decoration Ledger
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Carpets
+- Text:
+    TargetLanguage: English
+    Value: Banners
+- Text:
+    TargetLanguage: English
+    Value: Plants and statues
+- Text:
+    TargetLanguage: English
+    Value: Chandeliers
+- Text:
+    TargetLanguage: English
+    Value: Leave

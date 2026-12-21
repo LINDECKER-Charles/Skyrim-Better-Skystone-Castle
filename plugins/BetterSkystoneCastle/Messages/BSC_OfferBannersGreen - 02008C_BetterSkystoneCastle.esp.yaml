@@ -1,0 +1,25 @@
+FormKey: 02008C:BetterSkystoneCastle.esp
+EditorID: BSC_OfferBannersGreen
+Description:
+  TargetLanguage: English
+  Value: >-
+    Green banners of Skystone, for every room of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Green banners
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Look around first
+- Text:
+    TargetLanguage: English
+    Value: Not now

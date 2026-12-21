@@ -88,7 +88,7 @@ conditions, still two copies); saving into the real Data folder (pollutes the ga
 ## 4. Papyrus and assets layout
 
 Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them with the Creation Kit's
-`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled) and the vanilla sources
+`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled), the SKSE sources (`<game>\Data\Scripts\Source`) and the vanilla sources
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures will go under `assets/`; none exist yet.
 
@@ -131,6 +131,56 @@ free); one plugin with every mod as a master (nobody could load it without ownin
 
 The plugins come from a local Mutagen script and a computed layout, neither of them versioned. `plugins/` is the source of
 truth, and the script refuses to overwrite a plugin edited since: the first save in the Creation Kit retires it.
+
+## 7. Sorting: our own rules into physical containers
+
+**Decision (2026-12-21).** The [crafting wing](CRAFTING-WING.md) has its own sorting chest. A script reads a table of rules held by the
+plugin and moves each item to the container of its kind. SKSE64 becomes a requirement of the main plugin.
+
+**Why.** The owner wants one container per kind of item, in the room that uses it, with one bookcase per school of magic. Vanilla
+Papyrus can neither list the content of a container nor read the school of a tome. Rules as data mean that a new container
+never needs a new script.
+
+**Trade-offs.**
+- SKSE64 is required. The Collection Hall still works without it.
+- Vanilla keywords have gaps (ores and ingots share one, building materials have none): four form lists fill them, and they
+  only know the items of the game.
+- The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.
+- Sorting is a script loop: a very full chest takes a moment.
+- The wing replaces the workshop of the armory: 27 references of Skystone Castle are initially disabled. A mod that edits the same
+  references conflicts with ours. Disabling them, instead of deleting them, keeps the change reversible and other plugins safe.
+
+**Alternatives.** General Stores (its author's permission is needed to use its assets, see [its page](mods/general-stores.md)); SLID with an INI
+preset ([research](research/features.md#3-storage-and-sorting); it adds SLID, SkyUI and Address Library to the requirements); a FormList per kind of item (every mod item missing until
+someone lists it).
+
+The wing comes from a local script that adds its records to the main plugin from FormID `010000`, a range the Collection Hall does not use.
+As for the hall, `plugins/` is the source of truth.
+
+## 8. Castle works: one global per purchase, everything else derived
+
+**Decision (2026-12-21).** The castle is built piece by piece: sections, merchants and decorations are bought
+([`CASTLE-WORKS.md`](CASTLE-WORKS.md)). A global variable per purchase says whether it is owned, and an idempotent `Apply` works out the rest: enable
+parents, blocked doors, merchants. New records start at FormID `020000`; the Collection Hall is below `010000`, the wing between the two.
+
+**Why.** The owner wants progress that can be edited and undone from the configuration menu. With a single record per purchase,
+undoing is the same operation as buying, and a state half applied is repaired by applying it again, which also happens when a game is loaded.
+
+**Trade-offs.**
+- No door of Skystone Castle is edited. Doors that load a cell are blocked by script. Inner doors are not persistent, so no script can
+  hold them: the boards alone close them.
+- Boards outside need an override of the Tamriel worldspace record, copied unchanged from the master.
+- About a hundred pieces of the hall and of the wing now have an enable parent: they are the starting style of their slot.
+- The style chosen for a room is a script variable of its slot, not a global: 58 slots would make as many globals that nothing else reads.
+- The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
+
+**Alternatives.** Stages of a quest (they only go forward: no undoing); one script per door with its own state (nothing to list in the
+menu, and states that can contradict each other); locks on the doors (the player can pick them, and the key of the house opens some).
+
+**Replay instead of merging.** `plugins/` is the source of truth, as for the hall and the wing. But the works touch every room, and
+the rooms are still being rebuilt on other branches. So, unlike the scripts of the hall and of the wing, the one that writes the works
+is versioned ([`tools/works`](../tools/works/README.md)): it finds the carpets, banners, plants and chandeliers by what they are, and
+places everything from them. After a merge that changed the rooms, it takes the works out and writes them again with the same FormIDs.
 
 ## Known limitations
 

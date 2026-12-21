@@ -1,0 +1,19 @@
+FormKey: 0101C9:BetterSkystoneCastle.esp
+EditorID: BSC_VendorAlchemy
+Name:
+  TargetLanguage: English
+  Value: Skystone Alchemy
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 09379F:Skyrim.esm
+MerchantContainer: 0101C8:BetterSkystoneCastle.esp
+VendorValues:
+  EndHour: 24
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationFallback
+    Type: NearSelf

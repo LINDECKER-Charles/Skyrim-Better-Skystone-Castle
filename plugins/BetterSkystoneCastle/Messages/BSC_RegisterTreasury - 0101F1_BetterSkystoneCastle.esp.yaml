@@ -1,0 +1,25 @@
+FormKey: 0101F1:BetterSkystoneCastle.esp
+EditorID: BSC_RegisterTreasury
+Description:
+  TargetLanguage: English
+  Value: >-
+    Treasury register.
+
+
+    The materials of this section can be handed over for crafting. What is left goes back to its containers.
+Name:
+  TargetLanguage: English
+  Value: Treasury Register
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hand me the materials
+- Text:
+    TargetLanguage: English
+    Value: Put the materials back
+- Text:
+    TargetLanguage: English
+    Value: Leave

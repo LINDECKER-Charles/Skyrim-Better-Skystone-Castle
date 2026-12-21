@@ -1,0 +1,22 @@
+FormKey: 02000D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionPrivateChambers
+Description:
+  TargetLanguage: English
+  Value: >-
+    The upper floor is still bare. The masons would build the chambers of the lord and their guests.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Private Chambers
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

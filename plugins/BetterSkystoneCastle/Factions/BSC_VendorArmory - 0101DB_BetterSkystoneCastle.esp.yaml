@@ -1,0 +1,19 @@
+FormKey: 0101DB:BetterSkystoneCastle.esp
+EditorID: BSC_VendorArmory
+Name:
+  TargetLanguage: English
+  Value: Skystone Armory
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 066333:Skyrim.esm
+MerchantContainer: 0101DA:BetterSkystoneCastle.esp
+VendorValues:
+  EndHour: 24
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationFallback
+    Type: NearSelf

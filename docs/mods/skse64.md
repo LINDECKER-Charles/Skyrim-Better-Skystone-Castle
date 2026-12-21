@@ -6,8 +6,8 @@
 | Nexus | SSE 30379 - https://www.nexusmods.com/skyrimspecialedition/mods/30379 |
 | Version | 2.3.1 |
 | Permissions | ? (license text not checked); [ledger](../nexus/permissions.md) |
-| Role | Optional runtime dependency, needed by [SkyUI](skyui.md) for the configuration menu |
-| What we use | Nothing directly: every script of this repository calls vanilla Papyrus functions only. Nothing of its files is shipped |
+| Role | Required runtime dependency of the [crafting wing](../CRAFTING-WING.md); also needed by [SkyUI](skyui.md) |
+| What we use | Papyrus functions that read the content of a container and the type, enchantment, school or effects of an item (`BSC_SortChest`, `BSC_StewardRegister`). Its script sources are imported from the game folder at build time. Nothing of its files is shipped |
 | Patch strategy | Require only |
 | Compatibility | Its version must match the game version |
 | Credit text | SKSE team: SKSE64 |

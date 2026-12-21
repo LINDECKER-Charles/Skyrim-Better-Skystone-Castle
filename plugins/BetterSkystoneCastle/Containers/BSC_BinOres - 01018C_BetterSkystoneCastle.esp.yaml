@@ -1,0 +1,10 @@
+FormKey: 01018C:BetterSkystoneCastle.esp
+EditorID: BSC_BinOres
+ObjectBounds:
+  First: -49, -42, 0
+  Second: 49, 42, 88
+Name:
+  TargetLanguage: English
+  Value: Ores and Scrap Metal
+Model:
+  File: Clutter\Dwemer\DweInchorBarrel01.nif

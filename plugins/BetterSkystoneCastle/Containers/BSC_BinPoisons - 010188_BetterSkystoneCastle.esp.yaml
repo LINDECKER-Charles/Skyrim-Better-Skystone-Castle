@@ -1,0 +1,11 @@
+FormKey: 010188:BetterSkystoneCastle.esp
+EditorID: BSC_BinPoisons
+ObjectBounds:
+  First: -50, -27, 0
+  Second: 50, 27, 58
+Name:
+  TargetLanguage: English
+  Value: Poisons
+Model:
+  File: Clutter\Ruins\Ruins_SmallChest.nif
+  Data: 0x020000000000000000000000

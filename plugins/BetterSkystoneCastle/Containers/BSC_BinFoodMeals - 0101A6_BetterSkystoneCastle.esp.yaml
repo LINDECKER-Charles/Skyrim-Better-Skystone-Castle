@@ -1,0 +1,13 @@
+FormKey: 0101A6:BetterSkystoneCastle.esp
+EditorID: BSC_BinFoodMeals
+ObjectBounds:
+  First: -67, -27, 0
+  Second: 67, 27, 77
+Name:
+  TargetLanguage: English
+  Value: Prepared Meals
+Model:
+  File: Clutter\Upperclass\UpperDresser01.nif
+  Data: 0x020000000000000000000000
+OpenSound: 03E5ED:Skyrim.esm
+CloseSound: 03E5F0:Skyrim.esm

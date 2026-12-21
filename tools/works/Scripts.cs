@@ -1,0 +1,45 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleWorks;
+
+/// <summary>Papyrus scripts attached to records, and their properties.</summary>
+static class Scripts
+{
+    const ScriptProperty.Flag Edited = ScriptProperty.Flag.Edited;
+
+    public static ScriptProperty Of(string name, FormKey value)
+    {
+        var property = Item(value);
+        property.Name = name;
+        return property;
+    }
+
+    public static ScriptProperty Of(string name, IEnumerable<FormKey> values)
+    {
+        var property = new ScriptObjectListProperty { Name = name, Flags = Edited };
+        property.Objects.AddRange(values.Select(Item));
+        return property;
+    }
+
+    public static ScriptProperty Of(string name, int value) => new ScriptIntProperty { Name = name, Flags = Edited, Data = value };
+
+    public static ScriptProperty Of(string name, string value) => new ScriptStringProperty { Name = name, Flags = Edited, Data = value };
+
+    public static VirtualMachineAdapter Attach(string script, params ScriptProperty[] properties)
+    {
+        var adapter = new VirtualMachineAdapter { Version = 5, ObjectFormat = 2 };
+        adapter.Scripts.Add(Entry(script, properties));
+        return adapter;
+    }
+
+    public static ScriptEntry Entry(string script, params ScriptProperty[] properties)
+    {
+        var entry = new ScriptEntry { Name = script, Flags = ScriptEntry.Flag.Local };
+        entry.Properties.AddRange(properties.OrderBy(p => p.Name, StringComparer.Ordinal));
+        return entry;
+    }
+
+    static ScriptObjectProperty Item(FormKey value) => new() { Object = value.ToLink<ISkyrimMajorRecordGetter>(), Alias = -1, Flags = Edited };
+}

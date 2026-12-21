@@ -1,0 +1,34 @@
+FormKey: 0202F1:BetterSkystoneCastle.esp
+EditorID: BSC_MenuBannersAsBuiltRedBlueGreenNone
+Description:
+  TargetLanguage: English
+  Value: >-
+    Which banners should hang in this room?
+
+
+    A style is paid for once: after that, every room of the castle can use it.
+Name:
+  TargetLanguage: English
+  Value: Banners
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: As built
+- Text:
+    TargetLanguage: English
+    Value: Red
+- Text:
+    TargetLanguage: English
+    Value: Blue
+- Text:
+    TargetLanguage: English
+    Value: Green
+- Text:
+    TargetLanguage: English
+    Value: None
+- Text:
+    TargetLanguage: English
+    Value: Leave

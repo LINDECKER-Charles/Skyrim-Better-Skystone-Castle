@@ -10,11 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall.
+- **Skystone Crafting Wing**: six rooms behind a new door in the armory, a chest that sorts into 40 containers by kind of item,
+  and one merchant per room. Requires SKSE64. Not tested in game yet.
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
 - One spot per collectible, marked by a stone cast of the missing piece: the player places each piece by hand.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
+- **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired.
+  Every room of the hall and of the wing has a decoration ledger: carpets, banners, plants and statues, chandeliers. A style is tried in
+  place before it is bought. Not tested in game yet.
+- `works.ps1` writes the works into the plugin, and replays them after a merge that changed the rooms.
 - Configuration menu (SkyUI, optional) with a developer switch that fills the whole hall as a preview.
 - Beginner's guide to the Creation Kit, in English and French.
 - `sync.ps1` handles every plugin; it and `check-repo.ps1` refuse misaligned collection lists and out-of-range FormIDs.
@@ -40,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The old workshop of the armory is now a weapon hall: its stations are disabled, its chests and its merchant stay.
 - The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on marble plinths.
 - Development moves from a separate MO2 instance to the owner's main one.
 

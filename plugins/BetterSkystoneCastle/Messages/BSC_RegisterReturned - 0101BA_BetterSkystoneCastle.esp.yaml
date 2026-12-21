@@ -1,0 +1,7 @@
+FormKey: 0101BA:BetterSkystoneCastle.esp
+EditorID: BSC_RegisterReturned
+Description:
+  TargetLanguage: English
+  Value: '%.0f materials put back.'
+INAM: 0x00000000
+DisplayTime: 2

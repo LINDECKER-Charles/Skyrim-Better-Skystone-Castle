@@ -19,6 +19,8 @@ build  ->  edit in CK / xEdit (through MO2)  ->  save  ->  sync  ->  review diff
 5. Review the diff **per record**. Commit only intended changes.
 6. `.\tools\check-repo.ps1` before pushing (CI runs it too).
 
+After a merge that changed the rooms of the hall or of the wing, replay the works: [`tools/works`](../tools/works/README.md#merging-the-works-with-other-branches).
+
 Before switching branches, sync and commit (or stash) first: `work\Data` is not versioned and is not rebuilt by git.
 
 ## Rules

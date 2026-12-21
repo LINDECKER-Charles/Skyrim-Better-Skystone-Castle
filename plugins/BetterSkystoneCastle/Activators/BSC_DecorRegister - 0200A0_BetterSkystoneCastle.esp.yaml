@@ -1,0 +1,13 @@
+FormKey: 0200A0:BetterSkystoneCastle.esp
+EditorID: BSC_DecorRegister
+ObjectBounds:
+  First: -31, -20, -3
+  Second: 31, 20, 3
+Name:
+  TargetLanguage: English
+  Value: Decoration Ledger
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

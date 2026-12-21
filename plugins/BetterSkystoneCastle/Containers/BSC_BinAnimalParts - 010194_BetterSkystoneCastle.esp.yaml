@@ -1,0 +1,11 @@
+FormKey: 010194:BetterSkystoneCastle.esp
+EditorID: BSC_BinAnimalParts
+ObjectBounds:
+  First: -40, -40, -20
+  Second: 40, 41, 61
+Name:
+  TargetLanguage: English
+  Value: Bones, Scales and Tusks
+Model:
+  File: Clutter\Dwemer\DweContainter02.nif
+  Data: 0x020000000000000000000000

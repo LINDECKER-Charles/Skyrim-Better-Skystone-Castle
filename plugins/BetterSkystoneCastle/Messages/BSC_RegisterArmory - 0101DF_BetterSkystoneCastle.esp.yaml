@@ -1,0 +1,25 @@
+FormKey: 0101DF:BetterSkystoneCastle.esp
+EditorID: BSC_RegisterArmory
+Description:
+  TargetLanguage: English
+  Value: >-
+    Armory register.
+
+
+    The materials of this section can be handed over for crafting. What is left goes back to its containers.
+Name:
+  TargetLanguage: English
+  Value: Armory Register
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hand me the materials
+- Text:
+    TargetLanguage: English
+    Value: Put the materials back
+- Text:
+    TargetLanguage: English
+    Value: Leave

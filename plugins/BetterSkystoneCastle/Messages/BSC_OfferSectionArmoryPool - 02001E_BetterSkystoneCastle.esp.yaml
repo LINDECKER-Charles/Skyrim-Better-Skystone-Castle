@@ -1,0 +1,22 @@
+FormKey: 02001E:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionArmoryPool
+Description:
+  TargetLanguage: English
+  Value: >-
+    The east wing of the armory is a shell. The masons would dig the pool and lay the marble.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Armory Pool
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

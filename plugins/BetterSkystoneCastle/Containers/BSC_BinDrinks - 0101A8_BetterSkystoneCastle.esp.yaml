@@ -1,0 +1,10 @@
+FormKey: 0101A8:BetterSkystoneCastle.esp
+EditorID: BSC_BinDrinks
+ObjectBounds:
+  First: -77, -77, -26
+  Second: 77, 89, 124
+Name:
+  TargetLanguage: English
+  Value: Drinks
+Model:
+  File: Clutter\BreweryCaskLargeClosed01.nif

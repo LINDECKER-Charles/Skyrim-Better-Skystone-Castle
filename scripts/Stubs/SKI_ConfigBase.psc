@@ -3,6 +3,15 @@ ScriptName SKI_ConfigBase Extends Quest Hidden
 .pex nor shipped: in game the real script comes from SkyUI. It keeps SkyUI and SKSE sources out of the build.}
 
 String Property ModName Auto
+String[] Property Pages Auto
+
+Int Property TOP_TO_BOTTOM = 2 AutoReadOnly
+
+Int Function GetVersion()
+EndFunction
+
+Event OnVersionUpdate(Int a_version)
+EndEvent
 
 Event OnConfigInit()
 EndEvent
@@ -28,10 +37,25 @@ EndFunction
 Int Function AddToggleOption(String a_text, Bool a_checked, Int a_flags = 0)
 EndFunction
 
+Int Function AddTextOption(String a_text, String a_value, Int a_flags = 0)
+EndFunction
+
+Int Function AddEmptyOption()
+EndFunction
+
 Function SetToggleOptionValue(Int a_option, Bool a_checked, Bool a_noUpdate = False)
 EndFunction
 
 Function SetCursorFillMode(Int a_fillMode)
+EndFunction
+
+Function SetCursorPosition(Int a_position)
+EndFunction
+
+Function ForcePageReset()
+EndFunction
+
+Bool Function ShowMessage(String a_message, Bool a_withCancel = True, String a_acceptLabel = "$Accept", String a_cancelLabel = "$Cancel")
 EndFunction
 
 Function SetInfoText(String a_text)

@@ -16,11 +16,34 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 
 | # | Feature | Approach | Effort | Research |
 |---|---|---|---|---|
-| 1 | Complete crafting wing: forge, smelter, tanning rack, grindstone, workbench, arcane enchanter, alchemy lab, cooking, Atronach Forge, staff enchanter | N | M | [features](research/features.md#2-crafting) |
-| 2 | Linked storage with auto-sort preset for the castle | F (INI preset) | S | [SLID](research/features.md#3-storage-and-sorting), [General Stores](mods/general-stores.md) |
+| 1 | (first version done, see below) Complete crafting wing: forge, smelter, tanning rack, grindstone, workbench, arcane enchanter, alchemy lab, cooking, Atronach Forge, staff enchanter | N | M | [features](research/features.md#2-crafting) |
+| 2 | (first version done, see below) Storage with auto-sort for the castle | N + SKSE script | M | [decision](ARCHITECTURE.md#7-sorting-our-own-rules-into-physical-containers) |
 | 3 | Craft from storage | R | S | [SCIE](research/features.md#2-crafting) |
-| 4 | Merchant hall: general, blacksmith, alchemist, spell vendor, books, fence | N | M | [features](research/features.md#1-merchants-trainers-services) |
+| 4 | (all but fence, see below) Merchants: general, blacksmith, alchemist, spell vendor, books, fence | N | M | [features](research/features.md#1-merchants-trainers-services) |
 | 5 | Trainers (all skills, level cap) | N | M | [features](research/features.md#1-merchants-trainers-services) |
+
+The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
+
+- [x] Six rooms around a central hall, door in the armory
+- [x] Sorting chest with 40 containers, one bookcase per school of magic
+- [x] One merchant per room, with a register that hands over the materials
+- [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
+- [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
+- [ ] Navmesh of the wing (Creation Kit)
+- [ ] Atronach Forge, fence, craft from storage
+
+### Castle works
+
+Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
+
+- [x] Ten sections to build, six merchants to hire, thirteen decoration styles to buy
+- [x] A decoration ledger in each room of the hall and of the wing, with a trial before paying
+- [ ] Ledgers for the other rooms of Skystone Castle
+- [x] Menu: everything free, progress of each purchase, start over
+- [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
+- [ ] Rework the sections one by one: fewer empty spaces, stages inside a section
+- [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
+- [ ] Tie the inhabitants of the castle to the sections they live in
 
 ## M2 - Services
 

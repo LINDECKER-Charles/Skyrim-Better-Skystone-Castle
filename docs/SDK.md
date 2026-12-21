@@ -69,8 +69,9 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 ## Manual installs still needed
 
 - **Cathedral Assets Optimizer** (Nexus, id not verified): optional, for packaging meshes, textures and archives.
-- Papyrus sources of SKSE or SkyUI are **not** needed: `scripts/Stubs/` declares the few members of other mods' scripts that we
-  call. A stub is only imported: never put a compiled one in `Data`, it would replace the real script.
+- Papyrus sources of **SKSE** are needed in `<game>\Data\Scripts\Source` (they come with the SKSE64 archive): SKSE extends the vanilla
+  scripts themselves, which a stub cannot do. `build.ps1` imports them before the vanilla ones.
+- Papyrus sources of SkyUI are **not** needed: `scripts/Stubs/` declares the few members of other mods' scripts that we call. A stub is only imported: never put a compiled one in `Data`, it would replace the real script.
 - **Address Library bin for CK 1.6.1378.1**: ships with the CKPE repository (`Database/SSE/CKPEBins`); see the CKPE docs
   if the CK reports a missing database.
 - Not installed on purpose: Pyro (Python tool, no release).
@@ -82,7 +83,7 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 2. **Install CKPE** in the game root and check its toml and `CreationKitCustom.ini` as described
    [above](#creation-kit-with-ckpe).
 3. Copy `local.settings.example.json` to `local.settings.json` and fill in `gamePath`, `mo2ModsPath` (`<mods>`),
-   `spriggitPath`, `papyrusCompilerPath`. `devModName` and `spriggitPackageVersion` have working defaults.
+   `spriggitPath`, `papyrusCompilerPath`. `castlePluginPath` is only needed by [`tools/works.ps1`](../tools/works/README.md), with the .NET 9 SDK. `devModName` and `spriggitPackageVersion` have working defaults.
 4. Run `.\tools\setup-dev.ps1`. It validates the paths, creates `work\Data` and the junction
    `Better Skystone Castle [dev]` in `<mods>`. It refuses if that folder exists and is not the expected junction,
    and deletes nothing.

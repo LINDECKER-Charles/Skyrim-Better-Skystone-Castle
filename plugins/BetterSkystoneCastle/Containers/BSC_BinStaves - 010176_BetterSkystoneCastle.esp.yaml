@@ -1,0 +1,11 @@
+FormKey: 010176:BetterSkystoneCastle.esp
+EditorID: BSC_BinStaves
+ObjectBounds:
+  First: -91, -21, -10
+  Second: 91, 21, 28
+Name:
+  TargetLanguage: English
+  Value: Staves
+Model:
+  File: DLC01\Clutter\DLC01ElderScrollChest.nif
+  Data: 0x020000000000000000000000

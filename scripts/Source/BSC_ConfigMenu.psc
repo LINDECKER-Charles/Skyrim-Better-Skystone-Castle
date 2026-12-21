@@ -1,37 +1,88 @@
 ScriptName BSC_ConfigMenu Extends SKI_ConfigBase
-{Mod configuration menu. It needs SkyUI: without it this script does not load and the hall works as usual.}
+{Mod configuration menu. It needs SkyUI: without it this script does not load and the castle works as usual.}
 
 GlobalVariable Property PreviewAll Auto
 {1 while every piece of the hall is shown, whether the player owns it or not.}
 FormList Property Exhibits Auto
 {Chests and maps of the installed patches. They sign up when the player enters the hall.}
 
+; Not a variable: a save made before it existed would leave it empty.
+String Property ProgressPage = "Castle Progress" AutoReadOnly Hidden
+
 Int PreviewOption = -1
+Int FreeOption = -1
+Int BuildAllOption = -1
+Int StartOverOption = -1
+
+; Purchases on the page, and the option of each.
+BSC_Purchase[] Listed
+Int[] ListedOptions
+Int ListedCount
+
+; The menu of a save made before the pages existed is updated too: SkyUI calls OnVersionUpdate for both.
+Int Function GetVersion()
+	Return 2
+EndFunction
+
+Event OnVersionUpdate(Int a_version)
+	Pages = new String[2]
+	Pages[0] = "Developer"
+	Pages[1] = ProgressPage
+EndEvent
 
 Event OnConfigInit()
 	ModName = "Better Skystone Castle"
 EndEvent
 
 Event OnPageReset(String a_page)
-	AddHeaderOption("Developer")
-	PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
+	ForgetOptions()
+	If a_page == ProgressPage
+		ShowProgress(BSC_Works.Get())
+	Else
+		AddHeaderOption("Developer")
+		AddEmptyOption()
+		PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
+		FreeOption = AddToggleOption("Everything is free", BSC_Works.Get().AllFree.GetValueInt() == 1)
+	EndIf
 EndEvent
 
 Event OnOptionHighlight(Int a_option)
 	If a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
+	ElseIf a_option == FreeOption
+		SetInfoText("Sections, merchants and decorations cost 0 gold. What you take while it is on stays yours. It does not change the price of the castle itself.")
+	ElseIf a_option == BuildAllOption
+		SetInfoText("Builds every section, hires every merchant and unlocks every decoration, without paying.")
+	ElseIf a_option == StartOverOption
+		SetInfoText("Takes back every section, merchant and decoration, as in a new game. The gold spent is not refunded.")
+	ElseIf FindPurchase(a_option)
+		SetInfoText("Ticked: yours. Clear it to go back on the purchase, without a refund. Applied when the menu closes.")
 	EndIf
 EndEvent
 
 Event OnOptionSelect(Int a_option)
 	If a_option == PreviewOption
 		SetPreview(!IsPreviewing())
+	ElseIf a_option == FreeOption
+		SetFree(BSC_Works.Get().AllFree.GetValueInt() != 1)
+	ElseIf a_option == BuildAllOption
+		BSC_Works.Get().BuildAll()
+		ForcePageReset()
+	ElseIf a_option == StartOverOption
+		If ShowMessage("Take back every section, merchant and decoration? The gold spent is not refunded.")
+			BSC_Works.Get().StartOver()
+			ForcePageReset()
+		EndIf
+	Else
+		TogglePurchase(a_option)
 	EndIf
 EndEvent
 
 Event OnOptionDefault(Int a_option)
 	If a_option == PreviewOption
 		SetPreview(False)
+	ElseIf a_option == FreeOption
+		SetFree(False)
 	EndIf
 EndEvent
 
@@ -43,6 +94,67 @@ Event OnUpdate()
 		RefreshExhibit(Exhibits.GetAt(Index))
 	EndWhile
 EndEvent
+
+; Option numbers depend on the page: the ones of the other page must not answer.
+Function ForgetOptions()
+	PreviewOption = -1
+	FreeOption = -1
+	BuildAllOption = -1
+	StartOverOption = -1
+	Listed = new BSC_Purchase[128]
+	ListedOptions = new Int[128]
+	ListedCount = 0
+EndFunction
+
+; Left column: what the castle is made of. Right column: how the hall is decorated.
+Function ShowProgress(BSC_Works akWorks)
+	SetCursorFillMode(TOP_TO_BOTTOM)
+	List("Sections", akWorks.Sections)
+	AddEmptyOption()
+	List("Merchants", akWorks.Merchants)
+
+	SetCursorPosition(1)
+	List("Decorations", akWorks.Decors)
+	AddEmptyOption()
+	AddHeaderOption("Everything at once")
+	BuildAllOption = AddTextOption("Own everything", "")
+	StartOverOption = AddTextOption("Start over", "")
+EndFunction
+
+Function List(String asHeader, BSC_Purchase[] akPurchases)
+	AddHeaderOption(asHeader)
+	Int Index = 0
+	While Index < akPurchases.Length
+		Listed[ListedCount] = akPurchases[Index]
+		ListedOptions[ListedCount] = AddToggleOption(akPurchases[Index].Title, akPurchases[Index].IsOwned())
+		ListedCount += 1
+		Index += 1
+	EndWhile
+EndFunction
+
+BSC_Purchase Function FindPurchase(Int aiOption)
+	Int Index = ListedOptions.Find(aiOption)
+	If Index < 0 || Index >= ListedCount
+		Return None
+	EndIf
+	Return Listed[Index]
+EndFunction
+
+Function TogglePurchase(Int aiOption)
+	BSC_Purchase Purchase = FindPurchase(aiOption)
+	If !Purchase
+		Return
+	EndIf
+
+	Purchase.SetOwned(!Purchase.IsOwned())
+	SetToggleOptionValue(aiOption, Purchase.IsOwned())
+	BSC_Works.Get().ApplySoon()
+EndFunction
+
+Function SetFree(Bool abFree)
+	BSC_Works.Get().AllFree.SetValueInt(abFree as Int)
+	SetToggleOptionValue(FreeOption, abFree)
+EndFunction
 
 Bool Function IsPreviewing()
 	Return PreviewAll.GetValueInt() == 1

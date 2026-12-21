@@ -1,0 +1,10 @@
+FormKey: 010172:BetterSkystoneCastle.esp
+EditorID: BSC_BinSoulGems
+ObjectBounds:
+  First: -49, -42, 0
+  Second: 49, 42, 88
+Name:
+  TargetLanguage: English
+  Value: Soul Gems
+Model:
+  File: Clutter\Dwemer\DweInchorBarrel01.nif

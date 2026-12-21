@@ -7,11 +7,17 @@ ModHeader:
   Stats:
     Version: 1.7
   Author: LINDECKER Charles
-  Description: 'Better Skystone Castle: Collection Hall next to the Display Hall. Requires Skystone Castle SE.'
+  Description: 'Better Skystone Castle: Collection Hall, Crafting Wing and construction of the castle. Requires Skystone Castle SE and SKSE64.'
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
   - Master: Dawnguard.esm
+    FileSize: 0
+  - Master: HearthFires.esm
+    FileSize: 0
+  - Master: Dragonborn.esm
     FileSize: 0
   - Master: SkystoneCastle.esp
     FileSize: 0

@@ -1,0 +1,25 @@
+FormKey: 020095:BetterSkystoneCastle.esp
+EditorID: BSC_OfferOrnamentsMara
+Description:
+  TargetLanguage: English
+  Value: >-
+    Statues of Mara, for every room of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Statues of Mara
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Look around first
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,22 @@
+FormKey: 02003C:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionStables
+Description:
+  TargetLanguage: English
+  Value: >-
+    The stables have a roof and nothing else.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Stables
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now
