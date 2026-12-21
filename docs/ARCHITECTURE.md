@@ -143,13 +143,13 @@ never needs a new script.
 
 **Trade-offs.**
 - SKSE64 is required. The Collection Hall still works without it.
-- Vanilla keywords have gaps (ores and ingots share one, building materials have none): five form lists fill them, and they
+- Vanilla keywords have gaps (ores and ingots share one, building materials have none): four form lists fill them, and they
   only know the items of the game.
 - The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.
 - Sorting is a script loop: a very full chest takes a moment.
 
-**Alternatives.** General Stores (its author's permission is needed to use its assets, and its categories are fixed); SLID with an INI
-preset (one more framework, and its container links are set up by the player during play); a FormList per kind of item (every mod item missing until
+**Alternatives.** General Stores (its author's permission is needed to use its assets, see [its page](mods/general-stores.md)); SLID with an INI
+preset ([research](research/features.md#3-storage-and-sorting); it adds SLID, SkyUI and Address Library to the requirements); a FormList per kind of item (every mod item missing until
 someone lists it).
 
 The wing comes from a local script that adds its records to the main plugin from FormID `010000`, a range the Collection Hall does not use.

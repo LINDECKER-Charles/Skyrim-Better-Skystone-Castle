@@ -16,7 +16,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 | Smithy (red, east) | Forge, smelter, tanning rack, anvil | Ingots, Ores and Scrap Metal, Leather and Hides, Bones, Scales and Tusks, Building Materials | Gorzhak, blacksmith |
 | Armory (black, east) | Workbench, grindstone | One-Handed Weapons, Two-Handed Weapons, Bows and Crossbows, Arrows and Bolts, Light Armor, Heavy Armor, Shields | Cassida, weapons, armor and arrows |
 | Kitchen (dark red, north) | Cooking pot, oven | Cooking Ingredients, Prepared Meals, Drinks | Hrodvar, food and drinks |
-| Treasury and library (blue, north) | - | Gems and Coin, Jewelry, Clothing, Books and Notes, Keys and Tools, Miscellaneous | Mirabeth, general goods and jewelry |
+| Treasury and library (blue, north) | - | Gems, Jewelry, Clothing, Books and Notes, Keys and Tools, Miscellaneous | Mirabeth, general goods and jewelry |
 
 ## In game
 
@@ -25,6 +25,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Containers** are ordinary containers with no respawn flag. They can be filled and emptied by hand.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
+  Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
 - **Merchants** trade at any hour. Their stock uses the vanilla merchant lists.
 
 ## How sorting works
@@ -36,7 +37,7 @@ filter and container. Rules of one form type are contiguous and the first match 
 - **Type**: weapon, armor, book, potion, ingredient, misc item and so on.
 - **Trait**: what keywords do not say. Enchanted or not, school of a spell tome, kind of potion.
 - **Filter**: a vanilla keyword, or one of the `BSC_Sort...` form lists where vanilla has no usable keyword (ores, building
-  materials, cooking ingredients, soul gem fragments, gold).
+  materials, cooking ingredients, soul gem fragments).
 
 Items of other mods are sorted by the same rules, as far as they carry the vanilla keywords. A new container needs a record
 and a rule, not a script change.
@@ -46,7 +47,7 @@ enchantment, which is slower. The property `InspectGear` turns this off.
 
 ## Limits
 
-- Not tested in game: the rules were only simulated over the 8,819 named items of the game and Skystone Castle.
+- Not tested in game: the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle.
 - **No navmesh**: merchants stand behind their counter, and followers cannot walk in the wing until one is made in the Creation Kit.
 - The sorting chest is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
   the other.
