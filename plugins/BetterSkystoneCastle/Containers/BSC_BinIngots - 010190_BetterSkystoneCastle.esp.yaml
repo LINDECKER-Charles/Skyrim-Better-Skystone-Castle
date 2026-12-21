@@ -1,11 +1,12 @@
 FormKey: 010190:BetterSkystoneCastle.esp
 EditorID: BSC_BinIngots
 ObjectBounds:
-  First: -60, -60, -60
-  Second: 60, 60, 89
+  First: -62, -26, 0
+  Second: 62, 26, 51
 Name:
   TargetLanguage: English
   Value: Ingots
 Model:
-  File: Clutter\Dwemer\DweContainer01.nif
-  Data: 0x020000000000000000000000
+  File: BSC\Containers\Ingots.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

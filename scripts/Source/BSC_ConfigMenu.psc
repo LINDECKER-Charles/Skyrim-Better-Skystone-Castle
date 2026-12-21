@@ -13,6 +13,10 @@ Int PreviewOption = -1
 Int FreeOption = -1
 Int BuildAllOption = -1
 Int StartOverOption = -1
+Int CastleOption = -1
+Int SectionsBackOption = -1
+Int MerchantsBackOption = -1
+Int DecorsBackOption = -1
 
 ; Purchases on the page, and the option of each.
 BSC_Purchase[] Listed
@@ -50,11 +54,15 @@ Event OnOptionHighlight(Int a_option)
 	If a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
-		SetInfoText("Sections, merchants and decorations cost 0 gold. What you take while it is on stays yours. It does not change the price of the castle itself.")
+		SetInfoText("Sections, merchants and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == BuildAllOption
 		SetInfoText("Builds every section, hires every merchant and unlocks every decoration, without paying.")
 	ElseIf a_option == StartOverOption
 		SetInfoText("Takes back every section, merchant and decoration, as in a new game. The gold spent is not refunded.")
+	ElseIf a_option == CastleOption
+		SetInfoText("Ticked: the castle is yours, without paying. You receive its key and its deed, and the sign at the gate disappears. Clear it to put the castle back on sale and hand both back, without a refund. Only at the gate of the castle, where the sign stands.")
+	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption
+		SetInfoText("Clears this whole list, without a refund, and leaves the others as they are. Applied when the menu closes.")
 	ElseIf FindPurchase(a_option)
 		SetInfoText("Ticked: yours. Clear it to go back on the purchase, without a refund. Applied when the menu closes.")
 	EndIf
@@ -73,6 +81,14 @@ Event OnOptionSelect(Int a_option)
 			BSC_Works.Get().StartOver()
 			ForcePageReset()
 		EndIf
+	ElseIf a_option == CastleOption
+		ToggleCastle()
+	ElseIf a_option == SectionsBackOption
+		TakeBack("section", BSC_Works.Get().Sections)
+	ElseIf a_option == MerchantsBackOption
+		TakeBack("merchant", BSC_Works.Get().Merchants)
+	ElseIf a_option == DecorsBackOption
+		TakeBack("decoration", BSC_Works.Get().Decors)
 	Else
 		TogglePurchase(a_option)
 	EndIf
@@ -101,6 +117,10 @@ Function ForgetOptions()
 	FreeOption = -1
 	BuildAllOption = -1
 	StartOverOption = -1
+	CastleOption = -1
+	SectionsBackOption = -1
+	MerchantsBackOption = -1
+	DecorsBackOption = -1
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
 	ListedCount = 0
@@ -109,19 +129,31 @@ EndFunction
 ; Left column: what the castle is made of. Right column: how the hall is decorated.
 Function ShowProgress(BSC_Works akWorks)
 	SetCursorFillMode(TOP_TO_BOTTOM)
-	List("Sections", akWorks.Sections)
+	AddHeaderOption("Castle")
+	ShowCastle()
 	AddEmptyOption()
-	List("Merchants", akWorks.Merchants)
+	SectionsBackOption = List("Sections", akWorks.Sections)
+	AddEmptyOption()
+	MerchantsBackOption = List("Merchants", akWorks.Merchants)
 
 	SetCursorPosition(1)
-	List("Decorations", akWorks.Decors)
+	DecorsBackOption = List("Decorations", akWorks.Decors)
 	AddEmptyOption()
 	AddHeaderOption("Everything at once")
 	BuildAllOption = AddTextOption("Own everything", "")
 	StartOverOption = AddTextOption("Start over", "")
 EndFunction
 
-Function List(String asHeader, BSC_Purchase[] akPurchases)
+Function ShowCastle()
+	Int Flags = 0
+	If !BSC_Castle.FindSign()
+		Flags = OPTION_FLAG_DISABLED
+	EndIf
+	CastleOption = AddToggleOption("Skystone Castle", BSC_Castle.IsOwned(), Flags)
+EndFunction
+
+; Returns the option that takes the whole list back.
+Int Function List(String asHeader, BSC_Purchase[] akPurchases)
 	AddHeaderOption(asHeader)
 	Int Index = 0
 	While Index < akPurchases.Length
@@ -130,6 +162,7 @@ Function List(String asHeader, BSC_Purchase[] akPurchases)
 		ListedCount += 1
 		Index += 1
 	EndWhile
+	Return AddTextOption("Take all back", "")
 EndFunction
 
 BSC_Purchase Function FindPurchase(Int aiOption)
@@ -149,6 +182,25 @@ Function TogglePurchase(Int aiOption)
 	Purchase.SetOwned(!Purchase.IsOwned())
 	SetToggleOptionValue(aiOption, Purchase.IsOwned())
 	BSC_Works.Get().ApplySoon()
+EndFunction
+
+Function TakeBack(String asKind, BSC_Purchase[] akPurchases)
+	If ShowMessage("Take back every " + asKind + "? The gold spent is not refunded.")
+		BSC_Works Works = BSC_Works.Get()
+		Works.SetOwned(akPurchases, False)
+		Works.ApplySoon()
+		ForcePageReset()
+	EndIf
+EndFunction
+
+; The sign may still show its former state while the menu is open: the option shows what was asked for.
+Function ToggleCastle()
+	ObjectReference Sign = BSC_Castle.FindSign()
+	If Sign
+		Bool Owned = !BSC_Castle.IsOwned()
+		BSC_Castle.SetOwned(Sign, Owned)
+		SetToggleOptionValue(CastleOption, Owned)
+	EndIf
 EndFunction
 
 Function SetFree(Bool abFree)

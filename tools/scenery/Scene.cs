@@ -31,7 +31,7 @@ sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Pos
 /// <summary>Reads the rooms as a new game shows them.</summary>
 sealed class SceneReader
 {
-    const int StartsDisabled = 0x800;
+    const int StartsDisabled = 0x800, IsMarker = 0x800000;
     const string MainName = "BetterSkystoneCastle";
     readonly IReadOnlyList<ISkyrimModGetter> mods;
     readonly ILinkCache links;
@@ -84,6 +84,7 @@ sealed class SceneReader
     {
         if (reference.Placement == null || !links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item)) return null;
         if (item is not IModeledGetter { Model: { } model } || item is ILightGetter) return null;
+        if ((item.MajorRecordFlagsRaw & IsMarker) != 0) return null; // Only the Creation Kit shows them.
         string path = GameFiles.ModelPath(model.File.ToString());
         var mesh = meshes[path];
         if (mesh.Parts.Count == 0) return null;

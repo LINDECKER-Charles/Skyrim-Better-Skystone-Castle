@@ -9,6 +9,7 @@
     - tools tests: the tools themselves, on made-up plugins (tools/tests);
     - audit: links, doors, script properties, collections, sorting rules, purchases, sections (tools/audit);
     - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
+    - scenery: pieces turned the right way, held by something, within reach (tools/scenery.ps1);
     - xEdit: its own error check, on each plugin.
     Fails when one of them does. Logs are in work/test/logs.
 
@@ -66,9 +67,13 @@ function Exit-OnFailure {
 $prepare = @(@{ Name = 'tools build'; File = 'dotnet'; Arguments = @('build', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--nologo', '-v', 'quiet') })
 if (-not $WithoutGame) {
     $settings = Get-LocalSettings -Required 'gamePath', 'mo2ModsPath', 'spriggitPath', 'papyrusCompilerPath', 'castlePluginPath'
-    $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data)
+    $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data, '-WithoutContainers')
 }
 $built = @(Invoke-Parallel -Steps $prepare -LogDir $logs)
+if (-not $WithoutGame -and @($built | Where-Object { $_.ExitCode -ne 0 }).Count -eq 0) {
+    # After the tools: compiling the same one twice at once fails.
+    $built += @(Invoke-Parallel -Steps (New-ScriptStep 'containers build' (Join-Path $PSScriptRoot 'containers.ps1') @('-DataPath', $data, '-NoBuild')) -LogDir $logs)
+}
 Write-Results $built
 Exit-OnFailure $built
 
@@ -82,6 +87,9 @@ if (-not $WithoutGame) {
     Update-CheckFolder -Path $checkDir -Plugins $plugins -Settings $settings
     $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource) }
     $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
+
+    $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
+    $skipped += 'scenery of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet)'
 
     $xDump = Get-OptionalSetting $settings 'xDumpPath' ''
     if ($xDump) {

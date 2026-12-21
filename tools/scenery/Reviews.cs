@@ -25,7 +25,8 @@ enum Mount
 /// <param name="Front">Side meant for the visitor, as an axis of the model ("-Y", "+X"...). Null when every side will do.</param>
 /// <param name="Up">Side that must stay on top. Null when it may lie on any side.</param>
 /// <param name="Lean">Degrees it may lean, for a book on a lectern.</param>
-sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12)
+/// <param name="Gap">Room that may be left behind a wall piece: walls are uneven, and a banner hangs from a post.</param>
+sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = 16)
 {
     public Vector3? FrontAxis => Axis(Front);
     public Vector3? UpAxis => Axis(Up);

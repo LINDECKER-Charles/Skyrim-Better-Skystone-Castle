@@ -35,6 +35,7 @@ sealed class MiniCastle
     public Cell Hall { get; }
     public PlacedObject DoorInside { get; private set; }
     public PlacedObject DoorToCellar { get; private set; }
+    public Book Deed { get; private set; }
 
     /// In the cellar, the guard with an enable parent of the castle.
     public FormKey Lamp { get; private set; }
@@ -141,6 +142,7 @@ sealed class MiniCastle
         Guard = guard.FormKey;
         Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
         AddWorld();
+        AddSale(yard);
     }
 
     void AddWorld()
@@ -156,6 +158,15 @@ sealed class MiniCastle
         var world = new Worldspace(Id(castle, 0x000903), Release) { EditorID = "World", TopCell = new Cell(Id(castle, 0x000905), Release) };
         world.SubCells.Add(block);
         castle.Worldspaces.Add(world);
+    }
+
+    /// What BSC_Castle looks up by FormID.
+    void AddSale(Cell yard)
+    {
+        Deed = new Book(Id(castle, 0x7992BB), Release) { EditorID = "Deed" };
+        castle.Books.Add(Deed);
+        castle.Keys.Add(new Key(Id(castle, 0x7992BC), Release) { EditorID = "HouseKey" });
+        Place(castle, yard, 0x7992C1, "SaleSign", Id(game, 0x000808), false);
     }
 
     void AddHallDoors(Cell keep)

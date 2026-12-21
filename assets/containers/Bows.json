@@ -1,0 +1,13 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblenoblerack01", "at": [0, 0, 0]},
+    {"mesh": "weapons\\iron\\ironbow", "at": [-34, -6, 24], "turn": [90, 0, 0], "scale": 0.98},
+    {"mesh": "weapons\\orcish\\orcishbow", "at": [-12, -6, 24], "turn": [90, 0, 0], "scale": 0.98},
+    {"mesh": "weapons\\forsworn\\forswornbow", "at": [12, -6, 24], "turn": [90, 0, 0], "scale": 0.98},
+    {"mesh": "weapons\\iron\\ironbow", "at": [34, -6, 24], "turn": [90, 0, 0], "scale": 0.98},
+    {"mesh": "dlc01\\weapons\\crossbow\\crossbow", "at": [0, -14, 1], "turn": [62, 0, 0]}
+  ],
+  "collision": [
+    [-48, -24, 0, 48, 12, 150]
+  ]
+}

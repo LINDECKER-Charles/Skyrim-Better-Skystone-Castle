@@ -1,0 +1,33 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblelectern01", "at": [0, 0, 0]},
+    {"mesh": "clutter\\books\\note01", "at": [-20, -4], "turn": [28, 0, -8], "scale": 1.15},
+    {"mesh": "clutter\\books\\note03", "at": [1, -4], "turn": [28, 0, 6], "scale": 1.15},
+    {"mesh": "clutter\\books\\note04", "at": [21, -4], "turn": [28, 0, -4], "scale": 1.15},
+    {"mesh": "clutter\\books\\note01", "at": [-14, -2, 20], "turn": [0, 0, -6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [12, -1, 20], "turn": [0, 0, 10], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [-14, -2, 21.6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [12, -1, 21.6], "turn": [0, 0, 3], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [-14, -2, 23.2], "turn": [0, 0, 6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note01", "at": [12, -1, 23.2], "turn": [0, 0, -4], "scale": 1.05},
+    {"mesh": "clutter\\books\\note01", "at": [-14, -2, 24.8], "turn": [0, 0, -6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [12, -1, 24.8], "turn": [0, 0, 10], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [-14, -2, 26.4], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [12, -1, 26.4], "turn": [0, 0, 3], "scale": 1.05},
+    {"mesh": "clutter\\books\\note01", "at": [-14, -2, 64], "turn": [0, 0, -6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [12, -1, 64], "turn": [0, 0, 10], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [-14, -2, 65.6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [12, -1, 65.6], "turn": [0, 0, 3], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [-14, -2, 67.2], "turn": [0, 0, 6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note01", "at": [12, -1, 67.2], "turn": [0, 0, -4], "scale": 1.05},
+    {"mesh": "clutter\\books\\note01", "at": [-14, -2, 68.8], "turn": [0, 0, -6], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [12, -1, 68.8], "turn": [0, 0, 10], "scale": 1.05},
+    {"mesh": "clutter\\books\\note03", "at": [-14, -2, 70.4], "scale": 1.05},
+    {"mesh": "clutter\\books\\note04", "at": [12, -1, 70.4], "turn": [0, 0, 3], "scale": 1.05},
+    {"mesh": "clutter\\common\\inkwell01", "at": [29, 8, 107], "scale": 1.2},
+    {"mesh": "clutter\\common\\quill01", "at": [29, 8, 110], "turn": [0, 25, 0], "scale": 1.1}
+  ],
+  "collision": [
+    [-37, -21, 0, 37, 14, 109]
+  ]
+}

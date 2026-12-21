@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {"mesh": "clutter\\common\\crateopen01", "at": [0, 0, 0], "turn": [0, 0, 90], "scale": 2.2},
+    {"mesh": "clutter\\ingredients\\mammothtusk", "at": [-20, 14, 26], "turn": [48, 0, 20], "scale": 1.1},
+    {"mesh": "clutter\\ingredients\\mammothtusk", "at": [24, 16, 26], "turn": [48, 0, -25], "scale": 1.05},
+    {"mesh": "clutter\\bones\\deerskullhornsstatic", "at": [2, 2, 38], "turn": [0, 0, 90]},
+    {"mesh": "clutter\\bones\\humanskull", "at": [-30, -16, 34], "turn": [-10, 0, 20], "scale": 1.25},
+    {"mesh": "clutter\\ingredients\\mudcrabchitin", "at": [28, -14, 38], "turn": [-25, 10, 20], "scale": 1.05},
+    {"mesh": "clutter\\ingredients\\smallantlers", "at": [-6, -18, 40], "turn": [0, 0, 70], "scale": 0.9},
+    {"mesh": "clutter\\chauruseggs\\chauruschitin", "at": [5.4, -4.4, 32.5], "turn": [-30, -27.7, 329.1], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\hagfeathers", "at": [1.5, 9.5, 31], "turn": [-21.4, -26.3, 337.9], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\slaughterfishscale", "at": [-14.9, -8.3, 32.6], "turn": [24.2, -24.1, 148.5], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\bearclaws", "at": [23.8, -0.1, 32.7], "turn": [22.2, -26.7, 336.4], "scale": 1.2},
+    {"mesh": "clutter\\chauruseggs\\chauruschitin", "at": [-19.8, 11.2, 31.3], "turn": [19.4, 32.1, 100.2], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\hagfeathers", "at": [2.4, -18.2, 33], "turn": [-28.8, -3.3, 114.7], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\slaughterfishscale", "at": [19.9, 15.7, 32.1], "turn": [21.8, -30.9, 145.5], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\bearclaws", "at": [-34.4, -3.6, 32.3], "turn": [8.1, 9.3, 122.2], "scale": 1.2},
+    {"mesh": "clutter\\chauruseggs\\chauruschitin", "at": [-6.4, -1.1, 36.8], "turn": [2.6, -7, 73.3], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\hagfeathers", "at": [10.3, -3.1, 36.5], "turn": [-2.2, -31.5, 44], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\slaughterfishscale", "at": [-5.4, 8.5, 35.4], "turn": [-16.9, 27.9, 198.3], "scale": 1.2},
+    {"mesh": "clutter\\ingredients\\bearclaws", "at": [-6.4, -10, 36.1], "turn": [-7.9, 34, 161.9], "scale": 1.2},
+    {"mesh": "clutter\\chauruseggs\\chauruschitin", "at": [17.9, 5.4, 35.6], "turn": [24.6, -20.8, 60.1], "scale": 1.2}
+  ],
+  "collision": [
+    [-50, -34, 0, 50, 34, 56],
+    [-34, -22, 56, 34, 22, 100]
+  ]
+}

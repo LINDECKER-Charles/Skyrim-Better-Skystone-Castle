@@ -1,0 +1,39 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobleshelf04", "at": [0, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-32.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-27, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-21.6, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-16.2, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-10.8, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-5.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [0, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [5.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [10.8, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [16.2, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [21.6, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [27, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [32.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-32.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-27, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-21.6, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-16.2, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-10.8, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-5.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [0, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [5.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [10.8, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [16.2, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [21.6, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [27, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [32.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [0, 6], "turn": [75, 0, 0], "scale": 1.6},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-28, 3], "turn": [0, 0, 12], "scale": 1.1},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-27, 3], "turn": [0, 0, -8], "scale": 1.1},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [28, 3], "turn": [0, 0, -14], "scale": 1.1},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [27, 3], "turn": [0, 0, 5], "scale": 1.1}
+  ],
+  "collision": [
+    [-41, -11, 0, 41, 18, 155]
+  ]
+}

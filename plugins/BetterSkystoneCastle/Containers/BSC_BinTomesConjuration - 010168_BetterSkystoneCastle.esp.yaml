@@ -1,13 +1,12 @@
 FormKey: 010168:BetterSkystoneCastle.esp
 EditorID: BSC_BinTomesConjuration
 ObjectBounds:
-  First: -41, -14, 0
-  Second: 41, 18, 201
+  First: -42, -15, 0
+  Second: 42, 18, 155
 Name:
   TargetLanguage: English
   Value: 'Spell Tomes: Conjuration'
 Model:
-  File: Architecture\Winterhold\WinterholdBookCase01.nif
-  Data: 0x020000000700000000000000535F8A5E64647300389F9F44BC116BFD64647300389F9F44D4DDEC3264647300BFFA25DA5A911F8A64647300BFFA25DAB8EC307B64647300262C333B94BD7F2964647300BFFA25DA94A4D43764647300BFFA25DA
+  File: BSC\Containers\TomesConjuration.nif
 OpenSound: 0E3CB8:Skyrim.esm
 CloseSound: 0E3CB9:Skyrim.esm

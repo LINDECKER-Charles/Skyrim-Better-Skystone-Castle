@@ -1,0 +1,31 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobleshelf04", "at": [0, 0, 0]},
+    {"mesh": "clutter\\potions\\poisondamagehealth02", "at": [-30, 8, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonparalyze03", "at": [-15, 8, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfrenzy05", "at": [0, 8, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear04", "at": [15, 8, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisondamagehealth05", "at": [30, 8, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisondamagehealth05", "at": [-26, -4, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear04", "at": [-13, -4, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfrenzy05", "at": [0, -4, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonparalyze03", "at": [13, -4, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisondamagehealth02", "at": [26, -4, 16.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonparalyze01", "at": [-30, 8, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear02", "at": [-15, 8, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfrenzy03", "at": [0, 8, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisondamagemagicka04", "at": [15, 8, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear05", "at": [30, 8, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear05", "at": [-26, -4, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisondamagemagicka04", "at": [-13, -4, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfrenzy03", "at": [0, -4, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonfear02", "at": [13, -4, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\potions\\poisonparalyze01", "at": [26, -4, 62.4], "scale": 1.5},
+    {"mesh": "clutter\\bones\\humanskull", "at": [0, 3], "scale": 1.7},
+    {"mesh": "clutter\\potions\\poisondamagehealth05", "at": [-27, 3], "scale": 1.6},
+    {"mesh": "clutter\\potions\\poisonfrenzy05", "at": [27, 3], "turn": [0, 0, 40], "scale": 1.6}
+  ],
+  "collision": [
+    [-41, -11, 0, 41, 18, 165]
+  ]
+}

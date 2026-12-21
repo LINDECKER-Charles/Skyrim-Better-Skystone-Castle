@@ -5,8 +5,8 @@ namespace CastleScenery;
 /// <summary>What a visitor would call badly placed: a piece that shows its back, lies on its side or hangs in the air.</summary>
 sealed class PlacementCheck
 {
-    /// Gap that nobody sees under a piece, and behind one that hangs on an uneven wall.
-    const float RestingGap = 3, WallGap = 16;
+    /// Gap that nobody sees under a piece.
+    const float RestingGap = 3;
     /// Share of the back of a piece that must have the wall behind it, and of a foot that must have a floor below it.
     const float BackHeld = 0.5f, FootHeld = 0.2f;
     /// How deep a piece may be sunk into what holds it.
@@ -42,22 +42,24 @@ sealed class PlacementCheck
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
         if (!lies && review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180)) return $"leans: its top points to {Name(piece.Direction(up))}";
-        if (Gap(index, piece, review.Mount, front) is { } gap)
+        if (Gap(index, piece, review, front) is { } gap)
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
-        return review.Mount != Mount.Flat && front is { } facing && ShowsItsBack(index, piece, facing) ? $"shows its back: its front points to {Name(facing)}, where there is no room" : null;
+        // A piece on a wall has its back to that wall, or it would hang in the air.
+        return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker
+            ? $"shows its back: its front points to {Name(facing)}, against {blocker.Name}" : null;
     }
 
     /// Room between a piece and what should hold it. Null when it is held.
-    float? Gap(int index, Piece piece, Mount mount, Vector3? front)
+    float? Gap(int index, Piece piece, Review review, Vector3? front)
     {
-        var (sides, allowed, share) = mount switch
+        var (sides, allowed, share) = review.Mount switch
         {
-            Mount.Wall => (new[] { -front.Value }, WallGap, BackHeld),
-            Mount.Flat => (new[] { -Vector3.UnitZ, front.Value, -front.Value }, WallGap, FootHeld),
+            Mount.Wall => (new[] { -front.Value }, review.Gap, BackHeld),
+            Mount.Flat => (new[] { -Vector3.UnitZ, front.Value, -front.Value }, review.Gap, FootHeld),
             Mount.Ceiling => (new[] { Vector3.UnitZ }, RestingGap, 0),
             _ => (new[] { -Vector3.UnitZ }, RestingGap, FootHeld),
         };
-        float gap = sides.Min(side => Gap(index, piece, side, share, mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
+        float gap = sides.Min(side => Gap(index, piece, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
         return gap <= allowed ? null : gap;
     }
 
@@ -68,38 +70,26 @@ sealed class PlacementCheck
         float edge = piece.Body.Max(p => Vector3.Dot(p, side));
         float depth = edge - piece.Body.Min(p => Vector3.Dot(p, side));
         float inside = Math.Clamp(depth / 2, 1, sunk);
-        var outer = Spread(Points(piece.Body).Where(p => Vector3.Dot(p, side) > edge - MathF.Max(1.5f, depth * 0.1f)).ToList());
+        var outer = Spread(Solid.Points(piece.Body).Where(p => Vector3.Dot(p, side) > edge - MathF.Max(1.5f, depth * 0.1f)).ToList());
         var distances = outer.Select(p => space.Cast(p - side * inside, side, float.PositiveInfinity, index).Distance - inside - (edge - Vector3.Dot(p, side))).OrderBy(d => d).ToList();
         return distances[(int)(share * (distances.Count - 1))];
     }
 
-    /// Against a wall or in a corner, the open side is the one to face.
-    bool ShowsItsBack(int index, Piece piece, Vector3 front)
+    /// What stands right in front of a piece whose back is freer. Null when it faces the open side.
+    Piece InFront(int index, Piece piece, Vector3 front)
     {
         front = new(front.X, front.Y, 0);
-        if (front.Length() < 0.5f) return false; // Lies flat and shows its top.
+        if (front.Length() < 0.5f) return null; // Lies flat and shows its top.
         front = Vector3.Normalize(front);
         var (low, high) = Solid.Bounds(piece.Body);
         var centre = (low + high) / 2;
-        float ahead = Open(front), behind = Open(-front);
-        return ahead < Clearance && behind > ahead;
+        var (ahead, blocker) = Open(front);
+        return ahead < Clearance && Open(-front).Room > ahead ? pieces[blocker] : null;
 
-        float Open(Vector3 way) => space.Cast(centre, way, float.PositiveInfinity, index).Distance - piece.Body.Max(p => Vector3.Dot(p - centre, way));
-    }
-
-    /// Corners and middles of the faces: a large face has few corners.
-    static IEnumerable<Vector3> Points(IReadOnlyList<Vector3> corners)
-    {
-        for (int i = 0; i + 2 < corners.Count; i += 3)
+        (float Room, int Blocker) Open(Vector3 way)
         {
-            var (a, b, c) = (corners[i], corners[i + 1], corners[i + 2]);
-            yield return a;
-            yield return b;
-            yield return c;
-            yield return (a + b + c) / 3;
-            yield return (a + b) / 2;
-            yield return (b + c) / 2;
-            yield return (c + a) / 2;
+            var hit = space.Cast(centre, way, float.PositiveInfinity, index);
+            return (hit.Distance - piece.Body.Max(p => Vector3.Dot(p - centre, way)), hit.Owner);
         }
     }
 

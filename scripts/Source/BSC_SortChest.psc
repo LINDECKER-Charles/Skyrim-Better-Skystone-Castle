@@ -1,5 +1,5 @@
 ScriptName BSC_SortChest Extends ObjectReference
-{Sorting chest of the crafting wing: once it is closed, everything inside goes to the container that keeps that kind of item.
+{Sorting cart of the crafting wing: once it is closed, everything inside goes to the container that keeps that kind of item.
 A rule is one index shared by the four Rule arrays. Rules of the same form type are contiguous and the first match wins,
 so a new container only needs data in the plugin. Requires SKSE.}
 
@@ -39,7 +39,7 @@ Int Property TraitPoison = 3 AutoReadOnly Hidden
 Int Property TraitRestore = 4 AutoReadOnly Hidden
 
 Event OnLoad()
-	; A save made while sorting must not leave the chest locked.
+	; A save made while sorting must not leave the cart locked.
 	BlockActivation(False)
 	GoToState("Ready")
 EndEvent

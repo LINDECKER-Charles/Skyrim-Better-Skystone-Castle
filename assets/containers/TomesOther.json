@@ -1,0 +1,39 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobleshelf04", "at": [0, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [-32.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [-27, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [-21.6, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-16.2, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomealterationlowpoly", "at": [-10.8, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [-5.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [0, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [5.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [10.8, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomealterationlowpoly", "at": [16.2, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [21.6, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [27, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [32.4, 3, 16.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [-32.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [-27, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [-21.6, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomealterationlowpoly", "at": [-16.2, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [-10.8, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [-5.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [0, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [5.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomealterationlowpoly", "at": [10.8, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [16.2, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [21.6, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [27, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [32.4, 3, 62.4], "turn": [90, 0, -90], "scale": 1.15},
+    {"mesh": "clutter\\books\\spelltomealterationlowpoly", "at": [-30, 6, 117], "turn": [75, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomeconjurationlowpoly", "at": [-15, 8, 117], "turn": [75, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomedestructionlowpoly", "at": [0, 6, 117], "turn": [75, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomeillusionlowpoly", "at": [15, 8, 117], "turn": [75, 0, 0]},
+    {"mesh": "clutter\\books\\spelltomerestorationlowpoly", "at": [30, 6, 117], "turn": [75, 0, 0]}
+  ],
+  "collision": [
+    [-41, -11, 0, 41, 18, 142]
+  ]
+}

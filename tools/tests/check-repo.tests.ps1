@@ -95,9 +95,14 @@ try {
 
     # ---- FormIDs
     Test-That 'a FormID of a script without a record is reported, with its line' {
-        $plugin = New-File 'ids/plugin/RecordData.yaml' '- FormKey: 000862:Mod.esp'
+        $plugin = New-File 'ids/Mod/RecordData.yaml' '- FormKey: 000862:Mod.esp'
         $scripts = New-File 'ids/scripts/A.psc' 'Game.GetFormFromFile(0x862, "Mod.esp")', 'Game.GetFormFromFile(0x000863, "Mod.esp")'
         Assert-Equal 'A.psc:2: no record 000863 in the main plugin' @(Get-ScriptFormIdProblems -ScriptsDir $scripts -PluginDir $plugin)
+    }
+    Test-That 'a FormID of another plugin is left to the audit' {
+        $plugin = New-File 'others/Mod/RecordData.yaml' '- FormKey: 000862:Mod.esp'
+        $scripts = New-File 'others/scripts/A.psc' 'Game.GetFormFromFile(0x7992C1, "Castle.esp")', 'Game.GetFormFromFile(0x000864, PluginName())'
+        Assert-Equal 'A.psc:2: no record 000864 in the main plugin' @(Get-ScriptFormIdProblems -ScriptsDir $scripts -PluginDir $plugin)
     }
     Test-That 'a light plugin only has FormIDs 800 to FFF' {
         New-File 'light/Small/RecordData.yaml' 'ModHeader:', '  Flags:', '  - Small' | Out-Null

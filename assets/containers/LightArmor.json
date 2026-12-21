@@ -1,0 +1,15 @@
+{
+  "parts": [
+    {"mesh": "clutter\\common\\commonshelf04open", "at": [0, 0, 0], "scale": 0.95},
+    {"mesh": "armor\\elven\\m\\cuirassgnd", "at": [0, 10, 52], "turn": [-90, 0, 180], "scale": 1.05},
+    {"mesh": "armor\\elven\\m\\helmetgnd", "at": [-47, -4, 59.9], "turn": [0, 0, 12], "scale": 1.25},
+    {"mesh": "armor\\hide\\m\\helmetheavygnd", "at": [47, -4, 59.9], "turn": [0, 0, -12], "scale": 1.3},
+    {"mesh": "armor\\elven\\m\\bootsgnd", "at": [-42, 0, 18.5], "turn": [0, 0, 6], "scale": 1.15},
+    {"mesh": "armor\\hide\\m\\gauntletslightgnd", "at": [0, -2, 18.5], "scale": 1.4},
+    {"mesh": "armor\\hide\\m\\bootsheavygnd", "at": [42, 0, 18.5], "turn": [0, 0, -8], "scale": 1.1}
+  ],
+  "collision": [
+    [-65, -26, 0, 65, 26, 60],
+    [-60, -14, 60, 60, 26, 125]
+  ]
+}

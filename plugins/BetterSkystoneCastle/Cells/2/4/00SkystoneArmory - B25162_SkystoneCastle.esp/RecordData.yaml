@@ -49,12 +49,26 @@ Persistent:
   EditorID: BSC_WingDoorOutside
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 04E33D:Skyrim.esm
   TeleportDestination:
     Door: 0101F4:BetterSkystoneCastle.esp
     Position: 8192, 7742, 2
+  LinkedReferences:
+  - Reference: 01032C:BetterSkystoneCastle.esp
   Placement:
-    Position: -205, 0, 0
+    Position: -262, 0, 36.4
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 01032C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -262, 0, 36.4
     Rotation: 0, 0, 4.712389
 Temporary:
 - MutagenObjectType: PlacedObject
@@ -80,30 +94,30 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0102AA:BetterSkystoneCastle.esp
   Base: 105C1F:Skyrim.esm
-  Scale: 1.25
+  Scale: 1.15
   Placement:
-    Position: -520, 319.8004, 215
+    Position: -520, 292.2472, 144
     Rotation: 1.5707964, 1.2246469E-16, -2.4085543
 - MutagenObjectType: PlacedObject
   FormKey: 0102AB:BetterSkystoneCastle.esp
   Base: 105C1F:Skyrim.esm
-  Scale: 1.25
+  Scale: 1.15
   Placement:
-    Position: -520, 328.93753, 215
+    Position: -520, 299.07346, 144
     Rotation: 1.5707964, 1.2246469E-16, 2.4085543
 - MutagenObjectType: PlacedObject
   FormKey: 0102AC:BetterSkystoneCastle.esp
   Base: 105C17:Skyrim.esm
-  Scale: 1.2
+  Scale: 1.1
   Placement:
-    Position: -714.5644, 568, 215
+    Position: -727.9478, 568, 162
     Rotation: -0.83775806, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0102AD:BetterSkystoneCastle.esp
   Base: 105C19:Skyrim.esm
-  Scale: 1.2
+  Scale: 1.1
   Placement:
-    Position: -716.2984, 568, 215
+    Position: -717.7735, 568, 162
     Rotation: -2.3038347, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0102AF:BetterSkystoneCastle.esp
@@ -140,7 +154,7 @@ Temporary:
   Base: 817D54:SkystoneCastle.esp
   Scale: 1.1
   Placement:
-    Position: -732.4788, 450, 190
+    Position: -732.4788, 438, 192
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0102B5:BetterSkystoneCastle.esp
@@ -189,16 +203,17 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0102BC:BetterSkystoneCastle.esp
   Base: 05277E:Skyrim.esm
+  Scale: 0.85
   Placement:
-    Position: 496, 372.35593, 205
-    Rotation: 0, 0, 1.5707964
+    Position: 496, 288.60117, 66
+    Rotation: 0, 0, -1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0102BD:BetterSkystoneCastle.esp
   Base: A278F4:SkystoneCastle.esp
-  Scale: 1.5
+  Scale: 1.25
   Placement:
-    Position: 709.1554, 563, 200
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 734.7991, 563, 134
+    Rotation: 0, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0102BE:BetterSkystoneCastle.esp
   Base: 0D068D:Skyrim.esm

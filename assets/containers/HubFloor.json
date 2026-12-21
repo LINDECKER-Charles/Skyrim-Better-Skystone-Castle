@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"mesh": "dlc01\\architecture\\dawnguard\\dintrcenter01", "at": [0, 0, 0]}
+  ],
+  "collision": [[-256, -256, -16, 256, 256, 0], [-256, -256, 608, 256, 256, 624]],
+  "material": "Stone"
+}

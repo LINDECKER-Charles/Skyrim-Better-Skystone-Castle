@@ -1,11 +1,12 @@
 FormKey: 010176:BetterSkystoneCastle.esp
 EditorID: BSC_BinStaves
 ObjectBounds:
-  First: -91, -21, -10
-  Second: 91, 21, 28
+  First: -35, -36, 0
+  Second: 31, 31, 156
 Name:
   TargetLanguage: English
   Value: Staves
 Model:
-  File: DLC01\Clutter\DLC01ElderScrollChest.nif
-  Data: 0x020000000000000000000000
+  File: BSC\Containers\Staves.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblenoblerack01", "at": [0, 0, 0]},
+    {"mesh": "clutter\\pelts\\pelthanging01", "at": [-20, -6, 58], "scale": 0.48},
+    {"mesh": "clutter\\pelts\\pelthanging03", "at": [22, -9, 54], "scale": 0.46},
+    {"mesh": "clutter\\common\\leatherhide", "at": [-20, -10, 0], "turn": [0, 0, 10], "scale": 1.6},
+    {"mesh": "clutter\\common\\leatherhide", "at": [-20, -10, 6], "turn": [0, 0, -14], "scale": 1.6},
+    {"mesh": "clutter\\common\\leatherhide", "at": [-20, -10, 12], "turn": [0, 0, 4], "scale": 1.6},
+    {"mesh": "clutter\\common\\leatherstrips01", "at": [22, -10, 0], "turn": [0, 0, 15], "scale": 1.25},
+    {"mesh": "clutter\\common\\leatherstrips01", "at": [22, -10, 5], "turn": [0, 0, -12], "scale": 1.25},
+    {"mesh": "clutter\\common\\leatherstrips01", "at": [22, -10, 10], "turn": [0, 0, 8], "scale": 1.25}
+  ],
+  "collision": [
+    [-52, -24, 0, 52, 12, 150]
+  ]
+}

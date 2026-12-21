@@ -1,0 +1,12 @@
+{
+  "parts": [
+    {"mesh": "clutter\\meadery\\meadbarrel01", "at": [-26, 6, 0], "scale": 1.35},
+    {"mesh": "clutter\\quest\\firebrandwinecrate01", "at": [30, 0, 0], "turn": [0, 0, 90], "scale": 1.35},
+    {"mesh": "clutter\\quest\\firebrandwinecrate01", "at": [30, 4], "turn": [0, 0, 90], "scale": 1.25},
+    {"mesh": "clutter\\dining set\\basictankard01", "at": [-34, 2], "turn": [0, 0, 40], "scale": 1.5},
+    {"mesh": "clutter\\dining set\\basictankard01", "at": [-16, 8], "turn": [0, 0, -60], "scale": 1.5}
+  ],
+  "collision": [
+    [-54, -32, 0, 62, 34, 70]
+  ]
+}

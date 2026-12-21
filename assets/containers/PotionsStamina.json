@@ -1,0 +1,35 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobleshelf04", "at": [0, 0, 0]},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [-30, 8, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [-15, 8, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [0, 8, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [15, 8, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [30, 8, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [-26, -4, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [-13, -4, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [0, -4, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [13, -4, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminaextra", "at": [26, -4, 16.4], "scale": 1.35},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-30, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-18, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-6, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [6, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [18, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [30, 8, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-26, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-15.6, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [-5.2, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [5.2, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [15.6, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminalesser", "at": [26, -4, 62.4], "scale": 1.45},
+    {"mesh": "clutter\\potions\\potionstaminagreat", "at": [-29, 4, 117.3], "scale": 1.4},
+    {"mesh": "clutter\\potions\\potionstaminaextreme", "at": [-14.5, 4, 117.3], "scale": 1.4},
+    {"mesh": "clutter\\potions\\potionstaminaextreme", "at": [0, 4, 117.3], "scale": 1.4},
+    {"mesh": "clutter\\potions\\potionstaminaextreme", "at": [14.5, 4, 117.3], "scale": 1.4},
+    {"mesh": "clutter\\potions\\potionstaminagreat", "at": [29, 4, 117.3], "scale": 1.4}
+  ],
+  "collision": [
+    [-41, -11, 0, 41, 18, 165]
+  ]
+}
