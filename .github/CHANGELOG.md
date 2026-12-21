@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
-- One spot per collectible, marked by a stone cast of the missing piece: the player places each piece by hand.
+- One spot per collectible, marked by a glass cast of the missing piece: the player places each piece by hand. The glass is
+  see-through with powerofthree's Papyrus Extender (optional), opaque without it. Not tested in game yet.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
 - **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired.
   Every room of the hall and of the wing has a decoration ledger: carpets, banners, plants and statues, chandeliers. A style is tried in

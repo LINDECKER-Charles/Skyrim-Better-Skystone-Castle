@@ -48,7 +48,7 @@ Click in the render window first. The keys are those of CKPE (`CreationKitPlatfo
 
 (*) Not verified on the current Creation Kit version yet. Correct this table once tested.
 
-A collectible and its stone cast are two references in the very same place, so a click only takes one of them. Pick both in the
+A collectible and its glass cast are two references in the very same place, so a click only takes one of them. Pick both in the
 list of Cell View, where they follow each other by name: click `BSC_WOD_...`, then Ctrl + click `BSC_WOD_...Spot` (*). Then move
 them together. Same rule for a collection chest and its marker (`BSC_<TAG>_ChestSpot`): the game puts the chest back on the
 marker.

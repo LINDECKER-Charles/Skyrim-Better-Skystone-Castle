@@ -71,7 +71,7 @@ First delivery, brought forward at the owner's request: the **Collection Hall** 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
 - [x] Developer switch in the configuration menu: fill the whole hall
 - [x] One spot per collectible, placed by hand
-- [x] One chapel per collection, stone casts in place of the missing pieces
+- [x] One chapel per collection, glass casts in place of the missing pieces
 - [ ] Test in game: menu, placing and taking a piece, register, reading a book, weapon with an enchantment, lighting
 - [ ] Navmesh of the hall (Creation Kit)
 - [ ] Owner's pass on the layout in the Creation Kit
