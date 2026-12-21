@@ -56,6 +56,8 @@ Persistent:
         Object: 00080F:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.85
+  LinkedReferences:
+  - Reference: 0008DE:BetterSkystoneCastle-HearthfireDolls.esp
   Placement:
     Position: -660, 1326, 0
     Rotation: 0, 0, 4.712389
@@ -581,6 +583,17 @@ Persistent:
   Placement:
     Position: -734.7016, 1461.5553, 107.85901
     Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DE:BetterSkystoneCastle-HearthfireDolls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_HFD_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.85
+  Placement:
+    Position: -660, 1326, 0
+    Rotation: 0, 0, 4.712389
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000801:BetterSkystoneCastle-HearthfireDolls.esp

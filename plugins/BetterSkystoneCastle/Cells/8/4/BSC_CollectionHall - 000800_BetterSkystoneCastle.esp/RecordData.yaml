@@ -178,7 +178,7 @@ Temporary:
   Base: A04167:SkystoneCastle.esp
   Scale: 0.75
   Placement:
-    Position: -215, -185, 0
+    Position: -215, -95, 0
     Rotation: 0, 0, -0.34906584
 - MutagenObjectType: PlacedObject
   FormKey: 000822:BetterSkystoneCastle.esp
@@ -203,7 +203,7 @@ Temporary:
   Base: A04167:SkystoneCastle.esp
   Scale: 0.75
   Placement:
-    Position: 215, -185, 0
+    Position: 215, -95, 0
     Rotation: 0, 0, 0.34906584
 - MutagenObjectType: PlacedObject
   FormKey: 000827:BetterSkystoneCastle.esp

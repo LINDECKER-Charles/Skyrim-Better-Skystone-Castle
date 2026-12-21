@@ -52,7 +52,7 @@ Persistent:
   Base: 013FF8:Dawnguard.esm
   TeleportDestination:
     Door: 00085F:BetterSkystoneCastle.esp
-    Position: 0, -190, 2
+    Position: 0, 64, 2
   Placement:
     Position: 814, 2797, 656
     Rotation: 0, 0, 1.5707964

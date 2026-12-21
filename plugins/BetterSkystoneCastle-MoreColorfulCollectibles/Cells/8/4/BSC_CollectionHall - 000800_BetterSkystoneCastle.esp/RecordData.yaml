@@ -56,6 +56,8 @@ Persistent:
         Object: 000810:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.85
+  LinkedReferences:
+  - Reference: 0009F4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Placement:
     Position: 660, 210, 0
     Rotation: 0, 0, 1.5707964
@@ -1161,6 +1163,17 @@ Persistent:
   Base: 0008CF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Placement:
     Position: 720.0333, 1633.1185, 17.766855
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_MCC_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.85
+  Placement:
+    Position: 660, 210, 0
     Rotation: 0, 0, 1.5707964
 Temporary:
 - MutagenObjectType: PlacedObject
