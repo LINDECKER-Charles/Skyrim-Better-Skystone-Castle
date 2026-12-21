@@ -14,23 +14,11 @@ Items:
     Item: 000ED3:Skyrim.esm
     Count: 3
 - Item:
-    Item: 101074:Skyrim.esm
-    Count: 2
-- Item:
-    Item: 0FFE9F:Skyrim.esm
-    Count: 25
-- Item:
-    Item: 09BC31:Skyrim.esm
-    Count: 12
-- Item:
     Item: 09BC33:Skyrim.esm
     Count: 1
 - Item:
     Item: 09BC2E:Skyrim.esm
     Count: 3
-- Item:
-    Item: 09BC32:Skyrim.esm
-    Count: 8
 - Item:
     Item: 09BC30:Skyrim.esm
     Count: 3
@@ -71,20 +59,14 @@ Items:
     Item: 0173D3:Skyrim.esm
     Count: 3
 - Item:
-    Item: 068839:Skyrim.esm
-    Count: 5
-- Item:
     Item: 09AF09:Skyrim.esm
     Count: 30
 - Item:
     Item: 017024:Skyrim.esm
-    Count: 10
-- Item:
-    Item: 10FAF9:Skyrim.esm
-    Count: 10
+    Count: 3
 - Item:
     Item: 0AE748:Skyrim.esm
-    Count: 5
+    Count: 2
 - Item:
     Item: 003055:Update.esm
     Count: 1

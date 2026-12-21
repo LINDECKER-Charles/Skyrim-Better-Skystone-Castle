@@ -11,59 +11,29 @@ Model:
   Data: 0x0200000002000000000000009FF7B92864647300BFFA25DA17D4294264647300BFFA25DA
 Items:
 - Item:
-    Item: 0AE723:Skyrim.esm
-    Count: 1
-- Item:
-    Item: 09AF09:Skyrim.esm
-    Count: 20
-- Item:
-    Item: 0FF7E0:Skyrim.esm
-    Count: 5
-- Item:
-    Item: 09AF08:Skyrim.esm
-    Count: 7
-- Item:
-    Item: 09AF13:Skyrim.esm
-    Count: 15
-- Item:
-    Item: 09AF0E:Skyrim.esm
-    Count: 5
-- Item:
-    Item: 09AF11:Skyrim.esm
-    Count: 15
-- Item:
-    Item: 09AF0F:Skyrim.esm
-    Count: 1
-- Item:
-    Item: 09AF0D:Skyrim.esm
-    Count: 5
-- Item:
-    Item: 09AF0A:Skyrim.esm
-    Count: 5
-- Item:
     Item: 0A3F66:Skyrim.esm
     Count: 2
 - Item:
     Item: 09AF0C:Skyrim.esm
     Count: 2
 - Item:
-    Item: 09AF07:Skyrim.esm
-    Count: 15
+    Item: 09AF0A:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 09AF0F:Skyrim.esm
+    Count: 1
 - Item:
     Item: 072AE7:Skyrim.esm
     Count: 1
 - Item:
-    Item: 09AF0B:Skyrim.esm
-    Count: 5
-- Item:
     Item: 101074:Skyrim.esm
-    Count: 4
+    Count: 2
 - Item:
     Item: 10C1CC:Skyrim.esm
     Count: 1
 - Item:
     Item: 10FAF9:Skyrim.esm
-    Count: 10
+    Count: 5
 - Item:
     Item: 08757E:Skyrim.esm
     Count: 3
