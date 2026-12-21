@@ -151,6 +151,20 @@ public class WorksComparisonTests
     [Fact]
     public void A_new_record_below_the_range_of_the_works_is_reported() => Assert.Contains(
         Compare(m => m.TextureSets.Add(new TextureSet(new FormKey(m.ModKey, 0x000FFF), SkyrimRelease.SkyrimSE))), p => p.Contains("has a FormID below 020000"));
+
+    [Fact]
+    public void A_cell_of_the_castle_may_be_borrowed_as_it_is() => Assert.Empty(Compare(m => Borrow(m)));
+
+    [Fact]
+    public void A_borrowed_cell_that_changed_is_reported() => Assert.Contains(Compare(m => Borrow(m).Name = "Wine cellar"), p => p.Contains("is not a copy of its master"));
+
+    Cell Borrow(SkyrimMod mod)
+    {
+        var cell = (Cell)castle.Plugins[1].EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar").DeepCopy();
+        cell.Persistent.Clear();
+        mod.Cells.Records[0].SubBlocks[0].Cells.Add(cell);
+        return cell;
+    }
 }
 
 public class PluginBuilderTests

@@ -11,7 +11,7 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one room, one section, one style, one sorting chest, and a collection of one piece. A test breaks one thing and expects to see it reported.</summary>
+/// one room, one section, one style, one sorting chest, a collection of one piece, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     public const string Room = "Hall";
@@ -40,6 +40,7 @@ sealed class MiniCastle
     public PlacedObject Boards { get; private set; }
     public PlacedObject Slot { get; private set; }
     public PlacedObject Ledger { get; private set; }
+    public PlacedObject BuiltRug { get; private set; }
     public PlacedObject PaidRug { get; private set; }
     public PlacedObject SortChest { get; private set; }
     public Container Bin { get; private set; }
@@ -65,10 +66,18 @@ sealed class MiniCastle
         AddWorks();
         AddSorting();
         AddCollection();
+        AddShards();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
     public IReadOnlyList<string> Problems() => Audit.Run(Set(), new[] { Room }, Sorted).Problems;
+
+    /// <summary>All the plugins, masters first.</summary>
+    public IReadOnlyList<SkyrimMod> Plugins => new[] { game, castle, Main, Patch };
+
+    public PlacedObject Placed(string name) => Plugins.SelectMany(m => m.EnumerateMajorRecords<PlacedObject>()).Single(p => p.EditorID == name);
+
+    public Activator Base(string name) => Patch.Activators.Single(a => a.EditorID == name);
 
     public PluginSet Set() => new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(Repository.Scripts));
 
@@ -164,7 +173,8 @@ sealed class MiniCastle
 
         var asBuilt = plugin.PlaceHidden(Hall, Here, "marker:AsBuilt", "BSC_HallCarpetsBuiltMarker");
         var asRed = plugin.PlaceHidden(Hall, Here, "marker:Red", "BSC_HallCarpetsRedMarker", true);
-        PlaceNew("rug:built", "Rug", false).EnableParent = PluginBuilder.Follow(asBuilt.FormKey);
+        BuiltRug = PlaceNew("rug:built", "Rug", false);
+        BuiltRug.EnableParent = PluginBuilder.Follow(asBuilt.FormKey);
         PaidRug = PlaceNew("rug:red", "Red rug", false);
         PaidRug.EnableParent = PluginBuilder.Follow(asRed.FormKey);
 
@@ -244,6 +254,22 @@ sealed class MiniCastle
 
         Items.Items.Add(duck.ToLink<ISkyrimMajorRecordGetter>());
         Pieces.Items.Add(Piece.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    /// Two shards out in the world, and the crystal that each one lights up on the map.
+    void AddShards()
+    {
+        var yard = castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard");
+        var room = Patch.EnumerateMajorRecords<Cell>().Single();
+        var shards = new FormList(Id(Patch, 0x000810), Release) { EditorID = "BSC_SKY_Shards" };
+        var lights = new FormList(Id(Patch, 0x000811), Release) { EditorID = "BSC_SKY_Lights" };
+        for (uint i = 1; i <= 2; i++)
+        {
+            shards.Items.Add(Place(castle, yard, 0x000920 + i, $"ShardYard0{i}", PluginBuilder.Marker, true).FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            lights.Items.Add(Place(Patch, room, 0x000820 + i, $"BSC_SKY_LitYard0{i}", PluginBuilder.Marker, true).FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        }
+        Patch.FormLists.Add(shards);
+        Patch.FormLists.Add(lights);
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)

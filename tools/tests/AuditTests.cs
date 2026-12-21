@@ -1,3 +1,4 @@
+using CastleAudit;
 using CastleWorks;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -7,6 +8,8 @@ namespace CastleTests;
 /// <summary>One defect at a time: each check of the audit must see its own.</summary>
 public class AuditTests
 {
+    static readonly FormKey Nothing = FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp");
+
     readonly MiniCastle castle = new();
 
     /// Other problems may come with it: one defect can break several rules.
@@ -20,7 +23,7 @@ public class AuditTests
     [Fact]
     public void A_link_to_nothing()
     {
-        castle.Boards.Base.SetTo(FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp"));
+        castle.Boards.Base.SetTo(Nothing);
         Finds("-> 0ABCDE:BetterSkystoneCastle.esp does not exist");
     }
 
@@ -50,6 +53,13 @@ public class AuditTests
     {
         castle.DoorInside.TeleportDestination.Door.SetTo(castle.DoorToCellar.FormKey);
         Finds("which does not lead back");
+    }
+
+    [Fact]
+    public void A_door_to_nothing()
+    {
+        castle.DoorInside.TeleportDestination.Door.SetTo(Nothing);
+        Finds("leads to a door that does not exist");
     }
 
     [Fact]
@@ -103,6 +113,27 @@ public class AuditTests
     {
         castle.Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_WorksLoader"));
         Finds("BSC_WorksLoader does not extend Quest");
+    }
+
+    [Fact]
+    public void A_property_that_holds_a_record_that_does_not_exist()
+    {
+        MiniCastle.Give(castle.Section, "Shown", Nothing);
+        Finds($"BSC_Section.Shown: {Nothing} does not exist");
+    }
+
+    [Fact]
+    public void A_list_property_left_empty()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Section, "Doors").Objects.Clear();
+        Finds("BSC_Section.Doors is empty");
+    }
+
+    [Fact]
+    public void Scripts_of_an_alias_that_is_gone()
+    {
+        castle.Works.VirtualMachineAdapter.Aliases.Add(new QuestFragmentAlias { Property = new ScriptObjectProperty { Object = castle.Works.FormKey.ToLink<ISkyrimMajorRecordGetter>(), Alias = 3 } });
+        Finds("scripts of an alias it does not have");
     }
 
     // ---- Collections
@@ -159,8 +190,37 @@ public class AuditTests
     [Fact]
     public void A_spot_that_is_not_made_of_stone()
     {
-        castle.Patch.Activators.Single(a => a.EditorID == "BSC_DUCK_Spot").Model.AlternateTextures = null;
+        castle.Base("BSC_DUCK_Spot").Model.AlternateTextures = null;
         Finds("is not a stone cast of its piece");
+    }
+
+    [Fact]
+    public void A_spot_that_fills_another_chest()
+    {
+        MiniCastle.Give(castle.Base("BSC_DUCK_Spot"), "Vault", castle.Piece.FormKey);
+        Finds("takes another item, or fills another chest");
+    }
+
+    [Fact]
+    public void A_spot_with_another_name()
+    {
+        castle.Base("BSC_DUCK_Spot").Name = "Goose";
+        Finds("has another name than its piece");
+    }
+
+    [Fact]
+    public void A_spot_that_can_be_pushed_around()
+    {
+        castle.Spot.MajorRecordFlagsRaw = 0;
+        Finds("can be pushed around");
+    }
+
+    [Fact]
+    public void Lights_in_another_order_than_the_shards()
+    {
+        var lights = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights").Items;
+        (lights[0], lights[1]) = (lights[1], lights[0]);
+        Finds("BSC_SKY_Shards, entry 0: ShardYard01 lights BSC_SKY_LitYard02");
     }
 
     // ---- Sorting
@@ -208,6 +268,24 @@ public class AuditTests
         castle.Bin.Flags |= Container.Flag.Respawns;
         Finds("the container respawns");
     }
+
+    [Fact]
+    public void A_rule_that_leads_to_no_container()
+    {
+        MiniCastle.Give(castle.SortChest, "OtherBin", castle.SectionMarker.FormKey);
+        Finds("which is not a container of the wing");
+    }
+
+    [Fact]
+    public void A_sorting_chest_without_script()
+    {
+        castle.SortChest.VirtualMachineAdapter = null;
+        Finds("0 sorting chests");
+    }
+
+    [Fact]
+    public void An_example_that_is_not_in_the_game() => Assert.Contains("sorting example Goose is not an item of the game",
+        Audit.Run(castle.Set(), new[] { MiniCastle.Room }, new[] { ("Goose", "Misc") }).Problems);
 
     void AddRule(int type, FormKey bin)
     {
@@ -264,6 +342,20 @@ public class AuditTests
     }
 
     [Fact]
+    public void Boards_that_sell_something_else()
+    {
+        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRedRef").FormKey);
+        Finds("offers something else");
+    }
+
+    [Fact]
+    public void Two_purchases_paid_for_at_once()
+    {
+        MiniCastle.Give(castle.Placed("BSC_DecorRedRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
+        Finds("two purchases share their global variable");
+    }
+
+    [Fact]
     public void An_offer_that_does_not_say_its_price()
     {
         castle.Main.Messages.Single(m => m.EditorID == "BSC_OfferSectionCellar").Description = "Dig it?";
@@ -289,6 +381,65 @@ public class AuditTests
     {
         castle.PaidRug.EnableParent = null;
         Finds("style 1 has 0 pieces for 1");
+    }
+
+    [Fact]
+    public void A_ledger_that_leads_nowhere()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Ledger, "Slots").Objects.Clear();
+        Finds("the ledgers do not lead to the slots of the quest");
+        Finds("a style can be paid for but no room offers it");
+    }
+
+    [Fact]
+    public void More_slots_than_a_script_can_hold()
+    {
+        var slots = castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Slots").Objects;
+        for (int i = 0; i < 128; i++) slots.Add(slots[0].DeepCopy());
+        Finds("129 slots: a script array holds 128");
+    }
+
+    [Fact]
+    public void A_style_without_its_marker()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Shown").Objects.RemoveAt(1);
+        Finds("one marker per style is needed");
+    }
+
+    [Fact]
+    public void A_room_that_starts_with_a_paid_style()
+    {
+        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Styles").Objects;
+        (styles[0], styles[1]) = (styles[1], styles[0]);
+        Finds("the first style must be free");
+    }
+
+    [Fact]
+    public void A_room_that_starts_bare()
+    {
+        castle.BuiltRug.EnableParent = null;
+        Finds("nothing is shown at the start");
+    }
+
+    [Fact]
+    public void Two_styles_at_once()
+    {
+        castle.Placed("BSC_HallCarpetsRedMarker").MajorRecordFlagsRaw = 0x400;
+        Finds("style 1 is in the wrong state at the start");
+    }
+
+    [Fact]
+    public void A_style_shown_while_another_is_chosen()
+    {
+        castle.PaidRug.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
+        Finds("style 1 is shown when it should not");
+    }
+
+    [Fact]
+    public void A_section_that_closes_something_else_than_a_door()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Section, "Doors").Objects[0].Object.SetTo(castle.SortChest.FormKey);
+        Finds("which is not a door between two rooms");
     }
 
     [Fact]
