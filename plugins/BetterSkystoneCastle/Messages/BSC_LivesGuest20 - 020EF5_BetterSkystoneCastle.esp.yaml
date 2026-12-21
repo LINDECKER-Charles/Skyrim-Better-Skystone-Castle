@@ -2,7 +2,14 @@ FormKey: 020EF5:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest20
 Description:
   TargetLanguage: English
-  Value: Drusilla Terent lives here, and pays 25 gold per day.
+  Value: >-
+    Drusilla Terent lives here.
+
+
+    Rent 25, food and drink 15, tip up to 10 (gold per day). Gift: leather and strips.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 2

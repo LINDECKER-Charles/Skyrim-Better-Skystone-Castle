@@ -136,9 +136,6 @@ Persistent:
           Object: 020CDE:BetterSkystoneCastle.esp
         - Name: ''
           Object: 020CE5:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectListProperty
         Name: Loot
         Objects:

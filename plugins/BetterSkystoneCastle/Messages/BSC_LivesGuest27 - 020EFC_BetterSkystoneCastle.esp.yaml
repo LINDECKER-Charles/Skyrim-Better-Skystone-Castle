@@ -2,7 +2,14 @@ FormKey: 020EFC:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest27
 Description:
   TargetLanguage: English
-  Value: Hallfrid lives here, and pays 15 gold per day.
+  Value: >-
+    Hallfrid lives here.
+
+
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: honeycombs.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 4

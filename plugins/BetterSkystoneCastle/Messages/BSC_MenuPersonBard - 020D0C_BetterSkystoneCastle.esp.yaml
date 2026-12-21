@@ -2,11 +2,7 @@ FormKey: 020D0C:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonBard
 Description:
   TargetLanguage: English
-  Value: >-
-    Plays on request in the Dining Hall. The guests of the castle pay a quarter more.
-
-
-    Wage: %.0f gold per day.
+  Value: Plays on request in the Dining Hall. The guests of the castle pay a quarter more rent.
 Name:
   TargetLanguage: English
   Value: Bard (Cinia Adruin)

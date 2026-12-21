@@ -1,0 +1,7 @@
+FormKey: 020F06:BetterSkystoneCastle.esp
+EditorID: BSC_VipFaction
+Name:
+  TargetLanguage: English
+  Value: Guests of the VIP Quarters
+Flags:
+- HiddenFromPC

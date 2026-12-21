@@ -3,10 +3,7 @@ EditorID: BSC_OfferPersonBarmaid
 Description:
   TargetLanguage: English
   Value: >-
-    Sells food and drink at the bar of the Company Hall.
-
-
-    Wage: 10 gold per day.
+    Sells food and drink at the bar of the Company Hall, to me and to the guests of the castle.
 
 
     Price: %.0f gold.

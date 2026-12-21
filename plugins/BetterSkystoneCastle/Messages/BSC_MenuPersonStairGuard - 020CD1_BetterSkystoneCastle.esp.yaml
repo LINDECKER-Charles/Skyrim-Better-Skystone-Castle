@@ -2,11 +2,7 @@ FormKey: 020CD1:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonStairGuard
 Description:
   TargetLanguage: English
-  Value: >-
-    A guard for the stairs and the upper floor of the keep, who sleeps in the Guard House once it is built.
-
-
-    Wage: %.0f gold per day.
+  Value: A guard for the stairs and the upper floor of the keep, who sleeps in the Guard House once it is built.
 Name:
   TargetLanguage: English
   Value: Stair Guard (Skystone Guard)

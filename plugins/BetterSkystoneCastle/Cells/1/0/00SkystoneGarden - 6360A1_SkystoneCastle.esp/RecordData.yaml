@@ -76,9 +76,6 @@ Persistent:
         - Name: ''
           Object: 020EC0:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 020EBA:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty

@@ -2,11 +2,7 @@ FormKey: 020CF7:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonServer
 Description:
   TargetLanguage: English
-  Value: >-
-    Lays the table of the Dining Hall and brings in what the chef cooked.
-
-
-    Wage: %.0f gold per day.
+  Value: Lays the table of the Dining Hall and brings in what the chef cooked.
 Name:
   TargetLanguage: English
   Value: Server (Lielle Caria)

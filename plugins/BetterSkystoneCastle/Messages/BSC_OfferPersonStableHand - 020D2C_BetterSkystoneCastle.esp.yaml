@@ -6,9 +6,6 @@ Description:
     Keeps the carriage ready to take me to any hold.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

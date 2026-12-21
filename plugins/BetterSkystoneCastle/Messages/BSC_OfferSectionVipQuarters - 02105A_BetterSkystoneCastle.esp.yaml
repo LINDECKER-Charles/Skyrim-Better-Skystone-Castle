@@ -1,0 +1,22 @@
+FormKey: 02105A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionVipQuarters
+Description:
+  TargetLanguage: English
+  Value: >-
+    The way to the old pool is walled up. The masons would fit out a house of its own behind the armory, with twenty beds for the people who travel with me. They stay for free, and I can send them there from anywhere.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: VIP Quarters
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

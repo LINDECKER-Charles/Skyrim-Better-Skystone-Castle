@@ -6,9 +6,6 @@ Description:
     Fills the basket of the Garden every day, and sells ingredients and potions.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

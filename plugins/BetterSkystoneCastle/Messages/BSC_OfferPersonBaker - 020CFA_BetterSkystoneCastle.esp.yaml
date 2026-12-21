@@ -3,10 +3,7 @@ EditorID: BSC_OfferPersonBaker
 Description:
   TargetLanguage: English
   Value: >-
-    Sells food and drink in the Dining Hall.
-
-
-    Wage: 10 gold per day.
+    Sells food and drink in the Dining Hall, to me and to the guests of the castle.
 
 
     Price: %.0f gold.

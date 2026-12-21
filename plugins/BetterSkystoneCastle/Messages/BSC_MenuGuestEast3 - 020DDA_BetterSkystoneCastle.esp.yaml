@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Kisharra, fortune teller: 20 gold per day. Leaves a potion or a poison every day.
+    Kisharra, fortune teller
+
+    Rent 20, food and drink 15, tip up to 15 (gold per day). Gift: a potion or a poison.
 
 
-    Torleik, smelter: 20 gold per day. Leaves ingots every day.
+    Torleik, smelter
+
+    Rent 20, food and drink 25, tip up to 5 (gold per day). Gift: ingots.
 
 
-    Decimus Albin, courier: 20 gold per day. Leaves a book found on the road every day.
+    Decimus Albin, courier
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 20, food and drink 15, tip up to 10 (gold per day). Gift: a book found on the road.
 Name:
   TargetLanguage: English
   Value: East Room 3

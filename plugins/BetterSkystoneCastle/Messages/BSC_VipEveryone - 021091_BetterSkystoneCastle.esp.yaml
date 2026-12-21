@@ -1,0 +1,7 @@
+FormKey: 021091:BetterSkystoneCastle.esp
+EditorID: BSC_VipEveryone
+Description:
+  TargetLanguage: English
+  Value: 'Sent to the VIP Quarters: %.0f. Waiting for us to part ways: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

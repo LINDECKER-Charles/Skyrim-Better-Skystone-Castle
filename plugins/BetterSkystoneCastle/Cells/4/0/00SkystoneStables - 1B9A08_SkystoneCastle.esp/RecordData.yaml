@@ -87,9 +87,6 @@ Persistent:
         Name: Fare
         Data: 50
       - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 020EC5:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty

@@ -2,7 +2,14 @@ FormKey: 020EE4:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest03
 Description:
   TargetLanguage: English
-  Value: Hjalda Frost-Step lives here, and pays 15 gold per day.
+  Value: >-
+    Hjalda Frost-Step lives here.
+
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: cures and restoring potions.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 1

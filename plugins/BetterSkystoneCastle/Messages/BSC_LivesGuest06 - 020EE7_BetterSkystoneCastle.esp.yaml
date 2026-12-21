@@ -2,7 +2,14 @@ FormKey: 020EE7:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest06
 Description:
   TargetLanguage: English
-  Value: Faelwen lives here, and pays 20 gold per day.
+  Value: >-
+    Faelwen lives here.
+
+
+    Rent 20, food and drink 10, tip up to 5 (gold per day). Gift: game.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 2

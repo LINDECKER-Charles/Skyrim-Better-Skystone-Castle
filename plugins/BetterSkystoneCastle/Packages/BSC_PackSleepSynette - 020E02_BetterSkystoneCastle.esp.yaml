@@ -27,8 +27,7 @@ ScheduleDurationInMinutes: 480
 Conditions:
 - MutagenObjectType: ConditionFloat
   Data:
-    MutagenObjectType: GetInFactionConditionData
-    Faction: 05C84E:Skyrim.esm
+    MutagenObjectType: GetPlayerTeammateConditionData
 - MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData

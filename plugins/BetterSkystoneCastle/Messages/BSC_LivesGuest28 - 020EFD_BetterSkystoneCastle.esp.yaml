@@ -2,7 +2,14 @@ FormKey: 020EFD:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest28
 Description:
   TargetLanguage: English
-  Value: Thaerin lives here, and pays 20 gold per day.
+  Value: >-
+    Thaerin lives here.
+
+
+    Rent 20, food and drink 15, tip up to 5 (gold per day). Gift: a sheaf of arrows.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 5

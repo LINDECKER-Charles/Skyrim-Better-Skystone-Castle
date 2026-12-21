@@ -6,9 +6,6 @@ Description:
     Sells spell tomes, scrolls, robes and soul gems.
 
 
-    Wage: 15 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

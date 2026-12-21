@@ -9,7 +9,7 @@ Description:
     Feast: health, magicka and stamina +40. Stew: stamina +40, and it comes back faster. Pie: carry weight +50. Soups: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls: magicka +40. Tart: health +40.
 
 
-    Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours.
+    Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.
 Name:
   TargetLanguage: English
   Value: Order Book

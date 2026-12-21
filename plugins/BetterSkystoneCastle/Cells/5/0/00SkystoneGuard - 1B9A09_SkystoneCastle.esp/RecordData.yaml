@@ -106,9 +106,6 @@ Persistent:
         Name: HighestLevel
         Data: 90
       - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: MasteredMessage
         Object: 020EAB:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectListProperty

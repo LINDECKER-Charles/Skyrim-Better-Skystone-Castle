@@ -2,11 +2,7 @@ FormKey: 020D4C:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonFrelene
 Description:
   TargetLanguage: English
-  Value: >-
-    Holds the line with sword and shield. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
-
-
-    Wage: %.0f gold per day.
+  Value: Holds the line with sword and shield. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
 Name:
   TargetLanguage: English
   Value: Shield (Frelene Tailas)

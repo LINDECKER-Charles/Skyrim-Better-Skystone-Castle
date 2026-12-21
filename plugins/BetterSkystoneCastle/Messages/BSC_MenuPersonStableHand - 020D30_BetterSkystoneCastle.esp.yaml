@@ -2,11 +2,7 @@ FormKey: 020D30:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonStableHand
 Description:
   TargetLanguage: English
-  Value: >-
-    Keeps the carriage ready to take me to any hold.
-
-
-    Wage: %.0f gold per day.
+  Value: Keeps the carriage ready to take me to any hold.
 Name:
   TargetLanguage: English
   Value: Stable Hand (Larrius Rane)

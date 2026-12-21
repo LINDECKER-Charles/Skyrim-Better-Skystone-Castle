@@ -2,7 +2,14 @@ FormKey: 020EEC:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest11
 Description:
   TargetLanguage: English
-  Value: Cassius Varo lives here, and pays 45 gold per day.
+  Value: >-
+    Cassius Varo lives here.
+
+
+    Rent 45, food and drink 25, tip up to 25 (gold per day). Gift: a piece of jewelry.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 4

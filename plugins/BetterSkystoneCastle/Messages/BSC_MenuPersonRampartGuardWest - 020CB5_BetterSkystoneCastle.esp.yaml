@@ -2,11 +2,7 @@ FormKey: 020CB5:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonRampartGuardWest
 Description:
   TargetLanguage: English
-  Value: >-
-    A guard to walk the west rampart, day and night.
-
-
-    Wage: %.0f gold per day.
+  Value: A guard to walk the west rampart, day and night.
 Name:
   TargetLanguage: English
   Value: Rampart Guard, West (Skystone Guard)

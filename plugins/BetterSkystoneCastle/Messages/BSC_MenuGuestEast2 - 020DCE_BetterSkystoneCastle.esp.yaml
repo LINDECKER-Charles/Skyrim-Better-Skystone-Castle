@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Caranwe, mage: 35 gold per day. Leaves a scroll every day.
+    Caranwe, mage
+
+    Rent 35, food and drink 15, tip up to 10 (gold per day). Gift: a scroll.
 
 
-    Drusilla Terent, tailor: 25 gold per day. Leaves leather and strips every day.
+    Drusilla Terent, tailor
+
+    Rent 25, food and drink 15, tip up to 10 (gold per day). Gift: leather and strips.
 
 
-    Dar'vasha, caravaneer: 35 gold per day. Leaves moon sugar every day.
+    Dar'vasha, caravaneer
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 35, food and drink 20, tip up to 20 (gold per day). Gift: moon sugar.
 Name:
   TargetLanguage: English
   Value: East Room 2

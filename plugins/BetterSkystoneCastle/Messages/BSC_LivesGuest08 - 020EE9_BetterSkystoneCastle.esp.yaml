@@ -2,7 +2,14 @@ FormKey: 020EE9:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest08
 Description:
   TargetLanguage: English
-  Value: Nirelle lives here, and pays 30 gold per day.
+  Value: >-
+    Nirelle lives here.
+
+
+    Rent 30, food and drink 10, tip up to 10 (gold per day). Gift: uncommon ingredients.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 3

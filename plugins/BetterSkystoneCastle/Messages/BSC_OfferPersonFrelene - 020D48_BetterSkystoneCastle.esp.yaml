@@ -6,9 +6,6 @@ Description:
     Holds the line with sword and shield. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
 
 
-    Wage: 20 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

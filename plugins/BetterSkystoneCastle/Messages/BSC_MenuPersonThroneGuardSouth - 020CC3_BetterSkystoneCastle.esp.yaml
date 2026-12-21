@@ -2,11 +2,7 @@ FormKey: 020CC3:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonThroneGuardSouth
 Description:
   TargetLanguage: English
-  Value: >-
-    A guard for the south side of the throne room, who sleeps in the Guard House once it is built.
-
-
-    Wage: %.0f gold per day.
+  Value: A guard for the south side of the throne room, who sleeps in the Guard House once it is built.
 Name:
   TargetLanguage: English
   Value: Throne Room Guard, South (Skystone Guard)

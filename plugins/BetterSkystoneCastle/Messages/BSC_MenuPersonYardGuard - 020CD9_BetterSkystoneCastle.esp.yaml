@@ -2,11 +2,7 @@ FormKey: 020CD9:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonYardGuard
 Description:
   TargetLanguage: English
-  Value: >-
-    A guard for the training yard.
-
-
-    Wage: %.0f gold per day.
+  Value: A guard for the training yard.
 Name:
   TargetLanguage: English
   Value: Yard Guard (Skystone Guard)

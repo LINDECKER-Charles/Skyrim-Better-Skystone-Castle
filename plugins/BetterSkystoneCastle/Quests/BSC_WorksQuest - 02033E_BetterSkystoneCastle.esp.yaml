@@ -74,6 +74,11 @@ VirtualMachineAdapter:
         Object: 020039:BetterSkystoneCastle.esp
       - Name: ''
         Object: 020040:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021057:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vips
+      Object: 020F05:BetterSkystoneCastle.esp
   FileName: ''
   Aliases:
   - Property:

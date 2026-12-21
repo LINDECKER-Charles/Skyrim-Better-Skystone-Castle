@@ -2,7 +2,14 @@ FormKey: 020EF7:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest22
 Description:
   TargetLanguage: English
-  Value: Kisharra lives here, and pays 20 gold per day.
+  Value: >-
+    Kisharra lives here.
+
+
+    Rent 20, food and drink 15, tip up to 15 (gold per day). Gift: a potion or a poison.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 3

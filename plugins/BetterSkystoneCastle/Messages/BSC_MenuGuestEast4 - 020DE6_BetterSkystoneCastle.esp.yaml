@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Ulagra gra-Mog, cook: 20 gold per day. Leaves prepared food every day.
+    Ulagra gra-Mog, cook
+
+    Rent 20, food and drink 15, tip up to 5 (gold per day). Gift: prepared food.
 
 
-    Father Marius, priest: 15 gold per day. Leaves healing potions every day.
+    Father Marius, priest
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: healing potions.
 
 
-    Hallfrid, beekeeper: 15 gold per day. Leaves honeycombs every day.
+    Hallfrid, beekeeper
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: honeycombs.
 Name:
   TargetLanguage: English
   Value: East Room 4

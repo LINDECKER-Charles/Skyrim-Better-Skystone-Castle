@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Livia Marcello, noble: 60 gold per day. Leaves a silver or gold ring every day.
+    Livia Marcello, noble
+
+    Rent 60, food and drink 30, tip up to 40 (gold per day). Gift: a silver or gold ring.
 
 
-    Burzub gro-Shatur, miner: 20 gold per day. Leaves ore and charcoal every day.
+    Burzub gro-Shatur, miner
+
+    Rent 20, food and drink 25, tip up to 5 (gold per day). Gift: ore and charcoal.
 
 
-    Hjalda Frost-Step, pilgrim: 15 gold per day. Leaves cures and restoring potions every day.
+    Hjalda Frost-Step, pilgrim
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 15, food and drink 10, no tip (gold per day). Gift: cures and restoring potions.
 Name:
   TargetLanguage: English
   Value: West Room 1

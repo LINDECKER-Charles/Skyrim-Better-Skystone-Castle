@@ -2,7 +2,14 @@ FormKey: 020EFE:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest29
 Description:
   TargetLanguage: English
-  Value: Velas Ondren lives here, and pays 45 gold per day.
+  Value: >-
+    Velas Ondren lives here.
+
+
+    Rent 45, food and drink 30, tip up to 25 (gold per day). Gift: wine, ale and mead.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 5

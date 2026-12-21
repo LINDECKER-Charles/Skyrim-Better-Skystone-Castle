@@ -6,9 +6,6 @@ Description:
     Sells weapons, armor and metals in the armory.
 
 
-    Wage: 15 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

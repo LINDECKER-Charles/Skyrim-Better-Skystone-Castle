@@ -6,9 +6,6 @@ Description:
     Sells food and drink in the Guard House.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

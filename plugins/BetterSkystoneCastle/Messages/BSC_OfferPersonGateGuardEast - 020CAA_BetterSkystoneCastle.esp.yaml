@@ -6,9 +6,6 @@ Description:
     A guard to watch the east side of the gate, day and night.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

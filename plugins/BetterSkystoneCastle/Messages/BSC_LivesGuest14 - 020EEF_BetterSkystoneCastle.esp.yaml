@@ -2,7 +2,14 @@ FormKey: 020EEF:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest14
 Description:
   TargetLanguage: English
-  Value: Ingrith lives here, and pays 40 gold per day.
+  Value: >-
+    Ingrith lives here.
+
+
+    Rent 40, food and drink 15, tip up to 20 (gold per day). Gift: a small gem.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 5

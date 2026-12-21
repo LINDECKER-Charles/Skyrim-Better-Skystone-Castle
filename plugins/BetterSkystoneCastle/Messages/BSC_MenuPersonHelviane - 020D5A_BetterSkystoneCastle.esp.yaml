@@ -2,11 +2,7 @@ FormKey: 020D5A:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonHelviane
 Description:
   TargetLanguage: English
-  Value: >-
-    Swings weapons that most people cannot lift. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
-
-
-    Wage: %.0f gold per day.
+  Value: Swings weapons that most people cannot lift. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
 Name:
   TargetLanguage: English
   Value: Heavy Hitter (Helviane Maston)

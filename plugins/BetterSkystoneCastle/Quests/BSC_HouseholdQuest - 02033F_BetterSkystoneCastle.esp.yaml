@@ -4,6 +4,13 @@ VirtualMachineAdapter:
   Scripts:
   - Name: BSC_Household
     Properties:
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Caterers
+      Objects:
+      - Name: ''
+        Object: 020CFB:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D3B:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Entertainer
       Object: 020D09:BetterSkystoneCastle.esp
@@ -99,9 +106,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Strongbox
       Object: 020E21:BetterSkystoneCastle.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: UnpaidMessage
-      Object: 020E23:BetterSkystoneCastle.esp
   FileName: ''
 Name:
   TargetLanguage: English

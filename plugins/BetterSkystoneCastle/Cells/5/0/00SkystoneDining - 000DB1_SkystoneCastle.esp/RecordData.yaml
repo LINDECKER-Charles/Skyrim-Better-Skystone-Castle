@@ -615,9 +615,6 @@ Persistent:
         Name: DoneMessage
         Object: 020EA7:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: NotYetMessage
         Object: 020EAA:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptFloatProperty
@@ -645,9 +642,6 @@ Persistent:
       - MutagenObjectType: ScriptIntProperty
         Name: HighestLevel
         Data: 60
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: MasteredMessage
         Object: 020EAB:BetterSkystoneCastle.esp

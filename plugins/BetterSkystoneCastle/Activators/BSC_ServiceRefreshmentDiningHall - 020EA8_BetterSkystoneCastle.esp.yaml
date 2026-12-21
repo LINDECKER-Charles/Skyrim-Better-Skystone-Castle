@@ -8,7 +8,6 @@ Name:
   Value: Towel
 Model:
   File: Lazz\Insanity\Towels\Towel02c.nif
-  Data: 0x020000000000000000000000
 ActivateTextOverride:
   TargetLanguage: English
   Value: Bathe

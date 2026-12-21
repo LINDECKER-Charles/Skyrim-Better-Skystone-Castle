@@ -6,9 +6,6 @@ Description:
     Cooks the dishes I order in the kitchen. They take a server to reach the table.
 
 
-    Wage: 20 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

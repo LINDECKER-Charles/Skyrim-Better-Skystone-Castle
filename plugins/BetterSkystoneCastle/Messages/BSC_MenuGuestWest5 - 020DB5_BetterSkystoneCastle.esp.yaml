@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Rahim, armourer: 30 gold per day. Leaves a weapon to sell or break down every day.
+    Rahim, armourer
+
+    Rent 30, food and drink 15, tip up to 10 (gold per day). Gift: a weapon to sell or break down.
 
 
-    Ingrith, jeweller: 40 gold per day. Leaves a small gem every day.
+    Ingrith, jeweller
+
+    Rent 40, food and drink 15, tip up to 20 (gold per day). Gift: a small gem.
 
 
-    Bjarte, brewer: 25 gold per day. Leaves Honningbrew mead every day.
+    Bjarte, brewer
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 25, food and drink 35, tip up to 15 (gold per day). Gift: Honningbrew mead.
 Name:
   TargetLanguage: English
   Value: West Room 5

@@ -1,0 +1,17 @@
+FormKey: 020F95:BetterSkystoneCastle.esp
+EditorID: BSC_VipPlaque19
+ObjectBounds:
+  First: -43, 0, -20
+  Second: 43, 2, 20
+Name:
+  TargetLanguage: English
+  Value: 'Bed 19: Free'
+Model:
+  File: Clutter\WeaponRack\WRPlaque01.nif
+  AlternateTextures:
+  - Name: RackFrame01:1
+    NewTexture: 0CF707:Skyrim.esm
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

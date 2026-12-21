@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Calindor, scholar: 25 gold per day. Leaves a book every day.
+    Calindor, scholar
+
+    Rent 25, food and drink 10, tip up to 5 (gold per day). Gift: a book.
 
 
-    Ezzariq, sailor: 25 gold per day. Leaves bottles from the last port every day.
+    Ezzariq, sailor
+
+    Rent 25, food and drink 30, tip up to 15 (gold per day). Gift: bottles from the last port.
 
 
-    Faelwen, hunter: 20 gold per day. Leaves game every day.
+    Faelwen, hunter
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 20, food and drink 10, tip up to 5 (gold per day). Gift: game.
 Name:
   TargetLanguage: English
   Value: West Room 2

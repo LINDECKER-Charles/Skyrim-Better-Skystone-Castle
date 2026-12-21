@@ -94,9 +94,6 @@ Persistent:
         - Name: ''
           Object: 02816F:Skyrim.esm
       - MutagenObjectType: ScriptObjectProperty
-        Name: Household
-        Object: 02033F:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 020ECA:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty

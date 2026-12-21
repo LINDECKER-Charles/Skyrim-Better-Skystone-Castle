@@ -2,11 +2,7 @@ FormKey: 020D1A:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonWizard
 Description:
   TargetLanguage: English
-  Value: >-
-    Sells spell tomes, scrolls, robes and soul gems.
-
-
-    Wage: %.0f gold per day.
+  Value: Sells spell tomes, scrolls, robes and soul gems.
 Name:
   TargetLanguage: English
   Value: Court Wizard (Yvara Dalomax)

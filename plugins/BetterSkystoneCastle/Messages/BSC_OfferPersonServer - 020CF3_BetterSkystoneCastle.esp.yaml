@@ -6,9 +6,6 @@ Description:
     Lays the table of the Dining Hall and brings in what the chef cooked.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

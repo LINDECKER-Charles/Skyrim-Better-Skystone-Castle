@@ -2,7 +2,14 @@ FormKey: 020EF2:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest17
 Description:
   TargetLanguage: English
-  Value: Sigrunn lives here, and pays 20 gold per day.
+  Value: >-
+    Sigrunn lives here.
+
+
+    Rent 20, food and drink 20, tip up to 5 (gold per day). Gift: pelts, hides and tusks.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 1

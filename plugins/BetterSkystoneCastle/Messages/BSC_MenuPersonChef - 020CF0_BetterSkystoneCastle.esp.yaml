@@ -2,11 +2,7 @@ FormKey: 020CF0:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonChef
 Description:
   TargetLanguage: English
-  Value: >-
-    Cooks the dishes I order in the kitchen. They take a server to reach the table.
-
-
-    Wage: %.0f gold per day.
+  Value: Cooks the dishes I order in the kitchen. They take a server to reach the table.
 Name:
   TargetLanguage: English
   Value: Chef (Aren Scerius)

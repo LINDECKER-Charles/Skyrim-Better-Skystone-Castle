@@ -6,9 +6,6 @@ Description:
     Sells books, and helps me study any skill at the desk of the library.
 
 
-    Wage: 15 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

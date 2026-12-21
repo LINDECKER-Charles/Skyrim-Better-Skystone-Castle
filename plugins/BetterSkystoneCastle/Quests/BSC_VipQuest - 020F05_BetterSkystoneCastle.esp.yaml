@@ -1,0 +1,594 @@
+FormKey: 020F05:BetterSkystoneCastle.esp
+EditorID: BSC_VipQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_VipQuarters
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Candidates
+      Object: 05C84D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EveryoneMessage
+      Object: 021091:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FollowerQuest
+      Object: 0750BA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FullMessage
+      Object: 021090:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LaterMessage
+      Object: 02108D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Nights
+      Objects:
+      - Name: ''
+        Object: 02105F:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021063:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021065:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021067:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021069:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02106B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02106D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02106F:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021071:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021073:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021075:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021077:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021079:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02107B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02107D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02107F:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021081:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021083:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021085:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021087:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NobodyMessage
+      Object: 021092:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Plaques
+      Objects:
+      - Name: ''
+        Object: 020F19:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F1C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F27:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F2A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F34:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F3D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F40:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F4B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F4E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F58:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F61:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F64:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F6F:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F72:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F7C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F85:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F88:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F93:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F96:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020FA0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RefusedMessage
+      Object: 02108E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ResidentMessage
+      Object: 02108F:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Residents
+      Object: 6B9EEC:SkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Room
+      Object: 020F04:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Sending
+      Object: 02108B:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SentMessage
+      Object: 02108C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Spots
+      Objects:
+      - Name: ''
+        Object: 020F1D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F1E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F2B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F2C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F35:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F41:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F42:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F4F:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F50:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F59:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F65:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F66:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F73:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F74:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F7D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F89:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F8A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F97:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020F98:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020FA1:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Stay
+      Object: 02105E:BetterSkystoneCastle.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 1
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 2
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 3
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 4
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 5
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 6
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 7
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 8
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 9
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 10
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 11
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 12
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 13
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 14
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 15
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 16
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 17
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 18
+    Scripts:
+    - Name: BSC_VipGuest
+  - Property:
+      Name: ''
+      Object: 020F05:BetterSkystoneCastle.esp
+      Alias: 19
+    Scripts:
+    - Name: BSC_VipGuest
+Name:
+  TargetLanguage: English
+  Value: Guests of the VIP Quarters
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 55
+QuestFormVersion: 0
+NextAliasID: 21
+Aliases:
+- Name: Vip01
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02105F:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Vip02
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021063:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 2
+  Name: Vip03
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021065:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 3
+  Name: Vip04
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021067:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Vip05
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021069:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Vip06
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02106B:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: Vip07
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02106D:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 7
+  Name: Vip08
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02106F:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 8
+  Name: Vip09
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021071:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 9
+  Name: Vip10
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021073:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 10
+  Name: Vip11
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021075:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 11
+  Name: Vip12
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021077:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 12
+  Name: Vip13
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021079:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 13
+  Name: Vip14
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02107B:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 14
+  Name: Vip15
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02107D:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 15
+  Name: Vip16
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 02107F:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 16
+  Name: Vip17
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021081:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 17
+  Name: Vip18
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021083:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 18
+  Name: Vip19
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021085:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 19
+  Name: Vip20
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  Factions:
+  - 020F06:BetterSkystoneCastle.esp
+  PackageData:
+  - 021087:BetterSkystoneCastle.esp
+  - 02105E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 20
+  Name: Chosen
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  VoiceTypes: Null

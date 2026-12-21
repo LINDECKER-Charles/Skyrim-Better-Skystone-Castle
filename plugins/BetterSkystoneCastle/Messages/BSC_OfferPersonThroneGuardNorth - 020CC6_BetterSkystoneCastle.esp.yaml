@@ -6,9 +6,6 @@ Description:
     A guard for the north side of the throne room, who sleeps in the Guard House once it is built.
 
 
-    Wage: 10 gold per day.
-
-
     Price: %.0f gold.
 Name:
   TargetLanguage: English

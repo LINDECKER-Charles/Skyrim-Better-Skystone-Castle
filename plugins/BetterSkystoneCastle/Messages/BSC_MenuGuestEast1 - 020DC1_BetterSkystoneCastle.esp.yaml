@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Edmond Lavoie, enchanter: 35 gold per day. Leaves a soul gem every day.
+    Edmond Lavoie, enchanter
+
+    Rent 35, food and drink 15, tip up to 15 (gold per day). Gift: a soul gem.
 
 
-    Sigrunn, trapper: 20 gold per day. Leaves pelts, hides and tusks every day.
+    Sigrunn, trapper
+
+    Rent 20, food and drink 20, tip up to 5 (gold per day). Gift: pelts, hides and tusks.
 
 
-    Swims-With-Lanterns, herbalist: 20 gold per day. Leaves common ingredients every day.
+    Swims-With-Lanterns, herbalist
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 20, food and drink 10, tip up to 5 (gold per day). Gift: common ingredients.
 Name:
   TargetLanguage: English
   Value: East Room 1

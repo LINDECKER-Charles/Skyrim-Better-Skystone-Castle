@@ -2,11 +2,7 @@ FormKey: 020CFE:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonBaker
 Description:
   TargetLanguage: English
-  Value: >-
-    Sells food and drink in the Dining Hall.
-
-
-    Wage: %.0f gold per day.
+  Value: Sells food and drink in the Dining Hall, to me and to the guests of the castle.
 Name:
   TargetLanguage: English
   Value: Baker (Arielle Dralor)

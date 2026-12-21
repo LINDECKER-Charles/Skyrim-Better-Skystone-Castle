@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Corentin Montclair, bard: 20 gold per day. Leaves a book of songs and tales every day.
+    Corentin Montclair, bard
+
+    Rent 20, food and drink 20, tip up to 10 (gold per day). Gift: a book of songs and tales.
 
 
-    Nirelle, alchemist: 30 gold per day. Leaves uncommon ingredients every day.
+    Nirelle, alchemist
+
+    Rent 30, food and drink 10, tip up to 10 (gold per day). Gift: uncommon ingredients.
 
 
-    Holgar, farmer: 15 gold per day. Leaves a crate of vegetables every day.
+    Holgar, farmer
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: a crate of vegetables.
 Name:
   TargetLanguage: English
   Value: West Room 3

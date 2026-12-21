@@ -8,7 +8,6 @@ Name:
   Value: Bounty Book
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
-  Data: 0x0200000004000000000000002F2DC03064647300B5139F091C59EAC064647300B5139F092B21C7986464730030C19300F4C8A2A364647300B5139F09
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

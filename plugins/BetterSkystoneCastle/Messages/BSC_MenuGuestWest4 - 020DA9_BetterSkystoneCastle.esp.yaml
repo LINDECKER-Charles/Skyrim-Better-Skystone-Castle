@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Tilvura Dralas, priest: 15 gold per day. Leaves blessed restoring potions every day.
+    Tilvura Dralas, priest
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: blessed restoring potions.
 
 
-    Cassius Varo, merchant: 45 gold per day. Leaves a piece of jewelry every day.
+    Cassius Varo, merchant
+
+    Rent 45, food and drink 25, tip up to 25 (gold per day). Gift: a piece of jewelry.
 
 
-    Reeds-At-Dawn, fisher: 15 gold per day. Leaves the catch of the day every day.
+    Reeds-At-Dawn, fisher
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: the catch of the day.
 Name:
   TargetLanguage: English
   Value: West Room 4

@@ -2,11 +2,7 @@ FormKey: 020CA7:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonGateGuardWest
 Description:
   TargetLanguage: English
-  Value: >-
-    A guard to watch the west side of the gate, day and night.
-
-
-    Wage: %.0f gold per day.
+  Value: A guard to watch the west side of the gate, day and night.
 Name:
   TargetLanguage: English
   Value: Gate Guard, West (Skystone Guard)

@@ -2,7 +2,14 @@ FormKey: 020EF1:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest16
 Description:
   TargetLanguage: English
-  Value: Edmond Lavoie lives here, and pays 35 gold per day.
+  Value: >-
+    Edmond Lavoie lives here.
+
+
+    Rent 35, food and drink 15, tip up to 15 (gold per day). Gift: a soul gem.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: East Room 1

@@ -5,20 +5,23 @@ Description:
   Value: >-
     People hired: %.0f
 
-    Wages: %.0f gold per day
-
-
     Guests: %.0f
 
     Rents: %.0f gold per day
 
+    Food and drink sold to the guests: %.0f gold per day
+
+
+    Since the last reading
+
+    Rents: %.0f gold
+
+    Tips: %.0f gold
+
+    Food and drink: %.0f gold
+
 
     In the strongbox: %.0f gold
-
-    Wages owed: %.0f gold
-
-
-    The rents pay the wages. The strongbox pays the rest, and keeps what is left.
 Name:
   TargetLanguage: English
   Value: Castle Accounts

@@ -6,16 +6,19 @@ Description:
     Who gets this room?
 
 
-    Thaerin, fletcher: 20 gold per day. Leaves a sheaf of arrows every day.
+    Thaerin, fletcher
+
+    Rent 20, food and drink 15, tip up to 5 (gold per day). Gift: a sheaf of arrows.
 
 
-    Velas Ondren, wine merchant: 45 gold per day. Leaves wine, ale and mead every day.
+    Velas Ondren, wine merchant
+
+    Rent 45, food and drink 30, tip up to 25 (gold per day). Gift: wine, ale and mead.
 
 
-    Samira, spice merchant: 45 gold per day. Leaves salt every day.
+    Samira, spice merchant
 
-
-    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+    Rent 45, food and drink 20, tip up to 20 (gold per day). Gift: salt.
 Name:
   TargetLanguage: English
   Value: East Room 5

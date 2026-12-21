@@ -2,7 +2,14 @@ FormKey: 020EE6:BetterSkystoneCastle.esp
 EditorID: BSC_LivesGuest05
 Description:
   TargetLanguage: English
-  Value: Ezzariq lives here, and pays 25 gold per day.
+  Value: >-
+    Ezzariq lives here.
+
+
+    Rent 25, food and drink 30, tip up to 15 (gold per day). Gift: bottles from the last port.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
 Name:
   TargetLanguage: English
   Value: West Room 2

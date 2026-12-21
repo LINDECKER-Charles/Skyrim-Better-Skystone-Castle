@@ -36,8 +36,7 @@ Conditions:
     Global: 020017:BetterSkystoneCastle.esp
 - MutagenObjectType: ConditionFloat
   Data:
-    MutagenObjectType: GetInFactionConditionData
-    Faction: 05C84E:Skyrim.esm
+    MutagenObjectType: GetPlayerTeammateConditionData
 PackageTemplate: 01C254:Skyrim.esm
 DataInputVersion: 10
 Data:
