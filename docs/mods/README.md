@@ -17,6 +17,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | Kelretu | Collection patch `BetterSkystoneCastle-HearthfireDolls.esp` | integrated |
 | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | clintmich, Icecreamassassin, SirJesto | Collection patch `BetterSkystoneCastle-UniqueTreasures.esp` | integrated |
 | [Skyshards](skyshards.md) | Deadmano | Collection patch `BetterSkystoneCastle-Skyshards.esp` | integrated |
+| [SKSE64](skse64.md) | SKSE team | Needed by SkyUI, optional | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
 
 The collection patches share one design: [`collections.md`](collections.md).
