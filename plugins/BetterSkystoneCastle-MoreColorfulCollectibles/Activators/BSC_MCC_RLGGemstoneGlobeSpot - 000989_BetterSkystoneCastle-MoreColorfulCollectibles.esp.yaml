@@ -22,52 +22,52 @@ Name:
 Model:
   File: RLG\globes\GemstonesClutter.nif
   AlternateTextures:
-  - Name: AmethystTop:0
+  - Name: EmeraldTop:0
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
-  - Name: AmethystBottom01
+  - Name: EmeraldBottom01
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: DiamondBottom:0
-    NewTexture: 000899:BetterSkystoneCastle.esp
+  - Name: SapphireTop
+    NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
-  - Name: DiamondTop:1
+  - Name: SapphireBottom:1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 4
-  - Name: EmeraldTop:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: EmeraldBottom01
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 6
-  - Name: SapphireTop
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 7
-  - Name: SapphireBottom:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 8
-  - Name: SapphireTop
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 9
-  - Name: SapphireBottom:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 10
-  - Name: EmeraldTop:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 11
-  - Name: EmeraldBottom01
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 12
-  - Name: RubyTop
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 13
-  - Name: RubyBottom:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 14
   - Name: GarnetTop:0
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 15
+    Index: 5
   - Name: GarnetBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: EmeraldTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: EmeraldBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: RubyTop
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: RubyBottom:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: DiamondBottom:0
+    NewTexture: 000899:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: DiamondTop:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: SapphireTop
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: SapphireBottom:1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 16
   - Name: GarnetTop:0

@@ -35,10 +35,10 @@ Model:
     Index: 3
   - Name: Wings01:1
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 4
+    Index: 5
   - Name: Bee01:2
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 5
+    Index: 6
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

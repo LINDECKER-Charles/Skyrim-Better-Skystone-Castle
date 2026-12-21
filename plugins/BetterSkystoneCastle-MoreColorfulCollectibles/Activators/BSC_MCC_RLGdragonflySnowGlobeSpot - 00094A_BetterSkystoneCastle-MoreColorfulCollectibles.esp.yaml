@@ -24,27 +24,28 @@ Model:
   AlternateTextures:
   - Name: Line001
     NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
   - Name: soil
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 1
+    Index: 2
   - Name: Bee02:2
     NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 3
+    Index: 4
   - Name: nirnroot
     NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 4
+    Index: 5
   - Name: rock
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: grass04
-    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 6
-  - Name: nirnroot
+  - Name: grass04
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 7
   - Name: nirnroot
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 8
+  - Name: nirnroot
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
