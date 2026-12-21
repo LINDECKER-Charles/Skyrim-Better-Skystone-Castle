@@ -213,14 +213,17 @@
     "gone": ["319787:SkystoneCastle.esp"],
     "uses": [
       {"key": "war", "base": "A04156:SkystoneCastle.esp", "at": [1792.5, 8294, 70.8], "turn": [0, 0, 135]},
-      {"key": "spoils", "base": "BSC\\Containers\\Spoils.nif", "at": [1868, 8632, 15], "turn": [0, 0, 15]}
+      {"key": "spoils", "base": "BSC\\Containers\\Spoils.nif", "at": [1868, 8632, 15], "turn": [0, 0, 15]},
+      {"key": "council", "base": "Clutter\\CivilWar\\CWMapFlagFortRed01.nif", "at": [1830, 8410, 68], "turn": [0, 0, 45], "scale": 3}
     ],
     "blocked": [
       {"key": "spoils", "at": [1868, 8632, 45], "size": [90, 70, 60]}
     ],
     "beds": ["328D52:SkystoneCastle.esp", "328D4F:SkystoneCastle.esp", "328D58:SkystoneCastle.esp", "328D53:SkystoneCastle.esp", "328D56:SkystoneCastle.esp", "328D5A:SkystoneCastle.esp"],
     "markers": [
-      {"key": "dormitory", "base": "00003B:Skyrim.esm", "at": [1340, 7480, -8]}
+      {"key": "dormitory", "base": "00003B:Skyrim.esm", "at": [1340, 7480, -8]},
+      {"key": "council", "base": "00003B:Skyrim.esm", "at": [1700, 8353, 17]},
+      {"key": "councilArrival", "base": "00003B:Skyrim.esm", "at": [1290, 8353, -8], "turn": [0, 0, 90]}
     ]
   },
   {
