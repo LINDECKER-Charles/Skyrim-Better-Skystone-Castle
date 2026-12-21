@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
-- One spot per collectible, marked by a stone medallion: the player places each piece by hand.
+- One spot per collectible, marked by a stone cast of the missing piece: the player places each piece by hand.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
 - Configuration menu (SkyUI, optional) with a developer switch that fills the whole hall as a preview.
 - Beginner's guide to the Creation Kit, in English and French.
@@ -31,9 +31,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collection chests stayed where an earlier save had seen them, one of them inside a planter: they now return to a marker.
 - Followers appeared behind the door of the hall and fell: the arrival point is further inside. Not confirmed in game yet.
 
+- An invisible lightning rune killed the player at the back of the hall: the hall now stands far from the traps that other
+  plugins seem to keep loaded everywhere. Not confirmed in game yet.
+- The round rugs of the hall were a step to climb: they now lie on the floor.
+
 ### Changed
 
-- The Collection Hall grows from 5 to 8 bays, with a single row of pieces per shelf.
+- The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on marble plinths.
 - Development moves from a separate MO2 instance to the owner's main one.
 
 [Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/commits/main
