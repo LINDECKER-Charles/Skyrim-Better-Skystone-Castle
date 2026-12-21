@@ -10,6 +10,9 @@ static class WorksRemover
 {
     public static bool IsWork(FormKey key, ModKey mod) => key.ModKey == mod && key.ID >= FormKeyStore.First;
 
+    /// <summary>True for a condition on a purchase.</summary>
+    public static bool IsOurs(IConditionGetter condition, ModKey mod) => condition.Data is IGetGlobalValueConditionDataGetter data && IsWork(data.Global.Link.FormKey, mod);
+
     /// <returns>Number of records removed.</returns>
     public static int Remove(SkyrimMod mod)
     {
@@ -24,6 +27,9 @@ static class WorksRemover
             if (placed.FormKey.ModKey != mod.ModKey && (follows || CastleReferences.IsNamed(placed))) gone.Add(placed.FormKey);
             else if (follows) placed.EnableParent = null;
         }
+
+        // Packages of the castle that wait for a section.
+        gone.UnionWith(mod.Packages.Where(p => p.FormKey.ModKey != mod.ModKey && p.Conditions.Any(c => IsOurs(c, mod.ModKey))).Select(p => p.FormKey));
 
         // Cells of other plugins that only hold works were copied here for them.
         var borrowed = mod.EnumerateMajorRecords<ICell>().Where(c => c.FormKey.ModKey != mod.ModKey)

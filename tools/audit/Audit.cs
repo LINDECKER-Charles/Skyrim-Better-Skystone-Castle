@@ -15,6 +15,7 @@ static class Audit
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
         Check("decorations", KindChecks.Run);
+        Check("household", HouseholdChecks.Run);
         Check("locks", LockChecks.Run);
         return report;
 

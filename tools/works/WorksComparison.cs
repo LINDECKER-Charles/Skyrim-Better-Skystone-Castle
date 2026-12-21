@@ -60,7 +60,7 @@ sealed class WorksComparison
             else if (old is not ICellGetter && Text(old) != Text(now))
             {
                 if (old is IPlacedGetter was && now is IPlacedGetter { EnableParent: not null } placed && SameButParent(was, placed)) following++;
-                else Problem($"changed {old}");
+                else Problem($"changed {old}: {Difference(Text(old).Split('\n'), Text(now).Split('\n'))}");
             }
         }
 
@@ -69,6 +69,7 @@ sealed class WorksComparison
         Console.WriteLine($"{added.Count} new records, {following} references of the plugin now follow a marker");
         foreach (var record in added.Where(r => r.FormKey.ModKey != after.ModKey))
             if (record is IPlacedGetter placed) CheckFollower(placed);
+            else if (record is IPackageGetter package) CheckPackage(package);
             else CheckCopy(record);
     }
 
@@ -81,6 +82,25 @@ sealed class WorksComparison
         else if (named && parent != null && parent != OfMaster(placed).EnableParent?.Reference.FormKey && !WorksRemover.IsWork(parent.Value, after.ModKey)) Problem($"{placed} follows no marker of the works");
         else if (Difference(Text(CastleReferences.WithoutChanges(OfMaster(placed), placed)).Split('\n'), Text(CastleReferences.WithoutChanges(placed, placed)).Split('\n')) is { } difference)
             Problem($"{placed} belongs to the castle and changed: {difference}");
+    }
+
+    /// A package of the castle may only wait for a section.
+    void CheckPackage(IPackageGetter package)
+    {
+        if (Difference(Bare(OfMaster(package)), Bare(package)) is { } difference) Problem($"{package} belongs to the castle and changed: {difference}");
+
+        string[] Bare(IPackageGetter full)
+        {
+            var bare = full.DeepCopy();
+            // 16 bits, that a file opened as an overlay gives without their sign.
+            bare.InterruptFlags = (Package.InterruptFlag)(ushort)bare.InterruptFlags;
+            // Each value has its number: their order means nothing, and changes when the plugin is written.
+            var values = bare.Data.OrderBy(d => d.Key).ToList();
+            bare.Data.Clear();
+            foreach (var (number, value) in values) bare.Data[number] = value;
+            foreach (var condition in bare.Conditions.Where(c => WorksRemover.IsOurs(c, after.ModKey)).ToList()) bare.Conditions.Remove(condition);
+            return Text(bare).Split('\n');
+        }
     }
 
     T OfMaster<T>(T record) where T : class, IMajorRecordGetter =>

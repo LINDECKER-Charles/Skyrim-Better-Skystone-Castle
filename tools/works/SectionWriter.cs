@@ -44,6 +44,7 @@ sealed class SectionWriter
 
         var boards = plugin.Activator("boards:" + section.Key, "BSC_Boards" + section.Key, section.Title, "Build",
             @"Dungeons\Mines\Clutter\MineWoodplanks04.nif", PluginBuilder.Bounds(-4, -125, -66, 4, 125, 79));
+        foreach (var gate in section.Gates.Where(g => g.Side != null)) Block(gate, section.Key, shown);
         int count = 0;
         foreach (var gate in section.Gates)
             foreach (var (position, rotation, scale) in Boards(gate))
@@ -56,6 +57,17 @@ sealed class SectionWriter
                 board.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", control.FormKey));
             }
         return control.FormKey;
+    }
+
+    /// An inner door loads no cell: nothing there would stop the people of the castle.
+    void Block(Catalog.Gate gate, string section, FormKey shown)
+    {
+        const float margin = 40, depth = 64;
+        var door = Door(FormKey.Factory(gate.Door));
+        var leaf = DoorShapes.Of(cache.Resolve<IDoorGetter>(door.Base.FormKey).Model.File.GivenPath);
+        float size = door.Scale ?? 1, width = leaf.Width * size + margin, height = leaf.Height * size + margin;
+        plugin.Block(plugin.CellOf(homes[door.FormKey]), $"path:{section}:{gate.Door}", door.Placement.Position + new P3Float(0, 0, height / 2),
+            leaf.Wide == DoorShapes.Axis.X ? new(width, depth, height) : new(depth, width, height), door.Placement.Rotation.Z).EnableParent = PluginBuilder.Follow(shown, opposite: true);
     }
 
     IPlacedObjectGetter Door(FormKey key) => cache.Resolve<IPlacedObjectGetter>(key);

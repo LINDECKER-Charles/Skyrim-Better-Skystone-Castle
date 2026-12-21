@@ -450,6 +450,140 @@ public class AuditTests
         Finds("a purchase is listed twice");
     }
 
+    // ---- Household
+
+    [Fact]
+    public void Someone_who_is_there_before_being_hired()
+    {
+        castle.Household.Cook.MajorRecordFlagsRaw = 0x400;
+        Finds("Cook is there before being hired");
+    }
+
+    [Fact]
+    public void Someone_hired_who_sends_another()
+    {
+        MiniCastle.Give(castle.Household.CookHired, "Shown", castle.Household.Guest.FormKey);
+        Finds("hiring Cook shows someone else");
+    }
+
+    [Fact]
+    public void Someone_without_a_contract()
+    {
+        castle.Household.Contract.VirtualMachineAdapter = null;
+        Finds("Cook does not have one contract");
+    }
+
+    [Fact]
+    public void Someone_who_waits_for_quarters_without_a_word()
+    {
+        castle.Household.CookHired.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "NoQuartersMessage");
+        Finds("Cook waits for quarters without a word");
+    }
+
+    [Fact]
+    public void A_person_for_hire_the_works_do_not_list()
+    {
+        castle.Household.Quest.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Staff");
+        Finds("the quest does not list every purchase");
+    }
+
+    [Fact]
+    public void A_guest_who_is_there_before_being_invited()
+    {
+        castle.Household.Guest.MajorRecordFlagsRaw = 0x400;
+        Finds("is there before being invited");
+    }
+
+    [Fact]
+    public void A_guest_who_is_also_for_hire()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.GuestRoom, "Guests").Objects[0].Object.SetTo(castle.Household.Cook.FormKey);
+        Finds("is hired or invited in two ways");
+        Finds("alias Guest is nobody of the household");
+    }
+
+    [Fact]
+    public void Rents_that_do_not_line_up_with_the_guests()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, "Rents").Data.Add(10);
+        Finds("rents or gifts do not line up with the guests");
+    }
+
+    [Fact]
+    public void A_guest_without_a_day_of_their_own()
+    {
+        castle.Household.Quest.Aliases.Clear();
+        Finds("has no day of their own");
+    }
+
+    [Fact]
+    public void A_guest_with_nothing_to_do_at_night()
+    {
+        castle.Household.Stroll.ScheduleHour = 8;
+        Finds("alias Guest has nothing to do at some hours");
+    }
+
+    [Fact]
+    public void Someone_the_household_could_not_start_without()
+    {
+        castle.Household.Quest.Aliases[0].Flags = 0;
+        Finds("alias Guest would keep the household from starting");
+    }
+
+    [Fact]
+    public void A_stroll_to_a_place_the_game_may_not_know()
+    {
+        castle.Household.Table.MajorRecordFlagsRaw = 0;
+        Finds("which is not a persistent reference");
+    }
+
+    [Fact]
+    public void A_service_that_needs_someone_who_cannot_be_hired()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.Kitchen, "Workers").Objects[0].Object.SetTo(castle.Household.GuestRoom.FormKey);
+        Finds("needs someone who cannot be hired");
+    }
+
+    [Theory]
+    [InlineData("NobodyMessage", "does not say who is missing")]
+    [InlineData("NotYetMessage", "does not say when it can be used again")]
+    public void A_service_that_refuses_without_a_word(string message, string problem)
+    {
+        castle.Household.Kitchen.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == message);
+        Finds(problem);
+    }
+
+    [Theory]
+    [InlineData("BSC_MenuCook", "has 2 buttons, not 3")]
+    [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
+    [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
+    public void A_menu_with_a_button_missing(string menu, string problem)
+    {
+        castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
+        Finds(problem);
+    }
+
+    [Fact]
+    public void A_dish_without_a_price()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.Kitchen, "Prices").Data.Clear();
+        Finds("the lists of BSC_Kitchen do not line up");
+    }
+
+    [Fact]
+    public void A_meal_served_from_the_start()
+    {
+        castle.Placed("BSC_Soup").MajorRecordFlagsRaw = 0x400;
+        Finds("a meal is served from the start");
+    }
+
+    [Fact]
+    public void A_seat_without_its_plate()
+    {
+        castle.Household.Plate.EnableParent = null;
+        Finds("some plates are missing");
+    }
+
     [Fact]
     public void A_broken_check_does_not_hide_the_others()
     {

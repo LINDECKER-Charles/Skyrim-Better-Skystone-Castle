@@ -1,6 +1,7 @@
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using Activator = Mutagen.Bethesda.Skyrim.Activator;
@@ -25,6 +26,9 @@ sealed class PluginBuilder
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
 
+    /// <summary>Base of the boxes that keep people away.</summary>
+    static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
+
     readonly SkyrimMod mod;
     readonly FormKeyStore keys;
     readonly ILinkCache<ISkyrimMod, ISkyrimModGetter> masters;
@@ -32,6 +36,7 @@ sealed class PluginBuilder
     readonly FormKey allFree;
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
+    readonly Dictionary<string, FormKey> owned = new();
     readonly HashSet<FormKey> taken;
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
@@ -78,6 +83,20 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <summary>Record of the masters.</summary>
+    public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
+
+    /// <inheritdoc cref="Find{T}(FormKey)"/>
+    public T Find<T>(string editorId) where T : class, IMajorRecordQueryableGetter =>
+        masters.TryResolve<T>(editorId, out var record) ? record : throw new InvalidOperationException($"no {typeof(T).Name} named {editorId} in the masters");
+
+    /// <summary>Record that is not placed anywhere: item, package, quest...</summary>
+    public T Add<T>(T record) where T : class, ISkyrimMajorRecordInternal
+    {
+        mod.GetTopLevelGroup<T>().Add(record);
+        return record;
+    }
+
     public FormKey Global(string name, string editorId)
     {
         var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = 0 };
@@ -101,13 +120,17 @@ sealed class PluginBuilder
 
     public FormKey Activator(string name, string editorId, string title, string verb, string mesh, ObjectBounds bounds)
     {
-        var activator = new Activator(keys["acti:" + name], SkyrimRelease.SkyrimSE)
-        {
-            EditorID = editorId, Name = title, ActivateTextOverride = verb, Model = new Model { File = mesh }, ObjectBounds = bounds,
-        };
-        mod.Activators.Add(activator);
-        return activator.FormKey;
+        return Activator(name, editorId, title, verb, new Model { File = mesh }, bounds);
     }
+
+    /// <summary>Activator that looks like another object.</summary>
+    /// <param name="like">Null for a mere box, to be placed over something that is already there.</param>
+    public FormKey Activator(string name, string editorId, string title, string verb, FormKey? like) => like is { } key
+        ? Activator(name, editorId, title, verb, Find<IModeledGetter>(key).Model.DeepCopy(), Find<IObjectBoundedGetter>(key).ObjectBounds.DeepCopy())
+        : Activator(name, editorId, title, verb, (Model)null, new ObjectBounds());
+
+    FormKey Activator(string name, string editorId, string title, string verb, Model model, ObjectBounds bounds) =>
+        Add(new Activator(keys["acti:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = title, ActivateTextOverride = verb, Model = model, ObjectBounds = bounds }).FormKey;
 
     public static ObjectBounds Bounds(short x1, short y1, short z1, short x2, short y2, short z2) =>
         new() { First = new(x1, y1, z1), Second = new(x2, y2, z2) };
@@ -159,11 +182,28 @@ sealed class PluginBuilder
         return Place(cell, name, Marker, at, default, 1, editorId, true, disabled);
     }
 
-    /// <summary>Box without a model: what the player points at on a board, or what keeps people from walking somewhere.</summary>
-    /// <param name="at">Middle of the box.</param>
-    public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer)
+    /// <summary>Someone new, hidden until a script shows them.</summary>
+    public PlacedNpc PlacePerson(Cell cell, string name, string editorId, FormKey npc, P3Float at, float turn)
     {
-        var box = Place(cell, name, piece, at, new(0, 0, turn));
+        var person = new PlacedNpc(keys[name], SkyrimRelease.SkyrimSE)
+        {
+            EditorID = editorId, Placement = new Placement { Position = at, Rotation = new(0, 0, turn) }, MajorRecordFlagsRaw = (int)(PersistentFlag | DisabledFlag),
+        };
+        person.Base.SetTo(npc);
+        cell.Persistent.Add(person);
+        return person;
+    }
+
+    /// <summary>Keeps people from walking somewhere, not the player.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
+        PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
+
+    /// <summary>Box without a model: what the player points at on a board, or what stops someone.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer, bool persistent = false)
+    {
+        var box = Place(cell, name, piece, at, new(0, 0, turn), persistent: persistent);
         box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = .25f };
         box.CollisionLayer = (uint)layer;
         return box;
@@ -206,6 +246,10 @@ sealed class PluginBuilder
     public void Move(FormKey reference, string name, P3Float position, P3Float rotation) =>
         Change(reference, CastleReferences.Moved + name).Placement = new Placement { Position = position, Rotation = rotation };
 
+    /// <summary>Adds a condition to what the people of the castle do: they no longer walk into a room that is not built.</summary>
+    public void Restrict(FormKey package, Condition condition) =>
+        masters.ResolveContext<IPackage, IPackageGetter>(package).GetOrAddAsOverride(mod).Conditions.Add(condition);
+
     PlacedObject Change(FormKey reference, string editorId)
     {
         var context = Take(reference);
@@ -244,9 +288,12 @@ sealed class PluginBuilder
     {
         Scripts.Of("Title", title),
         Scripts.Of("Price", price),
-        Scripts.Of("Owned", Global("glob:" + key, "BSC_Owns" + key)),
+        Scripts.Of("Owned", owned[key] = Global("glob:" + key, "BSC_Owns" + key)),
         Scripts.Of("AllFree", allFree),
         Scripts.Of("Offer", Message("BSC_Offer" + key, text + "\n\nPrice: %.0f gold.", title, buttons)),
         Scripts.Of("TooPoorMessage", tooPoor),
     };
+
+    /// <summary>Holds once this purchase is paid for, or as long as it is not.</summary>
+    public Condition WhenOwned(string key, bool isOwned = true) => PackageCondition.GlobalIs(owned[key], isOwned ? 1 : 0);
 }

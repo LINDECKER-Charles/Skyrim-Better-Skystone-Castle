@@ -11,7 +11,7 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, one sorting chest, a collection of one piece, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one section, one kind of decoration, a small household, one sorting chest, a collection of one piece, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -42,10 +42,14 @@ sealed class MiniCastle
     public FormKey Bed { get; private set; }
     public FormKey Guard { get; private set; }
 
+    /// Sends the people of the castle to the cellar.
+    public FormKey Habit { get; private set; }
+
     /// Out in the world, far from its persistent cell.
     public FormKey Sentry { get; private set; }
 
     public Quest Works { get; private set; }
+    public MiniHousehold Household { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
     public PlacedObject Boards { get; private set; }
@@ -65,6 +69,7 @@ sealed class MiniCastle
         AddItems();
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
+        game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
         var keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
         AddCastle(keep);
 
@@ -115,6 +120,8 @@ sealed class MiniCastle
         game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });
         game.Keywords.Add(new Keyword(Id(game, 0x000807), Release) { EditorID = "Restores" });
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
+        game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord" });
+        game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
     }
 
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
@@ -141,6 +148,8 @@ sealed class MiniCastle
         cellar.Persistent.Add(guard);
         Guard = guard.FormKey;
         Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
+        Habit = Id(castle, 0x000934);
+        castle.Packages.Add(PackageFactory.Sandbox(Habit, "CellarHabit", PackageArea.NearEditorLocation(500), conditions: PackageCondition.NotFollowing()));
         AddWorld();
         AddSale(yard);
     }
@@ -224,9 +233,10 @@ sealed class MiniCastle
         Stand = PlaceNew("stand", "Rugs", false);
         Stand.VirtualMachineAdapter = Scripts.Attach("BSC_DecorStand", Scripts.Of("Kind", Rugs.FormKey), Scripts.Of("ChangedMessage", Builder.Message("BSC_DecorChanged", "Done.")));
 
+        Household = new MiniHousehold(Builder, Hall, Here, Id(game, 0x000809), Id(game, 0x00080A), Id(game, 0x000804), Section.FormKey);
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
         Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey }), Scripts.Of("Decors", new[] { Rugs.FormKey }),
-            Scripts.Of("AllFree", Builder.AllFree)));
+            Scripts.Of("Household", Household.Quest.FormKey), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
     }
 

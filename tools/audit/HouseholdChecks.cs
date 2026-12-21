@@ -1,0 +1,142 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleAudit;
+
+/// <summary>People of the castle and what the rooms do: everyone can be hired or invited, has somewhere to go, and every menu has a button for each of its choices.</summary>
+sealed class HouseholdChecks
+{
+    readonly PluginSet plugins;
+    readonly Report report;
+    readonly IQuestGetter quest;
+    readonly IScriptEntryGetter household;
+    readonly ILookup<string, (IPlacedObjectGetter Placed, IScriptEntryGetter Script)> scripted;
+
+    HouseholdChecks(PluginSet plugins, Report report)
+    {
+        this.plugins = plugins;
+        this.report = report;
+        quest = QuestOf(plugins);
+        household = quest.Script("BSC_Household");
+        scripted = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(p => p.FormKey.ModKey == plugins.Main.ModKey && p.VirtualMachineAdapter != null)
+            .SelectMany(p => p.VirtualMachineAdapter.Scripts.Select(s => (p, s))).ToLookup(s => s.s.Name);
+    }
+
+    /// <summary>Everyone who can be hired.</summary>
+    public static IReadOnlyList<FormKey> Staff(PluginSet plugins) => QuestOf(plugins).Script("BSC_Household").Many("Staff");
+
+    static IQuestGetter QuestOf(PluginSet plugins) => (IQuestGetter)plugins.Records[PurchaseChecks.QuestScript(plugins).One("Household")];
+
+    public static void Run(PluginSet plugins, Report report)
+    {
+        var checks = new HouseholdChecks(plugins, report);
+        var staff = Staff(plugins);
+        var people = staff.Select(checks.CheckPerson).Concat(checks.household.Many("Rooms").SelectMany(checks.CheckRoom)).ToList();
+        foreach (var twice in people.GroupBy(p => p).Where(g => g.Count() > 1)) report.Problem($"{plugins.Records[twice.Key]} is hired or invited in two ways");
+        checks.CheckAliases(people);
+        checks.CheckServices(staff);
+        checks.CheckMenus();
+        report.Note($"{staff.Count} people for hire, {people.Count - staff.Count} guests, {checks.quest.Aliases.Count} of them with a day of their own");
+    }
+
+    /// <returns>The actor.</returns>
+    FormKey CheckPerson(FormKey key)
+    {
+        var script = plugins.OnlyScript(key);
+        var actor = script.One("Who");
+        if (script.One("Shown") != actor) report.Problem($"hiring {script.Title()} shows someone else");
+        if (!PurchaseChecks.StartsDisabled(plugins, actor)) report.Problem($"{script.Title()} is there before being hired");
+        if (scripted["BSC_Contract"].Count(c => c.Script.One("Person") == key) != 1) report.Problem($"{script.Title()} does not have one contract");
+        if (script.One("Quarters").IsNull != script.One("NoQuartersMessage").IsNull) report.Problem($"{script.Title()} waits for quarters without a word, or the other way round");
+        return actor;
+    }
+
+    /// <returns>The guests.</returns>
+    IReadOnlyList<FormKey> CheckRoom(FormKey key)
+    {
+        var script = plugins.OnlyScript(key);
+        var guests = script.Many("Guests");
+        if (new[] { script.Numbers("Rents").Count, script.Many("Gifts").Count, script.Numbers("GiftCounts").Count }.Any(count => count != guests.Count))
+            report.Problem($"{plugins.Records[key]}: rents or gifts do not line up with the guests");
+        foreach (var guest in guests.Where(g => !PurchaseChecks.StartsDisabled(plugins, g))) report.Problem($"{plugins.Records[guest]} is there before being invited");
+        CheckMenu(plugins.Records[key], script, "Menu", guests.Count + 2);
+        return guests;
+    }
+
+    /// Whoever has a day of their own is one of us, and each place they go to is known to the game when they are elsewhere.
+    void CheckAliases(IReadOnlyCollection<FormKey> people)
+    {
+        var guests = household.Many("Rooms").SelectMany(r => plugins.OnlyScript(r).Many("Guests")).ToHashSet();
+        foreach (var alias in quest.Aliases)
+        {
+            string name = $"alias {alias.Name}";
+            var actor = alias.ForcedReference.FormKey;
+            if (!people.Contains(actor)) report.Problem($"{name} is nobody of the household");
+            if (alias.Flags?.HasFlag(QuestAlias.Flag.Optional) != true) report.Problem($"{name} would keep the household from starting");
+            var day = alias.PackageData.Select(p => (IPackageGetter)plugins.Records[p.FormKey]).ToList();
+            if (guests.Remove(actor) && (day.Count == 0 || day[^1].Conditions.Count > 0 || day[^1].ScheduleHour >= 0)) report.Problem($"{name} has nothing to do at some hours");
+            foreach (var package in day)
+                foreach (var place in Places(package))
+                    if (!plugins.Links.TryResolve<IPlacedGetter>(place, out var marker) || (((ISkyrimMajorRecordGetter)marker).MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0)
+                        report.Problem($"{package} leads to {place}, which is not a persistent reference");
+        }
+        foreach (var guest in guests) report.Problem($"{plugins.Records[guest]} has no day of their own");
+    }
+
+    static IEnumerable<FormKey> Places(IPackageGetter package) =>
+        package.Data.Values.OfType<IPackageDataLocationGetter>().Select(d => d.Location.Target).OfType<ILocationTargetGetter>().Select(t => t.Link.FormKey);
+
+    void CheckServices(IReadOnlyCollection<FormKey> staff)
+    {
+        foreach (var (placed, script) in scripted.Where(g => plugins.Sources.Extends(g.Key, "BSC_Service")).SelectMany(g => g))
+        {
+            var workers = script.Many("Workers");
+            if (workers.Except(staff).Any()) report.Problem($"{placed} needs someone who cannot be hired");
+            if (workers.Count > 0 && script.One("NobodyMessage").IsNull) report.Problem($"{placed} does not say who is missing");
+            if (script.Number("RestHours") > 0 && script.One("NotYetMessage").IsNull) report.Problem($"{placed} does not say when it can be used again");
+        }
+    }
+
+    // ---- Menus: one button per choice, then one to leave
+
+    void CheckMenus()
+    {
+        foreach (var (placed, script) in scripted["BSC_Contract"]) CheckMenu(placed, script, "Menu", 3);
+        foreach (var (placed, script) in scripted["BSC_Kitchen"])
+        {
+            CheckChoices(placed, script, script.Numbers("Prices").Count, script.Many("Meals").Count, script.Many("Dishes").Count);
+            if (script.Many("Dishes").Append(script.One("Laid")).Any(m => !PurchaseChecks.StartsDisabled(plugins, m))) report.Problem($"{placed}: a meal is served from the start");
+            if (script.Many("Dishes").Append(script.One("Laid")).Select(m => plugins.Followers[m].Count()).Distinct().Count() != 1) report.Problem($"{placed}: some plates are missing");
+        }
+        foreach (var (placed, script) in scripted["BSC_Harvest"]) CheckChoices(placed, script, script.Many("Crops").Count);
+        foreach (var (placed, script) in scripted["BSC_Carriage"]) CheckChoices(placed, script, script.Many("Destinations").Count);
+        foreach (var (placed, script) in scripted["BSC_BountyBook"]) CheckChoices(placed, script, script.Many("Holds").Count);
+        foreach (var (placed, script) in scripted["BSC_WarTable"])
+            CheckChoices(placed, script, script.Numbers("Needed").Count, script.Numbers("Days").Count, script.Numbers("Danger").Count, script.Many("Loot").Count);
+        foreach (var (placed, script) in scripted["BSC_Study"]) CheckStudy(placed, script);
+    }
+
+    void CheckStudy(IPlacedObjectGetter placed, IScriptEntryGetter script)
+    {
+        var menus = script.Many("Menus");
+        int skills = (int)script.Number("SkillsPerSchool");
+        if (script.Texts("Skills").Count != menus.Count * skills) report.Problem($"{placed}: the skills do not line up with the menus");
+        foreach (var menu in menus) CheckButtons(placed, menu, skills + 1);
+        if (menus.Count > 1) CheckMenu(placed, script, "SchoolMenu", menus.Count + 1);
+    }
+
+    void CheckChoices(IPlacedObjectGetter placed, IScriptEntryGetter script, params int[] choices)
+    {
+        if (choices.Distinct().Count() != 1) report.Problem($"{placed}: the lists of {script.Name} do not line up");
+        else CheckMenu(placed, script, "Menu", choices[0] + 1);
+    }
+
+    void CheckMenu(object owner, IScriptEntryGetter script, string property, int buttons) => CheckButtons(owner, script.One(property), buttons);
+
+    void CheckButtons(object owner, FormKey menu, int buttons)
+    {
+        var message = (IMessageGetter)plugins.Records[menu];
+        if (message.MenuButtons.Count != buttons) report.Problem($"{owner}: {message} has {message.MenuButtons.Count} buttons, not {buttons}");
+    }
+}

@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleWorks;
 
@@ -25,20 +26,40 @@ static class WorksWriter
         var wing = plugin.OwnCell(Rooms.Crafting.Cell);
 
         var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
-        var sections = Catalog.Sections.Select(sectionWriter.Write).ToList();
+        var sections = Catalog.Sections.ToDictionary(s => s.Key, sectionWriter.Write);
         var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing), new FreeSpace(wing, patches, cache));
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
+        var household = WriteHousehold(plugin, castle, hall, Rooms.Collections.OriginIn(hall), sections);
         var showroom = new ShowroomWriter(plugin, wing);
         var kinds = new KindWriter(plugin, cache, castle, showroom);
         showroom.Write(kinds.Controllers);
         kinds.Write();
 
         mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
-            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections), Scripts.Of("Merchants", merchants), Scripts.Of("Decors", kinds.Controllers.Values),
-                Scripts.Of("AllFree", plugin.AllFree))));
+            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Decors", kinds.Controllers.Values),
+                Scripts.Of("Household", household), Scripts.Of("AllFree", plugin.AllFree))));
         if (mod.Worldspaces.Any(w => w.SubCells.Count > 0)) throw new InvalidOperationException("exterior cells were pulled into the plugin");
 
         Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {kinds.Controllers.Count} kinds of decoration");
+    }
+
+    /// <summary>The rooms that do something, and everyone who lives there.</summary>
+    /// <returns>Quest of the household.</returns>
+    static FormKey WriteHousehold(PluginBuilder plugin, ISkyrimModGetter castle, Cell office, P3Float officeOrigin, IReadOnlyDictionary<string, FormKey> sections)
+    {
+        var rooms = new RoomWriter(plugin, castle);
+        rooms.Write(plugin.PlaceHidden(office, officeOrigin, "marker:Gone", "BSC_GoneMarker", true).FormKey);
+        var npcs = new NpcFactory(plugin);
+        var people = new PeopleWriter(plugin, rooms, npcs, office, officeOrigin, sections);
+        people.Write();
+        var guests = new GuestWriter(plugin, rooms, npcs, people, sections);
+        guests.Write();
+        var served = plugin.Global("glob:Served", "BSC_MealIsServed");
+        var household = new HouseholdWriter(plugin, rooms, people, guests, served);
+        household.Write();
+        new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin).Write();
+        rooms.CheckUses();
+        return household.Key;
     }
 
     public static FormKey QuestKey(FormKeyStore keys) =>

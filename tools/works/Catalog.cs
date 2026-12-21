@@ -17,23 +17,24 @@ static class Catalog
 
     public static readonly Section[] Sections =
     {
-        new("DiningHall", "Dining Hall", 15000, "The dining hall was never finished. The masons are ready to start.",
+        new("CompanyHall", "Company Hall", 4000,
+            "The old baths under the throne room are sealed. The masons would drain them and fit out a hall where people come to be hired.",
+            new[] { Door("22EC84", 4000, 1753, 0) }),
+        new("DiningHall", "Dining Hall", 15000,
+            "The dining hall was never finished, nor its kitchen, its library and its baths. The masons are ready to start.",
             new[] { Door("257601") }),
+        new("GuestsWest", "West Guest Rooms", 4000, "Five rooms with a bed each, for guests who pay for their stay.", new[] { Door("94D330", -1400, -2836, 0) }),
+        new("GuestsEast", "East Guest Rooms", 4000, "Five more rooms with a bed each, for guests who pay for their stay.", new[] { Door("95C689", 1400, -2836, 0) }),
         new("PrivateChambers", "Private Chambers", 12000,
-            "The upper floor is still bare. The masons would build the chambers of the lord and their guests.",
+            "The upper floor is still bare. The masons would build bedrooms for me and my family, with room to store what we own.",
             new[] { Door("243154", 4000, 730, 0), Door("243155", 4000, 2777, 0), Door("659987") }),
-        new("Underkeep", "Underkeep", 10000, "The cellars under the keep have to be dug out and shored up.",
+        new("Underkeep", "Underkeep", 10000, "The cellars under the keep have to be dug out and shored up: a war room to send expeditions from, and beds for six.",
             new[] { Door("257CA4") }),
-        new("ArmoryPool", "Armory Pool", 10000,
-            "The east wing of the armory is a shell. The masons would dig the pool and lay the marble.",
-            new[] { Door("B3F0F1", 1500, 1024, 248) }),
-        new("Garden", "Garden", 8000, "The garden lies fallow. It needs soil, walls and a greenhouse.",
+        new("Garden", "Garden", 8000, "The garden lies fallow. With soil, walls and a greenhouse, a gardener could fill a basket every day.",
             new[] { Door("177A79"), Door("243158") }),
-        new("GuardHouse", "Guard House", 8000, "The guards have no quarters yet.", new[] { Door("1A5569") }),
-        new("Baths", "Baths", 6000, "The baths need water, pipes and tiles.", new[] { Door("22EC84", 4000, 1753, 0) }),
-        new("Stables", "Stables", 3000, "The stables have a roof and nothing else.", new[] { Door("1A556A") }),
-        new("Gatehouse", "Gatehouse", 2500, "The gatehouse stands empty.", new[] { Door("8733E7") }),
-        new("Jail", "Jail", 2500, "The cells have no bars.", new[] { Door("8733EB") }),
+        new("GuardHouse", "Guard House", 8000, "The guards have no quarters yet, and nobody has a yard to train in.", new[] { Door("1A5569") }),
+        new("Stables", "Stables", 3000, "The stables have a roof and nothing else: no carriage, and no beds for the hands.", new[] { Door("1A556A") }),
+        new("Gatehouse", "Gatehouse", 2500, "The gatehouse stands empty. An envoy could settle my bounties from there.", new[] { Door("8733E7") }),
     };
 
     static Gate Door(string id) => new(id + Castle);

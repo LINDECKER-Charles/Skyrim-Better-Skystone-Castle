@@ -232,6 +232,27 @@ public class CastleReferenceTests
     static bool Changed(string problem) => problem.Contains("belongs to the castle and changed");
 
     [Fact]
+    public void A_package_of_the_castle_may_wait_for_a_section() => Assert.Empty(Compare(Restrict));
+
+    [Fact]
+    public void A_package_is_given_back()
+    {
+        Restrict();
+        Assert.Contains(castle.Main.Packages, p => p.FormKey == castle.Habit);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.Packages, p => p.FormKey == castle.Habit);
+    }
+
+    [Fact]
+    public void Another_change_to_a_package_is_reported()
+    {
+        Assert.Contains(Compare(() => { Restrict(); castle.Main.Packages.Single(p => p.FormKey == castle.Habit).ScheduleHour = 3; }), Changed);
+        Assert.Contains(Compare(() => castle.Main.Packages.Single(p => p.FormKey == castle.Habit).Conditions.RemoveAt(0)), Changed);
+    }
+
+    void Restrict() => castle.Builder.Restrict(castle.Habit, castle.Builder.WhenOwned("SectionCellar"));
+
+    [Fact]
     public void Moving_it_is_reported() =>
         Assert.Contains(Compare(() => ((PlacedObject)castle.Builder.Borrow(castle.Lamp, Marker)).Placement.Position = default), Changed);
 
@@ -349,7 +370,7 @@ public class CatalogTests
     [Fact]
     public void Everything_has_a_name_of_its_own_and_a_price()
     {
-        var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
+        var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(People.All.Select(p => (p.Key, p.Price))).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
             .Concat(Decorations.All.Select(k => (k.Key, k.Price))).ToList();
         Assert.Equal(sold.Count, sold.Select(s => s.Key).Distinct().Count());
         Assert.All(sold, s => Assert.True(s.Price > 0, s.Key));
@@ -360,6 +381,42 @@ public class CatalogTests
     {
         var doors = Catalog.Sections.SelectMany(s => s.Gates).Select(g => g.Door).ToList();
         Assert.Equal(doors.Count, doors.Distinct().Count());
+    }
+
+    [Fact]
+    public void Everyone_for_hire_expects_a_wage_and_waits_for_a_section_that_exists()
+    {
+        var sections = Catalog.Sections.Select(s => s.Key).ToHashSet();
+        Assert.All(People.All, p => Assert.True(p.Wage > 0, p.Key));
+        Assert.All(People.All.Where(p => p.Quarters != null), p => Assert.Contains(p.Quarters, sections));
+        Assert.All(People.Adventurers, p => Assert.Contains(p.Home, sections));
+        Assert.Equal(People.All.Where(p => p.Reference == null).Select(p => p.Key).Order(), People.Newcomers.Select(p => p.Key).Order());
+    }
+
+    [Fact]
+    public void Everyone_for_hire_has_a_page_on_the_boards()
+    {
+        var hall = Layout.Read<Layout.Room[]>("rooms").Single(r => r.Key == "CompanyHall");
+        Assert.Equal(People.All.Select(p => "page:" + p.Key).Order(), hall.Uses.Select(u => u.Key).Where(k => k.StartsWith("page:")).Order());
+    }
+
+    [Fact]
+    public void A_guest_room_has_a_section_and_several_guests_to_choose_from()
+    {
+        var rooms = Layout.Read<Layout.GuestRoom[]>("guests");
+        Assert.All(rooms, r => Assert.Contains(r.Section, Catalog.Sections.Select(s => s.Key)));
+        Assert.All(rooms, r => Assert.InRange(r.Guests.Length, 2, MostButtons - 2));
+        var names = rooms.SelectMany(r => r.Guests).Select(g => g.Name).ToList();
+        Assert.Equal(names.Count, names.Distinct().Count());
+        Assert.All(rooms.SelectMany(r => r.Guests), g => Assert.True(g.Rent > 0 && g.GiftCount > 0, g.Name));
+    }
+
+    [Fact]
+    public void Every_choice_of_a_service_fits_in_a_message_box()
+    {
+        Assert.All(new[] { Services.Dishes.Length, Services.Crops.Length, Services.Holds.Length, Services.Expeditions.Length, Services.Schools.Length }, n => Assert.InRange(n, 1, MostButtons - 1));
+        Assert.All(Services.Schools, s => Assert.Equal(Services.Combat.Skills.Length, s.Skills.Length));
+        Assert.All(Services.Expeditions, e => Assert.InRange(e.Needed, 1, People.Adventurers.Length));
     }
 
     /// As built, each style, none, and a button to leave.

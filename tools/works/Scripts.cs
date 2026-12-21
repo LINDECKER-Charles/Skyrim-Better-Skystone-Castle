@@ -31,6 +31,20 @@ static class Scripts
 
     public static ScriptProperty Of(string name, string value) => new ScriptStringProperty { Name = name, Flags = Edited, Data = value };
 
+    public static ScriptProperty Of(string name, IEnumerable<int> values)
+    {
+        var property = new ScriptIntListProperty { Name = name, Flags = Edited };
+        property.Data.AddRange(values);
+        return property;
+    }
+
+    public static ScriptProperty Of(string name, IEnumerable<string> values)
+    {
+        var property = new ScriptStringListProperty { Name = name, Flags = Edited };
+        property.Data.AddRange(values);
+        return property;
+    }
+
     public static VirtualMachineAdapter Attach(string script, params ScriptProperty[] properties)
     {
         var adapter = new VirtualMachineAdapter { Version = 5, ObjectFormat = 2 };
