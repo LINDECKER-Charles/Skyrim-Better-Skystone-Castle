@@ -8,7 +8,7 @@
 | Permissions | Upload forbidden; modification, asset use and forks require the author's permission (full quotes in [`../nexus/permissions.md`](../nexus/permissions.md), checked 2026-12-20) |
 | Role | Required master of `BetterSkystoneCastle.esp` |
 | What we use | Its cells, objects and NPCs as the base we override. Nothing of its files is shipped |
-| Patch strategy | Our plugin overrides selected records (moves, additions, replacements); never edit or save into `SkystoneCastle.esp`. Rooms to be built are closed by boards of ours, its doors are not edited ([castle works](../CASTLE-WORKS.md)) |
+| Patch strategy | Our plugin overrides selected records (moves, additions, replacements); never edit or save into `SkystoneCastle.esp`. Rooms to be built are closed by boards of ours, its doors are not edited ([castle works](../CASTLE-WORKS.md)). Its people are shown or hidden, and get their day from our quest; their NPC records are not edited ([household](../HOUSEHOLD.md)) |
 | Compatibility | Located outside Whiterun near Secunda's Kiss; other Whiterun-area castles list it as incompatible. Needs Hearthfire multiple adoptions and the Bless Home spell to move children in. Known issues: dark interiors, no Lux patch, flickering garden-room stairs, SexLab beds ([research](../research/skystone-castle.md)) |
 | Credit text | Lazz: Skystone Castle SE (nexusmods.com/skyrimspecialedition/mods/2323), the home this mod builds on |
 | Status | Required master (patch model) |

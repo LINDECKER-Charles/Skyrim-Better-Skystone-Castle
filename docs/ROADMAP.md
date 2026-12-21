@@ -37,14 +37,23 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 
 Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
 
-- [x] Ten sections to build, six merchants to hire, thirteen decoration styles to buy
-- [x] A decoration ledger in each room of the hall and of the wing, with a trial before paying
-- [ ] Ledgers for the other rooms of Skystone Castle
+- [x] Ten sections to build, six merchants to hire
+- [x] Showroom: ten kinds of decoration for the whole castle, bought in one place
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
-- [ ] Rework the sections one by one: fewer empty spaces, stages inside a section
+- [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
-- [ ] Tie the inhabitants of the castle to the sections they live in
+- [x] Tie the inhabitants of the castle to the sections they live in
+
+### Household
+
+Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) and 14 (map room) of M2, and part of 5 (trainers) and 7 (travel).
+
+- [x] Company Hall: 30 people for hire, wages, strongbox and accounts
+- [x] Ten guest rooms: 30 guests who pay rent, leave gifts and walk around the castle
+- [x] Meals ordered from the chef and served at the table; baths, study, training, harvest, carriage, bounties, expeditions
+- [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, wages after a long absence
+- [ ] Balance: prices, wages, rents, chances of the expeditions
 
 ## M2 - Services
 

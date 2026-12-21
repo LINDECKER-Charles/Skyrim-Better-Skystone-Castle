@@ -10,7 +10,8 @@ rooms, and a curated aggregation of existing mods (each one required or patched,
 
 > **Status: pre-alpha.** There is no release. First content: the [Collection Hall](docs/mods/collections.md), a new room that displays
 > what you collected from six mods, plus a map of your Skyshards, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
-> sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
+> sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
+> [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, and a use for every room. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
 
 ## Permissions notice
 
@@ -27,6 +28,8 @@ If he objects, the project complies.
 - **Merchants and services**: general goods, blacksmith, alchemist, spell vendor, books, fence, trainers.
 - **Crafting**: every station in one [wing](docs/CRAFTING-WING.md), with its materials next to it.
 - **Progress**: a castle that starts small. The player pays for each section, hires the merchants and buys the [decorations](docs/CASTLE-WORKS.md).
+- **A castle that works**: no room is only there to be looked at. A [household](docs/HOUSEHOLD.md) of 30 people to hire, guests in ten rooms, meals served at
+  the table, training, study, expeditions, harvests, a carriage and an envoy for the bounties.
 - **Storage**: one cart that sorts everything into the containers of each room. Each container shows what it holds.
 - **Collections**: museum-style displays and patches for collectible mods.
 - **Aggregation**: reuse existing mods instead of reinventing them; one page per mod in [`docs/mods/`](docs/mods/README.md).
@@ -66,7 +69,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Crafting wing](docs/CRAFTING-WING.md) · [Castle works](docs/CASTLE-WORKS.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Creation Kit guide](docs/CREATION-KIT-GUIDE.md) · [Roadmap](docs/ROADMAP.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Crafting wing](docs/CRAFTING-WING.md) · [Castle works](docs/CASTLE-WORKS.md) · [Household](docs/HOUSEHOLD.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Creation Kit guide](docs/CREATION-KIT-GUIDE.md) · [Roadmap](docs/ROADMAP.md) ·
 [Research: Skystone Castle](docs/research/skystone-castle.md) · [Research: features](docs/research/features.md) ·
 [Contributing](.github/CONTRIBUTING.md)
 

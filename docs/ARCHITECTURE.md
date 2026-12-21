@@ -177,8 +177,10 @@ undoing is the same operation as buying, and a state half applied is repaired by
 - No door of Skystone Castle is edited. Doors that load a cell are blocked by script. Inner doors are not persistent, so no script can
   hold them: the boards alone close them.
 - Boards outside need an override of the Tamriel worldspace record, copied unchanged from the master.
-- About a hundred pieces of the hall and of the wing now have an enable parent: they are the starting style of their slot.
-- The style chosen for a room is a script variable of its slot, not a global: 58 slots would make as many globals that nothing else reads.
+- Every decorative piece of Skystone Castle, of the hall and of the wing has an enable parent: thousands of references of the castle are overridden. A mod
+  that moves the same pieces conflicts with ours.
+- Decorations are sold by kind for the whole castle, not by room: one decision for the player, ten globals instead of one per room, and one room
+  that sells them instead of a lectern everywhere. The price is that two rooms cannot have different styles.
 - The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
 
 **Alternatives.** Stages of a quest (they only go forward: no undoing); one script per door with its own state (nothing to list in the
@@ -188,6 +190,28 @@ menu, and states that can contradict each other); locks on the doors (the player
 the rooms are still being rebuilt on other branches. So, unlike the scripts of the hall and of the wing, the one that writes the works
 is versioned ([`tools/works`](../tools/works/README.md)): it finds the carpets, banners, plants and chandeliers by what they are, and
 places everything from them. After a merge that changed the rooms, it takes the works out and writes them again with the same FormIDs.
+
+## 9. Household: aliases, objects to activate, accounts settled on demand
+
+**Decision (2026-12-21).** Every room does something for the player ([`HOUSEHOLD.md`](HOUSEHOLD.md)). People are hired with the
+mechanism of decision 8. Their day comes from packages on the aliases of one quest. The player talks to objects, not to people.
+
+**Why.**
+- *Aliases*: the NPC records of Skystone Castle stay untouched, so a mod that changes faces or outfits does not conflict. Packages on
+  an alias win over the ones of the NPC, and go away with the quest.
+- *Objects and message boxes*: new dialogue would have no voice. The base game itself uses boards, books and ledgers this way.
+- *Accounts settled on demand*: no script runs while the player is away. The days gone by are counted when it matters, so a long absence
+  costs nothing and cannot be missed. The kitchen and the expeditions do set a timer, and catch up when it was missed.
+
+**Trade-offs.**
+- 58 placed references of people and guests are persistent, on or off.
+- A message box holds ten buttons: no list is longer than nine choices.
+- New people only live where Skystone Castle has a navigation mesh. The hall, the wing and the showroom stay without them.
+- Vanilla followers: the housecarl and the adventurers use the faction and the words of the base game. The mod never disables someone who follows the player.
+- The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
+
+**Alternatives.** A quest per person (thirty quests to keep in step); a daily update that pays the wages (runs forever, drifts, and has to be
+repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).
 
 ## Known limitations
 
