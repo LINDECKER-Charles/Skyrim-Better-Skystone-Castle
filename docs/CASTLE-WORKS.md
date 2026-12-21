@@ -103,6 +103,7 @@ new pieces, then add the new reference to `BSC_WorksQuest` (and to its slot for 
 - **Existing save**: every section locks the first time the save is loaded with this version, and the merchants leave. Load it in a room that stays open. The
   configuration menu gives back what the save already had.
 - The people who live in the castle are not tied to the sections: they may stand in front of the boards of a room they want to reach.
+- Elyna Geles, the blacksmith of Skystone Castle, already trades in the armory, which is open from the start. She stays there for free.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still
   need the key of the house, which comes with the castle.
 - A section is all or nothing for now: its rooms are the finished ones of Skystone Castle.
