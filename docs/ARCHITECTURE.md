@@ -147,6 +147,8 @@ never needs a new script.
   only know the items of the game.
 - The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.
 - Sorting is a script loop: a very full chest takes a moment.
+- The wing replaces the workshop of the armory: 27 references of Skystone Castle are initially disabled. A mod that edits the same
+  references conflicts with ours. Disabling them, instead of deleting them, keeps the change reversible and other plugins safe.
 
 **Alternatives.** General Stores (its author's permission is needed to use its assets, see [its page](mods/general-stores.md)); SLID with an INI
 preset ([research](research/features.md#3-storage-and-sorting); it adds SLID, SkyUI and Address Library to the requirements); a FormList per kind of item (every mod item missing until

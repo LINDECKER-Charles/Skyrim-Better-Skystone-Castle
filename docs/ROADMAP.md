@@ -27,6 +27,7 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [x] Six rooms around a central hall, door in the armory
 - [x] Sorting chest with 40 containers, one bookcase per school of magic
 - [x] One merchant per room, with a register that hands over the materials
+- [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Navmesh of the wing (Creation Kit)
 - [ ] Atronach Forge, fence, craft from storage
