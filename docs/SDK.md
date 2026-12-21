@@ -88,7 +88,8 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 5. Run `.\tools\build.ps1`: it rebuilds the plugins and compiles the scripts into `work\Data`.
 6. **In MO2**: refresh (F5), enable `Better Skystone Castle [dev]`, and place it after Skystone Castle SE. In the plugin list, tick
    `BetterSkystoneCastle.esp` and the [collection patches](mods/collections.md) of the mods you have. A patch whose mod
-   is missing must stay unticked: the game does not start with a missing master.
+   is missing must stay unticked: the game does not start with a missing master. `BetterSkystoneCastle.esp` loads after
+   `SkystoneCastle.esp` and **before** its patches (MO2 may list the patches first: drag it above them).
 7. **Register the executables**: SKSE, SSEEdit (`SSEEdit64.exe`), NifSkope, LOOT, and "Creation Kit (CKPE)" (binary
    `ckpe_loader.exe`, not `CreationKit.exe`; working directory `<game>`).
 8. Follow the [beginner's guide](CREATION-KIT-GUIDE.md) for a first edit, then run `.\tools\sync.ps1`.
