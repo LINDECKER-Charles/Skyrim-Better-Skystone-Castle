@@ -16,8 +16,9 @@ register and a chest: **a player who has the mod enables the patch, and that par
 
 ## In game
 
-- **Every collectible has its own spot**, marked by a pale stone cast of the piece itself. Activate it while carrying the piece:
-  *Place Bee Snowglobe*. The cast gives way to the real thing.
+- **Every collectible has its own spot**, marked by a glass cast of the piece itself. Activate it while carrying the piece:
+  *Place Bee Snowglobe*. The cast gives way to the real thing. The glass is see-through with
+  [powerofthree's Papyrus Extender](papyrus-extender.md), opaque without it.
 - **Register** (book on a lectern): place every piece I carry at once, take everything back, show or hide the missing pieces.
 - **Chest** next to it: whatever is inside is on display. It can also be filled by hand.
 - **A displayed piece**: activate it to take it back, its cast returns. A book opens instead.
@@ -33,10 +34,13 @@ item is moved into it, so tempering and enchantments are kept. The visible piece
 ([`BSC_CollectionPiece`](../../scripts/Source/BSC_CollectionPiece.psc)) that reuses the item's name and mesh path, placed
 in advance and disabled until its item is in the chest.
 
-The stone cast ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
+The cast ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
 opposite state: the game itself shows one or the other, and no script has to keep them in step. It uses the mesh of the item with
 other textures, all from the base game (`BSC_CastStone`, `BSC_CastClear`, `BSC_CastDark`): no file of the original mod is
 copied. Glass stays glass, leaves and glows are hidden.
+
+A texture cannot make a mesh see-through: [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc) copies the material of a glass template,
+hidden behind the walls, onto every shape that wears `BSC_CastStone`. Without Papyrus Extender that texture is what the player sees.
 
 The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
@@ -82,7 +86,8 @@ no longer line up.
 
 ## Limits
 
-- The chapels and the stone casts have not been tested in game yet.
+- The chapels and the glass casts have not been tested in game yet.
+- Some soil and fish of More Colorful Collectibles stay opaque inside their glass cast: see [Papyrus Extender](papyrus-extender.md#notes).
 - A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
   not, type `coc BSC_CollectionHall` in the console.
 - The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.

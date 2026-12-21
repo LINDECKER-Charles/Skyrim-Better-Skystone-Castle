@@ -7301,6 +7301,26 @@ Persistent:
     Position: 8192, 7940, 8192
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
+  FormKey: 000F03:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 536871936
+  EditorID: BSC_PlainTemplateRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - 0x20000000
+  Base: 000F01:BetterSkystoneCastle.esp
+  Placement:
+    Position: 5792, 8000, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 000F04:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 536871936
+  EditorID: BSC_GlassTemplateRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - 0x20000000
+  Base: 000F02:BetterSkystoneCastle.esp
+  Placement:
+    Position: 5792, 7744, 8192
+- MutagenObjectType: PlacedObject
   FormKey: 020003:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_SectionDiningHallRef

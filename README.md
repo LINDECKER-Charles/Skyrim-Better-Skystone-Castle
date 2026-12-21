@@ -43,6 +43,7 @@ If he objects, the project complies.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
 - [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing and for the VIP Quarters.
 - Optional: [SkyUI](docs/mods/skyui.md), for the configuration menu.
+- Optional: [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), for see-through glass on the empty places of the Collection Hall.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
 
 ## Development quick start

@@ -49,7 +49,7 @@ Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`Crea
 
 (*) Pas encore vérifié sur la version actuelle du Creation Kit. Corriger ce tableau après essai.
 
-Un collectible et son moulage de pierre sont deux références, au même endroit exactement : un clic n'en prend qu'une. Choisis
+Un collectible et son moulage de verre sont deux références, au même endroit exactement : un clic n'en prend qu'une. Choisis
 les deux dans la liste de Cell View, où leurs noms se suivent : clic sur `BSC_WOD_...`, puis Ctrl + clic sur `BSC_WOD_...Spot`
 (*). Déplace-les ensuite ensemble.
 Même règle pour le coffre d'une collection et son repère (`BSC_<TAG>_ChestSpot`) : le jeu remet le coffre sur le repère.

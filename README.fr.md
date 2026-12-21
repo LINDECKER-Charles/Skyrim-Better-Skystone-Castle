@@ -43,6 +43,7 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - Facultatif : les mods exposés dans la salle des collections, chacun avec [son patch](docs/mods/collections.md).
 - [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat et pour le quartier VIP.
 - Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration.
+- Facultatif : [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), pour un verre transparent sur les emplacements vides de la salle des collections.
 - Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
 
 ## Démarrage développeur

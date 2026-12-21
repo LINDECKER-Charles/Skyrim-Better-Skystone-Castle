@@ -1,5 +1,5 @@
 ScriptName BSC_CollectionSpot Extends ObjectReference
-{Empty place of a collectible, shown as a stone cast of it: activating it puts the collectible the player carries on
+{Empty place of a collectible, shown as a glass cast of it: activating it puts the collectible the player carries on
 display. The spot is enabled only while its piece is not (opposite enable parent), so the two never show together.}
 
 Form Property Item Auto
@@ -9,13 +9,18 @@ BSC_CollectionVault Property Vault Auto
 Message Property NotCarriedMessage Auto
 
 Event OnLoad()
-	BSC_Hall.Freeze(Self)
+	Prepare()
 EndEvent
 
 ; OnLoad may not fire again when the player comes back to a cell still held in memory.
 Event OnCellAttach()
-	BSC_Hall.Freeze(Self)
+	Prepare()
 EndEvent
+
+Function Prepare()
+	BSC_Hall.Freeze(Self)
+	BSC_Glass.Glaze(Self)
+EndFunction
 
 Event OnActivate(ObjectReference akActionRef)
 	Actor Player = Game.GetPlayer()

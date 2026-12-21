@@ -1,0 +1,12 @@
+FormKey: 000F01:BetterSkystoneCastle.esp
+EditorID: BSC_PlainTemplate
+ObjectBounds:
+  First: -8, -8, -8
+  Second: 8, 8, 8
+Model:
+  File: Clutter\Quest\TGHorkerScrimshawStatic.nif
+  AlternateTextures:
+  - Name: HorkerScrimshaw:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -20,6 +20,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [SKSE64](skse64.md) | SKSE team | Required by the [crafting wing](../CRAFTING-WING.md), by the [VIP Quarters](../HOUSEHOLD.md#vip-quarters) and by SkyUI | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
 | [Nether's Follower Framework](nethers-follower-framework.md) | netherworks | Its followers can be sent to the VIP Quarters, optional | integrated |
+| [powerofthree's Papyrus Extender](papyrus-extender.md) | powerofthree | Glass of the empty places of the hall, optional | integrated |
 
 The collection patches share one design: [`collections.md`](collections.md).
 

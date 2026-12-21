@@ -72,7 +72,7 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 - **Cathedral Assets Optimizer** (Nexus, id not verified): optional, for packaging meshes, textures and archives.
 - Papyrus sources of **SKSE** are needed in `<game>\Data\Scripts\Source` (they come with the SKSE64 archive): SKSE extends the vanilla
   scripts themselves, which a stub cannot do. `build.ps1` imports them before the vanilla ones.
-- Papyrus sources of SkyUI are **not** needed: `scripts/Stubs/` declares the few members of other mods' scripts that we call. A stub is only imported: never put a compiled one in `Data`, it would replace the real script.
+- Papyrus sources of SkyUI and of Papyrus Extender are **not** needed: `scripts/Stubs/` declares the few members of other mods' scripts that we call. A stub is only imported: never put a compiled one in `Data`, it would replace the real script.
 - **Address Library bin for CK 1.6.1378.1**: ships with the CKPE repository (`Database/SSE/CKPEBins`); see the CKPE docs
   if the CK reports a missing database.
 - Not installed on purpose: Pyro (Python tool, no release).
