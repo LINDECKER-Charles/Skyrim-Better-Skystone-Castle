@@ -80,12 +80,12 @@ sealed class ServiceWriter
     void LayTable(FormKey kitchen, FormKey laid, IReadOnlyList<FormKey> dishes)
     {
         var cell = rooms.CellOf("DiningHall");
-        var activator = plugin.Activator("plate", "BSC_Plate", "Meal", "Eat", null);
+        var activator = plugin.BoxActivator("plate", "BSC_Plate", "Meal", "Eat", PlateBox);
         var spots = rooms.Plates("DiningHall");
         for (int seat = 0; seat < spots.Count; seat++)
         {
             var spot = spots[seat];
-            var box = plugin.PlaceBox(cell, "DiningHall:" + spot.Key, activator, spot.Position + PlateMiddle, PlateBox, 0, BoxLayer.Trigger);
+            var box = plugin.PlaceBox(cell, "DiningHall:" + spot.Key, activator, spot.Position + PlateMiddle, PlateBox, 0, BoxLayer.Click);
             box.EnableParent = PluginBuilder.Follow(laid);
             box.VirtualMachineAdapter = Scripts.Attach("BSC_Plate", Scripts.Of("Kitchen", kitchen));
             foreach (var (dish, marker) in Services.Dishes.Zip(dishes))

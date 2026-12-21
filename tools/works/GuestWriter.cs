@@ -61,8 +61,8 @@ sealed class GuestWriter
         var plaque = rooms.Use(Hall, $"room:{number}");
         rooms.PlaceUse(Hall, plaque);
         var key = rooms.PlaceUse(Hall, rooms.Use(Hall, $"key:{number}"), persistent: true);
-        var activator = plugin.Activator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", null);
-        var control = plugin.PlaceBox(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueMiddle, PlaqueBox, 0, BoxLayer.Trigger, persistent: true);
+        var activator = plugin.BoxActivator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", PlaqueBox);
+        var control = plugin.PlaceBox(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueMiddle, PlaqueBox, 0, BoxLayer.Click, persistent: true);
         control.VirtualMachineAdapter = Scripts.Attach("BSC_GuestRoom",
             Scripts.Of("Quarters", sections[room.Section]), Scripts.Of("NoQuartersMessage", people.NoQuarters(room.Section)), Scripts.Of("Guests", guests),
             Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Spendings", room.Guests.Select(g => g.Spending)), Scripts.Of("Tips", room.Guests.Select(g => g.Tip)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),

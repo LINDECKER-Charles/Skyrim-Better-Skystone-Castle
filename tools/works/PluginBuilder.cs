@@ -8,13 +8,16 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleWorks;
 
-/// <summary>What a box without a model stops.</summary>
+/// <summary>Collision layer of a box without a model: what meets it.</summary>
 enum BoxLayer : uint
 {
-    /// <summary>Nothing: the player can point at it.</summary>
-    Trigger = 15,
+    /// <summary>L_NONCOLLIDABLE, the layer of the click boxes of the base game: only the crosshair (L_ITEMPICKER) meets it.</summary>
+    Click = 15,
 
-    /// <summary>The way of the people of the castle, not the player.</summary>
+    /// <summary>L_TRIGGER: the player (L_CHARCONTROLLER) walks into it, the crosshair goes through it.</summary>
+    Enter = 12,
+
+    /// <summary>L_NAVCUT: the way of the people of the castle, not the player.</summary>
     Path = 49,
 }
 
@@ -28,6 +31,9 @@ sealed class PluginBuilder
 
     /// <summary>Base of the boxes that keep people away.</summary>
     static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
+
+    /// <summary>Colour of the boxes in the Creation Kit, the one of the base game.</summary>
+    static readonly System.Drawing.Color BoxColor = System.Drawing.Color.FromArgb(0, 204, 76, 51);
 
     readonly SkyrimMod mod;
     readonly FormKeyStore keys;
@@ -134,10 +140,24 @@ sealed class PluginBuilder
     }
 
     /// <summary>Activator that looks like another object.</summary>
-    /// <param name="like">Null for a mere box, to be placed over something that is already there.</param>
-    public FormKey Activator(string name, string editorId, string title, string verb, FormKey? like) => like is { } key
-        ? Activator(name, editorId, title, verb, ModelOf(key), Find<IObjectBoundedGetter>(key).ObjectBounds.DeepCopy())
-        : Activator(name, editorId, title, verb, (Model)null, new ObjectBounds());
+    public FormKey Activator(string name, string editorId, string title, string verb, FormKey like) =>
+        Activator(name, editorId, title, verb, ModelOf(like), Find<IObjectBoundedGetter>(like).ObjectBounds.DeepCopy());
+
+    /// <summary>Activator without a model, written like the boxes of the base game. Placed with <see cref="PlaceBox"/>: over something that is
+    /// already there for the player to point at, or as a volume to walk into.</summary>
+    /// <param name="title">Null for a volume that nobody points at, with <paramref name="verb"/>.</param>
+    /// <param name="size">Size of the boxes placed with it.</param>
+    public FormKey BoxActivator(string name, string editorId, string title, string verb, P3Float size)
+    {
+        short x = Half(size.X), y = Half(size.Y), z = Half(size.Z);
+        var key = Activator(name, editorId, title, verb, (Model)null, Bounds((short)-x, (short)-y, (short)-z, x, y, z));
+        var box = mod.Activators[key];
+        box.MarkerColor = BoxColor;
+        box.Flags = 0;
+        return key;
+
+        static short Half(float extent) => (short)Math.Ceiling(extent / 2);
+    }
 
     /// Without the list of its textures: its format is the one of the version that the record was saved with.
     Model ModelOf(FormKey key)
@@ -226,12 +246,14 @@ sealed class PluginBuilder
     public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
         PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
 
-    /// <summary>Box without a model: what the player points at on a board, or what stops someone.</summary>
+    /// <summary>Box without a model: what the player points at on a board, walks into, or what stops someone.</summary>
     /// <param name="at">Middle of the box.</param>
+    /// <param name="size">Whole size: the file keeps half of it.</param>
     public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer, bool persistent = false)
     {
         var box = Place(cell, name, piece, at, new(0, 0, turn), persistent: persistent);
-        box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = .25f };
+        // Unknown: 0.15 on every box of the base game.
+        box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = BoxColor, Unknown = .15f };
         box.CollisionLayer = (uint)layer;
         return box;
     }

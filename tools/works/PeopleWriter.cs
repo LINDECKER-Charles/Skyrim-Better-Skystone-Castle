@@ -87,9 +87,9 @@ sealed class PeopleWriter
     {
         var page = rooms.Use(Hall, "page:" + person.Key);
         rooms.PlaceUse(Hall, page);
-        var activator = plugin.Activator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", null);
+        var activator = plugin.BoxActivator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", PageBox);
         var menu = plugin.Message("BSC_MenuPerson" + person.Key, person.Duties, person.Title, "Send for them", "End the contract", "Leave");
-        plugin.PlaceBox(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageMiddle, PageBox, 0, BoxLayer.Trigger).VirtualMachineAdapter =
+        plugin.PlaceBox(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageMiddle, PageBox, 0, BoxLayer.Click).VirtualMachineAdapter =
             Scripts.Attach("BSC_Contract", Scripts.Of("Person", control), Scripts.Of("Menu", menu), Scripts.Of("MeetingPlace", rooms.Marker(Hall, "meeting")), Scripts.Of("AwayMessage", away));
     }
 
