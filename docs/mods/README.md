@@ -9,7 +9,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | Mod | Author | Role | Status |
 |---|---|---|---|
 | [Skystone Castle SE](skystone-castle.md) | Lazz | Base mod, required master | required |
-| [General Stores](general-stores.md) | Harvey2112, Draco1122 | Auto-sorting storage, candidate | candidate |
+| [General Stores](general-stores.md) | Harvey2112, Draco1122 | Auto-sorting storage, not used by the crafting wing | candidate |
 | [More Colorful Collectibles](more-colorful-collectibles.md) | Mentha | Collection patch `BetterSkystoneCastle-MoreColorfulCollectibles.esp` | integrated |
 | [HP Lovecraft Books (SSE)](lovecraft-books.md) | stabtown (uploaded by DanielKelly1978) | Collection patch `BetterSkystoneCastle-LovecraftBooks.esp` | integrated |
 | [World of Ducky](world-of-ducky.md) | treboy and dae (uploaded by daedaddy) | Collection patch `BetterSkystoneCastle-WorldOfDucky.esp` | integrated |
@@ -17,7 +17,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | Kelretu | Collection patch `BetterSkystoneCastle-HearthfireDolls.esp` | integrated |
 | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | clintmich, Icecreamassassin, SirJesto | Collection patch `BetterSkystoneCastle-UniqueTreasures.esp` | integrated |
 | [Skyshards](skyshards.md) | Deadmano | Collection patch `BetterSkystoneCastle-Skyshards.esp` | integrated |
-| [SKSE64](skse64.md) | SKSE team | Needed by SkyUI, optional | integrated |
+| [SKSE64](skse64.md) | SKSE team | Required by the [crafting wing](../CRAFTING-WING.md) and by SkyUI | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
 
 The collection patches share one design: [`collections.md`](collections.md).

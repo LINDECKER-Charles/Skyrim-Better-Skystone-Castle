@@ -15,5 +15,7 @@
 
 ## Notes
 
+- The [crafting wing](../CRAFTING-WING.md) sorts with its own rules into containers of its own: it neither uses nor changes the
+  General Stores chest that a patch may add to the armory.
 - Inspect `GSSkystoneCastlePatch.esp` in xEdit (read-only) to learn which containers it adds before deciding.
 - Hearthfire Automated Storage (LE 25154) requires General Stores v2.3: not relevant unless we port Hearthfire logic.
