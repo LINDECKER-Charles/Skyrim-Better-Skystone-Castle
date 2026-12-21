@@ -23,6 +23,9 @@ local.settings.json
 *.esp.save.*
 *.esm.save.*
 *.esl.save.*
+!plugins/**/*.esp/
+!plugins/**/*.esm/
+!plugins/**/*.esl/
 
 # Local working folder: downloads, BSA extractions, other authors' files (never published)
 /local/*
