@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 23, 22, 66
 Name:
   TargetLanguage: English
-  Value: Gems and Coin
+  Value: Gems
 Model:
   File: Clutter\Containers\SafeandLock01.nif
   Data: 0x020000000300000000000000D60C022F64647300B3B82494740CFD4964647300B3B824946BBB96D164647300262C333B

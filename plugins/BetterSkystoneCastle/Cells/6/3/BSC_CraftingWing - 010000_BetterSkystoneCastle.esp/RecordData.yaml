@@ -555,8 +555,6 @@ Persistent:
         - Name: ''
           Object: 01018D:BetterSkystoneCastle.esp
         - Name: ''
-          Object: 0101AD:BetterSkystoneCastle.esp
-        - Name: ''
           Object: 010191:BetterSkystoneCastle.esp
         - Name: ''
           Object: 010193:BetterSkystoneCastle.esp
@@ -651,8 +649,6 @@ Persistent:
         - Name: ''
           Object: 010162:BetterSkystoneCastle.esp
         - Name: ''
-          Object: 010165:BetterSkystoneCastle.esp
-        - Name: ''
           Object: 0914EC:Skyrim.esm
         - Name: ''
           Object: 0914EA:Skyrim.esm
@@ -731,7 +727,6 @@ Persistent:
         - -1
         - -1
         - -1
-        - -1
       - MutagenObjectType: ScriptIntListProperty
         Name: RuleTypes
         Data:
@@ -777,7 +772,6 @@ Persistent:
         - 46
         - 46
         - 46
-        - 32
         - 32
         - 32
         - 32
