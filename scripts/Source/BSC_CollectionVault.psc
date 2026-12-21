@@ -32,6 +32,17 @@ Int Function GetCollectionSize()
 	Return Pieces.GetSize()
 EndFunction
 
+; Puts one collectible on display. Returns False when the actor does not carry it.
+Bool Function Store(Form akItem, Actor akActor)
+	If GetItemCount(akItem) > 0
+		Return True
+	ElseIf akActor.GetItemCount(akItem) == 0
+		Return False
+	EndIf
+	akActor.RemoveItem(akItem, 1, False, Self)
+	Return True
+EndFunction
+
 ; Moves one of each collectible still missing from the collection. Equipped items stay on the actor.
 Int Function StoreFrom(Actor akActor)
 	If akActor.GetItemCount(Items) == 0

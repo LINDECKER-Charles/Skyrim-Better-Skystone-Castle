@@ -1,0 +1,26 @@
+FormKey: 0008ED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGBonsai04Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080A:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 9
+Name:
+  TargetLanguage: English
+  Value: Bonsai 4
+Model:
+  File: Dungeons\Imperial\Door\ImpButton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

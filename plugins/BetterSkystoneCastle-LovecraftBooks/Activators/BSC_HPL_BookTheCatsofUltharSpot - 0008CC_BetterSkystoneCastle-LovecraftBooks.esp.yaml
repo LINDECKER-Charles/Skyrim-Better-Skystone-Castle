@@ -1,0 +1,26 @@
+FormKey: 0008CC:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookTheCatsofUltharSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0038B6:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 9
+Name:
+  TargetLanguage: English
+  Value: The Cats of Ulthar
+Model:
+  File: Dungeons\Imperial\Door\ImpButton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

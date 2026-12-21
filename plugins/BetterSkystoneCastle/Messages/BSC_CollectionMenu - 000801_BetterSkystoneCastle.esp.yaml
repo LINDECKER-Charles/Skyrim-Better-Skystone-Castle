@@ -16,7 +16,7 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Display the pieces I carry
+    Value: Place every piece I carry
 - Text:
     TargetLanguage: English
     Value: Take everything back

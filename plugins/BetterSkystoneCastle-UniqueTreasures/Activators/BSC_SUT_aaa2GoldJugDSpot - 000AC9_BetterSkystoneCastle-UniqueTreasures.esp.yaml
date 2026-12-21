@@ -1,0 +1,26 @@
+FormKey: 000AC9:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2GoldJugDSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01022F:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 9
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Pot 2
+Model:
+  File: Dungeons\Imperial\Door\ImpButton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

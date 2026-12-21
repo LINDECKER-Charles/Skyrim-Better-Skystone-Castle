@@ -1,0 +1,26 @@
+FormKey: 000894:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHGlassDollSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081B:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 9
+Name:
+  TargetLanguage: English
+  Value: Glass Doll
+Model:
+  File: Dungeons\Imperial\Door\ImpButton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

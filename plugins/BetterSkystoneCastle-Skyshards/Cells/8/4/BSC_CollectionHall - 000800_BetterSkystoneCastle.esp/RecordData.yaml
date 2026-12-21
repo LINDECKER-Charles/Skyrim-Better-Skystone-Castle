@@ -1,0 +1,2128 @@
+FormKey: 000800:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionHall
+Name:
+  TargetLanguage: English
+  Value: Skystone Collection Hall
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#004A423A'
+  DirectionalColor: '#004D3E37'
+  FogNearColor: '#00595F66'
+  FogFar: 12000
+  DirectionalFade: 1
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#004A423A'
+    DirectionalXMinus: '#004A423A'
+    DirectionalYPlus: '#004A423A'
+    DirectionalYMinus: '#004A423A'
+    DirectionalZPlus: '#00585046'
+    DirectionalZMinus: '#003A342E'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00595F66'
+  FogMax: 1
+  LightFadeBegin: 3000
+  LightFadeEnd: 3500
+  Inherits:
+  - DirectionalColor
+  - FogColor
+  - DirectionalRotation
+  - DirectionalFade
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000807:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 52.083565, 3816.896, 143.11162
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 000809:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -0.8854454, 3816.8545, 146.66418
+    Rotation: 0, 0, -0.87266463
+- MutagenObjectType: PlacedObject
+  FormKey: 00080B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -39.982327, 3817.0776, 154.50911
+    Rotation: 0, 0, -0.2268928
+- MutagenObjectType: PlacedObject
+  FormKey: 00080D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 0.46985987, 3817.025, 167.38968
+    Rotation: 0, 0, 0.41887903
+- MutagenObjectType: PlacedObject
+  FormKey: 00080F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -10.292896, 3816.9705, 129.56775
+    Rotation: 0, 0, 1.0646509
+- MutagenObjectType: PlacedObject
+  FormKey: 000811:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -27.502064, 3817.156, 110.85191
+    Rotation: 0, 0, 0.17453292
+- MutagenObjectType: PlacedObject
+  FormKey: 000813:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -16.34191, 3816.9392, 89.02173
+    Rotation: 0, 0, 0.82030475
+- MutagenObjectType: PlacedObject
+  FormKey: 000815:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -115.14791, 3816.937, 180.6298
+    Rotation: 0, 0, 2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 000817:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -91.535164, 3816.7334, 159.12172
+    Rotation: 0, 0, -2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 000819:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -107.75914, 3816.9258, 205.85847
+    Rotation: 0, 0, -2.268928
+- MutagenObjectType: PlacedObject
+  FormKey: 00081B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 89.558784, 3816.911, 178.70692
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 00081D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 119.474815, 3815.7268, 160.5547
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 00081F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 55.287704, 3816.97, 249.03575
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 000821:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 13.576123, 3816.8096, 212.03668
+    Rotation: 0, 0, 2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 000823:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 36.102226, 3816.8623, 194.34969
+    Rotation: 0, 0, -2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 000825:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -48.45244, 3816.9656, 194.16241
+    Rotation: 0, 0, 1.0995574
+- MutagenObjectType: PlacedObject
+  FormKey: 000827:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -39.935696, 3816.8835, 215.82402
+    Rotation: 0, 0, 1.7453293
+- MutagenObjectType: PlacedObject
+  FormKey: 000829:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -71.50377, 3817.1038, 216.63911
+    Rotation: 0, 0, 2.3911011
+- MutagenObjectType: PlacedObject
+  FormKey: 00082B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -112.118225, 3816.8918, 241.46553
+    Rotation: 0, 0, 1.7627826
+- MutagenObjectType: PlacedObject
+  FormKey: 00082D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 79.50133, 3817.007, 105.28271
+    Rotation: 0, 0, 2.6179938
+- MutagenObjectType: PlacedObject
+  FormKey: 00082F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 122.11089, 3813.8464, 83.63089
+    Rotation: 0, 0, -3.0194197
+- MutagenObjectType: PlacedObject
+  FormKey: 000831:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 128.98058, 3816.97, 118.6454
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 000833:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -50.388508, 3817.1138, 267.87292
+    Rotation: 0, 0, 2.4085543
+- MutagenObjectType: PlacedObject
+  FormKey: 000835:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 21.76555, 3816.8672, 151.68524
+    Rotation: 0, 0, 1.7104226
+- MutagenObjectType: PlacedObject
+  FormKey: 000837:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -31.020563, 3817.0837, 168.40622
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000839:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -51.19932, 3816.753, 148.08017
+    Rotation: 0, 0, 3.0019662
+- MutagenObjectType: PlacedObject
+  FormKey: 00083B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 11.104737, 3816.9883, 104.55058
+    Rotation: 0, 0, 1.4660766
+- MutagenObjectType: PlacedObject
+  FormKey: 00083D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -54.949837, 3816.9392, 115.49518
+    Rotation: 0, 0, 2.1118484
+- MutagenObjectType: PlacedObject
+  FormKey: 00083F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -57.227203, 3816.9263, 139.1086
+    Rotation: 0, 0, -1.6231562
+- MutagenObjectType: PlacedObject
+  FormKey: 000841:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -135.6168, 3816.9167, 152.289
+    Rotation: 0, 0, -0.9773844
+- MutagenObjectType: PlacedObject
+  FormKey: 000843:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -86.30069, 3817.0085, 198.55688
+    Rotation: 0, 0, -0.33161256
+- MutagenObjectType: PlacedObject
+  FormKey: 000845:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 123.782776, 3815.1116, 223.98878
+    Rotation: 0, 0, -0.29670596
+- MutagenObjectType: PlacedObject
+  FormKey: 000847:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 130.3351, 3815.8547, 143.33078
+    Rotation: 0, 0, 0.34906584
+- MutagenObjectType: PlacedObject
+  FormKey: 000849:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 71.91126, 3816.8716, 228.37775
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 00084B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 80.73548, 3816.975, 210.18398
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 00084D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -12.817645, 3816.9167, 234.14561
+    Rotation: 0, 0, -2.0769417
+- MutagenObjectType: PlacedObject
+  FormKey: 00084F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 43.60103, 3817.02, 176.6673
+    Rotation: 0, 0, -1.43117
+- MutagenObjectType: PlacedObject
+  FormKey: 000851:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -8.372251, 3816.7278, 206.67288
+    Rotation: 0, 0, 3.0368729
+- MutagenObjectType: PlacedObject
+  FormKey: 000853:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -42.12309, 3816.9463, 247.75148
+    Rotation: 0, 0, -2.6005406
+- MutagenObjectType: PlacedObject
+  FormKey: 000855:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -96.89522, 3816.7188, 234.703
+    Rotation: 0, 0, 3.0543263
+- MutagenObjectType: PlacedObject
+  FormKey: 000857:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 65.57667, 3816.8716, 90.19711
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 000859:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 68.42251, 3816.975, 124.32237
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 00085B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 112.89457, 3816.9385, 104.70686
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 00085D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 20.62594, 3816.922, 173.64355
+    Rotation: 0, 0, -2.6354473
+- MutagenObjectType: PlacedObject
+  FormKey: 00085F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -64.03972, 3816.9294, 173.84332
+    Rotation: 0, 0, -1.9896754
+- MutagenObjectType: PlacedObject
+  FormKey: 000861:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 34.742878, 3816.8545, 126.66047
+    Rotation: 0, 0, -0.87266463
+- MutagenObjectType: PlacedObject
+  FormKey: 000863:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -67.57178, 3817.0776, 155.17143
+    Rotation: 0, 0, -0.2268928
+- MutagenObjectType: PlacedObject
+  FormKey: 000865:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 33.370914, 3817.025, 156.2916
+    Rotation: 0, 0, 0.41887903
+- MutagenObjectType: PlacedObject
+  FormKey: 000867:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 16.501612, 3815.2336, 84.05516
+    Rotation: 0, 0, 2.7576203
+- MutagenObjectType: PlacedObject
+  FormKey: 000869:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -8.894678, 3816.7563, 110.42404
+    Rotation: 0, 0, -2.8797932
+- MutagenObjectType: PlacedObject
+  FormKey: 00086B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -40.856934, 3816.911, 126.36272
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 00086D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 114.22719, 3817.165, 120.06522
+    Rotation: 0, 0, 0.20943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00086F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 83.12947, 3814.073, 85.03315
+    Rotation: 0, 0, 0.8552113
+- MutagenObjectType: PlacedObject
+  FormKey: 000871:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 48.459682, 3816.9702, 102.70383
+    Rotation: 0, 0, 1.5009831
+- MutagenObjectType: PlacedObject
+  FormKey: 000873:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 90.973236, 3816.9807, 192.42563
+    Rotation: 0, 0, 0.9948377
+- MutagenObjectType: PlacedObject
+  FormKey: 000875:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 111.94559, 3816.8972, 198.75952
+    Rotation: 0, 0, 1.6406095
+- MutagenObjectType: PlacedObject
+  FormKey: 000877:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 40.355896, 3816.9385, 228.6571
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 000879:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 108.76519, 3817.165, 253.32718
+    Rotation: 0, 0, 0.20943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00087B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 12.521343, 3816.8035, 233.86139
+    Rotation: 0, 0, -0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00087D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 54.102856, 3817.1343, 204.9241
+    Rotation: 0, 0, -0.13962634
+- MutagenObjectType: PlacedObject
+  FormKey: 00087F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -31.677, 3816.9346, 182.08626
+    Rotation: 0, 0, -1.9547688
+- MutagenObjectType: PlacedObject
+  FormKey: 000881:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -64.98389, 3816.9656, 203.13152
+    Rotation: 0, 0, -1.3089969
+- MutagenObjectType: PlacedObject
+  FormKey: 000883:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -68.106346, 3816.1748, 272.09882
+    Rotation: 0, 0, -2.5830872
+- MutagenObjectType: PlacedObject
+  FormKey: 000885:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -114.48152, 3816.9373, 227.69952
+    Rotation: 0, 0, -1.9373155
+- MutagenObjectType: PlacedObject
+  FormKey: 000887:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -127.70595, 3817.096, 197.98361
+    Rotation: 0, 0, 0.31415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000889:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -107.18055, 3816.9856, 149.80263
+    Rotation: 0, 0, 0.9599311
+- MutagenObjectType: PlacedObject
+  FormKey: 00088B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -133.38155, 3816.9153, 180.73427
+    Rotation: 0, 0, 1.6057029
+- MutagenObjectType: PlacedObject
+  FormKey: 00088D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 86.841644, 3817.043, 139.78526
+    Rotation: 0, 0, 2.2863812
+- MutagenObjectType: PlacedObject
+  FormKey: 00088F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 68.57196, 3816.798, 162.15833
+    Rotation: 0, 0, 2.9321532
+- MutagenObjectType: PlacedObject
+  FormKey: 000891:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 117.17624, 3816.911, 174.62181
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 000893:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -16.881166, 3816.9443, 98.95485
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 000895:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -24.181667, 3816.896, 122.81685
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 000897:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -49.998383, 3817.2227, 276.2404
+    Rotation: 0, 0, -1.2915436
+- MutagenObjectType: PlacedObject
+  FormKey: 000899:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -89.55683, 3816.016, 254.3237
+    Rotation: 0, 0, -0.6457718
+- MutagenObjectType: PlacedObject
+  FormKey: 00089B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -35.707653, 3816.788, 197.74707
+    Rotation: 0, 0, -0.6632251
+- MutagenObjectType: PlacedObject
+  FormKey: 00089D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -28.792883, 3817.1665, 232.49344
+    Rotation: 0, 0, -0.017453292
+- MutagenObjectType: PlacedObject
+  FormKey: 00089F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 10.463133, 3816.965, 196.27017
+    Rotation: 0, 0, 0.5061455
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 16.764036, 3816.9578, 185.40193
+    Rotation: 0, 0, 1.1519173
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -91.29228, 3816.937, 189.7213
+    Rotation: 0, 0, 2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -121.38922, 3816.7334, 166.11142
+    Rotation: 0, 0, -2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -71.672325, 3816.9258, 139.1821
+    Rotation: 0, 0, -2.268928
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 98.25576, 3817.007, 110.26766
+    Rotation: 0, 0, 2.6179938
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 106.2542, 3816.7275, 74.59583
+    Rotation: 0, 0, -3.0194197
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 97.85933, 3816.97, 125.52369
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -82.79704, 3816.9705, 177.44102
+    Rotation: 0, 0, 1.0646509
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 10.276393, 3816.8672, 128.25609
+    Rotation: 0, 0, 1.7104226
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -74.04057, 3817.0837, 180.73247
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 103.57155, 3816.954, 228.60573
+    Rotation: 0, 0, 0.8552113
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 55.38238, 3816.9702, 221.68825
+    Rotation: 0, 0, 1.5009831
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 125.4668, 3815.0242, 213.83234
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 95.24853, 3816.896, 156.6084
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -40.768734, 3817.156, 100.03732
+    Rotation: 0, 0, 0.17453292
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -73.2555, 3817.166, 249.36096
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -56.8555, 3816.9656, 189.19513
+    Rotation: 0, 0, 1.0995574
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -58.53882, 3816.8835, 231.2618
+    Rotation: 0, 0, 1.7453293
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -19.799936, 3817.1038, 189.2956
+    Rotation: 0, 0, 2.3911011
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 80.98906, 3816.96, 246.08289
+    Rotation: 0, 0, 2.146755
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 54.761967, 3816.9084, 191.05255
+    Rotation: 0, 0, 1.7976891
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 6.034324, 3816.8096, 183.7976
+    Rotation: 0, 0, 2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -106.273705, 3816.9263, 191.34738
+    Rotation: 0, 0, -1.6231562
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -85.22102, 3816.9167, 152.11852
+    Rotation: 0, 0, -0.9773844
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -99.790276, 3817.0085, 174.08588
+    Rotation: 0, 0, -0.33161256
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 97.739395, 3816.8716, 93.37909
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 134.19205, 3816.975, 90.041985
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 116.48067, 3816.9385, 115.252
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun16
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: 12.9064045, 3816.753, 162.12675
+    Rotation: 0, 0, 3.0019662
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun17
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -50.7341, 3816.922, 172.10689
+    Rotation: 0, 0, -2.6354473
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun18
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000803:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.075
+  Placement:
+    Position: -14.185155, 3816.9294, 175.83301
+    Rotation: 0, 0, -1.9896754
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SKY_MapRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyshardMap
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AbsorbedShards
+        Object: 00080A:Skyshards.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Lights
+        Object: 000805:BetterSkystoneCastle-Skyshards.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ProgressMessage
+        Object: 000806:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shards
+        Object: 000804:BetterSkystoneCastle-Skyshards.esp
+  Base: 0008DE:BetterSkystoneCastle-Skyshards.esp
+  Scale: 2.25
+  Placement:
+    Position: 0, 3818, 172
+    Rotation: -1.5707964, 0, 0
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:BetterSkystoneCastle-Skyshards.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -76, 3797, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000801:BetterSkystoneCastle-Skyshards.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: 76, 3797, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000806:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 52.101788, 3817.0122, 144.29749
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 000808:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -0.8310146, 3817.0293, 147.85005
+    Rotation: 0, 0, -0.87266463
+- MutagenObjectType: PlacedObject
+  FormKey: 00080A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -40.005558, 3816.9214, 155.69498
+    Rotation: 0, 0, -0.2268928
+- MutagenObjectType: PlacedObject
+  FormKey: 00080C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 0.4567689, 3816.9824, 168.57555
+    Rotation: 0, 0, 0.41887903
+- MutagenObjectType: PlacedObject
+  FormKey: 00080E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -10.160436, 3816.7766, 130.75362
+    Rotation: 0, 0, 1.0646509
+- MutagenObjectType: PlacedObject
+  FormKey: 000810:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -27.608698, 3817.096, 112.03778
+    Rotation: 0, 0, 0.17453292
+- MutagenObjectType: PlacedObject
+  FormKey: 000812:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -16.067286, 3816.7769, 90.207596
+    Rotation: 0, 0, 0.82030475
+- MutagenObjectType: PlacedObject
+  FormKey: 000814:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -115.25302, 3816.939, 181.81567
+    Rotation: 0, 0, 2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 000816:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -91.46669, 3816.8066, 160.30759
+    Rotation: 0, 0, -2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 000818:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -108.063416, 3817.1357, 207.04434
+    Rotation: 0, 0, -2.268928
+- MutagenObjectType: PlacedObject
+  FormKey: 00081A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 89.26941, 3817.1526, 179.89279
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 00081C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 119.62765, 3815.632, 161.74057
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 00081E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 55.055534, 3817.0842, 250.22162
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 000820:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 13.599354, 3816.9658, 213.22255
+    Rotation: 0, 0, 2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 000822:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 36.11532, 3816.9048, 195.53555
+    Rotation: 0, 0, -2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 000824:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -48.373634, 3816.807, 195.34828
+    Rotation: 0, 0, 1.0995574
+- MutagenObjectType: PlacedObject
+  FormKey: 000826:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -39.995766, 3816.9902, 217.00989
+    Rotation: 0, 0, 1.7453293
+- MutagenObjectType: PlacedObject
+  FormKey: 000828:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -71.66604, 3816.8293, 217.82498
+    Rotation: 0, 0, 2.3911011
+- MutagenObjectType: PlacedObject
+  FormKey: 00082A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -112.18829, 3816.9858, 242.6514
+    Rotation: 0, 0, 1.7627826
+- MutagenObjectType: PlacedObject
+  FormKey: 00082C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 79.28963, 3816.8477, 106.468575
+    Rotation: 0, 0, 2.6179938
+- MutagenObjectType: PlacedObject
+  FormKey: 00082E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 122.24428, 3813.9321, 84.81676
+    Rotation: 0, 0, -3.0194197
+- MutagenObjectType: PlacedObject
+  FormKey: 000830:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 128.7484, 3817.0842, 119.83127
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 000832:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -50.566788, 3816.8252, 269.05878
+    Rotation: 0, 0, 2.4085543
+- MutagenObjectType: PlacedObject
+  FormKey: 000834:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 21.688347, 3816.999, 152.87111
+    Rotation: 0, 0, 1.7104226
+- MutagenObjectType: PlacedObject
+  FormKey: 000836:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -31.15067, 3816.8374, 169.59209
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000838:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -51.107674, 3816.9272, 149.26604
+    Rotation: 0, 0, 3.0019662
+- MutagenObjectType: PlacedObject
+  FormKey: 00083A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 10.920742, 3817.0876, 105.73645
+    Rotation: 0, 0, 1.4660766
+- MutagenObjectType: PlacedObject
+  FormKey: 00083C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -54.97182, 3816.897, 116.681046
+    Rotation: 0, 0, 2.1118484
+- MutagenObjectType: PlacedObject
+  FormKey: 00083E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -57.058014, 3816.8313, 140.29446
+    Rotation: 0, 0, -1.6231562
+- MutagenObjectType: PlacedObject
+  FormKey: 000840:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -135.60371, 3817.0034, 153.47487
+    Rotation: 0, 0, -0.9773844
+- MutagenObjectType: PlacedObject
+  FormKey: 000842:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -86.28182, 3816.909, 199.74275
+    Rotation: 0, 0, -0.33161256
+- MutagenObjectType: PlacedObject
+  FormKey: 000844:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 123.787605, 3814.9795, 225.17465
+    Rotation: 0, 0, -0.29670596
+- MutagenObjectType: PlacedObject
+  FormKey: 000846:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 130.30708, 3815.801, 144.51665
+    Rotation: 0, 0, 0.34906584
+- MutagenObjectType: PlacedObject
+  FormKey: 000848:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 72.0821, 3816.8042, 229.56361
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 00084A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 80.76629, 3816.977, 211.36984
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 00084C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -12.950106, 3817.1106, 235.33148
+    Rotation: 0, 0, -2.0769417
+- MutagenObjectType: PlacedObject
+  FormKey: 00084E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 43.67823, 3816.8882, 177.85318
+    Rotation: 0, 0, -1.43117
+- MutagenObjectType: PlacedObject
+  FormKey: 000850:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -8.273019, 3816.9119, 207.85875
+    Rotation: 0, 0, 3.0368729
+- MutagenObjectType: PlacedObject
+  FormKey: 000852:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -42.165462, 3816.9683, 248.93735
+    Rotation: 0, 0, -2.6005406
+- MutagenObjectType: PlacedObject
+  FormKey: 000854:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -96.79743, 3816.904, 235.88887
+    Rotation: 0, 0, 3.0543263
+- MutagenObjectType: PlacedObject
+  FormKey: 000856:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 65.747505, 3816.8042, 91.38298
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 000858:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 68.453316, 3816.977, 125.50824
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 00085A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 113.017555, 3816.9636, 105.89273
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 00085C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 20.613207, 3816.9502, 174.82942
+    Rotation: 0, 0, -2.6354473
+- MutagenObjectType: PlacedObject
+  FormKey: 00085E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -64.03788, 3817.0347, 175.02919
+    Rotation: 0, 0, -1.9896754
+- MutagenObjectType: PlacedObject
+  FormKey: 000860:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 34.79731, 3817.0293, 127.84634
+    Rotation: 0, 0, -0.87266463
+- MutagenObjectType: PlacedObject
+  FormKey: 000862:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -67.59501, 3816.9214, 156.3573
+    Rotation: 0, 0, -0.2268928
+- MutagenObjectType: PlacedObject
+  FormKey: 000864:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 33.357826, 3816.9824, 157.47746
+    Rotation: 0, 0, 0.41887903
+- MutagenObjectType: PlacedObject
+  FormKey: 000866:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 16.43234, 3815.2837, 85.241035
+    Rotation: 0, 0, 2.7576203
+- MutagenObjectType: PlacedObject
+  FormKey: 000868:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -8.848226, 3816.8242, 111.60991
+    Rotation: 0, 0, -2.8797932
+- MutagenObjectType: PlacedObject
+  FormKey: 00086A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -41.14631, 3817.1526, 127.548584
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 00086C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 114.145966, 3817.0894, 121.25109
+    Rotation: 0, 0, 0.20943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00086E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 83.431984, 3813.8787, 86.21902
+    Rotation: 0, 0, 0.8552113
+- MutagenObjectType: PlacedObject
+  FormKey: 000870:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 48.28239, 3817.0664, 103.889694
+    Rotation: 0, 0, 1.5009831
+- MutagenObjectType: PlacedObject
+  FormKey: 000872:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 91.21246, 3816.7166, 193.6115
+    Rotation: 0, 0, 0.9948377
+- MutagenObjectType: PlacedObject
+  FormKey: 000874:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 111.83443, 3817.0164, 199.94539
+    Rotation: 0, 0, 1.6406095
+- MutagenObjectType: PlacedObject
+  FormKey: 000876:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 40.47888, 3816.9636, 229.84297
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 000878:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 108.683975, 3817.0894, 254.51305
+    Rotation: 0, 0, 0.20943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00087A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 12.651449, 3817.0498, 235.04726
+    Rotation: 0, 0, -0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00087C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 54.01121, 3816.96, 206.10997
+    Rotation: 0, 0, -0.13962634
+- MutagenObjectType: PlacedObject
+  FormKey: 00087E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -31.626783, 3817.004, 183.27213
+    Rotation: 0, 0, -1.9547688
+- MutagenObjectType: PlacedObject
+  FormKey: 000880:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -64.916145, 3816.9192, 204.31738
+    Rotation: 0, 0, -1.3089969
+- MutagenObjectType: PlacedObject
+  FormKey: 000882:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -68.16352, 3816.1938, 273.28467
+    Rotation: 0, 0, -2.5830872
+- MutagenObjectType: PlacedObject
+  FormKey: 000884:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -114.414894, 3816.9885, 228.88539
+    Rotation: 0, 0, -1.9373155
+- MutagenObjectType: PlacedObject
+  FormKey: 000886:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -127.74137, 3817.0364, 199.16948
+    Rotation: 0, 0, 0.31415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000888:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -106.914185, 3816.6868, 150.9885
+    Rotation: 0, 0, 0.9599311
+- MutagenObjectType: PlacedObject
+  FormKey: 00088A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -133.50949, 3817.025, 181.92014
+    Rotation: 0, 0, 1.6057029
+- MutagenObjectType: PlacedObject
+  FormKey: 00088C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 86.772194, 3816.8538, 140.97113
+    Rotation: 0, 0, 2.2863812
+- MutagenObjectType: PlacedObject
+  FormKey: 00088E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 68.602196, 3816.9583, 163.3442
+    Rotation: 0, 0, 2.9321532
+- MutagenObjectType: PlacedObject
+  FormKey: 000890:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 116.88686, 3817.1526, 175.80768
+    Rotation: 0, 0, -2.2340214
+- MutagenObjectType: PlacedObject
+  FormKey: 000892:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -16.728336, 3816.8496, 100.14072
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 000894:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -24.163445, 3817.0122, 124.002716
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 000896:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -49.933384, 3817.18, 277.42624
+    Rotation: 0, 0, -1.2915436
+- MutagenObjectType: PlacedObject
+  FormKey: 000898:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -89.29074, 3816.2979, 255.50957
+    Rotation: 0, 0, -0.6457718
+- MutagenObjectType: PlacedObject
+  FormKey: 00089A:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -35.46592, 3817.0776, 198.93294
+    Rotation: 0, 0, -0.6632251
+- MutagenObjectType: PlacedObject
+  FormKey: 00089C:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -28.887625, 3817.0137, 233.6793
+    Rotation: 0, 0, -0.017453292
+- MutagenObjectType: PlacedObject
+  FormKey: 00089E:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 10.475866, 3816.937, 197.45604
+    Rotation: 0, 0, 0.5061455
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A0:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 16.762196, 3816.8525, 186.5878
+    Rotation: 0, 0, 1.1519173
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A2:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -91.39739, 3816.939, 190.90717
+    Rotation: 0, 0, 2.7227137
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A4:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -121.32075, 3816.8066, 167.29729
+    Rotation: 0, 0, -2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A6:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -71.9766, 3817.1357, 140.36797
+    Rotation: 0, 0, -2.268928
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A8:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 98.04407, 3816.8477, 111.45354
+    Rotation: 0, 0, 2.6179938
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AA:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 106.38758, 3816.8132, 75.7817
+    Rotation: 0, 0, -3.0194197
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AC:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 97.62716, 3817.0842, 126.70956
+    Rotation: 0, 0, -2.3736477
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AE:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -82.66458, 3816.7766, 178.62689
+    Rotation: 0, 0, 1.0646509
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B0:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 10.199189, 3816.999, 129.44196
+    Rotation: 0, 0, 1.7104226
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B2:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -74.17068, 3816.8374, 181.91833
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B4:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 103.87406, 3816.7598, 229.7916
+    Rotation: 0, 0, 0.8552113
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B6:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 55.20509, 3817.0664, 222.87411
+    Rotation: 0, 0, 1.5009831
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B8:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 125.61963, 3814.9294, 215.0182
+    Rotation: 0, 0, -1.5882496
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BA:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 95.266754, 3817.0122, 157.79427
+    Rotation: 0, 0, -0.9424778
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BC:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -40.875366, 3817.096, 101.22319
+    Rotation: 0, 0, 0.17453292
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BE:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -73.35519, 3817.0215, 250.54683
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C0:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -56.776695, 3816.807, 190.381
+    Rotation: 0, 0, 1.0995574
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C2:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -58.598892, 3816.9902, 232.44766
+    Rotation: 0, 0, 1.7453293
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C4:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -19.962206, 3816.8293, 190.48146
+    Rotation: 0, 0, 2.3911011
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C6:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 80.97299, 3816.8882, 247.26875
+    Rotation: 0, 0, 2.146755
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C8:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 54.688805, 3816.977, 192.23842
+    Rotation: 0, 0, 1.7976891
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CA:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 6.0575547, 3816.9658, 184.98347
+    Rotation: 0, 0, 2.9146998
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CC:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -106.10451, 3816.8313, 192.53325
+    Rotation: 0, 0, -1.6231562
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CE:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -85.207924, 3817.0034, 153.30438
+    Rotation: 0, 0, -0.9773844
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D0:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -99.771416, 3816.909, 175.27174
+    Rotation: 0, 0, -0.33161256
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D2:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 97.91023, 3816.8042, 94.56496
+    Rotation: 0, 0, -1.727876
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D4:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 134.22285, 3816.977, 91.22785
+    Rotation: 0, 0, -1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D6:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 116.60365, 3816.9636, 116.43787
+    Rotation: 0, 0, -0.43633232
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D8:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: 12.99805, 3816.9272, 163.31262
+    Rotation: 0, 0, 3.0019662
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DA:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -50.746834, 3816.9502, 173.29276
+    Rotation: 0, 0, -2.6354473
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DC:BetterSkystoneCastle-Skyshards.esp
+  Base: 000802:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  Placement:
+    Position: -14.183314, 3817.0347, 177.01888
+    Rotation: 0, 0, -1.9896754

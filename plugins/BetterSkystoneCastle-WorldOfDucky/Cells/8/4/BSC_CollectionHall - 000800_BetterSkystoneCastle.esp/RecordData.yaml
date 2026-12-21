@@ -1,0 +1,1346 @@
+FormKey: 000800:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionHall
+Name:
+  TargetLanguage: English
+  Value: Skystone Collection Hall
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#004A423A'
+  DirectionalColor: '#004D3E37'
+  FogNearColor: '#00595F66'
+  FogFar: 12000
+  DirectionalFade: 1
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#004A423A'
+    DirectionalXMinus: '#004A423A'
+    DirectionalYPlus: '#004A423A'
+    DirectionalYMinus: '#004A423A'
+    DirectionalZPlus: '#00585046'
+    DirectionalZMinus: '#003A342E'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00595F66'
+  FogMax: 1
+  LightFadeBegin: 3000
+  LightFadeEnd: 3500
+  Inherits:
+  - DirectionalColor
+  - FogColor
+  - DirectionalRotation
+  - DirectionalFade
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_WOD_Chest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionVault
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Items
+        Object: 00080E:BetterSkystoneCastle-WorldOfDucky.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Pieces
+        Object: 00080F:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000807:BetterSkystoneCastle.esp
+  Scale: 0.85
+  Placement:
+    Position: -660, 1838, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00086E:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_WOD_Register
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionLedger
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 000801:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingToStoreMessage
+        Object: 000803:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ReturnedMessage
+        Object: 000804:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: StoredMessage
+        Object: 000802:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vault
+        Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000808:BetterSkystoneCastle.esp
+  Scale: 0.95
+  Placement:
+    Position: -649.07806, 1754, 98.9149
+    Rotation: 1.0110075E-16, -0.50312483, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000877:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000810:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -730.3999, 1907.4741, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00087A:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000812:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -730.335, 1936.4288, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00087D:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000814:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -733.20355, 1968.8569, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000880:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000816:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -729.6607, 2130.299, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000883:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000818:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -730.3285, 2161.288, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000886:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -730.74274, 2189.6746, 128.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000889:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -693.37427, 1904.4937, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00088C:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -693.08984, 1928.4347, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00088F:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000820:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.3285, 1953.336, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000892:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000822:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.547, 1978.0247, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000895:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000824:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.7
+  Placement:
+    Position: -731.4238, 2101.5833, 126.19553
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000898:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000826:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.7
+  Placement:
+    Position: -731.0046, 1999.8033, 127.50227
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00089B:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000828:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.7
+  Placement:
+    Position: -730.53894, 2030.0055, 128.95361
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00089E:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 2.4
+  Placement:
+    Position: -730.099, 2068.6343, 130.99396
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A1:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.3285, 2001.731, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A4:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.18713, 2033.168, 98.566086
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A7:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000830:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -694.84186, 2065.5242, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AA:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000832:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -691.44495, 2091.6438, 96.88461
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AD:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000834:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.22095, 2117.6323, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B0:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000836:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -693.07056, 2142.9207, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B3:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000838:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -693.2576, 2166.627, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B6:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -692.9748, 2192.1467, 96.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B9:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.82007, 1903.5867, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BC:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -655.9196, 1926.7601, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BF:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000840:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 1949.9336, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C2:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000842:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 1973.107, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C5:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000844:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -655.28625, 1997.7059, 64.78106
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C8:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000846:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -655.0188, 2023.0814, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CB:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000848:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 2050.7148, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CE:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.791, 2074.734, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D1:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -653.94434, 2098.4326, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D4:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 2122.8928, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D7:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000850:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -655.0908, 2146.0664, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DA:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000852:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 2169.2397, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DD:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000854:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -654.3285, 2192.4133, 64.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E0:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000856:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.80505, 1905.5458, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E3:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000858:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.3285, 1931.2611, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E6:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -617.5476, 1956.86, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E9:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -617.26086, 1981.8785, 33.347034
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EC:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -617.7333, 2006.8972, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EF:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000860:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.8975, 2031.9158, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F2:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000862:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -619.01324, 2057.3435, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F5:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000864:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -615.9145, 2082.9236, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F8:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000866:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.5979, 2109.7437, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FB:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000868:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.94037, 2136.7913, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FE:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -618.51184, 2163.9653, 32.72278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000901:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 1.35
+  Placement:
+    Position: -616.3285, 2190.2373, 32.72278
+    Rotation: 0, 0, 1.5707964
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000801:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 1972, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000802:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 1972, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000803:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 1972, 64
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000804:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 1972, 96
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000805:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 2124, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000806:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 2124, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000807:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 2124, 64
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000808:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -730, 2124, 96
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000809:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 1972, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00080A:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 1972, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00080B:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 1972, 64
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00080C:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 2124, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00080D:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F4B4B:Skyrim.esm
+  Placement:
+    Position: -654, 1754, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00086F:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 2124, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000870:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -692, 2124, 64
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000871:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -654, 1972, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000872:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -654, 1972, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000873:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -654, 2124, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000874:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -654, 2124, 32
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000875:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -616, 1972, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000876:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 010C7C:Dawnguard.esm
+  Placement:
+    Position: -616, 2124, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000879:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000878:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000877:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 1907.1838, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00087C:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00087B:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 00087A:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 1936.6422, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00087F:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00087E:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.22569928
+  EnableParent:
+    Reference: 00087D:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 1968.1326, 132.756
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000882:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000881:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000880:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2130.2654, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000885:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000884:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000883:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2160.506, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000888:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000887:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000886:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2189.6746, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00088B:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00088A:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000889:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 1904.2908, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00088E:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00088D:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 00088C:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 1928.4347, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000891:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000890:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 00088F:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 1953.2296, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000894:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000893:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000892:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 1978.0247, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000897:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000896:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000895:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2101.581, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00089A:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000899:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000898:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 1999.8022, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00089D:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00089C:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 00089B:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2030.0055, 132.6
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 00089F:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.32021296
+  EnableParent:
+    Reference: 00089E:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -730, 2067.0247, 134.58011
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008A2:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008A1:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2001.731, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008A5:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.30318564
+  EnableParent:
+    Reference: 0008A4:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2033.1134, 102.120224
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008A8:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008A7:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2065.837, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008AB:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008AA:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2091.8137, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008AE:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008AD:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2117.832, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008B1:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008B0:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2142.9207, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008B4:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008B3:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2166.627, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008B7:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008B6:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -692, 2191.24, 100.50578
+    Rotation: 8.526022E-16, -1.3585857, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008BA:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008B9:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 1903.5867, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008BD:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008BC:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 1926.7601, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008C0:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008BF:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 1949.9336, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008C3:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008C2:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 1973.107, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008C6:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008C5:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 1997.67, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008C9:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008C8:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2024.4016, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008CC:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008CB:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2050.652, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008CF:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008CE:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2074.734, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008D2:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008D1:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2098.8135, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008D5:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008D4:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2122.8928, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008D8:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008D7:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2146.0664, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008DB:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008DA:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2169.2397, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008DE:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008DD:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -654, 2192.4133, 68.14701
+    Rotation: 3.6277688E-16, -1.1020708, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008E1:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008E0:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 1905.3759, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008E4:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008E3:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 1931.2611, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008E7:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008E6:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 1956.5698, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008EA:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008E9:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 1981.8785, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008ED:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008EC:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2006.8972, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008F0:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008EF:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2031.9158, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008F3:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008F2:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2057.3447, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008F6:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008F5:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2083.0728, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008F9:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008F8:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2109.5676, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008FC:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008FB:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2136.748, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000900:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0008FF:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 0008FE:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2163.3584, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000903:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 000902:BetterSkystoneCastle-WorldOfDucky.esp
+  Scale: 0.21761657
+  EnableParent:
+    Reference: 000901:BetterSkystoneCastle-WorldOfDucky.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -616, 2190.2373, 35.684013
+    Rotation: 2.3040675E-16, -0.8977206, -1.5707964

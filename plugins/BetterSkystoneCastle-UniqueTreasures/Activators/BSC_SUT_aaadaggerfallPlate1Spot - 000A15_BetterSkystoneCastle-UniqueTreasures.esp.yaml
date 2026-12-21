@@ -1,0 +1,26 @@
+FormKey: 000A15:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaadaggerfallPlate1Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 004F22:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 9
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Daggerfall'
+Model:
+  File: Dungeons\Imperial\Door\ImpButton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place
