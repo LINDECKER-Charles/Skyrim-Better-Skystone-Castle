@@ -78,9 +78,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000806:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9326.4, 8003.65, 8294.821
+    Position: 9326.4, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00093B:BetterSkystoneCastle-GoldenEggs.esp
@@ -90,9 +90,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000808:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9271.2, 8003.65, 8294.821
+    Position: 9271.2, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00093D:BetterSkystoneCastle-GoldenEggs.esp
@@ -102,9 +102,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00080A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9216, 8003.65, 8294.821
+    Position: 9216, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00093F:BetterSkystoneCastle-GoldenEggs.esp
@@ -114,9 +114,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00080C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9160.8, 8003.65, 8294.821
+    Position: 9160.8, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000941:BetterSkystoneCastle-GoldenEggs.esp
@@ -126,9 +126,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00080E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9105.6, 8003.65, 8294.821
+    Position: 9105.6, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000943:BetterSkystoneCastle-GoldenEggs.esp
@@ -138,9 +138,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000810:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9326.4, 8090.95, 8254.821
+    Position: 9326.4, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000945:BetterSkystoneCastle-GoldenEggs.esp
@@ -150,9 +150,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000812:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9271.2, 8090.95, 8254.821
+    Position: 9271.2, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000947:BetterSkystoneCastle-GoldenEggs.esp
@@ -162,9 +162,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000814:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9216, 8090.95, 8254.821
+    Position: 9216, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000949:BetterSkystoneCastle-GoldenEggs.esp
@@ -174,9 +174,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000816:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9160.8, 8090.95, 8254.821
+    Position: 9160.8, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094B:BetterSkystoneCastle-GoldenEggs.esp
@@ -186,9 +186,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000818:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9105.6, 8090.95, 8254.821
+    Position: 9105.6, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094D:BetterSkystoneCastle-GoldenEggs.esp
@@ -198,9 +198,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00081A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8814.4, 8003.65, 8294.821
+    Position: 8814.4, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094F:BetterSkystoneCastle-GoldenEggs.esp
@@ -210,9 +210,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00081C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8759.2, 8003.65, 8294.821
+    Position: 8759.2, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000951:BetterSkystoneCastle-GoldenEggs.esp
@@ -222,9 +222,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00081E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8704, 8003.65, 8294.821
+    Position: 8704, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000953:BetterSkystoneCastle-GoldenEggs.esp
@@ -234,9 +234,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000820:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8648.8, 8003.65, 8294.821
+    Position: 8648.8, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000955:BetterSkystoneCastle-GoldenEggs.esp
@@ -246,9 +246,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000822:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8593.6, 8003.65, 8294.821
+    Position: 8593.6, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000957:BetterSkystoneCastle-GoldenEggs.esp
@@ -258,9 +258,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000824:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8814.4, 8090.95, 8254.821
+    Position: 8814.4, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000959:BetterSkystoneCastle-GoldenEggs.esp
@@ -270,9 +270,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000826:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8759.2, 8090.95, 8254.821
+    Position: 8759.2, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095B:BetterSkystoneCastle-GoldenEggs.esp
@@ -282,9 +282,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000828:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8704, 8090.95, 8254.821
+    Position: 8704, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095D:BetterSkystoneCastle-GoldenEggs.esp
@@ -294,9 +294,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00082A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8648.8, 8090.95, 8254.821
+    Position: 8648.8, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095F:BetterSkystoneCastle-GoldenEggs.esp
@@ -306,9 +306,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00082C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8593.6, 8090.95, 8254.821
+    Position: 8593.6, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000961:BetterSkystoneCastle-GoldenEggs.esp
@@ -318,9 +318,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00082E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8593.6, 8892.35, 8294.821
+    Position: 8593.6, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000963:BetterSkystoneCastle-GoldenEggs.esp
@@ -330,9 +330,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000830:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8648.8, 8892.35, 8294.821
+    Position: 8648.8, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000965:BetterSkystoneCastle-GoldenEggs.esp
@@ -342,9 +342,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000832:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8704, 8892.35, 8294.821
+    Position: 8704, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000967:BetterSkystoneCastle-GoldenEggs.esp
@@ -354,9 +354,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000834:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8759.2, 8892.35, 8294.821
+    Position: 8759.2, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000969:BetterSkystoneCastle-GoldenEggs.esp
@@ -366,9 +366,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000836:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8814.4, 8892.35, 8294.821
+    Position: 8814.4, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096B:BetterSkystoneCastle-GoldenEggs.esp
@@ -378,9 +378,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000838:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8593.6, 8805.05, 8254.821
+    Position: 8593.6, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096D:BetterSkystoneCastle-GoldenEggs.esp
@@ -390,9 +390,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00083A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8648.8, 8805.05, 8254.821
+    Position: 8648.8, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096F:BetterSkystoneCastle-GoldenEggs.esp
@@ -402,9 +402,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00083C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8704, 8805.05, 8254.821
+    Position: 8704, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000971:BetterSkystoneCastle-GoldenEggs.esp
@@ -414,9 +414,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00083E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8759.2, 8805.05, 8254.821
+    Position: 8759.2, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000973:BetterSkystoneCastle-GoldenEggs.esp
@@ -426,9 +426,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000840:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 8814.4, 8805.05, 8254.821
+    Position: 8814.4, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000975:BetterSkystoneCastle-GoldenEggs.esp
@@ -438,9 +438,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000842:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9105.6, 8892.35, 8294.821
+    Position: 9105.6, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000977:BetterSkystoneCastle-GoldenEggs.esp
@@ -450,9 +450,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000844:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9160.8, 8892.35, 8294.821
+    Position: 9160.8, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000979:BetterSkystoneCastle-GoldenEggs.esp
@@ -462,9 +462,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000846:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9216, 8892.35, 8294.821
+    Position: 9216, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097B:BetterSkystoneCastle-GoldenEggs.esp
@@ -474,9 +474,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000848:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9271.2, 8892.35, 8294.821
+    Position: 9271.2, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097D:BetterSkystoneCastle-GoldenEggs.esp
@@ -486,9 +486,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00084A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9326.4, 8892.35, 8294.821
+    Position: 9326.4, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097F:BetterSkystoneCastle-GoldenEggs.esp
@@ -498,9 +498,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00084C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9105.6, 8805.05, 8254.821
+    Position: 9105.6, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000981:BetterSkystoneCastle-GoldenEggs.esp
@@ -510,9 +510,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00084E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9160.8, 8805.05, 8254.821
+    Position: 9160.8, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000983:BetterSkystoneCastle-GoldenEggs.esp
@@ -522,9 +522,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000850:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9216, 8805.05, 8254.821
+    Position: 9216, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000985:BetterSkystoneCastle-GoldenEggs.esp
@@ -534,9 +534,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000852:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9271.2, 8805.05, 8254.821
+    Position: 9271.2, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000987:BetterSkystoneCastle-GoldenEggs.esp
@@ -546,9 +546,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000854:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9326.4, 8805.05, 8254.821
+    Position: 9326.4, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000989:BetterSkystoneCastle-GoldenEggs.esp
@@ -558,9 +558,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000856:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8302.4, 8294.821
+    Position: 9404.35, 8302.4, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098B:BetterSkystoneCastle-GoldenEggs.esp
@@ -570,9 +570,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000858:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8247.2, 8294.821
+    Position: 9404.35, 8247.2, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098D:BetterSkystoneCastle-GoldenEggs.esp
@@ -582,9 +582,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00085A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8192, 8294.821
+    Position: 9404.35, 8192, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098F:BetterSkystoneCastle-GoldenEggs.esp
@@ -594,9 +594,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00085C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 7
+  Scale: 2.38
   Placement:
-    Position: 8960, 8448, 8300.773
+    Position: 8960, 8448, 8270.035
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000991:BetterSkystoneCastle-GoldenEggs.esp
@@ -606,9 +606,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 00085E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8136.8, 8294.821
+    Position: 9404.35, 8136.8, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000993:BetterSkystoneCastle-GoldenEggs.esp
@@ -618,9 +618,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000860:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8081.6, 8294.821
+    Position: 9404.35, 8081.6, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000995:BetterSkystoneCastle-GoldenEggs.esp
@@ -630,9 +630,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000862:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8807.5, 8294.821
+    Position: 9404.35, 8807.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000997:BetterSkystoneCastle-GoldenEggs.esp
@@ -642,9 +642,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000864:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8738.5, 8294.821
+    Position: 9404.35, 8738.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000999:BetterSkystoneCastle-GoldenEggs.esp
@@ -654,9 +654,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000866:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8669.5, 8294.821
+    Position: 9404.35, 8669.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00099B:BetterSkystoneCastle-GoldenEggs.esp
@@ -666,9 +666,9 @@ Persistent:
   - InitiallyDisabled
   - 0x20000000
   Base: 000868:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   Placement:
-    Position: 9404.35, 8600.5, 8294.821
+    Position: 9404.35, 8600.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00099D:BetterSkystoneCastle-GoldenEggs.esp
@@ -931,14 +931,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000880:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000939:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9326.4, 8003.65, 8294.821
+    Position: 9326.4, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00093C:BetterSkystoneCastle-GoldenEggs.esp
@@ -946,14 +946,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000883:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00093B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9271.2, 8003.65, 8294.821
+    Position: 9271.2, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00093E:BetterSkystoneCastle-GoldenEggs.esp
@@ -961,14 +961,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000886:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00093D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9216, 8003.65, 8294.821
+    Position: 9216, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000940:BetterSkystoneCastle-GoldenEggs.esp
@@ -976,14 +976,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000889:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00093F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9160.8, 8003.65, 8294.821
+    Position: 9160.8, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000942:BetterSkystoneCastle-GoldenEggs.esp
@@ -991,14 +991,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00088C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000941:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9105.6, 8003.65, 8294.821
+    Position: 9105.6, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000944:BetterSkystoneCastle-GoldenEggs.esp
@@ -1006,14 +1006,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00088F:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000943:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9326.4, 8090.95, 8254.821
+    Position: 9326.4, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000946:BetterSkystoneCastle-GoldenEggs.esp
@@ -1021,14 +1021,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000892:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000945:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9271.2, 8090.95, 8254.821
+    Position: 9271.2, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000948:BetterSkystoneCastle-GoldenEggs.esp
@@ -1036,14 +1036,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000895:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000947:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9216, 8090.95, 8254.821
+    Position: 9216, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1051,14 +1051,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000898:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000949:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9160.8, 8090.95, 8254.821
+    Position: 9160.8, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1066,14 +1066,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00089B:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00094B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9105.6, 8090.95, 8254.821
+    Position: 9105.6, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00094E:BetterSkystoneCastle-GoldenEggs.esp
@@ -1081,14 +1081,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00089E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00094D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8814.4, 8003.65, 8294.821
+    Position: 8814.4, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000950:BetterSkystoneCastle-GoldenEggs.esp
@@ -1096,14 +1096,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A1:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00094F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8759.2, 8003.65, 8294.821
+    Position: 8759.2, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000952:BetterSkystoneCastle-GoldenEggs.esp
@@ -1111,14 +1111,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A4:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000951:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704, 8003.65, 8294.821
+    Position: 8704, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000954:BetterSkystoneCastle-GoldenEggs.esp
@@ -1126,14 +1126,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A7:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000953:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8648.8, 8003.65, 8294.821
+    Position: 8648.8, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000956:BetterSkystoneCastle-GoldenEggs.esp
@@ -1141,14 +1141,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008AA:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000955:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8593.6, 8003.65, 8294.821
+    Position: 8593.6, 8003.65, 8284.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000958:BetterSkystoneCastle-GoldenEggs.esp
@@ -1156,14 +1156,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008AD:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000957:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8814.4, 8090.95, 8254.821
+    Position: 8814.4, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1171,14 +1171,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B0:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000959:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8759.2, 8090.95, 8254.821
+    Position: 8759.2, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1186,14 +1186,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B3:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00095B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704, 8090.95, 8254.821
+    Position: 8704, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00095E:BetterSkystoneCastle-GoldenEggs.esp
@@ -1201,14 +1201,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B6:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00095D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8648.8, 8090.95, 8254.821
+    Position: 8648.8, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000960:BetterSkystoneCastle-GoldenEggs.esp
@@ -1216,14 +1216,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B9:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00095F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8593.6, 8090.95, 8254.821
+    Position: 8593.6, 8090.95, 8244.109
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000962:BetterSkystoneCastle-GoldenEggs.esp
@@ -1231,14 +1231,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008BC:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000961:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8593.6, 8892.35, 8294.821
+    Position: 8593.6, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000964:BetterSkystoneCastle-GoldenEggs.esp
@@ -1246,14 +1246,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008BF:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000963:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8648.8, 8892.35, 8294.821
+    Position: 8648.8, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000966:BetterSkystoneCastle-GoldenEggs.esp
@@ -1261,14 +1261,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C2:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000965:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704, 8892.35, 8294.821
+    Position: 8704, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000968:BetterSkystoneCastle-GoldenEggs.esp
@@ -1276,14 +1276,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C5:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000967:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8759.2, 8892.35, 8294.821
+    Position: 8759.2, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1291,14 +1291,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C8:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000969:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8814.4, 8892.35, 8294.821
+    Position: 8814.4, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1306,14 +1306,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008CB:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00096B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8593.6, 8805.05, 8254.821
+    Position: 8593.6, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00096E:BetterSkystoneCastle-GoldenEggs.esp
@@ -1321,14 +1321,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008CE:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00096D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8648.8, 8805.05, 8254.821
+    Position: 8648.8, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000970:BetterSkystoneCastle-GoldenEggs.esp
@@ -1336,14 +1336,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D1:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00096F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704, 8805.05, 8254.821
+    Position: 8704, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000972:BetterSkystoneCastle-GoldenEggs.esp
@@ -1351,14 +1351,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D4:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000971:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8759.2, 8805.05, 8254.821
+    Position: 8759.2, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000974:BetterSkystoneCastle-GoldenEggs.esp
@@ -1366,14 +1366,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D7:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000973:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8814.4, 8805.05, 8254.821
+    Position: 8814.4, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000976:BetterSkystoneCastle-GoldenEggs.esp
@@ -1381,14 +1381,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008DA:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000975:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9105.6, 8892.35, 8294.821
+    Position: 9105.6, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000978:BetterSkystoneCastle-GoldenEggs.esp
@@ -1396,14 +1396,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008DD:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000977:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9160.8, 8892.35, 8294.821
+    Position: 9160.8, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1411,14 +1411,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E0:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000979:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9216, 8892.35, 8294.821
+    Position: 9216, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1426,14 +1426,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E3:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00097B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9271.2, 8892.35, 8294.821
+    Position: 9271.2, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00097E:BetterSkystoneCastle-GoldenEggs.esp
@@ -1441,14 +1441,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E6:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00097D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9326.4, 8892.35, 8294.821
+    Position: 9326.4, 8892.35, 8284.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000980:BetterSkystoneCastle-GoldenEggs.esp
@@ -1456,14 +1456,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E9:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00097F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9105.6, 8805.05, 8254.821
+    Position: 9105.6, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000982:BetterSkystoneCastle-GoldenEggs.esp
@@ -1471,14 +1471,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008EC:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000981:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9160.8, 8805.05, 8254.821
+    Position: 9160.8, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000984:BetterSkystoneCastle-GoldenEggs.esp
@@ -1486,14 +1486,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008EF:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000983:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9216, 8805.05, 8254.821
+    Position: 9216, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000986:BetterSkystoneCastle-GoldenEggs.esp
@@ -1501,14 +1501,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F2:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000985:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9271.2, 8805.05, 8254.821
+    Position: 9271.2, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000988:BetterSkystoneCastle-GoldenEggs.esp
@@ -1516,14 +1516,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F5:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000987:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9326.4, 8805.05, 8254.821
+    Position: 9326.4, 8805.05, 8244.109
     Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1531,14 +1531,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F8:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000989:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8302.4, 8294.821
+    Position: 9404.35, 8302.4, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1546,14 +1546,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FB:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00098B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8247.2, 8294.821
+    Position: 9404.35, 8247.2, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00098E:BetterSkystoneCastle-GoldenEggs.esp
@@ -1561,14 +1561,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FE:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00098D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8192, 8294.821
+    Position: 9404.35, 8192, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000990:BetterSkystoneCastle-GoldenEggs.esp
@@ -1576,14 +1576,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000901:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 7
+  Scale: 2.38
   EnableParent:
     Reference: 00098F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8960, 8448, 8300.773
+    Position: 8960, 8448, 8270.035
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000992:BetterSkystoneCastle-GoldenEggs.esp
@@ -1591,14 +1591,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000904:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000991:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8136.8, 8294.821
+    Position: 9404.35, 8136.8, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000994:BetterSkystoneCastle-GoldenEggs.esp
@@ -1606,14 +1606,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000907:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000993:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8081.6, 8294.821
+    Position: 9404.35, 8081.6, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000996:BetterSkystoneCastle-GoldenEggs.esp
@@ -1621,14 +1621,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00090A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000995:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8807.5, 8294.821
+    Position: 9404.35, 8807.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000998:BetterSkystoneCastle-GoldenEggs.esp
@@ -1636,14 +1636,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00090D:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000997:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8738.5, 8294.821
+    Position: 9404.35, 8738.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00099A:BetterSkystoneCastle-GoldenEggs.esp
@@ -1651,14 +1651,14 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000910:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 000999:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8669.5, 8294.821
+    Position: 9404.35, 8669.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 00099C:BetterSkystoneCastle-GoldenEggs.esp
@@ -1666,12 +1666,12 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000913:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 3.4
+  Scale: 1.79
   EnableParent:
     Reference: 00099B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 8600.5, 8294.821
+    Position: 9404.35, 8600.5, 8284.109
     Rotation: -1.5707964, 1.5707964, 0

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall. Not tested in game yet.
+- **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall.
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An invisible lightning rune killed the player at the back of the hall: the hall now stands far from the traps that other
   plugins seem to keep loaded everywhere. Not confirmed in game yet.
 - The round rugs of the hall were a step to climb: they now lie on the floor. Not confirmed in game yet.
+- Statuettes, skulls, jars, dolls and plates of the hall showed their back or their side, or lay down: every piece now turns its front
+  to the visitor. Checked on renders, not in game yet.
+- Pieces with few polygons were shown far too large: a piece is no longer enlarged past the point where its facets show.
 
 ### Changed
 
