@@ -55,6 +55,7 @@ function Get-RepoLayout {
         Root           = $root
         PluginsDir     = Join-Path $root 'plugins'
         PapyrusSource  = Join-Path $root 'scripts\Source'
+        PapyrusStubs   = Join-Path $root 'scripts\Stubs'
         WorkData       = Join-Path $root 'work\Data'
         WorkScripts    = Join-Path $root 'work\Data\Scripts'
         WorkVanilla    = Join-Path $root 'work\vanilla-scripts'
@@ -120,6 +121,19 @@ function Get-CollectionListProblems {
             if ($expected -eq 0 -or $expected -ne $actual) { "$($first.BaseName): $expected entries, but $prefix has $actual" }
         }
     }
+}
+
+# Some scripts look records up by a literal FormID (Game.GetFormFromFile), which no compiler checks: returns one message
+# per literal without a matching record in the main plugin.
+function Get-ScriptFormIdProblems {
+    param([Parameter(Mandatory)] [string] $ScriptsDir, [Parameter(Mandatory)] [string] $PluginDir)
+
+    $known = @(Get-ChildItem -LiteralPath $PluginDir -Recurse -File -Filter '*.yaml' |
+            Select-String -Pattern '^\s*(?:- )?FormKey: ([0-9A-F]{6}):' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+    Get-ChildItem -LiteralPath $ScriptsDir -File -Filter '*.psc' |
+        Select-String -Pattern 'GetFormFromFile\(0x([0-9A-Fa-f]+)' |
+        Where-Object { $known -notcontains $_.Matches[0].Groups[1].Value.ToUpperInvariant().PadLeft(6, '0') } |
+        ForEach-Object { "$($_.Filename):$($_.LineNumber): no record $($_.Matches[0].Groups[1].Value) in the main plugin" }
 }
 
 # A light (ESL-flagged) plugin only has FormIDs 800 to FFF. The Creation Kit can hand out one outside that range to a new

@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
     Fails when a forbidden binary or third-party file is tracked, when local settings are tracked, when the form lists of
-    a collection no longer line up, or when a light plugin holds a FormID outside its range.
+    a collection no longer line up, when a light plugin holds a FormID outside its range, or when a script looks up a record
+    that does not exist.
 
 .DESCRIPTION
     The repository never holds mod binaries: plugins are versioned as Spriggit text (plugins/), the rest is built.
@@ -38,6 +39,7 @@ foreach ($path in $tracked) {
 
 $pluginsDir = Join-Path $root 'plugins'
 $violations += @(Get-CollectionListProblems -PluginsDir $pluginsDir) + @(Get-LightPluginProblems -PluginsDir $pluginsDir)
+$violations += @(Get-ScriptFormIdProblems -ScriptsDir (Join-Path $root 'scripts/Source') -PluginDir (Join-Path $pluginsDir 'BetterSkystoneCastle'))
 
 if ($violations.Count -gt 0) {
     $violations | ForEach-Object { Write-Host "::error::$_" }
