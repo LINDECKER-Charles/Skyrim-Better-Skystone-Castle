@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
     Fails when a forbidden binary or third-party file is tracked, when local settings are tracked, when the form lists of
-    a collection no longer line up, when a light plugin holds a FormID outside its range, or when a script looks up a record
-    that does not exist.
+    a collection no longer line up, when a light plugin holds a FormID outside its range, when a script looks up a record
+    that does not exist, or when git ignores part of the plugin sources.
 
 .DESCRIPTION
     The repository never holds mod binaries: plugins are versioned as Spriggit text (plugins/), the rest is built.
@@ -36,6 +36,11 @@ foreach ($path in $tracked) {
     if ($forbidden -contains $extension -and $allowed -notcontains $path) { $violations += "forbidden file type: $path" }
     if ($path -eq 'local.settings.json') { $violations += 'local.settings.json must not be tracked' }
 }
+
+# Spriggit names the folder of a cell after its plugin ("... - 000800_X.esp"), which an ignore rule on *.esp also matches.
+$ignored = @(& git -C $root ls-files --others --ignored --exclude-standard -- plugins)
+if ($LASTEXITCODE -ne 0) { throw 'git ls-files --ignored failed.' }
+$violations += @($ignored | ForEach-Object { "plugin source ignored by git: $_" })
 
 $pluginsDir = Join-Path $root 'plugins'
 $violations += @(Get-CollectionListProblems -PluginsDir $pluginsDir) + @(Get-LightPluginProblems -PluginsDir $pluginsDir)
