@@ -5725,6 +5725,9 @@ Persistent:
   TeleportDestination:
     Door: 0203F8:BetterSkystoneCastle.esp
     Position: 8192, 7742, 2
+  NavigationDoorLink:
+    NavMesh: 3C642D:SkystoneCastle.esp
+    TeleportMarkerTriangle: 586
   Placement:
     Position: 556, 2525, 0
 - MutagenObjectType: PlacedObject

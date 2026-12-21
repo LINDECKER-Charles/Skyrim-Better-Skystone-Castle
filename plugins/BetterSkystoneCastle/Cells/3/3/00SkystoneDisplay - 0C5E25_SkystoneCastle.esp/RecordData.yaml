@@ -2024,6 +2024,9 @@ Persistent:
   TeleportDestination:
     Door: 000960:BetterSkystoneCastle.esp
     Position: 8192, 8256, 8194
+  NavigationDoorLink:
+    NavMesh: 43FF29:SkystoneCastle.esp
+    TeleportMarkerTriangle: 251
   Placement:
     Position: 814, 2797, 656
     Rotation: 0, 0, 1.5707964
