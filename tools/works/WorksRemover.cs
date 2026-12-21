@@ -16,12 +16,14 @@ static class WorksRemover
         var works = mod.EnumerateMajorRecords().Select(r => r.FormKey).Where(k => IsWork(k, mod.ModKey)).ToHashSet();
         if (works.Count == 0) return 0;
 
-        // References of the castle that were made to follow a marker of the works: without them, they are what their master says.
+        // References of the castle that the works changed: without them, they are what their master says.
         var gone = works.ToHashSet();
-        foreach (var cell in mod.EnumerateMajorRecords<ICell>())
-            foreach (var placed in cell.Persistent.Concat(cell.Temporary).Where(p => p.EnableParent != null && works.Contains(p.EnableParent.Reference.FormKey)))
-                if (placed.FormKey.ModKey == mod.ModKey) placed.EnableParent = null;
-                else gone.Add(placed.FormKey);
+        foreach (var placed in mod.EnumerateMajorRecords<ICell>().SelectMany(c => c.Persistent.Concat(c.Temporary)))
+        {
+            bool follows = placed.EnableParent != null && works.Contains(placed.EnableParent.Reference.FormKey);
+            if (placed.FormKey.ModKey != mod.ModKey && (follows || CastleReferences.IsNamed(placed))) gone.Add(placed.FormKey);
+            else if (follows) placed.EnableParent = null;
+        }
 
         // Cells of other plugins that only hold works were copied here for them.
         var borrowed = mod.EnumerateMajorRecords<ICell>().Where(c => c.FormKey.ModKey != mod.ModKey)

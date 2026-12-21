@@ -39,7 +39,11 @@ sealed class MiniCastle
 
     /// In the cellar, the guard with an enable parent of the castle.
     public FormKey Lamp { get; private set; }
+    public FormKey Bed { get; private set; }
     public FormKey Guard { get; private set; }
+
+    /// Out in the world, far from its persistent cell.
+    public FormKey Sentry { get; private set; }
 
     public Quest Works { get; private set; }
     public PlacedObject Section { get; private set; }
@@ -136,6 +140,23 @@ sealed class MiniCastle
         var guard = new PlacedNpc(Id(castle, 0x000931), Release) { MajorRecordFlagsRaw = Persistent, EnableParent = PluginBuilder.Follow(DoorToCellar.FormKey) };
         cellar.Persistent.Add(guard);
         Guard = guard.FormKey;
+        Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
+        AddWorld();
+    }
+
+    void AddWorld()
+    {
+        var hills = new Cell(Id(castle, 0x000904), Release) { EditorID = "Hills", Grid = new CellGrid { Point = new(1, 1) } };
+        var sentry = new PlacedNpc(Id(castle, 0x000933), Release) { Placement = new Placement { Position = Here } };
+        hills.Temporary.Add(sentry);
+        Sentry = sentry.FormKey;
+        var sub = new WorldspaceSubBlock { GroupType = GroupTypeEnum.ExteriorCellSubBlock };
+        sub.Items.Add(hills);
+        var block = new WorldspaceBlock { GroupType = GroupTypeEnum.ExteriorCellBlock };
+        block.Items.Add(sub);
+        var world = new Worldspace(Id(castle, 0x000903), Release) { EditorID = "World", TopCell = new Cell(Id(castle, 0x000905), Release) };
+        world.SubCells.Add(block);
+        castle.Worldspaces.Add(world);
     }
 
     void AddHallDoors(Cell keep)

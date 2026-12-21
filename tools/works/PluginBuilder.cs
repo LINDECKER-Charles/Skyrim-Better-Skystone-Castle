@@ -7,6 +7,16 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleWorks;
 
+/// <summary>What a box without a model stops.</summary>
+enum BoxLayer : uint
+{
+    /// <summary>Nothing: the player can point at it.</summary>
+    Trigger = 15,
+
+    /// <summary>The way of the people of the castle, not the player.</summary>
+    Path = 49,
+}
+
 /// <summary>Creates the records of the works in the main plugin. Knows nothing of what is for sale.</summary>
 sealed class PluginBuilder
 {
@@ -23,7 +33,7 @@ sealed class PluginBuilder
     readonly FormKey allFree;
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
-    readonly HashSet<FormKey> borrowed = new();
+    readonly HashSet<FormKey> taken = new();
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
     {
@@ -109,17 +119,79 @@ sealed class PluginBuilder
         return Place(cell, name, Marker, at, default, 1, editorId, true, disabled);
     }
 
+    /// <summary>Box without a model: what the player points at on a board, or what keeps people from walking somewhere.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer)
+    {
+        var box = Place(cell, name, piece, at, new(0, 0, turn));
+        box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = .25f };
+        box.CollisionLayer = (uint)layer;
+        return box;
+    }
+
+    /// <summary>True when the works already decide of this reference of the castle.</summary>
+    public bool IsTaken(FormKey reference) => taken.Contains(reference);
+
     /// <summary>Makes a reference of the castle follow a marker of the works. Nothing else of it may change: replaying the works,
     /// or removing the plugin, gives it back as its author placed it.</summary>
     public IPlaced Borrow(FormKey reference, FormKey parent, bool opposite = false)
     {
-        if (!borrowed.Add(reference)) throw new InvalidOperationException($"{reference} already follows a marker of the works");
-        var context = masters.ResolveContext<IPlaced, IPlacedGetter>(reference);
-        var cell = CellOf(((ICellGetter)context.Parent.Record).FormKey);
-        if (cell.Persistent.Concat(cell.Temporary).Any(p => p.FormKey == reference)) throw new InvalidOperationException($"{reference} was already changed by the plugin");
+        var context = Take(reference);
+        CheckUnchanged(CellOf(((ICellGetter)context.Parent.Record).FormKey), reference);
         var placed = context.GetOrAddAsOverride(mod);
         placed.EnableParent = Follow(parent, opposite);
         return placed;
+    }
+
+    /// <summary>Someone of the castle that scripts show, hide and send around, which only works on a persistent reference.</summary>
+    /// <param name="parent">Marker to follow. Without one, they start hidden and a script decides.</param>
+    public PlacedNpc Promote(FormKey person, string name, FormKey? parent = null)
+    {
+        var context = Take(person);
+        var cell = (ICellGetter)context.Parent.Record;
+        // Outside, persistent references live in the persistent cell of the world.
+        var home = CellOf(cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) ? cell.FormKey : WorldOf(context).TopCell.FormKey);
+        CheckUnchanged(home, person);
+        var placed = (PlacedNpc)context.Record.DeepCopy();
+        placed.EditorID = CastleReferences.Person + name;
+        placed.MajorRecordFlagsRaw |= (int)(parent == null ? PersistentFlag | DisabledFlag : PersistentFlag);
+        placed.EnableParent = parent is { } marker ? Follow(marker) : null;
+        home.Persistent.Add(placed);
+        return placed;
+    }
+
+    /// <summary>Keeps a bed of the castle for the people of a faction.</summary>
+    public void Reserve(FormKey bed, string name, FormKey faction) => Change(bed, CastleReferences.Bed + name).Owner.SetTo(faction);
+
+    /// <summary>Puts a marker of the castle somewhere else in its cell.</summary>
+    public void Move(FormKey reference, string name, P3Float position, P3Float rotation) =>
+        Change(reference, CastleReferences.Moved + name).Placement = new Placement { Position = position, Rotation = rotation };
+
+    PlacedObject Change(FormKey reference, string editorId)
+    {
+        var context = Take(reference);
+        CheckUnchanged(CellOf(((ICellGetter)context.Parent.Record).FormKey), reference);
+        var placed = (PlacedObject)context.GetOrAddAsOverride(mod);
+        placed.EditorID = editorId;
+        return placed;
+    }
+
+    IModContext<ISkyrimMod, ISkyrimModGetter, IPlaced, IPlacedGetter> Take(FormKey reference)
+    {
+        if (!taken.Add(reference)) throw new InvalidOperationException($"the works already decide of {reference}");
+        return masters.ResolveContext<IPlaced, IPlacedGetter>(reference);
+    }
+
+    static void CheckUnchanged(Cell cell, FormKey reference)
+    {
+        if (cell.Persistent.Concat(cell.Temporary).Any(p => p.FormKey == reference)) throw new InvalidOperationException($"{reference} was already changed by the plugin");
+    }
+
+    IWorldspaceGetter WorldOf(IModContext context)
+    {
+        for (var up = context.Parent; up != null; up = up.Parent)
+            if (up.Record is IWorldspaceGetter world) return masters.ResolveAll<IWorldspaceGetter>(world.FormKey).First(w => w.TopCell != null);
+        throw new InvalidOperationException($"{context.Record} is in no world");
     }
 
     /// <param name="opposite">Shown while the parent is not.</param>

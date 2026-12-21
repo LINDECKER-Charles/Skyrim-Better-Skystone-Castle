@@ -124,10 +124,12 @@ public class WorksRemoverTests
     }
 }
 
-/// <summary>Things of the castle that the works show and hide: they follow another marker, and nothing else of them changes.</summary>
-public class BorrowedReferenceTests
+/// <summary>Things of the castle that the works change: they follow another marker, or carry a name that tells what else may change.</summary>
+public class CastleReferenceTests
 {
     readonly MiniCastle castle = new();
+
+    static readonly FormKey Household = FormKey.Factory("000999:SkystoneCastle.esp");
 
     FormKey Marker => castle.SectionMarker.FormKey;
 
@@ -170,8 +172,65 @@ public class BorrowedReferenceTests
     }
 
     [Fact]
+    public void People_can_be_shown_by_a_script_wherever_they_stand() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Promote(castle.Guard, "Guard");
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+    }));
+
+    [Fact]
+    public void Someone_shown_by_a_script_is_persistent_and_starts_hidden()
+    {
+        var guard = castle.Builder.Promote(castle.Guard, "Guard");
+        Assert.Equal(0xC00, guard.MajorRecordFlagsRaw & 0xC00);
+        Assert.Null(guard.EnableParent);
+        var follower = castle.Builder.Promote(castle.Sentry, "Sentry", Marker);
+        Assert.Equal((0x400, Marker), (follower.MajorRecordFlagsRaw & 0xC00, follower.EnableParent.Reference.FormKey));
+    }
+
+    [Fact]
+    public void Outside_they_move_to_the_persistent_cell_of_the_world()
+    {
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+        var world = Assert.Single(castle.Main.Worldspaces);
+        Assert.Equal(castle.Sentry, Assert.Single(world.TopCell.Persistent).FormKey);
+        Assert.Empty(world.SubCells);
+    }
+
+    [Fact]
+    public void A_bed_may_be_reserved_and_a_marker_moved() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Reserve(castle.Bed, "Cellar", Household);
+        castle.Builder.Move(castle.Lamp, "Lamp", default, default);
+    }));
+
+    [Fact]
+    public void Everything_is_given_back()
+    {
+        castle.Builder.Promote(castle.Guard, "Guard");
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+        castle.Builder.Reserve(castle.Bed, "Cellar", Household);
+        castle.Builder.Move(castle.Lamp, "Lamp", default, default);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords<IPlacedGetter>(), p => p.FormKey.ModKey == castle.Plugins[1].ModKey);
+        Assert.Empty(castle.Main.Worldspaces);
+    }
+
+    [Fact]
+    public void A_name_only_allows_what_it_tells()
+    {
+        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard").Placement = new Placement()), Changed);
+        Assert.Contains(Compare(() => { castle.Builder.Reserve(castle.Bed, "Cellar", Household); Named(castle.Bed).Placement = new Placement(); }), Changed);
+        Assert.Contains(Compare(() => { castle.Builder.Move(castle.Lamp, "Lamp", default, default); Named(castle.Lamp).Owner.SetTo(Household); }), Changed);
+
+        PlacedObject Named(FormKey key) => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == key);
+    }
+
+    static bool Changed(string problem) => problem.Contains("belongs to the castle and changed");
+
+    [Fact]
     public void Moving_it_is_reported() =>
-        Assert.Contains(Compare(() => ((PlacedObject)castle.Builder.Borrow(castle.Lamp, Marker)).Placement.Position = default), p => p.Contains("belongs to the castle and changed"));
+        Assert.Contains(Compare(() => ((PlacedObject)castle.Builder.Borrow(castle.Lamp, Marker)).Placement.Position = default), Changed);
 
     [Fact]
     public void Following_something_else_is_reported() =>

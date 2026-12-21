@@ -55,7 +55,7 @@ sealed class WorksComparison
             if (!records.TryGetValue(old.FormKey, out var now)) Problem($"lost {old}");
             else if (old is not ICellGetter && Text(old) != Text(now))
             {
-                if (now is IPlaced { EnableParent: not null } placed && SameButParent(old, placed)) following++;
+                if (old is IPlacedGetter was && now is IPlacedGetter { EnableParent: not null } placed && SameButParent(was, placed)) following++;
                 else Problem($"changed {old}");
             }
         }
@@ -68,23 +68,21 @@ sealed class WorksComparison
             else CheckCopy(record);
     }
 
-    /// A reference of the castle may only follow one of our markers: where it stands and what it is stay the business of its author.
+    /// A reference of the castle may only follow one of our markers, or change in the way that its name tells.
     void CheckFollower(IPlacedGetter placed)
     {
-        if (placed.EnableParent?.Reference.FormKey is not { } parent || !WorksRemover.IsWork(parent, after.ModKey)) Problem($"{placed} belongs to the castle and follows no marker of the works");
-        else if (!SameButParent(OfMaster(placed), placed)) Problem($"{placed} belongs to the castle and changed");
+        var parent = placed.EnableParent?.Reference.FormKey;
+        bool named = CastleReferences.IsNamed(placed);
+        if (!named && (parent == null || !WorksRemover.IsWork(parent.Value, after.ModKey))) Problem($"{placed} belongs to the castle and follows no marker of the works");
+        else if (named && parent != null && parent != OfMaster(placed).EnableParent?.Reference.FormKey && !WorksRemover.IsWork(parent.Value, after.ModKey)) Problem($"{placed} follows no marker of the works");
+        else if (Text(CastleReferences.WithoutChanges(OfMaster(placed), placed)) != Text(CastleReferences.WithoutChanges(placed, placed))) Problem($"{placed} belongs to the castle and changed");
     }
 
-    IMajorRecordGetter OfMaster(IMajorRecordGetter record) => origins.GetValueOrDefault(record.FormKey) ?? throw new InvalidOperationException($"{record} is in none of the masters");
+    T OfMaster<T>(T record) where T : class, IMajorRecordGetter =>
+        (T)(origins.GetValueOrDefault(record.FormKey) ?? throw new InvalidOperationException($"{record} is in none of the masters"));
 
-    static bool SameButParent(IMajorRecordGetter one, IMajorRecordGetter other) => Text(WithoutParent(one)) == Text(WithoutParent(other));
-
-    static IMajorRecordGetter WithoutParent(IMajorRecordGetter record)
-    {
-        var copy = record.DeepCopy();
-        ((IPlaced)copy).EnableParent = null;
-        return copy;
-    }
+    /// Furniture of the plugin that follows a marker of the works, and is otherwise as it was.
+    static bool SameButParent(IPlacedGetter one, IPlacedGetter other) => Text(CastleReferences.WithoutChanges(one, one)) == Text(CastleReferences.WithoutChanges(other, one));
 
     /// A cell of another plugin is only there to receive references: apart from them, it must be the one of its master.
     void CheckCopy(IMajorRecordGetter record)
