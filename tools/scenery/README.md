@@ -22,10 +22,12 @@ A style that takes the place of a piece of the castle may hang where that piece 
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | floats | Less than a fifth of its foot rests on something |
 | shows its back | Its front is against something while its back faces the room |
+| sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision: the crosshair goes through it |
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
+What a new game keeps behind the boards of a section only has to be reached once everything is bought.
 
 "The player cannot come near it" without anything in the way means an invisible wall: draw the floor and the walls with `-Sheet`, the last column is their
 collision. `DIntRCenter01` of the base game is such a block.

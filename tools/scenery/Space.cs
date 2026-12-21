@@ -9,6 +9,7 @@ sealed class Space
     readonly record struct Face(Vector3 A, Vector3 B, Vector3 C, int Owner)
     {
         public Vector3 Low => Vector3.Min(A, Vector3.Min(B, C));
+        public Vector3 Normal => Vector3.Cross(B - A, C - A);
         public Vector3 High => Vector3.Max(A, Vector3.Max(B, C));
     }
     readonly record struct Node(Vector3 Low, Vector3 High, int First, int Count, int Right);
@@ -25,11 +26,11 @@ sealed class Space
 
     /// <summary>First face on the way.</summary>
     /// <param name="ignored">Owner to look through.</param>
-    /// <returns>Infinity when nothing is met before the limit.</returns>
-    public (float Distance, int Owner) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
+    /// <returns>Infinity when nothing is met before the limit. IsBehind tells that the face looks the other way, as seen from inside a piece.</returns>
+    public (float Distance, int Owner, bool IsBehind) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
     {
-        (float best, int owner) = (limit, -1);
-        if (faces.Length == 0) return (float.PositiveInfinity, -1);
+        (float best, int met) = (limit, -1);
+        if (faces.Length == 0) return (float.PositiveInfinity, -1, false);
         var inverse = new Vector3(1 / direction.X, 1 / direction.Y, 1 / direction.Z);
         Span<int> waiting = stackalloc int[64];
         int count = 0;
@@ -46,9 +47,9 @@ sealed class Space
                 continue;
             }
             for (int i = node.First; i < node.First + node.Count; i++)
-                if (faces[i].Owner != ignored && Meet(faces[i], from, direction) is var distance && distance < best) (best, owner) = (distance, faces[i].Owner);
+                if (faces[i].Owner != ignored && Meet(faces[i], from, direction) is var distance && distance < best) (best, met) = (distance, i);
         }
-        return owner < 0 ? (float.PositiveInfinity, -1) : (best, owner);
+        return met < 0 ? (float.PositiveInfinity, -1, false) : (best, faces[met].Owner, Vector3.Dot(faces[met].Normal, direction) > 0);
     }
 
     int Split(int first, int count)

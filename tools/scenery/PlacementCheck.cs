@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace CastleScenery;
 
-/// <summary>What a visitor would call badly placed: a piece that shows its back, lies on its side or hangs in the air.</summary>
+/// <summary>What a visitor would call badly placed: a piece that shows its back, lies on its side, hangs in the air or is sunk into another one.</summary>
 sealed class PlacementCheck
 {
     /// Gap that nobody sees under a piece.
@@ -20,12 +20,14 @@ sealed class PlacementCheck
     readonly Reviews reviews;
     readonly IReadOnlyList<Piece> pieces;
     readonly Space space;
+    readonly OverlapCheck overlaps;
 
     public PlacementCheck(IReadOnlyList<Piece> pieces, Reviews reviews)
     {
         this.pieces = pieces;
         this.reviews = reviews;
         space = new(pieces.Select((p, i) => (i, p.Body)));
+        overlaps = new(pieces, p => reviews[p.Model] is not { Mount: Mount.Free });
     }
 
     /// <summary>Checks the pieces that our plugins placed, against everything in the room.</summary>
@@ -46,7 +48,7 @@ sealed class PlacementCheck
     {
         null => $"nobody has looked at {pieces[index].Model} yet",
         { Mount: Mount.Free or Mount.Room } => null,
-        var review => Problem(index, pieces[index], review),
+        var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
     string Problem(int index, Piece piece, Review review)

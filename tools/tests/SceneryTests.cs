@@ -75,6 +75,24 @@ public class SceneryTests
     [InlineData(Ceiling - 50, false)]
     public void A_chandelier_needs_a_ceiling(float height, bool isHeld) => Assert.Equal(isHeld, Placement(Chandelier, new(0, 0, height)) == null);
 
+    [Theory]
+    [InlineData(0, 0, "is inside")] // In the middle of the block.
+    [InlineData(60, 0, null)] // Next to it.
+    [InlineData(0, 120, null)] // On top of it.
+    public void A_piece_may_not_be_sunk_into_another(float x, float height, string problem)
+    {
+        var room = Room().Append(Fixed(new(-50, -50, 0), new(50, 50, 120))).Append(Piece(Shelf, new(x * 2, 0, height)));
+        var found = new PlacementCheck(room.ToList(), Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(found); else Assert.Contains(problem, found);
+    }
+
+    [Fact]
+    public void A_piece_may_not_cover_what_the_castle_put_there()
+    {
+        var room = Room().Append(Fixed(new(-5, -5, 0), new(5, 5, 10))).Append(Piece(Shelf, new(0, 0, 0)));
+        Assert.Contains("covers wall", new PlacementCheck(room.ToList(), Seen).Problems().Single());
+    }
+
     [Fact]
     public void Nothing_holds_a_flame() => Assert.Null(Placement(Flame, new(0, 0, 150)));
 

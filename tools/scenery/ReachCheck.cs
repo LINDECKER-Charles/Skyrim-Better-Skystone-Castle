@@ -10,6 +10,7 @@ sealed class ReachCheck
     const float Stride = 16, HalfWidth = 20, Height = 120, Climb = 34, Eyes = 112;
     /// Reach of the crosshair.
     const float Reach = 170;
+    const string Beyond = "out of reach: the player cannot come near it";
     static readonly Vector3[] Sole = { Vector3.Zero, new(5, 3, 0), new(-3, 5, 0), new(-5, -3, 0), new(3, -5, 0) };
     readonly IReadOnlyList<Piece> pieces;
     readonly Space space, floors;
@@ -19,6 +20,16 @@ sealed class ReachCheck
         this.pieces = pieces;
         space = new(pieces.Select((p, i) => (i, p.Collision)));
         floors = new(pieces.Select((p, i) => (i, p.IsDoor ? Array.Empty<Vector3>() : p.Collision))); // Doors open.
+    }
+
+    /// <param name="newGame">The room as a new game shows it.</param>
+    /// <param name="bought">The same room, with everything bought.</param>
+    /// <param name="arrivals">Where the doors of the room drop the player.</param>
+    public static IEnumerable<string> Problems(IReadOnlyList<Piece> newGame, IReadOnlyList<Piece> bought, IReadOnlyList<Vector3> arrivals)
+    {
+        // Behind the boards of a section that is not built yet, a piece waits for the purchase.
+        var waiting = bought.Select(p => $"{p}: {Beyond}").ToHashSet();
+        return new ReachCheck(newGame).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought).Problems(arrivals));
     }
 
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
@@ -38,7 +49,7 @@ sealed class ReachCheck
         var centre = (low + high) / 2;
         var targets = new[] { centre, new(centre.X, centre.Y, high.Z - (high.Z - low.Z) * 0.15f), new(centre.X, centre.Y, low.Z + (high.Z - low.Z) * 0.25f) };
         var near = walked.Select(p => p + Vector3.UnitZ * Eyes).Where(e => Vector3.Distance(e, Vector3.Clamp(e, low, high)) < Reach).ToList();
-        if (near.Count == 0) return "out of reach: the player cannot come near it";
+        if (near.Count == 0) return Beyond;
 
         var blockers = new Dictionary<int, int>();
         foreach (var eye in near)
