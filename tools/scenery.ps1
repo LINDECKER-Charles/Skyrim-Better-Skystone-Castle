@@ -22,6 +22,11 @@
 .PARAMETER Picture
     Where to write that drawing, a PNG file.
 
+.PARAMETER Textures
+    Checks the alternate textures of our records instead of the rooms: the number of each one must be the one of the shape it names, in
+    the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
+    same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
+
 .PARAMETER NoBuild
     The tool is already compiled.
 
@@ -30,6 +35,9 @@
 
 .EXAMPLE
     tools/scenery.ps1 -Sheet work/models.txt -Picture work/models.png
+
+.EXAMPLE
+    tools/scenery.ps1 -Textures
 #>
 [CmdletBinding(DefaultParameterSetName = 'Check')]
 param(
@@ -38,6 +46,7 @@ param(
     [Parameter(ParameterSetName = 'Check')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
+    [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
     [switch] $NoBuild
 )
 
@@ -54,6 +63,12 @@ $program = Get-Tool -Name 'scenery' -NoBuild:$NoBuild
 
 $masters = @(Get-MasterNames -PluginsDir $layout.PluginsDir | ForEach-Object { Find-Master -Name $_ -Settings $settings })
 $ours = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
-if ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
+if ($Textures) {
+    $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
+    $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
+                Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
+    & dotnet $program textures @masters @versions @ours
+}
+elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 else { & dotnet $program check $data $Cell $Skip @masters @ours }
 exit $LASTEXITCODE

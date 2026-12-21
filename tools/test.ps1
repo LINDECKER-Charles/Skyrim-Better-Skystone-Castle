@@ -10,6 +10,7 @@
     - audit: links, doors, script properties, collections, sorting rules, purchases, sections (tools/audit);
     - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
     - scenery: pieces turned the right way, held by something, within reach (tools/scenery.ps1);
+    - textures: each alternate texture of our records gives the number of the shape it names (tools/scenery.ps1 -Textures);
     - navmesh: people can walk in our rooms as they are now, and through their doors (tools/navmesh.ps1 -Check);
     - xEdit: its own error check, on each plugin.
     Fails when one of them does. Logs are in work/test/logs.
@@ -90,6 +91,7 @@ if (-not $WithoutGame) {
     $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
 
     $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
+    $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'navmesh' (Join-Path $PSScriptRoot 'navmesh.ps1') @('-Check', '-NoBuild', '-DataPath', $data)
     $skipped += 'scenery of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet)'
 
