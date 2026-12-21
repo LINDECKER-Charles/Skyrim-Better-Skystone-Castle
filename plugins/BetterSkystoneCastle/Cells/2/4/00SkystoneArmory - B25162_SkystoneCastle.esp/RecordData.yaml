@@ -1,0 +1,70 @@
+FormKey: B25162:SkystoneCastle.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: 00SkystoneArmory
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Skystone Armory
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogFar: 12000
+  DirectionalRotationZ: 90
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00594B3B'
+    DirectionalXMinus: '#00484B36'
+    DirectionalYPlus: '#00514E39'
+    DirectionalYMinus: '#00514739'
+    DirectionalZPlus: '#00262319'
+    DirectionalZMinus: '#007B7258'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+LightingTemplate: 06AB01:Skyrim.esm
+WaterHeight: 0
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0101F5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_WingDoorOutside
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04E33D:Skyrim.esm
+  TeleportDestination:
+    Door: 0101F4:BetterSkystoneCastle.esp
+    Position: 0, -640, 2
+  Placement:
+    Position: -205, 0, 0
+    Rotation: 0, 0, 4.712389
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: B256F7:SkystoneCastle.esp
+  MajorRecordFlagsRaw: 2048
+  SkyrimMajorRecordFlags:
+  - InitiallyDisabled
+  Base: 0C84A4:Skyrim.esm
+  Placement:
+    Position: -176, 1, 0
+    Rotation: 0, 0, 1.5707964
+MajorFlags:
+- 0x40000

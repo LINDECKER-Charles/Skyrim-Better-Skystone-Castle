@@ -1,0 +1,11 @@
+FormKey: 010192:BetterSkystoneCastle.esp
+EditorID: BSC_BinLeather
+ObjectBounds:
+  First: -67, -27, 0
+  Second: 67, 27, 62
+Name:
+  TargetLanguage: English
+  Value: Leather and Hides
+Model:
+  File: Clutter\Common\Dresser01.nif
+  Data: 0x020000000200000000000000B14DA5D0646473008EAEA792B57F9A62646473008EAEA792

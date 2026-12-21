@@ -1,0 +1,7 @@
+FormKey: 0101B7:BetterSkystoneCastle.esp
+EditorID: BSC_SortPartly
+Description:
+  TargetLanguage: English
+  Value: '%.0f items sorted. The rest stays in the sorting chest.'
+INAM: 0x00000000
+DisplayTime: 2

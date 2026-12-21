@@ -1,0 +1,11 @@
+FormKey: 010190:BetterSkystoneCastle.esp
+EditorID: BSC_BinIngots
+ObjectBounds:
+  First: -68, -29, 0
+  Second: 68, 29, 62
+Name:
+  TargetLanguage: English
+  Value: Ingots
+Model:
+  File: Furniture\OrcFurniture\OrcDresser01.nif
+  Data: 0x020000000200000000000000A54FDECC646473004E28BE12B7D53AA2646473004E28BE12

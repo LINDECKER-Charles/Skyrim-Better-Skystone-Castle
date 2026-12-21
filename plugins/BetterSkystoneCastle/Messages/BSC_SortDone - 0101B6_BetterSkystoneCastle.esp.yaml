@@ -1,0 +1,7 @@
+FormKey: 0101B6:BetterSkystoneCastle.esp
+EditorID: BSC_SortDone
+Description:
+  TargetLanguage: English
+  Value: '%.0f items sorted into the wing.'
+INAM: 0x00000000
+DisplayTime: 2

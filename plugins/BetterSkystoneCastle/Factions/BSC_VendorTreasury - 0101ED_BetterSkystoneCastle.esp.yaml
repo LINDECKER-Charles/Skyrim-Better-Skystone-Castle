@@ -1,0 +1,19 @@
+FormKey: 0101ED:BetterSkystoneCastle.esp
+EditorID: BSC_VendorTreasury
+Name:
+  TargetLanguage: English
+  Value: Skystone Treasury
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 06CB48:Skyrim.esm
+MerchantContainer: 0101EC:BetterSkystoneCastle.esp
+VendorValues:
+  EndHour: 24
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationFallback
+    Type: NearSelf

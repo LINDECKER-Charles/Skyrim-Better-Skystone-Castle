@@ -1,0 +1,38 @@
+FormKey: 0101BE:BetterSkystoneCastle.esp
+EditorID: BSC_StockEnchanting
+ObjectBounds:
+  First: -48, -23, 0
+  Second: 48, 26, 49
+Name:
+  TargetLanguage: English
+  Value: Enchanting Stock
+Model:
+  File: Clutter\Upperclass\UpperChest01.nif
+  Data: 0x0200000002000000000000009FF7B92864647300BFFA25DA17D4294264647300BFFA25DA
+Items:
+- Item:
+    Item: 10F9B6:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 10C1CC:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 105241:Skyrim.esm
+    Count: 20
+- Item:
+    Item: 105240:Skyrim.esm
+    Count: 12
+- Item:
+    Item: 0A298E:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 10523F:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 072AEC:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0A297A:Skyrim.esm
+    Count: 1
+Flags:
+- Respawns

@@ -1,0 +1,19 @@
+FormKey: 0101D2:BetterSkystoneCastle.esp
+EditorID: BSC_VendorSmithy
+Name:
+  TargetLanguage: English
+  Value: Skystone Smithy
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 066333:Skyrim.esm
+MerchantContainer: 0101D1:BetterSkystoneCastle.esp
+VendorValues:
+  EndHour: 24
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationFallback
+    Type: NearSelf

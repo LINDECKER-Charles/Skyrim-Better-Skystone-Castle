@@ -1,0 +1,11 @@
+FormKey: 0101A0:BetterSkystoneCastle.esp
+EditorID: BSC_BinAmmo
+ObjectBounds:
+  First: -29, -29, 0
+  Second: 29, 29, 80
+Name:
+  TargetLanguage: English
+  Value: Arrows and Bolts
+Model:
+  File: Clutter\Sovngarde\SovBarrel01.nif
+  Data: 0x020000000500000000000000DDD293FD646473004FBB720FFDF862CB646473004FBB720F16DC0A7F64647300D6E93BADE659D40464647300D6E93BADF63890AC64647300262C333B

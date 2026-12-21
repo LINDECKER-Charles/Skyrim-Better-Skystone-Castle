@@ -1,0 +1,11 @@
+FormKey: 01017C:BetterSkystoneCastle.esp
+EditorID: BSC_BinEnchantedArmor
+ObjectBounds:
+  First: -68, -27, 0
+  Second: 67, 27, 167
+Name:
+  TargetLanguage: English
+  Value: Enchanted Armor
+Model:
+  File: Clutter\Upperclass\UpperWardrobe01.nif
+  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA
