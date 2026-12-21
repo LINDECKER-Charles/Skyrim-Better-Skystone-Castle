@@ -1,0 +1,49 @@
+# Collection patches
+
+The **Skystone Collection Hall** is a new room next to the Display Hall (the weapon room). The room itself is in
+`BetterSkystoneCastle.esp`. Each supported mod has its own light plugin that brings its furniture, its display pieces, a
+register and a chest: **a player who has the mod enables the patch, and that part of the hall fills up.**
+
+| Patch | Requires | Pieces |
+|---|---|---|
+| `BetterSkystoneCastle-MoreColorfulCollectibles.esp` | [More Colorful Collectibles](more-colorful-collectibles.md) | 96 |
+| `BetterSkystoneCastle-LovecraftBooks.esp` | [HP Lovecraft Books](lovecraft-books.md) | 73 |
+| `BetterSkystoneCastle-WorldOfDucky.esp` | [World of Ducky](world-of-ducky.md) | 47 |
+| `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
+| `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
+| `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
+| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 crystals on a map |
+
+## In game
+
+- **Register** (book on a lectern): display the pieces I carry, take everything back, show or hide the missing pieces.
+- **Chest** next to it: whatever is inside is on display. It can also be filled by hand.
+- **A displayed piece**: activate it to take it back. A book opens instead.
+- The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
+- **Take everything back before removing a patch**: its chest disappears with it.
+
+## How it works
+
+The chest is the only source of truth ([`BSC_CollectionVault`](../../scripts/Source/BSC_CollectionVault.psc)). The real
+item is moved into it, so tempering and enchantments are kept. The visible piece is a separate object
+([`BSC_CollectionPiece`](../../scripts/Source/BSC_CollectionPiece.psc)) that reuses the item's name and mesh path, placed
+in advance and disabled until its item is in the chest.
+
+Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
+
+| Record | Role |
+|---|---|
+| `BSC_<TAG>_Items` | Form list: the collectibles |
+| `BSC_<TAG>_Pieces` | Form list: the placed pieces, **in the same order** |
+| `BSC_<TAG>_Chest`, `BSC_<TAG>_Register` | Placed chest and register |
+| `BSC_<TAG>_<item>` | One activator per collectible |
+
+**Never delete a placed piece in the Creation Kit**: it leaves its form list, every following pair shifts by one and the
+chest shows the wrong objects. Move it out of sight instead. `sync.ps1` and `check-repo.ps1` refuse a plugin whose lists
+no longer line up.
+
+## Limits
+
+- Not tested in game yet.
+- The hall has no navmesh: followers and other NPCs cannot walk in it until one is made in the Creation Kit.
+- Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.
