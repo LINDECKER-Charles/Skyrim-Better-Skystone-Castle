@@ -47,6 +47,8 @@ Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`Crea
 
 (*) Pas encore vérifié sur la version actuelle du Creation Kit. Corriger ce tableau après essai.
 
+Un collectible et son médaillon de pierre sont deux références : sélectionne les deux (Ctrl + clic) et déplace-les ensemble.
+
 Duplique librement les meubles et la décoration. **Ne duplique pas et ne supprime pas un collectible, un coffre ou un
 registre** : cache-le sous le sol ([pourquoi](mods/collections.md#how-it-works)).
 

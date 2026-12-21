@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
-- Register and chest for each collection: display the carried pieces, take everything back, preview the missing ones.
+- One spot per collectible, marked by a stone medallion: the player places each piece by hand.
+- Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
 - Configuration menu (SkyUI, optional) with a developer switch that fills the whole hall as a preview.
 - Beginner's guide to the Creation Kit, in English and French.
 - `sync.ps1` handles every plugin; it and `check-repo.ps1` refuse misaligned collection lists and out-of-range FormIDs.
@@ -24,8 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `local/` git-ignored working folder for non-publishable material (downloads, BSA extractions).
 - CI guard against committed binaries and third-party files.
 
+### Fixed
+
+- The cells of the plugins were ignored by git: a clone rebuilt an empty hall. `check-repo.ps1` now refuses ignored plugin sources.
+
 ### Changed
 
+- The Collection Hall grows from 5 to 8 bays, with a single row of pieces per shelf.
 - Development moves from a separate MO2 instance to the owner's main one.
 
 [Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/commits/main

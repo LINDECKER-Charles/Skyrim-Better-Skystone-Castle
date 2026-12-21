@@ -46,6 +46,8 @@ Click in the render window first. The keys are those of CKPE (`CreationKitPlatfo
 
 (*) Not verified on the current Creation Kit version yet. Correct this table once tested.
 
+A collectible and its stone medallion are two references: select both (Ctrl + click) and move them together.
+
 Duplicate furniture and decoration freely. **Do not duplicate or delete a collectible, a chest or a register**: hide it under the
 floor instead ([why](mods/collections.md#how-it-works)).
 

@@ -129,8 +129,8 @@ destroying and re-creating it) keeps tempering and enchantments, and one state c
 free); one plugin with every mod as a master (nobody could load it without owning them all); a FOMOD with merged variants
 (one variant per combination).
 
-The first version of the plugins was produced once by a local Mutagen script from a computed layout. It is not
-versioned: from now on the Creation Kit edits the plugins and `plugins/` is the source of truth.
+The plugins come from a local Mutagen script and a computed layout, neither of them versioned. `plugins/` is the source of
+truth, and the script refuses to overwrite a plugin edited since: the first save in the Creation Kit retires it.
 
 ## Known limitations
 
