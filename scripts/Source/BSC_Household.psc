@@ -127,6 +127,11 @@ Int Function CountStaff()
 		Index -= 1
 		Total += Staff[Index].IsOwned() as Int
 	EndWhile
+	; The household of a save made before the table service does not list its new waitress.
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		Total += Service.CountHiredBeyond(Staff)
+	EndIf
 	Return Total
 EndFunction
 
