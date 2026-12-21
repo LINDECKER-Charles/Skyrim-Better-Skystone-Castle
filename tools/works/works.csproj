@@ -9,6 +9,7 @@
     <NoWarn>NU1701;NU1903</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="layouts\*.json" LogicalName="%(Filename)%(Extension)" />
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <InternalsVisibleTo Include="audit" />
     <InternalsVisibleTo Include="tests" />

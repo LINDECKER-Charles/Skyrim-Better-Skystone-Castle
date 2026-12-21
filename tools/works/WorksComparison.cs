@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
@@ -38,11 +39,14 @@ sealed class WorksComparison
 
     void Problem(string text) => problems.Add(text);
 
+    /// Reading and writing a plugin may turn -0 into 0.
+    static readonly Regex MinusZero = new(@"-0(?![.,]\d)", RegexOptions.Compiled);
+
     static string Text(object record)
     {
         var builder = new StructuredStringBuilder();
         ((IPrintable)record).Print(builder, "");
-        return builder.ToString();
+        return MinusZero.Replace(builder.ToString(), "0");
     }
 
     void CheckWhatExisted()
@@ -75,7 +79,8 @@ sealed class WorksComparison
         bool named = CastleReferences.IsNamed(placed);
         if (!named && (parent == null || !WorksRemover.IsWork(parent.Value, after.ModKey))) Problem($"{placed} belongs to the castle and follows no marker of the works");
         else if (named && parent != null && parent != OfMaster(placed).EnableParent?.Reference.FormKey && !WorksRemover.IsWork(parent.Value, after.ModKey)) Problem($"{placed} follows no marker of the works");
-        else if (Text(CastleReferences.WithoutChanges(OfMaster(placed), placed)) != Text(CastleReferences.WithoutChanges(placed, placed))) Problem($"{placed} belongs to the castle and changed");
+        else if (Difference(Text(CastleReferences.WithoutChanges(OfMaster(placed), placed)).Split('\n'), Text(CastleReferences.WithoutChanges(placed, placed)).Split('\n')) is { } difference)
+            Problem($"{placed} belongs to the castle and changed: {difference}");
     }
 
     T OfMaster<T>(T record) where T : class, IMajorRecordGetter =>
@@ -88,9 +93,15 @@ sealed class WorksComparison
     void CheckCopy(IMajorRecordGetter record)
     {
         var master = OfMaster(record);
-        var difference = Bare(record).Zip(Bare(master)).FirstOrDefault(p => p.First != p.Second);
-        if (difference != default || Bare(record).Length != Bare(master).Length) Problem($"{record} is not a copy of its master: {difference.First?.Trim()} | {difference.Second?.Trim()}");
+        if (Difference(Bare(master), Bare(record)) is { } difference) Problem($"{record} is not a copy of its master: {difference}");
         else Console.WriteLine($"  unchanged copy: {record.EditorID ?? record.FormKey.ToString()}");
+    }
+
+    /// <returns>First line that is not the same in both. Null when there is none.</returns>
+    static string Difference(string[] was, string[] now)
+    {
+        int line = Enumerable.Range(0, Math.Max(was.Length, now.Length)).FirstOrDefault(i => was.ElementAtOrDefault(i) != now.ElementAtOrDefault(i), -1);
+        return line < 0 ? null : $"{was.ElementAtOrDefault(line)?.Trim()} | {now.ElementAtOrDefault(line)?.Trim()}";
     }
 
     static string[] Bare(IMajorRecordGetter record)

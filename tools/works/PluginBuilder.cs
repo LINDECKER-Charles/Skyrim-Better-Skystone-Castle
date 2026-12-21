@@ -24,7 +24,6 @@ sealed class PluginBuilder
     const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
-    static readonly FormKey Gold = FormKey.Factory("00000F:Skyrim.esm");
 
     readonly SkyrimMod mod;
     readonly FormKeyStore keys;
@@ -33,7 +32,7 @@ sealed class PluginBuilder
     readonly FormKey allFree;
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
-    readonly HashSet<FormKey> taken = new();
+    readonly HashSet<FormKey> taken;
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
     {
@@ -41,6 +40,7 @@ sealed class PluginBuilder
         this.keys = keys;
         this.masters = masters;
         cells = mod.EnumerateMajorRecords<ICell>().ToDictionary(c => c.FormKey, c => (Cell)c);
+        taken = cells.Values.SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(p => p.FormKey).Where(k => k.ModKey != mod.ModKey).ToHashSet();
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
@@ -48,6 +48,23 @@ sealed class PluginBuilder
     public FormKey AllFree => allFree;
 
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
+
+    /// <summary>New room, lit and heard like another one of this mod.</summary>
+    public Cell AddCell(string name, string editorId, string title, Cell like)
+    {
+        var bare = like.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
+        var cell = (Cell)bare.Duplicate(keys["cell:" + name]);
+        cell.EditorID = editorId;
+        cell.Name = title;
+
+        int block = (int)(cell.FormKey.ID % 10), subBlock = (int)(cell.FormKey.ID / 10 % 10);
+        var home = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == block);
+        if (home == null) mod.Cells.Records.Add(home = new CellBlock { BlockNumber = block, GroupType = GroupTypeEnum.InteriorCellBlock });
+        var sub = home.SubBlocks.FirstOrDefault(b => b.BlockNumber == subBlock);
+        if (sub == null) home.SubBlocks.Add(sub = new CellSubBlock { BlockNumber = subBlock, GroupType = GroupTypeEnum.InteriorCellSubBlock });
+        sub.Cells.Add(cell);
+        return cells[cell.FormKey] = cell;
+    }
 
     /// <summary>Cell of the castle or of the world, copied into the plugin the first time something is added to it.</summary>
     public Cell CellOf(FormKey key)
@@ -111,6 +128,29 @@ sealed class PluginBuilder
         return placed;
     }
 
+    /// <param name="origin">Where the room of the layout stands in the cell.</param>
+    /// <param name="piece">Takes the place of the object of the layout, to give it a use.</param>
+    public PlacedObject Place(Cell cell, string room, Layout.Piece layout, P3Float origin, FormKey? piece = null, bool persistent = false)
+    {
+        var placed = Place(cell, $"{room}:{layout.Key}", piece ?? layout.Object, origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
+        placed.Radius = layout.Radius;
+        return placed;
+    }
+
+    /// <summary>Two doors that lead to one another, each with the point where the player arrives in front of it.</summary>
+    public static void Connect(PlacedObject one, (P3Float At, float Turn) inFrontOfOne, PlacedObject other, (P3Float At, float Turn) inFrontOfOther)
+    {
+        one.TeleportDestination = Towards(other, inFrontOfOther);
+        other.TeleportDestination = Towards(one, inFrontOfOne);
+
+        static TeleportDestination Towards(PlacedObject door, (P3Float At, float Turn) arrival)
+        {
+            var destination = new TeleportDestination { Position = arrival.At, Rotation = new(0, 0, arrival.Turn) };
+            destination.Door.SetTo(door);
+            return destination;
+        }
+    }
+
     /// <summary>Invisible reference that only carries a script or an enable state. They stand in rows, west of the rooms.</summary>
     public PlacedObject PlaceHidden(Cell cell, P3Float origin, string name, string editorId, bool disabled = false)
     {
@@ -129,7 +169,7 @@ sealed class PluginBuilder
         return box;
     }
 
-    /// <summary>True when the works already decide of this reference of the castle.</summary>
+    /// <summary>True when the plugin or the works already decide of this reference of the castle.</summary>
     public bool IsTaken(FormKey reference) => taken.Contains(reference);
 
     /// <summary>Makes a reference of the castle follow a marker of the works. Nothing else of it may change: replaying the works,
@@ -137,7 +177,7 @@ sealed class PluginBuilder
     public IPlaced Borrow(FormKey reference, FormKey parent, bool opposite = false)
     {
         var context = Take(reference);
-        CheckUnchanged(CellOf(((ICellGetter)context.Parent.Record).FormKey), reference);
+        CellOf(((ICellGetter)context.Parent.Record).FormKey);
         var placed = context.GetOrAddAsOverride(mod);
         placed.EnableParent = Follow(parent, opposite);
         return placed;
@@ -151,7 +191,6 @@ sealed class PluginBuilder
         var cell = (ICellGetter)context.Parent.Record;
         // Outside, persistent references live in the persistent cell of the world.
         var home = CellOf(cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) ? cell.FormKey : WorldOf(context).TopCell.FormKey);
-        CheckUnchanged(home, person);
         var placed = (PlacedNpc)context.Record.DeepCopy();
         placed.EditorID = CastleReferences.Person + name;
         placed.MajorRecordFlagsRaw |= (int)(parent == null ? PersistentFlag | DisabledFlag : PersistentFlag);
@@ -170,7 +209,7 @@ sealed class PluginBuilder
     PlacedObject Change(FormKey reference, string editorId)
     {
         var context = Take(reference);
-        CheckUnchanged(CellOf(((ICellGetter)context.Parent.Record).FormKey), reference);
+        CellOf(((ICellGetter)context.Parent.Record).FormKey);
         var placed = (PlacedObject)context.GetOrAddAsOverride(mod);
         placed.EditorID = editorId;
         return placed;
@@ -178,13 +217,8 @@ sealed class PluginBuilder
 
     IModContext<ISkyrimMod, ISkyrimModGetter, IPlaced, IPlacedGetter> Take(FormKey reference)
     {
-        if (!taken.Add(reference)) throw new InvalidOperationException($"the works already decide of {reference}");
+        if (!taken.Add(reference)) throw new InvalidOperationException($"the plugin already decides of {reference}");
         return masters.ResolveContext<IPlaced, IPlacedGetter>(reference);
-    }
-
-    static void CheckUnchanged(Cell cell, FormKey reference)
-    {
-        if (cell.Persistent.Concat(cell.Temporary).Any(p => p.FormKey == reference)) throw new InvalidOperationException($"{reference} was already changed by the plugin");
     }
 
     IWorldspaceGetter WorldOf(IModContext context)
@@ -212,7 +246,6 @@ sealed class PluginBuilder
         Scripts.Of("Price", price),
         Scripts.Of("Owned", Global("glob:" + key, "BSC_Owns" + key)),
         Scripts.Of("AllFree", allFree),
-        Scripts.Of("Gold", Gold),
         Scripts.Of("Offer", Message("BSC_Offer" + key, text + "\n\nPrice: %.0f gold.", title, buttons)),
         Scripts.Of("TooPoorMessage", tooPoor),
     };

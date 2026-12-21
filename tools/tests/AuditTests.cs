@@ -285,7 +285,7 @@ public class AuditTests
 
     [Fact]
     public void An_example_that_is_not_in_the_game() => Assert.Contains("sorting example Goose is not an item of the game",
-        Audit.Run(castle.Set(), new[] { MiniCastle.Room }, new[] { ("Goose", "Misc") }).Problems);
+        Audit.Run(castle.Set(), new[] { ("Goose", "Misc") }).Problems);
 
     void AddRule(int type, FormKey bin)
     {
@@ -295,7 +295,7 @@ public class AuditTests
         MiniCastle.Property<ScriptObjectListProperty>(castle.SortChest, "RuleBins").Objects.Add(new ScriptObjectProperty { Object = bin.ToLink<ISkyrimMajorRecordGetter>() });
     }
 
-    // ---- Purchases, rooms, locks
+    // ---- Purchases, decorations, locks
 
     [Fact]
     public void A_quest_that_scripts_would_not_find()
@@ -344,14 +344,14 @@ public class AuditTests
     [Fact]
     public void Boards_that_sell_something_else()
     {
-        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRedRef").FormKey);
+        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRugsRef").FormKey);
         Finds("offers something else");
     }
 
     [Fact]
     public void Two_purchases_paid_for_at_once()
     {
-        MiniCastle.Give(castle.Placed("BSC_DecorRedRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
+        MiniCastle.Give(castle.Placed("BSC_DecorRugsRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
         Finds("two purchases share their global variable");
     }
 
@@ -363,76 +363,68 @@ public class AuditTests
     }
 
     [Fact]
-    public void A_room_without_ledger()
+    public void A_decoration_without_its_stand()
     {
-        castle.Ledger.EditorID = "BSC_AtticDecorRegister";
-        Finds("some rooms have no ledger, or two of them");
+        castle.Stand.VirtualMachineAdapter = null;
+        Finds("the stands do not sell the decorations of the quest");
+    }
+
+    [Fact]
+    public void Two_stands_for_one_decoration()
+    {
+        castle.BuiltRug.VirtualMachineAdapter = castle.Stand.VirtualMachineAdapter.DeepCopy();
+        Finds("two stands sell the same decoration");
     }
 
     [Fact]
     public void A_menu_without_the_right_buttons()
     {
-        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuCarpets").MenuButtons.RemoveAt(0);
-        Finds("BSC_HallCarpetsSlotRef: the buttons do not match the choices");
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuDecorRugs").MenuButtons.RemoveAt(0);
+        Finds("Rugs: 3 buttons do not match 2 styles");
     }
 
     [Fact]
-    public void A_style_for_sale_that_shows_nothing()
+    public void A_style_with_a_piece_missing()
     {
         castle.PaidRug.EnableParent = null;
-        Finds("style 1 has 0 pieces for 1");
+        Finds("Rugs: style 1 has 0 pieces for 1");
     }
 
     [Fact]
-    public void A_ledger_that_leads_nowhere()
+    public void A_decoration_that_brings_nothing()
     {
-        MiniCastle.Property<ScriptObjectListProperty>(castle.Ledger, "Slots").Objects.Clear();
-        Finds("the ledgers do not lead to the slots of the quest");
-        Finds("a style can be paid for but no room offers it");
+        castle.PaidRug.EnableParent = castle.BuiltRug.EnableParent = null;
+        Finds("Rugs: nothing is sold");
     }
 
     [Fact]
-    public void More_slots_than_a_script_can_hold()
+    public void Two_styles_with_one_marker()
     {
-        var slots = castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Slots").Objects;
-        for (int i = 0; i < 128; i++) slots.Add(slots[0].DeepCopy());
-        Finds("129 slots: a script array holds 128");
+        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Rugs, "Styles").Objects;
+        styles[1].Object.SetTo(styles[0].Object.FormKey);
+        Finds("Rugs: one marker per style is needed");
     }
 
     [Fact]
-    public void A_style_without_its_marker()
+    public void A_decoration_shown_before_it_is_paid_for()
     {
-        MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Shown").Objects.RemoveAt(1);
-        Finds("one marker per style is needed");
+        castle.Placed("BSC_DecorRugsRedMarker").MajorRecordFlagsRaw = 0x400;
+        Finds("Rugs: marker 2 is in the wrong state at the start");
     }
 
     [Fact]
-    public void A_room_that_starts_with_a_paid_style()
+    public void A_room_deprived_of_what_it_needs()
     {
-        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Styles").Objects;
-        (styles[0], styles[1]) = (styles[1], styles[0]);
-        Finds("the first style must be free");
-    }
-
-    [Fact]
-    public void A_room_that_starts_bare()
-    {
-        castle.BuiltRug.EnableParent = null;
-        Finds("nothing is shown at the start");
-    }
-
-    [Fact]
-    public void Two_styles_at_once()
-    {
-        castle.Placed("BSC_HallCarpetsRedMarker").MajorRecordFlagsRaw = 0x400;
-        Finds("style 1 is in the wrong state at the start");
+        MiniCastle.Property<ScriptBoolProperty>(castle.Rugs, "BuiltIn").Data = true;
+        Finds("Rugs: marker 0 is in the wrong state at the start");
+        Finds("Rugs: 4 buttons do not match 2 styles");
     }
 
     [Fact]
     public void A_style_shown_while_another_is_chosen()
     {
         castle.PaidRug.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
-        Finds("style 1 is shown when it should not");
+        Finds("is shown when it should not");
     }
 
     [Fact]

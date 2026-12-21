@@ -37,7 +37,7 @@ public sealed class PluginSetTests : IDisposable
     public void A_sound_castle_is_still_sound_once_written()
     {
         using var plugins = Load();
-        Assert.Empty(Audit.Run(plugins, new[] { MiniCastle.Room }, MiniCastle.Sorted).Problems);
+        Assert.Empty(Audit.Run(plugins, MiniCastle.Sorted).Problems);
     }
 
     [Theory]

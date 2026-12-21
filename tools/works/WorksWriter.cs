@@ -9,35 +9,40 @@ namespace CastleWorks;
 /// <summary>Adds the works to a plugin that does not hold them.</summary>
 static class WorksWriter
 {
+    /// <summary>BSC_Works looks its quest up by this FormID. The one of the first version of the works stays unused: a save remembers the
+    /// properties of a quest that runs, not the ones of its plugin.</summary>
+    public const uint QuestId = 0x02033E;
+
     /// <param name="masters">Masters of the plugin, in load order. The castle comes last.</param>
     /// <param name="patches">Collection patches: they furnish the same rooms.</param>
     public static void Write(SkyrimMod mod, FormKeyStore keys, IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> patches)
     {
-        var quest = keys["quest"];
-        if (quest.ID != FormKeyStore.First) throw new InvalidOperationException("BSC_Works looks for its quest under the first FormID");
-
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var cache = masters.Append(mod).Concat(patches).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var castle = masters[^1];
         var plugin = new PluginBuilder(mod, keys, masterCache);
         var hall = plugin.OwnCell(Rooms.Collections.Cell);
-        var hallOrigin = DecorWriter.OriginOf(Rooms.Collections, hall);
         var wing = plugin.OwnCell(Rooms.Crafting.Cell);
 
-        var sectionWriter = new SectionWriter(plugin, masterCache, masters[^1], hall, hallOrigin);
+        var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
         var sections = Catalog.Sections.Select(sectionWriter.Write).ToList();
-        var merchantWriter = new MerchantWriter(plugin, wing, DecorWriter.OriginOf(Rooms.Crafting, wing), new FreeSpace(wing, patches, cache));
+        var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing), new FreeSpace(wing, patches, cache));
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
-        var bookBounds = mod.Activators.Single(a => a.EditorID == "BSC_CollectionRegister").ObjectBounds.DeepCopy();
-        var decorWriter = new DecorWriter(plugin, cache, patches, hall, hallOrigin, bookBounds);
-        foreach (var rooms in Rooms.All) decorWriter.Write(rooms);
+        var showroom = new ShowroomWriter(plugin, wing);
+        var kinds = new KindWriter(plugin, cache, castle, showroom);
+        showroom.Write(kinds.Controllers);
+        kinds.Write();
 
-        mod.Quests.Add(CreateQuest(mod, quest,
-            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections), Scripts.Of("Merchants", merchants),
-                Scripts.Of("Decors", decorWriter.Paid), Scripts.Of("Slots", decorWriter.Slots), Scripts.Of("AllFree", plugin.AllFree))));
+        mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
+            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections), Scripts.Of("Merchants", merchants), Scripts.Of("Decors", kinds.Controllers.Values),
+                Scripts.Of("AllFree", plugin.AllFree))));
         if (mod.Worldspaces.Any(w => w.SubCells.Count > 0)) throw new InvalidOperationException("exterior cells were pulled into the plugin");
 
-        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {decorWriter.Paid.Count} paid styles, {decorWriter.Slots.Count} slots in {Rooms.All.Sum(h => h.Rooms.Length)} rooms");
+        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {kinds.Controllers.Count} kinds of decoration");
     }
+
+    public static FormKey QuestKey(FormKeyStore keys) =>
+        keys["works"] is { ID: QuestId } key ? key : throw new InvalidOperationException($"BSC_Works looks for its quest under {QuestId:X6}");
 
     /// The quest of the configuration menu already has the right shape: started with the game, one alias on the player.
     static Quest CreateQuest(SkyrimMod mod, FormKey key, ScriptEntry script)

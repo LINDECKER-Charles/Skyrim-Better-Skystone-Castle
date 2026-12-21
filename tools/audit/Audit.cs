@@ -1,12 +1,11 @@
 namespace CastleAudit;
 
 /// <summary>Every check, on plugins that are read and never changed. What they expect is written here a second time on purpose:
-/// the checks share nothing with the code that writes the plugins but the list of rooms and the first FormID of the works.</summary>
+/// the checks share nothing with the code that writes the plugins.</summary>
 static class Audit
 {
-    /// <param name="rooms">Rooms that must have a decoration ledger.</param>
     /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
-    public static Report Run(PluginSet plugins, IEnumerable<string> rooms, IReadOnlyList<(string Item, string Bin)> sorted)
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted)
     {
         var report = new Report();
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
@@ -15,7 +14,7 @@ static class Audit
         Check("collections", CollectionChecks.Run);
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
-        Check("rooms", (p, r) => RoomChecks.Run(p, rooms, r));
+        Check("decorations", KindChecks.Run);
         Check("locks", LockChecks.Run);
         return report;
 

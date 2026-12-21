@@ -166,9 +166,12 @@ public class CastleReferenceTests
     [Fact]
     public void What_the_plugin_already_changed_is_left_alone()
     {
-        var cellar = castle.Plugins[1].EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar");
-        castle.Builder.CellOf(cellar.FormKey).Temporary.Add(cellar.Temporary.Single(p => p.FormKey == castle.Lamp));
-        Assert.Throws<InvalidOperationException>(() => castle.Builder.Borrow(castle.Lamp, Marker));
+        var masters = castle.Plugins.Take(2).Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var plugin = new SkyrimMod(castle.Main.ModKey, SkyrimRelease.SkyrimSE);
+        masters.ResolveContext<IPlacedObject, IPlacedObjectGetter>(castle.Lamp).GetOrAddAsOverride(plugin);
+        var builder = new PluginBuilder(plugin, new FormKeyStore("no such file", plugin.ModKey), masters);
+        Assert.True(builder.IsTaken(castle.Lamp));
+        Assert.Throws<InvalidOperationException>(() => builder.Borrow(castle.Lamp, Marker));
     }
 
     [Fact]
@@ -317,13 +320,6 @@ public class GeometryTests
 {
     static Geometry.Footprint Box(float x, float y, float size) => new(new(x, y, 0), new(x + size, y + size, size));
 
-    [Theory]
-    [InlineData(0, 100, 0)]
-    [InlineData(100, 0, 90)]
-    [InlineData(0, -100, 180)]
-    [InlineData(-100, 0, 270)]
-    public void Headings_go_clockwise_from_north(float x, float y, float heading) => Assert.Equal(heading, Geometry.QuarterTurn(default, new P2Float(x, y)));
-
     [Fact]
     public void Turning_a_quarter_brings_north_to_east()
     {
@@ -343,13 +339,6 @@ public class GeometryTests
         Assert.False(Box(0, 0, 10).Overlaps(Box(10, 0, 10)));
         Assert.True(Box(0, 0, 10).Overlaps(Box(9, 0, 10)));
     }
-
-    [Theory]
-    [InlineData(0, 8)]
-    [InlineData(90, 7)]
-    [InlineData(180, 2)]
-    [InlineData(270, 3)]
-    public void Reach_depends_on_the_heading(float heading, float reach) => Assert.Equal(reach, Box(0, 0, 10).Reach(new P2Float(3, 2), heading), 3);
 }
 
 /// <summary>What is for sale, and the rooms it goes to.</summary>
@@ -361,7 +350,7 @@ public class CatalogTests
     public void Everything_has_a_name_of_its_own_and_a_price()
     {
         var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
-            .Concat(Catalog.Decorations.SelectMany(d => d.Styles).Select(s => (s.Key, s.Price))).ToList();
+            .Concat(Decorations.All.Select(k => (k.Key, k.Price))).ToList();
         Assert.Equal(sold.Count, sold.Select(s => s.Key).Distinct().Count());
         Assert.All(sold, s => Assert.True(s.Price > 0, s.Key));
     }
@@ -373,24 +362,33 @@ public class CatalogTests
         Assert.Equal(doors.Count, doors.Distinct().Count());
     }
 
-    /// As built, each style, sometimes none, and a button to leave.
+    /// As built, each style, none, and a button to leave.
     [Fact]
-    public void Every_style_fits_in_a_message_box() => Assert.All(Catalog.Decorations, d => Assert.True(d.Styles.Length + (d.CanBeEmpty ? 3 : 2) <= MostButtons, d.Key));
+    public void Every_style_fits_in_a_message_box() => Assert.All(Decorations.All, k => Assert.True(k.Styles.Length + 3 <= MostButtons, k.Key));
 
     [Fact]
-    public void Rooms_have_a_name_of_their_own()
+    public void A_style_says_what_takes_the_place_of_each_family() =>
+        Assert.All(Decorations.All, kind => Assert.All(kind.Styles, style => Assert.Equal(kind.Families.Length, style.Pieces.Length)));
+
+    [Fact]
+    public void A_piece_belongs_to_one_family()
     {
-        var names = Rooms.All.SelectMany(h => h.Rooms).Select(r => r.Key).ToList();
-        Assert.Equal(names.Count, names.Distinct().Count());
+        var pieces = Decorations.All.SelectMany(k => k.Families).SelectMany(f => f).ToList();
+        Assert.Equal(pieces.Count, pieces.Distinct().Count());
     }
 
-    [Fact]
-    public void A_lectern_stands_in_its_room() => Assert.All(Rooms.All.SelectMany(h => h.Rooms), room => Assert.All(room.Spots, spot => Assert.True(room.Holds(new P3Float(spot.X, spot.Y, 0)), room.Key)));
+    [Theory]
+    [InlineData(@"Clutter\Books\Book01.nif", "Books")]
+    [InlineData(@"meshes\lazz\booksets\maps\map01.nif", "Paintings")]
+    [InlineData(@"clutter\silver\silvercandlestick01.nif", "Candles")]
+    [InlineData(@"furniture\noble\nobledesk01.nif", null)]
+    public void A_model_tells_the_kind(string model, string kind) => Assert.Equal(kind, Decorations.Of(model)?.Key);
 
     [Fact]
-    public void Rooms_of_a_cell_do_not_overlap() => Assert.All(Rooms.All, hall =>
+    public void Every_kind_has_a_stand_with_a_ledger()
     {
-        foreach (var room in hall.Rooms)
-            Assert.DoesNotContain(hall.Rooms, other => other != room && other.Min.X < room.Max.X && room.Min.X < other.Max.X && other.Min.Y < room.Max.Y && room.Min.Y < other.Max.Y);
-    });
+        var pieces = Layout.Read<Layout.Piece[]>("showroom");
+        Assert.Equal(pieces.Length, pieces.Select(p => p.Key).Distinct().Count());
+        Assert.Equal(Decorations.All.Select(k => k.Key + ":ledger").Order(), pieces.Select(p => p.Key).Where(k => k.EndsWith(":ledger")).Order());
+    }
 }

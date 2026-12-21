@@ -25,6 +25,10 @@ static class Scripts
 
     public static ScriptProperty Of(string name, int value) => new ScriptIntProperty { Name = name, Flags = Edited, Data = value };
 
+    public static ScriptProperty Of(string name, float value) => new ScriptFloatProperty { Name = name, Flags = Edited, Data = value };
+
+    public static ScriptProperty Of(string name, bool value) => new ScriptBoolProperty { Name = name, Flags = Edited, Data = value };
+
     public static ScriptProperty Of(string name, string value) => new ScriptStringProperty { Name = name, Flags = Edited, Data = value };
 
     public static VirtualMachineAdapter Attach(string script, params ScriptProperty[] properties)
