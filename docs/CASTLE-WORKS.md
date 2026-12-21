@@ -67,7 +67,9 @@ Needs [SkyUI](mods/skyui.md). Both pages are development tools: they are not mea
 - **Developer**: *Everything is free* sets every price above to 0. *Fill the Collection Hall* is described with the
   [collections](mods/collections.md).
 - **Castle Progress**: one box per section, merchant and decoration. Ticking a box gives it, clearing it takes it back.
-  *Own everything* and *Start over* do it for the whole castle.
+  *Own everything* and *Start over* do it for the whole castle, *Take all back* for one list.
+- **Castle Progress**, *Skystone Castle*: the purchase of the castle itself. Ticking it gives the key and the deed and removes the sign; clearing it takes
+  both back from the player and puts the castle on sale again. Only at the gate, where the sign stands: it is greyed out elsewhere.
 
 Changes apply when the menu closes. Gold is never given back.
 

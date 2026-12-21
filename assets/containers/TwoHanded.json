@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {"mesh": "clutter\\bucket02a", "at": [0, 0, 0], "scale": 1.7},
+    {"mesh": "weapons\\iron\\ironclaymore", "at": [16.9, 0, 7], "turn": [90, 4.5, 0], "scale": 1.1},
+    {"mesh": "weapons\\iron\\warhammer", "at": [8.8, 15.3, 7], "turn": [90, 6, -60], "scale": 1.1},
+    {"mesh": "weapons\\steel\\steelbattleaxe", "at": [-9.5, 16.5, 7], "turn": [90, 7.5, -120], "scale": 1.1},
+    {"mesh": "weapons\\dwarven\\dwarvengreatsword", "at": [-16.8, 0, 7], "turn": [90, 4.5, -180], "scale": 1.1},
+    {"mesh": "weapons\\steel\\steelwarhammer", "at": [-8.5, -14.7, 7], "turn": [90, 6, -240], "scale": 1.1},
+    {"mesh": "weapons\\orcish\\orcishbattleaxe", "at": [9.4, -16.3, 7], "turn": [90, 7.5, -300], "scale": 1.1},
+    {"mesh": "weapons\\daedric\\daedricgreatsword", "at": [0, 4.3, 6], "turn": [90, 2, -90], "scale": 1.1}
+  ],
+  "collision": [
+    [-31, -31, 0, 31, 31, 78],
+    [-22, -22, 78, 22, 22, 125]
+  ]
+}

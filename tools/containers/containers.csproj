@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>CastleContainers</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- NU1701, NU1903: packages pulled in by Mutagen. The tool only reads local files. -->
+    <NoWarn>NU1701;NU1903</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\scenery\scenery.csproj" />
+    <InternalsVisibleTo Include="tests" />
+  </ItemGroup>
+</Project>

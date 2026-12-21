@@ -1,11 +1,12 @@
 FormKey: 010192:BetterSkystoneCastle.esp
 EditorID: BSC_BinLeather
 ObjectBounds:
-  First: -68, -29, 0
-  Second: 68, 29, 62
+  First: -66, -32, 0
+  Second: 67, 32, 155
 Name:
   TargetLanguage: English
   Value: Leather and Hides
 Model:
-  File: Furniture\OrcFurniture\OrcDresser01.nif
-  Data: 0x020000000200000000000000A54FDECC646473004E28BE12B7D53AA2646473004E28BE12
+  File: BSC\Containers\Leather.nif
+OpenSound: 084D0E:Skyrim.esm
+CloseSound: 084D0F:Skyrim.esm

@@ -33,11 +33,14 @@ mod is left alone. Logs are in `work\test\logs`.
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
 | `check-repo tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
 | `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, ledgers, closed sections (`tools/audit`) |
+| `containers build` | A [container](../tools/containers/README.md) that cannot be put together from its recipe |
+| `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
 | `xEdit` | Its own error check. Needs `xDumpPath` in `local.settings.json`, otherwise reported as skipped |
 
 - `-WithoutGame` keeps the checks that need neither Skyrim nor the mods. CI runs it.
 - An item lands in the wrong container: add it to `tools/audit/SortingExamples.cs`, run, then correct the rule.
+- `scenery` refuses a model that nobody has looked at: draw it, find its front, add its line. Never guess it.
 - The audit replays the sorting rules with a C# copy of `BSC_SortChest`. When the script changes how it chooses a container, change
   `tools/audit/SortingRules.cs` too.
 - **Nothing runs in the game**: menus, payments, merchants, lighting and saves still have to be tested by hand ([roadmap](ROADMAP.md)).

@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Mutagen.Bethesda.Plugins;
 
 namespace CastleAudit;
 
@@ -9,6 +10,7 @@ sealed class ScriptSources
 
     readonly Dictionary<string, string> parents = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> properties = new(StringComparer.OrdinalIgnoreCase);
+    readonly List<(string Script, FormKey Record)> lookups = new();
 
     public ScriptSources(string folder)
     {
@@ -20,8 +22,13 @@ sealed class ScriptSources
             properties[header.Groups[1].Value] = Regex.Matches(text, @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)([^\r\n]*)", Options)
                 .Where(m => !Regex.IsMatch(m.Groups[3].Value, "ReadOnly|Hidden", RegexOptions.IgnoreCase))
                 .ToDictionary(m => m.Groups[2].Value, m => m.Groups[1].Value, StringComparer.OrdinalIgnoreCase);
+            lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
+                .Select(m => (header.Groups[1].Value, new FormKey(ModKey.FromFileName(m.Groups[2].Value), Convert.ToUInt32(m.Groups[1].Value, 16)))));
         }
     }
+
+    /// <summary>Records that a script looks up by FormID in a plugin named in full: no compiler checks them.</summary>
+    public IReadOnlyList<(string Script, FormKey Record)> Lookups => lookups;
 
     public bool Knows(string script) => properties.ContainsKey(script);
 

@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobletablethin01", "at": [0, 0, 0], "scale": 0.8},
+    {"mesh": "clutter\\weaponrack\\wrplaque01", "at": [0, 13, 92], "scale": 1.45},
+    {"mesh": "weapons\\daedric\\daedricsword", "at": [0, 8, 78], "turn": [90, 48, 0], "scale": 1.15},
+    {"mesh": "weapons\\glass\\glasssword", "at": [0, 5, 78], "turn": [90, -48, 0], "scale": 1.15},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [-50, 0], "scale": 1.25},
+    {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [-50, 0, 58], "scale": 1.25},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [50, 0], "scale": 1.25},
+    {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [50, 0, 58], "scale": 1.25},
+    {"mesh": "weapons\\ebony\\ebonywaraxe", "at": [0, -4, 50.5], "turn": [0, 0, 90], "scale": 1.1}
+  ],
+  "collision": [
+    [-63, -15, 0, 63, 15, 82],
+    [-63, 0, 82, 63, 15, 150]
+  ]
+}

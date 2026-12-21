@@ -1,0 +1,96 @@
+using System.Numerics;
+
+namespace CastleScenery;
+
+/// <summary>Triangles of several pieces, sorted so that a ray only meets the ones on its way.</summary>
+sealed class Space
+{
+    const int LeafSize = 8;
+    readonly record struct Face(Vector3 A, Vector3 B, Vector3 C, int Owner)
+    {
+        public Vector3 Low => Vector3.Min(A, Vector3.Min(B, C));
+        public Vector3 High => Vector3.Max(A, Vector3.Max(B, C));
+    }
+    readonly record struct Node(Vector3 Low, Vector3 High, int First, int Count, int Right);
+
+    readonly Face[] faces;
+    readonly List<Node> nodes = new();
+
+    /// <param name="pieces">Corners, three per triangle, and the number that a hit reports.</param>
+    public Space(IEnumerable<(int Owner, IReadOnlyList<Vector3> Corners)> pieces)
+    {
+        faces = pieces.SelectMany(p => Enumerable.Range(0, p.Corners.Count / 3).Select(i => new Face(p.Corners[3 * i], p.Corners[3 * i + 1], p.Corners[3 * i + 2], p.Owner))).ToArray();
+        if (faces.Length > 0) Split(0, faces.Length);
+    }
+
+    /// <summary>First face on the way.</summary>
+    /// <param name="ignored">Owner to look through.</param>
+    /// <returns>Infinity when nothing is met before the limit.</returns>
+    public (float Distance, int Owner) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
+    {
+        (float best, int owner) = (limit, -1);
+        if (faces.Length == 0) return (float.PositiveInfinity, -1);
+        var inverse = new Vector3(1 / direction.X, 1 / direction.Y, 1 / direction.Z);
+        Span<int> waiting = stackalloc int[64];
+        int count = 0;
+        waiting[count++] = 0;
+        while (count > 0)
+        {
+            int index = waiting[--count];
+            var node = nodes[index];
+            if (!Meets(node, from, inverse, best)) continue;
+            if (node.Count == 0)
+            {
+                waiting[count++] = node.Right;
+                waiting[count++] = index + 1;
+                continue;
+            }
+            for (int i = node.First; i < node.First + node.Count; i++)
+                if (faces[i].Owner != ignored && Meet(faces[i], from, direction) is var distance && distance < best) (best, owner) = (distance, faces[i].Owner);
+        }
+        return owner < 0 ? (float.PositiveInfinity, -1) : (best, owner);
+    }
+
+    int Split(int first, int count)
+    {
+        var part = faces.AsSpan(first, count);
+        Vector3 low = new(float.MaxValue), high = new(float.MinValue);
+        foreach (var face in part) (low, high) = (Vector3.Min(low, face.Low), Vector3.Max(high, face.High));
+        int index = nodes.Count;
+        nodes.Add(new(low, high, first, count, 0));
+        if (count <= LeafSize) return index;
+
+        var size = high - low;
+        int axis = size.X >= size.Y && size.X >= size.Z ? 0 : size.Y >= size.Z ? 1 : 2;
+        part.Sort((a, b) => (a.A[axis] + a.B[axis] + a.C[axis]).CompareTo(b.A[axis] + b.B[axis] + b.C[axis]));
+        int half = count / 2;
+        Split(first, half);
+        int right = Split(first + half, count - half);
+        nodes[index] = new(low, high, 0, 0, right);
+        return index;
+    }
+
+    static bool Meets(in Node node, Vector3 from, Vector3 inverse, float limit)
+    {
+        Vector3 one = (node.Low - from) * inverse, other = (node.High - from) * inverse;
+        Vector3 near = Vector3.Min(one, other), far = Vector3.Max(one, other);
+        float enter = MathF.Max(near.X, MathF.Max(near.Y, near.Z)), leave = MathF.Min(far.X, MathF.Min(far.Y, far.Z));
+        return leave >= MathF.Max(enter, 0) && enter <= limit;
+    }
+
+    static float Meet(in Face face, Vector3 from, Vector3 direction)
+    {
+        const float Edge = 1e-5f;
+        Vector3 one = face.B - face.A, other = face.C - face.A, across = Vector3.Cross(direction, other);
+        float slope = Vector3.Dot(one, across);
+        if (MathF.Abs(slope) < 1e-9f) return float.PositiveInfinity;
+        var start = from - face.A;
+        float u = Vector3.Dot(start, across) / slope;
+        if (u < -Edge || u > 1 + Edge) return float.PositiveInfinity;
+        var turned = Vector3.Cross(start, one);
+        float v = Vector3.Dot(direction, turned) / slope;
+        if (v < -Edge || u + v > 1 + Edge) return float.PositiveInfinity;
+        float distance = Vector3.Dot(other, turned) / slope;
+        return distance > 0 ? distance : float.PositiveInfinity;
+    }
+}

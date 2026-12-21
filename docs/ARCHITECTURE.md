@@ -136,7 +136,7 @@ truth, and the script refuses to overwrite a plugin edited since: the first save
 
 ## 7. Sorting: our own rules into physical containers
 
-**Decision (2026-12-21).** The [crafting wing](CRAFTING-WING.md) has its own sorting chest. A script reads a table of rules held by the
+**Decision (2026-12-21).** The [crafting wing](CRAFTING-WING.md) has its own sorting cart. A script reads a table of rules held by the
 plugin and moves each item to the container of its kind. SKSE64 becomes a requirement of the main plugin.
 
 **Why.** The owner wants one container per kind of item, in the room that uses it, with one bookcase per school of magic. Vanilla
@@ -148,7 +148,7 @@ never needs a new script.
 - Vanilla keywords have gaps (ores and ingots share one, building materials have none): four form lists fill them, and they
   only know the items of the game.
 - The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.
-- Sorting is a script loop: a very full chest takes a moment.
+- Sorting is a script loop: a very full cart takes a moment.
 - The wing replaces the workshop of the armory: 27 references of Skystone Castle are initially disabled. A mod that edits the same
   references conflicts with ours. Disabling them, instead of deleting them, keeps the change reversible and other plugins safe.
 
@@ -158,6 +158,11 @@ someone lists it).
 
 The wing comes from a local script that adds its records to the main plugin from FormID `010000`, a range the Collection Hall does not use.
 As for the hall, `plugins/` is the source of truth.
+
+**Containers that show their content (2026-12-21).** Every container has a model of its own, merged at build time from models of the base game
+([`tools/containers`](../tools/containers/README.md)). A placed basket with loose swords around it would be simpler, but only the basket would open, and the
+swords could be knocked over. Resources from Nexus would have added a permission and a credit per kind of item. The price is a build step, and models that
+must be in the released archive.
 
 ## 8. Castle works: one global per purchase, everything else derived
 

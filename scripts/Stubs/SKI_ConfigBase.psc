@@ -6,6 +6,7 @@ String Property ModName Auto
 String[] Property Pages Auto
 
 Int Property TOP_TO_BOTTOM = 2 AutoReadOnly
+Int Property OPTION_FLAG_DISABLED = 1 AutoReadOnly
 
 Int Function GetVersion()
 EndFunction

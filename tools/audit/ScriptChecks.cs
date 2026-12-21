@@ -28,6 +28,8 @@ sealed class ScriptChecks
             else if (record is IHaveVirtualMachineAdapterGetter { VirtualMachineAdapter: not null } scripted)
                 foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, record is INpcGetter or IPlacedNpcGetter ? "Actor" : "ObjectReference", record.ToString());
         }
+        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
+            report.Problem($"{script} looks up {record}, which does not exist");
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
     }
 

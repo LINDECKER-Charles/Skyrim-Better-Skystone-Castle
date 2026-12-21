@@ -1,0 +1,156 @@
+using System.Numerics;
+using CastleScenery;
+
+namespace CastleTests;
+
+/// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
+public class SceneryTests
+{
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";
+    /// Inner size of the room, and distance from its middle to its walls.
+    const float Half = 400, Ceiling = 300;
+    static readonly Vector3 Door = new(0, 0, 0);
+
+    static readonly Reviews Seen = new(new Dictionary<string, Review>
+    {
+        [Shelf] = new(Mount.Stands, "-Y"),
+        [Painting] = new(Mount.Wall, "-Y"),
+        [Sword] = new(Mount.Flat, "+Z", null),
+        [Chandelier] = new(Mount.Ceiling),
+        [Flame] = new(Mount.Free),
+        [Banner] = new(Mount.Wall, "-Y", Gap: 24),
+    });
+
+    static readonly Dictionary<string, Mesh> Models = new()
+    {
+        [Shelf] = Block(new(-40, -15, 0), new(40, 15, 120)),
+        [Painting] = Block(new(-30, -2, -20), new(30, 2, 20)),
+        [Sword] = Block(new(-5, -40, -1), new(5, 40, 1)),
+        [Chandelier] = Block(new(-30, -30, -80), new(30, 30, 0)),
+        [Flame] = Block(new(-5, -5, 0), new(5, 5, 10)),
+        [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
+        [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
+    };
+
+    [Fact]
+    public void A_shelf_with_its_back_to_the_wall_is_fine() => Assert.Null(Placement(Shelf, new(0, Half - 15, 0)));
+
+    [Fact]
+    public void A_shelf_that_faces_the_wall_shows_its_back() => Assert.Contains("shows its back", Placement(Shelf, new(0, Half - 15, 0), z: 180));
+
+    [Fact]
+    public void A_shelf_on_its_side_leans() => Assert.Contains("leans", Placement(Shelf, new(0, 0, 40), y: 90));
+
+    [Fact]
+    public void A_shelf_above_the_floor_floats() => Assert.Contains("floats", Placement(Shelf, new(0, Half - 15, 20)));
+
+    [Fact]
+    public void A_painting_on_the_wall_is_fine() => Assert.Null(Placement(Painting, new(0, Half - 2, 150)));
+
+    [Fact]
+    public void A_painting_in_the_middle_of_the_room_hangs_in_the_air() => Assert.Contains("hangs in the air", Placement(Painting, new(0, 0, 150)));
+
+    /// Both hang 20 units from the wall.
+    [Fact]
+    public void A_banner_on_its_post_may_hang_further_from_the_wall_than_a_painting()
+    {
+        var place = new Vector3(0, Half - 22, 150);
+        Assert.Null(Placement(Banner, place));
+        Assert.Contains("hangs in the air", Placement(Painting, place));
+    }
+
+    [Fact]
+    public void A_painting_that_faces_the_wall_is_refused() => Assert.NotNull(Placement(Painting, new(0, Half - 2, 150), z: 180));
+
+    [Theory]
+    [InlineData(0, 0, 1, 0)] // Lies on the floor.
+    [InlineData(0, Half - 1, 150, 90)] // Flat against the wall.
+    public void A_sword_on_its_flat_side_is_fine(float x, float y, float height, float turn) => Assert.Null(Placement(Sword, new(x, y, height), x: turn));
+
+    [Fact]
+    public void A_sword_in_the_middle_of_the_room_hangs_in_the_air() => Assert.Contains("hangs in the air", Placement(Sword, new(0, 0, 150)));
+
+    [Theory]
+    [InlineData(Ceiling, true)]
+    [InlineData(Ceiling - 50, false)]
+    public void A_chandelier_needs_a_ceiling(float height, bool isHeld) => Assert.Equal(isHeld, Placement(Chandelier, new(0, 0, height)) == null);
+
+    [Fact]
+    public void Nothing_holds_a_flame() => Assert.Null(Placement(Flame, new(0, 0, 150)));
+
+    [Fact]
+    public void A_model_that_nobody_has_looked_at_is_refused() => Assert.Contains("nobody has looked at", Placement(@"meshes\new.nif", new(0, 0, 0)));
+
+    [Fact]
+    public void Pieces_of_the_castle_are_not_judged() =>
+        Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90)) with { IsOurs = false }).ToList(), Seen).Problems());
+
+    [Fact]
+    public void A_shelf_near_the_door_is_within_reach() => Assert.Empty(Reach(Piece(Shelf, new(0, 200, 0))));
+
+    [Fact]
+    public void A_shelf_behind_a_wall_is_out_of_reach()
+    {
+        var wall = Fixed(new(-Half, 250, 0), new(Half, 260, Ceiling));
+        Assert.Contains("out of reach", Assert.Single(Reach(Piece(Shelf, new(0, 380, 0)), wall)));
+    }
+
+    [Fact]
+    public void A_shelf_on_a_step_too_high_to_climb_is_out_of_reach()
+    {
+        var dais = Fixed(new(-Half, 150, 0), new(Half, Half, 200));
+        Assert.Contains("out of reach", Assert.Single(Reach(Piece(Shelf, new(0, 385, 200)), dais)));
+    }
+
+    [Fact]
+    public void A_shelf_without_collision_cannot_be_used()
+    {
+        var shelf = Piece(Shelf, new(0, 200, 0));
+        Assert.Contains("cannot be used", Assert.Single(Reach(shelf with { Mesh = shelf.Mesh with { Collision = Array.Empty<Vector3>() } })));
+    }
+
+    [Fact]
+    public void Every_reviewed_model_reads_as_a_sound_line()
+    {
+        var file = Path.Combine(Repository.Tools, "scenery", "models.json");
+        var reviews = Reviews.Load(file);
+        using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+        var names = json.RootElement.EnumerateObject().Select(p => p.Name).ToList();
+        Assert.Equal(names.Distinct(), names);
+        Assert.All(names, n => Assert.Equal(GameFiles.ModelPath(n), n));
+        Assert.All(names.Select(n => (Name: n, Review: reviews[n])), r =>
+        {
+            Assert.True(r.Review.FrontAxis != null || r.Review.Mount is not (Mount.Wall or Mount.Flat), $"{r.Name} needs a front");
+            Assert.True(r.Review.UpAxis == null || r.Review.FrontAxis is not { } front || Vector3.Dot(front, r.Review.UpAxis.Value) == 0, $"{r.Name}: front and up on the same axis");
+        });
+    }
+
+    static string Placement(string model, Vector3 at, float x = 0, float y = 0, float z = 0) =>
+        new PlacementCheck(Room().Append(Piece(model, at, x, y, z)).ToList(), Seen).Problems().SingleOrDefault();
+
+    static IReadOnlyList<string> Reach(params Piece[] pieces) => new ReachCheck(Room().Concat(pieces).ToList()).Problems(new[] { Door }).ToList();
+
+    static Piece Piece(string model, Vector3 at, float x = 0, float y = 0, float z = 0) =>
+        new("000001", Path.GetFileNameWithoutExtension(model), model, Models[model], at, CastleScenery.Piece.Rotation(Radians(x), Radians(y), Radians(z)), 1, true, true, false);
+
+    static float Radians(float degrees) => degrees * MathF.PI / 180;
+
+    static IEnumerable<Piece> Room()
+    {
+        const float Thick = 20;
+        yield return Fixed(new(-Half, -Half, -Thick), new(Half, Half, 0));
+        yield return Fixed(new(-Half, -Half, Ceiling), new(Half, Half, Ceiling + Thick));
+        yield return Fixed(new(-Half - Thick, -Half, 0), new(-Half, Half, Ceiling));
+        yield return Fixed(new(Half, -Half, 0), new(Half + Thick, Half, Ceiling));
+        yield return Fixed(new(-Half, -Half - Thick, 0), new(Half, -Half, Ceiling));
+        yield return Fixed(new(-Half, Half, 0), new(Half, Half + Thick, Ceiling));
+    }
+
+    static Piece Fixed(Vector3 low, Vector3 high) => new("", "wall", "", Block(low, high), Vector3.Zero, Matrix4x4.Identity, 1, false, false, false);
+
+    static Mesh Block(Vector3 low, Vector3 high)
+    {
+        var corners = Solid.Box(low, high).ToArray();
+        return new(new[] { new MeshPart("block", corners, new Vector2[corners.Length], Enumerable.Repeat(Vector3.One, corners.Length).ToArray(), "", false, false) }, corners);
+    }
+}

@@ -34,6 +34,7 @@ sealed class MiniCastle
     public Cell Hall { get; }
     public PlacedObject DoorInside { get; private set; }
     public PlacedObject DoorToCellar { get; private set; }
+    public Book Deed { get; private set; }
     public Quest Works { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -125,6 +126,16 @@ sealed class MiniCastle
         Connect(AddDoor(castle, yard, 0x000910, "YardDoor"), AddDoor(castle, keep, 0x000911, "KeepDoor"));
         DoorToCellar = AddDoor(castle, keep, 0x000912, "DoorToCellar");
         Connect(DoorToCellar, AddDoor(castle, cellar, 0x000913, "CellarDoor"));
+        AddSale(yard);
+    }
+
+    /// What BSC_Castle looks up by FormID.
+    void AddSale(Cell yard)
+    {
+        Deed = new Book(Id(castle, 0x7992BB), Release) { EditorID = "Deed" };
+        castle.Books.Add(Deed);
+        castle.Keys.Add(new Key(Id(castle, 0x7992BC), Release) { EditorID = "HouseKey" });
+        Place(castle, yard, 0x7992C1, "SaleSign", Id(game, 0x000808), false);
     }
 
     void AddHallDoors(Cell keep)

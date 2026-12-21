@@ -1,13 +1,12 @@
 FormKey: 0101A4:BetterSkystoneCastle.esp
 EditorID: BSC_BinFoodRaw
 ObjectBounds:
-  First: -68, -27, 0
-  Second: 67, 27, 167
+  First: -61, -49, 0
+  Second: 67, 25, 62
 Name:
   TargetLanguage: English
   Value: Cooking Ingredients
 Model:
-  File: Clutter\Upperclass\UpperCupboard01.nif
-  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA
-OpenSound: 03E5ED:Skyrim.esm
-CloseSound: 03E5F0:Skyrim.esm
+  File: BSC\Containers\FoodRaw.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

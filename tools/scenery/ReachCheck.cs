@@ -1,0 +1,94 @@
+using System.Numerics;
+
+namespace CastleScenery;
+
+/// <summary>Walks through a room from its door as the player would, and checks that everything meant to be used can be: the crosshair must meet
+/// the piece before anything else, from a place where the player can stand.</summary>
+sealed class ReachCheck
+{
+    /// Size of a step of the search, half width and height of the player, highest step the player climbs, height of the eyes.
+    const float Stride = 16, HalfWidth = 20, Height = 120, Climb = 34, Eyes = 112;
+    /// Reach of the crosshair.
+    const float Reach = 170;
+    static readonly Vector3[] Sole = { Vector3.Zero, new(5, 3, 0), new(-3, 5, 0), new(-5, -3, 0), new(3, -5, 0) };
+    readonly IReadOnlyList<Piece> pieces;
+    readonly Space space, floors;
+
+    public ReachCheck(IReadOnlyList<Piece> pieces)
+    {
+        this.pieces = pieces;
+        space = new(pieces.Select((p, i) => (i, p.Collision)));
+        floors = new(pieces.Select((p, i) => (i, p.IsDoor ? Array.Empty<Vector3>() : p.Collision))); // Doors open.
+    }
+
+    /// <param name="arrivals">Where the doors of the room drop the player.</param>
+    public IEnumerable<string> Problems(IReadOnlyList<Vector3> arrivals)
+    {
+        var walked = Walk(arrivals);
+        if (walked.Count == 0) return new[] { "the player cannot walk from any of its doors" };
+        return pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsUsed).AsParallel().AsOrdered()
+            .Select(p => Problem(p.Index, walked) is { } problem ? $"{p.Piece}: {problem}" : null).Where(p => p != null).ToList();
+    }
+
+    string Problem(int index, List<Vector3> walked)
+    {
+        var piece = pieces[index];
+        if (piece.Collision.Count == 0) return "cannot be used: the crosshair goes through it";
+        var (low, high) = Solid.Bounds(piece.Collision);
+        var centre = (low + high) / 2;
+        var targets = new[] { centre, new(centre.X, centre.Y, high.Z - (high.Z - low.Z) * 0.15f), new(centre.X, centre.Y, low.Z + (high.Z - low.Z) * 0.25f) };
+        var near = walked.Select(p => p + Vector3.UnitZ * Eyes).Where(e => Vector3.Distance(e, Vector3.Clamp(e, low, high)) < Reach).ToList();
+        if (near.Count == 0) return "out of reach: the player cannot come near it";
+
+        var blockers = new Dictionary<int, int>();
+        foreach (var eye in near)
+            foreach (var target in targets)
+            {
+                var hit = space.Cast(eye, Vector3.Normalize(target - eye), Reach);
+                if (hit.Owner == index) return null;
+                if (hit.Owner >= 0) blockers[hit.Owner] = blockers.GetValueOrDefault(hit.Owner) + 1;
+            }
+        return blockers.Count == 0 ? "out of reach: too far from where the player can stand" : $"out of reach: {pieces[blockers.MaxBy(b => b.Value).Key].Name} is in the way";
+    }
+
+    /// Every place the player can stand, one step after another. One grid for all the doors: they mostly lead to the same floors.
+    List<Vector3> Walk(IReadOnlyList<Vector3> arrivals)
+    {
+        var walked = new Dictionary<(int, int, int), Vector3>();
+        var tried = new HashSet<(int, int, int)>();
+        var steps = arrivals.Select(a => (X: (int)MathF.Round(a.X / Stride), Y: (int)MathF.Round(a.Y / Stride), From: a.Z)).ToList();
+        while (steps.Count > 0)
+        {
+            var reached = steps.Where(s => tried.Add((s.X, s.Y, Level(s.From)))).ToList().AsParallel().AsOrdered()
+                .Select(s => (s.X, s.Y, Foot: Stand(s.X * Stride, s.Y * Stride, s.From))).Where(s => s.Foot != null).ToList();
+            steps = reached.Where(s => walked.TryAdd((s.X, s.Y, Level(s.Foot.Value.Z)), s.Foot.Value))
+                .SelectMany(s => new[] { (s.X + 1, s.Y, s.Foot.Value.Z), (s.X - 1, s.Y, s.Foot.Value.Z), (s.X, s.Y + 1, s.Foot.Value.Z), (s.X, s.Y - 1, s.Foot.Value.Z) }).ToList();
+        }
+        return walked.Values.ToList();
+
+        static int Level(float z) => (int)MathF.Round(z / 16);
+    }
+
+    /// Where the feet land when the player steps there from a given height. Null when there is no floor or no room.
+    Vector3? Stand(float x, float y, float from)
+    {
+        // A foot is not a point: it does not fall between two slabs.
+        var above = new Vector3(x, y, from + Climb);
+        float drop = Sole.Min(toe => floors.Cast(above + toe, -Vector3.UnitZ, 200).Distance);
+        if (float.IsInfinity(drop)) return null;
+        var foot = above - Vector3.UnitZ * drop;
+        return Fits(foot) ? foot : null;
+    }
+
+    /// The body of the player, above the highest step it climbs, touches nothing.
+    bool Fits(Vector3 foot)
+    {
+        for (float z = Climb + 6; z <= Height; z += 20)
+            for (int side = 0; side < 8; side++)
+            {
+                var way = new Vector3(MathF.Cos(side * MathF.PI / 4), MathF.Sin(side * MathF.PI / 4), 0);
+                if (floors.Cast(foot + Vector3.UnitZ * z, way, HalfWidth).Owner >= 0) return false;
+            }
+        return true;
+    }
+}

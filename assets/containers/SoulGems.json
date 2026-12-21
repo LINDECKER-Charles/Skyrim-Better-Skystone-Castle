@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblenighttable01", "at": [0, 0, 0], "scale": 1.3},
+    {"mesh": "clutter\\containers\\dwesoulgemcontainer01", "at": [0, 7], "turn": [0, 0, 90], "scale": 0.7},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [-24, -12], "scale": 1.05},
+    {"mesh": "clutter\\soulgem\\soulgemgrand01", "at": [-24, -12, 88], "turn": [0, 0, 20], "scale": 1.1},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [24, -12], "scale": 1.05},
+    {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [24, -12, 88], "turn": [0, 0, 20], "scale": 1.1},
+    {"mesh": "clutter\\soulgem\\soulgemlesser01", "at": [-9, -16, 82], "turn": [90, 0, 75], "scale": 1.3},
+    {"mesh": "clutter\\soulgem\\soulgemcommon01", "at": [5, -17, 82], "turn": [90, 0, -60], "scale": 1.3},
+    {"mesh": "clutter\\soulgem\\soulgemblack01", "at": [-29, 10, 82], "turn": [90, 0, 10], "scale": 1.3},
+    {"mesh": "clutter\\soulgem\\soulgemcommon01", "at": [29, 11, 82], "turn": [90, 0, 160], "scale": 1.3}
+  ],
+  "collision": [
+    [-33, -25, 0, 33, 25, 112]
+  ]
+}

@@ -79,6 +79,13 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_script_that_looks_up_a_record_of_another_plugin_that_is_gone()
+    {
+        castle.Plugins.Single(p => p.ModKey == castle.Deed.FormKey.ModKey).Books.Remove(castle.Deed.FormKey);
+        Finds("BSC_Castle looks up 7992BB:SkystoneCastle.esp, which does not exist");
+    }
+
+    [Fact]
     public void A_property_the_script_does_not_have()
     {
         castle.Boards.VirtualMachineAdapter.Scripts.Single().Properties.Add(Scripts.Of("Price2", 3));
