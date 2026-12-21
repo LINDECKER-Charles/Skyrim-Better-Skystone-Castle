@@ -4,8 +4,9 @@ ScriptName BSC_Works Extends Quest
 BSC_Purchase[] Property Sections Auto
 BSC_Purchase[] Property Merchants Auto
 BSC_Purchase[] Property Decors Auto
-{Styles with a price. The free ones are only known to their slot.}
+{Styles with a price. The free ones are only known to the rooms.}
 BSC_DecorSlot[] Property Slots Auto
+{Every slot of every room.}
 GlobalVariable Property AllFree Auto
 
 ; BSC_WorksQuest

@@ -15,7 +15,7 @@ ObjectReference Property Shown Auto
 MiscObject Property Gold Auto
 
 Message Property Offer Auto
-{Receives the price. Buttons, in order: pay, leave.}
+{Receives the price. The first button pays.}
 Message Property TooPoorMessage Auto
 {Receives the price.}
 
@@ -41,11 +41,15 @@ Bool Function Propose()
 	If IsOwned()
 		Return True
 	EndIf
-
-	Int Cost = GetPrice()
-	If Offer.Show(Cost) != 0
+	If Offer.Show(GetPrice()) != 0
 		Return False
 	EndIf
+	Return Buy()
+EndFunction
+
+; False when the player cannot afford it.
+Bool Function Buy()
+	Int Cost = GetPrice()
 	If !Pay(Cost)
 		TooPoorMessage.Show(Cost)
 		Return False
