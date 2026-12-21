@@ -128,4 +128,6 @@ the purchases. **To change a price or add a style**: edit the catalogue of [`too
   need the key of the house, which comes with the castle.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
+- The showroom has no navmesh, like the crafting wing and the Collection Hall: followers cannot walk in it until one is made in the
+  Creation Kit.
 - A mod that changes the same pieces of Skystone Castle conflicts with ours: its decorations, and the furniture of the rooms that were rebuilt.

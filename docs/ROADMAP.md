@@ -30,7 +30,7 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Look at the models of the Collection Hall, so that `tools/scenery` checks it too
-- [ ] Navmesh of the wing (Creation Kit)
+- [ ] Navmesh of the wing and of the showroom (Creation Kit)
 - [ ] Atronach Forge, fence, craft from storage
 
 ### Castle works
