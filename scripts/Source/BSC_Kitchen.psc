@@ -1,6 +1,7 @@
 ScriptName BSC_Kitchen Extends BSC_Service
-{Order book of the chef: a dish is ordered, cooked, then served at the table of the dining hall, where the guests join in.}
+{Order book of the chef: a dish is ordered, cooked, then served at the table of the dining hall, where the guests join in and pay for their plate.}
 
+BSC_Household Property Household Auto
 Message Property Menu Auto
 {One button per dish, then one to leave.}
 Int[] Property Prices Auto
@@ -92,6 +93,7 @@ Function LayTable()
 	Laid.EnableNoWait()
 	Dishes[Ordered].EnableNoWait()
 	ServedMessage.Show()
+	Household.SellMeal()
 	Household.Reconsider()
 EndFunction
 

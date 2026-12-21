@@ -7,6 +7,10 @@ Message Property NoQuartersMessage Auto
 Actor[] Property Guests Auto
 Int[] Property Rents Auto
 {Gold each guest pays per day.}
+Int[] Property Spendings Auto
+{Gold each guest spends on food and drink per day, when someone sells them.}
+Int[] Property Tips Auto
+{Most gold each guest leaves on top of that per day. Some leave nothing, whatever the day.}
 LeveledItem[] Property Gifts Auto
 {What each guest leaves for their host every day.}
 Int[] Property GiftCounts Auto
@@ -20,6 +24,7 @@ GlobalVariable Property Occupant Auto
 {0 when the room is empty, otherwise the rank of the guest, from 1.}
 Message[] Property LivingMessages Auto
 {One per guest: tells that they live here. The first button goes on to the menu.}
+Int Property MostTipDays = 7 AutoReadOnly Hidden
 
 Function Use()
 	If !Quarters.IsOwned()
@@ -75,11 +80,40 @@ Function Apply()
 EndFunction
 
 Int Function Rent()
+	Return AmountOf(Rents)
+EndFunction
+
+Int Function Spending()
+	Return AmountOf(Spendings)
+EndFunction
+
+; Each day has its own luck. A long absence goes on at the pace of its first days: it must not take a draw per day.
+Int Function Tip(Int aiDays)
+	Int Most = AmountOf(Tips)
+	If Most == 0
+		Return 0
+	EndIf
+	Int Drawn = aiDays
+	If Drawn > MostTipDays
+		Drawn = MostTipDays
+	EndIf
+
+	Int Total = 0
+	Int Left = Drawn
+	While Left > 0
+		Left -= 1
+		Total += Utility.RandomInt(0, Most)
+	EndWhile
+	Return Total * aiDays / Drawn
+EndFunction
+
+; Of whoever lives there, 0 when nobody does.
+Int Function AmountOf(Int[] aiAmounts)
 	Int Living = Current()
 	If Living < 0
 		Return 0
 	EndIf
-	Return Rents[Living]
+	Return aiAmounts[Living]
 EndFunction
 
 Function LeaveGifts(ObjectReference akChest, Int aiDays)

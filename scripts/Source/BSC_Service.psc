@@ -1,8 +1,6 @@
 ScriptName BSC_Service Extends BSC_Usable
 {Something the castle does for the player: it may need members of the staff, and some time before it can be asked again.}
 
-BSC_Household Property Household Auto
-{Tells whether the staff is paid.}
 BSC_Person[] Property Workers Auto
 {Who does the work: all of them are needed. Left empty when it takes nobody.}
 Message Property NobodyMessage Auto
@@ -38,7 +36,7 @@ Bool Function IsStaffed()
 			Return False
 		EndIf
 	EndWhile
-	Return Household.IsStaffPaid()
+	Return True
 EndFunction
 
 Bool Function IsReady()

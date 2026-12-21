@@ -1,9 +1,7 @@
 ScriptName BSC_Person Extends BSC_Purchase
-{Someone who can be hired. The price is paid once, the wage comes out of the strongbox every day. Shown is the person.}
+{Someone who can be hired, for good: the price is paid once. Shown is the person.}
 
 Actor Property Who Auto
-Int Property Wage Auto
-{Gold per day.}
 BSC_Purchase Property Quarters Auto
 {Section where they work or sleep. Left empty when they need none.}
 Message Property NoQuartersMessage Auto

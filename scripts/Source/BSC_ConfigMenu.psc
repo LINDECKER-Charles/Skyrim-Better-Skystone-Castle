@@ -62,7 +62,7 @@ Event OnOptionHighlight(Int a_option)
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == BuildAllOption
-		SetInfoText("Builds every section, hires everyone and unlocks every decoration, without paying. The staff still expects its wages.")
+		SetInfoText("Builds every section, hires everyone and unlocks every decoration, without paying.")
 	ElseIf a_option == StartOverOption
 		SetInfoText("Takes back every section, person and decoration, and sends the guests away, as in a new game. The gold spent is not refunded.")
 	ElseIf a_option == CastleOption

@@ -41,9 +41,6 @@ Function Use()
 EndFunction
 
 Bool Function Serve()
-	If !Household.IsStaffPaid()
-		Return False
-	EndIf
 	Int Choice = Menu.Show()
 	If Choice < 0 || Choice >= Needed.Length
 		Return False

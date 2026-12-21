@@ -1,25 +1,26 @@
 ScriptName BSC_Household Extends Quest
-{Everyone who lives in the castle, and its accounts. Nothing runs from day to day: the days gone by are settled at once when
-the player looks at the accounts, opens the strongbox or asks the staff for something.}
+{Everyone who lives in the castle, and its accounts. The staff is paid once, when hired: the guests are the ones who bring gold in.
+Nothing runs from day to day: the days gone by are settled at once when the player looks at the accounts or opens the strongbox, and
+before anyone comes or goes.}
 
 BSC_Purchase[] Property Staff Auto
 {All of them are of the type BSC_Person.}
 BSC_GuestRoom[] Property Rooms Auto
 BSC_Person Property Entertainer Auto
-{Once hired, the guests pay more.}
+{Once hired, the guests pay a higher rent.}
 Int Property EntertainerBonus = 25 Auto
 {Percentage added to the rents.}
+BSC_Person[] Property Caterers Auto
+{They sell food and drink to the guests: each one hired brings in an equal share of what the guests can spend.}
 ObjectReference Property Strongbox Auto
-{The rents come in there and the wages go out of it. The player may add to it, or take from it.}
+{Everything the guests pay comes in there.}
 ObjectReference Property GiftChest Auto
-Message Property UnpaidMessage Auto
-{Receives the wages owed.}
-Int Property MostDaysOwed = 7 AutoReadOnly Hidden
-{The staff stops working long before that: the debt does not grow any further.}
 Int Property MostGiftDays = 7 AutoReadOnly Hidden
 
-Int Property Debt = 0 Auto Hidden
-{Wages the strongbox could not pay.}
+; What came in since the accounts were last read.
+Int Property Rented = 0 Auto Hidden
+Int Property Tipped = 0 Auto Hidden
+Int Property Sold = 0 Auto Hidden
 
 ; Day of the last account, below 0 before the first one.
 Int SettledDay = -1
@@ -44,50 +45,35 @@ Function Settle()
 	SettledDay = Today
 
 	If Days > 0
-		CollectGifts(Smallest(Days, MostGiftDays))
-	EndIf
-	If Days > 0 || Debt > 0
-		Balance(DailyRents() * Days, DailyWages() * Days)
+		CollectGifts(Days)
+		Int Rent = DailyRents() * Days
+		Int Tip = Tips(Days)
+		Int Sale = DailySales() * Days
+		Receive(Rent + Tip + Sale)
+		Rented += Rent
+		Tipped += Tip
+		Sold += Sale
 	EndIf
 	Settling = False
 EndFunction
 
-; Rents pay the wages first, then the strongbox does.
-Function Balance(Int aiRents, Int aiWages)
-	MiscObject Gold = BSC_Purse.Gold()
-	Int Due = Debt + aiWages - aiRents
-	If Due < 0
-		Strongbox.AddItem(Gold, -Due, True)
-		Due = 0
+Function Receive(Int aiGold)
+	If aiGold > 0
+		Strongbox.AddItem(BSC_Purse.Gold(), aiGold, True)
 	EndIf
-
-	Int Paid = Smallest(Due, Strongbox.GetItemCount(Gold))
-	If Paid > 0
-		Strongbox.RemoveItem(Gold, Paid, True)
-	EndIf
-	Debt = Smallest(Due - Paid, DailyWages() * MostDaysOwed)
 EndFunction
 
-; Asked before any work. Says so when the staff is waiting for its wages.
-Bool Function IsStaffPaid()
-	Settle()
-	If Debt > 0
-		UnpaidMessage.Show(Debt)
-		Return False
-	EndIf
-	Return True
+; A dish is on the table: every guest pays for their plate what they usually spend in a day.
+Function SellMeal()
+	Int Sale = GuestSpending()
+	Receive(Sale)
+	Sold += Sale
 EndFunction
 
-Int Function DailyWages()
-	Int Total = 0
-	Int Index = Staff.Length
-	While Index > 0
-		Index -= 1
-		If Staff[Index].IsOwned()
-			Total += (Staff[Index] as BSC_Person).Wage
-		EndIf
-	EndWhile
-	Return Total
+Function CloseAccounts()
+	Rented = 0
+	Tipped = 0
+	Sold = 0
 EndFunction
 
 Int Function DailyRents()
@@ -100,6 +86,37 @@ Int Function DailyRents()
 	If Entertainer.IsOwned()
 		Total += Total * EntertainerBonus / 100
 	EndIf
+	Return Total
+EndFunction
+
+Int Function DailySales()
+	Int Selling = 0
+	Int Index = Caterers.Length
+	While Index > 0
+		Index -= 1
+		Selling += Caterers[Index].IsOwned() as Int
+	EndWhile
+	Return GuestSpending() * Selling / Caterers.Length
+EndFunction
+
+; What the guests spend on food and drink in a day, when they find everything they want.
+Int Function GuestSpending()
+	Int Total = 0
+	Int Index = Rooms.Length
+	While Index > 0
+		Index -= 1
+		Total += Rooms[Index].Spending()
+	EndWhile
+	Return Total
+EndFunction
+
+Int Function Tips(Int aiDays)
+	Int Total = 0
+	Int Index = Rooms.Length
+	While Index > 0
+		Index -= 1
+		Total += Rooms[Index].Tip(aiDays)
+	EndWhile
 	Return Total
 EndFunction
 
@@ -124,6 +141,9 @@ Int Function CountGuests()
 EndFunction
 
 Function CollectGifts(Int aiDays)
+	If aiDays > MostGiftDays
+		aiDays = MostGiftDays
+	EndIf
 	Int Index = Rooms.Length
 	While Index > 0
 		Index -= 1
@@ -156,19 +176,11 @@ Function ApplyRooms()
 	EndWhile
 EndFunction
 
-; Nobody left: what was owed goes with them.
 Function StartOver()
 	Int Index = Rooms.Length
 	While Index > 0
 		Index -= 1
 		Rooms[Index].Clear()
 	EndWhile
-	Debt = 0
-EndFunction
-
-Int Function Smallest(Int aiOne, Int aiOther)
-	If aiOne < aiOther
-		Return aiOne
-	EndIf
-	Return aiOther
+	CloseAccounts()
 EndFunction
