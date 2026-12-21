@@ -1,0 +1,46 @@
+# scenery
+
+Checks how the pieces of our rooms are placed, from the built plugins and the models themselves. Called by `tools/scenery.ps1`.
+
+| Command | Does |
+|---|---|
+| `tools/scenery.ps1` | Checks every interior cell that our main plugin touches |
+| `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
+| `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front |
+
+Only the pieces that our plugins placed are judged, against everything in the room. Pieces that start disabled and
+the hidden stocks of the merchants are left out.
+
+## What it refuses
+
+| Problem | Meaning |
+|---|---|
+| nobody has looked at *model* yet | The model has no line in `models.json` |
+| leans | Its top does not point up |
+| hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
+| floats | Less than a fifth of its foot rests on something |
+| shows its back | Its front is against a wall while its back faces the room |
+| out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
+| cannot be used | The model has no collision: the crosshair goes through it |
+
+The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
+
+## Placing a model that is new here
+
+1. Write its path in a text file and draw it with `-Sheet`. Each row shows it from its -Y, +X, +Y, -X, +Z (above) and -Z (below) sides, then its
+   collision.
+2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
+3. Add its line to `models.json`, one line per model, in alphabetical order.
+
+```json
+"meshes\\clutter\\upperclass\\upperwardrobe01.nif": { "mount": "Stands", "front": "-Y" },
+```
+
+| Field | Values |
+|---|---|
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
+| `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
+| `lean` | Degrees it may lean, 12 when left out |
+
+Never guess a line: the check is only worth what was looked at.

@@ -1,0 +1,76 @@
+using System.Numerics;
+using nifly;
+
+namespace CastleScenery;
+
+/// <summary>Reads the models of the game.</summary>
+sealed class MeshReader
+{
+    const uint Hidden = 1;
+    const ushort Blended = 1, Tested = 0x200;
+    readonly GameFiles files;
+    readonly Dictionary<string, Mesh> known = new();
+
+    public MeshReader(GameFiles files) => this.files = files;
+
+    /// <returns>An empty mesh when the file is missing or shows nothing.</returns>
+    public Mesh this[string path]
+    {
+        get
+        {
+            if (!known.TryGetValue(path, out var mesh)) known[path] = mesh = files.Read(path) is { } bytes ? Read(bytes) : Mesh.Empty;
+            return mesh;
+        }
+    }
+
+    public static Mesh Read(byte[] bytes)
+    {
+        using var nif = new NifFile(new vectoruchar(bytes));
+        var parts = nif.GetShapes().Where(s => IsShown(nif, s)).Select(s => ReadPart(nif, s)).Where(p => p != null).ToList();
+        return new(parts, CollisionReader.Read(bytes, nif));
+    }
+
+    /// <summary>Place of an object in the frame of the model.</summary>
+    public static MatTransform Place(NifFile nif, NiAVObject item)
+    {
+        var place = item.GetTransformToParent();
+        for (var node = nif.GetParentNode(item); node != null; node = nif.GetParentNode(node))
+            if (nif.GetParentNode(node) != null) place = node.GetTransformToParent().ComposeTransforms(place);
+        return place;
+    }
+
+    public static bool IsShown(NifFile nif, NiShape shape)
+    {
+        for (NiAVObject item = shape; item != null; item = nif.GetParentNode(item))
+            if ((item.flags & Hidden) != 0 || item.name?.get()?.StartsWith("EditorMarker", StringComparison.OrdinalIgnoreCase) == true) return false;
+        return true;
+    }
+
+    static MeshPart ReadPart(NifFile nif, NiShape shape)
+    {
+        var triangles = new vectorTriangle();
+        shape.GetTriangles(triangles);
+        var points = nif.GetVertsForShape(shape);
+        if (points == null || points.Count == 0 || triangles.Count == 0) return null;
+
+        var place = Place(nif, shape);
+        var placed = points.Select(p => place.ApplyTransform(p)).Select(p => new System.Numerics.Vector3(p.x, p.y, p.z)).ToArray();
+        var uvs = nif.GetUvsForShape(shape);
+        var order = triangles.SelectMany(t => new[] { (int)t.p1, t.p2, t.p3 }).ToArray();
+        var alpha = nif.GetAlphaProperty(shape);
+        return new(shape.name?.get() ?? "", order.Select(i => placed[i]).ToArray(),
+            order.Select(i => uvs != null && i < uvs.Count ? new System.Numerics.Vector2(uvs[i].u, uvs[i].v) : default).ToArray(),
+            TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha));
+    }
+
+    /// Added to the picture instead of covering it: destination blend factor "one".
+    static bool IsGlow(NiAlphaProperty alpha) => alpha != null && (alpha.flags & Blended) != 0 && ((alpha.flags >> 5) & 15) == 0;
+
+    static string TexturePath(string written)
+    {
+        if (string.IsNullOrEmpty(written)) return "";
+        string path = written.Replace('/', '\\').ToLowerInvariant();
+        int start = path.IndexOf(@"textures\", StringComparison.Ordinal);
+        return start < 0 ? @"textures\" + path : path[start..];
+    }
+}
