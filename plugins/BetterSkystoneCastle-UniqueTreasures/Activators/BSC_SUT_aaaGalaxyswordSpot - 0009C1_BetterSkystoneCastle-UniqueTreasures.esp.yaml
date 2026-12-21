@@ -14,13 +14,19 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -4, -17, -2
+  Second: 10, 65, 7
 Name:
   TargetLanguage: English
   Value: Galaxy Sword
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\longsword.nif
+  AlternateTextures:
+  - Name: Scb
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: INV
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

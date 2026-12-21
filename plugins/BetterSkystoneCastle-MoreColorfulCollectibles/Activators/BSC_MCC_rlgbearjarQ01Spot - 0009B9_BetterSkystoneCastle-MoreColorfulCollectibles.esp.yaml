@@ -14,13 +14,68 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Bear in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\bearinjarClutter.nif
+  AlternateTextures:
+  - Name: shrub
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: bear
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: shrub02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: :46
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :49
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :66
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :69
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :86
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :89
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: :106
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :109
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: :126
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: :129
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: beehive01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: beehive02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

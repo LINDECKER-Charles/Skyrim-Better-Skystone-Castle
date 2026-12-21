@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -24, -24, -1
+  Second: 24, 24, 90
 Name:
   TargetLanguage: English
   Value: Hammered Copper Pot 4
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\pottery\GoldPot2.nif
+  AlternateTextures:
+  - Name: Glazed02PotteryBase02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

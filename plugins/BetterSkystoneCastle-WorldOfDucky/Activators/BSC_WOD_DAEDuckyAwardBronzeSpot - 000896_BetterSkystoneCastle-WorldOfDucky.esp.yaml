@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -4, -4, 1
+  Second: 4, 6, 9
 Name:
   TargetLanguage: English
   Value: Bronzy
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\duckyBronze.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

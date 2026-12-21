@@ -14,13 +14,220 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -19, -32, 0
+  Second: 34, 24, 45
 Name:
   TargetLanguage: English
   Value: Bonsai 1
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\planters\bonsai01NewCol.nif
+  AlternateTextures:
+  - Name: DweBowl01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: INV
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DLC01AncestorsGladeTree01:0 - L1_DLC01AncestorsGladeTree01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: cat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: cat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: cat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: cat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: fern
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: fern
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: BSX
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: soil
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: fern
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: BSX
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: soil
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: Pod03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: Steams05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Pod01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: Steams03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: PlantStalk02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: Pod04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: Steams06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: PlantStalk03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: Pod05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: PlantStalk04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: Line21:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: Line22:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: Pod06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: PlantStalk05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: Pod:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 29
+  - Name: Steams02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 30
+  - Name: PlantStalk01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 31
+  - Name: Pod03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 32
+  - Name: Steams05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 33
+  - Name: Pod01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 34
+  - Name: Steams03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 35
+  - Name: PlantStalk02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 36
+  - Name: Pod04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 37
+  - Name: Steams06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 38
+  - Name: PlantStalk03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 39
+  - Name: Pod05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 40
+  - Name: PlantStalk04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 41
+  - Name: Line21:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 42
+  - Name: Line22:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 43
+  - Name: Pod06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 44
+  - Name: PlantStalk05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 45
+  - Name: Pod:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 47
+  - Name: Steams02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 48
+  - Name: PlantStalk01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 49
+  - Name: L2_SwordFern03:0 - L1_SwordFern03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 50
+  - Name: L2_SwordFern03:0 - L1_SwordFern03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 51
+  - Name: Pod03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 52
+  - Name: Steams05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 53
+  - Name: Pod01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 54
+  - Name: Steams03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 55
+  - Name: PlantStalk02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 56
+  - Name: Pod04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 57
+  - Name: Steams06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 58
+  - Name: PlantStalk03:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 59
+  - Name: Pod05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 60
+  - Name: PlantStalk04:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 61
+  - Name: Line21:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 62
+  - Name: Line22:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 63
+  - Name: Pod06:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 64
+  - Name: PlantStalk05:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 65
+  - Name: Pod:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 67
+  - Name: Steams02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 68
+  - Name: PlantStalk01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 69
+  - Name: L2_DLC1LumGroundCover01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 70
+  - Name: L1_DLC1LumGroundCover01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 71
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

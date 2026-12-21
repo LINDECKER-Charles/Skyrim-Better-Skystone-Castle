@@ -14,13 +14,23 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -15, -8, 0
+  Second: 25, 8, 19
 Name:
   TargetLanguage: English
   Value: Ship in a Bottle
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\modelship\ShipInBottle02.nif
+  AlternateTextures:
+  - Name: CastIronPotMedium01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: BSX_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

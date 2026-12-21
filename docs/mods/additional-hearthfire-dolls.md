@@ -16,7 +16,7 @@
 ## On display
 
 - 41 dolls.
-- Place in the hall: west side, bay 4: tiered benches.
+- Place in the hall: second chapel on the right.
 
 ## Notes
 

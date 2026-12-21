@@ -13,6 +13,8 @@ ModHeader:
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0
+  - Master: HearthFires.esm
+    FileSize: 0
   - Master: Dragonborn.esm
     FileSize: 0
   - Master: SkystoneCastle.esp

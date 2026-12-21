@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -6, 0
+  Second: 19, 7, 26
 Name:
   TargetLanguage: English
   Value: Cow Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\cowstatue.nif
+  AlternateTextures:
+  - Name: base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: cow2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: cow1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

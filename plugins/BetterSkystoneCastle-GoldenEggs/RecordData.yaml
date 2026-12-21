@@ -13,7 +13,7 @@ ModHeader:
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0
-  - Master: Dawnguard.esm
+  - Master: HearthFires.esm
     FileSize: 0
   - Master: SkystoneCastle.esp
     FileSize: 0

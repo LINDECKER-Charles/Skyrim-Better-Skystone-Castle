@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-GoldenEggs.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -7, -6
+  Second: 6, 7, 6
 Name:
   TargetLanguage: English
   Value: Aqua Marble Egg
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: plants\EggAquaMarble.nif
+  AlternateTextures:
+  - Name: BirdEgg03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

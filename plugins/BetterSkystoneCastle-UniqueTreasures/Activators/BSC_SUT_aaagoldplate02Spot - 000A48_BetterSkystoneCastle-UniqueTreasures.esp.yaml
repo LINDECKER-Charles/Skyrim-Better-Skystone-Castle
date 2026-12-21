@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -16, -16, 0
+  Second: 16, 16, 4
 Name:
   TargetLanguage: English
   Value: Gold Plate 2
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\dining set\basicgoldenplate01.nif
+  AlternateTextures:
+  - Name: BasicPlate01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

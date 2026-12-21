@@ -24,8 +24,8 @@ Lighting:
     Scale: 1
   FogFarColor: '#00595F66'
   FogMax: 1
-  LightFadeBegin: 3000
-  LightFadeEnd: 3500
+  LightFadeBegin: 5000
+  LightFadeEnd: 5600
   Inherits:
   - DirectionalColor
   - FogColor
@@ -55,12 +55,623 @@ Persistent:
         Name: Pieces
         Object: 000805:BetterSkystoneCastle-GoldenEggs.esp
   Base: 000807:BetterSkystoneCastle.esp
-  Scale: 0.85
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000916:BetterSkystoneCastle-GoldenEggs.esp
   Placement:
-    Position: 660, 1746, 0
-    Rotation: 0, 0, 1.5707964
+    Position: 9002, 8846, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 00086A:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000916:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_EGG_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 9002, 8846, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 000939:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000806:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9326.4, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00093B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000808:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9271.2, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00093D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9216, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00093F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9160.8, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000941:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9105.6, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000943:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000810:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9326.4, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000945:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000812:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9271.2, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000947:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000814:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9216, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000949:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000816:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9160.8, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00094B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000818:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9105.6, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00094D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8814.4, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00094F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8759.2, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000951:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8704, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000953:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000820:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8648.8, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000955:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000822:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8593.6, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000957:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000824:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8814.4, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000959:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000826:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8759.2, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000828:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8704, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8648.8, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8593.6, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000961:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8593.6, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000963:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000830:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8648.8, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000965:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000832:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8704, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000967:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000834:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8759.2, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000969:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000836:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8814.4, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00096B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000838:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8593.6, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00096D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8648.8, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00096F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8704, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000971:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8759.2, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000973:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000840:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 8814.4, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000975:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000842:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9105.6, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000977:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000844:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9160.8, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000979:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000846:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9216, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00097B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000848:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9271.2, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00097D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9326.4, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00097F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9105.6, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000981:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9160.8, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000983:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000850:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9216, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000985:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000852:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9271.2, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000987:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000854:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9326.4, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000989:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000856:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8302.4, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000858:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8247.2, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00098D:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085A:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8192, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085C:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 7
+  Placement:
+    Position: 8960, 8448, 8300.773
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085E:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8136.8, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000860:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8081.6, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000862:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8807.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000997:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000864:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8738.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000866:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8669.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000868:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  Placement:
+    Position: 9404.35, 8600.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00099D:BetterSkystoneCastle-GoldenEggs.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_EGG_Register
   SkyrimMajorRecordFlags:
@@ -87,1332 +698,980 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   Placement:
-    Position: 649.07806, 1830, 98.9149
-    Rotation: -3.3700248E-17, 0.50312483, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087F:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000806:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2190.234, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000882:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000808:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2162.7017, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000885:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2135.1694, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000888:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2107.6372, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00088B:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2080.1047, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00088E:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000810:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 2015.8951, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000891:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000812:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 1988.3629, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000894:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000814:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 1960.8307, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000897:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000816:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 1933.2983, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00089A:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000818:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 730, 1905.7661, 135.61874
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00089D:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2192, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A0:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2168, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A3:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2144, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A6:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000820:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2120, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A9:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000822:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2096, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008AC:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000824:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2072, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008AF:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000826:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2048, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B2:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000828:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2024, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B5:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 2000, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B8:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 1976, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008BB:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 1952, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008BE:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000830:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 1928, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C1:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000832:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 692, 1904, 103.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C4:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000834:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2192, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C7:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000836:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2168, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008CA:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000838:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2144, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008CD:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2120, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D0:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2096, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D3:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2072, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D6:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000840:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2048, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D9:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000842:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2024, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008DC:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000844:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 2000, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008DF:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000846:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 1976, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E2:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000848:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 1952, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E5:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 1928, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E8:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 654, 1904, 71.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008EB:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2192, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008EE:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000850:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2168, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F1:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000852:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2144, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F4:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000854:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2120, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F7:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000856:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2096, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FA:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000858:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2072, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FD:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2048, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000900:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 2
-  Placement:
-    Position: 730, 2048, 141.60683
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000903:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2024, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000906:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000860:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 2000, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000909:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000862:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 1976, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00090C:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000864:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 1952, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00090F:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000866:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 1928, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000912:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000868:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 1.1
-  Placement:
-    Position: 616, 1904, 39.61875
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 8922, 8836.078, 8290.915
+    Rotation: -0.50312483, 0, 0
 Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 000803:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000917:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F0:HearthFires.esm
+  Scale: 1.5
+  Placement:
+    Position: 8960, 8448, 8254
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000918:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000919:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091A:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091B:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091C:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091D:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091E:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00091F:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000920:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000921:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000922:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000923:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000924:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000925:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000926:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000927:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000928:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8631.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000929:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 8776.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00092A:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00092B:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00092C:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00092D:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00092E:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9143.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00092F:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9288.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000930:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8264.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000931:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8264.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000932:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8119.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000933:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8119.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000934:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8776.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000935:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8776.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000936:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8631.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000937:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 9404.35, 8631.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000938:BetterSkystoneCastle-GoldenEggs.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 654, 1830, 0
-    Rotation: 0, 0, 1.5707964
+    Position: 8922, 8841, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 00086B:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 2124, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00086C:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 2124, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00086D:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 2124, 64
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00086E:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 2124, 96
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00086F:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 1972, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000870:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 1972, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000871:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 1972, 64
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000872:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 730, 1972, 96
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000873:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 2124, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000874:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 2124, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000875:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 2124, 64
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000876:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 1972, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000877:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 1972, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000878:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 692, 1972, 64
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000879:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 654, 2124, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087A:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 654, 2124, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087B:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 654, 1972, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087C:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 654, 1972, 32
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087D:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 616, 2124, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 00087E:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 010C7C:Dawnguard.esm
-  Placement:
-    Position: 616, 1972, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000881:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00093A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000880:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00087F:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000939:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2190.234, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9326.4, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000884:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00093C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000883:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000882:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00093B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2162.7017, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9271.2, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000887:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00093E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000886:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000885:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00093D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2135.1694, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9216, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00088A:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000940:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000889:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000888:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00093F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2107.6372, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9160.8, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00088D:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000942:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00088C:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00088B:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000941:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2080.1047, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9105.6, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000890:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000944:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00088F:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00088E:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000943:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 2015.8951, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9326.4, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000893:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000946:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000892:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000891:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000945:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 1988.3629, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9271.2, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000896:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000948:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000895:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000894:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000947:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 1960.8307, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9216, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000899:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00094A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000898:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000897:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000949:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 1933.2983, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9160.8, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00089C:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00094C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00089B:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00089A:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00094B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 730, 1905.7661, 132.6
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 9105.6, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00089F:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00094E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00089E:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00089D:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00094D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2192, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8814.4, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A2:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000950:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008A1:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008A0:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00094F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2168, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8759.2, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A5:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000952:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008A4:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008A3:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000951:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2144, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8704, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A8:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000954:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008A7:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008A6:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000953:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2120, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8648.8, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AB:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000956:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008AA:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008A9:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000955:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2096, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8593.6, 8003.65, 8294.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AE:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000958:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008AD:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008AC:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000957:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2072, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8814.4, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B1:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00095A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B0:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008AF:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000959:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2048, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8759.2, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B4:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00095C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B3:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008B2:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00095B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2024, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8704, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B7:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00095E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B6:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008B5:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00095D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 2000, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8648.8, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BA:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000960:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B9:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008B8:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00095F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 1976, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8593.6, 8090.95, 8254.821
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BD:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000962:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008BC:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008BB:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000961:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 1952, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8593.6, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C0:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000964:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008BF:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008BE:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000963:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 1928, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8648.8, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C3:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000966:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C2:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008C1:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000965:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 692, 1904, 100.50578
-    Rotation: -2.8420073E-16, 1.3585857, 1.5707964
+    Position: 8704, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C6:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000968:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C5:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008C4:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000967:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2192, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8759.2, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C9:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00096A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C8:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008C7:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000969:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2168, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8814.4, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CC:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00096C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008CB:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008CA:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00096B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2144, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8593.6, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CF:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00096E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008CE:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008CD:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00096D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2120, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8648.8, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D2:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000970:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D1:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008D0:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00096F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2096, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8704, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D5:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000972:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D4:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008D3:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000971:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2072, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8759.2, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D8:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000974:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D7:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008D6:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000973:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2048, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 8814.4, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DB:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000976:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008DA:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008D9:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000975:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2024, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9105.6, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DE:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000978:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008DD:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008DC:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000977:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 2000, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9160.8, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E1:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00097A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E0:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008DF:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000979:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 1976, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9216, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E4:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00097C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E3:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008E2:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00097B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 1952, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9271.2, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E7:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00097E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E6:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008E5:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00097D:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 1928, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9326.4, 8892.35, 8294.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EA:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000980:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E9:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008E8:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00097F:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 654, 1904, 68.14701
-    Rotation: -1.2092563E-16, 1.1020708, 1.5707964
+    Position: 9105.6, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008ED:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000982:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008EC:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008EB:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000981:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2192, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9160.8, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F0:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000984:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008EF:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008EE:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000983:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2168, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9216, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F3:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000986:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F2:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008F1:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000985:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2144, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9271.2, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F6:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000988:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F5:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008F4:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000987:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2120, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9326.4, 8805.05, 8254.821
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F9:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00098A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F8:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 0008F7:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000989:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2096, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FC:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 0008FB:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
-  EnableParent:
-    Reference: 0008FA:BetterSkystoneCastle-GoldenEggs.esp
-    Flags:
-    - SetEnableStateToOppositeOfParent
-    Unknown: 0x000000
-  Placement:
-    Position: 616, 2072, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FF:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 0008FE:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
-  EnableParent:
-    Reference: 0008FD:BetterSkystoneCastle-GoldenEggs.esp
-    Flags:
-    - SetEnableStateToOppositeOfParent
-    Unknown: 0x000000
-  Placement:
-    Position: 616, 2048, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000902:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 000901:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.23617709
-  EnableParent:
-    Reference: 000900:BetterSkystoneCastle-GoldenEggs.esp
-    Flags:
-    - SetEnableStateToOppositeOfParent
-    Unknown: 0x000000
-  Placement:
-    Position: 730, 2048, 132.95822
+    Position: 9404.35, 8302.4, 8294.821
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000905:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00098C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008FB:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  EnableParent:
+    Reference: 00098B:BetterSkystoneCastle-GoldenEggs.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 8247.2, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00098E:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008FE:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 3.4
+  EnableParent:
+    Reference: 00098D:BetterSkystoneCastle-GoldenEggs.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 8192, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000901:BetterSkystoneCastle-GoldenEggs.esp
+  Scale: 7
+  EnableParent:
+    Reference: 00098F:BetterSkystoneCastle-GoldenEggs.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 8448, 8300.773
+    Rotation: -1.5707964, 1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000992:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000904:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000903:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000991:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2024, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8136.8, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000908:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000994:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000907:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000906:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000993:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 2000, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8081.6, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00090B:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000996:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00090A:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000909:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000995:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 1976, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8807.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00090E:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000998:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00090D:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00090C:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000997:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 1952, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8738.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000911:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00099A:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000910:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 00090F:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 000999:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 1928, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8669.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000914:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 00099C:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000913:BetterSkystoneCastle-GoldenEggs.esp
-  Scale: 0.21761657
+  Scale: 3.4
   EnableParent:
-    Reference: 000912:BetterSkystoneCastle-GoldenEggs.esp
+    Reference: 00099B:BetterSkystoneCastle-GoldenEggs.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 616, 1904, 35.684013
-    Rotation: -7.680225E-17, 0.8977206, 1.5707964
+    Position: 9404.35, 8600.5, 8294.821
+    Rotation: -1.5707964, 1.5707964, 0

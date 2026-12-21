@@ -14,13 +14,28 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -23, -6, 0
+  Second: 14, 11, 38
 Name:
   TargetLanguage: English
   Value: Elk Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\deerstatue.nif
+  AlternateTextures:
+  - Name: base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: deer2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: eye2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: eye1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: deer1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

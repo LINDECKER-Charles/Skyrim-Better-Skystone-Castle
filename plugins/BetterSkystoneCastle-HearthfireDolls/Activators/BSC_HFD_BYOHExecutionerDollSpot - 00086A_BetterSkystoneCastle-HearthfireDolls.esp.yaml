@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -5, -10, -2
+  Second: 7, 11, 8
 Name:
   TargetLanguage: English
   Value: Executioner Doll
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: _byoh\clutter\doll\update1\doll_executioner.nif
+  AlternateTextures:
+  - Name: Tri Doll:0:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Tri Doll:0:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Tri Doll:0:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Tri Doll:0:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

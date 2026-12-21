@@ -14,13 +14,109 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Argonian in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\ArgonianinJarClutter.nif
+  AlternateTextures:
+  - Name: shrub01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+  - Name: shrub02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: arg01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: arg02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: arg03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: arg04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: arg05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: arg06
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: arg07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: arg08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: arg09
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: arg10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: arg11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Jar
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: Cork
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: urn
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: :88
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: BoneMealBowl01:90
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: :101
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: :108
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: :110
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: :121
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: :128
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: :130
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: :141
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: :148
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 28
+  - Name: :150
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 29
+  - Name: :161
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 30
+  - Name: :168
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 31
+  - Name: :170
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 32
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

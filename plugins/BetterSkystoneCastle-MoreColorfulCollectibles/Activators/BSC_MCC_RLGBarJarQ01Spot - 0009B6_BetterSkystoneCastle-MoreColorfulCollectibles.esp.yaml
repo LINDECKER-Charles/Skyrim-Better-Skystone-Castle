@@ -14,13 +14,95 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, 0
+  Second: 14, 14, 22
 Name:
   TargetLanguage: English
   Value: Bar in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\BarinJarClutter.nif
+  AlternateTextures:
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: arg01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: arg02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: arg03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: arg04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: arg05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: arg06
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: arg07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: arg08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: k01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: k02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: k03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: k04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: k05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: k06
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: k07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: k08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: k09
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: k10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: chair
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: chair02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: bar01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: bar02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: CoinSack
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: bottle
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: candle
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 28
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

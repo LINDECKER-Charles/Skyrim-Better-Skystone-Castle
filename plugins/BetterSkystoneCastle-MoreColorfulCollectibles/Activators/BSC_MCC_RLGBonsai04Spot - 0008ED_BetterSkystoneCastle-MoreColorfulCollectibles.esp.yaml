@@ -14,13 +14,94 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -26, -35, 0
+  Second: 36, 28, 59
 Name:
   TargetLanguage: English
   Value: Bonsai 4
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\planters\bonsai04NewCol.nif
+  AlternateTextures:
+  - Name: DwemerBowl02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: INV
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DLC01AncestorsGladeTree01:0 - L1_DLC01AncestorsGladeTree01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: body
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: fringe
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: ManeTail
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: eyes
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: horse0301
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: horse0302
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: horse0303
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: horse0304
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: horse0301
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: horse0302
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: horse0303
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: horse0304
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: L1_FloraDeathBell01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: FloraDeathBell01:0 - L1_FloraDeathBell01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: MountainFlower01Blue:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: L1_FloraDeathBell01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: FloraDeathBell01:0 - L1_FloraDeathBell01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: L1_FloraDeathBell01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: FloraDeathBell01:0 - L1_FloraDeathBell01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: L2_FallForestFernCluster02:0 - L1_FallForestFernCluster02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: L2_FallForestFernCluster02:0 - L1_FallForestFernCluster02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: L2_FallForestFernCluster02:0 - L1_FallForestFernCluster02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: L2_ReachFern01:0 - L1_ReachFern01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: L2_ReachFern01:0 - L1_ReachFern01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 26
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

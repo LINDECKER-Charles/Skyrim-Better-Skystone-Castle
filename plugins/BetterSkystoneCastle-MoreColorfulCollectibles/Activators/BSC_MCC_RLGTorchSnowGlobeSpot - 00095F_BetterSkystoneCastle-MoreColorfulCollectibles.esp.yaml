@@ -14,13 +14,34 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -16, -16, -1
+  Second: 16, 16, 33
 Name:
   TargetLanguage: English
   Value: Torchbug Snowglobe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\TorchbugSnowGlobeClutter.nif
+  AlternateTextures:
+  - Name: Base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Wings01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Bee01:2
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

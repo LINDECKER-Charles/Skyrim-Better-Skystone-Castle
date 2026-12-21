@@ -14,13 +14,19 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -18, -18, 0
+  Second: 18, 18, 32
 Name:
   TargetLanguage: English
   Value: Quicksilver Statuette
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\Statue05.nif
+  AlternateTextures:
+  - Name: Cylinder004
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Torus Knot001
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

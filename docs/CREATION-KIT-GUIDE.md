@@ -24,6 +24,8 @@ patch, and break both. Never set `SkystoneCastle.esp` active.
 2. **File > Data**: double-click the plugin to tick it, select it, click **Set as Active File**, then OK. Its masters load by themselves.
 3. Accept the warnings: most come from the game's own files.
 4. In **Cell View**, World Space `Interiors`, find `BSC_CollectionHall` and double-click it.
+5. The view can open on empty space: the hall stands far from the origin of its cell. In the list on the right of Cell View,
+   double-click `BSC_HallEntrance`: the camera goes there (*).
 
 ## Move things
 
@@ -46,7 +48,12 @@ Click in the render window first. The keys are those of CKPE (`CreationKitPlatfo
 
 (*) Not verified on the current Creation Kit version yet. Correct this table once tested.
 
-A collectible and its stone medallion are two references: select both (Ctrl + click) and move them together.
+A collectible and its stone cast are two references in the very same place, so a click only takes one of them. Pick both in the
+list of Cell View, where they follow each other by name: click `BSC_WOD_...`, then Ctrl + click `BSC_WOD_...Spot` (*). Then move
+them together. Same rule for a collection chest and its marker (`BSC_<TAG>_ChestSpot`): the game puts the chest back on the
+marker.
+
+A save can remember where it last saw a piece. To judge a move, load a save made before you first entered the hall.
 
 Duplicate furniture and decoration freely. **Do not duplicate or delete a collectible, a chest or a register**: hide it under the
 floor instead ([why](mods/collections.md#how-it-works)).

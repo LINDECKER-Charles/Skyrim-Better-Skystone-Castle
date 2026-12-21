@@ -11,12 +11,12 @@ Message Property NotOwnedMessage Auto
 {Shown when the player tries to take a piece that is only previewed.}
 
 Event OnLoad()
-	Freeze()
+	BSC_Hall.Freeze(Self)
 EndEvent
 
 ; OnLoad may not fire again when the player comes back to a cell still held in memory.
 Event OnCellAttach()
-	Freeze()
+	BSC_Hall.Freeze(Self)
 EndEvent
 
 Event OnActivate(ObjectReference akActionRef)
@@ -31,13 +31,6 @@ Event OnActivate(ObjectReference akActionRef)
 		Take(Player)
 	EndIf
 EndEvent
-
-; The meshes are loose clutter: without this the piece can be knocked over.
-Function Freeze()
-	If Is3DLoaded()
-		SetMotionType(Motion_Keyframed, True)
-	EndIf
-EndFunction
 
 Function Take(Actor akPlayer)
 	If !Vault.ReturnTo(Item, akPlayer)

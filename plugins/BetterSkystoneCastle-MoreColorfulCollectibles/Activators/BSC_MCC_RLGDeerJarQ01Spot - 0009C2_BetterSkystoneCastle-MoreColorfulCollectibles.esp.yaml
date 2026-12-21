@@ -14,13 +14,71 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Deer in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\DeerinLarClutter.nif
+  AlternateTextures:
+  - Name: fern
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: fern02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: eye
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: eye02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: body
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: hair
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: deathbell:38
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: deathbell:43
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: BeeFur01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: BeeIngredientBody02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :82
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :85
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: :107
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :110
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: :132
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: :135
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: :157
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: :160
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

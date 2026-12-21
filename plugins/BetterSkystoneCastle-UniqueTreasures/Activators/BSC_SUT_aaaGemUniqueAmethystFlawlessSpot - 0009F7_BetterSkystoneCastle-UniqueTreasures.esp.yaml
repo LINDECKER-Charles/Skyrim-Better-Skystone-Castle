@@ -14,13 +14,17 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -3, -3, -1
+  Second: 4, 3, 1
 Name:
   TargetLanguage: English
   Value: Leviathan Amethyst
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Clutter\Gemstones\Amethyst.nif
+  AlternateTextures:
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

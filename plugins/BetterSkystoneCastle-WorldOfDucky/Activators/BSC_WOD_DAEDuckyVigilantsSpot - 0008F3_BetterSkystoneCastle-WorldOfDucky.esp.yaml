@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -7, -1
+  Second: 6, 11, 13
 Name:
   TargetLanguage: English
   Value: Helsy
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\vigilucky.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: hat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: shirt
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Crossbow:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
