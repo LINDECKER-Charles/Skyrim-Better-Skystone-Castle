@@ -104,6 +104,11 @@ try {
         $scripts = New-File 'others/scripts/A.psc' 'Game.GetFormFromFile(0x7992C1, "Castle.esp")', 'Game.GetFormFromFile(0x000864, PluginName())'
         Assert-Equal 'A.psc:2: no record 000864 in the main plugin' @(Get-ScriptFormIdProblems -ScriptsDir $scripts -PluginDir $plugin)
     }
+    Test-That 'a FormID of an optional plugin, named by a function of the script, is not one of ours' {
+        $plugin = New-File 'optional/Mod/RecordData.yaml' '- FormKey: 000862:Mod.esp'
+        $scripts = New-File 'optional/scripts/A.psc' 'Game.GetFormFromFile(0x00434F, FrameworkName())', 'Game.GetFormFromFile(0x000864, BSC_Hall.PluginName())'
+        Assert-Equal 'A.psc:2: no record 000864 in the main plugin' @(Get-ScriptFormIdProblems -ScriptsDir $scripts -PluginDir $plugin)
+    }
     Test-That 'a light plugin only has FormIDs 800 to FFF' {
         New-File 'light/Small/RecordData.yaml' 'ModHeader:', '  Flags:', '  - Small' | Out-Null
         New-File 'light/Small/Globals/A.yaml' 'FormKey: 000FFF:Small.esp' | Out-Null
