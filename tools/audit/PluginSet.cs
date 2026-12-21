@@ -1,0 +1,67 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleAudit;
+
+/// <summary>Our plugins with everything they depend on, as the game would load them.</summary>
+sealed class PluginSet
+{
+    const string MainName = "BetterSkystoneCastle";
+    const string CastleName = "SkystoneCastle";
+
+    public PluginSet(IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> ours, ScriptSources sources)
+    {
+        Masters = masters;
+        Ours = ours;
+        Sources = sources;
+        Main = ours.SingleOrDefault(m => m.ModKey.Name == MainName) ?? throw new InvalidOperationException($"{MainName}.esp is missing");
+        Castle = masters.SingleOrDefault(m => m.ModKey.Name == CastleName) ?? throw new InvalidOperationException($"{CastleName}.esp is missing");
+        Links = masters.Concat(ours).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        Records = Main.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
+        Followers = Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.EnableParent != null).ToLookup(r => r.EnableParent.Reference.FormKey);
+    }
+
+    public IReadOnlyList<ISkyrimModGetter> Masters { get; }
+    public IReadOnlyList<ISkyrimModGetter> Ours { get; }
+    public ISkyrimModGetter Main { get; }
+    public ISkyrimModGetter Castle { get; }
+    public ScriptSources Sources { get; }
+    public ILinkCache Links { get; }
+
+    /// <summary>Records of the main plugin.</summary>
+    public IReadOnlyDictionary<FormKey, IMajorRecordGetter> Records { get; }
+
+    /// <summary>References of the main plugin, by the reference that shows or hides them.</summary>
+    public ILookup<FormKey, IPlacedObjectGetter> Followers { get; }
+
+    public static PluginSet Load(string folder, string scripts)
+    {
+        var files = Directory.GetFiles(folder).Where(f => Path.GetExtension(f).ToLowerInvariant() is ".esm" or ".esp" or ".esl").ToList();
+        var mods = files.Select(f => IsOurs(ModKey.FromFileName(Path.GetFileName(f)))
+            ? SkyrimMod.CreateFromBinary(f, SkyrimRelease.SkyrimSE)
+            : (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(f, SkyrimRelease.SkyrimSE)).ToDictionary(m => m.ModKey);
+        var ordered = LoadOrder(mods);
+        return new(ordered.Where(m => !IsOurs(m.ModKey)).ToList(), ordered.Where(m => IsOurs(m.ModKey)).ToList(), new ScriptSources(scripts));
+    }
+
+    static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);
+
+    /// Each plugin after its masters.
+    static List<ISkyrimModGetter> LoadOrder(Dictionary<ModKey, ISkyrimModGetter> mods)
+    {
+        var ordered = new List<ISkyrimModGetter>();
+        var seen = new HashSet<ModKey>();
+        void Add(ISkyrimModGetter mod)
+        {
+            if (!seen.Add(mod.ModKey)) return;
+            foreach (var master in mod.MasterReferences.Select(m => m.Master))
+                Add(mods.TryGetValue(master, out var known) ? known : throw new InvalidOperationException($"{mod.ModKey} needs {master}, which is missing"));
+            ordered.Add(mod);
+        }
+        foreach (var mod in mods.Values.OrderBy(m => m.ModKey.FileName.String, StringComparer.OrdinalIgnoreCase)) Add(mod);
+        return ordered;
+    }
+}

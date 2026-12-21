@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace CastleWorks;
+namespace CastleAudit;
 
 /// <summary>Papyrus sources: which script extends which, and the properties each one can be given.</summary>
 sealed class ScriptSources

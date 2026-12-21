@@ -6,7 +6,7 @@ using Mutagen.Bethesda.Skyrim;
 
 // Called by tools/works.ps1.
 //   apply <game Data> <castle plugin> <plugin> <output> <FormKeys file> [--replace]
-//   audit <game Data> <castle plugin> <plugin before> <plugin after> <script sources>
+//   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
 try
@@ -16,7 +16,7 @@ try
     return args[0] switch
     {
         "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace")),
-        "audit" => WorksAudit.Run(masters, SkyrimMod.CreateFromBinary(args[3], Release), SkyrimMod.CreateFromBinary(args[4], Release), args[5]),
+        "compare" => Compare(masters, args[3], args[4]),
         _ => throw new ArgumentException($"unknown command {args[0]}"),
     };
 }
@@ -50,4 +50,12 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     keys.Save();
     Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.Next:X6}");
     return 0;
+}
+
+static int Compare(List<ISkyrimModGetter> masters, string before, string after)
+{
+    var problems = WorksComparison.Run(masters, SkyrimMod.CreateFromBinary(before, Release), SkyrimMod.CreateFromBinary(after, Release));
+    foreach (var problem in problems) Console.WriteLine("PROBLEM " + problem);
+    Console.WriteLine($"compare: {problems.Count} problem(s)");
+    return problems.Count == 0 ? 0 : 1;
 }

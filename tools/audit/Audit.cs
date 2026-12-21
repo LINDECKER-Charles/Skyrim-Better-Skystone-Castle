@@ -1,0 +1,45 @@
+namespace CastleAudit;
+
+/// <summary>Every check, on plugins that are read and never changed. What they expect is written here a second time on purpose:
+/// the checks share nothing with the code that writes the plugins but the list of rooms and the first FormID of the works.</summary>
+static class Audit
+{
+    /// <param name="rooms">Rooms that must have a decoration ledger.</param>
+    /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
+    public static Report Run(PluginSet plugins, IEnumerable<string> rooms, IReadOnlyList<(string Item, string Bin)> sorted)
+    {
+        var report = new Report();
+        report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
+        Check("records", RecordChecks.Run);
+        Check("scripts", ScriptChecks.Run);
+        Check("collections", CollectionChecks.Run);
+        Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
+        Check("purchases", PurchaseChecks.Run);
+        Check("rooms", (p, r) => RoomChecks.Run(p, rooms, r));
+        Check("locks", LockChecks.Run);
+        return report;
+
+        // A plugin broken enough to stop a check must not hide what the next ones find.
+        void Check(string name, Action<PluginSet, Report> check)
+        {
+            try { check(plugins, report); }
+            catch (Exception stop) when (stop is KeyNotFoundException or InvalidOperationException or InvalidCastException or NullReferenceException or ArgumentException)
+            {
+                report.Problem($"the check of the {name} stopped: {stop.Message}");
+            }
+        }
+    }
+}
+
+/// <summary>What the checks found.</summary>
+sealed class Report
+{
+    readonly List<string> problems = new();
+    readonly List<string> notes = new();
+
+    public IReadOnlyList<string> Problems => problems;
+    public IReadOnlyList<string> Notes => notes;
+
+    public void Problem(string text) => problems.Add(text);
+    public void Note(string text) => notes.Add(text);
+}

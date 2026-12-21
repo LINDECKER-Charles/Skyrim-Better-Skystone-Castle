@@ -1,0 +1,115 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleAudit;
+
+/// <summary>Scripts attached to the records: the properties exist in the sources and are given something of the right type.
+/// The game says nothing about either: the property is just empty.</summary>
+sealed class ScriptChecks
+{
+    readonly PluginSet plugins;
+    readonly Report report;
+    readonly SortedSet<string> defaults = new();
+
+    ScriptChecks(PluginSet plugins, Report report)
+    {
+        this.plugins = plugins;
+        this.report = report;
+    }
+
+    public static void Run(PluginSet plugins, Report report)
+    {
+        var checks = new ScriptChecks(plugins, report);
+        foreach (var record in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords()))
+        {
+            if (record is IQuestGetter quest) checks.CheckQuest(quest);
+            else if (record is IHaveVirtualMachineAdapterGetter { VirtualMachineAdapter: not null } scripted)
+                foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, record is INpcGetter or IPlacedNpcGetter ? "Actor" : "ObjectReference", record.ToString());
+        }
+        report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
+    }
+
+    void CheckQuest(IQuestGetter quest)
+    {
+        if (quest.VirtualMachineAdapter is not { } adapter) return;
+        foreach (var script in adapter.Scripts) CheckScript(script, "Quest", quest.ToString());
+        foreach (var alias in adapter.Aliases)
+        {
+            if (alias.Property.Object.FormKey != quest.FormKey || quest.Aliases.All(a => a.ID != alias.Property.Alias)) report.Problem($"{quest}: scripts of an alias it does not have");
+            foreach (var script in alias.Scripts) CheckScript(script, "ReferenceAlias", quest + " alias");
+        }
+    }
+
+    void CheckScript(IScriptEntryGetter script, string native, string where)
+    {
+        var sources = plugins.Sources;
+        if (!sources.Knows(script.Name))
+        {
+            if (!script.Name.StartsWith("SKI_")) report.Problem($"{where}: no source for {script.Name}");
+            return;
+        }
+        if (!sources.Extends(script.Name, native) && !sources.Extends(script.Name, "SKI_ConfigBase")) report.Problem($"{where}: {script.Name} does not extend {native}");
+
+        var expected = sources.PropertiesOf(script.Name);
+        foreach (var property in script.Properties)
+        {
+            if (!expected.Remove(property.Name, out var type)) report.Problem($"{where}: {script.Name} has no property {property.Name}");
+            else CheckProperty(property, type, $"{where}: {script.Name}.{property.Name}");
+        }
+        foreach (var name in expected.Keys) defaults.Add($"{script.Name}.{name}");
+    }
+
+    void CheckProperty(IScriptPropertyGetter property, string type, string where)
+    {
+        bool list = type.EndsWith("[]");
+        string element = type.Replace("[]", "");
+        string given = property switch
+        {
+            IScriptIntListPropertyGetter => "Int[]",
+            IScriptStringListPropertyGetter => "String[]",
+            IScriptIntPropertyGetter => "Int",
+            IScriptFloatPropertyGetter => "Float",
+            IScriptStringPropertyGetter => "String",
+            IScriptBoolPropertyGetter => "Bool",
+            IScriptObjectListPropertyGetter => "object[]",
+            IScriptObjectPropertyGetter => "object",
+            _ => property.GetType().Name,
+        };
+        string wanted = element is "Int" or "Float" or "String" or "Bool" ? type : list ? "object[]" : "object";
+        if (given != wanted) report.Problem($"{where} is {type}, given {given}");
+
+        var targets = property switch
+        {
+            IScriptObjectListPropertyGetter many => many.Objects.Select(o => o.Object.FormKey).ToList(),
+            IScriptObjectPropertyGetter one => new List<FormKey> { one.Object.FormKey },
+            _ => new List<FormKey>(),
+        };
+        if (given == "object[]" && targets.Count == 0) report.Problem($"{where} is empty");
+        foreach (var key in targets.Where(k => !k.IsNull))
+        {
+            if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(key, out var target)) report.Problem($"{where}: {key} does not exist");
+            else if (!Fits(target, element)) report.Problem($"{where} wants {element}, given {target}");
+            else if (target is IPlacedGetter && (target.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0) report.Problem($"{where} points to {target}, which is not persistent");
+        }
+    }
+
+    bool Fits(ISkyrimMajorRecordGetter target, string type) => type.ToLowerInvariant() switch
+    {
+        "globalvariable" => target is IGlobalGetter,
+        "message" => target is IMessageGetter,
+        "miscobject" => target is IMiscItemGetter,
+        "formlist" => target is IFormListGetter,
+        "keyword" => target is IKeywordGetter,
+        "sounddescriptor" => target is ISoundDescriptorGetter,
+        "actor" => target is IPlacedNpcGetter,
+        "objectreference" => target is IPlacedGetter,
+        "form" => true,
+        _ => Carries(target, type) || (target is IPlacedObjectGetter placed && plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(placed.Base.FormKey, out var piece) && Carries(piece, type)),
+    };
+
+    /// A reference has the scripts of its base object too.
+    bool Carries(ISkyrimMajorRecordGetter record, string script) =>
+        record is IHaveVirtualMachineAdapterGetter scripted && scripted.VirtualMachineAdapter?.Scripts.Any(s => plugins.Sources.Extends(s.Name, script)) == true;
+}

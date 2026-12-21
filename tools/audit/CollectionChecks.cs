@@ -1,0 +1,88 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleAudit;
+
+/// <summary>Collections: entry N of one list goes with entry N of the other, and each piece has its spot, a stone cast shown
+/// in the same place until the piece is there.</summary>
+static class CollectionChecks
+{
+    const int HiddenAtStart = RecordChecks.PersistentFlag | 0x800;
+    const int HeldInPlace = 0x20000000;
+
+    public static void Run(PluginSet plugins, Report report)
+    {
+        foreach (var mod in plugins.Ours)
+        {
+            var lists = mod.FormLists.Where(l => l.EditorID != null).ToDictionary(l => l.EditorID);
+            foreach (var (name, items) in lists.Where(l => l.Key.EndsWith("_Items")))
+                if (Partner(name, "_Items", "_Pieces") is { } pieces) CheckPieces(plugins, mod, name, items, pieces, report);
+            foreach (var (name, shards) in lists.Where(l => l.Key.EndsWith("_Shards")))
+                if (Partner(name, "_Shards", "_Lights") is { } lights) CheckShards(plugins, name, shards, lights, report);
+
+            IFormListGetter Partner(string name, string end, string other)
+            {
+                string partner = name[..^end.Length] + other;
+                if (!lists.TryGetValue(partner, out var list)) report.Problem($"{name}: {partner} is missing");
+                else if (list.Items.Count != lists[name].Items.Count) report.Problem($"{name} has {lists[name].Items.Count} entries, {partner} has {list.Items.Count}");
+                else return list;
+                return null;
+            }
+        }
+    }
+
+    static void CheckPieces(PluginSet plugins, ISkyrimModGetter mod, string name, IFormListGetter items, IFormListGetter pieces, Report report)
+    {
+        var spots = mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.EnableParent != null).ToLookup(r => r.EnableParent.Reference.FormKey);
+        for (int i = 0; i < items.Items.Count; i++)
+        {
+            string where = $"{name}, entry {i}";
+            var piece = plugins.Links.Resolve<IPlacedObjectGetter>(pieces.Items[i].FormKey);
+            var shown = plugins.Links.Resolve<IActivatorGetter>(piece.Base.FormKey);
+            if (shown.Script("BSC_CollectionPiece")?.One("Item") != items.Items[i].FormKey) report.Problem($"{where}: {piece} shows another item");
+            if ((piece.MajorRecordFlagsRaw & HiddenAtStart) != HiddenAtStart) report.Problem($"{where}: {piece} must be persistent and start hidden");
+
+            var around = spots[piece.FormKey].ToList();
+            if (around.Count != 1) report.Problem($"{where}: {around.Count} spots for {piece}");
+            else CheckSpot(plugins, where, piece, shown, around[0], report);
+        }
+        report.Note($"  {name}: {items.Items.Count} pieces");
+    }
+
+    static void CheckSpot(PluginSet plugins, string where, IPlacedObjectGetter piece, IActivatorGetter shown, IPlacedObjectGetter spot, Report report)
+    {
+        var cast = plugins.Links.Resolve<IActivatorGetter>(spot.Base.FormKey);
+        var given = cast.Script("BSC_CollectionSpot");
+        var wanted = shown.Script("BSC_CollectionPiece");
+        if (given == null || given.One("Item") != wanted?.One("Item") || given.One("Vault") != wanted?.One("Vault")) report.Problem($"{where}: {spot} takes another item, or fills another chest");
+        if (cast.Name?.String != shown.Name?.String) report.Problem($"{where}: {spot} has another name than its piece");
+        if (!spot.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)) report.Problem($"{where}: {spot} would stay behind its piece");
+        if ((spot.MajorRecordFlagsRaw & HeldInPlace) == 0) report.Problem($"{where}: {spot} can be pushed around");
+
+        var (at, from) = (spot.Placement, piece.Placement);
+        if ((at.Position - from.Position).Magnitude > 0.01f || at.Rotation != from.Rotation || (spot.Scale ?? 1) != (piece.Scale ?? 1)) report.Problem($"{where}: {spot} is not where its piece is");
+        if (!IsCastOf(plugins, cast, shown)) report.Problem($"{where}: {spot} is not a stone cast of its piece");
+    }
+
+    /// Same mesh, and nothing but our stone on it.
+    static bool IsCastOf(PluginSet plugins, IActivatorGetter cast, IActivatorGetter shown) =>
+        string.Equals(cast.Model?.File.GivenPath, shown.Model?.File.GivenPath, StringComparison.OrdinalIgnoreCase)
+        && cast.Model?.AlternateTextures is { Count: > 0 } textures
+        && textures.All(t => plugins.Links.TryResolve<ITextureSetGetter>(t.NewTexture.FormKey, out var stone) && stone.EditorID?.StartsWith("BSC_Cast") == true);
+
+    /// A light is named after its shard: BSC_SKY_LitWhiterun01 for ...Whiterun01.
+    static void CheckShards(PluginSet plugins, string name, IFormListGetter shards, IFormListGetter lights, Report report)
+    {
+        const string Lit = "_Lit";
+        for (int i = 0; i < shards.Items.Count; i++)
+        {
+            string shard = NameOf(shards.Items[i].FormKey), light = NameOf(lights.Items[i].FormKey);
+            int cut = light?.IndexOf(Lit, StringComparison.Ordinal) ?? -1;
+            if (cut < 0 || shard?.EndsWith(light[(cut + Lit.Length)..]) != true) report.Problem($"{name}, entry {i}: {shard} lights {light}");
+        }
+        report.Note($"  {name}: {shards.Items.Count} shards");
+
+        string NameOf(FormKey key) => plugins.Links.Resolve<IPlacedObjectGetter>(key).EditorID;
+    }
+}
