@@ -7,7 +7,7 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleAudit;
 
 /// <summary>Our plugins with everything they depend on, as the game would load them.</summary>
-sealed class PluginSet
+sealed class PluginSet : IDisposable
 {
     const string MainName = "BetterSkystoneCastle";
     const string CastleName = "SkystoneCastle";
@@ -39,12 +39,30 @@ sealed class PluginSet
 
     public static PluginSet Load(string folder, string scripts)
     {
-        var files = Directory.GetFiles(folder).Where(f => Path.GetExtension(f).ToLowerInvariant() is ".esm" or ".esp" or ".esl").ToList();
-        var mods = files.Select(f => IsOurs(ModKey.FromFileName(Path.GetFileName(f)))
-            ? SkyrimMod.CreateFromBinary(f, SkyrimRelease.SkyrimSE)
-            : (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(f, SkyrimRelease.SkyrimSE)).ToDictionary(m => m.ModKey);
-        var ordered = LoadOrder(mods);
-        return new(ordered.Where(m => !IsOurs(m.ModKey)).ToList(), ordered.Where(m => IsOurs(m.ModKey)).ToList(), new ScriptSources(scripts));
+        var mods = new Dictionary<ModKey, ISkyrimModGetter>();
+        try
+        {
+            foreach (var file in Directory.GetFiles(folder).Where(f => Path.GetExtension(f).ToLowerInvariant() is ".esm" or ".esp" or ".esl"))
+            {
+                var key = ModKey.FromFileName(Path.GetFileName(file));
+                mods[key] = IsOurs(key) ? SkyrimMod.CreateFromBinary(file, SkyrimRelease.SkyrimSE) : SkyrimMod.CreateFromBinaryOverlay(file, SkyrimRelease.SkyrimSE);
+            }
+            var ordered = LoadOrder(mods);
+            return new(ordered.Where(m => !IsOurs(m.ModKey)).ToList(), ordered.Where(m => IsOurs(m.ModKey)).ToList(), new ScriptSources(scripts));
+        }
+        catch
+        {
+            Close(mods.Values);
+            throw;
+        }
+    }
+
+    /// <summary>Closes the masters: they are read from their files as needed.</summary>
+    public void Dispose() => Close(Masters);
+
+    static void Close(IEnumerable<ISkyrimModGetter> mods)
+    {
+        foreach (var file in mods.OfType<IDisposable>()) file.Dispose();
     }
 
     static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);

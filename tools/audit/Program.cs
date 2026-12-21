@@ -9,7 +9,8 @@ static class AuditProgram
     {
         try
         {
-            var report = Audit.Run(PluginSet.Load(args[0], args[1]), Rooms.All.SelectMany(h => h.Rooms).Select(r => r.Key), SortingExamples.All);
+            using var plugins = PluginSet.Load(args[0], args[1]);
+            var report = Audit.Run(plugins, Rooms.All.SelectMany(h => h.Rooms).Select(r => r.Key), SortingExamples.All);
             foreach (var note in report.Notes) Console.WriteLine(note);
             foreach (var problem in report.Problems) Console.WriteLine("PROBLEM " + problem);
             Console.WriteLine($"audit: {report.Problems.Count} problem(s)");

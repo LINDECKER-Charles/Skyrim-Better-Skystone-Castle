@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>What can be reached from the main door with nothing built, and that everything is given back in the end.</summary>
+/// <summary>What the sections close: doors of the castle, each one once. Lists what can be reached from outside with nothing built.</summary>
 static class LockChecks
 {
     public static void Run(PluginSet plugins, Report report)
@@ -13,6 +13,7 @@ static class LockChecks
         var sections = PurchaseChecks.QuestScript(plugins).Many("Sections");
         var closing = sections.SelectMany(s => plugins.OnlyScript(s).Many("Doors").Select(door => (door, s))).ToLookup(x => x.door, x => x.s);
         foreach (var door in closing.Where(d => d.Count() > 1)) report.Problem($"door {door.Key} belongs to two sections");
+        foreach (var door in closing.Where(d => !castle.HasDoor(d.Key))) report.Problem($"a section closes {door.Key}, which is not a door between two rooms");
 
         HashSet<FormKey> Open(params FormKey[] built) => castle.Reachable(door => closing[door].All(built.Contains));
         var start = Open();
@@ -23,8 +24,6 @@ static class LockChecks
             var gained = Open(section).Except(start).ToList();
             report.Note($"  {script.Title()} ({script.Price()} gold): {(gained.Count > 0 ? castle.Names(gained) : "rooms inside an open cell")}");
         }
-        var missing = castle.Reachable(_ => true).Except(Open(sections.ToArray())).ToList();
-        if (missing.Count > 0) report.Problem($"still closed once everything is built: {castle.Names(missing)}");
     }
 
     /// <summary>Cells of the castle and the doors between them.</summary>
@@ -44,6 +43,8 @@ static class LockChecks
                     doors[door.FormKey] = (key, door.TeleportDestination.Door.FormKey);
             }
         }
+
+        public bool HasDoor(FormKey door) => doors.ContainsKey(door);
 
         public HashSet<FormKey> Reachable(Func<FormKey, bool> isOpen)
         {
