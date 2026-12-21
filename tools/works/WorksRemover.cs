@@ -16,38 +16,33 @@ static class WorksRemover
         var works = mod.EnumerateMajorRecords().Select(r => r.FormKey).Where(k => IsWork(k, mod.ModKey)).ToHashSet();
         if (works.Count == 0) return 0;
 
-        // Cells of other plugins that only hold works were copied here for them.
-        var cells = mod.EnumerateMajorRecords<ICell>().Where(c => c.FormKey.ModKey != mod.ModKey).ToList();
-        var borrowed = cells.Where(c => c.Persistent.Concat(c.Temporary).Any() && c.Persistent.Concat(c.Temporary).All(r => works.Contains(r.FormKey))).Select(c => c.FormKey).ToHashSet();
+        // References of the castle that were made to follow a marker of the works: without them, they are what their master says.
+        var gone = works.ToHashSet();
+        foreach (var cell in mod.EnumerateMajorRecords<ICell>())
+            foreach (var placed in cell.Persistent.Concat(cell.Temporary).Where(p => p.EnableParent != null && works.Contains(p.EnableParent.Reference.FormKey)))
+                if (placed.FormKey.ModKey == mod.ModKey) placed.EnableParent = null;
+                else gone.Add(placed.FormKey);
 
+        // Cells of other plugins that only hold works were copied here for them.
+        var borrowed = mod.EnumerateMajorRecords<ICell>().Where(c => c.FormKey.ModKey != mod.ModKey)
+            .Where(c => c.Persistent.Concat(c.Temporary).Any() && c.Persistent.Concat(c.Temporary).All(r => gone.Contains(r.FormKey))).Select(c => c.FormKey).ToHashSet();
+        gone.UnionWith(borrowed);
+
+        // One by one in the cells: Remove does not look into the persistent cell of a worldspace.
         foreach (var cell in mod.EnumerateMajorRecords<ICell>())
         {
-            cell.Persistent.RemoveAll(r => works.Contains(r.FormKey));
-            cell.Temporary.RemoveAll(r => works.Contains(r.FormKey));
-            foreach (var placed in cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>())
-                if (placed.EnableParent != null && works.Contains(placed.EnableParent.Reference.FormKey)) placed.EnableParent = null;
+            cell.Persistent.RemoveAll(r => gone.Contains(r.FormKey));
+            cell.Temporary.RemoveAll(r => gone.Contains(r.FormKey));
         }
-        RemoveFrom(mod.Quests, r => works.Contains(r.FormKey));
-        RemoveFrom(mod.Globals, r => works.Contains(r.FormKey));
-        RemoveFrom(mod.Messages, r => works.Contains(r.FormKey));
-        RemoveFrom(mod.Activators, r => works.Contains(r.FormKey));
-
-        foreach (var block in mod.Cells.Records)
-        {
-            foreach (var sub in block.SubBlocks) sub.Cells.RemoveAll(c => borrowed.Contains(c.FormKey));
-            block.SubBlocks.RemoveAll(s => s.Cells.Count == 0);
-        }
+        foreach (var world in mod.Worldspaces.Where(w => w.TopCell != null && borrowed.Contains(w.TopCell.FormKey))) world.TopCell = null;
+        mod.Remove(gone);
+        foreach (var block in mod.Cells.Records) block.SubBlocks.RemoveAll(s => s.Cells.Count == 0);
         mod.Cells.Records.RemoveAll(b => b.SubBlocks.Count == 0);
-        RemoveFrom(mod.Worldspaces, w => w.TopCell != null && borrowed.Contains(w.TopCell.FormKey) && w.SubCells.Count == 0);
+        foreach (var world in mod.Worldspaces.Where(w => w.FormKey.ModKey != mod.ModKey && w.TopCell == null && w.SubCells.Count == 0).Select(w => w.FormKey).ToList()) mod.Worldspaces.Remove(world);
 
         var left = mod.EnumerateMajorRecords().Where(r => IsWork(r.FormKey, mod.ModKey)).ToList();
         if (left.Count > 0) throw new InvalidOperationException($"still there: {string.Join(", ", left.Take(5))}");
         return works.Count;
-    }
-
-    static void RemoveFrom<T>(IGroup<T> group, Func<T, bool> match) where T : class, IMajorRecordInternal
-    {
-        foreach (var key in group.Where(match).Select(r => r.FormKey).ToList()) group.Remove(key);
     }
 
     static void RemoveAll<T>(this Noggog.IExtendedList<T> list, Predicate<T> match)

@@ -6,11 +6,11 @@ using Noggog.StructuredStrings;
 
 namespace CastleWorks;
 
-/// <summary>Checks that writing the works left the rest of the plugin as it was: some pieces of furniture now follow a marker, and
-/// nothing else changed. What the plugin holds is checked by tools/audit.</summary>
+/// <summary>Checks that writing the works left the rest of the plugin, and the castle, as they were: some references now follow a marker,
+/// and nothing else changed. What the plugin holds is checked by tools/audit.</summary>
 sealed class WorksComparison
 {
-    readonly IReadOnlyList<ISkyrimModGetter> masters;
+    readonly Dictionary<FormKey, IMajorRecordGetter> origins = new();
     readonly SkyrimMod before;
     readonly SkyrimMod after;
     readonly Dictionary<FormKey, IMajorRecordGetter> records;
@@ -18,10 +18,13 @@ sealed class WorksComparison
 
     WorksComparison(IReadOnlyList<ISkyrimModGetter> masters, SkyrimMod before, SkyrimMod after)
     {
-        this.masters = masters;
         this.before = before;
         this.after = after;
         records = after.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
+
+        // The last master has the last word. Each one is read once: they hold hundreds of thousands of records.
+        var borrowed = records.Keys.Where(k => k.ModKey != after.ModKey).ToHashSet();
+        foreach (var record in masters.SelectMany(m => m.EnumerateMajorRecords()).Where(r => borrowed.Contains(r.FormKey))) origins[record.FormKey] = record;
     }
 
     /// <summary>Problems found, none when only the works changed. Takes the works out of <paramref name="before"/>.</summary>
@@ -52,28 +55,41 @@ sealed class WorksComparison
             if (!records.TryGetValue(old.FormKey, out var now)) Problem($"lost {old}");
             else if (old is not ICellGetter && Text(old) != Text(now))
             {
-                if (now is PlacedObject { EnableParent: not null } placed && Text(old) == Text(WithoutParent(placed))) following++;
+                if (now is IPlaced { EnableParent: not null } placed && SameButParent(old, placed)) following++;
                 else Problem($"changed {old}");
             }
         }
 
         var added = records.Values.Where(r => !known.Contains(r.FormKey)).ToList();
         foreach (var record in added.Where(r => r.FormKey.ModKey == after.ModKey && r.FormKey.ID < FormKeyStore.First)) Problem($"{record} has a FormID below {FormKeyStore.First:X6}");
-        Console.WriteLine($"{added.Count} new records, {following} existing references now follow a marker");
-        foreach (var record in added.Where(r => r.FormKey.ModKey != after.ModKey)) CheckCopy(record);
+        Console.WriteLine($"{added.Count} new records, {following} references of the plugin now follow a marker");
+        foreach (var record in added.Where(r => r.FormKey.ModKey != after.ModKey))
+            if (record is IPlacedGetter placed) CheckFollower(placed);
+            else CheckCopy(record);
     }
 
-    static PlacedObject WithoutParent(PlacedObject placed)
+    /// A reference of the castle may only follow one of our markers: where it stands and what it is stay the business of its author.
+    void CheckFollower(IPlacedGetter placed)
     {
-        var copy = (PlacedObject)placed.DeepCopy();
-        copy.EnableParent = null;
+        if (placed.EnableParent?.Reference.FormKey is not { } parent || !WorksRemover.IsWork(parent, after.ModKey)) Problem($"{placed} belongs to the castle and follows no marker of the works");
+        else if (!SameButParent(OfMaster(placed), placed)) Problem($"{placed} belongs to the castle and changed");
+    }
+
+    IMajorRecordGetter OfMaster(IMajorRecordGetter record) => origins.GetValueOrDefault(record.FormKey) ?? throw new InvalidOperationException($"{record} is in none of the masters");
+
+    static bool SameButParent(IMajorRecordGetter one, IMajorRecordGetter other) => Text(WithoutParent(one)) == Text(WithoutParent(other));
+
+    static IMajorRecordGetter WithoutParent(IMajorRecordGetter record)
+    {
+        var copy = record.DeepCopy();
+        ((IPlaced)copy).EnableParent = null;
         return copy;
     }
 
     /// A cell of another plugin is only there to receive references: apart from them, it must be the one of its master.
     void CheckCopy(IMajorRecordGetter record)
     {
-        var master = masters.Reverse().Select(m => m.EnumerateMajorRecords().FirstOrDefault(r => r.FormKey == record.FormKey)).First(r => r != null);
+        var master = OfMaster(record);
         var difference = Bare(record).Zip(Bare(master)).FirstOrDefault(p => p.First != p.Second);
         if (difference != default || Bare(record).Length != Bare(master).Length) Problem($"{record} is not a copy of its master: {difference.First?.Trim()} | {difference.Second?.Trim()}");
         else Console.WriteLine($"  unchanged copy: {record.EditorID ?? record.FormKey.ToString()}");

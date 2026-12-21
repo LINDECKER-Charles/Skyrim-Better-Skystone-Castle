@@ -124,6 +124,60 @@ public class WorksRemoverTests
     }
 }
 
+/// <summary>Things of the castle that the works show and hide: they follow another marker, and nothing else of them changes.</summary>
+public class BorrowedReferenceTests
+{
+    readonly MiniCastle castle = new();
+
+    FormKey Marker => castle.SectionMarker.FormKey;
+
+    IReadOnlyList<string> Compare(Action change)
+    {
+        var before = (SkyrimMod)castle.Main.DeepCopy();
+        change();
+        return WorksComparison.Run(castle.Set().Masters, before, castle.Main);
+    }
+
+    [Fact]
+    public void A_lamp_and_a_guard_may_follow_a_marker() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Borrow(castle.Lamp, Marker);
+        castle.Builder.Borrow(castle.Guard, Marker, opposite: true);
+    }));
+
+    [Fact]
+    public void They_are_given_back_with_their_cell()
+    {
+        castle.Builder.Borrow(castle.Guard, Marker);
+        Assert.Contains(castle.Main.EnumerateMajorRecords(), r => r.FormKey == castle.Guard);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords(), r => r.FormKey == castle.Guard || r.EditorID == "Cellar");
+    }
+
+    [Fact]
+    public void Nothing_follows_two_markers()
+    {
+        castle.Builder.Borrow(castle.Lamp, Marker);
+        Assert.Throws<InvalidOperationException>(() => castle.Builder.Borrow(castle.Lamp, Marker, opposite: true));
+    }
+
+    [Fact]
+    public void What_the_plugin_already_changed_is_left_alone()
+    {
+        var cellar = castle.Plugins[1].EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar");
+        castle.Builder.CellOf(cellar.FormKey).Temporary.Add(cellar.Temporary.Single(p => p.FormKey == castle.Lamp));
+        Assert.Throws<InvalidOperationException>(() => castle.Builder.Borrow(castle.Lamp, Marker));
+    }
+
+    [Fact]
+    public void Moving_it_is_reported() =>
+        Assert.Contains(Compare(() => ((PlacedObject)castle.Builder.Borrow(castle.Lamp, Marker)).Placement.Position = default), p => p.Contains("belongs to the castle and changed"));
+
+    [Fact]
+    public void Following_something_else_is_reported() =>
+        Assert.Contains(Compare(() => castle.Builder.Borrow(castle.Lamp, castle.DoorInside.FormKey)), p => p.Contains("follows no marker of the works"));
+}
+
 /// <summary>Writing the works may only add records, and make existing furniture follow a marker.</summary>
 public class WorksComparisonTests
 {
@@ -162,6 +216,7 @@ public class WorksComparisonTests
     {
         var cell = (Cell)castle.Plugins[1].EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar").DeepCopy();
         cell.Persistent.Clear();
+        cell.Temporary.Clear();
         mod.Cells.Records[0].SubBlocks[0].Cells.Add(cell);
         return cell;
     }

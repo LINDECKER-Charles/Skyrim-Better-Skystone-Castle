@@ -23,6 +23,7 @@ sealed class PluginBuilder
     readonly FormKey allFree;
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
+    readonly HashSet<FormKey> borrowed = new();
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
     {
@@ -106,6 +107,19 @@ sealed class PluginBuilder
         int index = hidden[cell.FormKey] = hidden.GetValueOrDefault(cell.FormKey, -1) + 1;
         var at = origin + new P3Float(-2400 - 64 * (index % 8), 64 * (index / 8), 0);
         return Place(cell, name, Marker, at, default, 1, editorId, true, disabled);
+    }
+
+    /// <summary>Makes a reference of the castle follow a marker of the works. Nothing else of it may change: replaying the works,
+    /// or removing the plugin, gives it back as its author placed it.</summary>
+    public IPlaced Borrow(FormKey reference, FormKey parent, bool opposite = false)
+    {
+        if (!borrowed.Add(reference)) throw new InvalidOperationException($"{reference} already follows a marker of the works");
+        var context = masters.ResolveContext<IPlaced, IPlacedGetter>(reference);
+        var cell = CellOf(((ICellGetter)context.Parent.Record).FormKey);
+        if (cell.Persistent.Concat(cell.Temporary).Any(p => p.FormKey == reference)) throw new InvalidOperationException($"{reference} was already changed by the plugin");
+        var placed = context.GetOrAddAsOverride(mod);
+        placed.EnableParent = Follow(parent, opposite);
+        return placed;
     }
 
     /// <param name="opposite">Shown while the parent is not.</param>

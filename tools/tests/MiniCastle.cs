@@ -25,8 +25,10 @@ sealed class MiniCastle
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
     readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
-    readonly PluginBuilder plugin;
     readonly FormKey works;
+
+    /// Wrote the works of the castle, and can write more.
+    public PluginBuilder Builder { get; }
 
     public SkyrimMod Main { get; } = new(ModKey.FromFileName("BetterSkystoneCastle.esp"), Release);
     public SkyrimMod Patch { get; } = new(ModKey.FromFileName("BetterSkystoneCastle-Ducks.esp"), Release);
@@ -34,6 +36,11 @@ sealed class MiniCastle
     public Cell Hall { get; }
     public PlacedObject DoorInside { get; private set; }
     public PlacedObject DoorToCellar { get; private set; }
+
+    /// In the cellar, the guard with an enable parent of the castle.
+    public FormKey Lamp { get; private set; }
+    public FormKey Guard { get; private set; }
+
     public Quest Works { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -62,7 +69,7 @@ sealed class MiniCastle
         // Never saved, so never read: the FormIDs start afresh, with the quest first.
         var keys = new FormKeyStore("no such file", Main.ModKey);
         works = keys["quest"];
-        plugin = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
+        Builder = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
         AddWorks();
         AddSorting();
         AddCollection();
@@ -125,6 +132,10 @@ sealed class MiniCastle
         Connect(AddDoor(castle, yard, 0x000910, "YardDoor"), AddDoor(castle, keep, 0x000911, "KeepDoor"));
         DoorToCellar = AddDoor(castle, keep, 0x000912, "DoorToCellar");
         Connect(DoorToCellar, AddDoor(castle, cellar, 0x000913, "CellarDoor"));
+        Lamp = Place(castle, cellar, 0x000930, "CellarLamp", PluginBuilder.Marker, false).FormKey;
+        var guard = new PlacedNpc(Id(castle, 0x000931), Release) { MajorRecordFlagsRaw = Persistent, EnableParent = PluginBuilder.Follow(DoorToCellar.FormKey) };
+        cellar.Persistent.Add(guard);
+        Guard = guard.FormKey;
     }
 
     void AddHallDoors(Cell keep)
@@ -158,42 +169,42 @@ sealed class MiniCastle
 
     void AddWorks()
     {
-        Section = plugin.PlaceHidden(Hall, Here, "ref:Cellar", "BSC_SectionCellarRef");
-        SectionMarker = plugin.PlaceHidden(Hall, Here, "marker:Cellar", "BSC_SectionCellarMarker", true);
-        Section.VirtualMachineAdapter = Scripts.Attach("BSC_Section", plugin.Priced("SectionCellar", "Cellar", 100, "Dig it?", "Build it", "Not now")
+        Section = Builder.PlaceHidden(Hall, Here, "ref:Cellar", "BSC_SectionCellarRef");
+        SectionMarker = Builder.PlaceHidden(Hall, Here, "marker:Cellar", "BSC_SectionCellarMarker", true);
+        Section.VirtualMachineAdapter = Scripts.Attach("BSC_Section", Builder.Priced("SectionCellar", "Cellar", 100, "Dig it?", "Build it", "Not now")
             .Append(Scripts.Of("Shown", SectionMarker.FormKey)).Append(Scripts.Of("Doors", new[] { DoorToCellar.FormKey })).ToArray());
         Boards = PlaceNew("boards", "Boards across the cellar", persistent: false);
         Boards.EnableParent = PluginBuilder.Follow(SectionMarker.FormKey, opposite: true);
         Boards.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", Section.FormKey));
 
-        var free = plugin.PlaceHidden(Hall, Here, "ref:AsBuilt", "BSC_DecorAsBuiltRef");
+        var free = Builder.PlaceHidden(Hall, Here, "ref:AsBuilt", "BSC_DecorAsBuiltRef");
         free.VirtualMachineAdapter = Scripts.Attach("BSC_Decor", Scripts.Of("Title", "As built"));
-        var red = plugin.PlaceHidden(Hall, Here, "ref:Red", "BSC_DecorRedRef");
-        red.VirtualMachineAdapter = Scripts.Attach("BSC_Decor", plugin.Priced("DecorRed", "Red carpet", 50, "Unroll it?", "Buy", "Look around first", "Not now"));
+        var red = Builder.PlaceHidden(Hall, Here, "ref:Red", "BSC_DecorRedRef");
+        red.VirtualMachineAdapter = Scripts.Attach("BSC_Decor", Builder.Priced("DecorRed", "Red carpet", 50, "Unroll it?", "Buy", "Look around first", "Not now"));
 
-        var asBuilt = plugin.PlaceHidden(Hall, Here, "marker:AsBuilt", "BSC_HallCarpetsBuiltMarker");
-        var asRed = plugin.PlaceHidden(Hall, Here, "marker:Red", "BSC_HallCarpetsRedMarker", true);
+        var asBuilt = Builder.PlaceHidden(Hall, Here, "marker:AsBuilt", "BSC_HallCarpetsBuiltMarker");
+        var asRed = Builder.PlaceHidden(Hall, Here, "marker:Red", "BSC_HallCarpetsRedMarker", true);
         BuiltRug = PlaceNew("rug:built", "Rug", false);
         BuiltRug.EnableParent = PluginBuilder.Follow(asBuilt.FormKey);
         PaidRug = PlaceNew("rug:red", "Red rug", false);
         PaidRug.EnableParent = PluginBuilder.Follow(asRed.FormKey);
 
-        Slot = plugin.PlaceHidden(Hall, Here, "slot", "BSC_HallCarpetsSlotRef");
+        Slot = Builder.PlaceHidden(Hall, Here, "slot", "BSC_HallCarpetsSlotRef");
         Slot.VirtualMachineAdapter = Scripts.Attach("BSC_DecorSlot", Scripts.Of("Styles", new[] { free.FormKey, red.FormKey }),
-            Scripts.Of("Shown", new[] { asBuilt.FormKey, asRed.FormKey }), Scripts.Of("Menu", plugin.Message("BSC_MenuCarpets", "Which carpet?", "Carpets", "As built", "Red", "Leave")));
+            Scripts.Of("Shown", new[] { asBuilt.FormKey, asRed.FormKey }), Scripts.Of("Menu", Builder.Message("BSC_MenuCarpets", "Which carpet?", "Carpets", "As built", "Red", "Leave")));
         Ledger = PlaceNew("ledger", "Ledger", false);
         Ledger.EditorID = $"BSC_{Room}DecorRegister";
         Ledger.VirtualMachineAdapter = Scripts.Attach("BSC_DecorRegister", Scripts.Of("Slots", new[] { Slot.FormKey }),
-            Scripts.Of("Menu", plugin.Message("BSC_MenuRoom", "What should change?", "Ledger", "Carpets", "Leave")));
+            Scripts.Of("Menu", Builder.Message("BSC_MenuRoom", "What should change?", "Ledger", "Carpets", "Leave")));
 
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
         Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey }), Scripts.Of("Decors", new[] { red.FormKey }),
-            Scripts.Of("Slots", new[] { Slot.FormKey }), Scripts.Of("AllFree", plugin.AllFree)));
+            Scripts.Of("Slots", new[] { Slot.FormKey }), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
     }
 
     PlacedObject PlaceNew(string name, string title, bool persistent) =>
-        plugin.Place(Hall, "ref:" + name, plugin.Activator(name, "BSC_" + name.Replace(":", ""), title, null, "thing.nif", PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1)), Here, default, persistent: persistent);
+        Builder.Place(Hall, "ref:" + name, Builder.Activator(name, "BSC_" + name.Replace(":", ""), title, null, "thing.nif", PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1)), Here, default, persistent: persistent);
 
     // ---- The sorting chest: enchanted weapons, other weapons, everything else
 
