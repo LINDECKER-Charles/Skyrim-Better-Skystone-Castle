@@ -5,6 +5,8 @@ BSC_Purchase[] Property Sections Auto
 BSC_Purchase[] Property Merchants Auto
 BSC_Purchase[] Property Decors Auto
 {Kinds of decoration, in the order of their stands.}
+BSC_Household Property Household Auto
+{Everyone who can be hired or invited.}
 GlobalVariable Property AllFree Auto
 
 ; BSC_WorksQuest
@@ -30,6 +32,13 @@ Function Apply()
 	ApplyAll(Sections)
 	ApplyAll(Merchants)
 	ApplyAll(Decors)
+
+	; A quest that starts with the game does not always start in a save made before it existed.
+	If !Household.IsRunning()
+		Household.Start()
+	EndIf
+	ApplyAll(Household.Staff)
+	Household.ApplyRooms()
 EndFunction
 
 Function ApplyAll(BSC_Purchase[] akPurchases)
@@ -48,6 +57,7 @@ EndFunction
 ; Reset is already a function of every quest.
 Function StartOver()
 	SetAllOwned(False)
+	Household.StartOver()
 	ApplySoon()
 EndFunction
 
@@ -55,6 +65,7 @@ Function SetAllOwned(Bool abOwned)
 	SetOwned(Sections, abOwned)
 	SetOwned(Merchants, abOwned)
 	SetOwned(Decors, abOwned)
+	SetOwned(Household.Staff, abOwned)
 EndFunction
 
 ; What is taken back also forgets what the player chose for it.

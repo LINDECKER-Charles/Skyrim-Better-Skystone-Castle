@@ -6,8 +6,9 @@ GlobalVariable Property PreviewAll Auto
 FormList Property Exhibits Auto
 {Chests and maps of the installed patches. They sign up when the player enters the hall.}
 
-; Not a variable: a save made before it existed would leave it empty.
+; Not variables: a save made before they existed would leave them empty.
 String Property ProgressPage = "Castle Progress" AutoReadOnly Hidden
+String Property StaffPage = "Staff" AutoReadOnly Hidden
 
 Int PreviewOption = -1
 Int FreeOption = -1
@@ -17,6 +18,7 @@ Int CastleOption = -1
 Int SectionsBackOption = -1
 Int MerchantsBackOption = -1
 Int DecorsBackOption = -1
+Int StaffBackOption = -1
 
 ; Purchases on the page, and the option of each.
 BSC_Purchase[] Listed
@@ -25,13 +27,14 @@ Int ListedCount
 
 ; The menu of a save made before the pages existed is updated too: SkyUI calls OnVersionUpdate for both.
 Int Function GetVersion()
-	Return 2
+	Return 3
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
-	Pages = new String[2]
+	Pages = new String[3]
 	Pages[0] = "Developer"
 	Pages[1] = ProgressPage
+	Pages[2] = StaffPage
 EndEvent
 
 Event OnConfigInit()
@@ -42,6 +45,9 @@ Event OnPageReset(String a_page)
 	ForgetOptions()
 	If a_page == ProgressPage
 		ShowProgress(BSC_Works.Get())
+	ElseIf a_page == StaffPage
+		SetCursorFillMode(TOP_TO_BOTTOM)
+		StaffBackOption = List("People for hire", BSC_Works.Get().Household.Staff)
 	Else
 		AddHeaderOption("Developer")
 		AddEmptyOption()
@@ -54,14 +60,14 @@ Event OnOptionHighlight(Int a_option)
 	If a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
-		SetInfoText("Sections, merchants and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
+		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == BuildAllOption
-		SetInfoText("Builds every section, hires every merchant and unlocks every decoration, without paying.")
+		SetInfoText("Builds every section, hires everyone and unlocks every decoration, without paying. The staff still expects its wages.")
 	ElseIf a_option == StartOverOption
-		SetInfoText("Takes back every section, merchant and decoration, as in a new game. The gold spent is not refunded.")
+		SetInfoText("Takes back every section, person and decoration, and sends the guests away, as in a new game. The gold spent is not refunded.")
 	ElseIf a_option == CastleOption
 		SetInfoText("Ticked: the castle is yours, without paying. You receive its key and its deed, and the sign at the gate disappears. Clear it to put the castle back on sale and hand both back, without a refund. Only at the gate of the castle, where the sign stands.")
-	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption
+	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption || a_option == StaffBackOption
 		SetInfoText("Clears this whole list, without a refund, and leaves the others as they are. Applied when the menu closes.")
 	ElseIf FindPurchase(a_option)
 		SetInfoText("Ticked: yours. Clear it to go back on the purchase, without a refund. Applied when the menu closes.")
@@ -77,7 +83,7 @@ Event OnOptionSelect(Int a_option)
 		BSC_Works.Get().BuildAll()
 		ForcePageReset()
 	ElseIf a_option == StartOverOption
-		If ShowMessage("Take back every section, merchant and decoration? The gold spent is not refunded.")
+		If ShowMessage("Take back every section, person and decoration? The gold spent is not refunded.")
 			BSC_Works.Get().StartOver()
 			ForcePageReset()
 		EndIf
@@ -89,6 +95,8 @@ Event OnOptionSelect(Int a_option)
 		TakeBack("merchant", BSC_Works.Get().Merchants)
 	ElseIf a_option == DecorsBackOption
 		TakeBack("decoration", BSC_Works.Get().Decors)
+	ElseIf a_option == StaffBackOption
+		TakeBack("contract", BSC_Works.Get().Household.Staff)
 	Else
 		TogglePurchase(a_option)
 	EndIf
@@ -121,6 +129,7 @@ Function ForgetOptions()
 	SectionsBackOption = -1
 	MerchantsBackOption = -1
 	DecorsBackOption = -1
+	StaffBackOption = -1
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
 	ListedCount = 0

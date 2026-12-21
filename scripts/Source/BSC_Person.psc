@@ -1,0 +1,75 @@
+ScriptName BSC_Person Extends BSC_Purchase
+{Someone who can be hired. The price is paid once, the wage comes out of the strongbox every day. Shown is the person.}
+
+Actor Property Who Auto
+Int Property Wage Auto
+{Gold per day.}
+BSC_Purchase Property Quarters Auto
+{Section where they work or sleep. Left empty when they need none.}
+Message Property NoQuartersMessage Auto
+ObjectReference Property Post Auto
+{Where they appear. Left empty when they appear where the castle placed them.}
+Bool Property IsCompanion = False Auto
+{True for the ones who follow the player when asked, once hired.}
+Faction Property Followers Auto
+{Faction of the ones who accept to follow the player.}
+Message Property FollowingMessage Auto
+{Refuses to dismiss someone who is following the player.}
+
+Bool Function Propose()
+	If !IsOwned() && Quarters && !Quarters.IsOwned()
+		NoQuartersMessage.Show()
+		Return False
+	EndIf
+	Return Parent.Propose()
+EndFunction
+
+; The game would keep the player from ever taking someone else along.
+Function Dismiss()
+	If Who.IsPlayerTeammate()
+		FollowingMessage.Show()
+		Return
+	EndIf
+	SetOwned(False)
+	Apply()
+EndFunction
+
+; They leave by themselves afterwards, as their day goes on.
+Function Summon(ObjectReference akPlace)
+	Who.MoveTo(akPlace)
+EndFunction
+
+Bool Function IsAround()
+	Return IsOwned()
+EndFunction
+
+; Whoever follows the player stays as they are until they part ways.
+Function Apply()
+	If Who.IsPlayerTeammate()
+		Return
+	EndIf
+
+	Bool Around = IsAround()
+	If Around && Post && Who.IsDisabled()
+		Who.MoveTo(Post)
+	EndIf
+	Place(Around)
+	AcceptToFollow(IsCompanion && IsOwned())
+	If Around
+		Who.EvaluatePackage()
+	EndIf
+EndFunction
+
+; The usual words to ask someone along need both.
+Function AcceptToFollow(Bool abAccept)
+	If !abAccept
+		Who.RemoveFromFaction(Followers)
+		Return
+	EndIf
+
+	Actor Player = Game.GetPlayer()
+	Who.SetFactionRank(Followers, 0)
+	If Who.GetRelationshipRank(Player) < 3
+		Who.SetRelationshipRank(Player, 3)
+	EndIf
+EndFunction
