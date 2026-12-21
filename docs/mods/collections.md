@@ -64,7 +64,8 @@ on a pedestal in the middle, the others on two-step marble plinths along the wal
 | Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
 | Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
 
-The Skyshard map hangs at the end of the treasury, facing the door. Small pieces are shown larger than life, up to seven times.
+The Skyshard map hangs at the end of the treasury, facing the door. Small pieces are shown larger than life, but only as far as
+their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
 Modules are 512 units wide: the nave is one module, a chapel two by two, the treasury three by two.
 
 **Keep the hall away from the origin of its cell.** It stands around (8192, 8192, 8192) on purpose. An invisible
