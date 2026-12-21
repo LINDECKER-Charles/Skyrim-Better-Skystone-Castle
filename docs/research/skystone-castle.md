@@ -87,7 +87,7 @@ Compatibility notes: other Whiterun-area castles list Skystone Castle as incompa
 
 ## 6. Other Skystone-related plugins (added after the first pass)
 
-These two Skystone-specific plugins from other mods are **excluded from the `BSC-Dev` MO2 profile** (minimal:
+These two Skystone-specific plugins from other mods are **excluded from the former dev MO2 profile** (minimal:
 DLC, Creation Club, Skystone Castle SE, our dev folder) and are integration candidates only.
 
 | Plugin | From | Author | Nexus id | What | Permissions | Status |
