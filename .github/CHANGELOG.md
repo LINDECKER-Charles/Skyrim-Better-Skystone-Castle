@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An invisible lightning rune killed the player at the back of the hall: the hall now stands far from the traps that other
   plugins seem to keep loaded everywhere. Not confirmed in game yet.
-- The round rugs of the hall were a step to climb: they now lie on the floor.
+- The round rugs of the hall were a step to climb: they now lie on the floor. Not confirmed in game yet.
 
 ### Changed
 
