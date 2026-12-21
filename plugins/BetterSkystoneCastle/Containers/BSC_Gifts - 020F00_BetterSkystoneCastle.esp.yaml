@@ -1,0 +1,12 @@
+FormKey: 020F00:BetterSkystoneCastle.esp
+EditorID: BSC_Gifts
+ObjectBounds:
+  First: -45, -26, 0
+  Second: 45, 14, 101
+Name:
+  TargetLanguage: English
+  Value: Gifts of the Guests
+Model:
+  File: BSC\Containers\Gifts.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

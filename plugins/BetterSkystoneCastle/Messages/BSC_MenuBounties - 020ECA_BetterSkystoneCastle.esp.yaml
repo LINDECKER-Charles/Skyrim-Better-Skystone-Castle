@@ -1,0 +1,46 @@
+FormKey: 020ECA:BetterSkystoneCastle.esp
+EditorID: BSC_MenuBounties
+Description:
+  TargetLanguage: English
+  Value: >-
+    The envoy pays my bounty in any hold, without a trial and without jail.
+
+
+    Which one?
+Name:
+  TargetLanguage: English
+  Value: Bounty Book
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Whiterun
+- Text:
+    TargetLanguage: English
+    Value: Haafingar
+- Text:
+    TargetLanguage: English
+    Value: The Reach
+- Text:
+    TargetLanguage: English
+    Value: The Rift
+- Text:
+    TargetLanguage: English
+    Value: Eastmarch
+- Text:
+    TargetLanguage: English
+    Value: Hjaalmarch
+- Text:
+    TargetLanguage: English
+    Value: The Pale
+- Text:
+    TargetLanguage: English
+    Value: Falkreath
+- Text:
+    TargetLanguage: English
+    Value: Winterhold
+- Text:
+    TargetLanguage: English
+    Value: Leave

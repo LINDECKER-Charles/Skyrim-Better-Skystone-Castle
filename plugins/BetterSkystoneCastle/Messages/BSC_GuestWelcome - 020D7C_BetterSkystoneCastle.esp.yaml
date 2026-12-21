@@ -1,0 +1,7 @@
+FormKey: 020D7C:BetterSkystoneCastle.esp
+EditorID: BSC_GuestWelcome
+Description:
+  TargetLanguage: English
+  Value: The room is let for %.0f gold per day.
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,18 @@
+FormKey: 020EF2:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest17
+Description:
+  TargetLanguage: English
+  Value: Sigrunn lives here, and pays 20 gold per day.
+Name:
+  TargetLanguage: English
+  Value: East Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

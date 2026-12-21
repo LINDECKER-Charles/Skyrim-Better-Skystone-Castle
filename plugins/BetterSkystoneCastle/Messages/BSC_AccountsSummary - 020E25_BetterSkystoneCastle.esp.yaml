@@ -1,0 +1,31 @@
+FormKey: 020E25:BetterSkystoneCastle.esp
+EditorID: BSC_AccountsSummary
+Description:
+  TargetLanguage: English
+  Value: >-
+    People hired: %.0f
+
+    Wages: %.0f gold per day
+
+
+    Guests: %.0f
+
+    Rents: %.0f gold per day
+
+
+    In the strongbox: %.0f gold
+
+    Wages owed: %.0f gold
+
+
+    The rents pay the wages. The strongbox pays the rest, and keeps what is left.
+Name:
+  TargetLanguage: English
+  Value: Castle Accounts
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Close

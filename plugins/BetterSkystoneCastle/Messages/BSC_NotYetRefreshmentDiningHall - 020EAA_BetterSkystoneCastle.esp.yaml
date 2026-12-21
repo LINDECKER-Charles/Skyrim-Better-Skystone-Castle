@@ -1,0 +1,7 @@
+FormKey: 020EAA:BetterSkystoneCastle.esp
+EditorID: BSC_NotYetRefreshmentDiningHall
+Description:
+  TargetLanguage: English
+  Value: 'Another bath would do me no good yet. Hours left: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,33 @@
+FormKey: 020EAE:BetterSkystoneCastle.esp
+EditorID: BSC_MenuReadingDeskMagic
+Description:
+  TargetLanguage: English
+  Value: What do I want to work on?
+Name:
+  TargetLanguage: English
+  Value: Reading Desk
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Alteration
+- Text:
+    TargetLanguage: English
+    Value: Conjuration
+- Text:
+    TargetLanguage: English
+    Value: Destruction
+- Text:
+    TargetLanguage: English
+    Value: Illusion
+- Text:
+    TargetLanguage: English
+    Value: Restoration
+- Text:
+    TargetLanguage: English
+    Value: Enchanting
+- Text:
+    TargetLanguage: English
+    Value: Leave

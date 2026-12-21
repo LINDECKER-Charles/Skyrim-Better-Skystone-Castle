@@ -1,0 +1,7 @@
+FormKey: 020EDA:BetterSkystoneCastle.esp
+EditorID: BSC_ExpeditionAway
+Description:
+  TargetLanguage: English
+  Value: 'The expedition is still away. Hours left: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

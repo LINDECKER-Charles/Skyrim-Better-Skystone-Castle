@@ -1,0 +1,7 @@
+FormKey: 020EB4:BetterSkystoneCastle.esp
+EditorID: BSC_NotYetStudyDiningHall
+Description:
+  TargetLanguage: English
+  Value: 'I have read enough for now. Hours left: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

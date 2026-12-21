@@ -1,0 +1,18 @@
+FormKey: 020EF4:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest19
+Description:
+  TargetLanguage: English
+  Value: Caranwe lives here, and pays 35 gold per day.
+Name:
+  TargetLanguage: English
+  Value: East Room 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

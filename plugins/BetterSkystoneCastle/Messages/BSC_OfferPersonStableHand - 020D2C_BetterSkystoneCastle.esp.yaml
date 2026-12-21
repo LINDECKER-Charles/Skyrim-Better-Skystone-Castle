@@ -1,0 +1,25 @@
+FormKey: 020D2C:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonStableHand
+Description:
+  TargetLanguage: English
+  Value: >-
+    Keeps the carriage ready to take me to any hold.
+
+
+    Wage: 10 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Stable Hand (Larrius Rane)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

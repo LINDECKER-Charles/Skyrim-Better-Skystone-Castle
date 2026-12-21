@@ -1,0 +1,25 @@
+FormKey: 020384:BetterSkystoneCastle.esp
+EditorID: BSC_OfferDecorBooks
+Description:
+  TargetLanguage: English
+  Value: >-
+    Books on every shelf, scrolls and papers on every desk.
+
+
+    Once yours, this ledger changes them in the whole castle at once.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Books and scrolls
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

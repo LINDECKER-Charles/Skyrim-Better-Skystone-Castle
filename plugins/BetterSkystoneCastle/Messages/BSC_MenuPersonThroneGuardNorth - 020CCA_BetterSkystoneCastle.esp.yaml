@@ -1,0 +1,25 @@
+FormKey: 020CCA:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonThroneGuardNorth
+Description:
+  TargetLanguage: English
+  Value: >-
+    A guard for the north side of the throne room, who sleeps in the Guard House once it is built.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Throne Room Guard, North (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

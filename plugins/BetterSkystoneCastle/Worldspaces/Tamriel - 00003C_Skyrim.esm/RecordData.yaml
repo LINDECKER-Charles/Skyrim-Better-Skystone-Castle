@@ -222,49 +222,94 @@ TopCell:
       Position: -11858, -24247, -5422
       Rotation: -0.05235988, 0, 0
   - MutagenObjectType: PlacedObject
-    FormKey: 02004C:BetterSkystoneCastle.esp
+    FormKey: 020C9D:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    VirtualMachineAdapter:
-      Scripts:
-      - Name: BSC_WorksOffer
-        Properties:
-        - MutagenObjectType: ScriptObjectProperty
-          Name: Purchase
-          Object: 020047:BetterSkystoneCastle.esp
-    Base: 02004B:BetterSkystoneCastle.esp
-    Scale: 0.5
-    EnableParent:
-      Reference: 020048:BetterSkystoneCastle.esp
-      Flags:
-      - SetEnableStateToOppositeOfParent
-      Unknown: 0x000000
+    Base: 020C9C:BetterSkystoneCastle.esp
     Placement:
-      Position: -12372, -24247, -5491
-      Rotation: 0.04363323, 0, 0
+      Position: -12390, -24247, -5528
+      Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 02004D:BetterSkystoneCastle.esp
+    FormKey: 020C9F:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    VirtualMachineAdapter:
-      Scripts:
-      - Name: BSC_WorksOffer
-        Properties:
-        - MutagenObjectType: ScriptObjectProperty
-          Name: Purchase
-          Object: 020047:BetterSkystoneCastle.esp
-    Base: 02004B:BetterSkystoneCastle.esp
-    Scale: 0.5
+    Base: 020C9E:BetterSkystoneCastle.esp
+    Placement:
+      Position: -12367, -24119.1, -5529
+      Rotation: 0, 0, 1.5707964
+  - MutagenObjectType: PlacedNpc
+    FormKey: 6B9ECE:SkystoneCastle.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: BSC_CastlePersonGateGuardWest
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 6B9ECC:SkystoneCastle.esp
+    Placement:
+      Position: -12361, -26226, -5189
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedNpc
+    FormKey: 6B9ECF:SkystoneCastle.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: BSC_CastlePersonGateGuardEast
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 6B9ECD:SkystoneCastle.esp
+    Placement:
+      Position: -11902, -26252, -5189
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 8733EB:SkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 03ABD2:Dragonborn.esm
+    TeleportDestination:
+      Door: 8785B4:SkystoneCastle.esp
+      Position: 48, 1935, 480
+      Rotation: 0, 0, 1.5707964
+    NavigationDoorLink:
+      NavMesh: 8B0235:SkystoneCastle.esp
+      TeleportMarkerTriangle: 6
     EnableParent:
-      Reference: 020048:BetterSkystoneCastle.esp
-      Flags:
-      - SetEnableStateToOppositeOfParent
+      Reference: 020C32:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12369, -24247, -5422
-      Rotation: -0.05235988, 0, 3.1415925
+      Position: -12390, -24247, -5528
+      Rotation: 0, 0, 4.712389
+  - MutagenObjectType: PlacedNpc
+    FormKey: 8C976E:SkystoneCastle.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: BSC_CastlePersonRampartGuardWest
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 8C9768:SkystoneCastle.esp
+    Placement:
+      Position: -12333, -23674, -4504
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedNpc
+    FormKey: 8C9773:SkystoneCastle.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: BSC_CastlePersonRampartGuardEast
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 8C9772:SkystoneCastle.esp
+    Placement:
+      Position: -11882, -23674, -4504
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
   MajorFlags:
   - Persistent
   - 0x40000

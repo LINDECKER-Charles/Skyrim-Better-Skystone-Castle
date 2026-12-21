@@ -1,0 +1,8 @@
+FormKey: 020D12:BetterSkystoneCastle.esp
+EditorID: BSC_PageLibrarian
+Name:
+  TargetLanguage: English
+  Value: Librarian (Adelaisa Ranius)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

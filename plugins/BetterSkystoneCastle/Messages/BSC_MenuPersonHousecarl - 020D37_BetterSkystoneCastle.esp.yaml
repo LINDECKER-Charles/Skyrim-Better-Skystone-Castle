@@ -1,0 +1,25 @@
+FormKey: 020D37:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonHousecarl
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sworn to protect me and all I own, in the castle or on the road.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Housecarl (Mabrelle Jeline)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

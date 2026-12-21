@@ -1,0 +1,8 @@
+FormKey: 020CD8:BetterSkystoneCastle.esp
+EditorID: BSC_PageYardGuard
+Name:
+  TargetLanguage: English
+  Value: Yard Guard (Skystone Guard)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

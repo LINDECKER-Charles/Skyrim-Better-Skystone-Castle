@@ -97,7 +97,7 @@
       {"key": "page:Barmaid", "base": "015421:Skyrim.esm", "at": [6126.5, 1129.45, -191.6], "turn": [90, 0, 358.6], "scale": 1.15},
       {"key": "page:Durgash", "base": "A4B144:SkystoneCastle.esp", "at": [6348.9, 1129.45, -191.6], "turn": [90, 0, 178.4], "scale": 1.15},
       {"key": "page:Rime", "base": "A4B144:SkystoneCastle.esp", "at": [6315.9, 1129.45, -191.6], "turn": [90, 0, 181.8], "scale": 1.15},
-      {"key": "gifts", "base": "149F89:SkystoneCastle.esp", "at": [5548, 2030, -300], "turn": [0, 0, 90]}
+      {"key": "gifts", "base": "BSC\\Containers\\Gifts.nif", "at": [5525, 2030, -300], "turn": [0, 0, 270]}
     ],
     "racks": [
       {"key": "rack:1", "base": "06A4A3:Skyrim.esm", "at": [6116.0, 1417.6, -428.0]},
@@ -115,13 +115,13 @@
       {"key": "dummy:2", "at": [6345.0, 1760.0, -390.0], "size": [50, 80, 90]},
       {"key": "dummy:3", "at": [6345.0, 2004.0, -390.0], "size": [50, 80, 90]},
       {"key": "hayBale", "at": [6148.0, 2085.0, -385.0], "size": [148, 86, 90]},
-      {"key": "gifts", "at": [5548, 2030, -268], "size": [70, 110, 64]}
+      {"key": "gifts", "at": [5533, 2030, -268], "size": [62, 110, 64]}
     ],
     "markers": [
       {"key": "throne", "base": "00003B:Skyrim.esm", "at": [2400, 1757, 1]},
       {"key": "meeting", "base": "00003B:Skyrim.esm", "at": [6100, 1290, -300], "turn": [0, 0, 180]},
       {"key": "bar", "base": "00003B:Skyrim.esm", "at": [5615, 2930, -237], "turn": [0, 0, 90]},
-      {"key": "hall", "base": "00003B:Skyrim.esm", "at": [6060, 2800, -236]},
+      {"key": "hall", "base": "00003B:Skyrim.esm", "at": [6090, 2735, -236]},
       {"key": "post:Synette", "base": "00003B:Skyrim.esm", "at": [6028, 3030, -234], "turn": [0, 0, 180]},
       {"key": "post:Frelene", "base": "00003B:Skyrim.esm", "at": [6148, 3030, -234], "turn": [0, 0, 180]},
       {"key": "post:Allena", "base": "00003B:Skyrim.esm", "at": [6150, 2710, -234]},
@@ -164,6 +164,7 @@
     ],
     "markers": [
       {"key": "table", "base": "00003B:Skyrim.esm", "at": [0, -850, 6]},
+      {"key": "feast", "base": "00003B:Skyrim.esm", "at": [0, -1150, 6]},
       {"key": "library", "base": "00003B:Skyrim.esm", "at": [-2520, -450, 1], "turn": [0, 0, 180]},
       {"key": "baths", "base": "00003B:Skyrim.esm", "at": [-820, -3427, -254], "turn": [0, 0, 270]}
     ]
@@ -212,7 +213,7 @@
     "gone": ["319787:SkystoneCastle.esp"],
     "uses": [
       {"key": "war", "base": "A04156:SkystoneCastle.esp", "at": [1792.5, 8294, 70.8], "turn": [0, 0, 135]},
-      {"key": "spoils", "base": "149F89:SkystoneCastle.esp", "at": [1868, 8632, 15], "turn": [0, 0, 195], "scale": 0.8}
+      {"key": "spoils", "base": "BSC\\Containers\\Spoils.nif", "at": [1868, 8632, 15], "turn": [0, 0, 15]}
     ],
     "blocked": [
       {"key": "spoils", "at": [1868, 8632, 45], "size": [90, 70, 60]}

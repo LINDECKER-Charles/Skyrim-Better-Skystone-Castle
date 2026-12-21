@@ -1,0 +1,40 @@
+FormKey: 020DDA:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast3
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Kisharra, fortune teller: 20 gold per day. Leaves a potion or a poison every day.
+
+
+    Torleik, smelter: 20 gold per day. Leaves ingots every day.
+
+
+    Decimus Albin, courier: 20 gold per day. Leaves a book found on the road every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: East Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Kisharra
+- Text:
+    TargetLanguage: English
+    Value: Torleik
+- Text:
+    TargetLanguage: English
+    Value: Decimus Albin
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

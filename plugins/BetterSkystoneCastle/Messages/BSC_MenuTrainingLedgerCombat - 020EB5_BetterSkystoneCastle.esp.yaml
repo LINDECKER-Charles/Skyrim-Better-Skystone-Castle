@@ -1,0 +1,33 @@
+FormKey: 020EB5:BetterSkystoneCastle.esp
+EditorID: BSC_MenuTrainingLedgerCombat
+Description:
+  TargetLanguage: English
+  Value: One lesson a day, up to level 90.
+Name:
+  TargetLanguage: English
+  Value: Training Ledger
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: One-Handed
+- Text:
+    TargetLanguage: English
+    Value: Two-Handed
+- Text:
+    TargetLanguage: English
+    Value: Archery
+- Text:
+    TargetLanguage: English
+    Value: Block
+- Text:
+    TargetLanguage: English
+    Value: Light Armor
+- Text:
+    TargetLanguage: English
+    Value: Heavy Armor
+- Text:
+    TargetLanguage: English
+    Value: Leave

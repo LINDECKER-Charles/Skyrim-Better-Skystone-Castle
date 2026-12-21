@@ -1,0 +1,22 @@
+FormKey: 020C23:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionGuestsWest
+Description:
+  TargetLanguage: English
+  Value: >-
+    Five rooms with a bed each, for guests who pay for their stay. Their keys hang in the Company Hall, where guests are invited.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: West Guest Rooms
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

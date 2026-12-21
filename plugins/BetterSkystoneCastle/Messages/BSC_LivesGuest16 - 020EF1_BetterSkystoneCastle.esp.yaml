@@ -1,0 +1,18 @@
+FormKey: 020EF1:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest16
+Description:
+  TargetLanguage: English
+  Value: Edmond Lavoie lives here, and pays 35 gold per day.
+Name:
+  TargetLanguage: English
+  Value: East Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

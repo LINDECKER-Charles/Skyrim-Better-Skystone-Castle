@@ -1,0 +1,40 @@
+FormKey: 020DE6:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast4
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Ulagra gra-Mog, cook: 20 gold per day. Leaves prepared food every day.
+
+
+    Father Marius, priest: 15 gold per day. Leaves healing potions every day.
+
+
+    Hallfrid, beekeeper: 15 gold per day. Leaves honeycombs every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: East Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Ulagra gra-Mog
+- Text:
+    TargetLanguage: English
+    Value: Father Marius
+- Text:
+    TargetLanguage: English
+    Value: Hallfrid
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

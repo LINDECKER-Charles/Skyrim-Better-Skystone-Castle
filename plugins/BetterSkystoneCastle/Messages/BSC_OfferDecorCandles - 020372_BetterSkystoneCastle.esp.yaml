@@ -1,0 +1,25 @@
+FormKey: 020372:BetterSkystoneCastle.esp
+EditorID: BSC_OfferDecorCandles
+Description:
+  TargetLanguage: English
+  Value: >-
+    Candles and candlesticks on tables, desks and shelves.
+
+
+    Once yours, this ledger changes them in the whole castle at once.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Candles
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

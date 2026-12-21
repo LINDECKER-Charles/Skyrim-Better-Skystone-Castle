@@ -1,0 +1,8 @@
+FormKey: 020D70:BetterSkystoneCastle.esp
+EditorID: BSC_PageDurgash
+Name:
+  TargetLanguage: English
+  Value: Berserker (Durgash gro-Khar)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

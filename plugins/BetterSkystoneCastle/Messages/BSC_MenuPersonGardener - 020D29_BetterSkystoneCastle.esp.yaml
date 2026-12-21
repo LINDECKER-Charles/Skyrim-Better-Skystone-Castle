@@ -1,0 +1,25 @@
+FormKey: 020D29:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonGardener
+Description:
+  TargetLanguage: English
+  Value: >-
+    Fills the basket of the Garden every day, and sells ingredients and potions.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Gardener (Fadia Rane)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

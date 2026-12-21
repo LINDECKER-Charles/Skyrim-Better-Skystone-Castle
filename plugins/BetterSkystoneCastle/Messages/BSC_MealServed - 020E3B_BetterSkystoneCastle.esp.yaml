@@ -1,0 +1,7 @@
+FormKey: 020E3B:BetterSkystoneCastle.esp
+EditorID: BSC_MealServed
+Description:
+  TargetLanguage: English
+  Value: The meal is served in the Dining Hall.
+INAM: 0x00000000
+DisplayTime: 2

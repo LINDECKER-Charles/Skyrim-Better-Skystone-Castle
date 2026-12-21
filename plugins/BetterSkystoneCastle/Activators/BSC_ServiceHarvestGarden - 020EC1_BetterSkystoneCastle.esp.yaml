@@ -1,0 +1,14 @@
+FormKey: 020EC1:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceHarvestGarden
+ObjectBounds:
+  First: -51, -39, -23
+  Second: 51, 44, 51
+Name:
+  TargetLanguage: English
+  Value: Garden Basket
+Model:
+  File: Lazz\RM_Resources\VeggieBasket.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Fill

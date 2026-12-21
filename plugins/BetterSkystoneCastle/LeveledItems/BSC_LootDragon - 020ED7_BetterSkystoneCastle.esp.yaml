@@ -1,0 +1,31 @@
+FormKey: 020ED7:BetterSkystoneCastle.esp
+EditorID: BSC_LootDragon
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 03ADA4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03ADA3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F77F6:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F77F3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 068525:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 200

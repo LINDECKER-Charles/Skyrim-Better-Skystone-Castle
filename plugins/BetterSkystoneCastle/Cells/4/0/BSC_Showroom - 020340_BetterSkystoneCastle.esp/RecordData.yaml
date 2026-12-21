@@ -1,0 +1,1738 @@
+FormKey: 020340:BetterSkystoneCastle.esp
+EditorID: BSC_Showroom
+Name:
+  TargetLanguage: English
+  Value: Skystone Showroom
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogFar: 12000
+  DirectionalRotationZ: 90
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00594B3B'
+    DirectionalXMinus: '#00484B36'
+    DirectionalYPlus: '#00514E39'
+    DirectionalYMinus: '#00514739'
+    DirectionalZPlus: '#00262319'
+    DirectionalZMinus: '#007B7258'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 020341:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020342:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020343:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsRedMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020344:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsBlueMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020345:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsGreenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020346:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorCarpetsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020349:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020348:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020347:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020341:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020342:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020343:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020344:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020345:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Carpets
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryRedMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBlueMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryGreenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBlackMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020350:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorHeraldryRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020353:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020352:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020351:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 3000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02034A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02034B:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034C:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034D:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Banners and shields
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020354:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020355:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020356:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersElvenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020357:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersHornMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020358:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersRingMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020359:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersTwoRingsMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+        Data: True
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02035D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02035C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02035B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020354:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020355:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020356:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020357:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020358:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020359:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Chandeliers
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020360:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsWildernessMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020361:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsNightsMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020362:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsTowersMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020363:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPaintingsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020366:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020365:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020364:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02035E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02035F:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020360:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020361:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020362:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Paintings and trophies
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020367:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020368:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020369:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareGoldMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorTablewareRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02036D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02036C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02036B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020367:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020368:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020369:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Tableware and food
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCandlesCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCandlesBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020370:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorCandlesRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020373:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020372:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020371:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1200
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02036E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02036F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Candles
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020374:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPotteryCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020375:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPotteryBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020376:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPotteryRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020379:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020378:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020377:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1200
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020374:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020375:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Pottery and baskets
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPlantsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPlantsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPlantsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02037F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02037E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02037D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02037A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02037B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Plants and ivy
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020380:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBooksCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020381:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBooksBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020382:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorBooksRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020385:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020384:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020383:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020380:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020381:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Books and scrolls
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020386:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBottlesCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020387:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBottlesBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020388:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorBottlesRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02038B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02038A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020389:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020386:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020387:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Bottles and curiosities
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ShowroomDoorInside
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 107F04:Skyrim.esm
+  TeleportDestination:
+    Door: 020412:BetterSkystoneCastle.esp
+    Position: 556, 2204, 2
+    Rotation: 0, 0, 3.1415927
+  Placement:
+    Position: 8192, 7421, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020410:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ClosedAlcoveMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8512, 0
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 02038D:BetterSkystoneCastle.esp
+  Base: 011C61:Dawnguard.esm
+  Placement:
+    Position: 8192, 7680, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 02038E:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 7168, 8192, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 02038F:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 7680, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020390:BetterSkystoneCastle.esp
+  Base: 010187:Dawnguard.esm
+  Placement:
+    Position: 8192, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020391:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 8704, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020392:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 9216, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020393:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 7168, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020394:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 7680, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020395:BetterSkystoneCastle.esp
+  Base: 01148C:Dawnguard.esm
+  Placement:
+    Position: 8192, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020396:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 8704, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020397:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 9216, 8704, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 020398:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 7168, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 02039A:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorCarpetsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020346:BetterSkystoneCastle.esp
+  Base: 020399:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7168, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 02039B:BetterSkystoneCastle.esp
+  Base: 82C1AB:SkystoneCastle.esp
+  Scale: 0.45
+  Placement:
+    Position: 7030, 8924, 132
+    Rotation: 4.712389, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02039C:BetterSkystoneCastle.esp
+  Base: 82C1B1:SkystoneCastle.esp
+  Scale: 0.45
+  Placement:
+    Position: 7306, 8924, 132
+    Rotation: 4.712389, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02039D:BetterSkystoneCastle.esp
+  Base: 82C1AF:SkystoneCastle.esp
+  Scale: 0.62
+  Placement:
+    Position: 7168, 8668, 0.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 02039E:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 7680, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A0:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorHeraldryStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020350:BetterSkystoneCastle.esp
+  Base: 02039F:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7680, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A1:BetterSkystoneCastle.esp
+  Base: 812C43:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7539, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A2:BetterSkystoneCastle.esp
+  Base: 817D53:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7633, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A3:BetterSkystoneCastle.esp
+  Base: 812C45:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7727, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A4:BetterSkystoneCastle.esp
+  Base: 812C44:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7821, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A5:BetterSkystoneCastle.esp
+  Base: 817D54:SkystoneCastle.esp
+  Placement:
+    Position: 7570, 8922, 275
+    Rotation: 1.5707964, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A6:BetterSkystoneCastle.esp
+  Base: 817D55:SkystoneCastle.esp
+  Placement:
+    Position: 7790, 8922, 275
+    Rotation: 1.5707964, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A7:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 8704, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A9:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPaintingsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020363:BetterSkystoneCastle.esp
+  Base: 0203A8:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 8704, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AA:BetterSkystoneCastle.esp
+  Base: 72E820:SkystoneCastle.esp
+  Scale: 0.56
+  Placement:
+    Position: 8584, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AB:BetterSkystoneCastle.esp
+  Base: 6B4DBC:SkystoneCastle.esp
+  Scale: 0.62
+  Placement:
+    Position: 8704, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AC:BetterSkystoneCastle.esp
+  Base: 71A3DF:SkystoneCastle.esp
+  Scale: 0.56
+  Placement:
+    Position: 8824, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AD:BetterSkystoneCastle.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: 8671, 8886, 72.4
+    Rotation: 0, 0, 2.7925267
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AE:BetterSkystoneCastle.esp
+  Base: 9D634D:SkystoneCastle.esp
+  Placement:
+    Position: 8734, 8886, 71.4
+    Rotation: 0, 0, 0.2617994
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AF:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9216, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B1:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPlantsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02037C:BetterSkystoneCastle.esp
+  Base: 0203B0:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9216, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B2:BetterSkystoneCastle.esp
+  Base: A04167:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9088, 8800, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B3:BetterSkystoneCastle.esp
+  Base: AC4D5F:SkystoneCastle.esp
+  Placement:
+    Position: 9292, 8858, -0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B4:BetterSkystoneCastle.esp
+  Base: A0416A:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 9362, 8833, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B5:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9300, 8448, 0.2
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B7:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPotteryStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020376:BetterSkystoneCastle.esp
+  Base: 0203B6:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9274, 8448, 65.8
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B8:BetterSkystoneCastle.esp
+  Base: 0B1B72:Skyrim.esm
+  Placement:
+    Position: 9296, 8533, -0.1
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B9:BetterSkystoneCastle.esp
+  Base: 0B1B74:Skyrim.esm
+  Placement:
+    Position: 9291, 8582, 0
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BA:BetterSkystoneCastle.esp
+  Base: 0B1B74:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 9234, 8520, 0
+    Rotation: 0, 0, 3.6651914
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BB:BetterSkystoneCastle.esp
+  Base: 20B16C:SkystoneCastle.esp
+  Scale: 0.7
+  Placement:
+    Position: 9304, 8478, 63.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BC:BetterSkystoneCastle.esp
+  Base: 20B16A:SkystoneCastle.esp
+  Scale: 0.7
+  Placement:
+    Position: 9306, 8420, 63.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BD:BetterSkystoneCastle.esp
+  Base: 20B291:SkystoneCastle.esp
+  Placement:
+    Position: 9291, 8363, 0
+    Rotation: 0, 0, 1.9198622
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BE:BetterSkystoneCastle.esp
+  Base: 20B291:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9274, 8318, 0
+    Rotation: 0, 0, 3.3161256
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BF:BetterSkystoneCastle.esp
+  Base: 0B1B72:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 9231, 8353, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C0:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9216, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C2:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorChandeliersStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02035A:BetterSkystoneCastle.esp
+  Base: 0203C1:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9216, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C3:BetterSkystoneCastle.esp
+  Base: 024F20:Skyrim.esm
+  Placement:
+    Position: 9366, 8153, 291.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C4:BetterSkystoneCastle.esp
+  Base: 05F21D:Skyrim.esm
+  Placement:
+    Position: 9236, 8153, 334.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C5:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 9066, 8153, 334.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C6:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 8704, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C8:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorBooksStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020382:BetterSkystoneCastle.esp
+  Base: 0203C7:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 8704, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C9:BetterSkystoneCastle.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: 8824, 8020, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CA:BetterSkystoneCastle.esp
+  Base: 8458C7:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 1.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CB:BetterSkystoneCastle.esp
+  Base: 84FAF4:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 47.3
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CC:BetterSkystoneCastle.esp
+  Base: 8458D6:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 90
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CD:BetterSkystoneCastle.esp
+  Base: 8D3A57:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 132.7
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CE:BetterSkystoneCastle.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: 8584, 8020, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CF:BetterSkystoneCastle.esp
+  Base: 975D94:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 1.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D0:BetterSkystoneCastle.esp
+  Base: 8D3A65:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 47.3
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D1:BetterSkystoneCastle.esp
+  Base: 8458C7:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 90
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D2:BetterSkystoneCastle.esp
+  Base: 8458D6:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 132.7
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D3:BetterSkystoneCastle.esp
+  Base: 8D3A55:SkystoneCastle.esp
+  Placement:
+    Position: 8736, 8008, 65.4
+    Rotation: 0, 0, 3.4906585
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D4:BetterSkystoneCastle.esp
+  Base: 149F5B:SkystoneCastle.esp
+  Placement:
+    Position: 8670, 8006, 67.7
+    Rotation: 0, 0, 4.537856
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D5:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7680, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D7:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorBottlesStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020388:BetterSkystoneCastle.esp
+  Base: 0203D6:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7680, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D8:BetterSkystoneCastle.esp
+  Base: 271C2C:SkystoneCastle.esp
+  Placement:
+    Position: 7644, 8008, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D9:BetterSkystoneCastle.esp
+  Base: 271C30:SkystoneCastle.esp
+  Placement:
+    Position: 7627, 8008, 63.5
+    Rotation: 0, 0, 4.0142574
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DA:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  Placement:
+    Position: 7610, 8008, 63.5
+    Rotation: 0, 0, 4.886922
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DB:BetterSkystoneCastle.esp
+  Base: 271C32:SkystoneCastle.esp
+  Placement:
+    Position: 7634, 8028, 63.5
+    Rotation: 0, 0, 5.7595863
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DC:BetterSkystoneCastle.esp
+  Base: 20B1ED:SkystoneCastle.esp
+  Placement:
+    Position: 7619, 8028, 63.5
+    Rotation: 0, 0, 0.34906584
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DD:BetterSkystoneCastle.esp
+  Base: 20B1F5:SkystoneCastle.esp
+  Placement:
+    Position: 7605, 8028, 63.6
+    Rotation: 0, 0, 1.2217305
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DE:BetterSkystoneCastle.esp
+  Base: 8458C5:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7742, 8036, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DF:BetterSkystoneCastle.esp
+  Base: 775B00:SkystoneCastle.esp
+  Placement:
+    Position: 7750, 8010, 63.6
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E0:BetterSkystoneCastle.esp
+  Base: 7667A7:SkystoneCastle.esp
+  Placement:
+    Position: 7720, 8010, 63.6
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E1:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7168, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E3:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorCandlesStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020370:BetterSkystoneCastle.esp
+  Base: 0203E2:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7168, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E4:BetterSkystoneCastle.esp
+  Base: 086017:Skyrim.esm
+  Placement:
+    Position: 7230, 8020, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E5:BetterSkystoneCastle.esp
+  Base: 086016:Skyrim.esm
+  Scale: 0.9
+  Placement:
+    Position: 7202, 8006, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E6:BetterSkystoneCastle.esp
+  Base: 086015:Skyrim.esm
+  Placement:
+    Position: 7132, 8008, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E7:BetterSkystoneCastle.esp
+  Base: 84FAF1:SkystoneCastle.esp
+  Placement:
+    Position: 7108, 8016, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E8:BetterSkystoneCastle.esp
+  Base: 84FAF1:SkystoneCastle.esp
+  Placement:
+    Position: 7096, 8034, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E9:BetterSkystoneCastle.esp
+  Base: 0C56C4:Skyrim.esm
+  Placement:
+    Position: 7118, 8038, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EA:BetterSkystoneCastle.esp
+  Base: 0CE026:Skyrim.esm
+  Placement:
+    Position: 7298, 8043, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EB:BetterSkystoneCastle.esp
+  Base: 0CE026:Skyrim.esm
+  Placement:
+    Position: 7038, 8043, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EC:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7084, 8448, 0.2
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EE:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorTablewareStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02036A:BetterSkystoneCastle.esp
+  Base: 0203ED:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7110, 8448, 65.8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EF:BetterSkystoneCastle.esp
+  Base: 144DED:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 7100, 8390, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F0:BetterSkystoneCastle.esp
+  Base: 20B17D:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 7100, 8508, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F1:BetterSkystoneCastle.esp
+  Base: 149F6E:SkystoneCastle.esp
+  Placement:
+    Position: 7076, 8382, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F2:BetterSkystoneCastle.esp
+  Base: 20B181:SkystoneCastle.esp
+  Placement:
+    Position: 7076, 8516, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F3:BetterSkystoneCastle.esp
+  Base: 149F6A:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7078, 8406, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F4:BetterSkystoneCastle.esp
+  Base: 20B17F:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7078, 8492, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F5:BetterSkystoneCastle.esp
+  Base: 83B5AB:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7100, 8390, 66.4
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F6:BetterSkystoneCastle.esp
+  Base: 83B5ED:SkystoneCastle.esp
+  Placement:
+    Position: 7100, 8508, 66.1
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F7:BetterSkystoneCastle.esp
+  Base: 80DAF9:SkystoneCastle.esp
+  Placement:
+    Position: 7098, 8556, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F9:BetterSkystoneCastle.esp
+  Base: 82C1AF:SkystoneCastle.esp
+  Placement:
+    Position: 8192, 8564, 0.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FA:BetterSkystoneCastle.esp
+  Base: 831365:SkystoneCastle.esp
+  Placement:
+    Position: 8042, 8662, 2.5
+    Rotation: 0, 0, 1.0471976
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FB:BetterSkystoneCastle.esp
+  Base: 831365:SkystoneCastle.esp
+  Placement:
+    Position: 8342, 8662, 2.5
+    Rotation: 0, 0, 5.2359877
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FC:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 7680, 8448, 455
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FD:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 8704, 8448, 455
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FE:BetterSkystoneCastle.esp
+  Base: 0CD823:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 8192, 8919, 14
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FF:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 7680, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020400:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 8192, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020401:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 8704, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020402:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 384
+  Placement:
+    Position: 7168, 8448, 380
+- MutagenObjectType: PlacedObject
+  FormKey: 020403:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 384
+  Placement:
+    Position: 9216, 8448, 380
+- MutagenObjectType: PlacedObject
+  FormKey: 020404:BetterSkystoneCastle.esp
+  Base: 0B15EE:Skyrim.esm
+  Radius: 8
+  Placement:
+    Position: 8192, 8854, 90
+- MutagenObjectType: PlacedObject
+  FormKey: 020405:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 64
+  Placement:
+    Position: 8192, 7632, 140
+- MutagenObjectType: PlacedObject
+  FormKey: 020406:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020407:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7680, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020408:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 8704, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020409:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040A:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8448, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040B:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040C:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 8704, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040D:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7680, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040E:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040F:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8448, 190

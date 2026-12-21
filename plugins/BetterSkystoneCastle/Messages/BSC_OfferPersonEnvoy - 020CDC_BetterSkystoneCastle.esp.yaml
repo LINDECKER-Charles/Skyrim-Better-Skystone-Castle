@@ -1,0 +1,25 @@
+FormKey: 020CDC:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonEnvoy
+Description:
+  TargetLanguage: English
+  Value: >-
+    Keeps the bounty book of the Gatehouse, and rides to the nine holds to settle what I owe there.
+
+
+    Wage: 15 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Envoy (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

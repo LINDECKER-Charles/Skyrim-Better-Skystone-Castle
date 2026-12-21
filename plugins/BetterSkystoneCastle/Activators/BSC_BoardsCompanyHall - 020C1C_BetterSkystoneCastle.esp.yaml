@@ -1,0 +1,13 @@
+FormKey: 020C1C:BetterSkystoneCastle.esp
+EditorID: BSC_BoardsCompanyHall
+ObjectBounds:
+  First: -4, -125, -66
+  Second: 4, 125, 79
+Name:
+  TargetLanguage: English
+  Value: Company Hall
+Model:
+  File: Dungeons\Mines\Clutter\MineWoodplanks04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Build

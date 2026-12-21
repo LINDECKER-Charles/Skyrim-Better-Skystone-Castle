@@ -1,0 +1,18 @@
+FormKey: 020EE2:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest01
+Description:
+  TargetLanguage: English
+  Value: Livia Marcello lives here, and pays 60 gold per day.
+Name:
+  TargetLanguage: English
+  Value: West Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,26 @@
+FormKey: 020ED9:BetterSkystoneCastle.esp
+EditorID: BSC_ExpeditionConfirm
+Description:
+  TargetLanguage: English
+  Value: >-
+    Adventurers: %.0f
+
+    Days away: %.0f
+
+    Chances of success: %.0f percent
+
+
+    The guards of the castle back them up: each one adds to the chances. A failure brings back half as much, and everyone comes home.
+Name:
+  TargetLanguage: English
+  Value: War Table
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send them
+- Text:
+    TargetLanguage: English
+    Value: Not now

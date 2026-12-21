@@ -1,0 +1,40 @@
+FormKey: 020DB5:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest5
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Rahim, armourer: 30 gold per day. Leaves a weapon to sell or break down every day.
+
+
+    Ingrith, jeweller: 40 gold per day. Leaves a small gem every day.
+
+
+    Bjarte, brewer: 25 gold per day. Leaves Honningbrew mead every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: West Room 5
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Rahim
+- Text:
+    TargetLanguage: English
+    Value: Ingrith
+- Text:
+    TargetLanguage: English
+    Value: Bjarte
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

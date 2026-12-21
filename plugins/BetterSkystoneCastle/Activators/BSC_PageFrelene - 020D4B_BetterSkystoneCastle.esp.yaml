@@ -1,0 +1,8 @@
+FormKey: 020D4B:BetterSkystoneCastle.esp
+EditorID: BSC_PageFrelene
+Name:
+  TargetLanguage: English
+  Value: Shield (Frelene Tailas)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

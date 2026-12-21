@@ -1,0 +1,8 @@
+FormKey: 020DE9:BetterSkystoneCastle.esp
+EditorID: BSC_GuestKeyEast4
+Name:
+  TargetLanguage: English
+  Value: 'Key: East Room 4'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

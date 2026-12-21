@@ -1,0 +1,8 @@
+FormKey: 020CC2:BetterSkystoneCastle.esp
+EditorID: BSC_PageThroneGuardSouth
+Name:
+  TargetLanguage: English
+  Value: Throne Room Guard, South (Skystone Guard)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

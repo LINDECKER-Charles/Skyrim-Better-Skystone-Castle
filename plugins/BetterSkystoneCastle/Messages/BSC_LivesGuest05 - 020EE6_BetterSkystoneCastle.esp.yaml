@@ -1,0 +1,18 @@
+FormKey: 020EE6:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest05
+Description:
+  TargetLanguage: English
+  Value: Ezzariq lives here, and pays 25 gold per day.
+Name:
+  TargetLanguage: English
+  Value: West Room 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

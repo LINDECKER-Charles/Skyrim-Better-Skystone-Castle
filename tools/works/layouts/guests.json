@@ -59,7 +59,7 @@
     "at": [-1904.6, -3411.5, 1.0],
     "turn": 89,
     "guests": [
-      {"key": "Guest13", "name": "Rahim", "trade": "armourer", "face": "017144:Skyrim.esm", "outfit": "06A15C:Skyrim.esm", "rent": 30, "gift": "09BC30:Skyrim.esm", "giftCount": 1, "giftName": "a weapon to sell or break down"},
+      {"key": "Guest13", "name": "Rahim", "trade": "armourer", "face": "017144:Skyrim.esm", "outfit": "06A15C:Skyrim.esm", "rent": 30, "gift": "0173D2:Skyrim.esm", "giftCount": 1, "giftName": "a weapon to sell or break down"},
       {"key": "Guest14", "name": "Ingrith", "trade": "jeweller", "face": "0457F5:Skyrim.esm", "outfit": "09D5E0:Skyrim.esm", "rent": 40, "gift": "0F961D:Skyrim.esm", "giftCount": 1, "giftName": "a small gem"},
       {"key": "Guest15", "name": "Bjarte", "trade": "brewer", "face": "0E76CA:Skyrim.esm", "outfit": "05FB81:Skyrim.esm", "rent": 25, "gift": "101C89:Skyrim.esm", "giftCount": 2, "giftName": "Honningbrew mead"}
     ]

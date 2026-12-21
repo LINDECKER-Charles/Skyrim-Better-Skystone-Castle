@@ -1,0 +1,25 @@
+FormKey: 020CAA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonGateGuardEast
+Description:
+  TargetLanguage: English
+  Value: >-
+    A guard to watch the east side of the gate, day and night.
+
+
+    Wage: 10 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gate Guard, East (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

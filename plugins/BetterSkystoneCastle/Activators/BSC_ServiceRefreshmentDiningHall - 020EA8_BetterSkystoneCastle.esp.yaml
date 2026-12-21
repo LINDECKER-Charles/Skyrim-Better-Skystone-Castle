@@ -1,0 +1,14 @@
+FormKey: 020EA8:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceRefreshmentDiningHall
+ObjectBounds:
+  First: -33, -33, -33
+  Second: 33, 33, 33
+Name:
+  TargetLanguage: English
+  Value: Towel
+Model:
+  File: Lazz\Insanity\Towels\Towel02c.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Bathe

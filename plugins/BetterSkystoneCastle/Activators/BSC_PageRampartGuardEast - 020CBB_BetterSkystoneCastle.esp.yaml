@@ -1,0 +1,8 @@
+FormKey: 020CBB:BetterSkystoneCastle.esp
+EditorID: BSC_PageRampartGuardEast
+Name:
+  TargetLanguage: English
+  Value: Rampart Guard, East (Skystone Guard)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

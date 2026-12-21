@@ -1,0 +1,8 @@
+FormKey: 020D3D:BetterSkystoneCastle.esp
+EditorID: BSC_PageBarmaid
+Name:
+  TargetLanguage: English
+  Value: Barmaid (Kyan)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

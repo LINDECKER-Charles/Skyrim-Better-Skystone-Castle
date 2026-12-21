@@ -1,0 +1,8 @@
+FormKey: 020D59:BetterSkystoneCastle.esp
+EditorID: BSC_PageHelviane
+Name:
+  TargetLanguage: English
+  Value: Heavy Hitter (Helviane Maston)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

@@ -1,0 +1,15 @@
+FormKey: 020EC0:BetterSkystoneCastle.esp
+EditorID: BSC_CropPoisons
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 02F44C:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 0516C8:Skyrim.esm
+    Count: 4

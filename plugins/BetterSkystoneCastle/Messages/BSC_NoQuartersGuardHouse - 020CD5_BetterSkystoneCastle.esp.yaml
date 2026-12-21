@@ -1,0 +1,7 @@
+FormKey: 020CD5:BetterSkystoneCastle.esp
+EditorID: BSC_NoQuartersGuardHouse
+Description:
+  TargetLanguage: English
+  Value: 'Guard House: this section has to be built first.'
+INAM: 0x00000000
+DisplayTime: 2

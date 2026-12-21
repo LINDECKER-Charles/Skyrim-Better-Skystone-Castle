@@ -1,0 +1,25 @@
+FormKey: 020D0F:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonLibrarian
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells books, and helps me study any skill at the desk of the library.
+
+
+    Wage: 15 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Librarian (Adelaisa Ranius)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

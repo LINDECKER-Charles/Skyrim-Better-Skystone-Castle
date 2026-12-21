@@ -1,0 +1,8 @@
+FormKey: 020CE7:BetterSkystoneCastle.esp
+EditorID: BSC_PageCaptain
+Name:
+  TargetLanguage: English
+  Value: Captain of the Guard (Areas Varro)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

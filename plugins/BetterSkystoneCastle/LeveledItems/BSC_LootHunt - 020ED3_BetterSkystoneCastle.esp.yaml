@@ -1,0 +1,19 @@
+FormKey: 020ED3:BetterSkystoneCastle.esp
+EditorID: BSC_LootHunt
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 10D9D3:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 10D9D1:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 0DB5D2:Skyrim.esm
+    Count: 2

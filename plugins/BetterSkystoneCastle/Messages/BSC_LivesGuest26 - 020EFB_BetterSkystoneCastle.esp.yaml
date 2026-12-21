@@ -1,0 +1,18 @@
+FormKey: 020EFB:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest26
+Description:
+  TargetLanguage: English
+  Value: Father Marius lives here, and pays 15 gold per day.
+Name:
+  TargetLanguage: English
+  Value: East Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

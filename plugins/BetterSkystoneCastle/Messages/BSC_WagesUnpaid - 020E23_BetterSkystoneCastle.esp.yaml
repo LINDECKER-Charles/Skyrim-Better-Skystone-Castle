@@ -1,0 +1,7 @@
+FormKey: 020E23:BetterSkystoneCastle.esp
+EditorID: BSC_WagesUnpaid
+Description:
+  TargetLanguage: English
+  Value: The staff is owed %.0f gold and will not work. The strongbox of the Company Hall is empty.
+INAM: 0x00000000
+DisplayTime: 2

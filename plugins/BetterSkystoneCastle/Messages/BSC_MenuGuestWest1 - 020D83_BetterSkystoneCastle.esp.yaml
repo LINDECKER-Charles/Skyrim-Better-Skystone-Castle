@@ -1,0 +1,40 @@
+FormKey: 020D83:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest1
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Livia Marcello, noble: 60 gold per day. Leaves a silver or gold ring every day.
+
+
+    Burzub gro-Shatur, miner: 20 gold per day. Leaves ore and charcoal every day.
+
+
+    Hjalda Frost-Step, pilgrim: 15 gold per day. Leaves cures and restoring potions every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: West Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Livia Marcello
+- Text:
+    TargetLanguage: English
+    Value: Burzub gro-Shatur
+- Text:
+    TargetLanguage: English
+    Value: Hjalda Frost-Step
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

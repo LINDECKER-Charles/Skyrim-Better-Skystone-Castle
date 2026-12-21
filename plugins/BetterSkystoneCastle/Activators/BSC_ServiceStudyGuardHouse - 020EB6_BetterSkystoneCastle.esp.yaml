@@ -1,0 +1,14 @@
+FormKey: 020EB6:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceStudyGuardHouse
+ObjectBounds:
+  First: -37, -36, -36
+  Second: 37, 36, 35
+Name:
+  TargetLanguage: English
+  Value: Training Ledger
+Model:
+  File: Lazz\BookSets\openbooknewA03.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Train

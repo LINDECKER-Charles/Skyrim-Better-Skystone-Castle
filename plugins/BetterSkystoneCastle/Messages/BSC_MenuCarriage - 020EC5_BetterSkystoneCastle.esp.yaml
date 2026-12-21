@@ -1,0 +1,46 @@
+FormKey: 020EC5:BetterSkystoneCastle.esp
+EditorID: BSC_MenuCarriage
+Description:
+  TargetLanguage: English
+  Value: >-
+    The carriage is ready. Any trip costs %.0f gold.
+
+
+    Where to?
+Name:
+  TargetLanguage: English
+  Value: Carriage Book
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Whiterun
+- Text:
+    TargetLanguage: English
+    Value: Solitude
+- Text:
+    TargetLanguage: English
+    Value: Markarth
+- Text:
+    TargetLanguage: English
+    Value: Riften
+- Text:
+    TargetLanguage: English
+    Value: Windhelm
+- Text:
+    TargetLanguage: English
+    Value: Morthal
+- Text:
+    TargetLanguage: English
+    Value: Dawnstar
+- Text:
+    TargetLanguage: English
+    Value: Falkreath
+- Text:
+    TargetLanguage: English
+    Value: Winterhold
+- Text:
+    TargetLanguage: English
+    Value: Leave

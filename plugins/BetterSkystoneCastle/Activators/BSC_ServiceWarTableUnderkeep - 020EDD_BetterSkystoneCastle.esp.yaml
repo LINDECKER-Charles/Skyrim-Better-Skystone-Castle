@@ -1,0 +1,14 @@
+FormKey: 020EDD:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceWarTableUnderkeep
+ObjectBounds:
+  First: -37, -36, -36
+  Second: 37, 36, 35
+Name:
+  TargetLanguage: English
+  Value: War Table
+Model:
+  File: Lazz\BookSets\openbooknew22.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Plan

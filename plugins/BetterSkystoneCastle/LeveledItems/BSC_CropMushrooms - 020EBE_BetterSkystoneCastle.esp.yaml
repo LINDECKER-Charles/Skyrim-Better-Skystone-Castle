@@ -1,0 +1,31 @@
+FormKey: 020EBE:BetterSkystoneCastle.esp
+EditorID: BSC_CropMushrooms
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 04DA00:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04DA20:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04DA22:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04DA23:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04DA24:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04DA25:Skyrim.esm
+    Count: 2

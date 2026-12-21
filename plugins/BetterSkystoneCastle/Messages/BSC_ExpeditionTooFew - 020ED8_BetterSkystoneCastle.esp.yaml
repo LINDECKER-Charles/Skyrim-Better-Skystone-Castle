@@ -1,0 +1,7 @@
+FormKey: 020ED8:BetterSkystoneCastle.esp
+EditorID: BSC_ExpeditionTooFew
+Description:
+  TargetLanguage: English
+  Value: 'Adventurers needed: %.0f. Ready to leave: %.0f. Contracts hang in the Company Hall.'
+INAM: 0x00000000
+DisplayTime: 2

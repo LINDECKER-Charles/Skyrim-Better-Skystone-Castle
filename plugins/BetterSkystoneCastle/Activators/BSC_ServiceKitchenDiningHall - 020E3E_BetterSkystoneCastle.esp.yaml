@@ -1,0 +1,14 @@
+FormKey: 020E3E:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceKitchenDiningHall
+ObjectBounds:
+  First: -37, -36, -36
+  Second: 37, 36, 35
+Name:
+  TargetLanguage: English
+  Value: Order Book
+Model:
+  File: Lazz\BookSets\openbook03.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

@@ -1,0 +1,8 @@
+FormKey: 020D04:BetterSkystoneCastle.esp
+EditorID: BSC_PageCanteen
+Name:
+  TargetLanguage: English
+  Value: Canteen Keeper (Virene Desele)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

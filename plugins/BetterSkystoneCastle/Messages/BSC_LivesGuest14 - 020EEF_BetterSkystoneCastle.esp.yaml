@@ -1,0 +1,18 @@
+FormKey: 020EEF:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest14
+Description:
+  TargetLanguage: English
+  Value: Ingrith lives here, and pays 40 gold per day.
+Name:
+  TargetLanguage: English
+  Value: West Room 5
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,33 @@
+FormKey: 020353:BetterSkystoneCastle.esp
+EditorID: BSC_MenuDecorHeraldry
+Description:
+  TargetLanguage: English
+  Value: What should the castle show?
+Name:
+  TargetLanguage: English
+  Value: Banners and shields
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: As built
+- Text:
+    TargetLanguage: English
+    Value: Red
+- Text:
+    TargetLanguage: English
+    Value: Blue
+- Text:
+    TargetLanguage: English
+    Value: Green
+- Text:
+    TargetLanguage: English
+    Value: Black
+- Text:
+    TargetLanguage: English
+    Value: None
+- Text:
+    TargetLanguage: English
+    Value: Leave

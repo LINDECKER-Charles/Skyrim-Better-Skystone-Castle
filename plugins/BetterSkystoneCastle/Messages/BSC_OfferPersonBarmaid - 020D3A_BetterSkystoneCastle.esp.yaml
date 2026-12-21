@@ -1,0 +1,25 @@
+FormKey: 020D3A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonBarmaid
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells food and drink at the bar of the Company Hall.
+
+
+    Wage: 10 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Barmaid (Kyan)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

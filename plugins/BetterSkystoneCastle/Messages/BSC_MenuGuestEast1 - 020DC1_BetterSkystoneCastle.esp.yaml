@@ -1,0 +1,40 @@
+FormKey: 020DC1:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast1
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Edmond Lavoie, enchanter: 35 gold per day. Leaves a soul gem every day.
+
+
+    Sigrunn, trapper: 20 gold per day. Leaves pelts, hides and tusks every day.
+
+
+    Swims-With-Lanterns, herbalist: 20 gold per day. Leaves common ingredients every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: East Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Edmond Lavoie
+- Text:
+    TargetLanguage: English
+    Value: Sigrunn
+- Text:
+    TargetLanguage: English
+    Value: Swims-With-Lanterns
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

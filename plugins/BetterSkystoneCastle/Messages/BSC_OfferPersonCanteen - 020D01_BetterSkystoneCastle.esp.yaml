@@ -1,0 +1,25 @@
+FormKey: 020D01:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonCanteen
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells food and drink in the Guard House.
+
+
+    Wage: 10 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Canteen Keeper (Virene Desele)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

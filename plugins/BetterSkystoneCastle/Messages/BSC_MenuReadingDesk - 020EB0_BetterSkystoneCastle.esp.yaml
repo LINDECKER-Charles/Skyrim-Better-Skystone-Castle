@@ -1,0 +1,24 @@
+FormKey: 020EB0:BetterSkystoneCastle.esp
+EditorID: BSC_MenuReadingDesk
+Description:
+  TargetLanguage: English
+  Value: One lesson a day, up to level 60.
+Name:
+  TargetLanguage: English
+  Value: Reading Desk
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Combat
+- Text:
+    TargetLanguage: English
+    Value: Magic
+- Text:
+    TargetLanguage: English
+    Value: Trades
+- Text:
+    TargetLanguage: English
+    Value: Leave

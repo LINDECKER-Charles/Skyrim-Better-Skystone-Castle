@@ -1,0 +1,25 @@
+FormKey: 020CFE:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonBaker
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells food and drink in the Dining Hall.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Baker (Arielle Dralor)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

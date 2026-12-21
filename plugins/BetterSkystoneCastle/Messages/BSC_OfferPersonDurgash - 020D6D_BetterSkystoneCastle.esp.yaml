@@ -1,0 +1,25 @@
+FormKey: 020D6D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonDurgash
+Description:
+  TargetLanguage: English
+  Value: >-
+    Raised in a stronghold, in heavy armor since childhood. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
+
+
+    Wage: 25 gold per day.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Berserker (Durgash gro-Khar)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,40 @@
+FormKey: 020DA9:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest4
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Tilvura Dralas, priest: 15 gold per day. Leaves blessed restoring potions every day.
+
+
+    Cassius Varo, merchant: 45 gold per day. Leaves a piece of jewelry every day.
+
+
+    Reeds-At-Dawn, fisher: 15 gold per day. Leaves the catch of the day every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: West Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Tilvura Dralas
+- Text:
+    TargetLanguage: English
+    Value: Cassius Varo
+- Text:
+    TargetLanguage: English
+    Value: Reeds-At-Dawn
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

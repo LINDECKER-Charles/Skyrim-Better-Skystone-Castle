@@ -1,0 +1,8 @@
+FormKey: 020D2F:BetterSkystoneCastle.esp
+EditorID: BSC_PageStableHand
+Name:
+  TargetLanguage: English
+  Value: Stable Hand (Larrius Rane)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

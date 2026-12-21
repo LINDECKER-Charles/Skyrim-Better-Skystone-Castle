@@ -1,0 +1,25 @@
+FormKey: 020D21:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonBlacksmith
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells weapons, armor and metals in the armory.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Blacksmith (Elyna Geles)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

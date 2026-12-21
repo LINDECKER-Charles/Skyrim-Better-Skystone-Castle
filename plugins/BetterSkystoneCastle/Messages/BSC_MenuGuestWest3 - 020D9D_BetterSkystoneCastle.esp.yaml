@@ -1,0 +1,40 @@
+FormKey: 020D9D:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest3
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Corentin Montclair, bard: 20 gold per day. Leaves a book of songs and tales every day.
+
+
+    Nirelle, alchemist: 30 gold per day. Leaves uncommon ingredients every day.
+
+
+    Holgar, farmer: 15 gold per day. Leaves a crate of vegetables every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: West Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Corentin Montclair
+- Text:
+    TargetLanguage: English
+    Value: Nirelle
+- Text:
+    TargetLanguage: English
+    Value: Holgar
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,25 @@
+FormKey: 020CBC:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonRampartGuardEast
+Description:
+  TargetLanguage: English
+  Value: >-
+    A guard to walk the east rampart, day and night.
+
+
+    Wage: %.0f gold per day.
+Name:
+  TargetLanguage: English
+  Value: Rampart Guard, East (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

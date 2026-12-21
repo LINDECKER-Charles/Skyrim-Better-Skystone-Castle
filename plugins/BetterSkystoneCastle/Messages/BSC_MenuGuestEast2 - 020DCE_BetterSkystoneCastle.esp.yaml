@@ -1,0 +1,40 @@
+FormKey: 020DCE:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast2
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Caranwe, mage: 35 gold per day. Leaves a scroll every day.
+
+
+    Drusilla Terent, tailor: 25 gold per day. Leaves leather and strips every day.
+
+
+    Dar'vasha, caravaneer: 35 gold per day. Leaves moon sugar every day.
+
+
+    The rent goes to the strongbox, and the gifts to the sideboard on the other side of the stairs.
+Name:
+  TargetLanguage: English
+  Value: East Room 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Caranwe
+- Text:
+    TargetLanguage: English
+    Value: Drusilla Terent
+- Text:
+    TargetLanguage: English
+    Value: Dar'vasha
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

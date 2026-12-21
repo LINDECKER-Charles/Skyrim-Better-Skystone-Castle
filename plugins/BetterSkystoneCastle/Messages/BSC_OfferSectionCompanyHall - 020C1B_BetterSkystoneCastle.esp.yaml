@@ -1,0 +1,22 @@
+FormKey: 020C1B:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionCompanyHall
+Description:
+  TargetLanguage: English
+  Value: >-
+    The old baths under the throne room are sealed. The masons would drain them and fit out a hall where people come to be hired.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Company Hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

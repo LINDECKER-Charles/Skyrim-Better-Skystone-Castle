@@ -1,0 +1,7 @@
+FormKey: 020EC6:BetterSkystoneCastle.esp
+EditorID: BSC_CannotTravel
+Description:
+  TargetLanguage: English
+  Value: I cannot travel in a fight, or with such a heavy load.
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,25 @@
+FormKey: 020378:BetterSkystoneCastle.esp
+EditorID: BSC_OfferDecorPottery
+Description:
+  TargetLanguage: English
+  Value: >-
+    Urns, vases, baskets, and pots with what grows in them.
+
+
+    Once yours, this ledger changes them in the whole castle at once.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Pottery and baskets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now
