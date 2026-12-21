@@ -9,6 +9,6 @@
 | Role | Optional runtime dependency (with SKSE64): only the mod configuration menu needs it |
 | What we use | Our menu script extends `SKI_ConfigBase`, and its quest alias runs `SKI_PlayerLoadGameAlias`. Nothing of its files is shipped |
 | Patch strategy | Require only. `scripts/Stubs/SKI_ConfigBase.psc` declares the few members we call; it is written for this repository, imported by the compiler and never compiled itself |
-| Compatibility | Without SkyUI the menu script does not load; the hall and its patches work the same |
+| Compatibility | Without SkyUI the menu script does not load; the hall, its patches and the [castle works](../CASTLE-WORKS.md) work the same |
 | Credit text | SkyUI team: SkyUI |
 | Status | integrated, not tested in game yet |
