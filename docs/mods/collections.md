@@ -46,6 +46,7 @@ Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 | `BSC_<TAG>_Items` | Form list: the collectibles |
 | `BSC_<TAG>_Pieces` | Form list: the placed pieces, **in the same order** |
 | `BSC_<TAG>_Chest`, `BSC_<TAG>_Register` | Placed chest and register |
+| `BSC_<TAG>_ChestSpot` | Marker linked to the chest: the chest moves to it when the player enters |
 | `BSC_<TAG>_<item>`, `BSC_<TAG>_<item>Spot` | Two activators per collectible: the piece and its empty spot |
 
 ## Layout
@@ -63,6 +64,8 @@ two books), and every medallion can be reached from the floor.
 | Back wall | Unique Treasures: weapons | Unique Treasures: ships | Skyshard map |
 
 **Move a piece together with its medallion**: they are two separate references.
+
+**Move a chest together with its marker**: a save remembers where the chest stood, only the marker can move it afterwards.
 
 **Never delete a placed piece in the Creation Kit**: it leaves its form list, every following pair shifts by one and the
 chest shows the wrong objects. Move it out of sight instead. `sync.ps1` and `check-repo.ps1` refuse a plugin whose lists

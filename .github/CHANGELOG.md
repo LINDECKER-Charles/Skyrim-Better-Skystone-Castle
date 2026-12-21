@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The cells of the plugins were ignored by git: a clone rebuilt an empty hall. `check-repo.ps1` now refuses ignored plugin sources.
+- Collection chests stayed where an earlier save had seen them, one of them inside a planter: they now return to a marker.
+- Followers appeared behind the door of the hall and fell: the arrival point is further inside. Not confirmed in game yet.
 
 ### Changed
 
