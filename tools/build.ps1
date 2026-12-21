@@ -59,7 +59,8 @@ function Build-Scripts {
     $vanilla = Initialize-VanillaSources
     if (-not (Test-Path -LiteralPath $layout.WorkScripts)) { New-Item -ItemType Directory -Path $layout.WorkScripts | Out-Null }
 
-    $imports = ($layout.PapyrusSource, $vanilla) -join ';'
+    # Stubs only declare members of other mods' scripts: imported, never compiled, so none of them can end up in Data.
+    $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, $vanilla) -join ';'
     & $settings.papyrusCompilerPath $layout.PapyrusSource `
         "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$($layout.WorkScripts)" -all
     if ($LASTEXITCODE -ne 0) { throw "PapyrusCompiler failed with exit code $LASTEXITCODE." }

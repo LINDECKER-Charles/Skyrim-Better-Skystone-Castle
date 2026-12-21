@@ -1,0 +1,29 @@
+FormKey: 000864:BetterSkystoneCastle.esp
+EditorID: BSC_ConfigMenuQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_ConfigMenu
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Exhibits
+      Object: 000863:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PreviewAll
+      Object: 000862:BetterSkystoneCastle.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000864:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: SKI_PlayerLoadGameAlias
+Flags:
+- StartGameEnabled
+- 0x10
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

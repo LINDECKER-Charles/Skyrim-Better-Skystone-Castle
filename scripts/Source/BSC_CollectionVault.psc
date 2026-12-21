@@ -9,6 +9,11 @@ FormList Property Items Auto
 
 Bool ShowingMissing = False
 
+Event OnCellAttach()
+	BSC_Hall.SignUp(Self)
+	Refresh()
+EndEvent
+
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Int Index = Items.Find(akBaseItem)
 	If Index >= 0
@@ -68,15 +73,20 @@ Bool Function ToggleMissing()
 EndFunction
 
 Function Refresh()
+	Bool Everything = ShowsEverything()
 	Int Index = Items.GetSize()
 	While Index > 0
 		Index -= 1
-		ShowPiece(Index, IsShown(Items.GetAt(Index)))
+		ShowPiece(Index, Everything || GetItemCount(Items.GetAt(Index)) > 0)
 	EndWhile
 EndFunction
 
 Bool Function IsShown(Form akItem)
-	Return ShowingMissing || GetItemCount(akItem) > 0
+	Return GetItemCount(akItem) > 0 || ShowsEverything()
+EndFunction
+
+Bool Function ShowsEverything()
+	Return ShowingMissing || BSC_Hall.IsPreviewing()
 EndFunction
 
 Function ShowPiece(Int aiIndex, Bool abShow)
