@@ -1,0 +1,22 @@
+FormKey: 020096:BetterSkystoneCastle.esp
+EditorID: BSC_OfferBannersBlack
+Description:
+  TargetLanguage: English
+  Value: >-
+    Fourteen black banners of Skystone.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Black banners
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

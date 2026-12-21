@@ -1,0 +1,31 @@
+FormKey: 02008E:BetterSkystoneCastle.esp
+EditorID: BSC_MenuCarpets
+Description:
+  TargetLanguage: English
+  Value: >-
+    Which carpets should lie in the Collection Hall?
+
+
+    A style is paid for once. After that you can switch back to it whenever you like.
+Name:
+  TargetLanguage: English
+  Value: Carpets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Red
+- Text:
+    TargetLanguage: English
+    Value: Blue
+- Text:
+    TargetLanguage: English
+    Value: Green
+- Text:
+    TargetLanguage: English
+    Value: None
+- Text:
+    TargetLanguage: English
+    Value: Leave

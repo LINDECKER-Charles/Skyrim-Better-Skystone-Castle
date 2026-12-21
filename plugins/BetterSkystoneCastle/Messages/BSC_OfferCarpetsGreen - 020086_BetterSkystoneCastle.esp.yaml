@@ -1,0 +1,22 @@
+FormKey: 020086:BetterSkystoneCastle.esp
+EditorID: BSC_OfferCarpetsGreen
+Description:
+  TargetLanguage: English
+  Value: >-
+    Five green carpets for the Collection Hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Green carpets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

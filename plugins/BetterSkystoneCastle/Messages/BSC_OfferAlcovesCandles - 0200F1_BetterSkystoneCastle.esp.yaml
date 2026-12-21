@@ -1,0 +1,22 @@
+FormKey: 0200F1:BetterSkystoneCastle.esp
+EditorID: BSC_OfferAlcovesCandles
+Description:
+  TargetLanguage: English
+  Value: >-
+    Eight wrought iron candelabras.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Candelabras
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

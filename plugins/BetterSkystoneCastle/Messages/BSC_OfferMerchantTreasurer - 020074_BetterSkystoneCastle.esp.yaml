@@ -1,0 +1,22 @@
+FormKey: 020074:BetterSkystoneCastle.esp
+EditorID: BSC_OfferMerchantTreasurer
+Description:
+  TargetLanguage: English
+  Value: >-
+    Mirabeth offers to keep the treasury, and to trade in jewels.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Treasurer (Mirabeth)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,22 @@
+FormKey: 02007D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferCarpetsBlue
+Description:
+  TargetLanguage: English
+  Value: >-
+    Five blue carpets for the Collection Hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Blue carpets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

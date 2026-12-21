@@ -1,0 +1,22 @@
+FormKey: 020006:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionDiningHall
+Description:
+  TargetLanguage: English
+  Value: >-
+    The dining hall was never finished. The masons are ready to start.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Dining Hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

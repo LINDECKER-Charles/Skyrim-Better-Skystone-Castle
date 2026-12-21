@@ -1,0 +1,13 @@
+FormKey: 020019:BetterSkystoneCastle.esp
+EditorID: BSC_BoardsUnderkeep
+ObjectBounds:
+  First: -4, -125, -66
+  Second: 4, 125, 79
+Name:
+  TargetLanguage: English
+  Value: Underkeep
+Model:
+  File: Dungeons\Mines\Clutter\MineWoodplanks04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Build

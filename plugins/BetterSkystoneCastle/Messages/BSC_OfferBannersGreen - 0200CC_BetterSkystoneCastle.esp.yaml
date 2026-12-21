@@ -1,0 +1,22 @@
+FormKey: 0200CC:BetterSkystoneCastle.esp
+EditorID: BSC_OfferBannersGreen
+Description:
+  TargetLanguage: English
+  Value: >-
+    Fourteen green banners of Skystone.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Green banners
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

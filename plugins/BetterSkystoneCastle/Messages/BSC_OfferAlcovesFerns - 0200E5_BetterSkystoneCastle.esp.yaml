@@ -1,0 +1,22 @@
+FormKey: 0200E5:BetterSkystoneCastle.esp
+EditorID: BSC_OfferAlcovesFerns
+Description:
+  TargetLanguage: English
+  Value: >-
+    Eight ferns in glazed pots.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Glazed ferns
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

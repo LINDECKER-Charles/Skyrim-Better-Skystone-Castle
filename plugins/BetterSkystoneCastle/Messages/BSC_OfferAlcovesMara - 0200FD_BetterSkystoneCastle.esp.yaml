@@ -1,0 +1,22 @@
+FormKey: 0200FD:BetterSkystoneCastle.esp
+EditorID: BSC_OfferAlcovesMara
+Description:
+  TargetLanguage: English
+  Value: >-
+    Eight statues of Mara.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Statues of Mara
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

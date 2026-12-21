@@ -1,0 +1,13 @@
+FormKey: 02004B:BetterSkystoneCastle.esp
+EditorID: BSC_BoardsJail
+ObjectBounds:
+  First: -4, -125, -66
+  Second: 4, 125, 79
+Name:
+  TargetLanguage: English
+  Value: Jail
+Model:
+  File: Dungeons\Mines\Clutter\MineWoodplanks04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Build

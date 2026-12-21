@@ -1,0 +1,22 @@
+FormKey: 020043:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionGatehouse
+Description:
+  TargetLanguage: English
+  Value: >-
+    The gatehouse stands empty.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gatehouse
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now
