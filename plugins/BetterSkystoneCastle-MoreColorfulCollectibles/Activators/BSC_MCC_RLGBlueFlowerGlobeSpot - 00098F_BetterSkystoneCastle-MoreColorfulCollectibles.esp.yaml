@@ -14,13 +14,29 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, 0
+  Second: 14, 14, 29
 Name:
   TargetLanguage: English
   Value: Blue Flower Globe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\BlueMountainFlowerClutter.nif
+  AlternateTextures:
+  - Name: MountainFlowerRed
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MountainFlowerRed
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MountainFlowerRed
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: MountainFlowerRed
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: MountainFlowerRed
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

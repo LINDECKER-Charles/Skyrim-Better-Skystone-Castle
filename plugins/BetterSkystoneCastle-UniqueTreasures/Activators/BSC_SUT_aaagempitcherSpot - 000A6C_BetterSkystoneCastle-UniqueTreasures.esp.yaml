@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -12, -12, 0
+  Second: 12, 11, 35
 Name:
   TargetLanguage: English
   Value: Gemstone Pitcher
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\common\gemsgoldenpitcher.nif
+  AlternateTextures:
+  - Name: TGPitcher:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TGPitcher:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: TGPitcher:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

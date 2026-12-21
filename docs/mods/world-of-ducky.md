@@ -16,4 +16,4 @@
 ## On display
 
 - 47 ducks.
-- Place in the hall: west side, bay 5: tiered benches.
+- Place in the hall: first chapel on the left.

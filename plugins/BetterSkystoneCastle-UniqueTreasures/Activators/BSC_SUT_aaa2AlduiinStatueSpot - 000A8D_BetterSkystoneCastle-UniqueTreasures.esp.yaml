@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -29, -36, -23
+  Second: 28, 32, 55
 Name:
   TargetLanguage: English
   Value: Alduin Statue
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\Alduinstatue.nif
+  AlternateTextures:
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: base_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: alduin
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

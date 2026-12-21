@@ -33,8 +33,18 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 EndEvent
 
 Function Prepare()
+	BSC_Hall.BringPlayerBack()
+	ReturnToSpot()
 	BSC_Hall.SignUp(Self)
 	Refresh()
+EndFunction
+
+; A save keeps the chest where it first met it. The linked marker is where the installed version of the hall wants it.
+Function ReturnToSpot()
+	ObjectReference Spot = GetLinkedRef()
+	If Spot && GetDistance(Spot) > 1.0
+		MoveTo(Spot)
+	EndIf
 EndFunction
 
 Int Function GetCollectionSize()

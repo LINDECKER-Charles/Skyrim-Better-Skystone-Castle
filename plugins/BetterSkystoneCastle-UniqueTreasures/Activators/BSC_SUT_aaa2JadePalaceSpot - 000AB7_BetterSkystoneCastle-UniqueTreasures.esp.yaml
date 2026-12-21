@@ -14,13 +14,52 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -21, -24, -4
+  Second: 41, 31, 24
 Name:
   TargetLanguage: English
   Value: Jade Palace
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\jade\Jadepalace.nif
+  AlternateTextures:
+  - Name: TG01DibellaStatue:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TG01DibellaStatue:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: s
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: s1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: s3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: s4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: s5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: s6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: s7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: s8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: s9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: s10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: s11
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

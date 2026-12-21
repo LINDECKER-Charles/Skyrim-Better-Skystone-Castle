@@ -14,13 +14,20 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -7, -6, -3
+  Second: 8, 35, 7
 Name:
   TargetLanguage: English
   Value: Butterfly Sword
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\butterfly.nif
+  AlternateTextures:
+  - Name: Scb
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SteelDagger:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

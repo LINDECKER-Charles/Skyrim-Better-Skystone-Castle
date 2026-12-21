@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -18, -14, -2
+  Second: 17, 14, 34
 Name:
   TargetLanguage: English
   Value: Falmer Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\falmerStatueFigurine.nif
+  AlternateTextures:
+  - Name: SUTFalmerStatue1
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

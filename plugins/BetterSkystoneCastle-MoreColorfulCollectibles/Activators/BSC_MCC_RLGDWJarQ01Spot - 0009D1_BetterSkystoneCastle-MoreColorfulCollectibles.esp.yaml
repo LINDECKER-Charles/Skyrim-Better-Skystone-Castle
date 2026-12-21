@@ -14,13 +14,53 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Dwarven Warrier in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\dwarfinjarClutter.nif
+  AlternateTextures:
+  - Name: TamiraPlant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: curaiss
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: helmet
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Shield
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: arms
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: sword
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: scabbard
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: boots
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: shrub
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: soil02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: rocks
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: shrooms
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -4, -4, -1
+  Second: 4, 4, 9
 Name:
   TargetLanguage: English
   Value: Golden Inkwell
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\common\uniqueinkwell01.nif
+  AlternateTextures:
+  - Name: InkWell:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

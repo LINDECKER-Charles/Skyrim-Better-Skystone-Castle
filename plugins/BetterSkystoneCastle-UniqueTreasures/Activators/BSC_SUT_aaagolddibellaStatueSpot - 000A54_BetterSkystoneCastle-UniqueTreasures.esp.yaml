@@ -14,13 +14,19 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -11, -9, -1
+  Second: 10, 12, 73
 Name:
   TargetLanguage: English
   Value: Golden Dibella Statue
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\Golddibellastatue.nif
+  AlternateTextures:
+  - Name: TG01DibellaStatue:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TG01DibellaStatue:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

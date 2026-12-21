@@ -14,13 +14,35 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Spriggan in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\SpriginJarCLutter.nif
+  AlternateTextures:
+  - Name: bush01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: bush02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Jar
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: spriggan
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

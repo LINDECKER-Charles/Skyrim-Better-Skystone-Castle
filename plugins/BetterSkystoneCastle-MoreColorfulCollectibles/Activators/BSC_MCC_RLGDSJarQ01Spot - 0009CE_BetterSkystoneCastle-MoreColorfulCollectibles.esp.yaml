@@ -14,13 +14,29 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Dwarven Spider in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\DwarvenSpiderJarClutter.nif
+  AlternateTextures:
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: spider
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: plant02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -14,13 +14,20 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -19, -40, -3
+  Second: 19, 106, 3
 Name:
   TargetLanguage: English
   Value: Executioner's Great Axe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\1stpersondoubesisdedexecutioneraxe.nif
+  AlternateTextures:
+  - Name: Axe:0_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Axe:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

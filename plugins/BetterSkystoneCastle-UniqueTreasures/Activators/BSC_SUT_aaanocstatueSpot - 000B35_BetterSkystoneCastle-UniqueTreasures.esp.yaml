@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -17, -8, -1
+  Second: 14, 11, 62
 Name:
   TargetLanguage: English
   Value: Nocturnal Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\nocturnalstatue.nif
+  AlternateTextures:
+  - Name: BSX
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TG01DibellaStatue:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: TG01DibellaStatue:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -14,13 +14,23 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, 0
+  Second: 14, 14, 28
 Name:
   TargetLanguage: English
   Value: Deathbell Globe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\DeathbellClutter.nif
+  AlternateTextures:
+  - Name: Deathbell
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Deathbell
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Deathbell
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -7, -12, -5
+  Second: 8, 11, 7
 Name:
   TargetLanguage: English
   Value: Frost Atronach Doll
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: _byoh\clutter\doll\update2\frostatronachdoll.nif
+  AlternateTextures:
+  - Name: Doll:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

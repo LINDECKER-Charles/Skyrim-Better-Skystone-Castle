@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -31, -32, -1
+  Second: 43, 71, 76
 Name:
   TargetLanguage: English
   Value: Frost Dragon Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\frostdragonfigurine.nif
+  AlternateTextures:
+  - Name: BSX
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TG01DibellaStatue:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: TG01DibellaStatue:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

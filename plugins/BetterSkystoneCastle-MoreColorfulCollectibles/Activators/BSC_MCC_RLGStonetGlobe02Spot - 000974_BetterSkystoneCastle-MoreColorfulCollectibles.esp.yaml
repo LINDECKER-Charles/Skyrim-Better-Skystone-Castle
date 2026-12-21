@@ -14,13 +14,16 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, 0
+  Second: 14, 14, 28
 Name:
   TargetLanguage: English
   Value: Stone Globe 02
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\dragoneyeClutter02.nif
+  AlternateTextures:
+  - Name: Sphere001
+    NewTexture: 000897:BetterSkystoneCastle.esp
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

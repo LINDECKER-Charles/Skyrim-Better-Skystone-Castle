@@ -14,13 +14,28 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -7, -1
+  Second: 6, 9, 12
 Name:
   TargetLanguage: English
   Value: Oculy
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\penitucky.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: GeneralTulius
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: HelmetLight
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: ImperialShield:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: ImperialSword:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

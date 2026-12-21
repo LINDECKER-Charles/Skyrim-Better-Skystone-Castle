@@ -14,13 +14,19 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -4, -9, -3
+  Second: 4, 28, 3
 Name:
   TargetLanguage: English
   Value: Oblivion Dagger
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\1stpersonoblidagger.nif
+  AlternateTextures:
+  - Name: Scb
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WeaponDagger
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

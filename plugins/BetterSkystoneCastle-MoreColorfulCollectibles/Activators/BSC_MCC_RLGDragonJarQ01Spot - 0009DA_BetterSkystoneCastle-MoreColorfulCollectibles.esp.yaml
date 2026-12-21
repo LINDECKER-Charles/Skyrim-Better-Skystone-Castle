@@ -14,13 +14,83 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Dragon in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\DragonInJarClutter.nif
+  AlternateTextures:
+  - Name: bush
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: dragon
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: cabbage
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: cabbage02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: cabbage03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: wheat
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: wheat02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: wheat03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: wheat04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: wheat05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: cabbage04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: cabbage05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: bush02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: bush03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: house01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: house02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: house03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: house04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: house05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: house06
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: house07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: house08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

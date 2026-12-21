@@ -14,13 +14,68 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, 0
+  Second: 14, 14, 28
 Name:
   TargetLanguage: English
   Value: Floating Amethyst Globe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\AmethystClutter.nif
+  AlternateTextures:
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

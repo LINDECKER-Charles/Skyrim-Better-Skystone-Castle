@@ -14,13 +14,68 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Wolves in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\testwolfjarClutter.nif
+  AlternateTextures:
+  - Name: shrub01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: shrub02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: wolves01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: wolves02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: wolves03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: wolves04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: BoneMealPile01:53
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: BoneMealBowl01:56
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :78
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: :81
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :103
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: :106
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :128
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: :131
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: :153
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: :156
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 22
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

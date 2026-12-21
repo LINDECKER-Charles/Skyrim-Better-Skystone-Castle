@@ -24,8 +24,8 @@ Lighting:
     Scale: 1
   FogFarColor: '#00595F66'
   FogMax: 1
-  LightFadeBegin: 3000
-  LightFadeEnd: 3500
+  LightFadeBegin: 5000
+  LightFadeEnd: 5600
   Inherits:
   - DirectionalColor
   - FogColor
@@ -55,12 +55,895 @@ Persistent:
         Name: Pieces
         Object: 00080A:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 000807:BetterSkystoneCastle.esp
-  Scale: 0.85
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000980:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
-    Position: -660, 302, 0
-    Rotation: 0, 0, 4.712389
+    Position: 7466, 9870, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 00089D:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000980:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_HPL_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 7466, 9870, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7286.3633, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7201.025, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080F:BetterSkystoneCastle-LovecraftBooks.esp
+  Placement:
+    Position: 7505.0273, 9390.902, 8295.184
+    Rotation: -0.3875967, -0.36136714, -0.7137244
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000811:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7286.3633, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000813:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7561.7915, 9027.583, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B0:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000815:BetterSkystoneCastle-LovecraftBooks.esp
+  Placement:
+    Position: 7342.9346, 9391.005, 8295.104
+    Rotation: -0.3875967, 0.36136714, 0.7137244
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B2:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000817:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7566.2695, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B4:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000819:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7740.841, 9916.4375, 8295.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7207.506, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7125.6074, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9310.253, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000821:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7049.0596, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000823:BetterSkystoneCastle-LovecraftBooks.esp
+  Placement:
+    Position: 7505.0654, 9552.995, 8295.104
+    Rotation: 0.3875967, -0.36136714, -2.4278684
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C0:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000825:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7284.943, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C2:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000827:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9641.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C4:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000829:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5625, 9248.159, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082B:BetterSkystoneCastle-LovecraftBooks.esp
+  Placement:
+    Position: 7342.9727, 9553.098, 8295.184
+    Rotation: 0.3875967, 0.36136714, 2.4278684
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7798.3633, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9281.304, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000831:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7163.882, 9916.417, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000833:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7757.0044, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D0:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000835:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7246.9346, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D2:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000837:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7049.7915, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D4:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000839:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7246.9346, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7207.506, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7168.077, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7128.649, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000841:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7089.22, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000843:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7797.6167, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E0:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000845:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7798.3633, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E2:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000847:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7758.9346, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E4:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000849:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7719.506, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7087.3335, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7614.9634, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7168.077, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000851:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7128.649, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000853:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7089.22, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F0:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000855:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7049.7915, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F2:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000857:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7792.2285, 9916.4375, 8295.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F4:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000859:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7601.22, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F6:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7758.9346, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F8:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7719.506, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009FA:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7680.077, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009FC:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000861:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7640.649, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009FE:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000863:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7680.077, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000A00:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000865:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7242.984, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A02:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000867:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7640.649, 9114.862, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000A04:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000869:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9339.202, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A06:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5625, 9172.499, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A08:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9710.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0A:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7606.882, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0C:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000871:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7650.1875, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0E:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000873:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5625, 9096.838, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A10:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000875:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9606.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A12:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000877:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7282.7446, 9916.411, 8295.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A14:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000879:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7054.9434, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A16:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00087B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7104.984, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A18:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00087D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7202.156, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A1A:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00087F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7240.4297, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A1C:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000881:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9675.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A1E:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000883:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9744.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A20:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000885:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9813.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A22:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000887:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7663.6577, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A24:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000889:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7712.3516, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A26:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00088B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7601.22, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000A28:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00088D:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5625, 9134.668, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2A:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00088F:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7155.025, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2C:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000891:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9848.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2E:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000893:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7693.4937, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A30:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000895:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.5146, 9779.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A32:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000897:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 6979.579, 9210.329, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A34:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000899:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7561.7915, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000A36:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00089B:BetterSkystoneCastle-LovecraftBooks.esp
+  Scale: 1.55
+  Placement:
+    Position: 7563.5757, 9916.417, 8290.253
+    Rotation: -1.5707964, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A38:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_HPL_Register
   SkyrimMajorRecordFlags:
@@ -87,1769 +970,1337 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   Placement:
-    Position: -654, 218, 90.6
-    Rotation: 0, 0, -1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A4:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, -112.7166, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A7:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 999.2834, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008AA:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00080F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -385.95007, -190.4969, 103.18382
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 0008AD:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000811:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 87.950066, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B0:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000813:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, -63.383266, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B3:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000815:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -637.9501, -190.54324, 103.10356
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B6:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000817:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 405.45007, 119.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008B9:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000819:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 581.4501, 161.44637
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008BC:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, -63.383266, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008BF:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 423.95007, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C2:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00081F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 996.0417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C5:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000821:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 624.61676, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008C8:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000823:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -469.95007, -190.54324, 103.10356
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 0008CB:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000825:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 1048.6167, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008CE:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000827:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1051.5417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D1:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000829:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 938.81494, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D4:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -553.9501, -190.4969, 103.18382
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 0008D7:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 24.616732, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008DA:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00082F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 962.3683, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008DD:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000831:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, 448.61673, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E0:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000833:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 575.2834, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E3:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000835:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, -88.049934, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E6:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000837:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -0.049934387, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008E9:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000839:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 112.61673, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008EC:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -112.7166, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008EF:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -88.049934, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F2:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00083F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -63.383266, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F5:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000841:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -24.7166, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008F8:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000843:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 599.9501, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FB:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000845:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, -24.7166, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 0008FE:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000847:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, -0.049934387, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000901:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000849:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, 24.616732, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000904:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 399.2834, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000907:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 442.45007, 119.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00090A:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00084F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, -24.7166, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00090D:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000851:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, -0.049934387, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000910:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000853:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 24.616732, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000913:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000855:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 63.283398, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000916:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000857:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 618.4501, 161.44637
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000919:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000859:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -88.049934, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00091C:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 63.283398, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00091F:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 87.950066, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000922:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00085F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 112.61673, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000925:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000861:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, -112.7166, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000928:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000863:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 63.283398, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00092B:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000865:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 1023.9501, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00092E:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000867:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 87.950066, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000931:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000869:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1014.5417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000934:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00086B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 1136.6167, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000937:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00086D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1102.5417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00093A:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00086F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 448.61673, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00093D:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000871:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 493.45007, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000940:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000873:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 1087.2834, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000943:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000875:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1033.0417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000946:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000877:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.03955, 581.4501, 76.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000949:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000879:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.03955, 618.4501, 76.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00094C:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00087B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.03955, 917.4501, 161.44637
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00094F:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00087D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 493.45007, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000952:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00087F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 530.4501, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000955:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000881:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1084.0417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000958:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000883:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1121.0417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00095B:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000885:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 917.2917, 70.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00095E:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000887:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 493.45007, 119.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000961:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000889:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 530.4501, 119.446365
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000964:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00088B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, 112.61673, 72.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000967:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00088D:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 1111.9501, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00096A:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00088F:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.03955, 954.4501, 161.44637
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00096D:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000891:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 954.2917, 70.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000970:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000893:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0566, 530.4501, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000973:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000895:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.08716, 1139.5417, 113.663086
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000976:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000897:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.04565, 912.23834, 115.94689
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 000979:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 000899:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, 399.2834, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
-  FormKey: 00097C:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 536873984
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  - 0x20000000
-  Base: 00089B:BetterSkystoneCastle-LovecraftBooks.esp
-  Placement:
-    Position: -733.0432, 423.95007, 157.94688
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7386, 9865, 8282.6
 Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 000801:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, -88, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 000802:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 0, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 000803:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 88, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 000804:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000981:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 03A4C0:Dragonborn.esm
   Placement:
-    Position: -386, -192, 0
-    Rotation: 0, 0, 3.1415927
+    Position: 7504, 9392, 8192
+    Rotation: 0, 0, -0.7853982
 - MutagenObjectType: PlacedObject
-  FormKey: 000805:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000982:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 03A4BF:Dragonborn.esm
   Placement:
-    Position: -470, -192, 0
-    Rotation: 0, 0, 3.1415927
+    Position: 7504, 9552, 8192
+    Rotation: 0, 0, -2.3561945
 - MutagenObjectType: PlacedObject
-  FormKey: 000806:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000983:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 03A4C1:Dragonborn.esm
   Placement:
-    Position: -554, -192, 0
-    Rotation: 0, 0, 3.1415927
+    Position: 7344, 9552, 8192
+    Rotation: 0, 0, 2.3561945
 - MutagenObjectType: PlacedObject
-  FormKey: 000807:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000984:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 03A4BE:Dragonborn.esm
   Placement:
-    Position: -638, -192, 0
+    Position: 7344, 9392, 8192
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000985:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000808:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000986:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000987:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000988:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000989:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098A:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098C:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098D:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098E:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000992:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000994:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7607.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000996:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7752.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000997:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000998:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00099A:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7095.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00099C:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 7240.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00099D:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9143.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00099E:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9143.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00099F:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9288.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A0:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9288.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A1:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9655.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A2:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9655.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A3:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9800.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A4:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00A8F1:HearthFires.esm
+  Scale: 0.9
+  Placement:
+    Position: 6979.65, 9800.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A5:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 026C97:Dragonborn.esm
   Placement:
-    Position: -654, 218, 0
-    Rotation: 0, 0, 4.712389
+    Position: 7386, 9865, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 00089E:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 424, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 00089F:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 512, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A0:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 600, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A1:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 936, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A2:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 1024, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A3:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 0C29DB:Skyrim.esm
-  Placement:
-    Position: -730, 1112, 0
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 0008A6:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009A7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008A5:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008A4:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009A6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -112.666664, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7286.3633, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A9:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009A9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008A8:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008A7:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009A8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 999.3333, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7201.025, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AC:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009AB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008AB:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.31088084
   EnableParent:
-    Reference: 0008AA:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009AA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -386, -191.7, 101.6
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
+    Position: 7505.0273, 9390.902, 8295.184
+    Rotation: -0.3875967, -0.36136714, -0.7137244
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AF:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009AD:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008AE:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008AD:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009AC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 88, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7286.3633, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B2:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009AF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B1:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008B0:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009AE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -63.333332, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7561.7915, 9027.583, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B5:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009B1:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B4:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.31088084
   EnableParent:
-    Reference: 0008B3:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009B0:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -638, -191.7, 101.6
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
+    Position: 7342.9346, 9391.005, 8295.104
+    Rotation: -0.3875967, 0.36136714, 0.7137244
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B8:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009B3:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008B7:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008B6:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009B2:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 405.5, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7566.2695, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BB:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009B5:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008BA:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008B9:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009B4:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 581.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7740.841, 9916.4375, 8295.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BE:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009B7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008BD:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008BC:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009B6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -63.333332, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7207.506, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C1:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009B9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C0:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008BF:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009B8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 424, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7125.6074, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C4:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009BB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C3:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008C2:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009BA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 996.25, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9310.253, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C7:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009BD:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C6:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008C5:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009BC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 624.6667, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7049.0596, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CA:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009BF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008C9:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.31088084
   EnableParent:
-    Reference: 0008C8:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009BE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -470, -191.7, 101.6
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
+    Position: 7505.0654, 9552.995, 8295.104
+    Rotation: 0.3875967, -0.36136714, -2.4278684
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CD:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009C1:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008CC:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008CB:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009C0:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1048.6666, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7284.943, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D0:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009C3:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008CF:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008CE:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009C2:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1051.75, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9641.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D3:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009C5:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D2:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008D1:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009C4:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 938.86487, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5625, 9248.159, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D6:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009C7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D5:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.31088084
   EnableParent:
-    Reference: 0008D4:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009C6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -554, -191.7, 101.6
-    Rotation: 0.5235988, 6.123234E-17, 3.1415927
+    Position: 7342.9727, 9553.098, 8295.184
+    Rotation: 0.3875967, 0.36136714, 2.4278684
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D9:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009C9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008D8:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008D7:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009C8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 24.666666, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7798.3633, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DC:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009CB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008DB:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008DA:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009CA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 962.5766, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9281.304, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DF:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009CD:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008DE:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008DD:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009CC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 448.66666, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7163.882, 9916.417, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E2:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009CF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E1:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008E0:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009CE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 575.3333, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7757.0044, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E5:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009D1:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E4:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008E3:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009D0:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -88, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7246.9346, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E8:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009D3:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008E7:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008E6:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009D2:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 3.0016226E-15, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7049.7915, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EB:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009D5:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008EA:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008E9:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009D4:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 112.666664, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7246.9346, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EE:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009D7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008ED:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008EC:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009D6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -112.666664, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7207.506, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F1:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009D9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F0:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008EF:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009D8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -88, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7168.077, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F4:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009DB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F3:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008F2:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009DA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -63.333332, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7128.649, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F7:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009DD:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F6:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008F5:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009DC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -24.666666, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7089.22, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FA:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009DF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008F9:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008F8:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009DE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 600, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7797.6167, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FD:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009E1:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008FC:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008FB:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009E0:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -24.666666, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7798.3633, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000900:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009E3:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 0008FF:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 0008FE:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009E2:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 3.0016226E-15, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7758.9346, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000903:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009E5:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000902:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000901:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009E4:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 24.666666, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7719.506, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000906:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009E7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000905:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000904:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009E6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 399.33334, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7087.3335, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000909:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009E9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000908:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000907:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009E8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 442.5, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7614.9634, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00090C:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009EB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00090B:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00090A:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009EA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -24.666666, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7168.077, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00090F:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009ED:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00090E:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00090D:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009EC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 3.0016226E-15, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7128.649, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000912:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009EF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000911:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000910:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009EE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 24.666666, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7089.22, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000915:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009F1:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000914:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000913:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009F0:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 63.333332, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7049.7915, 9027.5625, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000918:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009F3:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000917:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000916:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009F2:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 618.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7792.2285, 9916.4375, 8295.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091B:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009F5:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00091A:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000919:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009F4:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -88, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7601.22, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00091E:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009F7:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00091D:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00091C:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009F6:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 63.333332, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7758.9346, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000921:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009F9:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000920:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00091F:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009F8:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 88, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7719.506, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000924:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009FB:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000923:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000922:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009FA:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 112.666664, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7680.077, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000927:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009FD:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000926:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000925:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009FC:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, -112.666664, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7640.649, 9027.579, 8290.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00092A:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 0009FF:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000929:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000928:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 0009FE:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 63.333332, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7680.077, 9114.879, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00092D:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A01:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00092C:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00092B:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A00:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1024, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7242.984, 9829.138, 8250.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000930:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A03:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00092F:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00092E:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A02:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 88, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7640.649, 9114.862, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000933:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A05:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000932:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000931:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A04:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1014.75, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9339.202, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000936:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A07:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000935:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000934:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A06:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1136.6666, 150.6
+    Position: 6979.5625, 9172.499, 8290.253
     Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000939:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A09:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000938:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000937:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A08:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1102.75, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9710.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00093C:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A0B:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00093B:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00093A:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A0A:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 448.66666, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7606.882, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00093F:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A0D:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00093E:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00093D:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A0C:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 493.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7650.1875, 9916.421, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000942:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A0F:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000941:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000940:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A0E:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1087.3334, 150.6
+    Position: 6979.5625, 9096.838, 8290.253
     Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000945:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A11:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000944:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000943:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A10:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1033.25, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9606.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000948:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A13:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000947:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000946:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A12:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 581.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7282.7446, 9916.411, 8295.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00094B:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A15:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00094A:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000949:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A14:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 618.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7054.9434, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00094E:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A17:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00094D:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00094C:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A16:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 917.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7104.984, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000951:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A19:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000950:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00094F:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A18:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 493.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7202.156, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000954:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A1B:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000953:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000952:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A1A:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 530.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7240.4297, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000957:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A1D:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000956:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000955:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A1C:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1084.25, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9675.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00095A:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A1F:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000959:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000958:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A1E:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1121.25, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9744.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00095D:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A21:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00095C:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00095B:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A20:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 917.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 6979.5146, 9813.927, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000960:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A23:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00095F:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00095E:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A22:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 493.5, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7663.6577, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000963:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A25:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000962:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000961:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A24:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 530.5, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 7712.3516, 9829.138, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000966:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A27:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000965:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000964:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A26:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 112.666664, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 7601.22, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000969:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A29:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000968:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000967:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A28:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1112, 150.6
+    Position: 6979.5625, 9134.668, 8290.253
     Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00096C:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A2B:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00096B:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00096A:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A2A:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 954.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7155.025, 9829.111, 8255.677
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00096F:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A2D:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00096E:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00096D:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A2C:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 954.5, 65.105415
-    Rotation: 3.4423633E-16, -1.0806031, -1.5707964
+    Position: 6979.5146, 9848.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000972:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A2F:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000971:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000970:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A2E:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 530.5, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7693.4937, 9916.4375, 8290.253
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000975:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A31:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000974:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000973:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A30:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 1139.75, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.5146, 9779.427, 8286.713
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000978:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A33:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 000977:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000976:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A32:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 912.28827, 108.55786
-    Rotation: 1.2870492E-15, -1.4290266, -1.5707964
+    Position: 6979.579, 9210.329, 8290.253
+    Rotation: -1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00097B:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A35:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00097A:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 000979:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A34:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 399.33334, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7561.7915, 9114.883, 8250.253
+    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00097E:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000A37:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
   Base: 00097D:BetterSkystoneCastle-LovecraftBooks.esp
-  Scale: 0.21761657
+  Scale: 1.55
   EnableParent:
-    Reference: 00097C:BetterSkystoneCastle-LovecraftBooks.esp
+    Reference: 000A36:BetterSkystoneCastle-LovecraftBooks.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: -733, 424, 150.6
-    Rotation: -1.5707964, -1.5707964, 0
+    Position: 7563.5757, 9916.417, 8290.253
+    Rotation: -1.5707964, 0, 0

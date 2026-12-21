@@ -14,13 +14,56 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Chaurus in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\chaurusjarClutter.nif
+  AlternateTextures:
+  - Name: shrub
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: chaurus
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: rock02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: rock03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: shrooms
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: tree01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: under01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Tree02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: under02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: tree03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: under03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: nirnroot
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

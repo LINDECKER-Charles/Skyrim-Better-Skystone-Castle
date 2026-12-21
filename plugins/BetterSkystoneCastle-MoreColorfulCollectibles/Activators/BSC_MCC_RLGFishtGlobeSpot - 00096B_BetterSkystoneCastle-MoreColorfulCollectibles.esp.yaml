@@ -14,13 +14,35 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -11
+  Second: 14, 14, 28
 Name:
   TargetLanguage: English
   Value: Floating Fish Globe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\globes\fishClutter.nif
+  AlternateTextures:
+  - Name: plant04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: plant03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: plant02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: bubbles
+    NewTexture: 000899:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: fish11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: fish12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: bubbles
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

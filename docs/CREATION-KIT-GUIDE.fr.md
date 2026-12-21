@@ -25,6 +25,8 @@ dépendant du patch, et casserait les deux. Ne rends jamais `SkystoneCastle.esp`
 2. **File > Data** : double-clique le plugin pour le cocher, sélectionne-le, clique **Set as Active File**, puis OK. Ses maîtres se chargent tout seuls.
 3. Accepte les avertissements : la plupart viennent des fichiers du jeu.
 4. Dans **Cell View**, World Space `Interiors`, cherche `BSC_CollectionHall` et double-clique dessus.
+5. La vue peut s'ouvrir sur du vide : la salle est loin de l'origine de sa cellule. Dans la liste à droite de Cell View,
+   double-clique `BSC_HallEntrance` : la caméra y va (*).
 
 ## Déplacer les objets
 
@@ -47,7 +49,13 @@ Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`Crea
 
 (*) Pas encore vérifié sur la version actuelle du Creation Kit. Corriger ce tableau après essai.
 
-Un collectible et son médaillon de pierre sont deux références : sélectionne les deux (Ctrl + clic) et déplace-les ensemble.
+Un collectible et son moulage de pierre sont deux références, au même endroit exactement : un clic n'en prend qu'une. Choisis
+les deux dans la liste de Cell View, où leurs noms se suivent : clic sur `BSC_WOD_...`, puis Ctrl + clic sur `BSC_WOD_...Spot`
+(*). Déplace-les ensuite ensemble.
+Même règle pour le coffre d'une collection et son repère (`BSC_<TAG>_ChestSpot`) : le jeu remet le coffre sur le repère.
+
+Une sauvegarde peut retenir la dernière place d'un objet. Pour juger un déplacement, charge une sauvegarde faite avant ta
+première entrée dans la salle.
 
 Duplique librement les meubles et la décoration. **Ne duplique pas et ne supprime pas un collectible, un coffre ou un
 registre** : cache-le sous le sol ([pourquoi](mods/collections.md#how-it-works)).

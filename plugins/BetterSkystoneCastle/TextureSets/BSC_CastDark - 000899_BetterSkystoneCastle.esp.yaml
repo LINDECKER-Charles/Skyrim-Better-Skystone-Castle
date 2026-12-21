@@ -1,0 +1,10 @@
+FormKey: 000899:BetterSkystoneCastle.esp
+EditorID: BSC_CastDark
+Diffuse: black.dds
+NormalOrGloss: clutter\ivory01_n.dds
+EnvironmentMaskOrSubsurfaceTint: black.dds
+GlowOrDetailMap: black.dds
+Environment: cubemaps\shinydull_e.dds
+Multilayer: black.dds
+BacklightMaskOrSpecular: black.dds
+Flags: []

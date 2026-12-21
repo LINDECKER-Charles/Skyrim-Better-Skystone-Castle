@@ -16,7 +16,7 @@
 ## On display
 
 - 96 pieces: scenery jars, snow globes, globes, bonsai.
-- Place in the hall: east side, bays 1 to 4, the tables of bay 2 and the pedestals by the door.
+- Place in the hall: third chapel on both sides: globes and carousel on the left, jars, bonsai and statuettes on the right.
 
 ## Notes
 

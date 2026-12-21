@@ -7,7 +7,7 @@ ModHeader:
   Stats:
     Version: 1.7
   Author: LINDECKER Charles
-  Description: 'Better Skystone Castle: Collection Hall, Crafting Wing and construction of the castle. Requires Skystone Castle SE and SKSE64.'
+  Description: 'Better Skystone Castle: Collection Hall and Crafting Wing. Requires Skystone Castle SE and SKSE64.'
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0

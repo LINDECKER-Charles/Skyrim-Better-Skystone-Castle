@@ -14,13 +14,40 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -6, 0
+  Second: 6, 7, 14
 Name:
   TargetLanguage: English
   Value: Carousel Horse
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\Carossellhorse.nif
+  AlternateTextures:
+  - Name: Head
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Post
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: body
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: fringe
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: eyes
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: horse:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: saddle
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: bridle
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
