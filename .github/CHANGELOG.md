@@ -9,11 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall. Not tested in game yet.
+- Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
+  Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
+  as they are absorbed.
+- Register and chest for each collection: display the carried pieces, take everything back, preview the missing ones.
+- Beginner's guide to the Creation Kit, in English and French.
+- `sync.ps1` handles every plugin; it and `check-repo.ps1` refuse misaligned collection lists and out-of-range FormIDs.
 - Development environment: MO2 junction workflow, Spriggit text serialization of the plugin, Papyrus build script.
 - Documentation: architecture decisions, SDK setup, workflow, roadmap, research on Skystone Castle and candidate mods.
 - Permissions ledger, patch-model decision (publication does not depend on the Skystone Castle author) and an optional courtesy
   notice draft for him.
 - `local/` git-ignored working folder for non-publishable material (downloads, BSA extractions).
 - CI guard against committed binaries and third-party files.
+
+### Changed
+
+- Development moves from a separate MO2 instance to the owner's main one.
 
 [Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/commits/main

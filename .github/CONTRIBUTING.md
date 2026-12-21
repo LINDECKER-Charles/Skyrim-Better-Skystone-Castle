@@ -28,8 +28,8 @@ Windows, Skyrim Special Edition, Mod Organizer 2, the Creation Kit, and the tool
 
 ## Plugin changes
 
-1. `tools/build.ps1`: Spriggit text to `work/Data/BetterSkystoneCastle.esp`, Papyrus to `work/Data/Scripts`.
-2. Edit in the Creation Kit or xEdit through the dev MO2 instance, save.
+1. `tools/build.ps1`: Spriggit text to `work/Data/BetterSkystoneCastle*.esp`, Papyrus to `work/Data/Scripts`.
+2. Edit in the Creation Kit or xEdit through MO2, save.
 3. `tools/sync.ps1`: serializes the saved plugin back to `plugins/`. **Run it before every commit that touches the
    plugin**, then review the YAML diff record by record.
 4. Spriggit output is content-equivalent but not byte-stable across a round trip (`-0` versus `0`, some list order):

@@ -8,8 +8,8 @@ An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* 
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **Status: pre-alpha.** There is no release. The repository is a development environment and its
-> documentation; no game content has been authored yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
+> **Status: pre-alpha.** There is no release. First content: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> what you collected from six mods, plus a map of your Skyshards. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
 
 ## Permissions notice
 
@@ -30,11 +30,12 @@ If he objects, the project complies.
 - **Aggregation**: reuse existing mods instead of reinventing them; one page per mod in [`docs/mods/`](docs/mods/README.md).
 - **Quality of life**: lighting and decoration fixes, portal hub, follower housing, arena, shrines.
 
-## Requirements (planned)
+## Requirements
 
-- Skyrim Special Edition / Anniversary Edition (developed on 1.7.104), SKSE64, Address Library.
+- Skyrim Special Edition / Anniversary Edition (developed on 1.7.104).
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
+- Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
 
 ## Development quick start
@@ -43,15 +44,15 @@ Windows, Mod Organizer 2, Creation Kit, Spriggit. Full guide: [`docs/SDK.md`](do
 
 ```powershell
 Copy-Item local.settings.example.json local.settings.json   # fill in your paths
-.\tools\setup-dev.ps1     # once: work/Data + junction into the dev MO2 instance
+.\tools\setup-dev.ps1     # once: work/Data + junction into your MO2 mods folder
 .\tools\build.ps1         # plugins/ (Spriggit text) -> work/Data/*.esp, scripts -> work/Data/Scripts
-# edit in the Creation Kit through the dev MO2 instance, save, then:
+# edit in the Creation Kit through MO2, save, then:
 .\tools\sync.ps1          # work/Data/*.esp -> plugins/ (Spriggit text), review the diff, commit
 ```
 
 | Path | Content |
 |---|---|
-| `plugins/` | Our plugin as Spriggit text (source of truth) |
+| `plugins/` | Our plugins as Spriggit text (source of truth) |
 | `scripts/Source/` | Papyrus sources |
 | `assets/` | Our own meshes and textures (later) |
 | `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `check-repo` |
@@ -60,7 +61,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Roadmap](docs/ROADMAP.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Creation Kit guide](docs/CREATION-KIT-GUIDE.md) · [Roadmap](docs/ROADMAP.md) ·
 [Research: Skystone Castle](docs/research/skystone-castle.md) · [Research: features](docs/research/features.md) ·
 [Contributing](.github/CONTRIBUTING.md)
 
@@ -73,6 +74,13 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
   stoverjm (Open Books Library), Oaristys and Tony67 (Modders Resource Pack), Eldiabs (WeaponRacks-Bookshelves-Plaques-Mannequins),
   berticus0001 (Berts Bits And Bobs), gutmaw (Snazzy HD Noble Beds), Tamira, Jokerine, Kalilies (KS Hairdos SSE), jpitner
   (treasure maps), icecreamassassin (Project Havok).
+- **More Colorful Collectibles** ([Nexus 27873](https://www.nexusmods.com/skyrimspecialedition/mods/27873)): Mentha (with Tamira, Strotli, CDante, Skinnytecboy, credited on its page).
+- **HP Lovecraft Books (SSE)** ([Nexus 57093](https://www.nexusmods.com/skyrimspecialedition/mods/57093)): stabtown and DanielKelly1978 (stories by H.P. Lovecraft, text from hplovecraft.com).
+- **World of Ducky** ([Nexus 144138](https://www.nexusmods.com/skyrimspecialedition/mods/144138)): treboy and dae (full credits in the `Permissions.txt` shipped with the mod).
+- **Golden Egg Treasure Hunt SSE** ([Nexus 19437](https://www.nexusmods.com/skyrimspecialedition/mods/19437)): Kahjiit Raj and fiskin1 (textures: Wyeko, struckdumb, super_chicken, bigsteve7743, Enchantedgal, Wandering Soul, kuschelirmel, Wisdoms_Pe, ttainted_sharben, Elder Scrolls Wiki).
+- **Additional Hearthfire Dolls** ([Nexus 46930](https://www.nexusmods.com/skyrimspecialedition/mods/46930)): Kelretu (with Ic0nic0de, sirjesto).
+- **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin and SirJesto (with Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
+- **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
 - Every mod integrated later is credited here and in [`docs/mods/`](docs/mods/README.md).
 
 Report a security issue privately: see [SECURITY.md](SECURITY.md).

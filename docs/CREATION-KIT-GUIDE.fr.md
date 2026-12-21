@@ -1,0 +1,60 @@
+# Modifier la salle des collections : guide débutant
+
+[English version](CREATION-KIT-GUIDE.md)
+
+Il faut l'installation de [`SDK.md`](SDK.md#first-time-setup). Ferme le jeu avant d'ouvrir le Creation Kit.
+
+## La règle à retenir
+
+**Un seul plugin ouvert à la fois, et c'est lui le fichier actif.** Le fichier actif est celui qui reçoit tes modifications.
+
+| Je veux déplacer... | À cocher et à rendre actif |
+|---|---|
+| les murs, lumières, tapis, plantes, la porte | `BetterSkystoneCastle.esp` |
+| les canards et leurs bancs | `BetterSkystoneCastle-WorldOfDucky.esp` |
+| une autre collection | son propre patch ([liste](mods/collections.md)) |
+
+Ne rends jamais `BetterSkystoneCastle.esp` actif avec un patch chargé : déplacer un canard rendrait le plugin principal
+dépendant du patch, et casserait les deux. Ne rends jamais `SkystoneCastle.esp` actif.
+
+## Ouvrir la salle
+
+1. Dans MO2, lance « Creation Kit (CKPE) ».
+2. **File > Data** : double-clique le plugin pour le cocher, sélectionne-le, clique **Set as Active File**, puis OK. Ses maîtres se chargent tout seuls.
+3. Accepte les avertissements : la plupart viennent des fichiers du jeu.
+4. Dans **Cell View**, World Space `Interiors`, cherche `BSC_CollectionHall` et double-clique dessus.
+
+## Déplacer les objets
+
+Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`CreationKitPlatformExtended.toml`, `[Hotkeys]`).
+
+| Action | Commande |
+|---|---|
+| Zoomer / tourner / glisser la caméra | molette / Maj + souris / bouton du milieu + souris |
+| Tout voir clairement (lumière forte) | A |
+| Regarder la sélection de haut | T |
+| Déplacer, tourner, redimensionner | E, W, 2, puis tirer les poignées |
+| Revenir à la simple sélection | R |
+| Poser sur la surface en dessous | F |
+| Dupliquer | Ctrl+D |
+| Annuler | Ctrl+Z |
+| Activer ou couper l'aimantation à la grille | Q |
+| Cacher ou montrer les repères | M |
+| Sauvegarder | Ctrl+S |
+
+Duplique librement les meubles et la décoration. **Ne duplique pas et ne supprime pas un collectible, un coffre ou un
+registre** : cache-le sous le sol ([pourquoi](mods/collections.md#how-it-works)).
+
+## Sauvegarder
+
+1. Ctrl+S dans le Creation Kit, puis ferme-le.
+2. Dans le dépôt : `.\tools\sync.ps1`. Il convertit les plugins en texte et les contrôle.
+3. Lance le jeu et regarde.
+
+## Si quelque chose cloche
+
+- **Points d'exclamation rouges** : un modèle 3D est introuvable. Vérifie que le mod est activé dans MO2.
+- **Un changement de lumière ou de couleur de la cellule ne se voit pas en jeu** : chaque patch contient une copie des
+  réglages de la cellule et le dernier chargé gagne. Modifie les objets lumineux plutôt que l'éclairage de la cellule.
+- **`sync.ps1` refuse le plugin** : le message nomme la liste ou l'enregistrement en cause. Annule la dernière modification
+  dans le Creation Kit.

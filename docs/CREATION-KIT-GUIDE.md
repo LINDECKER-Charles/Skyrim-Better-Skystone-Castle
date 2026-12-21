@@ -1,0 +1,59 @@
+# Editing the Collection Hall: beginner's guide
+
+[Version française](CREATION-KIT-GUIDE.fr.md)
+
+You need the setup of [`SDK.md`](SDK.md#first-time-setup). Close the game before opening the Creation Kit.
+
+## The one rule
+
+**Open one plugin at a time, and make it the active file.** The active file is the one that receives your changes.
+
+| I want to move... | Tick and set active |
+|---|---|
+| walls, lights, rugs, plants, the door | `BetterSkystoneCastle.esp` |
+| the ducks and their benches | `BetterSkystoneCastle-WorldOfDucky.esp` |
+| any other collection | its own patch ([list](mods/collections.md)) |
+
+Never set `BetterSkystoneCastle.esp` active with a patch loaded: moving a duck would make the main plugin depend on the
+patch, and break both. Never set `SkystoneCastle.esp` active.
+
+## Open the hall
+
+1. In MO2, run "Creation Kit (CKPE)".
+2. **File > Data**: double-click the plugin to tick it, select it, click **Set as Active File**, then OK. Its masters load by themselves.
+3. Accept the warnings: most come from the game's own files.
+4. In **Cell View**, World Space `Interiors`, find `BSC_CollectionHall` and double-click it.
+
+## Move things
+
+Click in the render window first. The keys are those of CKPE (`CreationKitPlatformExtended.toml`, `[Hotkeys]`).
+
+| Action | Control |
+|---|---|
+| Zoom / turn / slide the camera | wheel / Shift + mouse / middle button + mouse |
+| See everything clearly (bright light) | A |
+| Look at the selection from above | T |
+| Move, rotate, scale | E, W, 2, then drag the handles |
+| Back to simple selection | R |
+| Drop on the surface below | F |
+| Duplicate | Ctrl+D |
+| Undo | Ctrl+Z |
+| Snap to grid on or off | Q |
+| Hide or show markers | M |
+| Save | Ctrl+S |
+
+Duplicate furniture and decoration freely. **Do not duplicate or delete a collectible, a chest or a register**: hide it under the
+floor instead ([why](mods/collections.md#how-it-works)).
+
+## Save
+
+1. Ctrl+S in the Creation Kit, then close it.
+2. In the repository: `.\tools\sync.ps1`. It converts the plugins to text and checks them.
+3. Start the game and look.
+
+## If something looks wrong
+
+- **Red exclamation marks**: a mesh was not found. Check that the mod is enabled in MO2.
+- **A light or colour change of the cell does not show in game**: every patch carries a copy of the cell's settings and the
+  last loaded one wins. Change the light objects instead of the cell's own lighting.
+- **`sync.ps1` refuses the plugin**: the message names the piece list or the record. Undo the last change in the Creation Kit.

@@ -1,8 +1,8 @@
 # SDK: development environment
 
 Audited on 2026-12-20. Machine paths are never written in the repository: they live only in the git-ignored
-`local.settings.json`. Placeholders used below: `<game>` (Skyrim SE folder), `<dev instance base>` (the dev MO2 instance's
-base folder), `<dev instance mods>` (its `mods` folder), `<tools>` (where you unpack the tools).
+`local.settings.json`. Placeholders used below: `<game>` (Skyrim SE folder), `<mods>` (the `mods` folder of your MO2
+instance), `<tools>` (where you unpack the tools).
 
 ## Game and engine
 
@@ -29,23 +29,13 @@ through `ckpe_loader.exe`** (MO2 executable "Creation Kit (CKPE)"), not `Creatio
 
 ## Mod Organizer 2
 
-- Your **main MO2 instance** (your own game setup, its profiles) is **never touched by this project**.
-- A **separate dev instance** (suggested name "Better Skystone Castle Dev") has its own base directory (`mods\`,
-  `profiles\`, `downloads\`, `overwrite\`) and a single profile, **Default**. It runs alongside the main instance. The
-  profile enables only `Better Skystone Castle [dev]` and Skystone Castle SE on top of the base game, DLC and Creation
-  Club content (unmanaged, as usual). `GSSkystoneCastlePatch.esp` and `dz_skystone.esp` (Skystone-specific plugins from
-  other mods) are integration candidates, left out of it (see [`research/skystone-castle.md`](research/skystone-castle.md)).
-  It is created by hand, outside this repository ([setup](#first-time-setup)).
-- Dev mod folder: `<dev instance mods>\Better Skystone Castle [dev]`, a junction to `<repo>\work\Data` created by
-  `tools/setup-dev.ps1` ([why](ARCHITECTURE.md#3-dev-loop-an-mo2-directory-junction-into-the-repository)).
-- Skystone Castle SE in the dev instance is a directory junction to its mod folder in the main instance: nothing is
-  duplicated. **Do not edit it through the dev instance** (MO2 may rewrite its `meta.ini`).
-- Registered executables in the dev instance: SKSE, "Creation Kit (CKPE)", SSEEdit, NifSkope and LOOT.
-- **Launching.** While the main MO2 is open, start the dev instance with
-  `ModOrganizer.exe --multiple -i "<dev instance name>"` (a desktop shortcut with these arguments is convenient).
-  MO2's own help text calls several MO processes "unsupported" and liable to "weird problems": since both instances
-  manage the same game, **launch executables (game, SKSE, CK, xEdit, LOOT) from only one MO2 at a time**. Both may stay
-  open for browsing. Close the extra MO2 when done.
+- Development happens in the **MO2 instance you play with** (owner decision, 2026-12-21; an earlier separate dev instance is
+  no longer needed). The mods to display are already installed there.
+- The project only adds one mod folder to it: `<mods>\Better Skystone Castle [dev]`, a junction to `<repo>\work\Data` created by
+  `tools/setup-dev.ps1` ([why](ARCHITECTURE.md#3-dev-loop-an-mo2-directory-junction-into-the-repository)). **No script edits a
+  profile, `modlist.txt`, `plugins.txt` or MO2's ini**: you tick the mod and its plugins yourself.
+- MO2 keeps its settings in memory: never edit its files while it runs.
+- Registered executables: SKSE, "Creation Kit (CKPE)", SSEEdit, NifSkope and LOOT. Close the game before starting the CK.
 
 ## Installed tools
 
@@ -90,23 +80,18 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
    with xEdit. Install Skystone Castle SE in MO2.
 2. **Install CKPE** in the game root and check its toml and `CreationKitCustom.ini` as described
    [above](#creation-kit-with-ckpe).
-3. Copy `local.settings.example.json` to `local.settings.json` and fill in `gamePath`, `mo2ModsPath` (the **dev
-   instance's** mods folder, `<dev instance mods>`), `spriggitPath`, `papyrusCompilerPath`. `devModName` and `spriggitPackageVersion` have working defaults.
+3. Copy `local.settings.example.json` to `local.settings.json` and fill in `gamePath`, `mo2ModsPath` (`<mods>`),
+   `spriggitPath`, `papyrusCompilerPath`. `devModName` and `spriggitPackageVersion` have working defaults.
 4. Run `.\tools\setup-dev.ps1`. It validates the paths, creates `work\Data` and the junction
-   `Better Skystone Castle [dev]` in `<dev instance mods>`. It refuses if that folder exists and is not the expected junction,
+   `Better Skystone Castle [dev]` in `<mods>`. It refuses if that folder exists and is not the expected junction,
    and deletes nothing.
-5. **Create the dev MO2 instance**, either through MO2's instance manager (Create new instance > Global > Skyrim SE >
-   custom base directory `<dev instance base>`), or by copying the main instance's ini and changing `base_directory`.
-   Keep its single profile **Default**. Then junction Skystone Castle SE from the main instance's mods folder into
-   `<dev instance mods>` (without copying), refresh, and enable only Skystone Castle SE and
-   `Better Skystone Castle [dev]` (after Skystone Castle SE).
-6. **Register executables** in the dev instance: SKSE, SSEEdit (`SSEEdit64.exe`), NifSkope, LOOT, and "Creation Kit
-   (CKPE)" (binary `ckpe_loader.exe`, working directory = `<game>`). Create a desktop shortcut running
-   `ModOrganizer.exe --multiple -i "<dev instance name>"` (see [Mod Organizer 2](#mod-organizer-2)).
-7. **First CK launch**, through the dev instance: in Data, tick `SkystoneCastle.esp` and create a new active file
-   (Set as Active File). Save it as `BetterSkystoneCastle.esp`. The file lands in MO2's *overwrite*: move it **once**
-   into `<dev instance mods>\Better Skystone Castle [dev]` (that is, `work\Data`) and refresh MO2.
-8. Run `.\tools\sync.ps1`, review `git status --short plugins`, and commit.
+5. Run `.\tools\build.ps1`: it rebuilds the plugins and compiles the scripts into `work\Data`.
+6. **In MO2**: refresh (F5), enable `Better Skystone Castle [dev]`, and place it after Skystone Castle SE. In the plugin list, tick
+   `BetterSkystoneCastle.esp` and the [collection patches](mods/collections.md) of the mods you have. A patch whose mod
+   is missing must stay unticked: the game does not start with a missing master.
+7. **Register the executables**: SKSE, SSEEdit (`SSEEdit64.exe`), NifSkope, LOOT, and "Creation Kit (CKPE)" (binary
+   `ckpe_loader.exe`, not `CreationKit.exe`; working directory `<game>`).
+8. Follow the [beginner's guide](CREATION-KIT-GUIDE.md) for a first edit, then run `.\tools\sync.ps1`.
 
 `.\tools\build.ps1` skips cleanly while there is no plugin or script.
 
@@ -116,9 +101,8 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
       `sResourceArchiveList2` in `CreationKitCustom.ini`, or a BSArch extraction into a **local MO2 mod**, never into the
       repository. For reference only, extract `SkystoneCastle.bsa` with BSArch into the git-ignored
       `local/extracted/skystone-castle/` (see [`local/README.md`](../local/README.md)).
-- [ ] A second save lands in `work\Data`, not in the dev instance's overwrite.
-- [ ] The main MO2 instance is untouched (its profiles and Skystone Castle SE `meta.ini` unchanged).
-- [ ] xEdit (via the dev instance) shows `SkystoneCastle.esp` as a master in the `BetterSkystoneCastle.esp` header.
+- [ ] A second save lands in `work\Data`, not in MO2's overwrite.
+- [ ] xEdit (through MO2) shows `SkystoneCastle.esp` as a master in the `BetterSkystoneCastle.esp` header.
 - [ ] No errors in `ckpe.log`.
 - [ ] xEdit opens 1.7.104 masters without error (support is unconfirmed for 4.1.5f).
 
@@ -126,9 +110,8 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 
 Done once after setup, then after any toolchain change.
 
-1. In the dev MO2 instance (main instance not running executables), start "Creation Kit (CKPE)". Open the data dialog, tick `SkystoneCastle.esp` and
-   `BetterSkystoneCastle.esp`, and **Set as Active File** on ours only. (The very first run, before the file exists, is
-   step 7 of [First-time setup](#first-time-setup).)
+1. In MO2, start "Creation Kit (CKPE)". Open the data dialog, tick `BetterSkystoneCastle.esp` and **Set as Active File** on it
+   (its masters load by themselves).
 2. Open the Skystone Castle exterior or interior cell (see [`WORKFLOW.md`](WORKFLOW.md#finding-skystone-cells-and-formids)),
    move one object, save.
 3. Run `.\tools\sync.ps1`. `git status --short plugins` lists the new or changed files.

@@ -1,7 +1,7 @@
 # Better Skystone Castle
 
 Overhaul de la player home Skystone Castle SE (Lazz) : marchands, artisanat, stockage, collections, agrégation de mods.
-Plugin `BetterSkystoneCastle.esp`, master `SkystoneCastle.esp`. Docs et fichiers publics en anglais.
+Plugin `BetterSkystoneCastle.esp`, master `SkystoneCastle.esp`, plus un patch `BetterSkystoneCastle-<Mod>.esp` par mod de collection. Docs et fichiers publics en anglais.
 
 ## Règles
 
@@ -11,14 +11,17 @@ Plugin `BetterSkystoneCastle.esp`, master `SkystoneCastle.esp`. Docs et fichiers
   le message qui lui est destiné est une simple courtoisie.
 - **`local/` = matériel non publiable** (archives téléchargées, extractions de BSA, fichiers d'autres auteurs) :
   gitignoré, seul `local/README.md` est versionné. Tout ce qu'on ne peut pas publier va là, jamais ailleurs dans le dépôt.
-- **Spriggit = source de vérité** du plugin (`plugins/BetterSkystoneCastle/`). Les `.esp/.esl/.bsa/.pex` sont des
+- **Spriggit = source de vérité** du plugin (`plugins/<plugin>/`). Les `.esp/.esl/.bsa/.pex` sont des
   produits de build (gitignorés). Lancer `tools/sync.ps1` avant de commiter un changement de plugin ; le YAML n'est pas
   stable à l'octet (`-0`/`0`, ordre de listes) : relire le diff par record.
 - **Ne jamais modifier `SkystoneCastle.esp`** : overrides dans notre plugin ; CK « Set as active file » sur le nôtre.
-- **Ne jamais toucher à l'instance MO2 principale du joueur ni à ses profils** : travailler uniquement dans l'instance MO2
-  de dev séparée (profil `Default` de cette instance, qui n'active que notre mod `[dev]` et Skystone Castle SE). Ne pas
-  éditer Skystone Castle SE depuis l'instance de dev (dossier partagé par jonction), ne lancer les exécutables (jeu, SKSE,
-  CK, xEdit, LOOT) que depuis une seule instance MO2 à la fois. Ne jamais pointer l'overwrite MO2 vers le dépôt. Les scripts ne suppriment rien.
+- **Travail dans l'instance MO2 principale du joueur** (décision du 2026-12-21, remplace l'instance de dev séparée). Le projet n'y
+  ajoute que le dossier `Better Skystone Castle [dev]`, une jonction vers `work/Data`. Ne jamais écrire dans ses profils, `modlist.txt`,
+  `plugins.txt` ni l'ini de MO2, ne jamais fermer MO2 ou le jeu à sa place : c'est lui qui active le mod. Ne jamais pointer
+  l'overwrite MO2 vers le dépôt. Les scripts ne suppriment rien.
+- **Un patch léger par mod de collection** (`docs/mods/collections.md`) : le plugin principal ne dépend d'aucun d'eux. Listes
+  `_Items`/`_Pieces` toujours alignées. Le joueur retravaille la salle dans le Creation Kit : ne jamais régénérer ni écraser
+  un plugin de `work/Data` sans avoir vérifié qu'il est synchronisé dans `plugins/`.
 - Aucun chemin machine, profil MO2 ni load order personnel dans les fichiers versionnés : `local.settings.json` (ignoré).
 - Toute affirmation sur un mod (permissions, compatibilité) doit être sourcée ; sinon la marquer `?` / non vérifiée.
 - Après modification : `tools/check-repo.ps1` ; scripts PowerShell 5.1, `Set-StrictMode -Version Latest`.

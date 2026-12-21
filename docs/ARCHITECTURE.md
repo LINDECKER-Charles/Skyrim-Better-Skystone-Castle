@@ -32,8 +32,8 @@ need his permission); a convert-and-merge approach (rejected: same); waiting for
 
 ## 2. Plugin source of truth: Spriggit text serialization
 
-**Decision.** The plugin is versioned as Spriggit YAML under `plugins/BetterSkystoneCastle/`. Binary `.esp`, `.esl`,
-`.bsa` and `.pex` are build products and git-ignored; CI rejects them. ESL-flagging is an open question (see below).
+**Decision.** The plugin is versioned as Spriggit YAML under `plugins/<plugin name>/`. Binary `.esp`, `.esl`,
+`.bsa` and `.pex` are build products and git-ignored; CI rejects them.
 
 **Why.** A binary plugin gives opaque diffs, unreviewable pull requests and unmergeable conflicts. Spriggit
 (Mutagen-based) produces one YAML file per record, grouped by record type, which supports review, blame and merge.
@@ -55,19 +55,19 @@ need his permission); a convert-and-merge approach (rejected: same); waiting for
 - *A Mutagen patcher in C#* (as `mod-skyshard-marker` does): ideal for generated patches (rules over records). Kept as a
   later option for rule-based work such as per-mod patches; it does not suit placing hundreds of objects by hand.
 
-**Open question: ESL flag.** An ESL needs at most 4096 new records and a FormID range that must be compacted. Decide once
-the record count is known; flagging is a cheap late step, un-flagging a plugin in use is not.
+**ESL flag (2026-12-21).** The main plugin is a full plugin: it holds a new cell that other plugins fill, it will keep growing, and
+un-flagging a plugin in use is not possible. The collection patches are light plugins (FormIDs 800 to FFF): they cost no
+load-order slot. `sync.ps1` and `check-repo.ps1` refuse a light plugin with a FormID out of range.
 
 ## 3. Dev loop: an MO2 directory junction into the repository
 
-**Decision.** The mod folder `<dev instance mods>\Better Skystone Castle [dev]`, in a **separate MO2 instance dedicated to development**, is a directory **junction** to the
-repository's `work/Data` (git-ignored). The Creation Kit, launched through that dev instance (CKPE loader),
-therefore saves `BetterSkystoneCastle.esp` in place inside the repository workspace, and `tools/sync.ps1` serializes it
-to `plugins/`.
+**Decision.** The mod folder `<mods>\Better Skystone Castle [dev]`, in the MO2 instance the owner plays with, is a directory
+**junction** to the repository's `work/Data` (git-ignored). The Creation Kit, launched through MO2 (CKPE loader), therefore
+saves our plugins in place inside the repository workspace, and `tools/sync.ps1` serializes them to `plugins/`.
 
-**Why a separate instance.** The player's own MO2 instance and profiles stay untouched, and both instances can be open
-at the same time (`--multiple`, see [`SDK.md`](SDK.md#mod-organizer-2)). Skystone Castle SE is shared with the main
-instance by a directory junction, so nothing is duplicated.
+**Why the main instance (owner decision, 2026-12-21, replaces the separate dev instance).** The room is built around mods that
+are installed there, and a change can be looked at in the owner's own game at once. Trade-off: a broken plugin shows up in
+a real load order. Mitigation: the scripts never edit a profile, load order or ini, and unticking one mod undoes everything.
 
 **Why not the copy-based deploy of `mod-skyshard-marker`.** That repository only *produces* a plugin and copies it into
 MO2: data flows one way. Here the CK must **write back**: a copied folder would lose every edit as soon as it is
@@ -80,11 +80,10 @@ the same bytes.
 - Never point MO2's *overwrite* folder at the repository, and never delete `work/Data` through the junction from the
   MO2 side without checking: files appear in both places.
 - Windows only (NTFS junction), which matches the toolchain (CK, MO2).
-- A brand-new plugin's first save lands in MO2's overwrite; move it once into `work/Data` (see [`SDK.md`](SDK.md)).
+- A brand-new plugin's first save lands in MO2's overwrite; move it once into `work/Data`.
 
 **Alternatives.** Symlink (needs elevation or developer mode; the junction does not); a file-watcher copy (race
-conditions, still two copies); saving into the real Data folder (pollutes the game install, breaks the "never touch
-Default" rule).
+conditions, still two copies); saving into the real Data folder (pollutes the game install).
 
 ## 4. Papyrus and assets layout
 
@@ -108,6 +107,30 @@ which can legally sit on a CI runner. The guard enforces decision 1 mechanically
 
 **Trade-off.** A broken serialization is only caught locally (`tools/build.ps1`). Revisit if a rule-based generator (the
 Mutagen option above) appears: it could be tested on synthetic plugins without game data, as `mod-skyshard-marker` does.
+
+## 6. Collections: one light patch per mod, the chest as source of truth
+
+**Decision (2026-12-21).** The Collection Hall (cell, walls, lights, doors, shared records, scripts) is in
+`BetterSkystoneCastle.esp` and depends on no collectible mod. Each supported mod has its own light plugin with its furniture,
+its display pieces, its register and its chest. A piece is shown while its item is in the chest. Design and records:
+[`mods/collections.md`](mods/collections.md).
+
+**Why.** A player installs only the patches of the mods they own. Furniture and pieces that belong together sit in one
+plugin, so they can be moved together in the Creation Kit with a single active file. Moving the real item (instead of
+destroying and re-creating it) keeps tempering and enchantments, and one state cannot contradict another.
+
+**Trade-offs.**
+- One activator per collectible repeats the name and mesh path of the item: nothing is copied from the mod, but a rename or
+  a new item in the mod needs an update of the patch.
+- Two parallel form lists: simple and without the 128-entry limit of Papyrus arrays, but they must stay aligned (checked).
+- Every patch carries the cell record, so the last one loaded decides the cell's lighting.
+
+**Alternatives.** Placing the real items (they fall, can be stolen by a script or a follower, and give the collection for
+free); one plugin with every mod as a master (nobody could load it without owning them all); a FOMOD with merged variants
+(one variant per combination).
+
+The first version of the plugins was produced once by a local Mutagen script from a computed layout. It is not
+versioned: from now on the Creation Kit edits the plugins and `plugins/` is the source of truth.
 
 ## Known limitations
 
