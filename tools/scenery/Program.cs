@@ -1,0 +1,70 @@
+using System.Numerics;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleScenery;
+
+/// <summary>Called by tools/scenery.ps1. See the README for the commands.</summary>
+static class SceneryProgram
+{
+    static int Main(string[] args)
+    {
+        try
+        {
+            return args[0] switch
+            {
+                "check" => Check(args[1], args[2], args[3..]),
+                "sheet" => Sheet(args[1], args[2], args[3..]),
+                _ => throw new InvalidOperationException($"unknown command {args[0]}"),
+            };
+        }
+        catch (InvalidOperationException problem)
+        {
+            Console.Error.WriteLine("scenery: " + problem.Message);
+            return 1;
+        }
+    }
+
+    /// check <folder of our built files> <one cell, or * for all> <plugins in load order, ours last>
+    static int Check(string ours, string only, string[] plugins)
+    {
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours)));
+        var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
+        int problems = 0;
+        foreach (var cell in reader.Cells.Where(c => only == "*" || c == only))
+        {
+            var pieces = reader.Read(cell);
+            var found = new PlacementCheck(pieces, reviews).Problems().Concat(new ReachCheck(pieces).Problems(reader.Arrivals(cell))).ToList();
+            foreach (var problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
+            Console.WriteLine($"{cell}: {pieces.Count(p => p.IsOurs)} pieces of ours among {pieces.Count}, {found.Count} problem(s)");
+            problems += found.Count;
+        }
+        Console.WriteLine($"scenery: {problems} problem(s)");
+        return problems == 0 ? 0 : 1;
+    }
+
+    /// sheet <text file with one model per line> <picture> <plugins>: one row per model, seen from its -Y, +X, +Y, -X, +Z and -Z sides, then its collision seen from -Y
+    static int Sheet(string list, string picture, string[] plugins)
+    {
+        const int Size = 200;
+        var views = new[] { ("-Y", new Vector3(0, 1, -0.3f)), ("+X", new(-1, 0, -0.3f)), ("+Y", new(0, -1, -0.3f)), ("-X", new(1, 0, -0.3f)), ("+Z", new(0, 0, -1)), ("-Z", new(0, 0, 1)) };
+        var files = new GameFiles(plugins, Path.GetDirectoryName(Path.GetFullPath(plugins[^1])));
+        var (meshes, textures) = (new MeshReader(files), new TextureReader(files));
+        var models = File.ReadAllLines(list).Where(l => l.Trim() != "").Select(l => GameFiles.ModelPath(l.Trim())).ToList();
+        var sheet = new Picture(Size * (views.Length + 1), Size * models.Count);
+        for (int row = 0; row < models.Count; row++)
+        {
+            var mesh = meshes[models[row]];
+            if (mesh.Parts.Count == 0) throw new InvalidOperationException($"{models[row]} is missing or empty");
+            for (int i = 0; i < views.Length; i++) sheet.Draw(mesh.Parts, textures, Matrix4x4.Identity, views[i].Item2, i * Size, row * Size, Size);
+            if (mesh.Collision.Count > 0) sheet.Draw(new[] { Shape(mesh.Collision) }, textures, Matrix4x4.Identity, views[0].Item2, views.Length * Size, row * Size, Size);
+            var (low, high) = Solid.Bounds(mesh.Body);
+            Console.WriteLine($"row {row + 1}: {models[row]}, {high.X - low.X:0} x {high.Y - low.Y:0} x {high.Z - low.Z:0}{(mesh.Collision.Count == 0 ? ", no collision" : "")}");
+        }
+        sheet.Save(picture);
+        Console.WriteLine($"columns: seen from {string.Join(", ", views.Select(v => v.Item1))}, then the collision from {views[0].Item1}");
+        return 0;
+    }
+
+    static MeshPart Shape(IReadOnlyList<Vector3> corners) => new("", corners.ToArray(), new Vector2[corners.Count], "", false, false);
+}
