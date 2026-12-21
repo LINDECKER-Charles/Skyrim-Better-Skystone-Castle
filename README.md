@@ -36,6 +36,7 @@ If he objects, the project complies.
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
+- Optional: [SkyUI](docs/mods/skyui.md) and SKSE64, for the configuration menu.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
 
 ## Development quick start

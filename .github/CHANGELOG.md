@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
 - Register and chest for each collection: display the carried pieces, take everything back, preview the missing ones.
+- Configuration menu (SkyUI, optional) with a developer switch that fills the whole hall as a preview.
 - Beginner's guide to the Creation Kit, in English and French.
 - `sync.ps1` handles every plugin; it and `check-repo.ps1` refuse misaligned collection lists and out-of-range FormIDs.
 - Development environment: MO2 junction workflow, Spriggit text serialization of the plugin, Papyrus build script.
