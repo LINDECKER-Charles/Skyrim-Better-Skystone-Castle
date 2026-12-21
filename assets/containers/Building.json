@@ -1,0 +1,34 @@
+{
+  "parts": [
+    {"mesh": "clutter\\firewood\\firewoodpilesmall01", "at": [-34, 2, 0], "turn": [0, 0, 90], "scale": 1.3},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -12, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -1, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, 10, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -12, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -1, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, 10, 0], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -12, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -1, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, 10, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -12, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -1, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, 10, 8.6], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -12, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -1, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, 10, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -12, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -1, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, 10, 17.2], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -12, 25.8], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, -1, 25.8], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [18, 10, 25.8], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -12, 25.8], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, -1, 25.8], "scale": 1.7},
+    {"mesh": "_byoh\\clutter\\resources\\claybrick01", "at": [58, 10, 25.8], "scale": 1.7},
+    {"mesh": "clutter\\common\\saw01", "at": [38, -2], "turn": [90, 0, 8], "scale": 1.1},
+    {"mesh": "_byoh\\clutter\\_byohbyohstraw", "at": [-34, 2], "turn": [0, 0, 80], "scale": 1.1}
+  ],
+  "collision": [
+    [-78, -34, 0, 78, 34, 60]
+  ]
+}

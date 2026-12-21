@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {"mesh": "clutter\\basket05", "at": [0, 0, 0], "scale": 1.5},
+    {"mesh": "weapons\\iron\\longsword", "at": [24.1, 0, 5], "turn": [90, 6.8, 0], "scale": 1.15},
+    {"mesh": "weapons\\steel\\steelmace", "at": [17.4, 17.4, 5], "turn": [90, 9, -45], "scale": 1.15},
+    {"mesh": "weapons\\elven\\elvensword", "at": [0, 28.4, 5], "turn": [90, 11.2, -90], "scale": 1.15},
+    {"mesh": "weapons\\steel\\steelwaraxe", "at": [-16.1, 16.1, 5], "turn": [90, 6.8, -135], "scale": 1.15},
+    {"mesh": "weapons\\dwarven\\dwarvensword", "at": [-26.6, 0, 5], "turn": [90, 9, -180], "scale": 1.15},
+    {"mesh": "weapons\\ebony\\ebonymace", "at": [-18.7, -18.7, 5], "turn": [90, 11.2, -225], "scale": 1.15},
+    {"mesh": "weapons\\glass\\glasssword", "at": [0, -24.7, 5], "turn": [90, 6.8, -270], "scale": 1.15},
+    {"mesh": "weapons\\orcish\\orcishhandaxe", "at": [16.7, -16.7, 5], "turn": [90, 9, -315], "scale": 1.15},
+    {"mesh": "weapons\\steel\\steelsword", "at": [-8.3, 1.8, 5], "turn": [90, 4, -200], "scale": 1.2},
+    {"mesh": "weapons\\orcish\\orcishmace", "at": [10.2, -6.6, 5], "turn": [90, 6, -310], "scale": 1.15}
+  ],
+  "collision": [
+    [-37, -37, 0, 37, 37, 54],
+    [-26, -26, 54, 26, 26, 92]
+  ]
+}

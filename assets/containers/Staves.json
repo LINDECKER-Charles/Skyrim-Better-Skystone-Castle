@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {"mesh": "clutter\\basket04", "at": [0, 0, 0], "scale": 1.6},
+    {"mesh": "weapons\\staff01\\staff01", "at": [20.4, 0, 6], "turn": [90, 6, 0], "scale": 1.05},
+    {"mesh": "weapons\\staff02\\staff02", "at": [11.2, 19.5, 6], "turn": [90, 8, -60], "scale": 1.05},
+    {"mesh": "weapons\\staff03\\staff03", "at": [-11.6, 20.1, 6], "turn": [90, 10, -120], "scale": 1.05},
+    {"mesh": "weapons\\staff04\\staff04", "at": [-20.8, 0, 6], "turn": [90, 6, -180], "scale": 1.05},
+    {"mesh": "weapons\\dwarven\\dwarvenstaff", "at": [-10.3, -17.8, 6], "turn": [90, 8, -240], "scale": 1.05},
+    {"mesh": "weapons\\dragonpriest\\dragonprieststaff", "at": [12.6, -21.8, 6], "turn": [90, 10, -300], "scale": 1.05},
+    {"mesh": "weapons\\forsworn\\forswornstaff", "at": [1.7, 1.4, 6], "turn": [90, 2, -40], "scale": 1.05}
+  ],
+  "collision": [
+    [-27, -27, 0, 27, 27, 78],
+    [-18, -18, 78, 18, 18, 130]
+  ]
+}

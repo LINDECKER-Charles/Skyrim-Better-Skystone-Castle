@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {"mesh": "clutter\\basket04", "at": [-26, 6, 0], "scale": 1.15},
+    {"mesh": "clutter\\basket04", "at": [24, 8, 0], "scale": 1.15},
+    {"mesh": "clutter\\basket03", "at": [0, -20, 0], "scale": 1.15},
+    {"mesh": "weapons\\iron\\ironarrow", "at": [-17.2, 11.1, 12], "turn": [-90, 3.8, -30], "scale": 1.15},
+    {"mesh": "weapons\\steel\\steelarrow", "at": [-35.5, 11.5, 12], "turn": [-90, 5, -150], "scale": 1.15},
+    {"mesh": "weapons\\elven\\elvenarrow", "at": [-26, -5.8, 12], "turn": [-90, 6.2, -270], "scale": 1.15},
+    {"mesh": "weapons\\orcish\\orcisharrow", "at": [25.8, 18.1, 12], "turn": [-90, 3.8, -80], "scale": 1.15},
+    {"mesh": "weapons\\ebony\\ebonyarrow", "at": [13.6, 4.2, 12], "turn": [-90, 5, -200], "scale": 1.15},
+    {"mesh": "weapons\\glass\\glassarrow", "at": [33.1, 0.4, 12], "turn": [-90, 6.2, -320], "scale": 1.15},
+    {"mesh": "weapons\\dwarven\\dwarvenarrow", "at": [8.9, -16.7, 2], "turn": [-90, 4.5, -20], "scale": 1.1},
+    {"mesh": "weapons\\steel\\steelarrow", "at": [-8, -13.3, 2], "turn": [-90, 6, -140], "scale": 1.1},
+    {"mesh": "weapons\\elven\\elvenarrow", "at": [-2, -31.2, 2], "turn": [-90, 7.5, -260], "scale": 1.1}
+  ],
+  "collision": [
+    [-46, -42, 0, 46, 28, 60],
+    [-40, -14, 60, 40, 24, 84]
+  ]
+}

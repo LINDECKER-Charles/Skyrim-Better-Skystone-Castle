@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\nobleshelf04", "at": [0, 0, 0]},
+    {"mesh": "clutter\\common\\scroll01", "at": [-28, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [-16.8, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-5.6, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [5.6, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [16.8, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [28, 1, 16.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [-22.4, 1, 25], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-11.2, 1, 25], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [0, 1, 25], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [11.2, 1, 25], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [22.4, 1, 25], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-16.8, 1, 33.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [-5.6, 1, 33.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [5.6, 1, 33.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [16.8, 1, 33.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [-28, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [-16.8, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-5.6, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [5.6, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [16.8, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [28, 1, 62.4], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [-22.4, 1, 71], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-11.2, 1, 71], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [0, 1, 71], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [11.2, 1, 71], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [22.4, 1, 71], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [-16.8, 1, 79.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll01", "at": [-5.6, 1, 79.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll02", "at": [5.6, 1, 79.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll03", "at": [16.8, 1, 79.6], "turn": [0, 0, 90], "scale": 1.18},
+    {"mesh": "clutter\\common\\scroll06", "at": [-22, 2, 117], "turn": [0, 0, 10], "scale": 1.1},
+    {"mesh": "clutter\\common\\scroll05", "at": [21, 2, 117], "turn": [0, 0, -12], "scale": 1.1}
+  ],
+  "collision": [
+    [-41, -10, 0, 41, 18, 128]
+  ]
+}
