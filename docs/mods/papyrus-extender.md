@@ -4,7 +4,7 @@
 |---|---|
 | Author | powerofthree (powerof3) |
 | Nexus | SSE 22854 - https://www.nexusmods.com/skyrimspecialedition/mods/22854 |
-| Version | 6.5.2 installed; its source code read at 6.5.3 (commit `14b76e1`) |
+| Version | 6.5.2 (checked 2026-12-21); its source code read at 6.5.3 (commit `14b76e1`) |
 | Permissions | ? : the README of the [source repository](https://github.com/powerof3/PapyrusExtenderSSE) says MIT, its LICENSE file is the GPL 3.0 (read on 2026-12-21); Nexus page: ?; [ledger](../nexus/permissions.md) |
 | Role | Optional runtime dependency (with SKSE64 and Address Library): only the glass of the empty places needs it |
 | What we use | One function, `PO3_SKSEFunctions.SetShaderType`, called by [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc). Nothing of its files is shipped |
@@ -20,5 +20,10 @@
   a path. It skips a shape that already has the shader type of the template, hence two calls: every shape is made plain, then glass.
 - It copies from a reference that is loaded. The two templates stand behind the walls of the hall: `BSC_PlainTemplateRef` and `BSC_GlassTemplateRef`.
 - The change is not saved: the places ask for it again each time the hall loads.
-- The opacity (42 %) is the one of the base game mesh worn by `BSC_GlassTemplate`; the tint is the diffuse texture of `BSC_Glass`.
-- To check in game: the look of the glass, the time it takes to appear on entering, meshes with cut-out textures.
+- The opacity (42 %) is the one of the base game mesh of `BSC_GlassTemplate`, a water surface of the Dawnguard wayshrines; the tint
+  is the diffuse texture of `BSC_Glass`. The mesh is animated, but only the scale of its texture, which has a single colour.
+  `Clutter\Ingredients\IceWraithTeeth.nif` (one shape, no animation, 60 %) is the replacement if it does not work.
+- It skips shapes without vertex normals: 29 of the 1,462 shapes to change, all in More Colorful Collectibles (mostly soil of the jars, fish of the
+  carousels), keep the opaque texture.
+- To check in game: the look of the glass, the time it takes to appear on entering, meshes with cut-out textures. Black glass: the
+  texture of the glass template is not applied. Opaque pale blue: the wrong shape of its mesh is copied.
