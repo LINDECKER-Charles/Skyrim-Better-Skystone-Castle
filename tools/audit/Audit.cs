@@ -20,6 +20,7 @@ static class Audit
         Check("VIP Quarters", VipChecks.Run);
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("vendors", VendorChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

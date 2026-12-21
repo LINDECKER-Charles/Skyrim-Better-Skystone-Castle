@@ -12,7 +12,7 @@ namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
 /// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, two shards with their lights,
-/// and a page to click. A test breaks one thing and expects to see it reported.</summary>
+/// a page to click and a merchant of weapons. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -72,6 +72,16 @@ sealed class MiniCastle
     /// Box without a model that the player clicks.
     public PlacedObject Page { get; private set; }
 
+    public Faction Vendor { get; private set; }
+    public Container Stock { get; private set; }
+
+    /// Leveled list of the stock, beside its gold: a sword.
+    public LeveledItem Wares { get; private set; }
+
+    /// What the merchant of weapons buys and sells, and what a general store does not.
+    public FormList WeaponsList { get; private set; }
+    public FormList ExclusionsList { get; private set; }
+
     public MiniCastle()
     {
         AddItems();
@@ -95,6 +105,7 @@ sealed class MiniCastle
         AddGlass();
         AddShards();
         AddPage();
+        AddVendor();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
@@ -367,6 +378,53 @@ sealed class MiniCastle
     {
         var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", null);
         Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Trigger);
+    }
+
+    /// A merchant of weapons: the sword passes its list, the gold is its money.
+    void AddVendor()
+    {
+        var weapon = new Keyword(Id(game, 0x000840), Release) { EditorID = "VendorItemWeapon" };
+        game.Keywords.Add(weapon);
+        game.Keywords.Add(new Keyword(FormKey.Factory("0FF9FB:Skyrim.esm"), Release) { EditorID = "VendorNoSale" });
+        game.Keywords.Add(new Keyword(FormKey.Factory("0914EF:Skyrim.esm"), Release) { EditorID = "VendorItemKey" });
+        game.Weapons.Single(w => w.EditorID == "Sword").Keywords = new() { weapon.ToLink<IKeywordGetter>() };
+        WeaponsList = new FormList(Id(game, 0x000841), Release) { EditorID = "VendorItemsWeapons" };
+        WeaponsList.Items.Add(weapon.ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList = new FormList(FormKey.Factory("06CB48:Skyrim.esm"), Release) { EditorID = "VendorItemsMisc" };
+        ExclusionsList.Items.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList.Items.Add(FormKey.Factory("0914EF:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        game.FormLists.Add(WeaponsList);
+        game.FormLists.Add(ExclusionsList);
+        Wares = new LeveledItem(Id(game, 0x000842), Release) { EditorID = "LItemSwords", Entries = new() };
+        Wares.Entries.Add(Entry(Id(game, 0x000801)));
+        game.LeveledItems.Add(Wares);
+
+        Stock = new Container(Id(Main, 0x010040), Release) { EditorID = "BSC_StockArmory", Items = new() };
+        Stock.Items.Add(Stocked(Wares.FormKey, 1));
+        Stock.Items.Add(Stocked(Id(game, 0x00000F), 100));
+        Main.Containers.Add(Stock);
+        var chest = Place(Main, Hall, 0x010041, "BSC_StockArmoryRef", Stock.FormKey, true);
+        Vendor = new Faction(Id(Main, 0x010042), Release)
+        {
+            EditorID = "BSC_VendorArmory", Flags = Faction.FactionFlag.Vendor | Faction.FactionFlag.CanBeOwner, VendorValues = new VendorValues { EndHour = 24 },
+        };
+        Vendor.VendorBuySellList.SetTo(WeaponsList);
+        Vendor.MerchantContainer.SetTo(chest);
+        Main.Factions.Add(Vendor);
+    }
+
+    public static LeveledItemEntry Entry(FormKey item)
+    {
+        var entry = new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = 1 } };
+        entry.Data.Reference.SetTo(item);
+        return entry;
+    }
+
+    public static ContainerEntry Stocked(FormKey item, int count)
+    {
+        var entry = new ContainerEntry { Item = new ContainerItem { Count = count } };
+        entry.Item.Item.SetTo(item);
+        return entry;
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)

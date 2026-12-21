@@ -1,5 +1,6 @@
 using CastleAudit;
 using CastleWorks;
+using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -9,6 +10,7 @@ namespace CastleTests;
 public class AuditTests
 {
     static readonly FormKey Nothing = FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp");
+    static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
     readonly MiniCastle castle = new();
 
@@ -856,6 +858,60 @@ public class AuditTests
         {
             Directory.Delete(folder, true);
         }
+    }
+
+    // ---- Vendors
+
+    [Fact]
+    public void A_list_of_exclusions_without_its_flag()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        Finds("its buy/sell list VendorItemsMisc only excludes");
+    }
+
+    [Fact]
+    public void A_list_of_exclusions_with_its_flag_trades_everything_else()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void An_item_of_the_stock_that_the_list_refuses()
+    {
+        castle.Stock.Items.Add(MiniCastle.Stocked(Rock, 2));
+        Finds("BSC_VendorArmory 010042:BetterSkystoneCastle.esp: Rock in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_leveled_list_of_another_trade()
+    {
+        var rocks = new LeveledItem(FormKey.Factory("000843:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemRocks", Entries = new() { MiniCastle.Entry(Rock) } };
+        var heaps = new LeveledItem(FormKey.Factory("000844:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemHeaps", Entries = new() { MiniCastle.Entry(rocks.FormKey) } };
+        castle.Plugins[0].LeveledItems.Add(rocks);
+        castle.Plugins[0].LeveledItems.Add(heaps);
+        castle.Stock.Items.Add(MiniCastle.Stocked(heaps.FormKey, 1));
+        Finds("LItemHeaps in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_list_of_the_trade_with_a_stray_item_is_only_noted()
+    {
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        var report = Audit.Run(castle.Set(), MiniCastle.Sorted);
+        Assert.Empty(report.Problems);
+        Assert.Contains(report.Notes, n => n.Contains("never shown") && n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) fail VendorItemsWeapons: Rock"));
+    }
+
+    [Fact]
+    public void An_item_that_a_list_of_exclusions_names()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Plugins[0].Weapons.Single(w => w.EditorID == "Sword").Keywords.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<IKeywordGetter>());
+        Finds("LItemSwords in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsMisc (everything not in it): Sword");
     }
 
     [Fact]
