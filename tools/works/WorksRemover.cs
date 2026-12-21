@@ -28,6 +28,10 @@ static class WorksRemover
             else if (follows) placed.EnableParent = null;
         }
 
+        // Navigation meshes of the castle that lead to a door of the works, and the map that names the ones of our rooms: tools/navmesh writes them again.
+        gone.UnionWith(mod.EnumerateMajorRecords<INavigationMeshGetter>().Where(m => m.FormKey.ModKey != mod.ModKey && m.Data?.DoorTriangles.Any(d => works.Contains(d.Door.FormKey)) == true).Select(m => m.FormKey));
+        gone.UnionWith(mod.NavigationMeshInfoMaps.Where(m => m.MapInfos.Any(i => works.Contains(i.NavigationMesh.FormKey))).Select(m => m.FormKey));
+
         // Packages of the castle that wait for a section.
         gone.UnionWith(mod.Packages.Where(p => p.FormKey.ModKey != mod.ModKey && p.Conditions.Any(c => IsOurs(c, mod.ModKey))).Select(p => p.FormKey));
 

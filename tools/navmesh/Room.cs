@@ -1,0 +1,81 @@
+using System.Numerics;
+using CastleScenery;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleNavmesh;
+
+/// <summary>Someone who is placed in a room, or a marker where someone is sent.</summary>
+sealed record Stander(string Name, Vector3 Place, bool IsPerson);
+
+/// <summary>What the floor of a room is worked out from.</summary>
+/// <param name="Shell">Triangles that can be walked on, when they are flat enough: walls, floors, stairs, rugs. Three corners each.</param>
+/// <param name="Things">Triangles of everything else, which only stands in the way. A load door never opens: it is one of them. Other doors are left out.</param>
+/// <param name="Doors">Load doors of the room that lead somewhere.</param>
+sealed record Room(string Name, FormKey Cell, IReadOnlyList<Vector3> Shell, IReadOnlyList<Vector3> Things, IReadOnlyList<Doorway> Doors, IReadOnlyList<Stander> Standers)
+{
+    /// <summary>Everything that stops someone who walks.</summary>
+    public IReadOnlyList<Vector3> Solids { get; } = [.. Shell, .. Things];
+}
+
+/// <summary>Reads the rooms with everything that may stand in them, bought or not.</summary>
+sealed class RoomReader
+{
+    const string MainName = "BetterSkystoneCastle";
+    /// What is as thin as a rug, or as wide as a piece of a room, is part of the floor. A plinth or a heap of ore is not, however low.
+    const float Thin = 8, Wide = 200;
+    readonly IReadOnlyList<ISkyrimModGetter> mods;
+    readonly SceneReader scenes;
+    readonly ILinkCache links;
+
+    public RoomReader(IReadOnlyList<ISkyrimModGetter> mods, MeshReader meshes)
+    {
+        this.mods = mods;
+        scenes = new(mods, meshes);
+        links = mods.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        Doors = Doorways.Read(mods.Where(m => m.ModKey.Name.Contains("SkystoneCastle")));
+    }
+
+    /// <summary>Load doors of the castle and of our plugins.</summary>
+    public IReadOnlyDictionary<FormKey, Doorway> Doors { get; }
+
+    public Room Read(string name, FormKey cell)
+    {
+        var bought = Enumerable.Range(0, scenes.Styles).SelectMany(style => scenes.Read(name, style)).ToList();
+        // What every purchase takes away for good (the boards in front of a section) does not close the way: its place is a floor afterwards.
+        var kept = bought.Select(p => p.Id).ToHashSet();
+        var doors = Doors.Values.Where(d => d.Cell == cell).OrderBy(d => d.Door.ToString(), StringComparer.Ordinal).ToList();
+        var leading = doors.Select(d => d.Door.ToString()).ToHashSet();
+        var pieces = scenes.Read(name).Where(p => kept.Contains(p.Id)).Concat(bought).Where(p => !p.IsDoor || leading.Contains(p.Id)).DistinctBy(p => p.Id).OrderBy(p => p.Id, StringComparer.Ordinal).ToLookup(IsShell);
+        return new(name, cell, pieces[true].SelectMany(p => p.Collision).ToList(), pieces[false].SelectMany(p => p.Collision).ToList(), doors, Standers(cell));
+    }
+
+    static bool IsShell(Piece piece)
+    {
+        if (piece.IsDoor || piece.Collision.Count == 0) return false;
+        var (low, high) = Solid.Bounds(piece.Collision);
+        return high.Z - low.Z <= Thin || (high.X - low.X >= Wide && high.Y - low.Y >= Wide);
+    }
+
+    /// Ours only: the ones of the castle stand on the meshes of the castle.
+    IReadOnlyList<Stander> Standers(FormKey cell)
+    {
+        var placed = new SortedDictionary<string, IPlacedGetter>(StringComparer.Ordinal);
+        foreach (var reference in mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.FormKey == cell)
+                     .SelectMany(c => c.Persistent.Concat(c.Temporary)).Where(r => r.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal)))
+            placed[reference.FormKey.ToString()] = reference;
+        return placed.Values.Where(r => !r.IsDeleted).Select(Read).Where(s => s != null).ToList();
+    }
+
+    Stander Read(IPlacedGetter reference)
+    {
+        if (reference is IPlacedNpcGetter { Placement: { } place } person)
+            return new($"{(links.TryResolve<INpcGetter>(person.Base.FormKey, out var npc) ? npc.EditorID : "?")} [{person.FormKey}]", new(place.Position.X, place.Position.Y, place.Position.Z), true);
+        // A plain XMarker also serves to show and hide pieces: only the ones with a heading are places to stand.
+        if (reference is IPlacedObjectGetter { Placement: { } spot } marker && links.TryResolve<IStaticGetter>(marker.Base.FormKey, out var kind) && kind.EditorID == "XMarkerHeading")
+            return new($"{marker.EditorID ?? "marker"} [{marker.FormKey}]", new(spot.Position.X, spot.Position.Y, spot.Position.Z), false);
+        return null;
+    }
+}

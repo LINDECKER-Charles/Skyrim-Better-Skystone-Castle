@@ -110,6 +110,29 @@ public class WorksRemoverTests
     }
 
     [Fact]
+    public void Meshes_that_lead_to_a_door_of_the_works_go_and_the_others_stay()
+    {
+        var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");
+        var (ours, hall) = (castle.SectionMarker.FormKey, castle.DoorInside.FormKey);
+        var (toWorks, toHall) = (Mesh("000B01", ours), Mesh("000B02", hall));
+        var map = new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE);
+        map.MapInfos.Add(new NavigationMapInfo { NavigationMesh = { FormKey = ours } });
+        castle.Main.NavigationMeshInfoMaps.Add(map);
+
+        WorksRemover.Remove(castle.Main);
+        Assert.Equal(toHall.FormKey, Assert.Single(keep.NavigationMeshes).FormKey);
+        Assert.Empty(castle.Main.NavigationMeshInfoMaps);
+
+        NavigationMesh Mesh(string id, FormKey door)
+        {
+            var mesh = new NavigationMesh(FormKey.Factory(id + ":SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Data = new NavigationMeshData() };
+            mesh.Data.DoorTriangles.Add(new DoorTriangle { Door = { FormKey = door } });
+            keep.NavigationMeshes.Add(mesh);
+            return mesh;
+        }
+    }
+
+    [Fact]
     public void A_cell_of_the_castle_goes_only_when_the_works_were_alone_in_it()
     {
         var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");

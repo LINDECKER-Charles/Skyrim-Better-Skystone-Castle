@@ -1,0 +1,67 @@
+# navmesh
+
+Writes the navigation meshes of the interior cells that `BetterSkystoneCastle.esp` adds. Without them nobody can walk there, and followers do not come along.
+It takes every interior cell of the plugin: a new one needs no change here.
+
+## How to run
+
+After `tools/works.ps1`, before `tools/sync.ps1`:
+
+```powershell
+tools/navmesh.ps1                                   # writes the meshes into work/Data
+tools/navmesh.ps1 -Check                            # changes nothing, fails when they are wrong or out of date
+tools/navmesh.ps1 -Picture work/navmesh/pictures    # draws each room from above with its meshes
+tools/navmesh.ps1 -Prove                            # compares the derived fields with the records of the game and of the castle
+```
+
+`-DataPath` and `-KeyFile` work on other files than `work/Data` and `tools/works/formkeys.json`. Running it twice changes nothing.
+
+## What it does
+
+1. Reads the collision of what stands in the room, in a new game and with everything bought, in every style.
+2. Works out the floor for someone 18 wide on each side and 128 high, who climbs 22 and walks up to 45 degrees (DotRecast). Only the shell of the room can be walked on: furniture and heaps are holes.
+3. Keeps what can be reached from a load door, and the patches where someone of ours stands (islands).
+4. Links each load door on both sides. On the castle's side its mesh is overridden whole. When it stops short of the door, two triangles are added over free floor.
+5. Writes the map of the meshes (NAVI): the ones of our cells and the castle's that changed.
+
+FormIDs are kept in the key file as `nav:<cell>`, then `nav:<cell>:2`. A cell with a mesh that is not in it, made in the Creation Kit, is left alone.
+
+## Messages
+
+What a run says:
+
+| Message | Meaning |
+|---|---|
+| `door ... linked to ...` | The castle's side of a door of ours is linked to that mesh of the castle. |
+| `with 2 triangles to reach it` | That mesh stopped short of the door: a bridge was added. |
+| `left alone, it has a navigation mesh that this tool did not write` | The mesh of the cell is not in the key file. Delete it in the Creation Kit to have it written here. |
+| `not given, the floor goes through its pieces` | A master of a collection patch was not passed to the program. `tools/navmesh.ps1` passes them all. |
+| `written`, `up to date` | All is well. |
+
+Problems of the rooms, for which nothing is written:
+
+| Message | Meaning |
+|---|---|
+| `no mesh of the castle where the door ... leads, nor a free way from one` | The arrival marker is too far from the castle's mesh, or something stands between them. |
+| `no floor where the door ... leads, nor a free way to it` | The same on our side. |
+| `was changed by hand, its doors are left as they are` | Our copy of a mesh of the castle is more than the castle's with a bridge. |
+| `stands outside` | A load door of ours in a worldspace: to be linked in the Creation Kit. |
+| `is too large for one navigation mesh` | More than 32767 points or triangles in a cell. |
+
+Problems of a plugin (`-Check`):
+
+| Message | Meaning |
+|---|---|
+| `is missing`, `is out of date`, `should no longer be there` | The rooms changed since the last run: run the tool again. |
+| `no navigation mesh, nobody can walk there` | The tool was not run after the cell was added. |
+| `is placed away from the navigation mesh` | Someone stands in a wall, on furniture, or in a place too narrow. |
+| `is linked to ... triangles instead of one`, `do not arrive on its triangle` | The door is not linked, or its arrival marker moved: run the tool again. |
+| `missing in the map`, `the map puts it in another cell`, `the map does not have its doors`, `the map (NAVI) names ...`, `an island is a mesh without doors` | The map of the meshes no longer goes with them: run the tool again. |
+| `its header does not name its cell`, `no triangle`, `points to nothing`, `its neighbour is ...`, `flat or upside down`, `lies over another one`, `the list of doors disagree`, `its extent is not the one of its points`, `its grid cannot be read`, `missing in its grid`, `cuts an edge` | The mesh itself is broken. Ours: run the tool again. |
+
+## What is proven, and what is not
+
+`-Prove` rebuilds the fields of the interior meshes of `Skyrim.esm` and `SkystoneCastle.esp` from their points, triangles and doors, and prints how many come out equal.
+Not reproduced: cover, preferred paths and water, which are written as none, and the simplified copy that the map keeps of large islands.
+
+Nothing here replaces a walk in the game. The tool only sees the collision that `tools/scenery` can read, and the castle's own meshes do not know the furniture that we add to its rooms.

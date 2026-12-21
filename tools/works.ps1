@@ -6,7 +6,8 @@
     1. Takes work/Data/BetterSkystoneCastle.esp, as built by tools/build.ps1.
     2. Adds the works to a copy of it, from the catalogue in tools/works (see docs/CASTLE-WORKS.md and docs/HOUSEHOLD.md).
     3. Compares the copy with the original, then audits it with the collection patches (tools/audit).
-    4. Only when nothing is wrong, puts the copy in place of the original. Run tools/sync.ps1 next.
+    4. Only when nothing is wrong, puts the copy in place of the original.
+    5. Writes the navigation meshes of our rooms again (tools/navmesh.ps1): they go with the furniture and the doors. Run tools/sync.ps1 next.
     It never touches the castle plugin, which it only reads. Writes under work/ and tools/works/formkeys.json.
 
 .PARAMETER Replace
@@ -71,4 +72,5 @@ if ($Check) {
 }
 Copy-Item -LiteralPath $draft -Destination $plugin -Force
 Copy-Item -LiteralPath $draftKeys -Destination $keys -Force
-Write-Host "works: written into $plugin. Next: tools/sync.ps1."
+Write-Host "works: written into $plugin."
+& (Join-Path $PSScriptRoot 'navmesh.ps1') -DataPath $data

@@ -16,6 +16,8 @@
     <ProjectReference Include="..\audit\audit.csproj" />
     <ProjectReference Include="..\scenery\scenery.csproj" />
     <ProjectReference Include="..\containers\containers.csproj" />
+    <!-- It compiles the same FormKeyStore as works: an alias tells them apart. -->
+    <ProjectReference Include="..\navmesh\navmesh.csproj" Aliases="navmesh" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>
