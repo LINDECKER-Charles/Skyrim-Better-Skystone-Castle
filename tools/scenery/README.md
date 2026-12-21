@@ -6,6 +6,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 |---|---|
 | `tools/scenery.ps1` | Checks every interior cell that our main plugin touches |
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
+| `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front |
 
 Only the pieces that our plugins placed are judged, against everything in the room. Pieces that start disabled and
@@ -19,11 +20,14 @@ the hidden stocks of the merchants are left out.
 | leans | Its top does not point up |
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | floats | Less than a fifth of its foot rests on something |
-| shows its back | Its front is against a wall while its back faces the room |
+| shows its back | Its front is against something while its back faces the room |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision: the crosshair goes through it |
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
+
+"The player cannot come near it" without anything in the way means an invisible wall: draw the floor and the walls with `-Sheet`, the last column is their
+collision. `DIntRCenter01` of the base game is such a block.
 
 ## Placing a model that is new here
 
@@ -42,5 +46,6 @@ The walk uses the collision of the models, not their looks, with the size, the s
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
+| `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
 
 Never guess a line: the check is only worth what was looked at.

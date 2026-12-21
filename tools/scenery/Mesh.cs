@@ -16,5 +16,6 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
 }
 
 /// <param name="Corners">Three per triangle.</param>
+/// <param name="Tint">Colour of each corner, that the texture is multiplied by. The game paints potions and gems this way.</param>
 /// <param name="Texture">Path of the colour texture, or an empty string.</param>
-sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, string Texture, bool HasHoles, bool IsGlow);
+sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, Vector3[] Tint, string Texture, bool HasHoles, bool IsGlow);

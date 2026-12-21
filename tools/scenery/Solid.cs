@@ -38,6 +38,22 @@ static class Solid
         return corners.Select(Corner);
     }
 
+    /// <summary>Corners, and middles of the faces and of their sides: a large face has few corners.</summary>
+    public static IEnumerable<Vector3> Points(IReadOnlyList<Vector3> corners)
+    {
+        for (int i = 0; i + 2 < corners.Count; i += 3)
+        {
+            var (a, b, c) = (corners[i], corners[i + 1], corners[i + 2]);
+            yield return a;
+            yield return b;
+            yield return c;
+            yield return (a + b + c) / 3;
+            yield return (a + b) / 2;
+            yield return (b + c) / 2;
+            yield return (c + a) / 2;
+        }
+    }
+
     public static (Vector3 Low, Vector3 High) Bounds(IEnumerable<Vector3> points)
     {
         Vector3 low = new(float.MaxValue), high = new(float.MinValue);

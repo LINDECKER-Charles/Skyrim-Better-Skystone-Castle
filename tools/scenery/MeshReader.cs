@@ -57,10 +57,21 @@ sealed class MeshReader
         var placed = points.Select(p => place.ApplyTransform(p)).Select(p => new System.Numerics.Vector3(p.x, p.y, p.z)).ToArray();
         var uvs = nif.GetUvsForShape(shape);
         var order = triangles.SelectMany(t => new[] { (int)t.p1, t.p2, t.p3 }).ToArray();
+        var tints = Tints(nif, shape);
         var alpha = nif.GetAlphaProperty(shape);
         return new(shape.name?.get() ?? "", order.Select(i => placed[i]).ToArray(),
             order.Select(i => uvs != null && i < uvs.Count ? new System.Numerics.Vector2(uvs[i].u, uvs[i].v) : default).ToArray(),
+            order.Select(i => tints != null && i < tints.Count ? new System.Numerics.Vector3(tints[i].r, tints[i].g, tints[i].b) : System.Numerics.Vector3.One).ToArray(),
             TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha));
+    }
+
+    /// <summary>Colours of the points of a shape. Null when it has none.</summary>
+    public static vectorColor4 Tints(NifFile nif, NiShape shape)
+    {
+        if (!shape.HasVertexColors()) return null;
+        var header = nif.GetHeader();
+        // By block and not by name: several shapes of a model can share one.
+        return header.GetBlockById(header.GetBlockID(shape)) is BSTriShape plain ? plain.UpdateRawColors() : nif.GetColorsForShape(shape.name.get());
     }
 
     /// Added to the picture instead of covering it: destination blend factor "one".

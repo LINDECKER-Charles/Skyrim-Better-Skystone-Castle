@@ -12,6 +12,9 @@
 .PARAMETER Cell
     Only this cell, by EditorID. All of them by default.
 
+.PARAMETER Skip
+    Leave this cell out, by EditorID.
+
 .PARAMETER Sheet
     Text file with one model per line (meshes\...). Draws them from their six sides instead of checking the rooms: this is how a model is looked at
     before it gets its line in tools/scenery/models.json.
@@ -32,6 +35,7 @@
 param(
     [string] $DataPath,
     [Parameter(ParameterSetName = 'Check')] [string] $Cell = '*',
+    [Parameter(ParameterSetName = 'Check')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [switch] $NoBuild
@@ -51,5 +55,5 @@ $program = Get-Tool -Name 'scenery' -NoBuild:$NoBuild
 $masters = @(Get-MasterNames -PluginsDir $layout.PluginsDir | ForEach-Object { Find-Master -Name $_ -Settings $settings })
 $ours = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
 if ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
-else { & dotnet $program check $data $Cell @masters @ours }
+else { & dotnet $program check $data $Cell $Skip @masters @ours }
 exit $LASTEXITCODE

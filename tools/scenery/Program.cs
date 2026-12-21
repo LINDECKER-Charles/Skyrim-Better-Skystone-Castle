@@ -12,7 +12,7 @@ static class SceneryProgram
         {
             return args[0] switch
             {
-                "check" => Check(args[1], args[2], args[3..]),
+                "check" => Check(args[1], args[2], args[3], args[4..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
@@ -24,14 +24,14 @@ static class SceneryProgram
         }
     }
 
-    /// check <folder of our built files> <one cell, or * for all> <plugins in load order, ours last>
-    static int Check(string ours, string only, string[] plugins)
+    /// check <folder of our built files> <one cell, or * for all> <cell to leave out, or -> <plugins in load order, ours last>
+    static int Check(string ours, string only, string skipped, string[] plugins)
     {
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours)));
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         int problems = 0;
-        foreach (var cell in reader.Cells.Where(c => only == "*" || c == only))
+        foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
             var pieces = reader.Read(cell);
             var found = new PlacementCheck(pieces, reviews).Problems().Concat(new ReachCheck(pieces).Problems(reader.Arrivals(cell))).ToList();
@@ -66,5 +66,5 @@ static class SceneryProgram
         return 0;
     }
 
-    static MeshPart Shape(IReadOnlyList<Vector3> corners) => new("", corners.ToArray(), new Vector2[corners.Count], "", false, false);
+    static MeshPart Shape(IReadOnlyList<Vector3> corners) => new("", corners.ToArray(), new Vector2[corners.Count], Enumerable.Repeat(Vector3.One, corners.Count).ToArray(), "", false, false);
 }

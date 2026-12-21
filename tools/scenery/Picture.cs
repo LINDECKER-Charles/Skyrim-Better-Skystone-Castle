@@ -48,12 +48,12 @@ sealed class Picture
                 Vector3 Placed(int c) => new(left + size / 2f + (corners[i + c].X - centre.X) * scale, top + size / 2f - (corners[i + c].Y - centre.Y) * scale, corners[i + c].Z);
                 var normal = Vector3.Cross(corners[i + 1] - corners[i], corners[i + 2] - corners[i]);
                 float light = normal.Length() < 1e-9f ? 0 : 0.3f + 0.7f * MathF.Abs(Vector3.Dot(Vector3.Normalize(normal), Vector3.Normalize(new Vector3(0.3f, 0.5f, -1))));
-                Fill(Placed(0), Placed(1), Placed(2), part.TextureAt.AsSpan(i, 3), texture, light, part.HasHoles, new(left, top, left + size, top + size));
+                Fill(Placed(0), Placed(1), Placed(2), part.TextureAt.AsSpan(i, 3), part.Tint[i], texture, light, part.HasHoles, new(left, top, left + size, top + size));
             }
         }
     }
 
-    void Fill(Vector3 a, Vector3 b, Vector3 c, ReadOnlySpan<Vector2> uv, Texture texture, float light, bool hasHoles, (int Left, int Top, int Right, int Bottom) frame)
+    void Fill(Vector3 a, Vector3 b, Vector3 c, ReadOnlySpan<Vector2> uv, Vector3 tint, Texture texture, float light, bool hasHoles, (int Left, int Top, int Right, int Bottom) frame)
     {
         float area = (b.X - a.X) * (c.Y - a.Y) - (c.X - a.X) * (b.Y - a.Y);
         if (MathF.Abs(area) < 1e-6f) return;
@@ -71,7 +71,7 @@ sealed class Picture
                 var colour = texture.At(uv[0] + v * (uv[1] - uv[0]) + w * (uv[2] - uv[0]));
                 if (hasHoles && colour.W < 0.4f) continue;
                 depths[at] = depth;
-                colours[at] = new Vector3(colour.X, colour.Y, colour.Z) * light;
+                colours[at] = new Vector3(colour.X, colour.Y, colour.Z) * tint * light;
             }
     }
 

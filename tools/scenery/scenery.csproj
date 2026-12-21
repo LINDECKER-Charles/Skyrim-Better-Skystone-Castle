@@ -13,6 +13,7 @@
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <PackageReference Include="NiflySharp" Version="1.3.0" />
     <PackageReference Include="Pfim" Version="0.11.4" />
+    <InternalsVisibleTo Include="containers" />
     <InternalsVisibleTo Include="tests" />
     <None Update="models.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
