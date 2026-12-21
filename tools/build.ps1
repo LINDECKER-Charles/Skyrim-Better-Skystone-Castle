@@ -7,6 +7,7 @@
     2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
     The vanilla Papyrus sources are extracted once from <gamePath>\Data\Scripts.zip into work/vanilla-scripts.
+    The SKSE sources are read from <gamePath>\Data\Scripts\Source, where the SKSE64 archive installs them.
 #>
 [CmdletBinding()]
 param()
@@ -47,6 +48,13 @@ function Initialize-VanillaSources {
     $sourceDir
 }
 
+# SKSE redeclares vanilla scripts (Form, ObjectReference...) with its own functions, so its folder is imported before them.
+function Get-SkseSources {
+    $sourceDir = Join-Path $settings.gamePath 'Data\Scripts\Source'
+    Assert-File (Join-Path $sourceDir 'SKSE.psc') 'SKSE64 script sources (Data\Scripts\Source of the SKSE64 archive)'
+    $sourceDir
+}
+
 function Build-Scripts {
     $sources = @(Get-ChildItem -LiteralPath $layout.PapyrusSource -Filter '*.psc' -File -ErrorAction SilentlyContinue)
     if ($sources.Count -eq 0) {
@@ -60,7 +68,7 @@ function Build-Scripts {
     if (-not (Test-Path -LiteralPath $layout.WorkScripts)) { New-Item -ItemType Directory -Path $layout.WorkScripts | Out-Null }
 
     # Stubs only declare members of other mods' scripts: imported, never compiled, so none of them can end up in Data.
-    $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, $vanilla) -join ';'
+    $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, (Get-SkseSources), $vanilla) -join ';'
     & $settings.papyrusCompilerPath $layout.PapyrusSource `
         "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$($layout.WorkScripts)" -all
     if ($LASTEXITCODE -ne 0) { throw "PapyrusCompiler failed with exit code $LASTEXITCODE." }
