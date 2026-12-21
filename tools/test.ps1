@@ -1,0 +1,103 @@
+<#
+.SYNOPSIS
+    Runs every check that does not need the game to run: repository rules, tests of the tools, and an audit of the plugins.
+
+.DESCRIPTION
+    Builds the committed sources into work/test, never into work/Data: the installed mod and what the Creation Kit saved there
+    are left alone. Then runs side by side:
+    - check-repo: forbidden files, form lists, FormIDs (tools/check-repo.ps1);
+    - tools tests: the tools themselves, on made-up plugins (tools/tests);
+    - audit: links, doors, script properties, collections, sorting rules, purchases, sections (tools/audit);
+    - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
+    - xEdit: its own error check, on each plugin.
+    Fails when one of them does. Logs are in work/test/logs.
+
+.PARAMETER WithoutGame
+    Only the checks that need neither Skyrim nor the mods: check-repo and the tests of the tools, as in CI.
+
+.EXAMPLE
+    .\tools\test.ps1
+#>
+[CmdletBinding()]
+param([switch] $WithoutGame)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lib\Common.ps1')
+
+$layout = Get-RepoLayout
+$testDir = Join-Path $layout.Root 'work\test'
+$logs = Join-Path $testDir 'logs'
+$data = Join-Path $testDir 'Data'
+$checkDir = Join-Path $testDir 'check'
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$skipped = @()
+
+# xEdit always returns 0: its log tells whether it went to the end, and what it found in our plugins.
+function Get-XEditExitCode {
+    param([string] $Log)
+    $finished = Select-String -LiteralPath $Log -Pattern 'All Done' -Quiet
+    $errors = Select-String -LiteralPath $Log -Pattern 'Above errors were found in: .*BetterSkystoneCastle' -Quiet
+    if ($finished -and -not $errors) { 0 } else { 1 }
+}
+
+function Write-Results {
+    param([object[]] $Results)
+    foreach ($result in $Results) {
+        $state = if ($result.ExitCode -eq 0) { 'ok    ' } else { 'FAILED' }
+        Write-Host ('  {0}  {1} ({2} s)' -f $state, $result.Name, $result.Seconds)
+    }
+    foreach ($result in @($Results | Where-Object { $_.ExitCode -ne 0 })) {
+        Write-Host "`n--- $($result.Name): $($result.Log)"
+        $lines = @(Get-Content -LiteralPath $result.Log -Encoding UTF8 | Where-Object { $_.Trim() })
+        $telling = @($lines | Where-Object { $_ -match 'PROBLEM|FAILED|\[FAIL\]|::error::|ERROR ->|errors were found|: error ' })
+        $(if ($telling.Count -gt 0) { $telling } else { $lines }) | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
+    }
+}
+
+function Exit-OnFailure {
+    param([object[]] $Results)
+    $failed = @($Results | Where-Object { $_.ExitCode -ne 0 })
+    if ($failed.Count -eq 0) { return }
+    Write-Host "`ntest: $($failed.Count) of $($Results.Count) checks FAILED."
+    exit 1
+}
+
+$prepare = @(@{ Name = 'tools build'; File = 'dotnet'; Arguments = @('build', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--nologo', '-v', 'quiet') })
+if (-not $WithoutGame) {
+    $settings = Get-LocalSettings -Required 'gamePath', 'mo2ModsPath', 'spriggitPath', 'papyrusCompilerPath', 'castlePluginPath'
+    $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data)
+}
+$built = @(Invoke-Parallel -Steps $prepare -LogDir $logs)
+Write-Results $built
+Exit-OnFailure $built
+
+$steps = @(
+    New-ScriptStep 'check-repo' (Join-Path $PSScriptRoot 'check-repo.ps1')
+    New-ScriptStep 'check-repo tests' (Join-Path $PSScriptRoot 'tests\check-repo.tests.ps1')
+    @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
+)
+if (-not $WithoutGame) {
+    $plugins = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
+    Update-CheckFolder -Path $checkDir -Plugins $plugins -Settings $settings
+    $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource) }
+    $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
+
+    $xDump = Get-OptionalSetting $settings 'xDumpPath' ''
+    if ($xDump) {
+        Assert-File $xDump 'xDump (xDumpPath)'
+        $steps += @($plugins | ForEach-Object { Split-Path -Leaf $_ } | ForEach-Object {
+                @{ Name = "xEdit $_"; File = $xDump; Arguments = @('-SSE', '-check', "-d:$checkDir\", (Join-Path $checkDir $_)) }
+            })
+    }
+    else { $skipped += 'xEdit (xDumpPath is not set in local.settings.json)' }
+}
+else { $skipped += 'audit, works and xEdit (-WithoutGame)' }
+
+$results = @(Invoke-Parallel -Steps $steps -LogDir $logs -Throttle 6)
+foreach ($result in @($results | Where-Object { $_.Name -like 'xEdit *' -and $_.ExitCode -eq 0 })) { $result.ExitCode = Get-XEditExitCode $result.Log }
+Write-Results $results
+$skipped | ForEach-Object { Write-Host "  SKIPPED $_" }
+Exit-OnFailure ($built + $results)
+
+Write-Host "`ntest: $($built.Count + $results.Count) checks passed, $($skipped.Count) skipped, in $([int]$clock.Elapsed.TotalSeconds) s."
