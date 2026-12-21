@@ -2,18 +2,22 @@
 
 Writes the [castle works](../../docs/CASTLE-WORKS.md) into `BetterSkystoneCastle.esp`: sections to build, merchants to hire, and a
 decoration ledger in every room. Run it through [`tools/works.ps1`](../works.ps1). Needs the .NET 9 SDK and `castlePluginPath` in
-`local.settings.json` (the plugin of Skystone Castle, only read).
+`local.settings.json`: the plugin of Skystone Castle, only read. Each checkout has its own `local.settings.json`, so add it there first.
 
 `plugins/` stays the source of truth. This tool exists because the works touch every room of the hall and of the wing: when
 another branch rebuilds a room, replaying them is safer than merging thousands of lines of YAML.
 
 ## Merging the works with other branches
 
-1. Merge the branches. On a conflict in `plugins/BetterSkystoneCastle/`, keep **the side that built the rooms** (hall or wing), whole
-   folder. Do not resolve it line by line: step 4 puts the works back.
+When the target branch is an ancestor of the branch that holds the works (`git merge-base --is-ancestor <target> <works branch>`), the
+merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
+
+1. Merge the branches. For each file in conflict under `plugins/BetterSkystoneCastle/`, take the whole file **from the branch that
+   rebuilt that cell**: `BSC_CollectionHall` from the hall, `BSC_CraftingWing` and `00SkystoneArmory` from the wing. Do not resolve it line by
+   line: step 4 puts the works back. Never take the whole folder from one branch: it would drop the cells that only the other has.
 2. Settle the other conflicts as usual. The scripts of the works all start with `BSC_Decor`, `BSC_Merchant`, `BSC_Purchase`, `BSC_Section`
    or `BSC_Works`: no other branch edits them.
-3. `.\tools\build.ps1`
+3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem. Its report gives, for each room, the place of the
    ledger and the number of pieces of each kind.
 5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\build.ps1`, then `.\tools\check-repo.ps1`.
