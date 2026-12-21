@@ -9,7 +9,7 @@ beautiful one. Merchants and services, a full crafting wing, linked storage with
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
 > **Status: pre-alpha.** There is no release. First content: the [Collection Hall](docs/mods/collections.md), a new room that displays
-> what you collected from six mods, plus a map of your Skyshards, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a chest that
+> what you collected from six mods, plus a map of your Skyshards, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
 
 ## Permissions notice
@@ -27,7 +27,7 @@ If he objects, the project complies.
 - **Merchants and services**: general goods, blacksmith, alchemist, spell vendor, books, fence, trainers.
 - **Crafting**: every station in one [wing](docs/CRAFTING-WING.md), with its materials next to it.
 - **Progress**: a castle that starts small. The player pays for each section, hires the merchants and buys the [decorations](docs/CASTLE-WORKS.md).
-- **Storage**: one chest that sorts everything into the containers of each room.
+- **Storage**: one cart that sorts everything into the containers of each room. Each container shows what it holds.
 - **Collections**: museum-style displays and patches for collectible mods.
 - **Aggregation**: reuse existing mods instead of reinventing them; one page per mod in [`docs/mods/`](docs/mods/README.md).
 - **Quality of life**: lighting and decoration fixes, portal hub, follower housing, arena, shrines.
@@ -38,7 +38,7 @@ If he objects, the project complies.
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), for the sorting chest of the crafting wing.
+- [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing.
 - Optional: [SkyUI](docs/mods/skyui.md), for the configuration menu.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
 

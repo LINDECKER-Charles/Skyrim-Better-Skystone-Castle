@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall.
-- **Skystone Crafting Wing**: six rooms behind a new door in the armory, a chest that sorts into 40 containers by kind of item,
+- **Skystone Crafting Wing**: six rooms behind a new door in the armory, a cart that sorts into 40 containers by kind of item,
   and one merchant per room. Requires SKSE64. Not tested in game yet.
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired.
   Every room of the hall and of the wing has a decoration ledger: carpets, banners, plants and statues, chandeliers. A style is tried in
   place before it is bought. Not tested in game yet.
+- Every container of the wing shows what it holds: 41 models, put together from models of the base game by `containers.ps1`.
+- `scenery.ps1` checks how the pieces of our rooms are placed: floating, leaning, showing their back, out of reach. Part of `test.ps1`.
+- Configuration menu: buy the castle itself or put it back on sale, at its gate; take back all the sections, merchants or decorations at once.
 - `works.ps1` writes the works into the plugin, and replays them after a merge that changed the rooms.
 - `test.ps1`: one command for every check that does not need the game to run. An audit of the plugins (links, doors, script properties,
   collections, sorting rules, purchases), the error check of xEdit, and tests of the tools on made-up plugins, which CI runs too.
@@ -37,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The cells of the plugins were ignored by git: a clone rebuilt an empty hall. `check-repo.ps1` now refuses ignored plugin sources.
 - Collection chests stayed where an earlier save had seen them, one of them inside a planter: they now return to a marker.
+- The sorting chest of the wing could not be reached: the floor piece of the base game used around it is one solid block. Not confirmed in game yet.
+- Crafting wing: a staff and carved stones floated, gold ingots were tiny, paintings, trophies, statues and shields faced the wrong way or hung in the
+  air. The door in the armory stood in front of its wall, sunk into the floor. Not confirmed in game yet.
 - Followers appeared behind the door of the hall and fell: the arrival point is further inside. Not confirmed in game yet.
 
 - An invisible lightning rune killed the player at the back of the hall: the hall now stands far from the traps that other
