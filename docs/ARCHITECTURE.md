@@ -88,7 +88,7 @@ conditions, still two copies); saving into the real Data folder (pollutes the ga
 ## 4. Papyrus and assets layout
 
 Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them with the Creation Kit's
-`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled) and the vanilla sources
+`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled), the SKSE sources (`<game>\Data\Scripts\Source`) and the vanilla sources
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures will go under `assets/`; none exist yet.
 
@@ -131,6 +131,29 @@ free); one plugin with every mod as a master (nobody could load it without ownin
 
 The plugins come from a local Mutagen script and a computed layout, neither of them versioned. `plugins/` is the source of
 truth, and the script refuses to overwrite a plugin edited since: the first save in the Creation Kit retires it.
+
+## 7. Sorting: our own rules into physical containers
+
+**Decision (2026-12-21).** The [crafting wing](CRAFTING-WING.md) has its own sorting chest. A script reads a table of rules held by the
+plugin and moves each item to the container of its kind. SKSE64 becomes a requirement of the main plugin.
+
+**Why.** The owner wants one container per kind of item, in the room that uses it, with one bookcase per school of magic. Vanilla
+Papyrus can neither list the content of a container nor read the school of a tome. Rules as data mean that a new container
+never needs a new script.
+
+**Trade-offs.**
+- SKSE64 is required. The Collection Hall still works without it.
+- Vanilla keywords have gaps (ores and ingots share one, building materials have none): five form lists fill them, and they
+  only know the items of the game.
+- The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.
+- Sorting is a script loop: a very full chest takes a moment.
+
+**Alternatives.** General Stores (its author's permission is needed to use its assets, and its categories are fixed); SLID with an INI
+preset (one more framework, and its container links are set up by the player during play); a FormList per kind of item (every mod item missing until
+someone lists it).
+
+The wing comes from a local script that adds its records to the main plugin from FormID `010000`, a range the Collection Hall does not use.
+As for the hall, `plugins/` is the source of truth.
 
 ## Known limitations
 

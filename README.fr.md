@@ -9,7 +9,8 @@ seulement la plus belle. Marchands et services, aile d'artisanat complète, stoc
 collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
 
 > **Statut : pré-alpha.** Aucune release. Premier contenu : la [salle des collections](docs/mods/collections.md), une nouvelle pièce qui expose
-> ce que tu as trouvé dans six mods, plus une carte de tes Skyshards. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
+> ce que tu as trouvé dans six mods, plus une carte de tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
+> qui trie tout dans leurs conteneurs et un marchand par salle. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
 > et la [checklist de publication](docs/nexus/go-public-checklist.md).
 
 ## Avis sur les permissions
@@ -25,8 +26,8 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 ## Objectifs
 
 - **Marchands et services** : biens généraux, forgeron, alchimiste, vendeur de sorts, livres, receleur, entraîneurs.
-- **Artisanat** : toutes les stations dans une aile, craft depuis les conteneurs proches.
-- **Stockage** : conteneurs liés avec tri automatique (preset pour le château).
+- **Artisanat** : toutes les stations dans une [aile](docs/CRAFTING-WING.md), leurs matériaux à côté.
+- **Stockage** : un seul coffre qui trie tout dans les conteneurs de chaque salle.
 - **Collections** : expositions façon musée et patchs pour les mods de collectibles.
 - **Agrégation** : réutiliser les mods existants ; une page par mod dans [`docs/mods/`](docs/mods/README.md).
 - **Confort** : éclairage et décor corrigés, hub de portails, logement des suivants, arène, sanctuaires.
@@ -37,7 +38,8 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installé depuis Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Facultatif : les mods exposés dans la salle des collections, chacun avec [son patch](docs/mods/collections.md).
-- Facultatif : [SkyUI](docs/mods/skyui.md) et SKSE64, pour le menu de configuration.
+- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat.
+- Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration.
 - Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
 
 ## Démarrage développeur
@@ -54,7 +56,7 @@ Copy-Item local.settings.example.json local.settings.json   # renseigner vos che
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Guide du Creation Kit](docs/CREATION-KIT-GUIDE.fr.md) · [Roadmap](docs/ROADMAP.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Aile d'artisanat](docs/CRAFTING-WING.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Guide du Creation Kit](docs/CREATION-KIT-GUIDE.fr.md) · [Roadmap](docs/ROADMAP.md) ·
 [Recherche : Skystone Castle](docs/research/skystone-castle.md) · [Recherche : fonctionnalités](docs/research/features.md) ·
 [Contribuer](.github/CONTRIBUTING.md)
 
