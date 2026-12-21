@@ -2,7 +2,7 @@
 .SYNOPSIS
     Fails when a forbidden binary or third-party file is tracked, when local settings are tracked, when the form lists of
     a collection no longer line up, when a light plugin holds a FormID outside its range, when a script looks up a record
-    that does not exist, or when git ignores part of the plugin sources.
+    that does not exist, when git ignores part of the plugin sources, or when a JSON file does not parse.
 
 .DESCRIPTION
     The repository never holds mod binaries: plugins are versioned as Spriggit text (plugins/), the rest is built.
@@ -35,6 +35,10 @@ foreach ($path in $tracked) {
     $extension = [IO.Path]::GetExtension($path).ToLowerInvariant()
     if ($forbidden -contains $extension -and $allowed -notcontains $path) { $violations += "forbidden file type: $path" }
     if ($path -eq 'local.settings.json') { $violations += 'local.settings.json must not be tracked' }
+    if ($extension -eq '.json') {
+        try { Get-Content -LiteralPath (Join-Path $root $path) -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null }
+        catch { $violations += "invalid JSON: $path" }
+    }
 }
 
 # Spriggit names the folder of a cell after its plugin ("... - 000800_X.esp"), which an ignore rule on *.esp also matches.

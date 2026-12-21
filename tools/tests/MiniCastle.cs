@@ -1,0 +1,258 @@
+using CastleAudit;
+using CastleWorks;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+using Activator = Mutagen.Bethesda.Skyrim.Activator;
+
+namespace CastleTests;
+
+/// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
+/// one room, one section, one style, one sorting chest, and a collection of one piece. A test breaks one thing and expects to see it reported.</summary>
+sealed class MiniCastle
+{
+    public const string Room = "Hall";
+    const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
+    const int Persistent = 0x400, Disabled = 0x800, HeldInPlace = 0x20000000;
+
+    /// Far enough from the origin of the cell.
+    public static readonly P3Float Here = new(8192, 8192, 0);
+
+    public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "Weapons"), ("MagicSword", "Magic"), ("Rock", "Misc") };
+
+    readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
+    readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
+    readonly PluginBuilder plugin;
+    readonly FormKey works;
+
+    public SkyrimMod Main { get; } = new(ModKey.FromFileName("BetterSkystoneCastle.esp"), Release);
+    public SkyrimMod Patch { get; } = new(ModKey.FromFileName("BetterSkystoneCastle-Ducks.esp"), Release);
+
+    public Cell Hall { get; }
+    public PlacedObject DoorInside { get; private set; }
+    public PlacedObject DoorToCellar { get; private set; }
+    public Quest Works { get; private set; }
+    public PlacedObject Section { get; private set; }
+    public PlacedObject SectionMarker { get; private set; }
+    public PlacedObject Boards { get; private set; }
+    public PlacedObject Slot { get; private set; }
+    public PlacedObject Ledger { get; private set; }
+    public PlacedObject PaidRug { get; private set; }
+    public PlacedObject SortChest { get; private set; }
+    public Container Bin { get; private set; }
+    public FormList Items { get; private set; }
+    public FormList Pieces { get; private set; }
+    public PlacedObject Piece { get; private set; }
+    public PlacedObject Spot { get; private set; }
+
+    public MiniCastle()
+    {
+        AddItems();
+        game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
+        game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
+        var keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
+        AddCastle(keep);
+
+        Hall = AddCell(Main, 0x000800, "BSC_CollectionHall", Cell.Flag.IsInteriorCell);
+        AddHallDoors(keep);
+        // Never saved, so never read: the FormIDs start afresh, with the quest first.
+        var keys = new FormKeyStore("no such file", Main.ModKey);
+        works = keys["quest"];
+        plugin = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
+        AddWorks();
+        AddSorting();
+        AddCollection();
+    }
+
+    /// <summary>What the audit finds in the plugins as they are now.</summary>
+    public IReadOnlyList<string> Problems() => Audit.Run(Set(), new[] { Room }, Sorted).Problems;
+
+    public PluginSet Set() => new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(Repository.Scripts));
+
+    public static T Property<T>(IHaveVirtualMachineAdapter record, string name) where T : ScriptProperty =>
+        record.VirtualMachineAdapter.Scripts.Single().Properties.OfType<T>().Single(p => p.Name == name);
+
+    /// <summary>Points a property somewhere else.</summary>
+    public static void Give(IHaveVirtualMachineAdapter record, string property, FormKey value) => Property<ScriptObjectProperty>(record, property).Object.SetTo(value);
+
+    static FormKey Id(SkyrimMod mod, uint id) => new(mod.ModKey, id);
+
+    // ---- The game and the castle
+
+    void AddItems()
+    {
+        game.Weapons.Add(new Weapon(Id(game, 0x000801), Release) { EditorID = "Sword" });
+        var magic = new Weapon(Id(game, 0x000802), Release) { EditorID = "MagicSword" };
+        var spark = new ObjectEffect(Id(game, 0x000803), Release) { EditorID = "Spark" };
+        game.ObjectEffects.Add(spark);
+        magic.ObjectEffect.SetTo(spark);
+        game.Weapons.Add(magic);
+        game.MiscItems.Add(new MiscItem(Id(game, 0x000804), Release) { EditorID = "Rock" });
+        game.MiscItems.Add(new MiscItem(Id(game, 0x000805), Release) { EditorID = "Duck" });
+        game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });
+        game.Keywords.Add(new Keyword(Id(game, 0x000807), Release) { EditorID = "Restores" });
+        game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
+    }
+
+    static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
+    {
+        var cell = new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags };
+        var sub = new CellSubBlock { BlockNumber = (int)id % 100 / 10, GroupType = GroupTypeEnum.InteriorCellSubBlock };
+        sub.Cells.Add(cell);
+        var block = new CellBlock { BlockNumber = (int)id % 10, GroupType = GroupTypeEnum.InteriorCellBlock };
+        block.SubBlocks.Add(sub);
+        mod.Cells.Records.Add(block);
+        return cell;
+    }
+
+    /// The yard is outside. The keep and the cellar are inside, behind one another.
+    void AddCastle(Cell keep)
+    {
+        var yard = AddCell(castle, 0x000901, "Yard", 0);
+        var cellar = AddCell(castle, 0x000902, "Cellar", Cell.Flag.IsInteriorCell);
+        Connect(AddDoor(castle, yard, 0x000910, "YardDoor"), AddDoor(castle, keep, 0x000911, "KeepDoor"));
+        DoorToCellar = AddDoor(castle, keep, 0x000912, "DoorToCellar");
+        Connect(DoorToCellar, AddDoor(castle, cellar, 0x000913, "CellarDoor"));
+    }
+
+    void AddHallDoors(Cell keep)
+    {
+        var outside = new Cell(keep.FormKey, Release) { EditorID = keep.EditorID, Flags = keep.Flags };
+        Main.Cells.Records[0].SubBlocks[0].Cells.Add(outside);
+        DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_HallDoorInside");
+        Connect(AddDoor(Main, outside, 0x000810, "BSC_HallDoorOutside"), DoorInside);
+    }
+
+    PlacedObject AddDoor(SkyrimMod mod, Cell cell, uint id, string name) => Place(mod, cell, id, name, Id(game, 0x000808), true);
+
+    static void Connect(PlacedObject one, PlacedObject other)
+    {
+        one.TeleportDestination = new TeleportDestination { Position = Here };
+        one.TeleportDestination.Door.SetTo(other);
+        other.TeleportDestination = new TeleportDestination { Position = Here };
+        other.TeleportDestination.Door.SetTo(one);
+    }
+
+    static PlacedObject Place(SkyrimMod mod, Cell cell, uint id, string name, FormKey piece, bool persistent)
+    {
+        var placed = new PlacedObject(Id(mod, id), Release) { EditorID = name, Placement = new Placement { Position = Here } };
+        placed.Base.SetTo(piece);
+        if (persistent) placed.MajorRecordFlagsRaw |= Persistent;
+        (persistent ? cell.Persistent : cell.Temporary).Add(placed);
+        return placed;
+    }
+
+    // ---- The works: one section, one paid style in one room
+
+    void AddWorks()
+    {
+        Section = plugin.PlaceHidden(Hall, Here, "ref:Cellar", "BSC_SectionCellarRef");
+        SectionMarker = plugin.PlaceHidden(Hall, Here, "marker:Cellar", "BSC_SectionCellarMarker", true);
+        Section.VirtualMachineAdapter = Scripts.Attach("BSC_Section", plugin.Priced("SectionCellar", "Cellar", 100, "Dig it?", "Build it", "Not now")
+            .Append(Scripts.Of("Shown", SectionMarker.FormKey)).Append(Scripts.Of("Doors", new[] { DoorToCellar.FormKey })).ToArray());
+        Boards = PlaceNew("boards", "Boards across the cellar", persistent: false);
+        Boards.EnableParent = PluginBuilder.Follow(SectionMarker.FormKey, opposite: true);
+        Boards.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", Section.FormKey));
+
+        var free = plugin.PlaceHidden(Hall, Here, "ref:AsBuilt", "BSC_DecorAsBuiltRef");
+        free.VirtualMachineAdapter = Scripts.Attach("BSC_Decor", Scripts.Of("Title", "As built"));
+        var red = plugin.PlaceHidden(Hall, Here, "ref:Red", "BSC_DecorRedRef");
+        red.VirtualMachineAdapter = Scripts.Attach("BSC_Decor", plugin.Priced("DecorRed", "Red carpet", 50, "Unroll it?", "Buy", "Look around first", "Not now"));
+
+        var asBuilt = plugin.PlaceHidden(Hall, Here, "marker:AsBuilt", "BSC_HallCarpetsBuiltMarker");
+        var asRed = plugin.PlaceHidden(Hall, Here, "marker:Red", "BSC_HallCarpetsRedMarker", true);
+        PlaceNew("rug:built", "Rug", false).EnableParent = PluginBuilder.Follow(asBuilt.FormKey);
+        PaidRug = PlaceNew("rug:red", "Red rug", false);
+        PaidRug.EnableParent = PluginBuilder.Follow(asRed.FormKey);
+
+        Slot = plugin.PlaceHidden(Hall, Here, "slot", "BSC_HallCarpetsSlotRef");
+        Slot.VirtualMachineAdapter = Scripts.Attach("BSC_DecorSlot", Scripts.Of("Styles", new[] { free.FormKey, red.FormKey }),
+            Scripts.Of("Shown", new[] { asBuilt.FormKey, asRed.FormKey }), Scripts.Of("Menu", plugin.Message("BSC_MenuCarpets", "Which carpet?", "Carpets", "As built", "Red", "Leave")));
+        Ledger = PlaceNew("ledger", "Ledger", false);
+        Ledger.EditorID = $"BSC_{Room}DecorRegister";
+        Ledger.VirtualMachineAdapter = Scripts.Attach("BSC_DecorRegister", Scripts.Of("Slots", new[] { Slot.FormKey }),
+            Scripts.Of("Menu", plugin.Message("BSC_MenuRoom", "What should change?", "Ledger", "Carpets", "Leave")));
+
+        Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
+        Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey }), Scripts.Of("Decors", new[] { red.FormKey }),
+            Scripts.Of("Slots", new[] { Slot.FormKey }), Scripts.Of("AllFree", plugin.AllFree)));
+        Main.Quests.Add(Works);
+    }
+
+    PlacedObject PlaceNew(string name, string title, bool persistent) =>
+        plugin.Place(Hall, "ref:" + name, plugin.Activator(name, "BSC_" + name.Replace(":", ""), title, null, "thing.nif", PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1)), Here, default, persistent: persistent);
+
+    // ---- The sorting chest: enchanted weapons, other weapons, everything else
+
+    void AddSorting()
+    {
+        Bin = new Container(Id(Main, 0x010010), Release) { EditorID = "BSC_BinMagic" };
+        Main.Containers.Add(Bin);
+        Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinWeapons" });
+        Main.Containers.Add(new Container(Id(Main, 0x010012), Release) { EditorID = "BSC_BinMisc" });
+        var bins = Main.Containers.Select((bin, i) => Place(Main, Hall, 0x010020 + (uint)i, bin.EditorID + "Ref", bin.FormKey, true).FormKey).ToList();
+
+        SortChest = Place(Main, Hall, 0x010030, "BSC_SortChestRef", Bin.FormKey, true);
+        SortChest.VirtualMachineAdapter = Scripts.Attach("BSC_SortChest", Numbers("RuleTypes", 41, 41), Numbers("RuleTraits", 1, -1),
+            Scripts.Of("RuleFilters", new[] { FormKey.Null, FormKey.Null }), Scripts.Of("RuleBins", new[] { bins[0], bins[1] }), Scripts.Of("OtherBin", bins[2]),
+            Scripts.Of("DrinkSound", Id(game, 0x000806)), Scripts.Of("RestoreKeywords", new[] { Id(game, 0x000807) }));
+    }
+
+    static ScriptIntListProperty Numbers(string name, params int[] values)
+    {
+        var property = new ScriptIntListProperty { Name = name, Flags = ScriptProperty.Flag.Edited };
+        property.Data.AddRange(values);
+        return property;
+    }
+
+    // ---- The collection: one duck, its chest, its stone cast
+
+    void AddCollection()
+    {
+        var room = new Cell(Hall.FormKey, Release) { EditorID = Hall.EditorID, Flags = Hall.Flags };
+        var sub = new CellSubBlock { GroupType = GroupTypeEnum.InteriorCellSubBlock };
+        sub.Cells.Add(room);
+        var block = new CellBlock { GroupType = GroupTypeEnum.InteriorCellBlock };
+        block.SubBlocks.Add(sub);
+        Patch.Cells.Records.Add(block);
+
+        var duck = Id(game, 0x000805);
+        var stone = new TextureSet(Id(Main, 0x000820), Release) { EditorID = "BSC_CastStone" };
+        Main.TextureSets.Add(stone);
+        Items = new FormList(Id(Patch, 0x000804), Release) { EditorID = "BSC_DUCK_Items" };
+        Pieces = new FormList(Id(Patch, 0x000805), Release) { EditorID = "BSC_DUCK_Pieces" };
+        Patch.FormLists.Add(Items);
+        Patch.FormLists.Add(Pieces);
+
+        var chest = new Container(Id(Patch, 0x000806), Release) { EditorID = "BSC_DUCK_ChestBase" };
+        Patch.Containers.Add(chest);
+        var vault = Place(Patch, room, 0x000807, "BSC_DUCK_Chest", chest.FormKey, true);
+        vault.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionVault", Scripts.Of("Items", Items.FormKey), Scripts.Of("Pieces", Pieces.FormKey));
+
+        var shown = Duck(0x000808, "BSC_DUCK_Piece", "BSC_CollectionPiece", duck, vault.FormKey);
+        Piece = Place(Patch, room, 0x000809, "BSC_DUCK_PieceRef", shown.FormKey, true);
+        Piece.MajorRecordFlagsRaw |= Disabled;
+        var cast = Duck(0x00080A, "BSC_DUCK_Spot", "BSC_CollectionSpot", duck, vault.FormKey);
+        cast.Model.AlternateTextures = new() { new AlternateTexture { Name = "Duck:0", Index = 0 } };
+        cast.Model.AlternateTextures[0].NewTexture.SetTo(stone);
+        Spot = Place(Patch, room, 0x00080B, "BSC_DUCK_SpotRef", cast.FormKey, false);
+        Spot.MajorRecordFlagsRaw |= HeldInPlace;
+        Spot.EnableParent = PluginBuilder.Follow(Piece.FormKey, opposite: true);
+
+        Items.Items.Add(duck.ToLink<ISkyrimMajorRecordGetter>());
+        Pieces.Items.Add(Piece.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)
+    {
+        var activator = new Activator(Id(Patch, id), Release)
+        {
+            EditorID = name, Name = "Duck", Model = new Model { File = "duck.nif" }, VirtualMachineAdapter = Scripts.Attach(script, Scripts.Of("Item", item), Scripts.Of("Vault", vault)),
+        };
+        Patch.Activators.Add(activator);
+        return activator;
+    }
+}

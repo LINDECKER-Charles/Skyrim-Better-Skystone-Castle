@@ -1,0 +1,268 @@
+using System.Text.Json;
+using CastleWorks;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+
+namespace CastleTests;
+
+/// <summary>FormIDs of the works: a save knows a record by its number, so a number never moves and is never given twice.</summary>
+public sealed class FormKeyStoreTests : IDisposable
+{
+    static readonly ModKey Mod = ModKey.FromFileName("BetterSkystoneCastle.esp");
+    readonly string file = Path.GetTempFileName();
+
+    public FormKeyStoreTests() => File.Delete(file);
+    public void Dispose() => File.Delete(file);
+
+    [Fact]
+    public void Numbers_follow_one_another_from_the_first()
+    {
+        var keys = new FormKeyStore(file, Mod);
+        Assert.Equal(FormKeyStore.First, keys["quest"].ID);
+        Assert.Equal(FormKeyStore.First + 1, keys["other"].ID);
+        Assert.Equal(FormKeyStore.First + 2, keys.Next);
+    }
+
+    [Fact]
+    public void A_name_keeps_its_number_whatever_the_order()
+    {
+        var first = new FormKeyStore(file, Mod);
+        var (a, b) = (first["a"], first["b"]);
+        first.Save();
+
+        var next = new FormKeyStore(file, Mod);
+        Assert.Equal(b, next["b"]);
+        Assert.Equal(a, next["a"]);
+    }
+
+    [Fact]
+    public void The_number_of_a_removed_record_is_not_given_again()
+    {
+        var first = new FormKeyStore(file, Mod);
+        var gone = first["gone"];
+        first.Save();
+
+        var next = new FormKeyStore(file, Mod);
+        Assert.NotEqual(gone, next["new"]);
+        Assert.Equal(new[] { "gone" }, next.Unused);
+        next.Save();
+        Assert.Equal(gone, new FormKeyStore(file, Mod)["gone"]);
+    }
+
+    [Fact]
+    public void Two_records_cannot_share_a_name()
+    {
+        var keys = new FormKeyStore(file, Mod);
+        _ = keys["a"];
+        Assert.Throws<InvalidOperationException>(() => keys["a"]);
+    }
+
+    [Fact]
+    public void The_versioned_file_gives_each_number_once()
+    {
+        var ids = JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(Path.Combine(Repository.Tools, "works", "formkeys.json")));
+        Assert.Equal(FormKeyStore.First, ids["quest"]);
+        Assert.Equal(ids.Count, ids.Values.Distinct().Count());
+        Assert.All(ids.Values, id => Assert.InRange(id, FormKeyStore.First, 0xFFFFFFu));
+    }
+}
+
+/// <summary>Replaying the works starts by taking the previous ones out: nothing of them may stay, and nothing else may go.</summary>
+public class WorksRemoverTests
+{
+    readonly MiniCastle castle = new();
+
+    [Fact]
+    public void Nothing_of_the_works_stays()
+    {
+        Assert.NotEqual(0, WorksRemover.Remove(castle.Main));
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords(), r => WorksRemover.IsWork(r.FormKey, castle.Main.ModKey));
+        Assert.Equal(0, WorksRemover.Remove(castle.Main));
+    }
+
+    [Fact]
+    public void The_rest_of_the_plugin_stays()
+    {
+        var others = Others();
+        WorksRemover.Remove(castle.Main);
+        Assert.Equal(others, Others());
+        Assert.NotEmpty(others);
+
+        List<FormKey> Others() => castle.Main.EnumerateMajorRecords().Select(r => r.FormKey).Where(k => !WorksRemover.IsWork(k, castle.Main.ModKey)).Order().ToList();
+    }
+
+    [Fact]
+    public void Furniture_that_followed_a_marker_stands_on_its_own_again()
+    {
+        castle.SortChest.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey);
+        WorksRemover.Remove(castle.Main);
+        Assert.Null(castle.SortChest.EnableParent);
+    }
+
+    [Fact]
+    public void Furniture_that_follows_something_else_keeps_following_it()
+    {
+        castle.SortChest.EnableParent = PluginBuilder.Follow(castle.DoorInside.FormKey);
+        WorksRemover.Remove(castle.Main);
+        Assert.Equal(castle.DoorInside.FormKey, castle.SortChest.EnableParent.Reference.FormKey);
+    }
+
+    [Fact]
+    public void A_cell_of_the_castle_goes_only_when_the_works_were_alone_in_it()
+    {
+        var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");
+        var borrowed = new Cell(FormKey.Factory("000902:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { EditorID = "Cellar" };
+        borrowed.Temporary.Add(new PlacedObject(new FormKey(castle.Main.ModKey, FormKeyStore.First + 0x1000), SkyrimRelease.SkyrimSE));
+        castle.Main.Cells.Records[0].SubBlocks[0].Cells.Add(borrowed);
+
+        WorksRemover.Remove(castle.Main);
+        var left = castle.Main.EnumerateMajorRecords<ICellGetter>().Select(c => c.EditorID).ToList();
+        Assert.Contains(keep.EditorID, left);
+        Assert.DoesNotContain("Cellar", left);
+    }
+}
+
+/// <summary>Writing the works may only add records, and make existing furniture follow a marker.</summary>
+public class WorksComparisonTests
+{
+    readonly MiniCastle castle = new();
+
+    IReadOnlyList<string> Compare(Action<SkyrimMod> change)
+    {
+        var before = (SkyrimMod)castle.Main.DeepCopy();
+        change(castle.Main);
+        return WorksComparison.Run(castle.Set().Masters, before, castle.Main);
+    }
+
+    [Fact]
+    public void The_works_alone_are_no_problem() => Assert.Empty(Compare(_ => { }));
+
+    [Fact]
+    public void Furniture_may_follow_a_marker() => Assert.Empty(Compare(_ => castle.SortChest.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey)));
+
+    [Fact]
+    public void A_record_that_changed_is_reported() => Assert.Contains(Compare(_ => castle.SortChest.Placement.Position = default), p => p.StartsWith("changed"));
+
+    [Fact]
+    public void A_record_that_disappeared_is_reported() => Assert.Contains(Compare(m => m.TextureSets.Clear()), p => p.StartsWith("lost"));
+
+    [Fact]
+    public void A_new_record_below_the_range_of_the_works_is_reported() => Assert.Contains(
+        Compare(m => m.TextureSets.Add(new TextureSet(new FormKey(m.ModKey, 0x000FFF), SkyrimRelease.SkyrimSE))), p => p.Contains("has a FormID below 020000"));
+}
+
+public class PluginBuilderTests
+{
+    readonly SkyrimMod mod = new(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+
+    PluginBuilder New() => new(mod, new FormKeyStore("no such file", mod.ModKey), null);
+
+    [Fact]
+    public void A_message_box_holds_ten_buttons() =>
+        Assert.Throws<InvalidOperationException>(() => New().Message("BSC_Menu", "Which?", "Menu", Enumerable.Repeat("Yes", 11).ToArray()));
+
+    [Fact]
+    public void A_persistent_reference_has_the_flag_and_the_group()
+    {
+        var cell = new Cell(new FormKey(mod.ModKey, 0x800), SkyrimRelease.SkyrimSE);
+        var plugin = New();
+        var kept = plugin.Place(cell, "kept", PluginBuilder.Marker, default, default, persistent: true);
+        var plain = plugin.Place(cell, "plain", PluginBuilder.Marker, default, default);
+        Assert.Same(kept, Assert.Single(cell.Persistent));
+        Assert.Same(plain, Assert.Single(cell.Temporary));
+        Assert.Equal((0x400, 0), (kept.MajorRecordFlagsRaw, plain.MajorRecordFlagsRaw));
+    }
+
+    [Fact]
+    public void Markers_do_not_share_a_place()
+    {
+        var cell = new Cell(new FormKey(mod.ModKey, 0x800), SkyrimRelease.SkyrimSE);
+        var plugin = New();
+        var places = Enumerable.Range(0, 40).Select(i => plugin.PlaceHidden(cell, default, $"marker{i}", null).Placement.Position).ToList();
+        Assert.Equal(40, places.Distinct().Count());
+    }
+}
+
+public class GeometryTests
+{
+    static Geometry.Footprint Box(float x, float y, float size) => new(new(x, y, 0), new(x + size, y + size, size));
+
+    [Theory]
+    [InlineData(0, 100, 0)]
+    [InlineData(100, 0, 90)]
+    [InlineData(0, -100, 180)]
+    [InlineData(-100, 0, 270)]
+    public void Headings_go_clockwise_from_north(float x, float y, float heading) => Assert.Equal(heading, Geometry.QuarterTurn(default, new P2Float(x, y)));
+
+    [Fact]
+    public void Turning_a_quarter_brings_north_to_east()
+    {
+        var turned = Geometry.Turned(0, 1, 90 * Geometry.Degree);
+        Assert.Equal(1, turned.X, 4);
+        Assert.Equal(0, turned.Y, 4);
+    }
+
+    [Theory]
+    [InlineData(-90, 270)]
+    [InlineData(450, 90)]
+    public void Angles_stay_within_a_turn(float given, float kept) => Assert.Equal(kept * Geometry.Degree, Geometry.Wrapped(given * Geometry.Degree), 4);
+
+    [Fact]
+    public void Things_that_touch_do_not_overlap()
+    {
+        Assert.False(Box(0, 0, 10).Overlaps(Box(10, 0, 10)));
+        Assert.True(Box(0, 0, 10).Overlaps(Box(9, 0, 10)));
+    }
+
+    [Theory]
+    [InlineData(0, 8)]
+    [InlineData(90, 7)]
+    [InlineData(180, 2)]
+    [InlineData(270, 3)]
+    public void Reach_depends_on_the_heading(float heading, float reach) => Assert.Equal(reach, Box(0, 0, 10).Reach(new P2Float(3, 2), heading), 3);
+}
+
+/// <summary>What is for sale, and the rooms it goes to.</summary>
+public class CatalogTests
+{
+    const int MostButtons = 10;
+
+    [Fact]
+    public void Everything_has_a_name_of_its_own_and_a_price()
+    {
+        var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
+            .Concat(Catalog.Decorations.SelectMany(d => d.Styles).Select(s => (s.Key, s.Price))).ToList();
+        Assert.Equal(sold.Count, sold.Select(s => s.Key).Distinct().Count());
+        Assert.All(sold, s => Assert.True(s.Price > 0, s.Key));
+    }
+
+    [Fact]
+    public void A_door_belongs_to_one_section()
+    {
+        var doors = Catalog.Sections.SelectMany(s => s.Gates).Select(g => g.Door).ToList();
+        Assert.Equal(doors.Count, doors.Distinct().Count());
+    }
+
+    /// As built, each style, sometimes none, and a button to leave.
+    [Fact]
+    public void Every_style_fits_in_a_message_box() => Assert.All(Catalog.Decorations, d => Assert.True(d.Styles.Length + (d.CanBeEmpty ? 3 : 2) <= MostButtons, d.Key));
+
+    [Fact]
+    public void Rooms_have_a_name_of_their_own()
+    {
+        var names = Rooms.All.SelectMany(h => h.Rooms).Select(r => r.Key).ToList();
+        Assert.Equal(names.Count, names.Distinct().Count());
+    }
+
+    [Fact]
+    public void A_lectern_stands_in_its_room() => Assert.All(Rooms.All.SelectMany(h => h.Rooms), room => Assert.All(room.Spots, spot => Assert.True(room.Holds(new P3Float(spot.X, spot.Y, 0)), room.Key)));
+
+    [Fact]
+    public void Rooms_of_a_cell_do_not_overlap() => Assert.All(Rooms.All, hall =>
+    {
+        foreach (var room in hall.Rooms)
+            Assert.DoesNotContain(hall.Rooms, other => other != room && other.Min.X < room.Max.X && room.Min.X < other.Max.X && other.Min.Y < room.Max.Y && room.Min.Y < other.Max.Y);
+    });
+}

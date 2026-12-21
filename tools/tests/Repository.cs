@@ -1,0 +1,16 @@
+namespace CastleTests;
+
+static class Repository
+{
+    /// <summary>The real Papyrus sources: the made-up plugins use our real scripts.</summary>
+    public static string Scripts { get; } = Path.Combine(Root(), "scripts", "Source");
+
+    public static string Tools { get; } = Path.Combine(Root(), "tools");
+
+    static string Root()
+    {
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (folder != null && !Directory.Exists(Path.Combine(folder.FullName, "scripts", "Source"))) folder = folder.Parent;
+        return folder?.FullName ?? throw new InvalidOperationException("the tests must run from the repository");
+    }
+}
