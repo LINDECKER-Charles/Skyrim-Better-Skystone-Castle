@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Every room of the hall and of the wing has a decoration ledger: carpets, banners, plants and statues, chandeliers. A style is tried in
   place before it is bought. Not tested in game yet.
 - `works.ps1` writes the works into the plugin, and replays them after a merge that changed the rooms.
+- `test.ps1`: one command for every check that does not need the game to run. An audit of the plugins (links, doors, script properties,
+  collections, sorting rules, purchases), the error check of xEdit, and tests of the tools on made-up plugins, which CI runs too.
 - Configuration menu (SkyUI, optional) with a developer switch that fills the whole hall as a preview.
 - Beginner's guide to the Creation Kit, in English and French.
 - `sync.ps1` handles every plugin; it and `check-repo.ps1` refuse misaligned collection lists and out-of-range FormIDs.

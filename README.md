@@ -51,7 +51,8 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 .\tools\setup-dev.ps1     # once: work/Data + junction into your MO2 mods folder
 .\tools\build.ps1         # plugins/ (Spriggit text) -> work/Data/*.esp, scripts -> work/Data/Scripts
 # edit in the Creation Kit through MO2, save, then:
-.\tools\sync.ps1          # work/Data/*.esp -> plugins/ (Spriggit text), review the diff, commit
+.\tools\sync.ps1          # work/Data/*.esp -> plugins/ (Spriggit text), review the diff
+.\tools\test.ps1          # every check that does not need the game to run, then commit
 ```
 
 | Path | Content |
@@ -59,7 +60,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 | `plugins/` | Our plugins as Spriggit text (source of truth) |
 | `scripts/Source/` | Papyrus sources |
 | `assets/` | Our own meshes and textures (later) |
-| `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `works`, `check-repo` |
+| `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `works`, `test`, `check-repo`. .NET: `works` (generator), `audit`, `tests` |
 | `docs/` | Architecture, SDK, workflow, roadmap, research, mods, permissions |
 | `work/` | Git-ignored workspace (MO2 junction target) |
 

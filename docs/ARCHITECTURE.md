@@ -98,15 +98,17 @@ compiler but is not wired in.
 
 ## 5. No plugin build in CI
 
-**Decision.** `.github/workflows/ci.yml` runs a lightweight guard only: no tracked `*.esp *.esm *.esl *.bsa *.ba2 *.pex
+**Decision.** `.github/workflows/ci.yml` runs two jobs. `repo-guard`: no tracked `*.esp *.esm *.esl *.bsa *.ba2 *.pex
 *.nif *.dds` (and other binaries) outside `.github/binary-allowlist.txt`, no tracked `local.settings.json`, JSON files
-parse. Actions are pinned by commit SHA, `permissions: contents: read`, Dependabot tracks the actions.
+parse. `tools-tests`: `tools/test.ps1 -WithoutGame`, the tools tested on made-up plugins (`tools/tests`). Actions are pinned by
+commit SHA, `permissions: contents: read`, Dependabot tracks the actions.
 
 **Why.** Rebuilding the plugin needs Spriggit's downloaded package, the game masters and Bethesda's script sources, none of
 which can legally sit on a CI runner. The guard enforces decision 1 mechanically instead.
 
-**Trade-off.** A broken serialization is only caught locally (`tools/build.ps1`). Revisit if a rule-based generator (the
-Mutagen option above) appears: it could be tested on synthetic plugins without game data, as `mod-skyshard-marker` does.
+**Trade-off.** The plugins themselves are only checked locally, by `tools/test.ps1`: a broken serialization, a link to nothing or an
+item in the wrong container does not turn CI red. The tests make up for part of it: each check of the audit (`tools/audit`) is shown
+a defect it must report, so that the local run can be trusted.
 
 ## 6. Collections: one light patch per mod, the chest as source of truth
 

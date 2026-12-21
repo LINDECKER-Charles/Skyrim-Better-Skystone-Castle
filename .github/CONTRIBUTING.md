@@ -34,7 +34,9 @@ Windows, Skyrim Special Edition, Mod Organizer 2, the Creation Kit, and the tool
    plugin**, then review the YAML diff record by record.
 4. Spriggit output is content-equivalent but not byte-stable across a round trip (`-0` versus `0`, some list order):
    do not commit noise-only files you did not mean to change.
-5. `tools/check-repo.ps1` must pass.
+5. `tools/test.ps1` must pass ([what it checks](../docs/WORKFLOW.md#tests)). Without the game, or for a change that leaves the plugins
+   alone: `tools/test.ps1 -WithoutGame`, as in CI.
+6. A new rule of the audit or of `check-repo` comes with a test that breaks it (`tools/tests`).
 
 ## Commits and branches
 

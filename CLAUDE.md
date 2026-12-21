@@ -25,7 +25,7 @@ Plugin `BetterSkystoneCastle.esp`, master `SkystoneCastle.esp`, plus un patch `B
   un plugin de `work/Data` sans avoir vérifié qu'il est synchronisé dans `plugins/`.
 - Aucun chemin machine, profil MO2 ni load order personnel dans les fichiers versionnés : `local.settings.json` (ignoré).
 - Toute affirmation sur un mod (permissions, compatibilité) doit être sourcée ; sinon la marquer `?` / non vérifiée.
-- Après modification : `tools/check-repo.ps1` ; scripts PowerShell 5.1, `Set-StrictMode -Version Latest`.
+- Après modification : `tools/test.ps1` (build dans `work/test`, jamais dans `work/Data`) ; nouvelle règle d'audit = un test qui la casse ; scripts PowerShell 5.1, `Set-StrictMode -Version Latest`.
 - Commits locaux, pas de push sans demande.
 
 ## commit

@@ -45,6 +45,7 @@ All unpacked under `<tools>`, except CKPE (game root). Hashes are of the downloa
 |---|---|---|---|---|---|
 | xEdit (SSEEdit via a copy of xTESEdit) | 4.1.5f | `xEdit\` (`SSEEdit64.exe` is a copy of `xTESEdit64.exe`) | [release](https://github.com/TES5Edit/TES5Edit/releases/tag/xedit-4.1.5f) | `54c014da621f83f06a64fd92ddb8e32ed3082d1c65f543dc1c4e432130dced08` (computed) | installed |
 | BSArch | bundled with xEdit | `xEdit\BSArch64.exe` | same archive | same | installed |
+| xDump | bundled with xEdit | `xEdit\xDump64.exe` | same archive | same | installed; `tools/test.ps1` runs its error check |
 | NifSkope | 2.0 Dev 9 (2023-09-29) | `NifSkope\NifSkope.exe` | [release](https://github.com/hexabits/nifskope/releases/tag/v2.0.dev9) | `8d608e558b2cdd32edb7e09acc26f491f8ec2faa11fac984682570df55330e0d` (computed) | installed |
 | Spriggit CLI | 0.41.0 | `SpriggitCLI\Spriggit.CLI.exe` | [release](https://github.com/Mutagen-Modding/Spriggit/releases/tag/0.41.0) | `9b1088eed09f3b6b9d30a40b3b0545cea4c84c3f821b512590a60819f6916529` (matches the published digest) | installed |
 | Champollion | 1.3.2 | `Champollion\Champollion.exe` | [release](https://github.com/Orvid/Champollion/releases/tag/v1.3.2) | `ea53054276ac8006ccd3b323286bfbc6e34a454fa419d08da9bd440cbd31b383` (computed) | installed |
@@ -83,7 +84,10 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 2. **Install CKPE** in the game root and check its toml and `CreationKitCustom.ini` as described
    [above](#creation-kit-with-ckpe).
 3. Copy `local.settings.example.json` to `local.settings.json` and fill in `gamePath`, `mo2ModsPath` (`<mods>`),
-   `spriggitPath`, `papyrusCompilerPath`. `castlePluginPath` is only needed by [`tools/works.ps1`](../tools/works/README.md), with the .NET 9 SDK. `devModName` and `spriggitPackageVersion` have working defaults.
+   `spriggitPath`, `papyrusCompilerPath`. `devModName` and `spriggitPackageVersion` have working defaults.
+   [`tools/works.ps1`](../tools/works/README.md) and [`tools/test.ps1`](WORKFLOW.md#tests) also need the .NET 9 SDK and `castlePluginPath`.
+   `masterMods` names the MO2 mod to read when two of them hold the same master. `xDumpPath` (`<tools>\xEdit\xDump64.exe`) is optional: remove it to go
+   without the xEdit check.
 4. Run `.\tools\setup-dev.ps1`. It validates the paths, creates `work\Data` and the junction
    `Better Skystone Castle [dev]` in `<mods>`. It refuses if that folder exists and is not the expected junction,
    and deletes nothing.

@@ -17,11 +17,30 @@ build  ->  edit in CK / xEdit (through MO2)  ->  save  ->  sync  ->  review diff
    prints `git status --short plugins`. It refuses when `plugins/` already has uncommitted changes (use `-Force` to
    override), when the lists of a collection no longer line up, or when a light plugin has a FormID out of range.
 5. Review the diff **per record**. Commit only intended changes.
-6. `.\tools\check-repo.ps1` before pushing (CI runs it too).
+6. `.\tools\test.ps1` before pushing: every check that does not need the game to run ([below](#tests)).
 
 After a merge that changed the rooms of the hall or of the wing, replay the works: [`tools/works`](../tools/works/README.md#merging-the-works-with-other-branches).
 
 Before switching branches, sync and commit (or stash) first: `work\Data` is not versioned and is not rebuilt by git.
+
+## Tests
+
+`.\tools\test.ps1` takes about 30 seconds. It builds the sources of the checkout into `work\test`, never into `work\Data`: the installed
+mod is left alone. Logs are in `work\test\logs`.
+
+| Check | What it catches |
+|---|---|
+| `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
+| `check-repo tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
+| `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, ledgers, closed sections (`tools/audit`) |
+| `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
+| `xEdit` | Its own error check. Needs `xDumpPath` in `local.settings.json`, otherwise reported as skipped |
+
+- `-WithoutGame` keeps the checks that need neither Skyrim nor the mods. CI runs it.
+- An item lands in the wrong container: add it to `tools/audit/SortingExamples.cs`, run, then correct the rule.
+- The audit replays the sorting rules with a C# copy of `BSC_SortChest`. When the script changes how it chooses a container, change
+  `tools/audit/SortingRules.cs` too.
+- **Nothing runs in the game**: menus, payments, merchants, lighting and saves still have to be tested by hand ([roadmap](ROADMAP.md)).
 
 ## Rules
 

@@ -62,7 +62,7 @@ enchantment, which is slower. The property `InspectGear` turns this off.
 
 ## Limits
 
-- Not tested in game: the look was only checked in renders and by a test that looks for pieces sunk into each other, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle.
+- Not tested in game: the look was only checked in renders and by a test that looks for pieces sunk into each other, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - **No navmesh**: merchants stand behind their counter, and followers cannot walk in the wing until one is made in the Creation Kit.
 - The sorting chest is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
   the other.
