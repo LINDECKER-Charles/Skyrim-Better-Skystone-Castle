@@ -31,6 +31,17 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [ ] Navmesh of the wing (Creation Kit)
 - [ ] Atronach Forge, fence, craft from storage
 
+### Castle works
+
+Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
+
+- [x] Ten sections to build, six merchants to hire, nine decoration styles to buy for the Collection Hall
+- [x] Menu: everything free, progress of each purchase, start over
+- [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
+- [ ] Rework the sections one by one: fewer empty spaces, stages inside a section
+- [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
+- [ ] Tie the inhabitants of the castle to the sections they live in
+
 ## M2 - Services
 
 | # | Feature | Approach | Effort | Research |
