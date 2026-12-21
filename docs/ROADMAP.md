@@ -46,7 +46,9 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 First delivery, brought forward at the owner's request: the **Collection Hall** ([`mods/collections.md`](mods/collections.md)).
 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
-- [ ] First test in game: door, register, taking a piece, reading a book, weapon with an enchantment, lighting
+- [x] Developer switch in the configuration menu: fill the whole hall
+- [x] One spot per collectible, placed by hand; hall extended from 5 to 8 bays
+- [ ] Test in game: menu, placing and taking a piece, register, reading a book, weapon with an enchantment, lighting
 - [ ] Navmesh of the hall (Creation Kit)
 - [ ] Owner's pass on the layout in the Creation Kit
 - [ ] Builds for the original (non-ESL) Golden Eggs and Skyshards plugins
