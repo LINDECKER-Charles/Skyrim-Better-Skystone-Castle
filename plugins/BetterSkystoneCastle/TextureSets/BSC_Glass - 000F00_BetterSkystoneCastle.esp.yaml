@@ -1,0 +1,6 @@
+FormKey: 000F00:BetterSkystoneCastle.esp
+EditorID: BSC_Glass
+Diffuse: effects\icespellbacklight.dds
+NormalOrGloss: clutter\plainglasstile01_n.dds
+Environment: cubemaps\shinyglass_e.dds
+Flags: []

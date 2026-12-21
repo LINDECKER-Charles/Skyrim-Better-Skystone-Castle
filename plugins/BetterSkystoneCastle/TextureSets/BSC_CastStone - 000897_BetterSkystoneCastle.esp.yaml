@@ -1,10 +1,10 @@
 FormKey: 000897:BetterSkystoneCastle.esp
 EditorID: BSC_CastStone
-Diffuse: clutter\ivory01.dds
-NormalOrGloss: clutter\ivory01_n.dds
+Diffuse: clutter\soulgem\soulgemcommon.dds
+NormalOrGloss: clutter\soulgem\soulgemcommon_n.dds
 EnvironmentMaskOrSubsurfaceTint: black.dds
 GlowOrDetailMap: black.dds
-Environment: cubemaps\shinydull_e.dds
-Multilayer: clutter\ivory01.dds
+Environment: cubemaps\shinyglass_e.dds
+Multilayer: clutter\soulgem\soulgemcommon.dds
 BacklightMaskOrSpecular: black.dds
 Flags: []
