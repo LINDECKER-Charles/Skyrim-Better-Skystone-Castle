@@ -1,0 +1,22 @@
+FormKey: 020035:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionBaths
+Description:
+  TargetLanguage: English
+  Value: >-
+    The baths need water, pipes and tiles.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Baths
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

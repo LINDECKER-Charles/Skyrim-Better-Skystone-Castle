@@ -1,0 +1,22 @@
+FormKey: 020018:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionUnderkeep
+Description:
+  TargetLanguage: English
+  Value: >-
+    The cellars under the keep have to be dug out and shored up.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Underkeep
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

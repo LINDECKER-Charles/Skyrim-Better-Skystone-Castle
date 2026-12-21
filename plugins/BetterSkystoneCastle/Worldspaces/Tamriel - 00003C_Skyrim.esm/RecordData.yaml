@@ -1,0 +1,270 @@
+FormKey: 00003C:Skyrim.esm
+EditorID: Tamriel
+Version2: 10
+Name:
+  TargetLanguage: English
+  Value: Skyrim
+Climate: 000812:Skyrim.esm
+Water: 000018:Skyrim.esm
+LodWater: 000018:Skyrim.esm
+LodWaterHeight: -14000
+LandDefaults:
+  DefaultLandHeight: -27000
+  DefaultWaterHeight: -14000
+MapData:
+  NorthwestCellCoords: -30, 15
+  SoutheastCellCoords: 40, -40
+  CameraMinHeight: 50000
+  CameraMaxHeight: 80000
+  CameraInitialPitch: 50
+WorldMapOffsetScale: 1
+DistantLodMultiplier: 1
+ObjectBoundsMin: -57, -43
+ObjectBoundsMax: 62, 51
+Music: 01BA72:Skyrim.esm
+HdLodDiffuseTexture: Data\Textures\Landscape\Mountains\MountainSlab02.dds
+HdLodNormalTexture: Data\Textures\Landscape\Mountains\MountainSlab02_N.dds
+TopCell:
+  FormKey: 000D74:Skyrim.esm
+  IsCompressed: True
+  MajorRecordFlagsRaw: 263168
+  Version2: 6
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - Compressed
+  Flags:
+  - HasWater
+  Grid:
+    Flags: -1563376896
+  OcclusionData: 0x03000000000000000000000000000000000000000000000000000000000000000000000000000000000080010000000000000001880000000000000000000000040000C102370020AEFFAF01D83B0009FC3FF60B0C100000000000000000000004000041010300000000000000000000000000000000000000000000000000001E73F9FFFE3F001BACBFFEFBFA030000FCEB6F0000F09FF9EDFF7F0000101C00FE63C70024F055F02E3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  WaterHeight: -2.1474836E+09
+  Regions:
+  - 041449:Skyrim.esm
+  - 08EED7:Skyrim.esm
+  - 0C5858:Skyrim.esm
+  - 0C5859:Skyrim.esm
+  - 0CAD0A:Skyrim.esm
+  Persistent:
+  - MutagenObjectType: PlacedObject
+    FormKey: 020027:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020022:BetterSkystoneCastle.esp
+    Base: 020026:BetterSkystoneCastle.esp
+    Scale: 0.59
+    EnableParent:
+      Reference: 020023:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -12108, -27357, -4056.06
+      Rotation: 0, 0.04363323, 4.712389
+  - MutagenObjectType: PlacedObject
+    FormKey: 020028:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020022:BetterSkystoneCastle.esp
+    Base: 020026:BetterSkystoneCastle.esp
+    Scale: 0.59
+    EnableParent:
+      Reference: 020023:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -12108, -27354, -3974.6401
+      Rotation: 0, -0.05235988, 1.5707965
+  - MutagenObjectType: PlacedObject
+    FormKey: 020030:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 02002B:BetterSkystoneCastle.esp
+    Base: 02002F:BetterSkystoneCastle.esp
+    Scale: 0.67
+    EnableParent:
+      Reference: 02002C:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -13471.6, -25720, -4749.78
+      Rotation: 0.04363323, 0, 0
+  - MutagenObjectType: PlacedObject
+    FormKey: 020031:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 02002B:BetterSkystoneCastle.esp
+    Base: 02002F:BetterSkystoneCastle.esp
+    Scale: 0.67
+    EnableParent:
+      Reference: 02002C:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -13468.6, -25720, -4657.32
+      Rotation: -0.05235988, 0, 3.1415925
+  - MutagenObjectType: PlacedObject
+    FormKey: 02003E:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020039:BetterSkystoneCastle.esp
+    Base: 02003D:BetterSkystoneCastle.esp
+    Scale: 0.72
+    EnableParent:
+      Reference: 02003A:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -10326, -25724, -4728.48
+      Rotation: 0.04363323, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 02003F:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020039:BetterSkystoneCastle.esp
+    Base: 02003D:BetterSkystoneCastle.esp
+    Scale: 0.72
+    EnableParent:
+      Reference: 02003A:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -10329, -25724, -4629.12
+      Rotation: -0.05235988, 0, 0
+  - MutagenObjectType: PlacedObject
+    FormKey: 020045:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020040:BetterSkystoneCastle.esp
+    Base: 020044:BetterSkystoneCastle.esp
+    Scale: 0.5
+    EnableParent:
+      Reference: 020041:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -11855, -24247, -5491
+      Rotation: 0.04363323, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 020046:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020040:BetterSkystoneCastle.esp
+    Base: 020044:BetterSkystoneCastle.esp
+    Scale: 0.5
+    EnableParent:
+      Reference: 020041:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -11858, -24247, -5422
+      Rotation: -0.05235988, 0, 0
+  - MutagenObjectType: PlacedObject
+    FormKey: 02004C:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020047:BetterSkystoneCastle.esp
+    Base: 02004B:BetterSkystoneCastle.esp
+    Scale: 0.5
+    EnableParent:
+      Reference: 020048:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -12372, -24247, -5491
+      Rotation: 0.04363323, 0, 0
+  - MutagenObjectType: PlacedObject
+    FormKey: 02004D:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    VirtualMachineAdapter:
+      Scripts:
+      - Name: BSC_WorksOffer
+        Properties:
+        - MutagenObjectType: ScriptObjectProperty
+          Name: Purchase
+          Object: 020047:BetterSkystoneCastle.esp
+    Base: 02004B:BetterSkystoneCastle.esp
+    Scale: 0.5
+    EnableParent:
+      Reference: 020048:BetterSkystoneCastle.esp
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: -12369, -24247, -5422
+      Rotation: -0.05235988, 0, 3.1415925
+  MajorFlags:
+  - Persistent
+  - 0x40000

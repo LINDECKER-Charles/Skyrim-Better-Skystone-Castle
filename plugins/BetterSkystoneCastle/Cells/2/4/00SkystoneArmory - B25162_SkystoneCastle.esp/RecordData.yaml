@@ -244,6 +244,44 @@ Temporary:
   Placement:
     Position: 4, 1692, 2.4
 - MutagenObjectType: PlacedObject
+  FormKey: 020020:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_WorksOffer
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Purchase
+        Object: 02001B:BetterSkystoneCastle.esp
+  Base: 02001F:BetterSkystoneCastle.esp
+  Scale: 1.41
+  EnableParent:
+    Reference: 02001C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 1768, 1024, 345.06
+    Rotation: 0.04363323, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020021:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_WorksOffer
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Purchase
+        Object: 02001B:BetterSkystoneCastle.esp
+  Base: 02001F:BetterSkystoneCastle.esp
+  Scale: 1.41
+  EnableParent:
+    Reference: 02001C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 1765, 1024, 539.64
+    Rotation: -0.05235988, 0, 3.1415927
+- MutagenObjectType: PlacedObject
   FormKey: B251A0:SkystoneCastle.esp
   MajorRecordFlagsRaw: 2048
   SkyrimMajorRecordFlags:

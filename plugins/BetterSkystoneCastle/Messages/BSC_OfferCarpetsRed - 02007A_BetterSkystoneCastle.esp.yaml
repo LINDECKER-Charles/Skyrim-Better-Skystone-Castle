@@ -1,0 +1,25 @@
+FormKey: 02007A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferCarpetsRed
+Description:
+  TargetLanguage: English
+  Value: >-
+    Red carpets, for every room of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Red carpets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Look around first
+- Text:
+    TargetLanguage: English
+    Value: Not now

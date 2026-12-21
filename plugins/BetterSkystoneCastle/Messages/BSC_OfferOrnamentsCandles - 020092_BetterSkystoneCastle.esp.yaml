@@ -1,0 +1,25 @@
+FormKey: 020092:BetterSkystoneCastle.esp
+EditorID: BSC_OfferOrnamentsCandles
+Description:
+  TargetLanguage: English
+  Value: >-
+    Wrought iron candelabras, for every room of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Candelabras
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Look around first
+- Text:
+    TargetLanguage: English
+    Value: Not now

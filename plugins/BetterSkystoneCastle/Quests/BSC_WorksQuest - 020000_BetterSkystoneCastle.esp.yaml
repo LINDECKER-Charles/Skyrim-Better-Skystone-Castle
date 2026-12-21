@@ -1,0 +1,212 @@
+FormKey: 020000:BetterSkystoneCastle.esp
+EditorID: BSC_WorksQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Works
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AllFree
+      Object: 020001:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Decors
+      Objects:
+      - Name: ''
+        Object: 02007B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02007E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020081:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020084:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020087:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02008A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02008D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020090:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020093:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020096:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020099:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02009C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02009F:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Merchants
+      Objects:
+      - Name: ''
+        Object: 02004E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020055:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02005C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020063:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02006A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020071:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Sections
+      Objects:
+      - Name: ''
+        Object: 020003:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02000A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020015:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02001B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020022:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02002B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020032:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020039:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020040:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020047:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Slots
+      Objects:
+      - Name: ''
+        Object: 0200AD:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200BA:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200CC:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200D9:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200E6:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200F0:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0200F8:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020104:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020110:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020119:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020121:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02012C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020138:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020142:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02014A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020155:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020161:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02016A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020172:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020180:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020189:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020191:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02019D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201A9:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201B2:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201BA:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201C5:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201D1:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201DB:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201E3:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201EE:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0201FA:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020203:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02020B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020216:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020222:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02022E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020236:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020243:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020262:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020272:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020283:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020294:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02029C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202AE:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202BA:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202C2:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202D0:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202D8:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202E1:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202F0:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0202F9:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020303:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020312:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02031A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020323:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020333:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02033B:BetterSkystoneCastle.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 020000:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: BSC_WorksLoader
+Flags:
+- StartGameEnabled
+- 0x10
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null
