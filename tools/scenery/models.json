@@ -222,6 +222,7 @@
   "meshes\\dungeons\\nordic\\ruinsdragonstatuemetal01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\dungeons\\nordic\\ruinsdragonstatuemetal03.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\effects\\fxfirewithembers01_lite.nif": { "mount": "Free" },
+  "meshes\\effects\\fxfirewithemberslogs01.nif": { "mount": "Free" },
   "meshes\\furniture\\alchemyworkbench.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\furniture\\blacksmithforgemarker.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\furniture\\blacksmithworkbench01.nif": { "mount": "Stands" },
