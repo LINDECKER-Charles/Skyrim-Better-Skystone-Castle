@@ -1,14 +1,19 @@
 <#
 .SYNOPSIS
-    Serializes the plugin saved by the Creation Kit (work/Data) back to Spriggit text in plugins/.
+    Serializes the plugins saved by the Creation Kit (work/Data) back to Spriggit text in plugins/.
 
 .DESCRIPTION
-    Run it after every save in the CK or xEdit, before committing. Then prints `git status --short plugins`.
-    Refuses when work/Data holds no BetterSkystoneCastle.esp, or when the plugin text folder has uncommitted changes
-    that the serialization would overwrite (use -Force to serialize anyway).
+    Run it after every save in the CK or xEdit, before committing. Handles every BetterSkystoneCastle*.esp of work/Data
+    (the main plugin and the collection patches), or only the ones named with -Plugin. Then prints
+    `git status --short plugins`. Refuses when the text folder of a plugin has uncommitted changes that the
+    serialization would overwrite (use -Force to serialize anyway).
+
+.EXAMPLE
+    .\tools\sync.ps1 -Plugin BetterSkystoneCastle-WorldOfDucky
 #>
 [CmdletBinding()]
 param(
+    [string[]] $Plugin,
     [switch] $Force
 )
 
@@ -18,29 +23,55 @@ $ErrorActionPreference = 'Stop'
 
 $settings = Get-LocalSettings -Required 'spriggitPath'
 $layout = Get-RepoLayout
-$version = Get-OptionalSetting $settings 'spriggitPackageVersion' ''
+$defaultVersion = Get-OptionalSetting $settings 'spriggitPackageVersion' ''
 
-if (-not (Test-Path -LiteralPath $layout.PluginBinary -PathType Leaf)) {
-    throw "$($layout.PluginBinary) not found. Save the plugin from the Creation Kit first (see docs/WORKFLOW.md)."
-}
+function Get-PluginsToSync {
+    $found = @(Get-ChildItem -LiteralPath $layout.WorkData -Filter 'BetterSkystoneCastle*.esp' -File -ErrorAction SilentlyContinue)
+    if ($found.Count -eq 0) { throw "No BetterSkystoneCastle*.esp in $($layout.WorkData). Save a plugin from the Creation Kit first (see docs/WORKFLOW.md)." }
+    if (-not $Plugin) { return $found }
 
-# Existing text: reuse its Spriggit version so that a sync never silently upgrades the serialization format.
-$meta = Join-Path $layout.PluginSource 'spriggit-meta.json'
-if (Test-Path -LiteralPath $meta) {
-    $recorded = (Get-Content -LiteralPath $meta -Raw -Encoding UTF8 | ConvertFrom-Json).Version
-    if ($recorded) { $version = [string]$recorded }
-
-    if (-not $Force) {
-        $dirty = @(& git -C $layout.Root status --short -- $layout.PluginSource)
-        if ($dirty.Count -gt 0) {
-            throw "plugins/ has uncommitted changes. Commit or stash them first, or rerun with -Force.`n$($dirty -join "`n")"
-        }
+    foreach ($name in $Plugin) {
+        $match = @($found | Where-Object { $_.BaseName -eq [IO.Path]::GetFileNameWithoutExtension($name) })
+        if ($match.Count -eq 0) { throw "$name not found in $($layout.WorkData)." }
+        $match[0]
     }
 }
 
-Write-Host "Spriggit serialize $($layout.PluginBinary) -> $($layout.PluginSource)"
-Invoke-Spriggit -Mode serialize -SpriggitPath $settings.spriggitPath -InputPath $layout.PluginBinary `
-    -OutputPath $layout.PluginSource -PackageVersion $version
+# Existing text: reuse its Spriggit version so that a sync never silently upgrades the serialization format.
+function Get-SerializationVersion {
+    param([string] $TextFolder)
+    $meta = Join-Path $TextFolder 'spriggit-meta.json'
+    if (-not (Test-Path -LiteralPath $meta)) { return $defaultVersion }
+    $recorded = (Get-Content -LiteralPath $meta -Raw -Encoding UTF8 | ConvertFrom-Json).Version
+    if ($recorded) { [string]$recorded } else { $defaultVersion }
+}
+
+$jobs = @(Get-PluginsToSync | ForEach-Object {
+        [pscustomobject]@{ Binary = $_.FullName; Text = Join-Path $layout.PluginsDir $_.BaseName }
+    })
+
+if (-not $Force) {
+    $dirty = @($jobs | ForEach-Object { & git -C $layout.Root status --short -- $_.Text })
+    if ($dirty.Count -gt 0) {
+        throw "plugins/ has uncommitted changes. Commit or stash them first, or rerun with -Force.`n$($dirty -join "`n")"
+    }
+}
+
+foreach ($job in $jobs) {
+    Write-Host "Spriggit serialize $($job.Binary) -> $($job.Text)"
+    Invoke-Spriggit -Mode serialize -SpriggitPath $settings.spriggitPath -InputPath $job.Binary `
+        -OutputPath $job.Text -PackageVersion (Get-SerializationVersion $job.Text)
+}
 
 Write-Host ''
 & git -C $layout.Root status --short -- plugins
+
+$problems = @(Get-CollectionListProblems -PluginsDir $layout.PluginsDir)
+if ($problems.Count -gt 0) {
+    throw "A displayed piece was deleted, its collection would show the wrong objects. Undo the deletion (move the piece out of sight instead).`n$($problems -join "`n")"
+}
+
+$problems = @(Get-LightPluginProblems -PluginsDir $layout.PluginsDir)
+if ($problems.Count -gt 0) {
+    throw "New records do not fit in a light plugin. In xEdit, right-click the plugin and run 'Compact FormIDs for ESL', then sync again. Only do it before the plugin is used in a save.`n$($problems -join "`n")"
+}

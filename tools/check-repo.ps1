@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Fails when a forbidden binary or third-party file is tracked, or when local settings are tracked.
+    Fails when a forbidden binary or third-party file is tracked, when local settings are tracked, when the form lists of
+    a collection no longer line up, or when a light plugin holds a FormID outside its range.
 
 .DESCRIPTION
     The repository never holds mod binaries: plugins are versioned as Spriggit text (plugins/), the rest is built.
@@ -12,6 +13,8 @@ param()
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+. (Join-Path $PSScriptRoot 'lib/Common.ps1')
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $forbidden = '.esp', '.esm', '.esl', '.bsa', '.ba2', '.pex', '.nif', '.dds', '.fuz', '.xwm', '.hkx', '.7z', '.zip', '.rar'
@@ -33,8 +36,11 @@ foreach ($path in $tracked) {
     if ($path -eq 'local.settings.json') { $violations += 'local.settings.json must not be tracked' }
 }
 
+$pluginsDir = Join-Path $root 'plugins'
+$violations += @(Get-CollectionListProblems -PluginsDir $pluginsDir) + @(Get-LightPluginProblems -PluginsDir $pluginsDir)
+
 if ($violations.Count -gt 0) {
     $violations | ForEach-Object { Write-Host "::error::$_" }
     throw "$($violations.Count) violation(s): see above."
 }
-Write-Host "check-repo: $($tracked.Count) tracked files, no forbidden file."
+Write-Host "check-repo: $($tracked.Count) tracked files, no forbidden file, plugins consistent."

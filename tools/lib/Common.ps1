@@ -4,8 +4,6 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-# Name of the plugin this repository owns. Its Spriggit text lives in plugins/<PluginName>/.
-$script:PluginFileName = 'BetterSkystoneCastle.esp'
 $script:GameRelease = 'SkyrimSE'
 $script:SpriggitPackageName = 'Spriggit.Yaml'
 
@@ -55,13 +53,11 @@ function Get-RepoLayout {
     $root = Get-RepoRoot
     [pscustomobject]@{
         Root           = $root
-        PluginSource   = Join-Path $root ('plugins\' + [IO.Path]::GetFileNameWithoutExtension($script:PluginFileName))
         PluginsDir     = Join-Path $root 'plugins'
         PapyrusSource  = Join-Path $root 'scripts\Source'
         WorkData       = Join-Path $root 'work\Data'
         WorkScripts    = Join-Path $root 'work\Data\Scripts'
         WorkVanilla    = Join-Path $root 'work\vanilla-scripts'
-        PluginBinary   = Join-Path $root ('work\Data\' + $script:PluginFileName)
     }
 }
 
@@ -106,4 +102,37 @@ function Test-JunctionTo {
     if ([string]::IsNullOrWhiteSpace($linkTarget)) { return $false }
     $normalize = { param($p) [IO.Path]::GetFullPath($p).TrimEnd('\').ToLowerInvariant() }
     (& $normalize $linkTarget) -eq (& $normalize $Target)
+}
+
+# The scripts pair entry N of one form list with entry N of another. Deleting a displayed piece in the Creation Kit also
+# drops it from its list and silently shifts every following pair: returns one message per pair that no longer lines up.
+function Get-CollectionListProblems {
+    param([Parameter(Mandatory)] [string] $PluginsDir)
+
+    $countEntries = { param($file) @(Select-String -LiteralPath $file.FullName -Pattern '^\s*- [0-9A-F]{6}:').Count }
+    foreach ($pair in @(@('Items', 'Pieces'), @('Shards', 'Lights'))) {
+        foreach ($first in @(Get-ChildItem -LiteralPath $PluginsDir -Recurse -File -Filter "BSC_*_$($pair[0]) - *.yaml")) {
+            $prefix = ($first.Name -split ' - ')[0] -replace "$($pair[0])$", $pair[1]
+            $second = @(Get-ChildItem -LiteralPath $first.DirectoryName -File -Filter "$prefix - *.yaml")
+            if ($second.Count -ne 1) { "$($first.Name): $prefix is missing"; continue }
+            $expected = & $countEntries $first
+            $actual = & $countEntries $second[0]
+            if ($expected -eq 0 -or $expected -ne $actual) { "$($first.BaseName): $expected entries, but $prefix has $actual" }
+        }
+    }
+}
+
+# A light (ESL-flagged) plugin only has FormIDs 800 to FFF. The Creation Kit can hand out one outside that range to a new
+# object: the game would then read the wrong record.
+function Get-LightPluginProblems {
+    param([Parameter(Mandatory)] [string] $PluginsDir)
+
+    foreach ($folder in @(Get-ChildItem -LiteralPath $PluginsDir -Directory)) {
+        $header = Join-Path $folder.FullName 'RecordData.yaml'
+        if (-not (Test-Path -LiteralPath $header) -or -not (Select-String -LiteralPath $header -Pattern '^\s*- Small\s*$' -Quiet)) { continue }
+
+        $pattern = '^\s*(?:- )?FormKey: (?!000[89A-F])([0-9A-F]{6}:' + [regex]::Escape($folder.Name) + '\.es[pl])'
+        Get-ChildItem -LiteralPath $folder.FullName -Recurse -File -Filter '*.yaml' | Select-String -Pattern $pattern |
+            ForEach-Object { "$($_.Matches[0].Groups[1].Value) is outside the FormID range of a light plugin" }
+    }
 }
