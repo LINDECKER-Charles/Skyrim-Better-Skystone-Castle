@@ -2,10 +2,10 @@ FormKey: 01019A:BetterSkystoneCastle.esp
 EditorID: BSC_BinLightArmor
 ObjectBounds:
   First: -68, -27, 0
-  Second: 67, 27, 153
+  Second: 67, 27, 167
 Name:
   TargetLanguage: English
   Value: Light Armor
 Model:
-  File: Clutter\Common\Wardrobe01.nif
-  Data: 0x020000000200000000000000B14DA5D0646473008EAEA792B57F9A62646473008EAEA792
+  File: Clutter\Upperclass\UpperWardrobe01.nif
+  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA

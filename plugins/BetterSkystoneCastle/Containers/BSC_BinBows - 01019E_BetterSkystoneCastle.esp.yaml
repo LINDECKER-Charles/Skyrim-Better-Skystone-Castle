@@ -1,11 +1,11 @@
 FormKey: 01019E:BetterSkystoneCastle.esp
 EditorID: BSC_BinBows
 ObjectBounds:
-  First: -65, -34, 0
-  Second: 65, 34, 85
+  First: -75, -75, -48
+  Second: 75, 75, 143
 Name:
   TargetLanguage: English
   Value: Bows and Crossbows
 Model:
   File: Clutter\Ruins\Ruins_LargeChest.nif
-  Data: 0x020000000200000000000000D26475EC646473003BBB212F6DE3F86E646473003BBB212F
+  Data: 0x020000000000000000000000

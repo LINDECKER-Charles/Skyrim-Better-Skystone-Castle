@@ -1,11 +1,13 @@
 FormKey: 01018E:BetterSkystoneCastle.esp
 EditorID: BSC_BinBuilding
 ObjectBounds:
-  First: -49, -26, 0
-  Second: 49, 27, 58
+  First: -63, -63, -64
+  Second: 63, 63, 82
 Name:
   TargetLanguage: English
   Value: Building Materials
 Model:
-  File: Clutter\Ruins\Ruins_SmallChest.nif
-  Data: 0x020000000200000000000000D26475EC646473003BBB212F6DE3F86E646473003BBB212F
+  File: Clutter\Dwemer\DweChest01.nif
+  Data: 0x020000000000000000000000
+OpenSound: 0F9B43:Skyrim.esm
+CloseSound: 0F9B44:Skyrim.esm

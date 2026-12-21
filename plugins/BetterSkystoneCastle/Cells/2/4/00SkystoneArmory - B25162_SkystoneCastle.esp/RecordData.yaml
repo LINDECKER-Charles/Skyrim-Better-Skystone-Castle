@@ -52,7 +52,7 @@ Persistent:
   Base: 04E33D:Skyrim.esm
   TeleportDestination:
     Door: 0101F4:BetterSkystoneCastle.esp
-    Position: 0, -640, 2
+    Position: 8192, 7742, 2
   Placement:
     Position: -205, 0, 0
     Rotation: 0, 0, 4.712389

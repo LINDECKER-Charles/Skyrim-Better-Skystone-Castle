@@ -1,11 +1,11 @@
 FormKey: 0101B0:BetterSkystoneCastle.esp
 EditorID: BSC_BinMisc
 ObjectBounds:
-  First: -48, -23, 0
-  Second: 48, 26, 49
+  First: -75, -75, -48
+  Second: 75, 75, 143
 Name:
   TargetLanguage: English
   Value: Miscellaneous
 Model:
-  File: Clutter\Upperclass\UpperChest01.nif
-  Data: 0x0200000002000000000000009FF7B92864647300BFFA25DA17D4294264647300BFFA25DA
+  File: Clutter\Ruins\Ruins_LargeChest.nif
+  Data: 0x020000000000000000000000
