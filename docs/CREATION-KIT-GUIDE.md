@@ -19,7 +19,8 @@ patch, and break both. Never set `SkystoneCastle.esp` active.
 
 ## Open the hall
 
-1. In MO2, run "Creation Kit (CKPE)".
+1. In MO2, run "Creation Kit (CKPE)". It must start `ckpe_loader.exe`, **not `CreationKit.exe`** (MO2: Tools > Executables). Our
+   plugins depend on other `.esp` files: the plain Creation Kit can drop them when saving, which breaks the plugin.
 2. **File > Data**: double-click the plugin to tick it, select it, click **Set as Active File**, then OK. Its masters load by themselves.
 3. Accept the warnings: most come from the game's own files.
 4. In **Cell View**, World Space `Interiors`, find `BSC_CollectionHall` and double-click it.
@@ -30,10 +31,11 @@ Click in the render window first. The keys are those of CKPE (`CreationKitPlatfo
 
 | Action | Control |
 |---|---|
-| Zoom / turn / slide the camera | wheel / Shift + mouse / middle button + mouse |
+| Zoom / turn / slide the camera | wheel / Shift + mouse / middle button + mouse (*) |
 | See everything clearly (bright light) | A |
 | Look at the selection from above | T |
-| Move, rotate, scale | E, W, 2, then drag the handles |
+| Move, rotate, scale | E, W, 2, then drag the handles (*) |
+| Same, the classic way | drag; Z + drag for up and down; right-drag to rotate; S + drag to scale (*) |
 | Back to simple selection | R |
 | Drop on the surface below | F |
 | Duplicate | Ctrl+D |
@@ -42,6 +44,8 @@ Click in the render window first. The keys are those of CKPE (`CreationKitPlatfo
 | Hide or show markers | M |
 | Save | Ctrl+S |
 
+(*) Not verified on the current Creation Kit version yet. Correct this table once tested.
+
 Duplicate furniture and decoration freely. **Do not duplicate or delete a collectible, a chest or a register**: hide it under the
 floor instead ([why](mods/collections.md#how-it-works)).
 
@@ -49,7 +53,8 @@ floor instead ([why](mods/collections.md#how-it-works)).
 
 1. Ctrl+S in the Creation Kit, then close it.
 2. In the repository: `.\tools\sync.ps1`. It converts the plugins to text and checks them.
-3. Start the game and look.
+3. Look at `git diff`: a change in `MasterReferences` means that a dependency was dropped or added. Do not keep that save.
+4. Start the game and look.
 
 ## If something looks wrong
 

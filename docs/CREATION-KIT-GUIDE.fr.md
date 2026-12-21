@@ -19,7 +19,9 @@ dépendant du patch, et casserait les deux. Ne rends jamais `SkystoneCastle.esp`
 
 ## Ouvrir la salle
 
-1. Dans MO2, lance « Creation Kit (CKPE) ».
+1. Dans MO2, lance « Creation Kit (CKPE) ». Il doit démarrer `ckpe_loader.exe`, **pas `CreationKit.exe`** (MO2 : Outils >
+   Exécutables). Nos plugins dépendent d'autres fichiers `.esp` : le Creation Kit simple peut les retirer à la sauvegarde, ce
+   qui casse le plugin.
 2. **File > Data** : double-clique le plugin pour le cocher, sélectionne-le, clique **Set as Active File**, puis OK. Ses maîtres se chargent tout seuls.
 3. Accepte les avertissements : la plupart viennent des fichiers du jeu.
 4. Dans **Cell View**, World Space `Interiors`, cherche `BSC_CollectionHall` et double-clique dessus.
@@ -30,10 +32,11 @@ Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`Crea
 
 | Action | Commande |
 |---|---|
-| Zoomer / tourner / glisser la caméra | molette / Maj + souris / bouton du milieu + souris |
+| Zoomer / tourner / glisser la caméra | molette / Maj + souris / bouton du milieu + souris (*) |
 | Tout voir clairement (lumière forte) | A |
 | Regarder la sélection de haut | T |
-| Déplacer, tourner, redimensionner | E, W, 2, puis tirer les poignées |
+| Déplacer, tourner, redimensionner | E, W, 2, puis tirer les poignées (*) |
+| Pareil, à l'ancienne | glisser ; Z + glisser pour monter ou descendre ; clic droit + glisser pour tourner ; S + glisser pour la taille (*) |
 | Revenir à la simple sélection | R |
 | Poser sur la surface en dessous | F |
 | Dupliquer | Ctrl+D |
@@ -42,6 +45,8 @@ Clique d'abord dans la fenêtre de rendu. Les touches sont celles de CKPE (`Crea
 | Cacher ou montrer les repères | M |
 | Sauvegarder | Ctrl+S |
 
+(*) Pas encore vérifié sur la version actuelle du Creation Kit. Corriger ce tableau après essai.
+
 Duplique librement les meubles et la décoration. **Ne duplique pas et ne supprime pas un collectible, un coffre ou un
 registre** : cache-le sous le sol ([pourquoi](mods/collections.md#how-it-works)).
 
@@ -49,7 +54,9 @@ registre** : cache-le sous le sol ([pourquoi](mods/collections.md#how-it-works))
 
 1. Ctrl+S dans le Creation Kit, puis ferme-le.
 2. Dans le dépôt : `.\tools\sync.ps1`. Il convertit les plugins en texte et les contrôle.
-3. Lance le jeu et regarde.
+3. Regarde `git diff` : un changement dans `MasterReferences` veut dire qu'une dépendance a été retirée ou ajoutée. Ne garde
+   pas cette sauvegarde.
+4. Lance le jeu et regarde.
 
 ## Si quelque chose cloche
 
