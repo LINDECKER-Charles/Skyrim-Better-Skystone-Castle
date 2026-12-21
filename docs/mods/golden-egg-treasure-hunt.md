@@ -16,7 +16,7 @@
 ## On display
 
 - 50 kinds of eggs (230 are hidden in the world).
-- Place in the hall: east side, bay 5: tiered benches.
+- Place in the hall: first chapel on the right.
 
 ## Notes
 

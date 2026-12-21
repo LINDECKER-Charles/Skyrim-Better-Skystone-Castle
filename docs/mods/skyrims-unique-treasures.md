@@ -16,7 +16,7 @@
 ## On display
 
 - 162 treasures (weapons, one armor piece, statuettes, tableware, instruments, jars, Elder Scrolls plates).
-- Place in the hall: bays 6 to 8 on both sides, both ends of the back wall, the tables and the dragon circle of bay 6.
+- Place in the hall: fourth chapel on both sides, and the treasury at the end.
 
 ## Notes
 

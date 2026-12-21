@@ -16,11 +16,11 @@ register and a chest: **a player who has the mod enables the patch, and that par
 
 ## In game
 
-- **Every collectible has its own spot**, marked by a small stone medallion that carries its name. Activate it while carrying
-  the piece: *Place Bee Snowglobe*.
+- **Every collectible has its own spot**, marked by a pale stone cast of the piece itself. Activate it while carrying the piece:
+  *Place Bee Snowglobe*. The cast gives way to the real thing.
 - **Register** (book on a lectern): place every piece I carry at once, take everything back, show or hide the missing pieces.
 - **Chest** next to it: whatever is inside is on display. It can also be filled by hand.
-- **A displayed piece**: activate it to take it back, its medallion returns. A book opens instead.
+- **A displayed piece**: activate it to take it back, its cast returns. A book opens instead.
 - The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
 - **Take everything back before removing a patch**: its chest disappears with it.
 - **Fill the whole hall at once** to judge the layout: Mod Configuration → Better Skystone Castle → *Fill the Collection
@@ -33,8 +33,10 @@ item is moved into it, so tempering and enchantments are kept. The visible piece
 ([`BSC_CollectionPiece`](../../scripts/Source/BSC_CollectionPiece.psc)) that reuses the item's name and mesh path, placed
 in advance and disabled until its item is in the chest.
 
-The medallion ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
-opposite state: the game itself shows one or the other, and no script has to keep them in step.
+The stone cast ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
+opposite state: the game itself shows one or the other, and no script has to keep them in step. It uses the mesh of the item with
+other textures, all from the base game (`BSC_CastStone`, `BSC_CastClear`, `BSC_CastDark`): no file of the original mod is
+copied. Glass stays glass, leaves and glows are hidden.
 
 The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
@@ -51,19 +53,25 @@ Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 
 ## Layout
 
-The hall is 3 modules wide and 8 long (512 units each). Pieces stand in a single row per shelf, at least 6 units apart (4 between
-two books), and every medallion can be reached from the floor.
+A nave leads from the door to the treasury. Four chapels open on each side: **one collection per chapel**, its finest piece
+on a pedestal in the middle, the others on two-step marble plinths along the walls.
 
-| Bays from the door | West | East | Centre |
-|---|---|---|---|
-| Entrance | Lovecraft reading stands | Statuettes | |
-| 1 to 3 | Lovecraft library | Colorful jars and globes (1 to 4) | Bonsai, jars, carousel |
-| 4 | Dolls | | Lounge |
-| 5 | Ducks | Golden eggs | |
-| 6 to 8 | Unique Treasures: music, pottery, plates | Unique Treasures: tableware, skulls, ships | Jade, figurines, dragons |
-| Back wall | Unique Treasures: weapons | Unique Treasures: ships | Skyshard map |
+| From the door | West (left) | East (right) |
+|---|---|---|
+| Chapel 1 | Ducks | Golden eggs |
+| Chapel 2 | Lovecraft library | Dolls |
+| Chapel 3 | Colorful globes, carousel | Colorful jars, bonsai, statuettes |
+| Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
+| Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
 
-**Move a piece together with its medallion**: they are two separate references.
+The Skyshard map hangs at the end of the treasury, facing the door. Small pieces are shown larger than life, up to seven times.
+Modules are 512 units wide: the nave is one module, a chapel two by two, the treasury three by two.
+
+**Keep the hall away from the origin of its cell.** It stands around (8192, 8192, 8192) on purpose. An invisible
+lightning rune killed the player in the first hall, built at the origin. The likely cause, not yet confirmed in game: the rune
+traps of some plugins stay loaded everywhere, and one of them has the coordinates of that very spot in a cell of its own.
+
+**Move a piece together with its cast**: they are two separate references.
 
 **Move a chest together with its marker**: a save remembers where the chest stood, only the marker can move it afterwards.
 
@@ -73,6 +81,8 @@ no longer line up.
 
 ## Limits
 
-- Not tested in game yet.
+- The chapels and the stone casts have not been tested in game yet.
+- A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
+  not, type `coc BSC_CollectionHall` in the console.
 - The hall has no navmesh: followers and other NPCs cannot walk in it until one is made in the Creation Kit.
 - Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.

@@ -16,7 +16,7 @@
 ## On display
 
 - 73 books.
-- Place in the hall: west side, bays 1 to 3: nine bookcases, covers facing out, and four reading stands by the door.
+- Place in the hall: second chapel on the left: covers facing out, and four reading stands in the middle.
 
 ## Notes
 
