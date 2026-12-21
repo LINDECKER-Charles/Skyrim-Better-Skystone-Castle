@@ -1,0 +1,26 @@
+FormKey: 00082E:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHForswornDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081A:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -8, -10, -2
+  Second: 8, 18, 12
+Name:
+  TargetLanguage: English
+  Value: Forsworn Doll
+Model:
+  File: _byoh\clutter\doll\update2\forsworndoll.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

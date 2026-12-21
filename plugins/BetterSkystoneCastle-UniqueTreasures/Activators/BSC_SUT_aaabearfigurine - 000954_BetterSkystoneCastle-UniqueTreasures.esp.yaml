@@ -1,0 +1,26 @@
+FormKey: 000954:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaabearfigurine
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178AE:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -12, -12, -1
+  Second: 14, 15, 55
+Name:
+  TargetLanguage: English
+  Value: Bear Figurine
+Model:
+  File: UniqueTreasures\statues\bearfigurine.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

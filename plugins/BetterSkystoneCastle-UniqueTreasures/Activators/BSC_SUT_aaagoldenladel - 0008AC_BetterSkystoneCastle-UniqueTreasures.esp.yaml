@@ -1,0 +1,26 @@
+FormKey: 0008AC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldenladel
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064C7:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -29, -4, -4
+  Second: 4, 4, 8
+Name:
+  TargetLanguage: English
+  Value: Golden Ladel
+Model:
+  File: UniqueTreasures\dining set\goldenladel.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

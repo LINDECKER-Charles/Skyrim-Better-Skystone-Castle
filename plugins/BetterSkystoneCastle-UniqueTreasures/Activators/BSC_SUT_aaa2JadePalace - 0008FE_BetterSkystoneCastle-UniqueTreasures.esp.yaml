@@ -1,0 +1,26 @@
+FormKey: 0008FE:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2JadePalace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00FCA1:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -21, -24, -4
+  Second: 41, 31, 24
+Name:
+  TargetLanguage: English
+  Value: Jade Palace
+Model:
+  File: UniqueTreasures\jade\Jadepalace.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

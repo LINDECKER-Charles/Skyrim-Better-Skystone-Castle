@@ -1,0 +1,26 @@
+FormKey: 00095E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaSabercatFigurine
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0193B2:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -14, -5, 0
+  Second: 14, 5, 20
+Name:
+  TargetLanguage: English
+  Value: Sabre Cat Figurine
+Model:
+  File: UniqueTreasures\statues\sabrecattrophyNew.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

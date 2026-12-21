@@ -1,0 +1,26 @@
+FormKey: 000858:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHMageDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000D66:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -1
+  Second: 5, 10, 8
+Name:
+  TargetLanguage: English
+  Value: Mage Doll
+Model:
+  File: _byoh\clutter\doll\doll_mage.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

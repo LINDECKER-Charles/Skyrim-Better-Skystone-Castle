@@ -1,0 +1,26 @@
+FormKey: 000832:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHGraybeardDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081C:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, -2
+  Second: 6, 11, 8
+Name:
+  TargetLanguage: English
+  Value: Graybeard Doll
+Model:
+  File: _byoh\clutter\doll\update2\graybearddoll.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

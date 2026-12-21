@@ -1,0 +1,26 @@
+FormKey: 00087E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGemUniqueAmethystFlawless
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0049A7:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -3, -1
+  Second: 4, 3, 1
+Name:
+  TargetLanguage: English
+  Value: Leviathan Amethyst
+Model:
+  File: Clutter\Gemstones\Amethyst.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

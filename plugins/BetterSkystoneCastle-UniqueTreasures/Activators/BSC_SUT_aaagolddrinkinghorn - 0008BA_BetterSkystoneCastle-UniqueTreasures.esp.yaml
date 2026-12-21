@@ -1,0 +1,26 @@
+FormKey: 0008BA:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagolddrinkinghorn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064D5:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -17, 0
+  Second: 3, 12, 22
+Name:
+  TargetLanguage: English
+  Value: Drinking Horn
+Model:
+  File: UniqueTreasures\horns\golddrinkinghorn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

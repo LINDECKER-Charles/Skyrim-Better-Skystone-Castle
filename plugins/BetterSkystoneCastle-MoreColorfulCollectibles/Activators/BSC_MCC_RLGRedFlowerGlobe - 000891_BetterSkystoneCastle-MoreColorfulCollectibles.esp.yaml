@@ -1,0 +1,26 @@
+FormKey: 000891:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGRedFlowerGlobe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00088A:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -14, -14, 0
+  Second: 14, 14, 29
+Name:
+  TargetLanguage: English
+  Value: Red Flower Globe
+Model:
+  File: RLG\globes\RedMountainFlowerClutter.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

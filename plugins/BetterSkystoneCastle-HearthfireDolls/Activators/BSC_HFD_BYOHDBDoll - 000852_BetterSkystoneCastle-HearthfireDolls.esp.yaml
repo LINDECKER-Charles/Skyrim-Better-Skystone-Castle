@@ -1,0 +1,26 @@
+FormKey: 000852:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHDBDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000D63:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -2
+  Second: 5, 9, 8
+Name:
+  TargetLanguage: English
+  Value: Dark Brotherhood Doll
+Model:
+  File: _byoh\clutter\doll\doll_db.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

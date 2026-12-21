@@ -1,0 +1,26 @@
+FormKey: 0008B2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldknife
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064CD:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -10, -1
+  Second: 1, 24, 1
+Name:
+  TargetLanguage: English
+  Value: Golden Knife
+Model:
+  File: UniqueTreasures\dining set\basicgoldenknife01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

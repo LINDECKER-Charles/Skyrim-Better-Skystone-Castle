@@ -1,0 +1,26 @@
+FormKey: 000960:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGuandaoSUT
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A948:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -7, -72, -4
+  Second: 9, 82, 4
+Name:
+  TargetLanguage: English
+  Value: Guan Dao
+Model:
+  File: UniqueTreasures\weapons\GuanDao.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

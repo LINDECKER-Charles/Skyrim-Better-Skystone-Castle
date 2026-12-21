@@ -1,0 +1,26 @@
+FormKey: 000824:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaalute
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DDB:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -13, -6, -37
+  Second: 13, 8, 32
+Name:
+  TargetLanguage: English
+  Value: Traditional Lute
+Model:
+  File: UniqueTreasures\cm models\lute01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

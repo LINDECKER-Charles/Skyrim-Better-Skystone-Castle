@@ -1,0 +1,26 @@
+FormKey: 000934:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaahookapipe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 013D4F:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -13, -10, -1
+  Second: 8, 10, 27
+Name:
+  TargetLanguage: English
+  Value: Hooka Pipe
+Model:
+  File: UniqueTreasures\common\hooka.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

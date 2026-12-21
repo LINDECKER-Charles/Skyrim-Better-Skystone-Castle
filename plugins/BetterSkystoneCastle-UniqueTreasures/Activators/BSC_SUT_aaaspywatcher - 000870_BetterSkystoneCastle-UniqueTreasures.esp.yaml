@@ -1,0 +1,26 @@
+FormKey: 000870:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaspywatcher
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001901:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -36, -11, -7
+  Second: 21, 5, 4
+Name:
+  TargetLanguage: English
+  Value: Spywatcher Arm Sword
+Model:
+  File: UniqueTreasures\weapons\spywatchernew.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000848:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHNightingaleDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000827:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, -3
+  Second: 6, 11, 10
+Name:
+  TargetLanguage: English
+  Value: Nightingale Doll
+Model:
+  File: _byoh\clutter\doll\update2\nightingaledoll.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 00089A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaredguardPlate1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 004F2A:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -21, -21, 0
+  Second: 21, 21, 4
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Redguard'
+Model:
+  File: UniqueTreasures\Plates\redguardplate.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,29 @@
+FormKey: 00086D:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookTheDoomThatCametoSarnath
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 007EF3:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 9, 2
+Name:
+  TargetLanguage: English
+  Value: The Doom That Came to Sarnath
+Model:
+  File: Clutter\Books\JournalLowPoly01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

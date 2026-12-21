@@ -1,0 +1,26 @@
+FormKey: 00094A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaamammothstaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178A2:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -8, -68, -24
+  Second: 54, 56, 23
+Name:
+  TargetLanguage: English
+  Value: Mammoth Staff of Fire Ball
+Model:
+  File: UniqueTreasures\weapons\staffs\cmstaff01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000844:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacrown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000E02:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -7, -6
+  Second: 6, 7, 5
+Name:
+  TargetLanguage: English
+  Value: Crown
+Model:
+  File: UniqueTreasures\UIC Ports\crownDone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

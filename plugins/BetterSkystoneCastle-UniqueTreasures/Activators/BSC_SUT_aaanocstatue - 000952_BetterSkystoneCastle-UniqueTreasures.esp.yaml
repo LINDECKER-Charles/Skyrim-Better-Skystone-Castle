@@ -1,0 +1,26 @@
+FormKey: 000952:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaanocstatue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178AC:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -17, -8, -1
+  Second: 14, 11, 62
+Name:
+  TargetLanguage: English
+  Value: Nocturnal Figurine
+Model:
+  File: UniqueTreasures\statues\nocturnalstatue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

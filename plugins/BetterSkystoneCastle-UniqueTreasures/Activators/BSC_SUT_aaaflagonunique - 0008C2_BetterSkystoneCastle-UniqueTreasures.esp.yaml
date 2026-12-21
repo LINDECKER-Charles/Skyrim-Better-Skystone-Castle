@@ -1,0 +1,26 @@
+FormKey: 0008C2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaflagonunique
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064DD:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -8, 0
+  Second: 6, 7, 22
+Name:
+  TargetLanguage: English
+  Value: Golden Flagon
+Model:
+  File: UniqueTreasures\dining set\uniqueflagon01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

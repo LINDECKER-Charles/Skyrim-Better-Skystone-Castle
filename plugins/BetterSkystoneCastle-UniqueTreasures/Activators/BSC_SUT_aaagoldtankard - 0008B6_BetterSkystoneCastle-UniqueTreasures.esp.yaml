@@ -1,0 +1,26 @@
+FormKey: 0008B6:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldtankard
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064D1:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 9, 13
+Name:
+  TargetLanguage: English
+  Value: Golden Tankard
+Model:
+  File: UniqueTreasures\dining set\basicgoldentankard01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

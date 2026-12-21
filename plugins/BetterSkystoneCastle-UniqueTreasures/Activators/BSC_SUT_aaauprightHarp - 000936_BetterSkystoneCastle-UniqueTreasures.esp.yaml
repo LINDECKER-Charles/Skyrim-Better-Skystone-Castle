@@ -1,0 +1,26 @@
+FormKey: 000936:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaauprightHarp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 014D7B:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -17, -18, 0
+  Second: 51, 19, 113
+Name:
+  TargetLanguage: English
+  Value: Upright Harp
+Model:
+  File: UniqueTreasures\cm models\UprightHarp01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000844:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyPenitusOculatus
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000824:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -7, -1
+  Second: 6, 9, 12
+Name:
+  TargetLanguage: English
+  Value: Oculy
+Model:
+  File: Dae\penitucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

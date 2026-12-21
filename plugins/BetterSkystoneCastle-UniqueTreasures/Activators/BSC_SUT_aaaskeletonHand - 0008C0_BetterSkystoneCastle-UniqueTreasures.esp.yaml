@@ -1,0 +1,26 @@
+FormKey: 0008C0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaskeletonHand
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064DB:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -7, -11, -5
+  Second: 10, 12, 5
+Name:
+  TargetLanguage: English
+  Value: Gold Human Hand
+Model:
+  File: UniqueTreasures\bones\GoldSkeletonHand.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

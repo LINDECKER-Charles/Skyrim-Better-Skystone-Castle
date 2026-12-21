@@ -1,0 +1,26 @@
+FormKey: 000950:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaclavicusvileshrinefigurine
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178AA:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -15, -16, -1
+  Second: 15, 16, 52
+Name:
+  TargetLanguage: English
+  Value: Clavicus Vile Figurine
+Model:
+  File: UniqueTreasures\statues\clavicusvileshrineFigurine.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

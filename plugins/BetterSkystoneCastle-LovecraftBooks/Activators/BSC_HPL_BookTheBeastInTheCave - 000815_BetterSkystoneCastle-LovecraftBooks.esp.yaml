@@ -1,0 +1,29 @@
+FormKey: 000815:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookTheBeastInTheCave
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 002311:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Beast in the Cave
+Model:
+  File: Clutter\Books\BasicBook06a.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

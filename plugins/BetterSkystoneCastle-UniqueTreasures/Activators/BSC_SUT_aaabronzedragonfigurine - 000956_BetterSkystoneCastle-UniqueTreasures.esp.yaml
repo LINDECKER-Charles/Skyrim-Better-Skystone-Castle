@@ -1,0 +1,26 @@
+FormKey: 000956:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaabronzedragonfigurine
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178B1:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -28, -47, -1
+  Second: 26, 31, 52
+Name:
+  TargetLanguage: English
+  Value: Bronze Dragon Figurine
+Model:
+  File: UniqueTreasures\statues\bronzedragonfigurine.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

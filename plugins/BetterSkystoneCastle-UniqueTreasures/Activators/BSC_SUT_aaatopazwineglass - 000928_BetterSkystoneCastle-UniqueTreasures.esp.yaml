@@ -1,0 +1,26 @@
+FormKey: 000928:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaatopazwineglass
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 013D43:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -6, -3
+  Second: 6, 6, 25
+Name:
+  TargetLanguage: English
+  Value: Topaz Wine Glass
+Model:
+  File: UniqueTreasures\dining set\TopazWineGlass01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

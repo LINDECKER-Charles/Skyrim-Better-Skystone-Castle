@@ -1,0 +1,26 @@
+FormKey: 000834:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHGuardDawnstarDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081D:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, -2
+  Second: 6, 15, 9
+Name:
+  TargetLanguage: English
+  Value: Dawnstar Guard Doll
+Model:
+  File: _byoh\clutter\doll\update2\guarddawnstardoll.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

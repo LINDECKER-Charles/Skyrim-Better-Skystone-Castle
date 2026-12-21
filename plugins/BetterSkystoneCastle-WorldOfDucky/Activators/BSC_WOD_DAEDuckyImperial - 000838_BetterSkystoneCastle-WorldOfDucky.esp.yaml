@@ -1,0 +1,26 @@
+FormKey: 000838:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyImperial
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081E:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -5, -7, -1
+  Second: 5, 8, 11
+Name:
+  TargetLanguage: English
+  Value: Imperiucky
+Model:
+  File: Dae\imperiucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

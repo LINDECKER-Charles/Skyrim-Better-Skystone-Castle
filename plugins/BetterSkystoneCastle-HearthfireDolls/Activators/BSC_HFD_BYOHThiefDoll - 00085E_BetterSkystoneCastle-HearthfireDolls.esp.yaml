@@ -1,0 +1,26 @@
+FormKey: 00085E:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHThiefDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000D69:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -2
+  Second: 5, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Thief Doll
+Model:
+  File: _byoh\clutter\doll\doll_thief.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

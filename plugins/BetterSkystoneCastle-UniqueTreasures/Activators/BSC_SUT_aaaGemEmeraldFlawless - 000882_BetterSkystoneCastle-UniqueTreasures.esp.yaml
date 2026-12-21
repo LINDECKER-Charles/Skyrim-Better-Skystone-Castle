@@ -1,0 +1,26 @@
+FormKey: 000882:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGemEmeraldFlawless
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0049AB:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -3, -1
+  Second: 3, 4, 2
+Name:
+  TargetLanguage: English
+  Value: Leviathan Emerald
+Model:
+  File: Clutter\Gemstones\Emerald.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

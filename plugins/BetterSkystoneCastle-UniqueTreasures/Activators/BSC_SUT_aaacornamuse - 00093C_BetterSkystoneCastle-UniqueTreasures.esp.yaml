@@ -1,0 +1,26 @@
+FormKey: 00093C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacornamuse
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01630A:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -12, -2, -55
+  Second: 3, 4, 66
+Name:
+  TargetLanguage: English
+  Value: Cornamuse
+Model:
+  File: UniqueTreasures\cm models\Cornamuse.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

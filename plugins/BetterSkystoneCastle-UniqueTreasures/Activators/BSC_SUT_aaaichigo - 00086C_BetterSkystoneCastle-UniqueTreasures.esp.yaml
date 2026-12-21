@@ -1,0 +1,26 @@
+FormKey: 00086C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaichigo
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0018FE:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -11, -24, -2
+  Second: 3, 97, 2
+Name:
+  TargetLanguage: English
+  Value: Ichigo Kurosaki Sword
+Model:
+  File: UniqueTreasures\weapons\GiantichigokurosakiNEW.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,25 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: BetterSkystoneCastle-MoreColorfulCollectibles.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: LINDECKER Charles
+  Description: More Colorful Collectibles on display in the Skystone Collection Hall. Requires Better Skystone Castle and the original mod.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Dawnguard.esm
+    FileSize: 0
+  - Master: HearthFires.esm
+    FileSize: 0
+  - Master: SkystoneCastle.esp
+    FileSize: 0
+  - Master: BetterSkystoneCastle.esp
+    FileSize: 0
+  - Master: MoreColorfulSceneryJars.esp
+    FileSize: 0

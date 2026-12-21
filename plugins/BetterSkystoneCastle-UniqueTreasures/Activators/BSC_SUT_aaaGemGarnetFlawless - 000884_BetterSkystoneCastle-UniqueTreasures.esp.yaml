@@ -1,0 +1,26 @@
+FormKey: 000884:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGemGarnetFlawless
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0049AE:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -4, -2
+  Second: 3, 4, 2
+Name:
+  TargetLanguage: English
+  Value: Leviathan Garnet
+Model:
+  File: Clutter\Gemstones\Garnet.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

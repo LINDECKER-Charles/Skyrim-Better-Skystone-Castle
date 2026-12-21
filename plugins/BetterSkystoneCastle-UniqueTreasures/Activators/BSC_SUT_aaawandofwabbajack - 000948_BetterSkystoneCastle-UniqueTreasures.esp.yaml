@@ -1,0 +1,26 @@
+FormKey: 000948:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaawandofwabbajack
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01733D:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -2, -8, -2
+  Second: 2, 26, 3
+Name:
+  TargetLanguage: English
+  Value: Wabbajack Wand
+Model:
+  File: UniqueTreasures\wands\woodwand01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

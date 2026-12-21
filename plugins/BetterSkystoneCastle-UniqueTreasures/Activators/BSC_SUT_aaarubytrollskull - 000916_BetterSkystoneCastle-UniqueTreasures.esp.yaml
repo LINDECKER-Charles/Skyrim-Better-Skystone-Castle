@@ -1,0 +1,26 @@
+FormKey: 000916:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaarubytrollskull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01326A:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -8, -9
+  Second: 6, 9, 10
+Name:
+  TargetLanguage: English
+  Value: Ruby Troll Skull
+Model:
+  File: UniqueTreasures\bones\Rubytrollskull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000822:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaameteorite
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DDA:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -6, -6
+  Second: 7, 7, 7
+Name:
+  TargetLanguage: English
+  Value: Meteorite
+Model:
+  File: UniqueTreasures\UIC Ports\meteorite.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

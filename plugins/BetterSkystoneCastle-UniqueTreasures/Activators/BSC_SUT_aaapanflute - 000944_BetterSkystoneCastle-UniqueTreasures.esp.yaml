@@ -1,0 +1,26 @@
+FormKey: 000944:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaapanflute
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 017338:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -9, 0
+  Second: 2, 9, 18
+Name:
+  TargetLanguage: English
+  Value: Pan Flute
+Model:
+  File: UniqueTreasures\cm models\panflute01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

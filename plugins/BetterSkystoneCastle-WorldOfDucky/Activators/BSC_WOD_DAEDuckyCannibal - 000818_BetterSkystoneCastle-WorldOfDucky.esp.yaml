@@ -1,0 +1,26 @@
+FormKey: 000818:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyCannibal
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080E:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -5, -7, -1
+  Second: 6, 7, 12
+Name:
+  TargetLanguage: English
+  Value: Cannibucky
+Model:
+  File: Dae\cannibucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000888:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGemSapphireFlawless
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0049B2:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -3, -2
+  Second: 3, 3, 2
+Name:
+  TargetLanguage: English
+  Value: Leviathan Sapphire
+Model:
+  File: Clutter\Gemstones\Sapphire.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

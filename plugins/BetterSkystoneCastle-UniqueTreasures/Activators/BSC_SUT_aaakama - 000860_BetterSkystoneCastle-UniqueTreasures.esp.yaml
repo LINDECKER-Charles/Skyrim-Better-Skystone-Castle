@@ -1,0 +1,26 @@
+FormKey: 000860:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaakama
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001390:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -15, -8, -4
+  Second: 3, 32, 7
+Name:
+  TargetLanguage: English
+  Value: Kama
+Model:
+  File: UniqueTreasures\weapons\kamanew.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

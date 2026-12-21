@@ -1,0 +1,26 @@
+FormKey: 000942:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaashipbottle2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 016DD3:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -15, -8, 0
+  Second: 25, 8, 19
+Name:
+  TargetLanguage: English
+  Value: Ship in a Bottle
+Model:
+  File: UniqueTreasures\modelship\ShipInBottle02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

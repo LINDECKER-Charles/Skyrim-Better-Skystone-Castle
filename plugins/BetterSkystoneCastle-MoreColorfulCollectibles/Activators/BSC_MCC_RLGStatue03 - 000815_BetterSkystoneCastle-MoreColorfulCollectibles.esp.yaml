@@ -1,0 +1,26 @@
+FormKey: 000815:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGStatue03
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000804:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -17, -17, -1
+  Second: 17, 17, 35
+Name:
+  TargetLanguage: English
+  Value: Gold Statuette
+Model:
+  File: RLG\Statue03.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

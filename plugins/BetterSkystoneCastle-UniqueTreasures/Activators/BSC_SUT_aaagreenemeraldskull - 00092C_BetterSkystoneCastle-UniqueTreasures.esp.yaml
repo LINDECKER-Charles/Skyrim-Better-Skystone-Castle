@@ -1,0 +1,26 @@
+FormKey: 00092C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagreenemeraldskull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 013D47:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -9, -9
+  Second: 6, 9, 9
+Name:
+  TargetLanguage: English
+  Value: Green Emerald Skull
+Model:
+  File: UniqueTreasures\bones\emeraldskull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

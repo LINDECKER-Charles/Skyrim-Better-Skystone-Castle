@@ -1,0 +1,26 @@
+FormKey: 00087D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGStonetGlobe03
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000880:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -14, -14, 0
+  Second: 14, 14, 28
+Name:
+  TargetLanguage: English
+  Value: Stone Globe 03
+Model:
+  File: RLG\globes\dragoneyeClutter03.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

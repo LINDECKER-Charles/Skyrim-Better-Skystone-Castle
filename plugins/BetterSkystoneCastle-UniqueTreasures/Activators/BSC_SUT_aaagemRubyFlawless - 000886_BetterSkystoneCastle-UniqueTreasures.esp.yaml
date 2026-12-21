@@ -1,0 +1,26 @@
+FormKey: 000886:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagemRubyFlawless
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0049B0:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -4, -2
+  Second: 3, 4, 1
+Name:
+  TargetLanguage: English
+  Value: Leviathan Ruby
+Model:
+  File: Clutter\Gemstones\Ruby.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

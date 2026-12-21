@@ -1,0 +1,26 @@
+FormKey: 0008E8:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2ElkStatue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00F733:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -23, -6, 0
+  Second: 14, 11, 38
+Name:
+  TargetLanguage: English
+  Value: Elk Figurine
+Model:
+  File: UniqueTreasures\statues\deerstatue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

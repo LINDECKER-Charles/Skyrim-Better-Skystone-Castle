@@ -1,0 +1,26 @@
+FormKey: 0008EA:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaSai
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00F735:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -9, -11, -1
+  Second: 9, 33, 5
+Name:
+  TargetLanguage: English
+  Value: Sai
+Model:
+  File: UniqueTreasures\weapons\1stpersonsai.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

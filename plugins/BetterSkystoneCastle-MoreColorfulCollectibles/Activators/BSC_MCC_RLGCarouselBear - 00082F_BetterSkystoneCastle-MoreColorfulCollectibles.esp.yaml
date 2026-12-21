@@ -1,0 +1,26 @@
+FormKey: 00082F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGCarouselBear
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000811:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -6, -7, 0
+  Second: 6, 7, 14
+Name:
+  TargetLanguage: English
+  Value: Carousel Bear
+Model:
+  File: RLG\CarossellBear.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

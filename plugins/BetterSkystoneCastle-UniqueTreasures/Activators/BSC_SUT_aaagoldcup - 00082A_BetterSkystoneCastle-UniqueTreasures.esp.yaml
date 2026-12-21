@@ -1,0 +1,26 @@
+FormKey: 00082A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldcup
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DE1:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 6, 11
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Cup
+Model:
+  File: UniqueTreasures\pottery\GoldCup.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

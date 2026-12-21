@@ -1,0 +1,26 @@
+FormKey: 000958:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaafrostdragonfigurine
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 017E15:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -31, -32, -1
+  Second: 43, 71, 76
+Name:
+  TargetLanguage: English
+  Value: Frost Dragon Figurine
+Model:
+  File: UniqueTreasures\statues\frostdragonfigurine.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

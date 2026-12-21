@@ -1,0 +1,26 @@
+FormKey: 0008E2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2AlduiinStatue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00F730:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -29, -36, -23
+  Second: 28, 32, 55
+Name:
+  TargetLanguage: English
+  Value: Alduin Statue
+Model:
+  File: UniqueTreasures\statues\Alduinstatue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000826:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyAwardSilver
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000815:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 6, 10
+Name:
+  TargetLanguage: English
+  Value: Silvy
+Model:
+  File: Dae\duckySilver.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

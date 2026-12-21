@@ -1,0 +1,26 @@
+FormKey: 000828:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldbowl2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DDF:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -19, 0
+  Second: 20, 19, 17
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Bowl 2
+Model:
+  File: UniqueTreasures\pottery\GoldBowl2.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

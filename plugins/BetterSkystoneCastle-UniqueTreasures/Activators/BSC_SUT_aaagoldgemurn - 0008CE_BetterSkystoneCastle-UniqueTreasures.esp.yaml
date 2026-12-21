@@ -1,0 +1,26 @@
+FormKey: 0008CE:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldgemurn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 006A4B:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -11, -11, -1
+  Second: 11, 11, 30
+Name:
+  TargetLanguage: English
+  Value: Gemstone Urn
+Model:
+  File: UniqueTreasures\common\gemsgoldenurn01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

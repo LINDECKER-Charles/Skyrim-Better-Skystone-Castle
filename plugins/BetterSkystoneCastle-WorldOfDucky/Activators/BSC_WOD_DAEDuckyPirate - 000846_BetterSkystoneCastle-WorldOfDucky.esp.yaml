@@ -1,0 +1,26 @@
+FormKey: 000846:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyPirate
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000825:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -8, -7, -1
+  Second: 6, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Piraty
+Model:
+  File: Dae\piratucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

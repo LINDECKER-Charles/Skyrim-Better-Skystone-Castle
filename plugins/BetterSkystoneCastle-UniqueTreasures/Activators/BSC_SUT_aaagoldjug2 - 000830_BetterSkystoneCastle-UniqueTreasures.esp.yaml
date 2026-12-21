@@ -1,0 +1,26 @@
+FormKey: 000830:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldjug2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DE7:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 29
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Jug 1
+Model:
+  File: UniqueTreasures\pottery\GoldJugSmall.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

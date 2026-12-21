@@ -1,0 +1,26 @@
+FormKey: 000864:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyWerewolf
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000834:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -8, -1
+  Second: 5, 8, 11
+Name:
+  TargetLanguage: English
+  Value: Wereducky
+Model:
+  File: Dae\wereducky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

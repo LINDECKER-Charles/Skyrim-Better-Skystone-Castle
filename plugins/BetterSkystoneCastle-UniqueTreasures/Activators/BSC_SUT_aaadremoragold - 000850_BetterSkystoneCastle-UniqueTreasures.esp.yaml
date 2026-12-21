@@ -1,0 +1,26 @@
+FormKey: 000850:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaadremoragold
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000E15:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 25
+Name:
+  TargetLanguage: English
+  Value: Dremora Gold Mead
+Model:
+  File: UniqueTreasures\bottles\DremoraGold.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

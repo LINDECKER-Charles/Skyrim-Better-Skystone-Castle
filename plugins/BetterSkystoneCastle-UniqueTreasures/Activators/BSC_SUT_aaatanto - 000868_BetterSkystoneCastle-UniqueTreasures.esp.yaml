@@ -1,0 +1,26 @@
+FormKey: 000868:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaatanto
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0018FC:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -10, -2
+  Second: 3, 25, 5
+Name:
+  TargetLanguage: English
+  Value: Tanto
+Model:
+  File: UniqueTreasures\weapons\tantonew.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

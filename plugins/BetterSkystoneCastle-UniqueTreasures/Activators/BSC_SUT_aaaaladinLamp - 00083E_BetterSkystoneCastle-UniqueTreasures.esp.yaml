@@ -1,0 +1,26 @@
+FormKey: 00083E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaaladinLamp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DFC:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -14, -6
+  Second: 6, 16, 6
+Name:
+  TargetLanguage: English
+  Value: Genie Lamp
+Model:
+  File: UniqueTreasures\UIC Ports\lampDone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

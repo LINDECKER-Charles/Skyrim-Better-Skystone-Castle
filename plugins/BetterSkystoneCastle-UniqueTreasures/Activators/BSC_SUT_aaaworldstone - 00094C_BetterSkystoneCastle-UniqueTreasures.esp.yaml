@@ -1,0 +1,26 @@
+FormKey: 00094C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaworldstone
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0178A4:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -11, -11, -11
+  Second: 10, 11, 11
+Name:
+  TargetLanguage: English
+  Value: Worldstone
+Model:
+  File: UniqueTreasures\worldstone\worldstone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

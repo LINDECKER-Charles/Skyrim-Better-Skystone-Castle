@@ -1,0 +1,26 @@
+FormKey: 000846:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHHoodedDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000826:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -2
+  Second: 5, 11, 8
+Name:
+  TargetLanguage: English
+  Value: Hooded Doll
+Model:
+  File: _byoh\clutter\doll\update2\hooddoll.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

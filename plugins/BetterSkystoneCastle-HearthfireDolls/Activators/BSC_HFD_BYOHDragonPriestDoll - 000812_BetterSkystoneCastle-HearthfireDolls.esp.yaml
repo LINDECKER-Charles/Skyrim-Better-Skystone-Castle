@@ -1,0 +1,26 @@
+FormKey: 000812:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHDragonPriestDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080A:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, -3
+  Second: 6, 11, 7
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Doll
+Model:
+  File: _byoh\clutter\doll\update1\doll_dragonpriest.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000812:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyBard
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080B:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -7, -1
+  Second: 5, 7, 12
+Name:
+  TargetLanguage: English
+  Value: Bardy
+Model:
+  File: Dae\barducky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

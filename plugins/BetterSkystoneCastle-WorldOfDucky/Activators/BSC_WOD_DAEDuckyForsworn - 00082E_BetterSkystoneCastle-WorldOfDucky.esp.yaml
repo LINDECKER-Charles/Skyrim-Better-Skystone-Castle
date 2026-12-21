@@ -1,0 +1,26 @@
+FormKey: 00082E:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyForsworn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000819:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -11, -10, -2
+  Second: 11, 10, 18
+Name:
+  TargetLanguage: English
+  Value: Sworny
+Model:
+  File: Dae\forsucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000840:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaabongo
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000DFE:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -8, -7, -6
+  Second: 18, 7, 6
+Name:
+  TargetLanguage: English
+  Value: Bongo Drum
+Model:
+  File: UniqueTreasures\UIC Ports\bongoDone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

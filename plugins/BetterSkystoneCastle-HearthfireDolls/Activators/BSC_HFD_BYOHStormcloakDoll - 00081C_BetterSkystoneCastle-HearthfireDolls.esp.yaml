@@ -1,0 +1,26 @@
+FormKey: 00081C:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHStormcloakDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080F:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -2
+  Second: 5, 11, 9
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Doll
+Model:
+  File: _byoh\clutter\doll\update1\doll_sonsoftalos.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

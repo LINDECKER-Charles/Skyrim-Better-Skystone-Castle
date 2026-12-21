@@ -1,0 +1,26 @@
+FormKey: 000864:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_GoldenEgg48
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00083F:Golden Egg Treasure Hunt.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-GoldenEggs.esp
+ObjectBounds:
+  First: -6, -7, -6
+  Second: 6, 7, 6
+Name:
+  TargetLanguage: English
+  Value: Orange Marble Egg
+Model:
+  File: plants\EggOrangeMarble.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

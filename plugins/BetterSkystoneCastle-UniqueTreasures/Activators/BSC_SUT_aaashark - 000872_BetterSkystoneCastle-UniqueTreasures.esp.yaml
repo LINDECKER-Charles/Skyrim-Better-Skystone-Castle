@@ -1,0 +1,26 @@
+FormKey: 000872:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaashark
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001902:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -16, -19, -6
+  Second: 30, 12, 7
+Name:
+  TargetLanguage: English
+  Value: S.H.A.R.K.
+Model:
+  File: UniqueTreasures\weapons\sharkSkyrim.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

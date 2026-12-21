@@ -1,0 +1,29 @@
+FormKey: 00084D:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookTheLurkingFear2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00695B:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Name:
+  TargetLanguage: English
+  Value: The Lurking Fear (2/2)
+Model:
+  File: Clutter\Books\Book02LowPoly02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

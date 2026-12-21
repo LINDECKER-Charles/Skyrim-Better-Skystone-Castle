@@ -1,0 +1,29 @@
+FormKey: 000843:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookHerbertWest2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 006956:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Herbert West - Reanimator (2/2)
+Model:
+  File: Clutter\Books\BasicBook04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

@@ -1,0 +1,26 @@
+FormKey: 000832:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyGreybeard
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081B:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -8, -1
+  Second: 6, 7, 12
+Name:
+  TargetLanguage: English
+  Value: Beardy
+Model:
+  File: Dae\greybucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

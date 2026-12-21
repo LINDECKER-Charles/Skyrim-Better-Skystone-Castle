@@ -1,0 +1,26 @@
+FormKey: 00081C:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyDawnguard
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000810:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -7, -1
+  Second: 6, 9, 11
+Name:
+  TargetLanguage: English
+  Value: Dawny
+Model:
+  File: Dae\dawnguarducky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

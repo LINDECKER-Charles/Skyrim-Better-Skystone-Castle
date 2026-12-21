@@ -1,0 +1,26 @@
+FormKey: 000810:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyAlikr
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080A:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -6, -7, -1
+  Second: 6, 8, 12
+Name:
+  TargetLanguage: English
+  Value: Aliky
+Model:
+  File: Dae\aliky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

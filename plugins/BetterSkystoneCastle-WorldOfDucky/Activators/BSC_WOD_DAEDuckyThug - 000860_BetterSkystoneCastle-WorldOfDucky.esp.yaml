@@ -1,0 +1,26 @@
+FormKey: 000860:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_DAEDuckyThug
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000832:World of Ducky.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
+ObjectBounds:
+  First: -5, -7, -1
+  Second: 5, 8, 11
+Name:
+  TargetLanguage: English
+  Value: Thuggy
+Model:
+  File: Dae\thucky.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

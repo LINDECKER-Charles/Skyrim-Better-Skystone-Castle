@@ -1,0 +1,26 @@
+FormKey: 0008D4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaauniqueLoveBugInJar
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 006A53:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Love Bug in a Jar
+Model:
+  File: UniqueTreasures\jar\lovebuginjar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

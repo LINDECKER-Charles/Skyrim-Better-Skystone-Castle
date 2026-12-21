@@ -1,0 +1,26 @@
+FormKey: 000854:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHDragonbornDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000D64:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, 0
+  Second: 6, 9, 7
+Name:
+  TargetLanguage: English
+  Value: Dragonborn Doll
+Model:
+  File: _byoh\clutter\doll\doll_dragonborn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

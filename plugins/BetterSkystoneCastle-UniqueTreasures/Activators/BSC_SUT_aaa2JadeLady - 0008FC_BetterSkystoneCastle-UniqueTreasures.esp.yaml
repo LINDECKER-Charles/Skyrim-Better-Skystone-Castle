@@ -1,0 +1,26 @@
+FormKey: 0008FC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2JadeLady
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00FCA0:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -21, -3
+  Second: 21, 20, 41
+Name:
+  TargetLanguage: English
+  Value: Jade Lady
+Model:
+  File: UniqueTreasures\jade\Jadelady.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

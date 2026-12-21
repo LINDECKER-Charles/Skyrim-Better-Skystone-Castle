@@ -1,0 +1,26 @@
+FormKey: 0008EC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2JadeDragon01
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00FC98:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -15, -14, -2
+  Second: 16, 16, 24
+Name:
+  TargetLanguage: English
+  Value: Jade Dragon 1
+Model:
+  File: UniqueTreasures\jade\JadeDragon01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

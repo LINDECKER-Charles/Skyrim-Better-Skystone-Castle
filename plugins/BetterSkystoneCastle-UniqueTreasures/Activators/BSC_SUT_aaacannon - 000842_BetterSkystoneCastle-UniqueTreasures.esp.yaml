@@ -1,0 +1,26 @@
+FormKey: 000842:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacannon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000E00:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -15, -5, -6
+  Second: 8, 5, 8
+Name:
+  TargetLanguage: English
+  Value: Cannon Model
+Model:
+  File: UniqueTreasures\UIC Ports\canonDone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

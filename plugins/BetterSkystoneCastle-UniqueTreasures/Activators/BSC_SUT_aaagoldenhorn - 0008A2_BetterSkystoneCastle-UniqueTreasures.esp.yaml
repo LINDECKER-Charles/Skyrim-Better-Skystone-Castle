@@ -1,0 +1,26 @@
+FormKey: 0008A2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldenhorn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005497:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -36, -7, -7
+  Second: 36, 7, 7
+Name:
+  TargetLanguage: English
+  Value: Golden Horn
+Model:
+  File: UniqueTreasures\horns\goldenhorn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

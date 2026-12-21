@@ -1,0 +1,26 @@
+FormKey: 000964:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2HeadedexeAxe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A94A:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -19, -40, -3
+  Second: 19, 106, 3
+Name:
+  TargetLanguage: English
+  Value: Executioner's Great Axe
+Model:
+  File: UniqueTreasures\weapons\1stpersondoubesisdedexecutioneraxe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

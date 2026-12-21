@@ -1,0 +1,26 @@
+FormKey: 0008B4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldplate02
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064CF:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -16, -16, 0
+  Second: 16, 16, 4
+Name:
+  TargetLanguage: English
+  Value: Gold Plate 2
+Model:
+  File: UniqueTreasures\dining set\basicgoldenplate01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

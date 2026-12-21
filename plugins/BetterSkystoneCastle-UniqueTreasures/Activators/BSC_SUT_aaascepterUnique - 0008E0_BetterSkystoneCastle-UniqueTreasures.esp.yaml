@@ -1,0 +1,26 @@
+FormKey: 0008E0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaascepterUnique
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00A058:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -5, -14, -5
+  Second: 5, 45, 6
+Name:
+  TargetLanguage: English
+  Value: Scepter of Banishment
+Model:
+  File: UniqueTreasures\UIC Ports\1stpersonscepter.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

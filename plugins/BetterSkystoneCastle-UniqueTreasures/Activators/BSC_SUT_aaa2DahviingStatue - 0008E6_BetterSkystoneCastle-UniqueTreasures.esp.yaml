@@ -1,0 +1,26 @@
+FormKey: 0008E6:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2DahviingStatue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00F732:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -49, -18, -1
+  Second: 31, 45, 87
+Name:
+  TargetLanguage: English
+  Value: Odahviing Statue
+Model:
+  File: UniqueTreasures\statues\dahviingStatue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

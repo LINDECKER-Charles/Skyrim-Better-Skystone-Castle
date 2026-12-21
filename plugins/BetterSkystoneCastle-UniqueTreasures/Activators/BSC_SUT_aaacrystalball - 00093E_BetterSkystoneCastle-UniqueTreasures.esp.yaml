@@ -1,0 +1,26 @@
+FormKey: 00093E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacrystalball
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01686E:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -12, -12, 0
+  Second: 12, 12, 29
+Name:
+  TargetLanguage: English
+  Value: Crystal Ball
+Model:
+  File: UniqueTreasures\common\crystalball.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

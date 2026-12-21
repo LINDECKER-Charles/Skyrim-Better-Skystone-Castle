@@ -1,0 +1,26 @@
+FormKey: 0008A8:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaauniqueinkwell
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005F61:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -4, -4, -1
+  Second: 4, 4, 9
+Name:
+  TargetLanguage: English
+  Value: Golden Inkwell
+Model:
+  File: UniqueTreasures\common\uniqueinkwell01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

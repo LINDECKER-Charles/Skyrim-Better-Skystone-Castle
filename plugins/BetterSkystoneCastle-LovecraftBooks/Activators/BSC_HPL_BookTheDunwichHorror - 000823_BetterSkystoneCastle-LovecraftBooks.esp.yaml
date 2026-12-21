@@ -1,0 +1,29 @@
+FormKey: 000823:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookTheDunwichHorror
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 003350:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Dunwich Horror
+Model:
+  File: Clutter\Books\BasicBook07a.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

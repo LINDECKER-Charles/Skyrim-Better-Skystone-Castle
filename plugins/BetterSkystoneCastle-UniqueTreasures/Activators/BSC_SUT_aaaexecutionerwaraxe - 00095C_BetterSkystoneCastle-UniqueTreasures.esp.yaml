@@ -1,0 +1,26 @@
+FormKey: 00095C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaexecutionerwaraxe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 018E48:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -21, -11, -3
+  Second: 14, 73, 10
+Name:
+  TargetLanguage: English
+  Value: Executioner's War Axe
+Model:
+  File: UniqueTreasures\weapons\executionerwaraxe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

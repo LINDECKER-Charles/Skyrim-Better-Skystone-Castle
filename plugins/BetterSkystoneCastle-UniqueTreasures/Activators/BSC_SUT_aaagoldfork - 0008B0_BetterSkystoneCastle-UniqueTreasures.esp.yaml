@@ -1,0 +1,26 @@
+FormKey: 0008B0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaagoldfork
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064CB:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -10, -1
+  Second: 3, 25, 1
+Name:
+  TargetLanguage: English
+  Value: Golden Fork
+Model:
+  File: UniqueTreasures\dining set\basicgoldenfork01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

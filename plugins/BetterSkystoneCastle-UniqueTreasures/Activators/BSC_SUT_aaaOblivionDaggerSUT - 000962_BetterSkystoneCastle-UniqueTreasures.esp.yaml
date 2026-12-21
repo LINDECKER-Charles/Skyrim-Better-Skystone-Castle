@@ -1,0 +1,26 @@
+FormKey: 000962:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaOblivionDaggerSUT
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A949:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -4, -9, -3
+  Second: 4, 28, 3
+Name:
+  TargetLanguage: English
+  Value: Oblivion Dagger
+Model:
+  File: UniqueTreasures\weapons\1stpersonoblidagger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000902:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2JadeSkull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00FCA3:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 10, 15
+Name:
+  TargetLanguage: English
+  Value: Jade Skull
+Model:
+  File: UniqueTreasures\jade\JadeSkull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

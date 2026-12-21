@@ -1,0 +1,26 @@
+FormKey: 0008BE:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacoolskull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0064D9:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -7, -5
+  Second: 6, 11, 10
+Name:
+  TargetLanguage: English
+  Value: Mysterious Skull
+Model:
+  File: UniqueTreasures\bones\coolskull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

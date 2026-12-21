@@ -1,0 +1,26 @@
+FormKey: 0008A1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGTamrielGlobe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008A9:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 15, 15, 28
+Name:
+  TargetLanguage: English
+  Value: Dawn's Beauty
+Model:
+  File: RLG\globes\TamGlobeClutter.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

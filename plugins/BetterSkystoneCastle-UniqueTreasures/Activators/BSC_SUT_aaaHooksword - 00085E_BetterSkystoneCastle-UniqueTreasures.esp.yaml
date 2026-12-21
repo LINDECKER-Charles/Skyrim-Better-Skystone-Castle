@@ -1,0 +1,26 @@
+FormKey: 00085E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaHooksword
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00138C:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -12, -19, -2
+  Second: 7, 57, 5
+Name:
+  TargetLanguage: English
+  Value: Hook Sword
+Model:
+  File: UniqueTreasures\weapons\1stpersonhook.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

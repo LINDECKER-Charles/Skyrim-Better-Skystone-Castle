@@ -1,0 +1,26 @@
+FormKey: 00083D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGCarouselFish01
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000818:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 7, 14
+Name:
+  TargetLanguage: English
+  Value: Carousel Fish 1
+Model:
+  File: RLG\Carossellfish01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

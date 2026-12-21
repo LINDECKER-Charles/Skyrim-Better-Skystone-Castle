@@ -1,0 +1,26 @@
+FormKey: 000946:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaGuitar20String
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01733A:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -19, -6, -39
+  Second: 18, 6, 47
+Name:
+  TargetLanguage: English
+  Value: 20 String Harp Guitar
+Model:
+  File: UniqueTreasures\cm models\20StringHarpGuitar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

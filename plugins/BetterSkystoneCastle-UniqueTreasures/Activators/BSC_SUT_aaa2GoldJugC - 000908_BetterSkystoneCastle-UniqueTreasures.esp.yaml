@@ -1,0 +1,26 @@
+FormKey: 000908:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2GoldJugC
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01022E:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -24, -24, -1
+  Second: 24, 24, 90
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Pot 4
+Model:
+  File: UniqueTreasures\pottery\GoldPot2.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

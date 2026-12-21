@@ -1,0 +1,26 @@
+FormKey: 00093A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaatenorRecorder
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 016308:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -4, -20, -3
+  Second: 3, 25, 3
+Name:
+  TargetLanguage: English
+  Value: Tenor Recorder
+Model:
+  File: UniqueTreasures\cm models\TenorRecorder.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

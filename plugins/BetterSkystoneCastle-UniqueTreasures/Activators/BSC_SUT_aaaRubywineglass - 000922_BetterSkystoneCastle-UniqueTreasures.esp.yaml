@@ -1,0 +1,26 @@
+FormKey: 000922:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaRubywineglass
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 013D3D:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -6, -6, -3
+  Second: 6, 6, 25
+Name:
+  TargetLanguage: English
+  Value: Ruby Wine Glass
+Model:
+  File: UniqueTreasures\dining set\RubyWineGlass01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000878:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaninjadollred
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001905:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -10, -6, -1
+  Second: 9, 6, 6
+Name:
+  TargetLanguage: English
+  Value: Ninja Doll Red
+Model:
+  File: UniqueTreasures\dolls\ninjadollRed.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

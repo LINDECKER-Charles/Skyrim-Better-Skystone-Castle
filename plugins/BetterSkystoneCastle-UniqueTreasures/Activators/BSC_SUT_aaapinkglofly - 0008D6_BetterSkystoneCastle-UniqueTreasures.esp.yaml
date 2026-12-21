@@ -1,0 +1,26 @@
+FormKey: 0008D6:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaapinkglofly
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 006A55:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Pink Glofly in a Jar
+Model:
+  File: UniqueTreasures\jar\pinkgloflyinjar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000862:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaSamauri
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001396:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -3, -25, -3
+  Second: 6, 67, 4
+Name:
+  TargetLanguage: English
+  Value: Akaviri Honorblade
+Model:
+  File: UniqueTreasures\weapons\samaurinew.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

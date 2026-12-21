@@ -1,0 +1,26 @@
+FormKey: 00086F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_RLGFishBowl
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000877:MoreColorfulSceneryJars.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+ObjectBounds:
+  First: -18, -18, -1
+  Second: 18, 18, 26
+Name:
+  TargetLanguage: English
+  Value: Fish Bowl
+Model:
+  File: RLG\fish\FishBowlMisc.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

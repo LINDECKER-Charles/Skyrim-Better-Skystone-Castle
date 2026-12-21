@@ -1,0 +1,26 @@
+FormKey: 00095A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaaswampdragstatue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 018379:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -16, -18, -1
+  Second: 15, 15, 55
+Name:
+  TargetLanguage: English
+  Value: Swamp Dragon Figurine
+Model:
+  File: UniqueTreasures\statues\swampdragonstatue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

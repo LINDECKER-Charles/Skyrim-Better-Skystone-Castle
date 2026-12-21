@@ -1,0 +1,26 @@
+FormKey: 0008F6:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaa2JadeElder
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00FC9D:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -21, -3
+  Second: 21, 20, 34
+Name:
+  TargetLanguage: English
+  Value: Jade Elder
+Model:
+  File: UniqueTreasures\jade\JadeElder.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

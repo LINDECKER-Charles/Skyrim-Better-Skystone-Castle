@@ -1,0 +1,29 @@
+FormKey: 00080B:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookCallofCthulhu
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000D63:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Call of Cthulhu (1/2)
+Model:
+  File: Clutter\Books\BasicBook01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

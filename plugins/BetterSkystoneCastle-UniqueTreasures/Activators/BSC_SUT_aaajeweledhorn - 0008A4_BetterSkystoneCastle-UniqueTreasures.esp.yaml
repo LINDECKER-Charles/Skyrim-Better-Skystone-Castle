@@ -1,0 +1,26 @@
+FormKey: 0008A4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaajeweledhorn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005499:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -20, -6, -8
+  Second: 22, 6, 8
+Name:
+  TargetLanguage: English
+  Value: Jeweled Horn
+Model:
+  File: UniqueTreasures\horns\jeweledhorn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

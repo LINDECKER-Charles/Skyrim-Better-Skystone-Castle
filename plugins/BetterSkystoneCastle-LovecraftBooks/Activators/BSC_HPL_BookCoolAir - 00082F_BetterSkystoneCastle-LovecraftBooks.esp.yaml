@@ -1,0 +1,29 @@
+FormKey: 00082F:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_BookCoolAir
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0053B6:lovecraftbooks.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 9, 2
+Name:
+  TargetLanguage: English
+  Value: Cool Air
+Model:
+  File: Clutter\Books\JournalLowPoly01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

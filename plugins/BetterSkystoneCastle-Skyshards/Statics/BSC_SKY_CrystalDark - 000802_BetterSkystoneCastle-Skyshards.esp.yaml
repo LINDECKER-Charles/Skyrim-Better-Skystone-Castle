@@ -1,0 +1,8 @@
+FormKey: 000802:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_CrystalDark
+ObjectBounds:
+  First: -4, -5, -2
+  Second: 5, 5, 4
+Model:
+  File: Clutter\SoulGem\SoulGemPiece02.nif
+Unused: 0x000000

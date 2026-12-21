@@ -1,0 +1,26 @@
+FormKey: 0008D0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaacarvedtusk
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 006A4D:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -2, -8, -4
+  Second: 2, 8, 4
+Name:
+  TargetLanguage: English
+  Value: Carved Tusk Fragment
+Model:
+  File: UniqueTreasures\common\CarvedTusk.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

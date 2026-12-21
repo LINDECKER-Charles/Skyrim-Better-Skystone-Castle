@@ -1,0 +1,26 @@
+FormKey: 00084A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_aaadaedraDrink
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000E0C:SkyrimsUniqueTreasures.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 25
+Name:
+  TargetLanguage: English
+  Value: Daedra Drink
+Model:
+  File: UniqueTreasures\bottles\deadradrink.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

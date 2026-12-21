@@ -1,0 +1,26 @@
+FormKey: 000810:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHBlacksmithDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000809:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -5, -10, -4
+  Second: 5, 11, 7
+Name:
+  TargetLanguage: English
+  Value: Blacksmith Doll
+Model:
+  File: _byoh\clutter\doll\update1\doll_blacksmith.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000818:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_BYOHMythicDawnDoll
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080D:AdditionalHearthfireDolls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-HearthfireDolls.esp
+ObjectBounds:
+  First: -6, -10, -1
+  Second: 6, 13, 8
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Doll
+Model:
+  File: _byoh\clutter\doll\update1\doll_mythicdawn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take
