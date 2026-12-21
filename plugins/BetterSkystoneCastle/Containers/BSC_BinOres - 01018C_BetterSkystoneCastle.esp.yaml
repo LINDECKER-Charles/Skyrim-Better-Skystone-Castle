@@ -1,13 +1,10 @@
 FormKey: 01018C:BetterSkystoneCastle.esp
 EditorID: BSC_BinOres
 ObjectBounds:
-  First: -27, -27, 0
-  Second: 27, 27, 80
+  First: -49, -42, 0
+  Second: 49, 42, 88
 Name:
   TargetLanguage: English
   Value: Ores and Scrap Metal
 Model:
-  File: Clutter\Barrel01.NIF
-  Data: 0x0200000002000000000000004EFC5AB964647300BFFA25DA2268D84D64647300BFFA25DA
-OpenSound: 03C86D:Skyrim.esm
-CloseSound: 03C870:Skyrim.esm
+  File: Clutter\Dwemer\DweInchorBarrel01.nif

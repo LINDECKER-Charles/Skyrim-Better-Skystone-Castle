@@ -8,6 +8,6 @@ Name:
   Value: Prepared Meals
 Model:
   File: Clutter\Upperclass\UpperDresser01.nif
-  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA
+  Data: 0x020000000000000000000000
 OpenSound: 03E5ED:Skyrim.esm
 CloseSound: 03E5F0:Skyrim.esm

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Skystone Collection Hall**: a new room reached from the vestibule of the Display Hall. Not tested in game yet.
+- **Skystone Crafting Wing**: six rooms behind a new door in the armory, a chest that sorts into 40 containers by kind of item,
+  and one merchant per room. Requires SKSE64. Not tested in game yet.
 - Collection patches, one light plugin per mod: More Colorful Collectibles, HP Lovecraft Books, World of Ducky, Golden Egg Treasure Hunt,
   Additional Hearthfire Dolls, Skyrim's Unique Treasures (469 pieces), and a Skyshards map whose 108 crystals light up
   as they are absorbed.
@@ -37,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The old workshop of the armory is now a weapon hall: its stations are disabled, its chests and its merchant stay.
 - The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on marble plinths.
 - Development moves from a separate MO2 instance to the owner's main one.
 

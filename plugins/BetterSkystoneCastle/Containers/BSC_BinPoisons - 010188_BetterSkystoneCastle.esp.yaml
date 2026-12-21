@@ -1,13 +1,11 @@
 FormKey: 010188:BetterSkystoneCastle.esp
 EditorID: BSC_BinPoisons
 ObjectBounds:
-  First: -67, -27, 0
-  Second: 67, 27, 77
+  First: -50, -27, 0
+  Second: 50, 27, 58
 Name:
   TargetLanguage: English
   Value: Poisons
 Model:
-  File: Clutter\Upperclass\UpperDresser01.nif
-  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA
-OpenSound: 03E5ED:Skyrim.esm
-CloseSound: 03E5F0:Skyrim.esm
+  File: Clutter\Ruins\Ruins_SmallChest.nif
+  Data: 0x020000000000000000000000

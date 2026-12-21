@@ -1,13 +1,13 @@
 FormKey: 010174:BetterSkystoneCastle.esp
 EditorID: BSC_BinScrolls
 ObjectBounds:
-  First: -67, -27, 0
-  Second: 67, 27, 77
+  First: -57, -57, -41
+  Second: 57, 57, 90
 Name:
   TargetLanguage: English
   Value: Scrolls
 Model:
-  File: Clutter\Upperclass\UpperDresser01.nif
-  Data: 0x0200000002000000000000000FAB71E364647300BFFA25DA1A88B55164647300BFFA25DA
-OpenSound: 03E5ED:Skyrim.esm
-CloseSound: 03E5F0:Skyrim.esm
+  File: DLC01\Clutter\DLC01SnowElfChest.nif
+  Data: 0x020000000000000000000000
+OpenSound: 0E3CB8:Skyrim.esm
+CloseSound: 0E3CB9:Skyrim.esm
