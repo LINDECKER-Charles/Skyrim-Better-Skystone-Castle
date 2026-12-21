@@ -16,8 +16,9 @@ Plugin `BetterSkystoneCastle.esp`, master `SkystoneCastle.esp`, plus un patch `B
   stable à l'octet (`-0`/`0`, ordre de listes) : relire le diff par record.
 - **Ne jamais modifier `SkystoneCastle.esp`** : overrides dans notre plugin ; CK « Set as active file » sur le nôtre.
 - **Travail dans l'instance MO2 principale du joueur** (décision du 2026-12-21, remplace l'instance de dev séparée). Le projet n'y
-  ajoute que le dossier `Better Skystone Castle [dev]`, une jonction vers `work/Data`. Ne jamais écrire dans ses profils, `modlist.txt`,
-  `plugins.txt` ni l'ini de MO2, ne jamais fermer MO2 ou le jeu à sa place : c'est lui qui active le mod. Ne jamais pointer
+  ajoute que le dossier `Better Skystone Castle [dev]`, une jonction vers `work/Data`. Ne jamais
+  fermer MO2 ou le jeu à sa place. N'écrire dans ses profils (`modlist.txt`, `plugins.txt`, `loadorder.txt`) qu'à sa demande
+  explicite : jeu fermé, copie des sauvegardes et du profil d'abord, puis `ModOrganizer.exe refresh`. Ne jamais pointer
   l'overwrite MO2 vers le dépôt. Les scripts ne suppriment rien.
 - **Un patch léger par mod de collection** (`docs/mods/collections.md`) : le plugin principal ne dépend d'aucun d'eux. Listes
   `_Items`/`_Pieces` toujours alignées. Le joueur retravaille la salle dans le Creation Kit : ne jamais régénérer ni écraser
