@@ -7,6 +7,8 @@ BSC_Purchase[] Property Decors Auto
 {Kinds of decoration, in the order of their stands.}
 BSC_Household Property Household Auto
 {Everyone who can be hired or invited.}
+ObjectReference Property FormerSwitch Auto
+{Enable parent of the people of the castle before they were for hire. Its horse still follows it.}
 GlobalVariable Property AllFree Auto
 
 ; BSC_WorksQuest
@@ -39,6 +41,14 @@ Function Apply()
 	EndIf
 	ApplyAll(Household.Staff)
 	Household.ApplyRooms()
+	BringBackHorse()
+EndFunction
+
+; The switch that could turn it off in an earlier save is gone.
+Function BringBackHorse()
+	If FormerSwitch && FormerSwitch.IsDisabled()
+		FormerSwitch.EnableNoWait()
+	EndIf
 EndFunction
 
 Function ApplyAll(BSC_Purchase[] akPurchases)
@@ -70,6 +80,7 @@ EndFunction
 
 ; What is taken back also forgets what the player chose for it.
 Function SetOwned(BSC_Purchase[] akPurchases, Bool abOwned)
+	Household.Settle()
 	Int Index = akPurchases.Length
 	While Index > 0
 		Index -= 1

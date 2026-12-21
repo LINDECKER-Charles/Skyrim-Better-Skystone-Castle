@@ -69,6 +69,8 @@ Event OnOptionHighlight(Int a_option)
 		SetInfoText("Ticked: the castle is yours, without paying. You receive its key and its deed, and the sign at the gate disappears. Clear it to put the castle back on sale and hand both back, without a refund. Only at the gate of the castle, where the sign stands.")
 	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption || a_option == StaffBackOption
 		SetInfoText("Clears this whole list, without a refund, and leaves the others as they are. Applied when the menu closes.")
+	ElseIf FindPurchase(a_option) as BSC_Person
+		SetInfoText("Ticked: hired. Clear it to end the contract, without a refund. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels. Applied when the menu closes.")
 	ElseIf FindPurchase(a_option)
 		SetInfoText("Ticked: yours. Clear it to go back on the purchase, without a refund. Applied when the menu closes.")
 	EndIf
@@ -188,7 +190,8 @@ Function TogglePurchase(Int aiOption)
 		Return
 	EndIf
 
-	Purchase.SetOwned(!Purchase.IsOwned())
+	BSC_Works.Get().Household.Settle()
+	Purchase.Toggle()
 	SetToggleOptionValue(aiOption, Purchase.IsOwned())
 	BSC_Works.Get().ApplySoon()
 EndFunction

@@ -12,7 +12,7 @@ Int[] Property Days Auto
 Int[] Property Danger Auto
 {Percentage taken off the chances of success.}
 LeveledItem[] Property Loot Auto
-{What each adventurer brings back.}
+{What an expedition brings back, twice when it goes well.}
 ObjectReference Property LootChest Auto
 Message Property TooFewMessage Auto
 {Receives the number needed and the number available.}
@@ -113,6 +113,13 @@ EndEvent
 
 ; A failed expedition comes back with half of what it could have found, and never fewer people.
 Function ComeBack()
+	; Claimed first: the hour and the player may both bring them back.
+	Int From = Destination
+	Destination = -1
+	If From < 0
+		Return
+	EndIf
+
 	Int Returned = 0
 	Int Index = Company.Length
 	While Index > 0
@@ -122,14 +129,17 @@ Function ComeBack()
 			Returned += 1
 		EndIf
 	EndWhile
-
-	Int Finds = Returned
-	Bool Success = Utility.RandomInt(1, 100) <= Chances(Destination, Returned)
-	If Success
-		Finds += Returned
+	; The castle was started over while they were away.
+	If Returned == 0
+		Return
 	EndIf
-	LootChest.AddItem(Loot[Destination], Finds, True)
-	Destination = -1
+
+	Int Finds = 1
+	Bool Success = Utility.RandomInt(1, 100) <= Chances(From, Returned)
+	If Success
+		Finds = 2
+	EndIf
+	LootChest.AddItem(Loot[From], Finds, True)
 	If Success
 		SuccessMessage.Show()
 	Else

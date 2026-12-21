@@ -11,9 +11,25 @@ Event OnLoad()
 	BlockActivation()
 EndEvent
 
-Event OnActivate(ObjectReference akActionRef)
-	If akActionRef == Game.GetPlayer()
+Auto State Ready
+	Event OnActivate(ObjectReference akActionRef)
+		If akActionRef != Game.GetPlayer()
+			Activate(akActionRef, True)
+			Return
+		EndIf
+
+		GoToState("Busy")
 		Household.Settle()
-	EndIf
-	Activate(akActionRef, True)
-EndEvent
+		Activate(akActionRef, True)
+		GoToState("Ready")
+	EndEvent
+EndState
+
+; The accounts take a moment: a second press must not open it again.
+State Busy
+	Event OnActivate(ObjectReference akActionRef)
+		If akActionRef != Game.GetPlayer()
+			Activate(akActionRef, True)
+		EndIf
+	EndEvent
+EndState

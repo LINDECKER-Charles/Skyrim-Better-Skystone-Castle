@@ -2,7 +2,7 @@ ScriptName BSC_Study Extends BSC_Service
 {Reading desk of the library, or master of the training yard: raises a skill by one point, for a fee that grows with the skill.}
 
 Message[] Property Menus Auto
-{One per school: one button per skill, then one to go back. With several schools, SchoolMenu comes first.}
+{One per school: one button per skill, then one to leave. With several schools, SchoolMenu comes first.}
 Message Property SchoolMenu Auto
 {One button per school, then one to leave. Left empty with a single school.}
 String[] Property Skills Auto

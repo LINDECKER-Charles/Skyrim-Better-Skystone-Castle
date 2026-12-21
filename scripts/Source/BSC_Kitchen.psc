@@ -21,6 +21,8 @@ Message Property OrderedMessage Auto
 Message Property ServedMessage Auto
 Message Property EatenMessage Auto
 Message Property AlreadyEatenMessage Auto
+Message Property ColdMessage Auto
+{The table was cleared before the player came.}
 
 ; Dish that was ordered, below 0 when the kitchen is idle.
 Int Ordered = -1
@@ -30,9 +32,7 @@ Float NextStepAt = 0.0
 
 ; The game may have missed the hour while the player was away.
 Function Use()
-	If Ordered >= 0 && Utility.GetCurrentGameTime() >= NextStepAt
-		MoveOn()
-	EndIf
+	MoveOn()
 	Parent.Use()
 EndFunction
 
@@ -47,6 +47,9 @@ Bool Function Serve()
 	EndIf
 
 	; Still there when the hours were slept through.
+	If Ordered >= 0 && !Eaten
+		ColdMessage.Show()
+	EndIf
 	ClearTable()
 	Ordered = Dish
 	OrderedMessage.Show()
@@ -60,17 +63,25 @@ Function WaitFor(Float afHours)
 EndFunction
 
 Event OnUpdateGameTime()
-	If Ordered >= 0
-		MoveOn()
-	EndIf
+	MoveOn()
 EndEvent
 
-; First the meal is ready, then it is over.
+; First the meal is ready, then it is over. The next step is set before anything else: a second call must find it.
 Function MoveOn()
+	Float Now = Utility.GetCurrentGameTime()
+	; An update may come a few minutes early.
+	If Ordered < 0 || Now < NextStepAt - 0.005
+		Return
+	EndIf
+	NextStepAt = Now + MealHours / 24.0
+
 	If Served.GetValueInt() == 0
+		RegisterForSingleUpdateGameTime(MealHours)
 		LayTable()
-		WaitFor(MealHours)
 	Else
+		If !Eaten
+			ColdMessage.Show()
+		EndIf
 		ClearTable()
 	EndIf
 EndFunction

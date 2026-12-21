@@ -28,6 +28,11 @@ Function SetOwned(Bool abOwned)
 	EndIf
 EndFunction
 
+; Works on the record: what is paid for may still wait for something else.
+Function Toggle()
+	SetOwned(Owned && Owned.GetValueInt() != 1)
+EndFunction
+
 Int Function GetPrice()
 	If AllFree.GetValueInt() == 1
 		Return 0

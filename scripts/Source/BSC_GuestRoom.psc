@@ -18,6 +18,8 @@ ObjectReference Property HangingKey Auto
 {Gone from the board while someone lives in the room.}
 GlobalVariable Property Occupant Auto
 {0 when the room is empty, otherwise the rank of the guest, from 1.}
+Message[] Property LivingMessages Auto
+{One per guest: tells that they live here. The first button goes on to the menu.}
 
 Function Use()
 	If !Quarters.IsOwned()
@@ -25,10 +27,16 @@ Function Use()
 		Return
 	EndIf
 
+	Int Living = Current()
+	If Living >= 0 && LivingMessages[Living].Show() != 0
+		Return
+	EndIf
 	Int Choice = Menu.Show()
 	If Choice < 0 || Choice > Guests.Length
 		Return
 	EndIf
+
+	BSC_Works.Get().Household.Settle()
 	If Choice == Guests.Length
 		Occupant.SetValueInt(0)
 	Else

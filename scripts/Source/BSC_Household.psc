@@ -23,8 +23,19 @@ Int Property Debt = 0 Auto Hidden
 
 ; Day of the last account, below 0 before the first one.
 Int SettledDay = -1
+; One account at a time: every call to another script lets a second one in.
+Bool Settling = False
 
+; Also asked before anyone comes or goes: the days gone by are settled with the people who were there.
 Function Settle()
+	; Never for long: a script that was killed halfway would hold the accounts forever.
+	Int Tries = 50
+	While Settling && Tries > 0
+		Tries -= 1
+		Utility.WaitMenuMode(0.1)
+	EndWhile
+	Settling = True
+
 	Int Today = Math.Floor(Utility.GetCurrentGameTime())
 	Int Days = Today - SettledDay
 	If SettledDay < 0
@@ -35,7 +46,10 @@ Function Settle()
 	If Days > 0
 		CollectGifts(Smallest(Days, MostGiftDays))
 	EndIf
-	Balance(DailyRents() * Days, DailyWages() * Days)
+	If Days > 0 || Debt > 0
+		Balance(DailyRents() * Days, DailyWages() * Days)
+	EndIf
+	Settling = False
 EndFunction
 
 ; Rents pay the wages first, then the strongbox does.

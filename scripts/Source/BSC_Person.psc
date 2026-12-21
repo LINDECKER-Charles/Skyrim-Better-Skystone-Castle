@@ -15,6 +15,13 @@ Faction Property Followers Auto
 {Faction of the ones who accept to follow the player.}
 Message Property FollowingMessage Auto
 {Refuses to dismiss someone who is following the player.}
+Message Property DismissMessage Auto
+{Asks before the contract ends. Receives the price to hire them again. The first button ends it.}
+
+; Their contract waits while the section they need is taken back.
+Bool Function IsOwned()
+	Return Parent.IsOwned() && (!Quarters || Quarters.IsOwned())
+EndFunction
 
 Bool Function Propose()
 	If !IsOwned() && Quarters && !Quarters.IsOwned()
@@ -24,12 +31,21 @@ Bool Function Propose()
 	Return Parent.Propose()
 EndFunction
 
+Bool Function Buy()
+	BSC_Works.Get().Household.Settle()
+	Return Parent.Buy()
+EndFunction
+
 ; The game would keep the player from ever taking someone else along.
 Function Dismiss()
 	If Who.IsPlayerTeammate()
 		FollowingMessage.Show()
 		Return
 	EndIf
+	If DismissMessage.Show(GetPrice()) != 0
+		Return
+	EndIf
+	BSC_Works.Get().Household.Settle()
 	SetOwned(False)
 	Apply()
 EndFunction
@@ -45,6 +61,7 @@ EndFunction
 
 ; Whoever follows the player stays as they are until they part ways.
 Function Apply()
+	AcceptToFollow(IsCompanion && IsOwned())
 	If Who.IsPlayerTeammate()
 		Return
 	EndIf
@@ -54,7 +71,6 @@ Function Apply()
 		Who.MoveTo(Post)
 	EndIf
 	Place(Around)
-	AcceptToFollow(IsCompanion && IsOwned())
 	If Around
 		Who.EvaluatePackage()
 	EndIf
