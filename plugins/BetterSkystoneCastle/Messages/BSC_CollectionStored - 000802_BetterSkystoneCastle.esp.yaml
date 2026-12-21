@@ -1,0 +1,7 @@
+FormKey: 000802:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionStored
+Description:
+  TargetLanguage: English
+  Value: '%.0f new pieces on display.'
+INAM: 0x00000000
+DisplayTime: 2

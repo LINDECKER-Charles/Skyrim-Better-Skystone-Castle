@@ -1,0 +1,13 @@
+FormKey: 000807:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionChest
+ObjectBounds:
+  First: -48, -23, 0
+  Second: 48, 26, 49
+Name:
+  TargetLanguage: English
+  Value: Collection Chest
+Model:
+  File: Clutter\Upperclass\UpperChest01.nif
+  Data: 0x0200000002000000000000009FF7B92864647300BFFA25DA17D4294264647300BFFA25DA
+OpenSound: 03C8E7:Skyrim.esm
+CloseSound: 03C8EA:Skyrim.esm

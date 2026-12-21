@@ -1,0 +1,28 @@
+FormKey: 000801:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionMenu
+Description:
+  TargetLanguage: English
+  Value: >-
+    This collection has %.0f pieces.
+
+
+    Whatever is in the collection chest is on display.
+Name:
+  TargetLanguage: English
+  Value: Collection Register
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Display the pieces I carry
+- Text:
+    TargetLanguage: English
+    Value: Take everything back
+- Text:
+    TargetLanguage: English
+    Value: Show or hide the missing pieces
+- Text:
+    TargetLanguage: English
+    Value: Leave

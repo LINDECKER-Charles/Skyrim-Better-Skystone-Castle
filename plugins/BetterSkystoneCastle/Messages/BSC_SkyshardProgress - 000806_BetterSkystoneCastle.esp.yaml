@@ -1,0 +1,7 @@
+FormKey: 000806:BetterSkystoneCastle.esp
+EditorID: BSC_SkyshardProgress
+Description:
+  TargetLanguage: English
+  Value: '%.0f of %.0f Skyshards absorbed.'
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,17 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: BetterSkystoneCastle.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Stats:
+    Version: 1.7
+  Author: LINDECKER Charles
+  Description: 'Better Skystone Castle: Collection Hall next to the Display Hall. Requires Skystone Castle SE.'
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Dawnguard.esm
+    FileSize: 0
+  - Master: SkystoneCastle.esp
+    FileSize: 0
