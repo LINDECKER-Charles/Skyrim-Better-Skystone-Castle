@@ -170,13 +170,17 @@ undoing is the same operation as buying, and a state half applied is repaired by
 - No door of Skystone Castle is edited. Doors that load a cell are blocked by script. Inner doors are not persistent, so no script can
   hold them: the boards alone close them.
 - Boards outside need an override of the Tamriel worldspace record, copied unchanged from the master.
-- Twenty-seven pieces of the hall now have an enable parent: they are the starting style of their slot.
+- About a hundred pieces of the hall and of the wing now have an enable parent: they are the starting style of their slot.
+- The style chosen for a room is a script variable of its slot, not a global: 58 slots would make as many globals that nothing else reads.
 - The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
 
 **Alternatives.** Stages of a quest (they only go forward: no undoing); one script per door with its own state (nothing to list in the
 menu, and states that can contradict each other); locks on the doors (the player can pick them, and the key of the house opens some).
 
-As for the hall and the wing, the records come from a local script that is not versioned, and `plugins/` is the source of truth.
+**Replay instead of merging.** `plugins/` is the source of truth, as for the hall and the wing. But the works touch every room, and
+the rooms are still being rebuilt on other branches. So, unlike the scripts of the hall and of the wing, the one that writes the works
+is versioned ([`tools/works`](../tools/works/README.md)): it finds the carpets, banners, plants and chandeliers by what they are, and
+places everything from them. After a merge that changed the rooms, it takes the works out and writes them again with the same FormIDs.
 
 ## Known limitations
 

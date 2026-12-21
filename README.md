@@ -59,7 +59,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 | `plugins/` | Our plugins as Spriggit text (source of truth) |
 | `scripts/Source/` | Papyrus sources |
 | `assets/` | Our own meshes and textures (later) |
-| `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `check-repo` |
+| `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `works`, `check-repo` |
 | `docs/` | Architecture, SDK, workflow, roadmap, research, mods, permissions |
 | `work/` | Git-ignored workspace (MO2 junction target) |
 

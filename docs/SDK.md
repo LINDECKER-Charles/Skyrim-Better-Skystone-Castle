@@ -83,7 +83,7 @@ Spriggit.CLI.exe deserialize -i <folder> -o <plugin.esp>
 2. **Install CKPE** in the game root and check its toml and `CreationKitCustom.ini` as described
    [above](#creation-kit-with-ckpe).
 3. Copy `local.settings.example.json` to `local.settings.json` and fill in `gamePath`, `mo2ModsPath` (`<mods>`),
-   `spriggitPath`, `papyrusCompilerPath`. `devModName` and `spriggitPackageVersion` have working defaults.
+   `spriggitPath`, `papyrusCompilerPath`. `castlePluginPath` is only needed by [`tools/works.ps1`](../tools/works/README.md), with the .NET 9 SDK. `devModName` and `spriggitPackageVersion` have working defaults.
 4. Run `.\tools\setup-dev.ps1`. It validates the paths, creates `work\Data` and the junction
    `Better Skystone Castle [dev]` in `<mods>`. It refuses if that folder exists and is not the expected junction,
    and deletes nothing.

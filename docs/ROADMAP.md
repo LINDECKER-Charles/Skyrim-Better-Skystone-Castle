@@ -36,7 +36,9 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 
 Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
 
-- [x] Ten sections to build, six merchants to hire, nine decoration styles to buy for the Collection Hall
+- [x] Ten sections to build, six merchants to hire, thirteen decoration styles to buy
+- [x] A decoration ledger in each room of the hall and of the wing, with a trial before paying
+- [ ] Ledgers for the other rooms of Skystone Castle
 - [x] Menu: everything free, progress of each purchase, start over
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
 - [ ] Rework the sections one by one: fewer empty spaces, stages inside a section
