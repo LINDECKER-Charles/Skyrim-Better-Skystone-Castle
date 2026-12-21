@@ -21,6 +21,8 @@ register and a chest: **a player who has the mod enables the patch, and that par
 - **A displayed piece**: activate it to take it back. A book opens instead.
 - The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
 - **Take everything back before removing a patch**: its chest disappears with it.
+- **Fill the whole hall at once** to judge the layout: Mod Configuration → Better Skystone Castle → *Fill the Collection
+  Hall*. It previews every collection and lights the whole Skyshard map. Needs [SkyUI](skyui.md).
 
 ## How it works
 
@@ -28,6 +30,9 @@ The chest is the only source of truth ([`BSC_CollectionVault`](../../scripts/Sou
 item is moved into it, so tempering and enchantments are kept. The visible piece is a separate object
 ([`BSC_CollectionPiece`](../../scripts/Source/BSC_CollectionPiece.psc)) that reuses the item's name and mesh path, placed
 in advance and disabled until its item is in the chest.
+
+The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
+in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
 
 Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 
