@@ -9,9 +9,13 @@ FormList Property Items Auto
 
 Bool ShowingMissing = False
 
+; Both events matter: a save made inside the hall loads the chest without the player walking in.
+Event OnLoad()
+	Prepare()
+EndEvent
+
 Event OnCellAttach()
-	BSC_Hall.SignUp(Self)
-	Refresh()
+	Prepare()
 EndEvent
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
@@ -27,6 +31,11 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 		ShowPiece(Index, IsShown(akBaseItem))
 	EndIf
 EndEvent
+
+Function Prepare()
+	BSC_Hall.SignUp(Self)
+	Refresh()
+EndFunction
 
 Int Function GetCollectionSize()
 	Return Pieces.GetSize()

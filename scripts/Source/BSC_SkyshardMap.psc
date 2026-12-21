@@ -13,6 +13,7 @@ Int Handled = 0
 Bool Previewing = False
 
 Event OnLoad()
+	BSC_Hall.SignUp(Self)
 	Refresh()
 EndEvent
 
