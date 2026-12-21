@@ -8,6 +8,8 @@ ObjectReference[] Property MaterialBins Auto
 FormList Property Lent Auto
 {Materials handed over and not put back yet. Empty in the plugin, filled during play.}
 
+Int Property GoldID = 0xF AutoReadOnly Hidden
+
 Message Property Menu Auto
 {Buttons, in order: hand over the materials, put them back, leave.}
 Message Property HandedMessage Auto
@@ -65,7 +67,8 @@ Int Function Lend(ObjectReference akBin, Actor akPlayer)
 	While Index > 0
 		Index -= 1
 		Form Material = akBin.GetNthForm(Index)
-		If Material
+		; Gold left in a container is handed over but never taken back: the whole purse would follow it.
+		If Material && Material.GetFormID() != GoldID
 			Lent.AddForm(Material)
 		EndIf
 	EndWhile
