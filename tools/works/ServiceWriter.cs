@@ -40,6 +40,12 @@ sealed class ServiceWriter
         tooPoor = plugin.Message("BSC_ServiceTooPoor", "I need %.0f gold for this.");
     }
 
+    /// <summary>Order book of the chef, once written.</summary>
+    public FormKey Kitchen { get; private set; }
+
+    /// <summary>Receives the price.</summary>
+    public FormKey TooPoor => tooPoor;
+
     public void Write()
     {
         WriteKitchen();
@@ -74,6 +80,7 @@ sealed class ServiceWriter
             Scripts.Of("AlreadyEatenMessage", plugin.Message("BSC_MealAlreadyEaten", "I have had enough.")),
             Scripts.Of("ColdMessage", plugin.Message("BSC_MealCold", "The meal went cold, and the table was cleared.")));
         LayTable(kitchen, laid, dishes);
+        Kitchen = kitchen;
     }
 
     /// One plate per seat and per dish, and a box over each plate for the player to point at.

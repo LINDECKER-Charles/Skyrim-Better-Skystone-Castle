@@ -49,15 +49,16 @@
       {"key": "page:GateGuardEast", "base": "01541C:Skyrim.esm", "at": [5940.7, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
       {"key": "page:RampartGuardWest", "base": "01541C:Skyrim.esm", "at": [5973.7, 1129.45, -191.6], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
       {"key": "page:RampartGuardEast", "base": "01541C:Skyrim.esm", "at": [5940.7, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
-      {"key": "page:ThroneGuardSouth", "base": "01541C:Skyrim.esm", "at": [5888.0, 1129.45, -162.4], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
-      {"key": "page:ThroneGuardNorth", "base": "01541C:Skyrim.esm", "at": [5888.0, 1129.45, -191.6], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
+      {"key": "page:ThroneGuardSouth", "base": "01541C:Skyrim.esm", "at": [5904.5, 1129.45, -162.4], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
+      {"key": "page:ThroneGuardNorth", "base": "01541C:Skyrim.esm", "at": [5904.5, 1129.45, -191.6], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
       {"key": "page:StairGuard", "base": "01541C:Skyrim.esm", "at": [5835.3, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
       {"key": "page:Envoy", "base": "01541C:Skyrim.esm", "at": [5802.3, 1129.45, -162.4], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
       {"key": "page:YardGuard", "base": "01541C:Skyrim.esm", "at": [5835.3, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
       {"key": "page:Captain", "base": "01541C:Skyrim.esm", "at": [5802.3, 1129.45, -191.6], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
       {"key": "page:Chef", "base": "015421:Skyrim.esm", "at": [6228.7, 1129.45, -162.4], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
       {"key": "page:Baker", "base": "015421:Skyrim.esm", "at": [6195.7, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
-      {"key": "page:Canteen", "base": "015421:Skyrim.esm", "at": [6228.7, 1129.45, -191.6], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:Canteen", "base": "015421:Skyrim.esm", "at": [5871.5, 1129.45, -162.4], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:Waitress", "base": "015421:Skyrim.esm", "at": [6228.7, 1129.45, -191.6], "turn": [90.0, 0.0, 0.6], "scale": 1.15},
       {"key": "page:Server", "base": "015421:Skyrim.esm", "at": [6195.7, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
       {"key": "page:Bard", "base": "015421:Skyrim.esm", "at": [6159.5, 1129.45, -162.4], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
       {"key": "page:Librarian", "base": "015421:Skyrim.esm", "at": [6159.5, 1129.45, -191.6], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
@@ -166,7 +167,8 @@
       {"key": "table", "base": "00003B:Skyrim.esm", "at": [0, -850, 6]},
       {"key": "feast", "base": "00003B:Skyrim.esm", "at": [0, -1150, 6]},
       {"key": "library", "base": "00003B:Skyrim.esm", "at": [-2520, -450, 1], "turn": [0, 0, 180]},
-      {"key": "baths", "base": "00003B:Skyrim.esm", "at": [-820, -3427, -254], "turn": [0, 0, 270]}
+      {"key": "baths", "base": "00003B:Skyrim.esm", "at": [-820, -3427, -254], "turn": [0, 0, 270]},
+      {"key": "post:Waitress", "base": "00003B:Skyrim.esm", "at": [-525, -1227, 0], "turn": [0, 0, 90]}
     ]
   },
   {

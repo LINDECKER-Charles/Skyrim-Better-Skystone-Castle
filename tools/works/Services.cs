@@ -99,4 +99,12 @@ static class Services
         new("Barrow", "Draugr barrow", 4, 2, 45, [("0B4209", 1), ("068525", 1), ("00000F", 100)]),
         new("Dragon", "Dragon's lair", 6, 3, 70, [("03ADA4", 1), ("03ADA3", 1), ("0F77F6", 1), ("0F77F3", 1), ("068525", 1), ("00000F", 200)]),
     };
+
+    // ---- Waitresses
+
+    /// <summary>What the waitresses sell at the tables, items of the game: ale, Nord mead, wine, Alto wine, sweet roll.</summary>
+    public static readonly string[] Drinks = { "034C5E", "034C5D", "03133C", "03133B", "064B3D" };
+
+    /// <summary>Times what the game says they are worth: brought to the table, they cost more than at the counter of the baker.</summary>
+    public const int DrinkMarkup = 2;
 }
