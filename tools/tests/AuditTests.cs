@@ -506,7 +506,14 @@ public class AuditTests
     public void Rents_that_do_not_line_up_with_the_guests()
     {
         MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, "Rents").Data.Add(10);
-        Finds("rents or gifts do not line up with the guests");
+        Finds("rents, gifts or messages do not line up with the guests");
+    }
+
+    [Fact]
+    public void A_guest_who_does_not_say_who_they_are()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.GuestRoom, "LivingMessages").Objects.Clear();
+        Finds("rents, gifts or messages do not line up with the guests");
     }
 
     [Fact]

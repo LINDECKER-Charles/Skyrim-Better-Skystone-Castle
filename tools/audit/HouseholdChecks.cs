@@ -57,8 +57,9 @@ sealed class HouseholdChecks
     {
         var script = plugins.OnlyScript(key);
         var guests = script.Many("Guests");
-        if (new[] { script.Numbers("Rents").Count, script.Many("Gifts").Count, script.Numbers("GiftCounts").Count }.Any(count => count != guests.Count))
-            report.Problem($"{plugins.Records[key]}: rents or gifts do not line up with the guests");
+        if (new[] { script.Numbers("Rents").Count, script.Many("Gifts").Count, script.Numbers("GiftCounts").Count, script.Many("LivingMessages").Count }.Any(count => count != guests.Count))
+            report.Problem($"{plugins.Records[key]}: rents, gifts or messages do not line up with the guests");
+        foreach (var living in script.Many("LivingMessages")) CheckButtons(plugins.Records[key], living, 2);
         foreach (var guest in guests.Where(g => !PurchaseChecks.StartsDisabled(plugins, g))) report.Problem($"{plugins.Records[guest]} is there before being invited");
         CheckMenu(plugins.Records[key], script, "Menu", guests.Count + 2);
         return guests;

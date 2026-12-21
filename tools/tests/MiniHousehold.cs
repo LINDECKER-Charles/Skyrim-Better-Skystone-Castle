@@ -49,6 +49,7 @@ sealed class MiniHousehold
         Guest = plugin.PlacePerson(hall, "guest:Bed", "BSC_GuestBed", npc, here, 0);
         GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }),
             Scripts.Of("Gifts", new[] { gift }), Scripts.Of("GiftCounts", new[] { 1 }), Scripts.Of("Menu", plugin.Message("BSC_MenuRoom", "Who?", "Room", "A guest", "Nobody", "Leave")),
+            Scripts.Of("LivingMessages", new[] { plugin.Message("BSC_Lives", "A guest lives here.", "Room", "Choose someone else", "Leave") }),
             Scripts.Of("WelcomeMessage", plugin.Message("BSC_Welcome", "Welcome.")), Scripts.Of("HangingKey", Table.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Room", "BSC_OccupantRoom")));
 
         Stroll = plugin.Add(PackageFactory.Sandbox(plugin.Key("pack:Stroll"), "BSC_PackStroll", PackageArea.Near(Table.FormKey, 500)));
