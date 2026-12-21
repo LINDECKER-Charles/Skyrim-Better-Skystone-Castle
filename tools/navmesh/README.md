@@ -21,7 +21,7 @@ tools/navmesh.ps1 -Prove                            # compares the derived field
 1. Reads the collision of what stands in the room, in a new game and with everything bought, in every style.
 2. Works out the floor for someone 18 wide on each side and 128 high, who climbs 22 and walks up to 45 degrees (DotRecast). Only the shell of the room can be walked on: furniture and heaps are holes.
 3. Keeps what can be reached from a load door, and the patches where someone of ours stands (islands).
-4. Links each load door on both sides. On the castle's side its mesh is overridden whole. When it stops short of the door, two triangles are added over free floor.
+4. Links each load door on both sides: the mesh names the door, and the door names its triangle. On the castle's side its mesh is overridden whole. When it stops short of the door, two triangles are added over free floor.
 5. Writes the map of the meshes (NAVI): the ones of our cells and the castle's that changed.
 
 FormIDs are kept in the key file as `nav:<cell>`, then `nav:<cell>:2`. A cell with a mesh that is not in it, made in the Creation Kit, is left alone.
@@ -55,7 +55,7 @@ Problems of a plugin (`-Check`):
 | `is missing`, `is out of date`, `should no longer be there` | The rooms changed since the last run: run the tool again. |
 | `no navigation mesh, nobody can walk there` | The tool was not run after the cell was added. |
 | `is placed away from the navigation mesh` | Someone stands in a wall, on furniture, or in a place too narrow. |
-| `is linked to ... triangles instead of one`, `do not arrive on its triangle` | The door is not linked, or its arrival marker moved: run the tool again. |
+| `is linked to ... triangles instead of one`, `do not arrive on its triangle`, `does not name the triangle that leads to it` | The door is not linked, or its arrival marker moved: run the tool again. |
 | `missing in the map`, `the map puts it in another cell`, `the map does not have its doors`, `the map (NAVI) names ...`, `an island is a mesh without doors` | The map of the meshes no longer goes with them: run the tool again. |
 | `its header does not name its cell`, `no triangle`, `points to nothing`, `its neighbour is ...`, `flat or upside down`, `lies over another one`, `the list of doors disagree`, `its extent is not the one of its points`, `its grid cannot be read`, `missing in its grid`, `cuts an edge` | The mesh itself is broken. Ours: run the tool again. |
 

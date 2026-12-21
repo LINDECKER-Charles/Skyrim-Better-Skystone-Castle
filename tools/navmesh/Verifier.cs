@@ -175,10 +175,12 @@ sealed class Verifier
         foreach (var door in Doorways.Read([mod]).Values.Where(d => d.Door.ModKey == mod.ModKey && known.ContainsKey(d.Cell)).OrderBy(d => d.Door.ID))
         {
             var cell = known[door.Cell];
-            var links = Shapes(cell).SelectMany(s => s.Doors.Where(d => d.Door == door.Door).Select(d => (Shape: s, d.Face))).ToList();
+            var links = cell.NavigationMeshes.Where(m => shapes.ContainsKey(m.FormKey)).SelectMany(m => shapes[m.FormKey].Doors.Where(d => d.Door == door.Door).Select(d => (Mesh: m.FormKey, Shape: shapes[m.FormKey], d.Face))).ToList();
             if (links.Count != 1) problems.Add($"{cell.EditorID}: the door {door.Door} is linked to {links.Count} triangles instead of one");
             else if (links[0].Shape.Height(links[0].Face, door.Arrival) is not { } height || MathF.Abs(height - door.Arrival.Z) > Ground.Climb)
                 problems.Add($"{cell.EditorID}: the visitors of the door {door.Door} do not arrive on its triangle");
+            else if (cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().First(r => r.FormKey == door.Door).NavigationDoorLink is not { } back || back.NavMesh.FormKey != links[0].Mesh || back.TeleportMarkerTriangle != links[0].Face)
+                problems.Add($"{cell.EditorID}: the door {door.Door} does not name the triangle that leads to it");
         }
     }
 

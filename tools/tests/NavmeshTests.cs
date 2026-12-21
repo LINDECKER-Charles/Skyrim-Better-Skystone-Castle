@@ -172,6 +172,7 @@ public class NavmeshFloorTests
     [InlineData("missing in the map")]
     [InlineData("is linked to 0 triangles")]
     [InlineData("do not arrive on its triangle")]
+    [InlineData("does not name the triangle that leads to it")]
     [InlineData("placed away from the navigation mesh")]
     [InlineData("nobody can walk there")]
     public void A_broken_mesh_is_refused(string problem)
@@ -190,6 +191,7 @@ public class NavmeshFloorTests
             case "missing in the map": mod.NavigationMeshInfoMaps.Clear(); break;
             case "is linked to 0 triangles": data.DoorTriangles.Clear(); break;
             case "do not arrive on its triangle": ((IPlacedObject)cell.Persistent.Single(r => r.FormKey == Other)).TeleportDestination.Position = new(250, 250, 0); break;
+            case "does not name the triangle that leads to it": ((IPlacedObject)cell.Persistent.Single(r => r.FormKey == Door)).NavigationDoorLink = null; break;
             case "placed away from the navigation mesh": ((IPlacedNpc)cell.Persistent.Single(r => r is IPlacedNpc)).Placement.Position = new(2000, 0, 0); break;
             default: cell.NavigationMeshes.Clear(); break;
         }
@@ -204,7 +206,10 @@ public class NavmeshFloorTests
         castle.NavigationMeshInfoMaps.Add(new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE) { PreferredPathing = new() });
         var ours = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
         var cell = new Cell(new(ours.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
-        var byHand = MeshRecords.New(new(ours.ModKey, 0x801), cell.FormKey, Short);
+        var (door, other) = (new PlacedObject(new(ours.ModKey, 0x802), SkyrimRelease.SkyrimSE), new PlacedObject(new(ours.ModKey, 0x803), SkyrimRelease.SkyrimSE));
+        (door.TeleportDestination, other.TeleportDestination) = (new() { Door = { FormKey = other.FormKey } }, new() { Door = { FormKey = door.FormKey } });
+        cell.Persistent.AddRange([door, other]);
+        var byHand = MeshRecords.New(new(ours.ModKey, 0x801), cell.FormKey, Short with { Doors = [new(1, door.FormKey)] });
         cell.NavigationMeshes.Add(byHand);
         ours.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
 
@@ -212,6 +217,8 @@ public class NavmeshFloorTests
         writer.Write();
         Assert.Empty(writer.Problems);
         Assert.Same(byHand, Assert.Single(cell.NavigationMeshes));
+        Assert.Equal((byHand.FormKey, (short)1), (door.NavigationDoorLink.NavMesh.FormKey, door.NavigationDoorLink.TeleportMarkerTriangle));
+        Assert.Null(other.NavigationDoorLink);
         Assert.Equal(byHand.FormKey, Assert.Single(ours.NavigationMeshInfoMaps.Single().MapInfos).NavigationMesh.FormKey);
     }
 
@@ -273,6 +280,7 @@ public class NavmeshFloorTests
         floor = floor with { Doors = [floor.Doors[0], new(floor.Doors[0].Face, Other)] };
         var mesh = MeshRecords.New(FormKey.Factory("000802:Ours.esp"), Cell, floor);
         cell.NavigationMeshes.Add(mesh);
+        foreach (var door in cell.Persistent.OfType<PlacedObject>()) door.NavigationDoorLink = new() { NavMesh = { FormKey = mesh.FormKey }, TeleportMarkerTriangle = (short)floor.Doors[0].Face };
         var block = new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } };
         mod.Cells.Records.Add(block);
         mod.NavigationMeshInfoMaps.Add(new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE) { MapInfos = { DerivedFields.Info(mesh.FormKey, Cell, mesh.Data) } });

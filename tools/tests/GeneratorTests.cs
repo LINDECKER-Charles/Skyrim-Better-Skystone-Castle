@@ -133,6 +133,14 @@ public class WorksRemoverTests
     }
 
     [Fact]
+    public void A_door_forgets_a_mesh_that_goes()
+    {
+        castle.DoorInside.NavigationDoorLink = new() { NavMesh = { FormKey = castle.SectionMarker.FormKey } };
+        WorksRemover.Remove(castle.Main);
+        Assert.Null(castle.DoorInside.NavigationDoorLink);
+    }
+
+    [Fact]
     public void A_cell_of_the_castle_goes_only_when_the_works_were_alone_in_it()
     {
         var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");

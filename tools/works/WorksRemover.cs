@@ -26,6 +26,7 @@ static class WorksRemover
             bool follows = placed.EnableParent != null && works.Contains(placed.EnableParent.Reference.FormKey);
             if (placed.FormKey.ModKey != mod.ModKey && (follows || CastleReferences.IsNamed(placed))) gone.Add(placed.FormKey);
             else if (follows) placed.EnableParent = null;
+            if (placed is IPlacedObject { NavigationDoorLink: { } link } door && works.Contains(link.NavMesh.FormKey)) door.NavigationDoorLink = null;
         }
 
         // Navigation meshes of the castle that lead to a door of the works, and the map that names the ones of our rooms: tools/navmesh writes them again.

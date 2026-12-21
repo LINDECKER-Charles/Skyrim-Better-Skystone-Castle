@@ -53,6 +53,7 @@ sealed class NavmeshWriter
         var linked = Cells.Select(c => c.FormKey).ToHashSet();
         foreach (var door in rooms.Doors.Values.Where(d => d.Door.ModKey == mod.ModKey && !linked.Contains(d.Cell)).OrderBy(d => d.Door.ID))
             problems.Add($"the door {door.Door} stands outside: this tool only links the ones of interiors");
+        LinkBack();
         WriteMap();
         mod.ModHeader.Stats.NextFormID = Math.Max(mod.ModHeader.Stats.NextFormID, keys.Next);
     }
@@ -114,6 +115,15 @@ sealed class NavmeshWriter
             if (!chosen.IsCopied) cell.NavigationMeshes.Add(chosen.Mesh);
             Console.WriteLine($"{cell.EditorID}: door {door.Door} linked to {chosen.Mesh.FormKey}{(added > 0 ? $", with {added} triangles to reach it" : "")}");
         }
+    }
+
+    /// Each door also names the triangle that leads to it.
+    void LinkBack()
+    {
+        var links = Cells.SelectMany(c => c.NavigationMeshes).SelectMany(m => m.Data.DoorTriangles.Select(d => (Door: d.Door.FormKey, Mesh: m.FormKey, Face: d.TriangleBeforeDoor)))
+            .GroupBy(l => l.Door).ToDictionary(g => g.Key, g => g.First());
+        foreach (var door in Cells.SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObject>().Where(r => r.FormKey.ModKey == mod.ModKey && r.TeleportDestination != null))
+            door.NavigationDoorLink = links.TryGetValue(door.FormKey, out var link) ? new() { NavMesh = { FormKey = link.Mesh }, TeleportMarkerTriangle = link.Face } : null;
     }
 
     /// Our part of the map of all the meshes. As every plugin saved by the Creation Kit, it also repeats the few meshes that the paths between
