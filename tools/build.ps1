@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds work/Data from the repository sources: plugins (Spriggit) and Papyrus scripts.
+    Builds the plugins (Spriggit) and the Papyrus scripts from the repository sources, into work/Data unless told otherwise.
 
 .DESCRIPTION
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
@@ -8,9 +8,12 @@
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
     The vanilla Papyrus sources are extracted once from <gamePath>\Data\Scripts.zip into work/vanilla-scripts.
     The SKSE sources are read from <gamePath>\Data\Scripts\Source, where the SKSE64 archive installs them.
+
+.PARAMETER OutputPath
+    Folder under work/ to build into. The default, work/Data, is the installed mod: tools/test.ps1 builds elsewhere.
 #>
 [CmdletBinding()]
-param()
+param([string] $OutputPath)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -18,6 +21,12 @@ $ErrorActionPreference = 'Stop'
 
 $settings = Get-LocalSettings -Required 'gamePath', 'spriggitPath', 'papyrusCompilerPath'
 $layout = Get-RepoLayout
+$data = $layout.WorkData
+if ($OutputPath) {
+    $data = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
+    New-Item -ItemType Directory -Force -Path $data | Out-Null
+}
+$scripts = Join-Path $data 'Scripts'
 
 function Build-Plugins {
     $folders = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory -ErrorAction SilentlyContinue)
@@ -25,12 +34,22 @@ function Build-Plugins {
         Write-Host 'plugins/: no plugin yet, skipped.'
         return
     }
-    if (-not (Test-Path -LiteralPath $layout.WorkData)) { throw 'work/Data not found. Run tools/setup-dev.ps1 first.' }
+    if (-not (Test-Path -LiteralPath $data)) { throw 'work/Data not found. Run tools/setup-dev.ps1 first.' }
 
-    foreach ($folder in $folders) {
-        $target = Join-Path $layout.WorkData ($folder.Name + '.esp')
-        Write-Host "Spriggit deserialize $($folder.Name) -> $target"
-        Invoke-Spriggit -Mode deserialize -SpriggitPath $settings.spriggitPath -InputPath $folder.FullName -OutputPath $target
+    Assert-File $settings.spriggitPath 'Spriggit CLI (spriggitPath)'
+    $steps = @($folders | ForEach-Object {
+            $target = Join-Path $data ($_.Name + '.esp')
+            Write-Host "Spriggit deserialize $($_.Name) -> $target"
+            @{ Name = $_.Name; File = $settings.spriggitPath; Arguments = Get-SpriggitArguments -Mode deserialize -InputPath $_.FullName -OutputPath $target }
+        })
+    # The first one alone: on a new machine, it downloads the package that the others then share.
+    $logs = Join-Path $layout.Root 'work\logs\spriggit'
+    $results = @(Invoke-Parallel -Steps $steps[0] -LogDir $logs)
+    if ($steps.Count -gt 1) { $results += @(Invoke-Parallel -Steps $steps[1..($steps.Count - 1)] -LogDir $logs -Throttle 8) }
+    $failed = @($results | Where-Object { $_.ExitCode -ne 0 })
+    if ($failed.Count -gt 0) {
+        $failed | ForEach-Object { Get-Content -LiteralPath $_.Log -Encoding UTF8 -Tail 20 | Write-Host }
+        throw "Spriggit deserialize failed for $(($failed | ForEach-Object { $_.Name }) -join ', ')."
     }
 }
 
@@ -43,7 +62,16 @@ function Initialize-VanillaSources {
     $zip = Join-Path $settings.gamePath 'Data\Scripts.zip'
     Assert-File $zip 'Vanilla script archive (<gamePath>\Data\Scripts.zip)'
     Write-Host "Extracting vanilla Papyrus sources to $($layout.WorkVanilla) (once)..."
-    Expand-Archive -LiteralPath $zip -DestinationPath $layout.WorkVanilla -Force
+    # Not Expand-Archive: it takes minutes for these thousands of small files. The flags file comes last: it marks a complete extraction.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    New-Item -ItemType Directory -Force -Path $sourceDir | Out-Null
+    $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+    try {
+        $archive.Entries | Where-Object { $_.Name -and ($_.FullName -replace '\\', '/') -eq "Source/Scripts/$($_.Name)" } |
+            Sort-Object { $_.Name -eq 'TESV_Papyrus_Flags.flg' } |
+            ForEach-Object { [IO.Compression.ZipFileExtensions]::ExtractToFile($_, (Join-Path $sourceDir $_.Name), $true) }
+    }
+    finally { $archive.Dispose() }
     Assert-File $flags 'TESV_Papyrus_Flags.flg after extraction'
     $sourceDir
 }
@@ -61,18 +89,18 @@ function Build-Scripts {
         Write-Host 'scripts/Source: no .psc yet, skipped.'
         return
     }
-    if (-not (Test-Path -LiteralPath $layout.WorkData)) { throw 'work/Data not found. Run tools/setup-dev.ps1 first.' }
+    if (-not (Test-Path -LiteralPath $data)) { throw 'work/Data not found. Run tools/setup-dev.ps1 first.' }
     Assert-File $settings.papyrusCompilerPath 'PapyrusCompiler.exe (papyrusCompilerPath)'
 
     $vanilla = Initialize-VanillaSources
-    if (-not (Test-Path -LiteralPath $layout.WorkScripts)) { New-Item -ItemType Directory -Path $layout.WorkScripts | Out-Null }
+    if (-not (Test-Path -LiteralPath $scripts)) { New-Item -ItemType Directory -Path $scripts | Out-Null }
 
     # Stubs only declare members of other mods' scripts: imported, never compiled, so none of them can end up in Data.
     $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, (Get-SkseSources), $vanilla) -join ';'
     & $settings.papyrusCompilerPath $layout.PapyrusSource `
-        "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$($layout.WorkScripts)" -all
+        "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$scripts" -all
     if ($LASTEXITCODE -ne 0) { throw "PapyrusCompiler failed with exit code $LASTEXITCODE." }
-    Write-Host "Compiled $($sources.Count) script(s) into $($layout.WorkScripts)"
+    Write-Host "Compiled $($sources.Count) script(s) into $scripts"
 }
 
 Build-Plugins

@@ -57,7 +57,6 @@ function Get-RepoLayout {
         PapyrusSource  = Join-Path $root 'scripts\Source'
         PapyrusStubs   = Join-Path $root 'scripts\Stubs'
         WorkData       = Join-Path $root 'work\Data'
-        WorkScripts    = Join-Path $root 'work\Data\Scripts'
         WorkVanilla    = Join-Path $root 'work\vanilla-scripts'
     }
 }
@@ -65,6 +64,22 @@ function Get-RepoLayout {
 # Single place that knows the Spriggit CLI syntax (verified against Spriggit.CLI 0.41.0 --help and a round trip).
 #   serialize   : -i <plugin file>   -o <text folder>  -g <GameRelease> -p <package> -v <package version>
 #   deserialize : -i <text folder>   -o <plugin file>  (package and version are read from spriggit-meta.json)
+function Get-SpriggitArguments {
+    param(
+        [Parameter(Mandatory)] [ValidateSet('serialize', 'deserialize')] [string] $Mode,
+        [Parameter(Mandatory)] [string] $InputPath,
+        [Parameter(Mandatory)] [string] $OutputPath,
+        [string] $PackageVersion
+    )
+
+    if ($Mode -eq 'deserialize') { return @('deserialize', '-i', $InputPath, '-o', $OutputPath) }
+    if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
+        throw "Spriggit serialize requires a package version (spriggitPackageVersion in local.settings.json, e.g. 0.41.0)."
+    }
+    @('serialize', '-i', $InputPath, '-o', $OutputPath, '-g', $script:GameRelease,
+        '-p', $script:SpriggitPackageName, '-v', $PackageVersion, '-c')
+}
+
 function Invoke-Spriggit {
     param(
         [Parameter(Mandatory)] [ValidateSet('serialize', 'deserialize')] [string] $Mode,
@@ -75,18 +90,7 @@ function Invoke-Spriggit {
     )
 
     Assert-File $SpriggitPath 'Spriggit CLI (spriggitPath)'
-
-    if ($Mode -eq 'serialize') {
-        if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
-            throw "Spriggit serialize requires a package version (spriggitPackageVersion in local.settings.json, e.g. 0.41.0)."
-        }
-        $arguments = @('serialize', '-i', $InputPath, '-o', $OutputPath, '-g', $script:GameRelease,
-            '-p', $script:SpriggitPackageName, '-v', $PackageVersion, '-c')
-    }
-    else {
-        $arguments = @('deserialize', '-i', $InputPath, '-o', $OutputPath)
-    }
-
+    $arguments = Get-SpriggitArguments -Mode $Mode -InputPath $InputPath -OutputPath $OutputPath -PackageVersion $PackageVersion
     & $SpriggitPath @arguments
     if ($LASTEXITCODE -ne 0) {
         throw "Spriggit $Mode failed with exit code $LASTEXITCODE (input: $InputPath)."
@@ -149,4 +153,125 @@ function Get-LightPluginProblems {
         Get-ChildItem -LiteralPath $folder.FullName -Recurse -File -Filter '*.yaml' | Select-String -Pattern $pattern |
             ForEach-Object { "$($_.Matches[0].Groups[1].Value) is outside the FormID range of a light plugin" }
     }
+}
+
+# Quotes an argument for a Windows command line. A backslash before the closing quote would escape it, so it is doubled.
+function Format-Argument {
+    param([Parameter(Mandatory)] [AllowEmptyString()] [string] $Value)
+    if ($Value -and $Value -notmatch '[\s"]') { return $Value }
+    '"' + ($Value -replace '(\\*)"', '$1$1\"' -replace '(\\+)$', '$1$1') + '"'
+}
+
+# A step of Invoke-Parallel that runs one of our scripts.
+function New-ScriptStep {
+    param([Parameter(Mandatory)] [string] $Name, [Parameter(Mandatory)] [string] $Script, [string[]] $Arguments = @())
+    # By name: the path of the current process is not a shell when PowerShell 7 runs as a .NET tool.
+    $shell = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
+    @{ Name = $Name; File = $shell; Arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Script) + $Arguments }
+}
+
+# Runs programs side by side, at most $Throttle at a time. Each step has a Name, a File and Arguments, and writes to its own
+# log. Returns one result per step, in the same order: Name, ExitCode, Seconds, Log.
+function Invoke-Parallel {
+    param(
+        [Parameter(Mandatory)] [object[]] $Steps,
+        [Parameter(Mandatory)] [string] $LogDir,
+        [int] $Throttle = 4
+    )
+
+    New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+    $running = New-Object System.Collections.ArrayList
+    $done = @{}
+    $waiting = New-Object System.Collections.Queue (, $Steps)
+    while ($waiting.Count -gt 0 -or $running.Count -gt 0) {
+        while ($waiting.Count -gt 0 -and $running.Count -lt $Throttle) {
+            $step = $waiting.Dequeue()
+            $log = Join-Path $LogDir (($step.Name -replace '[^\w.-]+', '-') + '.log')
+            $arguments = (@($step.Arguments) | ForEach-Object { Format-Argument $_ }) -join ' '
+            $process = Start-Process -FilePath $step.File -ArgumentList $arguments -NoNewWindow -PassThru `
+                -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+            $null = $process.Handle # Without it, Windows PowerShell loses the exit code.
+            [void]$running.Add([pscustomobject]@{ Step = $step; Process = $process; Log = $log; Clock = [Diagnostics.Stopwatch]::StartNew() })
+        }
+
+        foreach ($job in @($running | Where-Object { $_.Process.HasExited })) {
+            $job.Process.WaitForExit()
+            Get-Content -LiteralPath "$($job.Log).err" -Encoding UTF8 | Add-Content -LiteralPath $job.Log -Encoding UTF8
+            $done[$job.Step.Name] = [pscustomobject]@{
+                Name = $job.Step.Name; ExitCode = $job.Process.ExitCode; Seconds = [int]$job.Clock.Elapsed.TotalSeconds; Log = $job.Log
+            }
+            $running.Remove($job)
+        }
+        Start-Sleep -Milliseconds 100
+    }
+    $Steps | ForEach-Object { $done[$_.Name] }
+}
+
+# Finds a master in the game folder, then in the mods of MO2. Several mods can hold plugins of the same name with other
+# FormIDs (an ESL version next to the original): the one the player uses is then a setting, never a guess.
+function Find-Master {
+    param([Parameter(Mandatory)] [string] $Name, [Parameter(Mandatory)] $Settings)
+
+    $inGame = Join-Path (Join-Path $Settings.gamePath 'Data') $Name
+    if (Test-Path -LiteralPath $inGame -PathType Leaf) { return $inGame }
+
+    $found = @(Get-ChildItem -LiteralPath $Settings.mo2ModsPath -Directory | Where-Object { [IO.File]::Exists((Join-Path $_.FullName $Name)) })
+    if ($found.Count -eq 0) { throw "$Name not found in the game, nor in a mod of $($Settings.mo2ModsPath)." }
+    if ($found.Count -gt 1) {
+        $preferred = $Settings.PSObject.Properties['masterMods']
+        $chosen = @($found | Where-Object { $preferred -and @($preferred.Value) -contains $_.Name })
+        if ($chosen.Count -ne 1) {
+            throw "$Name is in several mods: $(($found | ForEach-Object { $_.Name }) -join ', '). Add the one you play with to 'masterMods' in local.settings.json."
+        }
+        $found = $chosen
+    }
+    Join-Path $found[0].FullName $Name
+}
+
+# Masters of our plugins, read from their text. The masters of the game always count: third-party plugins need them too.
+function Get-MasterNames {
+    param([Parameter(Mandatory)] [string] $PluginsDir)
+
+    $own = @(Get-ChildItem -LiteralPath $PluginsDir -Directory | ForEach-Object { $_.Name + '.esp' })
+    $listed = @(Get-ChildItem -LiteralPath $PluginsDir -Directory | ForEach-Object { Join-Path $_.FullName 'RecordData.yaml' } |
+            ForEach-Object { Select-String -LiteralPath $_ -Pattern '^\s*- Master: (.+?)\s*$' } | ForEach-Object { $_.Matches[0].Groups[1].Value })
+    @('Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm') + $listed | Where-Object { $own -notcontains $_ } | Select-Object -Unique
+}
+
+# Fills a folder under work/ with built plugins and every master they need, as the game would see them: this is what the audit and
+# xEdit read. Masters are hard links, never changed: a link that is out of date is replaced, not written through.
+function Update-CheckFolder {
+    param(
+        [Parameter(Mandatory)] [string] $Path,
+        [Parameter(Mandatory)] [string[]] $Plugins,
+        [Parameter(Mandatory)] $Settings
+    )
+
+    New-Item -ItemType Directory -Force -Path $Path | Out-Null
+    foreach ($name in Get-MasterNames -PluginsDir (Get-RepoLayout).PluginsDir) {
+        $source = Get-Item -LiteralPath (Find-Master -Name $name -Settings $Settings)
+        $target = Join-Path $Path $name
+        if (Test-Path -LiteralPath $target) {
+            $current = Get-Item -LiteralPath $target
+            if ($current.Length -eq $source.Length -and $current.LastWriteTimeUtc -eq $source.LastWriteTimeUtc) { continue }
+            Remove-Item -LiteralPath $target
+        }
+        # Hard links do not cross volumes.
+        try { New-Item -ItemType HardLink -Path $target -Value $source.FullName | Out-Null }
+        catch { Copy-Item -LiteralPath $source.FullName -Destination $target }
+    }
+    foreach ($plugin in $Plugins) { Copy-Item -LiteralPath $plugin -Destination $Path -Force }
+}
+
+# Compiles a .NET tool of this repository and returns the path of its program.
+function Get-Tool {
+    param([Parameter(Mandatory)] [string] $Name, [switch] $NoBuild)
+    $project = Join-Path (Join-Path (Get-RepoRoot) 'tools') $Name
+    if (-not $NoBuild) {
+        & dotnet build $project -c Release --nologo -v quiet | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "tools/$Name does not compile." }
+    }
+    $program = Join-Path $project "bin\Release\net9.0\$Name.dll"
+    Assert-File $program "Program of tools/$Name"
+    $program
 }
