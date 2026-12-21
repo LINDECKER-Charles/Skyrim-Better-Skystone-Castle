@@ -14,10 +14,14 @@ sealed class ReachCheck
     static readonly Vector3[] Sole = { Vector3.Zero, new(5, 3, 0), new(-3, 5, 0), new(-5, -3, 0), new(3, -5, 0) };
     readonly IReadOnlyList<Piece> pieces;
     readonly Space space, floors;
+    /// Boards of a section: they stand in front of what it opens until it is bought.
+    readonly IReadOnlySet<string> boards;
 
-    public ReachCheck(IReadOnlyList<Piece> pieces)
+    /// <param name="bought">The same room, with everything bought. Null when that is what the pieces are.</param>
+    public ReachCheck(IReadOnlyList<Piece> pieces, IReadOnlyList<Piece> bought = null)
     {
         this.pieces = pieces;
+        boards = bought == null ? new HashSet<string>() : pieces.Select(p => p.Id).Except(bought.Select(p => p.Id)).ToHashSet();
         space = new(pieces.Select((p, i) => (i, p.Collision)));
         floors = new(pieces.Select((p, i) => (i, p.IsDoor ? Array.Empty<Vector3>() : p.Collision))); // Doors open.
     }
@@ -29,7 +33,7 @@ sealed class ReachCheck
     {
         // Behind the boards of a section that is not built yet, a piece waits for the purchase.
         var waiting = bought.Select(p => $"{p}: {Beyond}").ToHashSet();
-        return new ReachCheck(newGame).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought).Problems(arrivals));
+        return new ReachCheck(newGame, bought).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought).Problems(arrivals));
     }
 
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
@@ -59,7 +63,9 @@ sealed class ReachCheck
                 if (hit.Owner == index) return null;
                 if (hit.Owner >= 0) blockers[hit.Owner] = blockers.GetValueOrDefault(hit.Owner) + 1;
             }
-        return blockers.Count == 0 ? "out of reach: too far from where the player can stand" : $"out of reach: {pieces[blockers.MaxBy(b => b.Value).Key].Name} is in the way";
+        if (blockers.Count == 0) return "out of reach: too far from where the player can stand";
+        var blocker = pieces[blockers.MaxBy(b => b.Value).Key];
+        return boards.Contains(blocker.Id) ? null : $"out of reach: {blocker.Name} is in the way";
     }
 
     /// Every place the player can stand, one step after another. One grid for all the doors: they mostly lead to the same floors.

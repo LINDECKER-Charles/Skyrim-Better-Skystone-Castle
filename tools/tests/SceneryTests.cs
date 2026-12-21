@@ -141,6 +141,18 @@ public class SceneryTests
         Assert.Contains("out of reach", Assert.Single(Reach(Piece(Shelf, new(0, 380, 0)), wall)));
     }
 
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 1)]
+    public void Boards_may_hide_a_shelf_until_they_are_bought_away(bool stay, int problems)
+    {
+        // The player walks around them, but not behind.
+        var room = Room().Append(Piece(Shelf, new(0, 385, 0))).ToList();
+        var boards = Fixed(new(-60, 330, 0), new(60, 340, Ceiling)) with { Id = "000002" };
+        var before = room.Append(boards).Append(Fixed(new(-70, 330, 0), new(-60, Half, Ceiling))).Append(Fixed(new(60, 330, 0), new(70, Half, Ceiling))).ToList();
+        Assert.Equal(problems, ReachCheck.Problems(before, stay ? before : before.Where(p => p != boards).ToList(), new[] { Door }).Distinct().Count());
+    }
+
     [Fact]
     public void A_shelf_on_a_step_too_high_to_climb_is_out_of_reach()
     {
