@@ -67,9 +67,13 @@ function Exit-OnFailure {
 $prepare = @(@{ Name = 'tools build'; File = 'dotnet'; Arguments = @('build', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--nologo', '-v', 'quiet') })
 if (-not $WithoutGame) {
     $settings = Get-LocalSettings -Required 'gamePath', 'mo2ModsPath', 'spriggitPath', 'papyrusCompilerPath', 'castlePluginPath'
-    $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data)
+    $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data, '-WithoutContainers')
 }
 $built = @(Invoke-Parallel -Steps $prepare -LogDir $logs)
+if (-not $WithoutGame -and @($built | Where-Object { $_.ExitCode -ne 0 }).Count -eq 0) {
+    # After the tools: compiling the same one twice at once fails.
+    $built += @(Invoke-Parallel -Steps (New-ScriptStep 'containers build' (Join-Path $PSScriptRoot 'containers.ps1') @('-DataPath', $data, '-NoBuild')) -LogDir $logs)
+}
 Write-Results $built
 Exit-OnFailure $built
 
