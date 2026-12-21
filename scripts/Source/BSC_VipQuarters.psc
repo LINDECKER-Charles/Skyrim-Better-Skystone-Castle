@@ -1,0 +1,287 @@
+ScriptName BSC_VipQuarters Extends Quest
+{The followers who have a bed in the VIP Quarters. Each alias is a bed, numbered from 0: it holds its owner and gives them their day
+there. It only counts while they do not follow the player, so they go back to their bed by themselves each time they part ways.}
+
+ObjectReference[] Property Spots Auto
+{Where the owner of each bed arrives.}
+Cell Property Room Auto
+BSC_VipPlaque[] Property Plaques Auto
+{Name over each bed.}
+Package[] Property Nights Auto
+{What sends the owner of each bed to sleep.}
+Package Property Stay Auto
+{What they all do the rest of the time.}
+Spell Property Sending Auto
+{Power that sends a follower here from anywhere. The player has it as long as the room is built.}
+Quest Property FollowerQuest Auto
+{DialogueFollower, the quest of the game that handles the followers.}
+Faction Property Candidates Auto
+{Faction of the ones who accept to follow the player.}
+Faction Property Residents Auto
+{Faction of the people of the castle: they have a bed already.}
+Message Property SentMessage Auto
+{Names the alias Chosen, like the next one.}
+Message Property LaterMessage Auto
+{They have a bed, but still follow the player.}
+Message Property RefusedMessage Auto
+Message Property ResidentMessage Auto
+Message Property FullMessage Auto
+Message Property EveryoneMessage Auto
+{Receives how many were sent and how many still follow the player.}
+Message Property NobodyMessage Auto
+{Offers to send everyone who stands around. The first button does.}
+
+; What becomes of someone who is sent.
+Int Property Sent = 0 AutoReadOnly Hidden
+Int Property Later = 1 AutoReadOnly Hidden
+Int Property Refused = 2 AutoReadOnly Hidden
+Int Property Resident = 3 AutoReadOnly Hidden
+Int Property Full = 4 AutoReadOnly Hidden
+
+; ---- Sending
+
+; The one the player looks at, or everyone around when there is nobody in front of them.
+Function Send(Actor akWho)
+	If !akWho
+		If NobodyMessage.Show() == 0
+			SendEveryone()
+		EndIf
+		Return
+	EndIf
+
+	; The alias after the ones of the beds: the follower that a message is about.
+	OwnerOf(Spots.Length).ForceRefTo(akWho)
+	Int Result = GiveBed(akWho)
+	If Result == Sent
+		SentMessage.Show()
+	ElseIf Result == Later
+		LaterMessage.Show()
+	ElseIf Result == Resident
+		ResidentMessage.Show()
+	ElseIf Result == Full
+		FullMessage.Show()
+	Else
+		RefusedMessage.Show()
+	EndIf
+EndFunction
+
+; Only the followers who stand in the same place as the player.
+Function SendEveryone()
+	; Listed first: the ones who leave are no longer in the cell.
+	Actor[] Followers = new Actor[64]
+	Int Count = 0
+	Cell Place = Game.GetPlayer().GetParentCell()
+	Int Index = Place.GetNumRefs(43)
+	While Index > 0 && Count < Followers.Length
+		Index -= 1
+		Actor Who = Place.GetNthRef(Index, 43) as Actor
+		If Who && Who.IsPlayerTeammate()
+			Followers[Count] = Who
+			Count += 1
+		EndIf
+	EndWhile
+
+	; Outdoors, the cell stops at a border that nobody sees: the quest knows the ones behind it.
+	Index = FollowerQuest.GetNumAliases()
+	While Index > 0 && Count < Followers.Length
+		Index -= 1
+		Actor Known = FindFollower(Index)
+		If Known && Known.Is3DLoaded() && Known.IsPlayerTeammate() && Followers.Find(Known) < 0
+			Followers[Count] = Known
+			Count += 1
+		EndIf
+	EndWhile
+
+	Int Gone = 0
+	Int Waiting = 0
+	Bool NoBedLeft = False
+	While Count > 0
+		Count -= 1
+		Int Result = GiveBed(Followers[Count])
+		Gone += (Result == Sent) as Int
+		Waiting += (Result == Later) as Int
+		NoBedLeft = NoBedLeft || Result == Full
+	EndWhile
+	EveryoneMessage.Show(Gone, Waiting)
+	If NoBedLeft
+		FullMessage.Show()
+	EndIf
+EndFunction
+
+; None when the alias is empty, or stands for something else.
+Actor Function FindFollower(Int aiSlot)
+	ReferenceAlias Slot = FollowerQuest.GetNthAlias(aiSlot) as ReferenceAlias
+	If !Slot
+		Return None
+	EndIf
+	Return Slot.GetReference() as Actor
+EndFunction
+
+; Their bed is kept even when they do not leave at once.
+Int Function GiveBed(Actor akWho)
+	Int Bed = FindBed(akWho)
+	If Bed < 0
+		If akWho.IsInFaction(Residents)
+			Return Resident
+		ElseIf !CanStay(akWho)
+			Return Refused
+		EndIf
+		Bed = FindBed(None)
+		If Bed < 0
+			Return Full
+		EndIf
+		OwnerOf(Bed).ForceRefTo(akWho)
+		Plaques[Bed].ShowName()
+	EndIf
+
+	If akWho.IsPlayerTeammate() && !PartWays(akWho)
+		Return Later
+	EndIf
+	akWho.MoveTo(Spots[Bed])
+	Return Sent
+EndFunction
+
+; People who follow the player, or would if they were asked: anyone else has something to do elsewhere.
+Bool Function CanStay(Actor akWho)
+	If akWho.IsDead() || akWho.IsCommandedActor() || akWho.IsChild()
+		Return False
+	EndIf
+	Return akWho.IsPlayerTeammate() || (akWho.IsInFaction(Candidates) && akWho.GetRelationshipRank(Game.GetPlayer()) >= 3)
+EndFunction
+
+; ---- Parting ways
+
+; Says the usual words for the player, when the one it would dismiss is known for sure. Some followers come with their own way to leave:
+; False for them, the player has to ask.
+Bool Function PartWays(Actor akWho)
+	DialogueFollowerScript Following = FollowerQuest as DialogueFollowerScript
+	If Game.IsPluginInstalled(FrameworkName())
+		ReferenceAlias Speaker = FindFrameworkSpeaker()
+		; nwsFF_ImportFac: followers with a system of their own. The framework would only drop them from its slots.
+		Faction Imported = Game.GetFormFromFile(0x016EB1, FrameworkName()) as Faction
+		If !Speaker || !Imported || akWho.IsInFaction(Imported)
+			Return False
+		EndIf
+		Speaker.ForceRefTo(akWho)
+		Following.DismissFollower(0, 0)
+	ElseIf Following.pFollowerAlias.GetReference() == akWho
+		Following.DismissFollower(0, 0)
+	ElseIf Following.pAnimalAlias.GetReference() == akWho
+		Following.DismissAnimal()
+		; The game leaves this mark on the animals that it dismisses.
+		akWho.SetPlayerTeammate(False)
+	EndIf
+	Return !akWho.IsPlayerTeammate()
+EndFunction
+
+; Nether's Follower Framework. It lets go of whoever is in the alias of the follower the player talks to, not of the one the game knows.
+String Function FrameworkName()
+	Return "nwsFollowerFramework.esp"
+EndFunction
+
+; None when the alias is not the expected one: nobody else must be dismissed by mistake.
+ReferenceAlias Function FindFrameworkSpeaker()
+	Quest Controller = Game.GetFormFromFile(0x00434F, FrameworkName()) as Quest
+	If !Controller
+		Return None
+	EndIf
+	ReferenceAlias Speaker = Controller.GetAlias(2) as ReferenceAlias
+	If !Speaker || Speaker.GetName() != "followerSpeaker"
+		Return None
+	EndIf
+	Return Speaker
+EndFunction
+
+; ---- Beds
+
+ReferenceAlias Function OwnerOf(Int aiBed)
+	Return GetAlias(aiBed) as ReferenceAlias
+EndFunction
+
+Actor Function FindOwner(Int aiBed)
+	Return OwnerOf(aiBed).GetReference() as Actor
+EndFunction
+
+; The first free one for None. Below 0 when there is none.
+Int Function FindBed(Actor akWho)
+	Int Index = 0
+	While Index < Spots.Length
+		If FindOwner(Index) == akWho
+			Return Index
+		EndIf
+		Index += 1
+	EndWhile
+	Return -1
+EndFunction
+
+Int Function CountOwners()
+	Int Total = 0
+	Int Index = Spots.Length
+	While Index > 0
+		Index -= 1
+		Total += (FindOwner(Index) != None) as Int
+	EndWhile
+	Return Total
+EndFunction
+
+Function Release(Int aiBed)
+	Actor Who = FindOwner(aiBed)
+	OwnerOf(aiBed).Clear()
+	Plaques[aiBed].ShowName()
+	If Who && !Who.IsDead()
+		Who.EvaluatePackage()
+	EndIf
+EndFunction
+
+; They set off for their bed when they part ways with the player. Once out of sight, they have arrived: the way may be long. The plates ask
+; again when the player comes in: whoever was already out of sight when they parted ways has nothing else to bring them here.
+Function Arrive(Int aiBed)
+	Actor Who = FindOwner(aiBed)
+	If LivesHere(Who, aiBed) && Who.GetParentCell() != Room
+		Who.MoveTo(Spots[aiBed])
+	EndIf
+EndFunction
+
+; Neither on the road with the player, nor busy with what a quest asks of them.
+Bool Function LivesHere(Actor akWho, Int aiBed)
+	If !akWho || akWho.IsDead() || akWho.IsPlayerTeammate()
+		Return False
+	EndIf
+	Package Doing = akWho.GetCurrentPackage()
+	Return Doing && (Doing == Stay || Doing == Nights[aiBed])
+EndFunction
+
+; ---- Room
+
+Function Apply(Bool abBuilt)
+	; A quest that starts with the game does not always start in a save made before it existed.
+	If !IsRunning()
+		Start()
+	EndIf
+
+	Actor Player = Game.GetPlayer()
+	If abBuilt
+		If !Player.HasSpell(Sending)
+			Player.AddSpell(Sending)
+		EndIf
+	ElseIf Player.HasSpell(Sending)
+		Player.RemoveSpell(Sending)
+		Empty()
+	EndIf
+EndFunction
+
+; The room is taken back: nobody may stay behind its boards.
+Function Empty()
+	Int Index = Spots.Length
+	While Index > 0
+		Index -= 1
+		Actor Who = FindOwner(Index)
+		If Who
+			Bool Lived = LivesHere(Who, Index) || (!Who.IsPlayerTeammate() && Who.GetParentCell() == Room)
+			Release(Index)
+			If Lived
+				Who.MoveToMyEditorLocation()
+			EndIf
+		EndIf
+	EndWhile
+EndFunction

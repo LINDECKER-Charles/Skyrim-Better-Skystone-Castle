@@ -7,6 +7,8 @@ BSC_Purchase[] Property Decors Auto
 {Kinds of decoration, in the order of their stands.}
 BSC_Household Property Household Auto
 {Everyone who can be hired or invited.}
+BSC_VipQuarters Property Vips Auto
+{The followers who have a bed in the castle.}
 ObjectReference Property FormerSwitch Auto
 {Enable parent of the people of the castle before they were for hire. Its horse still follows it.}
 GlobalVariable Property AllFree Auto
