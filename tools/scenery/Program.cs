@@ -33,10 +33,15 @@ static class SceneryProgram
         int problems = 0;
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
-            var pieces = reader.Read(cell);
-            var found = new PlacementCheck(pieces, reviews).Problems().Concat(new ReachCheck(pieces).Problems(reader.Arrivals(cell))).ToList();
+            // As a new game shows it, then with everything bought, in each style.
+            var known = new HashSet<string>();
+            var found = new HashSet<string>();
+            var rooms = Enumerable.Range(0, reader.Styles).Select(s => (int?)s).Prepend(null).Select(s => reader.Read(cell, s)).ToList();
+            foreach (var pieces in rooms.Take(2)) found.UnionWith(new ReachCheck(pieces).Problems(reader.Arrivals(cell)));
+            var accepted = new PlacementCheck(rooms[1], reviews).Accepted(rooms.Skip(2).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position));
+            foreach (var pieces in rooms) found.UnionWith(new PlacementCheck(pieces, reviews).Problems(known, accepted));
             foreach (var problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
-            Console.WriteLine($"{cell}: {pieces.Count(p => p.IsOurs)} pieces of ours among {pieces.Count}, {found.Count} problem(s)");
+            Console.WriteLine($"{cell}: {known.Count} pieces of ours, {found.Count} problem(s)");
             problems += found.Count;
         }
         Console.WriteLine($"scenery: {problems} problem(s)");

@@ -9,6 +9,8 @@ sealed class PlacementCheck
     const float RestingGap = 3;
     /// Share of the back of a piece that must have the wall behind it, and of a foot that must have a floor below it.
     const float BackHeld = 0.5f, FootHeld = 0.2f;
+    /// Ceilings are made of blocks, and a chain often ends on the joint between two of them.
+    const float Joint = 4;
     /// How deep a piece may be sunk into what holds it.
     const float Sunk = 24;
     /// Room needed to look at a piece from the front.
@@ -27,8 +29,18 @@ sealed class PlacementCheck
     }
 
     /// <summary>Checks the pieces that our plugins placed, against everything in the room.</summary>
-    public IEnumerable<string> Problems() => Enumerable.Range(0, pieces.Count).Where(i => pieces[i].IsOurs)
+    /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
+    /// <param name="accepted">Places where a piece may be held by nothing.</param>
+    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null) => Enumerable.Range(0, pieces.Count).Where(i => pieces[i].IsOurs && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList()
         .AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
+
+    /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
+    public IReadOnlySet<Vector3> Accepted(IEnumerable<Vector3> places)
+    {
+        var asked = places.ToHashSet();
+        return Enumerable.Range(0, pieces.Count).Where(i => !pieces[i].IsOurs && asked.Contains(pieces[i].Position) && reviews[pieces[i].Model] != null)
+            .Where(i => Problem(i) != null).Select(i => pieces[i].Position).ToHashSet();
+    }
 
     string Problem(int index) => reviews[pieces[index].Model] switch
     {
@@ -54,6 +66,7 @@ sealed class PlacementCheck
     {
         var (sides, allowed, share) = review.Mount switch
         {
+            Mount.Wall when front.Value.Z > 0.9f => (new[] { -Vector3.UnitZ }, RestingGap, FootHeld),
             Mount.Wall => (new[] { -front.Value }, review.Gap, BackHeld),
             Mount.Flat => (new[] { -Vector3.UnitZ, front.Value, -front.Value }, review.Gap, FootHeld),
             Mount.Ceiling => (new[] { Vector3.UnitZ }, RestingGap, 0),
@@ -69,8 +82,9 @@ sealed class PlacementCheck
     {
         float edge = piece.Body.Max(p => Vector3.Dot(p, side));
         float depth = edge - piece.Body.Min(p => Vector3.Dot(p, side));
-        float inside = Math.Clamp(depth / 2, 1, sunk);
+        float inside = float.IsInfinity(sunk) ? depth : Math.Clamp(depth / 2, 1, sunk);
         var outer = Spread(Solid.Points(piece.Body).Where(p => Vector3.Dot(p, side) > edge - MathF.Max(1.5f, depth * 0.1f)).ToList());
+        if (float.IsInfinity(sunk)) outer.AddRange(outer.SelectMany(p => new[] { p + new Vector3(Joint, Joint, 0), p - new Vector3(Joint, Joint, 0) }).ToList());
         var distances = outer.Select(p => space.Cast(p - side * inside, side, float.PositiveInfinity, index).Distance - inside - (edge - Vector3.Dot(p, side))).OrderBy(d => d).ToList();
         return distances[(int)(share * (distances.Count - 1))];
     }

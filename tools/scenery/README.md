@@ -9,8 +9,9 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front |
 
-Only the pieces that our plugins placed are judged, against everything in the room. Pieces that start disabled and
-the hidden stocks of the merchants are left out.
+Only the pieces that our plugins placed are judged, against everything in the room. Each room is looked at as a new game shows it, then with
+everything bought, once per style of decoration. What nothing in the plugin brings in and the hidden stocks of the merchants are left out.
+A style that takes the place of a piece of the castle may hang where that piece hangs, even when nothing holds it there.
 
 ## What it refuses
 
