@@ -4,21 +4,24 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>Glass of the empty places: BSC_Glass copies it from two references, which must be loaded with the places. It first makes
-/// plain every shape that wears the stone, then turns to glass every shape that still wears it.</summary>
+/// <summary>Glass of the empty places: BSC_Glass copies it from two references, which must be loaded with the places. It makes plain,
+/// then glass, every shape of a place, except that the shapes wearing BSC_CastClear are found by that diffuse and keep it.</summary>
 static class GlassChecks
 {
-    const string Plain = "BSC_PlainTemplateRef", Glass = "BSC_GlassTemplateRef", Stone = "BSC_CastStone";
+    const string Plain = "BSC_PlainTemplateRef", Glass = "BSC_GlassTemplateRef", Clear = "BSC_CastClear";
     const int Disabled = 0x800;
 
     public static void Run(PluginSet plugins, Report report)
     {
-        var stone = plugins.Main.TextureSets.Single(t => t.EditorID == Stone);
-        if (SkinOf(plugins, Find(plugins, Plain).Template)?.FormKey != stone.FormKey) report.Problem($"{Plain} does not wear {Stone}: the places would never turn to glass");
+        string clear = plugins.Main.TextureSets.Single(t => t.EditorID == Clear).Diffuse?.GivenPath;
+        if (string.IsNullOrEmpty(clear)) report.Problem($"{Clear} has no diffuse: the leaves and symbols of the places would turn to glass");
+        else
+            // What a template gives its shapes must not pass for the diffuse of the cleared ones: they would be kept see-through.
+            foreach (string name in new[] { Plain, Glass })
+                if (SkinOf(plugins, Find(plugins, name).Template)?.Diffuse?.GivenPath is { } worn && worn.Contains(clear, StringComparison.OrdinalIgnoreCase))
+                    report.Problem($"{name} wears the diffuse of {Clear}: the places would vanish instead of turning to glass");
 
-        var glass = SkinOf(plugins, Find(plugins, Glass).Template);
-        if (glass?.Diffuse == null) report.Problem($"{Glass} wears no texture of ours");
-        else if (glass.Diffuse.GivenPath.Contains(stone.Diffuse.GivenPath, StringComparison.OrdinalIgnoreCase)) report.Problem($"{Glass} wears the texture of {Stone}: the glass would be made plain again");
+        if (SkinOf(plugins, Find(plugins, Glass).Template)?.Diffuse == null) report.Problem($"{Glass} wears no texture of ours");
 
         var rooms = plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()).Where(c => HasSpots(plugins, c)).Select(c => c.FormKey).ToHashSet();
         foreach (string name in new[] { Plain, Glass })

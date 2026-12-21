@@ -223,10 +223,17 @@ public class AuditTests
     }
 
     [Fact]
-    public void A_plain_template_that_is_not_made_of_stone()
+    public void A_template_that_passes_for_a_cleared_shape()
     {
-        castle.Main.Statics.Single(s => s.EditorID == "BSC_PlainTemplate").Model.AlternateTextures[0].NewTexture.SetTo(castle.Glass.FormKey);
-        Finds("does not wear BSC_CastStone");
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_PlainTemplate").Model.AlternateTextures[0].NewTexture.SetTo(castle.Clear.FormKey);
+        Finds("BSC_PlainTemplateRef wears the diffuse of BSC_CastClear");
+    }
+
+    [Fact]
+    public void Clear_without_a_diffuse()
+    {
+        castle.Clear.Diffuse = null;
+        Finds("BSC_CastClear has no diffuse");
     }
 
     [Fact]
@@ -234,13 +241,6 @@ public class AuditTests
     {
         castle.Main.Statics.Single(s => s.EditorID == "BSC_GlassTemplate").Model.AlternateTextures = null;
         Finds("wears no texture of ours");
-    }
-
-    [Fact]
-    public void Glass_that_would_be_taken_for_stone()
-    {
-        castle.Glass.Diffuse = "Stone.dds";
-        Finds("the glass would be made plain again");
     }
 
     [Fact]

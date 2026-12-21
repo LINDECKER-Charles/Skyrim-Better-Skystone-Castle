@@ -65,6 +65,7 @@ sealed class MiniCastle
     public PlacedObject Piece { get; private set; }
     public PlacedObject Spot { get; private set; }
     public TextureSet Glass { get; private set; }
+    public TextureSet Clear { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
 
@@ -316,6 +317,8 @@ sealed class MiniCastle
     {
         Glass = new TextureSet(Id(Main, 0x000821), Release) { EditorID = "BSC_Glass", Diffuse = "glass.dds" };
         Main.TextureSets.Add(Glass);
+        Clear = new TextureSet(Id(Main, 0x000826), Release) { EditorID = "BSC_CastClear", Diffuse = @"BSC\Clear.dds" };
+        Main.TextureSets.Add(Clear);
         PlainTemplate = Template(0x000822, "BSC_PlainTemplate", Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone"));
         GlassTemplate = Template(0x000824, "BSC_GlassTemplate", Glass);
     }
