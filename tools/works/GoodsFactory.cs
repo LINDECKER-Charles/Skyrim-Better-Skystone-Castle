@@ -49,16 +49,16 @@ sealed class GoodsFactory
         return list.FormKey;
     }
 
-    /// <summary>Empty chest that never respawns.</summary>
-    public FormKey Chest(string key, string name, FormKey like)
+    /// <summary>Empty container that never respawns, and looks like what it holds.</summary>
+    /// <param name="model">Built by tools/containers.</param>
+    public FormKey Chest(string key, string name, string model, ObjectBounds bounds)
     {
-        var model = plugin.Find<IContainerGetter>(like);
         var chest = plugin.Add(new Container(plugin.Key("cont:" + key), SkyrimRelease.SkyrimSE)
         {
-            EditorID = "BSC_" + key, Name = name, Model = model.Model.DeepCopy(), ObjectBounds = model.ObjectBounds.DeepCopy(),
+            EditorID = "BSC_" + key, Name = name, Model = new Model { File = model }, ObjectBounds = bounds,
         });
-        chest.OpenSound.SetTo(model.OpenSound);
-        chest.CloseSound.SetTo(model.CloseSound);
+        chest.OpenSound.SetTo(Vanilla("03C86D"));
+        chest.CloseSound.SetTo(Vanilla("03C870"));
         return chest.FormKey;
     }
 }

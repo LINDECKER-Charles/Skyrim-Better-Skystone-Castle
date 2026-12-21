@@ -58,18 +58,21 @@ sealed class ServiceWriter
     {
         var laid = Hidden("Meal");
         var dishes = Services.Dishes.Select(d => Hidden("Dish" + d.Key)).ToList();
-        var menu = Menu("Kitchen", "What should the chef cook?\n\nThe dish is served at the table of the Dining Hall half an hour later. Its effects last eight hours.",
+        var menu = Menu("Kitchen", "What should the chef cook?\n\nFeast: health, magicka and stamina +40. Stew: stamina +40, and it comes back faster. Pie: carry weight +50. " +
+            "Soups: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls: magicka +40. Tart: health +40.\n\n" +
+            "Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours.",
             "Order Book", Services.Dishes.Select(d => $"{d.Name} ({d.Price} gold)"));
         var kitchen = Place(new("DiningHall", "orders", "Order Book", "Read", "BSC_Kitchen")
             {
-                Workers = ["Chef", "Server"], Nobody = "It takes a chef and a server to serve a meal.", Hours = 8, NotYet = "The chef needs %.0f more hours before the next meal.",
+                Workers = ["Chef", "Server"], Nobody = "It takes a chef and a server to serve a meal.", Hours = 8, NotYet = "The chef is not ready for another meal. Hours left: %.0f.",
             },
             Scripts.Of("Menu", menu), Scripts.Of("Prices", Services.Dishes.Select(d => d.Price)), Scripts.Of("Dishes", dishes), Scripts.Of("Laid", laid), Scripts.Of("Served", served),
             Scripts.Of("Meals", Services.Dishes.Select(d => goods.Potion("Meal" + d.Key, d.Name, d.Benefits, Plate(d.Plates[0])))), Scripts.Of("TooPoorMessage", tooPoor),
             Scripts.Of("OrderedMessage", plugin.Message("BSC_MealOrdered", "The chef gets to work.")),
             Scripts.Of("ServedMessage", plugin.Message("BSC_MealServed", "The meal is served in the Dining Hall.")),
             Scripts.Of("EatenMessage", plugin.Message("BSC_MealEaten", "That was a good meal.")),
-            Scripts.Of("AlreadyEatenMessage", plugin.Message("BSC_MealAlreadyEaten", "I have had enough.")));
+            Scripts.Of("AlreadyEatenMessage", plugin.Message("BSC_MealAlreadyEaten", "I have had enough.")),
+            Scripts.Of("ColdMessage", plugin.Message("BSC_MealCold", "The meal went cold, and the table was cleared.")));
         LayTable(kitchen, laid, dishes);
     }
 
@@ -86,13 +89,14 @@ sealed class ServiceWriter
             box.EnableParent = PluginBuilder.Follow(laid);
             box.VirtualMachineAdapter = Scripts.Attach("BSC_Plate", Scripts.Of("Kitchen", kitchen));
             foreach (var (dish, marker) in Services.Dishes.Zip(dishes))
-                plugin.Place(cell, $"DiningHall:{spot.Key}:{dish.Key}", Plate(dish.Plates[seat % dish.Plates.Length]), spot.Position, spot.Rotation).EnableParent = PluginBuilder.Follow(marker);
+                plugin.Place(cell, $"DiningHall:{spot.Key}:{dish.Key}", Plate(dish.Plates[seat % dish.Plates.Length]), spot.Position + new P3Float(0, 0, dish.Lift), spot.Rotation)
+                    .EnableParent = PluginBuilder.Follow(marker);
         }
     }
 
     static FormKey Plate(string id) => FormKey.Factory(id + ":SkystoneCastle.esp");
 
-    void WriteBaths() => Place(new("DiningHall", "bath", "Towel", "Bathe", "BSC_Refreshment") { Hours = 24, NotYet = "Another bath would do me no good for %.0f more hours." },
+    void WriteBaths() => Place(new("DiningHall", "bath", "Towel", "Bathe", "BSC_Refreshment") { Hours = 24, NotYet = "Another bath would do me no good yet. Hours left: %.0f." },
         Scripts.Of("Benefit", goods.Potion("Bath", "Hot Bath", Services.Bath, null)),
         Scripts.Of("DoneMessage", plugin.Message("BSC_Bathed", "The hot water washes away dirt, weariness and disease.")));
 
@@ -104,17 +108,17 @@ sealed class ServiceWriter
         var confirm = plugin.Message("BSC_StudyConfirm", "My level: %.0f\nPrice of the lesson: %.0f gold\n\nThe skill goes up by one point.", "Lesson", "Learn", "Not now");
         Study(new("DiningHall", "study", "Reading Desk", "Study", "BSC_Study")
         {
-            Workers = ["Librarian"], Nobody = "It takes a librarian to find the right books.", NotYet = "I have read enough. The desk will wait %.0f hours.",
+            Workers = ["Librarian"], Nobody = "It takes a librarian to find the right books.", NotYet = "I have read enough for now. Hours left: %.0f.",
         }, Services.Schools, 60, 8);
         Study(new("GuardHouse", "training", "Training Ledger", "Train", "BSC_Study")
         {
-            Workers = ["Captain"], Nobody = "It takes a captain to train me.", NotYet = "My arms are sore. The next lesson is in %.0f hours.",
+            Workers = ["Captain"], Nobody = "It takes a captain to train me.", NotYet = "My arms are sore. Hours before the next lesson: %.0f.",
         }, [Services.Combat], 90, 12);
 
         void Study(Service service, Services.School[] schools, int highest, int feePerLevel)
         {
             string key = service.Title.Replace(" ", "");
-            var menus = schools.Select(s => Menu(key + s.Name, "What do I want to work on?", service.Title, s.Skills.Select(k => k.Shown), "Back")).ToList();
+            var menus = schools.Select(s => Menu(key + s.Name, schools.Length > 1 ? "What do I want to work on?" : $"One lesson a day, up to level {highest}.", service.Title, s.Skills.Select(k => k.Shown))).ToList();
             var properties = new List<ScriptProperty>
             {
                 Scripts.Of("Menus", menus), Scripts.Of("Skills", schools.SelectMany(s => s.Skills).Select(s => s.Name)), Scripts.Of("SkillsPerSchool", schools[0].Skills.Length),
@@ -130,7 +134,7 @@ sealed class ServiceWriter
 
     void WriteHarvest() => Place(new("Garden", "harvest", "Garden Basket", "Fill", "BSC_Harvest")
         {
-            Workers = ["Gardener"], Nobody = "It takes a gardener to tend the beds.", Hours = 24, NotYet = "The next harvest is in %.0f hours.",
+            Workers = ["Gardener"], Nobody = "It takes a gardener to tend the beds.", Hours = 24, NotYet = "Nothing more to pick yet. Hours left: %.0f.",
         },
         Scripts.Of("Menu", Menu("Harvest", "What should the gardener pick?", "Garden Basket", Services.Crops.Select(c => c.Name))),
         Scripts.Of("Crops", Services.Crops.Select(c => goods.LeveledList("Crop" + c.Key, c.Items))));
@@ -152,7 +156,7 @@ sealed class ServiceWriter
     {
         const string room = "Underkeep";
         var spoils = rooms.Use(room, "spoils");
-        var chest = plugin.Place(rooms.CellOf(room), room, spoils, default, goods.Chest("Spoils", "Spoils of the Company", spoils.Object), persistent: true);
+        var chest = plugin.Place(rooms.CellOf(room), room, spoils, default, goods.Chest("Spoils", "Spoils of the Company", spoils.Base, PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78)), persistent: true);
         Place(new(room, "war", "War Table", "Plan", "BSC_WarTable"),
             Scripts.Of("Company", People.Adventurers.Select(p => people.Controllers[p.Key])), Scripts.Of("Guards", People.Guards.Select(p => people.Controllers[p.Key])),
             Scripts.Of("Menu", Menu("Expeditions", "Every hired adventurer who is in the castle takes part. What they find ends up in the chest of this room.\n\nWhere to?", "War Table",
@@ -160,10 +164,10 @@ sealed class ServiceWriter
             Scripts.Of("Needed", Services.Expeditions.Select(e => e.Needed)), Scripts.Of("Days", Services.Expeditions.Select(e => e.Days)),
             Scripts.Of("Danger", Services.Expeditions.Select(e => e.Danger)), Scripts.Of("Loot", Services.Expeditions.Select(e => goods.LeveledList("Loot" + e.Key, e.Loot))),
             Scripts.Of("LootChest", chest.FormKey),
-            Scripts.Of("TooFewMessage", plugin.Message("BSC_ExpeditionTooFew", "This takes %.0f adventurers. %.0f are in the castle and ready to leave.")),
-            Scripts.Of("ConfirmMessage", plugin.Message("BSC_ExpeditionConfirm", "Adventurers: %.0f\nBack in: %.0f days\nChances of success: %.0f percent\n\n" +
+            Scripts.Of("TooFewMessage", plugin.Message("BSC_ExpeditionTooFew", $"Adventurers needed: %.0f. Ready to leave: %.0f. {Hiring}")),
+            Scripts.Of("ConfirmMessage", plugin.Message("BSC_ExpeditionConfirm", "Adventurers: %.0f\nDays away: %.0f\nChances of success: %.0f percent\n\n" +
                 "The guards of the castle back them up: each one adds to the chances. A failure brings back half as much, and everyone comes home.", "War Table", "Send them", "Not now")),
-            Scripts.Of("AwayMessage", plugin.Message("BSC_ExpeditionAway", "The expedition comes back in %.0f hours.")),
+            Scripts.Of("AwayMessage", plugin.Message("BSC_ExpeditionAway", "The expedition is still away. Hours left: %.0f.")),
             Scripts.Of("SuccessMessage", plugin.Message("BSC_ExpeditionSuccess", "The expedition is back, and it went well. The spoils are in the war room.")),
             Scripts.Of("FailureMessage", plugin.Message("BSC_ExpeditionFailure", "The expedition is back, and it went badly. What was saved is in the war room.")));
     }
@@ -205,7 +209,7 @@ sealed class ServiceWriter
         return control.FormKey;
     }
 
-    FormKey Menu(string key, string text, string title, IEnumerable<string> choices, string last = "Leave") => plugin.Message("BSC_Menu" + key, text, title, choices.Append(last).ToArray());
+    FormKey Menu(string key, string text, string title, IEnumerable<string> choices) => plugin.Message("BSC_Menu" + key, text, title, choices.Append("Leave").ToArray());
 
     FormKey Hidden(string name) => plugin.PlaceHidden(office, officeOrigin, "marker:" + name, $"BSC_{name}Marker", true).FormKey;
 }

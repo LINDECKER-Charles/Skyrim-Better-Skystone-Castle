@@ -2,6 +2,7 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleWorks;
 
@@ -13,6 +14,10 @@ sealed class KindWriter
 
     /// A planter that stands on furniture tells what is stored in it.
     const float FloorTolerance = 10;
+
+    /// Floor of a tower, that the castle shrinks into the soil of its pots.
+    static readonly FormKey Soil = FormKey.Factory("1096C3:Skyrim.esm");
+    const float LargestSoil = .15f, UnderPot = 2, OverPot = 8;
 
     readonly PluginBuilder plugin;
     readonly ILinkCache cache;
@@ -59,10 +64,13 @@ sealed class KindWriter
         foreach (var cell in castle.EnumerateMajorRecords<ICellGetter>().Where(c => Decorations.Cells.Contains(c.EditorID)))
         {
             var target = plugin.CellOf(cell.FormKey);
-            foreach (var piece in cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().OrderBy(p => p.FormKey.ID))
+            var pieces = cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().OrderBy(p => p.FormKey.ID).ToList();
+            foreach (var piece in pieces)
                 if (KindOf(piece) is { } kind && !plugin.IsTaken(piece.FormKey))
                 {
-                    plugin.Borrow(piece.FormKey, WriteStyles(target, kind, piece, counts[kind]++));
+                    var marker = WriteStyles(target, kind, piece, counts[kind]++);
+                    plugin.Borrow(piece.FormKey, marker);
+                    foreach (var plant in GrowingIn(piece, pieces)) plugin.Borrow(plant.FormKey, marker);
                 }
         }
 
@@ -80,7 +88,7 @@ sealed class KindWriter
     /// <summary>Kind of a piece that the castle shows as it is. Null for anything that has a use, or that something else already shows and hides.</summary>
     Decorations.Kind KindOf(IPlacedObjectGetter piece)
     {
-        if ((piece.MajorRecordFlagsRaw & Hidden) != 0 || piece.EnableParent != null || piece.VirtualMachineAdapter != null || piece.Placement == null) return null;
+        if (!IsFree(piece)) return null;
         string model = cache.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var record) ? record switch
         {
             IStaticGetter still => still.Model?.File.GivenPath,
@@ -89,6 +97,24 @@ sealed class KindWriter
         } : null;
         return model == null ? null : Decorations.Of(model);
     }
+
+    /// <summary>Plants and soil of a pot: they would hang in the air without it.</summary>
+    IEnumerable<IPlacedObjectGetter> GrowingIn(IPlacedObjectGetter pot, List<IPlacedObjectGetter> pieces)
+    {
+        if (!IsPot(pot) || Geometry.FootprintOf(pot, cache) is not { } inside) return [];
+        return pieces.Where(p => Grows(p) && !plugin.IsTaken(p.FormKey) && p.Placement.Position is var at && at.X > inside.Min.X && at.X < inside.Max.X
+            && at.Y > inside.Min.Y && at.Y < inside.Max.Y && at.Z > inside.Min.Z - UnderPot && at.Z < inside.Max.Z + OverPot).ToList();
+    }
+
+    bool IsPot(IPlacedObjectGetter piece) => cache.TryResolve<IStaticGetter>(piece.Base.FormKey, out var still) && still.Model?.File.GivenPath is { } model
+        && Decorations.Pots.Any(part => model.Contains(part, StringComparison.OrdinalIgnoreCase));
+
+    bool Grows(IPlacedObjectGetter piece) => IsFree(piece)
+        && (cache.TryResolve<ITreeGetter>(piece.Base.FormKey, out _) || (piece.Base.FormKey == Soil && (piece.Scale ?? 1) <= LargestSoil));
+
+    /// Shown as it is by the castle: nothing else shows or hides it.
+    static bool IsFree(IPlacedObjectGetter piece) =>
+        (piece.MajorRecordFlagsRaw & Hidden) == 0 && piece.EnableParent == null && piece.VirtualMachineAdapter == null && piece.Placement != null;
 
     /// <summary>Adds what takes the place of a piece in every style but the first one.</summary>
     /// <param name="turn">Number of the piece in its kind: the pieces of a style take turns.</param>

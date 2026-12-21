@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Writes the works of the castle (sections to build, merchants for hire, decorations of every room) into the main plugin.
+    Writes the works of the castle (sections to build, people for hire, guests, services of the rooms, decorations) into the main plugin.
 
 .DESCRIPTION
     1. Takes work/Data/BetterSkystoneCastle.esp, as built by tools/build.ps1.
-    2. Adds the works to a copy of it, from the catalogue in tools/works (see docs/CASTLE-WORKS.md).
+    2. Adds the works to a copy of it, from the catalogue in tools/works (see docs/CASTLE-WORKS.md and docs/HOUSEHOLD.md).
     3. Compares the copy with the original, then audits it with the collection patches (tools/audit).
     4. Only when nothing is wrong, puts the copy in place of the original. Run tools/sync.ps1 next.
     It never touches the castle plugin, which it only reads. Writes under work/ and tools/works/formkeys.json.

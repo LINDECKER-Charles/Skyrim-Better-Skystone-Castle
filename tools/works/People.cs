@@ -8,18 +8,24 @@ static class People
     /// <param name="Price">Paid once.</param>
     /// <param name="Wage">Gold per day, out of the strongbox.</param>
     /// <param name="Reference">Person of the castle. Without one, they are new: see <see cref="Newcomers"/>.</param>
-    /// <param name="Quarters">Section that must be built first: they work there.</param>
+    /// <param name="Quarters">Section that must be built first: they work or wait there.</param>
     /// <param name="Post">Room and marker where they appear, when it is not where the castle puts them.</param>
     public record Hire(string Key, string Name, string Job, int Price, int Wage, string Text, string Reference = null, string Quarters = null, (string Room, string Marker)? Post = null)
     {
         public string Title => $"{Job} ({Name})";
+
+        /// <summary>What the player pays for, in full.</summary>
+        public virtual string Duties => Text;
     }
 
     /// <summary>Someone who waits for a contract in the Company Hall, then travels with the player or goes on expeditions.</summary>
     /// <param name="Home">Section where they sleep once hired. Until it is built, they stay in the Company Hall.</param>
     /// <param name="Bed">Marker of that section, next to their bed.</param>
     public sealed record Adventurer(string Key, string Name, string Job, int Price, int Wage, string Text, string Home, string Bed, string Reference = null)
-        : Hire(Key, Name, Job, Price, Wage, Text, Reference, Post: ("CompanyHall", "post:" + Key));
+        : Hire(Key, Name, Job, Price, Wage, Text, Reference, "CompanyHall", ("CompanyHall", "post:" + Key))
+    {
+        public override string Duties => Text + " Follows me when asked, or goes on expeditions from the war room of the Underkeep.";
+    }
 
     /// <param name="Face">NPC of the game whose face, voice and race they borrow.</param>
     public sealed record Newcomer(string Key, string Face, string Class, string Style, string Outfit, string[] Items, string[] Spells);
@@ -34,7 +40,7 @@ static class People
         new("RampartGuardEast", Guard, "Rampart Guard, East", 500, 10, "A guard to walk the east rampart, day and night.", "8C9773"),
         new("ThroneGuardSouth", Guard, "Throne Room Guard, South", 500, 10, "A guard for the south side of the throne room, who sleeps in the Guard House once it is built.", "6C40F0"),
         new("ThroneGuardNorth", Guard, "Throne Room Guard, North", 500, 10, "A guard for the north side of the throne room, who sleeps in the Guard House once it is built.", "6C40F1"),
-        new("StairGuard", Guard, "Stair Guard", 500, 10, "A guard for the stairs of the keep, who sleeps in the Guard House once it is built.", "6C40F2"),
+        new("StairGuard", Guard, "Stair Guard", 500, 10, "A guard for the stairs and the upper floor of the keep, who sleeps in the Guard House once it is built.", "6C40F2", "PrivateChambers"),
         new("YardGuard", Guard, "Yard Guard", 500, 10, "A guard for the training yard.", "8C9781", "GuardHouse", ("GuardHouse", "post:YardGuard")),
         new("Envoy", Guard, "Envoy", 800, 15, "Keeps the bounty book of the Gatehouse, and rides to the nine holds to settle what I owe there.", "8C9784", "Gatehouse"),
         new("Captain", "Areas Varro", "Captain of the Guard", 1500, 25, "Trains me in the yard of the Guard House, up to the highest levels.", "6C4108", "GuardHouse"),
@@ -53,7 +59,7 @@ static class People
         new("Gardener", "Fadia Rane", "Gardener", 600, 10, "Fills the basket of the Garden every day, and sells ingredients and potions.", "6D3417", "Stables"),
         new("StableHand", "Larrius Rane", "Stable Hand", 500, 10, "Keeps the carriage ready to take me to any hold.", "6D3418", "Stables"),
         new("Housecarl", "Mabrelle Jeline", "Housecarl", 1500, 20, "Sworn to protect me and all I own, in the castle or on the road.", "6C4109"),
-        new("Barmaid", "Kyan", "Barmaid", 500, 10, "Sells food and drink at the bar of the Company Hall.", "B2AB36", Post: ("CompanyHall", "bar")),
+        new("Barmaid", "Kyan", "Barmaid", 500, 10, "Sells food and drink at the bar of the Company Hall.", "B2AB36", "CompanyHall", ("CompanyHall", "bar")),
     };
 
     public static readonly Adventurer[] Adventurers =

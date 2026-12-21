@@ -1,6 +1,6 @@
 # containers
 
-Builds the models of the Crafting Wing that the base game does not have: the storage containers, and the floor of the hub. A container shows what it holds: swords in a basket, keys on a board, red potions
+Builds the models that the base game does not have: the storage containers of the Crafting Wing and of the castle, and the floor of the hub. A container shows what it holds: swords in a basket, keys on a board, red potions
 on a shelf. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
 
 Each `assets/containers/<Name>.json` becomes `meshes\BSC\Containers\<Name>.nif`. Only models of the base game are used, read from the archives next to

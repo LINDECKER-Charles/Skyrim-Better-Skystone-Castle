@@ -17,7 +17,7 @@ sealed class HouseholdWriter
     /// Marker that the people go to, and how far they go around it.
     record Place(string Room, string Marker, uint Radius);
 
-    static readonly Place Dining = new("DiningHall", "table", 700), Table = new("DiningHall", "table", 450), Library = new("DiningHall", "library", 500),
+    static readonly Place Dining = new("DiningHall", "table", 700), Table = new("DiningHall", "feast", 480), Library = new("DiningHall", "library", 500),
         Baths = new("DiningHall", "baths", 450), Throne = new("CompanyHall", "throne", 900), Company = new("CompanyHall", "hall", 500), Garden = new("Garden", "garden", 1200);
 
     /// What the guests do with their day, one line per kind of guest. Whatever is not built is left out: they stay in the dining hall.
@@ -28,9 +28,9 @@ sealed class HouseholdWriter
         new[] { (6, 10, Library), (10, 13, Company), (13, 17, Baths), (17, 22, Throne) },
     };
 
-    /// Packages of the castle that send its people into a section.
+    /// Packages of the castle that send its people into a section. The last one goes to the terrace at the end of the garden.
     static readonly (string Package, string Section)[] Restricted =
-        { ("6B9EE6", "DiningHall"), ("6CE314", "DiningHall"), ("71F50C", "Garden"), ("6B9EE7", "GuardHouse"), ("6B9EE8", "Underkeep") };
+        { ("6B9EE6", "DiningHall"), ("6CE314", "DiningHall"), ("71F50C", "Garden"), ("6B9EE7", "GuardHouse"), ("6B9EE8", "Underkeep"), ("71F50A", "Garden") };
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
@@ -58,7 +58,8 @@ sealed class HouseholdWriter
 
     public void Write()
     {
-        foreach (var (package, section) in Restricted) plugin.Restrict(FormKey.Factory(package + ":SkystoneCastle.esp"), plugin.WhenOwned("Section" + section));
+        foreach (var (package, section) in Restricted)
+            foreach (var condition in WhenOpen(section)) plugin.Restrict(FormKey.Factory(package + ":SkystoneCastle.esp"), condition);
         AddGuards();
         AddHousehold();
         foreach (var adventurer in People.Adventurers) AddAdventurer(adventurer);
@@ -73,14 +74,16 @@ sealed class HouseholdWriter
     {
         const string hall = "CompanyHall";
         var strongbox = rooms.PlaceUse(hall, rooms.Use(hall, "strongbox"), persistent: true);
-        var gifts = rooms.PlaceUse(hall, rooms.Use(hall, "gifts"), persistent: true);
+        var corner = rooms.Use(hall, "gifts");
+        var gifts = plugin.Place(rooms.CellOf(hall), hall, corner, default, new GoodsFactory(plugin).Chest("Gifts", "Gifts of the Guests", corner.Base, PluginBuilder.Bounds(-45, -26, 0, 45, 14, 101)),
+            persistent: true);
         foreach (var chest in new[] { strongbox, gifts }) chest.VirtualMachineAdapter = Scripts.Attach("BSC_Coffer", Scripts.Of("Household", Key));
 
         quest.VirtualMachineAdapter = new QuestAdapter { Version = 5, ObjectFormat = 2 };
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household",
             Scripts.Of("Staff", People.All.Select(p => people.Controllers[p.Key])), Scripts.Of("Rooms", guests.Rooms), Scripts.Of("Entertainer", people.Controllers["Bard"]),
             Scripts.Of("Strongbox", strongbox.FormKey), Scripts.Of("GiftChest", gifts.FormKey),
-            Scripts.Of("UnpaidMessage", plugin.Message("BSC_WagesUnpaid", "The staff is owed %.0f gold. The strongbox of the Company Hall is empty."))));
+            Scripts.Of("UnpaidMessage", plugin.Message("BSC_WagesUnpaid", "The staff is owed %.0f gold and will not work. The strongbox of the Company Hall is empty."))));
 
         var book = rooms.Use(hall, "accounts");
         var activator = plugin.Activator("accounts", "BSC_Accounts", "Castle Accounts", "Read", book.Object);
@@ -114,7 +117,8 @@ sealed class HouseholdWriter
         var stables = Sleep("Stables", "bed", 22, 6, 250);
         AddPerson("Gardener", stables);
         AddPerson("StableHand", stables);
-        AddPerson("Barmaid", Stay(new("CompanyHall", "bar", 200)));
+        // The stools of the customers are 160 away from her.
+        AddPerson("Barmaid", Stay(new("CompanyHall", "bar", 130)));
     }
 
     /// In the Company Hall until they are hired and have a bed, then there every evening.
@@ -150,7 +154,11 @@ sealed class HouseholdWriter
     FormKey Stay(Place place) => Once("Stay" + place.Room + place.Marker, (form, name) => PackageFactory.Sandbox(form, name, Around(place), habits: new(Sleep: false)));
 
     FormKey Stroll(int from, int to, Place place) => Once($"Stroll{place.Room}{place.Marker}{from}to{to}", (form, name) => PackageFactory.Sandbox(form, name, Around(place),
-        Schedule.Between(from, to), new(Sleep: false, Wander: true), plugin.WhenOwned("Section" + place.Room)));
+        Schedule.Between(from, to), new(Sleep: false, Wander: true), WhenOpen(place.Room)));
+
+    /// The only way to the garden goes through the private chambers.
+    Condition[] WhenOpen(string section) =>
+        (section == "Garden" ? new[] { section, "PrivateChambers" } : new[] { section }).Select(s => plugin.WhenOwned("Section" + s)).ToArray();
 
     FormKey Once(string name, Func<FormKey, string, Package> create)
     {

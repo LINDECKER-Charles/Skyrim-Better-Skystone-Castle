@@ -121,8 +121,11 @@ static class Decorations
     static readonly Kind Candles = new("Candles", "Candles", 1200, "Candles and candlesticks on tables, desks and shelves.",
         @"clutter\candles\candlehorntable", @"clutter\candles\candlehornfloor", @"clutter\glazedcandles", @"\silvercandlestick", @"clutter\imperial\impcandle", @"oaristys\candles\", @"\candlelanternwithcandle");
 
-    static readonly Kind Pottery = new("Pottery", "Pottery and baskets", 1200, "Urns, vases, pots and baskets.",
+    static readonly Kind Pottery = new("Pottery", "Pottery and baskets", 1200, "Urns, vases, baskets, and pots with what grows in them.",
         @"clutter\glazed02pottery", @"clutter\glazedpot", @"clutter\ruins\ruinspot", @"clutter\basket05", @"loliceptresource\basket\");
+
+    /// <summary>Parts of the paths of the pots that things grow in, among all the kinds.</summary>
+    public static readonly string[] Pots = { @"clutter\glazed02pottery", @"clutter\glazedpot", @"clutter\ruins\ruinspot", @"clutter\basket05", @"loliceptresource\basket\", @"\sbigplanter" };
 
     static readonly Kind Plants = new("Plants", "Plants and ivy", 2000, "Flowers and ferns in their planters, and ivy along the walls.",
         @"lazz\planters\", @"snowelf\planters\", @"\da13vine", @"\norvinefloor", @"farmhouse\ivy", @"\sbigplanter", @"blackreachtinymushroom", @"blackreachsmallmushroom", @"meshes\plants\")
@@ -137,7 +140,11 @@ static class Decorations
     };
 
     static readonly Kind Bottles = new("Bottles", "Bottles and curiosities", 1500, "Wine, mead, potions, poisons and soul gems.",
-        @"clutter\wine\", @"clutter\potions\", @"ingredients\mead", @"\dlc02cyrodilacwine", @"\alchemyclutter\", @"clutter\soulgem\", @"oaristys\soulgems\", @"critters\", @"\dweichorgoo", @"\azurascrystal", @"\azuraepiccrystal", @"\blackreachcrystal");
+        @"clutter\wine\", @"clutter\potions\", @"ingredients\mead", @"\dlc02cyrodilacwine", @"\alchemyclutter\", @"clutter\soulgem\", @"oaristys\soulgems\", @"critters\", @"\dweichorgoo", @"\azurascrystal", @"\azuraepiccrystal", @"\blackreachcrystal")
+    {
+        // Real soul gems lie on them.
+        Except = new[] { "soulgemholder" },
+    };
 
     /// <summary>In the order of the stands.</summary>
     public static readonly Kind[] All = { Carpets, Heraldry, Chandeliers, Paintings, Tableware, Candles, Pottery, Plants, Books, Bottles };

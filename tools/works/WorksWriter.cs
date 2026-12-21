@@ -14,6 +14,9 @@ static class WorksWriter
     /// properties of a quest that runs, not the ones of its plugin.</summary>
     public const uint QuestId = 0x02033E;
 
+    /// LA_SS_NPCs, which the people of the castle followed.
+    static readonly FormKey FormerSwitch = FormKey.Factory("938EE9:SkystoneCastle.esp");
+
     /// <param name="masters">Masters of the plugin, in load order. The castle comes last.</param>
     /// <param name="patches">Collection patches: they furnish the same rooms.</param>
     public static void Write(SkyrimMod mod, FormKeyStore keys, IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> patches)
@@ -37,7 +40,7 @@ static class WorksWriter
 
         mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
             Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Decors", kinds.Controllers.Values),
-                Scripts.Of("Household", household), Scripts.Of("AllFree", plugin.AllFree))));
+                Scripts.Of("Household", household), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
         if (mod.Worldspaces.Any(w => w.SubCells.Count > 0)) throw new InvalidOperationException("exterior cells were pulled into the plugin");
 
         Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {kinds.Controllers.Count} kinds of decoration");

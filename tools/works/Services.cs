@@ -13,13 +13,14 @@ static class Services
     // ---- Kitchen
 
     /// <param name="Plates">Statics of the castle, one after the other around the table.</param>
-    public sealed record Dish(string Key, string Name, int Price, string[] Plates, Benefit[] Benefits);
+    /// <param name="Lift">Height of the origin of the model over the table, for the ones that are not drawn from their bottom.</param>
+    public sealed record Dish(string Key, string Name, int Price, string[] Plates, Benefit[] Benefits, float Lift = 0);
 
     public static readonly Dish[] Dishes =
     {
         new("Feast", "Skystone Feast", 150, ["82C1CD", "82C1CE", "82C1CF"], [new("AlchFortifyHealth", 40), new("AlchFortifyStamina", 40), new("AlchFortifyMagicka", 40)]),
-        new("Stew", "Hunter's Stew", 80, ["83B5E9"], [new("AlchFortifyStamina", 40), new("AlchFortifyStaminaRate", 25)]),
-        new("Pie", "Meat Pie", 80, ["83B5EB"], [new("AlchFortifyCarryWeight", 50)]),
+        new("Stew", "Hunter's Stew", 80, ["83B5E9"], [new("AlchFortifyStamina", 40), new("AlchFortifyStaminaRate", 25)], 3),
+        new("Pie", "Meat Pie", 80, ["83B5EB"], [new("AlchFortifyCarryWeight", 50)], 4.8f),
         new("PotatoSoup", "Potato Soup", 40, ["82C1C7"], [new("AlchFortifyHealRate", 25)]),
         new("CabbageSoup", "Cabbage Soup", 40, ["82C1C8"], [new("AlchFortifyMagickaRate", 25)]),
         new("TomatoSoup", "Tomato Soup", 40, ["82C1C9"], [new("AlchFortifyStaminaRate", 25)]),
@@ -87,7 +88,7 @@ static class Services
 
     /// <param name="Needed">Adventurers it takes at least.</param>
     /// <param name="Danger">Percentage taken off the chances of success.</param>
-    /// <param name="Loot">What each adventurer brings back: leveled lists and items of the game, and how many of each.</param>
+    /// <param name="Loot">What the company brings back, twice when it goes well: leveled lists and items of the game, and how many of each.</param>
     public sealed record Expedition(string Key, string Name, int Needed, int Days, int Danger, (string Item, int Count)[] Loot);
 
     public static readonly Expedition[] Expeditions =

@@ -9,8 +9,8 @@ sealed class PeopleWriter
 {
     const string Hall = "CompanyHall";
 
-    /// Box over a page, and its middle from the origin of the page.
-    static readonly P3Float PageBox = new(21, 8, 27.5f), PageMiddle = new(0, 1.75f, 0);
+    /// Box over a page, and its middle from the origin of the page. It stands out from the board, whose collision would hide it.
+    static readonly P3Float PageBox = new(21, 12, 27.5f), PageMiddle = new(0, 3.75f, 0);
 
     /// Faction of the ones who follow the player when asked.
     static readonly FormKey Followers = FormKey.Factory("05C84D:Skyrim.esm");
@@ -24,7 +24,7 @@ sealed class PeopleWriter
     readonly Dictionary<string, FormKey> noQuarters = new();
     readonly Dictionary<string, FormKey> persons = new();
     readonly Dictionary<string, FormKey> controllers = new();
-    readonly FormKey following, away;
+    readonly FormKey following, away, dismiss;
 
     /// <param name="office">Cell that holds the controllers.</param>
     /// <param name="sections">Purchase of each section.</param>
@@ -38,6 +38,7 @@ sealed class PeopleWriter
         this.sections = sections;
         following = plugin.Message("BSC_StillFollowing", "They are on the road with me. We should part ways first.");
         away = plugin.Message("BSC_StillAway", "They are on an expedition.");
+        dismiss = plugin.Message("BSC_EndContract", "End this contract?\n\nWhat was paid is not given back. Hiring them again would cost %.0f gold.", "Contract", "End it", "Keep them");
     }
 
     /// <summary>Purchase of each person, by key.</summary>
@@ -59,14 +60,13 @@ sealed class PeopleWriter
             : PlaceNewcomer(person);
 
         string key = "Person" + person.Key;
-        var properties = plugin.Priced(key, person.Title, person.Price, $"{person.Text}\n\nWage: {person.Wage} gold per day.", "Hire", "Not now").Concat(new[]
+        var properties = plugin.Priced(key, person.Title, person.Price, $"{person.Duties}\n\nWage: {person.Wage} gold per day.", "Hire", "Not now").Concat(new[]
         {
             Scripts.Of("Shown", actor), Scripts.Of("Who", actor), Scripts.Of("Wage", person.Wage),
-            Scripts.Of("IsCompanion", person is People.Adventurer or { Key: "Housecarl" }), Scripts.Of("Followers", Followers), Scripts.Of("FollowingMessage", following),
+            Scripts.Of("IsCompanion", person is People.Adventurer or { Key: "Housecarl" }), Scripts.Of("Followers", Followers), Scripts.Of("FollowingMessage", following), Scripts.Of("DismissMessage", dismiss),
         });
         if (person.Quarters is { } quarters) properties = properties.Append(Scripts.Of("Quarters", sections[quarters])).Append(Scripts.Of("NoQuartersMessage", NoQuarters(quarters)));
         if (person.Post is { } post) properties = properties.Append(Scripts.Of("Post", rooms.Marker(post.Room, post.Marker)));
-        if (person is People.Adventurer) properties = properties.Append(Scripts.Of("Hall", sections[Hall]));
 
         var control = plugin.PlaceHidden(office, officeOrigin, "ref:" + key, $"BSC_{key}Ref");
         control.VirtualMachineAdapter = Scripts.Attach(person is People.Adventurer ? "BSC_Adventurer" : "BSC_Person", properties.ToArray());
@@ -88,12 +88,12 @@ sealed class PeopleWriter
         var page = rooms.Use(Hall, "page:" + person.Key);
         rooms.PlaceUse(Hall, page);
         var activator = plugin.Activator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", null);
-        var menu = plugin.Message("BSC_MenuPerson" + person.Key, $"{person.Text}\n\nWage: %.0f gold per day.", person.Title, "Send for them", "Let them go", "Leave");
+        var menu = plugin.Message("BSC_MenuPerson" + person.Key, $"{person.Duties}\n\nWage: %.0f gold per day.", person.Title, "Send for them", "End the contract", "Leave");
         plugin.PlaceBox(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageMiddle, PageBox, 0, BoxLayer.Trigger).VirtualMachineAdapter =
             Scripts.Attach("BSC_Contract", Scripts.Of("Person", control), Scripts.Of("Menu", menu), Scripts.Of("MeetingPlace", rooms.Marker(Hall, "meeting")), Scripts.Of("AwayMessage", away));
     }
 
     /// <summary>Tells that a section must be built first.</summary>
     public FormKey NoQuarters(string section) => noQuarters.TryGetValue(section, out var known) ? known
-        : noQuarters[section] = plugin.Message("BSC_NoQuarters" + section, $"The {Catalog.Sections.Single(s => s.Key == section).Title} has to be built first.");
+        : noQuarters[section] = plugin.Message("BSC_NoQuarters" + section, $"{Catalog.Sections.Single(s => s.Key == section).Title}: this section has to be built first.");
 }
