@@ -12,7 +12,6 @@ GlobalVariable Property AllFree Auto
 {1 while the developer option gives everything away.}
 ObjectReference Property Shown Auto
 {Enable parent of what the purchase brings in, and with the opposite state of what it clears away.}
-MiscObject Property Gold Auto
 
 Message Property Offer Auto
 {Receives the price. The first button pays.}
@@ -27,6 +26,11 @@ Function SetOwned(Bool abOwned)
 	If Owned
 		Owned.SetValueInt(abOwned as Int)
 	EndIf
+EndFunction
+
+; Works on the record: what is paid for may still wait for something else.
+Function Toggle()
+	SetOwned(Owned && Owned.GetValueInt() != 1)
 EndFunction
 
 Int Function GetPrice()
@@ -50,24 +54,13 @@ EndFunction
 ; False when the player cannot afford it.
 Bool Function Buy()
 	Int Cost = GetPrice()
-	If !Pay(Cost)
+	If !BSC_Purse.Pay(Cost)
 		TooPoorMessage.Show(Cost)
 		Return False
 	EndIf
 
 	SetOwned(True)
 	Apply()
-	Return True
-EndFunction
-
-Bool Function Pay(Int aiCost)
-	Actor Player = Game.GetPlayer()
-	If Player.GetItemCount(Gold) < aiCost
-		Return False
-	EndIf
-	If aiCost > 0
-		Player.RemoveItem(Gold, aiCost)
-	EndIf
 	Return True
 EndFunction
 
@@ -81,4 +74,9 @@ Function Place(Bool abShown)
 	Else
 		Shown.DisableNoWait()
 	EndIf
+EndFunction
+
+; The gold spent is not given back. Reset is already a function of every reference.
+Function StartOver()
+	SetOwned(False)
 EndFunction

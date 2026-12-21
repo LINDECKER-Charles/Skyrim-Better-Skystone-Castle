@@ -1,0 +1,22 @@
+FormKey: 020D48:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonFrelene
+Description:
+  TargetLanguage: English
+  Value: >-
+    Holds the line with sword and shield. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Shield (Frelene Tailas)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

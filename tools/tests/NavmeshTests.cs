@@ -1,0 +1,289 @@
+extern alias navmesh;
+using System.Buffers.Binary;
+using System.Numerics;
+using CastleScenery;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using navmesh::CastleNavmesh;
+
+namespace CastleTests;
+
+/// <summary>Fields that go with the points and the triangles of a mesh, as the records of the game have them.</summary>
+public class NavmeshFieldTests
+{
+    static readonly FormKey Cell = FormKey.Factory("000800:Ours.esp"), Door = FormKey.Factory("000801:Ours.esp"), Mesh = FormKey.Factory("000802:Ours.esp");
+
+    /// Two triangles that share the diagonal of a square of 100.
+    static Shape Square(params DoorFace[] doors) => new([new(0, 0, 0), new(100, 0, 0), new(100, 100, 0), new(0, 100, 8)], [new(0, 1, 2), new(0, 2, 3)], doors);
+
+    [Fact]
+    public void Neighbours_know_each_other_and_the_other_edges_lead_nowhere()
+    {
+        var data = DerivedFields.Data(Square(), Cell);
+        Assert.Equal(new short[] { -1, -1, 1 }, new[] { data.Triangles[0].EdgeLink_0_1, data.Triangles[0].EdgeLink_1_2, data.Triangles[0].EdgeLink_2_0 });
+        Assert.Equal(new short[] { 0, -1, -1 }, new[] { data.Triangles[1].EdgeLink_0_1, data.Triangles[1].EdgeLink_1_2, data.Triangles[1].EdgeLink_2_0 });
+        Assert.All(data.Triangles, t => Assert.Equal(NavmeshTriangle.Flag.Found, t.Flags));
+    }
+
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(16, 1)]
+    [InlineData(17, 2)]
+    [InlineData(49, 2)]
+    [InlineData(50, 3)]
+    [InlineData(499, 11)]
+    [InlineData(500, 12)]
+    [InlineData(5000, 12)]
+    public void The_grid_grows_with_the_triangles(int triangles, uint divisor) => Assert.Equal(divisor, DerivedFields.Divisor(triangles));
+
+    [Fact]
+    public void Each_square_lists_the_triangles_that_touch_it()
+    {
+        // The second triangle starts where the left column ends: it belongs to the right one only.
+        var shape = new Shape([new(0, 0, 0), new(40, 0, 0), new(0, 40, 0), new(50, 0, 0), new(100, 0, 0), new(100, 100, 0)], [new(0, 1, 2), new(3, 4, 5)], []);
+        Assert.Equal([[0], [1], [], [1]], Squares(DerivedFields.Grid(shape, Vector3.Zero, new(50, 50), 2)));
+    }
+
+    [Fact]
+    public void A_mesh_with_a_door_is_not_an_island()
+    {
+        var data = DerivedFields.Data(Square(new DoorFace(1, Door)), Cell);
+        var info = DerivedFields.Info(Mesh, Cell, data);
+        Assert.True(data.Triangles[1].Flags.HasFlag(NavmeshTriangle.Flag.Door));
+        Assert.Equal(Door, Assert.Single(info.LinkedDoors).Door.FormKey);
+        Assert.Null(info.Island);
+        Assert.Equal(0, info.Unknown);
+        Assert.Equal((50f, 50f, 2f), (info.Point.X, info.Point.Y, info.Point.Z));
+    }
+
+    [Fact]
+    public void A_mesh_without_doors_is_an_island_that_the_map_copies()
+    {
+        var info = DerivedFields.Info(Mesh, Cell, DerivedFields.Data(Square(), Cell));
+        Assert.Equal(DerivedFields.IsIsland, info.Unknown);
+        Assert.Equal(2, info.Island.Triangles.Count);
+        Assert.Equal(4, info.Island.Vertices.Count);
+        Assert.Empty(info.LinkedDoors);
+    }
+
+    static List<short[]> Squares(byte[] grid)
+    {
+        var squares = new List<short[]>();
+        for (int at = 0; at < grid.Length;)
+        {
+            int count = BinaryPrimitives.ReadInt32LittleEndian(grid.AsSpan(at));
+            squares.Add(Enumerable.Range(0, count).Select(i => BinaryPrimitives.ReadInt16LittleEndian(grid.AsSpan(at + 4 + 2 * i))).ToArray());
+            at += 4 + 2 * count;
+        }
+        return squares;
+    }
+}
+
+/// <summary>A room of 800 by 800, with a floor, four walls and what each test puts in it.</summary>
+public class NavmeshFloorTests
+{
+    const float Half = 400;
+    static readonly FormKey Cell = FormKey.Factory("000800:Ours.esp"), Door = FormKey.Factory("000801:Ours.esp"), Other = FormKey.Factory("000803:Ours.esp");
+    static readonly Doorway Entrance = new(Door, Cell, new(0, -300, 0), Other);
+    static readonly Vector3[] Table = Box(new(-60, -60, 0), new(60, 60, 70)), Heap = Box(new(100, 100, 0), new(180, 180, 15));
+
+    [Fact]
+    public void The_floor_leaves_out_the_walls_and_the_furniture()
+    {
+        var floor = Assert.Single(Meshes(Table));
+        Assert.Equal(-1, floor.FaceAt(Vector3.Zero));
+        Assert.True(floor.FaceAt(new(0, 100, 0)) >= 0);
+        Assert.Equal(-1, floor.FaceAt(new(0, Half - 5, 0)));
+        Assert.Equal(Door, Assert.Single(floor.Doors).Door);
+    }
+
+    [Fact]
+    public void Nobody_walks_over_a_heap_even_when_it_is_low() => Assert.Equal(-1, Assert.Single(Meshes(Heap)).FaceAt(new(140, 140, 0)));
+
+    [Fact]
+    public void A_floor_has_neither_a_slit_nor_a_triangle_upside_down()
+    {
+        var things = Enumerable.Range(0, 9).SelectMany(i => Box(new(-250 + 170 * (i % 3), -200 + 170 * (i / 3), 0), new(-190 + 170 * (i % 3), -133 + 170 * (i / 3), 90))).ToArray();
+        var floor = Assert.Single(Meshes(things));
+        Assert.Empty(Verifier.Problems(Plugin(floor)));
+        // Each stand is a hole, and the walls go round: any other border would be a slit.
+        Assert.Equal(10, Loops(floor));
+    }
+
+    [Fact]
+    public void Someone_behind_a_closed_counter_gets_an_island()
+    {
+        var counter = Box(new(-Half, 200, 0), new(Half, 230, 90));
+        var clerk = new Stander("clerk", new(0, 320, 0), true);
+        Assert.Single(Meshes(counter));
+        var meshes = Meshes(counter, clerk);
+        Assert.Equal(2, meshes.Count);
+        Assert.Single(meshes[0].Doors);
+        Assert.Empty(meshes[1].Doors);
+        Assert.True(meshes[1].FaceAt(clerk.Place) >= 0);
+    }
+
+    [Fact]
+    public void The_same_room_always_gives_the_same_mesh()
+    {
+        var (one, two) = (Assert.Single(Meshes(Table)), Assert.Single(Meshes(Table)));
+        Assert.Equal(one.Points, two.Points);
+        Assert.Equal(one.Faces, two.Faces);
+    }
+
+    [Fact]
+    public void A_bridge_reaches_a_door_that_the_mesh_stops_short_of()
+    {
+        var arrival = new Vector3(0, -300, 0);
+        var bridged = DoorBridge.Reach(Short, arrival, new Ground(Shell));
+        Assert.Equal(Short.Faces.Count + 2, bridged.Faces.Count);
+        Assert.Equal(Short.Points, bridged.Points.Take(Short.Points.Count));
+        Assert.True(bridged.FaceAt(arrival) >= Short.Faces.Count);
+        Assert.Single(Patches.Parts(bridged.Faces).Distinct());
+        Assert.All(bridged.Faces, f => Assert.True(bridged.Area(f) > 0));
+    }
+
+    [Fact]
+    public void A_bridge_does_not_go_through_a_wall() =>
+        Assert.Null(DoorBridge.Reach(Short, new(0, -300, 0), new Ground([.. Shell, .. Box(new(-Half, -260, 0), new(Half, -250, 200))])));
+
+    /// A bridge changes nothing in a mesh of the castle, but the edge it starts from.
+    [Fact]
+    public void A_mesh_keeps_what_it_had_when_it_is_extended()
+    {
+        var before = DerivedFields.Data(Short, Cell);
+        before.Triangles[1].CoverFlags = 5;
+        var after = before.DeepCopy();
+        MeshRecords.Extend(after, DoorBridge.Reach(Short, new(0, -300, 0), new Ground(Shell)));
+        Assert.Equal(1, Enumerable.Range(0, before.Triangles.Count).Count(i => !before.Triangles[i].Equals(after.Triangles[i])));
+        Assert.Equal(5, after.Triangles[1].CoverFlags);
+        Assert.True(MeshRecords.IsExtension(after, before));
+        after.Vertices[0] = new(1, 2, 3);
+        Assert.False(MeshRecords.IsExtension(after, before));
+    }
+
+    [Theory]
+    [InlineData("points to nothing")]
+    [InlineData("its neighbour is")]
+    [InlineData("missing in its grid")]
+    [InlineData("flat or upside down")]
+    [InlineData("the map does not have its doors")]
+    [InlineData("missing in the map")]
+    [InlineData("is linked to 0 triangles")]
+    [InlineData("do not arrive on its triangle")]
+    [InlineData("does not name the triangle that leads to it")]
+    [InlineData("placed away from the navigation mesh")]
+    [InlineData("nobody can walk there")]
+    public void A_broken_mesh_is_refused(string problem)
+    {
+        var mod = Plugin(Assert.Single(Meshes([])));
+        Assert.Empty(Verifier.Problems(mod));
+        var cell = mod.Cells.Records[0].SubBlocks[0].Cells[0];
+        var data = cell.NavigationMeshes[0].Data;
+        switch (problem)
+        {
+            case "points to nothing": data.Triangles[0].Vertices = new(0, 1, 9999); break;
+            case "its neighbour is": data.Triangles.First(t => t.EdgeLink_0_1 >= 0).EdgeLink_0_1 = -1; break;
+            case "missing in its grid": data.NavmeshGrid = new byte[4 * data.NavmeshGridDivisor * data.NavmeshGridDivisor]; break;
+            case "flat or upside down": data.Triangles[0].Vertices = new(data.Triangles[0].Vertices.Y, data.Triangles[0].Vertices.X, data.Triangles[0].Vertices.Z); break;
+            case "the map does not have its doors": mod.NavigationMeshInfoMaps.Single().MapInfos[0].LinkedDoors.Clear(); break;
+            case "missing in the map": mod.NavigationMeshInfoMaps.Clear(); break;
+            case "is linked to 0 triangles": data.DoorTriangles.Clear(); break;
+            case "do not arrive on its triangle": ((IPlacedObject)cell.Persistent.Single(r => r.FormKey == Other)).TeleportDestination.Position = new(250, 250, 0); break;
+            case "does not name the triangle that leads to it": ((IPlacedObject)cell.Persistent.Single(r => r.FormKey == Door)).NavigationDoorLink = null; break;
+            case "placed away from the navigation mesh": ((IPlacedNpc)cell.Persistent.Single(r => r is IPlacedNpc)).Placement.Position = new(2000, 0, 0); break;
+            default: cell.NavigationMeshes.Clear(); break;
+        }
+        Assert.Contains(Verifier.Problems(mod), p => p.Contains(problem));
+    }
+
+    /// Its FormID is not in the file of ours: someone drew it in the Creation Kit.
+    [Fact]
+    public void A_mesh_made_by_hand_is_left_alone()
+    {
+        var castle = new SkyrimMod(ModKey.FromFileName("SkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        castle.NavigationMeshInfoMaps.Add(new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE) { PreferredPathing = new() });
+        var ours = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        var cell = new Cell(new(ours.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+        var (door, other) = (new PlacedObject(new(ours.ModKey, 0x802), SkyrimRelease.SkyrimSE), new PlacedObject(new(ours.ModKey, 0x803), SkyrimRelease.SkyrimSE));
+        (door.TeleportDestination, other.TeleportDestination) = (new() { Door = { FormKey = other.FormKey } }, new() { Door = { FormKey = door.FormKey } });
+        cell.Persistent.AddRange([door, other]);
+        var byHand = MeshRecords.New(new(ours.ModKey, 0x801), cell.FormKey, Short with { Doors = [new(1, door.FormKey)] });
+        cell.NavigationMeshes.Add(byHand);
+        ours.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+
+        var writer = new NavmeshWriter(ours, castle, new RoomReader([castle, ours], new MeshReader(new GameFiles([]))), Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json"));
+        writer.Write();
+        Assert.Empty(writer.Problems);
+        Assert.Same(byHand, Assert.Single(cell.NavigationMeshes));
+        Assert.Equal((byHand.FormKey, (short)1), (door.NavigationDoorLink.NavMesh.FormKey, door.NavigationDoorLink.TeleportMarkerTriangle));
+        Assert.Null(other.NavigationDoorLink);
+        Assert.Equal(byHand.FormKey, Assert.Single(ours.NavigationMeshInfoMaps.Single().MapInfos).NavigationMesh.FormKey);
+    }
+
+    /// The text of a plugin does not keep the order of its cells.
+    [Fact]
+    public void The_order_of_the_cells_does_not_matter()
+    {
+        var castle = new SkyrimMod(ModKey.FromFileName("SkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        castle.NavigationMeshInfoMaps.Add(new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE) { PreferredPathing = new() });
+        List<uint> Map(params uint[] cells)
+        {
+            var ours = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+            var block = new CellSubBlock();
+            foreach (uint id in cells)
+            {
+                var cell = new Cell(new(ours.ModKey, id), SkyrimRelease.SkyrimSE) { EditorID = $"Room{id}", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+                cell.NavigationMeshes.Add(MeshRecords.New(new(ours.ModKey, id + 1), cell.FormKey, Short));
+                block.Cells.Add(cell);
+            }
+            ours.Cells.Records.Add(new CellBlock { SubBlocks = { block } });
+            new NavmeshWriter(ours, castle, new RoomReader([castle, ours], new MeshReader(new GameFiles([]))), Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json")).Write();
+            return ours.NavigationMeshInfoMaps.Single().MapInfos.Select(i => i.NavigationMesh.FormKey.ID).ToList();
+        }
+        Assert.Equal(Map(0x800, 0x900), Map(0x900, 0x800));
+    }
+
+    /// The whole floor but a strip of 150 in front of the entrance.
+    static Shape Short => new([new(-300, -250, 0), new(300, -250, 0), new(300, 300, 0), new(-300, 300, 0)], [new(0, 1, 2), new(0, 2, 3)], []);
+
+    static Vector3[] Shell =>
+    [
+        .. Box(new(-Half, -Half, -20), new(Half, Half, 0)), .. Box(new(-Half - 20, -Half, 0), new(-Half, Half, 300)), .. Box(new(Half, -Half, 0), new(Half + 20, Half, 300)),
+        .. Box(new(-Half, -Half - 20, 0), new(Half, -Half, 300)), .. Box(new(-Half, Half, 0), new(Half, Half + 20, 300)),
+    ];
+
+    static Vector3[] Box(Vector3 low, Vector3 high) => Solid.Box(low, high).ToArray();
+
+    static IReadOnlyList<Shape> Meshes(Vector3[] things, params Stander[] standers) => Patches.Keep(FloorMesh.Build(new("room", Cell, Shell, things, [Entrance], standers)), [Entrance], standers);
+
+    /// How many times one goes round when following the borders of a mesh.
+    static int Loops(Shape shape)
+    {
+        var neighbours = DerivedFields.Neighbours(shape.Faces);
+        var next = shape.Faces.SelectMany((f, i) => Enumerable.Range(0, 3).Where(e => neighbours[i][e] == DerivedFields.Border).Select(e => (From: f[e], To: f[(e + 1) % 3]))).ToDictionary(e => e.From, e => e.To);
+        int loops = 0;
+        for (; next.Count > 0; loops++)
+            for (int at = next.Keys.First(); next.Remove(at, out int to); at = to) { }
+        return loops;
+    }
+
+    /// Our plugin with that room, a load door from it to itself and back, and someone in the middle.
+    static SkyrimMod Plugin(Shape floor)
+    {
+        var mod = new SkyrimMod(Cell.ModKey, SkyrimRelease.SkyrimSE);
+        var cell = new Cell(Cell, SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+        foreach (var (door, to) in new[] { (Door, Other), (Other, Door) })
+            cell.Persistent.Add(new PlacedObject(door, SkyrimRelease.SkyrimSE) { Placement = new(), TeleportDestination = new() { Door = { FormKey = to }, Position = new(0, -300, 0) } });
+        cell.Persistent.Add(new PlacedNpc(FormKey.Factory("000804:Ours.esp"), SkyrimRelease.SkyrimSE) { Placement = new() { Position = new(0, -200, 0) } });
+        floor = floor with { Doors = [floor.Doors[0], new(floor.Doors[0].Face, Other)] };
+        var mesh = MeshRecords.New(FormKey.Factory("000802:Ours.esp"), Cell, floor);
+        cell.NavigationMeshes.Add(mesh);
+        foreach (var door in cell.Persistent.OfType<PlacedObject>()) door.NavigationDoorLink = new() { NavMesh = { FormKey = mesh.FormKey }, TeleportMarkerTriangle = (short)floor.Doors[0].Face };
+        var block = new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } };
+        mod.Cells.Records.Add(block);
+        mod.NavigationMeshInfoMaps.Add(new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE) { MapInfos = { DerivedFields.Info(mesh.FormKey, Cell, mesh.Data) } });
+        return mod;
+    }
+}

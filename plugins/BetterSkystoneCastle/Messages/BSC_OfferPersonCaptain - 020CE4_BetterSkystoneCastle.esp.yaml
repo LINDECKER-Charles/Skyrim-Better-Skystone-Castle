@@ -1,0 +1,22 @@
+FormKey: 020CE4:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonCaptain
+Description:
+  TargetLanguage: English
+  Value: >-
+    Trains me in the yard of the Guard House, up to the highest levels.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Captain of the Guard (Areas Varro)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

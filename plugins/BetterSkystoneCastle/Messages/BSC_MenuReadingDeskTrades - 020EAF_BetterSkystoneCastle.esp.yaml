@@ -1,0 +1,33 @@
+FormKey: 020EAF:BetterSkystoneCastle.esp
+EditorID: BSC_MenuReadingDeskTrades
+Description:
+  TargetLanguage: English
+  Value: What do I want to work on?
+Name:
+  TargetLanguage: English
+  Value: Reading Desk
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Smithing
+- Text:
+    TargetLanguage: English
+    Value: Alchemy
+- Text:
+    TargetLanguage: English
+    Value: Speech
+- Text:
+    TargetLanguage: English
+    Value: Lockpicking
+- Text:
+    TargetLanguage: English
+    Value: Pickpocket
+- Text:
+    TargetLanguage: English
+    Value: Sneak
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,43 @@
+FormKey: 020DC1:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast1
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Edmond Lavoie, enchanter
+
+    Rent 35, food and drink 15, tip up to 15 (gold per day). Gift: a soul gem.
+
+
+    Sigrunn, trapper
+
+    Rent 20, food and drink 20, tip up to 5 (gold per day). Gift: pelts, hides and tusks.
+
+
+    Swims-With-Lanterns, herbalist
+
+    Rent 20, food and drink 10, tip up to 5 (gold per day). Gift: common ingredients.
+Name:
+  TargetLanguage: English
+  Value: East Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Edmond Lavoie
+- Text:
+    TargetLanguage: English
+    Value: Sigrunn
+- Text:
+    TargetLanguage: English
+    Value: Swims-With-Lanterns
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

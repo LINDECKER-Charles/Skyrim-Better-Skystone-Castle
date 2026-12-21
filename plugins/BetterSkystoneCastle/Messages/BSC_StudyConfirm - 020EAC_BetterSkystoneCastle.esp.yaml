@@ -1,0 +1,24 @@
+FormKey: 020EAC:BetterSkystoneCastle.esp
+EditorID: BSC_StudyConfirm
+Description:
+  TargetLanguage: English
+  Value: >-
+    My level: %.0f
+
+    Price of the lesson: %.0f gold
+
+
+    The skill goes up by one point.
+Name:
+  TargetLanguage: English
+  Value: Lesson
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Learn
+- Text:
+    TargetLanguage: English
+    Value: Not now

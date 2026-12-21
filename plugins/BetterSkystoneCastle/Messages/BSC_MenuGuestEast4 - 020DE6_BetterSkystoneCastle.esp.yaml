@@ -1,0 +1,43 @@
+FormKey: 020DE6:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast4
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Ulagra gra-Mog, cook
+
+    Rent 20, food and drink 15, tip up to 5 (gold per day). Gift: prepared food.
+
+
+    Father Marius, priest
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: healing potions.
+
+
+    Hallfrid, beekeeper
+
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: honeycombs.
+Name:
+  TargetLanguage: English
+  Value: East Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Ulagra gra-Mog
+- Text:
+    TargetLanguage: English
+    Value: Father Marius
+- Text:
+    TargetLanguage: English
+    Value: Hallfrid
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

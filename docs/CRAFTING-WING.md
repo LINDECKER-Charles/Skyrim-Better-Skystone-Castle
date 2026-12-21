@@ -29,7 +29,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
-- **Merchants** are [hired](CASTLE-WORKS.md#merchants) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists.
+- **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists.
 
 ## The old workshop
 
@@ -74,7 +74,7 @@ away from the sorting chest.
 ## Limits
 
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
-- **No navmesh**: merchants stand behind their counter, and followers cannot walk in the wing until one is made in the Creation Kit.
+- The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
   the other.
 - An ingot of another mod lands in *Ingots*, and so does its ore: both usually carry the same vanilla keyword.

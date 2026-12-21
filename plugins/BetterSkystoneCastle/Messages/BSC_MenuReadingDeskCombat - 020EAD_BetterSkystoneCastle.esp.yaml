@@ -1,0 +1,33 @@
+FormKey: 020EAD:BetterSkystoneCastle.esp
+EditorID: BSC_MenuReadingDeskCombat
+Description:
+  TargetLanguage: English
+  Value: What do I want to work on?
+Name:
+  TargetLanguage: English
+  Value: Reading Desk
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: One-Handed
+- Text:
+    TargetLanguage: English
+    Value: Two-Handed
+- Text:
+    TargetLanguage: English
+    Value: Archery
+- Text:
+    TargetLanguage: English
+    Value: Block
+- Text:
+    TargetLanguage: English
+    Value: Light Armor
+- Text:
+    TargetLanguage: English
+    Value: Heavy Armor
+- Text:
+    TargetLanguage: English
+    Value: Leave

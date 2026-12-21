@@ -1,0 +1,8 @@
+FormKey: 020CF6:BetterSkystoneCastle.esp
+EditorID: BSC_PageServer
+Name:
+  TargetLanguage: English
+  Value: Server (Lielle Caria)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

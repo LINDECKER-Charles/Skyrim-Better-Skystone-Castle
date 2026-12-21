@@ -1,0 +1,22 @@
+FormKey: 020EE0:BetterSkystoneCastle.esp
+EditorID: BSC_EndContract
+Description:
+  TargetLanguage: English
+  Value: >-
+    End this contract?
+
+
+    What was paid is not given back. Hiring them again would cost %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Contract
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: End it
+- Text:
+    TargetLanguage: English
+    Value: Keep them

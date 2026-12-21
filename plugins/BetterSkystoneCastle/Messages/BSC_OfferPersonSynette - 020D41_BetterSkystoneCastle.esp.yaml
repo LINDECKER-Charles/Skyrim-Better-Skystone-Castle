@@ -1,0 +1,22 @@
+FormKey: 020D41:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonSynette
+Description:
+  TargetLanguage: English
+  Value: >-
+    Quick with a sword, and quicker with a knife. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Blade (Synette Stoine)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

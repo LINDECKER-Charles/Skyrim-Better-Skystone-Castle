@@ -1,0 +1,22 @@
+FormKey: 020D08:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonBard
+Description:
+  TargetLanguage: English
+  Value: >-
+    Plays on request in the Dining Hall. The guests of the castle pay a quarter more rent.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Bard (Cinia Adruin)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

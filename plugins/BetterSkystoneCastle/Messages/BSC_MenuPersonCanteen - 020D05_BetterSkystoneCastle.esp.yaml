@@ -1,0 +1,21 @@
+FormKey: 020D05:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonCanteen
+Description:
+  TargetLanguage: English
+  Value: Sells food and drink in the Guard House.
+Name:
+  TargetLanguage: English
+  Value: Canteen Keeper (Virene Desele)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,25 @@
+FormKey: 020EF8:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest23
+Description:
+  TargetLanguage: English
+  Value: >-
+    Torleik lives here.
+
+
+    Rent 20, food and drink 25, tip up to 5 (gold per day). Gift: ingots.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
+Name:
+  TargetLanguage: English
+  Value: East Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

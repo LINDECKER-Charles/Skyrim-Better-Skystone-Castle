@@ -10,7 +10,7 @@ collection et d'exposition, et agrégation de mods existants (chacun requis ou p
 
 > **Statut : pré-alpha.** Aucune release. Premier contenu : la [salle des collections](docs/mods/collections.md), une nouvelle pièce qui expose
 > ce que tu as trouvé dans six mods, plus une carte de tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
-> qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
+> qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
 > et la [checklist de publication](docs/nexus/go-public-checklist.md).
 
 ## Avis sur les permissions
@@ -28,10 +28,12 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Marchands et services** : biens généraux, forgeron, alchimiste, vendeur de sorts, livres, receleur, entraîneurs.
 - **Artisanat** : toutes les stations dans une [aile](docs/CRAFTING-WING.md), leurs matériaux à côté.
 - **Progression** : un château qui commence petit. Le joueur paie chaque section, embauche les marchands et achète les [décorations](docs/CASTLE-WORKS.md).
+- **Un château qui sert** : aucune salle n'est là pour faire joli. Une [maisonnée](docs/HOUSEHOLD.md) de 30 personnes à embaucher, des invités dans dix chambres, des lits pour vingt suivants,
+  des repas servis à table, entraînement, étude, expéditions, récoltes, une voiture à cheval et un émissaire pour les primes.
 - **Stockage** : un seul coffre qui trie tout dans les conteneurs de chaque salle.
 - **Collections** : expositions façon musée et patchs pour les mods de collectibles.
 - **Agrégation** : réutiliser les mods existants ; une page par mod dans [`docs/mods/`](docs/mods/README.md).
-- **Confort** : éclairage et décor corrigés, hub de portails, logement des suivants, arène, sanctuaires.
+- **Confort** : éclairage et décor corrigés, hub de portails, arène, sanctuaires.
 
 ## Prérequis
 
@@ -39,7 +41,7 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installé depuis Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Facultatif : les mods exposés dans la salle des collections, chacun avec [son patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat.
+- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat et pour le quartier VIP.
 - Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration.
 - Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
 
@@ -57,7 +59,7 @@ Copy-Item local.settings.example.json local.settings.json   # renseigner vos che
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Aile d'artisanat](docs/CRAFTING-WING.md) · [Travaux du château](docs/CASTLE-WORKS.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Guide du Creation Kit](docs/CREATION-KIT-GUIDE.fr.md) · [Roadmap](docs/ROADMAP.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Aile d'artisanat](docs/CRAFTING-WING.md) · [Travaux du château](docs/CASTLE-WORKS.md) · [Maisonnée](docs/HOUSEHOLD.md) · [SDK](docs/SDK.md) · [Workflow](docs/WORKFLOW.md) · [Guide du Creation Kit](docs/CREATION-KIT-GUIDE.fr.md) · [Roadmap](docs/ROADMAP.md) ·
 [Recherche : Skystone Castle](docs/research/skystone-castle.md) · [Recherche : fonctionnalités](docs/research/features.md) ·
 [Contribuer](.github/CONTRIBUTING.md)
 

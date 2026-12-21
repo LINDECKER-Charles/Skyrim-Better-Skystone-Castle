@@ -1,0 +1,21 @@
+FormKey: 020D30:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonStableHand
+Description:
+  TargetLanguage: English
+  Value: Keeps the carriage ready to take me to any hold.
+Name:
+  TargetLanguage: English
+  Value: Stable Hand (Larrius Rane)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,22 @@
+FormKey: 020CEB:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonChef
+Description:
+  TargetLanguage: English
+  Value: >-
+    Cooks the dishes I order in the kitchen. They take a server to reach the table.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Chef (Aren Scerius)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

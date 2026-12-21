@@ -1,0 +1,21 @@
+FormKey: 020CD1:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonStairGuard
+Description:
+  TargetLanguage: English
+  Value: A guard for the stairs and the upper floor of the keep, who sleeps in the Guard House once it is built.
+Name:
+  TargetLanguage: English
+  Value: Stair Guard (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

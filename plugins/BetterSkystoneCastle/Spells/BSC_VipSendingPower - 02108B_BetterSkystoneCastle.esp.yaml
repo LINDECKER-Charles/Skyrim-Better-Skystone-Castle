@@ -1,0 +1,18 @@
+FormKey: 02108B:BetterSkystoneCastle.esp
+EditorID: BSC_VipSendingPower
+Name:
+  TargetLanguage: English
+  Value: Send to the VIP Quarters
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: LesserPower
+CastType: FireAndForget
+Effects:
+- BaseEffect: 02108A:BetterSkystoneCastle.esp
+  Data:
+    Duration: 1

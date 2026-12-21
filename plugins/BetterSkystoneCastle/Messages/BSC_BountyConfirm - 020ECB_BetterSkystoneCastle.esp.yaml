@@ -1,0 +1,21 @@
+FormKey: 020ECB:BetterSkystoneCastle.esp
+EditorID: BSC_BountyConfirm
+Description:
+  TargetLanguage: English
+  Value: >-
+    Bounty: %.0f gold
+
+    The trip of the envoy: %.0f gold
+Name:
+  TargetLanguage: English
+  Value: Bounty Book
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Pay
+- Text:
+    TargetLanguage: English
+    Value: Not now

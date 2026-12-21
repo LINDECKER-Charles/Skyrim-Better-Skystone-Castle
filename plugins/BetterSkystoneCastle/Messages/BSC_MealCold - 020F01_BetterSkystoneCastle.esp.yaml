@@ -1,0 +1,7 @@
+FormKey: 020F01:BetterSkystoneCastle.esp
+EditorID: BSC_MealCold
+Description:
+  TargetLanguage: English
+  Value: The meal went cold, and the table was cleared.
+INAM: 0x00000000
+DisplayTime: 2

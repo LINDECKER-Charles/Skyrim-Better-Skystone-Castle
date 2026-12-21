@@ -1,0 +1,22 @@
+FormKey: 021089:BetterSkystoneCastle.esp
+EditorID: BSC_MenuVipRegister
+Description:
+  TargetLanguage: English
+  Value: >-
+    Beds taken: %.0f of %.0f.
+
+
+    Whoever has a bed here lives in this room while they do not follow me, and comes back to it each time we part ways. The plate of a bed ends the stay of its owner.
+Name:
+  TargetLanguage: English
+  Value: Register of the VIP Quarters
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Give a bed to my followers here
+- Text:
+    TargetLanguage: English
+    Value: Leave

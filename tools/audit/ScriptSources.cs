@@ -11,6 +11,7 @@ sealed class ScriptSources
     readonly Dictionary<string, string> parents = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> properties = new(StringComparer.OrdinalIgnoreCase);
     readonly List<(string Script, FormKey Record)> lookups = new();
+    readonly Dictionary<string, List<uint>> own = new(StringComparer.OrdinalIgnoreCase);
 
     public ScriptSources(string folder)
     {
@@ -22,10 +23,14 @@ sealed class ScriptSources
             properties[header.Groups[1].Value] = Regex.Matches(text, @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)([^\r\n]*)", Options)
                 .Where(m => !Regex.IsMatch(m.Groups[3].Value, "ReadOnly|Hidden", RegexOptions.IgnoreCase))
                 .ToDictionary(m => m.Groups[2].Value, m => m.Groups[1].Value, StringComparer.OrdinalIgnoreCase);
+            own[header.Groups[1].Value] = Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*BSC_Hall\.PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
                 .Select(m => (header.Groups[1].Value, new FormKey(ModKey.FromFileName(m.Groups[2].Value), Convert.ToUInt32(m.Groups[1].Value, 16)))));
         }
     }
+
+    /// <summary>FormID of the only record that a script looks up in the main plugin.</summary>
+    public uint LookedUp(string script) => own[script].Single();
 
     /// <summary>Records that a script looks up by FormID in a plugin named in full: no compiler checks them.</summary>
     public IReadOnlyList<(string Script, FormKey Record)> Lookups => lookups;

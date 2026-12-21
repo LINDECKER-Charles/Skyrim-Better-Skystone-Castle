@@ -1,0 +1,8 @@
+FormKey: 02108D:BetterSkystoneCastle.esp
+EditorID: BSC_VipLater
+Description:
+  TargetLanguage: English
+  Value: <Alias=Chosen> has a bed in the VIP Quarters, and will go there once we part ways.
+INAM: 0x00000000
+Quest: 020F05:BetterSkystoneCastle.esp
+DisplayTime: 2

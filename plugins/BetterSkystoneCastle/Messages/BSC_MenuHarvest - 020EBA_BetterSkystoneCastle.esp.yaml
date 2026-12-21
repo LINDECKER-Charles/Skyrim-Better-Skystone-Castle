@@ -1,0 +1,33 @@
+FormKey: 020EBA:BetterSkystoneCastle.esp
+EditorID: BSC_MenuHarvest
+Description:
+  TargetLanguage: English
+  Value: What should the gardener pick?
+Name:
+  TargetLanguage: English
+  Value: Garden Basket
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Vegetables
+- Text:
+    TargetLanguage: English
+    Value: Apples and berries
+- Text:
+    TargetLanguage: English
+    Value: Mountain flowers
+- Text:
+    TargetLanguage: English
+    Value: Mushrooms
+- Text:
+    TargetLanguage: English
+    Value: Wheat and garlic
+- Text:
+    TargetLanguage: English
+    Value: Nightshade and deathbell
+- Text:
+    TargetLanguage: English
+    Value: Leave

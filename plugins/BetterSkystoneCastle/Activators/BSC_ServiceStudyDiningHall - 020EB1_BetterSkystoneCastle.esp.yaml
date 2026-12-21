@@ -1,0 +1,13 @@
+FormKey: 020EB1:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceStudyDiningHall
+ObjectBounds:
+  First: -37, -36, -36
+  Second: 37, 36, 35
+Name:
+  TargetLanguage: English
+  Value: Reading Desk
+Model:
+  File: Lazz\BookSets\openbooknew24.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Study

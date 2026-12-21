@@ -1,0 +1,7 @@
+FormKey: 020EB9:BetterSkystoneCastle.esp
+EditorID: BSC_NotYetStudyGuardHouse
+Description:
+  TargetLanguage: English
+  Value: 'My arms are sore. Hours before the next lesson: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

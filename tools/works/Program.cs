@@ -40,6 +40,7 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     var keys = new FormKeyStore(keyFile, mod.ModKey);
     WorksWriter.Write(mod, keys, masters, patches);
 
+    UseNamesOf(masters, mod);
     mod.ModHeader.Description = "Better Skystone Castle: Collection Hall, Crafting Wing and construction of the castle. Requires Skystone Castle SE and SKSE64.";
     mod.ModHeader.Stats.NextFormID = keys.Next;
     mod.WriteToBinary(output, new BinaryWriteParameters
@@ -50,6 +51,14 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     keys.Save();
     Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.Next:X6}");
     return 0;
+}
+
+/// The castle does not write "HearthFires.esm" as the file is named. The game does not mind, but every link to it would change in the sources.
+static void UseNamesOf(List<ISkyrimModGetter> masters, SkyrimMod mod)
+{
+    var names = masters.ToDictionary(m => m.ModKey, m => m.ModKey);
+    var wrong = mod.EnumerateFormLinks().Where(l => !l.IsNull && names.TryGetValue(l.FormKey.ModKey, out var name) && name.Name != l.FormKey.ModKey.Name).Select(l => l.FormKey).Distinct();
+    mod.RemapLinks(wrong.ToDictionary(k => k, k => new FormKey(names[k.ModKey], k.ID)));
 }
 
 static int Compare(List<ISkyrimModGetter> masters, string before, string after)

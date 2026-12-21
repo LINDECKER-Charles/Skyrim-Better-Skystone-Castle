@@ -1,0 +1,43 @@
+FormKey: 020D9D:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest3
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Corentin Montclair, bard
+
+    Rent 20, food and drink 20, tip up to 10 (gold per day). Gift: a book of songs and tales.
+
+
+    Nirelle, alchemist
+
+    Rent 30, food and drink 10, tip up to 10 (gold per day). Gift: uncommon ingredients.
+
+
+    Holgar, farmer
+
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: a crate of vegetables.
+Name:
+  TargetLanguage: English
+  Value: West Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Corentin Montclair
+- Text:
+    TargetLanguage: English
+    Value: Nirelle
+- Text:
+    TargetLanguage: English
+    Value: Holgar
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

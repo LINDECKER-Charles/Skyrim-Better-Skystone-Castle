@@ -1,0 +1,15 @@
+FormKey: 020ED4:BetterSkystoneCastle.esp
+EditorID: BSC_LootBandits
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0B420A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 60

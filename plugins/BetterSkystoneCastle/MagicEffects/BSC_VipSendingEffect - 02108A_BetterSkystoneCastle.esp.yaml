@@ -1,0 +1,23 @@
+FormKey: 02108A:BetterSkystoneCastle.esp
+EditorID: BSC_VipSendingEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_VipSending
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: House
+      Object: 020F05:BetterSkystoneCastle.esp
+Name:
+  TargetLanguage: English
+  Value: Send to the VIP Quarters
+Flags:
+- NoMagnitude
+- NoArea
+- NoHitEffect
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+Description:
+  TargetLanguage: English
+  Value: The follower in front of me goes to the VIP Quarters of Skystone Castle. With nobody in front of me, all my followers who stand around do.

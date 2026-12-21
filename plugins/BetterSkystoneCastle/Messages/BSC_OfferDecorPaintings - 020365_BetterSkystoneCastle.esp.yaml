@@ -1,0 +1,25 @@
+FormKey: 020365:BetterSkystoneCastle.esp
+EditorID: BSC_OfferDecorPaintings
+Description:
+  TargetLanguage: English
+  Value: >-
+    Paintings, maps, skulls and arms to look at.
+
+
+    Once yours, this ledger changes them in the whole castle at once.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Paintings and trophies
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

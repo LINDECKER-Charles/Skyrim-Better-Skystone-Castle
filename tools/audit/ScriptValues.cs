@@ -24,6 +24,10 @@ static class ScriptValues
     public static IReadOnlyList<string> Texts(this IScriptEntryGetter script, string property) =>
         Property<IScriptStringListPropertyGetter>(script, property)?.Data.ToList() ?? new();
 
+    /// <summary>Number of either type. 0 when it is left to its default.</summary>
+    public static float Number(this IScriptEntryGetter script, string property) =>
+        Property<IScriptIntPropertyGetter>(script, property)?.Data ?? Property<IScriptFloatPropertyGetter>(script, property)?.Data ?? 0;
+
     public static string Title(this IScriptEntryGetter script) => Property<IScriptStringPropertyGetter>(script, "Title")?.Data;
 
     public static int Price(this IScriptEntryGetter script) => Property<IScriptIntPropertyGetter>(script, "Price")?.Data ?? 0;

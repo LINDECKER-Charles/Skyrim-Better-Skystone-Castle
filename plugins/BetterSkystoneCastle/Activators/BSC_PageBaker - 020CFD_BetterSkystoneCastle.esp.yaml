@@ -1,0 +1,8 @@
+FormKey: 020CFD:BetterSkystoneCastle.esp
+EditorID: BSC_PageBaker
+Name:
+  TargetLanguage: English
+  Value: Baker (Arielle Dralor)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

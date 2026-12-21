@@ -1,0 +1,13 @@
+FormKey: 020EC7:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceCarriageStables
+ObjectBounds:
+  First: -37, -36, -36
+  Second: 37, 36, 35
+Name:
+  TargetLanguage: English
+  Value: Carriage Book
+Model:
+  File: Lazz\BookSets\openbooknew17.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

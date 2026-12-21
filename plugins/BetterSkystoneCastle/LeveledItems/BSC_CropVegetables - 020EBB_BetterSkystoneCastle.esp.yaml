@@ -1,0 +1,31 @@
+FormKey: 020EBB:BetterSkystoneCastle.esp
+EditorID: BSC_CropVegetables
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 064B3F:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 064B41:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 064B40:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 0669A5:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 064B42:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 10D666:Skyrim.esm
+    Count: 2

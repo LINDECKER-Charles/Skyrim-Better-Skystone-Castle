@@ -1,0 +1,3345 @@
+FormKey: 020340:BetterSkystoneCastle.esp
+EditorID: BSC_Showroom
+Name:
+  TargetLanguage: English
+  Value: Skystone Showroom
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogFar: 12000
+  DirectionalRotationZ: 90
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00594B3B'
+    DirectionalXMinus: '#00484B36'
+    DirectionalYPlus: '#00514E39'
+    DirectionalYMinus: '#00514739'
+    DirectionalZPlus: '#00262319'
+    DirectionalZMinus: '#007B7258'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+NavigationMeshes:
+- FormKey: 021095:BetterSkystoneCastle.esp
+  IsCompressed: True
+  MajorRecordFlagsRaw: 262144
+  SkyrimMajorRecordFlags:
+  - Compressed
+  Data:
+    Parent:
+      MutagenObjectType: CellNavmeshParent
+      Parent: 020340:BetterSkystoneCastle.esp
+    Vertices:
+    - 8099.028, 7875.972, -1.9073486E-06
+    - 8285.027, 7875.972, 0
+    - 8285.027, 7851.972, 0
+    - 8294.027, 7839.972, 0
+    - 8363.027, 7836.972, 0
+    - 8363.027, 7506.972, 1.9073486E-06
+    - 8342.027, 7503.972, 0
+    - 8333.027, 7491.972, 0
+    - 8333.027, 7476.972, 0
+    - 8315.027, 7476.972, 0
+    - 8303.027, 7467.972, 0
+    - 8300.027, 7440.972, -1.9073486E-06
+    - 8084.028, 7440.972, -1.9073486E-06
+    - 8084.028, 7461.972, -1.9073486E-06
+    - 8075.028, 7473.972, -1.9073486E-06
+    - 8051.028, 7476.972, -1.9073486E-06
+    - 8051.028, 7491.972, 0
+    - 8042.028, 7503.972, 0
+    - 8018.028, 7506.972, 0
+    - 8018.028, 7836.972, 0
+    - 8084.028, 7836.972, 0
+    - 8099.028, 7851.972, -1.9073486E-06
+    - 8099.028, 7995.972, -1.9073486E-06
+    - 8285.027, 7995.972, 0
+    - 8099.028, 8019.972, 0
+    - 8090.028, 8031.972, 0
+    - 8036.028, 8034.972, 1.9073486E-06
+    - 8033.028, 8088.972, 1.9073486E-06
+    - 8054.028, 8565.973, 1.876709
+    - 8072.028, 8562.973, 1.876709
+    - 8084.028, 8568.973, 1.876709
+    - 8108.028, 8583.973, 1.876709
+    - 8120.028, 8604.973, 1.876709
+    - 8264.027, 8604.973, 1.876709
+    - 8267.027, 8592.973, 1.876709
+    - 8285.027, 8577.973, 1.876709
+    - 8312.027, 8562.973, 1.876709
+    - 8330.027, 8565.973, 1.876709
+    - 8351.027, 8088.972, 0
+    - 8348.027, 8034.972, 1.9073486E-06
+    - 8294.027, 8031.972, 0
+    - 8285.027, 8019.972, -1.9073486E-06
+    - 7649.028, 8811.973, 0
+    - 7646.028, 8082.972, 0
+    - 7586.028, 8079.972, 0
+    - 7577.028, 8067.972, 0
+    - 7577.028, 8019.972, 0
+    - 7523.028, 8019.972, 0
+    - 7523.028, 8085.972, 0
+    - 7508.028, 8100.972, 0
+    - 7340.028, 8100.972, 1.9073486E-06
+    - 7325.028, 8085.972, 1.9073486E-06
+    - 7325.028, 8070.972, 0
+    - 7310.028, 8085.972, 1.9073486E-06
+    - 7295.028, 8088.972, 1.9073486E-06
+    - 7271.028, 8067.972, 0
+    - 7253.028, 8082.972, 1.9073486E-06
+    - 7079.028, 8082.972, 1.9073486E-06
+    - 7064.028, 8067.972, 0
+    - 7052.028, 8085.972, 0
+    - 7034.028, 8088.972, 0
+    - 6995.028, 8055.972, 0
+    - 6995.028, 8349.973, 0
+    - 7139.028, 8346.973, -1.9073486E-06
+    - 7154.028, 8361.973, -1.9073486E-06
+    - 7154.028, 8535.973, 0
+    - 7136.028, 8550.973, 0
+    - 7130.028, 8577.973, 0
+    - 7109.028, 8592.973, 0
+    - 7085.028, 8592.973, 0
+    - 7067.028, 8577.973, 0
+    - 7061.028, 8547.973, 0
+    - 6995.028, 8547.973, 0
+    - 6995.028, 8859.973, 0
+    - 7004.028, 8862.973, 0
+    - 7013.028, 8877.973, 0
+    - 7103.028, 8877.973, 0
+    - 7103.028, 8826.973, 0
+    - 7112.028, 8814.973, 0
+    - 7217.028, 8811.973, 0
+    - 7232.028, 8826.973, 0
+    - 7232.028, 8877.973, 0
+    - 7325.028, 8877.973, 0
+    - 7325.028, 8811.973, 0
+    - 7340.028, 8796.973, 0
+    - 7508.028, 8796.973, 0
+    - 7523.028, 8811.973, 0
+    - 7523.028, 8877.973, 0
+    - 7616.028, 8877.973, 0
+    - 7616.028, 8826.973, 0
+    - 7631.028, 8811.973, 0
+    - 7736.028, 8814.973, 0
+    - 7745.028, 8826.973, 0
+    - 7745.028, 8877.973, 0
+    - 7838.028, 8877.973, 0
+    - 7838.028, 8811.973, 0
+    - 7853.028, 8796.973, 0
+    - 8015.028, 8796.973, 0
+    - 8015.028, 8760.973, 0
+    - 7976.028, 8739.973, 0
+    - 7964.028, 8724.973, 0
+    - 7964.028, 8712.973, 0
+    - 8042.028, 8577.973, 1.876709
+    - 8024.028, 8097.972, 1.9073486E-06
+    - 7850.028, 8100.972, 0
+    - 7835.028, 8085.972, 0
+    - 7835.028, 8019.972, 0
+    - 7781.028, 8019.972, 0
+    - 7781.028, 8067.972, 0
+    - 7766.028, 8082.972, 0
+    - 9047.027, 8097.972, -1.9073486E-06
+    - 9203.027, 8331.973, 1.9073486E-06
+    - 9215.027, 8319.973, 1.9073486E-06
+    - 9236.027, 8316.973, 1.9073486E-06
+    - 9239.027, 8298.973, 1.9073486E-06
+    - 9266.027, 8277.973, 1.9073486E-06
+    - 9263.027, 8082.972, -1.9073486E-06
+    - 9167.027, 8082.972, -1.9073486E-06
+    - 9152.027, 8067.972, 0
+    - 9152.027, 8019.972, 0
+    - 9059.027, 8019.972, 0
+    - 9059.027, 8085.972, -1.9073486E-06
+    - 9290.027, 8280.973, 1.9073486E-06
+    - 9305.027, 8292.973, 1.9073486E-06
+    - 9314.027, 8310.973, 1.9073486E-06
+    - 9311.027, 8325.973, 1.9073486E-06
+    - 9326.027, 8334.973, 1.9073486E-06
+    - 9329.027, 8346.973, 0
+    - 9389.027, 8346.973, 0
+    - 9389.027, 8034.972, 0
+    - 9374.027, 8025.972, -1.9073486E-06
+    - 9374.027, 8019.972, 0
+    - 9281.027, 8019.972, 0
+    - 9281.027, 8067.972, 0
+    - 8360.027, 8097.972, 0
+    - 8342.027, 8577.973, 1.876709
+    - 8420.027, 8712.973, 0
+    - 8420.027, 8724.973, 0
+    - 8408.027, 8739.973, 0
+    - 8369.027, 8760.973, 1.9073486E-06
+    - 8369.027, 8796.973, 1.9073486E-06
+    - 8534.027, 8796.973, 0
+    - 8549.027, 8811.973, 1.9073486E-06
+    - 8549.027, 8877.973, 0
+    - 8639.027, 8877.973, 0
+    - 8639.027, 8826.973, 0
+    - 8648.027, 8814.973, 1.9073486E-06
+    - 8732.027, 8811.973, 1.9073486E-06
+    - 8732.027, 8082.972, 0
+    - 8654.027, 8082.972, 0
+    - 8639.027, 8067.972, 0
+    - 8636.027, 8040.972, 0
+    - 8627.027, 8049.972, 0
+    - 8546.027, 8049.972, 0
+    - 8546.027, 8085.972, 0
+    - 8531.027, 8100.972, 0
+    - 8753.027, 8811.973, 1.9073486E-06
+    - 8765.027, 8820.973, 0
+    - 8768.027, 8865.973, 0
+    - 8774.027, 8877.973, 0
+    - 8861.027, 8877.973, 0
+    - 8861.027, 8811.973, 1.9073486E-06
+    - 8876.027, 8796.973, 1.9073486E-06
+    - 9020.027, 8796.973, 0
+    - 9035.027, 8754.973, 0
+    - 9050.027, 8742.973, 0
+    - 9095.027, 8730.973, 0
+    - 9128.027, 8745.973, 0
+    - 9206.027, 8535.973, 0
+    - 9203.027, 8508.973, 0
+    - 9218.027, 8490.973, 0
+    - 9230.027, 8487.973, 0
+    - 9230.027, 8397.973, 0
+    - 9236.027, 8388.973, 0
+    - 9221.027, 8388.973, 1.9073486E-06
+    - 9200.027, 8373.973, 1.9073486E-06
+    - 9194.027, 8343.973, 1.9073486E-06
+    - 8876.027, 8100.972, 1.9073486E-06
+    - 8861.027, 8085.972, 0
+    - 8861.027, 8049.972, 0
+    - 8780.027, 8049.972, 0
+    - 8771.027, 8040.972, 0
+    - 8765.027, 8073.972, 0
+    - 8753.027, 8082.972, 0
+    - 9143.027, 8760.973, 0
+    - 9260.027, 8598.973, 0
+    - 9257.027, 8568.973, 0
+    - 9266.027, 8556.973, 0
+    - 9260.027, 8544.973, 0
+    - 9254.027, 8541.973, 0
+    - 9245.027, 8550.973, 0
+    - 9224.027, 8550.973, 0
+    - 9158.027, 8793.973, 0
+    - 9143.027, 8841.973, 0
+    - 9131.027, 8853.973, 0
+    - 9098.027, 8868.973, 0
+    - 9080.027, 8868.973, 0
+    - 9059.027, 8859.973, 0
+    - 9059.027, 8874.973, 0
+    - 9152.027, 8874.973, 0
+    - 9152.027, 8826.973, 0
+    - 9167.027, 8811.973, 0
+    - 9302.027, 8814.973, 0
+    - 9302.027, 8787.973, 0
+    - 9317.027, 8772.973, 0
+    - 9389.027, 8772.973, 0
+    - 9389.027, 8547.973, 0
+    - 9332.027, 8547.973, 0
+    - 9320.027, 8562.973, 0
+    - 9326.027, 8571.973, 0
+    - 9326.027, 8592.973, 0
+    - 9302.027, 8616.973, 0
+    - 9281.027, 8616.973, 0
+    - 8027.028, 8799.973, 0
+    - 8036.028, 8811.973, 1.9073486E-06
+    - 8036.028, 8877.973, -1.9073486E-06
+    - 8102.028, 8880.973, 0
+    - 8348.027, 8877.973, -1.9073486E-06
+    - 8348.027, 8811.973, 1.9073486E-06
+    - 8357.027, 8799.973, 1.9073486E-06
+    - 8357.027, 8760.973, 1.9073486E-06
+    - 8342.027, 8748.973, 1.9073486E-06
+    - 8042.028, 8748.973, 0
+    - 8027.028, 8760.973, 0
+    Triangles:
+    - Vertices: 7, 9, 8
+      EdgeLink_0_1: 2
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 14, 16, 15
+      EdgeLink_0_1: 3
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 6, 9, 7
+      EdgeLink_0_1: 14
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 14, 17, 16
+      EdgeLink_0_1: 4
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1
+      Flags:
+      - Found
+    - Vertices: 17, 14, 6
+      EdgeLink_0_1: 3
+      EdgeLink_1_2: 14
+      EdgeLink_2_0: 13
+      Flags:
+      - Found
+    - Vertices: 0, 2, 1
+      EdgeLink_0_1: 6
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 21
+      Flags:
+      - Found
+    - Vertices: 21, 2, 0
+      EdgeLink_0_1: 7
+      EdgeLink_1_2: 5
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 21, 3, 2
+      EdgeLink_0_1: 8
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 6
+      Flags:
+      - Found
+    - Vertices: 20, 3, 21
+      EdgeLink_0_1: 18
+      EdgeLink_1_2: 7
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 11, 13, 12
+      EdgeLink_0_1: 10
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 10, 13, 11
+      EdgeLink_0_1: 11
+      EdgeLink_1_2: 9
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 10, 14, 13
+      EdgeLink_0_1: 12
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 10
+      Flags:
+      - Found
+    - Vertices: 10, 9, 14
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 14
+      EdgeLink_2_0: 11
+      Flags:
+      - Found
+    - Vertices: 17, 6, 20
+      EdgeLink_0_1: 4
+      EdgeLink_1_2: 18
+      EdgeLink_2_0: 17
+      Flags:
+      - Found
+    - Vertices: 14, 9, 6
+      EdgeLink_0_1: 12
+      EdgeLink_1_2: 2
+      EdgeLink_2_0: 4
+      Flags:
+      - Found
+    - Vertices: 5, 4, 6
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 19
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 17, 19, 18
+      EdgeLink_0_1: 17
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 17, 20, 19
+      EdgeLink_0_1: 13
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 16
+      Flags:
+      - Found
+    - Vertices: 6, 3, 20
+      EdgeLink_0_1: 19
+      EdgeLink_1_2: 8
+      EdgeLink_2_0: 13
+      Flags:
+      - Door
+      - Found
+    - Vertices: 4, 3, 6
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 18
+      EdgeLink_2_0: 15
+      Flags:
+      - Found
+    - Vertices: 22, 1, 23
+      EdgeLink_0_1: 21
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 27
+      Flags:
+      - Found
+    - Vertices: 22, 0, 1
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 5
+      EdgeLink_2_0: 20
+      Flags:
+      - Found
+    - Vertices: 25, 27, 26
+      EdgeLink_0_1: 35
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 38, 40, 39
+      EdgeLink_0_1: 34
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 32, 34, 33
+      EdgeLink_0_1: 25
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 225
+      Flags:
+      - Found
+    - Vertices: 31, 34, 32
+      EdgeLink_0_1: 26
+      EdgeLink_1_2: 24
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 31, 35, 34
+      EdgeLink_0_1: 30
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 25
+      Flags:
+      - Found
+    - Vertices: 41, 22, 23
+      EdgeLink_0_1: 28
+      EdgeLink_1_2: 20
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 41, 24, 22
+      EdgeLink_0_1: 29
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 27
+      Flags:
+      - Found
+    - Vertices: 40, 24, 41
+      EdgeLink_0_1: 31
+      EdgeLink_1_2: 28
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 30, 35, 31
+      EdgeLink_0_1: 33
+      EdgeLink_1_2: 26
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 40, 25, 24
+      EdgeLink_0_1: 34
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 29
+      Flags:
+      - Found
+    - Vertices: 29, 36, 30
+      EdgeLink_0_1: 38
+      EdgeLink_1_2: 33
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 36, 35, 30
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 30
+      EdgeLink_2_0: 32
+      Flags:
+      - Found
+    - Vertices: 38, 25, 40
+      EdgeLink_0_1: 35
+      EdgeLink_1_2: 31
+      EdgeLink_2_0: 23
+      Flags:
+      - Found
+    - Vertices: 38, 27, 25
+      EdgeLink_0_1: 39
+      EdgeLink_1_2: 22
+      EdgeLink_2_0: 34
+      Flags:
+      - Found
+    - Vertices: 28, 103, 29
+      EdgeLink_0_1: 103
+      EdgeLink_1_2: 38
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 36, 103, 134
+      EdgeLink_0_1: 38
+      EdgeLink_1_2: 179
+      EdgeLink_2_0: 181
+      Flags:
+      - Found
+    - Vertices: 29, 103, 36
+      EdgeLink_0_1: 36
+      EdgeLink_1_2: 37
+      EdgeLink_2_0: 32
+      Flags:
+      - Found
+    - Vertices: 27, 38, 134
+      EdgeLink_0_1: 35
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 179
+      Flags:
+      - Found
+    - Vertices: 51, 53, 52
+      EdgeLink_0_1: 42
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 57, 59, 58
+      EdgeLink_0_1: 44
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 51, 50, 53
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 45
+      EdgeLink_2_0: 40
+      Flags:
+      - Found
+    - Vertices: 54, 56, 55
+      EdgeLink_0_1: 78
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 57, 63, 59
+      EdgeLink_0_1: 68
+      EdgeLink_1_2: 77
+      EdgeLink_2_0: 41
+      Flags:
+      - Found
+    - Vertices: 50, 54, 53
+      EdgeLink_0_1: 52
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 42
+      Flags:
+      - Found
+    - Vertices: 65, 67, 66
+      EdgeLink_0_1: 76
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 45, 47, 46
+      EdgeLink_0_1: 48
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 45, 48, 47
+      EdgeLink_0_1: 49
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 47
+      Flags:
+      - Found
+    - Vertices: 44, 48, 45
+      EdgeLink_0_1: 51
+      EdgeLink_1_2: 48
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 70, 72, 71
+      EdgeLink_0_1: 72
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 44, 49, 48
+      EdgeLink_0_1: 66
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 49
+      Flags:
+      - Found
+    - Vertices: 50, 64, 54
+      EdgeLink_0_1: 81
+      EdgeLink_1_2: 79
+      EdgeLink_2_0: 45
+      Flags:
+      - Found
+    - Vertices: 74, 77, 75
+      EdgeLink_0_1: 62
+      EdgeLink_1_2: 55
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 69, 73, 70
+      EdgeLink_0_1: 73
+      EdgeLink_1_2: 72
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 77, 76, 75
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 53
+      Flags:
+      - Found
+    - Vertices: 80, 82, 81
+      EdgeLink_0_1: 57
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 80, 83, 82
+      EdgeLink_0_1: 60
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 56
+      Flags:
+      - Found
+    - Vertices: 87, 89, 88
+      EdgeLink_0_1: 59
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 86, 89, 87
+      EdgeLink_0_1: 61
+      EdgeLink_1_2: 58
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 79, 83, 80
+      EdgeLink_0_1: 63
+      EdgeLink_1_2: 57
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 86, 90, 89
+      EdgeLink_0_1: 64
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 59
+      Flags:
+      - Found
+    - Vertices: 73, 77, 74
+      EdgeLink_0_1: 65
+      EdgeLink_1_2: 53
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 79, 84, 83
+      EdgeLink_0_1: 80
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 60
+      Flags:
+      - Found
+    - Vertices: 85, 90, 86
+      EdgeLink_0_1: 84
+      EdgeLink_1_2: 61
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 73, 78, 77
+      EdgeLink_0_1: 73
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 62
+      Flags:
+      - Found
+    - Vertices: 43, 49, 44
+      EdgeLink_0_1: 85
+      EdgeLink_1_2: 51
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 65, 49, 85
+      EdgeLink_0_1: 83
+      EdgeLink_1_2: 84
+      EdgeLink_2_0: 82
+      Flags:
+      - Found
+    - Vertices: 56, 63, 57
+      EdgeLink_0_1: 78
+      EdgeLink_1_2: 44
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 78, 68, 79
+      EdgeLink_0_1: 74
+      EdgeLink_1_2: 75
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 60, 62, 61
+      EdgeLink_0_1: 71
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 60, 63, 62
+      EdgeLink_0_1: 77
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 70
+      Flags:
+      - Found
+    - Vertices: 73, 72, 70
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 50
+      EdgeLink_2_0: 54
+      Flags:
+      - Found
+    - Vertices: 69, 78, 73
+      EdgeLink_0_1: 74
+      EdgeLink_1_2: 65
+      EdgeLink_2_0: 54
+      Flags:
+      - Found
+    - Vertices: 68, 78, 69
+      EdgeLink_0_1: 69
+      EdgeLink_1_2: 73
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 68, 67, 79
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 80
+      EdgeLink_2_0: 69
+      Flags:
+      - Found
+    - Vertices: 65, 84, 67
+      EdgeLink_0_1: 82
+      EdgeLink_1_2: 80
+      EdgeLink_2_0: 46
+      Flags:
+      - Found
+    - Vertices: 63, 60, 59
+      EdgeLink_0_1: 71
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 44
+      Flags:
+      - Found
+    - Vertices: 56, 54, 63
+      EdgeLink_0_1: 43
+      EdgeLink_1_2: 79
+      EdgeLink_2_0: 68
+      Flags:
+      - Found
+    - Vertices: 54, 64, 63
+      EdgeLink_0_1: 52
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 78
+      Flags:
+      - Found
+    - Vertices: 84, 79, 67
+      EdgeLink_0_1: 63
+      EdgeLink_1_2: 75
+      EdgeLink_2_0: 76
+      Flags:
+      - Found
+    - Vertices: 49, 64, 50
+      EdgeLink_0_1: 83
+      EdgeLink_1_2: 52
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 65, 85, 84
+      EdgeLink_0_1: 67
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 76
+      Flags:
+      - Found
+    - Vertices: 49, 65, 64
+      EdgeLink_0_1: 67
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 81
+      Flags:
+      - Found
+    - Vertices: 85, 49, 90
+      EdgeLink_0_1: 67
+      EdgeLink_1_2: 85
+      EdgeLink_2_0: 64
+      Flags:
+      - Found
+    - Vertices: 49, 43, 90
+      EdgeLink_0_1: 66
+      EdgeLink_1_2: 86
+      EdgeLink_2_0: 84
+      Flags:
+      - Found
+    - Vertices: 43, 42, 90
+      EdgeLink_0_1: 104
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 85
+      Flags:
+      - Found
+    - Vertices: 97, 99, 98
+      EdgeLink_0_1: 92
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 212
+      Flags:
+      - Found
+    - Vertices: 106, 108, 107
+      EdgeLink_0_1: 89
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 105, 108, 106
+      EdgeLink_0_1: 90
+      EdgeLink_1_2: 88
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 105, 109, 108
+      EdgeLink_0_1: 91
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 89
+      Flags:
+      - Found
+    - Vertices: 104, 109, 105
+      EdgeLink_0_1: 100
+      EdgeLink_1_2: 90
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 97, 96, 99
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 97
+      EdgeLink_2_0: 87
+      Flags:
+      - Found
+    - Vertices: 92, 94, 93
+      EdgeLink_0_1: 94
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 92, 95, 94
+      EdgeLink_0_1: 95
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 93
+      Flags:
+      - Found
+    - Vertices: 91, 95, 92
+      EdgeLink_0_1: 96
+      EdgeLink_1_2: 94
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 91, 96, 95
+      EdgeLink_0_1: 101
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 95
+      Flags:
+      - Found
+    - Vertices: 96, 100, 99
+      EdgeLink_0_1: 98
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 92
+      Flags:
+      - Found
+    - Vertices: 96, 101, 100
+      EdgeLink_0_1: 101
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 97
+      Flags:
+      - Found
+    - Vertices: 42, 102, 91
+      EdgeLink_0_1: 104
+      EdgeLink_1_2: 102
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 104, 102, 109
+      EdgeLink_0_1: 178
+      EdgeLink_1_2: 105
+      EdgeLink_2_0: 91
+      Flags:
+      - Found
+    - Vertices: 96, 91, 101
+      EdgeLink_0_1: 96
+      EdgeLink_1_2: 102
+      EdgeLink_2_0: 98
+      Flags:
+      - Found
+    - Vertices: 91, 102, 101
+      EdgeLink_0_1: 99
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 101
+      Flags:
+      - Found
+    - Vertices: 103, 28, 104
+      EdgeLink_0_1: 36
+      EdgeLink_1_2: 178
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 43, 102, 42
+      EdgeLink_0_1: 105
+      EdgeLink_1_2: 99
+      EdgeLink_2_0: 86
+      Flags:
+      - Found
+    - Vertices: 102, 43, 109
+      EdgeLink_0_1: 104
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 100
+      Flags:
+      - Found
+    - Vertices: 112, 114, 113
+      EdgeLink_0_1: 113
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 118, 120, 119
+      EdgeLink_0_1: 108
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 118, 121, 120
+      EdgeLink_0_1: 109
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 107
+      Flags:
+      - Found
+    - Vertices: 117, 121, 118
+      EdgeLink_0_1: 110
+      EdgeLink_1_2: 108
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 117, 110, 121
+      EdgeLink_0_1: 115
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 109
+      Flags:
+      - Found
+    - Vertices: 116, 115, 117
+      EdgeLink_0_1: 125
+      EdgeLink_1_2: 112
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 115, 114, 117
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 113
+      EdgeLink_2_0: 111
+      Flags:
+      - Found
+    - Vertices: 114, 112, 117
+      EdgeLink_0_1: 106
+      EdgeLink_1_2: 115
+      EdgeLink_2_0: 112
+      Flags:
+      - Found
+    - Vertices: 111, 110, 112
+      EdgeLink_0_1: 171
+      EdgeLink_1_2: 115
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 110, 117, 112
+      EdgeLink_0_1: 110
+      EdgeLink_1_2: 113
+      EdgeLink_2_0: 114
+      Flags:
+      - Found
+    - Vertices: 124, 126, 125
+      EdgeLink_0_1: 118
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 126, 128, 127
+      EdgeLink_0_1: 118
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 124, 128, 126
+      EdgeLink_0_1: 120
+      EdgeLink_1_2: 117
+      EdgeLink_2_0: 116
+      Flags:
+      - Found
+    - Vertices: 130, 132, 131
+      EdgeLink_0_1: 121
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 123, 128, 124
+      EdgeLink_0_1: 126
+      EdgeLink_1_2: 118
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 130, 133, 132
+      EdgeLink_0_1: 122
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 119
+      Flags:
+      - Found
+    - Vertices: 129, 133, 130
+      EdgeLink_0_1: 124
+      EdgeLink_1_2: 121
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 122, 129, 123
+      EdgeLink_0_1: 124
+      EdgeLink_1_2: 126
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 129, 122, 133
+      EdgeLink_0_1: 123
+      EdgeLink_1_2: 127
+      EdgeLink_2_0: 122
+      Flags:
+      - Found
+    - Vertices: 116, 122, 115
+      EdgeLink_0_1: 127
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 111
+      Flags:
+      - Found
+    - Vertices: 129, 128, 123
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 120
+      EdgeLink_2_0: 123
+      Flags:
+      - Found
+    - Vertices: 122, 116, 133
+      EdgeLink_0_1: 125
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 124
+      Flags:
+      - Found
+    - Vertices: 150, 152, 151
+      EdgeLink_0_1: 132
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 138, 140, 139
+      EdgeLink_0_1: 139
+      EdgeLink_1_2: 211
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 137, 141, 138
+      EdgeLink_0_1: 140
+      EdgeLink_1_2: 139
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 152, 154, 153
+      EdgeLink_0_1: 132
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 150, 154, 152
+      EdgeLink_0_1: 136
+      EdgeLink_1_2: 131
+      EdgeLink_2_0: 128
+      Flags:
+      - Found
+    - Vertices: 143, 145, 144
+      EdgeLink_0_1: 134
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 142, 145, 143
+      EdgeLink_0_1: 135
+      EdgeLink_1_2: 133
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 142, 146, 145
+      EdgeLink_0_1: 137
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 134
+      Flags:
+      - Found
+    - Vertices: 149, 154, 150
+      EdgeLink_0_1: 138
+      EdgeLink_1_2: 132
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 141, 146, 142
+      EdgeLink_0_1: 141
+      EdgeLink_1_2: 135
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 149, 155, 154
+      EdgeLink_0_1: 147
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 136
+      Flags:
+      - Found
+    - Vertices: 141, 140, 138
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 129
+      EdgeLink_2_0: 130
+      Flags:
+      - Found
+    - Vertices: 136, 141, 137
+      EdgeLink_0_1: 141
+      EdgeLink_1_2: 130
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 141, 136, 146
+      EdgeLink_0_1: 140
+      EdgeLink_1_2: 143
+      EdgeLink_2_0: 137
+      Flags:
+      - Found
+    - Vertices: 148, 147, 149
+      EdgeLink_0_1: 163
+      EdgeLink_1_2: 146
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 136, 135, 146
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 144
+      EdgeLink_2_0: 141
+      Flags:
+      - Found
+    - Vertices: 135, 147, 146
+      EdgeLink_0_1: 146
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 143
+      Flags:
+      - Found
+    - Vertices: 135, 37, 155
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 180
+      EdgeLink_2_0: 147
+      Flags:
+      - Found
+    - Vertices: 147, 135, 149
+      EdgeLink_0_1: 144
+      EdgeLink_1_2: 147
+      EdgeLink_2_0: 142
+      Flags:
+      - Found
+    - Vertices: 135, 155, 149
+      EdgeLink_0_1: 145
+      EdgeLink_1_2: 138
+      EdgeLink_2_0: 146
+      Flags:
+      - Found
+    - Vertices: 172, 174, 173
+      EdgeLink_0_1: 150
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 180, 182, 181
+      EdgeLink_0_1: 154
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 172, 170, 174
+      EdgeLink_0_1: 153
+      EdgeLink_1_2: 162
+      EdgeLink_2_0: 148
+      Flags:
+      - Found
+    - Vertices: 157, 161, 158
+      EdgeLink_0_1: 158
+      EdgeLink_1_2: 157
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 178, 180, 179
+      EdgeLink_0_1: 154
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 170, 172, 171
+      EdgeLink_0_1: 150
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 178, 182, 180
+      EdgeLink_0_1: 155
+      EdgeLink_1_2: 149
+      EdgeLink_2_0: 152
+      Flags:
+      - Found
+    - Vertices: 178, 183, 182
+      EdgeLink_0_1: 161
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 154
+      Flags:
+      - Found
+    - Vertices: 159, 158, 160
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 157
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 158, 161, 160
+      EdgeLink_0_1: 151
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 156
+      Flags:
+      - Found
+    - Vertices: 156, 161, 157
+      EdgeLink_0_1: 160
+      EdgeLink_1_2: 151
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 169, 175, 170
+      EdgeLink_0_1: 174
+      EdgeLink_1_2: 162
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 156, 162, 161
+      EdgeLink_0_1: 164
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 158
+      Flags:
+      - Found
+    - Vertices: 177, 183, 178
+      EdgeLink_0_1: 177
+      EdgeLink_1_2: 155
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 175, 174, 170
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 150
+      EdgeLink_2_0: 159
+      Flags:
+      - Found
+    - Vertices: 147, 148, 156
+      EdgeLink_0_1: 142
+      EdgeLink_1_2: 172
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 162, 156, 177
+      EdgeLink_0_1: 160
+      EdgeLink_1_2: 177
+      EdgeLink_2_0: 176
+      Flags:
+      - Found
+    - Vertices: 162, 164, 163
+      EdgeLink_0_1: 167
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 165, 162, 169
+      EdgeLink_0_1: 167
+      EdgeLink_1_2: 174
+      EdgeLink_2_0: 170
+      Flags:
+      - Found
+    - Vertices: 162, 165, 164
+      EdgeLink_0_1: 166
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 165
+      Flags:
+      - Found
+    - Vertices: 168, 191, 166
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 189
+      EdgeLink_2_0: 169
+      Flags:
+      - Found
+    - Vertices: 166, 165, 168
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 170
+      EdgeLink_2_0: 168
+      Flags:
+      - Found
+    - Vertices: 165, 169, 168
+      EdgeLink_0_1: 166
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 169
+      Flags:
+      - Found
+    - Vertices: 176, 110, 111
+      EdgeLink_0_1: 173
+      EdgeLink_1_2: 114
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 148, 183, 156
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 177
+      EdgeLink_2_0: 163
+      Flags:
+      - Found
+    - Vertices: 176, 177, 110
+      EdgeLink_0_1: 175
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 171
+      Flags:
+      - Found
+    - Vertices: 162, 175, 169
+      EdgeLink_0_1: 176
+      EdgeLink_1_2: 159
+      EdgeLink_2_0: 166
+      Flags:
+      - Found
+    - Vertices: 176, 175, 177
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 176
+      EdgeLink_2_0: 173
+      Flags:
+      - Found
+    - Vertices: 175, 162, 177
+      EdgeLink_0_1: 174
+      EdgeLink_1_2: 164
+      EdgeLink_2_0: 175
+      Flags:
+      - Found
+    - Vertices: 156, 183, 177
+      EdgeLink_0_1: 172
+      EdgeLink_1_2: 161
+      EdgeLink_2_0: 164
+      Flags:
+      - Found
+    - Vertices: 28, 102, 104
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 100
+      EdgeLink_2_0: 103
+      Flags:
+      - Found
+    - Vertices: 103, 27, 134
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 39
+      EdgeLink_2_0: 37
+      Flags:
+      - Found
+    - Vertices: 37, 134, 155
+      EdgeLink_0_1: 181
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 145
+      Flags:
+      - Found
+    - Vertices: 134, 37, 36
+      EdgeLink_0_1: 180
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 37
+      Flags:
+      - Found
+    - Vertices: 188, 190, 189
+      EdgeLink_0_1: 183
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 187, 190, 188
+      EdgeLink_0_1: 184
+      EdgeLink_1_2: 182
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 186, 190, 187
+      EdgeLink_0_1: 185
+      EdgeLink_1_2: 183
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 186, 191, 190
+      EdgeLink_0_1: 186
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 184
+      Flags:
+      - Found
+    - Vertices: 185, 191, 186
+      EdgeLink_0_1: 187
+      EdgeLink_1_2: 185
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 185, 167, 191
+      EdgeLink_0_1: 188
+      EdgeLink_1_2: 189
+      EdgeLink_2_0: 186
+      Flags:
+      - Found
+    - Vertices: 167, 185, 184
+      EdgeLink_0_1: 187
+      EdgeLink_1_2: 209
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 167, 166, 191
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 168
+      EdgeLink_2_0: 187
+      Flags:
+      - Found
+    - Vertices: 196, 198, 197
+      EdgeLink_0_1: 192
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 207, 209, 208
+      EdgeLink_0_1: 193
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 195, 198, 196
+      EdgeLink_0_1: 194
+      EdgeLink_1_2: 190
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 207, 206, 209
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 201
+      EdgeLink_2_0: 191
+      Flags:
+      - Found
+    - Vertices: 195, 199, 198
+      EdgeLink_0_1: 195
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 192
+      Flags:
+      - Found
+    - Vertices: 194, 199, 195
+      EdgeLink_0_1: 196
+      EdgeLink_1_2: 194
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 193, 199, 194
+      EdgeLink_0_1: 197
+      EdgeLink_1_2: 195
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 193, 200, 199
+      EdgeLink_0_1: 198
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 196
+      Flags:
+      - Found
+    - Vertices: 192, 200, 193
+      EdgeLink_0_1: 199
+      EdgeLink_1_2: 197
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 192, 201, 200
+      EdgeLink_0_1: 204
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 198
+      Flags:
+      - Found
+    - Vertices: 184, 212, 203
+      EdgeLink_0_1: 209
+      EdgeLink_1_2: 210
+      EdgeLink_2_0: 205
+      Flags:
+      - Found
+    - Vertices: 206, 210, 209
+      EdgeLink_0_1: 202
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 193
+      Flags:
+      - Found
+    - Vertices: 206, 205, 210
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 206
+      EdgeLink_2_0: 201
+      Flags:
+      - Found
+    - Vertices: 201, 203, 202
+      EdgeLink_0_1: 204
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 201, 192, 203
+      EdgeLink_0_1: 199
+      EdgeLink_1_2: 205
+      EdgeLink_2_0: 203
+      Flags:
+      - Found
+    - Vertices: 203, 192, 184
+      EdgeLink_0_1: 204
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 200
+      Flags:
+      - Found
+    - Vertices: 205, 211, 210
+      EdgeLink_0_1: 207
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 202
+      Flags:
+      - Found
+    - Vertices: 204, 211, 205
+      EdgeLink_0_1: 208
+      EdgeLink_1_2: 206
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 204, 212, 211
+      EdgeLink_0_1: 210
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 207
+      Flags:
+      - Found
+    - Vertices: 185, 212, 184
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 200
+      EdgeLink_2_0: 188
+      Flags:
+      - Found
+    - Vertices: 212, 204, 203
+      EdgeLink_0_1: 208
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 200
+      Flags:
+      - Found
+    - Vertices: 140, 220, 139
+      EdgeLink_0_1: 213
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 129
+      Flags:
+      - Found
+    - Vertices: 223, 97, 98
+      EdgeLink_0_1: 214
+      EdgeLink_1_2: 87
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 219, 220, 140
+      EdgeLink_0_1: 217
+      EdgeLink_1_2: 211
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 223, 213, 97
+      EdgeLink_0_1: 216
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 212
+      Flags:
+      - Found
+    - Vertices: 218, 221, 219
+      EdgeLink_0_1: 223
+      EdgeLink_1_2: 217
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 223, 222, 213
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 218
+      EdgeLink_2_0: 214
+      Flags:
+      - Found
+    - Vertices: 221, 220, 219
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 213
+      EdgeLink_2_0: 215
+      Flags:
+      - Found
+    - Vertices: 222, 214, 213
+      EdgeLink_0_1: 221
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 216
+      Flags:
+      - Found
+    - Vertices: 214, 216, 215
+      EdgeLink_0_1: 221
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 217, 216, 218
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 223
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 222, 216, 214
+      EdgeLink_0_1: 222
+      EdgeLink_1_2: 219
+      EdgeLink_2_0: 218
+      Flags:
+      - Found
+    - Vertices: 216, 222, 221
+      EdgeLink_0_1: 221
+      EdgeLink_1_2: 224
+      EdgeLink_2_0: 223
+      Flags:
+      - Found
+    - Vertices: 216, 221, 218
+      EdgeLink_0_1: 222
+      EdgeLink_1_2: 215
+      EdgeLink_2_0: 220
+      Flags:
+      - Found
+    - Vertices: 222, 33, 221
+      EdgeLink_0_1: 225
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 222
+      Flags:
+      - Found
+    - Vertices: 222, 32, 33
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 24
+      EdgeLink_2_0: 224
+      Flags:
+      - Found
+    DoorTriangles:
+    - TriangleBeforeDoor: 18
+      Unknown: -460622861
+      Door: 0203F8:BetterSkystoneCastle.esp
+    NavmeshGridDivisor: 6
+    MaxDistanceX: 398.9999
+    MaxDistanceY: 240.00008
+    Min: 6995.028, 7440.972, -1.9073486E-06
+    Max: 9389.027, 8880.973, 1.876709
+    NavmeshGrid: 0x00000000000000000B00000001000300040009000A000B000C000D000E00100011000C00000000000200040009000A000B000C000D000E000F0012001300000000000000000000000000000000000900000005000600070008000D0010001100120015000A00000005000600070008000D000F00120013001400150000000000000000000E000000280029002A002B002C002D0034004400460047004D004E004F005100120000002F003000310033004200430051005300540055005600580059005A005B00640068006900160000001400150016001B001C001D001F00220023002400250026002700580059005A005B00640067006900B200B300140000001400150017001B001C001D001F0022002300250027008300840088008A0091009300B300B400B5001400000080008300840088008A008E0092009300950098009A009B00A100A300A400AC00AD00AF00B000B100130000006B006C006D006E006F007000710072007300770079007A007B007C007D007E007F00AB00AD000B0000002C00340043004400460047004D004E004F00510053000800000043005100530054005500560068006900080000002400250026006400670068006900B2000700000025002600910092009300B400B5000A0000008E0092009300A300A400AC00AD00AF00B000B100190000006A006F00700071007200730074007500760078007B007C007D007E007F009400960099009F00A200AB00AD00AE00AF00B0000D0000002E003200360043004500480049004A004B004C00500052005300050000004300540055005600680010000000180019001A001E002000210024002600630064006600670068006900B200E10011000000180019001A001E0020002100250026008F009000910092009300B400B500E000E100070000008E009200A300A400AC00B000B1001C000000960099009F00A200A600A800A900AA00AE00B000B600B700B800B900BA00BB00BC00BD00BF00C100C800C900CA00CE00CF00D000D100D20012000000350036003700380039003C003E003F00410043004500480049004A004B004C0050005200110000003A003B003D004000430052005400550056005D005E005F00600063006500660068001700000057005C005D005E005F006000610062006300650066006800D400D600D800DA00DB00DC00DD00DE00DF00E000E100150000008100820085008600870089008B008C008D008F0090009200D300D500D700D900DC00DE00DF00E000E1001700000085008600870089008D008E008F009000920097009C009D009E00A000A300A400A500A600A700AC00AE00B000B1001D000000A500A600A700A800A900AA00AE00B000BB00BC00BD00BE00C000C200C300C400C500C600C700C800CA00CB00CC00CD00CE00CF00D000D100D200
+  MajorFlags:
+  - 0x40000
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 020341:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020342:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020343:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsRedMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020344:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsBlueMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020345:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCarpetsGreenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020346:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorCarpetsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020349:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020348:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020347:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020341:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020342:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020343:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020344:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020345:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Carpets
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryRedMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBlueMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryGreenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02034F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorHeraldryBlackMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020350:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorHeraldryRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020353:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020352:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020351:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 3000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02034A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02034B:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034C:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034D:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 02034F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Banners and shields
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020354:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020355:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020356:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersElvenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020357:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersHornMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020358:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersRingMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020359:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorChandeliersTwoRingsMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorChandeliersRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+        Data: True
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02035D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02035C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02035B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020354:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020355:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020356:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020357:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020358:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020359:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Chandeliers
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02035F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020360:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsWildernessMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020361:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsNightsMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020362:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPaintingsTowersMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020363:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPaintingsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020366:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020365:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020364:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02035E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02035F:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020360:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020361:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020362:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Paintings and trophies
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020367:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020368:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020369:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorTablewareGoldMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorTablewareRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02036D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02036C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02036B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020367:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020368:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020369:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Tableware and food
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCandlesCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02036F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorCandlesBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020370:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorCandlesRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020373:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020372:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020371:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1200
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02036E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02036F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Candles
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020374:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPotteryCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020375:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPotteryBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020376:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPotteryRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020379:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020378:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020377:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1200
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020374:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020375:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Pottery and baskets
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPlantsCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorPlantsBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02037C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorPlantsRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02037F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02037E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 02037D:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 02037A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 02037B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Plants and ivy
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5408, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020380:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBooksCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020381:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBooksBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020382:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorBooksRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 020385:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 020384:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020383:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 2000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020380:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020381:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Books and scrolls
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5728, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020386:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBottlesCommonMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5664, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020387:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DecorBottlesBuiltMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5600, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020388:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DecorBottlesRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorKind
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptBoolProperty
+        Name: BuiltIn
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 02038B:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 02038A:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 020389:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 1500
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 020386:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Styles
+        Objects:
+        - Name: ''
+          Object: 020387:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Bottles and curiosities
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5536, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ShowroomDoorInside
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 107F04:Skyrim.esm
+  TeleportDestination:
+    Door: 020412:BetterSkystoneCastle.esp
+    Position: 556, 2204, 2
+    Rotation: 0, 0, 3.1415927
+  NavigationDoorLink:
+    NavMesh: 021095:BetterSkystoneCastle.esp
+    TeleportMarkerTriangle: 18
+  Placement:
+    Position: 8192, 7421, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020410:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ClosedAlcoveMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5472, 8512, 0
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 02038D:BetterSkystoneCastle.esp
+  Base: 011C61:Dawnguard.esm
+  Placement:
+    Position: 8192, 7680, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 02038E:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 7168, 8192, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 02038F:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 7680, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020390:BetterSkystoneCastle.esp
+  Base: 010187:Dawnguard.esm
+  Placement:
+    Position: 8192, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020391:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 8704, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020392:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 9216, 8192, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 020393:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 7168, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020394:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 7680, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020395:BetterSkystoneCastle.esp
+  Base: 01148C:Dawnguard.esm
+  Placement:
+    Position: 8192, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020396:BetterSkystoneCastle.esp
+  Base: 010186:Dawnguard.esm
+  Placement:
+    Position: 8704, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 020397:BetterSkystoneCastle.esp
+  Base: 010185:Dawnguard.esm
+  Placement:
+    Position: 9216, 8704, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 020398:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 7168, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 02039A:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorCarpetsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020346:BetterSkystoneCastle.esp
+  Base: 020399:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7168, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 02039B:BetterSkystoneCastle.esp
+  Base: 82C1AB:SkystoneCastle.esp
+  Scale: 0.45
+  Placement:
+    Position: 7030, 8924, 132
+    Rotation: 4.712389, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02039C:BetterSkystoneCastle.esp
+  Base: 82C1B1:SkystoneCastle.esp
+  Scale: 0.45
+  Placement:
+    Position: 7306, 8924, 132
+    Rotation: 4.712389, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02039D:BetterSkystoneCastle.esp
+  Base: 82C1AF:SkystoneCastle.esp
+  Scale: 0.62
+  Placement:
+    Position: 7168, 8668, 0.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 02039E:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 7680, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A0:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorHeraldryStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020350:BetterSkystoneCastle.esp
+  Base: 02039F:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7680, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A1:BetterSkystoneCastle.esp
+  Base: 812C43:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7539, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A2:BetterSkystoneCastle.esp
+  Base: 817D53:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7633, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A3:BetterSkystoneCastle.esp
+  Base: 812C45:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7727, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A4:BetterSkystoneCastle.esp
+  Base: 812C44:SkystoneCastle.esp
+  Scale: 0.76
+  Placement:
+    Position: 7821, 8929, 218
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A5:BetterSkystoneCastle.esp
+  Base: 817D54:SkystoneCastle.esp
+  Placement:
+    Position: 7570, 8922, 275
+    Rotation: 1.5707964, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A6:BetterSkystoneCastle.esp
+  Base: 817D55:SkystoneCastle.esp
+  Placement:
+    Position: 7790, 8922, 275
+    Rotation: 1.5707964, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A7:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 8704, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203A9:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPaintingsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020363:BetterSkystoneCastle.esp
+  Base: 0203A8:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 8704, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AA:BetterSkystoneCastle.esp
+  Base: 72E820:SkystoneCastle.esp
+  Scale: 0.56
+  Placement:
+    Position: 8584, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AB:BetterSkystoneCastle.esp
+  Base: 6B4DBC:SkystoneCastle.esp
+  Scale: 0.62
+  Placement:
+    Position: 8704, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AC:BetterSkystoneCastle.esp
+  Base: 71A3DF:SkystoneCastle.esp
+  Scale: 0.56
+  Placement:
+    Position: 8824, 8927.8, 165
+    Rotation: 0, 3.1415927, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AD:BetterSkystoneCastle.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: 8671, 8886, 72.4
+    Rotation: 0, 0, 2.7925267
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AE:BetterSkystoneCastle.esp
+  Base: 9D634D:SkystoneCastle.esp
+  Placement:
+    Position: 8734, 8886, 71.4
+    Rotation: 0, 0, 0.2617994
+- MutagenObjectType: PlacedObject
+  FormKey: 0203AF:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9216, 8882, 0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B1:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPlantsStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02037C:BetterSkystoneCastle.esp
+  Base: 0203B0:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9216, 8856, 65.8
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B2:BetterSkystoneCastle.esp
+  Base: A04167:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9088, 8800, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B3:BetterSkystoneCastle.esp
+  Base: AC4D5F:SkystoneCastle.esp
+  Placement:
+    Position: 9292, 8858, -0.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B4:BetterSkystoneCastle.esp
+  Base: A0416A:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 9362, 8833, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B5:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9300, 8448, 0.2
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B7:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorPotteryStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020376:BetterSkystoneCastle.esp
+  Base: 0203B6:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9274, 8448, 65.8
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B8:BetterSkystoneCastle.esp
+  Base: 0B1B72:Skyrim.esm
+  Placement:
+    Position: 9296, 8533, -0.1
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203B9:BetterSkystoneCastle.esp
+  Base: 0B1B74:Skyrim.esm
+  Placement:
+    Position: 9291, 8582, 0
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BA:BetterSkystoneCastle.esp
+  Base: 0B1B74:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 9234, 8520, 0
+    Rotation: 0, 0, 3.6651914
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BB:BetterSkystoneCastle.esp
+  Base: 20B16C:SkystoneCastle.esp
+  Scale: 0.7
+  Placement:
+    Position: 9304, 8478, 63.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BC:BetterSkystoneCastle.esp
+  Base: 20B16A:SkystoneCastle.esp
+  Scale: 0.7
+  Placement:
+    Position: 9306, 8420, 63.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BD:BetterSkystoneCastle.esp
+  Base: 20B291:SkystoneCastle.esp
+  Placement:
+    Position: 9291, 8363, 0
+    Rotation: 0, 0, 1.9198622
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BE:BetterSkystoneCastle.esp
+  Base: 20B291:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9274, 8318, 0
+    Rotation: 0, 0, 3.3161256
+- MutagenObjectType: PlacedObject
+  FormKey: 0203BF:BetterSkystoneCastle.esp
+  Base: 0B1B72:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 9231, 8353, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C0:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 9216, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C2:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorChandeliersStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02035A:BetterSkystoneCastle.esp
+  Base: 0203C1:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 9216, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C3:BetterSkystoneCastle.esp
+  Base: 024F20:Skyrim.esm
+  Placement:
+    Position: 9366, 8153, 291.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C4:BetterSkystoneCastle.esp
+  Base: 05F21D:Skyrim.esm
+  Placement:
+    Position: 9236, 8153, 334.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C5:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 9066, 8153, 334.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C6:BetterSkystoneCastle.esp
+  Base: 0D70EC:Skyrim.esm
+  Placement:
+    Position: 8704, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C8:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorBooksStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020382:BetterSkystoneCastle.esp
+  Base: 0203C7:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 8704, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203C9:BetterSkystoneCastle.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: 8824, 8020, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CA:BetterSkystoneCastle.esp
+  Base: 8458C7:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 1.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CB:BetterSkystoneCastle.esp
+  Base: 84FAF4:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 47.3
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CC:BetterSkystoneCastle.esp
+  Base: 8458D6:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 90
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CD:BetterSkystoneCastle.esp
+  Base: 8D3A57:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8824, 8023, 132.7
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CE:BetterSkystoneCastle.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: 8584, 8020, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203CF:BetterSkystoneCastle.esp
+  Base: 975D94:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 1.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D0:BetterSkystoneCastle.esp
+  Base: 8D3A65:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 47.3
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D1:BetterSkystoneCastle.esp
+  Base: 8458C7:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 90
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D2:BetterSkystoneCastle.esp
+  Base: 8458D6:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 8584, 8023, 132.7
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D3:BetterSkystoneCastle.esp
+  Base: 8D3A55:SkystoneCastle.esp
+  Placement:
+    Position: 8736, 8008, 65.4
+    Rotation: 0, 0, 3.4906585
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D4:BetterSkystoneCastle.esp
+  Base: 149F5B:SkystoneCastle.esp
+  Placement:
+    Position: 8670, 8006, 67.7
+    Rotation: 0, 0, 4.537856
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D5:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7680, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D7:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorBottlesStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020388:BetterSkystoneCastle.esp
+  Base: 0203D6:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7680, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D8:BetterSkystoneCastle.esp
+  Base: 271C2C:SkystoneCastle.esp
+  Placement:
+    Position: 7644, 8008, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203D9:BetterSkystoneCastle.esp
+  Base: 271C30:SkystoneCastle.esp
+  Placement:
+    Position: 7627, 8008, 63.5
+    Rotation: 0, 0, 4.0142574
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DA:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  Placement:
+    Position: 7610, 8008, 63.5
+    Rotation: 0, 0, 4.886922
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DB:BetterSkystoneCastle.esp
+  Base: 271C32:SkystoneCastle.esp
+  Placement:
+    Position: 7634, 8028, 63.5
+    Rotation: 0, 0, 5.7595863
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DC:BetterSkystoneCastle.esp
+  Base: 20B1ED:SkystoneCastle.esp
+  Placement:
+    Position: 7619, 8028, 63.5
+    Rotation: 0, 0, 0.34906584
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DD:BetterSkystoneCastle.esp
+  Base: 20B1F5:SkystoneCastle.esp
+  Placement:
+    Position: 7605, 8028, 63.6
+    Rotation: 0, 0, 1.2217305
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DE:BetterSkystoneCastle.esp
+  Base: 8458C5:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7742, 8036, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203DF:BetterSkystoneCastle.esp
+  Base: 775B00:SkystoneCastle.esp
+  Placement:
+    Position: 7750, 8010, 63.6
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E0:BetterSkystoneCastle.esp
+  Base: 7667A7:SkystoneCastle.esp
+  Placement:
+    Position: 7720, 8010, 63.6
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E1:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7168, 8014, 0.2
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E3:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorCandlesStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 020370:BetterSkystoneCastle.esp
+  Base: 0203E2:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7168, 8040, 65.8
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E4:BetterSkystoneCastle.esp
+  Base: 086017:Skyrim.esm
+  Placement:
+    Position: 7230, 8020, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E5:BetterSkystoneCastle.esp
+  Base: 086016:Skyrim.esm
+  Scale: 0.9
+  Placement:
+    Position: 7202, 8006, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E6:BetterSkystoneCastle.esp
+  Base: 086015:Skyrim.esm
+  Placement:
+    Position: 7132, 8008, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E7:BetterSkystoneCastle.esp
+  Base: 84FAF1:SkystoneCastle.esp
+  Placement:
+    Position: 7108, 8016, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E8:BetterSkystoneCastle.esp
+  Base: 84FAF1:SkystoneCastle.esp
+  Placement:
+    Position: 7096, 8034, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203E9:BetterSkystoneCastle.esp
+  Base: 0C56C4:Skyrim.esm
+  Placement:
+    Position: 7118, 8038, 63.5
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EA:BetterSkystoneCastle.esp
+  Base: 0CE026:Skyrim.esm
+  Placement:
+    Position: 7298, 8043, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EB:BetterSkystoneCastle.esp
+  Base: 0CE026:Skyrim.esm
+  Placement:
+    Position: 7038, 8043, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EC:BetterSkystoneCastle.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: 7084, 8448, 0.2
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EE:BetterSkystoneCastle.esp
+  EditorID: BSC_DecorTablewareStand
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DecorStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ChangedMessage
+        Object: 02038C:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kind
+        Object: 02036A:BetterSkystoneCastle.esp
+  Base: 0203ED:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7110, 8448, 65.8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203EF:BetterSkystoneCastle.esp
+  Base: 144DED:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 7100, 8390, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F0:BetterSkystoneCastle.esp
+  Base: 20B17D:SkystoneCastle.esp
+  Scale: 0.9
+  Placement:
+    Position: 7100, 8508, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F1:BetterSkystoneCastle.esp
+  Base: 149F6E:SkystoneCastle.esp
+  Placement:
+    Position: 7076, 8382, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F2:BetterSkystoneCastle.esp
+  Base: 20B181:SkystoneCastle.esp
+  Placement:
+    Position: 7076, 8516, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F3:BetterSkystoneCastle.esp
+  Base: 149F6A:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7078, 8406, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F4:BetterSkystoneCastle.esp
+  Base: 20B17F:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7078, 8492, 63.5
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F5:BetterSkystoneCastle.esp
+  Base: 83B5AB:SkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 7100, 8390, 66.4
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F6:BetterSkystoneCastle.esp
+  Base: 83B5ED:SkystoneCastle.esp
+  Placement:
+    Position: 7100, 8508, 66.1
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F7:BetterSkystoneCastle.esp
+  Base: 80DAF9:SkystoneCastle.esp
+  Placement:
+    Position: 7098, 8556, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0203F9:BetterSkystoneCastle.esp
+  Base: 82C1AF:SkystoneCastle.esp
+  Placement:
+    Position: 8192, 8564, 0.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FA:BetterSkystoneCastle.esp
+  Base: 831365:SkystoneCastle.esp
+  Placement:
+    Position: 8042, 8662, 2.5
+    Rotation: 0, 0, 1.0471976
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FB:BetterSkystoneCastle.esp
+  Base: 831365:SkystoneCastle.esp
+  Placement:
+    Position: 8342, 8662, 2.5
+    Rotation: 0, 0, 5.2359877
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FC:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 7680, 8448, 455
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FD:BetterSkystoneCastle.esp
+  Base: 012DBF:Dawnguard.esm
+  Placement:
+    Position: 8704, 8448, 455
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FE:BetterSkystoneCastle.esp
+  Base: 0CD823:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 8192, 8919, 14
+- MutagenObjectType: PlacedObject
+  FormKey: 0203FF:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 7680, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020400:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 8192, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020401:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 504
+  Placement:
+    Position: 8704, 8448, 400
+- MutagenObjectType: PlacedObject
+  FormKey: 020402:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 384
+  Placement:
+    Position: 7168, 8448, 380
+- MutagenObjectType: PlacedObject
+  FormKey: 020403:BetterSkystoneCastle.esp
+  Base: 03611F:Skyrim.esm
+  Radius: 384
+  Placement:
+    Position: 9216, 8448, 380
+- MutagenObjectType: PlacedObject
+  FormKey: 020404:BetterSkystoneCastle.esp
+  Base: 0B15EE:Skyrim.esm
+  Radius: 8
+  Placement:
+    Position: 8192, 8854, 90
+- MutagenObjectType: PlacedObject
+  FormKey: 020405:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 64
+  Placement:
+    Position: 8192, 7632, 140
+- MutagenObjectType: PlacedObject
+  FormKey: 020406:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020407:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7680, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020408:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 8704, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 020409:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8798, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040A:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8448, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040B:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 9216, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040C:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 8704, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040D:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7680, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040E:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8098, 190
+- MutagenObjectType: PlacedObject
+  FormKey: 02040F:BetterSkystoneCastle.esp
+  Base: 035F62:Skyrim.esm
+  Radius: 4
+  Placement:
+    Position: 7168, 8448, 190

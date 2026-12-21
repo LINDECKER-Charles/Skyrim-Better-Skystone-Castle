@@ -1,0 +1,20 @@
+FormKey: 020E39:BetterSkystoneCastle.esp
+EditorID: BSC_MealTart
+Name:
+  TargetLanguage: English
+  Value: Fruit Tart
+Model:
+  File: _BYOH\Clutter\Food\Tart01.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: Tart01:0
+    NewTexture: 003548:HearthFires.esm
+Flags:
+- NoAutoCalc
+- FoodItem
+ConsumeSound: 0CAF94:Skyrim.esm
+Effects:
+- BaseEffect: 03EAF3:Skyrim.esm
+  Data:
+    Magnitude: 40
+    Duration: 1440

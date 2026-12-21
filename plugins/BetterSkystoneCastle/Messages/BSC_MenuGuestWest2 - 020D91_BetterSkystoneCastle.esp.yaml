@@ -1,0 +1,43 @@
+FormKey: 020D91:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest2
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Calindor, scholar
+
+    Rent 25, food and drink 10, tip up to 5 (gold per day). Gift: a book.
+
+
+    Ezzariq, sailor
+
+    Rent 25, food and drink 30, tip up to 15 (gold per day). Gift: bottles from the last port.
+
+
+    Faelwen, hunter
+
+    Rent 20, food and drink 10, tip up to 5 (gold per day). Gift: game.
+Name:
+  TargetLanguage: English
+  Value: West Room 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Calindor
+- Text:
+    TargetLanguage: English
+    Value: Ezzariq
+- Text:
+    TargetLanguage: English
+    Value: Faelwen
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

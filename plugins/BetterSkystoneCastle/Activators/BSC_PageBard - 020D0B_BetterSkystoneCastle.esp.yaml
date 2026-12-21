@@ -1,0 +1,8 @@
+FormKey: 020D0B:BetterSkystoneCastle.esp
+EditorID: BSC_PageBard
+Name:
+  TargetLanguage: English
+  Value: Bard (Cinia Adruin)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

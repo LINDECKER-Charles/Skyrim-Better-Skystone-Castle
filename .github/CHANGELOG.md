@@ -17,12 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as they are absorbed.
 - One spot per collectible, marked by a stone cast of the missing piece: the player places each piece by hand.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
-- **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired.
-  Every room of the hall and of the wing has a decoration ledger: carpets, banners, plants and statues, chandeliers. A style is tried in
-  place before it is bought. Not tested in game yet.
+- **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired. Not tested in game yet.
+- **Showroom**: one room that sells ten kinds of decoration for the whole castle, each with its styles. Not tested in game yet.
+- **Household**: every room of the castle does something. Not tested in game yet.
+  - Company Hall, in the former baths under the throne room: 30 people to hire (guards, staff, adventurers), for a price paid once, with accounts and a strongbox.
+  - Ten guest rooms, 30 guests to choose from: they pay rent, buy food and drink, tip or not, leave gifts, sleep in their bed, come to the table and walk around.
+  - VIP Quarters, behind the armory: twenty free beds for the followers of the player, from any mod. A power sends them there from anywhere.
+  - Eight dishes to order from the chef, served in the Dining Hall. Baths, study in the library, training in the yard, a daily basket from the garden,
+    a carriage to nine holds, an envoy who settles bounties, and five expeditions for the adventurers.
 - Every container of the wing shows what it holds: 41 models, put together from models of the base game by `containers.ps1`.
-- `scenery.ps1` checks how the pieces of our rooms are placed: floating, leaning, showing their back, out of reach. Part of `test.ps1`.
-- Configuration menu: buy the castle itself or put it back on sale, at its gate; take back all the sections, merchants or decorations at once.
+- `scenery.ps1` checks how the pieces of our rooms are placed: floating, leaning, showing their back, out of reach, sunk into another. Part of `test.ps1`.
+- Configuration menu: buy the castle itself or put it back on sale, at its gate; take back all the sections, merchants, decorations or staff at once; see who has a bed in the VIP Quarters.
+- **Navigation meshes** for the Collection Hall, the crafting wing, the showroom and the VIP Quarters: followers can come along. Written by `navmesh.ps1`,
+  which works the floors out from the collision of the models. Not tested in game yet.
 - `works.ps1` writes the works into the plugin, and replays them after a merge that changed the rooms.
 - `test.ps1`: one command for every check that does not need the game to run. An audit of the plugins (links, doors, script properties,
   collections, sorting rules, purchases), the error check of xEdit, and tests of the tools on made-up plugins, which CI runs too.
@@ -54,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The people of Skystone Castle are no longer there from the start: they are hired. The pool behind the armory and the jail, which had no use, are closed.
 - The old workshop of the armory is now a weapon hall: its stations are disabled, its chests and its merchant stay.
 - The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on marble plinths.
 - Development moves from a separate MO2 instance to the owner's main one.

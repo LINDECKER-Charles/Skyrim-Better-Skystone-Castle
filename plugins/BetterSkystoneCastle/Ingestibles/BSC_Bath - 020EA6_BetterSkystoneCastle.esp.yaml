@@ -1,0 +1,24 @@
+FormKey: 020EA6:BetterSkystoneCastle.esp
+EditorID: BSC_Bath
+Name:
+  TargetLanguage: English
+  Value: Hot Bath
+Flags:
+- NoAutoCalc
+- FoodItem
+Effects:
+- BaseEffect: 0AE722:Skyrim.esm
+  Data:
+    Magnitude: 5
+- BaseEffect: 03EB06:Skyrim.esm
+  Data:
+    Magnitude: 20
+    Duration: 1440
+- BaseEffect: 03EB07:Skyrim.esm
+  Data:
+    Magnitude: 20
+    Duration: 1440
+- BaseEffect: 03EB08:Skyrim.esm
+  Data:
+    Magnitude: 20
+    Duration: 1440

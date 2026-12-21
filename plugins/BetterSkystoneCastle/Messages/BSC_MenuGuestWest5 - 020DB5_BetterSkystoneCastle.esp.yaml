@@ -1,0 +1,43 @@
+FormKey: 020DB5:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest5
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Rahim, armourer
+
+    Rent 30, food and drink 15, tip up to 10 (gold per day). Gift: a weapon to sell or break down.
+
+
+    Ingrith, jeweller
+
+    Rent 40, food and drink 15, tip up to 20 (gold per day). Gift: a small gem.
+
+
+    Bjarte, brewer
+
+    Rent 25, food and drink 35, tip up to 15 (gold per day). Gift: Honningbrew mead.
+Name:
+  TargetLanguage: English
+  Value: West Room 5
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Rahim
+- Text:
+    TargetLanguage: English
+    Value: Ingrith
+- Text:
+    TargetLanguage: English
+    Value: Bjarte
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

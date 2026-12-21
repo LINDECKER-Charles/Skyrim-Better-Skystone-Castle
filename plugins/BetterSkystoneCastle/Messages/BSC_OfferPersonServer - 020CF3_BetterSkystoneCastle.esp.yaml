@@ -1,0 +1,22 @@
+FormKey: 020CF3:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonServer
+Description:
+  TargetLanguage: English
+  Value: >-
+    Lays the table of the Dining Hall and brings in what the chef cooked.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Server (Lielle Caria)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

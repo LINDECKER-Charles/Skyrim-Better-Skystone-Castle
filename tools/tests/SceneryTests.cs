@@ -75,6 +75,24 @@ public class SceneryTests
     [InlineData(Ceiling - 50, false)]
     public void A_chandelier_needs_a_ceiling(float height, bool isHeld) => Assert.Equal(isHeld, Placement(Chandelier, new(0, 0, height)) == null);
 
+    [Theory]
+    [InlineData(0, 0, "is inside")] // In the middle of the block.
+    [InlineData(60, 0, null)] // Next to it.
+    [InlineData(0, 120, null)] // On top of it.
+    public void A_piece_may_not_be_sunk_into_another(float x, float height, string problem)
+    {
+        var room = Room().Append(Fixed(new(-50, -50, 0), new(50, 50, 120))).Append(Piece(Shelf, new(x * 2, 0, height)));
+        var found = new PlacementCheck(room.ToList(), Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(found); else Assert.Contains(problem, found);
+    }
+
+    [Fact]
+    public void A_piece_may_not_cover_what_the_castle_put_there()
+    {
+        var room = Room().Append(Fixed(new(-5, -5, 0), new(5, 5, 10))).Append(Piece(Shelf, new(0, 0, 0)));
+        Assert.Contains("covers wall", new PlacementCheck(room.ToList(), Seen).Problems().Single());
+    }
+
     [Fact]
     public void Nothing_holds_a_flame() => Assert.Null(Placement(Flame, new(0, 0, 150)));
 
@@ -86,6 +104,34 @@ public class SceneryTests
         Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90)) with { IsOurs = false }).ToList(), Seen).Problems());
 
     [Fact]
+    public void A_piece_is_judged_once()
+    {
+        var check = new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90))).ToList(), Seen);
+        var known = new HashSet<string>();
+        Assert.Single(check.Problems(known));
+        Assert.Empty(check.Problems(known));
+    }
+
+    [Theory]
+    [InlineData(90, true)]
+    [InlineData(0, false)]
+    public void What_the_castle_lets_float_may_be_replaced(float height, bool isAccepted)
+    {
+        var place = new Vector3(0, 0, height);
+        var castle = new PlacementCheck(Room().Append(Piece(Shelf, place) with { IsOurs = false }).ToList(), Seen);
+        var accepted = castle.Accepted(new[] { place, new Vector3(1, 1, 1) });
+        Assert.Equal(isAccepted ? new[] { place } : Array.Empty<Vector3>(), accepted);
+        Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, place)).ToList(), Seen).Problems(accepted: accepted));
+    }
+
+    [Fact]
+    public void A_chain_may_end_between_two_blocks_of_a_ceiling()
+    {
+        var room = Room().Where((_, i) => i != 1).Append(Fixed(new(-Half, -Half, Ceiling), new(-1, Half, Ceiling + 20))).Append(Fixed(new(1, -Half, Ceiling), new(Half, Half, Ceiling + 20)));
+        Assert.Empty(new PlacementCheck(room.Append(Piece(Chandelier, new(0, 0, Ceiling))).ToList(), Seen).Problems());
+    }
+
+    [Fact]
     public void A_shelf_near_the_door_is_within_reach() => Assert.Empty(Reach(Piece(Shelf, new(0, 200, 0))));
 
     [Fact]
@@ -93,6 +139,18 @@ public class SceneryTests
     {
         var wall = Fixed(new(-Half, 250, 0), new(Half, 260, Ceiling));
         Assert.Contains("out of reach", Assert.Single(Reach(Piece(Shelf, new(0, 380, 0)), wall)));
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 1)]
+    public void Boards_may_hide_a_shelf_until_they_are_bought_away(bool stay, int problems)
+    {
+        // The player walks around them, but not behind.
+        var room = Room().Append(Piece(Shelf, new(0, 385, 0))).ToList();
+        var boards = Fixed(new(-60, 330, 0), new(60, 340, Ceiling)) with { Id = "000002" };
+        var before = room.Append(boards).Append(Fixed(new(-70, 330, 0), new(-60, Half, Ceiling))).Append(Fixed(new(60, 330, 0), new(70, Half, Ceiling))).ToList();
+        Assert.Equal(problems, ReachCheck.Problems(before, stay ? before : before.Where(p => p != boards).ToList(), new[] { Door }).Distinct().Count());
     }
 
     [Fact]

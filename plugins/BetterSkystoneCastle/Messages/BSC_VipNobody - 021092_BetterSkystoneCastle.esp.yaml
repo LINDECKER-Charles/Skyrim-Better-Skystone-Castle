@@ -1,0 +1,18 @@
+FormKey: 021092:BetterSkystoneCastle.esp
+EditorID: BSC_VipNobody
+Description:
+  TargetLanguage: English
+  Value: Nobody is in front of me. Send all my followers who are here to the VIP Quarters?
+Name:
+  TargetLanguage: English
+  Value: VIP Quarters
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send them all
+- Text:
+    TargetLanguage: English
+    Value: Leave

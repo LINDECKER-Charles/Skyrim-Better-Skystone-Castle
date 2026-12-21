@@ -6,8 +6,10 @@ GlobalVariable Property PreviewAll Auto
 FormList Property Exhibits Auto
 {Chests and maps of the installed patches. They sign up when the player enters the hall.}
 
-; Not a variable: a save made before it existed would leave it empty.
+; Not variables: a save made before they existed would leave them empty.
 String Property ProgressPage = "Castle Progress" AutoReadOnly Hidden
+String Property StaffPage = "Staff" AutoReadOnly Hidden
+String Property VipPage = "VIP Quarters" AutoReadOnly Hidden
 
 Int PreviewOption = -1
 Int FreeOption = -1
@@ -17,21 +19,26 @@ Int CastleOption = -1
 Int SectionsBackOption = -1
 Int MerchantsBackOption = -1
 Int DecorsBackOption = -1
+Int StaffBackOption = -1
 
 ; Purchases on the page, and the option of each.
 BSC_Purchase[] Listed
 Int[] ListedOptions
 Int ListedCount
+; Option of each bed of the VIP Quarters.
+Int[] BedOptions
 
 ; The menu of a save made before the pages existed is updated too: SkyUI calls OnVersionUpdate for both.
 Int Function GetVersion()
-	Return 2
+	Return 4
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
-	Pages = new String[2]
+	Pages = new String[4]
 	Pages[0] = "Developer"
 	Pages[1] = ProgressPage
+	Pages[2] = StaffPage
+	Pages[3] = VipPage
 EndEvent
 
 Event OnConfigInit()
@@ -42,6 +49,12 @@ Event OnPageReset(String a_page)
 	ForgetOptions()
 	If a_page == ProgressPage
 		ShowProgress(BSC_Works.Get())
+	ElseIf a_page == StaffPage
+		SetCursorFillMode(TOP_TO_BOTTOM)
+		StaffBackOption = List("People for hire", BSC_Works.Get().Household.Staff)
+	ElseIf a_page == VipPage
+		SetCursorFillMode(TOP_TO_BOTTOM)
+		ShowBeds(BSC_Works.Get().Vips)
 	Else
 		AddHeaderOption("Developer")
 		AddEmptyOption()
@@ -54,15 +67,19 @@ Event OnOptionHighlight(Int a_option)
 	If a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
-		SetInfoText("Sections, merchants and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
+		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == BuildAllOption
-		SetInfoText("Builds every section, hires every merchant and unlocks every decoration, without paying.")
+		SetInfoText("Builds every section, hires everyone and unlocks every decoration, without paying.")
 	ElseIf a_option == StartOverOption
-		SetInfoText("Takes back every section, merchant and decoration, as in a new game. The gold spent is not refunded.")
+		SetInfoText("Takes back every section, person and decoration, and sends the guests away, as in a new game. The gold spent is not refunded.")
 	ElseIf a_option == CastleOption
 		SetInfoText("Ticked: the castle is yours, without paying. You receive its key and its deed, and the sign at the gate disappears. Clear it to put the castle back on sale and hand both back, without a refund. Only at the gate of the castle, where the sign stands.")
-	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption
+	ElseIf a_option == SectionsBackOption || a_option == MerchantsBackOption || a_option == DecorsBackOption || a_option == StaffBackOption
 		SetInfoText("Clears this whole list, without a refund, and leaves the others as they are. Applied when the menu closes.")
+	ElseIf BedOptions.Find(a_option) >= 0
+		SetInfoText("Followers who have a bed in the VIP Quarters. Send them with the power of the same name, or with the register of the room. Select one to end their stay.")
+	ElseIf FindPurchase(a_option) as BSC_Person
+		SetInfoText("Ticked: hired. Clear it to end the contract, without a refund. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels. Applied when the menu closes.")
 	ElseIf FindPurchase(a_option)
 		SetInfoText("Ticked: yours. Clear it to go back on the purchase, without a refund. Applied when the menu closes.")
 	EndIf
@@ -77,7 +94,7 @@ Event OnOptionSelect(Int a_option)
 		BSC_Works.Get().BuildAll()
 		ForcePageReset()
 	ElseIf a_option == StartOverOption
-		If ShowMessage("Take back every section, merchant and decoration? The gold spent is not refunded.")
+		If ShowMessage("Take back every section, person and decoration? The gold spent is not refunded.")
 			BSC_Works.Get().StartOver()
 			ForcePageReset()
 		EndIf
@@ -89,6 +106,10 @@ Event OnOptionSelect(Int a_option)
 		TakeBack("merchant", BSC_Works.Get().Merchants)
 	ElseIf a_option == DecorsBackOption
 		TakeBack("decoration", BSC_Works.Get().Decors)
+	ElseIf a_option == StaffBackOption
+		TakeBack("contract", BSC_Works.Get().Household.Staff)
+	ElseIf BedOptions.Find(a_option) >= 0
+		EndStay(BedOptions.Find(a_option))
 	Else
 		TogglePurchase(a_option)
 	EndIf
@@ -121,9 +142,11 @@ Function ForgetOptions()
 	SectionsBackOption = -1
 	MerchantsBackOption = -1
 	DecorsBackOption = -1
+	StaffBackOption = -1
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
 	ListedCount = 0
+	BedOptions = new Int[32]
 EndFunction
 
 ; Left column: what the castle is made of. Right column: how the hall is decorated.
@@ -165,6 +188,29 @@ Int Function List(String asHeader, BSC_Purchase[] akPurchases)
 	Return AddTextOption("Take all back", "")
 EndFunction
 
+Function ShowBeds(BSC_VipQuarters akVips)
+	AddHeaderOption("Beds")
+	Int Bed = 0
+	While Bed < akVips.Spots.Length
+		Actor Who = akVips.FindOwner(Bed)
+		If Who
+			BedOptions[Bed] = AddTextOption("Bed " + (Bed + 1), Who.GetDisplayName())
+		Else
+			BedOptions[Bed] = AddTextOption("Bed " + (Bed + 1), "Free", OPTION_FLAG_DISABLED)
+		EndIf
+		Bed += 1
+	EndWhile
+EndFunction
+
+Function EndStay(Int aiBed)
+	BSC_VipQuarters Vips = BSC_Works.Get().Vips
+	Actor Who = Vips.FindOwner(aiBed)
+	If Who && ShowMessage("End the stay of " + Who.GetDisplayName() + "?")
+		Vips.Release(aiBed)
+		ForcePageReset()
+	EndIf
+EndFunction
+
 BSC_Purchase Function FindPurchase(Int aiOption)
 	Int Index = ListedOptions.Find(aiOption)
 	If Index < 0 || Index >= ListedCount
@@ -179,7 +225,8 @@ Function TogglePurchase(Int aiOption)
 		Return
 	EndIf
 
-	Purchase.SetOwned(!Purchase.IsOwned())
+	BSC_Works.Get().Household.Settle()
+	Purchase.Toggle()
 	SetToggleOptionValue(aiOption, Purchase.IsOwned())
 	BSC_Works.Get().ApplySoon()
 EndFunction

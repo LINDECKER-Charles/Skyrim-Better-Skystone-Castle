@@ -1,0 +1,22 @@
+FormKey: 02106C:BetterSkystoneCastle.esp
+EditorID: BSC_MenuVip6
+Description:
+  TargetLanguage: English
+  Value: This is the bed of <Alias=Vip06>.
+Name:
+  TargetLanguage: English
+  Value: Bed 6
+INAM: 0x00000000
+Quest: 020F05:BetterSkystoneCastle.esp
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End their stay
+- Text:
+    TargetLanguage: English
+    Value: Leave

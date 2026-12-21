@@ -1,0 +1,8 @@
+FormKey: 020D19:BetterSkystoneCastle.esp
+EditorID: BSC_PageWizard
+Name:
+  TargetLanguage: English
+  Value: Court Wizard (Yvara Dalomax)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

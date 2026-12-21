@@ -128,13 +128,14 @@ function Get-CollectionListProblems {
 }
 
 # Some scripts look records up by a literal FormID (Game.GetFormFromFile), which no compiler checks: returns one message
-# per literal without a matching record in the main plugin. The ones of another plugin, named in full, are left to the audit.
+# per literal without a matching record in the main plugin. The ones of another plugin are left to the audit when it is named in full. A function
+# other than PluginName names an optional plugin, which none of our tools reads.
 function Get-ScriptFormIdProblems {
     param([Parameter(Mandatory)] [string] $ScriptsDir, [Parameter(Mandatory)] [string] $PluginDir)
 
     $known = @(Get-ChildItem -LiteralPath $PluginDir -Recurse -File -Filter '*.yaml' |
             Select-String -Pattern '^\s*(?:- )?FormKey: ([0-9A-F]{6}):' | ForEach-Object { $_.Matches[0].Groups[1].Value })
-    $elsewhere = ',\s*"(?!' + [regex]::Escape((Split-Path -Leaf $PluginDir)) + '\.)[^"]+\.es[mpl]"'
+    $elsewhere = ',\s*(?:"(?!' + [regex]::Escape((Split-Path -Leaf $PluginDir)) + '\.)[^"]+\.es[mpl]"|(?!(?:\w+\.)?PluginName\()(?:\w+\.)?\w+\(\))'
     Get-ChildItem -LiteralPath $ScriptsDir -File -Filter '*.psc' |
         Select-String -Pattern "GetFormFromFile\(0x([0-9A-Fa-f]+)(?!$elsewhere)\b" |
         Where-Object { $known -notcontains $_.Matches[0].Groups[1].Value.ToUpperInvariant().PadLeft(6, '0') } |

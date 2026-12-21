@@ -1,0 +1,21 @@
+FormKey: 020D1A:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonWizard
+Description:
+  TargetLanguage: English
+  Value: Sells spell tomes, scrolls, robes and soul gems.
+Name:
+  TargetLanguage: English
+  Value: Court Wizard (Yvara Dalomax)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

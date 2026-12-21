@@ -1,0 +1,22 @@
+FormKey: 020CB1:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonRampartGuardWest
+Description:
+  TargetLanguage: English
+  Value: >-
+    A guard to walk the west rampart, day and night.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Rampart Guard, West (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

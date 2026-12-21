@@ -26,12 +26,20 @@ sealed class ScriptChecks
         {
             if (record is IQuestGetter quest) checks.CheckQuest(quest);
             else if (record is IHaveVirtualMachineAdapterGetter { VirtualMachineAdapter: not null } scripted)
-                foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, record is INpcGetter or IPlacedNpcGetter ? "Actor" : "ObjectReference", record.ToString());
+                foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, NativeOf(record), record.ToString(),
+                    plugins.Masters.Any(m => m.ModKey == record.FormKey.ModKey));
         }
         foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
     }
+
+    static string NativeOf(IMajorRecordGetter record) => record switch
+    {
+        INpcGetter or IPlacedNpcGetter => "Actor",
+        IMagicEffectGetter => "ActiveMagicEffect",
+        _ => "ObjectReference",
+    };
 
     void CheckQuest(IQuestGetter quest)
     {
@@ -44,12 +52,13 @@ sealed class ScriptChecks
         }
     }
 
-    void CheckScript(IScriptEntryGetter script, string native, string where)
+    /// <param name="borrowed">The record belongs to a master, which has its own scripts.</param>
+    void CheckScript(IScriptEntryGetter script, string native, string where, bool borrowed = false)
     {
         var sources = plugins.Sources;
         if (!sources.Knows(script.Name))
         {
-            if (!script.Name.StartsWith("SKI_")) report.Problem($"{where}: no source for {script.Name}");
+            if (!script.Name.StartsWith("SKI_") && !borrowed) report.Problem($"{where}: no source for {script.Name}");
             return;
         }
         if (!sources.Extends(script.Name, native) && !sources.Extends(script.Name, "SKI_ConfigBase")) report.Problem($"{where}: {script.Name} does not extend {native}");
@@ -103,7 +112,14 @@ sealed class ScriptChecks
         "message" => target is IMessageGetter,
         "miscobject" => target is IMiscItemGetter,
         "formlist" => target is IFormListGetter,
+        "leveleditem" => target is ILeveledItemGetter,
+        "potion" => target is IIngestibleGetter,
+        "faction" => target is IFactionGetter,
         "keyword" => target is IKeywordGetter,
+        "package" => target is IPackageGetter,
+        "spell" => target is ISpellGetter,
+        "cell" => target is ICellGetter,
+        "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "actor" => target is IPlacedNpcGetter,
         "objectreference" => target is IPlacedGetter,

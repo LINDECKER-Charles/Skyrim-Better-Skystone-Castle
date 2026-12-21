@@ -1,0 +1,8 @@
+FormKey: 020D52:BetterSkystoneCastle.esp
+EditorID: BSC_PageAllena
+Name:
+  TargetLanguage: English
+  Value: Scout (Allena)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

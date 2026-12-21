@@ -1,0 +1,17 @@
+FormKey: 020E36:BetterSkystoneCastle.esp
+EditorID: BSC_MealCabbageSoup
+Name:
+  TargetLanguage: English
+  Value: Cabbage Soup
+Model:
+  File: Lazz\Food\ps46183\SilverBowlCabbageSoup01.nif
+  Data: 0x020000000000000000000000
+Flags:
+- NoAutoCalc
+- FoodItem
+ConsumeSound: 0CAF94:Skyrim.esm
+Effects:
+- BaseEffect: 03EB07:Skyrim.esm
+  Data:
+    Magnitude: 25
+    Duration: 1440

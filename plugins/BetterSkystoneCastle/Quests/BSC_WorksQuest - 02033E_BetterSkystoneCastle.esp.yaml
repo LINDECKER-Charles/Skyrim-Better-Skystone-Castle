@@ -1,0 +1,98 @@
+FormKey: 02033E:BetterSkystoneCastle.esp
+EditorID: BSC_WorksQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Works
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AllFree
+      Object: 020001:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Decors
+      Objects:
+      - Name: ''
+        Object: 020346:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020350:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02035A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020363:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02036A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020370:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020376:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02037C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020382:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020388:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FormerSwitch
+      Object: 938EE9:SkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Household
+      Object: 02033F:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Merchants
+      Objects:
+      - Name: ''
+        Object: 02004E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020055:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02005C:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020063:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02006A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020071:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Sections
+      Objects:
+      - Name: ''
+        Object: 020C18:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020003:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020C20:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020C28:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02000A:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020015:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020022:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 02002B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020039:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020040:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 021057:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vips
+      Object: 020F05:BetterSkystoneCastle.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 02033E:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: BSC_WorksLoader
+Flags:
+- StartGameEnabled
+- 0x10
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

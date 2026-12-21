@@ -9,8 +9,9 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front |
 
-Only the pieces that our plugins placed are judged, against everything in the room. Pieces that start disabled and
-the hidden stocks of the merchants are left out.
+Only the pieces that our plugins placed are judged, against everything in the room. Each room is looked at as a new game shows it, then with
+everything bought, once per style of decoration. What nothing in the plugin brings in and the hidden stocks of the merchants are left out.
+A style that takes the place of a piece of the castle may hang where that piece hangs, even when nothing holds it there.
 
 ## What it refuses
 
@@ -21,10 +22,12 @@ the hidden stocks of the merchants are left out.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | floats | Less than a fifth of its foot rests on something |
 | shows its back | Its front is against something while its back faces the room |
+| sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision: the crosshair goes through it |
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
+What a new game keeps behind the boards of a section only has to be reached once everything is bought.
 
 "The player cannot come near it" without anything in the way means an invisible wall: draw the floor and the walls with `-Sheet`, the last column is their
 collision. `DIntRCenter01` of the base game is such a block.

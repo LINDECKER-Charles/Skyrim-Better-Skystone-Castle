@@ -1,0 +1,34 @@
+FormKey: 020E25:BetterSkystoneCastle.esp
+EditorID: BSC_AccountsSummary
+Description:
+  TargetLanguage: English
+  Value: >-
+    People hired: %.0f
+
+    Guests: %.0f
+
+    Rents: %.0f gold per day
+
+    Food and drink sold to the guests: %.0f gold per day
+
+
+    Since the last reading
+
+    Rents: %.0f gold
+
+    Tips: %.0f gold
+
+    Food and drink: %.0f gold
+
+
+    In the strongbox: %.0f gold
+Name:
+  TargetLanguage: English
+  Value: Castle Accounts
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Close

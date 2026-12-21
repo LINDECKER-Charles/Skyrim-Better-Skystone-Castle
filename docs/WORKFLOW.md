@@ -32,10 +32,11 @@ mod is left alone. Logs are in `work\test\logs`.
 |---|---|
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
 | `check-repo tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
-| `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, ledgers, closed sections (`tools/audit`) |
+| `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections (`tools/audit`) |
 | `containers build` | A [container](../tools/containers/README.md) that cannot be put together from its recipe |
 | `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
+| `navmesh` | People can walk in the rooms of this mod as they are now, and through their doors ([details](../tools/navmesh/README.md)). Fails when furniture moved since the meshes were written: run `tools/navmesh.ps1`, then `tools/sync.ps1` |
 | `xEdit` | Its own error check. Needs `xDumpPath` in `local.settings.json`, otherwise reported as skipped |
 
 - `-WithoutGame` keeps the checks that need neither Skyrim nor the mods. CI runs it.

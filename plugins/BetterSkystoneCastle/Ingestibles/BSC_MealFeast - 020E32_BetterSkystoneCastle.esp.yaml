@@ -1,0 +1,25 @@
+FormKey: 020E32:BetterSkystoneCastle.esp
+EditorID: BSC_MealFeast
+Name:
+  TargetLanguage: English
+  Value: Skystone Feast
+Model:
+  File: Lazz\Food\SilverDinnerSet04.nif
+  Data: 0x020000000000000000000000
+Flags:
+- NoAutoCalc
+- FoodItem
+ConsumeSound: 0CAF94:Skyrim.esm
+Effects:
+- BaseEffect: 03EAF3:Skyrim.esm
+  Data:
+    Magnitude: 40
+    Duration: 1440
+- BaseEffect: 03EAF9:Skyrim.esm
+  Data:
+    Magnitude: 40
+    Duration: 1440
+- BaseEffect: 03EAF8:Skyrim.esm
+  Data:
+    Magnitude: 40
+    Duration: 1440

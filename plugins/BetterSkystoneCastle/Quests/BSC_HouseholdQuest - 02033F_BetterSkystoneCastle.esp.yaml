@@ -1,0 +1,816 @@
+FormKey: 02033F:BetterSkystoneCastle.esp
+EditorID: BSC_HouseholdQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Household
+    Properties:
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Caterers
+      Objects:
+      - Name: ''
+        Object: 020CFB:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D3B:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Entertainer
+      Object: 020D09:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GiftChest
+      Object: 020E22:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Rooms
+      Objects:
+      - Name: ''
+        Object: 020D88:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D95:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DA1:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DAD:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DB9:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DC5:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DD2:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DDE:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DEA:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020DF6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Staff
+      Objects:
+      - Name: ''
+        Object: 020CA4:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CAB:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CB2:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CB9:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CC0:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CC7:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CCE:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CD6:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CDE:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CE5:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CED:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CF4:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020CFB:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D02:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D09:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D10:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D17:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D1E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D26:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D2D:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D34:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D3B:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D42:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D49:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D50:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D57:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D5E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D65:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D6E:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 020D77:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Strongbox
+      Object: 020E21:BetterSkystoneCastle.esp
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Household of Skystone Castle
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 30
+QuestFormVersion: 0
+NextAliasID: 50
+Aliases:
+- Name: ThroneGuardSouth
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C40F0:SkystoneCastle.esp
+  PackageData:
+  - 020DF9:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: StairGuard
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C40F2:SkystoneCastle.esp
+  PackageData:
+  - 020DF9:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 2
+  Name: ThroneGuardNorth
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C40F1:SkystoneCastle.esp
+  PackageData:
+  - 020DFA:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 3
+  Name: YardGuard
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 8C9781:SkystoneCastle.esp
+  PackageData:
+  - 020DF9:BetterSkystoneCastle.esp
+  - 020DFB:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Captain
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4108:SkystoneCastle.esp
+  PackageData:
+  - 020DFC:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Envoy
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 8C9784:SkystoneCastle.esp
+  PackageData:
+  - 020DFD:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: Chef
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4101:SkystoneCastle.esp
+  PackageData:
+  - 020DFE:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 7
+  Name: Server
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4102:SkystoneCastle.esp
+  PackageData:
+  - 020DFE:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 8
+  Name: Bard
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4100:SkystoneCastle.esp
+  PackageData:
+  - 020DFE:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 9
+  Name: Gardener
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6D3417:SkystoneCastle.esp
+  PackageData:
+  - 020E00:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 10
+  Name: StableHand
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6D3418:SkystoneCastle.esp
+  PackageData:
+  - 020E00:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 11
+  Name: Barmaid
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: B2AB36:SkystoneCastle.esp
+  PackageData:
+  - 020E01:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 12
+  Name: Synette
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4105:SkystoneCastle.esp
+  PackageData:
+  - 020E02:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E04:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 13
+  Name: Frelene
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4106:SkystoneCastle.esp
+  PackageData:
+  - 020E05:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E06:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 14
+  Name: Allena
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6F6C54:SkystoneCastle.esp
+  PackageData:
+  - 020E07:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E08:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 15
+  Name: Helviane
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6F6C56:SkystoneCastle.esp
+  PackageData:
+  - 020E09:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E0A:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 16
+  Name: Sosia
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6D8528:SkystoneCastle.esp
+  PackageData:
+  - 020E0B:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E0C:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 17
+  Name: Outcast
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 7AD6DD:SkystoneCastle.esp
+  PackageData:
+  - 020E0D:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E0E:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 18
+  Name: Durgash
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D6B:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E0F:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E10:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 19
+  Name: Rime
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D74:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E11:BetterSkystoneCastle.esp
+  - 020E03:BetterSkystoneCastle.esp
+  - 020E12:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 20
+  Name: Guest1
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D7E:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 21
+  Name: Guest2
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D80:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 22
+  Name: Guest3
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D82:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 23
+  Name: Guest4
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D8C:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 24
+  Name: Guest5
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D8E:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 25
+  Name: Guest6
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D90:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 26
+  Name: Guest7
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D98:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 27
+  Name: Guest8
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D9A:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 28
+  Name: Guest9
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020D9C:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 29
+  Name: Guest10
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DA4:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 30
+  Name: Guest11
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DA6:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 31
+  Name: Guest12
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DA8:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 32
+  Name: Guest13
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DB0:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 33
+  Name: Guest14
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DB2:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 34
+  Name: Guest15
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DB4:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 35
+  Name: Guest16
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DBC:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 36
+  Name: Guest17
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DBE:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 37
+  Name: Guest18
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DC0:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 38
+  Name: Guest19
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DC9:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 39
+  Name: Guest20
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DCB:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 40
+  Name: Guest21
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DCD:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 41
+  Name: Guest22
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DD5:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 42
+  Name: Guest23
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DD7:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 43
+  Name: Guest24
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DD9:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 44
+  Name: Guest25
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DE1:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 45
+  Name: Guest26
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DE3:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 46
+  Name: Guest27
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DE5:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 47
+  Name: Guest28
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DED:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E15:BetterSkystoneCastle.esp
+  - 020E16:BetterSkystoneCastle.esp
+  - 020E17:BetterSkystoneCastle.esp
+  - 020E18:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 48
+  Name: Guest29
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DEF:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E19:BetterSkystoneCastle.esp
+  - 020E1A:BetterSkystoneCastle.esp
+  - 020E1B:BetterSkystoneCastle.esp
+  - 020E1C:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 49
+  Name: Guest30
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 020DF1:BetterSkystoneCastle.esp
+  PackageData:
+  - 020E13:BetterSkystoneCastle.esp
+  - 020E14:BetterSkystoneCastle.esp
+  - 020E1D:BetterSkystoneCastle.esp
+  - 020E1E:BetterSkystoneCastle.esp
+  - 020E1F:BetterSkystoneCastle.esp
+  - 020E20:BetterSkystoneCastle.esp
+  - 020DFF:BetterSkystoneCastle.esp
+  VoiceTypes: Null

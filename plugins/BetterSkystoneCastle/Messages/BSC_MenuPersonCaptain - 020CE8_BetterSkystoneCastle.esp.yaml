@@ -1,0 +1,21 @@
+FormKey: 020CE8:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonCaptain
+Description:
+  TargetLanguage: English
+  Value: Trains me in the yard of the Guard House, up to the highest levels.
+Name:
+  TargetLanguage: English
+  Value: Captain of the Guard (Areas Varro)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

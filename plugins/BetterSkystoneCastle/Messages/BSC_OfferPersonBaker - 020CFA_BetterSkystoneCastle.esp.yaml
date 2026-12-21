@@ -1,0 +1,22 @@
+FormKey: 020CFA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonBaker
+Description:
+  TargetLanguage: English
+  Value: >-
+    Sells food and drink in the Dining Hall, to me and to the guests of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Baker (Arielle Dralor)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

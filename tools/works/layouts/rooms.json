@@ -1,0 +1,287 @@
+[
+  {
+    "key": "CompanyHall",
+    "cell": "00Skystone",
+    "gone": ["229AC9:SkystoneCastle.esp", "229B77:SkystoneCastle.esp", "6EC951:SkystoneCastle.esp", "229B6E:SkystoneCastle.esp", "229B6D:SkystoneCastle.esp", "229B6C:SkystoneCastle.esp", "229B6F:SkystoneCastle.esp", "229B34:SkystoneCastle.esp", "229AF1:SkystoneCastle.esp", "229B32:SkystoneCastle.esp", "229AF0:SkystoneCastle.esp", "229B26:SkystoneCastle.esp", "229B33:SkystoneCastle.esp", "229AF2:SkystoneCastle.esp", "229B69:SkystoneCastle.esp", "229B68:SkystoneCastle.esp", "360D01:SkystoneCastle.esp", "360D02:SkystoneCastle.esp", "83B640:SkystoneCastle.esp", "83B641:SkystoneCastle.esp", "83B642:SkystoneCastle.esp", "83B643:SkystoneCastle.esp", "83B644:SkystoneCastle.esp", "83B645:SkystoneCastle.esp", "83B646:SkystoneCastle.esp", "83B647:SkystoneCastle.esp", "83B648:SkystoneCastle.esp", "83B649:SkystoneCastle.esp", "328D29:SkystoneCastle.esp", "328D2A:SkystoneCastle.esp", "328D43:SkystoneCastle.esp", "328D44:SkystoneCastle.esp", "328D23:SkystoneCastle.esp", "328D35:SkystoneCastle.esp", "328D32:SkystoneCastle.esp", "328D42:SkystoneCastle.esp", "328D3A:SkystoneCastle.esp", "328D38:SkystoneCastle.esp", "328D39:SkystoneCastle.esp", "360D03:SkystoneCastle.esp", "360D07:SkystoneCastle.esp", "445037:SkystoneCastle.esp", "445039:SkystoneCastle.esp", "831343:SkystoneCastle.esp", "831341:SkystoneCastle.esp", "831342:SkystoneCastle.esp", "83134A:SkystoneCastle.esp", "83135B:SkystoneCastle.esp", "83134B:SkystoneCastle.esp", "83134C:SkystoneCastle.esp", "831346:SkystoneCastle.esp", "938EE5:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "board:Guards:1", "base": "A1D6C7:SkystoneCastle.esp", "at": [5957.2, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Guards:2", "base": "A1D6C7:SkystoneCastle.esp", "at": [5888.0, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Guards:3", "base": "A1D6C7:SkystoneCastle.esp", "at": [5818.8, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Household:1", "base": "A1D6C7:SkystoneCastle.esp", "at": [6212.2, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Household:2", "base": "A1D6C7:SkystoneCastle.esp", "at": [6143.0, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Household:3", "base": "A1D6C7:SkystoneCastle.esp", "at": [6073.8, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Adventurers:1", "base": "A1D6C7:SkystoneCastle.esp", "at": [6401.6, 1125.4, -177.0], "scale": 0.99},
+      {"key": "board:Adventurers:2", "base": "A1D6C7:SkystoneCastle.esp", "at": [6332.4, 1125.4, -177.0], "scale": 0.99},
+      {"key": "desk", "base": "0D70ED:Skyrim.esm", "at": [5567.5, 1475.0, -300.2], "turn": [0.0, 0.0, 90.0]},
+      {"key": "deskQuill", "base": "A3BE2A:SkystoneCastle.esp", "at": [5556.0, 1409.0, -236.9], "turn": [0.0, 0.0, 90.0]},
+      {"key": "deskCandle", "base": "0368C2:Skyrim.esm", "at": [5524.0, 1458.0, -237.0]},
+      {"key": "brazier:south", "base": "08278D:Skyrim.esm", "at": [5575.0, 1272.0, -220.3]},
+      {"key": "brazierFire:south", "base": "0CD823:Skyrim.esm", "at": [5575.0, 1270.0, -202.4], "scale": 0.87},
+      {"key": "brazierLight:south", "base": "A5A6EF:SkystoneCastle.esp", "at": [5575.0, 1272.0, -145.4]},
+      {"key": "brazierSound:south", "base": "022E42:Skyrim.esm", "at": [5575.0, 1272.0, -200.4]},
+      {"key": "brazier:north", "base": "08278D:Skyrim.esm", "at": [6462.0, 2212.0, -220.3]},
+      {"key": "brazierFire:north", "base": "0CD823:Skyrim.esm", "at": [6462.0, 2210.0, -202.4], "scale": 0.87},
+      {"key": "brazierLight:north", "base": "A5A6EF:SkystoneCastle.esp", "at": [6462.0, 2212.0, -145.4]},
+      {"key": "brazierSound:north", "base": "022E42:Skyrim.esm", "at": [6462.0, 2212.0, -200.4]},
+      {"key": "hallTable", "base": "0C07F3:Skyrim.esm", "at": [6090.0, 2868.0, -238.0]},
+      {"key": "stool:1", "base": "074EC6:Skyrim.esm", "at": [5776.0, 2771.0, -238.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "stool:2", "base": "074EC6:Skyrim.esm", "at": [5776.0, 2908.5, -238.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "stool:3", "base": "074EC6:Skyrim.esm", "at": [5776.0, 3045.0, -238.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "tankard:1", "base": "2BDF0A:SkystoneCastle.esp", "at": [6030.0, 2836.0, -174.5], "turn": [0.0, 0.0, 34.4]},
+      {"key": "tankard:2", "base": "2BDF0A:SkystoneCastle.esp", "at": [6150.0, 2838.0, -174.5], "turn": [0.0, 0.0, 338.0]},
+      {"key": "tankard:3", "base": "2BDF0A:SkystoneCastle.esp", "at": [6028.0, 2902.0, -174.5], "turn": [0.0, 0.0, 154.7]},
+      {"key": "tankard:4", "base": "2BDF0A:SkystoneCastle.esp", "at": [6149.0, 2900.0, -174.5], "turn": [0.0, 0.0, 200.5]},
+      {"key": "tableCandle", "base": "84FAF1:SkystoneCastle.esp", "at": [6090.0, 2868.0, -174.5]},
+      {"key": "dummy:1", "base": "0DB894:Skyrim.esm", "at": [6345.0, 1504.0, -428.0], "turn": [0.0, 0.0, 90.0]},
+      {"key": "dummy:2", "base": "072E9F:Skyrim.esm", "at": [6345.0, 1760.0, -428.0], "turn": [0.0, 0.0, 90.0]},
+      {"key": "dummy:3", "base": "0DB895:Skyrim.esm", "at": [6345.0, 2004.0, -428.0], "turn": [0.0, 0.0, 90.0]},
+      {"key": "rackCap:1", "base": "08E5FE:Skyrim.esm", "at": [6100.0, 1417.6, -428.0]},
+      {"key": "rackCap:2", "base": "08E5FE:Skyrim.esm", "at": [6260.0, 1417.6, -428.0]},
+      {"key": "hayBale", "base": "05B198:Skyrim.esm", "at": [6148.0, 2085.0, -428.0], "scale": 0.85},
+      {"key": "straw:1", "base": "019B1A:Skyrim.esm", "at": [6190.0, 1760.0, -427.5], "turn": [0.0, 0.0, 22.9]},
+      {"key": "straw:2", "base": "019B19:Skyrim.esm", "at": [6250.0, 1530.0, -427.35], "turn": [0.0, 0.0, 68.8], "scale": 0.9},
+      {"key": "straw:3", "base": "019B18:Skyrim.esm", "at": [6250.0, 1960.0, -427.2], "turn": [0.0, 0.0, 126.1], "scale": 0.95},
+      {"key": "straw:4", "base": "019B16:Skyrim.esm", "at": [6330.0, 1755.0, -427.05], "turn": [0.0, 0.0, 51.6]},
+      {"key": "straw:5", "base": "019B15:Skyrim.esm", "at": [6200.0, 2000.0, -426.9], "turn": [0.0, 0.0, 5.7], "scale": 1.1}
+    ],
+    "uses": [
+      {"key": "page:GateGuardWest", "base": "01541C:Skyrim.esm", "at": [5973.7, 1129.45, -162.4], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
+      {"key": "page:GateGuardEast", "base": "01541C:Skyrim.esm", "at": [5940.7, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
+      {"key": "page:RampartGuardWest", "base": "01541C:Skyrim.esm", "at": [5973.7, 1129.45, -191.6], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:RampartGuardEast", "base": "01541C:Skyrim.esm", "at": [5940.7, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
+      {"key": "page:ThroneGuardSouth", "base": "01541C:Skyrim.esm", "at": [5888.0, 1129.45, -162.4], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
+      {"key": "page:ThroneGuardNorth", "base": "01541C:Skyrim.esm", "at": [5888.0, 1129.45, -191.6], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
+      {"key": "page:StairGuard", "base": "01541C:Skyrim.esm", "at": [5835.3, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
+      {"key": "page:Envoy", "base": "01541C:Skyrim.esm", "at": [5802.3, 1129.45, -162.4], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:YardGuard", "base": "01541C:Skyrim.esm", "at": [5835.3, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
+      {"key": "page:Captain", "base": "01541C:Skyrim.esm", "at": [5802.3, 1129.45, -191.6], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
+      {"key": "page:Chef", "base": "015421:Skyrim.esm", "at": [6228.7, 1129.45, -162.4], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
+      {"key": "page:Baker", "base": "015421:Skyrim.esm", "at": [6195.7, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
+      {"key": "page:Canteen", "base": "015421:Skyrim.esm", "at": [6228.7, 1129.45, -191.6], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:Server", "base": "015421:Skyrim.esm", "at": [6195.7, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
+      {"key": "page:Bard", "base": "015421:Skyrim.esm", "at": [6159.5, 1129.45, -162.4], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
+      {"key": "page:Librarian", "base": "015421:Skyrim.esm", "at": [6159.5, 1129.45, -191.6], "turn": [90.0, 0.0, 358.3], "scale": 1.15},
+      {"key": "page:Wizard", "base": "015421:Skyrim.esm", "at": [6090.3, 1129.45, -162.4], "turn": [90.0, 0.0, 2.3], "scale": 1.15},
+      {"key": "page:Blacksmith", "base": "015421:Skyrim.esm", "at": [6057.3, 1129.45, -162.4], "turn": [90.0, 0.0, 357.1], "scale": 1.15},
+      {"key": "page:Gardener", "base": "015421:Skyrim.esm", "at": [6090.3, 1129.45, -191.6], "turn": [90.0, 0.0, 1.1], "scale": 1.15},
+      {"key": "page:StableHand", "base": "015421:Skyrim.esm", "at": [6057.3, 1129.45, -191.6], "turn": [90.0, 0.0, 357.7], "scale": 1.15},
+      {"key": "page:Synette", "base": "A4B144:SkystoneCastle.esp", "at": [6418.1, 1129.45, -162.4], "turn": [90.0, 0.0, 178.3], "scale": 1.15},
+      {"key": "page:Frelene", "base": "A4B144:SkystoneCastle.esp", "at": [6385.1, 1129.45, -162.4], "turn": [90.0, 0.0, 182.3], "scale": 1.15},
+      {"key": "page:Allena", "base": "A4B144:SkystoneCastle.esp", "at": [6418.1, 1129.45, -191.6], "turn": [90.0, 0.0, 177.1], "scale": 1.15},
+      {"key": "page:Helviane", "base": "A4B144:SkystoneCastle.esp", "at": [6385.1, 1129.45, -191.6], "turn": [90.0, 0.0, 181.1], "scale": 1.15},
+      {"key": "page:Sosia", "base": "A4B144:SkystoneCastle.esp", "at": [6348.9, 1129.45, -162.4], "turn": [90.0, 0.0, 177.7], "scale": 1.15},
+      {"key": "page:Outcast", "base": "A4B144:SkystoneCastle.esp", "at": [6315.9, 1129.45, -162.4], "turn": [90.0, 0.0, 178.3], "scale": 1.15},
+      {"key": "accounts", "base": "05BDB2:Skyrim.esm", "at": [5559.5, 1473.0, -234.2], "turn": [0.0, 0.0, 270.0]},
+      {"key": "strongbox", "base": "149F7C:SkystoneCastle.esp", "at": [5548.0, 1532.0, -236.9], "turn": [0.0, 0.0, 90.0]},
+      {"key": "room:1", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1406.1, -163.5], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:1", "base": "Clutter\\Key01.nif", "at": [5522.9, 1399.7, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:2", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1440.8, -163.5], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:2", "base": "Clutter\\Key01.nif", "at": [5522.9, 1434.4, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:3", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1475.5, -163.5], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:3", "base": "Clutter\\Key01.nif", "at": [5522.9, 1469.1, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:4", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1510.2, -163.5], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:4", "base": "Clutter\\Key01.nif", "at": [5522.9, 1503.8, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:5", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1544.9, -163.5], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:5", "base": "Clutter\\Key01.nif", "at": [5522.9, 1538.5, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:6", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1406.1, -196.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:6", "base": "Clutter\\Key01.nif", "at": [5522.9, 1399.7, -205.3], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:7", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1440.8, -196.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:7", "base": "Clutter\\Key01.nif", "at": [5522.9, 1434.4, -205.3], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:8", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1475.5, -196.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:8", "base": "Clutter\\Key01.nif", "at": [5522.9, 1469.1, -205.3], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:9", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1510.2, -196.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:9", "base": "Clutter\\Key01.nif", "at": [5522.9, 1503.8, -205.3], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "room:10", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1544.9, -196.0], "turn": [0.0, 0.0, 270.0]},
+      {"key": "key:10", "base": "Clutter\\Key01.nif", "at": [5522.9, 1538.5, -205.3], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
+      {"key": "page:Housecarl", "base": "015421:Skyrim.esm", "at": [6126.5, 1129.45, -162.4], "turn": [90, 0, 1.2], "scale": 1.15},
+      {"key": "page:Barmaid", "base": "015421:Skyrim.esm", "at": [6126.5, 1129.45, -191.6], "turn": [90, 0, 358.6], "scale": 1.15},
+      {"key": "page:Durgash", "base": "A4B144:SkystoneCastle.esp", "at": [6348.9, 1129.45, -191.6], "turn": [90, 0, 178.4], "scale": 1.15},
+      {"key": "page:Rime", "base": "A4B144:SkystoneCastle.esp", "at": [6315.9, 1129.45, -191.6], "turn": [90, 0, 181.8], "scale": 1.15},
+      {"key": "gifts", "base": "BSC\\Containers\\Gifts.nif", "at": [5525, 2030, -300], "turn": [0, 0, 270]}
+    ],
+    "racks": [
+      {"key": "rack:1", "base": "06A4A3:Skyrim.esm", "at": [6116.0, 1417.6, -428.0]},
+      {"key": "rack:2", "base": "06A4A3:Skyrim.esm", "at": [6148.0, 1417.6, -428.0]},
+      {"key": "rack:3", "base": "06A4A3:Skyrim.esm", "at": [6180.0, 1417.6, -428.0]},
+      {"key": "rack:4", "base": "06A4A3:Skyrim.esm", "at": [6212.0, 1417.6, -428.0]},
+      {"key": "rack:5", "base": "06A4A3:Skyrim.esm", "at": [6244.0, 1417.6, -428.0]}
+    ],
+    "blocked": [
+      {"key": "desk", "at": [5545.0, 1475.0, -268.0], "size": [74, 170, 90]},
+      {"key": "brazier:south", "at": [5575.0, 1272.0, -268.0], "size": [84, 84, 90]},
+      {"key": "brazier:north", "at": [6462.0, 2212.0, -268.0], "size": [84, 84, 90]},
+      {"key": "hallTable", "at": [6090.0, 2868.0, -206.0], "size": [318, 214, 90]},
+      {"key": "dummy:1", "at": [6345.0, 1504.0, -390.0], "size": [50, 80, 90]},
+      {"key": "dummy:2", "at": [6345.0, 1760.0, -390.0], "size": [50, 80, 90]},
+      {"key": "dummy:3", "at": [6345.0, 2004.0, -390.0], "size": [50, 80, 90]},
+      {"key": "hayBale", "at": [6148.0, 2085.0, -385.0], "size": [148, 86, 90]},
+      {"key": "gifts", "at": [5533, 2030, -268], "size": [62, 110, 64]}
+    ],
+    "markers": [
+      {"key": "throne", "base": "00003B:Skyrim.esm", "at": [2400, 1757, 1]},
+      {"key": "meeting", "base": "00003B:Skyrim.esm", "at": [6100, 1290, -300], "turn": [0, 0, 180]},
+      {"key": "bar", "base": "00003B:Skyrim.esm", "at": [5615, 2930, -237], "turn": [0, 0, 90]},
+      {"key": "hall", "base": "00003B:Skyrim.esm", "at": [6090, 2735, -236]},
+      {"key": "post:Synette", "base": "00003B:Skyrim.esm", "at": [6028, 3030, -234], "turn": [0, 0, 180]},
+      {"key": "post:Frelene", "base": "00003B:Skyrim.esm", "at": [6148, 3030, -234], "turn": [0, 0, 180]},
+      {"key": "post:Allena", "base": "00003B:Skyrim.esm", "at": [6150, 2710, -234]},
+      {"key": "post:Helviane", "base": "00003B:Skyrim.esm", "at": [6030, 2710, -234]},
+      {"key": "post:Sosia", "base": "00003B:Skyrim.esm", "at": [5850, 2771, -234], "turn": [0, 0, 270]},
+      {"key": "post:Outcast", "base": "00003B:Skyrim.esm", "at": [5850, 2908, -234], "turn": [0, 0, 270]},
+      {"key": "post:Durgash", "base": "00003B:Skyrim.esm", "at": [5850, 3045, -234], "turn": [0, 0, 270]},
+      {"key": "post:Rime", "base": "00003B:Skyrim.esm", "at": [6290, 2868, -234], "turn": [0, 0, 270]}
+    ]
+  },
+  {
+    "key": "DiningHall",
+    "cell": "00SkystoneDining",
+    "gone": ["2DC7E5:SkystoneCastle.esp", "2DC7E6:SkystoneCastle.esp", "2DC7E7:SkystoneCastle.esp", "2DC7E8:SkystoneCastle.esp", "2DC7E9:SkystoneCastle.esp", "2DC7EA:SkystoneCastle.esp", "A0415A:SkystoneCastle.esp", "83B621:SkystoneCastle.esp", "2EBB7A:SkystoneCastle.esp", "2EBB93:SkystoneCastle.esp", "2EBB94:SkystoneCastle.esp", "2EBB86:SkystoneCastle.esp", "2EBB84:SkystoneCastle.esp", "2EBB85:SkystoneCastle.esp", "8364A2:SkystoneCastle.esp", "836496:SkystoneCastle.esp", "836498:SkystoneCastle.esp", "83649B:SkystoneCastle.esp", "836493:SkystoneCastle.esp", "83649F:SkystoneCastle.esp", "8364A0:SkystoneCastle.esp", "836497:SkystoneCastle.esp", "836495:SkystoneCastle.esp", "8364A1:SkystoneCastle.esp", "83649A:SkystoneCastle.esp", "2EBB8C:SkystoneCastle.esp", "2EBBA5:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "HeadChairWest", "base": "03B4B1:Skyrim.esm", "at": [-312, -944, 0], "turn": [0, 0, 180]},
+      {"key": "HeadChairEast", "base": "03B4B1:Skyrim.esm", "at": [312, -944, 0], "turn": [0, 0, 180]}
+    ],
+    "uses": [
+      {"key": "orders", "base": "2904FB:SkystoneCastle.esp", "at": [2060, -1652, 66.1], "turn": [0, 0, 180]},
+      {"key": "study", "base": "A04159:SkystoneCastle.esp", "at": [-2544, -355, 62.8], "turn": [0, 0, 15], "scale": 0.7},
+      {"key": "bath", "base": "83B627:SkystoneCastle.esp", "at": [-931, -3427, -212], "turn": [0, 0, 180]}
+    ],
+    "plates": [
+      {"key": "plate:0", "base": "82C1CD:SkystoneCastle.esp", "at": [3, -1235, 58]},
+      {"key": "plate:1", "base": "82C1CD:SkystoneCastle.esp", "at": [-156, -1231, 58]},
+      {"key": "plate:2", "base": "82C1CD:SkystoneCastle.esp", "at": [156, -1233, 58]},
+      {"key": "plate:3", "base": "82C1CD:SkystoneCastle.esp", "at": [-316, -1231, 58]},
+      {"key": "plate:4", "base": "82C1CD:SkystoneCastle.esp", "at": [318, -1231, 58]},
+      {"key": "plate:5", "base": "82C1CD:SkystoneCastle.esp", "at": [-341, -1153, 58], "turn": [0, 0, 90]},
+      {"key": "plate:6", "base": "82C1CD:SkystoneCastle.esp", "at": [-341, -1068, 58], "turn": [0, 0, 90]},
+      {"key": "plate:7", "base": "82C1CD:SkystoneCastle.esp", "at": [346, -1153, 58], "turn": [0, 0, 270]},
+      {"key": "plate:8", "base": "82C1CD:SkystoneCastle.esp", "at": [344, -1066, 58], "turn": [0, 0, 270]},
+      {"key": "plate:9", "base": "82C1CD:SkystoneCastle.esp", "at": [-306, -1015, 58], "turn": [0, 0, 180]},
+      {"key": "plate:10", "base": "82C1CD:SkystoneCastle.esp", "at": [306, -1015, 58], "turn": [0, 0, 180]}
+    ],
+    "moved": [
+      {"key": "ServerWest", "base": "71F506:SkystoneCastle.esp", "at": [-418, -1112, 1], "turn": [0, 0, 90]},
+      {"key": "ServerEast", "base": "71F508:SkystoneCastle.esp", "at": [418, -1112, 1], "turn": [0, 0, 270]}
+    ],
+    "markers": [
+      {"key": "table", "base": "00003B:Skyrim.esm", "at": [0, -850, 6]},
+      {"key": "feast", "base": "00003B:Skyrim.esm", "at": [0, -1150, 6]},
+      {"key": "library", "base": "00003B:Skyrim.esm", "at": [-2520, -450, 1], "turn": [0, 0, 180]},
+      {"key": "baths", "base": "00003B:Skyrim.esm", "at": [-820, -3427, -254], "turn": [0, 0, 270]}
+    ]
+  },
+  {
+    "key": "GuardHouse",
+    "cell": "00SkystoneGuard",
+    "gone": ["542750:SkystoneCastle.esp", "523F36:SkystoneCastle.esp", "6EC956:SkystoneCastle.esp", "5F93CC:SkystoneCastle.esp", "584858:SkystoneCastle.esp", "58486C:SkystoneCastle.esp", "584868:SkystoneCastle.esp", "584859:SkystoneCastle.esp", "584864:SkystoneCastle.esp", "58485F:SkystoneCastle.esp", "5703AD:SkystoneCastle.esp", "5703AF:SkystoneCastle.esp", "53D630:SkystoneCastle.esp", "621C22:SkystoneCastle.esp", "621C21:SkystoneCastle.esp", "621C1F:SkystoneCastle.esp", "621C1D:SkystoneCastle.esp", "621C23:SkystoneCastle.esp", "621C1E:SkystoneCastle.esp", "556C19:SkystoneCastle.esp", "556C1C:SkystoneCastle.esp", "53D626:SkystoneCastle.esp", "584865:SkystoneCastle.esp", "584860:SkystoneCastle.esp", "5703AE:SkystoneCastle.esp", "5703AC:SkystoneCastle.esp", "584850:SkystoneCastle.esp", "584851:SkystoneCastle.esp", "584869:SkystoneCastle.esp", "584852:SkystoneCastle.esp", "58486D:SkystoneCastle.esp", "53D62E:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "DummyW1", "base": "0DB894:Skyrim.esm", "at": [1190, 5190, -158], "turn": [0, 0, 270]},
+      {"key": "DummyW2", "base": "072E9F:Skyrim.esm", "at": [1190, 5330, -158], "turn": [0, 0, 270]},
+      {"key": "DummyW3", "base": "0DB895:Skyrim.esm", "at": [1190, 5470, -158], "turn": [0, 0, 270]},
+      {"key": "DummyN1", "base": "0DB894:Skyrim.esm", "at": [1540, 6080, -158]},
+      {"key": "DummyN2", "base": "072E9F:Skyrim.esm", "at": [2030, 6080, -158]},
+      {"key": "TargetE1", "base": "066AF6:Skyrim.esm", "at": [2370, 5210, -157]},
+      {"key": "TargetE2", "base": "066AF6:Skyrim.esm", "at": [2370, 5400, -157]},
+      {"key": "WeaponsBarrel", "base": "84FB0D:SkystoneCastle.esp", "at": [1190, 6010, -158], "turn": [0, 0, 20]},
+      {"key": "Grindstone", "base": "06E9C2:Skyrim.esm", "at": [2330, 6080, -158], "turn": [0, 0, 180]},
+      {"key": "HayE", "base": "019B13:Skyrim.esm", "at": [2395, 5305, -158], "turn": [0, 0, 40]}
+    ],
+    "uses": [
+      {"key": "training", "base": "84A9E6:SkystoneCastle.esp", "at": [2790, 4688, 165], "turn": [0, 0, 180]}
+    ],
+    "blocked": [
+      {"key": "DummyW1", "at": [1190, 5190, -118], "size": [90, 90, 80]},
+      {"key": "DummyW2", "at": [1190, 5330, -118], "size": [90, 90, 80]},
+      {"key": "DummyW3", "at": [1190, 5470, -118], "size": [90, 90, 80]},
+      {"key": "DummyN1", "at": [1540, 6080, -118], "size": [90, 90, 80]},
+      {"key": "DummyN2", "at": [2030, 6080, -118], "size": [90, 90, 80]},
+      {"key": "TargetE1", "at": [2370, 5210, -118], "size": [90, 90, 80]},
+      {"key": "TargetE2", "at": [2370, 5400, -118], "size": [90, 90, 80]},
+      {"key": "WeaponsBarrel", "at": [1190, 6010, -118], "size": [90, 90, 80]}
+    ],
+    "markers": [
+      {"key": "post:YardGuard", "base": "00003B:Skyrim.esm", "at": [1786, 5700, -150]},
+      {"key": "dormitory", "base": "00003B:Skyrim.esm", "at": [930, 1370, 321]},
+      {"key": "eastRoom", "base": "00003B:Skyrim.esm", "at": [3837, 5292, 145]},
+      {"key": "northRoom", "base": "00003B:Skyrim.esm", "at": [3840, 6287, 146]},
+      {"key": "captain", "base": "00003B:Skyrim.esm", "at": [871, 3017, 371]}
+    ],
+    "beds": ["56B1E1:SkystoneCastle.esp", "523E17:SkystoneCastle.esp", "566025:SkystoneCastle.esp", "56B1EB:SkystoneCastle.esp", "56B1E3:SkystoneCastle.esp", "560ED0:SkystoneCastle.esp", "56B1E9:SkystoneCastle.esp", "56B1EA:SkystoneCastle.esp", "56B1E2:SkystoneCastle.esp", "56B1E8:SkystoneCastle.esp", "56B209:SkystoneCastle.esp"]
+  },
+  {
+    "key": "Underkeep",
+    "cell": "00SkystoneUnderkeep",
+    "gone": ["319787:SkystoneCastle.esp"],
+    "uses": [
+      {"key": "war", "base": "A04156:SkystoneCastle.esp", "at": [1792.5, 8294, 70.8], "turn": [0, 0, 135]},
+      {"key": "spoils", "base": "BSC\\Containers\\Spoils.nif", "at": [1868, 8632, 15], "turn": [0, 0, 15]}
+    ],
+    "blocked": [
+      {"key": "spoils", "at": [1868, 8632, 45], "size": [90, 70, 60]}
+    ],
+    "beds": ["328D52:SkystoneCastle.esp", "328D4F:SkystoneCastle.esp", "328D58:SkystoneCastle.esp", "328D53:SkystoneCastle.esp", "328D56:SkystoneCastle.esp", "328D5A:SkystoneCastle.esp"],
+    "markers": [
+      {"key": "dormitory", "base": "00003B:Skyrim.esm", "at": [1340, 7480, -8]}
+    ]
+  },
+  {
+    "key": "Garden",
+    "cell": "00SkystoneGarden",
+    "gone": ["67D1AD:SkystoneCastle.esp", "67D1AE:SkystoneCastle.esp", "67D1B0:SkystoneCastle.esp"],
+    "uses": [
+      {"key": "harvest", "base": "80DB0F:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.6}
+    ],
+    "markers": [
+      {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]}
+    ]
+  },
+  {
+    "key": "Stables",
+    "cell": "00SkystoneStables",
+    "gone": ["8407B0:SkystoneCastle.esp", "8407B4:SkystoneCastle.esp"],
+    "uses": [
+      {"key": "carriage", "base": "A04154:SkystoneCastle.esp", "at": [1992, 2277, 152.3], "turn": [0, 0, 90], "scale": 0.85}
+    ],
+    "beds": ["33D4B5:SkystoneCastle.esp"],
+    "markers": [
+      {"key": "bed", "base": "00003B:Skyrim.esm", "at": [1645, 2501, 89]}
+    ]
+  },
+  {
+    "key": "Gatehouse",
+    "cell": "00SkystoneGatehouse",
+    "gone": ["8D39FC:SkystoneCastle.esp"],
+    "uses": [
+      {"key": "bounty", "base": "05BDB2:Skyrim.esm", "at": [1150, 2272, 255.2], "scale": 0.85}
+    ],
+    "beds": ["8CE893:SkystoneCastle.esp", "8CE895:SkystoneCastle.esp", "8CE898:SkystoneCastle.esp"],
+    "markers": [
+      {"key": "beds", "base": "00003B:Skyrim.esm", "at": [250, 2120, 193]}
+    ]
+  },
+  {
+    "key": "ArmoryPool",
+    "cell": "00SkystoneArmory",
+    "gone": ["B3F0F1:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "wall", "base": "005E64:Dawnguard.esm", "at": [1846, 1024, 640], "turn": [0, 0, 90], "scale": 1.02}
+    ],
+    "uses": [
+      {"key": "door", "base": "013FF8:Dawnguard.esm", "at": [1792, 1024, 248], "turn": [0, 0, 180]}
+    ],
+    "blocked": [
+      {"key": "wall", "at": [1820, 1024, 420], "size": [110, 360, 340]}
+    ],
+    "markers": [
+      {"key": "arrival", "base": "000034:Skyrim.esm", "at": [1690, 1024, 253], "turn": [0, 0, 270]}
+    ]
+  },
+  {
+    "key": "Jail",
+    "cell": "000D74:Skyrim.esm",
+    "gone": ["8733EB:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "door", "base": "dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif", "at": [-12390, -24247, -5528], "turn": [0, 0, 270]},
+      {"key": "grate", "base": "dungeons\\imperial\\jail\\impjaildoor01.nif", "at": [-12367, -24119.1, -5529], "turn": [0, 0, 90]}
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+FormKey: 020DA9:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest4
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Tilvura Dralas, priest
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: blessed restoring potions.
+
+
+    Cassius Varo, merchant
+
+    Rent 45, food and drink 25, tip up to 25 (gold per day). Gift: a piece of jewelry.
+
+
+    Reeds-At-Dawn, fisher
+
+    Rent 15, food and drink 15, tip up to 5 (gold per day). Gift: the catch of the day.
+Name:
+  TargetLanguage: English
+  Value: West Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Tilvura Dralas
+- Text:
+    TargetLanguage: English
+    Value: Cassius Varo
+- Text:
+    TargetLanguage: English
+    Value: Reeds-At-Dawn
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

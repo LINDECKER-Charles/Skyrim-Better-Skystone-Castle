@@ -1,0 +1,17 @@
+FormKey: 020E38:BetterSkystoneCastle.esp
+EditorID: BSC_MealSweetRolls
+Name:
+  TargetLanguage: English
+  Value: Sweet Rolls
+Model:
+  File: Clutter\Ingredients\SweetRoll01.nif
+  Data: 0x020000000000000000000000
+Flags:
+- NoAutoCalc
+- FoodItem
+ConsumeSound: 0CAF94:Skyrim.esm
+Effects:
+- BaseEffect: 03EAF8:Skyrim.esm
+  Data:
+    Magnitude: 40
+    Duration: 1440

@@ -1,0 +1,21 @@
+FormKey: 020CE1:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonEnvoy
+Description:
+  TargetLanguage: English
+  Value: Keeps the bounty book of the Gatehouse, and rides to the nine holds to settle what I owe there.
+Name:
+  TargetLanguage: English
+  Value: Envoy (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

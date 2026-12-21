@@ -1,0 +1,43 @@
+FormKey: 020D83:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestWest1
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Livia Marcello, noble
+
+    Rent 60, food and drink 30, tip up to 40 (gold per day). Gift: a silver or gold ring.
+
+
+    Burzub gro-Shatur, miner
+
+    Rent 20, food and drink 25, tip up to 5 (gold per day). Gift: ore and charcoal.
+
+
+    Hjalda Frost-Step, pilgrim
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: cures and restoring potions.
+Name:
+  TargetLanguage: English
+  Value: West Room 1
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Livia Marcello
+- Text:
+    TargetLanguage: English
+    Value: Burzub gro-Shatur
+- Text:
+    TargetLanguage: English
+    Value: Hjalda Frost-Step
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

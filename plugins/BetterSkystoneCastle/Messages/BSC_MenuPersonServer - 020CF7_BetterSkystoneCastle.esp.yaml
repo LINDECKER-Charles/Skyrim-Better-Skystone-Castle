@@ -1,0 +1,21 @@
+FormKey: 020CF7:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonServer
+Description:
+  TargetLanguage: English
+  Value: Lays the table of the Dining Hall and brings in what the chef cooked.
+Name:
+  TargetLanguage: English
+  Value: Server (Lielle Caria)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

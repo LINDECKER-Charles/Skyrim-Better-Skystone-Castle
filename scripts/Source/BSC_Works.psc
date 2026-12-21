@@ -4,14 +4,18 @@ ScriptName BSC_Works Extends Quest
 BSC_Purchase[] Property Sections Auto
 BSC_Purchase[] Property Merchants Auto
 BSC_Purchase[] Property Decors Auto
-{Styles with a price. The free ones are only known to the rooms.}
-BSC_DecorSlot[] Property Slots Auto
-{Every slot of every room.}
+{Kinds of decoration, in the order of their stands.}
+BSC_Household Property Household Auto
+{Everyone who can be hired or invited.}
+BSC_VipQuarters Property Vips Auto
+{The followers who have a bed in the castle.}
+ObjectReference Property FormerSwitch Auto
+{Enable parent of the people of the castle before they were for hire. Its horse still follows it.}
 GlobalVariable Property AllFree Auto
 
 ; BSC_WorksQuest
 BSC_Works Function Get() Global
-	Return Game.GetFormFromFile(0x020000, BSC_Hall.PluginName()) as BSC_Works
+	Return Game.GetFormFromFile(0x02033E, BSC_Hall.PluginName()) as BSC_Works
 EndFunction
 
 ; References of a plugin that has just been added to a save may not have their scripts yet: the first pass waits.
@@ -31,12 +35,22 @@ EndFunction
 Function Apply()
 	ApplyAll(Sections)
 	ApplyAll(Merchants)
+	ApplyAll(Decors)
 
-	Int Index = Slots.Length
-	While Index > 0
-		Index -= 1
-		Slots[Index].Apply()
-	EndWhile
+	; A quest that starts with the game does not always start in a save made before it existed.
+	If !Household.IsRunning()
+		Household.Start()
+	EndIf
+	ApplyAll(Household.Staff)
+	Household.ApplyRooms()
+	BringBackHorse()
+EndFunction
+
+; The switch that could turn it off in an earlier save is gone.
+Function BringBackHorse()
+	If FormerSwitch && FormerSwitch.IsDisabled()
+		FormerSwitch.EnableNoWait()
+	EndIf
 EndFunction
 
 Function ApplyAll(BSC_Purchase[] akPurchases)
@@ -52,15 +66,10 @@ Function BuildAll()
 	ApplySoon()
 EndFunction
 
-; The gold spent is not given back. Reset is already a function of every quest.
+; Reset is already a function of every quest.
 Function StartOver()
 	SetAllOwned(False)
-
-	Int Index = Slots.Length
-	While Index > 0
-		Index -= 1
-		Slots[Index].StartOver()
-	EndWhile
+	Household.StartOver()
 	ApplySoon()
 EndFunction
 
@@ -68,12 +77,19 @@ Function SetAllOwned(Bool abOwned)
 	SetOwned(Sections, abOwned)
 	SetOwned(Merchants, abOwned)
 	SetOwned(Decors, abOwned)
+	SetOwned(Household.Staff, abOwned)
 EndFunction
 
+; What is taken back also forgets what the player chose for it.
 Function SetOwned(BSC_Purchase[] akPurchases, Bool abOwned)
+	Household.Settle()
 	Int Index = akPurchases.Length
 	While Index > 0
 		Index -= 1
-		akPurchases[Index].SetOwned(abOwned)
+		If abOwned
+			akPurchases[Index].SetOwned(True)
+		Else
+			akPurchases[Index].StartOver()
+		EndIf
 	EndWhile
 EndFunction

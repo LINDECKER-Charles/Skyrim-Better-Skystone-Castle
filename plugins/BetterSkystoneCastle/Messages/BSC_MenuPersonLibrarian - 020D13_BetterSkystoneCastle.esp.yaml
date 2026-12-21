@@ -1,0 +1,21 @@
+FormKey: 020D13:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonLibrarian
+Description:
+  TargetLanguage: English
+  Value: Sells books, and helps me study any skill at the desk of the library.
+Name:
+  TargetLanguage: English
+  Value: Librarian (Adelaisa Ranius)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

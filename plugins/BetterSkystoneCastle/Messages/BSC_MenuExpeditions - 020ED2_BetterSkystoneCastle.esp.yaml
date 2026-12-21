@@ -1,0 +1,34 @@
+FormKey: 020ED2:BetterSkystoneCastle.esp
+EditorID: BSC_MenuExpeditions
+Description:
+  TargetLanguage: English
+  Value: >-
+    Every hired adventurer who is in the castle takes part. What they find ends up in the chest of this room.
+
+
+    Where to?
+Name:
+  TargetLanguage: English
+  Value: War Table
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hunt in the wilds (1+, 1 day)
+- Text:
+    TargetLanguage: English
+    Value: Bandit camp (2+, 1 day)
+- Text:
+    TargetLanguage: English
+    Value: Dwemer ruin (3+, 2 days)
+- Text:
+    TargetLanguage: English
+    Value: Draugr barrow (4+, 2 days)
+- Text:
+    TargetLanguage: English
+    Value: Dragon's lair (6+, 3 days)
+- Text:
+    TargetLanguage: English
+    Value: Leave

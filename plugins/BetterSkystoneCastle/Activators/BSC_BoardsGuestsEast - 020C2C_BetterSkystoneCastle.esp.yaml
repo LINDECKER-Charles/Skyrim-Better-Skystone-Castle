@@ -1,0 +1,13 @@
+FormKey: 020C2C:BetterSkystoneCastle.esp
+EditorID: BSC_BoardsGuestsEast
+ObjectBounds:
+  First: -4, -125, -66
+  Second: 4, 125, 79
+Name:
+  TargetLanguage: English
+  Value: East Guest Rooms
+Model:
+  File: Dungeons\Mines\Clutter\MineWoodplanks04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Build

@@ -1,0 +1,7 @@
+FormKey: 020E27:BetterSkystoneCastle.esp
+EditorID: BSC_ServiceTooPoor
+Description:
+  TargetLanguage: English
+  Value: I need %.0f gold for this.
+INAM: 0x00000000
+DisplayTime: 2

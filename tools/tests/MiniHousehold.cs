@@ -1,0 +1,82 @@
+using CastleWorks;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+
+namespace CastleTests;
+
+/// <summary>The smallest household that passes every check: a cook for hire, a guest with a room, a kitchen with one dish and one seat.</summary>
+sealed class MiniHousehold
+{
+    const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
+
+    readonly PluginBuilder plugin;
+    readonly Cell hall;
+    readonly P3Float here;
+
+    public PlacedNpc Cook { get; }
+    public PlacedObject CookHired { get; }
+    public PlacedObject Contract { get; }
+    public PlacedNpc Guest { get; }
+    public PlacedObject GuestRoom { get; }
+    public PlacedObject Kitchen { get; }
+    public PlacedObject Plate { get; }
+    public PlacedObject Table { get; }
+    public Package Stroll { get; }
+    public Quest Quest { get; }
+
+    /// <param name="castle">Plugin with an NPC, a leveled item and a dish named in the arguments.</param>
+    /// <param name="section">Purchase that must come before the cook and the guest.</param>
+    public MiniHousehold(PluginBuilder plugin, Cell hall, P3Float here, FormKey npc, FormKey gift, FormKey dish, FormKey section)
+    {
+        this.plugin = plugin;
+        this.hall = hall;
+        this.here = here;
+        var wait = plugin.Message("BSC_NoQuarters", "Not yet.");
+        Table = plugin.PlaceHidden(hall, here, "marker:table", "BSC_Table");
+        var chest = plugin.PlaceHidden(hall, here, "ref:strongbox", "BSC_Strongbox");
+
+        Cook = plugin.PlacePerson(hall, "person:Cook", "BSC_PersonCook", npc, here, 0);
+        CookHired = plugin.PlaceHidden(hall, here, "ref:PersonCook", "BSC_PersonCookRef");
+        CookHired.VirtualMachineAdapter = Scripts.Attach("BSC_Person", plugin.Priced("PersonCook", "Cook", 100, "Hungry?", "Hire", "Not now").Concat(new[]
+        {
+            Scripts.Of("Shown", Cook.FormKey), Scripts.Of("Who", Cook.FormKey), Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait),
+        }).ToArray());
+        Contract = Place("contract", "BSC_Contract", Scripts.Of("Person", CookHired.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuCook", "The cook.", "Cook", "Send for them", "Let them go", "Leave")),
+            Scripts.Of("MeetingPlace", Table.FormKey), Scripts.Of("AwayMessage", plugin.Message("BSC_Away", "Away.")));
+
+        Guest = plugin.PlacePerson(hall, "guest:Bed", "BSC_GuestBed", npc, here, 0);
+        GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }), Scripts.Of("Spendings", new[] { 5 }), Scripts.Of("Tips", new[] { 0 }),
+            Scripts.Of("Gifts", new[] { gift }), Scripts.Of("GiftCounts", new[] { 1 }), Scripts.Of("Menu", plugin.Message("BSC_MenuRoom", "Who?", "Room", "A guest", "Nobody", "Leave")),
+            Scripts.Of("LivingMessages", new[] { plugin.Message("BSC_Lives", "A guest lives here.", "Room", "Choose someone else", "Leave") }),
+            Scripts.Of("WelcomeMessage", plugin.Message("BSC_Welcome", "Welcome.")), Scripts.Of("HangingKey", Table.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Room", "BSC_OccupantRoom")));
+
+        Stroll = plugin.Add(PackageFactory.Sandbox(plugin.Key("pack:Stroll"), "BSC_PackStroll", PackageArea.Near(Table.FormKey, 500)));
+        Quest = plugin.Add(new Quest(plugin.Key("household"), Release) { EditorID = "BSC_HouseholdQuest", VirtualMachineAdapter = new QuestAdapter() });
+        Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household", Scripts.Of("Staff", new[] { CookHired.FormKey }), Scripts.Of("Rooms", new[] { GuestRoom.FormKey }),
+            Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("Caterers", new[] { CookHired.FormKey })));
+        var alias = new QuestAlias { ID = 0, Name = "Guest", Flags = QuestAlias.Flag.Optional };
+        alias.ForcedReference.SetTo(Guest);
+        alias.PackageData.Add(Stroll);
+        Quest.Aliases.Add(alias);
+
+        var laid = plugin.PlaceHidden(hall, here, "marker:laid", "BSC_Laid", true);
+        var served = plugin.PlaceHidden(hall, here, "marker:soup", "BSC_Soup", true);
+        var meal = plugin.Add(new Ingestible(plugin.Key("alch:Soup"), Release) { EditorID = "BSC_SoupMeal", Name = "Soup" });
+        Kitchen = Place("kitchen", "BSC_Kitchen", Scripts.Of("Household", Quest.FormKey), Scripts.Of("Workers", new[] { CookHired.FormKey }), Scripts.Of("NobodyMessage", wait), Scripts.Of("RestHours", 8f),
+            Scripts.Of("NotYetMessage", wait), Scripts.Of("Menu", plugin.Message("BSC_MenuKitchen", "What?", "Kitchen", "Soup", "Leave")), Scripts.Of("Prices", new[] { 10 }), Scripts.Of("Meals", new[] { meal.FormKey }),
+            Scripts.Of("Dishes", new[] { served.FormKey }), Scripts.Of("Laid", laid.FormKey), Scripts.Of("Served", plugin.Global("glob:Served", "BSC_Served")));
+        Plate = Place("plate", "BSC_Plate", Scripts.Of("Kitchen", Kitchen.FormKey));
+        Plate.EnableParent = PluginBuilder.Follow(laid.FormKey);
+        plugin.Place(hall, "dish", dish, here, default).EnableParent = PluginBuilder.Follow(served.FormKey);
+    }
+
+    PlacedObject Place(string name, string script, params ScriptProperty[] properties)
+    {
+        var activator = plugin.Activator("home:" + name, "BSC_Home" + name, name, null, "thing.nif", PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1));
+        var placed = plugin.Place(hall, "ref:home:" + name, activator, here, default, persistent: true);
+        placed.VirtualMachineAdapter = Scripts.Attach(script, properties);
+        return placed;
+    }
+}

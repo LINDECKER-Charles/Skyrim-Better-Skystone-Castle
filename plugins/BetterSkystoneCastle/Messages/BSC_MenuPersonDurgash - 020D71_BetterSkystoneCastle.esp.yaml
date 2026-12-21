@@ -1,0 +1,21 @@
+FormKey: 020D71:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonDurgash
+Description:
+  TargetLanguage: English
+  Value: Raised in a stronghold, in heavy armor since childhood. Follows me when asked, or goes on expeditions from the war room of the Underkeep.
+Name:
+  TargetLanguage: English
+  Value: Berserker (Durgash gro-Khar)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

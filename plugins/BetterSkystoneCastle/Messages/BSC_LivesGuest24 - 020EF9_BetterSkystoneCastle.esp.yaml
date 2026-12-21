@@ -1,0 +1,25 @@
+FormKey: 020EF9:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest24
+Description:
+  TargetLanguage: English
+  Value: >-
+    Decimus Albin lives here.
+
+
+    Rent 20, food and drink 15, tip up to 10 (gold per day). Gift: a book found on the road.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
+Name:
+  TargetLanguage: English
+  Value: East Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

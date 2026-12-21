@@ -1,0 +1,43 @@
+FormKey: 020DDA:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast3
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Kisharra, fortune teller
+
+    Rent 20, food and drink 15, tip up to 15 (gold per day). Gift: a potion or a poison.
+
+
+    Torleik, smelter
+
+    Rent 20, food and drink 25, tip up to 5 (gold per day). Gift: ingots.
+
+
+    Decimus Albin, courier
+
+    Rent 20, food and drink 15, tip up to 10 (gold per day). Gift: a book found on the road.
+Name:
+  TargetLanguage: English
+  Value: East Room 3
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Kisharra
+- Text:
+    TargetLanguage: English
+    Value: Torleik
+- Text:
+    TargetLanguage: English
+    Value: Decimus Albin
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

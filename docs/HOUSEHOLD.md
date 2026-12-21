@@ -1,0 +1,148 @@
+# The household
+
+Who lives and works in the castle, and what each room does for the player. The rooms are [built section by section](CASTLE-WORKS.md).
+
+Not tested in game yet.
+
+## Hiring people
+
+In the **Company Hall**, one page per person hangs on the notice boards. Activate a page to read the job and the price, and
+to hire. **The price is paid once: nobody asks for wages.** Activate the page again to call the person to the hall or to end the contract. Hiring them again costs the full price.
+
+| People | Price | What they do |
+|---|---|---|
+| 8 guards | 500 each | Gate, ramparts, throne room, stairs, training yard. Each one adds to the chances of the expeditions |
+| Captain of the Guard | 1,500 | Trains the player in the yard of the Guard House |
+| Envoy | 800 | Settles bounties at the Gatehouse |
+| Chef, server | 1,000, 500 | Cook what the player orders, and serve it in the Dining Hall. Both are needed |
+| Bard | 750 | Plays in the Dining Hall. Rents are 25 percent higher |
+| Librarian, court wizard | 800, 1,000 | Sell books and magic. The librarian also helps to study |
+| Blacksmith, canteen keeper | 1,000, 500 | Sell their goods |
+| Baker, barmaid | 500 each | Sell their goods. Each of them brings in half of what the guests can spend in a day |
+| Gardener, stable hand | 600, 500 | Fill the basket of the Garden, keep the carriage ready |
+| Housecarl | 1,500 | Follows the player when asked |
+| 8 adventurers | 1,000 to 2,500 | Follow the player when asked, or go on expeditions |
+
+Someone who works in a section can only be hired once it is built. The Stair Guard needs the Private Chambers: the stairs lead there. The adventurers sit in the Company Hall as soon as it is built, and
+only move in once hired. Six of them already lived in Skystone Castle; Durgash gro-Khar and Stands-In-Rime are new.
+
+## Guests
+
+Ten rooms of the Dining Hall have one bed each. The board of keys of the Company Hall has a plaque per room: choose who stays
+there among three people, or nobody. A guest sleeps in the bed of the room, comes to eat when a meal is served, and spends the rest of
+the day walking around: hall of the baths, library, dining table, throne room, Company Hall, and the garden once it can be reached.
+
+Staying is not free. The guests are the ones who bring gold in, and each of them does it in their own way:
+
+- **Rent**, every day. The bard adds 25 percent to all of them.
+- **Food and drink**, every day, up to the amount below. The baker and the barmaid sell one half of it each: without them, the guests spend nothing.
+  When the chef has a [meal](#what-each-room-does) served, each guest also pays for their plate the full amount.
+- **A tip**, on some days more than on others: anything from nothing to the amount below. Some never leave one.
+- **A gift**, every day, on the **sideboard of gifts** of the Company Hall, on the other side of the stairs from the accounts.
+
+In gold per day: rent, food and drink, largest tip.
+
+| Room | First | Second | Third |
+|---|---|---|---|
+| West Room 1 | Livia Marcello, noble: 60 + 30 + 40, a silver or gold ring | Burzub gro-Shatur, miner: 20 + 25 + 5, ore and charcoal | Hjalda Frost-Step, pilgrim: 15 + 10 + 0, cures and restoring potions |
+| West Room 2 | Calindor, scholar: 25 + 10 + 5, a book | Ezzariq, sailor: 25 + 30 + 15, bottles from the last port | Faelwen, hunter: 20 + 10 + 5, game |
+| West Room 3 | Corentin Montclair, bard: 20 + 20 + 10, a book of songs and tales | Nirelle, alchemist: 30 + 10 + 10, uncommon ingredients | Holgar, farmer: 15 + 15 + 5, a crate of vegetables |
+| West Room 4 | Tilvura Dralas, priest: 15 + 10 + 0, blessed restoring potions | Cassius Varo, merchant: 45 + 25 + 25, a piece of jewelry | Reeds-At-Dawn, fisher: 15 + 15 + 5, the catch of the day |
+| West Room 5 | Rahim, armourer: 30 + 15 + 10, a weapon to sell or break down | Ingrith, jeweller: 40 + 15 + 20, a small gem | Bjarte, brewer: 25 + 35 + 15, Honningbrew mead |
+| East Room 1 | Edmond Lavoie, enchanter: 35 + 15 + 15, a soul gem | Sigrunn, trapper: 20 + 20 + 5, pelts, hides and tusks | Swims-With-Lanterns, herbalist: 20 + 10 + 5, common ingredients |
+| East Room 2 | Caranwe, mage: 35 + 15 + 10, a scroll | Drusilla Terent, tailor: 25 + 15 + 10, leather and strips | Dar'vasha, caravaneer: 35 + 20 + 20, moon sugar |
+| East Room 3 | Kisharra, fortune teller: 20 + 15 + 15, a potion or a poison | Torleik, smelter: 20 + 25 + 5, ingots | Decimus Albin, courier: 20 + 15 + 10, a book found on the road |
+| East Room 4 | Ulagra gra-Mog, cook: 20 + 15 + 5, prepared food | Father Marius, priest: 15 + 10 + 0, healing potions | Hallfrid, beekeeper: 15 + 15 + 5, honeycombs |
+| East Room 5 | Thaerin, fletcher: 20 + 15 + 5, a sheaf of arrows | Velas Ondren, wine merchant: 45 + 30 + 25, wine, ale and mead | Samira, spice merchant: 45 + 20 + 20, salt |
+
+## VIP Quarters
+
+Twenty beds behind the armory, for the followers of the player. **They stay for free**, whichever mod they come from, and twenty is the most.
+Followers who are scattered all over Skyrim end up in one place. The room needs [SKSE64](mods/skse64.md), as the sorting cart does: without it, no follower is found.
+There are three ways to send them there, once the section is built:
+
+- the lesser power **Send to the VIP Quarters**, from anywhere: it sends the follower the player looks at. With nobody in front of the player, it offers to
+  send all the followers who stand around;
+- the **register** near the door of the room: it gives a bed to every follower who came along;
+- the **plate** over each bed, which bears the name of its owner: it sends for them, or ends their stay.
+
+Whoever has a bed keeps it. They sleep there at night, live in the room by day, leave with the player when asked, and go back by themselves each time they part ways.
+The people of the castle cannot have one: they have a bed already.
+
+| Follower | What happens when they are sent |
+|---|---|
+| Follows the player, with the words of the game or with [Nether's Follower Framework](mods/nethers-follower-framework.md) | Is dismissed, then arrives at once |
+| Follows the player in a way of their own, like some followers with their own quest | Gets a bed, and goes there once the player has parted ways with them |
+| Does not follow the player at the moment, but would | Arrives at once |
+| Anyone else | Is refused |
+
+## Accounts
+
+- Everything the guests pay comes into the **strongbox** of the Company Hall. It is there for the player to take.
+- The **castle accounts**, on the desk, show how many people are hired, how many guests stay, what came in since the last reading (rents, tips, food and drink) and
+  what the strongbox holds.
+- Nothing runs in the background: the days gone by are settled at once when the player opens the strongbox or reads the accounts, and before anyone comes or goes.
+  After a long absence, rents and sales are paid in full, gifts for seven days at most.
+
+## What each room does
+
+| Room | Service | Who | Price and limits |
+|---|---|---|---|
+| Kitchen and Dining Hall | Order one of eight dishes. It is on the table half an hour later, for three hours. Eating at the plate of the player gives a bonus for eight hours of the game. The guests pay for theirs | Chef, server | 40 to 150 gold, one order every eight hours |
+| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured | | Free, once a day |
+| Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
+| Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
+| War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
+| Garden | A basket of one of six kinds of produce | Gardener | Free, once a day |
+| Stables | Travel to one of nine holds | Stable hand | 50 gold |
+| Gatehouse | Settle the bounty of any hold | Envoy | The bounty and 100 gold |
+| Private Chambers | Beds and storage for the player, the spouse and the children | | |
+| VIP Quarters | [Beds for twenty followers](#vip-quarters) | | Free |
+| Armory, crafting wing, Collection Hall, showroom | [Crafting and sorting](CRAFTING-WING.md), [collections](mods/collections.md), [decorations](CASTLE-WORKS.md#decorations) | | |
+
+Expeditions:
+
+| Destination | Adventurers needed | Days |
+|---|---|---|
+| Hunt in the wilds | 1 | 1 |
+| Bandit camp | 2 | 1 |
+| Dwemer ruin | 3 | 2 |
+| Draugr barrow | 4 | 2 |
+| Dragon's lair | 6 | 3 |
+
+The chances of success are shown before they leave: more adventurers and more guards raise them. The spoils depend on the destination, not on how
+many went, and a failure brings back half as much. Everyone always comes home. Whoever follows the player stays out of it.
+
+## How it works
+
+| Script | Role |
+|---|---|
+| [`BSC_Household`](../scripts/Source/BSC_Household.psc) | The quest that holds everyone, and settles rents, tips, sales and gifts |
+| [`BSC_Person`](../scripts/Source/BSC_Person.psc), [`BSC_Adventurer`](../scripts/Source/BSC_Adventurer.psc) | A [purchase](CASTLE-WORKS.md#how-it-works) that brings someone in |
+| [`BSC_GuestRoom`](../scripts/Source/BSC_GuestRoom.psc) | Who stays in a room. The choice is a global variable |
+| [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts, strongbox and sideboard of gifts |
+| [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
+| [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
+| `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
+
+- **No record of a person of Skystone Castle is changed.** Their placed references are ours to show or hide, and their day comes from
+  packages on the aliases of `BSC_HouseholdQuest`. A mod that changes their looks does not conflict.
+- **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes.
+  Followers use the words of the base game.
+- The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
+- **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
+  player. The alias is emptied when their stay ends or when they die, and nothing of it stays on them.
+- Guests and new adventurers borrow the face, the voice and the race of people of the base game.
+- What there is to change is in [`tools/works`](../tools/works/README.md): people and prices in `People.cs`, services in `Services.cs`, guests in
+  `layouts/guests.json`, rooms in `layouts/rooms.json`.
+
+## Limits
+
+- Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
+- The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
+- A meal or an expedition whose hour was missed is caught up the next time its book is used.
+- VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
+  Followers who come and go in a way of their own are never dismissed for the player.
+- VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The
+  [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent with the power or the register, it comes either way.
+- A follower mod can take the housecarl and the adventurers along. They stay out of the expeditions as long as it marks them as teammates.

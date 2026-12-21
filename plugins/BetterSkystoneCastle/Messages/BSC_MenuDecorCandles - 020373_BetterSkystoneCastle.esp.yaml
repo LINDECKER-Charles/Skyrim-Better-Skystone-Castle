@@ -1,0 +1,21 @@
+FormKey: 020373:BetterSkystoneCastle.esp
+EditorID: BSC_MenuDecorCandles
+Description:
+  TargetLanguage: English
+  Value: What should the castle show?
+Name:
+  TargetLanguage: English
+  Value: Candles
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: As built
+- Text:
+    TargetLanguage: English
+    Value: None
+- Text:
+    TargetLanguage: English
+    Value: Leave

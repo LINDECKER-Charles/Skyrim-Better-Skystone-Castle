@@ -1,0 +1,22 @@
+FormKey: 020CA3:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonGateGuardWest
+Description:
+  TargetLanguage: English
+  Value: >-
+    A guard to watch the west side of the gate, day and night.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gate Guard, West (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

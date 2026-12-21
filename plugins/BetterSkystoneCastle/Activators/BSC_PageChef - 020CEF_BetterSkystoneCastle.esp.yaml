@@ -1,0 +1,8 @@
+FormKey: 020CEF:BetterSkystoneCastle.esp
+EditorID: BSC_PageChef
+Name:
+  TargetLanguage: English
+  Value: Chef (Aren Scerius)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

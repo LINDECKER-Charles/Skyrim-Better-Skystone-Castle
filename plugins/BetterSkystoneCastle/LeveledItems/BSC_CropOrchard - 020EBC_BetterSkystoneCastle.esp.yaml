@@ -1,0 +1,23 @@
+FormKey: 020EBC:BetterSkystoneCastle.esp
+EditorID: BSC_CropOrchard
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 064B2E:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 064B2F:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 05076E:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 01B3BD:Skyrim.esm
+    Count: 3

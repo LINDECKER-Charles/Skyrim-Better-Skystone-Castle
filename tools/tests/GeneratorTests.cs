@@ -110,6 +110,37 @@ public class WorksRemoverTests
     }
 
     [Fact]
+    public void Meshes_that_lead_to_a_door_of_the_works_go_and_the_others_stay()
+    {
+        var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");
+        var (ours, hall) = (castle.SectionMarker.FormKey, castle.DoorInside.FormKey);
+        var (toWorks, toHall) = (Mesh("000B01", ours), Mesh("000B02", hall));
+        var map = new NavigationMeshInfoMap(FormKey.Factory("012FB4:Skyrim.esm"), SkyrimRelease.SkyrimSE);
+        map.MapInfos.Add(new NavigationMapInfo { NavigationMesh = { FormKey = ours } });
+        castle.Main.NavigationMeshInfoMaps.Add(map);
+
+        WorksRemover.Remove(castle.Main);
+        Assert.Equal(toHall.FormKey, Assert.Single(keep.NavigationMeshes).FormKey);
+        Assert.Empty(castle.Main.NavigationMeshInfoMaps);
+
+        NavigationMesh Mesh(string id, FormKey door)
+        {
+            var mesh = new NavigationMesh(FormKey.Factory(id + ":SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Data = new NavigationMeshData() };
+            mesh.Data.DoorTriangles.Add(new DoorTriangle { Door = { FormKey = door } });
+            keep.NavigationMeshes.Add(mesh);
+            return mesh;
+        }
+    }
+
+    [Fact]
+    public void A_door_forgets_a_mesh_that_goes()
+    {
+        castle.DoorInside.NavigationDoorLink = new() { NavMesh = { FormKey = castle.SectionMarker.FormKey } };
+        WorksRemover.Remove(castle.Main);
+        Assert.Null(castle.DoorInside.NavigationDoorLink);
+    }
+
+    [Fact]
     public void A_cell_of_the_castle_goes_only_when_the_works_were_alone_in_it()
     {
         var keep = castle.Main.EnumerateMajorRecords<ICell>().Single(c => c.EditorID == "00Skystone");
@@ -122,6 +153,143 @@ public class WorksRemoverTests
         Assert.Contains(keep.EditorID, left);
         Assert.DoesNotContain("Cellar", left);
     }
+}
+
+/// <summary>Things of the castle that the works change: they follow another marker, or carry a name that tells what else may change.</summary>
+public class CastleReferenceTests
+{
+    readonly MiniCastle castle = new();
+
+    static readonly FormKey Household = FormKey.Factory("000999:SkystoneCastle.esp");
+
+    FormKey Marker => castle.SectionMarker.FormKey;
+
+    IReadOnlyList<string> Compare(Action change)
+    {
+        var before = (SkyrimMod)castle.Main.DeepCopy();
+        change();
+        return WorksComparison.Run(castle.Set().Masters, before, castle.Main);
+    }
+
+    [Fact]
+    public void A_lamp_and_a_guard_may_follow_a_marker() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Borrow(castle.Lamp, Marker);
+        castle.Builder.Borrow(castle.Guard, Marker, opposite: true);
+    }));
+
+    [Fact]
+    public void They_are_given_back_with_their_cell()
+    {
+        castle.Builder.Borrow(castle.Guard, Marker);
+        Assert.Contains(castle.Main.EnumerateMajorRecords(), r => r.FormKey == castle.Guard);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords(), r => r.FormKey == castle.Guard || r.EditorID == "Cellar");
+    }
+
+    [Fact]
+    public void Nothing_follows_two_markers()
+    {
+        castle.Builder.Borrow(castle.Lamp, Marker);
+        Assert.Throws<InvalidOperationException>(() => castle.Builder.Borrow(castle.Lamp, Marker, opposite: true));
+    }
+
+    [Fact]
+    public void What_the_plugin_already_changed_is_left_alone()
+    {
+        var masters = castle.Plugins.Take(2).Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var plugin = new SkyrimMod(castle.Main.ModKey, SkyrimRelease.SkyrimSE);
+        masters.ResolveContext<IPlacedObject, IPlacedObjectGetter>(castle.Lamp).GetOrAddAsOverride(plugin);
+        var builder = new PluginBuilder(plugin, new FormKeyStore("no such file", plugin.ModKey), masters);
+        Assert.True(builder.IsTaken(castle.Lamp));
+        Assert.Throws<InvalidOperationException>(() => builder.Borrow(castle.Lamp, Marker));
+    }
+
+    [Fact]
+    public void People_can_be_shown_by_a_script_wherever_they_stand() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Promote(castle.Guard, "Guard");
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+    }));
+
+    [Fact]
+    public void Someone_shown_by_a_script_is_persistent_and_starts_hidden()
+    {
+        var guard = castle.Builder.Promote(castle.Guard, "Guard");
+        Assert.Equal(0xC00, guard.MajorRecordFlagsRaw & 0xC00);
+        Assert.Null(guard.EnableParent);
+        var follower = castle.Builder.Promote(castle.Sentry, "Sentry", Marker);
+        Assert.Equal((0x400, Marker), (follower.MajorRecordFlagsRaw & 0xC00, follower.EnableParent.Reference.FormKey));
+    }
+
+    [Fact]
+    public void Outside_they_move_to_the_persistent_cell_of_the_world()
+    {
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+        var world = Assert.Single(castle.Main.Worldspaces);
+        Assert.Equal(castle.Sentry, Assert.Single(world.TopCell.Persistent).FormKey);
+        Assert.Empty(world.SubCells);
+    }
+
+    [Fact]
+    public void A_bed_may_be_reserved_and_a_marker_moved() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Reserve(castle.Bed, "Cellar", Household);
+        castle.Builder.Move(castle.Lamp, "Lamp", default, default);
+    }));
+
+    [Fact]
+    public void Everything_is_given_back()
+    {
+        castle.Builder.Promote(castle.Guard, "Guard");
+        castle.Builder.Promote(castle.Sentry, "Sentry");
+        castle.Builder.Reserve(castle.Bed, "Cellar", Household);
+        castle.Builder.Move(castle.Lamp, "Lamp", default, default);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords<IPlacedGetter>(), p => p.FormKey.ModKey == castle.Plugins[1].ModKey);
+        Assert.Empty(castle.Main.Worldspaces);
+    }
+
+    [Fact]
+    public void A_name_only_allows_what_it_tells()
+    {
+        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard").Placement = new Placement()), Changed);
+        Assert.Contains(Compare(() => { castle.Builder.Reserve(castle.Bed, "Cellar", Household); Named(castle.Bed).Placement = new Placement(); }), Changed);
+        Assert.Contains(Compare(() => { castle.Builder.Move(castle.Lamp, "Lamp", default, default); Named(castle.Lamp).Owner.SetTo(Household); }), Changed);
+
+        PlacedObject Named(FormKey key) => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == key);
+    }
+
+    static bool Changed(string problem) => problem.Contains("belongs to the castle and changed");
+
+    [Fact]
+    public void A_package_of_the_castle_may_wait_for_a_section() => Assert.Empty(Compare(Restrict));
+
+    [Fact]
+    public void A_package_is_given_back()
+    {
+        Restrict();
+        Assert.Contains(castle.Main.Packages, p => p.FormKey == castle.Habit);
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.Packages, p => p.FormKey == castle.Habit);
+    }
+
+    [Fact]
+    public void Another_change_to_a_package_is_reported()
+    {
+        Assert.Contains(Compare(() => { Restrict(); castle.Main.Packages.Single(p => p.FormKey == castle.Habit).ScheduleHour = 3; }), Changed);
+        Assert.Contains(Compare(() => castle.Main.Packages.Single(p => p.FormKey == castle.Habit).Conditions.RemoveAt(0)), Changed);
+    }
+
+    void Restrict() => castle.Builder.Restrict(castle.Habit, castle.Builder.WhenOwned("SectionCellar"));
+
+    [Fact]
+    public void Moving_it_is_reported() =>
+        Assert.Contains(Compare(() => ((PlacedObject)castle.Builder.Borrow(castle.Lamp, Marker)).Placement.Position = default), Changed);
+
+    [Fact]
+    public void Following_something_else_is_reported() =>
+        Assert.Contains(Compare(() => castle.Builder.Borrow(castle.Lamp, castle.DoorInside.FormKey)), p => p.Contains("follows no marker of the works"));
 }
 
 /// <summary>Writing the works may only add records, and make existing furniture follow a marker.</summary>
@@ -162,6 +330,7 @@ public class WorksComparisonTests
     {
         var cell = (Cell)castle.Plugins[1].EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar").DeepCopy();
         cell.Persistent.Clear();
+        cell.Temporary.Clear();
         mod.Cells.Records[0].SubBlocks[0].Cells.Add(cell);
         return cell;
     }
@@ -203,13 +372,6 @@ public class GeometryTests
 {
     static Geometry.Footprint Box(float x, float y, float size) => new(new(x, y, 0), new(x + size, y + size, size));
 
-    [Theory]
-    [InlineData(0, 100, 0)]
-    [InlineData(100, 0, 90)]
-    [InlineData(0, -100, 180)]
-    [InlineData(-100, 0, 270)]
-    public void Headings_go_clockwise_from_north(float x, float y, float heading) => Assert.Equal(heading, Geometry.QuarterTurn(default, new P2Float(x, y)));
-
     [Fact]
     public void Turning_a_quarter_brings_north_to_east()
     {
@@ -229,13 +391,6 @@ public class GeometryTests
         Assert.False(Box(0, 0, 10).Overlaps(Box(10, 0, 10)));
         Assert.True(Box(0, 0, 10).Overlaps(Box(9, 0, 10)));
     }
-
-    [Theory]
-    [InlineData(0, 8)]
-    [InlineData(90, 7)]
-    [InlineData(180, 2)]
-    [InlineData(270, 3)]
-    public void Reach_depends_on_the_heading(float heading, float reach) => Assert.Equal(reach, Box(0, 0, 10).Reach(new P2Float(3, 2), heading), 3);
 }
 
 /// <summary>What is for sale, and the rooms it goes to.</summary>
@@ -246,8 +401,8 @@ public class CatalogTests
     [Fact]
     public void Everything_has_a_name_of_its_own_and_a_price()
     {
-        var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
-            .Concat(Catalog.Decorations.SelectMany(d => d.Styles).Select(s => (s.Key, s.Price))).ToList();
+        var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(People.All.Select(p => (p.Key, p.Price))).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
+            .Concat(Decorations.All.Select(k => (k.Key, k.Price))).ToList();
         Assert.Equal(sold.Count, sold.Select(s => s.Key).Distinct().Count());
         Assert.All(sold, s => Assert.True(s.Price > 0, s.Key));
     }
@@ -259,24 +414,69 @@ public class CatalogTests
         Assert.Equal(doors.Count, doors.Distinct().Count());
     }
 
-    /// As built, each style, sometimes none, and a button to leave.
     [Fact]
-    public void Every_style_fits_in_a_message_box() => Assert.All(Catalog.Decorations, d => Assert.True(d.Styles.Length + (d.CanBeEmpty ? 3 : 2) <= MostButtons, d.Key));
-
-    [Fact]
-    public void Rooms_have_a_name_of_their_own()
+    public void Everyone_for_hire_waits_for_a_section_that_exists()
     {
-        var names = Rooms.All.SelectMany(h => h.Rooms).Select(r => r.Key).ToList();
-        Assert.Equal(names.Count, names.Distinct().Count());
+        var sections = Catalog.Sections.Select(s => s.Key).ToHashSet();
+        Assert.All(People.All.Where(p => p.Quarters != null), p => Assert.Contains(p.Quarters, sections));
+        Assert.All(People.Adventurers, p => Assert.Contains(p.Home, sections));
+        Assert.Equal(People.All.Where(p => p.Reference == null).Select(p => p.Key).Order(), People.Newcomers.Select(p => p.Key).Order());
     }
 
     [Fact]
-    public void A_lectern_stands_in_its_room() => Assert.All(Rooms.All.SelectMany(h => h.Rooms), room => Assert.All(room.Spots, spot => Assert.True(room.Holds(new P3Float(spot.X, spot.Y, 0)), room.Key)));
+    public void Everyone_for_hire_has_a_page_on_the_boards()
+    {
+        var hall = Layout.Read<Layout.Room[]>("rooms").Single(r => r.Key == "CompanyHall");
+        Assert.Equal(People.All.Select(p => "page:" + p.Key).Order(), hall.Uses.Select(u => u.Key).Where(k => k.StartsWith("page:")).Order());
+    }
 
     [Fact]
-    public void Rooms_of_a_cell_do_not_overlap() => Assert.All(Rooms.All, hall =>
+    public void A_guest_room_has_a_section_and_several_guests_to_choose_from()
     {
-        foreach (var room in hall.Rooms)
-            Assert.DoesNotContain(hall.Rooms, other => other != room && other.Min.X < room.Max.X && room.Min.X < other.Max.X && other.Min.Y < room.Max.Y && room.Min.Y < other.Max.Y);
-    });
+        var rooms = Layout.Read<Layout.GuestRoom[]>("guests");
+        Assert.All(rooms, r => Assert.Contains(r.Section, Catalog.Sections.Select(s => s.Key)));
+        Assert.All(rooms, r => Assert.InRange(r.Guests.Length, 2, MostButtons - 2));
+        var names = rooms.SelectMany(r => r.Guests).Select(g => g.Name).ToList();
+        Assert.Equal(names.Count, names.Distinct().Count());
+        Assert.All(rooms.SelectMany(r => r.Guests), g => Assert.True(g.Rent > 0 && g.Spending > 0 && g.Tip >= 0 && g.GiftCount > 0, g.Name));
+        Assert.Contains(rooms.SelectMany(r => r.Guests), g => g.Tip > 0);
+    }
+
+    [Fact]
+    public void Every_choice_of_a_service_fits_in_a_message_box()
+    {
+        Assert.All(new[] { Services.Dishes.Length, Services.Crops.Length, Services.Holds.Length, Services.Expeditions.Length, Services.Schools.Length }, n => Assert.InRange(n, 1, MostButtons - 1));
+        Assert.All(Services.Schools, s => Assert.Equal(Services.Combat.Skills.Length, s.Skills.Length));
+        Assert.All(Services.Expeditions, e => Assert.InRange(e.Needed, 1, People.Adventurers.Length));
+    }
+
+    /// As built, each style, none, and a button to leave.
+    [Fact]
+    public void Every_style_fits_in_a_message_box() => Assert.All(Decorations.All, k => Assert.True(k.Styles.Length + 3 <= MostButtons, k.Key));
+
+    [Fact]
+    public void A_style_says_what_takes_the_place_of_each_family() =>
+        Assert.All(Decorations.All, kind => Assert.All(kind.Styles, style => Assert.Equal(kind.Families.Length, style.Pieces.Length)));
+
+    [Fact]
+    public void A_piece_belongs_to_one_family()
+    {
+        var pieces = Decorations.All.SelectMany(k => k.Families).SelectMany(f => f).ToList();
+        Assert.Equal(pieces.Count, pieces.Distinct().Count());
+    }
+
+    [Theory]
+    [InlineData(@"Clutter\Books\Book01.nif", "Books")]
+    [InlineData(@"meshes\lazz\booksets\maps\map01.nif", "Paintings")]
+    [InlineData(@"clutter\silver\silvercandlestick01.nif", "Candles")]
+    [InlineData(@"furniture\noble\nobledesk01.nif", null)]
+    public void A_model_tells_the_kind(string model, string kind) => Assert.Equal(kind, Decorations.Of(model)?.Key);
+
+    [Fact]
+    public void Every_kind_has_a_stand_with_a_ledger()
+    {
+        var pieces = Layout.Read<Layout.Piece[]>("showroom");
+        Assert.Equal(pieces.Length, pieces.Select(p => p.Key).Distinct().Count());
+        Assert.Equal(Decorations.All.Select(k => k.Key + ":ledger").Order(), pieces.Select(p => p.Key).Where(k => k.EndsWith(":ledger")).Order());
+    }
 }

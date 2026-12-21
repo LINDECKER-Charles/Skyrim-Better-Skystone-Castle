@@ -1,0 +1,17 @@
+FormKey: 020E37:BetterSkystoneCastle.esp
+EditorID: BSC_MealTomatoSoup
+Name:
+  TargetLanguage: English
+  Value: Tomato Soup
+Model:
+  File: Lazz\Food\ps46183\SilverBowlTomatoSoup01.nif
+  Data: 0x020000000000000000000000
+Flags:
+- NoAutoCalc
+- FoodItem
+ConsumeSound: 0CAF94:Skyrim.esm
+Effects:
+- BaseEffect: 03EB08:Skyrim.esm
+  Data:
+    Magnitude: 25
+    Duration: 1440

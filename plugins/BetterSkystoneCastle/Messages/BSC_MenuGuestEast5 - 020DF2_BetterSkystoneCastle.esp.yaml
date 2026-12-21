@@ -1,0 +1,43 @@
+FormKey: 020DF2:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast5
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Thaerin, fletcher
+
+    Rent 20, food and drink 15, tip up to 5 (gold per day). Gift: a sheaf of arrows.
+
+
+    Velas Ondren, wine merchant
+
+    Rent 45, food and drink 30, tip up to 25 (gold per day). Gift: wine, ale and mead.
+
+
+    Samira, spice merchant
+
+    Rent 45, food and drink 20, tip up to 20 (gold per day). Gift: salt.
+Name:
+  TargetLanguage: English
+  Value: East Room 5
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Thaerin
+- Text:
+    TargetLanguage: English
+    Value: Velas Ondren
+- Text:
+    TargetLanguage: English
+    Value: Samira
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

@@ -1,0 +1,21 @@
+FormKey: 020CAE:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonGateGuardEast
+Description:
+  TargetLanguage: English
+  Value: A guard to watch the east side of the gate, day and night.
+Name:
+  TargetLanguage: English
+  Value: Gate Guard, East (Skystone Guard)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

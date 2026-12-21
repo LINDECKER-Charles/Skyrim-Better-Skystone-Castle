@@ -1,0 +1,8 @@
+FormKey: 020CA6:BetterSkystoneCastle.esp
+EditorID: BSC_PageGateGuardWest
+Name:
+  TargetLanguage: English
+  Value: Gate Guard, West (Skystone Guard)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

@@ -292,7 +292,7 @@ public class AuditTests
 
     [Fact]
     public void An_example_that_is_not_in_the_game() => Assert.Contains("sorting example Goose is not an item of the game",
-        Audit.Run(castle.Set(), new[] { MiniCastle.Room }, new[] { ("Goose", "Misc") }).Problems);
+        Audit.Run(castle.Set(), new[] { ("Goose", "Misc") }).Problems);
 
     void AddRule(int type, FormKey bin)
     {
@@ -302,7 +302,7 @@ public class AuditTests
         MiniCastle.Property<ScriptObjectListProperty>(castle.SortChest, "RuleBins").Objects.Add(new ScriptObjectProperty { Object = bin.ToLink<ISkyrimMajorRecordGetter>() });
     }
 
-    // ---- Purchases, rooms, locks
+    // ---- Purchases, decorations, locks
 
     [Fact]
     public void A_quest_that_scripts_would_not_find()
@@ -351,14 +351,14 @@ public class AuditTests
     [Fact]
     public void Boards_that_sell_something_else()
     {
-        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRedRef").FormKey);
+        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRugsRef").FormKey);
         Finds("offers something else");
     }
 
     [Fact]
     public void Two_purchases_paid_for_at_once()
     {
-        MiniCastle.Give(castle.Placed("BSC_DecorRedRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
+        MiniCastle.Give(castle.Placed("BSC_DecorRugsRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
         Finds("two purchases share their global variable");
     }
 
@@ -370,76 +370,68 @@ public class AuditTests
     }
 
     [Fact]
-    public void A_room_without_ledger()
+    public void A_decoration_without_its_stand()
     {
-        castle.Ledger.EditorID = "BSC_AtticDecorRegister";
-        Finds("some rooms have no ledger, or two of them");
+        castle.Stand.VirtualMachineAdapter = null;
+        Finds("the stands do not sell the decorations of the quest");
+    }
+
+    [Fact]
+    public void Two_stands_for_one_decoration()
+    {
+        castle.BuiltRug.VirtualMachineAdapter = castle.Stand.VirtualMachineAdapter.DeepCopy();
+        Finds("two stands sell the same decoration");
     }
 
     [Fact]
     public void A_menu_without_the_right_buttons()
     {
-        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuCarpets").MenuButtons.RemoveAt(0);
-        Finds("BSC_HallCarpetsSlotRef: the buttons do not match the choices");
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuDecorRugs").MenuButtons.RemoveAt(0);
+        Finds("Rugs: 3 buttons do not match 2 styles");
     }
 
     [Fact]
-    public void A_style_for_sale_that_shows_nothing()
+    public void A_style_with_a_piece_missing()
     {
         castle.PaidRug.EnableParent = null;
-        Finds("style 1 has 0 pieces for 1");
+        Finds("Rugs: style 1 has 0 pieces for 1");
     }
 
     [Fact]
-    public void A_ledger_that_leads_nowhere()
+    public void A_decoration_that_brings_nothing()
     {
-        MiniCastle.Property<ScriptObjectListProperty>(castle.Ledger, "Slots").Objects.Clear();
-        Finds("the ledgers do not lead to the slots of the quest");
-        Finds("a style can be paid for but no room offers it");
+        castle.PaidRug.EnableParent = castle.BuiltRug.EnableParent = null;
+        Finds("Rugs: nothing is sold");
     }
 
     [Fact]
-    public void More_slots_than_a_script_can_hold()
+    public void Two_styles_with_one_marker()
     {
-        var slots = castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Slots").Objects;
-        for (int i = 0; i < 128; i++) slots.Add(slots[0].DeepCopy());
-        Finds("129 slots: a script array holds 128");
+        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Rugs, "Styles").Objects;
+        styles[1].Object.SetTo(styles[0].Object.FormKey);
+        Finds("Rugs: one marker per style is needed");
     }
 
     [Fact]
-    public void A_style_without_its_marker()
+    public void A_decoration_shown_before_it_is_paid_for()
     {
-        MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Shown").Objects.RemoveAt(1);
-        Finds("one marker per style is needed");
+        castle.Placed("BSC_DecorRugsRedMarker").MajorRecordFlagsRaw = 0x400;
+        Finds("Rugs: marker 2 is in the wrong state at the start");
     }
 
     [Fact]
-    public void A_room_that_starts_with_a_paid_style()
+    public void A_room_deprived_of_what_it_needs()
     {
-        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Slot, "Styles").Objects;
-        (styles[0], styles[1]) = (styles[1], styles[0]);
-        Finds("the first style must be free");
-    }
-
-    [Fact]
-    public void A_room_that_starts_bare()
-    {
-        castle.BuiltRug.EnableParent = null;
-        Finds("nothing is shown at the start");
-    }
-
-    [Fact]
-    public void Two_styles_at_once()
-    {
-        castle.Placed("BSC_HallCarpetsRedMarker").MajorRecordFlagsRaw = 0x400;
-        Finds("style 1 is in the wrong state at the start");
+        MiniCastle.Property<ScriptBoolProperty>(castle.Rugs, "BuiltIn").Data = true;
+        Finds("Rugs: marker 0 is in the wrong state at the start");
+        Finds("Rugs: 4 buttons do not match 2 styles");
     }
 
     [Fact]
     public void A_style_shown_while_another_is_chosen()
     {
         castle.PaidRug.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
-        Finds("style 1 is shown when it should not");
+        Finds("is shown when it should not");
     }
 
     [Fact]
@@ -456,6 +448,293 @@ public class AuditTests
         sections.Add(sections[0].DeepCopy());
         Finds("belongs to two sections");
         Finds("a purchase is listed twice");
+    }
+
+    // ---- Household
+
+    [Fact]
+    public void Someone_who_is_there_before_being_hired()
+    {
+        castle.Household.Cook.MajorRecordFlagsRaw = 0x400;
+        Finds("Cook is there before being hired");
+    }
+
+    [Fact]
+    public void Someone_hired_who_sends_another()
+    {
+        MiniCastle.Give(castle.Household.CookHired, "Shown", castle.Household.Guest.FormKey);
+        Finds("hiring Cook shows someone else");
+    }
+
+    [Fact]
+    public void Someone_without_a_contract()
+    {
+        castle.Household.Contract.VirtualMachineAdapter = null;
+        Finds("Cook does not have one contract");
+    }
+
+    [Fact]
+    public void Someone_who_waits_for_quarters_without_a_word()
+    {
+        castle.Household.CookHired.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "NoQuartersMessage");
+        Finds("Cook waits for quarters without a word");
+    }
+
+    [Fact]
+    public void A_person_for_hire_the_works_do_not_list()
+    {
+        castle.Household.Quest.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Staff");
+        Finds("the quest does not list every purchase");
+    }
+
+    [Fact]
+    public void A_guest_who_is_there_before_being_invited()
+    {
+        castle.Household.Guest.MajorRecordFlagsRaw = 0x400;
+        Finds("is there before being invited");
+    }
+
+    [Fact]
+    public void A_guest_who_is_also_for_hire()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.GuestRoom, "Guests").Objects[0].Object.SetTo(castle.Household.Cook.FormKey);
+        Finds("is hired or invited in two ways");
+        Finds("alias Guest is nobody of the household");
+    }
+
+    [Fact]
+    public void Rents_that_do_not_line_up_with_the_guests()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, "Rents").Data.Add(10);
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
+    }
+
+    [Theory]
+    [InlineData("Spendings")]
+    [InlineData("Tips")]
+    public void A_guest_who_may_spend_nobody_knows_how_much(string amounts)
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.GuestRoom, amounts).Data.Clear();
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
+    }
+
+    [Fact]
+    public void Food_and_drink_sold_by_someone_who_cannot_be_hired()
+    {
+        castle.Household.Quest.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Caterers").Objects[0].Object.SetTo(castle.Household.Guest.FormKey);
+        Finds("nobody who can be hired sells food and drink to the guests");
+    }
+
+    [Fact]
+    public void A_guest_who_does_not_say_who_they_are()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.GuestRoom, "LivingMessages").Objects.Clear();
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
+    }
+
+    [Fact]
+    public void A_guest_without_a_day_of_their_own()
+    {
+        castle.Household.Quest.Aliases.Clear();
+        Finds("has no day of their own");
+    }
+
+    [Fact]
+    public void A_guest_with_nothing_to_do_at_night()
+    {
+        castle.Household.Stroll.ScheduleHour = 8;
+        Finds("alias Guest has nothing to do at some hours");
+    }
+
+    [Fact]
+    public void Someone_the_household_could_not_start_without()
+    {
+        castle.Household.Quest.Aliases[0].Flags = 0;
+        Finds("alias Guest would keep the household from starting");
+    }
+
+    [Fact]
+    public void A_stroll_to_a_place_the_game_may_not_know()
+    {
+        castle.Household.Table.MajorRecordFlagsRaw = 0;
+        Finds("which is not a persistent reference");
+    }
+
+    [Fact]
+    public void A_service_that_needs_someone_who_cannot_be_hired()
+    {
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Household.Kitchen, "Workers").Objects[0].Object.SetTo(castle.Household.GuestRoom.FormKey);
+        Finds("needs someone who cannot be hired");
+    }
+
+    [Theory]
+    [InlineData("NobodyMessage", "does not say who is missing")]
+    [InlineData("NotYetMessage", "does not say when it can be used again")]
+    public void A_service_that_refuses_without_a_word(string message, string problem)
+    {
+        castle.Household.Kitchen.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == message);
+        Finds(problem);
+    }
+
+    [Theory]
+    [InlineData("BSC_MenuCook", "has 2 buttons, not 3")]
+    [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
+    [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
+    public void A_menu_with_a_button_missing(string menu, string problem)
+    {
+        castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
+        Finds(problem);
+    }
+
+    [Fact]
+    public void A_dish_without_a_price()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.Kitchen, "Prices").Data.Clear();
+        Finds("the lists of BSC_Kitchen do not line up");
+    }
+
+    [Fact]
+    public void A_meal_served_from_the_start()
+    {
+        castle.Placed("BSC_Soup").MajorRecordFlagsRaw = 0x400;
+        Finds("a meal is served from the start");
+    }
+
+    [Fact]
+    public void A_seat_without_its_plate()
+    {
+        castle.Household.Plate.EnableParent = null;
+        Finds("some plates are missing");
+    }
+
+    // ---- VIP Quarters
+
+    [Fact]
+    public void Plates_that_do_not_line_up_with_the_beds()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Plaques").Objects.RemoveAt(0);
+        Finds("the plates or the nights of the VIP Quarters do not line up with the beds");
+    }
+
+    [Fact]
+    public void A_bed_without_an_alias()
+    {
+        castle.Vips.Quest.Aliases.RemoveAt(0);
+        Finds("bed 1 of the VIP Quarters has no alias for its owner");
+    }
+
+    [Fact]
+    public void Nobody_to_talk_about()
+    {
+        castle.Vips.Quest.Aliases.RemoveAt(2);
+        Finds("the VIP Quarters have no alias for the one they talk about");
+    }
+
+    [Fact]
+    public void A_bed_the_quest_could_not_start_without()
+    {
+        castle.Vips.Owner.Flags = QuestAlias.Flag.StoresText;
+        Finds("bed 1 of the VIP Quarters would keep the quest from starting");
+    }
+
+    [Fact]
+    public void A_bed_taken_from_the_start()
+    {
+        castle.Vips.Owner.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        Finds("bed 1 of the VIP Quarters is taken from the start");
+    }
+
+    [Fact]
+    public void A_bed_that_nothing_brings_its_owner_to()
+    {
+        castle.Vips.Quest.VirtualMachineAdapter.Aliases[0].Scripts.Clear();
+        Finds("bed 1 of the VIP Quarters: nothing brings its owner there");
+    }
+
+    [Fact]
+    public void Two_owners_with_one_night()
+    {
+        castle.Vips.Owner.PackageData[0] = castle.Vips.Quest.Aliases[1].PackageData[0];
+        Finds("bed 1 of the VIP Quarters: its owner does not sleep there, then stay in the room");
+    }
+
+    [Fact]
+    public void An_owner_with_nothing_to_do_by_day()
+    {
+        castle.Vips.Stay.ScheduleHour = 8;
+        Finds("bed 1 of the VIP Quarters: its owner has nothing to do at some hours");
+    }
+
+    [Fact]
+    public void An_owner_who_leaves_the_player_on_the_road()
+    {
+        castle.Vips.Stay.Conditions.Clear();
+        Finds("bed 2 of the VIP Quarters: its owner would leave the player on the road");
+    }
+
+    [Fact]
+    public void An_owner_sent_out_of_the_room()
+    {
+        castle.Vips.Lead(castle.Vips.Stay, castle.Household.Table.FormKey);
+        Finds("bed 1 of the VIP Quarters: its owner is sent out of the room");
+    }
+
+    [Fact]
+    public void A_bed_that_belongs_to_the_player()
+    {
+        castle.Vips.Beds[0].Owner.Clear();
+        Finds("bed 1 of the VIP Quarters belongs to someone else");
+    }
+
+    [Fact]
+    public void A_follower_who_arrives_somewhere_else()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Spots").Objects[0].Object.SetTo(castle.Household.Table.FormKey);
+        Finds("bed 1 of the VIP Quarters leads out of the room");
+    }
+
+    [Fact]
+    public void A_plate_over_another_bed()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Plaques").Objects.Reverse();
+        Finds("bed 1 of the VIP Quarters has the plate of another bed");
+    }
+
+    [Theory]
+    [InlineData("BSC_MenuVip1", "cannot name Vip01")]
+    [InlineData("BSC_VipSent", "cannot name Chosen")]
+    public void A_text_that_names_an_alias_of_no_quest(string message, string problem)
+    {
+        castle.Main.Messages.Single(m => m.EditorID == message).Quest.Clear();
+        Finds(problem);
+    }
+
+    [Fact]
+    public void An_alias_that_does_not_keep_its_name()
+    {
+        castle.Vips.Owner.Flags = QuestAlias.Flag.Optional;
+        Finds("cannot name Vip01");
+    }
+
+    [Fact]
+    public void A_plate_with_a_button_missing()
+    {
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuVip1").MenuButtons.RemoveAt(0);
+        Finds("bed 1 of the VIP Quarters: its menu does not have 3 buttons");
+    }
+
+    [Fact]
+    public void Quarters_that_no_section_opens()
+    {
+        MiniCastle.Give(castle.Vips.Section, "House", castle.Household.Quest.FormKey);
+        Finds("no section opens the VIP Quarters");
+    }
+
+    [Fact]
+    public void Quarters_built_from_the_start()
+    {
+        castle.Placed("BSC_VipShown").MajorRecordFlagsRaw = 0x400;
+        Finds("VIP Quarters starts built");
     }
 
     [Fact]

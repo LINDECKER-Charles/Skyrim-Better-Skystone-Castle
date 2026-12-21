@@ -1,0 +1,25 @@
+FormKey: 020EFB:BetterSkystoneCastle.esp
+EditorID: BSC_LivesGuest26
+Description:
+  TargetLanguage: English
+  Value: >-
+    Father Marius lives here.
+
+
+    Rent 15, food and drink 10, no tip (gold per day). Gift: healing potions.
+
+
+    The gold goes to the strongbox, and the gifts to the sideboard on the other side of the stairs. The baker and the barmaid each sell half of the food and drink.
+Name:
+  TargetLanguage: English
+  Value: East Room 4
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Choose someone else
+- Text:
+    TargetLanguage: English
+    Value: Leave

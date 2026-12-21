@@ -1,0 +1,13 @@
+FormKey: 020E24:BetterSkystoneCastle.esp
+EditorID: BSC_Accounts
+ObjectBounds:
+  First: -30, -19, -2
+  Second: 30, 19, 2
+Name:
+  TargetLanguage: English
+  Value: Castle Accounts
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

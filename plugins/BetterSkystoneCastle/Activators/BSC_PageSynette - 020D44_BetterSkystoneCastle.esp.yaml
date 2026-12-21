@@ -1,0 +1,8 @@
+FormKey: 020D44:BetterSkystoneCastle.esp
+EditorID: BSC_PageSynette
+Name:
+  TargetLanguage: English
+  Value: Blade (Synette Stoine)
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

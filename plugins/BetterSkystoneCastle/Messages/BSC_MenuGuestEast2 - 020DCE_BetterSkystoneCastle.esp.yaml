@@ -1,0 +1,43 @@
+FormKey: 020DCE:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestEast2
+Description:
+  TargetLanguage: English
+  Value: >-
+    Who gets this room?
+
+
+    Caranwe, mage
+
+    Rent 35, food and drink 15, tip up to 10 (gold per day). Gift: a scroll.
+
+
+    Drusilla Terent, tailor
+
+    Rent 25, food and drink 15, tip up to 10 (gold per day). Gift: leather and strips.
+
+
+    Dar'vasha, caravaneer
+
+    Rent 35, food and drink 20, tip up to 20 (gold per day). Gift: moon sugar.
+Name:
+  TargetLanguage: English
+  Value: East Room 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Caranwe
+- Text:
+    TargetLanguage: English
+    Value: Drusilla Terent
+- Text:
+    TargetLanguage: English
+    Value: Dar'vasha
+- Text:
+    TargetLanguage: English
+    Value: Nobody
+- Text:
+    TargetLanguage: English
+    Value: Leave

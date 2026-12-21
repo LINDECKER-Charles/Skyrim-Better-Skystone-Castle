@@ -1,0 +1,7 @@
+FormKey: 020F02:BetterSkystoneCastle.esp
+EditorID: BSC_NoQuartersCompanyHall
+Description:
+  TargetLanguage: English
+  Value: 'Company Hall: this section has to be built first.'
+INAM: 0x00000000
+DisplayTime: 2

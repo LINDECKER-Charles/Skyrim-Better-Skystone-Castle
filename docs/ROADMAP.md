@@ -30,21 +30,34 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Look at the models of the Collection Hall, so that `tools/scenery` checks it too
-- [ ] Navmesh of the wing (Creation Kit)
+- [ ] Navmesh of the wing and of the showroom (Creation Kit)
 - [ ] Atronach Forge, fence, craft from storage
 
 ### Castle works
 
 Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
 
-- [x] Ten sections to build, six merchants to hire, thirteen decoration styles to buy
-- [x] A decoration ledger in each room of the hall and of the wing, with a trial before paying
-- [ ] Ledgers for the other rooms of Skystone Castle
+- [x] Ten sections to build, six merchants to hire
+- [x] Showroom: ten kinds of decoration for the whole castle, bought in one place
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
-- [ ] Rework the sections one by one: fewer empty spaces, stages inside a section
+- [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
-- [ ] Tie the inhabitants of the castle to the sections they live in
+- [x] Tie the inhabitants of the castle to the sections they live in
+
+### Household
+
+Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) and 14 (map room) of M2, and part of 5 (trainers) and 7 (travel).
+
+- [x] Company Hall: 30 people for hire at a fixed price, strongbox and accounts
+- [x] Ten guest rooms: 30 guests who pay rent, buy food and drink, tip, leave gifts and walk around the castle
+- [x] Meals ordered from the chef and served at the table; baths, study, training, harvest, carriage, bounties, expeditions
+- [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
+- [x] Navigation meshes of the four rooms of this mod, linked to the castle on both sides of their doors
+- [ ] Test in game: followers and merchants on these meshes
+- [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
+- [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters
+- [ ] Balance: prices, rents, sales, tips, chances of the expeditions
 
 ## M2 - Services
 
@@ -54,7 +67,7 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 | 7 | Portal hub / fast-travel room | R or N | M | [QoL](research/features.md#5-quality-of-life-and-utility) |
 | 9 | Combat arena and training dummies | R/N | M | [QoL](research/features.md#5-quality-of-life-and-utility) |
 | 10 | Shrine room | R | S | [QoL](research/features.md#5-quality-of-life-and-utility) |
-| 11 | Follower housing and assignment (replaces the unwanted 6-kids room use) | R | M | [QoL](research/features.md#5-quality-of-life-and-utility), [skystone](research/skystone-castle.md#3-known-bugs-and-complaints-from-the-posts-tab-page-1-of-10-2025-11-to-2026-12-unverified-beyond-the-quoted-comments) |
+| 11 | Follower housing and assignment: done, see [VIP Quarters](HOUSEHOLD.md#vip-quarters) | R | M | [QoL](research/features.md#5-quality-of-life-and-utility), [skystone](research/skystone-castle.md#3-known-bugs-and-complaints-from-the-posts-tab-page-1-of-10-2025-11-to-2026-12-unverified-beyond-the-quoted-comments) |
 | 12 | Bedroom with rested bonus | N | S | research needed |
 | 13 | Hearthfire planters / garden room (DLC master) | N | M | [features](research/features.md#2-crafting) |
 | 14 | Map/board room | N | M | research needed |

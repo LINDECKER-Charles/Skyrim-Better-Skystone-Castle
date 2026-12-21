@@ -1,11 +1,22 @@
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleWorks;
+
+/// <summary>What a box without a model stops.</summary>
+enum BoxLayer : uint
+{
+    /// <summary>Nothing: the player can point at it.</summary>
+    Trigger = 15,
+
+    /// <summary>The way of the people of the castle, not the player.</summary>
+    Path = 49,
+}
 
 /// <summary>Creates the records of the works in the main plugin. Knows nothing of what is for sale.</summary>
 sealed class PluginBuilder
@@ -14,7 +25,9 @@ sealed class PluginBuilder
     const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
-    static readonly FormKey Gold = FormKey.Factory("00000F:Skyrim.esm");
+
+    /// <summary>Base of the boxes that keep people away.</summary>
+    static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
 
     readonly SkyrimMod mod;
     readonly FormKeyStore keys;
@@ -23,6 +36,9 @@ sealed class PluginBuilder
     readonly FormKey allFree;
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
+    readonly Dictionary<string, FormKey> owned = new();
+    readonly Dictionary<string, FormKey> statics = new(StringComparer.OrdinalIgnoreCase);
+    readonly HashSet<FormKey> taken;
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
     {
@@ -30,6 +46,7 @@ sealed class PluginBuilder
         this.keys = keys;
         this.masters = masters;
         cells = mod.EnumerateMajorRecords<ICell>().ToDictionary(c => c.FormKey, c => (Cell)c);
+        taken = cells.Values.SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(p => p.FormKey).Where(k => k.ModKey != mod.ModKey).ToHashSet();
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
@@ -37,6 +54,23 @@ sealed class PluginBuilder
     public FormKey AllFree => allFree;
 
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
+
+    /// <summary>New room, lit and heard like another one of this mod.</summary>
+    public Cell AddCell(string name, string editorId, string title, Cell like)
+    {
+        var bare = like.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
+        var cell = (Cell)bare.Duplicate(keys["cell:" + name]);
+        cell.EditorID = editorId;
+        cell.Name = title;
+
+        int block = (int)(cell.FormKey.ID % 10), subBlock = (int)(cell.FormKey.ID / 10 % 10);
+        var home = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == block);
+        if (home == null) mod.Cells.Records.Add(home = new CellBlock { BlockNumber = block, GroupType = GroupTypeEnum.InteriorCellBlock });
+        var sub = home.SubBlocks.FirstOrDefault(b => b.BlockNumber == subBlock);
+        if (sub == null) home.SubBlocks.Add(sub = new CellSubBlock { BlockNumber = subBlock, GroupType = GroupTypeEnum.InteriorCellSubBlock });
+        sub.Cells.Add(cell);
+        return cells[cell.FormKey] = cell;
+    }
 
     /// <summary>Cell of the castle or of the world, copied into the plugin the first time something is added to it.</summary>
     public Cell CellOf(FormKey key)
@@ -49,6 +83,20 @@ sealed class PluginBuilder
     }
 
     public FormKey Key(string name) => keys[name];
+
+    /// <summary>Record of the masters.</summary>
+    public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
+
+    /// <inheritdoc cref="Find{T}(FormKey)"/>
+    public T Find<T>(string editorId) where T : class, IMajorRecordQueryableGetter =>
+        masters.TryResolve<T>(editorId, out var record) ? record : throw new InvalidOperationException($"no {typeof(T).Name} named {editorId} in the masters");
+
+    /// <summary>Record that is not placed anywhere: item, package, quest...</summary>
+    public T Add<T>(T record) where T : class, ISkyrimMajorRecordInternal
+    {
+        mod.GetTopLevelGroup<T>().Add(record);
+        return record;
+    }
 
     public FormKey Global(string name, string editorId)
     {
@@ -71,15 +119,36 @@ sealed class PluginBuilder
         return message.FormKey;
     }
 
+    /// <summary>Message whose text names an alias of a quest.</summary>
+    public FormKey MessageAbout(FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons)
+    {
+        if (!text.Contains($"<Alias={alias}>")) throw new InvalidOperationException($"{editorId} does not name {alias}");
+        var key = Message(editorId, text, title, buttons);
+        mod.Messages[key].Quest.SetTo(quest);
+        return key;
+    }
+
     public FormKey Activator(string name, string editorId, string title, string verb, string mesh, ObjectBounds bounds)
     {
-        var activator = new Activator(keys["acti:" + name], SkyrimRelease.SkyrimSE)
-        {
-            EditorID = editorId, Name = title, ActivateTextOverride = verb, Model = new Model { File = mesh }, ObjectBounds = bounds,
-        };
-        mod.Activators.Add(activator);
-        return activator.FormKey;
+        return Activator(name, editorId, title, verb, new Model { File = mesh }, bounds);
     }
+
+    /// <summary>Activator that looks like another object.</summary>
+    /// <param name="like">Null for a mere box, to be placed over something that is already there.</param>
+    public FormKey Activator(string name, string editorId, string title, string verb, FormKey? like) => like is { } key
+        ? Activator(name, editorId, title, verb, ModelOf(key), Find<IObjectBoundedGetter>(key).ObjectBounds.DeepCopy())
+        : Activator(name, editorId, title, verb, (Model)null, new ObjectBounds());
+
+    /// Without the list of its textures: its format is the one of the version that the record was saved with.
+    Model ModelOf(FormKey key)
+    {
+        var model = Find<IModeledGetter>(key).Model.DeepCopy();
+        model.Data = null;
+        return model;
+    }
+
+    FormKey Activator(string name, string editorId, string title, string verb, Model model, ObjectBounds bounds) =>
+        Add(new Activator(keys["acti:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = title, ActivateTextOverride = verb, Model = model, ObjectBounds = bounds }).FormKey;
 
     public static ObjectBounds Bounds(short x1, short y1, short z1, short x2, short y2, short z2) =>
         new() { First = new(x1, y1, z1), Second = new(x2, y2, z2) };
@@ -100,12 +169,134 @@ sealed class PluginBuilder
         return placed;
     }
 
+    /// <param name="origin">Where the room of the layout stands in the cell.</param>
+    /// <param name="piece">Takes the place of the object of the layout, to give it a use.</param>
+    public PlacedObject Place(Cell cell, string room, Layout.Piece layout, P3Float origin, FormKey? piece = null, bool persistent = false)
+    {
+        var placed = Place(cell, $"{room}:{layout.Key}", piece ?? BaseOf(layout), origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
+        placed.Radius = layout.Radius;
+        return placed;
+    }
+
+    /// Object of the masters, or a mesh that none of them uses as mere scenery.
+    FormKey BaseOf(Layout.Piece piece)
+    {
+        if (!piece.Base.EndsWith(".nif", StringComparison.OrdinalIgnoreCase)) return piece.Object;
+        if (statics.TryGetValue(piece.Base, out var known)) return known;
+        string name = Path.GetFileNameWithoutExtension(piece.Base);
+        return statics[piece.Base] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_" + name, Model = new Model { File = piece.Base } }).FormKey;
+    }
+
+    /// <summary>Two doors that lead to one another, each with the point where the player arrives in front of it.</summary>
+    public static void Connect(PlacedObject one, (P3Float At, float Turn) inFrontOfOne, PlacedObject other, (P3Float At, float Turn) inFrontOfOther)
+    {
+        one.TeleportDestination = Towards(other, inFrontOfOther);
+        other.TeleportDestination = Towards(one, inFrontOfOne);
+
+        static TeleportDestination Towards(PlacedObject door, (P3Float At, float Turn) arrival)
+        {
+            var destination = new TeleportDestination { Position = arrival.At, Rotation = new(0, 0, arrival.Turn) };
+            destination.Door.SetTo(door);
+            return destination;
+        }
+    }
+
     /// <summary>Invisible reference that only carries a script or an enable state. They stand in rows, west of the rooms.</summary>
     public PlacedObject PlaceHidden(Cell cell, P3Float origin, string name, string editorId, bool disabled = false)
     {
         int index = hidden[cell.FormKey] = hidden.GetValueOrDefault(cell.FormKey, -1) + 1;
         var at = origin + new P3Float(-2400 - 64 * (index % 8), 64 * (index / 8), 0);
         return Place(cell, name, Marker, at, default, 1, editorId, true, disabled);
+    }
+
+    /// <summary>Someone new, hidden until a script shows them.</summary>
+    public PlacedNpc PlacePerson(Cell cell, string name, string editorId, FormKey npc, P3Float at, float turn)
+    {
+        var person = new PlacedNpc(keys[name], SkyrimRelease.SkyrimSE)
+        {
+            EditorID = editorId, Placement = new Placement { Position = at, Rotation = new(0, 0, turn) }, MajorRecordFlagsRaw = (int)(PersistentFlag | DisabledFlag),
+        };
+        person.Base.SetTo(npc);
+        cell.Persistent.Add(person);
+        return person;
+    }
+
+    /// <summary>Keeps people from walking somewhere, not the player.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
+        PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
+
+    /// <summary>Box without a model: what the player points at on a board, or what stops someone.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer, bool persistent = false)
+    {
+        var box = Place(cell, name, piece, at, new(0, 0, turn), persistent: persistent);
+        box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = .25f };
+        box.CollisionLayer = (uint)layer;
+        return box;
+    }
+
+    /// <summary>True when the plugin or the works already decide of this reference of the castle.</summary>
+    public bool IsTaken(FormKey reference) => taken.Contains(reference);
+
+    /// <summary>Makes a reference of the castle follow a marker of the works. Nothing else of it may change: replaying the works,
+    /// or removing the plugin, gives it back as its author placed it.</summary>
+    public IPlaced Borrow(FormKey reference, FormKey parent, bool opposite = false)
+    {
+        var context = Take(reference);
+        CellOf(((ICellGetter)context.Parent.Record).FormKey);
+        var placed = context.GetOrAddAsOverride(mod);
+        placed.EnableParent = Follow(parent, opposite);
+        return placed;
+    }
+
+    /// <summary>Someone of the castle that scripts show, hide and send around, which only works on a persistent reference.</summary>
+    /// <param name="parent">Marker to follow. Without one, they start hidden and a script decides.</param>
+    public PlacedNpc Promote(FormKey person, string name, FormKey? parent = null)
+    {
+        var context = Take(person);
+        var cell = (ICellGetter)context.Parent.Record;
+        // Outside, persistent references live in the persistent cell of the world.
+        var home = CellOf(cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) ? cell.FormKey : WorldOf(context).TopCell.FormKey);
+        var placed = (PlacedNpc)context.Record.DeepCopy();
+        placed.EditorID = CastleReferences.Person + name;
+        placed.MajorRecordFlagsRaw |= (int)(parent == null ? PersistentFlag | DisabledFlag : PersistentFlag);
+        placed.EnableParent = parent is { } marker ? Follow(marker) : null;
+        home.Persistent.Add(placed);
+        return placed;
+    }
+
+    /// <summary>Keeps a bed of the castle for the people of a faction.</summary>
+    public void Reserve(FormKey bed, string name, FormKey faction) => Change(bed, CastleReferences.Bed + name).Owner.SetTo(faction);
+
+    /// <summary>Puts a marker of the castle somewhere else in its cell.</summary>
+    public void Move(FormKey reference, string name, P3Float position, P3Float rotation) =>
+        Change(reference, CastleReferences.Moved + name).Placement = new Placement { Position = position, Rotation = rotation };
+
+    /// <summary>Adds a condition to what the people of the castle do: they no longer walk into a room that is not built.</summary>
+    public void Restrict(FormKey package, Condition condition) =>
+        masters.ResolveContext<IPackage, IPackageGetter>(package).GetOrAddAsOverride(mod).Conditions.Add(condition);
+
+    PlacedObject Change(FormKey reference, string editorId)
+    {
+        var context = Take(reference);
+        CellOf(((ICellGetter)context.Parent.Record).FormKey);
+        var placed = (PlacedObject)context.GetOrAddAsOverride(mod);
+        placed.EditorID = editorId;
+        return placed;
+    }
+
+    IModContext<ISkyrimMod, ISkyrimModGetter, IPlaced, IPlacedGetter> Take(FormKey reference)
+    {
+        if (!taken.Add(reference)) throw new InvalidOperationException($"the plugin already decides of {reference}");
+        return masters.ResolveContext<IPlaced, IPlacedGetter>(reference);
+    }
+
+    IWorldspaceGetter WorldOf(IModContext context)
+    {
+        for (var up = context.Parent; up != null; up = up.Parent)
+            if (up.Record is IWorldspaceGetter world) return masters.ResolveAll<IWorldspaceGetter>(world.FormKey).First(w => w.TopCell != null);
+        throw new InvalidOperationException($"{context.Record} is in no world");
     }
 
     /// <param name="opposite">Shown while the parent is not.</param>
@@ -124,10 +315,12 @@ sealed class PluginBuilder
     {
         Scripts.Of("Title", title),
         Scripts.Of("Price", price),
-        Scripts.Of("Owned", Global("glob:" + key, "BSC_Owns" + key)),
+        Scripts.Of("Owned", owned[key] = Global("glob:" + key, "BSC_Owns" + key)),
         Scripts.Of("AllFree", allFree),
-        Scripts.Of("Gold", Gold),
         Scripts.Of("Offer", Message("BSC_Offer" + key, text + "\n\nPrice: %.0f gold.", title, buttons)),
         Scripts.Of("TooPoorMessage", tooPoor),
     };
+
+    /// <summary>Holds once this purchase is paid for, or as long as it is not.</summary>
+    public Condition WhenOwned(string key, bool isOwned = true) => PackageCondition.GlobalIs(owned[key], isOwned ? 1 : 0);
 }

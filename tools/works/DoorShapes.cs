@@ -18,6 +18,7 @@ static class DoorShapes
         ["DwemerSmallDoorLoad01.nif"] = new(Axis.X, 150, 238, 20),
         ["DLC2RRDoorLoad01.nif"] = new(Axis.X, 96, 176, 18),
         ["SERuinsDoor01.nif"] = new(Axis.Y, 322, 515, 24),
+        ["SERuinsDoorLoad01.nif"] = new(Axis.Y, 286, 515, 24),
     };
 
     public static Leaf Of(string mesh) => ByMesh.TryGetValue(Path.GetFileName(mesh), out var leaf)

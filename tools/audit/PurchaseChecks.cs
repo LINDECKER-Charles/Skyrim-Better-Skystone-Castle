@@ -9,9 +9,6 @@ static class PurchaseChecks
 {
     const int DisabledFlag = 0x800;
 
-    /// BSC_Works looks its quest up by this FormID.
-    const uint QuestId = CastleWorks.FormKeyStore.First;
-
     public static IScriptEntryGetter QuestScript(PluginSet plugins) =>
         plugins.Main.Quests.SingleOrDefault(q => q.EditorID == "BSC_WorksQuest")?.Script("BSC_Works") ?? throw new InvalidOperationException("no BSC_WorksQuest");
 
@@ -20,9 +17,9 @@ static class PurchaseChecks
     public static void Run(PluginSet plugins, Report report)
     {
         var quest = QuestScript(plugins);
-        if (plugins.Main.Quests.Single(q => q.EditorID == "BSC_WorksQuest").FormKey.ID != QuestId) report.Problem("the quest is not where BSC_Works looks for it");
+        if (plugins.Main.Quests.Single(q => q.EditorID == "BSC_WorksQuest").FormKey.ID != plugins.Sources.LookedUp("BSC_Works")) report.Problem("the quest is not where BSC_Works looks for it");
 
-        var listed = new[] { "Sections", "Merchants", "Decors" }.SelectMany(quest.Many).ToList();
+        var listed = new[] { "Sections", "Merchants", "Decors" }.SelectMany(quest.Many).Concat(HouseholdChecks.Staff(plugins)).ToList();
         var priced = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Price() > 0) == true).Select(r => r.FormKey).ToHashSet();
         if (listed.Distinct().Count() != listed.Count) report.Problem("a purchase is listed twice");
         if (!priced.SetEquals(listed)) report.Problem("the quest does not list every purchase");
@@ -31,11 +28,10 @@ static class PurchaseChecks
         foreach (var key in listed)
         {
             var script = plugins.OnlyScript(key);
-            bool decor = script.Name == "BSC_Decor";
             var offer = (IMessageGetter)plugins.Records[script.One("Offer")];
-            if (offer.MenuButtons.Count != (decor ? 3 : 2) || Regex.Matches(offer.Description.String, "%.0f").Count != 1) report.Problem($"{offer} does not fit {script.Name}");
+            if (offer.MenuButtons.Count != 2 || Regex.Matches(offer.Description.String, "%.0f").Count != 1) report.Problem($"{offer} does not fit {script.Name}");
             if (((IGlobalShortGetter)plugins.Records[script.One("Owned")]).Data != 0) report.Problem($"{script.Title()} starts paid for");
-            if (!decor) CheckBarrier(plugins, key, script, report);
+            if (new[] { "BSC_Section", "BSC_Merchant" }.Any(sold => plugins.Sources.Extends(script.Name, sold))) CheckBarrier(plugins, key, script, report);
         }
         report.Note($"{listed.Count} purchases");
     }

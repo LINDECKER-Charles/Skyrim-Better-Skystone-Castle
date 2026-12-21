@@ -1,0 +1,25 @@
+FormKey: 020352:BetterSkystoneCastle.esp
+EditorID: BSC_OfferDecorHeraldry
+Description:
+  TargetLanguage: English
+  Value: >-
+    Banners and shields with the arms of Skystone, on every wall that can bear them.
+
+
+    Once yours, this ledger changes them in the whole castle at once.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Banners and shields
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Not now

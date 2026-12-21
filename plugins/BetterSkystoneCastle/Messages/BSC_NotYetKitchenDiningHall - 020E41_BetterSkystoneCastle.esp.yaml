@@ -1,0 +1,7 @@
+FormKey: 020E41:BetterSkystoneCastle.esp
+EditorID: BSC_NotYetKitchenDiningHall
+Description:
+  TargetLanguage: English
+  Value: 'The chef is not ready for another meal. Hours left: %.0f.'
+INAM: 0x00000000
+DisplayTime: 2

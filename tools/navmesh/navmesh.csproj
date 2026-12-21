@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>CastleNavmesh</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- NU1701, NU1903: packages pulled in by Mutagen. The tool only reads local files. -->
+    <NoWarn>NU1701;NU1903</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The FormIDs come from the same file as those of the works, through the same code. -->
+    <Compile Include="..\works\FormKeyStore.cs" Link="FormKeyStore.cs" />
+    <ProjectReference Include="..\scenery\scenery.csproj" />
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" />
+    <InternalsVisibleTo Include="tests" />
+  </ItemGroup>
+</Project>
