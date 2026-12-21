@@ -155,6 +155,27 @@ someone lists it).
 The wing comes from a local script that adds its records to the main plugin from FormID `010000`, a range the Collection Hall does not use.
 As for the hall, `plugins/` is the source of truth.
 
+## 8. Castle works: one global per purchase, everything else derived
+
+**Decision (2026-12-21).** The castle is built piece by piece: sections, merchants and decorations are bought
+([`CASTLE-WORKS.md`](CASTLE-WORKS.md)). A global variable per purchase says whether it is owned, and an idempotent `Apply` works out the rest: enable
+parents, blocked doors, merchants. New records start at FormID `020000`; the Collection Hall is below `010000`, the wing between the two.
+
+**Why.** The owner wants progress that can be edited and undone from the configuration menu. With a single record per purchase,
+undoing is the same operation as buying, and a state half applied is repaired by applying it again, which also happens when a game is loaded.
+
+**Trade-offs.**
+- No door of Skystone Castle is edited. Doors that load a cell are blocked by script. Inner doors are not persistent, so no script can
+  hold them: the boards alone close them.
+- Boards outside need an override of the Tamriel worldspace record, copied unchanged from the master.
+- Twenty-seven pieces of the hall now have an enable parent: they are the starting style of their slot.
+- The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
+
+**Alternatives.** Stages of a quest (they only go forward: no undoing); one script per door with its own state (nothing to list in the
+menu, and states that can contradict each other); locks on the doors (the player can pick them, and the key of the house opens some).
+
+As for the hall and the wing, the records come from a local script that is not versioned, and `plugins/` is the source of truth.
+
 ## Known limitations
 
 - Spriggit round trip noise (decision 2). `tools/sync.ps1` does not normalize `-0`; a normalization is only worth adding

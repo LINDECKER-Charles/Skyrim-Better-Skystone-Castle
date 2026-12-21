@@ -26,7 +26,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
-- **Merchants** trade at any hour. Their stock uses the vanilla merchant lists.
+- **Merchants** are [hired](CASTLE-WORKS.md#merchants) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists.
 
 ## How sorting works
 
