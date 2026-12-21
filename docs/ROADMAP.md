@@ -9,7 +9,7 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] Repository, standards, CI guard, documentation ([`ARCHITECTURE.md`](ARCHITECTURE.md))
 - [x] Toolchain: Creation Kit + CKPE, xEdit, Spriggit, Papyrus compiler ([`SDK.md`](SDK.md))
 - [x] Dev loop: MO2 junction, `build`, `sync` ([`WORKFLOW.md`](WORKFLOW.md))
-- [ ] Acceptance test run end to end on a clean dev setup ([`SDK.md`](SDK.md#acceptance-test))
+- [ ] Acceptance test run end to end ([`SDK.md`](SDK.md#acceptance-test))
 - [ ] Optional: courtesy notice sent to Lazz ([draft](nexus/permission-request-lazz.md))
 
 ## M1 - Utility core
@@ -42,6 +42,15 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 | 8 | Museum / display integration (LOTD-style) | R | L | [Collection](research/features.md#4-collection-and-display) |
 | 17 | Creation Club / DLC collectible racks and patches for collectible mods | R | M | [Collection](research/features.md#4-collection-and-display) |
 | 18 | Mannequin, weapon rack and bookshelf fixes | N + BOS | S | research needed |
+
+First delivery, brought forward at the owner's request: the **Collection Hall** ([`mods/collections.md`](mods/collections.md)).
+
+- [x] Room next to the Display Hall, seven collection patches, Skyshard map
+- [ ] First test in game: door, register, taking a piece, reading a book, weapon with an enchantment, lighting
+- [ ] Navmesh of the hall (Creation Kit)
+- [ ] Owner's pass on the layout in the Creation Kit
+- [ ] Builds for the original (non-ESL) Golden Eggs and Skyshards plugins
+- [ ] Check Skyrim's Unique Treasures 4.8
 
 Constraint: LOTD requires display-space patches to use its developer kit; reading its rules comes first.
 
