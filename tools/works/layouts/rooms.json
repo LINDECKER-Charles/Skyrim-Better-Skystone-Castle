@@ -265,8 +265,14 @@
     "pieces": [
       {"key": "wall", "base": "005E64:Dawnguard.esm", "at": [1846, 1024, 640], "turn": [0, 0, 90], "scale": 1.02}
     ],
+    "uses": [
+      {"key": "door", "base": "013FF8:Dawnguard.esm", "at": [1792, 1024, 248], "turn": [0, 0, 180]}
+    ],
     "blocked": [
       {"key": "wall", "at": [1820, 1024, 420], "size": [110, 360, 340]}
+    ],
+    "markers": [
+      {"key": "arrival", "base": "000034:Skyrim.esm", "at": [1690, 1024, 253], "turn": [0, 0, 270]}
     ]
   },
   {

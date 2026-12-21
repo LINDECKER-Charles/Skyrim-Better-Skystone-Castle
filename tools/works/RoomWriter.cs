@@ -21,7 +21,6 @@ sealed class RoomWriter
     readonly PluginBuilder plugin;
     readonly Dictionary<string, Layout.Room> rooms;
     readonly Dictionary<string, FormKey> cells;
-    readonly Dictionary<string, FormKey> statics = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, FormKey> markers = new();
     readonly HashSet<string> waiting;
 
@@ -42,7 +41,7 @@ sealed class RoomWriter
             // Outside, a reference that is not persistent belongs to the cell of its place in the world.
             bool outside = !cell.Flags.HasFlag(Cell.Flag.IsInteriorCell);
             foreach (var reference in room.Gone ?? []) plugin.Borrow(FormKey.Factory(reference), gone);
-            foreach (var piece in room.Pieces ?? []) plugin.Place(cell, room.Key, piece, default, BaseOf(piece), outside);
+            foreach (var piece in room.Pieces ?? []) plugin.Place(cell, room.Key, piece, default, persistent: outside);
             foreach (var rack in room.Racks ?? []) PlaceRack(cell, room.Key, rack);
             foreach (var box in room.Blocked ?? []) plugin.Block(cell, $"{room.Key}:path:{box.Key}", box.Middle, box.Extent);
             foreach (var bed in room.Beds ?? []) plugin.Reserve(FormKey.Factory(bed), room.Key, Residents);
@@ -71,7 +70,7 @@ sealed class RoomWriter
     public Layout.Piece Spot(string room, string key) => rooms[room].Markers.Single(m => m.Key == key);
 
     /// <summary>Places a use as it is in the layout: the page of a contract, the plaque of a room...</summary>
-    public PlacedObject PlaceUse(string room, Layout.Piece use, bool persistent = false) => plugin.Place(CellOf(room), room, use, default, BaseOf(use), persistent);
+    public PlacedObject PlaceUse(string room, Layout.Piece use, bool persistent = false) => plugin.Place(CellOf(room), room, use, default, persistent: persistent);
 
     /// <summary>Stops when the layout holds something nobody gave a use to.</summary>
     public void CheckUses()
@@ -80,15 +79,6 @@ sealed class RoomWriter
     }
 
     static string Name(string room, string key) => $"{room}:{key}";
-
-    /// Base of a piece: an object of the masters, or a mesh that none of them uses as mere scenery.
-    FormKey BaseOf(Layout.Piece piece)
-    {
-        if (!piece.Base.EndsWith(".nif", StringComparison.OrdinalIgnoreCase)) return piece.Object;
-        if (statics.TryGetValue(piece.Base, out var known)) return known;
-        string name = Path.GetFileNameWithoutExtension(piece.Base);
-        return statics[piece.Base] = plugin.Add(new Static(plugin.Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_" + name, Model = new Model { File = piece.Base } }).FormKey;
-    }
 
     void PlaceRack(Cell cell, string room, Layout.Piece rack)
     {

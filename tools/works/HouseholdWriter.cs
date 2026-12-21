@@ -9,7 +9,7 @@ namespace CastleWorks;
 sealed class HouseholdWriter
 {
     /// Start game enabled and running: the raw value of the vanilla quests, Mutagen names the first bit only.
-    const Quest.Flag Running = (Quest.Flag)0x11;
+    public const Quest.Flag Running = (Quest.Flag)0x11;
 
     /// Under the quests that make someone follow the player, or marry them: 40 and more.
     const byte Priority = 30;

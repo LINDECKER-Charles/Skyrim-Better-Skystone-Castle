@@ -37,6 +37,7 @@ sealed class PluginBuilder
     readonly FormKey tooPoor;
     readonly Dictionary<FormKey, int> hidden = new();
     readonly Dictionary<string, FormKey> owned = new();
+    readonly Dictionary<string, FormKey> statics = new(StringComparer.OrdinalIgnoreCase);
     readonly HashSet<FormKey> taken;
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
@@ -118,6 +119,15 @@ sealed class PluginBuilder
         return message.FormKey;
     }
 
+    /// <summary>Message whose text names an alias of a quest.</summary>
+    public FormKey MessageAbout(FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons)
+    {
+        if (!text.Contains($"<Alias={alias}>")) throw new InvalidOperationException($"{editorId} does not name {alias}");
+        var key = Message(editorId, text, title, buttons);
+        mod.Messages[key].Quest.SetTo(quest);
+        return key;
+    }
+
     public FormKey Activator(string name, string editorId, string title, string verb, string mesh, ObjectBounds bounds)
     {
         return Activator(name, editorId, title, verb, new Model { File = mesh }, bounds);
@@ -126,8 +136,16 @@ sealed class PluginBuilder
     /// <summary>Activator that looks like another object.</summary>
     /// <param name="like">Null for a mere box, to be placed over something that is already there.</param>
     public FormKey Activator(string name, string editorId, string title, string verb, FormKey? like) => like is { } key
-        ? Activator(name, editorId, title, verb, Find<IModeledGetter>(key).Model.DeepCopy(), Find<IObjectBoundedGetter>(key).ObjectBounds.DeepCopy())
+        ? Activator(name, editorId, title, verb, ModelOf(key), Find<IObjectBoundedGetter>(key).ObjectBounds.DeepCopy())
         : Activator(name, editorId, title, verb, (Model)null, new ObjectBounds());
+
+    /// Without the list of its textures: its format is the one of the version that the record was saved with.
+    Model ModelOf(FormKey key)
+    {
+        var model = Find<IModeledGetter>(key).Model.DeepCopy();
+        model.Data = null;
+        return model;
+    }
 
     FormKey Activator(string name, string editorId, string title, string verb, Model model, ObjectBounds bounds) =>
         Add(new Activator(keys["acti:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = title, ActivateTextOverride = verb, Model = model, ObjectBounds = bounds }).FormKey;
@@ -155,9 +173,18 @@ sealed class PluginBuilder
     /// <param name="piece">Takes the place of the object of the layout, to give it a use.</param>
     public PlacedObject Place(Cell cell, string room, Layout.Piece layout, P3Float origin, FormKey? piece = null, bool persistent = false)
     {
-        var placed = Place(cell, $"{room}:{layout.Key}", piece ?? layout.Object, origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
+        var placed = Place(cell, $"{room}:{layout.Key}", piece ?? BaseOf(layout), origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
         placed.Radius = layout.Radius;
         return placed;
+    }
+
+    /// Object of the masters, or a mesh that none of them uses as mere scenery.
+    FormKey BaseOf(Layout.Piece piece)
+    {
+        if (!piece.Base.EndsWith(".nif", StringComparison.OrdinalIgnoreCase)) return piece.Object;
+        if (statics.TryGetValue(piece.Base, out var known)) return known;
+        string name = Path.GetFileNameWithoutExtension(piece.Base);
+        return statics[piece.Base] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_" + name, Model = new Model { File = piece.Base } }).FormKey;
     }
 
     /// <summary>Two doors that lead to one another, each with the point where the player arrives in front of it.</summary>

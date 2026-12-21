@@ -10,10 +10,13 @@ static class Catalog
 
     // ---- Sections
 
+    public const string VipQuarters = "VipQuarters";
+
     /// <param name="Side">Point on the side the player comes from. Only for doors that load no other cell.</param>
     public record Gate(string Door, P3Float? Side = null);
 
-    public record Section(string Key, string Title, int Price, string Text, Gate[] Gates);
+    /// <param name="Gates">Doors of the castle that lead there. None when the door is one of this mod: the writer of the room boards it up.</param>
+    public record Section(string Key, string Title, int Price, string Text, params Gate[] Gates);
 
     public static readonly Section[] Sections =
     {
@@ -35,6 +38,7 @@ static class Catalog
         new("GuardHouse", "Guard House", 8000, "The guards have no quarters yet, and nobody has a yard to train in.", new[] { Door("1A5569") }),
         new("Stables", "Stables", 3000, "The stables have a roof and nothing else: no carriage, and no beds for the hands.", new[] { Door("1A556A") }),
         new("Gatehouse", "Gatehouse", 2500, "The gatehouse stands empty. An envoy could settle my bounties from there.", new[] { Door("8733E7") }),
+        new(VipQuarters, "VIP Quarters", 6000, "The way to the old pool is walled up. The masons would fit out a house of its own behind the armory, with twenty beds for the people who travel with me. They stay for free, and I can send them there from anywhere."),
     };
 
     static Gate Door(string id) => new(id + Castle);

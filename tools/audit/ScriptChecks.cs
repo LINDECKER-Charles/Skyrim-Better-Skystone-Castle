@@ -26,13 +26,20 @@ sealed class ScriptChecks
         {
             if (record is IQuestGetter quest) checks.CheckQuest(quest);
             else if (record is IHaveVirtualMachineAdapterGetter { VirtualMachineAdapter: not null } scripted)
-                foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, record is INpcGetter or IPlacedNpcGetter ? "Actor" : "ObjectReference", record.ToString(),
+                foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, NativeOf(record), record.ToString(),
                     plugins.Masters.Any(m => m.ModKey == record.FormKey.ModKey));
         }
         foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
     }
+
+    static string NativeOf(IMajorRecordGetter record) => record switch
+    {
+        INpcGetter or IPlacedNpcGetter => "Actor",
+        IMagicEffectGetter => "ActiveMagicEffect",
+        _ => "ObjectReference",
+    };
 
     void CheckQuest(IQuestGetter quest)
     {
@@ -109,6 +116,10 @@ sealed class ScriptChecks
         "potion" => target is IIngestibleGetter,
         "faction" => target is IFactionGetter,
         "keyword" => target is IKeywordGetter,
+        "package" => target is IPackageGetter,
+        "spell" => target is ISpellGetter,
+        "cell" => target is ICellGetter,
+        "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "actor" => target is IPlacedNpcGetter,
         "objectreference" => target is IPlacedGetter,

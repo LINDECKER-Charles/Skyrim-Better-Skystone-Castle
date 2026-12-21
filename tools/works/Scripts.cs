@@ -59,5 +59,13 @@ static class Scripts
         return entry;
     }
 
+    /// <summary>Gives a script to an alias of a quest that already has scripts of its own.</summary>
+    public static void AttachToAlias(Quest quest, uint alias, string script)
+    {
+        var scripted = new QuestFragmentAlias { Version = 5, ObjectFormat = 2, Property = new() { Object = quest.ToLink<ISkyrimMajorRecordGetter>(), Alias = (short)alias, Flags = Edited } };
+        scripted.Scripts.Add(Entry(script));
+        quest.VirtualMachineAdapter.Aliases.Add(scripted);
+    }
+
     static ScriptObjectProperty Item(FormKey value) => new() { Object = value.ToLink<ISkyrimMajorRecordGetter>(), Alias = -1, Flags = Edited };
 }

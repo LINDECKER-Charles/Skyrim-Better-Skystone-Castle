@@ -16,6 +16,7 @@ static class Audit
         Check("purchases", PurchaseChecks.Run);
         Check("decorations", KindChecks.Run);
         Check("household", HouseholdChecks.Run);
+        Check("VIP Quarters", VipChecks.Run);
         Check("locks", LockChecks.Run);
         return report;
 

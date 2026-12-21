@@ -7,9 +7,9 @@ namespace CastleWorks;
 /// <summary>AI packages built on the vanilla templates, laid out like the packages the Creation Kit writes.</summary>
 static class PackageFactory
 {
-    /// <summary>Template of the game that every stay is made from.</summary>
+    /// <summary>Templates of the game that every stay and every night are made from.</summary>
     public static readonly FormKey SandboxTemplate = FormKey.Factory("01C254:Skyrim.esm");
-    static readonly FormKey SleepTemplate = FormKey.Factory("019717:Skyrim.esm");
+    public static readonly FormKey SleepTemplate = FormKey.Factory("019717:Skyrim.esm");
 
     /// Greets, chats and reacts to the world. Raw value of the vanilla packages, one of its bits has no name in Mutagen.
     const Package.InterruptFlag Sociable = (Package.InterruptFlag)0xFEFF;
@@ -154,8 +154,6 @@ static class PackageArea
 /// <summary>Conditions of a package. All must hold.</summary>
 static class PackageCondition
 {
-    static readonly FormKey CurrentFollowers = FormKey.Factory("05C84E:Skyrim.esm");
-
     public static Condition GlobalIs(FormKey global, float value)
     {
         var data = new GetGlobalValueConditionData { RunOnTypeIndex = -1 };
@@ -163,13 +161,8 @@ static class PackageCondition
         return Equal(data, value);
     }
 
-    /// <summary>Whoever travels with the player does nothing else.</summary>
-    public static Condition NotFollowing()
-    {
-        var data = new GetInFactionConditionData { RunOnTypeIndex = -1 };
-        data.Faction.Link.SetTo(CurrentFollowers);
-        return Equal(data, 0);
-    }
+    /// <summary>Whoever travels with the player does nothing else. The factions of the followers do not tell: some mods leave them there once they part ways.</summary>
+    public static Condition NotFollowing() => Equal(new GetPlayerTeammateConditionData { RunOnTypeIndex = -1 }, 0);
 
     /// <summary>One of the two is enough.</summary>
     public static Condition[] Either(Condition one, Condition other)

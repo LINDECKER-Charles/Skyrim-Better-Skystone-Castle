@@ -86,7 +86,8 @@ sealed class HouseholdChecks
         foreach (var guest in guests) report.Problem($"{plugins.Records[guest]} has no day of their own");
     }
 
-    static IEnumerable<FormKey> Places(IPackageGetter package) =>
+    /// <summary>References that a package leads to.</summary>
+    public static IEnumerable<FormKey> Places(IPackageGetter package) =>
         package.Data.Values.OfType<IPackageDataLocationGetter>().Select(d => d.Location.Target).OfType<ILocationTargetGetter>().Select(t => t.Link.FormKey);
 
     void CheckServices(IReadOnlyCollection<FormKey> staff)

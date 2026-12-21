@@ -529,7 +529,7 @@ public class AuditTests
     public void A_guest_who_does_not_say_who_they_are()
     {
         MiniCastle.Property<ScriptObjectListProperty>(castle.Household.GuestRoom, "LivingMessages").Objects.Clear();
-        Finds("rents, gifts or messages do not line up with the guests");
+        Finds("rents, spendings, tips, gifts or messages do not line up with the guests");
     }
 
     [Fact]
@@ -605,6 +605,136 @@ public class AuditTests
     {
         castle.Household.Plate.EnableParent = null;
         Finds("some plates are missing");
+    }
+
+    // ---- VIP Quarters
+
+    [Fact]
+    public void Plates_that_do_not_line_up_with_the_beds()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Plaques").Objects.RemoveAt(0);
+        Finds("the plates or the nights of the VIP Quarters do not line up with the beds");
+    }
+
+    [Fact]
+    public void A_bed_without_an_alias()
+    {
+        castle.Vips.Quest.Aliases.RemoveAt(0);
+        Finds("bed 1 of the VIP Quarters has no alias for its owner");
+    }
+
+    [Fact]
+    public void Nobody_to_talk_about()
+    {
+        castle.Vips.Quest.Aliases.RemoveAt(2);
+        Finds("the VIP Quarters have no alias for the one they talk about");
+    }
+
+    [Fact]
+    public void A_bed_the_quest_could_not_start_without()
+    {
+        castle.Vips.Owner.Flags = QuestAlias.Flag.StoresText;
+        Finds("bed 1 of the VIP Quarters would keep the quest from starting");
+    }
+
+    [Fact]
+    public void A_bed_taken_from_the_start()
+    {
+        castle.Vips.Owner.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        Finds("bed 1 of the VIP Quarters is taken from the start");
+    }
+
+    [Fact]
+    public void A_bed_that_nothing_brings_its_owner_to()
+    {
+        castle.Vips.Quest.VirtualMachineAdapter.Aliases[0].Scripts.Clear();
+        Finds("bed 1 of the VIP Quarters: nothing brings its owner there");
+    }
+
+    [Fact]
+    public void Two_owners_with_one_night()
+    {
+        castle.Vips.Owner.PackageData[0] = castle.Vips.Quest.Aliases[1].PackageData[0];
+        Finds("bed 1 of the VIP Quarters: its owner does not sleep there, then stay in the room");
+    }
+
+    [Fact]
+    public void An_owner_with_nothing_to_do_by_day()
+    {
+        castle.Vips.Stay.ScheduleHour = 8;
+        Finds("bed 1 of the VIP Quarters: its owner has nothing to do at some hours");
+    }
+
+    [Fact]
+    public void An_owner_who_leaves_the_player_on_the_road()
+    {
+        castle.Vips.Stay.Conditions.Clear();
+        Finds("bed 2 of the VIP Quarters: its owner would leave the player on the road");
+    }
+
+    [Fact]
+    public void An_owner_sent_out_of_the_room()
+    {
+        castle.Vips.Lead(castle.Vips.Stay, castle.Household.Table.FormKey);
+        Finds("bed 1 of the VIP Quarters: its owner is sent out of the room");
+    }
+
+    [Fact]
+    public void A_bed_that_belongs_to_the_player()
+    {
+        castle.Vips.Beds[0].Owner.Clear();
+        Finds("bed 1 of the VIP Quarters belongs to someone else");
+    }
+
+    [Fact]
+    public void A_follower_who_arrives_somewhere_else()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Spots").Objects[0].Object.SetTo(castle.Household.Table.FormKey);
+        Finds("bed 1 of the VIP Quarters leads out of the room");
+    }
+
+    [Fact]
+    public void A_plate_over_another_bed()
+    {
+        castle.Vips.House<ScriptObjectListProperty>("Plaques").Objects.Reverse();
+        Finds("bed 1 of the VIP Quarters has the plate of another bed");
+    }
+
+    [Theory]
+    [InlineData("BSC_MenuVip1", "cannot name Vip01")]
+    [InlineData("BSC_VipSent", "cannot name Chosen")]
+    public void A_text_that_names_an_alias_of_no_quest(string message, string problem)
+    {
+        castle.Main.Messages.Single(m => m.EditorID == message).Quest.Clear();
+        Finds(problem);
+    }
+
+    [Fact]
+    public void An_alias_that_does_not_keep_its_name()
+    {
+        castle.Vips.Owner.Flags = QuestAlias.Flag.Optional;
+        Finds("cannot name Vip01");
+    }
+
+    [Fact]
+    public void A_plate_with_a_button_missing()
+    {
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuVip1").MenuButtons.RemoveAt(0);
+        Finds("bed 1 of the VIP Quarters: its menu does not have 3 buttons");
+    }
+
+    [Fact]
+    public void Quarters_that_no_section_opens()
+    {
+        MiniCastle.Give(castle.Vips.Section, "House", castle.Household.Quest.FormKey);
+        Finds("no section opens the VIP Quarters");
+    }
+
+    [Fact]
+    public void Quarters_built_from_the_start()
+    {
+        castle.Placed("BSC_VipShown").MajorRecordFlagsRaw = 0x400;
+        Finds("VIP Quarters starts built");
     }
 
     [Fact]

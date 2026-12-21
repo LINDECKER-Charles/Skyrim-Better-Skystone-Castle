@@ -31,7 +31,7 @@ static class PurchaseChecks
             var offer = (IMessageGetter)plugins.Records[script.One("Offer")];
             if (offer.MenuButtons.Count != 2 || Regex.Matches(offer.Description.String, "%.0f").Count != 1) report.Problem($"{offer} does not fit {script.Name}");
             if (((IGlobalShortGetter)plugins.Records[script.One("Owned")]).Data != 0) report.Problem($"{script.Title()} starts paid for");
-            if (script.Name is "BSC_Section" or "BSC_Merchant") CheckBarrier(plugins, key, script, report);
+            if (new[] { "BSC_Section", "BSC_Merchant" }.Any(sold => plugins.Sources.Extends(script.Name, sold))) CheckBarrier(plugins, key, script, report);
         }
         report.Note($"{listed.Count} purchases");
     }

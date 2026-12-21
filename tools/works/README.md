@@ -17,7 +17,7 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
    line: step 4 puts the works back. Never take the whole folder from one branch: it would drop the cells that only the other has.
 2. Settle the other conflicts as usual.
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
-4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem.
+4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
 5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\build.ps1`, then `.\tools\test.ps1`.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
@@ -40,13 +40,15 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
 | `Decorations.cs` | The ten kinds of decoration: what belongs to each, prices, styles |
-| `People.cs` | Everyone for hire: **prices, wages and texts are here** |
+| `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
-| `layouts/guests.json` | Guest rooms, and the three people who can stay in each |
+| `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift |
+| `layouts/showroom.json`, `layouts/vip.json` | Pieces of the showroom and of the VIP Quarters |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
+| `VipWriter` | Room, beds, quest and power of the VIP Quarters |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
 | `WorksComparison.cs` | Compares the plugin before and after: nothing but the works may change. The checks of the result are in `tools/audit` |
