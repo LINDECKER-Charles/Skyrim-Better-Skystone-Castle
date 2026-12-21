@@ -33,6 +33,7 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 EndEvent
 
 Function Prepare()
+	BSC_Hall.BringPlayerBack()
 	ReturnToSpot()
 	BSC_Hall.SignUp(Self)
 	Refresh()
