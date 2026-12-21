@@ -11,7 +11,8 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, two shards with their lights,
+/// and a page to click. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -68,9 +69,13 @@ sealed class MiniCastle
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
 
+    /// Box without a model that the player clicks.
+    public PlacedObject Page { get; private set; }
+
     public MiniCastle()
     {
         AddItems();
+        AddLayers();
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
@@ -89,10 +94,12 @@ sealed class MiniCastle
         AddCollection();
         AddGlass();
         AddShards();
+        AddPage();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
-    public IReadOnlyList<string> Problems() => Audit.Run(Set(), Sorted).Problems;
+    /// <param name="scripts">Papyrus sources, the real ones by default.</param>
+    public IReadOnlyList<string> Problems(string scripts = null) => Audit.Run(Set(scripts), Sorted).Problems;
 
     /// <summary>All the plugins, masters first.</summary>
     public IReadOnlyList<SkyrimMod> Plugins => new[] { game, castle, Main, Patch };
@@ -101,7 +108,8 @@ sealed class MiniCastle
 
     public Activator Base(string name) => Patch.Activators.Single(a => a.EditorID == name);
 
-    public PluginSet Set() => new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(Repository.Scripts));
+    public PluginSet Set(string scripts = null) =>
+        new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(scripts ?? Repository.Scripts));
 
     public static T Property<T>(IHaveVirtualMachineAdapter record, string name) where T : ScriptProperty =>
         record.VirtualMachineAdapter.Scripts.Single().Properties.OfType<T>().Single(p => p.Name == name);
@@ -128,6 +136,16 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord" });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+    }
+
+    /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
+    void AddLayers()
+    {
+        var layers = new[] { (0x08876D, 12u, "L_TRIGGER"), (0x088770, 15u, "L_NONCOLLIDABLE"), (0x08877F, 30u, "L_CHARCONTROLLER"), (0x088789, 40u, "L_ITEMPICKER") }
+            .ToDictionary(l => l.Item3, l => new CollisionLayer(Id(game, (uint)l.Item1), Release) { EditorID = l.Item3, Name = l.Item3, Index = l.Item2, CollidesWith = new() });
+        foreach (var (layer, other) in new[] { ("L_TRIGGER", "L_CHARCONTROLLER"), ("L_NONCOLLIDABLE", "L_ITEMPICKER"), ("L_CHARCONTROLLER", "L_TRIGGER"), ("L_ITEMPICKER", "L_NONCOLLIDABLE") })
+            layers[layer].CollidesWith.Add(layers[other].ToLink<ICollisionLayerGetter>());
+        foreach (var layer in layers.Values) game.CollisionLayers.Add(layer);
     }
 
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
@@ -343,6 +361,12 @@ sealed class MiniCastle
         }
         Patch.FormLists.Add(shards);
         Patch.FormLists.Add(lights);
+    }
+
+    void AddPage()
+    {
+        var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", null);
+        Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Trigger);
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)

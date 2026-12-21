@@ -781,6 +781,83 @@ public class AuditTests
         Finds("VIP Quarters starts built");
     }
 
+    // ---- Boxes without a model
+
+    [Fact]
+    public void A_click_box_on_a_layer_the_crosshair_goes_through()
+    {
+        castle.Page.CollisionLayer = 12;
+        Finds("a click box on layer 12 (L_TRIGGER) cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_click_box_without_a_layer()
+    {
+        castle.Page.CollisionLayer = null;
+        Finds("a click box without a collision layer");
+    }
+
+    [Fact]
+    public void A_click_box_that_is_not_a_box()
+    {
+        castle.Page.Primitive.Type = PlacedPrimitive.TypeEnum.Sphere;
+        Finds("a click box of type Sphere");
+    }
+
+    [Fact]
+    public void A_box_clicked_through_its_script_alone()
+    {
+        castle.Main.Activators.Single(a => a.EditorID == "BSC_PageCook").Name = null;
+        castle.Page.VirtualMachineAdapter = Scripts.Attach("BSC_Usable");
+        castle.Page.CollisionLayer = 12;
+        Finds("cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_box_on_a_layer_that_is_not_in_the_masters()
+    {
+        castle.Page.CollisionLayer = 77;
+        Finds("layer 77 (no such layer)");
+    }
+
+    [Fact]
+    public void An_enter_trigger_without_a_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => { }));
+
+    [Fact]
+    public void An_enter_trigger_on_the_trigger_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => water.CollisionLayer = 12));
+
+    [Fact]
+    public void An_enter_trigger_on_the_layer_of_click_boxes()
+    {
+        var problems = ProblemsWithWater(water => water.CollisionLayer = 15);
+        Assert.Contains(problems, p => p.Contains("an enter trigger on layer 15 (L_NONCOLLIDABLE): the player never enters it"));
+        Assert.Contains(problems, p => p.Contains("the crosshair stops on it"));
+    }
+
+    [Fact]
+    public void An_enter_trigger_with_a_name() =>
+        Assert.Contains(ProblemsWithWater(water => castle.Main.Activators.Single(a => a.EditorID == "BSC_Water").Name = "Water"), p => p.Contains("an enter trigger whose base has a name"));
+
+    /// No script of ours handles OnTriggerEnter yet: the real sources, and one more.
+    IReadOnlyList<string> ProblemsWithWater(Action<PlacedObject> change)
+    {
+        var folder = Directory.CreateTempSubdirectory("bsc-scripts-").FullName;
+        try
+        {
+            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+            File.WriteAllText(Path.Combine(folder, "BSC_TestWater.psc"), "ScriptName BSC_TestWater Extends ObjectReference\r\nEvent OnTriggerEnter(ObjectReference akActionRef)\r\nEndEvent\r\n");
+            var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.Activator("water", "BSC_Water", null, null, null), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Trigger);
+            water.CollisionLayer = null;
+            water.VirtualMachineAdapter = Scripts.Attach("BSC_TestWater");
+            change(water);
+            return castle.Problems(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
     [Fact]
     public void A_broken_check_does_not_hide_the_others()
     {
