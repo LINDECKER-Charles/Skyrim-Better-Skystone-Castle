@@ -11,7 +11,7 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one room, one section, one style, one sorting chest, a collection of one piece, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one room, one section, one style, one sorting chest, a collection of one piece with the templates of its glass, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     public const string Room = "Hall";
@@ -48,6 +48,9 @@ sealed class MiniCastle
     public FormList Pieces { get; private set; }
     public PlacedObject Piece { get; private set; }
     public PlacedObject Spot { get; private set; }
+    public TextureSet Glass { get; private set; }
+    public PlacedObject PlainTemplate { get; private set; }
+    public PlacedObject GlassTemplate { get; private set; }
 
     public MiniCastle()
     {
@@ -66,6 +69,7 @@ sealed class MiniCastle
         AddWorks();
         AddSorting();
         AddCollection();
+        AddGlass();
         AddShards();
     }
 
@@ -218,7 +222,7 @@ sealed class MiniCastle
         return property;
     }
 
-    // ---- The collection: one duck, its chest, its stone cast
+    // ---- The collection: one duck, its chest, its cast
 
     void AddCollection()
     {
@@ -230,7 +234,7 @@ sealed class MiniCastle
         Patch.Cells.Records.Add(block);
 
         var duck = Id(game, 0x000805);
-        var stone = new TextureSet(Id(Main, 0x000820), Release) { EditorID = "BSC_CastStone" };
+        var stone = new TextureSet(Id(Main, 0x000820), Release) { EditorID = "BSC_CastStone", Diffuse = "stone.dds" };
         Main.TextureSets.Add(stone);
         Items = new FormList(Id(Patch, 0x000804), Release) { EditorID = "BSC_DUCK_Items" };
         Pieces = new FormList(Id(Patch, 0x000805), Release) { EditorID = "BSC_DUCK_Pieces" };
@@ -254,6 +258,24 @@ sealed class MiniCastle
 
         Items.Items.Add(duck.ToLink<ISkyrimMajorRecordGetter>());
         Pieces.Items.Add(Piece.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    /// The two references that the glass of the casts is copied from.
+    void AddGlass()
+    {
+        Glass = new TextureSet(Id(Main, 0x000821), Release) { EditorID = "BSC_Glass", Diffuse = "glass.dds" };
+        Main.TextureSets.Add(Glass);
+        PlainTemplate = Template(0x000822, "BSC_PlainTemplate", Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone"));
+        GlassTemplate = Template(0x000824, "BSC_GlassTemplate", Glass);
+    }
+
+    PlacedObject Template(uint id, string name, TextureSet skin)
+    {
+        var shape = new AlternateTexture { Name = "Shape:0", Index = 0 };
+        shape.NewTexture.SetTo(skin);
+        var template = new Static(Id(Main, id), Release) { EditorID = name, Model = new Model { File = "template.nif", AlternateTextures = new() { shape } } };
+        Main.Statics.Add(template);
+        return Place(Main, Hall, id + 1, name + "Ref", template.FormKey, true);
     }
 
     /// Two shards out in the world, and the crystal that each one lights up on the map.

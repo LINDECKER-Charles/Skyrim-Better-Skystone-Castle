@@ -188,10 +188,10 @@ public class AuditTests
     }
 
     [Fact]
-    public void A_spot_that_is_not_made_of_stone()
+    public void A_spot_that_looks_like_its_piece()
     {
         castle.Base("BSC_DUCK_Spot").Model.AlternateTextures = null;
-        Finds("is not a stone cast of its piece");
+        Finds("is not a cast of its piece");
     }
 
     [Fact]
@@ -213,6 +213,50 @@ public class AuditTests
     {
         castle.Spot.MajorRecordFlagsRaw = 0;
         Finds("can be pushed around");
+    }
+
+    [Fact]
+    public void A_plain_template_that_is_not_made_of_stone()
+    {
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_PlainTemplate").Model.AlternateTextures[0].NewTexture.SetTo(castle.Glass.FormKey);
+        Finds("does not wear BSC_CastStone");
+    }
+
+    [Fact]
+    public void A_glass_template_without_glass()
+    {
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_GlassTemplate").Model.AlternateTextures = null;
+        Finds("wears no texture of ours");
+    }
+
+    [Fact]
+    public void Glass_that_would_be_taken_for_stone()
+    {
+        castle.Glass.Diffuse = "Stone.dds";
+        Finds("the glass would be made plain again");
+    }
+
+    [Fact]
+    public void A_template_that_starts_hidden()
+    {
+        castle.GlassTemplate.MajorRecordFlagsRaw |= 0x800;
+        Finds("BSC_GlassTemplateRef can be hidden");
+    }
+
+    [Fact]
+    public void A_template_that_follows_a_piece()
+    {
+        castle.PlainTemplate.EnableParent = PluginBuilder.Follow(castle.Piece.FormKey);
+        Finds("BSC_PlainTemplateRef can be hidden");
+    }
+
+    [Fact]
+    public void A_template_in_another_room_than_the_spots()
+    {
+        var elsewhere = new Cell(FormKey.Factory("000830:BetterSkystoneCastle-Ducks.esp"), SkyrimRelease.SkyrimSE) { EditorID = "Attic", Flags = Cell.Flag.IsInteriorCell };
+        castle.Patch.Cells.Records[0].SubBlocks[0].Cells.Add(elsewhere);
+        elsewhere.Temporary.Add(castle.Spot.Duplicate(FormKey.Factory("000831:BetterSkystoneCastle-Ducks.esp")));
+        Finds("BSC_GlassTemplateRef is not in the room of every empty place");
     }
 
     [Fact]

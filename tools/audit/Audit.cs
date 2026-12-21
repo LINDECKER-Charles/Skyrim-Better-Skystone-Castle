@@ -13,6 +13,7 @@ static class Audit
         Check("records", RecordChecks.Run);
         Check("scripts", ScriptChecks.Run);
         Check("collections", CollectionChecks.Run);
+        Check("glass", GlassChecks.Run);
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
         Check("rooms", (p, r) => RoomChecks.Run(p, rooms, r));

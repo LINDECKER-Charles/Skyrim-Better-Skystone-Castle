@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>Collections: entry N of one list goes with entry N of the other, and each piece has its spot, a stone cast shown
+/// <summary>Collections: entry N of one list goes with entry N of the other, and each piece has its spot, a cast shown
 /// in the same place until the piece is there.</summary>
 static class CollectionChecks
 {
@@ -62,14 +62,14 @@ static class CollectionChecks
 
         var (at, from) = (spot.Placement, piece.Placement);
         if ((at.Position - from.Position).Magnitude > 0.01f || at.Rotation != from.Rotation || (spot.Scale ?? 1) != (piece.Scale ?? 1)) report.Problem($"{where}: {spot} is not where its piece is");
-        if (!IsCastOf(plugins, cast, shown)) report.Problem($"{where}: {spot} is not a stone cast of its piece");
+        if (!IsCastOf(plugins, cast, shown)) report.Problem($"{where}: {spot} is not a cast of its piece");
     }
 
-    /// Same mesh, and nothing but our stone on it.
+    /// Same mesh, and nothing but our textures on it.
     static bool IsCastOf(PluginSet plugins, IActivatorGetter cast, IActivatorGetter shown) =>
         string.Equals(cast.Model?.File.GivenPath, shown.Model?.File.GivenPath, StringComparison.OrdinalIgnoreCase)
         && cast.Model?.AlternateTextures is { Count: > 0 } textures
-        && textures.All(t => plugins.Links.TryResolve<ITextureSetGetter>(t.NewTexture.FormKey, out var stone) && stone.EditorID?.StartsWith("BSC_Cast") == true);
+        && textures.All(t => plugins.Links.TryResolve<ITextureSetGetter>(t.NewTexture.FormKey, out var skin) && skin.EditorID?.StartsWith("BSC_Cast") == true);
 
     /// A light is named after its shard: BSC_SKY_LitWhiterun01 for ...Whiterun01.
     static void CheckShards(PluginSet plugins, string name, IFormListGetter shards, IFormListGetter lights, Report report)
