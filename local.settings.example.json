@@ -4,6 +4,8 @@
   "castlePluginPath": "C:\\Path\\To\\MO2\\mods\\Skystone Castle SE\\SkystoneCastle.esp",
   "spriggitPath": "C:\\Path\\To\\SpriggitCLI\\Spriggit.CLI.exe",
   "papyrusCompilerPath": "C:\\Path\\To\\Steam\\steamapps\\common\\Skyrim Special Edition\\Papyrus Compiler\\PapyrusCompiler.exe",
+  "xDumpPath": "C:\\Path\\To\\xEdit\\xDump64.exe",
+  "masterMods": [],
   "devModName": "Better Skystone Castle [dev]",
   "spriggitPackageVersion": "0.41.0"
 }
