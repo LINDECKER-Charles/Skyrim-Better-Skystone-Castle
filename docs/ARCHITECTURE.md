@@ -88,7 +88,7 @@ conditions, still two copies); saving into the real Data folder (pollutes the ga
 ## 4. Papyrus and assets layout
 
 Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them with the Creation Kit's
-`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources plus the vanilla sources
+`PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled) and the vanilla sources
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures will go under `assets/`; none exist yet.
 
