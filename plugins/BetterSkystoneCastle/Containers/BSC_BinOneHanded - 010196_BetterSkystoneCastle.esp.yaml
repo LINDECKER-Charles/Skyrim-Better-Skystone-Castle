@@ -1,11 +1,12 @@
 FormKey: 010196:BetterSkystoneCastle.esp
 EditorID: BSC_BinOneHanded
 ObjectBounds:
-  First: -75, -75, -48
-  Second: 75, 75, 143
+  First: -39, -38, 0
+  Second: 39, 42, 105
 Name:
   TargetLanguage: English
   Value: One-Handed Weapons
 Model:
-  File: Clutter\Ruins\Ruins_LargeChest.nif
-  Data: 0x020000000000000000000000
+  File: BSC\Containers\OneHanded.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

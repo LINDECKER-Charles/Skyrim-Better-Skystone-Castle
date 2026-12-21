@@ -1,11 +1,12 @@
 FormKey: 0101A2:BetterSkystoneCastle.esp
 EditorID: BSC_BinShields
 ObjectBounds:
-  First: -50, -27, 0
-  Second: 50, 27, 58
+  First: -72, -18, 0
+  Second: 71, 31, 100
 Name:
   TargetLanguage: English
   Value: Shields
 Model:
-  File: Clutter\Ruins\Ruins_SmallChest.nif
-  Data: 0x020000000000000000000000
+  File: BSC\Containers\Shields.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

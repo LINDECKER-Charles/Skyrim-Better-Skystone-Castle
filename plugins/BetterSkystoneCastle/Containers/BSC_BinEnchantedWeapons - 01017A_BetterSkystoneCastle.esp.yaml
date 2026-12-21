@@ -1,13 +1,12 @@
 FormKey: 01017A:BetterSkystoneCastle.esp
 EditorID: BSC_BinEnchantedWeapons
 ObjectBounds:
-  First: -57, -57, -41
-  Second: 57, 57, 90
+  First: -64, -22, 0
+  Second: 64, 15, 152
 Name:
   TargetLanguage: English
   Value: Enchanted Weapons
 Model:
-  File: DLC01\Clutter\DLC01SnowElfChest.nif
-  Data: 0x020000000000000000000000
+  File: BSC\Containers\EnchantedWeapons.nif
 OpenSound: 0E3CB8:Skyrim.esm
 CloseSound: 0E3CB9:Skyrim.esm

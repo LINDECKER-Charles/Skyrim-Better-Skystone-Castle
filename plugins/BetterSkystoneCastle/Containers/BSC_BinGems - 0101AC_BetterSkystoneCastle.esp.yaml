@@ -1,11 +1,12 @@
 FormKey: 0101AC:BetterSkystoneCastle.esp
 EditorID: BSC_BinGems
 ObjectBounds:
-  First: -22, -22, 0
-  Second: 23, 22, 66
+  First: -25, -25, 0
+  Second: 25, 23, 96
 Name:
   TargetLanguage: English
   Value: Gems
 Model:
-  File: Clutter\Containers\SafeandLock01.nif
-  Data: 0x020000000300000000000000D60C022F64647300B3B82494740CFD4964647300B3B824946BBB96D164647300262C333B
+  File: BSC\Containers\Gems.nif
+OpenSound: 03E5F8:Skyrim.esm
+CloseSound: 03E5FB:Skyrim.esm

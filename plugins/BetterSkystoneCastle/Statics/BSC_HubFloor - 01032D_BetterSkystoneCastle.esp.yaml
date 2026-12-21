@@ -1,0 +1,9 @@
+FormKey: 01032D:BetterSkystoneCastle.esp
+EditorID: BSC_HubFloor
+ObjectBounds:
+  First: -256, -256, -16
+  Second: 256, 256, 624
+Model:
+  File: BSC\Containers\HubFloor.nif
+MaxAngle: 90
+Unused: 0x000000
