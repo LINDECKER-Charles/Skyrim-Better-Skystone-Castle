@@ -206,11 +206,14 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 **Trade-offs.**
 - 58 placed references of people and guests are persistent, on or off.
 - A message box holds ten buttons: no list is longer than nine choices.
-- New people only live where Skystone Castle has a navigation mesh. The hall, the wing and the showroom stay without them.
+- New people only live in the rooms of Skystone Castle. Ours have navigation meshes too, written by [`tools/navmesh`](../tools/navmesh/README.md) so that they follow
+  the furniture: only the merchants and the followers of the player use them. Three meshes of the castle are overridden, to know the doors to our rooms.
 - Vanilla followers: the housecarl and the adventurers use the faction and the words of the base game. The mod never disables someone who follows the player.
+- VIP Quarters: one alias per bed on a quest of their own (priority 55), because an alias is the only way to give a home to a follower of any mod without a change to
+  their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss.
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
 
-**Alternatives.** A quest per person (thirty quests to keep in step); a daily update that pays the wages (runs forever, drifts, and has to be
+**Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).
 
 ## Known limitations

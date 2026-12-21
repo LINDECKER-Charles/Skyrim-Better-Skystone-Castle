@@ -74,7 +74,7 @@ away from the sorting chest.
 ## Limits
 
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
-- **No navmesh**: merchants stand behind their counter, and followers cannot walk in the wing until one is made in the Creation Kit.
+- The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
   the other.
 - An ingot of another mod lands in *Ingots*, and so does its ore: both usually carry the same vanilla keyword.

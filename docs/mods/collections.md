@@ -85,5 +85,5 @@ no longer line up.
 - The chapels and the stone casts have not been tested in game yet.
 - A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
   not, type `coc BSC_CollectionHall` in the console.
-- The hall has no navmesh: followers and other NPCs cannot walk in it until one is made in the Creation Kit.
+- The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.
 - Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.

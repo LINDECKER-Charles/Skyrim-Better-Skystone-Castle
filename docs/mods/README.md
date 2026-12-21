@@ -19,6 +19,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [Skyshards](skyshards.md) | Deadmano | Collection patch `BetterSkystoneCastle-Skyshards.esp` | integrated |
 | [SKSE64](skse64.md) | SKSE team | Required by the [crafting wing](../CRAFTING-WING.md) and by SkyUI | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
+| [Nether's Follower Framework](nethers-follower-framework.md) | netherworks | Its followers can be sent to the VIP Quarters, optional | integrated |
 
 The collection patches share one design: [`collections.md`](collections.md).
 
