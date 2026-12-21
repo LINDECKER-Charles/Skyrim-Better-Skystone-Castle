@@ -15,6 +15,10 @@ Event OnLoad()
 	Refresh()
 EndEvent
 
+Event OnCellAttach()
+	Refresh()
+EndEvent
+
 Event OnActivate(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()
 		ProgressMessage.Show(AbsorbedShards.GetSize(), Shards.GetSize())
