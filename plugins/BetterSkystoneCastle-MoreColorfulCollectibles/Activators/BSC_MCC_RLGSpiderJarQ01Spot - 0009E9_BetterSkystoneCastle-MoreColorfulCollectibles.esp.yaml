@@ -14,13 +14,41 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -1
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Spider in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\SpiderJarClutter.nif
+  AlternateTextures:
+  - Name: shrub
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: shrub02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: deathbell
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: deathbell02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: spider01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: spider02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: skeever
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: skeever02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

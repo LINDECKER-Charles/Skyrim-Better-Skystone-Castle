@@ -14,13 +14,47 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Dragon Priest in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\dragonpriestinjarClutter.nif
+  AlternateTextures:
+  - Name: bush
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: staff
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: sarc01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: sarc02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: sarc03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: lid01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: lid02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: ivy
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Priest
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

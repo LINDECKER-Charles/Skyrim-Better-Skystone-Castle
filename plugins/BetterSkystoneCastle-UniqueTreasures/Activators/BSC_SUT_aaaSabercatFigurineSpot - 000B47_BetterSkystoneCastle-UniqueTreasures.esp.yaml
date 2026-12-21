@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -5, 0
+  Second: 14, 5, 20
 Name:
   TargetLanguage: English
   Value: Sabre Cat Figurine
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\statues\sabrecattrophyNew.nif
+  AlternateTextures:
+  - Name: cat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: cat_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: cat_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: cat_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

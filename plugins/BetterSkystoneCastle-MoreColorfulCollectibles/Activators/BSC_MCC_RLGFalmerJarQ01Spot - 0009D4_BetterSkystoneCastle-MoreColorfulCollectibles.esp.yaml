@@ -14,13 +14,53 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -1
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Falmer in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\FalmerJarClutter.nif
+  AlternateTextures:
+  - Name: bush:62
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Falmer0101
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Falmer0102
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Falmoer0201
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Falmer0202
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Falmer0203
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: falmer0204
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: nest
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: egg01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: egg02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Nirnroot
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: MountainFlower
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 13
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

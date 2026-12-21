@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -7, -7, -3
+  Second: 7, 7, 21
 Name:
   TargetLanguage: English
   Value: Gemstone Goblet
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\common\goldengoblet01gems.nif
+  AlternateTextures:
+  - Name: TGGoldenGoblet:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TGGoldenGoblet:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: TGGoldenGoblet:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

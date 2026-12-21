@@ -14,13 +14,64 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -30, -42, 0
+  Second: 34, 30, 56
 Name:
   TargetLanguage: English
   Value: Bonsai 5
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\planters\bonsai05NewCol.nif
+  AlternateTextures:
+  - Name: DweBowl02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: INV
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: L1_WRTempleTree02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRTempleTree02:1
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: WRTempleTree02:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: WRTempleTree02:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: L2_DLC1LumGroundCover01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: L1_DLC1LumGroundCover01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: shrub
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: L1_DeathBell02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: FloraDeathBell02:0 - L1_DeathBell02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: FloraDragonsTongue02:0 - L1_FloraDragonsTongue02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: LoadScreenWerewolf:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: LoadScreenWerewolf:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: LoadScreenWerewolf:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: LoadScreenWerewolf:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: LoadScreenWerewolf:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

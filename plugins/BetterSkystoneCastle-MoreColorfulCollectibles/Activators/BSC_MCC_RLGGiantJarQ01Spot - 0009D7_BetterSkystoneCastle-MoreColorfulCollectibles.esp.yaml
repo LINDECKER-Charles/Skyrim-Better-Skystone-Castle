@@ -14,13 +14,86 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Giant in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\GiantJarClutter.nif
+  AlternateTextures:
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: deathbell
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: deathbell
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: cow
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: cow
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: cheese
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: cheese
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: plant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: cheese
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: cheese
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: cheese
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: cheese
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: bug
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: bug
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: giant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: giant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: giant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 28
+  - Name: giant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 29
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

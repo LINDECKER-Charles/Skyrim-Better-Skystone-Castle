@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -5, -5, 0
+  Second: 5, 5, 25
 Name:
   TargetLanguage: English
   Value: Daedra Blood
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\bottles\deadrablood.nif
+  AlternateTextures:
+  - Name: MeadBlackBriar:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MeadBlackBriar:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MeadBlackBriar:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

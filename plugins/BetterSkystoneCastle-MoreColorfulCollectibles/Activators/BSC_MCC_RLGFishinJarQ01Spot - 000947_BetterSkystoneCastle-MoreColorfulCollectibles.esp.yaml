@@ -14,13 +14,59 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -5
+  Second: 14, 14, 45
 Name:
   TargetLanguage: English
   Value: Clownfish in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\fishjarNewClutter.nif
+  AlternateTextures:
+  - Name: bubbles
+    NewTexture: 000899:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: eggs
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: plant
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: plant02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: crab
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: plant03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: plant04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: bottle
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: nirnroot01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: nirnroot02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: nirnroot03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: fish13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: fish12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: fish11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -21, -11, -3
+  Second: 14, 73, 10
 Name:
   TargetLanguage: English
   Value: Executioner's War Axe
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\executionerwaraxe.nif
+  AlternateTextures:
+  - Name: Scb
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BSX
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: INV
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

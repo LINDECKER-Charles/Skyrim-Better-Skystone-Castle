@@ -14,13 +14,31 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -5, -7, -1
+  Second: 5, 8, 11
 Name:
   TargetLanguage: English
   Value: Thuggy
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\thucky.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: VariantHoodV02_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MiscPouch01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MiscSackSmall:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: sack1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: sack2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

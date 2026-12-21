@@ -14,13 +14,40 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -18, -18, -1
+  Second: 18, 18, 26
 Name:
   TargetLanguage: English
   Value: Fish Bowl
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\fish\FishBowlMisc.nif
+  AlternateTextures:
+  - Name: Fish11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Fish11_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Fish11_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: rock
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: water
+    NewTexture: 000899:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: FloraNirnroot01Red:0_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: FloraNirnroot01Red:0_4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: FloraNirnroot01Red:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

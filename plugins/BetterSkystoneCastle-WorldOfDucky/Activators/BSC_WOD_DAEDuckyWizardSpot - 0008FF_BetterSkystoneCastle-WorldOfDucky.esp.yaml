@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -5, -7, -1
+  Second: 6, 10, 15
 Name:
   TargetLanguage: English
   Value: Wizarducky
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\wizarducky.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: wizardhat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Box08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: StaffofMagnus:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

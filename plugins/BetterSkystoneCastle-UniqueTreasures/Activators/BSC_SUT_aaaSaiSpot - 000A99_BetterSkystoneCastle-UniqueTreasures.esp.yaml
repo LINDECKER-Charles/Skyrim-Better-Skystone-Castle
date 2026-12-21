@@ -14,13 +14,19 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -9, -11, -1
+  Second: 9, 33, 5
 Name:
   TargetLanguage: English
   Value: Sai
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: UniqueTreasures\weapons\1stpersonsai.nif
+  AlternateTextures:
+  - Name: Scb
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: 1stPersonElvenDagger:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

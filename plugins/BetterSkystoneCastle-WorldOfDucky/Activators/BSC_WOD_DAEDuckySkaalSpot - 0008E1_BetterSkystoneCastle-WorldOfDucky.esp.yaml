@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-WorldOfDucky.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -7, -1
+  Second: 6, 8, 12
 Name:
   TargetLanguage: English
   Value: Skaaly
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Dae\skaaly.nif
+  AlternateTextures:
+  - Name: ducky
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SkaalAmulet
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SkaalHat
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SkaalTorso
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

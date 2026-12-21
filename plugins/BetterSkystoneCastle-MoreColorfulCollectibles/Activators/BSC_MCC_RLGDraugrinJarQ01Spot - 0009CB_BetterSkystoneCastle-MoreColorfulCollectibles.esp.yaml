@@ -14,13 +14,74 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -2
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Draugr in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\DraugrinJarClutter.nif
+  AlternateTextures:
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Draugr
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: draugr02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Draugr03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Draugr04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: draugr05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: DragonsTungue
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: TamiraPlant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :168
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: deathbell:46
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: SaltPileBowl01:56
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: SaltPileIngredient:73
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :81
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: :98
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :106
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: :123
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: bug05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: :148
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: :156
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: :173
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 25
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

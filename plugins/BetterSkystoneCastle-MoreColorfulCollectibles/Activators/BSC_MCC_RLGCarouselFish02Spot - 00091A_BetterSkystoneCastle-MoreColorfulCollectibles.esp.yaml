@@ -14,13 +14,25 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -6, -6, 0
+  Second: 6, 7, 14
 Name:
   TargetLanguage: English
   Value: Carousel Fish 2
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\Carossellfish02.nif
+  AlternateTextures:
+  - Name: Head
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Post
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: TropicalFish02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

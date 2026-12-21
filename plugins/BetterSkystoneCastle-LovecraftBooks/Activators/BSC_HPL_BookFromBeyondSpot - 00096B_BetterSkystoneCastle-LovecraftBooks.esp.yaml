@@ -14,13 +14,22 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -12, -16, -4
+  Second: 12, 16, 4
 Name:
   TargetLanguage: English
   Value: From Beyond
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: Clutter\Books\Book02LowPoly.nif
+  AlternateTextures:
+  - Name: LargestBook:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: LargestBook:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: LargestBook:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

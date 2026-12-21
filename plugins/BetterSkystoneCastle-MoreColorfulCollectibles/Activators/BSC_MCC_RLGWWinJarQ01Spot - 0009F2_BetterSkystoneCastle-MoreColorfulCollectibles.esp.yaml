@@ -14,13 +14,227 @@ VirtualMachineAdapter:
       Name: Vault
       Object: 000800:BetterSkystoneCastle-MoreColorfulCollectibles.esp
 ObjectBounds:
-  First: -20, -20, 0
-  Second: 20, 20, 9
+  First: -14, -14, -1
+  Second: 14, 14, 21
 Name:
   TargetLanguage: English
   Value: Werewolves in a Jar
 Model:
-  File: Dungeons\Imperial\Door\ImpButton01.nif
+  File: RLG\werewolfinjarCLutter.nif
+  AlternateTextures:
+  - Name: soil
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: tree
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: branches
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: dirt02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: dragonstongue01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: ww0203
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: :35
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: rock01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: WrerwolvesinJar:43
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: fern
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: dragonstongue02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: dragonstongue03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: dragonstongue04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: dragonstongue05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: dragonstongue06
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: :72
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :76
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: :81
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: :86
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: :90
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: :95
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: :100
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: :104
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: :109
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: :114
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: :118
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: :123
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: :128
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 28
+  - Name: :132
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 29
+  - Name: :137
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 30
+  - Name: fern02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 31
+  - Name: fern03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 32
+  - Name: bench01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 33
+  - Name: bench02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 34
+  - Name: bench03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 35
+  - Name: ww0101
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 36
+  - Name: ww0102
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 37
+  - Name: ww0103
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 38
+  - Name: ww0104
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 39
+  - Name: ww0105
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 40
+  - Name: ww0201
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 41
+  - Name: ww0202
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 42
+  - Name: WrerwolvesinJar:306
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 43
+  - Name: WrerwolvesinJar:309
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 44
+  - Name: ww0205
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 45
+  - Name: ww0301
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 46
+  - Name: ww0302
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 47
+  - Name: ww0303
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 48
+  - Name: ww0304
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 49
+  - Name: ww0305
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 50
+  - Name: ts0101
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 51
+  - Name: ts0102
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 52
+  - Name: ts0201
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 53
+  - Name: ts0202
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 54
+  - Name: ts0301
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 55
+  - Name: ts0302
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 56
+  - Name: ts0401
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 57
+  - Name: ts0402
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 58
+  - Name: :359
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 59
+  - Name: :363
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 60
+  - Name: :368
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 61
+  - Name: :255
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 62
+  - Name: :258
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 63
+  - Name: :280
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 65
+  - Name: :283
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 66
+  - Name: :305
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 68
+  - Name: :308
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 69
+  - Name: :330
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 71
+  - Name: :333
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 72
+  - Name: :355
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 74
+  - Name: :358
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 75
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
