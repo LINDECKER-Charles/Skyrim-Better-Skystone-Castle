@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblecrate03", "at": [0, 0, 0], "scale": 0.62},
+    {"mesh": "armor\\dwarven\\dwarvenshield", "at": [-18, 8, 10.2], "turn": [75, 0, 180], "scale": 0.85},
+    {"mesh": "weapons\\steel\\steelsword", "at": [10, 6, 10.2], "turn": [-80, 0, 100], "scale": 0.9},
+    {"mesh": "weapons\\orcish\\orcishhandaxe", "at": [23, 6, 10.2], "turn": [-80, 0, 80], "scale": 0.9},
+    {"mesh": "clutter\\bones\\humanskull", "at": [-23, -8, 10.2], "turn": [0, 0, 15]},
+    {"mesh": "clutter\\silver\\silverjug01", "at": [29, -5, 10.2], "scale": 0.75},
+    {"mesh": "dungeons\\mines\\ore\\ingotgold", "at": [-3, -9, 10.2]},
+    {"mesh": "dungeons\\mines\\ore\\ingotgold", "at": [11, -9, 10.2], "turn": [0, 0, 8]},
+    {"mesh": "dungeons\\mines\\ore\\ingotgold", "at": [4, -9, 16.5], "turn": [0, 0, -5]}
+  ],
+  "collision": [
+    [-42, -18, 0, 42, 18, 40]
+  ]
+}
