@@ -41,7 +41,7 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installé depuis Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Facultatif : les mods exposés dans la salle des collections, chacun avec [son patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat.
+- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat et pour le quartier VIP.
 - Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration.
 - Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
 

@@ -58,7 +58,8 @@ In gold per day: rent, food and drink, largest tip.
 ## VIP Quarters
 
 Twenty beds behind the armory, for the followers of the player. **They stay for free**, whichever mod they come from, and twenty is the most.
-Followers who are scattered all over Skyrim end up in one place. There are three ways to send them there, once the section is built:
+Followers who are scattered all over Skyrim end up in one place. The room needs [SKSE64](mods/skse64.md), as the sorting cart does: without it, no follower is found.
+There are three ways to send them there, once the section is built:
 
 - the lesser power **Send to the VIP Quarters**, from anywhere: it sends the follower the player looks at. With nobody in front of the player, it offers to
   send all the followers who stand around;
