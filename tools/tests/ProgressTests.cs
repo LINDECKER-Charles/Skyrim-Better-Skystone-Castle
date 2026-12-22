@@ -80,6 +80,14 @@ public sealed class ProgressTests
     public void The_screen_only_stays_black_for_a_sign_that_still_stands() =>
         Assert.Matches(new Regex(@"Utility\.Wait\([^\n]*\n(?:\s*Silent = 0\n)?\s*If Mine == Turn && Dark == Black\n\s*ToBlack\(\)\.PopTo\(Hold\(\)\)"), Body("BSC_Progress", "Darken"));
 
+    /// <summary>A switch of theme is the longest thing the player asks for: the controller of the themes says how far it is, and that it is alive while it waits.</summary>
+    [Fact]
+    public void A_theme_switch_has_a_sign()
+    {
+        Assert.Contains("Sign.Begin(", Text("BSC_DecorThemes"));
+        foreach (var function in new[] { "Toggle", "Refresh" }) Assert.Contains("Sign.Step()", Body("BSC_DecorThemes", function));
+    }
+
     /// <summary>The sign tells the pieces that change: the size of a collection says nothing about them.</summary>
     [Fact]
     public void The_signs_of_the_collections_count_what_changes()
