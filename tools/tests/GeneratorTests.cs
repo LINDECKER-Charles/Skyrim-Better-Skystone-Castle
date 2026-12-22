@@ -264,7 +264,9 @@ public class WorksComparisonTests
         var dim = new LightingTemplate(FormKey.Factory("900030:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { FogFar = 9000 };
         var masters = castle.Plugins[1];
         masters.LightingTemplates.Add(dim);
-        var ours = castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "00Skystone");
+        // A room that the plugin holds for the works alone: one with other pieces of ours is not compared with its master.
+        castle.Builder.Borrow(castle.Guard, castle.SectionMarker.FormKey);
+        var ours = castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar");
         foreach (var room in masters.EnumerateMajorRecords<Cell>().Where(c => c.FormKey == ours.FormKey).Append(ours).ToList())
         {
             room.LightingTemplate.SetTo(dim);
