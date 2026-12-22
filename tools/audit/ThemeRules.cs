@@ -1,0 +1,25 @@
+namespace CastleAudit;
+
+/// <summary>What the audit expects of the decoration themes that the plugins do not say: how many themes, how many elements each, and which
+/// elements the theme files still mark as pending.</summary>
+/// <param name="Pending">What is still missing, by <c>&lt;Theme&gt;.&lt;Element&gt;</c>.</param>
+sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, string> Pending)
+{
+    public const int LowestPrice = 250, HighestPrice = 20000, PriceStep = 50;
+
+    /// <summary>Largest gap between the total price of a theme and the mean of all of them.</summary>
+    public const double TotalSpread = .1;
+
+    /// <summary>Three themes of twenty elements, none pending.</summary>
+    public static readonly ThemeRules Game = new(3, 20, new Dictionary<string, string>());
+
+    /// <summary>The game's, with the pending elements of the theme files built into the works.</summary>
+    public static ThemeRules FromThemeFiles() => Game with
+    {
+        Pending = CastleWorks.Themes.ReadAll().SelectMany(t => t.Elements.Where(e => e.Pending != null).Select(e => (Name: $"{t.Key}.{e.Key}", e.Pending)))
+            .ToDictionary(p => p.Name, p => p.Pending),
+    };
+
+    /// <summary>What an element still misses, or null.</summary>
+    public string PendingOf(string theme, string element) => Pending.TryGetValue($"{theme}.{element}", out var what) ? what : null;
+}
