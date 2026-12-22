@@ -274,6 +274,38 @@ public sealed class ContainersTests : IDisposable
         Assert.ThrowsAny<Exception>(() => TextureRecipe.Load(file));
     }
 
+    /// BSC_Glass copies this material: its opacity, its two sides, and a light of its own that no animation of the shape brings back.
+    [Fact]
+    public void The_glass_template_is_see_through_from_both_sides_and_gives_no_light()
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Glass", "GlassTemplate.json"));
+        foreach (var flat in recipe.Flats) WriteTexture(flat.ColourPath, flat.NormalsPath, flat.Glass.ReflectionPath);
+        var mesh = Written(recipe);
+        Assert.Empty(mesh.Collision);
+        using var nif = Read(mesh);
+        var shape = Assert.Single(nif.GetShapes());
+        Assert.Equal("Flat 0", shape.name.get()); // BSC_GlassTemplate gives its texture to that name
+        var shader = Lighting(nif, shape);
+        Assert.Equal(1u, shader.GetShaderType());
+        Assert.Equal(0.42f, shader.alpha, 3);
+        Assert.Equal(1, shader.environmentMapScale);
+        Assert.Equal((0x82400380u, 0x8011u), (shader.shaderFlags1, shader.shaderFlags2)); // the wayshrine water's, and two sides
+        Assert.Equal((0f, 0f, 0f, 0f), (shader.emissiveColor.x, shader.emissiveColor.y, shader.emissiveColor.z, shader.emissiveMultiple));
+        Assert.Equal(@"textures\cubemaps\shinyglass_e.dds", nif.GetTexturePathByIndex(shape, 4));
+        Assert.True(shape.HasNormals());
+    }
+
+    [Theory]
+    [InlineData("""{ "opacity": 1, "reflection": "stone" }""")]
+    [InlineData("""{ "opacity": 0, "reflection": "stone" }""")]
+    [InlineData("""{ "opacity": 0.5 }""")]
+    public void A_faulty_glass_is_refused(string glass)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, """{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "texture": "stone", "glass": GLASS }] }""".Replace("GLASS", glass));
+        Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
+    }
+
     /// The end of a column of the Collection Hall (SERuinsRmPartition01Endcap01) has a plinth that the walls it ends (SERuinsRmWall01,
     /// SERuinsRmCorIn01) do not have: from |x| = 92 to the outline of the plinth, its back at y = 0 is open, and the room shows through.
     [Fact]

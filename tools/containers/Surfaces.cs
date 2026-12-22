@@ -12,7 +12,8 @@ sealed record Surface(Vector3[] Corners, Vector3 Normal, Vector2[] TextureAt, in
 /// <param name="Tile">Units covered by one repeat of the texture, across and down the face.</param>
 /// <param name="Offset">u and v added to the place on the texture: to carry on the texture of a neighbouring face.</param>
 /// <param name="DoubleSided">Also drawn from behind.</param>
-sealed record Flat(float[][] Corners, string Texture, string Normals = null, float Tile = 256, float[] Offset = null, bool DoubleSided = false)
+/// <param name="Glass">See-through, with a reflection. An ordinary wall when left out.</param>
+sealed record Flat(float[][] Corners, string Texture, string Normals = null, float Tile = 256, float[] Offset = null, bool DoubleSided = false, GlassLook Glass = null)
 {
     public string ColourPath => TexturePath.Of(Texture);
     public string NormalsPath => TexturePath.Of(Normals ?? Texture + "_n");
@@ -22,6 +23,7 @@ sealed record Flat(float[][] Corners, string Texture, string Normals = null, flo
         if (Corners is not { Length: >= 3 } || Corners.Any(c => c is not { Length: 3 })) throw new InvalidOperationException($"{file}: a flat needs three corners or more, of three numbers each");
         if (Texture == null) throw new InvalidOperationException($"{file}: a flat needs a texture");
         if (Tile <= 0 || Offset is { Length: not 2 }) throw new InvalidOperationException($"{file}: a flat needs a tile above zero and two numbers in \"offset\"");
+        Glass?.Check(file);
         Shape();
     }
 
@@ -36,6 +38,20 @@ sealed record Flat(float[][] Corners, string Texture, string Normals = null, flo
         var flat = corners.Select(c => new Vector2(Vector3.Dot(c, across), Vector3.Dot(c, up))).ToArray();
         var (u, v) = Offset is { } o ? (o[0], o[1]) : (0f, 0f);
         return new(corners, normal, flat.Select(p => new Vector2(p.X / Tile + u, -p.Y / Tile + v)).ToArray(), Polygon.Triangles(flat));
+    }
+}
+
+/// <summary>What makes a flat glass: the shader of the windows and gems of the game, that reflects a picture of the surroundings.</summary>
+/// <param name="Opacity">From 0, invisible, to 1. It belongs to the material, not to the texture.</param>
+/// <param name="Reflection">Cube map of the base game: path under textures, without the extension.</param>
+sealed record GlassLook(float Opacity, string Reflection)
+{
+    public string ReflectionPath => TexturePath.Of(Reflection);
+
+    public void Check(string file)
+    {
+        if (Opacity is not (> 0 and < 1)) throw new InvalidOperationException($"{file}: the \"opacity\" of a glass flat goes from 0 to 1, neither of them");
+        if (Reflection == null) throw new InvalidOperationException($"{file}: a glass flat needs a \"reflection\"");
     }
 }
 
