@@ -3,6 +3,134 @@
   "number": 2,
   "title": "Imperial Court",
   "text": "Crimson, gold and marble: the castle as a palace of the Empire.",
+  "palettes": {
+    "Palace": {
+      "*": {
+        "bearsymbol": "BSC\\ImperialGold.dds",
+        "dceiling": "BSC\\ImperialMarble.dds",
+        "dfloor01": "BSC\\ImperialFloorPorphyry.dds",
+        "dfloor02": "BSC\\ImperialMarble.dds",
+        "dlc2rrbulwark01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dlc02\\architecture\\ravenrock\\bulwark\\dlc2rrbulwark01_n.dds"},
+        "dlc2rrbulwark02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dlc02\\architecture\\ravenrock\\bulwark\\dlc2rrbulwark02_n.dds"},
+        "dlc2rrbulwark03": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dlc02\\architecture\\ravenrock\\bulwark\\dlc2rrbulwark03_n.dds"},
+        "dlc2rrbulwarkfloor01": "BSC\\ImperialFloorPorphyry.dds",
+        "drmaterialred": "BSC\\ImperialCrimson.dds",
+        "dstonewall01": "BSC\\ImperialCrimson.dds",
+        "dtrim02": "BSC\\ImperialGold.dds",
+        "dwemetalsheet01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dungeons\\dwemerruins\\dwemetalsheet01_n.dds"},
+        "dwemetaltiles01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
+        "dwerockdesigns01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dungeons\\dwemerruins\\dwerockdesigns01_n.dds"},
+        "dwestoneborders03": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dungeons\\dwemerruins\\dwestoneborders03_n.dds"},
+        "dwestonefloor02": "BSC\\ImperialPorphyry.dds",
+        "dwestonefloor04": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dungeons\\dwemerruins\\dwestonefloor04_n.dds"},
+        "dwestonestairs01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dungeons\\dwemerruins\\dwestonestairs01_n.dds"},
+        "dwestonewall01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dungeons\\dwemerruins\\dwestonewall01_n.dds"},
+        "magestatue_d": "BSC\\ImperialMarble.dds",
+        "mountainslab02": null,
+        "ruinsdragonstatue02": "BSC\\ImperialGold.dds",
+        "seruinsbronzeinlay01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dlc01\\architecture\\snowelfruins\\seruinsbronzeinlay01_n.dds"},
+        "seruinsfloor01": "BSC\\ImperialFloorPorphyry.dds",
+        "seruinsmarble01": "BSC\\ImperialMarble.dds",
+        "seruinsrubble01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "dlc01\\architecture\\snowelfruins\\seruinsrubble01_n.dds"},
+        "seruinswall01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "dlc01\\architecture\\snowelfruins\\seruinswall01_n.dds"},
+        "skyhavenstonedetails": "BSC\\ImperialMarble.dds",
+        "skyhavenstones01": "BSC\\ImperialMarble.dds",
+        "sovcarpets01": "BSC\\ImperialCrimson.dds",
+        "sovcarving02": {"diffuse": "BSC\\ImperialGold.dds", "normal": "architecture\\sovngarde\\sovcarving02_n.dds"},
+        "sovfloor02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\sovngarde\\sovfloor02_n.dds"},
+        "sovngardewatcher_d": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\sovngarde\\sovngardewatcher_n.dds"},
+        "sovstone02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\sovngarde\\sovstone02_n.dds"},
+        "sovtrim01": {"diffuse": "BSC\\ImperialGold.dds", "normal": "architecture\\sovngarde\\sovtrim01_n.dds"},
+        "statuetalos01": "BSC\\ImperialGold.dds",
+        "stonewall01": "BSC\\ImperialMarble.dds",
+        "whblockdeco": "BSC\\ImperialGold.dds",
+        "whlgn": "BSC\\ImperialGold.dds",
+        "whstoneflat2": "BSC\\ImperialMarble.dds",
+        "whtrimstone2": "BSC\\ImperialGold.dds",
+        "winterholdfloor02": "BSC\\ImperialGold.dds",
+        "winterholdgate01": "BSC\\ImperialGold.dds",
+        "winterholdwall01": "BSC\\ImperialMarble.dds",
+        "winterholdwall02": "BSC\\ImperialMarble.dds",
+        "wrcastlecarvings": {"diffuse": "BSC\\ImperialGold.dds", "normal": "architecture\\whiterun\\wrcastlecarvings_n.dds"},
+        "wrcitywall01": "BSC\\ImperialMarble.dds",
+        "wrcitywall01plaster": "BSC\\ImperialMarble.dds",
+        "wrcitywall02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrcitywall02_n.dds"},
+        "wrcitywalltrims01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrcitywalltrims01_n.dds"},
+        "wrfloorboards01alt": "BSC\\ImperialMarble.dds",
+        "wrroofint01": "BSC\\ImperialMarble.dds",
+        "wrslate02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrslate02_n.dds"},
+        "wrslatefloor01": "BSC\\ImperialFloorPorphyry.dds",
+        "wrstoneblocks01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrstoneblocks01_n.dds"},
+        "wrtemplefloor01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrtemplefloor01_n.dds"},
+        "wrtrims01": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\whiterun\\wrtrims01_n.dds"},
+        "wrwoodbeamint01": "BSC\\ImperialGold.dds",
+        "wrwoodfloorint01": "BSC\\ImperialMarble.dds"
+      },
+      "*\\dweplatbgmid01.nif": {"dwestonefloor04": "BSC\\ImperialFloorPorphyry.dds"},
+      "*\\dweplatmid01.nif": {"dwestonefloor04": "BSC\\ImperialFloorPorphyry.dds"},
+      "*\\la_slggtrador01.nif": {"dstonewall01": "BSC\\ImperialMarble.dds"},
+      "*\\seruinsrmceiling01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmcorin01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmcorout01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmmid01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmpartition01endcap01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmpillarfree01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmwall01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\seruinsrmwallex01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
+      "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorPorphyry.dds"}
+    },
+    "CompanyHall": {"*": {"wrcitywall01": "BSC\\ImperialCrimson.dds", "wrcitywall01plaster": "BSC\\ImperialCrimson.dds"}},
+    "Azure": {"*": {"dstonewall01": "BSC\\ImperialAzure.dds"}},
+    "Damask": {"*": {"dstonewall01": "BSC\\ImperialDamask.dds"}},
+    "Entrance": {"*": {"dstonewall01": "BSC\\ImperialPorphyry.dds"}},
+    "DiningPool": {"*": {"dceiling": "BSC\\ImperialHeaven.dds", "dstonewall01": "BSC\\ImperialMarble.dds"}, "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorGreen.dds"}},
+    "Library": {"*": {"dceiling": "BSC\\ImperialNight.dds", "dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialPorphyry.dds"}},
+    "Kitchen": {"*": {"dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialIvory.dds"}},
+    "DiningHall": {
+      "*": {"dceiling": "BSC\\ImperialHeaven.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds", "dstonewall01": "BSC\\ImperialGreen.dds", "stonewall02": "BSC\\ImperialMarble.dds", "winterholdwall02": "BSC\\ImperialHeaven.dds"},
+      "*\\la_slggtrador01.nif": {"dstonewall01": "BSC\\ImperialMarble.dds"}
+    },
+    "Forge": {"*": {"dfloor01": "BSC\\ImperialPorphyry.dds", "dstonewall01": "BSC\\ImperialBlack.dds"}},
+    "SecretCabinet": {
+      "*": {
+        "wrcitywall01": "BSC\\ImperialBlack.dds",
+        "wrcitywall01plaster": "BSC\\ImperialBlack.dds",
+        "wrfloorboards01alt": "BSC\\ImperialBlack.dds",
+        "wrroofint01": "BSC\\ImperialBlack.dds",
+        "wrslatefloor01": "BSC\\ImperialPorphyry.dds",
+        "wrwoodfloorint01": "BSC\\ImperialBlack.dds"
+      },
+      "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialPorphyry.dds"}
+    },
+    "Dormitory": {"*": {"wrfloorboards01alt": "BSC\\ImperialIvory.dds", "wrroofint01": "BSC\\ImperialIvory.dds", "wrwoodfloorint01": "BSC\\ImperialIvory.dds"}},
+    "WarRoom": {"*": {"wrcitywall01": "BSC\\ImperialGreen.dds", "wrcitywall01plaster": "BSC\\ImperialGreen.dds", "wrslatefloor01": "BSC\\ImperialBlack.dds"}},
+    "UnderkeepLounge": {
+      "*": {
+        "wrcitywall01": "BSC\\ImperialGreen.dds",
+        "wrcitywall01plaster": "BSC\\ImperialGreen.dds",
+        "wrfloorboards01alt": "BSC\\ImperialHeaven.dds",
+        "wrroofint01": "BSC\\ImperialHeaven.dds",
+        "wrslatefloor01": "BSC\\ImperialFloorGreen.dds",
+        "wrwoodfloorint01": "BSC\\ImperialHeaven.dds"
+      }
+    },
+    "TalosTemple": {
+      "*": {"stonewall02": {"diffuse": "BSC\\ImperialMarble.dds", "normal": "architecture\\farmhouse\\stonewall02_n.dds"}, "wrfloorboards01alt": "BSC\\ImperialNight.dds", "wrroofint01": "BSC\\ImperialNight.dds", "wrwoodfloorint01": "BSC\\ImperialNight.dds"}
+    },
+    "Garden": {
+      "*": {"dceiling": "BSC\\ImperialHeaven.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds", "dstonewall01": "BSC\\ImperialMarble.dds", "seruinsfloor01": "BSC\\ImperialFloorGreen.dds"},
+      "*\\seruinsrmceiling01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmcorin01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmcorout01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmmid01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmpartition01endcap01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmpillarfree01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmwall01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
+      "*\\seruinsrmwallex01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"}
+    },
+    "Stables": {"*\\dweplatbgmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}, "*\\dweplatmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}},
+    "Ivory": {"*": {"dstonewall01": "BSC\\ImperialIvory.dds"}}
+  },
   "dressing": [
     {"key": "banW", "base": "097ED9:Skyrim.esm", "at": [6429.0, 8320.0, 340.0], "turn": [0.0, 0.0, 180.0], "scale": 0.85},
     {"key": "banE", "base": "097ED9:Skyrim.esm", "at": [9955.0, 8320.0, 340.0], "turn": [0.0, 0.0, 0.0], "scale": 0.85},
@@ -97,20 +225,9 @@
       "replaces": [],
       "restyle": [],
       "relight": [
-        {
-          "base": "A5A6EF:SkystoneCastle.esp",
-          "zones": "#Hall",
-          "to": "08278A:Skyrim.esm"
-        },
-        {
-          "refs": ["37A3CE:SkystoneCastle.esp"],
-          "to": "0DA06D:Skyrim.esm",
-          "radius": 512
-        },
-        {
-          "refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"],
-          "to": "057A6B:Skyrim.esm"
-        }
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "08278A:Skyrim.esm"},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0DA06D:Skyrim.esm", "radius": 512},
+        {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "057A6B:Skyrim.esm"}
       ],
       "pieces": [],
       "sample": [
@@ -177,11 +294,7 @@
       "replaces": [],
       "restyle": [],
       "relight": [
-        {
-          "base": "A5A6EF:SkystoneCastle.esp",
-          "zones": "#Wings",
-          "to": "08278A:Skyrim.esm"
-        }
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "08278A:Skyrim.esm"}
       ],
       "pieces": [],
       "sample": [
@@ -417,7 +530,11 @@
       "title": "Marble of the great hall",
       "price": 8000,
       "text": "Pale walls, marble floors and gilded trim in the throne room, the nave, the entrance and the stairs.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["ThroneNave", "ThroneRoom"], "palettes": ["Palace"]},
+        {"zones": ["Stairs"], "palettes": ["Damask", "Palace"]},
+        {"zones": ["Entrance"], "palettes": ["Entrance", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -427,7 +544,14 @@
       "title": "Banquet halls of Solitude",
       "price": 6000,
       "text": "The dining hall, the library, the kitchen, the pool and the guest rooms in pale stucco and marble.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["GuestsWest"], "palettes": ["Azure", "Palace"]},
+        {"zones": ["GuestsEast"], "palettes": ["Damask", "Palace"]},
+        {"zones": ["DiningPool"], "palettes": ["DiningPool", "Palace"]},
+        {"zones": ["Library"], "palettes": ["Library", "Palace"]},
+        {"zones": ["Kitchen"], "palettes": ["Kitchen", "Palace"]},
+        {"zones": ["DiningHall"], "palettes": ["DiningHall", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -437,7 +561,10 @@
       "title": "Apartments of the Emperor",
       "price": 5000,
       "text": "Marble and gilding in the private chambers and in the hall of the company.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["CompanyHall"], "palettes": ["CompanyHall", "Palace"]},
+        {"zones": ["PrivateChambers"], "palettes": ["Azure", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -447,7 +574,10 @@
       "title": "Armories of the Legion",
       "price": 6000,
       "text": "The forge, the galleries of arms and the deep armory in the dressed stone of the Legion.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["MannequinGallery", "DisplayHall"], "palettes": ["Palace"]},
+        {"zones": ["Forge"], "palettes": ["Forge", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -457,7 +587,14 @@
       "title": "Vaults of the Empire",
       "price": 5000,
       "text": "Clean vaults of pale stone all through the Underkeep.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["Cavern"], "palettes": ["Palace"]},
+        {"zones": ["SecretCabinet"], "palettes": ["SecretCabinet", "Palace"]},
+        {"zones": ["Dormitory"], "palettes": ["Dormitory", "Palace"]},
+        {"zones": ["WarRoom"], "palettes": ["WarRoom", "Palace"]},
+        {"zones": ["UnderkeepLounge"], "palettes": ["UnderkeepLounge", "Palace"]},
+        {"zones": ["TalosTemple"], "palettes": ["TalosTemple", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -467,7 +604,11 @@
       "title": "Patios of the palace",
       "price": 5000,
       "text": "The garden, the guardhouse, the stables and the gatehouse as the outbuildings of a palace.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["Greenhouse", "GardenLounge"], "palettes": ["Garden", "Palace"]},
+        {"zones": ["GuardHouse", "Gatehouse"], "palettes": ["Palace"]},
+        {"zones": ["Stables"], "palettes": ["Stables", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
@@ -477,7 +618,10 @@
       "title": "Halls of the Divines",
       "price": 8000,
       "text": "The Collection Hall, the crafting wing and the VIP Quarters in white marble and gold.",
-      "reshell": [],
+      "reshell": [
+        {"zones": ["CollectionHall"], "palettes": ["Palace"]},
+        {"zones": ["CraftingWing", "VipQuarters"], "palettes": ["Ivory", "Palace"]}
+      ],
       "pieces": [],
       "sample": [],
       "pending": "to be furnished"
