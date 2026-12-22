@@ -221,6 +221,9 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   soul gems and an iron helmet) before updating: they are closed for good.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still
   need the key of the house, which comes with the castle.
+- The plugin also overrides the four cells that the castle stands on (`009A6B`, `009A6C`, `009A8C`, `009A8D`) as soon as something of ours stands there, with the
+  castle's own version of their music, region and location. A mod that changes one of these records and loads between the castle and this mod loses that
+  change; one that loads after this mod keeps it. What such a mod places, its ground and its navigation meshes are not touched in either case.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
 - The navigation meshes of the five rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory) are written by

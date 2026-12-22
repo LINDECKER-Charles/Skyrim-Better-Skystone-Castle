@@ -155,11 +155,11 @@ sealed class SceneReader
 
     /// <param name="state">A new game when left out.</param>
     /// <param name="withBoxes">Activators that nothing shows are read too, as boxes.</param>
-    /// <remarks>Outside, only what stands near a reference of ours is read, and the ground.</remarks>
-    public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false)
+    /// <param name="everywhere">Outside, all that stands around the castle. By default, only what stands near a reference of ours is read, and the ground.</param>
+    public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false, bool everywhere = false)
     {
         bool outside = cell == CastleScenery.Outside.World;
-        var shown = Shown(cell, state).Where(r => !outside || nearOurs.Value.Contains(r.FormKey));
+        var shown = Shown(cell, state).Where(r => !outside || everywhere || nearOurs.Value.Contains(r.FormKey));
         var pieces = shown.Select(r => read.GetOrAdd((r.FormKey, withBoxes), _ => Read(r, IsOurs(r), withBoxes))).Where(p => p != null);
         return (outside ? pieces.Prepend(ground.Value) : pieces).ToList();
     }
@@ -187,6 +187,15 @@ sealed class SceneReader
 
     /// <summary>The base object of a reference, null when it is not found.</summary>
     public ISkyrimMajorRecordGetter BaseOf(IPlacedObjectGetter reference) => links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item) ? item : null;
+
+    /// <summary>The colour textures that the base of a reference gives to its shapes, by the name of the shape.</summary>
+    public IReadOnlyDictionary<string, string> SkinOf(IPlacedObjectGetter reference)
+    {
+        var skin = new Dictionary<string, string>();
+        foreach (var change in (BaseOf(reference) as IModeledGetter)?.Model?.AlternateTextures ?? [])
+            if (links.TryResolve<ITextureSetGetter>(change.NewTexture.FormKey, out var set) && set.Diffuse?.GivenPath is { } path) skin[change.Name] = TextureCheck.TexturePath(path);
+        return skin;
+    }
 
     IEnumerable<IPlacedGetter> References(string cell) => cell == CastleScenery.Outside.World ? Outside.References : Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary));
 

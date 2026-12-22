@@ -14,7 +14,7 @@ sealed class MiniWorld
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
-    public static readonly FormKey Statue = FormKey.Factory("000801:Skyrim.esm"), Pebble = FormKey.Factory("000802:Skyrim.esm"), Flame = FormKey.Factory("000803:Skyrim.esm"),
+    public static readonly FormKey Statue = FormKey.Factory("000801:Skyrim.esm"), Pebble = FormKey.Factory("000802:Skyrim.esm"), Flame = FormKey.Factory("000803:Skyrim.esm"), Dome = FormKey.Factory("000804:Skyrim.esm"),
         Beside = FormKey.Factory("009A4A:Skyrim.esm"), FormerBrazier = FormKey.Factory("8733E9:SkystoneCastle.esp");
 
     /// On the ground of the courtyard, on the roof of a tower, at the bend of the road, and on the pines before the gate, outside the four cells.
@@ -31,6 +31,7 @@ sealed class MiniWorld
     {
         Static(Statue, new(-60, -40, 0, 60, 40, 300));
         Static(Pebble, new(-8, -8, 0, 8, 8, 8));
+        Static(Dome, new(-400, -400, 768, 400, 400, 1088));
         Static(FormKey.Factory("000021:Skyrim.esm"), new(-64, -64, -64, 64, 64, 64)).MajorRecordFlagsRaw = 0x800000;
         Static(PluginBuilder.Marker, new(-8, -8, -8, 8, 8, 8)).MajorRecordFlagsRaw = 0x800000;
         Game.Lights.Add(new Light(Flame, Release) { EditorID = "Flame", Radius = 512, ObjectBounds = PluginBuilder.Bounds(-200, -200, -200, 200, 200, 200) });
@@ -44,7 +45,9 @@ sealed class MiniWorld
         court.Temporary.Add(brazier);
 
         Keys = new FormKeyStore("no such file", Main.ModKey);
-        Builder = new PluginBuilder(Main, Keys, Masters.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
+        Builder = new PluginBuilder(Main, Keys, Masters.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(),
+            solids: new(new Dictionary<string, float[]> { [@"bsc\giant.nif"] = [-60, -40, 0, 60, 40, 300], [@"bsc\prop.nif"] = [-8, -8, 0, 8, 8, 60] }),
+            sizes: new(new Dictionary<string, short[]> { [@"bsc\giant.nif"] = [-70, -50, 0, 70, 50, 320], [@"bsc\prop.nif"] = [-8, -8, 0, 8, 8, 60] }));
         Marker = Builder.Place(Builder.OwnCell(Exterior.World), "marker:Element", PluginBuilder.Marker, Court, default, persistent: true, disabled: true).FormKey;
     }
 
@@ -56,6 +59,9 @@ sealed class MiniWorld
         placed.EnableParent = PluginBuilder.Follow(Marker);
         return placed;
     }
+
+    /// <summary>A piece named by the path of its model.</summary>
+    public PlacedObject Place(string name, string model, P3Float at) => Place(name, Builder.BaseOf(new(name, model, [0, 0, 0])), at);
 
     /// <summary>The cell of our plugin that holds a reference.</summary>
     public FormKey HomeOf(PlacedObject placed) => Main.EnumerateMajorRecords<ICellGetter>().Single(c => c.Persistent.Concat(c.Temporary).Any(p => p.FormKey == placed.FormKey)).FormKey;

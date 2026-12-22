@@ -25,9 +25,10 @@ sealed class ExteriorCheck
     const float Arrival = 72, Standing = 140;
 
     /// <summary>A place that the world needs empty: a cylinder around a reference.</summary>
-    sealed record Kept(string Name, FormKey Reference, float Radius, float Below, float Above);
+    /// <param name="Below">How far under the reference it starts; over it when negative.</param>
+    public sealed record Kept(string Name, FormKey Reference, float Radius, float Below, float Above);
 
-    static readonly Kept[] Places =
+    public static readonly IReadOnlyList<Kept> Places =
     [
         new("the perch of a dragon on the keep", FormKey.Factory("AC9E77:SkystoneCastle.esp"), 300, 20, 600),
         new("the perch of a dragon on the wall", FormKey.Factory("AC9E74:SkystoneCastle.esp"), 300, 20, 600),
@@ -36,7 +37,26 @@ sealed class ExteriorCheck
         new("where a fast travel ends", FormKey.Factory("1B99F0:SkystoneCastle.esp"), 100, 20, 160),
         new("the button of the gate", FormKey.Factory("943110:SkystoneCastle.esp"), 60, 160, 60),
         new("the button of the gate", FormKey.Factory("943111:SkystoneCastle.esp"), 60, 160, 60),
+        new("the post of a guard in the courtyard", FormKey.Factory("6B9ECE:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard in the courtyard", FormKey.Factory("6B9ECF:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard on the wall", FormKey.Factory("8C976E:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard on the wall", FormKey.Factory("8C9773:SkystoneCastle.esp"), 64, -Low, Standing),
     ];
+
+    /// <summary>Where people come from and go to, besides the doors, which all lie inside the walls.</summary>
+    public static readonly IReadOnlyList<WayMap.Place> Ends =
+    [
+        new("the junction of the road", new(-13827, -19625, -6392)),
+        new("the ground before the gate", new(-12110, -22700, -5510)),
+        new("the passage of the gate", new(-12110, -24500, -5536)),
+        new("the west wall walk", new(-13838, -24071, -4504)),
+        new("the east wall walk", new(-10382, -24071, -4504)),
+    ];
+
+    /// Above this, the walk on top of the walls: what stands there is seen from the plain.
+    const float WallWalk = -4504;
+    /// Smaller than this, a piece is not worth drawing from afar.
+    const float FarSize = 128;
 
     /// The camp of Lord's Mail, a mod that many have: its ground, seen from above.
     static readonly (Vector2 Low, Vector2 High) Camp = (new(-9741, -22094), new(-9224, -21219));
@@ -52,7 +72,7 @@ sealed class ExteriorCheck
     {
         (this.reader, this.reviews) = (reader, reviews);
         arrivals = reader.Arrivals(Outside.World);
-        ways = new(reader.Outside.Ways, arrivals.Select(a => new WayMap.Place("the door", a)).ToList());
+        ways = new(reader.Outside.Ways, arrivals.Select(a => new WayMap.Place("the door", a)).Concat(Ends).ToList());
         var at = reader.Outside.References.ToDictionary(r => r.FormKey, r => new Vector3(r.Placement.Position.X, r.Placement.Position.Y, r.Placement.Position.Z));
         kept = Places.Where(p => at.ContainsKey(p.Reference)).Select(p => (p, at[p.Reference])).ToList();
     }
@@ -61,6 +81,12 @@ sealed class ExteriorCheck
     /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
     public IEnumerable<string> Problems(ThemeState state, List<Piece> room, Func<Piece, bool> judged = null)
     {
+        // Once is enough: they are the same in every state.
+        if (state is ThemeState.Bare)
+        {
+            foreach (var place in Places.Where(p => !kept.Any(k => k.Place == p))) yield return $"{place.Name} [{place.Reference}] is not found, so nothing keeps it clear: correct ExteriorCheck.Places";
+            foreach (var end in Ends.Where(e => !ways.Holds(e))) yield return $"{end} is on no way, so nothing tells whether people still get there: correct ExteriorCheck.Ends";
+        }
         var ours = room.Where(p => p.IsOurs && !p.IsBox && reader.IsThemePiece(p) && judged?.Invoke(p) != false).ToList();
         var shown = reader.Shown(Outside.World, state);
         var cuts = Cut.Among(shown);
@@ -87,6 +113,18 @@ sealed class ExteriorCheck
         var (near, far, triangles, _) = Added(theme, shown, room);
         return $"budget outside theme {theme.Number}: references {near.Count} (at most {MostNear}), triangles {triangles} (at most {MostNearTriangles}), "
             + $"drawn from afar {far.Count} (at most {MostFar}, of {MostFarTriangles} triangles each), new lights {NewLights(shown)} (at most {MostLights})";
+    }
+
+    /// <summary>The large pieces of a theme that rise over the walls and yet vanish with the cells of the castle: from the plain, nobody sees them.
+    /// Right for what is worth it from near only; a mistake on a tower.</summary>
+    public IEnumerable<string> OnlyNear(ThemeState.Theme theme, IReadOnlyList<Piece> room)
+    {
+        foreach (var piece in Added(theme, reader.Shown(Outside.World, theme), room).Near.Where(p => p.Body.Count > 0))
+        {
+            var (low, high) = Solid.Bounds(piece.Body);
+            var size = high - low;
+            if (high.Z > WallWalk + Low && MathF.Max(size.X, MathF.Max(size.Y, size.Z)) >= FarSize) yield return $"theme {theme.Number} outside: {piece} rises to {high.Z:0}, over the walls, but is not drawn from afar";
+        }
     }
 
     IEnumerable<string> Budget(ThemeState.Theme theme, IReadOnlyList<IPlacedObjectGetter> shown, IReadOnlyList<Piece> room)

@@ -269,24 +269,6 @@ sealed class ThemePlanner
             NeedsOf(inside.Select(z => zones[z].Section)));
     }
 
-    /// <summary>One shell per zone, with the coats of all the rules that name it: the limited ones in the order of the file, then the one that takes the
-    /// rest. A coat that is left no wall is refused: a height mistyped would change nothing without a word.</summary>
-    List<Reshelled> Gathered(string at, IEnumerable<Reshelled> rules)
-    {
-        var shells = rules.GroupBy(s => s.Zone).Select(g => new Reshelled(g.Key, g.SelectMany(s => s.Coats).OrderBy(c => c.Limits?.IsLimited != true).ToList())).ToList();
-        foreach (var shell in shells.Where(s => s.Coats.Count > 1 || s.Coats[0].Limits?.IsLimited == true))
-        {
-            if (shell.Coats.Count(c => c.Limits?.IsLimited != true) > 1)
-            {
-                Refuse(at, $"dresses the walls of {shell.Zone} twice: only one of its rules may be without limits");
-                continue;
-            }
-            var used = decor.WallsIn(shell.Zone).Select(shell.CoatOf).ToHashSet<Coat>(ReferenceEqualityComparer.Instance);
-            foreach (var idle in shell.Coats.Where(c => !used.Contains(c))) Refuse(at, $"{string.Join("+", idle.Palettes)}: its limits leave it no wall of {shell.Zone}");
-        }
-        return shells;
-    }
-
     /// <summary>The zones of a reshell. What names many zones at once leaves out the outside, which only a facade dresses.</summary>
     IEnumerable<string> Inside(string at, string expression, ISet<string> except)
     {
@@ -306,6 +288,24 @@ sealed class ThemePlanner
             return [];
         }
         return ThemedIn(Exterior.World).Select(z => new Reshelled(z, facade.Palettes));
+    }
+
+    /// <summary>One shell per zone, with the coats of all the rules that name it: the limited ones in the order of the file, then the one that takes the
+    /// rest. A coat that is left no wall is refused: a height mistyped would change nothing without a word.</summary>
+    List<Reshelled> Gathered(string at, IEnumerable<Reshelled> rules)
+    {
+        var shells = rules.GroupBy(s => s.Zone).Select(g => new Reshelled(g.Key, g.SelectMany(s => s.Coats).OrderBy(c => c.Limits?.IsLimited != true).ToList())).ToList();
+        foreach (var shell in shells.Where(s => s.Coats.Count > 1 || s.Coats[0].Limits?.IsLimited == true))
+        {
+            if (shell.Coats.Count(c => c.Limits?.IsLimited != true) > 1)
+            {
+                Refuse(at, $"dresses the walls of {shell.Zone} twice: only one of its rules may be without limits");
+                continue;
+            }
+            var used = decor.WallsIn(shell.Zone).Select(shell.CoatOf).ToHashSet<Coat>(ReferenceEqualityComparer.Instance);
+            foreach (var idle in shell.Coats.Where(c => !used.Contains(c))) Refuse(at, $"{string.Join("+", idle.Palettes)}: its limits leave it no wall of {shell.Zone}");
+        }
+        return shells;
     }
 
     IEnumerable<string> ThemedIn(string cell) => zones.All.Where(z => z.Cell == cell && z.Themed).Select(z => z.Key);

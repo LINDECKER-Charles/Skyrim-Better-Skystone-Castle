@@ -50,6 +50,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
 | `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
+| `Sizes.cs`, `layouts/sizes.json` | Bounds of the models named by their path. Written by the same command |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
@@ -146,6 +147,10 @@ no piece. What it becomes follows from its place:
 | Elsewhere | Persistent, in the persistent cell of the world |
 | `Skyline`, 128 units or more in some direction | Persistent and `Is Full LOD`, so that it is drawn at any distance. Never a light |
 
+- A piece is seen from afar when its middle lies in `Skyline`, wherever its origin is: that of a roof can be 768 under its foot.
+- A model named by its path gets its bounds from `layouts/sizes.json`, which `tools/scenery.ps1 -Solids` writes too. The audit refuses one without
+  bounds outside: nothing would tell how far it is seen.
+- An arch or a gate gets one solid box, its opening included: the player walks under it, the others go around. Never put one over a way.
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
 - A `facade` copies the statics that the castle itself placed there and whose model `layouts/shells.json` names. A copy keeps the cell, the persistence
