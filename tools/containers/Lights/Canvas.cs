@@ -1,7 +1,7 @@
 using System.Numerics;
 using System.Text;
 
-namespace CastleContainers.Charts;
+namespace CastleContainers.Lights;
 
 /// <summary>A picture being painted: red, green and blue, 1 being the brightest that a texture holds. It is written as BC7 with its smaller
 /// copies: dark blues show bands in the older formats.</summary>

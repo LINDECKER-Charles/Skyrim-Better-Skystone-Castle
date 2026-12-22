@@ -1,5 +1,5 @@
 using System.Numerics;
-using CastleContainers.Charts;
+using CastleContainers.Lights;
 using CastleScenery;
 using nifly;
 using Vector3 = System.Numerics.Vector3;
@@ -70,9 +70,9 @@ sealed partial class MeshWriter
     /// <summary>Writes a model made of light. Its textures are those of the base game, or built along with it.</summary>
     public void Write(string name, LightModel model, string file)
     {
-        var boxes = model.Boxes ?? [];
-        using var nif = Started(name, boxes.Count > 0);
-        foreach (var (low, high) in boxes) AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, Material.Stone, model.StopsPeople ? Static : NonCollidable);
+        using var nif = Started(name, true);
+        var (low, high) = model.Box;
+        AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, Material.Stone, NonCollidable);
         foreach (var light in model.Shapes) AddLight(nif, light);
         Save(nif, file);
     }
@@ -261,9 +261,8 @@ sealed partial class MeshWriter
         shape.SetVertexColors(true);
         nif.SetColorsForShape(shape, colours);
         shape.UpdateBounds();
-        SetEffect(nif, shape, light.Texture, VertexColours | (light.IsAdded ? 0u : ZBufferWrite) | (light.HasTwoSides ? DoubleSided : 0u), light.Brightness);
+        SetEffect(nif, shape, light.Texture, VertexColours | (light.IsAdded ? DoubleSided : ZBufferWrite), light.Brightness);
         if (light.IsAdded) SetAlpha(nif, shape, Added, 0);
-        else if (light.Cutout > 0) SetAlpha(nif, shape, AlphaTestGreater, light.Cutout);
     }
 
     /// <summary>The effect shader of the glows and spells: it does not look at the lights of the room.</summary>
