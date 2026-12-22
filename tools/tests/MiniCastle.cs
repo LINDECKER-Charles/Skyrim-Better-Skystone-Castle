@@ -111,6 +111,7 @@ sealed class MiniCastle
         AddLayers();
         // Before the builder reads the masters: the themes, when added, find their bases there.
         MiniThemes.AddBases(game, castle);
+        game.Worldspaces.Add(new Worldspace(Exterior.WorldKey, Release) { EditorID = Exterior.World });
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
         game.Statics.Add(new Static(FormKey.Factory("000034:Skyrim.esm"), Release) { EditorID = "XMarkerHeading" });

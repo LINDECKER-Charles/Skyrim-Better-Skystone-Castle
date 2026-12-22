@@ -62,7 +62,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
-| `ShellWriter` | The walls that an element dresses again: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
@@ -112,6 +112,8 @@ What a theme file must respect, and what the writer derives:
   for any text), then by the name of the texture that a shape wears. The first palette of the rule that says something of a texture decides;
   `null` keeps the texture. A palette that matches nothing, or a file that no archive holds, is refused. A theme dresses a zone once. A wall that
   follows a marker already, or that was changed by hand in the Creation Kit, keeps its look: the run says how many. The element hides `Shell@Z`.
+- `facade`, for the element `Skyline` only, gives `palettes` to every wall of the castle outside, both zones at once: a part alone would show a seam
+  on each tower. A `reshell` never reaches there: what names many zones leaves the outside out, what names only the outside is refused.
 - `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its
   cells. None where the sky shows. New values come on a new reference, since a save keeps those of a reference it knows.
 - `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
@@ -145,6 +147,10 @@ no piece. What it becomes follows from its place:
 
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
+- A `facade` copies the statics that the castle itself placed there and whose model `layouts/shells.json` names. A copy keeps the cell, the persistence
+  and the far drawing of its original. Doors, the gate, its buttons and what a script or a marker holds stay as they are.
+- `Exterior.DressesWalls` is the switch of every facade. At `false`, the rules are read and left out with a note, no wall outside enters the plugin,
+  and nothing else changes: the pieces, domes and hangings of the themes stand on the grey walls.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Rules for every later version

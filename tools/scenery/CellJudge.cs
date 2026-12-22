@@ -12,7 +12,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// The walls that a theme dresses again stand exactly where the castle's stand (the audit sees to it): they hold and hide the other pieces, and
     /// are not judged themselves.
     readonly HashSet<string> copies = SceneReader.Parents(reader.Themes.Shells.Keys).ToHashSet();
-    readonly HashSet<string> twins = reader.Themes.Witnesses.Select(w => w.ToString()).ToHashSet();
+    readonly HashSet<string> twins = reader.Themes.Witnesses.Where(w => w.ModKey.Name == SceneReader.MainName).Select(w => w.ToString()).ToHashSet();
 
     readonly List<(IReadOnlySet<string> Ids, PlacementCheck Check)> checks = new();
     Dictionary<ThemeState, IReadOnlyList<Piece>> rooms;
@@ -36,7 +36,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         var found = new HashSet<string>();
 
         // Outside, only a part of the ground is read: nobody can walk it from door to door.
-        if (cell == Outside.World) foreach (var state in states) found.UnionWith(new ExteriorCheck(reader, reviews).Problems(state, rooms[state].ToList(), judged));
+        if (cell == Outside.World) foreach (var state in states) found.UnionWith(new ExteriorCheck(reader, reviews).Problems(state, rooms[state].ToList(), IsJudged));
         else
         {
             var arrivals = reader.Arrivals(cell);
@@ -68,7 +68,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
 
     bool IsJudged(Piece piece) => (piece.Parent == null || !copies.Contains(piece.Parent)) && judged?.Invoke(piece) != false;
 
-    /// Without the second copies of some walls: they stand in the first ones, on purpose. The copies of a theme are all there.
+    /// Without our second copies of some walls: they stand in the first ones, on purpose. The copies of a theme are all there.
     IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id) || (p.Parent != null && copies.Contains(p.Parent))).ToList();
 
     /// <summary>Adds the budget of the cell, when it is one of the castle, for each theme. After <see cref="Problems"/>.</summary>

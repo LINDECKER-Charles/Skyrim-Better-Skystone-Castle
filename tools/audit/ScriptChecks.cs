@@ -133,6 +133,7 @@ sealed class ScriptChecks
         "spell" => target is ISpellGetter,
         "magiceffect" => target is IMagicEffectGetter,
         "cell" => target is ICellGetter,
+        "worldspace" => target is IWorldspaceGetter,
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "sound" => target is ISoundMarkerGetter,
