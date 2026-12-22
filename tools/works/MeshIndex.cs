@@ -26,8 +26,13 @@ sealed class MeshIndex
 
     /// <summary>The game's Data, as the install tells it.</summary>
     /// <exception cref="InvalidOperationException">No game installed.</exception>
-    public static Func<string, bool> OfGame() =>
-        GameLocations.TryGetDataFolder(GameRelease.SkyrimSE, out var data) ? Of(data.Path) : throw new InvalidOperationException("the game's Data cannot be found, to check the models of the themes");
+    /// Read on the first model asked for: a run whose themes name no model never opens an archive.
+    public static Func<string, bool> OfGame()
+    {
+        var index = new Lazy<Func<string, bool>>(() => GameLocations.TryGetDataFolder(GameRelease.SkyrimSE, out var data) ? Of(data.Path)
+            : throw new InvalidOperationException("the game's Data cannot be found, to check the models of the themes"));
+        return model => index.Value(model);
+    }
 
     /// <param name="model">Under meshes, with or without that folder in front.</param>
     public bool Has(string model)
