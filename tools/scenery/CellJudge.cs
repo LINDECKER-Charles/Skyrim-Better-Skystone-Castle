@@ -30,11 +30,16 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         Boxes = bare.Count(p => p.IsOurs && p.IsBox);
         var found = new HashSet<string>();
 
-        var arrivals = reader.Arrivals(cell);
-        found.UnionWith(ReachCheck.Problems(newGame, bare, arrivals, layers, judged));
-        foreach (var room in Distinct(states.OfType<ThemeState.Theme>().Select(s => rooms[s]), bare))
-            found.UnionWith(new ReachCheck(room, layers: layers).Problems(arrivals, judged));
-        if (judged == null) found.UnionWith(new SealCheck(bare, new ReachCheck(bare, layers: layers).Standing(arrivals)).Problems());
+        // Outside, only a part of the ground is read: nobody can walk it from door to door.
+        if (cell == Outside.World) foreach (var state in states) found.UnionWith(new ExteriorCheck(reader, reviews).Problems(state, rooms[state].ToList(), judged));
+        else
+        {
+            var arrivals = reader.Arrivals(cell);
+            found.UnionWith(ReachCheck.Problems(newGame, bare, arrivals, layers, judged));
+            foreach (var room in Distinct(states.OfType<ThemeState.Theme>().Select(s => rooms[s]), bare))
+                found.UnionWith(new ReachCheck(room, layers: layers).Problems(arrivals, judged));
+            if (judged == null) found.UnionWith(new SealCheck(bare, new ReachCheck(bare, layers: layers).Standing(arrivals)).Problems());
+        }
 
         var placed = reader.Placed(cell);
         var alone = reader.Themes.Alone.Select(s => (State: s, Element: reader.Themes.ThemeNumbered(s.Number).Elements.Single(e => e.Key == s.Element)))
@@ -59,6 +64,11 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// <summary>Adds the budget of the cell, when it is one of the castle, for each theme. After <see cref="Problems"/>.</summary>
     public void Count(Budget budget)
     {
+        if (cell == Outside.World)
+        {
+            foreach (var theme in rooms.Keys.OfType<ThemeState.Theme>()) Console.WriteLine(new ExteriorCheck(reader, reviews).Line(theme, rooms[theme]));
+            return;
+        }
         if (!reader.Themes.HasThemes || reader.IsOurs(cell)) return;
         var built = Budget.Count.Of(asBuilt);
         int bareLights = reader.Shown(cell, new ThemeState.Bare()).Count(r => reader.BaseOf(r) is Mutagen.Bethesda.Skyrim.ILightGetter);

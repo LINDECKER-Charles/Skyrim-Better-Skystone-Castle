@@ -70,6 +70,8 @@ sealed class MiniCastle
     public FormList Pieces { get; private set; }
     public PlacedObject Piece { get; private set; }
     public PlacedObject Spot { get; private set; }
+    public PlacedObject ChestMarker { get; private set; }
+    public PlacedObject HiddenShapes { get; private set; }
     public TextureSet Glass { get; private set; }
     public TextureSet Clear { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
@@ -351,9 +353,21 @@ sealed class MiniCastle
         Spot = Place(Patch, room, 0x00080B, "BSC_DUCK_SpotRef", cast.FormKey, false);
         Spot.MajorRecordFlagsRaw |= HeldInPlace;
         Spot.EnableParent = PluginBuilder.Follow(Piece.FormKey, opposite: true);
+        ChestMarker = Place(Patch, room, 0x00080C, "BSC_DUCK_ChestSpot", PluginBuilder.Marker, true);
+        Link(vault, ChestMarker);
+        HiddenShapes = Place(Patch, room, 0x00080D, "BSC_DUCK_HiddenShapes", PluginBuilder.Marker, true);
+        HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", new[] { cast.FormKey }), Scripts.Of("Shapes", new[] { "Glow:0" }));
+        Link(ChestMarker, HiddenShapes);
 
         Items.Items.Add(duck.ToLink<ISkyrimMajorRecordGetter>());
         Pieces.Items.Add(Piece.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    static void Link(PlacedObject from, PlacedObject to)
+    {
+        var link = new LinkedReferences();
+        link.Reference.SetTo(to);
+        from.LinkedReferences.Add(link);
     }
 
     /// The two references that the glass of the casts is copied from.

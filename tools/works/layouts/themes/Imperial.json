@@ -411,6 +411,104 @@
       "sample": [
         {"key": "planter", "base": "AC4D5F:SkystoneCastle.esp", "at": [55.0, -20.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 0.3}
       ]
+    },
+    {
+      "key": "HallShell",
+      "title": "Marble of the great hall",
+      "price": 8000,
+      "text": "Pale walls, marble floors and gilded trim in the throne room, the nave, the entrance and the stairs.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "DiningShell",
+      "title": "Banquet halls of Solitude",
+      "price": 6000,
+      "text": "The dining hall, the library, the kitchen, the pool and the guest rooms in pale stucco and marble.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ChambersShell",
+      "title": "Apartments of the Emperor",
+      "price": 5000,
+      "text": "Marble and gilding in the private chambers and in the hall of the company.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ArmsShell",
+      "title": "Armories of the Legion",
+      "price": 6000,
+      "text": "The forge, the galleries of arms and the deep armory in the dressed stone of the Legion.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "UnderShell",
+      "title": "Vaults of the Empire",
+      "price": 5000,
+      "text": "Clean vaults of pale stone all through the Underkeep.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "GroundsShell",
+      "title": "Patios of the palace",
+      "price": 5000,
+      "text": "The garden, the guardhouse, the stables and the gatehouse as the outbuildings of a palace.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "HallsShell",
+      "title": "Halls of the Divines",
+      "price": 8000,
+      "text": "The Collection Hall, the crafting wing and the VIP Quarters in white marble and gold.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Atmosphere",
+      "title": "Golden air",
+      "price": 4000,
+      "text": "A clear golden light, dust in its beams, and the quiet of a palace.",
+      "atmosphere": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Courtyard",
+      "title": "Court of honour",
+      "price": 6000,
+      "text": "Statues, hedges and crimson banners in the courtyard and before the gate.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Skyline",
+      "title": "Standards of the Empire",
+      "price": 8000,
+      "text": "Great banners and beacons on the towers and along the road, seen from afar.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
     }
   ]
 }
