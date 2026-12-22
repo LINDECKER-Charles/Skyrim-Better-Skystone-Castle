@@ -20,8 +20,9 @@ static class WorksWriter
     /// <summary>What the works are written from. The files of <c>layouts</c> by default; tests give their own.</summary>
     /// <param name="MeshExists">True for a model that the game or the castle holds. By default, the archives and loose files of the game's Data.</param>
     /// <param name="Elements">Elements of each theme.</param>
+    /// <param name="Objects">Statics and lights of this mod that the patches and the themes name.</param>
     public sealed record Inputs(IReadOnlyList<Themes.Theme> Themes = null, Zones Zones = null, Showroom Showroom = null, Func<string, bool> MeshExists = null,
-        int Elements = CastleWorks.Themes.Elements);
+        int Elements = CastleWorks.Themes.Elements, OwnObjects.Data Objects = null);
 
     /// <param name="masters">Masters of the plugin, in load order. The castle comes last.</param>
     /// <param name="patches">Collection patches: they furnish the same rooms.</param>
@@ -32,6 +33,8 @@ static class WorksWriter
         var zones = inputs.Zones ?? Layout.Zones();
         var room = inputs.Showroom ?? Showroom.Read();
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        // Before the cache of the themes: a theme names them like records of the masters.
+        OwnObjects.Write(mod, keys, masterCache, inputs.Objects ?? OwnObjects.Read());
         var cache = masters.Append(mod).Concat(patches).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var castle = masters[^1];
         var plugin = new PluginBuilder(mod, keys, masterCache, zones);

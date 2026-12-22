@@ -595,219 +595,219 @@ Persistent:
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0008E0:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
   Placement:
     Position: 8960, 9472, 8254
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008E1:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E2:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E3:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E4:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E5:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E6:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E7:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E8:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008E9:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008EA:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008EB:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008EC:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008ED:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008EE:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008EF:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F0:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F1:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F2:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F3:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F4:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F5:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F6:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F7:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F8:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F9:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9288.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FA:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9288.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FB:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9143.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FC:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9143.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FD:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9800.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FE:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9800.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0008FF:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9655.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000900:BetterSkystoneCastle-HearthfireDolls.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 9655.5, 8232
