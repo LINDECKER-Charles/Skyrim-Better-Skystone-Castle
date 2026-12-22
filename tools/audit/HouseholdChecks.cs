@@ -35,6 +35,7 @@ sealed class HouseholdChecks
         var people = staff.Select(checks.CheckPerson).Concat(checks.household.Many("Rooms").SelectMany(checks.CheckRoom)).ToList();
         foreach (var twice in people.GroupBy(p => p).Where(g => g.Count() > 1)) report.Problem($"{plugins.Records[twice.Key]} is hired or invited in two ways");
         checks.CheckAliases(people);
+        checks.CheckRegister(checks.household.Many("Rooms"));
         if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
         checks.CheckServices(staff);
         checks.CheckMenus();
@@ -65,6 +66,33 @@ sealed class HouseholdChecks
         CheckMenu(plugins.Records[key], script, "Menu", guests.Count + 2);
         return guests;
     }
+
+    /// The register reads its lists by the rank of each room, and of each guest room after room: one missing would shift every name after it.
+    /// The works always place it, since its spot in the layout must be used: a plugin that the works were not replayed on yet has none.
+    void CheckRegister(IReadOnlyList<FormKey> rooms)
+    {
+        var registers = scripted["BSC_GuestRegister"].ToList();
+        if (registers.Count > 1) report.Problem($"{registers.Count} guest registers, not one");
+        var guests = rooms.SelectMany(r => plugins.OnlyScript(r).Many("Guests")).ToList();
+        foreach (var (placed, script) in registers)
+        {
+            if (script.One("Household") != quest.FormKey) report.Problem($"{placed} reads the rooms of another household");
+            var names = script.Texts("Names");
+            if (script.Texts("RoomTitles").Count != rooms.Count || new[] { names, script.Texts("Trades"), script.Texts("GiftNames") }.Any(l => l.Count != guests.Count))
+                report.Problem($"{placed}: the lists of the guest register do not line up with the guest rooms");
+            else
+                foreach (var (guest, name) in guests.Zip(names).Where(g => NameOf(g.First) != g.Second))
+                    report.Problem($"{placed} gives the name {name} to {plugins.Records[guest]}");
+
+            var wings = script.Texts("Wings");
+            var starts = script.Numbers("WingStarts");
+            if (wings.Count == 0 || starts.Count != wings.Count || starts[0] != 0 || starts.Zip(starts.Skip(1)).Any(s => s.First >= s.Second) || starts[^1] >= rooms.Count)
+                report.Problem($"{placed}: the wings of the guest register do not split the rooms");
+            CheckMenu(placed, script, "Menu", wings.Count + 1);
+        }
+    }
+
+    string NameOf(FormKey placed) => plugins.Links.Resolve<INpcGetter>(((IPlacedNpcGetter)plugins.Records[placed]).Base.FormKey).Name?.String;
 
     /// Whoever has a day of their own is one of us, and each place they go to is known to the game when they are elsewhere.
     void CheckAliases(IReadOnlyCollection<FormKey> people)

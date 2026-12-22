@@ -206,6 +206,9 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 **Trade-offs.**
 - 58 placed references of people and guests are persistent, on or off.
 - A message box holds ten buttons: no list is longer than nine choices.
+- A message record only takes numbers. Where names have to be shown, as in the guest register, the text is put together in Papyrus and
+  shown with `Debug.MessageBox`, which has a single button: a long list goes on in a second box. Its names come from the layouts,
+  written as string properties on a new reference, so that a new list never depends on a property already saved with the game.
 - New people only live in the rooms of Skystone Castle. Ours have navigation meshes too, written by [`tools/navmesh`](../tools/navmesh/README.md) so that they follow
   the furniture: only the merchants and the followers of the player use them. Three meshes of the castle are overridden, to know the doors to our rooms.
 - Vanilla followers: the housecarl and the adventurers use the faction and the words of the base game. The mod never disables someone who follows the player.

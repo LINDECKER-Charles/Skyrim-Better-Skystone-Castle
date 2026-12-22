@@ -18,6 +18,7 @@ sealed class GuestWriter
     readonly PeopleWriter people;
     readonly IReadOnlyDictionary<string, FormKey> sections;
     readonly FormKey welcome;
+    readonly Layout.GuestRoom[] all = Layout.Read<Layout.GuestRoom[]>("guests");
 
     public GuestWriter(PluginBuilder plugin, RoomWriter rooms, NpcFactory npcs, PeopleWriter people, IReadOnlyDictionary<string, FormKey> sections)
     {
@@ -37,7 +38,6 @@ sealed class GuestWriter
 
     public void Write()
     {
-        var all = Layout.Read<Layout.GuestRoom[]>("guests");
         for (int i = 0; i < all.Length; i++) Write(all[i], i + 1);
         Console.WriteLine($"{Rooms.Count} guest rooms, {Guests.Count} guests");
     }
@@ -69,6 +69,23 @@ sealed class GuestWriter
             Scripts.Of("GiftCounts", room.Guests.Select(g => g.GiftCount)), Scripts.Of("Menu", menu), Scripts.Of("LivingMessages", living), Scripts.Of("WelcomeMessage", welcome),
             Scripts.Of("HangingKey", key.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Guest" + room.Key, "BSC_Occupant" + room.Key)));
         Rooms.Add(control.FormKey);
+    }
+
+    /// <summary>Register beside the boards: who stays in each room and what they bring in, or who asks for a free one. Its lists follow the rooms
+    /// in their order, then the guests of each room, as <see cref="Rooms"/> and the Guests of each room do.</summary>
+    /// <param name="household">Quest whose rooms it reads.</param>
+    public void WriteRegister(FormKey household)
+    {
+        var wings = all.Select((room, rank) => (room.Section, rank)).GroupBy(w => w.Section).Select(g => (Title: Catalog.Sections.Single(s => s.Key == g.Key).Title, Start: g.First().rank)).ToList();
+        var guests = all.SelectMany(r => r.Guests).ToList();
+        var menu = plugin.Message("BSC_MenuGuestRegister", "Which rooms?", "Guest Register", wings.Select(w => w.Title).Append("Leave").ToArray());
+
+        var book = rooms.Use(Hall, "register");
+        var activator = plugin.Activator("register", "BSC_GuestBook", "Guest Register", "Read", book.Object);
+        plugin.Place(rooms.CellOf(Hall), Hall, book, default, activator).VirtualMachineAdapter = Scripts.Attach("BSC_GuestRegister",
+            Scripts.Of("Household", household), Scripts.Of("Menu", menu), Scripts.Of("Wings", wings.Select(w => w.Title)), Scripts.Of("WingStarts", wings.Select(w => w.Start)),
+            Scripts.Of("RoomTitles", all.Select(r => r.Title)), Scripts.Of("Names", guests.Select(g => g.Name)), Scripts.Of("Trades", guests.Select(g => g.Trade)),
+            Scripts.Of("GiftNames", guests.Select(g => g.GiftName)));
     }
 
     static string Terms(Layout.Guest guest) =>

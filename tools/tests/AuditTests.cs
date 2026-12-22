@@ -624,10 +624,50 @@ public class AuditTests
     [InlineData("BSC_MenuCook", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuRegister", "has 1 buttons, not 2")]
     public void A_menu_with_a_button_missing(string menu, string problem)
     {
         castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
         Finds(problem);
+    }
+
+    [Theory]
+    [InlineData("RoomTitles")]
+    [InlineData("Names")]
+    [InlineData("Trades")]
+    [InlineData("GiftNames")]
+    public void A_guest_register_that_does_not_line_up_with_the_rooms(string list)
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, list).Data.Add("one too many");
+        Finds("the lists of the guest register do not line up with the guest rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_that_gives_a_guest_another_name()
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, "Names").Data[0] = "Someone";
+        Finds("gives the name Someone to");
+    }
+
+    [Fact]
+    public void A_guest_register_whose_wings_leave_rooms_out()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.Register, "WingStarts").Data[0] = 1;
+        Finds("the wings of the guest register do not split the rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_of_another_household()
+    {
+        MiniCastle.Give(castle.Household.Register, "Household", castle.Household.Kitchen.FormKey);
+        Finds("reads the rooms of another household");
+    }
+
+    [Fact]
+    public void Two_guest_registers()
+    {
+        castle.Household.Kitchen.VirtualMachineAdapter = castle.Household.Register.VirtualMachineAdapter.DeepCopy();
+        Finds("2 guest registers, not one");
     }
 
     [Fact]
