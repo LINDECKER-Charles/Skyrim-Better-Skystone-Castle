@@ -12,7 +12,7 @@ static class Audit
         themes ??= ThemeRules.Game;
         var report = new Report();
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
-        Check("records", RecordChecks.Run);
+        Check("records", (p, r) => RecordChecks.Run(p, draft, r));
         Check("scripts", ScriptChecks.Run);
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);

@@ -62,7 +62,7 @@ static class ThemeMarkerChecks
         var report = themes.Report;
         var members = themes.Members.Where(m => m.Theme == theme).ToList();
         foreach (var member in members)
-            foreach (var entry in member.Element.Carries.Where(c => !themes.States.Layers.ContainsKey(c) && !themes.States.Shells.ContainsKey(c)))
+            foreach (var entry in member.Element.Carries.Where(c => !themes.States.Layers.ContainsKey(c)))
                 report.Problem($"{member} carries {themes.Name(entry)}, which is not a layer marker");
         foreach (var twice in members.SelectMany(m => m.Element.Carries).Where(themes.States.Layers.ContainsKey).GroupBy(c => c).Where(g => g.Count() > 1))
             report.Problem($"theme {theme.Key} carries {themes.Name(twice.Key)} {twice.Count()} times");

@@ -58,8 +58,10 @@ abstract record ThemeState
 /// <remarks>
 /// The themes are found by their scripts' names, <see cref="ControllerScript"/>, <see cref="ThemeScript"/> and <see cref="ElementScript"/>, never
 /// by guessing from a property: a renamed script fails loudly. A layer tells its kind, style and zone by its EditorID,
-/// <c>BSC_Layer_&lt;Kind&gt;_&lt;Style&gt;_&lt;Zone&gt;</c>; a fixture by <c>BSC_Fixture_Built_&lt;Zone&gt;</c>, <c>BSC_Fixture_Common_&lt;Zone&gt;</c> or
-/// <c>BSC_Lights_&lt;Zone&gt;</c>, <c>BSC_Shell_&lt;Zone&gt;</c> or <c>BSC_Hidden_&lt;Zone&gt;_&lt;FormID&gt;</c>; the copies of the walls by <c>BSC_ThemeShell_&lt;T&gt;_&lt;Zone&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and <c>Fixture</c>, which write them.
+/// <c>BSC_Layer_&lt;Kind&gt;_&lt;Style&gt;_&lt;Zone&gt;</c>; a fixture by <c>BSC_Fixture_Built_&lt;Zone&gt;</c>, <c>BSC_Fixture_Common_&lt;Zone&gt;</c>,
+/// <c>BSC_Lights_&lt;Zone&gt;</c>, <c>BSC_Kept_&lt;Zone&gt;</c> or <c>BSC_Hidden_&lt;Zone&gt;_&lt;FormID&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and
+/// <c>Fixture</c>, which write them. The castle's own walls, <c>BSC_Shell_&lt;Zone&gt;</c>, show in every state; their spare ones, <c>BSC_Spare_&lt;Zone&gt;</c>, in
+/// none: they only carry the player while an older save loads (<c>CastleWorks.ShellWriter</c>).
 /// The rule, with <c>t</c> the active theme: an element marker is on when its element is effective; a layer when an effective element of
 /// <c>t</c> carries it; a fixture unless an effective element of <c>t</c> replaces it, hiding winning; showroom set <c>k</c> when <c>k == t</c>.
 /// </remarks>
@@ -67,9 +69,9 @@ sealed class ThemeStates
 {
     public const string ControllerScript = "BSC_DecorThemes", ThemeScript = "BSC_Theme", ElementScript = "BSC_ThemeElement", ShellScript = "BSC_ThemeShells";
 
-    const string ShellStart = "BSC_ThemeShell_", LayerStart = "BSC_Layer_", ThemeStart = "BSC_Theme", RefEnd = "Ref";
+    const string WallStart = "BSC_Shell_", SpareStart = "BSC_Spare_", LayerStart = "BSC_Layer_", ThemeStart = "BSC_Theme", RefEnd = "Ref";
     const string HiddenPart = "Hidden", HiddenStart = "BSC_" + HiddenPart + "_";
-    static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_", "BSC_Shell_"];
+    static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_", "BSC_Kept_"];
     static readonly string[] Originals = ["Common", "Built", "Posts"];
 
     /// <param name="Key">Element key, read from the EditorID <c>BSC_Theme&lt;T&gt;&lt;E&gt;Ref</c>; the EditorID itself when it does not fit.</param>
@@ -86,22 +88,19 @@ sealed class ThemeStates
         public bool IsOriginal => Originals.Contains(Style);
     }
 
-    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, <c>Shell</c>, or <c>Hidden</c> for one thing alone.</param>
+    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, <c>Kept</c>, or <c>Hidden</c> for one thing alone.</param>
     public sealed record Fixture(string Part, string Zone);
 
-    /// <summary>The copies of the walls of a zone, dressed by a theme: an element carries them as it would a layer.</summary>
-    public sealed record Shell(string Theme, string Zone);
-
     ThemeStates(FormKey? controller, IReadOnlyList<Theme> themes, IReadOnlyDictionary<FormKey, Layer> layers, IReadOnlyDictionary<FormKey, Fixture> fixtures,
-        IReadOnlyDictionary<FormKey, Shell> shells)
+        IReadOnlyDictionary<FormKey, string> walls, IReadOnlyDictionary<FormKey, string> spares)
     {
-        Shells = shells;
+        (Walls, Spares) = (walls, spares);
         Controller = controller;
         Themes = themes;
         Layers = layers;
         Fixtures = fixtures;
         Markers = themes.Select(t => t.Showroom).Concat(themes.SelectMany(t => t.Elements).SelectMany(e => e.Carries.Concat(e.Replaces).Append(e.Marker)))
-            .Concat(layers.Keys).Concat(fixtures.Keys).Concat(shells.Keys).Where(k => !k.IsNull).ToHashSet();
+            .Concat(layers.Keys).Concat(fixtures.Keys).Concat(walls.Keys).Concat(spares.Keys).Where(k => !k.IsNull).ToHashSet();
     }
 
     /// <summary>The <see cref="ControllerScript"/> reference; null in a plugin without themes.</summary>
@@ -118,14 +117,16 @@ sealed class ThemeStates
     /// <summary>Fixture markers, by their EditorID.</summary>
     public IReadOnlyDictionary<FormKey, Fixture> Fixtures { get; }
 
-    /// <summary>Markers of the copies of the walls, by their EditorID.</summary>
-    public IReadOnlyDictionary<FormKey, Shell> Shells { get; }
+    /// <summary>Markers of the castle's own walls, and the zone of each. The controller does not know them.</summary>
+    public IReadOnlyDictionary<FormKey, string> Walls { get; }
 
-    /// <summary>What tells the controller that the walls of a marker stand: some copies of a theme, and in the bare castle a second copy of some walls,
-    /// on the very same spot.</summary>
+    /// <summary>Markers of the spare walls, and the zone of each.</summary>
+    public IReadOnlyDictionary<FormKey, string> Spares { get; }
+
+    /// <summary>What tells <see cref="ShellScript"/> that the walls of a marker stand: a second one of some walls, on the very same spot.</summary>
     public IReadOnlySet<FormKey> Witnesses { get; private init; } = new HashSet<FormKey>();
 
-    /// <summary>Every marker that a state decides: showroom sets, element markers, layers, fixtures and shells.</summary>
+    /// <summary>Every marker that a state decides: showroom sets, element markers, layers, fixtures and walls.</summary>
     public IReadOnlySet<FormKey> Markers { get; }
 
     /// <summary>States that the scenery judges in every cell: <c>NewGame</c>, <c>Bare</c>, then each theme with all its elements.</summary>
@@ -141,15 +142,17 @@ sealed class ThemeStates
         var lists = main.FormLists.ToDictionary(l => l.FormKey, l => (IReadOnlyList<FormKey>)l.Items.Select(i => i.FormKey).ToList());
         var layers = new Dictionary<FormKey, Layer>();
         var fixtures = new Dictionary<FormKey, Fixture>();
-        var shells = new Dictionary<FormKey, Shell>();
+        var walls = new Dictionary<FormKey, string>();
+        var spares = new Dictionary<FormKey, string>();
         foreach (var marker in placed)
             if (ParseLayer(marker.EditorID) is { } layer) layers[marker.FormKey] = layer;
             else if (ParseFixture(marker.EditorID) is { } fixture) fixtures[marker.FormKey] = fixture;
-            else if (ParseShell(marker.EditorID) is { } shell) shells[marker.FormKey] = shell;
+            else if (ParseZone(marker.EditorID, WallStart) is { } wall) walls[marker.FormKey] = wall;
+            else if (ParseZone(marker.EditorID, SpareStart) is { } spare) spares[marker.FormKey] = spare;
 
         var controllers = placed.Where(p => ScriptOf(p, ControllerScript) != null).ToList();
         if (controllers.Count > 1) throw new InvalidOperationException($"{controllers.Count} references carry {ControllerScript}");
-        if (controllers.Count == 0) return new(null, [], layers, fixtures, shells);
+        if (controllers.Count == 0) return new(null, [], layers, fixtures, walls, spares);
 
         var elements = placed.Select(p => (Placed: p, Script: ScriptOf(p, ElementScript))).Where(p => p.Script != null).ToDictionary(p => p.Placed.FormKey);
         var themes = new List<Theme>();
@@ -163,7 +166,7 @@ sealed class ThemeStates
                     List(lists, e.Script, "Carries"), List(lists, e.Script, "Replaces"), List(lists, e.Script, "Needs"))).ToList();
             themes.Add(new Theme(reference.FormKey, Int(script, "Number"), key, String(script, "Title"), Object(script, "Showroom"), members));
         }
-        return new(controllers[0].FormKey, themes.OrderBy(t => t.Number).ToList(), layers, fixtures, shells)
+        return new(controllers[0].FormKey, themes.OrderBy(t => t.Number).ToList(), layers, fixtures, walls, spares)
         {
             Witnesses = placed.Select(p => ScriptOf(p, ShellScript)).Where(s => s != null).SelectMany(s => List(lists, s, "Witnesses"))
                 .SelectMany(l => lists.TryGetValue(l, out var pieces) ? pieces : []).ToHashSet(),
@@ -195,7 +198,7 @@ sealed class ThemeStates
     Dictionary<FormKey, bool> Wanted(int number, Func<Element, bool> effective)
     {
         var theme = ThemeNumbered(number);
-        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m));
+        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m) || Walls.ContainsKey(m));
         wanted[theme.Showroom] = true;
         var shown = theme.Elements.Where(effective).ToList();
         foreach (var element in shown)
@@ -209,7 +212,7 @@ sealed class ThemeStates
 
     Dictionary<FormKey, bool> AsBuilt()
     {
-        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m) || (Layers.TryGetValue(m, out var layer) && layer.IsOriginal));
+        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m) || Walls.ContainsKey(m) || (Layers.TryGetValue(m, out var layer) && layer.IsOriginal));
         if (Themes.Count > 0) wanted[ThemeNumbered(1).Showroom] = true;
         return wanted;
     }
@@ -221,19 +224,19 @@ sealed class ThemeStates
         return parts.Length == 3 && parts.All(p => p.Length > 0) ? new Layer(parts[0], parts[1], parts[2]) : null;
     }
 
-    /// <summary>True for the EditorID of a marker of walls, the castle's own or the copies of a theme.</summary>
-    public static bool IsShell(string editorId) => ParseShell(editorId) != null || ParseFixture(editorId)?.Part == "Shell";
+    /// <summary>The zone after the start of an EditorID; null when it starts otherwise.</summary>
+    static string ParseZone(string editorId, string start) =>
+        editorId?.StartsWith(start, StringComparison.Ordinal) == true && editorId.Length > start.Length && !editorId[start.Length..].Contains('_') ? editorId[start.Length..] : null;
 
-    static Shell ParseShell(string editorId) =>
-        editorId?.StartsWith(ShellStart, StringComparison.Ordinal) == true && editorId[ShellStart.Length..].Split('_') is [{ Length: > 0 } theme, { Length: > 0 } zone] ? new(theme, zone) : null;
+    /// <summary>True for the EditorID of a marker of the castle's own walls, or of spare ones.</summary>
+    public static bool IsWall(string editorId) => (ParseZone(editorId, WallStart) ?? ParseZone(editorId, SpareStart)) != null;
 
     static Fixture ParseFixture(string editorId)
     {
         if (editorId?.StartsWith(HiddenStart, StringComparison.Ordinal) == true)
             return editorId[HiddenStart.Length..].Split('_') is [{ Length: > 0 } zone, { Length: > 0 }] ? new Fixture(HiddenPart, zone) : null;
         foreach (string start in FixtureStarts)
-            if (editorId?.StartsWith(start, StringComparison.Ordinal) == true && editorId.Length > start.Length && !editorId[start.Length..].Contains('_'))
-                return new Fixture(start.Split('_')[^2], editorId[start.Length..]);
+            if (ParseZone(editorId, start) is { } zone) return new Fixture(start.Split('_')[^2], zone);
         return null;
     }
 
