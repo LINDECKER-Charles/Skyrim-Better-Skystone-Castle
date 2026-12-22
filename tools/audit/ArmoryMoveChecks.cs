@@ -61,7 +61,7 @@ static class ArmoryMoveChecks
         }
 
         // The chests of the unique items are new, and each one goes to the marker that it is linked to.
-        bool HasOwnMarker(IPlacedGetter piece) => piece is IPlacedObjectGetter o && o.Script(UniqueChecks.VaultScript) != null;
+        bool HasOwnMarker(IPlacedGetter piece) => piece is IPlacedObjectGetter o && o.Script(UniqueChecks.VaultScript) != null && o.LinkedReferences.Any(l => placed.ContainsKey(l.Reference.FormKey));
 
         bool Holds(IPlacedGetter piece) => piece switch
         {

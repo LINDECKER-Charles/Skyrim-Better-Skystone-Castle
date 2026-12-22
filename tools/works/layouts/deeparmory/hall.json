@@ -50,7 +50,7 @@
     {"key": "dwemer:arms:back", "base": "0B2D2C:Skyrim.esm", "at": [1070.0, -1388.0, -357], "scale": 0.6},
     {"key": "dwemer:sphere", "base": "015BD8:HearthFires.esm", "at": [1086.0, -1683.0, -360], "scale": 0.9},
     {"key": "dwemer:lamp", "base": "0E72CB:Skyrim.esm", "at": [1086.0, -1742.0, -170], "turn": [0, 0, 90], "scale": 0.6},
-    {"key": "light:dwemer", "base": "02EE00:Skyrim.esm", "at": [1107.0, -1563.0, -170], "radius": 54, "fade": 0.5},
+    {"key": "light:dwemer", "base": "02EE00:Skyrim.esm", "at": [1082.0, -1543.0, -170], "radius": 62, "fade": 0.5},
     {"key": "orc:wall", "base": "0B2353:Skyrim.esm", "at": [931.0, -1384.0, -314], "turn": [0, 0, 90], "scale": 0.6},
     {"key": "orc:dresser", "base": "Furniture\\OrcFurniture\\OrcDresser01.nif", "at": [889.0, -1307.0, -360], "turn": [0, 0, 90]},
     {"key": "orc:malacath", "base": "10A177:Skyrim.esm", "at": [644.0, -1307.0, -360], "turn": [0, 0, 270], "scale": 0.72},
