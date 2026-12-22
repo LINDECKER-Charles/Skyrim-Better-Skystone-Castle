@@ -146,7 +146,8 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 - Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
 - To check on a save made before the click triggers: aim at each key of the guest rooms. From the console, `prid` on a key's trigger
-  (`BSC_GuestKey<Room>`), then `getpos x` and `getangle z`, give the placement of the plugin (x 5516.5, angle 90), not the old one (5522.5, 0).
+  (references 020D88, 020D95, 020DA1, 020DAD, 020DB9, 020DC5, 020DD2, 020DDE, 020DEA, 020DF6, behind the load order index of the plugin),
+  then `getpos x` and `getangle z`, give the placement of the plugin (x 5516.5, angle 90), not the old one (5522.5, 0).
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
