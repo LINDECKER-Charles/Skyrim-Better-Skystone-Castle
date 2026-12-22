@@ -140,6 +140,19 @@ pipes, columns, lamps, domes...) and the textures of its walls and floors. All t
 **Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
 `assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. See the question above.
 
+## Skyshard Arcanaeum (2026-12-23)
+
+**Open question before publishing (`?`)**: three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game
+or its DLC, in its own textures. See the question [above](#decoration-themes-2026-12-22).
+
+| Model | Shape it is cut from | Used for |
+|---|---|---|
+| `Entry` | `winterholdtowerintwall10.nif` (Skyrim) | the wall of the tower with an opening to the hall |
+| `Sill` | `seruinshallbg1way01.nif` (Dawnguard) | the floor between the hall and the tower |
+| `ShardSpot` | `soulgempiece02.nif` (Skyrim) | the dull splinter of a Skyshard still to be found |
+
+The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the player's own files.
+
 ## Nexus settings for a future page
 
 To fill in when the page exists: third-party content (yes, with permission), re-upload not
