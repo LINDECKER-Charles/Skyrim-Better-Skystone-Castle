@@ -24,13 +24,13 @@ static class GatheringChecks
                 if (ours.Contains(global.ModKey) && !held.Contains(global)) report.Problem($"{package} waits for {global}, which no script sets");
     }
 
-    /// <summary>Scripts of the placed references and of the aliases of our plugins.</summary>
+    /// <summary>Scripts of the placed references, of the quests and of their aliases in our plugins.</summary>
     static IEnumerable<IScriptEntryGetter> Scripts(PluginSet plugins) => plugins.Ours.SelectMany(m => m.EnumerateMajorRecords()).SelectMany(ScriptsOf);
 
     static IEnumerable<IScriptEntryGetter> ScriptsOf(IMajorRecordGetter record) => record switch
     {
         IPlacedObjectGetter { VirtualMachineAdapter: { } placed } => placed.Scripts,
-        IQuestGetter { VirtualMachineAdapter: { } quest } => quest.Aliases.SelectMany(a => a.Scripts),
+        IQuestGetter { VirtualMachineAdapter: { } quest } => quest.Scripts.Concat(quest.Aliases.SelectMany(a => a.Scripts)),
         _ => [],
     };
 
