@@ -11,7 +11,7 @@
     {"mesh": "clutter/windcallerhorn01", "at": [0.0, -45.0, 178.0], "scale": 1.7, "detail": 0.82},
     {"mesh": "clutter/quest/ms12whitephialrepaired", "at": [78.67, -45.0, 178.0], "scale": 2, "detail": 0.38},
     {"mesh": "clutter/warhorns/nordwarhorn", "at": [-78.67, -45.0, 256.0], "scale": 1.2, "detail": 0.44},
-    {"mesh": "clutter/quest/barenziahsjewelrybox", "at": [0.0, -45.0, 256.0], "scale": 2.2, "detail": 0.37},
+    {"mesh": "clutter/common/strongbox01", "at": [0.0, -45.0, 256.0], "scale": 1.3, "detail": 0.31},
     {"mesh": "clutter/warhorns/imperialwarhorn", "at": [78.67, -45.0, 256.0], "scale": 0.9, "detail": 0.61}
   ],
   "flats": [

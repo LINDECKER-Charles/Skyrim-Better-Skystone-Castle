@@ -3,7 +3,7 @@
   "parts": [
     {"mesh": "dlc02/armor/nordiccarved/nordiccarvedbootsm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.16},
     {"mesh": "dlc02/armor/nordiccarved/nordiccarvedglovesm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.13},
-    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedcuirassm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.16},
+    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedcuirassm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.14},
     {"mesh": "dlc02/armor/nordiccarved/nordiccarvedhelmetm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.4}
   ],
   "flats": [
