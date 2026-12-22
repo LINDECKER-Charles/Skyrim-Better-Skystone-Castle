@@ -9,7 +9,9 @@ namespace CastleAudit;
 /// the other collections (<see cref="CollectionChecks"/>).</summary>
 sealed class UniqueChecks
 {
-    const string VaultScript = "BSC_UniqueVault", Vaults = "BSC_UniqueVaults", Guards = "BSC_UniqueQuestItems";
+    public const string VaultScript = "BSC_UniqueVault";
+
+    const string Vaults = "BSC_UniqueVaults", Guards = "BSC_UniqueQuestItems";
 
     /// What the scripts look up by number, and the name of the record that must be there.
     static readonly IReadOnlyList<(string Script, string[] Records)> LookedUp =

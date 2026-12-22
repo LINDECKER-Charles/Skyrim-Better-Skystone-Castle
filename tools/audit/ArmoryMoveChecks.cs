@@ -49,7 +49,7 @@ static class ArmoryMoveChecks
         foreach (var pair in kept.Chunk(2).Where(p => p.Length == 2))
             if (!placed.TryGetValue(pair[0], out var piece) || !placed.TryGetValue(pair[1], out var spot)) report.Problem($"{ArmoryMoveWriter.KeptName}: {pair[0]} or its marker {pair[1]} is not in the room");
             else if ((piece.Placement.Position - spot.Placement.Position).Magnitude > Near) report.Problem($"{piece} is not where its marker {pair[1]} would bring it back");
-        foreach (var piece in placed.Values.Where(p => !Has(p, StartsDisabled) && Holds(p) && !kept.Where((_, i) => i % 2 == 0).Contains(p.FormKey)))
+        foreach (var piece in placed.Values.Where(p => !Has(p, StartsDisabled) && Holds(p) && !HasOwnMarker(p) && !kept.Where((_, i) => i % 2 == 0).Contains(p.FormKey)))
             report.Problem($"{piece} has no marker in {ArmoryMoveWriter.KeptName}: a save may show it where the former room had it");
         report.Note($"{retired.Count} references of the former Deep Armory are emptied into one chest, {kept.Count / 2} are brought to their new place");
 
@@ -59,6 +59,9 @@ static class ArmoryMoveChecks
             if (list == null || Value(mover, property) != list.FormKey) report.Problem($"{mover}: {property} is not {name}");
             return ListOf(plugins.Main, name);
         }
+
+        // The chests of the unique items are new, and each one goes to the marker that it is linked to.
+        bool HasOwnMarker(IPlacedGetter piece) => piece is IPlacedObjectGetter o && o.Script(UniqueChecks.VaultScript) != null;
 
         bool Holds(IPlacedGetter piece) => piece switch
         {
