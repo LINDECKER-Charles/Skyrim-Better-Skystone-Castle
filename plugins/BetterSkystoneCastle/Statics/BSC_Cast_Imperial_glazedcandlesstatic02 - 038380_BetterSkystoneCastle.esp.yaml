@@ -1,0 +1,15 @@
+FormKey: 038380:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_glazedcandlesstatic02
+ObjectBounds:
+  First: -16, -16, 0
+  Second: 16, 16, 15
+Model:
+  File: clutter\glazedcandlesstatic02.nif
+  AlternateTextures:
+  - Name: GlazedCandlesStatic02:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: GlazedCandlesStatic02:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

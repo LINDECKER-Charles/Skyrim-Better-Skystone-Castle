@@ -1,0 +1,12 @@
+FormKey: 0383AF:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_vinemaple01
+ObjectBounds:
+  First: -109, -92, -13
+  Second: 109, 134, 155
+Model:
+  File: landscape\plants\vinemaple01.nif
+  AlternateTextures:
+  - Name: L1_VineMaple01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

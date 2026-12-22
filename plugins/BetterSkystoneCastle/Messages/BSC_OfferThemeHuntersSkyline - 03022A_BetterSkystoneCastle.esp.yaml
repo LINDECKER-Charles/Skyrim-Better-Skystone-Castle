@@ -1,0 +1,25 @@
+FormKey: 03022A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersSkyline
+Description:
+  TargetLanguage: English
+  Value: >-
+    Dragon bones and great fires on the towers and along the road, seen from afar.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Skulls on the towers
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

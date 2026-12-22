@@ -77,12 +77,81 @@ public class SceneryExteriorTests
     [Fact]
     public void The_arrival_of_a_door_and_the_perch_of_a_dragon_stay_clear()
     {
-        world.Castle(ThemedOutside.Perch, ThemedOutside.Free);
+        world.Move(ThemedOutside.Perch, ThemedOutside.Free);
         world.Place(world.Block("block", Small, 200), ThemedOutside.Free + new Vector3(200, 0, 0));
         world.Place(world.Block("wall", Small, 200), ThemedOutside.North + new Vector3(0, 60, 0));
         var problems = world.Problems();
         Assert.Contains(problems, p => p.Contains("stands in the perch of a dragon"));
         Assert.Contains(problems, p => p.Contains("stands in the arrival of a door"));
+    }
+
+    /// <summary>All the doors lie inside the walls: only the ends of the ways tell that the gate is closed.</summary>
+    [Fact]
+    public void A_box_may_not_close_the_gate_from_the_road()
+    {
+        var (road, passage) = (End("the ground before the gate"), End("the passage of the gate"));
+        world.Walk(passage, road with { X = passage.X });
+        var middle = new Vector3(road.X, -23600, ThemedOutside.Ground);
+        world.Place(world.Block("wall", new(10, 10, 0), 30), ThemedOutside.Free);
+        world.Cut(middle, new(60, 60, 1200));
+        Assert.Empty(world.Problems());
+        world.Cut(middle, new(200, 60, 1200));
+        Assert.Contains(world.Problems(), p => p.Contains("no longer walk from the ground before the gate") && p.Contains("to the passage of the gate"));
+
+        static Vector3 End(string name) => ExteriorCheck.Ends.Single(e => e.Name == name).At;
+    }
+
+    [Fact]
+    public void A_box_may_not_cover_a_door()
+    {
+        world.Place(world.Block("block", Small, 200), ThemedOutside.Free);
+        world.Cut(ThemedOutside.South, new(400, 400, 400));
+        Assert.Contains(world.Problems(), p => p.Contains("people can no longer stand at the door"));
+    }
+
+    [Fact]
+    public void Nothing_stands_where_a_guard_does()
+    {
+        foreach (var post in ExteriorCheck.Places.Where(p => p.Name.Contains("guard")).Select(p => p.Reference))
+        {
+            var outside = new ThemedOutside();
+            outside.Place(outside.Block("block", Small, 200), ThemedOutside.Free);
+            outside.Move(post, ThemedOutside.Free + new Vector3(110, 0, 0));
+            Assert.Empty(outside.Problems());
+            outside.Move(post, ThemedOutside.Free + new Vector3(60, 0, 0));
+            Assert.Contains(outside.Problems(), p => p.Contains("stands in the post of a guard"));
+        }
+    }
+
+    [Fact]
+    public void A_place_or_an_end_that_the_castle_no_longer_has_is_told()
+    {
+        world.Place(world.Block("block", Small, 200), ThemedOutside.Free);
+        world.Forget(ThemedOutside.Perch);
+        world.Close();
+        var problems = world.Problems();
+        Assert.Contains(problems, p => p.Contains($"[{ThemedOutside.Perch}] is not found"));
+        Assert.Equal(ExteriorCheck.Ends.Count, problems.Count(p => p.Contains("is on no way")));
+    }
+
+    [Fact]
+    public void The_camp_of_another_mod_stays_clear()
+    {
+        world.Place(world.Block("block", Small, 200), new(-9500, -21600, ThemedOutside.Ground));
+        Assert.Contains(world.Problems(), p => p.Contains("stands in the camp of Lord's Mail"));
+    }
+
+    [Fact]
+    public void A_large_piece_over_the_walls_that_is_not_drawn_from_afar_is_told()
+    {
+        var tower = ThemedOutside.Free with { Z = -4338 };
+        var block = world.Block("block", Small, 200);
+        world.Place(block, ThemedOutside.Free);
+        world.Place(block, tower, far: true);
+        world.Place(world.Block("wall", Small, 100), tower);
+        Assert.Empty(world.OnlyNear());
+        world.Place(block, tower);
+        Assert.Contains("rises to -4138", Assert.Single(world.OnlyNear()));
     }
 
     [Theory]
@@ -93,6 +162,30 @@ public class SceneryExteriorTests
         var cube = Solid.Box(new(-30, -30, 0), new(30, 30, 200)).ToArray();
         world.Place(world.Room.Static("fine", ThemedRoom.Mesh(Enumerable.Repeat(cube, cubes).SelectMany(c => c).ToArray())), ThemedOutside.Free, far: true);
         Assert.Equal(refused, world.Problems().Any(p => p.Contains($"drawn from afar with {cubes * 12} triangles")));
+    }
+
+    [Fact]
+    public void Few_pieces_are_drawn_from_afar()
+    {
+        var block = world.Block("block", Small, 200);
+        for (int i = 0; i < ExteriorCheck.MostFar; i++) world.Place(block, ThemedOutside.Free + new Vector3(0, 0, i * 1000), far: true);
+        Assert.DoesNotContain(world.Problems(), p => p.Contains("pieces drawn from afar"));
+        world.Place(block, ThemedOutside.Free - new Vector3(0, 0, 1000), far: true);
+        Assert.Contains(world.Problems(), p => p.Contains($"{ExteriorCheck.MostFar + 1} pieces drawn from afar, more than {ExteriorCheck.MostFar}"));
+    }
+
+    [Fact]
+    public void Too_many_triangles_go_over_the_budget()
+    {
+        // A glow is drawn like the rest, and holds nothing: the judge has no other work with it.
+        const int Triangles = 12_500;
+        var block = ThemedRoom.Mesh(Solid.Box(new(-30, -30, 0), new(30, 30, 200)).ToArray());
+        var glow = ThemedRoom.Mesh(new Vector3[3 * (Triangles - 12)]).Parts[0] with { IsGlow = true };
+        var fine = world.Room.Static("fine", block with { Parts = [.. block.Parts, glow] });
+        for (int i = 0; i < ExteriorCheck.MostNearTriangles / Triangles; i++) world.Place(fine, ThemedOutside.Free + new Vector3(0, 0, i * 1000));
+        Assert.DoesNotContain(world.Problems(), p => p.Contains("triangles, more than"));
+        world.Place(fine, ThemedOutside.Free - new Vector3(0, 0, 1000));
+        Assert.Contains(world.Problems(), p => p.Contains($"triangles, more than {ExteriorCheck.MostNearTriangles}"));
     }
 
     [Fact]

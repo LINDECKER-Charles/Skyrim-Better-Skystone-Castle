@@ -4171,9 +4171,6 @@ Temporary:
     Unknown: 0.15
     Type: Box
   CollisionLayer: 12
-  EnableParent:
-    Reference: 938EE8:SkystoneCastle.esp
-    Unknown: 0x000000
   Placement:
     Position: -1, -3660, -357.5
 - MutagenObjectType: PlacedObject

@@ -26,9 +26,9 @@
   its constellation and the ring of its capital light up in its colour, and a beam joins the capital to its place in the sky. *Whole*, all of
   them: a second outline on the map, a wider beam, bright lines and a halo around every star.
 - **Travel**: *Travel to* a capital, or *Travel to Skyshard near Riverside Shack* on the crystal of a found Skyshard, takes the player there, for
-  free, after a question. It is refused in a fight or with too heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
+  free, after a question that names the place: crystals stand close together. It is refused in a fight or with too heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
 - **Way back**: a star waits beside the place of arrival, *Return to Skyshard Observatory*. It stays there until it is used or until the next
-  journey; there is only one. It has the same rules.
+  journey; there is only one. It has the same rules. The followers who stand around come back with the player, except those told to wait.
 - A Dwemer stand at the entrance of the room: *Consult* gives the count of Skyshards found, explains the map, the constellations and the journeys, and
   checks every Skyshard again. Its cyan lights are the only thing that shows before the room lights up.
 
@@ -36,7 +36,7 @@
 
 - **Built against the ESL version of the plugin** from [Skyshards - Tweaks and ESLed](https://www.nexusmods.com/skyrimspecialedition/mods/115820) (WhereDeadAngelsLie). Its FormIDs differ from the original plugin: with the original one, this patch points to the wrong records. A second build is needed to support it.
 - **Everything shown is ours or vanilla.** `assets/charts/Skyrim.json` holds the borders, drawn by hand over the relief of the game, the names, colours and
-  places. `tools/containers` makes 68 models and 6 pictures of it at build time, reading the land from `Skyrim.esm`; the landmarks are
+  places. `tools/containers` makes 69 models and 6 pictures of it at build time, reading the land from `Skyrim.esm`; the landmarks are
   the distant models of the base game with their own textures. See [tools/containers](../../tools/containers/README.md#charts).
 - The map, the sky chart, the dome of stars and the capitals are in `BetterSkystoneCastle.esp`; the constellations are in the patch. Without this
   patch the room lights up with its map, its sky and its journeys, and no Skyshard.
@@ -49,6 +49,9 @@
   Skyshard. Each one was chosen on the navigation mesh of the base game and its DLC, or on the ledge of the Skyshard where nobody walks, then checked with rays
   against the land and the collision of what stands there: land or a static that no quest hides under the feet, room for the body and for the star, out of the water, the Skyshard in
   view (all but that near Pinewatch, hidden by a rock). A mod that changes the land there is not taken into account.
+- **`tools/test.ps1` does not read the ground of the landings**: it only checks how far each one is from its Skyshard, its height, the way it faces and its
+  flags. After moving one by hand, look at it in the Creation Kit: feet on the land or on a static without enable parent; room for the body, and for the
+  star 130 units away, 35 degrees to the right; no hole on the way to the star; no drop of more than 250 units within 120, unless there is no other place.
 - The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
 - The preview of the Collection Hall lights every crystal; only those in the list of absorbed Skyshards travel.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
@@ -65,7 +68,7 @@
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
 - The room keeps what the player asked for in the save: a save made in the lit room, porch included, loads lit.
 - Not seen in game yet: only drawn by our own renderer. Unchecked: the brightness of the lights with the image space of the room, pointing at the crystals,
-  every journey and landing, the star of the way back, the followers on the way out (nothing of ours brings them along on the way back),
+  every journey and landing, the star of the way back, the followers (`Game.FastTravel` brings them on the way out, `BSC_Travel.MovePartyTo` on the way back),
   the porch light and the timing of the lighting. Also to check: a map refreshed right after the room lights up reads the state of its marker, which the game may
   not have switched yet.
 - The author asks not to extract the BSA of the mod: this patch does not need it.

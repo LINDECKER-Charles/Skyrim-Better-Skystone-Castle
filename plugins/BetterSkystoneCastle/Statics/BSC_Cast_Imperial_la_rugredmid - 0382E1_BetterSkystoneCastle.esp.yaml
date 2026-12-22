@@ -1,0 +1,15 @@
+FormKey: 0382E1:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_la_rugredmid
+ObjectBounds:
+  First: -120, -128, 0
+  Second: 120, 128, 2
+Model:
+  File: lazz\darkfox127 resources\rugs\k13ran64\la_rugredmid.nif
+  AlternateTextures:
+  - Name: WRCastleRugDMid01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRCastleRugDMid01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,18 @@
+FormKey: 00104A:BetterSkystoneCastle.esp
+EditorID: BSC_SkyReturnConfirm
+Description:
+  TargetLanguage: English
+  Value: This star can carry me back to the observatory at once. Shall I go?
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Travel
+- Text:
+    TargetLanguage: English
+    Value: Stay

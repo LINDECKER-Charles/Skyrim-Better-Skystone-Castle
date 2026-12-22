@@ -19,6 +19,9 @@ sealed class WayMap(IReadOnlyList<Vector3[]> ways, IReadOnlyList<WayMap.Place> p
     /// Distance between the points looked at, the highest step from one to the next, and the height at which a box is met.
     const float Grid = 32, Climb = 40, Low = 24;
 
+    /// <summary>Whether a place lies on a way at all, or a little beside it.</summary>
+    public bool Holds(Place place) => Islands(ways, [place], [], HalfWidth)[0] >= 0;
+
     /// <summary>Places that people could walk between, and no longer can once the ways are cut.</summary>
     /// <param name="margin">Half the width that a way must keep. Places that no way so wide joined before are left out.</param>
     public IEnumerable<string> Closed(IReadOnlyList<Cut> cuts, float margin = HalfWidth)

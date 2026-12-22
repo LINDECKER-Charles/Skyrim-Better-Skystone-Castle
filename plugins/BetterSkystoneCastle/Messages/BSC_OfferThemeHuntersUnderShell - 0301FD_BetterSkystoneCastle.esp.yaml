@@ -1,0 +1,25 @@
+FormKey: 0301FD:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersUnderShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Underkeep takes the look of the barrows where the dragon priests sleep.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Barrow halls
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

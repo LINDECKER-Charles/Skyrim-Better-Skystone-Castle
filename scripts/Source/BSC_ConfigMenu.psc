@@ -100,7 +100,7 @@ Event OnOptionHighlight(Int a_option)
 	If a_option == StatusOption
 		SetInfoText("Large changes start when the menu closes. Messages then say how far they are. Around you, in the castle, the screen may go dark for some seconds: the game goes on, stay where you are.")
 	ElseIf a_option == BathOption
-		SetInfoText("Ticked: whoever bathes in the castle undresses for it, you included, and dresses again afterwards. Clear it to keep everyone dressed.")
+		SetInfoText("Ticked: you undress when you step into the bath of the Dining Hall, and dress again when you leave it. Clear it to keep your clothes on. The other people of the castle undress in its baths either way.")
 	ElseIf a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption

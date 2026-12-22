@@ -1,0 +1,18 @@
+FormKey: 001061:BetterSkystoneCastle.esp
+EditorID: BSC_SkyConfirmThePale
+Description:
+  TargetLanguage: English
+  Value: The stars can carry me to Dawnstar at once. Shall I go?
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Travel
+- Text:
+    TargetLanguage: English
+    Value: Stay

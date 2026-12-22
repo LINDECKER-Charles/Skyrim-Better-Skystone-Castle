@@ -34,7 +34,7 @@
       "colour": [255, 74, 88],
       "outline": ["oHaa", "-HaaHja", "-HaaRea"],
       "titleAt": [-110100, 103100],
-      "capital": {"name": "Solitude", "at": [-64943, 104648], "nameAt": 300, "model": [{"mesh": "architecture/solitude/sbluepalace_lod", "turn": 270, "at": [0, 0], "size": 1}]},
+      "capital": {"name": "Solitude", "at": [-64943, 104648], "nameAt": 335, "model": [{"mesh": "architecture/solitude/sbluepalace_lod", "turn": 270, "at": [0, 0], "size": 1}]},
       "shards": [[-145188, 104352], [-69749, 111960], [-125755, 90848], [-90909, 126409], [-148886, 85016], [-69636, 134848], [-115182, 115474], [-96494, 99676]]
     },
     {
@@ -52,7 +52,7 @@
       "colour": [222, 232, 255],
       "outline": ["HjaPal", "oPal", "-PalWin", "-PalEas", "-PalWhi"],
       "titleAt": [33900, 50300],
-      "capital": {"name": "Dawnstar", "at": [30808, 106138], "nameAt": 270, "model": [{"mesh": "lod/ships/shiplarge01_lod", "turn": 90, "at": [0, 0], "size": 1}]},
+      "capital": {"name": "Dawnstar", "at": [30808, 106138], "nameAt": 300, "model": [{"mesh": "lod/ships/shiplarge01_lod", "turn": 90, "at": [0, 0], "size": 1}]},
       "shards": [[21590, 66892], [51514, 35757], [-12935, 92652], [62424, 8992], [17617, 92691], [75657, 47852], [18058, 45513], [25336, 25932], [76378, 27952], [10872, 26507]]
     },
     {
@@ -79,7 +79,7 @@
       "colour": [255, 196, 66],
       "outline": ["HjaWhi", "PalWhi", "WhiEas", "WhiRif", "WhiFal", "-WhiRea"],
       "titleAt": [-38100, -5700],
-      "capital": {"name": "Whiterun", "at": [19855, -7423], "nameAt": 190, "model": [{"mesh": "lod/whiterun/wrcastlemainbuilding01lod_lod", "turn": 0, "at": [0, 0], "size": 1}]},
+      "capital": {"name": "Whiterun", "at": [19855, -7423], "nameAt": 180, "model": [{"mesh": "lod/whiterun/wrcastlemainbuilding01lod_lod", "turn": 0, "at": [0, 0], "size": 1}]},
       "shards": [[-799, -28171], [-52910, -14972], [-470, 217], [-11963, -48978], [34107, -23146], [-39771, 6668], [-67277, -24460], [30421, 5883], [-79770, 10507], [54271, -52577], [-87059, -15700], [49863, -17458], [-105639, 13180], [20926, -50003], [-92960, 18350], [19397, -10347], [-62845, 10376], [-16884, 18378]]
     },
     {

@@ -91,6 +91,29 @@ public class AuditTests
         Finds("BSC_Castle looks up 7992BB:SkystoneCastle.esp, which does not exist");
     }
 
+    /// The patch of the Skyshards is not among the plugins of these tests: only its name can be checked.
+    [Theory]
+    [InlineData("BetterSkystoneCastle-Skyshards.esp", 0)]
+    [InlineData("BetterSkystoneCastle-Skyshard.esp", 2)]
+    public void A_patch_of_ours_with_a_misspelled_name(string name, int problems)
+    {
+        string root = Directory.CreateTempSubdirectory("bsc-patch-").FullName, scripts = Path.Combine(root, "scripts", "Source");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "plugins", "BetterSkystoneCastle-Skyshards"));
+            Directory.CreateDirectory(scripts);
+            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc"))
+                File.WriteAllText(Path.Combine(scripts, Path.GetFileName(file)), File.ReadAllText(file).Replace("BetterSkystoneCastle-Skyshards.esp", name));
+            var report = Audit.Run(new PluginSet(castle.Plugins.Take(2).ToList(), castle.Plugins.Skip(2).ToList(), new ScriptSources(scripts)), MiniCastle.Sorted);
+            Assert.Equal(problems, report.Problems.Count(p => p.StartsWith("BSC_SkyshardMap looks up") && p.EndsWith("no plugin of ours has that name")));
+            Assert.Equal(problems == 0, report.Notes.Any(n => n.Contains(name) && n.Contains("not checked")));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
     [Fact]
     public void A_property_the_script_does_not_have()
     {
@@ -646,6 +669,14 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_star_in_the_colour_of_another_hold()
+    {
+        castle.ShardTwin.Base.SetTo(castle.ShardDim.Base.FormKey);
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("shows the model crystal, not that of Yard");
+    }
+
+    [Fact]
     public void A_shard_light_that_starts_shown()
     {
         castle.ShardLight.MajorRecordFlagsRaw &= ~0x800;
@@ -678,6 +709,14 @@ public class AuditTests
     {
         MiniCastle.Give(Crystal, "ConfirmMessage", FormKey.Null);
         Finds("BSC_ShardTravel is not given its ConfirmMessage");
+    }
+
+    [Fact]
+    public void A_journey_that_asks_without_a_place()
+    {
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_SkyTravelConfirm").Description = "Shall I go?";
+        Finds("does not say that the journey leads to Skyshard 1");
+        Finds("does not say that the journey leads to Yard");
     }
 
     [Fact]

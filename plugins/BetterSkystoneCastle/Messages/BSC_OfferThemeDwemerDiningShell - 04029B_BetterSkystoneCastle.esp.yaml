@@ -1,0 +1,25 @@
+FormKey: 04029B:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerDiningShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The dining hall, the library, the kitchen, the pool and the guest rooms in stone and brass.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Refectories of the Deep Elves
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

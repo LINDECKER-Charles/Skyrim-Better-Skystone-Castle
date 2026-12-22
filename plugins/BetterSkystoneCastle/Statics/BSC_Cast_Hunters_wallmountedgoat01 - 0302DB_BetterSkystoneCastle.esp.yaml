@@ -1,0 +1,18 @@
+FormKey: 0302DB:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedgoat01
+ObjectBounds:
+  First: -31, -49, -36
+  Second: 24, 1, 38
+Model:
+  File: clutter\deadanimals\wallmountedgoat01.nif
+  AlternateTextures:
+  - Name: Goat01Posed:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Goat01Posed:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WallMountedGoat01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

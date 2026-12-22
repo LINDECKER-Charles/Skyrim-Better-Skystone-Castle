@@ -43,6 +43,30 @@ public class ExteriorTests
         (int, FormKey) Kept(PlacedObject placed) => (placed.MajorRecordFlagsRaw, world.HomeOf(placed));
     }
 
+    /// <summary>The roof 055126 starts 768 over its origin: on the back tower, the origin is far under the roof of the tower.</summary>
+    [Fact]
+    public void A_piece_is_judged_from_where_it_stands_not_from_its_origin()
+    {
+        P3Float tower = new(-12118, -28402, -3764), foot = new(0, 0, 768);
+        Assert.Equal(Persistent | Exterior.FullLod, world.Place("roof", MiniWorld.Dome, tower - foot).MajorRecordFlagsRaw);
+        // Hung by its top, the origin over the walls and the piece in the courtyard.
+        Assert.Equal(0, world.Place("low", MiniWorld.Dome, MiniWorld.Court - foot).MajorRecordFlagsRaw);
+        // Upside down, the same model hangs under its origin.
+        var turned = world.Builder.Place(world.Builder.OwnCell(Exterior.World), "turned", MiniWorld.Dome, tower + new P3Float(0, 0, 1088), new(MathF.PI, 0, 0));
+        Assert.Equal(Persistent | Exterior.FullLod, turned.MajorRecordFlagsRaw);
+    }
+
+    [Fact]
+    public void A_piece_named_by_its_model_has_its_size()
+    {
+        Assert.Equal(Persistent | Exterior.FullLod, world.Place("giant", @"BSC\Giant.nif", MiniWorld.Roof).MajorRecordFlagsRaw);
+        Assert.Equal(0, world.Place("prop", @"BSC\Prop.nif", MiniWorld.Roof).MajorRecordFlagsRaw);
+        world.Place("court", @"BSC\Giant.nif", MiniWorld.Court);
+        Assert.Equal(1, world.Builder.CutWays().Outside);
+        var cut = world.Main.EnumerateMajorRecords<IPlacedObjectGetter>().Single(p => p.CollisionLayer == (uint)BoxLayer.Path);
+        Assert.Equal(new P3Float(120 + 32, 80 + 32, 300 + 96), cut.Primitive.Bounds);
+    }
+
     [Fact]
     public void What_is_asked_to_be_persistent_stays_in_the_persistent_cell()
     {

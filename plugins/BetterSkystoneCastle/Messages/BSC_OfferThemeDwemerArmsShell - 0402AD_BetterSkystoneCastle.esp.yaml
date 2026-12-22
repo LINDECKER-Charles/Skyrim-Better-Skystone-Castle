@@ -1,0 +1,25 @@
+FormKey: 0402AD:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerArmsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The forge, the galleries of arms and the deep armory as a workshop of automatons.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Animunculory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

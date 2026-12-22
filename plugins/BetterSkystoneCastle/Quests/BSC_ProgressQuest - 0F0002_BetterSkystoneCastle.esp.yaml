@@ -1,0 +1,14 @@
+FormKey: 0F0002:BetterSkystoneCastle.esp
+EditorID: BSC_ProgressQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Progress
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Progress of the works of Skystone Castle
+Flags:
+- StartGameEnabled
+- 0x10
+QuestFormVersion: 0
+NextAliasID: 0
