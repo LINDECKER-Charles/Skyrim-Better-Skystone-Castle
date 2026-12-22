@@ -91,6 +91,7 @@
   "architecture\\winterhold\\winterholdtowerintfloor02.nif": [{"name":"WinterholdTowerIntFloor02:9","texture":"dirt01"}],
   "architecture\\winterhold\\winterholdtowerwell01.nif": [{"name":"WinterholdTowerWell01:0","texture":"winterholdwall01"},{"name":"WinterholdTowerWell01:1","texture":"winterholdwall02"},{"name":"WinterholdTowerWell01:4","texture":"winterholdfloor02"}],
   "architecture\\winterhold\\winterholdtowerwell02.nif": [{"name":"WinterholdTowerWell02:0","texture":"winterholdwall01"},{"name":"WinterholdTowerWell02:1","texture":"winterholdwall02"},{"name":"WinterholdTowerWell02:4","texture":"winterholdfloor02"}],
+  "bsc\\containers\\hubfloor.nif": [{"name":"DIntRCenter01:2 0","texture":"dfloor01"},{"name":"DIntRCenter01:3 1","texture":"dfloor02"},{"name":"DIntRCenter01:5 2","texture":"dceiling"}],
   "bsc\\deep\\arm.nif": [{"name":"Flat 0","texture":"castlefloorstone03"},{"name":"Flat 1","texture":"castlestairstone01"},{"name":"Flat 2","texture":"castlewallstone01"},{"name":"Flat 3","texture":"castlewallstone02"}],
   "bsc\\deep\\bridge.nif": [{"name":"Flat 0","texture":"castlefloorstone03"},{"name":"Flat 1","texture":"castlewallstone01"},{"name":"Flat 2","texture":"castlewallstone02"}],
   "bsc\\deep\\galleryfront.nif": [{"name":"Flat 0","texture":"castlewallstone01"},{"name":"Flat 1","texture":"castlewallstone02"},{"name":"Flat 2","texture":"castlefloorstone03"}],
