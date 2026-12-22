@@ -107,9 +107,10 @@ sealed class ShellWriter
     FormKey Dressed(PluginBuilder scope, Themes.Theme theme, ThemePlanner.Reshelled shell, CastleDecorWriter.Wall wall)
     {
         var original = wall.Base;
-        string palettes = string.Join("+", shell.Palettes);
+        var coat = shell.PalettesOf(wall);
+        string palettes = string.Join("+", coat);
         if (statics.TryGetValue((theme.Key, palettes, original.FormKey), out var known)) return known;
-        var changes = planner.SkinsOf(theme, shell.Palettes, original);
+        var changes = planner.SkinsOf(theme, coat, original);
         if (changes.All(c => c == null)) return statics[(theme.Key, palettes, original.FormKey)] = original.FormKey;
 
         var dressed = original.Duplicate(scope.Key($"stat:shell:{palettes}:{original.FormKey}"));

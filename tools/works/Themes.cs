@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using Noggog;
 
 namespace CastleWorks;
 
@@ -106,7 +107,18 @@ static class Themes
     /// <param name="Zones">Zone expressions.</param>
     /// <param name="Palettes">Names among the theme's palettes. The first one that says something of a texture decides.</param>
     /// <param name="Note">For the authors: lights, shaders. Never written in the plugin.</param>
-    public record ReshellRule(string[] Zones, string[] Palettes, string Note = null);
+    /// <param name="Above">Only the walls whose origin lies at this height of the cell, or higher.</param>
+    /// <param name="Below">Only the walls whose origin lies under this height of the cell.</param>
+    /// <param name="Box">Only the walls whose origin lies in this box of the cell, <c>[x0, y0, z0, x1, y1, z1]</c>, from inclusive to exclusive.</param>
+    /// <remarks>An element may have several rules for a zone: the first one whose limits hold a wall dresses it, and the one without limits, wherever
+    /// it stands, takes the rest. What no rule holds keeps its look.</remarks>
+    public record ReshellRule(string[] Zones, string[] Palettes, string Note = null, float? Above = null, float? Below = null, float[] Box = null)
+    {
+        public bool IsLimited => Above != null || Below != null || Box != null;
+
+        public bool Holds(P3Float at) => at.Z >= (Above ?? float.MinValue) && at.Z < (Below ?? float.MaxValue)
+            && (Box == null || (at.X >= Box[0] && at.X < Box[3] && at.Y >= Box[1] && at.Y < Box[4] && at.Z >= Box[2] && at.Z < Box[5]));
+    }
 
     /// <summary>Dresses the walls of the castle again as they are seen from outside, all of them at once: a part alone would show a seam on every tower.
     /// Left out, with a note, when <see cref="Exterior.DressesWalls"/> is off.</summary>
@@ -230,7 +242,12 @@ static class Themes
             Require(!string.IsNullOrWhiteSpace(rule.To) && (rule.Refs is { Length: > 0 }) != (rule.Base != null || rule.Zones != null)
                 && (rule.Refs != null || (rule.Base != null && rule.Zones != null)), $"{at}: a relight needs \"to\", and either \"base\" with \"zones\" or \"refs\"");
         foreach (var rule in element.Reshell ?? [])
+        {
             Require(AreNamed(rule.Zones) && AreNamed(rule.Palettes), $"{at}: a reshell needs zones and palettes");
+            Require((rule.Above ?? float.MinValue) < (rule.Below ?? float.MaxValue), $"{at}: a reshell above {rule.Above} and below {rule.Below} holds nothing");
+            Require(rule.Box == null || (rule.Box.Length == 6 && rule.Box[0] < rule.Box[3] && rule.Box[1] < rule.Box[4] && rule.Box[2] < rule.Box[5]),
+                $"{at}: the box of a reshell is [x0, y0, z0, x1, y1, z1], the lower corner first");
+        }
         Require(element.Facade == null || (element.Key == FacadeElement && AreNamed(element.Facade.Palettes)), $"{at}: only the element {FacadeElement} has a facade, with palettes");
         Require(element.Atmosphere == null || element.Key == AtmosphereElement, $"{at}: only the element {AtmosphereElement} gives an atmosphere");
         foreach (var rule in element.Atmosphere ?? [])

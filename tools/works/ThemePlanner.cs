@@ -35,8 +35,20 @@ sealed class ThemePlanner
     public sealed record Relit(CastleDecorWriter.Lamp Light, FormKey Base, float? Radius, float? Fade);
 
     /// <summary>A zone whose architecture an element dresses again.</summary>
+    /// <param name="Coats">The first one that holds a wall dresses it.</param>
+    public sealed record Reshelled(string Zone, IReadOnlyList<Coat> Coats)
+    {
+        public Reshelled(string zone, IReadOnlyList<string> palettes, Themes.ReshellRule limits = null) : this(zone, [new Coat(palettes, limits)]) { }
+
+        /// <summary>The palettes of a wall of the zone. Empty when no coat holds it: its copy then looks as it does.</summary>
+        public IReadOnlyList<string> PalettesOf(CastleDecorWriter.Wall wall) => CoatOf(wall)?.Palettes ?? [];
+
+        public Coat CoatOf(CastleDecorWriter.Wall wall) => Coats.FirstOrDefault(c => c.Limits?.Holds(wall.Reference.Placement.Position) != false);
+    }
+
     /// <param name="Palettes">Names among the palettes of the theme, in their order.</param>
-    public sealed record Reshelled(string Zone, IReadOnlyList<string> Palettes);
+    /// <param name="Limits">The rule whose limits it follows. None for the whole zone.</param>
+    public sealed record Coat(IReadOnlyList<string> Palettes, Themes.ReshellRule Limits = null);
 
     public sealed record NewPiece(Themes.Piece Piece, string Cell, string Zone);
 
@@ -113,7 +125,7 @@ sealed class ThemePlanner
         var plans = themes.Select(t => new ThemePlan(t, t.Elements.Select(e => Plan(t, e)).ToList())).ToList();
         Lights = plans.SelectMany(t => t.Elements).SelectMany(e => e.Relights).Select(r => r.Light).DistinctBy(l => l.FormKey)
             .GroupBy(l => l.Zone).ToDictionary(g => g.Key, g => (IReadOnlyList<CastleDecorWriter.Lamp>)g.OrderBy(l => l.FormKey.ID).ToList());
-        Walls = plans.SelectMany(t => t.Elements.SelectMany(e => e.Shells).SelectMany(s => decor.WallsIn(s.Zone).Where(w => SkinsOf(t.Theme, s.Palettes, w.Base).Any(k => k != null))))
+        Walls = plans.SelectMany(t => t.Elements.SelectMany(e => e.Shells).SelectMany(s => decor.WallsIn(s.Zone).Where(w => SkinsOf(t.Theme, s.PalettesOf(w), w.Base).Any(k => k != null))))
             .DistinctBy(w => w.FormKey).GroupBy(w => w.Zone).ToDictionary(g => g.Key, g => (IReadOnlyList<CastleDecorWriter.Wall>)g.OrderBy(w => w.FormKey.ToString(), StringComparer.Ordinal).ToList());
         foreach (var plan in plans)
         {
@@ -223,7 +235,7 @@ sealed class ThemePlanner
         var relights = Relight(at, element.Relight, except);
         var pieces = element.Pieces.Select(p => Place(at, p)).Where(p => p != null).ToList();
 
-        var shells = element.Reshell.SelectMany(rule => rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Inside(at, z, except)).Distinct().Select(z => new Reshelled(z, rule.Palettes)))
+        var shells = Gathered(at, element.Reshell.SelectMany(rule => rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Inside(at, z, except)).Distinct().Select(z => new Reshelled(z, rule.Palettes, rule))))
             .Concat(Outside(element.Facade)).ToList();
         foreach (var bare in shells.Where(s => decor.WallsIn(s.Zone).Count == 0)) Refuse(at, $"dresses the walls of {bare.Zone}, which has none");
 
@@ -276,6 +288,24 @@ sealed class ThemePlanner
             return [];
         }
         return ThemedIn(Exterior.World).Select(z => new Reshelled(z, facade.Palettes));
+    }
+
+    /// <summary>One shell per zone, with the coats of all the rules that name it: the limited ones in the order of the file, then the one that takes the
+    /// rest. A coat that is left no wall is refused: a height mistyped would change nothing without a word.</summary>
+    List<Reshelled> Gathered(string at, IEnumerable<Reshelled> rules)
+    {
+        var shells = rules.GroupBy(s => s.Zone).Select(g => new Reshelled(g.Key, g.SelectMany(s => s.Coats).OrderBy(c => c.Limits?.IsLimited != true).ToList())).ToList();
+        foreach (var shell in shells.Where(s => s.Coats.Count > 1 || s.Coats[0].Limits?.IsLimited == true))
+        {
+            if (shell.Coats.Count(c => c.Limits?.IsLimited != true) > 1)
+            {
+                Refuse(at, $"dresses the walls of {shell.Zone} twice: only one of its rules may be without limits");
+                continue;
+            }
+            var used = decor.WallsIn(shell.Zone).Select(shell.CoatOf).ToHashSet<Coat>(ReferenceEqualityComparer.Instance);
+            foreach (var idle in shell.Coats.Where(c => !used.Contains(c))) Refuse(at, $"{string.Join("+", idle.Palettes)}: its limits leave it no wall of {shell.Zone}");
+        }
+        return shells;
     }
 
     IEnumerable<string> ThemedIn(string cell) => zones.All.Where(z => z.Cell == cell && z.Themed).Select(z => z.Key);

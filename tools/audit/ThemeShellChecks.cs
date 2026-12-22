@@ -41,6 +41,10 @@ static class ThemeShellChecks
             foreach (var wall in themes.Plugins.Followers[fixture])
                 if (!copies[Spot(themes, wall)].Any(c => IsSameAs(c, wall)))
                     report.Problem($"{member} hides {wall}, a wall of {zone}, and shows no copy of it: the floor or a wall would be missing");
+            // Two textures on one spot would flicker. The castle itself has a few walls twice, and so do their copies.
+            var walls = themes.Plugins.Followers[fixture].ToLookup(w => Spot(themes, w));
+            foreach (var twice in copies.Where(c => c.Count() > walls[c.Key].Count()))
+                report.Problem($"{member} shows {twice.Count()} copies of one wall of {zone}: {string.Join(" and ", twice.Take(3))}");
         }
     }
 
