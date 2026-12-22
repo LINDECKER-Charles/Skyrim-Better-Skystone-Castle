@@ -234,13 +234,13 @@ sealed partial class MeshWriter
     }
 
     /// <summary>The effect shader of the glows and spells: it does not look at the lights of the room.</summary>
-    static void SetEffect(NifFile nif, NiShape shape, string texture, uint secondFlags, float brightness)
+    static void SetEffect(NifFile nif, NiShape shape, string texture, uint secondFlags, float brightness, uint wrap = WrapBoth)
     {
         var header = nif.GetHeader();
         using var shader = new BSEffectShaderProperty
         {
             shaderFlags1 = ZBufferTest, shaderFlags2 = secondFlags,
-            sourceTexture = new NiString(texture), textureClampMode = WrapBoth,
+            sourceTexture = new NiString(texture), textureClampMode = wrap,
             baseColor = new Color4(1, 1, 1, 1), baseColorScale = brightness,
             falloffStartAngle = 1, falloffStopAngle = 1, falloffStartOpacity = 1, falloffStopOpacity = 1,
             uvOffset = new nifly.Vector2(0, 0), uvScale = new nifly.Vector2(1, 1),

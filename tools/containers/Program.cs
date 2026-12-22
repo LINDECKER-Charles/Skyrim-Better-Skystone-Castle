@@ -51,7 +51,7 @@ static class ContainersProgram
                 else
                 {
                     var made = library.Settled(Recipe.Load(recipe), built, meshes);
-                    writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(made, meshes), file, new(made.Imports, made.Turned, made.Hulls, library, Outputs.TexturesOf(built)));
+                    writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(made, meshes), file, new(made.Imports, made.Turned, made.Hangings, made.Domes, made.Hulls, library, Outputs.TexturesOf(built)));
                 }
                 Console.WriteLine($"built {built}");
             });

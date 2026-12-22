@@ -1,0 +1,14 @@
+{
+  "imports": [
+    {"model": "marble_bust_01/marble_bust_01_2k.gltf", "skin": "MarbleSnow", "height": 46, "at": [0, 0, 72], "triangles": 6000, "fallback": "clutter/statues/statuedibella", "bake": {"size": 1024, "inlay": {"skin": "GoldWorn", "under": 83.5, "soft": 0.6}}}
+  ],
+  "turned": [
+    {"profile": [[0, 0], [18.0, 0], [18.0, 8], [0, 8]], "skin": "MarbleGreen", "sides": 4, "flat": true},
+    {"profile": [[15.12, 0], [16.2, 2], [15.12, 4]], "skin": "GoldWorn", "sides": 32, "at": [0, 0, 8], "solid": false},
+    {"profile": [[0, 0], [12.96, 0], [11.88, 36.0], [12.96, 54]], "skin": "MarbleGreen", "sides": 32, "at": [0, 0, 8]},
+    {"profile": [[13.68, 0], [15.12, 2], [13.68, 4]], "skin": "GoldWorn", "sides": 32, "at": [0, 0, 60], "solid": false},
+    {"profile": [[0, 0], [18.0, 0], [18.0, 8], [0, 8]], "skin": "MarbleGreen", "sides": 4, "flat": true, "at": [0, 0, 64], "solid": false}
+  ],
+  "hulls": 1,
+  "material": "Stone"
+}

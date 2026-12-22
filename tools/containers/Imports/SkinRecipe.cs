@@ -24,10 +24,14 @@ namespace CastleContainers;
 /// <param name="Shine">Sharpness of the highlight. Worked out from the roughness when left out.</param>
 /// <param name="Specular">Strength of the highlight.</param>
 /// <param name="GlowStrength">Strength of the glow.</param>
+/// <param name="Flames">The lightest parts of the colour picture give light: the white flames of a chandelier.</param>
+/// <param name="Sky">The pictures are panoramas of the whole sky, made round for a <see cref="Dome"/>.</param>
+/// <param name="Engraving">The colour picture is a print, whose ink becomes metal in a plain ground.</param>
 /// <param name="Inner">A second layer seen through the first: crystal, ice, stained glass, deep polished stone.</param>
 sealed record SkinRecipe(string Colour = null, string Normal = null, bool NormalUp = false, Level Roughness = null, Level Metalness = null, string Occlusion = null, string Glow = null,
     string Opacity = null, float[] Crop = null, string Fallback = null, int Size = 1024, float[] Tint = null, float Tile = 128, string Cubemap = null, float Reflection = 1,
-    float? Shine = null, float Specular = 1, float GlowStrength = 2, Inner Inner = null, float Contrast = 1, int Repeat = 1, bool Upright = false, Pattern Pattern = null)
+    float? Shine = null, float Specular = 1, float GlowStrength = 2, Inner Inner = null, Sky Sky = null, Engraving Engraving = null, Flames Flames = null,
+    float Contrast = 1, int Repeat = 1, bool Upright = false, Pattern Pattern = null)
 {
     public static SkinRecipe Load(string file)
     {
@@ -39,6 +43,9 @@ sealed record SkinRecipe(string Colour = null, string Normal = null, bool Normal
         if (skin.Crop is { } c && (c.Length != 4 || c[0] < 0 || c[1] < 0 || c[2] <= 0 || c[3] <= 0 || c[0] + c[2] > 1.0001f || c[1] + c[3] > 1.0001f)) throw Wrong("\"crop\" needs x, y, width and height, inside the picture that goes from 0 to 1");
         if (skin.Pictures.Any() && skin.Fallback == null) throw Wrong("a material that names pictures needs a \"fallback\", a texture of the base game for who does not have them");
         if (skin.Inner != null && (skin.Inner.Picture == null || skin.Colour == null)) throw Wrong("an inner layer needs a picture, under a material that has a colour picture");
+        if (skin.Sky?.Problem is { } astray) throw Wrong(astray);
+        if (skin.Engraving != null && (skin.Engraving.Problem != null || skin.Colour == null)) throw Wrong(skin.Engraving.Problem ?? "an engraving needs a \"colour\", the print");
+        if (skin.Flames is { } f && (f.Above is not (> 0 and < 1) || f.Tint is { Length: not 3 } || skin.Glow != null || skin.Inner != null)) throw Wrong("\"flames\" need \"above\", between 0 and 1, and three numbers in \"tint\", without a \"glow\" nor an inner layer");
         if (skin.Contrast < 0 || skin.Repeat < 1) throw Wrong("\"contrast\" starts at 0 and \"repeat\", a whole number, at 1");
         if (skin.Pattern is { } drawn && (drawn.Problem != null || skin.Colour == null)) throw Wrong(drawn.Problem ?? "a pattern needs a material that has a colour picture");
         if (skin.Glow != null && skin.Inner != null) throw Wrong("a shape has one shader: it cannot glow and have an inner layer");
@@ -58,6 +65,27 @@ sealed record SkinRecipe(string Colour = null, string Normal = null, bool Normal
 /// <param name="Repeat">How many times it repeats for one of the surface.</param>
 /// <param name="Cover">Share of the surface colour, from 0 to 1, that hides it: alpha of the colour texture.</param>
 sealed record Inner(string Picture, float Depth = 50, float Refraction = 0.3f, float Repeat = 1, float Cover = 0.5f, float[] Tint = null);
+
+/// <summary>The part of the colour picture that gives light by itself.</summary>
+/// <param name="Above">Its darkest channel is above this, from 0 to 1.</param>
+/// <param name="Tint">Colour of the light: red, green, blue. The one of a candle when left out.</param>
+sealed record Flames(float Above, float[] Tint = null)
+{
+    public Vector3 Light(Vector3 colour) => MathF.Min(colour.X, MathF.Min(colour.Y, colour.Z)) < Above ? Vector3.Zero : Tint is { } t ? new(t[0], t[1], t[2]) : new(1, 0.72f, 0.38f);
+}
+
+/// <summary>Turns a print into metal lines in a plain ground.</summary>
+/// <param name="Line">Colour of the metal: red, green, blue.</param>
+/// <param name="Ground">Colour of what lies between the lines.</param>
+/// <param name="Ink">How dark the print is, from 0 to 1, where it is all ink.</param>
+/// <param name="Paper">How light it is where there is no ink.</param>
+sealed record Engraving(float[] Line, float[] Ground, float Ink = 0.35f, float Paper = 0.75f)
+{
+    [JsonIgnore] public string Problem => Line is not { Length: 3 } || Ground is not { Length: 3 } ? "an engraving needs three numbers in \"line\" and in \"ground\"" : Ink >= Paper ? "the \"ink\" of an engraving is darker than its \"paper\"" : null;
+
+    /// <returns>1 in the middle of a line, 0 between them.</returns>
+    public float LineAt(Vector3 print) => Math.Clamp((Paper - Vector3.Dot(print, new(0.3f, 0.59f, 0.11f))) / (Paper - Ink), 0, 1);
+}
 
 /// <summary>A picture, or one number for the whole of it.</summary>
 [JsonConverter(typeof(Reader))]
