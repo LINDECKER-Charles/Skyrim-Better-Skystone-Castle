@@ -88,7 +88,8 @@ pedestals of Hearthfire in marble, ivory and onyx. A patch places these, never t
 and all collections stand on the same stone. A patch needs the main plugin of the same release: with an older one its pedestals are missing.
 Each decoration theme has the same two in its own dress (`0F0102` to `0F0107`). `tools/supports.ps1` places them: a pedestal then follows the
 bare walls of the hall, and one copy per theme that dresses these walls follows them. **After moving, adding or removing a pedestal in the
-Creation Kit, synchronize the patch, then run `tools/supports.ps1`**: the copies join their pedestal. Until it has run, the marble stays in every theme.
+Creation Kit, synchronize the patch, then run `tools/supports.ps1`**: the copies join their pedestal. Until it has run, the marble
+stays in every theme, and `tools/test.ps1` reports it.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
