@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "modular_industrial_pipes_01/modular_industrial_pipes_01_2k.gltf", "skin": "Brass", "height": 256, "triangles": 1000, "only": ["modular_industrial_pipes_01_pipe02"], "fallback": "dungeons/dwemer/pipes/dwepipe1way01"}
-  ],
-  "hulls": 1,
-  "material": "Metal"
-}

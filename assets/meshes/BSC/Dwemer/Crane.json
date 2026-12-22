@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "overhead_crane/overhead_crane_2k.gltf", "skin": "BrassAged", "height": 220, "at": [0, 0, -220], "triangles": 10000, "skins": {"overhead_crane_trim": "IronDark"}, "without": ["overhead_crane_rails"], "fallback": "dungeons/dwemer/clutter/mrkmillgearassembly01"}
-  ],
-  "material": "Metal"
-}

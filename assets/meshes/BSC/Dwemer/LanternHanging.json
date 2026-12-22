@@ -1,5 +1,0 @@
-{
-  "imports": [
-    {"model": "lantern_chandelier_01/lantern_chandelier_01_2k.gltf", "skin": "OwnMetal", "height": 90, "at": [0, 0, -90], "triangles": 4000, "without": ["lantern_chandelier_01_glass"], "fallback": "clutter/candles/candlehornchandelier02"}
-  ]
-}
