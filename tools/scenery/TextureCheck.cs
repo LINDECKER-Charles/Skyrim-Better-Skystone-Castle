@@ -23,7 +23,8 @@ static class TextureCheck
             string path = GameFiles.ModelPath(model.File.GivenPath);
             if (shapes(path) is not { } order)
             {
-                skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
+                if (GameFiles.IsOurs(path)) problems.Add($"{label}: {path} is not built, tools/build.ps1 makes it");
+                else skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
                 continue;
             }
             count++;

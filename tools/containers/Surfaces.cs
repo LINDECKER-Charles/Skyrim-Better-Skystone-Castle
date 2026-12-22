@@ -14,7 +14,8 @@ sealed record Surface(Vector3[] Corners, Vector3 Normal, Vector2[] TextureAt, in
 /// <param name="DoubleSided">Also drawn from behind.</param>
 /// <param name="Skin">Material of assets/materials, instead of a texture of the base game.</param>
 /// <param name="Fit">The texture is shown once, stretched over the whole face: a painting, a tapestry, a window.</param>
-sealed record Flat(float[][] Corners, string Texture = null, string Normals = null, float? Tile = null, float[] Offset = null, bool DoubleSided = false, string Skin = null, bool Fit = false)
+/// <param name="Glass">See-through, with a reflection. An ordinary wall when left out. Not with a skin, whose material decides the shader.</param>
+sealed record Flat(float[][] Corners, string Texture = null, string Normals = null, float? Tile = null, float[] Offset = null, bool DoubleSided = false, string Skin = null, bool Fit = false, GlassLook Glass = null)
 {
     /// <summary>Units covered by one repeat of a texture of the base game, unless the face says otherwise.</summary>
     public const float GameTile = 256;
@@ -28,6 +29,8 @@ sealed record Flat(float[][] Corners, string Texture = null, string Normals = nu
         if (Texture == null == (Skin == null)) throw new InvalidOperationException($"{file}: a flat needs a texture or a skin");
         if (Fit && (Tile != null || Offset != null)) throw new InvalidOperationException($"{file}: a flat that fits its texture has no tile nor offset");
         if (Tile <= 0 || Offset is { Length: not 2 }) throw new InvalidOperationException($"{file}: a flat needs a tile above zero and two numbers in \"offset\"");
+        if (Glass != null && Skin != null) throw new InvalidOperationException($"{file}: a flat is of glass or has a skin, not both");
+        Glass?.Check(file);
         Shape();
     }
 
@@ -50,6 +53,22 @@ sealed record Flat(float[][] Corners, string Texture = null, string Normals = nu
         float tile = Tile ?? usual;
         var (u, v) = Offset is { } o ? (o[0], o[1]) : (0f, 0f);
         return new(corners, normal, flat.Select(p => new Vector2(p.X / tile + u, -p.Y / tile + v)).ToArray(), Polygon.Triangles(flat));
+    }
+}
+
+/// <summary>What makes a flat glass: the shader of the windows and gems of the game, that reflects a picture of the surroundings.</summary>
+/// <param name="Opacity">From 0, invisible, to 1. It belongs to the material, not to the texture.</param>
+/// <param name="Reflection">Cube map of the base game: path under textures, without the extension.</param>
+/// <param name="Repeat">Times the textures are repeated, by the material itself: it goes with the material when that one is copied, unlike the tile of the flat.</param>
+sealed record GlassLook(float Opacity, string Reflection, float Repeat = 1)
+{
+    public string ReflectionPath => TexturePath.Of(Reflection);
+
+    public void Check(string file)
+    {
+        if (Opacity is not (> 0 and < 1)) throw new InvalidOperationException($"{file}: the \"opacity\" of a glass flat goes from 0 to 1, neither of them");
+        if (Reflection == null) throw new InvalidOperationException($"{file}: a glass flat needs a \"reflection\"");
+        if (Repeat <= 0) throw new InvalidOperationException($"{file}: the \"repeat\" of a glass flat must be above zero");
     }
 }
 
