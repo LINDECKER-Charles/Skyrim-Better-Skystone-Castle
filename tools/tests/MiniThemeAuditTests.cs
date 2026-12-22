@@ -1111,6 +1111,87 @@ public class MiniThemeAuditTests
         Finds("0 references carry BSC_ThemeShells");
     }
 
+    [Fact]
+    public void A_zone_that_the_script_would_not_pair()
+    {
+        themes.DressFloor();
+        themes.ShellZones.Items.RemoveAt(1);
+        Finds("BSC_ThemeShells.Zones does not give the castle's own walls");
+    }
+
+    // ---- The walls outside
+
+    [Fact]
+    public void Walls_outside_dressed_again_have_no_problem()
+    {
+        themes.DressOutside();
+        Assert.Empty(themes.Problems());
+    }
+
+    [Fact]
+    public void A_copy_of_a_tower_that_nobody_sees_from_the_road()
+    {
+        themes.DressOutside().Tower.Copy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    [Fact]
+    public void A_copy_drawn_from_afar_whose_original_is_not()
+    {
+        themes.DressOutside().Court.Copy.MajorRecordFlagsRaw |= Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    [Fact]
+    public void Half_of_the_outside_dressed_again()
+    {
+        var court = themes.DressOutside().Court;
+        themes.HallRug.Carries.Items.RemoveAll(i => i.FormKey == court.CopyMarker.FormKey);
+        themes.HallRug.Replaces.Items.RemoveAll(i => i.FormKey == court.Marker.FormKey);
+        Finds("Hunters.HallRug dresses the walls of Skyline and not of Courtyard");
+    }
+
+    [Fact]
+    public void A_door_that_would_go_with_the_walls()
+    {
+        themes.DressOutside().Tower.Wall.TeleportDestination = new TeleportDestination();
+        Finds("is no mere wall");
+    }
+
+    [Fact]
+    public void A_tower_that_the_controller_does_not_know()
+    {
+        var tower = themes.DressOutside().Tower;
+        Fill(tower.Told, tower.Marker.FormKey);
+        Finds("every wall of Skyline that is drawn from afar");
+    }
+
+    [Fact]
+    public void A_cell_of_the_courtyard_without_a_witness()
+    {
+        var (tower, court) = themes.DressOutside();
+        Fill(court.Told, tower.Wall.FormKey);
+        Finds("0 witnesses for the 1 walls of Courtyard in the cell");
+    }
+
+    [Fact]
+    public void Witnesses_that_do_not_go_one_by_one()
+    {
+        var (tower, court) = themes.DressOutside();
+        Fill(tower.CopyTold, court.Copy.FormKey);
+        Finds("the witnesses of BSC_ThemeShell_Hunters_Skyline do not go one by one with those of BSC_Shell_Skyline");
+    }
+
+    [Fact]
+    public void Walls_outside_that_the_script_takes_for_a_room()
+    {
+        themes.DressOutside();
+        themes.ShellsOutside.Items.RemoveAt(0);
+        Finds("BSC_ThemeShells.Outside does not name the walls outside");
+        MiniThemeAudit.Give(themes.Shells, "World", Exterior.PersistentCell);
+        Finds("BSC_ThemeShells.World is not the world of the castle");
+    }
+
     // ---- The air of the rooms
 
     [Fact]
