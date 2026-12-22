@@ -29,6 +29,8 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         if (recipe.Hulls is < 0 or > MostHulls) throw new InvalidOperationException($"{file}: \"hulls\" goes from 0 to {MostHulls}");
         if (recipe.Parts.FirstOrDefault(p => p.Mesh == null || p.At is not { Length: 2 or 3 } || p.Turn is { Length: not 3 }) is { } bad)
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
+        if (recipe.Parts.FirstOrDefault(p => p.Detail is <= 0 or > 1 || p.Own && p.At.Length != 3) is { } odd)
+            throw new InvalidOperationException($"{file}: \"detail\" is a share above 0, up to 1, and a part placed by its own origin needs its height: {odd.Mesh}");
         if (recipe.Collision?.Any(b => b.Length != 6 || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5]) == true)
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
@@ -89,7 +91,9 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="Turn">Degrees around x, then y, then z.</param>
 /// <param name="Without">Shapes of the model to leave out, by the start of their name.</param>
 /// <param name="Skins">Materials of assets/materials, by the colour texture they take the place of: its name without folder nor extension.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null)
+/// <param name="Own">Its own origin goes to <paramref name="At"/>, not the middle of its underside: pieces drawn around one body, or what a node holds.</param>
+/// <param name="Detail">Share of its faces to keep, for what is only seen from some steps away.</param>
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
