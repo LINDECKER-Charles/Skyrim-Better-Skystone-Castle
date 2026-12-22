@@ -128,6 +128,50 @@ public sealed class ThemeScriptTests
         Assert.Matches(new Regex(@"Toggle\(All, Walls, Was, Wanted, True, True\b[\s\S]+Bool Ready = Shells\.WaitFor\([^\r\n]*\s+If Run != \w+\s+Return[^\r\n]*\s+ElseIf Ready\s+$"), controller[..gone.Index]);
     }
 
+    static string Body(string function) =>
+        Regex.Match(Text(ThemeStates.ControllerScript), $@"^[^;\r\n]*\bFunction {function}\([^\n]*\n(.*?)^EndFunction", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;
+
+    /// <summary>A change of walls around the player is few markers and hundreds of pieces, one in the other for some seconds: it goes on behind a black screen
+    /// whatever the count. Not when it is tried again, or the screen would go dark every five seconds.</summary>
+    [Fact]
+    public void Walls_that_change_around_the_player_darken_the_screen()
+    {
+        Assert.Matches(new Regex(@"If PutOff\([\s\S]+If Sign && ChangesAround\(Shells, Walls, Was, Wanted\)\s+Steps \+= Sign\.FadesFrom\b[\s\S]+Sign\.Begin\(""[^""]+"", Steps, !Cycling\)"), Body("Update"));
+        Assert.Contains("If aiWalls[Index] >= 0 && akWanted[Index] && !akWas[Index] && akShells.IsNear(aiWalls[Index])", Body("ChangesAround"));
+    }
+
+    /// <summary>The fallback for the change of walls: with BSC_ShellWhenAway, all the walls keep their state while one of those that change is near.</summary>
+    [Fact]
+    public void Walls_that_wait_for_the_player_to_leave_all_keep_their_state()
+    {
+        var body = Body("PutOff");
+        Assert.Matches(new Regex(@"^\s*If !akShells\.WhenAway \|\| akShells\.WhenAway\.GetValueInt\(\) != 1\s+Return False\s"), body);
+        Assert.Contains("Near = aiWalls[Index] >= 0 && akWas[Index] != akWanted[Index] && akShells.IsNear(aiWalls[Index])", body);
+        Assert.Matches(new Regex(@"If !Near\s+Return False\s+EndIf[\s\S]+If aiWalls\[Index\] >= 0\s+akWanted\[Index\] = akWas\[Index\]\s[\s\S]+Return True\s+$"), body);
+        Assert.Matches(new Regex(@"If PutOff\([^\n]+\s+RegisterForSingleUpdate\("), Body("Update"));
+    }
+
+    /// <summary>What a game saved during the wait is loaded with: both walls stand, and the next call takes the former ones away.</summary>
+    [Fact]
+    public void Both_walls_are_remembered_until_the_former_ones_go()
+    {
+        Assert.Contains("Result[Index] = akWanted[Index] || (aiWalls[Index] >= 0 && akWas[Index])", Body("Either"));
+        Assert.Matches(new Regex(@"AppliedOn = Either\(Was, Wanted, Walls\)[\s\S]+Shells\.WaitFor\("), Body("Switch"));
+    }
+
+    [Fact]
+    public void A_refresh_leaves_the_walls_around_the_player_alone()
+    {
+        var body = Body("Refresh");
+        Assert.Matches(new Regex(@"If aiWalls\[Index\] < 0 \|\| !akShells\.IsNear\(aiWalls\[Index\]\)\s+Cycle\(akAll\[Index\]"), body);
+        Assert.Single(Regex.Matches(body, @"Cycle\(akAll\["));
+    }
+
+    /// <summary>In a save made before the quest of the air existed, nothing else starts it.</summary>
+    [Fact]
+    public void The_air_is_asked_of_a_quest_that_runs() =>
+        Assert.Matches(new Regex(@"If !Atmosphere\.IsRunning\(\)\s+Atmosphere\.Start\(\)[^\n]*\s+EndIf\s+Atmosphere\.Apply\(\)"), Body("Switch"));
+
     /// <summary>A new instance has nothing to repair: it would cycle hundreds of markers in a new game.</summary>
     [Fact]
     public void A_new_controller_starts_at_the_version_of_the_script()

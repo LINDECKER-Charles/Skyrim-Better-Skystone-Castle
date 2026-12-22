@@ -57,11 +57,21 @@ static class ThemeAirChecks
             var colors = script.Numbers("FogColors");
             if (colors.Count != 6 || colors.Any(c => c is < 0 or > 255)) report.Problem($"{themes.Name(key)} does not have two colours of three parts from 0 to 255");
         }
-        if (cell.Lighting is { } built && !airs[0].Script.Numbers("FogColors").SequenceEqual(new[] { built.FogNearColor, built.FogFarColor }.SelectMany(c => new int[] { c.R, c.G, c.B })))
-            report.Problem($"{themes.Name(airs[0].Key)} is not the fog that {cell.EditorID} has as built: leaving a theme would not give it back");
+        if (cell.Lighting is { } built)
+            foreach (string wrong in Differences(airs[0].Script, built, cell.LightingTemplate.FormKey))
+                report.Problem($"{themes.Name(airs[0].Key)}: {wrong} is not what {cell.EditorID} has as built: leaving a theme would not give it back");
         var elements = airs.Skip(1).Select(a => (a.Key, Member: themes.Members.FirstOrDefault(m => m.Element.Reference == a.Script.One("Element")))).ToList();
         foreach (var (key, _) in elements.Where(e => e.Member == null)) report.Problem($"{themes.Name(key)} belongs to no element of a theme");
         foreach (var twice in elements.Where(e => e.Member != null).GroupBy(e => e.Member.Theme.Key).Where(g => g.Count() > 1))
             report.Problem($"theme {twice.Key} gives {cell.EditorID} {twice.Count()} airs: {string.Join(" and ", twice.Select(t => themes.Name(t.Key)))}");
+    }
+
+    /// <summary>What an air says otherwise than its cell. The template is one of the masters: None stands for a room without one.</summary>
+    static IEnumerable<string> Differences(IScriptEntryGetter air, ICellLightingGetter built, FormKey template)
+    {
+        if (!air.Numbers("FogColors").SequenceEqual(new[] { built.FogNearColor, built.FogFarColor }.SelectMany(c => new int[] { c.R, c.G, c.B }))) yield return "FogColors";
+        foreach (var (name, value) in new[] { ("FogNear", built.FogNear), ("FogFar", built.FogFar), ("FogPower", built.FogPower) })
+            if (air.Number(name) != value) yield return name;
+        if (air.One("Template") != template) yield return "Template";
     }
 }
