@@ -337,8 +337,8 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "guardS", "base": "0EC19C:Skyrim.esm", "at": [3884, 1290, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
-        {"key": "guardN", "base": "0EC19C:Skyrim.esm", "at": [3884, 2218, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
+        {"key": "guardS", "base": "0EC19C:Skyrim.esm", "at": [2884, 1424, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
+        {"key": "guardN", "base": "0EC19C:Skyrim.esm", "at": [2884, 2084, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
         {"key": "court0", "base": "0EC19C:Skyrim.esm", "at": [1180, 6240, -158], "turn": [0, 0, 315], "scale": 1.5, "cell": "00SkystoneGuard"},
         {"key": "court1", "base": "0EC19C:Skyrim.esm", "at": [1180, 4960, -158], "turn": [0, 0, 225], "scale": 1.5, "cell": "00SkystoneGuard"}
       ],

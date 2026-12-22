@@ -71,9 +71,9 @@ the order of `BSC_ArmoryDemoRacks` (`0F001B`). `BSC_ArmoryDemo`, on the quest `0
 
 ## Limits
 
-- The room is large: about 1,800 references and 1,230,000 triangles with bare mannequins, under the ceiling of 1,450,000 set for this mod. Its frame rate has not been measured.
-- That ceiling is counted with **empty racks and bare mannequins**. A weapon of the game has about 1,150 triangles: 236 of them add some 270,000, and pass it, before
-  any armor that the mannequins wear. The scenery check refuses more than 1,450,000 triangles in this room for each theme, without the mannequins (178,000) and the show pieces.
+- The room is large: about 1,800 references and 1,230,000 triangles with bare mannequins, 1,418,000 seen full, without the pieces of a theme. The ceiling set for this mod is 1,450,000. Its frame rate has not been measured.
+- That count takes **empty racks and bare mannequins**. A weapon of the game has about 1,150 triangles: 236 of them add some 270,000, and pass the ceiling, before
+  any armor that the mannequins wear. The scenery check holds each theme to the ceiling in this room, without the mannequins (178,000) and the show pieces.
 - The hidden walls also stop arrows and spells across the void.
 - A mannequin runs its script on every arrival, one after the other: 36 of them take a moment, as in the Display Hall.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.

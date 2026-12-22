@@ -436,6 +436,17 @@ public class ClearanceTests
         if (problem == null) Assert.DoesNotContain(problems, p => p.Contains("no longer")); else Assert.Contains(problems, p => p.Contains(problem));
     }
 
+    /// Two boxes that face each other over the way: what counts is the room between them.
+    [Theory]
+    [InlineData(200, true)]
+    [InlineData(120, false)]
+    public void Two_boxes_leave_their_whole_gap_to_the_way(float gap, bool passes)
+    {
+        float half = (400 - gap) / 4;
+        var cuts = new[] { Around("Element", new(200, half, 90), new(10, half, 120)), Around("Element", new(200, 400 - half, 90), new(10, half, 120)) };
+        Assert.Equal(passes, !ClearanceCheck.Closed([Floor], cuts, [West, East], []).Any(p => p.Contains("on a way 160 wide")));
+    }
+
     /// A floor piece that only theme 2 shows still stands in one of our rooms: the floor goes round it.
     [Fact]
     public void A_floor_piece_of_another_theme_cuts_the_mesh_of_our_room()
