@@ -20,7 +20,7 @@ sealed record Room(string Name, FormKey Cell, IReadOnlyList<Vector3> Shell, IRea
     public IReadOnlyList<Vector3> Solids { get; } = [.. Shell, .. Things];
 }
 
-/// <summary>Reads the rooms with everything that may stand in them, bought or not.</summary>
+/// <summary>Reads the rooms with everything that may stand in them, bought or not, in any theme.</summary>
 sealed class RoomReader
 {
     const string MainName = "BetterSkystoneCastle";
@@ -41,14 +41,19 @@ sealed class RoomReader
     /// <summary>Load doors of the castle and of our plugins.</summary>
     public IReadOnlyDictionary<FormKey, Doorway> Doors { get; }
 
+    /// <summary>The scenes of the rooms, with the themes of the plugin.</summary>
+    public SceneReader Scenes => scenes;
+
+    /// <remarks>The union of the states that the scenery judges: a new game, everything bought with no element, each theme whole. An element
+    /// alone, or a few of them, shows a part of its theme: its pieces are in the union already.</remarks>
     public Room Read(string name, FormKey cell)
     {
-        var bought = Enumerable.Range(0, scenes.Styles).SelectMany(style => scenes.Read(name, style)).ToList();
+        var bought = scenes.Judged.Where(s => s.OthersBought).SelectMany(state => scenes.Read(name, state)).ToList();
         // What every purchase takes away for good (the boards in front of a section) does not close the way: its place is a floor afterwards.
         var kept = bought.Select(p => p.Id).ToHashSet();
         var doors = Doors.Values.Where(d => d.Cell == cell).OrderBy(d => d.Door.ToString(), StringComparer.Ordinal).ToList();
         var leading = doors.Select(d => d.Door.ToString()).ToHashSet();
-        var pieces = scenes.Read(name).Where(p => kept.Contains(p.Id)).Concat(bought).Where(p => !p.IsDoor || leading.Contains(p.Id)).DistinctBy(p => p.Id).OrderBy(p => p.Id, StringComparer.Ordinal).ToLookup(IsShell);
+        var pieces = scenes.Read(name, new ThemeState.NewGame()).Where(p => kept.Contains(p.Id)).Concat(bought).Where(p => !p.IsDoor || leading.Contains(p.Id)).DistinctBy(p => p.Id).OrderBy(p => p.Id, StringComparer.Ordinal).ToLookup(IsShell);
         return new(name, cell, pieces[true].SelectMany(p => p.Collision).ToList(), pieces[false].SelectMany(p => p.Collision).ToList(), doors, Standers(cell));
     }
 

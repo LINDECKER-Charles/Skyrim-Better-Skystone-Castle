@@ -25,7 +25,7 @@ sealed class NavmeshWriter
     /// <param name="rooms">Reads the rooms of that same plugin.</param>
     public NavmeshWriter(SkyrimMod mod, ISkyrimModGetter castle, RoomReader rooms, string keyFile)
     {
-        (this.mod, this.rooms) = (mod, rooms);
+        (this.mod, this.rooms, Castle) = (mod, rooms, castle);
         keys = new(keyFile, mod.ModKey);
         var names = new FormKeyStore(keyFile, mod.ModKey); // Asking for a name marks it as used.
         known = names.Unused.Where(n => n.StartsWith(Prefix, StringComparison.Ordinal)).Select(n => names[n]).ToHashSet();
@@ -36,6 +36,11 @@ sealed class NavmeshWriter
     public IReadOnlyList<string> Problems => problems;
 
     public FormKeyStore Keys => keys;
+
+    /// <summary>The castle plugin, and the rooms of our plugin.</summary>
+    public ISkyrimModGetter Castle { get; }
+
+    public RoomReader Rooms => rooms;
 
     /// Always in the same order: a plugin rebuilt from its text has its cells in another one.
     IEnumerable<Cell> Cells => mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).OrderBy(c => c.FormKey.ModKey.FileName.String, StringComparer.Ordinal).ThenBy(c => c.FormKey.ID);
