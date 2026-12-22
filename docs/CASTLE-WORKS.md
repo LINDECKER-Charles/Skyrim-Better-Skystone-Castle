@@ -97,7 +97,8 @@ Changes apply when the menu closes, and the menu says so as soon as an option is
 
 ### Loading sign
 
-What takes long says how far it is: a message when it starts, at each quarter, and when it is done, from the number of pieces really changed.
+What takes long says how far it is: a message when it starts, at each quarter, and when it is done, from the number of pieces to change, never from the size of
+a list: a collection that is already complete changes nothing, and nothing is said.
 Below 40 changes nothing is said: it is over before the message would show. From 100 changes on, when the player is in the castle or its
 courtyard and not in a fight, the screen goes dark meanwhile (two seconds to darken, two to come back). The picture returns as soon as the player
 goes through a door or is attacked, after about 45 seconds in any case (up to a minute if new works keep starting), after 12 seconds without any news of the script at work, and whenever a game is

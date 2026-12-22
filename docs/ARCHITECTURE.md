@@ -285,7 +285,8 @@ Messages come at each quarter; a large change around the player goes on behind t
 - *The quest watches itself*: a black screen that stays is worse than no sign. An update every second gives the picture back when the caller is
   silent, when the player moves on or is attacked, or after about 45 seconds. Its time is counted in updates, which stop in a menu, not in seconds of the machine.
 - *Every wait checks its turn*: a script that waited may wake up after its sign was given up, or after a load. It then leaves the screen alone.
-- *Less work first*: the works read from the castle which purchases do not look as they should, and apply only those. Nothing is remembered between two
+- *Less work first*: each purchase says whether it is up to date (`IsUpToDate`), and only the others are applied. It reads the castle, and exactly what its
+  `Apply` decides from: an adventurer waits in the Company Hall without being hired, so the purchase alone tells neither. Nothing is remembered between two
   passes, because boards and contracts also apply a purchase, without the quest. A load still applies everything: that is the repair.
 
 **Trade-offs.**
