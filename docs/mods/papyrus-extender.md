@@ -57,8 +57,9 @@ it has not glazed yet.
 The empty filter makes the glass independent of the alternate textures: neither a mesh replacer, nor another order of the shapes, nor a
 retexture of the soul gem can leave an original texture showing. Trade-offs:
 
-- shapes that the casts meant to keep as they were (glass globes, beards, blended gem tops) turn to glass as well; so do the additive
-  glows that `BSC_CastDark` puts out, with their additive blending kept;
+- shapes that the casts meant to keep as they were (glass globes, beards, blended gem tops) turn to glass as well. The additive glows
+  wear `BSC_CastClear` (17 entries in 7 casts of More Colorful Collectibles, each a lit shape blended source alpha / one, read from the
+  mod's archive on 2026-12-22): steps 1 and 3 keep that diffuse, which adds nothing, so they stay hidden;
 - shapes with an effect shader (embers, glows of some daggers and pipes) stay as they are;
 - 28 shapes without vertex normals (count of the same diagnosis), all in More Colorful Collectibles (soil of the jars, fish of the carousels), keep the texture of
   `BSC_CastStone`.
