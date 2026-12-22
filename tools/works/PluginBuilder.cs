@@ -114,6 +114,9 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <inheritdoc cref="FormKeyStore.Fixed"/>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
+
     /// <summary>Record of the masters.</summary>
     public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
 
@@ -128,9 +131,12 @@ sealed class PluginBuilder
         return record;
     }
 
-    public FormKey Global(string name, string editorId, short value = 0)
+    public FormKey Global(string name, string editorId, short value = 0) => Global(keys[name], editorId, value);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey Global(FormKey key, string editorId, short value = 0)
     {
-        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
+        var global = new GlobalShort(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
         mod.Globals.Add(global);
         return global.FormKey;
     }

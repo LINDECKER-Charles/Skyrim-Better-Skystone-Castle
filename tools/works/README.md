@@ -45,6 +45,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
+| `BathWriter.cs` | The water of the bath, and what undresses the player there |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
@@ -65,6 +66,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `formkeys.json`, `formkeys/<Theme>.json` | FormID of every record, by name: the main file, and one file per theme. Saves rely on them: never edit them, never delete them |
 
 **Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
+
+**Pools**: draining a pool of the castle leaves the trigger that undresses people in it. Take both out: the audit refuses the trigger without its water, and a mod that lays its own needs a line in a patch.
 
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
