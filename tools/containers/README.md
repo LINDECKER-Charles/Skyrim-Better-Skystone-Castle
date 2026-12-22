@@ -33,6 +33,8 @@ Models and textures come from the base game and its three expansions, read from 
 | `at` | Where the middle of its underside goes, once turned: x, y, z. Without z, the piece falls onto the ones before it |
 | `turn` | Degrees around x, then y, then z. Seen from above, z turns clockwise, as in the Creation Kit |
 | `scale` | 1 when left out |
+| `own` | `true`: the origin of the model goes to `at`, not the middle of its underside. For pieces drawn around one body, such as a suit of armour, and for what hangs from a node of another model |
+| `detail` | Share of its faces to keep, above 0 and up to 1, for what is only seen from some steps away: `Simplifier.cs` takes out the faces that show least. Its points stay where they are, and the seams of its texture with them, unless its faces are all apart, as on a cut stone |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
 | `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like |

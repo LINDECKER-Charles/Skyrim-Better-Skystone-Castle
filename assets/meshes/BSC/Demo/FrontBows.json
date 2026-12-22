@@ -1,0 +1,42 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "weapons/nightingale/nightingalebow", "at": [-88.5, -45.0, 22.0], "turn": [90, 0, 0], "detail": 0.08},
+    {"mesh": "dlc01/weapons/auriel/aurielsbow", "at": [-29.5, -45.0, 22.0], "turn": [90, 0, 0], "detail": 0.05},
+    {"mesh": "dlc02/weapons/stahlrim/stahlrimbow", "at": [29.5, -45.0, 22.0], "turn": [90, 0, 0], "detail": 0.1},
+    {"mesh": "dlc02/weapons/dwarven/dwarvenbowkarztev01", "at": [88.5, -45.0, 22.0], "turn": [90, 0, 0], "detail": 0.04},
+    {"mesh": "weapons/nordhero/nordherobow", "at": [-88.5, -45.0, 162.0], "turn": [90, 0, 0], "detail": 0.05},
+    {"mesh": "dlc02/weapons/nordic/nordicbow", "at": [-29.5, -45.0, 162.0], "turn": [90, 0, 0], "detail": 0.07},
+    {"mesh": "weapons/forsworn/forswornbow", "at": [29.5, -45.0, 162.0], "turn": [90, 0, 0], "detail": 0.11},
+    {"mesh": "weapons/falmer/falmerbow", "at": [88.5, -45.0, 162.0], "turn": [90, 0, 0], "detail": 0.05},
+    {"mesh": "dlc01/weapons/crossbow/crossbow", "at": [-78.67, -45.0, 302.0], "turn": [90, 0, 0], "detail": 0.11},
+    {"mesh": "dlc01/weapons/dwarven crossbow/dwarvencrossbow", "at": [0.0, -45.0, 302.0], "turn": [90, 0, 0], "detail": 0.04},
+    {"mesh": "dlc01/weapons/crossbow/crossbow", "at": [78.67, -45.0, 302.0], "turn": [90, 0, 0], "detail": 0.11}
+  ],
+  "flats": [
+    {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 440], [-133, -66, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-133, 24, 0], [-133, -66, 0], [-133, -66, 440], [-133, 24, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -66, 0], [-123, 24, 0], [-123, 24, 440], [-123, -66, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[123, -66, 0], [133, -66, 0], [133, -66, 440], [123, -66, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[123, 24, 0], [123, -66, 0], [123, -66, 440], [123, 24, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[133, -66, 0], [133, 24, 0], [133, 24, 440], [133, -66, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-140, -72, 440], [140, -72, 440], [140, -72, 458], [-140, -72, 458]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-140, 24, 440], [-140, -72, 440], [-140, -72, 458], [-140, 24, 458]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[140, -72, 440], [140, 24, 440], [140, 24, 458], [140, -72, 458]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-140, -72, 458], [140, -72, 458], [140, 24, 458], [-140, 24, 458]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-140, 24, 440], [140, 24, 440], [140, -72, 440], [-140, -72, 440]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-140, -73, 444], [140, -73, 444], [140, -73, 449], [-140, -73, 449]], "skin": "GoldWorn"},
+    {"corners": [[-123, -27, 0], [123, -27, 0], [123, -27, 440], [-123, -27, 440]], "skin": "CarpetBlue"},
+    {"corners": [[-123, -63, 0], [123, -63, 0], [123, -63, 22], [-123, -63, 22]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -63, 22], [123, -63, 22], [123, -27, 22], [-123, -27, 22]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -64, 17], [123, -64, 17], [123, -64, 20], [-123, -64, 20]], "skin": "GoldWorn"},
+    {"corners": [[-123, -62, 156], [123, -62, 156], [123, -62, 162], [-123, -62, 162]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -62, 162], [123, -62, 162], [123, -27, 162], [-123, -27, 162]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -27, 156], [123, -27, 156], [123, -62, 156], [-123, -62, 156]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -63, 157.5], [123, -63, 157.5], [123, -63, 160.5], [-123, -63, 160.5]], "skin": "GoldWorn"},
+    {"corners": [[-123, -62, 296], [123, -62, 296], [123, -62, 302], [-123, -62, 302]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -62, 302], [123, -62, 302], [123, -27, 302], [-123, -27, 302]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -27, 296], [123, -27, 296], [123, -62, 296], [-123, -62, 296]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
+    {"corners": [[-123, -63, 297.5], [123, -63, 297.5], [123, -63, 300.5], [-123, -63, 300.5]], "skin": "GoldWorn"}
+  ]
+}

@@ -53,6 +53,27 @@ public sealed class ContainersTests : IDisposable
         AssertNear(Vector3.TransformNormal(Vector3.UnitY, Piece.Rotation(0, 0, MathF.PI / 2)), Vector3.TransformNormal(Vector3.UnitY, part.Pose));
     }
 
+    /// The rod is turned about its own origin, 10 from one end and 30 from the other, wherever its middle is.
+    [Fact]
+    public void A_piece_placed_by_its_own_origin()
+    {
+        var (low, high) = Built(new Part("rod", new float[] { 5, 0, 100 }, new float[] { 90, 0, 0 }, Own: true));
+        AssertNear(new(4, -1, 70), low);
+        AssertNear(new(6, 1, 110), high);
+    }
+
+    [Fact]
+    public void A_piece_with_less_detail_keeps_its_outline()
+    {
+        WriteSheet("grid", 12);
+        var full = Written(new(new[] { new Part("grid", new float[] { 0, 0, 0 }) }));
+        var less = Written(new(new[] { new Part("grid", new float[] { 0, 0, 0 }, Detail: .25f) }));
+        int Faces(Mesh mesh) => mesh.Parts.Sum(p => p.Corners.Length / 3);
+        Assert.Equal(288, Faces(full));
+        Assert.InRange(Faces(less), 2, 72);
+        Assert.Equal(Solid.Bounds(full.Parts.SelectMany(p => p.Corners)), Solid.Bounds(less.Parts.SelectMany(p => p.Corners)));
+    }
+
     [Fact]
     public void Copies_of_a_model_become_one_shape_and_blood_is_left_out()
     {
@@ -104,6 +125,9 @@ public sealed class ContainersTests : IDisposable
     [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0], "turn": [90] }] }""")]
     [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0] }], "collision": [[0, 0, 0]] }""")]
     [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0], "trun": [90, 0, 0] }] }""")]
+    [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0], "own": true }] }""")]
+    [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0], "detail": 0 }] }""")]
+    [InlineData("""{ "parts": [{ "mesh": "table", "at": [0, 0], "detail": 1.5 }] }""")]
     public void A_faulty_recipe_is_refused(string text)
     {
         string file = Path.Combine(folder, "faulty.json");
@@ -453,6 +477,29 @@ public sealed class ContainersTests : IDisposable
             for (int i = 0; i < corners.Count; i += 3) faces.Add(new Triangle((ushort)i, (ushort)(i + 1), (ushort)(i + 2)));
             nif.CreateShapeFromData(shape.Name, corners, faces, uvs, normals);
         }
+        Directory.CreateDirectory(Path.Combine(folder, "meshes"));
+        nif.Save(Path.Combine(folder, "meshes", name + ".nif"));
+    }
+
+    /// A flat square of n by n cells, two faces each, whose faces share their points.
+    void WriteSheet(string name, int n)
+    {
+        using var nif = new NifFile();
+        nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
+        var (corners, normals, uvs, faces) = (new vectorVector3(), new vectorVector3(), new vectorVector2(), new vectorTriangle());
+        for (int i = 0; i < (n + 1) * (n + 1); i++)
+        {
+            corners.Add(new nifly.Vector3(i % (n + 1), i / (n + 1), 0));
+            normals.Add(new nifly.Vector3(0, 0, 1));
+            uvs.Add(new nifly.Vector2(i % (n + 1) / (float)n, i / (n + 1) / (float)n));
+        }
+        for (int i = 0; i < n * n; i++)
+        {
+            int a = i / n * (n + 1) + i % n, d = a + n + 1;
+            faces.Add(new Triangle((ushort)a, (ushort)(a + 1), (ushort)(d + 1)));
+            faces.Add(new Triangle((ushort)a, (ushort)(d + 1), (ushort)d));
+        }
+        nif.CreateShapeFromData("sheet", corners, faces, uvs, normals);
         Directory.CreateDirectory(Path.Combine(folder, "meshes"));
         nif.Save(Path.Combine(folder, "meshes", name + ".nif"));
     }

@@ -27,6 +27,19 @@ gallery, blind arches carry a ribbed vault, 3,000 units above the entrance.
 - **Boards of arms** on the free walls are only there to be seen.
 - **The two old halls stay** as they are, with their mannequins, racks and chests: nothing in them moves.
 
+## Seen full
+
+*Fill the Deep Armory*, on the Developer page of the configuration menu, shows the room as a finished collection: each group of racks holds the seven weapons
+of one kind, from elven to dragonbone, every shelf that opens is dressed, fourteen suits of armor stand in the vaults and the galleries, sixteen shields hang
+on crossed blades, and gold is heaped on the lowest floor. It is off by default, greyed out until the Deep Armory is built, and applied when the menu closes.
+
+**It is only for show.** The pieces are scenery: nothing can be taken, sold or counted, and nothing of the player is moved, hidden or added to.
+
+- A shelf still opens through its front, and holds what the player put in it. The game never shows the content of a container, with the option on or off.
+- A rack still works. The weapon the player hangs there takes the place of the show piece within three seconds, and the show piece comes back when the rack is empty.
+- The suits, the heaps and the stands stop nobody: one walks through them.
+- Switched off, the room is the one from before. Selling the section back, or *Start over*, switches it off as well.
+
 ## Nobody falls
 
 Every edge has a parapet or a railing, and over it a box that nobody sees, 320 units high: it stops the player, the followers and what they
@@ -41,6 +54,7 @@ down in three steps. The player climbs a smooth slope under the steps.
 | Records | `DeepArmoryWriter`, and `DisplayWriter` for plaques, cases and mannequins, of [`tools/works`](../tools/works/README.md) |
 | Flights, bridges, landings, vault, shelves, boards, plinths, hoard | Recipes of `assets/meshes/BSC/Deep`, built from textures and models of the game by [`tools/containers`](../tools/containers/README.md) |
 | Walls, pillars, floor, railings | The kit of Castle Volkihar, from Dawnguard: nothing is shipped |
+| Show pieces | `tools/works/layouts/deeparmory-demo.json`, placed from the keys of `deeparmory.json` by `ArmoryDemoWriter`: a rack or a shelf that moves takes its show piece along. Recipes of `assets/meshes/BSC/Demo`, without collision: a rack counts what touches it to know whether it is free |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
 `BSC_SectionDeepArmoryRef` is `0F0005`. A save keeps the list of sections of `BSC_Works` as it was, so this one is in the list
@@ -48,6 +62,10 @@ down in three steps. The player climbs a smooth slope under the steps.
 
 The audit rule `displays` holds every rack and mannequin of this mod to what their scripts expect: links both ways, persistent, a handle off at the
 start, no enable parent, at most 36 mannequins and 240 racks in a cell.
+
+The show pieces follow markers that start disabled: `BSC_ArmoryDemoMarkers` (`0F001A`) lists the one of everything but the weapons, then one per rack, in
+the order of `BSC_ArmoryDemoRacks` (`0F001B`). `BSC_ArmoryDemo`, on the quest `0F0019`, turns them on and off. A new rack needs nothing but its line in
+`deeparmory.json`; a new kind of shelf needs its fronts in `deeparmory-demo.json`, or the works refuse to be written.
 
 ## Limits
 

@@ -144,7 +144,7 @@ public sealed class ThemeScriptTests
         var pages = Regex.Matches(menu, @"^String Property Theme(\d)Page = ""([^""]*)"" AutoReadOnly Hidden\s*$", RegexOptions.Multiline)
             .ToDictionary(m => int.Parse(m.Groups[1].Value), m => m.Groups[2].Value);
         Assert.Equal(Themes.ReadAll().Select(t => (t.Number, t.Title)), pages.Select(p => (p.Key, p.Value)).OrderBy(p => p.Key));
-        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 6\b"), menu);
+        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 7\b"), menu);
         Assert.Contains("Pages = new String[7]", menu);
         foreach (var number in pages.Keys) Assert.Contains($"Pages[{number + 3}] = Theme{number}Page", menu);
     }

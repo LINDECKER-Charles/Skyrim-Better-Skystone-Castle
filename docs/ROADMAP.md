@@ -65,10 +65,12 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Service at the tables: server and a waitress (500 gold) who come over when the player sits down
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
 - [x] [Deep Armory](DEEP-ARMORY.md): a shaft of three storeys under the armory, with racks and shelves
+- [x] Deep Armory seen full: an option of the menu, with show pieces that cannot be taken
 - [x] Navigation meshes of the five rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Deep Armory, its frame rate, its stairs, its hidden walls (a jump over each parapet), its light, its racks and shelves
 - [x] Deep Armory furnished: 36 mannequins, plaques, glass cases, chests by kind. In game: dress a mannequin, leave and come back; fill a plaque and a glass case
+- [ ] Test in game: *Fill the Deep Armory* on and off, a weapon hung on a rack meanwhile, a shelf opened through its front, the frame rate
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters

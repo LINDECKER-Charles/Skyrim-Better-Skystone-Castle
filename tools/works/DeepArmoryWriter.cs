@@ -93,6 +93,7 @@ sealed class DeepArmoryWriter
         foreach (var glass in shaft.Cases) displays.Case(glass);
         foreach (var mannequin in shaft.Mannequins) displays.Stand(mannequin);
         foreach (var wall in shaft.Walls) plugin.Wall(cell, "deep:wall:" + wall.Key, Origin + wall.Middle, wall.Extent);
+        new ArmoryDemoWriter(plugin, keys, cell).Write(shaft, Origin);
 
         inside.EditorID = "BSC_DeepArmoryDoorInside";
         var outside = rooms.PlaceUse(Workshop, rooms.Use(Workshop, Door), persistent: true);

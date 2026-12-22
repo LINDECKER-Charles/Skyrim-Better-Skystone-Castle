@@ -20,7 +20,8 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
             var turned = body.Select(p => Vector3.Transform(p, turn)).ToList();
             var (low, high) = Solid.Bounds(turned);
             var move = new Vector3(part.At[0] - (low.X + high.X) / 2, part.At[1] - (low.Y + high.Y) / 2, 0);
-            move.Z = (part.At.Length == 3 ? part.At[2] : Landing(turned.Select(p => p + move).ToList(), low.Z, below)) - low.Z;
+            if (part.Own) move = new(part.At[0], part.At[1], part.At[2]);
+            else move.Z = (part.At.Length == 3 ? part.At[2] : Landing(turned.Select(p => p + move).ToList(), low.Z, below)) - low.Z;
             placed.Add((part, turn * Matrix4x4.CreateTranslation(move)));
             below.Add(turned.Select(p => p + move).ToList());
         }
