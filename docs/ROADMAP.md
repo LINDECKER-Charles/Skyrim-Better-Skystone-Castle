@@ -40,7 +40,9 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 
 - [x] Ten sections to build, six merchants to hire
 - [x] Showroom: ten kinds of decoration for the whole castle, bought in one place (replaced by the themes below)
-- [x] Three decoration themes of twenty elements, on a bare castle, bought one by one, switched at will; not tested in game
+- [x] Three decoration themes, on a bare castle, bought one by one, switched at will; not tested in game
+- [x] Ten more elements per theme, thirty in all: walls, floors, light and fog of every room, courtyard and towers
+- [ ] Test in game: a wall or a floor that changes around the player, the frame rate of a complete theme, the towers seen from Whiterun plain and the road
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
 - [x] Loading sign: messages at each quarter, black screen for the large changes around the player; the works only touch what changes
 - [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
@@ -69,8 +71,8 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Navigation meshes of the five rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Deep Armory, its frame rate, its stairs, its hidden walls (a jump over each parapet), its light, its racks and shelves
+- [x] Deep Armory furnished: 36 mannequins, plaques, glass cases, chests by kind. In game: dress a mannequin, leave and come back; fill a plaque and a glass case
 - [ ] Test in game: *Fill the Deep Armory* on and off, a weapon hung on a rack meanwhile, a shelf opened through its front, the frame rate
-- [ ] Deep Armory: mannequins in the armor vaults
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters

@@ -15,6 +15,6 @@ Nothing below is automatic: each step is a decision or action by the repository 
 4. **Flip the repository visibility** to public (GitHub: Settings > General > Danger Zone), then enable the security
    features described in [`SECURITY.md`](../../SECURITY.md).
 5. **Publish on Nexus**: create the page with a clear "requires Skystone Castle SE" notice, prominent credits for Lazz and
-   each integrated mod's author, the requirements list, and the repository link. The page is a patch: no Skystone Castle file is attached.
+   each integrated mod's author, the requirements list, the works of [`CREDITS.md`](../CREDITS.md) with their licences, and the repository link. The page is a patch: no Skystone Castle file is attached.
 6. **Optional: send the courtesy notice** to Lazz ([`permission-request-lazz.md`](permission-request-lazz.md)). It is not
    a gate; if he objects, comply and archive the exchange in this folder.

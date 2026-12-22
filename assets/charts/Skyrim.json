@@ -43,7 +43,7 @@
       "colour": [52, 230, 172],
       "outline": ["HaaHja", "oHja", "-HjaPal", "-HjaWhi", "-HjaRea"],
       "titleAt": [-44500, 47500],
-      "capital": {"name": "Morthal", "at": [-38640, 66734], "nameAt": 205, "model": [{"mesh": "lod/farmhouse/farmlonghouse01_lod", "turn": 0, "at": [0, 0], "size": 1}]},
+      "capital": {"name": "Morthal", "at": [-38640, 66734], "nameAt": 230, "model": [{"mesh": "lod/farmhouse/farmlonghouse01_lod", "turn": 0, "at": [0, 0], "size": 1}]},
       "shards": [[-54901, 43780], [-42845, 72470], [-90734, 61505], [-4046, 64972], [-53909, 94177], [-35336, 30701], [-79295, 47649], [-35791, 55832], [-32075, 88462], [-67993, 33372], [-73890, 76396], [-18439, 43265]]
     },
     {

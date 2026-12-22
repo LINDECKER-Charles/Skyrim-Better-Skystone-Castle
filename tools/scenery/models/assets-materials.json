@@ -1,0 +1,9 @@
+{
+  "meshes\\bsc\\panels\\aether128.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\aether256.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\basalt256.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\brass256.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\marble256.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\night256.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\bsc\\panels\\scrolls256.nif": { "mount": "Flat", "front": "-Y" }
+}

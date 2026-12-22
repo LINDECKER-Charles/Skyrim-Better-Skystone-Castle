@@ -1,0 +1,9 @@
+{
+  "colour": "pictures/HuntersTimber.png",
+  "normal": "pictures/HuntersTimber_n.png",
+  "roughness": 0.8,
+  "fallback": "architecture/whiterun/wrwoodbeam02",
+  "tile": 192,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.1
+}

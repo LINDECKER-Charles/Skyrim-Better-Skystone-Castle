@@ -59,9 +59,9 @@ public sealed class ArmoryDemoTests
         Assert.Contains(set.On, Assert.Throws<InvalidOperationException>(() => ArmoryDemoWriter.Resolve(less, entries)).Message);
     }
 
-    // ---- The audit, on a room of two racks and one shelf
+    // ---- The audit, on a room of two racks, two shelves and a chest
 
-    /// <summary>The smallest Deep Armory: its two racks, its shelf and its show pieces, by the real writer.</summary>
+    /// <summary>The smallest Deep Armory: its two racks, its shelves, its chest and its show pieces, by the real writer.</summary>
     sealed class Room
     {
         readonly MiniCastle castle = new();
@@ -72,12 +72,14 @@ public sealed class ArmoryDemoTests
         {
             var plugin = castle.Builder;
             Cell = plugin.AddCell("DeepArmory", "BSC_DeepArmory", "Deep Armory", castle.Hall);
-            Layout.Piece rack0 = new("w:a:0", "06A4A3:Skyrim.esm", [0, 0, 40]), rack1 = new("w:a:1", "06A4A3:Skyrim.esm", [44, 0, 40]), shelf = new("w:end:0", @"BSC\Deep\Shelf.nif", [500, 0, 0], [0, 0, 90]);
+            Layout.Piece rack0 = new("w:a:0", "06A4A3:Skyrim.esm", [0, 0, 40]), rack1 = new("w:a:1", "06A4A3:Skyrim.esm", [44, 0, 40]), shelf = new("w:end:0", @"BSC\Deep\Shelf.nif", [500, 0, 0], [0, 0, 90]), shelf1 = shelf with { Key = "w:end:1", At = [500, 200, 0] };
             var box = plugin.Add(new Container(plugin.Key("cont:Shelf"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Shelf" });
             foreach (var rack in new[] { rack0, rack1 }) plugin.Place(Cell, "deep:handle:" + rack.Key, RackHandle, rack.Position, rack.Rotation, persistent: true, disabled: true);
-            plugin.Place(Cell, "deep", shelf, default, box.FormKey, persistent: true);
-            var shaft = new DeepArmoryWriter.Shaft(null, [new("floor", "00003B:Skyrim.esm", [0, 500, 0], [0, 0, 180])], [shelf], [rack0, rack1], []);
-            var entries = new ArmoryDemoWriter.Entries(["Iron"], ["Sword", "Axe"], new() { [shelf.Base] = ["Front"] }, [new("heap", "floor", "Heap", [0, 100, 5])]);
+            foreach (var place in new[] { shelf, shelf1 }) plugin.Place(Cell, "deep", place, default, box.FormKey, persistent: true);
+            var chest = plugin.Add(new Container(plugin.Key("cont:Chest"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Chest" });
+            plugin.Place(Cell, "deep", new("chest", @"BSC\Deep\Chest.nif", [500, 400, 0]), default, chest.FormKey, persistent: true);
+            var shaft = new DeepArmoryWriter.Shaft(null, [new("floor", "00003B:Skyrim.esm", [0, 500, 0], [0, 0, 180])], [shelf, shelf1], [], [rack0, rack1], [], [], [], []);
+            var entries = new ArmoryDemoWriter.Entries(["Iron"], ["Sword", "Axe"], new() { [shelf.Base] = ["Front", "FrontOther"] }, [new("heap", "floor", "Heap", [0, 100, 5])]);
             new ArmoryDemoWriter(plugin, castle.Keys, Cell).Write(ArmoryDemoWriter.Resolve(shaft, entries), default);
         }
 
@@ -118,6 +120,18 @@ public sealed class ArmoryDemoTests
     {
         room.Cell.Temporary.Remove(room.Of(model));
         Finds("has 0 show pieces, not one");
+    }
+
+    /// <summary>The chest of the room has no show piece: its model shows what it holds. One on a chest of the kind asks for one on each.</summary>
+    [Fact]
+    public void A_show_piece_on_some_containers_of_a_kind_only()
+    {
+        var heap = room.Of("Heap");
+        heap.Placement.Position = new P3Float(500, 400, 0);
+        Assert.Empty(room.Problems());
+        room.Of("Front").Placement.Position = new P3Float(500, 200, 0);
+        Finds("has 0 show pieces, not one");
+        Finds("has 2 show pieces, not one");
     }
 
     [Fact]

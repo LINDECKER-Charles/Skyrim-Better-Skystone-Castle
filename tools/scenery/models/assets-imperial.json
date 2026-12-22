@@ -1,0 +1,15 @@
+{
+  "meshes\\bsc\\imperial\\bustgilt.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\imperial\\doorcourt.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\imperial\\gategilt.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\imperial\\lionwall.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\imperial\\lionwallstone.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\imperial\\statuemuse.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\imperial\\statueruler.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\observatory\\chartnorth.nif": { "mount": "Stands" },
+  "meshes\\bsc\\observatory\\chartorbits.nif": { "mount": "Stands" },
+  "meshes\\bsc\\observatory\\chartsouth.nif": { "mount": "Stands" },
+  "meshes\\bsc\\observatory\\chartstars.nif": { "mount": "Stands" },
+  "meshes\\bsc\\observatory\\chartwanderers.nif": { "mount": "Stands" },
+  "meshes\\bsc\\observatory\\milkywaydome.nif": { "mount": "Free" }
+}

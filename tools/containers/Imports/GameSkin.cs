@@ -35,11 +35,12 @@ sealed class GameSkin
     public static GameSkin Tiled(string path, SkinMaps maps, string data)
     {
         int size = maps.Size;
-        return Painted(path, maps, size, (x, y) => maps.At(new((x + 0.5f) / size, (y + 0.5f) / size)), data);
+        return Painted(path, maps, size, (x, y) => maps.At(new((x + 0.5f) / size, (y + 0.5f) / size)), data, maps.IsSmooth);
     }
 
     /// <param name="at">What each pixel is made of.</param>
-    public static GameSkin Painted(string path, SkinMaps maps, int size, Func<int, int, Texel> at, string data)
+    /// <param name="isSmooth">The relief and the highlight are the same everywhere: four pixels hold them.</param>
+    public static GameSkin Painted(string path, SkinMaps maps, int size, Func<int, int, Texel> at, string data, bool isSmooth = false)
     {
         var skin = new GameSkin(path, maps);
         var (diffuse, normal, mask, glow) = (new Raster(size, size), new Raster(size, size), new Raster(size, size), new Raster(size, size));
@@ -59,7 +60,7 @@ sealed class GameSkin
             }
         });
         BlockEncoder.Write(Path.Combine(data, skin.Colour), diffuse, BlockFormat.BC7);
-        BlockEncoder.Write(Path.Combine(data, skin.Normals), normal, BlockFormat.BC7, Raster.Unit);
+        BlockEncoder.Write(Path.Combine(data, skin.Normals), isSmooth ? Raster.Plain(normal.Pixels[0]) : normal, BlockFormat.BC7, Raster.Unit);
         if (skin.CubemapPath != null) BlockEncoder.Write(Path.Combine(data, skin.Mask), mask, BlockFormat.BC1);
         if (skin.Glows) BlockEncoder.Write(Path.Combine(data, skin.Glow), glow, BlockFormat.BC1);
         if (skin.InnerLayer != null) BlockEncoder.Write(Path.Combine(data, skin.InnerLayer), Square(maps.InnerLayer, maps.Recipe.Size), BlockFormat.BC7);

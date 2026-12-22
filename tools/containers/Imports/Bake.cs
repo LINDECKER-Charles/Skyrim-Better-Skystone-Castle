@@ -12,7 +12,8 @@ sealed record Inlay(string Skin, float? Below = null, float? Under = null, float
 /// <summary>Paints a material on the texture of a model that has one place per point: no seam, no repeat that follows the triangles, and the
 /// relief of the full model on the reduced one.</summary>
 /// <param name="Size">Width of the textures, a power of two.</param>
-sealed record Bake(int Size = 2048, Inlay Inlay = null);
+/// <param name="Hollows">Occlusion picture of the model, "source/file", when the model does not name it: its red is taken.</param>
+sealed record Bake(int Size = 2048, Inlay Inlay = null, string Hollows = null);
 
 static class Baker
 {

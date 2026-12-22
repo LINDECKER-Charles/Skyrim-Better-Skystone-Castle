@@ -703,219 +703,219 @@ Persistent:
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000917:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
   Placement:
     Position: 8960, 8448, 8254
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000918:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000919:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091A:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091B:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091C:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091D:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091E:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00091F:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000920:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000921:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000922:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000923:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000924:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000925:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000926:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000927:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000928:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000929:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00092A:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00092B:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00092C:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00092D:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00092E:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00092F:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000930:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8264.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000931:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8264.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000932:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8119.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000933:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8119.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000934:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8776.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000935:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8776.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000936:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8631.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000937:BetterSkystoneCastle-GoldenEggs.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 8631.5, 8232

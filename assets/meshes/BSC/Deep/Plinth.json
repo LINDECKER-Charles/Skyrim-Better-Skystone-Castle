@@ -1,0 +1,21 @@
+{
+  "material": "Stone",
+  "collision": [[-40, -40, 0, 40, 40, 10], [-39, -39, 10, 39, 39, 60]],
+  "flats": [
+    {"corners": [[-40, -40, 10], [-40, 40, 10], [-40, 40, 0], [-40, -40, 0]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[40, -40, 0], [40, 40, 0], [40, 40, 10], [40, -40, 10]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-40, -40, 0], [40, -40, 0], [40, -40, 10], [-40, -40, 10]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-40, 40, 10], [40, 40, 10], [40, 40, 0], [-40, 40, 0]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-40, -40, 10], [40, -40, 10], [40, 40, 10], [-40, 40, 10]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-34, -34, 52], [-34, 34, 52], [-34, 34, 10], [-34, -34, 10]], "texture": "dlc01/dungeons/castle/castlewallstone01", "tile": 256},
+    {"corners": [[34, -34, 10], [34, 34, 10], [34, 34, 52], [34, -34, 52]], "texture": "dlc01/dungeons/castle/castlewallstone01", "tile": 256},
+    {"corners": [[-34, -34, 10], [34, -34, 10], [34, -34, 52], [-34, -34, 52]], "texture": "dlc01/dungeons/castle/castlewallstone01", "tile": 256},
+    {"corners": [[-34, 34, 52], [34, 34, 52], [34, 34, 10], [-34, 34, 10]], "texture": "dlc01/dungeons/castle/castlewallstone01", "tile": 256},
+    {"corners": [[-39, -39, 60], [-39, 39, 60], [-39, 39, 52], [-39, -39, 52]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[39, -39, 52], [39, 39, 52], [39, 39, 60], [39, -39, 60]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-39, -39, 52], [39, -39, 52], [39, -39, 60], [-39, -39, 60]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-39, 39, 60], [39, 39, 60], [39, 39, 52], [-39, 39, 52]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-39, -39, 60], [39, -39, 60], [39, 39, 60], [-39, 39, 60]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256},
+    {"corners": [[-39, 39, 52], [39, 39, 52], [39, -39, 52], [-39, -39, 52]], "texture": "dlc01/dungeons/castle/castlewallstone02", "tile": 256}
+  ]
+}

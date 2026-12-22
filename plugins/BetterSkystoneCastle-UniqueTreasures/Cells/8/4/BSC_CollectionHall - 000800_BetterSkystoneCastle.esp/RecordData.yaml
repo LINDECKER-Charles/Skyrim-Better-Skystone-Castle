@@ -1991,219 +1991,219 @@ Persistent:
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000B54:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B55:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B56:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B57:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B58:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B59:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5A:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5B:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5C:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5D:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5E:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B5F:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B60:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B61:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B62:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B63:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B64:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B65:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B66:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B67:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B68:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B69:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B6A:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B6B:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B6C:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11191.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B6D:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11191.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B6E:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11336.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B6F:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11336.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B70:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11703.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B71:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11703.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B72:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11848.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B73:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 11848.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000B74:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.8
   Placement:
     Position: 7424, 11520, 8216
@@ -2215,372 +2215,372 @@ Temporary:
     Position: 7386, 11913, 8192
 - MutagenObjectType: PlacedObject
   FormKey: 000B76:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B77:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B78:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B79:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7A:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7B:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7C:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7D:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7E:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11075.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B7F:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11075.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B80:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B81:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11162.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000B82:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B83:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B84:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B85:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B86:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B87:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B88:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B89:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B8A:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11964.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B8B:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11964.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B8C:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B8D:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 11877.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B8E:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11336.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B8F:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11336.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B90:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11191.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B91:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11191.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B92:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11848.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B93:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11848.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B94:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11703.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B95:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9404.35, 11703.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B96:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
   Placement:
     Position: 8960, 11520, 8254
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B97:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 8872.5, 11368.445, 8236
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B98:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 9135, 11520, 8236
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B99:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 8872.5, 11671.555, 8236
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000B9A:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 12988.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B9B:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 12988.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B9C:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 12988.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B9D:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 12988.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000B9E:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 12988.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000B9F:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 12988.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000BA0:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 12988.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000BA1:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 12988.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000BA2:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7491.65, 12215.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000BA3:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7491.65, 12215.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000BA4:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7491.65, 12360.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000BA5:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7491.65, 12360.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000BA6:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8892.35, 12360.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000BA7:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8892.35, 12360.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000BA8:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8892.35, 12215.5, 8272
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000BA9:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8892.35, 12215.5, 8232
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000BAA:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.1
   Placement:
     Position: 7892, 12688, 8242
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000BAB:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.1
   Placement:
     Position: 8492, 12688, 8242
     Rotation: 0, 0, 0.7853982
 - MutagenObjectType: PlacedObject
   FormKey: 000BAC:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.1
   Placement:
     Position: 7892, 12378, 8242
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000BAD:BetterSkystoneCastle-UniqueTreasures.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.1
   Placement:
     Position: 8492, 12378, 8242

@@ -93,6 +93,30 @@ public sealed class ImportTests : IDisposable
     }
 
     [Fact]
+    public void The_white_parts_of_a_model_burn_when_its_material_has_flames()
+    {
+        mini.Picture("Crate/colour.png", 30, 30, (x, _) => x < 10 ? Colors.White : Color.FromRgb(250, 180, 60));
+        mini.Add("Crate/a.gltf", MiniAssets.Gltf(Crate, material: "\"name\": \"skin\", \"pbrMetallicRoughness\": { \"baseColorTexture\": { \"index\": 0 } }", more: """, "textures": [{ "source": 0 }], "images": [{ "uri": "colour.png" }]"""));
+        mini.Material("Candle", """{ "size": 64, "flames": { "above": 0.7 } }""");
+        using var nif = Built("""{ "imports": [{ "model": "Crate/a.gltf", "skin": "Candle", "height": 90, "fallback": "table" }] }""");
+        var burning = nif.GetShapes().Single(s => Shader(nif, s).GetShaderType() == 2);
+        Assert.Equal((2, 4), (nif.GetShapes().Count, Corners(nif, burning).Count / 3));
+        Assert.All(nif.GetUvsForShape(burning), uv => Assert.True(uv.u < 1 / 3f, "gold that burns"));
+    }
+
+    [Fact]
+    public void Two_models_that_show_the_same_pictures_share_their_textures()
+    {
+        mini.Picture("Crate/own.png", 8, 8, (_, _) => Color.FromRgb(10, 200, 30));
+        mini.Add("Crate/a.gltf", MiniAssets.Gltf(Crate, material: "\"name\": \"skin\", \"pbrMetallicRoughness\": { \"baseColorTexture\": { \"index\": 0 } }", more: """, "textures": [{ "source": 0 }], "images": [{ "uri": "own.png" }]"""));
+        var library = mini.Library();
+        const string Import = """{ "imports": [{ "model": "Crate/a.gltf", "skin": "Own", "height": 90, "fallback": "table" }] }""";
+        using (var first = Built(Import, library)) Assert.Equal(@"textures\BSC\Test\Thing.dds", first.GetTexturePathByIndex(first.GetShapes().Single(), 0));
+        using (var second = Built(Import, library, "Other")) Assert.Equal(@"textures\BSC\Test\Thing.dds", second.GetTexturePathByIndex(second.GetShapes().Single(), 0));
+        Assert.Empty(Directory.GetFiles(Path.Combine(mini.Data, @"textures\BSC\Test"), "Other*"));
+    }
+
+    [Fact]
     public void Glass_is_refused_unless_it_is_left_out_or_dressed()
     {
         mini.Add("Lamp/a.gltf", MiniAssets.Gltf(Crate, material: """ "name": "glass", "alphaMode": "BLEND" """));
@@ -123,6 +147,17 @@ public sealed class ImportTests : IDisposable
             int red = picture.Data[y * picture.Stride + x * picture.BitsPerPixel / 8 + 2];
             Assert.True(height > 45 ? red > 180 : red < 40, $"{red} at {height}");
         }
+    }
+
+    [Fact]
+    public void The_hollows_of_a_painted_model_come_from_the_picture_that_the_recipe_names()
+    {
+        mini.Add("Crate/a.gltf", MiniAssets.Gltf(Crate));
+        mini.Picture("Crate/arm.png", 8, 8, (x, _) => Color.FromRgb((byte)(x < 4 ? 0 : 255), 255, 0));
+        using var nif = Built("""{ "imports": [{ "model": "Crate/a.gltf", "skin": "Stone", "height": 90, "fallback": "table", "bake": { "size": 128, "hollows": "Crate/arm.png", "inlay": { "skin": "Brass", "below": 0.5 } } }] }""");
+        using var picture = Pfim.Pfimage.FromFile(Path.Combine(mini.Data, @"textures\BSC\Test\Thing.dds"));
+        int Red(int x) => picture.Data[32 * picture.Stride + x * picture.BitsPerPixel / 8 + 2];
+        Assert.True(Red(20) < 40 && Red(108) > 180, $"{Red(20)} {Red(108)}");
     }
 
     [Theory]
@@ -170,6 +205,48 @@ public sealed class ImportTests : IDisposable
     }
 
     [Fact]
+    public void A_hanging_folds_in_front_of_its_wall_and_shows_its_picture_once()
+    {
+        using var nif = Built("""{ "hangings": [{ "skin": "Stone", "size": [100, 180], "at": [0, -3, 200], "folds": 4, "depth": 6 }] }""");
+        var shape = Assert.Single(nif.GetShapes());
+        Assert.Equal(0u, Shader(nif, shape).textureClampMode);
+        var (points, normals, uvs) = (nif.GetVertsForShape(shape), nif.GetNormalsForShape(shape), nif.GetUvsForShape(shape));
+        Assert.InRange(points.Max(p => p.y), -3.5f, -3);
+        Assert.InRange(points.Min(p => p.y), -9, -7);
+        for (int i = 0; i < points.Count; i++)
+        {
+            Assert.Equal(points[i].x / 100 + 0.5f, uvs[i].u, 3);
+            Assert.Equal((200 - points[i].z) / 180, uvs[i].v, 3);
+            Assert.True(normals[i].y < -0.5f, "it faces the room");
+        }
+        Assert.Empty(MeshReader.Read(File.ReadAllBytes(File_)).Collision);
+    }
+
+    [Fact]
+    public void A_dome_is_seen_from_inside_without_light_and_its_picture_has_no_seam()
+    {
+        using var nif = Built("""{ "domes": [{ "skin": "Stone", "radius": 1000, "reach": 100 }] }""");
+        var shape = Assert.Single(nif.GetShapes());
+        Assert.Equal(@"textures\BSC\Stone.dds", Assert.Single(Blocks(nif).OfType<BSEffectShaderProperty>()).sourceTexture.get());
+        var (points, uvs, faces) = (nif.GetVertsForShape(shape).Select(p => new Vector3(p.x, p.y, p.z)).ToList(), nif.GetUvsForShape(shape), new vectorTriangle());
+        shape.GetTriangles(faces);
+        Assert.All(points, p => Assert.Equal(1000, p.Length(), 0.5f));
+        Assert.All(faces, f =>
+        {
+            var (a, b, c) = (points[f.p1], points[f.p2], points[f.p3]);
+            Assert.True(Vector3.Dot(Vector3.Cross(b - a, c - a), a + b + c) < 0, "a triangle turns its back to the room");
+            foreach (var (i, j) in new[] { (f.p1, f.p2), (f.p2, f.p3), (f.p3, f.p1) }) Assert.True(Vector2.Distance(new(uvs[i].u, uvs[i].v), new(uvs[j].u, uvs[j].v)) < 0.08f, "a triangle crosses the whole picture");
+        });
+        // One direction, one place of the picture: also where the first and the last side meet.
+        for (int i = 0; i < points.Count; i++)
+        {
+            float fromZenith = MathF.Acos(Math.Clamp(points[i].Z / 1000, -1, 1)) * 180 / MathF.PI, around = MathF.Atan2(points[i].X, points[i].Y);
+            Assert.Equal(0.5f + 0.499f * fromZenith / 100 * MathF.Sin(around), uvs[i].u, 0.002f);
+            Assert.Equal(0.5f - 0.499f * fromZenith / 100 * MathF.Cos(around), uvs[i].v, 0.002f);
+        }
+    }
+
+    [Fact]
     public void Pieces_and_faces_of_one_material_are_drawn_as_one_shape()
     {
         const string Face = """{ "corners": [[0, Y, 0], [60, Y, 0], [60, Y, 90]], "skin": "Stone" }""", Rod = """{ "profile": [[4, 0], [4, 40]], "skin": "Brass", "at": [X, 0, 0] }""";
@@ -211,6 +288,10 @@ public sealed class ImportTests : IDisposable
     [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [1, 0, 0], [1, 0, 1]], "texture": "stone", "skin": "Stone" }] }""")]
     [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [1, 0, 0], [1, 0, 1]], "skin": "Stone", "fit": true, "tile": 5 }] }""")]
     [InlineData("""{ "glows": [{ "size": [10, 10] }] }""")]
+    [InlineData("""{ "hangings": [{ "skin": "Stone" }] }""")]
+    [InlineData("""{ "hangings": [{ "skin": "Stone", "size": [10, 10], "folds": 0 }] }""")]
+    [InlineData("""{ "domes": [{ "skin": "Stone" }] }""")]
+    [InlineData("""{ "domes": [{ "skin": "Stone", "radius": 100, "reach": 180 }] }""")]
     [InlineData("""{ "imports": [], "hulls": 4 }""")]
     [InlineData("""{ "turned": [{ "profile": [[1, 0], [1, 5]], "skin": "Stone" }], "hulls": 65 }""")]
     public void A_faulty_recipe_is_refused(string json) => Assert.Throws<InvalidOperationException>(() => Loaded(json));
@@ -231,12 +312,12 @@ public sealed class ImportTests : IDisposable
         return Recipe.Load(file);
     }
 
-    NifFile Built(string json, Library library = null)
+    NifFile Built(string json, Library library = null, string thing = "Thing")
     {
-        const string Name = @"meshes\BSC\Test\Thing.nif";
+        string Name = $@"meshes\BSC\Test\{thing}.nif";
         library ??= mini.Library();
         var recipe = library.Settled(Loaded(json), Name, meshes);
-        new MeshWriter(mini.Game).Write("Thing", Assembly.Build(recipe, meshes), File_, new(recipe.Imports, recipe.Turned, recipe.Hulls, library, Outputs.TexturesOf(Name)));
+        new MeshWriter(mini.Game).Write("Thing", Assembly.Build(recipe, meshes), File_, new(recipe.Imports, recipe.Turned, recipe.Hangings, recipe.Domes, recipe.Hulls, library, Outputs.TexturesOf(Name)));
         return new(new vectoruchar(File.ReadAllBytes(File_)));
     }
 

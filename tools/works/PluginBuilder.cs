@@ -358,11 +358,12 @@ sealed class PluginBuilder
     }
 
     /// <summary>Someone new, hidden until a script shows them.</summary>
-    public PlacedNpc PlacePerson(Cell cell, string name, string editorId, FormKey npc, P3Float at, float turn)
+    /// <param name="disabled">False for who is there from the start: a mannequin.</param>
+    public PlacedNpc PlacePerson(Cell cell, string name, string editorId, FormKey npc, P3Float at, float turn, bool disabled = true)
     {
         var person = new PlacedNpc(keys[name], SkyrimRelease.SkyrimSE)
         {
-            EditorID = editorId, Placement = new Placement { Position = at, Rotation = new(0, 0, turn) }, MajorRecordFlagsRaw = (int)(PersistentFlag | DisabledFlag),
+            EditorID = editorId, Placement = new Placement { Position = at, Rotation = new(0, 0, turn) }, MajorRecordFlagsRaw = (int)(disabled ? PersistentFlag | DisabledFlag : PersistentFlag),
         };
         person.Base.SetTo(npc);
         cell.Persistent.Add(person);

@@ -45,7 +45,7 @@ sealed class CastleDecorWriter
         public IPlacedObjectGetter Reference => Piece.Placed;
     }
 
-    /// <summary>One of Lazz's lights, free, that a theme may relight.</summary>
+    /// <summary>A free light, of the castle or of a room of this mod, that a theme may relight.</summary>
     public sealed record Lamp(IPlacedObjectGetter Reference, string Cell, string Zone)
     {
         public FormKey FormKey => Reference.FormKey;
@@ -87,7 +87,7 @@ sealed class CastleDecorWriter
     /// <summary>Every piece classified, in the order of the classification.</summary>
     public IReadOnlyList<Placed> Pieces => pieces;
 
-    /// <summary>Lazz's free lights in the cells of the castle.</summary>
+    /// <summary>The free lights in the cells of the castle, then in the rooms of this mod.</summary>
     public IReadOnlyList<Lamp> Lamps => lamps;
 
     /// <summary>Layers written so far: every group of originals, and the variant groups that a theme carried.</summary>
@@ -127,6 +127,8 @@ sealed class CastleDecorWriter
             // What the works placed stays neutral, and so does what something else already shows or hides.
             var own = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ID < FormKeyStore.First && IsFree(p)).ToList();
             pieces.AddRange(classifier.OurRoom(hall.Cell, own, hall.OriginIn(cell).Z).Pieces.Select(p => new Placed(p, hall.Cell, true)));
+            foreach (var light in own.Where(p => cache.TryResolve<ILightGetter>(p.Base.FormKey, out _)).OrderBy(p => p.FormKey.ID))
+                lamps.Add(new Lamp(light, hall.Cell, zones.Of(hall.Cell, light.Placement.Position)));
         }
         // Last, so that they shift the turn of no other piece.
         foreach (var (name, ids) in HandDecor.Where(h => cells.ContainsKey(h.Key)))
@@ -192,7 +194,7 @@ sealed class CastleDecorWriter
         var fixture = new Fixture(FixturePart.Lights, zone);
         if (fixtures.TryGetValue(fixture, out var known)) return known;
         var parent = Fixture(fixture, on: true);
-        foreach (var light in lights.OrderBy(l => l.FormKey.ID)) plugin.Borrow(light.FormKey, parent);
+        foreach (var light in lights.OrderBy(l => l.FormKey.ID)) Follow(light.Reference, parent, light.FormKey.ModKey == plugin.ModKey);
         return parent;
     }
 

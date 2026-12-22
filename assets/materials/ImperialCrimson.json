@@ -1,0 +1,8 @@
+{
+  "colour": "Fabric026/Fabric026_2K-JPG_Color.jpg",
+  "normal": "Fabric026/Fabric026_2K-JPG_NormalDX.jpg",
+  "roughness": "Fabric026/Fabric026_2K-JPG_Roughness.jpg",
+  "fallback": "architecture/whiterun/wrcarpet01",
+  "tint": [0.82, 0.24, 0.28],
+  "tile": 96
+}

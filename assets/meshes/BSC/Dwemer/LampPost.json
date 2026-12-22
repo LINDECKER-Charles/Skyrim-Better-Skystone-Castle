@@ -1,0 +1,20 @@
+{
+  "turned": [
+    {"profile": [[0, 0], [24, 0], [24, 10], [14, 22], [9, 40]], "skin": "Brass", "sides": 8, "flat": true},
+    {"profile": [[8, 36], [7, 214]], "skin": "IronDark", "sides": 10, "solid": false},
+    {"profile": [[5.6, 0], [7.3, -2.94], [10.7, -2.94], [12.4, 0], [10.7, 2.94], [7.3, 2.94], [5.6, 0]], "skin": "Brass", "sides": 16, "at": [0, 0, 120], "solid": false},
+    {"profile": [[7, 210], [22, 226], [22, 232], [0, 232]], "skin": "Brass", "sides": 12, "solid": false},
+    {"profile": [[0, 0], [27, 0], [27, 4.4], [20, 6]], "skin": "Brass", "sides": 16, "at": [0, 0, 230], "solid": false},
+    {"profile": [[16, 0], [16, 54]], "skin": "DwemerGlassGreen", "sides": 16, "at": [0, 0, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [18.4, 0, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [9.2, 15.93, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [-9.2, 15.93, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [-18.4, 0, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [-9.2, -15.93, 235], "solid": false},
+    {"profile": [[1.8, 0], [1.8, 54]], "skin": "IronDark", "sides": 6, "at": [9.2, -15.93, 235], "solid": false},
+    {"profile": [[16, 0], [26, 0], [25, 4], [15, 15], [4, 23], [2, 26], [1.4, 58], [0, 61]], "skin": "Brass", "sides": 16, "at": [0, 0, 289], "solid": false},
+    {"profile": [[0, -5], [3.6, -3.6], [5, 0], [3.6, 3.6], [0, 5]], "skin": "Copper", "sides": 12, "at": [0, 0, 329], "solid": false}
+  ],
+  "collision": [[-16, -16, 0, 16, 16, 300]],
+  "material": "Metal"
+}
