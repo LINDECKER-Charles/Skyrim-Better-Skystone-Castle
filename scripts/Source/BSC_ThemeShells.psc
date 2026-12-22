@@ -62,8 +62,8 @@ Bool Function Stands(Int aiShell)
 	Return True
 EndFunction
 
-; Waits until every shell wanted on stands wherever the player could walk on it. False when one still does not after Patience.
-Bool Function WaitFor(Int[] aiNumbers, Bool[] akWanted)
+; akSign may be None. Waits until every shell wanted on stands wherever the player could walk on it. False when one still does not after Patience.
+Bool Function WaitFor(Int[] aiNumbers, Bool[] akWanted, BSC_Progress akSign)
 	Float Waited = 0.0
 	Bool Near = False
 	Int Index = aiNumbers.Length
@@ -77,6 +77,9 @@ Bool Function WaitFor(Int[] aiNumbers, Bool[] akWanted)
 				EndIf
 				Utility.Wait(0.5)
 				Waited += 0.5
+				If akSign
+					akSign.Step(0) ; still at work: a silent caller loses its sign after 12 seconds
+				EndIf
 			EndWhile
 		EndIf
 	EndWhile
