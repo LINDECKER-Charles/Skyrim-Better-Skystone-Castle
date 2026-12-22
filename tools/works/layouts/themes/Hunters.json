@@ -343,12 +343,12 @@
     }
   },
   "dressing": [
-    {"key": "bannerW0", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 8320, 350], "turn": [0, 0, 180], "scale": 0.75},
-    {"key": "bannerW1", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 8704, 350], "turn": [0, 0, 180], "scale": 0.75},
-    {"key": "bannerW2", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 9088, 350], "turn": [0, 0, 180], "scale": 0.75},
-    {"key": "bannerE0", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 8320, 350], "turn": [0, 0, 0], "scale": 0.75},
-    {"key": "bannerE1", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 8704, 350], "turn": [0, 0, 0], "scale": 0.75},
-    {"key": "bannerE2", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 9088, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "bannerW0", "base": "05C037:Skyrim.esm", "at": [6432.5, 8320, 330], "turn": [0, 0, 270], "scale": 0.5},
+    {"key": "bannerW1", "base": "05C035:Skyrim.esm", "at": [6432.5, 8704, 330], "turn": [0, 0, 270], "scale": 0.5},
+    {"key": "bannerW2", "base": "05C036:Skyrim.esm", "at": [6432.5, 9088, 330], "turn": [0, 0, 270], "scale": 0.5},
+    {"key": "bannerE0", "base": "05C037:Skyrim.esm", "at": [9951.5, 8320, 330], "turn": [0, 0, 90], "scale": 0.5},
+    {"key": "bannerE1", "base": "05C035:Skyrim.esm", "at": [9951.5, 8704, 330], "turn": [0, 0, 90], "scale": 0.5},
+    {"key": "bannerE2", "base": "05C036:Skyrim.esm", "at": [9951.5, 9088, 330], "turn": [0, 0, 90], "scale": 0.5},
     {"key": "shieldW0", "base": "817D55:SkystoneCastle.esp", "at": [6483.1, 8448, 260], "turn": [270, 90, 0], "scale": 1},
     {"key": "shieldW1", "base": "817D55:SkystoneCastle.esp", "at": [6483.1, 8960, 260], "turn": [270, 90, 0], "scale": 1},
     {"key": "shieldE0", "base": "817D55:SkystoneCastle.esp", "at": [9900.9, 8448, 260], "turn": [270, 270, 0], "scale": 1},
@@ -1343,9 +1343,9 @@
         {"key": "hallDust1", "cell": "BSC_CollectionHall", "base": "06ED5F:Skyrim.esm", "at": [8192, 12420, 8192], "scale": 0.6}
       ],
       "sample": [
-        {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 0], "scale": 0.5},
-        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 46], "scale": 0.3},
-        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [0, -130, 90], "scale": 0.15}
+        {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 10], "scale": 0.5},
+        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 56], "scale": 0.3},
+        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [0, -130, 100], "scale": 0.15}
       ]
     },
     {
@@ -1368,8 +1368,8 @@
         {"key": "courtyardSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -25934, -5100]}
       ],
       "sample": [
-        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [0, -130, 0], "scale": 0.2},
-        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 40], "scale": 0.35}
+        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [0, -130, 10], "scale": 0.2},
+        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 50], "scale": 0.35}
       ]
     },
     {
@@ -1400,7 +1400,7 @@
         {"key": "crownKeep", "zone": "Skyline", "base": "BSC\\Hunters\\KeepCrown.nif", "at": [-12118, -28402, -3764]}
       ],
       "sample": [
-        {"key": "crown", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [0, -130, 0], "scale": 0.12}
+        {"key": "crown", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [0, -130, 10], "scale": 0.12}
       ],
       "facade": {"palettes": ["Outside"], "note": "palisade for the rampart, tarred planks for the towers, slate on the roofs"}
     }
