@@ -86,8 +86,8 @@ Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not mean
   which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
   castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and
   *Take all merchants back* for one list.
-- **Castle Progress**, *Undress in the baths*: on by default; cleared, everyone keeps their clothes in the water, the player included. It is a
-  preference: *Start over* leaves it as it is.
+- **Castle Progress**, *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall. The
+  other people do not depend on it. It is a preference: *Start over* leaves it as it is.
 - **Castle Progress**, *Skystone Castle*: the purchase of the castle itself. Ticking it gives the key and the deed and removes the sign; clearing it takes
   both back from the player and puts the castle on sale again. Only at the gate, where the sign stands: it is greyed out elsewhere.
 - **Staff**: one box per person for hire. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels.
@@ -132,7 +132,7 @@ turns on, and keeps in the save what it applied last, so that it only touches wh
 
 The glass markers are the only ones it leaves alone. The marker of an element is also off while the castle follows another theme, so the
 opposite of it would show the glass of the three themes at once: `BSC_ShowroomRef` turns on the glass of what the theme followed still sells,
-when the player comes in, after each ledger and lectern, and by looking every five seconds while he is there (a trial ends by itself).
+when the player comes in, after each ledger, lectern and change made in the menu, and by looking every five seconds while he is there (a trial ends by itself).
 
 | Script | Role |
 |---|---|
