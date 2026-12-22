@@ -111,10 +111,26 @@ A picture is `"<source>/<file>"` of `assets/sources.json`: PNG, JPEG or TIFF. `"
 | `crop` | Part of the pictures that is taken: x, y, width and height, as shares of them |
 | `size` | Width and height of the textures in pixels, a power of two up to 4096. 1024 when left out |
 | `tint` | Multiplies the colour: red, green, blue |
+| `contrast` | How far the colours are from their mean: less than 1 evens out veins that would betray the repeat. 1 when left out |
+| `repeat` | Times the pictures repeat within the texture, 1 when left out: finer boards, stones or cloth on a wall of the game, where `tile` does nothing |
+| `upright` | `true` turns the pictures by a quarter: boards that lie in them stand |
+| `pattern` | A drawing of ours carved or laid into the material, see below |
 | `tile` | Units covered by one repeat, on a piece of ours without its own places on the texture. 128 when left out |
 | `cubemap`, `reflection` | What is reflected, a texture of the base game, and how much. `cubemaps/shinycontrastflames_e` at 0.4 for polished stone, `cubemaps/bronze_e` at 1 for brass and gold |
 | `shine`, `specular` | Sharpness of the highlight, worked out from the roughness when left out, and its strength |
 | `inner` | A second layer seen through the first, for crystal or ice: `picture`, `depth`, `refraction`, `repeat`, `cover` (share of the surface that hides it), `tint` |
+
+A `pattern` covers the texture once, whatever `repeat` says:
+
+| Field | Meaning |
+|---|---|
+| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place. `assets/pictures/patterns.py` draws ours |
+| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldWorn` in marble. Left out: the drawing is only carved |
+| `relief` | Pixels of the texture between the lowest and the highest place, 0 when left out |
+| `repeat` | Times the material that is laid in repeats |
+| `glow` | Light of the part that is laid in: red, green, blue. It needs a shape that already glows, or a piece of ours |
+
+One repeat of a texture covers 256 units on almost every wall, floor and pillar of the game (384 on the Raven Rock bulwark): draw a pattern, and judge a `repeat`, at that size.
 
 **What a texture set can do.** On a wall of the game, a material gives its colour and its relief. It never changes the shader: the wall reflects, glows or
 has holes only if its own model already does. Brass and polished marble need such a model, or a piece of ours.
