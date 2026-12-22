@@ -760,11 +760,12 @@
       "key": "ArmsShell",
       "title": "Armories of the Legion",
       "price": 6000,
-      "text": "Black marble and porphyry in the forge, white marble in the galleries of arms, columns of Victory around the hoard, and daylight over the mannequins.",
+      "text": "Black marble and porphyry in the forge, white marble in the galleries of arms and in the depths, columns of Victory around the hoard, and daylight over the mannequins.",
       "reshell": [
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery", "Palace"]},
         {"zones": ["Forge"], "palettes": ["Forge", "Palace"]},
-        {"zones": ["DisplayHall"], "palettes": ["Palace"]}
+        {"zones": ["DisplayHall"], "palettes": ["Palace"]},
+        {"zones": ["DeepArmory"], "palettes": ["DeepArmory", "Palace"]}
       ],
       "pieces": [
         {"key": "mannequinGallerySkylight1", "cell": "00SkystoneArmory", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1540.0, 512.0, 1074.0], "turn": [0.0, 0.0, 0.0], "scale": 1.2},
