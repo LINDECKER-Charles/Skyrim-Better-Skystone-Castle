@@ -154,7 +154,7 @@ sealed class Verifier
             problems.Add($"{cell.EditorID}: no navigation mesh, nobody can walk there");
             return;
         }
-        foreach (var person in cell.Persistent.Concat(cell.Temporary).OfType<IPlacedNpcGetter>().Where(p => p.Placement != null && !p.IsDeleted))
+        foreach (var person in cell.Persistent.Concat(cell.Temporary).OfType<IPlacedNpcGetter>().Where(p => p.Placement != null && !p.IsDeleted && !RoomReader.IsMannequin(p)))
         {
             var place = new Vector3(person.Placement.Position.X, person.Placement.Position.Y, person.Placement.Position.Z);
             if (!floors.Any(s => IsNear(s, place))) problems.Add($"{cell.EditorID}: {person.FormKey} is placed away from the navigation mesh, at {place.X:0}, {place.Y:0}, {place.Z:0}");

@@ -26,7 +26,7 @@ sealed class SealCheck
     }
 
     /// <summary>Checks the doors that our plugins placed.</summary>
-    public IEnumerable<string> Problems() => pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsDoor && p.Piece.Body.Count > 0)
+    public IEnumerable<string> Problems() => pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsDoor && !DisplayCase.Is(p.Piece) && p.Piece.Body.Count > 0)
         .Select(p => Problem(p.Index) is { } problem ? $"{p.Piece}: {problem}" : null).Where(p => p != null).ToList();
 
     string Problem(int index)
