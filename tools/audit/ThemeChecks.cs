@@ -110,9 +110,21 @@ static class ThemeChecks
         var sections = PurchaseChecks.QuestScript(themes.Plugins).Many("Sections").ToHashSet();
         foreach (var member in themes.Members)
         {
-            if (member.Element.Needs.Count > 1) report.Problem($"{member} needs {member.Element.Needs.Count} sections: one at most, the one that holds all it brings");
+            foreach (var twice in member.Element.Needs.GroupBy(n => n).Where(g => g.Count() > 1)) report.Problem($"{member} needs {themes.Name(twice.Key)} {twice.Count()} times");
             foreach (var need in member.Element.Needs.Where(n => !sections.Contains(n))) report.Problem($"{member} needs {themes.Name(need)}, which is not a section of the works");
+            if (member.Element.Needs.Count == 0 && BehindBoards(themes, member) is { Count: > 0 } closed)
+                report.Problem($"{member} lies wholly behind boards, in {string.Join(", ", closed)}, but needs nothing: bought on a new game, it would show nowhere the player can go");
         }
+    }
+
+    /// <summary>The zones of what an element shows, when none of them is open from the start; otherwise none. Pieces outside the cells that
+    /// have zones count as open.</summary>
+    static IReadOnlyList<string> BehindBoards(ThemeContext themes, ThemeContext.Member member)
+    {
+        var zones = themes.Plugins.Followers[member.Element.Marker].Select(themes.ZoneOf)
+            .Concat(member.Element.Carries.Where(themes.States.Layers.ContainsKey).Select(c => themes.States.Layers[c].Zone)
+                .Select(z => themes.Zones.Contains(z) ? themes.Zones[z] : null)).ToList();
+        return zones.Count == 0 || zones.Any(z => z?.Section == null) ? [] : zones.Select(z => z.Key).Distinct().Order(StringComparer.Ordinal).ToList();
     }
 
     /// Rule 15. The pages are literals of the menu, never read from the plugin: on the first load of an old save, a new reference may not

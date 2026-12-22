@@ -14,6 +14,8 @@ sealed class ThemeContext
 
     IReadOnlyList<Decorated> decor;
     Dictionary<FormKey, Decorated> decorByKey;
+    Zones zones;
+    Dictionary<FormKey, string> cells;
 
     public ThemeContext(PluginSet plugins, ThemeRules rules, Report report, IPlacedObjectGetter controller)
     {
@@ -64,6 +66,18 @@ sealed class ThemeContext
     /// <summary>The piece of decoration a FormKey names, or null.</summary>
     public Decorated DecorOf(FormKey key) => (decorByKey ??= Decor.GroupBy(d => d.Placed.FormKey).ToDictionary(g => g.Key, g => g.First())).GetValueOrDefault(key);
 
+    /// <summary>The zones of the castle, as the works cut its cells.</summary>
+    public Zones Zones => zones ??= Layout.Zones();
+
+    /// <summary>The zone where a reference of the main plugin stands; null outside the cells that have zones.</summary>
+    public Zones.Zone ZoneOf(IPlacedObjectGetter placed)
+    {
+        cells ??= Plugins.Main.EnumerateMajorRecords<ICellGetter>().SelectMany(c => Placed(c).Select(p => (p.FormKey, c.EditorID)))
+            .GroupBy(p => p.FormKey).ToDictionary(g => g.Key, g => g.First().EditorID);
+        return cells.TryGetValue(placed.FormKey, out string cell) && cell != null && Zones.Cells.Contains(cell) && placed.Placement is { } at
+            ? Zones[Zones.Of(cell, at.Position)] : null;
+    }
+
     public bool StartsOn(FormKey key) => (Plugins.Records[key].MajorRecordFlagsRaw & Disabled) == 0;
 
     public static bool IsHidden(IMajorRecordGetter record) => (record.MajorRecordFlagsRaw & (Disabled | Deleted)) != 0;
@@ -92,8 +106,7 @@ sealed class ThemeContext
     /// whose own pieces below the works' FormIDs only.</summary>
     List<Decorated> Classify()
     {
-        var zones = Layout.Zones();
-        var classifier = new CastleDecor.Classifier(Plugins.Links, zones.Of);
+        var classifier = new CastleDecor.Classifier(Plugins.Links, Zones.Of);
         var roomDecor = (Plugins.Keys?.Main ?? new Dictionary<string, uint>()).Where(p => p.Key.Split(':', 2) is [var room, var piece] && CastleDecor.IsRoomDecor(room, piece))
             .Select(p => new FormKey(Plugins.Main.ModKey, p.Value)).ToHashSet();
         var ownCells = Plugins.Main.EnumerateMajorRecords<ICellGetter>().ToLookup(c => c.FormKey);

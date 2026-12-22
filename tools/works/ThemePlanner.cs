@@ -37,9 +37,9 @@ sealed class ThemePlanner
     /// <param name="Carries">Layers it shows, originals and variants, by name.</param>
     /// <param name="Replaces">Fixtures it hides, those of the file and those the writer derives.</param>
     /// <param name="Zones">Every zone it brings something into, or shows something of.</param>
-    /// <param name="Needs">The one section that holds all of it, when that section is not open from the start.</param>
+    /// <param name="Needs">The sections to own before it can be bought: see <see cref="NeedsOf"/>.</param>
     public sealed record ElementPlan(Themes.Element Element, IReadOnlyList<Group> Carries, IReadOnlyList<Fixture> Replaces, IReadOnlyList<Copy> Restyles,
-        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<string> Zones, string Needs);
+        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<string> Zones, IReadOnlyList<string> Needs);
 
     public sealed record ThemePlan(Themes.Theme Theme, IReadOnlyList<ElementPlan> Elements);
 
@@ -161,9 +161,17 @@ sealed class ThemePlanner
         CheckPosts(at, carries, restyles);
         var inside = pieces.Select(p => p.Zone).Concat(carries.Select(g => g.Zone)).Concat(restyles.Select(c => c.Original.Piece.Zone)).Concat(relights.Select(r => r.Light.Zone))
             .Distinct().OrderBy(z => z, StringComparer.Ordinal).ToList();
-        var sections = inside.Select(z => zones[z].Section).Distinct().ToList();
-        string needs = sections is [{ } only] ? only : null;
-        return new ElementPlan(element, carries.OrderBy(g => g.Name, StringComparer.Ordinal).ToList(), replaces, restyles, relights, pieces, inside, needs);
+        return new ElementPlan(element, carries.OrderBy(g => g.Name, StringComparer.Ordinal).ToList(), replaces, restyles, relights, pieces, inside,
+            NeedsOf(inside.Select(z => zones[z].Section)));
+    }
+
+    /// <summary>What an element needs, from the sections of its zones (null for a zone open from the start): nothing when some of it can be
+    /// reached at once, otherwise every section it lies in, in name order. Bought or tried before then, it would show nowhere the player can go.
+    /// The ledger asks for them all (<c>BSC_ThemeElement.FirstMissing</c>), so what is bought always shows whole.</summary>
+    public static IReadOnlyList<string> NeedsOf(IEnumerable<string> sections)
+    {
+        var all = sections.ToList();
+        return all.Count == 0 || all.Contains(null) ? [] : all.Distinct().Order(StringComparer.Ordinal).ToList();
     }
 
     /// <summary>A selector and its themed zones, less the zones left out. Null, and a refusal, when it cannot be read.</summary>

@@ -548,6 +548,18 @@ public class ThemeWriterTests
         Assert.Empty(Element("Lights").Needs);
     }
 
+    /// <summary>Something that shows at once needs nothing; what lies behind several boards needs every one of them, or it could be bought
+    /// and shown nowhere the player can go.</summary>
+    [Fact]
+    public void An_element_spread_over_closed_sections_needs_them_all()
+    {
+        Assert.Equal(new[] { "CompanyHall", "PrivateChambers" }, ThemePlanner.NeedsOf(["PrivateChambers", "CompanyHall", "PrivateChambers"]));
+        Assert.Equal(new[] { "VipQuarters" }, ThemePlanner.NeedsOf(["VipQuarters"]));
+        Assert.Empty(ThemePlanner.NeedsOf(["PrivateChambers", null, "CompanyHall"]));
+        Assert.Empty(ThemePlanner.NeedsOf([null]));
+        Assert.Empty(ThemePlanner.NeedsOf([]));
+    }
+
     [Fact]
     public void A_restyle_copies_the_families_it_names_where_they_stand()
     {

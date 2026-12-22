@@ -113,7 +113,7 @@ sealed class ThemeWriter
         var replaces = plan.Replaces.Select(f => decor.Fixtures[f]).ToList();
         var carries = scope.FormList("Carries" + element.Key, id + "Carries", layers);
         var hides = scope.FormList("Replaces" + element.Key, id + "Replaces", replaces);
-        var needs = scope.FormList("Needs" + element.Key, id + "Needs", plan.Needs is { } section ? [sectionOf(section)] : []);
+        var needs = scope.FormList("Needs" + element.Key, id + "Needs", plan.Needs.Select(sectionOf).ToList());
         var reference = scope.PlaceHidden(showroom.Cell, showroom.Origin, "ref:" + element.Key, id + "Ref");
         reference.VirtualMachineAdapter = Scripts.Attach(ElementScript,
             scope.Priced($"Theme{theme.Key}{element.Key}", element.Title, element.Price, element.Text, "Buy", "Try it for two hours", "Not now").Concat(new[]
@@ -174,7 +174,7 @@ sealed class ThemeWriter
             Console.WriteLine($"theme {plan.Theme.Number} {plan.Theme.Key} \"{plan.Theme.Title}\": {elements.Count} elements, {elements.Sum(e => e.Element.Price)} gold, "
                 + $"{elements.Sum(e => e.Pieces.Count)} pieces, {elements.Sum(e => e.Restyles.Count)} restyled, {elements.Sum(e => e.Relights.Count)} relit, "
                 + $"{elements.Sum(e => e.Carries.Count)} layers carried, {plan.Theme.Dressing.Length} dressing");
-            foreach (var element in elements.Where(e => e.Needs != null)) Console.WriteLine($"  {element.Element.Key} needs {element.Needs}");
+            foreach (var element in elements.Where(e => e.Needs.Count > 0)) Console.WriteLine($"  {element.Element.Key} needs {string.Join(" and ", element.Needs)}");
             foreach (var element in elements.Where(e => e.Element.Pending != null)) Console.WriteLine($"  pending: {element.Element.Key}: {element.Element.Pending}");
         }
         var carried = themes.SelectMany(t => t.Plan.Elements).SelectMany(e => e.Carries).ToHashSet();

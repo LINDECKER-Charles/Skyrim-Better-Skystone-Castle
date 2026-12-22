@@ -229,11 +229,37 @@ public class MiniThemeAuditTests
         Assert.DoesNotContain(problems, p => p.Contains("stopped"));
     }
 
+    /// What lies behind several boards needs each of them: the ledger asks for them all.
     [Fact]
-    public void An_element_that_needs_two_sections()
+    public void An_element_may_need_two_sections()
     {
         Add(themes.Senate.Needs, themes.Castle.Vips.Section.FormKey);
-        Finds("Imperial.Senate needs 2 sections: one at most");
+        FindsNothingAbout("Imperial.Senate needs");
+    }
+
+    [Fact]
+    public void An_element_that_needs_a_section_twice()
+    {
+        Add(themes.Senate.Needs, themes.Castle.Section.FormKey);
+        Finds("Imperial.Senate needs BSC_SectionCellarRef 2 times");
+    }
+
+    /// <summary>The baths of the castle wait behind the boards of the Company Hall: an element that shows only there, and needs nothing, could be
+    /// bought on a new game and seen nowhere.</summary>
+    [Fact]
+    public void An_element_wholly_behind_boards_that_needs_nothing()
+    {
+        themes.Senate.Piece.Placement.Position = new P3Float(5900, 2000, -200);
+        FindsNothingAbout("Imperial.Senate lies wholly behind boards");
+        Fill(themes.Senate.Needs);
+        Finds("Imperial.Senate lies wholly behind boards, in CompanyHall, but needs nothing");
+    }
+
+    [Fact]
+    public void An_element_that_shows_something_at_once_needs_nothing()
+    {
+        Fill(themes.Senate.Needs);
+        FindsNothingAbout("Imperial.Senate lies wholly behind boards");
     }
 
     [Fact]
