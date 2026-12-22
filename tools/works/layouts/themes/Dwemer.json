@@ -4,12 +4,12 @@
   "title": "Dwemer Arcanum",
   "text": "Brass wheels, steam mains and lamplight: a machine of the Deep Elves runs inside the grey stone of the castle.",
   "dressing": [
-    {"key": "millW0", "base": "020FEA:Dragonborn.esm", "at": [6430, 8320, 330], "turn": [0, 0, 270], "scale": 0.9},
+    {"key": "millW0", "base": "020FEA:Dragonborn.esm", "at": [6430, 8400, 330], "turn": [0, 0, 270], "scale": 0.9},
     {"key": "millW1", "base": "020FEA:Dragonborn.esm", "at": [6430, 8704, 330], "turn": [0, 0, 270], "scale": 0.9},
-    {"key": "millW2", "base": "020FEA:Dragonborn.esm", "at": [6430, 9088, 330], "turn": [0, 0, 270], "scale": 0.9},
-    {"key": "millE0", "base": "020FEA:Dragonborn.esm", "at": [9954, 8320, 330], "turn": [0, 0, 90], "scale": 0.9},
+    {"key": "millW2", "base": "020FEA:Dragonborn.esm", "at": [6430, 9008, 330], "turn": [0, 0, 270], "scale": 0.9},
+    {"key": "millE0", "base": "020FEA:Dragonborn.esm", "at": [9954, 8400, 330], "turn": [0, 0, 90], "scale": 0.9},
     {"key": "millE1", "base": "020FEA:Dragonborn.esm", "at": [9954, 8704, 330], "turn": [0, 0, 90], "scale": 0.9},
-    {"key": "millE2", "base": "020FEA:Dragonborn.esm", "at": [9954, 9088, 330], "turn": [0, 0, 90], "scale": 0.9},
+    {"key": "millE2", "base": "020FEA:Dragonborn.esm", "at": [9954, 9008, 330], "turn": [0, 0, 90], "scale": 0.9},
     {"key": "brazierW", "base": "02652C:Dragonborn.esm", "at": [7962, 8049, 32.2], "turn": [0, 0, 180], "scale": 0.6},
     {"key": "brazierE", "base": "02652C:Dragonborn.esm", "at": [8422, 8049, 32.2], "turn": [0, 0, 180], "scale": 0.6}
   ],
@@ -101,7 +101,8 @@
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Entrance", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 164},
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Stairs", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 124},
         {"refs": ["4EC280:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp"], "to": "0F0147:BetterSkystoneCastle.esp", "radius": 224},
-        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0F0142:BetterSkystoneCastle.esp", "radius": 512}
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0F0142:BetterSkystoneCastle.esp", "radius": 512},
+        {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "same"}
       ],
       "pieces": [],
       "sample": [
@@ -613,7 +614,7 @@
         {"key": "landingE", "base": "05FBC0:Skyrim.esm", "at": [1708, 4382, 585], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"}
       ],
       "sample": [
-        {"key": "boiler", "base": "08E823:Skyrim.esm", "at": [140, -110, 10], "turn": [0, 0, 0], "scale": 0.6},
+        {"key": "boiler", "base": "08E823:Skyrim.esm", "at": [140, -110, 22.2], "turn": [0, 0, 0], "scale": 0.6},
         {"key": "fan", "base": "0E8E43:Skyrim.esm", "at": [-120, -10, 180], "turn": [0, 0, 90], "scale": 0.7}
       ]
     },
@@ -662,7 +663,7 @@
         {"key": "libraryN1", "base": "0FF8FB:Skyrim.esm", "at": [-1850, -408, 466], "turn": [0, 0, 0], "scale": 0.94, "cell": "00SkystoneDining"}
       ],
       "sample": [
-        {"key": "gears", "base": "08E814:Skyrim.esm", "at": [130, 0, 200], "turn": [0, 0, 0], "scale": 0.9}
+        {"key": "gears", "base": "01F7D1:Skyrim.esm", "at": [120, 46, 180], "turn": [0, 0, 0], "scale": 0.9}
       ]
     },
     {
@@ -731,7 +732,7 @@
         {"key": "glowArms", "base": "088C9A:Skyrim.esm", "at": [-970, 2550, 1230], "radius": 500, "cell": "00SkystoneDisplay"}
       ],
       "sample": [
-        {"key": "piston", "base": "08E813:Skyrim.esm", "at": [130, -20, 110], "turn": [0, 90, 0], "scale": 0.5}
+        {"key": "boiler", "base": "08E824:Skyrim.esm", "at": [140, -110, 20.1], "turn": [0, 0, 0], "scale": 0.5}
       ]
     },
     {
@@ -795,7 +796,7 @@
         {"key": "courtFloor", "base": "088C9A:Skyrim.esm", "at": [1770, 5655, 60], "radius": 500, "cell": "00SkystoneGuard"}
       ],
       "sample": [
-        {"key": "gears", "base": "08E82D:Skyrim.esm", "at": [130, 0, 200], "turn": [0, 0, 0], "scale": 0.9}
+        {"key": "gears", "base": "01F7D1:Skyrim.esm", "at": [-120, 46, 180], "turn": [0, 0, 0], "scale": 0.9}
       ]
     },
     {
@@ -948,9 +949,9 @@
         {"zones": ["CollectionHall"], "template": "0D7B14:Skyrim.esm", "fog": {"near": 700, "far": 4800, "color": [96, 90, 78], "power": 0.8}}
       ],
       "sample": [
-        {"key": "stack", "base": "05FBC4:Skyrim.esm", "at": [110, -90, 64], "turn": [0, 90, 0], "scale": 0.6},
-        {"key": "boiler", "base": "08E823:Skyrim.esm", "at": [-140, -110, 10], "turn": [0, 0, 0], "scale": 0.6},
-        {"key": "steam", "base": "0E4E24:Skyrim.esm", "at": [110, -90, 125], "turn": [0, 0, 0], "scale": 0.4}
+        {"key": "boiler", "base": "08E823:Skyrim.esm", "at": [-140, -110, 22.2], "turn": [0, 0, 0], "scale": 0.6},
+        {"key": "kettle", "base": "08E824:Skyrim.esm", "at": [140, -110, 20.1], "turn": [0, 0, 0], "scale": 0.5},
+        {"key": "steam", "base": "0E4E24:Skyrim.esm", "at": [-140, -110, 235], "turn": [0, 0, 0], "scale": 0.5}
       ]
     },
     {
@@ -1023,8 +1024,8 @@
         {"key": "lanternWallE1", "base": "0E72C8:Skyrim.esm", "at": [-10382, -24071, -4504], "turn": [0, 0, 0], "scale": 1, "cell": "Tamriel"},
         {"key": "lanternKeepW", "base": "0E72C8:Skyrim.esm", "at": [-12806, -26783, -4074], "turn": [0, 0, 0], "scale": 1.1, "cell": "Tamriel"},
         {"key": "lanternKeepE", "base": "0E72C8:Skyrim.esm", "at": [-11414, -26783, -4074], "turn": [0, 0, 0], "scale": 1.1, "cell": "Tamriel"},
-        {"key": "knollLight", "base": "0F0143:BetterSkystoneCastle.esp", "at": [-11200, -21400, -5160], "turn": [0, 0, 0], "scale": 1, "radius": 520, "cell": "Tamriel"},
-        {"key": "roadLight", "base": "0F0143:BetterSkystoneCastle.esp", "at": [-13600, -19750, -6000], "turn": [0, 0, 0], "scale": 1, "radius": 600, "cell": "Tamriel"}
+        {"key": "knollLight", "base": "088C9A:Skyrim.esm", "at": [-11200, -21400, -5160], "radius": 520, "cell": "Tamriel"},
+        {"key": "roadLight", "base": "088C9A:Skyrim.esm", "at": [-13600, -19750, -6000], "radius": 600, "cell": "Tamriel"}
       ],
       "sample": [
         {"key": "dome", "base": "0264F2:Dragonborn.esm", "at": [130, -120, 34], "turn": [0, 0, 0], "scale": 0.12},
