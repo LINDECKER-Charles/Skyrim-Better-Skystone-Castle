@@ -1191,7 +1191,7 @@ public class MiniThemeAuditTests
     public void Walls_outside_dressed_again_have_no_problem()
     {
         themes.DressOutside();
-        Assert.Empty(themes.Problems());
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
     }
 
     [Fact]

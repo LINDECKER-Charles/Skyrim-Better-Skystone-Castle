@@ -298,7 +298,7 @@ sealed class MiniThemeAudit
         world.SubCells.Add(block);
         Main.Worldspaces.Add(world);
         var stone = LazzStatic(0x000A54, "Architecture\\Tower01.nif");
-        var slate = new Static(ThemeId("Hunters", "stat:shell:Slate:000A54"), Release) { EditorID = "BSC_Wall_Hunters_Slate_Tower01", Model = new Model { File = "architecture\\tower01.nif" } };
+        var slate = new Static(ThemeId("Hunters", "stat:shell:Slate:000A54"), Release) { EditorID = "BSC_Wall_Hunters_Slate_Tower01", Model = new Model { File = "architecture\\tower01.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, 0, 100, 100, 400) };
         Main.Statics.Add(slate);
         return (Dress("Skyline", MiniWorld.Roof, Persistent | Exterior.FullLod), Dress("Courtyard", MiniWorld.Court, 0));
 
