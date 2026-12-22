@@ -20,7 +20,20 @@ static class Themes
     public const int Count = FormKeyStore.MaxThemes;
 
     /// <summary>Elements of a theme, and stands of the showroom.</summary>
-    public const int Elements = 20;
+    public const int Elements = 30;
+
+    /// <summary>The first elements, whose keys and order are the ones that were delivered: they never change.</summary>
+    public const int FirstDelivered = 20;
+
+    /// <summary>The elements after <see cref="FirstDelivered"/>: the same keys, in the same order, in every theme.</summary>
+    public static readonly string[] SharedElements =
+        ["HallShell", "DiningShell", "ChambersShell", "ArmsShell", "UnderShell", "GroundsShell", "HallsShell", AtmosphereElement, "Courtyard", "Skyline"];
+
+    /// <summary>The only element that gives an <see cref="Element.Atmosphere"/>.</summary>
+    public const string AtmosphereElement = "Atmosphere";
+
+    /// <summary>Zones that another branch makes. While <c>zones.json</c> lacks one, what names it is left out with a note rather than refused.</summary>
+    public static readonly string[] AwaitedZones = ["Courtyard", "Skyline", "DeepArmory"];
 
     public const int LowestPrice = 250, HighestPrice = 20000, PriceStep = 50;
 
@@ -44,13 +57,17 @@ static class Themes
 
     /// <summary>A reference that a theme places.</summary>
     /// <param name="Key">Unique in its element, or in the dressing: it gives the FormID.</param>
-    /// <param name="Base">FormKey of a STAT, MSTT, LIGH or TREE, or the path of a model under meshes, which becomes a static.</param>
+    /// <param name="Base">FormKey of a STAT, MSTT, LIGH, TREE or SOUN, or the path of a model under meshes, which becomes a static.</param>
     /// <param name="At">Cell coordinates; for a sample, relative to the origin of its stand.</param>
     /// <param name="Turn">Degrees about each axis; for a sample, added to the stand's.</param>
     /// <param name="Radius">Lights only: added to the radius of the base.</param>
     /// <param name="Cell">EditorID of the cell of a piece of an element. None for a sample or a piece of dressing.</param>
     /// <param name="Patch">Mod of the optional patch that holds it. None in this delivery.</param>
-    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null)
+    /// <param name="Zone">Instead of <paramref name="Cell"/>: the zone where it stands. Needed outside, where <paramref name="At"/> is in the
+    /// coordinates of the world.</param>
+    /// <param name="Far">Outside only: drawn whole from afar. For the silhouettes, twenty of them per theme at most.</param>
+    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null,
+        bool Far = false)
     {
         public Layout.Piece ToLayout() => new(Key, Base, At, Turn, Scale, Radius);
     }
@@ -75,6 +92,35 @@ static class Themes
         public const string Same = "same";
     }
 
+    /// <summary>What takes the place of one texture of a shell. In a file, a text gives the diffuse alone, and null keeps the texture as it is.</summary>
+    /// <param name="Diffuse">Path under textures.</param>
+    /// <param name="Normal">By default the diffuse's own, <c>&lt;name&gt;_n.dds</c>.</param>
+    /// <param name="Environment">Cube map, for a shape that has a reflecting shader. By default, the one the shape has.</param>
+    /// <param name="Mask">Where it reflects. By default the diffuse's own, <c>&lt;name&gt;_m.dds</c>, when there is one.</param>
+    /// <param name="Glow">For a shape that has a glowing shader.</param>
+    [JsonConverter(typeof(SkinConverter))]
+    public record Skin(string Diffuse, string Normal = null, string Environment = null, string Mask = null, string Glow = null);
+
+    /// <summary>Replays the architecture of zones with other textures: copies of the same models, at the same places.</summary>
+    /// <param name="Zones">Zone expressions.</param>
+    /// <param name="Palettes">Names among the theme's palettes. The first one that says something of a texture decides.</param>
+    /// <param name="Note">For the authors: lights, shaders. Never written in the plugin.</param>
+    public record ReshellRule(string[] Zones, string[] Palettes, string Note = null);
+
+    /// <summary>The air of the cells of some zones. Fog and light belong to a whole cell: the zones of one rule cover every themed zone of each of
+    /// their cells.</summary>
+    /// <param name="Zones">Zone expressions.</param>
+    /// <param name="Template">FormKey of a LGTM.</param>
+    /// <param name="Note">For the authors.</param>
+    public record AirRule(string[] Zones, Fog Fog = null, string Template = null, string Note = null);
+
+    /// <param name="Near">Distance at which it starts.</param>
+    /// <param name="Far">Distance at which it is whole.</param>
+    /// <param name="Color">Red, green and blue, 0 to 255.</param>
+    /// <param name="FarColor">The same as <paramref name="Color"/> by default.</param>
+    /// <param name="Power">Above 1, it gathers in the distance.</param>
+    public record Fog(float Near, float Far, int[] Color, int[] FarColor = null, float Power = 1);
+
     /// <summary>One purchase of a theme.</summary>
     /// <param name="Key">Never changes once delivered: a renamed key gets new FormIDs, and saves lose the element.</param>
     /// <param name="Title">Also the name of its ledger, shown at the crosshair.</param>
@@ -83,15 +129,22 @@ static class Themes
     /// <param name="Replaces">Fixtures it hides beyond those the writer derives: <c>Fixture@Z</c>, <c>Fixture.Built@Z</c>, <c>Fixture.Common@Z</c>.</param>
     /// <param name="Sample">Shown on its stand of the showroom.</param>
     /// <param name="Pending">What is still missing. No delivered file has one.</param>
+    /// <param name="Reshell">The architecture it dresses again.</param>
+    /// <param name="Atmosphere">Fog and light of the cells, for the element <see cref="AtmosphereElement"/> only.</param>
     public record Element(string Key, string Title, int Price, string Text, string[] Castle = null, string[] Except = null, string[] Replaces = null,
-        RestyleRule[] Restyle = null, RelightRule[] Relight = null, Piece[] Pieces = null, Piece[] Sample = null, string Pending = null);
+        RestyleRule[] Restyle = null, RelightRule[] Relight = null, Piece[] Pieces = null, Piece[] Sample = null, string Pending = null, ReshellRule[] Reshell = null,
+        AirRule[] Atmosphere = null);
 
     /// <param name="Key">Goes into EditorIDs and names the FormID file. Never changes once delivered.</param>
     /// <param name="Number">1 to <see cref="Count"/>: the value of <c>BSC_DecorTheme</c>, the order of the selector and of the menu pages, and the
     /// FormID block. Never changes.</param>
     /// <param name="Elements">In the order of the stands and of the menu.</param>
     /// <param name="Dressing">Pieces in <c>BSC_Showroom</c>, in cell coordinates, while the theme is on show.</param>
-    public record Theme(string Key, int Number, string Title, string Text, Element[] Elements, Piece[] Dressing = null);
+    /// <param name="Palettes">By name, then by family of models, then by texture: what takes its place. A family is the path of a model under
+    /// meshes, where <c>*</c> stands for any text; the longest one that matches a model decides. A texture is the name of a diffuse, without folder
+    /// nor <c>.dds</c>, or <c>*</c> for all those not named.</param>
+    public record Theme(string Key, int Number, string Title, string Text, Element[] Elements, Piece[] Dressing = null,
+        Dictionary<string, Dictionary<string, Dictionary<string, Skin>>> Palettes = null);
 
     /// <summary>Every theme file, in the order of their numbers.</summary>
     public static IReadOnlyList<Theme> ReadAll()
@@ -119,8 +172,39 @@ static class Themes
         Unique(elements.Select(e => e.Key), $"{at}: two elements are keyed");
         Unique(elements.Select(e => e.Title), $"{at}: two elements are titled");
         var dressing = Pieces(theme.Dressing, $"{at}, dressing", false);
-        return theme with { Elements = elements, Dressing = dressing };
+        var palettes = Checked(theme.Palettes ?? [], at);
+        foreach (var element in elements)
+            foreach (string name in element.Reshell.SelectMany(r => r.Palettes))
+                Require(palettes.ContainsKey(name), $"{at}, element {element.Key}: there is no palette {name}");
+        return theme with { Elements = elements, Dressing = dressing, Palettes = palettes };
     }
+
+    static Dictionary<string, Dictionary<string, Dictionary<string, Skin>>> Checked(Dictionary<string, Dictionary<string, Dictionary<string, Skin>>> palettes, string theme)
+    {
+        foreach (var (name, families) in palettes)
+        {
+            string at = $"{theme}, palette {name}";
+            Require(ElementKey.IsMatch(name), $"{theme}: \"{name}\" is not a palette name");
+            Require(families is { Count: > 0 }, $"{at}: no family of models");
+            foreach (var (family, skins) in families)
+            {
+                Require(family.Trim().Length > 0 && !family.Contains('/') && skins is { Count: > 0 }, $"{at}: \"{family}\" needs a path with backslashes, and textures");
+                foreach (var (old, skin) in skins)
+                {
+                    Require(old.Trim().Length > 0 && !old.Contains('\\') && !old.Contains('/') && !old.EndsWith(Dds, StringComparison.OrdinalIgnoreCase),
+                        $"{at}, {family}: \"{old}\" is not the name of a texture, without folder nor {Dds}");
+                    foreach (string path in skin == null ? [] : new[] { skin.Diffuse, skin.Normal, skin.Environment, skin.Mask, skin.Glow })
+                        Require(path == null ? path != skin.Diffuse : IsTexture(path), $"{at}, {family}: \"{path}\" is not the path of a texture under textures, with backslashes and {Dds}");
+                }
+            }
+        }
+        return palettes;
+    }
+
+    const string Dds = ".dds";
+
+    static bool IsTexture(string path) => path.EndsWith(Dds, StringComparison.OrdinalIgnoreCase) && path.Contains('\\') && !path.Contains('/')
+        && !path.StartsWith(@"textures\", StringComparison.OrdinalIgnoreCase);
 
     static Element Checked(Element element, string theme)
     {
@@ -137,8 +221,18 @@ static class Themes
         foreach (var rule in element.Relight ?? [])
             Require(!string.IsNullOrWhiteSpace(rule.To) && (rule.Refs is { Length: > 0 }) != (rule.Base != null || rule.Zones != null)
                 && (rule.Refs != null || (rule.Base != null && rule.Zones != null)), $"{at}: a relight needs \"to\", and either \"base\" with \"zones\" or \"refs\"");
+        foreach (var rule in element.Reshell ?? [])
+            Require(AreNamed(rule.Zones) && AreNamed(rule.Palettes), $"{at}: a reshell needs zones and palettes");
+        Require(element.Atmosphere == null || element.Key == AtmosphereElement, $"{at}: only the element {AtmosphereElement} gives an atmosphere");
+        foreach (var rule in element.Atmosphere ?? [])
+        {
+            Require(AreNamed(rule.Zones) && (rule.Fog != null || rule.Template != null), $"{at}: an atmosphere needs zones, and a fog or a template");
+            Require(rule.Fog == null || (rule.Fog.Near >= 0 && rule.Fog.Far > rule.Fog.Near && rule.Fog.Power > 0 && IsColor(rule.Fog.Color) && (rule.Fog.FarColor == null || IsColor(rule.Fog.FarColor))),
+                $"{at}: a fog needs \"near\" from 0, \"far\" beyond it, a power above 0, and colours [red, green, blue] from 0 to 255");
+        }
         return element with
         {
+            Reshell = element.Reshell ?? [], Atmosphere = element.Atmosphere ?? [],
             Castle = element.Castle ?? [], Except = element.Except ?? [], Replaces = element.Replaces ?? [], Restyle = element.Restyle ?? [],
             Relight = element.Relight ?? [], Pieces = Pieces(element.Pieces, at, true), Sample = Pieces(element.Sample, $"{at}, sample", false),
         };
@@ -149,10 +243,15 @@ static class Themes
         pieces ??= [];
         foreach (var piece in pieces)
             Require(!string.IsNullOrWhiteSpace(piece.Key) && !string.IsNullOrWhiteSpace(piece.Base) && piece.At is { Length: 3 } && (piece.Turn == null || piece.Turn.Length == 3)
-                && piece.Scale > 0 && (piece.Cell != null) == inCell, $"{at}: piece {piece.Key} needs a key, a base, \"at\" [x, y, z], \"turn\" of 3 when given, a scale above 0, and {(inCell ? "a cell" : "no cell")}");
+                && piece.Scale > 0 && (inCell ? piece.Cell != null ^ piece.Zone != null : piece.Cell == null && piece.Zone == null) && (!piece.Far || piece.Zone != null),
+                $"{at}: piece {piece.Key} needs a key, a base, \"at\" [x, y, z], \"turn\" of 3 when given, a scale above 0, and {(inCell ? "a cell or a zone, \"far\" with a zone only" : "no cell")}");
         Unique(pieces.Select(p => p.Key), $"{at}: two pieces are keyed");
         return pieces;
     }
+
+    static bool AreNamed(string[] names) => names is { Length: > 0 } && names.All(n => !string.IsNullOrWhiteSpace(n));
+
+    static bool IsColor(int[] color) => color is { Length: 3 } && color.All(c => c is >= 0 and <= 255);
 
     static void Unique(IEnumerable<string> values, string problem)
     {
@@ -162,5 +261,21 @@ static class Themes
     static void Require(bool condition, string problem)
     {
         if (!condition) throw new InvalidOperationException(problem);
+    }
+
+    /// <summary>Reads a <see cref="Skin"/> given as the path of its diffuse alone, or whole.</summary>
+    sealed class SkinConverter : JsonConverter<Skin>
+    {
+        /// Same fields, without the converter.
+        sealed record Whole(string Diffuse, string Normal = null, string Environment = null, string Mask = null, string Glow = null);
+
+        public override Skin Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.String) return new(reader.GetString());
+            var whole = JsonSerializer.Deserialize<Whole>(ref reader, options);
+            return new(whole.Diffuse, whole.Normal, whole.Environment, whole.Mask, whole.Glow);
+        }
+
+        public override void Write(Utf8JsonWriter writer, Skin value, JsonSerializerOptions options) => throw new NotSupportedException();
     }
 }

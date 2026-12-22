@@ -304,7 +304,7 @@ public class MiniThemeAuditTests
     public void A_piece_that_the_player_would_use()
     {
         themes.Dragon.Piece.Base.SetTo(themes.Chair);
-        Finds($"{themes.Dragon.Piece} follows Hunters.Dragon but its base is no static, light or tree");
+        Finds($"{themes.Dragon.Piece} follows Hunters.Dragon but its base is no static, light, tree or sound");
     }
 
     [Fact]
