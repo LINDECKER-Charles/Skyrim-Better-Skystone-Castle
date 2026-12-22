@@ -63,9 +63,9 @@ room, so that the three cannot be mistaken for one another.
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
 of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
-What is not bought yet stands there as see-through glass; what is bought, for real. The first twenty stands are booths around a desk, the
-last ten are stages for what is larger: a corner of a room in its new walls, a model of the towers. The panel behind each stand is in the
-materials of the theme: stitched hides, blue cloth over marble, black marble over brass.
+What is not bought yet stands there as see-through glass; what is bought, for real. It is one open room of the castle, seen whole from its door:
+what hangs is on its walls, what fills whole rooms on platforms along them, and in the middle, low, the carpets, the statues, the table and
+the lamps. The room stays the same whatever the theme; only what it shows changes.
 Lecterns tell which stands are where.
 
 1. Activate a ledger: *Buy* pays and shows the element at once in every room it covers. *Try it for two hours* shows it as if it were bought,
