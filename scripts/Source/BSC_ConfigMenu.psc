@@ -30,6 +30,8 @@ Int FollowOption
 Int ThemeCountOption
 Int ThemeOwnAllOption
 Int ThemeBackOption
+Int StatusOption
+Int BathOption
 ; Number of the theme on the page, 0 on the other pages.
 Int PageTheme
 
@@ -40,12 +42,23 @@ Int ListedCount
 ; Option of each bed of the VIP Quarters.
 Int[] BedOptions
 
-; The menu of a save made before the pages existed is updated too: SkyUI calls OnVersionUpdate for both.
+; The exhibits wait for the menu to close.
+Bool PreviewAsked
+; Text and page of the last action that waits for it. Its option says so, even after the page was drawn again.
+String LastAction
+String LastPage
+String ShownPage
+
+; The menu of a save made by an earlier version is updated too: SkyUI calls OnVersionUpdate for both. Raise it whenever a page, or a variable
+; that must not keep its old value, changes.
 Int Function GetVersion()
-	Return 5
+	Return 6
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
+	PreviewAsked = False
+	LastAction = ""
+	LastPage = ""
 	Pages = new String[7]
 	Pages[0] = "Developer"
 	Pages[1] = ProgressPage
@@ -62,6 +75,7 @@ EndEvent
 
 Event OnPageReset(String a_page)
 	ForgetOptions()
+	ShownPage = a_page
 	If a_page == ProgressPage
 		ShowProgress(BSC_Works.Get())
 	ElseIf a_page == StaffPage
@@ -73,25 +87,30 @@ Event OnPageReset(String a_page)
 	ElseIf ThemeOfPage(a_page) > 0
 		ShowTheme(ThemeOfPage(a_page), a_page)
 	Else
+		SetCursorFillMode(TOP_TO_BOTTOM)
 		AddHeaderOption("Developer")
-		AddEmptyOption()
+		AddStatus()
 		PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
 		FreeOption = AddToggleOption("Everything is free", BSC_Works.Get().AllFree.GetValueInt() == 1)
-		RefreshOption = AddTextOption("Refresh the decorations", "")
+		RefreshOption = AddAction("Refresh the decorations")
 	EndIf
 EndEvent
 
 Event OnOptionHighlight(Int a_option)
-	If a_option == PreviewOption
+	If a_option == StatusOption
+		SetInfoText("Large changes start when the menu closes. Messages then say how far they are. Around you, in the castle, the screen may go dark for some seconds: the game goes on, stay where you are.")
+	ElseIf a_option == BathOption
+		SetInfoText("Ticked: whoever bathes in the castle undresses for it, you included, and dresses again afterwards. Clear it to keep everyone dressed.")
+	ElseIf a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == RefreshOption
-		SetInfoText("Turns every decoration of the themes off and on again once, so that a piece that shows when it should not, or the reverse, catches up. Runs when the menu closes and may take a few seconds.")
+		SetInfoText("Turns every decoration of the themes off and on again once, so that a piece that shows when it should not, or the reverse, catches up. Runs when the menu closes, and is the longest of all.")
 	ElseIf a_option == BuildAllOption
-		SetInfoText("Builds every section, hires everyone and gives you every element of the three decoration themes, without paying.")
+		SetInfoText("Builds every section, hires everyone and gives you every element of the three decoration themes, without paying. Applied when the menu closes.")
 	ElseIf a_option == StartOverOption
-		SetInfoText("Takes back every section, person and decoration, puts the castle back on the first theme and sends the guests away, as in a new game. The gold spent is not refunded.")
+		SetInfoText("Takes back every section, person and decoration, puts the castle back on the first theme and sends the guests away, as in a new game. The gold spent is not refunded. Applied when the menu closes.")
 	ElseIf a_option == FollowOption
 		SetInfoText("Ticked: the castle shows what you own of this theme, and the showroom offers its elements. Switching is free, and each theme keeps what you own of it. Applied when the menu closes.")
 	ElseIf a_option == ThemeOwnAllOption
@@ -112,24 +131,30 @@ Event OnOptionHighlight(Int a_option)
 EndEvent
 
 Event OnOptionSelect(Int a_option)
-	If a_option == PreviewOption
+	If a_option == StatusOption
+		SetTextOptionValue(StatusOption, StatusText())
+	ElseIf a_option == BathOption
+		ToggleBath()
+	ElseIf a_option == PreviewOption
 		SetPreview(!IsPreviewing())
 	ElseIf a_option == FreeOption
 		SetFree(BSC_Works.Get().AllFree.GetValueInt() != 1)
 	ElseIf a_option == BuildAllOption
+		SetTextOptionValue(a_option, "One moment...")
 		BSC_Works.Get().BuildAll()
-		ForcePageReset()
+		Redraw("Own everything")
 	ElseIf a_option == StartOverOption
 		If ShowMessage("Take back every section, person and decoration? The gold spent is not refunded.")
+			SetTextOptionValue(a_option, "One moment...")
 			BSC_Works.Get().StartOver()
-			ForcePageReset()
+			Redraw("Start over")
 		EndIf
 	ElseIf a_option == CastleOption
 		ToggleCastle()
 	ElseIf a_option == SectionsBackOption
-		TakeBack("section", BSC_Works.Get().Sections)
+		TakeBackSections()
 	ElseIf a_option == MerchantsBackOption
-		TakeBack("merchant", BSC_Works.Get().Merchants)
+		TakeBackMerchants()
 	ElseIf a_option == StaffBackOption
 		TakeBackStaff()
 	ElseIf a_option == RefreshOption
@@ -137,10 +162,10 @@ Event OnOptionSelect(Int a_option)
 	ElseIf a_option == FollowOption
 		Follow()
 	ElseIf a_option == ThemeOwnAllOption
-		SetThemeOwned(True)
+		SetThemeOwned(True, "Own the whole theme")
 	ElseIf a_option == ThemeBackOption
 		If ShowMessage("Take back every element of this theme? The gold spent is not refunded.")
-			SetThemeOwned(False)
+			SetThemeOwned(False, "Take all back")
 		EndIf
 	ElseIf BedOptions.Find(a_option) >= 0
 		EndStay(BedOptions.Find(a_option))
@@ -159,11 +184,29 @@ EndEvent
 
 ; Updates only run once the game is unpaused, so the menu never waits for hundreds of references.
 Event OnUpdate()
+	PreviewAsked = False
+	; Counted first, so that one sign goes from nothing to everything over all the exhibits.
+	Int Steps = 0
+	Bool Near = False
 	Int Index = Exhibits.GetSize()
 	While Index > 0
 		Index -= 1
-		RefreshExhibit(Exhibits.GetAt(Index))
+		Steps += CountPieces(Exhibits.GetAt(Index))
+		Near = Near || IsNear(Exhibits.GetAt(Index))
 	EndWhile
+
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign
+		Sign.Begin("Collection Hall", Steps, Near)
+	EndIf
+	Index = Exhibits.GetSize()
+	While Index > 0
+		Index -= 1
+		RefreshExhibit(Exhibits.GetAt(Index), Sign)
+	EndWhile
+	If Sign
+		Sign.Finish()
+	EndIf
 EndEvent
 
 ; Option numbers depend on the page: the ones of the other page must not answer.
@@ -181,6 +224,8 @@ Function ForgetOptions()
 	ThemeCountOption = -1
 	ThemeOwnAllOption = -1
 	ThemeBackOption = -1
+	StatusOption = -1
+	BathOption = -1
 	PageTheme = 0
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
@@ -188,22 +233,83 @@ Function ForgetOptions()
 	BedOptions = new Int[32]
 EndFunction
 
+; ---- What waits for the menu to close
+
+Function AddStatus()
+	StatusOption = AddTextOption("Changes", StatusText())
+EndFunction
+
+String Function StatusText()
+	If IsWaiting()
+		Return "When the menu closes"
+	EndIf
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign && Sign.Percent() >= 0
+		Return "Under way: " + Sign.Percent() + "%"
+	EndIf
+	Return "None"
+EndFunction
+
+Bool Function IsWaiting()
+	Return PreviewAsked || BSC_Works.Get().IsWaiting()
+EndFunction
+
+; An option that starts something long: its value says that it waits for the menu to close, once clicked.
+Int Function AddAction(String asText)
+	String Value = ""
+	If asText == LastAction && ShownPage == LastPage && IsWaiting()
+		Value = "When the menu closes"
+	EndIf
+	Return AddTextOption(asText, Value)
+EndFunction
+
+; A box has no text of its own: the line of the page says it.
+Function TellWaiting()
+	If StatusOption >= 0
+		SetTextOptionValue(StatusOption, StatusText())
+	EndIf
+EndFunction
+
+; Draws the page again. asAction is the text of the option that was clicked.
+Function Redraw(String asAction)
+	Remember(asAction)
+	ForcePageReset()
+EndFunction
+
+Function Remember(String asAction)
+	LastAction = asAction
+	LastPage = ShownPage
+EndFunction
+
+; ---- Pages
+
 ; Left column: what the castle is made of. Right column: how it is decorated.
 Function ShowProgress(BSC_Works akWorks)
 	SetCursorFillMode(TOP_TO_BOTTOM)
 	AddHeaderOption("Castle")
 	ShowCastle()
 	AddEmptyOption()
-	SectionsBackOption = List("Sections", akWorks.Sections)
+	AddHeaderOption("Sections")
+	AddPurchases(akWorks.Sections)
+	AddElements(BSC_Additions.LaterPurchases(), 0, 128)
+	SectionsBackOption = AddAction("Take all sections back")
 	AddEmptyOption()
-	MerchantsBackOption = List("Merchants", akWorks.Merchants)
+	AddHeaderOption("Merchants")
+	AddPurchases(akWorks.Merchants)
+	MerchantsBackOption = AddAction("Take all merchants back")
 
 	SetCursorPosition(1)
+	AddHeaderOption("Works")
+	AddStatus()
+	AddEmptyOption()
 	ShowThemes()
 	AddEmptyOption()
 	AddHeaderOption("Everything at once")
-	BuildAllOption = AddTextOption("Own everything", "")
-	StartOverOption = AddTextOption("Start over", "")
+	BuildAllOption = AddAction("Own everything")
+	StartOverOption = AddAction("Start over")
+	AddEmptyOption()
+	AddHeaderOption("Customs of the castle")
+	ShowBath()
 EndFunction
 
 ; One line per theme: how much of it is owned, and which one the castle follows.
@@ -240,7 +346,8 @@ Int Function ThemeOfPage(String asPage)
 	Return 0
 EndFunction
 
-; Left column: the theme, then its first ten elements. Right column: the others.
+; Left column: the theme, then the elements that change whole rooms, the ones after the twentieth. Right column: the decorations. A theme without
+; the former shares its decorations between the two columns.
 Function ShowTheme(Int aiTheme, String asTitle)
 	SetCursorFillMode(TOP_TO_BOTTOM)
 	AddHeaderOption(asTitle)
@@ -257,20 +364,36 @@ Function ShowTheme(Int aiTheme, String asTitle)
 	PageTheme = aiTheme
 	FollowOption = AddToggleOption("The castle follows this theme", Themes.ActiveTheme() == aiTheme)
 	ThemeCountOption = AddTextOption("Elements owned", CountText(Shown))
-	ThemeOwnAllOption = AddTextOption("Own the whole theme", "")
-	ThemeBackOption = AddTextOption("Take all back", "")
-	Int Half = 10
-	ListElements(Shown.Elements, 0, Half)
-	SetCursorPosition(1)
-	ListElements(Shown.Elements, Half, Shown.Elements.GetSize())
+	ThemeOwnAllOption = AddAction("Own the whole theme")
+	ThemeBackOption = AddAction("Take all back")
+	AddStatus()
+	AddEmptyOption()
+	Int Size = Shown.Elements.GetSize()
+	Int Decorations = 20
+	If Size > Decorations
+		AddHeaderOption("Rooms, light and grounds")
+		AddElements(Shown.Elements, Decorations, Size)
+		SetCursorPosition(1)
+		AddHeaderOption("Decorations")
+		AddElements(Shown.Elements, 0, Decorations)
+	Else
+		AddHeaderOption("Decorations")
+		AddElements(Shown.Elements, 0, Size / 2)
+		SetCursorPosition(1)
+		AddHeaderOption("More decorations")
+		AddElements(Shown.Elements, Size / 2, Size)
+	EndIf
 EndFunction
 
 String Function CountText(BSC_Theme akTheme)
 	Return akTheme.OwnedCount() + " / " + akTheme.Elements.GetSize()
 EndFunction
 
-; A FormList cannot become a BSC_Purchase[]: its elements are listed one by one.
-Function ListElements(FormList akElements, Int aiFirst, Int aiEnd)
+; A FormList cannot become a BSC_Purchase[]: its elements are listed one by one. None lists nothing.
+Function AddElements(FormList akElements, Int aiFirst, Int aiEnd)
+	If !akElements
+		Return
+	EndIf
 	Int Index = aiFirst
 	While Index < aiEnd && Index < akElements.GetSize()
 		AddPurchase(akElements.GetAt(Index) as BSC_Purchase)
@@ -282,16 +405,17 @@ Function Follow()
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes && Themes.Pick(PageTheme)
 		BSC_Works.Get().ApplySoon()
+		TellWaiting()
 	EndIf
 	SetToggleOptionValue(FollowOption, True)
 EndFunction
 
-Function SetThemeOwned(Bool abOwned)
+Function SetThemeOwned(Bool abOwned, String asAction)
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.SetOwned(PageTheme, abOwned)
 		BSC_Works.Get().ApplySoon()
-		ForcePageReset()
+		Redraw(asAction)
 	EndIf
 EndFunction
 
@@ -300,7 +424,9 @@ Function RequestRefresh()
 	If Themes
 		Themes.RequestRefresh()
 		BSC_Works.Get().ApplySoon()
+		Remember("Refresh the decorations")
 		SetTextOptionValue(RefreshOption, "When the menu closes")
+		TellWaiting()
 	EndIf
 EndFunction
 
@@ -312,22 +438,35 @@ Function ShowCastle()
 	CastleOption = AddToggleOption("Skystone Castle", BSC_Castle.IsOwned(), Flags)
 EndFunction
 
-; Returns the option that takes the whole list back.
-Int Function List(String asHeader, BSC_Purchase[] akPurchases)
-	AddHeaderOption(asHeader)
-	AddPurchases(akPurchases)
-	Return AddTextOption("Take all back", "")
+; The switch came with a later version than the castle: greyed out while the plugin does not have it.
+Function ShowBath()
+	GlobalVariable Undress = BSC_Additions.BathUndress()
+	If Undress
+		BathOption = AddToggleOption("Undress in the baths", Undress.GetValueInt() == 1)
+	Else
+		AddTextOption("Undress in the baths", "Not ready yet", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
+Function ToggleBath()
+	GlobalVariable Undress = BSC_Additions.BathUndress()
+	If Undress
+		Bool Undresses = Undress.GetValueInt() != 1
+		Undress.SetValueInt(Undresses as Int)
+		SetToggleOptionValue(BathOption, Undresses)
+	EndIf
 EndFunction
 
 ; A save made before the service at the tables keeps the staff it had then: the waitress is only known to the service.
 Int Function ListStaff()
+	AddStatus()
 	AddHeaderOption("People for hire")
 	AddPurchases(BSC_Works.Get().Household.Staff)
 	BSC_TableService Service = BSC_TableService.Get()
 	If Service
 		AddPurchases(Service.Staff)
 	EndIf
-	Return AddTextOption("Take all back", "")
+	Return AddAction("Take all back")
 EndFunction
 
 Function AddPurchases(BSC_Purchase[] akPurchases)
@@ -392,14 +531,25 @@ Function TogglePurchase(Int aiOption)
 		SetTextOptionValue(ThemeCountOption, CountText(Shown))
 	EndIf
 	BSC_Works.Get().ApplySoon()
+	TellWaiting()
 EndFunction
 
-Function TakeBack(String asKind, BSC_Purchase[] akPurchases)
-	If ShowMessage("Take back every " + asKind + "? The gold spent is not refunded.")
+; Same as the page: the sections that the quest lists, and the later ones.
+Function TakeBackSections()
+	If ShowMessage("Take back every section? The gold spent is not refunded.")
 		BSC_Works Works = BSC_Works.Get()
-		Works.SetOwned(akPurchases, False)
+		Works.SetSectionsOwned(False)
 		Works.ApplySoon()
-		ForcePageReset()
+		Redraw("Take all sections back")
+	EndIf
+EndFunction
+
+Function TakeBackMerchants()
+	If ShowMessage("Take back every merchant? The gold spent is not refunded.")
+		BSC_Works Works = BSC_Works.Get()
+		Works.SetOwned(Works.Merchants, False)
+		Works.ApplySoon()
+		Redraw("Take all merchants back")
 	EndIf
 EndFunction
 
@@ -413,7 +563,7 @@ Function TakeBackStaff()
 			Works.SetOwned(Service.Staff, False)
 		EndIf
 		Works.ApplySoon()
-		ForcePageReset()
+		Redraw("Take all back")
 	EndIf
 EndFunction
 
@@ -439,19 +589,42 @@ EndFunction
 Function SetPreview(Bool abPreview)
 	PreviewAll.SetValueInt(abPreview as Int)
 	SetToggleOptionValue(PreviewOption, abPreview)
+	PreviewAsked = True
 	RegisterForSingleUpdate(0.1)
+	TellWaiting()
 EndFunction
 
-; The entry of an uninstalled patch is None: both casts fail and it is skipped.
-Function RefreshExhibit(Form akExhibit)
+; The entry of an uninstalled patch is None: every cast fails and it is skipped.
+Int Function CountPieces(Form akExhibit)
 	BSC_CollectionVault Vault = akExhibit as BSC_CollectionVault
 	If Vault
-		Vault.Refresh()
+		Return Vault.GetCollectionSize()
+	EndIf
+	BSC_SkyshardMap ShardMap = akExhibit as BSC_SkyshardMap
+	If ShardMap
+		Return ShardMap.Lights.GetSize()
+	EndIf
+	Return 0
+EndFunction
+
+Bool Function IsNear(Form akExhibit)
+	ObjectReference Exhibit = akExhibit as ObjectReference
+	Return Exhibit && Exhibit.Is3DLoaded()
+EndFunction
+
+; akSign is open, or None.
+Function RefreshExhibit(Form akExhibit, BSC_Progress akSign)
+	BSC_CollectionVault Vault = akExhibit as BSC_CollectionVault
+	If Vault
+		Vault.RefreshFor(akSign)
 		Return
 	EndIf
 
 	BSC_SkyshardMap ShardMap = akExhibit as BSC_SkyshardMap
 	If ShardMap
 		ShardMap.Refresh()
+		If akSign
+			akSign.Step(ShardMap.Lights.GetSize())
+		EndIf
 	EndIf
 EndFunction
