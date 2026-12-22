@@ -3,7 +3,7 @@ EditorID: BSC_OfferThemeDwemerLamps
 Description:
   TargetLanguage: English
   Value: >-
-    Brass lamps of the Dwemer in every room but the nave.
+    Brass lamps of the Dwemer in every room but the nave, the guardhouse and the Collection Hall.
 
 
     Price: %.0f gold.

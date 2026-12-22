@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialBusts
 Description:
   TargetLanguage: English
   Value: >-
-    Marble busts in the library and the dining hall.
+    Great stone eagle heads of the Legion, high on the walls of the library.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Busts of the Emperors
+  Value: Eagles of the Legion
 INAM: 0x00000000
 Flags:
 - MessageBox
