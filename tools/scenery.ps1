@@ -63,12 +63,11 @@ $program = Get-Tool -Name 'scenery' -NoBuild:$NoBuild
 
 $masters = @(Get-MasterNames -PluginsDir $layout.PluginsDir | ForEach-Object { Find-Master -Name $_ -Settings $settings })
 $ours = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
-if ($Textures) {
-    $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
-    $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
-                Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
-    & dotnet $program textures @masters @ours '--versions' @versions
-}
+# Other copies of the masters, installed apart (an ESL version and its original): their files are read last.
+$mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
+$versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
+            Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
+if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
-else { & dotnet $program check $data $Cell $Skip @masters @ours }
+else { & dotnet $program check $data $Cell $Skip @masters @ours '--versions' @versions }
 exit $LASTEXITCODE

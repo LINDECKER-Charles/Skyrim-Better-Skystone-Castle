@@ -26,10 +26,12 @@ static class SceneryProgram
     }
 
     /// check <folder of our built files> <one cell, or * for all> <cell to leave out, or -> <plugins in load order, ours last>
-    static int Check(string ours, string only, string skipped, string[] plugins)
+    /// [--versions <other copies of the masters>]
+    static int Check(string ours, string only, string skipped, string[] args)
     {
+        var (plugins, versions) = SplitVersions(args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours)));
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
         var layers = CollisionLayers.Read(mods);
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         int problems = 0;
@@ -56,8 +58,7 @@ static class SceneryProgram
     /// shapes their number stands for
     static int Textures(string[] args)
     {
-        int split = Array.IndexOf(args, "--versions");
-        var (plugins, versions) = split < 0 ? (args, []) : (args[..split], args[(split + 1)..]);
+        var (plugins, versions) = SplitVersions(args);
         var ours = plugins.Where(p => Path.GetFileName(p).StartsWith("BetterSkystoneCastle", StringComparison.OrdinalIgnoreCase))
             .Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var files = new GameFiles(plugins, fallbacks: versions);
@@ -96,6 +97,13 @@ static class SceneryProgram
         sheet.Save(picture);
         Console.WriteLine($"columns: seen from {string.Join(", ", views.Select(v => v.Item1))}, then the collision from {views[0].Item1}");
         return 0;
+    }
+
+    /// The plugins, then the other copies of the masters after --versions, whose files are read last.
+    static (string[] Plugins, string[] Versions) SplitVersions(string[] args)
+    {
+        int split = Array.IndexOf(args, "--versions");
+        return split < 0 ? (args, []) : (args[..split], args[(split + 1)..]);
     }
 
     static MeshPart Shape(IReadOnlyList<Vector3> corners) => new("", corners.ToArray(), new Vector2[corners.Count], Enumerable.Repeat(Vector3.One, corners.Count).ToArray(), "", false, false);
