@@ -100,5 +100,8 @@
   "meshes\\dungeons\\nordic\\doors\\animated\\puzzledoor\\puzzledoorbase01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\dungeons\\nordic\\doors\\animated\\puzzledoor\\puzzledoorlargewheel01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\dungeons\\nordic\\doors\\animated\\puzzledoor\\puzzledoormediumwheel01.nif": { "mount": "Wall", "front": "-X" },
-  "meshes\\dungeons\\nordic\\doors\\animated\\puzzledoor\\puzzledoorsmallwheel01.nif": { "mount": "Wall", "front": "-X" }
+  "meshes\\dungeons\\nordic\\doors\\animated\\puzzledoor\\puzzledoorsmallwheel01.nif": { "mount": "Wall", "front": "-X" },
+  "meshes\\dungeons\\dwemer\\dwewallsconcesmall01on.nif": { "mount": "Wall", "front": "-X", "up": null },
+  "meshes\\furniture\\orcfurniture\\orcdresser01.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\clutter\\dweclutterpedestal01.nif": { "mount": "Stands", "front": "+Y" }
 }
