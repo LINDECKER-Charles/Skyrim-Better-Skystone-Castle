@@ -17,9 +17,13 @@ sealed partial class MeshWriter
     const string CollisionName = "Collision";
     /// Flags of the shaders, as the game names them.
     const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
+    const uint EnvironmentMapping = 1 << 7, OwnEmit = 1 << 22, RemappableTextures = 1 << 25;
     const uint ZBufferWrite = 1, DoubleSided = 1 << 4, EnvMapLightFade = 1 << 15;
     /// The texture repeats both ways.
     const uint WrapBoth = 3;
+    /// Shader types: plain, and with the reflection of a cube map, whose texture has its slot.
+    const uint PlainShader = 0, ReflectingShader = 1;
+    const uint ReflectionSlot = 4;
     /// No blending; drawn where the alpha of the texture is above the threshold.
     const ushort AlphaTestGreater = 4844;
     readonly GameFiles files;
@@ -131,7 +135,7 @@ sealed partial class MeshWriter
         var shape = AddSurface(nif, "Flat", flat.Shape());
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
-        shader.SetShaderType(0);
+        shader.SetShaderType(PlainShader);
         shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
         shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);
         shader.emissiveColor = new nifly.Vector3(0, 0, 0);
@@ -142,7 +146,21 @@ sealed partial class MeshWriter
         shader.specularStrength = 1;
         nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
         nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
+        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
         nif.CalcTangentsForShape(shape);
+    }
+
+    /// <summary>The flags of the wayshrine water of the game. The light of its own is black, and multiplied by zero: a shape
+    /// that this material is copied to may have an animation of the colour, or of the strength, of its light.</summary>
+    void MakeGlass(NifFile nif, NiShape shape, BSLightingShaderProperty shader, GlassLook glass)
+    {
+        shader.SetShaderType(ReflectingShader);
+        shader.shaderFlags1 = EnvironmentMapping | ReceiveShadows | CastShadows | OwnEmit | RemappableTextures | ZBufferTest;
+        shader.emissiveMultiple = 0;
+        shader.alpha = glass.Opacity;
+        shader.environmentMapScale = 1;
+        shader.uvScale = new nifly.Vector2(glass.Repeat, glass.Repeat);
+        nif.SetTextureSlot(shape, Texture(glass.ReflectionPath), ReflectionSlot);
     }
 
     /// <summary>A picture drawn as it is, without light, from both sides: the effect shader of glows and spells.</summary>
