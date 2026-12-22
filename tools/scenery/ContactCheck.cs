@@ -11,7 +11,7 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
     public const string Rule = "contact";
 
     /// What nobody sees between two pieces.
-    const float Near = 5;
+    const float Near = 6;
     /// Distance between the points looked at: a first look, that most pieces pass, then a close one, wider on a piece that would have too many.
     const float Coarse = 40, Fine = 5;
     const int Most = 30_000;
