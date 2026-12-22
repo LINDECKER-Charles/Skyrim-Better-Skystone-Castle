@@ -70,7 +70,7 @@ sealed class MiniCastle
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
 
-    /// Box without a model that the player clicks.
+    /// Invisible click trigger over a page.
     public PlacedObject Page { get; private set; }
 
     public Faction Vendor { get; private set; }
@@ -379,8 +379,20 @@ sealed class MiniCastle
 
     void AddPage()
     {
-        var page = Builder.BoxActivator("page", "BSC_PageCook", "Cook", "Read", new P3Float(10, 6, 14));
-        Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Click);
+        game.Activators.Add(new Activator(PluginBuilder.ClickTrigger, Release)
+        {
+            EditorID = "WeaponRackCOAMidACTIVATORPlayerHouse", Model = new Model { File = @"Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif" }, ObjectBounds = PluginBuilder.Bounds(-15, 0, -20, 15, 16, 20),
+        });
+        var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", PluginBuilder.ClickTrigger);
+        Page = Builder.Place(Hall, "box:page", page, Here, default, 0.68f);
+    }
+
+    /// <summary>Places a box without a model that the player would click, on the layer of the click boxes of the base game.</summary>
+    public PlacedObject AddClickBox()
+    {
+        var box = Builder.PlaceBox(Hall, "box:click", Builder.BoxActivator("click", "BSC_ClickCook", "Cook", "Read", new P3Float(10, 6, 14)), Here, new P3Float(10, 6, 14), 0, BoxLayer.Enter);
+        box.CollisionLayer = 15;
+        return box;
     }
 
     /// A merchant of weapons: the sword passes its list, the gold is its money.

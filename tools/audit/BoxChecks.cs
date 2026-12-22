@@ -5,8 +5,9 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>Boxes without a model that our plugins place on an activator: the player must be able to point at a click box, and to walk
-/// into an enter trigger. What a layer meets is read in the COLL records of the masters, never from a list of our own.</summary>
+/// <summary>Boxes without a model that our plugins place on an activator. The player walks into an enter trigger; nothing of ours is clicked
+/// through such a box, since the pages of the Company Hall showed no prompt in game with one, but through the invisible model of a click
+/// trigger. What a layer meets is read in the COLL records of the masters, never from a list of our own.</summary>
 static class BoxChecks
 {
     /// What the crosshair is: a box that it does not meet cannot be pointed at.
@@ -50,6 +51,7 @@ static class BoxChecks
 
     static void CheckClick(IPlacedObjectGetter box, Layers layers, Report report)
     {
+        report.Problem($"{box}: a click box without a model, that the game was not seen to let the crosshair pick: place the invisible click trigger (PluginBuilder.ClickTrigger) instead");
         if (box.Primitive.Type != PlacedPrimitive.TypeEnum.Box) report.Problem($"{box}: a click box of type {box.Primitive.Type}, not Box");
         if (box.CollisionLayer is not { } layer) report.Problem($"{box}: a click box without a collision layer is a trigger: the crosshair goes through it");
         else if (!layers.Meet(layer, ItemPicker)) report.Problem($"{box}: a click box on layer {layers.Name(layer)} cannot be pointed at: L_ITEMPICKER goes through it");

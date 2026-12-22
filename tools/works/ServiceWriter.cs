@@ -11,8 +11,9 @@ sealed class ServiceWriter
 {
     const string Hiring = "Contracts hang in the Company Hall.";
 
-    /// Box over a plate, and its middle from the bottom of the plate.
-    static readonly P3Float PlateBox = new(34, 34, 16), PlateMiddle = new(0, 0, 8);
+    /// Click trigger over a plate, lying on the table with its back down (local +Y up): 24.7 x 34 x 13.6 from the bottom of the plate.
+    static readonly P3Float PlateTurn = new(-MathF.PI / 2, 0, 0);
+    const float PlateScale = 0.85f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
@@ -76,16 +77,16 @@ sealed class ServiceWriter
         LayTable(kitchen, laid, dishes);
     }
 
-    /// One plate per seat and per dish, and a box over each plate for the player to point at.
+    /// One plate per seat and per dish, and an invisible click trigger over each plate for the player to point at.
     void LayTable(FormKey kitchen, FormKey laid, IReadOnlyList<FormKey> dishes)
     {
         var cell = rooms.CellOf("DiningHall");
-        var activator = plugin.BoxActivator("plate", "BSC_Plate", "Meal", "Eat", PlateBox);
+        var activator = plugin.Activator("plate", "BSC_Plate", "Meal", "Eat", PluginBuilder.ClickTrigger);
         var spots = rooms.Plates("DiningHall");
         for (int seat = 0; seat < spots.Count; seat++)
         {
             var spot = spots[seat];
-            var box = plugin.PlaceBox(cell, "DiningHall:" + spot.Key, activator, spot.Position + PlateMiddle, PlateBox, 0, BoxLayer.Click);
+            var box = plugin.Place(cell, "DiningHall:" + spot.Key, activator, spot.Position, PlateTurn, PlateScale);
             box.EnableParent = PluginBuilder.Follow(laid);
             box.VirtualMachineAdapter = Scripts.Attach("BSC_Plate", Scripts.Of("Kitchen", kitchen));
             foreach (var (dish, marker) in Services.Dishes.Zip(dishes))

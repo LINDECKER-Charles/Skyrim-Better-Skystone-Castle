@@ -8,12 +8,9 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleWorks;
 
-/// <summary>Collision layer of a box without a model: what meets it.</summary>
+/// <summary>Collision layer of a box without a model: what meets it. What the player clicks is never such a box, but a <see cref="PluginBuilder.ClickTrigger"/>.</summary>
 enum BoxLayer : uint
 {
-    /// <summary>L_NONCOLLIDABLE, the layer of the click boxes of the base game: only the crosshair (L_ITEMPICKER) meets it.</summary>
-    Click = 15,
-
     /// <summary>L_TRIGGER: the player (L_CHARCONTROLLER) walks into it, the crosshair goes through it.</summary>
     Enter = 12,
 
@@ -28,6 +25,10 @@ sealed class PluginBuilder
     const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
+
+    /// <summary>WeaponRackCOAMidACTIVATORPlayerHouse, the click target of the plaques of the player homes: an invisible model with a fixed
+    /// L_STATIC collision of 29 x 16 x 40 that the crosshair meets, its origin on its back face, its local +Y out of the wall.</summary>
+    public static readonly FormKey ClickTrigger = FormKey.Factory("0E49CB:Skyrim.esm");
 
     /// <summary>Base of the boxes that keep people away.</summary>
     static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
@@ -143,8 +144,8 @@ sealed class PluginBuilder
     public FormKey Activator(string name, string editorId, string title, string verb, FormKey like) =>
         Activator(name, editorId, title, verb, ModelOf(like), Find<IObjectBoundedGetter>(like).ObjectBounds.DeepCopy());
 
-    /// <summary>Activator without a model, written like the boxes of the base game. Placed with <see cref="PlaceBox"/>: over something that is
-    /// already there for the player to point at, or as a volume to walk into.</summary>
+    /// <summary>Activator without a model, written like the boxes of the base game, placed with <see cref="PlaceBox"/>: a volume to walk into.
+    /// What the player points at uses the model of <see cref="ClickTrigger"/> instead: the audit refuses a click box without a model.</summary>
     /// <param name="title">Null for a volume that nobody points at, with <paramref name="verb"/>.</param>
     /// <param name="size">Size of the boxes placed with it.</param>
     public FormKey BoxActivator(string name, string editorId, string title, string verb, P3Float size)
@@ -246,7 +247,7 @@ sealed class PluginBuilder
     public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
         PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
 
-    /// <summary>Box without a model: what the player points at on a board, walks into, or what stops someone.</summary>
+    /// <summary>Box without a model: what the player walks into, or what stops someone.</summary>
     /// <param name="at">Middle of the box.</param>
     /// <param name="size">Whole size: the file keeps half of it.</param>
     public PlacedObject PlaceBox(Cell cell, string name, FormKey piece, P3Float at, P3Float size, float turn, BoxLayer layer, bool persistent = false)

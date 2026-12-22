@@ -9,8 +9,10 @@ sealed class PeopleWriter
 {
     const string Hall = "CompanyHall";
 
-    /// Box over a page, and its middle from the origin of the page. It stands out from the board, whose collision would hide it.
-    static readonly P3Float PageBox = new(21, 12, 27.5f), PageMiddle = new(0, 3.75f, 0);
+    /// Click trigger over a page, from the origin of the page: 19.7 x 10.9 x 27.2, its back just in front of the frame of the board, whose collision
+    /// would hide it.
+    static readonly P3Float PageTrigger = new(0, -2.25f, 0);
+    const float PageScale = 0.68f;
 
     /// Faction of the ones who follow the player when asked.
     static readonly FormKey Followers = FormKey.Factory("05C84D:Skyrim.esm");
@@ -82,14 +84,14 @@ sealed class PeopleWriter
         return plugin.PlacePerson(rooms.CellOf(room), "person:" + person.Key, "BSC_Person_" + person.Key, npc.FormKey, post.Position, post.Rotation.Z).FormKey;
     }
 
-    /// The pages have nothing the player could point at: a box over each one does.
+    /// The pages have nothing the player could point at: an invisible click trigger over each one does.
     void PlaceContract(People.Hire person, FormKey control)
     {
         var page = rooms.Use(Hall, "page:" + person.Key);
         rooms.PlaceUse(Hall, page);
-        var activator = plugin.BoxActivator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", PageBox);
+        var activator = plugin.Activator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", PluginBuilder.ClickTrigger);
         var menu = plugin.Message("BSC_MenuPerson" + person.Key, person.Duties, person.Title, "Send for them", "End the contract", "Leave");
-        plugin.PlaceBox(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageMiddle, PageBox, 0, BoxLayer.Click).VirtualMachineAdapter =
+        plugin.Place(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageTrigger, default, PageScale).VirtualMachineAdapter =
             Scripts.Attach("BSC_Contract", Scripts.Of("Person", control), Scripts.Of("Menu", menu), Scripts.Of("MeetingPlace", rooms.Marker(Hall, "meeting")), Scripts.Of("AwayMessage", away));
     }
 

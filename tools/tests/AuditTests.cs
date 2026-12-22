@@ -786,39 +786,47 @@ public class AuditTests
     // ---- Boxes without a model
 
     [Fact]
+    public void A_click_box_without_a_model()
+    {
+        castle.AddClickBox();
+        Finds("a click box without a model");
+    }
+
+    [Fact]
     public void A_click_box_on_a_layer_the_crosshair_goes_through()
     {
-        castle.Page.CollisionLayer = 12;
+        castle.AddClickBox().CollisionLayer = 12;
         Finds("a click box on layer 12 (L_TRIGGER) cannot be pointed at");
     }
 
     [Fact]
     public void A_click_box_without_a_layer()
     {
-        castle.Page.CollisionLayer = null;
+        castle.AddClickBox().CollisionLayer = null;
         Finds("a click box without a collision layer");
     }
 
     [Fact]
     public void A_click_box_that_is_not_a_box()
     {
-        castle.Page.Primitive.Type = PlacedPrimitive.TypeEnum.Sphere;
+        castle.AddClickBox().Primitive.Type = PlacedPrimitive.TypeEnum.Sphere;
         Finds("a click box of type Sphere");
     }
 
     [Fact]
     public void A_box_clicked_through_its_script_alone()
     {
-        castle.Main.Activators.Single(a => a.EditorID == "BSC_PageCook").Name = null;
-        castle.Page.VirtualMachineAdapter = Scripts.Attach("BSC_Usable");
-        castle.Page.CollisionLayer = 12;
+        var box = castle.AddClickBox();
+        castle.Main.Activators.Single(a => a.EditorID == "BSC_ClickCook").Name = null;
+        box.VirtualMachineAdapter = Scripts.Attach("BSC_Usable");
+        box.CollisionLayer = 12;
         Finds("cannot be pointed at");
     }
 
     [Fact]
     public void A_box_on_a_layer_that_is_not_in_the_masters()
     {
-        castle.Page.CollisionLayer = 77;
+        castle.AddClickBox().CollisionLayer = 77;
         Finds("layer 77 (no such layer)");
     }
 

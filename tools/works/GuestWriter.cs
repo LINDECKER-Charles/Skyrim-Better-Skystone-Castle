@@ -9,8 +9,9 @@ sealed class GuestWriter
 {
     const string Hall = "CompanyHall";
 
-    /// Box over a plaque and its key, and its middle from the origin of the plaque.
-    static readonly P3Float PlaqueBox = new(12, 33, 30), PlaqueMiddle = new(7, 0, 0);
+    /// Click trigger over a plaque and its key, from the origin of the plaque: 12 x 21.8 x 30.2, its back against the plaque, turned to face the room (+X).
+    static readonly P3Float PlaqueTrigger = new(1, 0, 0), PlaqueTurn = new(0, 0, MathF.PI / 2);
+    const float PlaqueScale = 0.75f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
@@ -61,8 +62,8 @@ sealed class GuestWriter
         var plaque = rooms.Use(Hall, $"room:{number}");
         rooms.PlaceUse(Hall, plaque);
         var key = rooms.PlaceUse(Hall, rooms.Use(Hall, $"key:{number}"), persistent: true);
-        var activator = plugin.BoxActivator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", PlaqueBox);
-        var control = plugin.PlaceBox(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueMiddle, PlaqueBox, 0, BoxLayer.Click, persistent: true);
+        var activator = plugin.Activator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", PluginBuilder.ClickTrigger);
+        var control = plugin.Place(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueTrigger, PlaqueTurn, PlaqueScale, persistent: true);
         control.VirtualMachineAdapter = Scripts.Attach("BSC_GuestRoom",
             Scripts.Of("Quarters", sections[room.Section]), Scripts.Of("NoQuartersMessage", people.NoQuarters(room.Section)), Scripts.Of("Guests", guests),
             Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Spendings", room.Guests.Select(g => g.Spending)), Scripts.Of("Tips", room.Guests.Select(g => g.Tip)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),
