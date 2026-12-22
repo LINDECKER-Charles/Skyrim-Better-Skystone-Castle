@@ -101,6 +101,54 @@ public sealed class SimplifierTests
         Assert.Equal(faces, Simplifier.Reduce(points, faces, 1));
     }
 
+    /// <summary>Two halves of a handle, one after the other: neither shrinks away from where they meet.</summary>
+    [Fact]
+    public void A_piece_keeps_its_length()
+    {
+        var (points, faces) = Ball(12);
+        var rod = points.Select(p => new Vector3(p.X * .1f, p.Y * .1f, p.Z * 5)).ToList();
+        var left = Simplifier.Reduce(rod, faces, .12f);
+        Assert.True(left.Length < faces.Count * .2f);
+        Assert.Equal(10, left.Max(p => rod[p].Z) - left.Min(p => rod[p].Z), 1);
+    }
+
+    // ---- What a lightened model lost of its outline
+
+    static float Lost(IReadOnlyList<Vector3> points, IReadOnlyList<int> before, IReadOnlyList<int> after)
+    {
+        var outline = new Outline();
+        outline.Add(points, before, after);
+        return outline.Lost();
+    }
+
+    [Fact]
+    public void An_outline_that_lost_nothing()
+    {
+        var (points, faces) = Ball(16);
+        Assert.Equal(0, Lost(points, faces, faces));
+        Assert.InRange(Lost(points, faces, Simplifier.Reduce(points, faces, .5f)), 0, Outline.MostLost);
+    }
+
+    /// <summary>Its outline is whole, but one sees through its front to the back of it.</summary>
+    [Fact]
+    public void A_hole_in_a_closed_shape_counts_as_lost()
+    {
+        var (points, faces) = Ball(16);
+        var holed = faces.Chunk(3).Where(f => f.Average(p => points[p].X) < .6f).SelectMany(f => f).ToList();
+        Assert.True(Lost(points, faces, holed) > Outline.MostLost);
+        var outline = new Outline();
+        outline.Add(points, faces, holed);
+        Assert.Contains("comes apart or changes shape", Assert.Throws<InvalidOperationException>(() => outline.Check("Ball.nif", .5f)).Message);
+    }
+
+    [Fact]
+    public void A_part_that_is_gone_counts_as_lost()
+    {
+        var (points, faces) = Ball(16);
+        var two = points.Concat(points.Select(p => p + new Vector3(3, 0, 0))).ToList();
+        Assert.True(Lost(two, faces.Concat(faces.Select(f => f + points.Count)).ToList(), faces) > .3f);
+    }
+
     static (List<Vector3>, List<int>) Ball(int n)
     {
         var points = new List<Vector3> { new(0, 0, 1), new(0, 0, -1) };

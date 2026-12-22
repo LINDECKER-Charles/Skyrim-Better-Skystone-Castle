@@ -8,7 +8,8 @@ namespace CastleContainers;
 /// <remarks>Quadric error metric of Garland and Heckbert, on half edges. The points on a seam of the texture are one place for several points: a place
 /// only goes onto another one when each of its points has a neighbour there, so that a seam only shortens along itself. A shape of flat faces, such
 /// as a cut stone, is nothing but seams: when that rule leaves too many faces, the rest goes across them. Edges of an open shape
-/// hold by a plane across them. Each piece of the shape keeps its part of the faces, or the thin ones would go first: the handle before the blade.</remarks>
+/// hold by a plane across them. Each piece of the shape keeps its part of the faces, or the thin ones would go first: the handle before the blade.
+/// It keeps its length as well: a weapon is made of pieces pushed into one another, and one that gets shorter leaves a gap.</remarks>
 static class Simplifier
 {
     /// An open edge is worth that many faces: the outline of a blade is what one sees of it.
@@ -19,6 +20,8 @@ static class Simplifier
     const float LeastTurnInAll = .3f;
     /// Part of the share that each piece of the shape keeps, whatever it is worth.
     const float LeastOfPiece = .6f;
+    /// Part of the length of a piece, from each end, whose points stay at that end.
+    const float End = .02f;
     /// A tube of three sides.
     const int LeastFaces = 6;
 
@@ -68,6 +71,8 @@ static class Simplifier
         readonly Vector3[] facing;
         /// Pieces of the shape that hold together by their places: the one of each place, then the faces left and the fewest to keep.
         readonly int[] pieceOf, leftOf, leastOf;
+        /// Which end of its piece a place is at, along the longest side: -1, 1, or 0 between them.
+        readonly int[] endOf;
         int left;
         /// Whether points may go across the seams.
         bool across;
@@ -109,6 +114,7 @@ static class Simplifier
             pieceOf = Pieces();
             leftOf = new int[places.Count];
             for (int f = 0; f < gone.Length; f++) if (!gone[f]) leftOf[pieceOf[Place(f, 0)]]++;
+            endOf = Ends();
             leastOf = leftOf.Select(n => Math.Min(n, Math.Max(LeastFaces, (int)Math.Ceiling(n * leastShare)))).ToArray();
         }
 
@@ -130,6 +136,23 @@ static class Simplifier
                     }
             }
             return piece;
+        }
+
+        int[] Ends()
+        {
+            var ends = new int[places.Count];
+            foreach (var piece in Enumerable.Range(0, places.Count).GroupBy(p => pieceOf[p]))
+            {
+                var low = piece.Select(p => places[p]).Aggregate(Vector3.Min);
+                var size = piece.Select(p => places[p]).Aggregate(Vector3.Max) - low;
+                int along = Enumerable.Range(0, 3).MaxBy(a => size[a]);
+                foreach (int place in piece)
+                {
+                    float at = size[along] > 0 ? (places[place][along] - low[along]) / size[along] : .5f;
+                    ends[place] = at < End ? -1 : at > 1 - End ? 1 : 0;
+                }
+            }
+            return ends;
         }
 
         int Place(int face, int i) => placeOf[corner[3 * face + i]];
@@ -178,10 +201,11 @@ static class Simplifier
             queue.Enqueue((from, to, version[from], version[to]), both.At(places[to]));
         }
 
-        /// The point that each point of the place becomes. Null when the move would open a seam, turn a face over, fold the shape onto itself, or take
-        /// too much of a piece.
+        /// The point that each point of the place becomes. Null when the move would open a seam, turn a face over, fold the shape onto itself, take
+        /// too much of a piece, or make it shorter.
         Dictionary<int, int> Onto(int from, int to)
         {
+            if (endOf[from] != 0 && endOf[to] != endOf[from]) return null;
             int shared = facesAt[from].Count(facesAt[to].Contains);
             if (leftOf[pieceOf[to]] - shared < leastOf[pieceOf[to]] || Neighbours(from).Intersect(Neighbours(to)).Count() > shared) return null;
             var onto = new Dictionary<int, int>();
