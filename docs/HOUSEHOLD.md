@@ -15,6 +15,7 @@ to hire. **The price is paid once: nobody asks for wages.** Activate the page ag
 | Captain of the Guard | 1,500 | Trains the player in the yard of the Guard House |
 | Envoy | 800 | Settles bounties at the Gatehouse |
 | Chef, server | 1,000, 500 | Cook what the player orders, and serve it in the Dining Hall. Both are needed |
+| Waitress | 500 | Waits at the tables of the Dining Hall with the server: [service at the tables](#service-at-the-tables) |
 | Bard | 750 | Plays in the Dining Hall. Rents are 25 percent higher |
 | Librarian, court wizard | 800, 1,000 | Sell books and magic. The librarian also helps to study |
 | Blacksmith, canteen keeper | 1,000, 500 | Sell their goods |
@@ -24,7 +25,19 @@ to hire. **The price is paid once: nobody asks for wages.** Activate the page ag
 | 8 adventurers | 1,000 to 2,500 | Follow the player when asked, or go on expeditions |
 
 Someone who works in a section can only be hired once it is built. The Stair Guard needs the Private Chambers: the stairs lead there. The adventurers sit in the Company Hall as soon as it is built, and
-only move in once hired. Six of them already lived in Skystone Castle; Durgash gro-Khar and Stands-In-Rime are new.
+only move in once hired. Six of them already lived in Skystone Castle; Durgash gro-Khar and Stands-In-Rime are new, and so is the waitress, Elise Duvant.
+
+## Service at the tables
+
+Besides the order book of the kitchen, the player can order at the table. From 7 to 23, the server (Lielle Caria) and the waitress walk between the tables of
+the Dining Hall once they are hired. When the player sits down there, one of them comes over: the server, or the waitress when there is no server.
+Talking to either of them opens a menu instead of a conversation:
+
+- **Order a meal**: the order book of the chef opens, with its dishes, prices and limits. A meal still takes a chef and a server.
+- **Bring my plate**: while a meal is on the table, eat it wherever the player sits.
+- **Something to drink**: ale, Nord mead, wine, Alto wine or a sweet roll, at twice what the game says they are worth.
+
+Any choice sends her back to the tables, and so does getting up.
 
 ## Guests
 
@@ -124,10 +137,12 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
 | [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
 | `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
+| [`BSC_TableService`](../scripts/Source/BSC_TableService.psc), [`BSC_Waitress`](../scripts/Source/BSC_Waitress.psc), [`BSC_Diner`](../scripts/Source/BSC_Diner.psc) | The quest of the service at the tables, whose aliases are the two waitresses and the player |
 
 - **No record of a person of Skystone Castle is changed.** Their placed references are ours to show or hide, and their day comes from
   packages on the aliases of `BSC_HouseholdQuest`. A mod that changes their looks does not conflict.
-- **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes.
+- **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes. The waitresses are the
+  one exception to objects: talking to them opens a message box.
   Followers use the words of the base game.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
 - **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
@@ -141,6 +156,8 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 - Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
+- Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress is
+  missing from the page Staff of the configuration menu; everything else knows her.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The

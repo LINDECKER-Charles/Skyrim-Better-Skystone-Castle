@@ -212,6 +212,12 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 - VIP Quarters: one alias per bed on a quest of their own (priority 55), because an alias is the only way to give a home to a follower of any mod without a change to
   their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss.
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
+- Saves remember the aliases of `BSC_HouseholdQuest` by their number, and the value of every script property they already hold. So the aliases are
+  append only (the audit keeps the list), and what a new version adds to a list goes into a new quest or a new reference instead of a changed property:
+  `BSC_Household.Staff` of an older save does not list the waitress, `BSC_TableService` does, and `BSC_Works` applies both.
+- Service at the tables: a quest of its own (priority 35, over the household), because its aliases carry scripts. `BSC_Works` finds it by a FormID chosen in
+  the code, from `0F0000` up, a range that `tools/works` keeps for the records that scripts look up. The waitresses block their activation, as some
+  people of the base game do: talking to them opens a menu, and ordering goes through the order book, so the kitchen keeps one set of rules.
 
 **Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).
