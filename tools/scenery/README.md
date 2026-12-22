@@ -188,7 +188,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
@@ -202,6 +202,9 @@ pieces hold each other when they touch: sample points of one, cast along the axe
 than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
 below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
+
+`Span` is for a pipe or a beam that runs from wall to wall. The room holds it when it runs into a wall along its longest side, or lies against one;
+a held piece of the same enable parent holds it too, as for `Hung`. A held `Span` holds the `Hung` pieces that touch it: a wheel on its shaft.
 
 ## Alternate textures
 
