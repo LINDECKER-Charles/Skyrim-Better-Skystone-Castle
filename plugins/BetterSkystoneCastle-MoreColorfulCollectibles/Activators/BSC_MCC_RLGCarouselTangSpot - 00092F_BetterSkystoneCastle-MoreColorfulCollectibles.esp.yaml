@@ -20,7 +20,7 @@ Name:
   TargetLanguage: English
   Value: Carousel Yellow Tang
 Model:
-  File: RLG\CarossellTang.nif
+  File: RLG\Carossellfish08.nif
   AlternateTextures:
   - Name: Head
     NewTexture: 000897:BetterSkystoneCastle.esp
@@ -30,7 +30,7 @@ Model:
   - Name: base
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: ''
+  - Name: TropicalFish08
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
 ActivateTextOverride:
