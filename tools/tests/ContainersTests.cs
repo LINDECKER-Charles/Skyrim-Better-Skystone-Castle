@@ -224,6 +224,40 @@ public sealed class ContainersTests : IDisposable
         Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
     }
 
+    /// The box is given in the model: it is cut first, then turned and put at its place.
+    [Fact]
+    public void Only_the_part_of_a_piece_that_lies_in_the_box_is_kept()
+    {
+        var (low, high) = Built(new Part("table", P(100, 0, 0), P(0, 0, 90), Own: true, Within: [-10, -100, 10, 60, 100, 30]));
+        AssertNear(new(80, -50, 10), low);
+        AssertNear(new(120, 10, 30), high);
+    }
+
+    [Fact]
+    public void A_cut_goes_through_the_faces_with_their_texture()
+    {
+        Corner At(float x, float y) => new(new(x, y, 0), Vector3.UnitZ, new(x / 100, y / 100), new(x / 100, 0, 0, 1));
+        var kept = Clipper.Inside([At(0, 0), At(100, 0), At(0, 100)], [-10, -10, -1, 50, 40, 1]);
+        Assert.Equal(0, kept.Count % 3);
+        Assert.All(kept, c => Assert.True(c.At is { X: >= 0 and <= 50, Y: >= 0 and <= 40 }));
+        Assert.All(kept, c => Assert.Equal(c.At.X / 100, c.Uv.X, 4));
+        Assert.All(kept, c => Assert.Equal(c.At.X / 100, c.Colour.X, 4));
+        // The square of 50 by 40, all of it under the slope of the triangle.
+        Assert.Equal(50 * 40, kept.Chunk(3).Sum(t => Vector3.Cross(t[1].At - t[0].At, t[2].At - t[0].At).Z / 2), 1);
+    }
+
+    [Theory]
+    [InlineData("\"own\": true, \"within\": [0, 0, 0, 10, 10]")]
+    [InlineData("\"own\": true, \"within\": [10, 0, 0, 0, 10, 10]")]
+    [InlineData("\"within\": [0, 0, 0, 10, 10, 10]")]
+    [InlineData("\"own\": true, \"detail\": 0.5, \"within\": [0, 0, 0, 10, 10, 10]")]
+    public void A_faulty_cut_is_refused(string cut)
+    {
+        string file = Path.Combine(folder, "cut.json");
+        File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0], {{cut}} }] }""");
+        Assert.Contains("within", Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+    }
+
     [Fact]
     public void Flats_of_the_same_texture_make_one_shape()
     {
