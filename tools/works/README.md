@@ -58,6 +58,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
+| `ArcanaeumWriter.cs`, `layouts/arcanaeum.json` | The Skyshard Arcanaeum, behind the treasury in the cell of the hall: its room, its door without a loading screen, the war map and the flag of each capital. Its entrance, map and door have chosen FormIDs, `0F0040` to `0F0042`: a script and the audit look for them |
+| `ShardMapWriter.cs`, `layouts/skyshards.json` | The Skyshards on that map, in their own patch: a crystal and a dull splinter for each, the lectern, and what the bookcases of a hold show. Their places on the drawing of the game were worked out once, from its towns and forts (see `docs/mods/skyshards.md`); the FormIDs follow the order of `BSC_SKY_Shards` |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |

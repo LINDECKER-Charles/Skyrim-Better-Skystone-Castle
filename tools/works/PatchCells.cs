@@ -33,15 +33,16 @@ static class PatchCells
         return changed;
     }
 
-    /// <summary>Writes every patch into a folder: as it is, or with its rooms put right.</summary>
+    /// <summary>Writes every patch into a folder: as it is, or with its rooms put right and the Skyshards on their map (<see cref="ShardMapWriter"/>).</summary>
     public static void Write(IEnumerable<string> patches, ISkyrimModGetter castle, ISkyrimModGetter main, IReadOnlyList<ModKey> masters, string folder)
     {
         foreach (string file in patches)
         {
             var patch = SkyrimMod.CreateFromBinary(file, SkyrimRelease.SkyrimSE);
+            bool furnished = ShardMapWriter.Furnish(patch, main);
             var changed = Follow(patch, castle, main);
             string output = Path.Combine(folder, Path.GetFileName(file));
-            if (changed.Count == 0)
+            if (!furnished && changed.Count == 0)
             {
                 File.Copy(file, output, true);
                 continue;
@@ -54,7 +55,7 @@ static class PatchCells
             });
             var lost = known.Except(MastersOf(output)).ToList();
             if (lost.Count > 0) throw new InvalidOperationException($"{patch.ModKey} would lose the master(s) {string.Join(", ", lost)}");
-            Console.WriteLine($"{patch.ModKey}: {changed.Count} room(s) as in the main plugin: {string.Join(", ", changed.Select(c => c.EditorID ?? c.FormKey.ToString()))}");
+            if (changed.Count > 0) Console.WriteLine($"{patch.ModKey}: {changed.Count} room(s) as in the main plugin: {string.Join(", ", changed.Select(c => c.EditorID ?? c.FormKey.ToString()))}");
         }
     }
 
