@@ -1,0 +1,24 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [27.39, 0.0, 40.46], "turn": [0, 0, 231], "scale": 2.43, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-34.95, 25.66, 33.85], "turn": [0, 0, 286], "scale": 2.29, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [5.24, -48.81, 29.29], "turn": [0, 0, 238], "scale": 2.2, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [44.25, 45.9, 25.59], "turn": [0, 0, 231], "scale": 2.12, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-80.96, -11.2, 22.39], "turn": [0, 0, 260], "scale": 2.05, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [76.4, -39.3, 19.53], "turn": [0, 0, 300], "scale": 1.99, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-25.08, 76.4, 16.92], "turn": [0, 0, 97], "scale": 1.93, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-49.52, -75.04, 14.5], "turn": [0, 0, 94], "scale": 1.88, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [106.36, 30.33, 12.24], "turn": [0, 0, 262], "scale": 1.83, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-109.94, 37.2, 10.11], "turn": [0, 0, 243], "scale": 1.79, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [52.09, -91.34, 8.09], "turn": [0, 0, 322], "scale": 1.75, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [40.63, 99.92, 6.16], "turn": [0, 0, 314], "scale": 1.71, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-119.26, -53.83, 4.31], "turn": [0, 0, 95], "scale": 1.67, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [138.59, -25.83, 2.54], "turn": [0, 0, 48], "scale": 1.63, "detail": 0.42},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-83.18, 97.42, 0.83], "turn": [0, 0, 228], "scale": 1.59, "detail": 0.42},
+    {"mesh": "clutter/gemstones/diamond", "at": [-40.0, -70.0, 12.0], "turn": [0, 0, 40], "scale": 4},
+    {"mesh": "clutter/gemstones/sapphire", "at": [30.0, -88.0, 10.0], "turn": [0, 0, 80], "scale": 4},
+    {"mesh": "clutter/quest/tggoldengobletstatic01", "at": [70.0, -40.0, 8.0], "turn": [0, 60, 30], "scale": 1.5, "detail": 0.12},
+    {"mesh": "clutter/quest/tggoldenpitcherstatic01", "at": [-85.0, -20.0, 10.0], "turn": [14, 0, 20], "scale": 1.4, "detail": 0.12}
+  ]
+}

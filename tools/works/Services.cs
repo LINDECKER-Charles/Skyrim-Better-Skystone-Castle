@@ -76,10 +76,10 @@ static class Services
         new("Markarth", "The Reach", "0B09FE", "02816C"),
         new("Riften", "The Rift", "0B0A00", "02816B"),
         new("Windhelm", "Eastmarch", "0B0EF6", "0267E3"),
-        new("Morthal", "Hjaalmarch", "0177B0", "02816D"),
-        new("Dawnstar", "The Pale", "01773A", "02816E"),
-        new("Falkreath", "Falkreath", "017760", "028170"),
-        new("Winterhold", "Winterhold", "0177EF", "02816F"),
+        new("Morthal", "Hjaalmarch", "09F28A", "02816D"),
+        new("Dawnstar", "The Pale", "09F270", "02816E"),
+        new("Falkreath", "Falkreath", "0A6BEB", "028170"),
+        new("Winterhold", "Winterhold", "09F289", "02816F"),
     };
 
     public const int CarriageFare = 50, EnvoyFee = 100;

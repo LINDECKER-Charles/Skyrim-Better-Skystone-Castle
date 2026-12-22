@@ -1,0 +1,17 @@
+FormKey: 038F56:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_StablesPalace_DwePipe2way01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -52, -51, -52
+  Second: 191, 192, 51
+Model:
+  File: Dungeons\Dwemer\Pipes\DwePipe2way01.nif
+  AlternateTextures:
+  - Name: DwePipe2way01:8
+    NewTexture: 038B76:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

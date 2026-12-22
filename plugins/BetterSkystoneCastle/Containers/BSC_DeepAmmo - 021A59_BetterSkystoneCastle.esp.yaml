@@ -1,0 +1,12 @@
+FormKey: 021A59:BetterSkystoneCastle.esp
+EditorID: BSC_DeepAmmo
+ObjectBounds:
+  First: -47, -42, 0
+  Second: 45, 33, 83
+Name:
+  TargetLanguage: English
+  Value: Arrows and Bolts
+Model:
+  File: BSC\Containers\Ammo.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

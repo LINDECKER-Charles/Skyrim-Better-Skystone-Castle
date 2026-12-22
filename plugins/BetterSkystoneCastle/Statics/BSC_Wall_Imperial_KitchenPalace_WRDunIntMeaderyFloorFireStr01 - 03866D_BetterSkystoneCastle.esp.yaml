@@ -1,0 +1,23 @@
+FormKey: 03866D:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_KitchenPalace_WRDunIntMeaderyFloorFireStr01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -144, -128, -64
+  Second: 112, 128, 0
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRDungeon\WRDunIntMeaderyFloorFireStr01.nif
+  AlternateTextures:
+  - Name: WRDunIntMeaderyFloorFireStr01:10
+    NewTexture: 03866E:BetterSkystoneCastle.esp
+  - Name: WRDunIntMeaderyFloorFireStr01:31
+    NewTexture: 03861D:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDunIntMeaderyFloorFireStr01:42
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

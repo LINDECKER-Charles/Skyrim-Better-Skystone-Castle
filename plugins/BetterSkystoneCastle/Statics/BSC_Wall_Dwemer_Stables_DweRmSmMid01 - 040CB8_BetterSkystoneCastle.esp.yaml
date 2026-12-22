@@ -1,0 +1,23 @@
+FormKey: 040CB8:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Stables_DweRmSmMid01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 256, 412
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmMid01.nif
+  AlternateTextures:
+  - Name: DweRmSmMid01:2
+    NewTexture: 040497:BetterSkystoneCastle.esp
+  - Name: DweRmSmMid01:11
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmSmMid01:25
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

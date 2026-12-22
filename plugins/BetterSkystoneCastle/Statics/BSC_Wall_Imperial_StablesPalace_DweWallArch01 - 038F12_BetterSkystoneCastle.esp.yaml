@@ -1,0 +1,26 @@
+FormKey: 038F12:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_StablesPalace_DweWallArch01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -48, -16, -1
+  Second: 48, 784, 512
+Model:
+  File: Dungeons\Dwemer\Walls\DweWallArch01.nif
+  AlternateTextures:
+  - Name: DweWallArch01:1
+    NewTexture: 038550:BetterSkystoneCastle.esp
+  - Name: DweWallArch01:2
+    NewTexture: 03860E:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweWallArch01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweWallArch01:25
+    NewTexture: 038B11:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

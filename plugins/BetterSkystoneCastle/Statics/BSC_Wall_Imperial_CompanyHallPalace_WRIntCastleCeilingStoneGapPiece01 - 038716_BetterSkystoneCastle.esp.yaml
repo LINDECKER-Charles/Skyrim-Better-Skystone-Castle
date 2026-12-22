@@ -1,0 +1,17 @@
+FormKey: 038716:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_CompanyHallPalace_WRIntCastleCeilingStoneGapPiece01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -544, -16, -5
+  Second: 464, 15, 5
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleCeilingStoneGapPiece01.nif
+  AlternateTextures:
+  - Name: WRIntCastleCeilingStoneGapPiece01:54
+    NewTexture: 0386AC:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

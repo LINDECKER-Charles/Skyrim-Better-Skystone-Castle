@@ -1,0 +1,8 @@
+FormKey: 0384A9:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_UrnPedestal
+ObjectBounds:
+  First: -45, -45, 0
+  Second: 45, 45, 224
+Model:
+  File: BSC\Imperial\UrnPedestal.nif
+Unused: 0x000000

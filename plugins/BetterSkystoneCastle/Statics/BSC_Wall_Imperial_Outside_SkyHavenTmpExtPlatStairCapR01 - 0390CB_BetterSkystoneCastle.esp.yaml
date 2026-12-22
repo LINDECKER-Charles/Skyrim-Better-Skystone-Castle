@@ -1,0 +1,20 @@
+FormKey: 0390CB:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_SkyHavenTmpExtPlatStairCapR01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: 0, -704, -512
+  Second: 332, 54, 1
+Model:
+  File: Architecture\SkyHavenTemple\Clutter\SkyHavenTmpExtPlatStairCapR01.nif
+  AlternateTextures:
+  - Name: SkyHavenTmpExtPlatStairCapR01:2
+    NewTexture: 039073:BetterSkystoneCastle.esp
+  - Name: SkyHavenTmpExtPlatStairCapR01:11
+    NewTexture: 0390B5:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

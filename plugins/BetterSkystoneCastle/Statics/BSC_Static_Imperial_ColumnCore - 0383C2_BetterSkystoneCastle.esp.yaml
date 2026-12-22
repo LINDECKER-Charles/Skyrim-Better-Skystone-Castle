@@ -1,0 +1,8 @@
+FormKey: 0383C2:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_ColumnCore
+ObjectBounds:
+  First: -17, -17, 0
+  Second: 17, 17, 250
+Model:
+  File: BSC\Imperial\ColumnCore.nif
+Unused: 0x000000

@@ -26,6 +26,9 @@ sealed class RoomReader
     const string MainName = "BetterSkystoneCastle";
     /// What is as thin as a rug, or as wide as a piece of a room, is part of the floor. A plinth or a heap of ore is not, however low.
     const float Thin = 8, Wide = 200;
+    static readonly FormKey Mannequin = FormKey.Factory("089A85:Skyrim.esm");
+    /// Half as wide as someone who stands still, and as high.
+    static readonly Vector3 Body = new(20, 20, 120);
     readonly IReadOnlyList<ISkyrimModGetter> mods;
     readonly SceneReader scenes;
     readonly ILinkCache links;
@@ -53,8 +56,8 @@ sealed class RoomReader
         var kept = bought.Select(p => p.Id).ToHashSet();
         var doors = Doors.Values.Where(d => d.Cell == cell).OrderBy(d => d.Door.ToString(), StringComparer.Ordinal).ToList();
         var leading = doors.Select(d => d.Door.ToString()).ToHashSet();
-        var pieces = scenes.Read(name, new ThemeState.NewGame()).Where(p => kept.Contains(p.Id)).Concat(bought).Where(p => !p.IsDoor || leading.Contains(p.Id)).DistinctBy(p => p.Id).OrderBy(p => p.Id, StringComparer.Ordinal).ToLookup(IsShell);
-        return new(name, cell, pieces[true].SelectMany(p => p.Collision).ToList(), pieces[false].SelectMany(p => p.Collision).ToList(), doors, Standers(cell));
+        var pieces = scenes.Read(name, new ThemeState.NewGame()).Where(p => kept.Contains(p.Id)).Concat(bought).Where(p => !p.IsDoor || DisplayCase.Is(p) || leading.Contains(p.Id)).DistinctBy(p => p.Id).OrderBy(p => p.Id, StringComparer.Ordinal).ToLookup(IsShell);
+        return new(name, cell, pieces[true].SelectMany(p => p.Collision).ToList(), pieces[false].SelectMany(p => p.Collision).Concat(Mannequins(cell)).ToList(), doors, Standers(cell));
     }
 
     static bool IsShell(Piece piece)
@@ -64,14 +67,29 @@ sealed class RoomReader
         return high.Z - low.Z <= Thin || (high.X - low.X >= Wide && high.Y - low.Y >= Wide);
     }
 
-    /// Ours only: the ones of the castle stand on the meshes of the castle.
+    /// <summary>Someone who never walks, whom others walk around: a mannequin of a player's house.</summary>
+    public static bool IsMannequin(IPlacedNpcGetter person) => person.Base.FormKey == Mannequin;
+
+    /// The mannequins of our plugins as solids. The scenes have no people, and a mannequin is a person whose mind is off.
+    IEnumerable<Vector3> Mannequins(FormKey cell) => Ours(cell).OfType<IPlacedNpcGetter>().Where(p => IsMannequin(p) && p.Placement != null)
+        .Select(p => new Vector3(p.Placement.Position.X, p.Placement.Position.Y, p.Placement.Position.Z)).SelectMany(at => Solid.Box(at - Body with { Z = 0 }, at + Body));
+
+    /// The marker that a mannequin comes back to is no place for people either.
     IReadOnlyList<Stander> Standers(FormKey cell)
+    {
+        var ours = Ours(cell);
+        var still = ours.OfType<IPlacedNpcGetter>().Where(IsMannequin).SelectMany(p => p.LinkedReferences.Select(l => l.Reference.FormKey).Append(p.FormKey)).ToHashSet();
+        return ours.Where(r => !still.Contains(r.FormKey)).Select(Read).Where(s => s != null).ToList();
+    }
+
+    /// Ours only: what the castle placed stands on the meshes of the castle.
+    IReadOnlyList<IPlacedGetter> Ours(FormKey cell)
     {
         var placed = new SortedDictionary<string, IPlacedGetter>(StringComparer.Ordinal);
         foreach (var reference in mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.FormKey == cell)
                      .SelectMany(c => c.Persistent.Concat(c.Temporary)).Where(r => r.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal)))
             placed[reference.FormKey.ToString()] = reference;
-        return placed.Values.Where(r => !r.IsDeleted).Select(Read).Where(s => s != null).ToList();
+        return placed.Values.Where(r => !r.IsDeleted).ToList();
     }
 
     /// <summary>What people walk to in a cell of the castle, and stand at: beds, workbenches, the people themselves and the markers where they

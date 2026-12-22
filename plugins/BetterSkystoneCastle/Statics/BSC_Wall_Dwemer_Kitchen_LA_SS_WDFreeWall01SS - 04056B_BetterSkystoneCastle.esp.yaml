@@ -1,0 +1,15 @@
+FormKey: 04056B:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_Kitchen_LA_SS_WDFreeWall01SS
+ObjectBounds:
+  First: -128, -10, 0
+  Second: 128, 10, 256
+Model:
+  File: Lazz\Castle\LA_WDFreeWall01SS.nif
+  AlternateTextures:
+  - Name: Box001
+    NewTexture: 04054F:BetterSkystoneCastle.esp
+  - Name: Frame
+    NewTexture: 04054F:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

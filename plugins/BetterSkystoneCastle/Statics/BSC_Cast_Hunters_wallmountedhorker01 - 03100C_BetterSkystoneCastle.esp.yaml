@@ -1,0 +1,18 @@
+FormKey: 03100C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedhorker01
+ObjectBounds:
+  First: -24, -56, -32
+  Second: 24, 1, 32
+Model:
+  File: clutter\deadanimals\wallmountedhorker01.nif
+  AlternateTextures:
+  - Name: Horker01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Horker01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WallMountedHorker01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

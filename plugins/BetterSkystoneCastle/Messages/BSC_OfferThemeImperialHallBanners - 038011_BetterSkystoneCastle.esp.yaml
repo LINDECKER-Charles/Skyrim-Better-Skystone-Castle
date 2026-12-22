@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallBanners
 Description:
   TargetLanguage: English
   Value: >-
-    The Imperial dragon in red and gold, on every wall and pier of the great hall.
+    Standards of the Legion between the columns of the nave, and crimson drapes at the entrance.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Banners of Solitude
+  Value: Standards of the nave
 INAM: 0x00000000
 Flags:
 - MessageBox

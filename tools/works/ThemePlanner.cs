@@ -300,7 +300,9 @@ sealed class ThemePlanner
         if (!Ground.IsScenery(thing.Base)) return "only a STAT, MSTT, SOUN or LIGH may go: somebody uses the rest";
         if ((thing.Reference.MajorRecordFlagsRaw & Persistent) != 0 || decor.IsLinked(thing.Reference.FormKey)) return "a script, a quest or another reference looks for it";
         if (thing.Base is IStaticGetter wall && Shells.Of(wall.Model?.File.GivenPath) != null && decor.IsWalked(thing)) return "people walk on it, or along it";
-        return thing.Base is IStaticGetter && decor.HeldBy(thing) is { } held ? $"{held.Reference.FormKey} ({held.Base.EditorID}) stands on it" : null;
+        if (thing.Base is not (IStaticGetter or IMoveableStaticGetter)) return null;
+        if (decor.IsStoodOn(thing)) return "people stand on it";
+        return decor.HeldBy(thing) is { } held ? $"{held.Reference.FormKey} ({held.Base.EditorID}) stands on it" : null;
     }
 
     /// <summary>The zones of a reshell. What names many zones at once leaves out the outside, which only a facade dresses.</summary>
@@ -556,7 +558,7 @@ sealed class ThemePlanner
     {
         if (PluginBuilder.IsMesh(text))
         {
-            if (!meshExists(text)) Refuse(at, $"{text} is in none of the archives of the game or of the castle");
+            if (!meshExists(text)) Refuse(at, $"{text} is in none of the archives of the game or of the castle, nor built from assets/meshes next to the plugin");
             return FormKey.Null;
         }
         if (!FormKey.TryFactory(text, out var key))

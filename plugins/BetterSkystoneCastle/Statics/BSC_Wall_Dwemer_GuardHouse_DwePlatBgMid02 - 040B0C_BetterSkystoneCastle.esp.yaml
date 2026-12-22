@@ -1,0 +1,27 @@
+FormKey: 040B0C:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 32768
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_GuardHouse_DwePlatBgMid02
+FormVersion: 39
+Version2: 3
+SkyrimMajorRecordFlags:
+- VisibleWhenDistant
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 256, 0
+Model:
+  File: Dungeons\Dwemer\Platforms\DwePlatBgMid02.nif
+  AlternateTextures:
+  - Name: DwePlatBgMid02:15
+    NewTexture: 040933:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+Lod:
+  Level0: LOD\Dwemer\DwePlatBgMid02_LOD.nif
+  Level1: LOD\Dwemer\DwePlatBgMid02_LOD.nif
+  Level2: LOD\Dwemer\DwePlatBgMid02_LOD.nif
+  Level3: ''
+DNAMDataTypeState:
+- Break0
+MajorFlags:
+- HasDistantLOD

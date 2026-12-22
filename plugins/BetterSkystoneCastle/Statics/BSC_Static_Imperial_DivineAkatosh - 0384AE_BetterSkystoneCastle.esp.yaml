@@ -1,0 +1,8 @@
+FormKey: 0384AE:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DivineAkatosh
+ObjectBounds:
+  First: -38, -38, -44
+  Second: 38, 38, 113
+Model:
+  File: BSC\Imperial\DivineAkatosh.nif
+Unused: 0x000000

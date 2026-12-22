@@ -1,0 +1,8 @@
+FormKey: 04046B:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_Arch
+ObjectBounds:
+  First: -217, -64, 0
+  Second: 217, 64, 456
+Model:
+  File: BSC\Dwemer\Arch.nif
+Unused: 0x000000

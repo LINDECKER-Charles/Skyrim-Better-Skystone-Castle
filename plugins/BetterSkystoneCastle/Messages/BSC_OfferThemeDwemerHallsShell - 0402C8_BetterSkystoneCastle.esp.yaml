@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The Collection Hall, the crafting wing and the VIP Quarters plated in stone and brass.
+    The Collection Hall, the crafting wing and the VIP Quarters in onyx, stone and brass.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Great works
+  Value: Walls of the Vault
 INAM: 0x00000000
 Flags:
 - MessageBox

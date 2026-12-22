@@ -1,0 +1,17 @@
+FormKey: 0387C9:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_ForgePalace_WHStatueTalos02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -94, -69, 0
+  Second: 94, 158, 264
+Model:
+  File: Architecture\Windhelm\WHStatueTalos02.nif
+  AlternateTextures:
+  - Name: WHStatueTalos02:0
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

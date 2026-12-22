@@ -95,7 +95,7 @@ if ($patches.Count -gt 0) { Invoke-Tool $works (@('patches', $gameData, $setting
 $patches = @($patches | ForEach-Object { Join-Path $patchDir (Split-Path -Leaf $_) })
 Update-CheckFolder -Path $checkDir -Plugins (@($draft) + $patches) -Settings $settings
 # With the FormIDs of this draft: the copies of the themes, the room pieces that are decoration and the blocks are checked by key.
-Invoke-Tool $audit @($checkDir, $layout.PapyrusSource, $draftKeys)
+Invoke-Tool $audit @($checkDir, $layout.PapyrusSource, $draftKeys, '--draft')
 
 if ($Check) {
     Write-Host "works: audit passed. Draft left in $draft"

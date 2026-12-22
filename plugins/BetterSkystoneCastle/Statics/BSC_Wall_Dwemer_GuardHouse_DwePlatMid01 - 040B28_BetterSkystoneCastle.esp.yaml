@@ -1,0 +1,17 @@
+FormKey: 040B28:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_GuardHouse_DwePlatMid01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -128, 64
+  Second: 128, 128, 64
+Model:
+  File: Dungeons\Dwemer\Platforms\DwePlatMid01.nif
+  AlternateTextures:
+  - Name: DwePlatMid01:11
+    NewTexture: 040933:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

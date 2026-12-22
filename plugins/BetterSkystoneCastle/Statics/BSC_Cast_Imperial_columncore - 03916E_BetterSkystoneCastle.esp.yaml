@@ -1,0 +1,12 @@
+FormKey: 03916E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_columncore
+ObjectBounds:
+  First: -17, -17, 0
+  Second: 17, 17, 250
+Model:
+  File: bsc\imperial\columncore.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

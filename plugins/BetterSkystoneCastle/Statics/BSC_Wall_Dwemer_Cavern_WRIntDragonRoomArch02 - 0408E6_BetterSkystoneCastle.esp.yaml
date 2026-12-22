@@ -1,0 +1,23 @@
+FormKey: 0408E6:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Cavern_WRIntDragonRoomArch02
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -24, -256, 169
+  Second: 48, 256, 401
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntDragonRoomArch02.nif
+  AlternateTextures:
+  - Name: WRIntDragonRoomArch02:52
+    NewTexture: 040702:BetterSkystoneCastle.esp
+  - Name: WRIntDragonRoomArch02:54
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntDragonRoomArch02:55
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

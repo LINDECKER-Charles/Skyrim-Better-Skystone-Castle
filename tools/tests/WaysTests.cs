@@ -56,12 +56,25 @@ public class WaysTests
     }
 
     [Fact]
-    public void A_piece_that_leans_is_held_whole()
+    public void A_piece_that_lies_down_is_held_whole()
     {
         Place("column", Column, new(700, 300, 20), new(MathF.PI / 2, 0, 0));
         Assert.Equal(1, builder.CutWays().Inside);
         Assert.Equal(200 + 32, Box.Primitive.Bounds.Y, 1);
         Assert.Equal(default, Box.Placement.Rotation);
+    }
+
+    /// <summary>A rib that goes from the wall to the vault: people walk under its upper end.</summary>
+    [Fact]
+    public void A_piece_that_leans_far_is_only_walked_around_where_people_meet_it()
+    {
+        Place("rib", Column, new(600, 300, 0), new(0, MathF.PI / 4, 0), scale: 5);
+        Assert.Equal(1, builder.CutWays().Inside);
+        var (box, at) = (Box.Primitive.Bounds, Box.Placement.Position);
+        // 1000 long at 45 degrees: 250 over the floor, its lower face is 391 aside of its foot, its end 778.
+        Assert.Equal(250, at.Z + box.Z / 2, 0);
+        Assert.InRange(box.X, 400, 500);
+        Assert.Equal(200 + 32, box.Y, 1);
     }
 
     [Theory]

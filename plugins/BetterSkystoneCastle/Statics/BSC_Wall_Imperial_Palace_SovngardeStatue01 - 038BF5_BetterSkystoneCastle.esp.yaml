@@ -1,0 +1,24 @@
+FormKey: 038BF5:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 32768
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_SovngardeStatue01
+FormVersion: 39
+Version2: 4
+SkyrimMajorRecordFlags:
+- VisibleWhenDistant
+Model:
+  File: Architecture\Sovengarde\SovngardeStatue01.nif
+  AlternateTextures:
+  - Name: SovngardeStatue01:0
+    NewTexture: 038BF6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+Lod:
+  Level0: LOD\Sovngarde\SovngardeStatue01_LOD.nif
+  Level1: LOD\Sovngarde\SovngardeStatue01_LOD.nif
+  Level2: LOD\Sovngarde\SovngardeStatue01_LOD.nif
+  Level3: ''
+DNAMDataTypeState:
+- Break0
+MajorFlags:
+- HasDistantLOD

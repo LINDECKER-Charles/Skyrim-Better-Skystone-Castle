@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerFirepots
 Description:
   TargetLanguage: English
   Value: >-
-    Brass fire pots on the walls of the Company Hall, and braziers before them.
+    Hot copper mains on the wall of the Company Hall, with brass fire pots and braziers.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass fire pots
+  Value: Hot mains and fire pots
 INAM: 0x00000000
 Flags:
 - MessageBox

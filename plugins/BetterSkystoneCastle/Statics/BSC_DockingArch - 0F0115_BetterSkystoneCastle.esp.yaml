@@ -1,0 +1,8 @@
+FormKey: 0F0115:BetterSkystoneCastle.esp
+EditorID: BSC_DockingArch
+ObjectBounds:
+  First: -129, -68, 0
+  Second: 131, 52, 333
+Model:
+  File: Dungeons\Dwemer\Animated\DweCenturionAmbush\DweCenturionAmbush01.nif
+Unused: 0x000000

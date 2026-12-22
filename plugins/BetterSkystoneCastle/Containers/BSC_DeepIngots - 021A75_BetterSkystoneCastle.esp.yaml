@@ -1,0 +1,12 @@
+FormKey: 021A75:BetterSkystoneCastle.esp
+EditorID: BSC_DeepIngots
+ObjectBounds:
+  First: -62, -26, 0
+  Second: 62, 26, 51
+Name:
+  TargetLanguage: English
+  Value: Ingots
+Model:
+  File: BSC\Containers\Ingots.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

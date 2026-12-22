@@ -1,0 +1,32 @@
+FormKey: 040E4C:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Outside_MrkStablesMidDoorway01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -275, -224, -49
+  Second: 277, 224, 449
+Model:
+  File: Dungeons\Dwemer\Clutter\MrkStablesMidDoorway01.nif
+  AlternateTextures:
+  - Name: MrkStablesMidDoorway01:1
+    NewTexture: 040B14:BetterSkystoneCastle.esp
+  - Name: MrkStablesMidDoorway01:2
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkStablesMidDoorway01:3
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MrkStablesMidDoorway01:11
+    NewTexture: 040933:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: MrkStablesMidDoorway01:25
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: MrkStablesMidDoorway01:26
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+    Index: 7
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

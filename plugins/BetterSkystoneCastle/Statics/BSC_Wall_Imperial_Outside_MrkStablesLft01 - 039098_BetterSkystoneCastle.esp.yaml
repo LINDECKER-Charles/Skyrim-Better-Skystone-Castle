@@ -1,0 +1,38 @@
+FormKey: 039098:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_MrkStablesLft01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -275, -225, -49
+  Second: 277, 160, 401
+Model:
+  File: Dungeons\Dwemer\Clutter\MrkStablesLft01.nif
+  AlternateTextures:
+  - Name: MrkStablesLft01:1
+    NewTexture: 039090:BetterSkystoneCastle.esp
+  - Name: MrkStablesLft01:2
+    NewTexture: 03860E:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkStablesLft01:3
+    NewTexture: 039091:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MrkStablesLft01:4
+    NewTexture: 03855A:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: MrkStablesLft01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: MrkStablesLft01:25
+    NewTexture: 038B11:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: MrkStablesLft01:26
+    NewTexture: 039095:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: MrkStablesLft01:27
+    NewTexture: 03860F:BetterSkystoneCastle.esp
+    Index: 8
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

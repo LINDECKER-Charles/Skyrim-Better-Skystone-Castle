@@ -1,0 +1,27 @@
+FormKey: 040F24:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_gearhung
+ObjectBounds:
+  First: -512, -512, -118
+  Second: 512, 512, 0
+Model:
+  File: bsc\dwemer\gearhung.nif
+  AlternateTextures:
+  - Name: Gear01:8 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Gear01:10 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Own 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Own 3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Own 4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Own 5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

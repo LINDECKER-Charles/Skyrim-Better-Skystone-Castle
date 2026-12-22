@@ -1,0 +1,23 @@
+FormKey: 030B75:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_GuardHouse_DweDoorFrameExBgtoExSm01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -21, 0
+  Second: 128, 21, 352
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweDoorFrameExBgtoExSm01.nif
+  AlternateTextures:
+  - Name: DweDoorFrameExBgtoExSm01:11
+    NewTexture: 030551:BetterSkystoneCastle.esp
+  - Name: DweDoorFrameExBgtoExSm01:25
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweDoorFrameExBgtoExSm01:27
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

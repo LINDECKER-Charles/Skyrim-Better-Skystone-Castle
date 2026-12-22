@@ -1,0 +1,29 @@
+FormKey: 030EA3:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Outside_DweFarm01Ext
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -556, -609, -33
+  Second: 420, 609, 449
+Model:
+  File: Dungeons\Dwemer\Clutter\DweFarm01Ext.nif
+  AlternateTextures:
+  - Name: DweFarm01Ext:1
+    NewTexture: 0309EF:BetterSkystoneCastle.esp
+  - Name: DweFarm01Ext:2
+    NewTexture: 030771:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFarm01Ext:3
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweFarm01Ext:11
+    NewTexture: 030E83:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: DweFarm01Ext:25
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 10
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -9,7 +9,8 @@ static class People
     /// <param name="Reference">Person of the castle. Without one, they are new: see <see cref="Newcomers"/>.</param>
     /// <param name="Quarters">Section that must be built first: they work or wait there.</param>
     /// <param name="Post">Room and marker where they appear, when it is not where the castle puts them.</param>
-    public record Hire(string Key, string Name, string Job, int Price, string Text, string Reference = null, string Quarters = null, (string Room, string Marker)? Post = null)
+    /// <param name="Stand">Another place in the room for a person of the castle, clear of the decoration of the three themes.</param>
+    public record Hire(string Key, string Name, string Job, int Price, string Text, string Reference = null, string Quarters = null, (string Room, string Marker)? Post = null, float[] Stand = null)
     {
         public string Title => $"{Job} ({Name})";
 
@@ -58,7 +59,7 @@ static class People
         new("Blacksmith", "Elyna Geles", "Blacksmith", 1000, "Sells weapons, armor and metals in the armory.", "B25A03"),
         new("Gardener", "Fadia Rane", "Gardener", 600, "Fills the basket of the Garden every day, and sells ingredients and potions.", "6D3417", "Stables"),
         new("StableHand", "Larrius Rane", "Stable Hand", 500, "Keeps the carriage ready to take me to any hold.", "6D3418", "Stables"),
-        new("Housecarl", "Mabrelle Jeline", "Housecarl", 1500, "Sworn to protect me and all I own, in the castle or on the road.", "6C4109"),
+        new("Housecarl", "Mabrelle Jeline", "Housecarl", 1500, "Sworn to protect me and all I own, in the castle or on the road.", "6C4109", Stand: [3130, 1640, 0]),
         new("Barmaid", "Kyan", "Barmaid", 500, "Sells food and drink at the bar of the Company Hall, to me and to the guests of the castle.", "B2AB36", "CompanyHall", ("CompanyHall", "bar")),
         new("Waitress", "Elise Duvant", "Waitress", 500, "Walks between the tables of the Dining Hall and comes to mine when I sit down: she passes my orders to the chef, brings my plate, and sells drinks. A meal still takes a chef and a server.",
             null, "DiningHall", ("DiningHall", "post:Waitress")),

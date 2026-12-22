@@ -7,7 +7,7 @@ namespace CastleContainers;
 
 /// <summary>What a model has that does not come from the game, and where its textures come from and go.</summary>
 /// <param name="Textures">Path under Data, without the extension, of the textures made for this model alone.</param>
-sealed record OwnPieces(IReadOnlyList<Import> Imports, IReadOnlyList<Turned> Turned, int Hulls, Library Library, string Textures)
+sealed record OwnPieces(IReadOnlyList<Import> Imports, IReadOnlyList<Turned> Turned, IReadOnlyList<Hanging> Hangings, IReadOnlyList<Dome> Domes, int Hulls, Library Library, string Textures)
 {
     public bool IsSolid => Imports.Count > 0 && Hulls > 0 || Turned.Any(t => t.Solid);
 }
@@ -22,10 +22,19 @@ sealed partial class MeshWriter
     const uint WrapNone = 0;
     /// Above this, a corner of a triangle gives light.
     const float Lit = 0.1f;
+    /// An import with more than this many times the triangles that it asks for is reported.
+    const float TooMany = 1.25f;
 
     void AddOwn(NifFile nif, OwnPieces own, Assembly assembly)
     {
         AddSkinnedFlats(nif, assembly.Flats, own.Library);
+        foreach (var hanging in own.Hangings)
+        {
+            var shape = AddModel(nif, hanging.Shape());
+            Dress(nif, shape, own.Library.Tiled(hanging.Skin));
+            Lighting(nif, shape).textureClampMode = WrapNone;
+        }
+        foreach (var dome in own.Domes) SetEffect(nif, AddModel(nif, dome.Shape()), own.Library.Tiled(dome.Skin).Colour, ZBufferWrite | DoubleSided, dome.Brightness, WrapNone);
         var solid = own.Imports.SelectMany(import => AddImport(nif, own, import)).ToList();
         var hulls = solid.Count > 0 && own.Hulls > 0 ? Hulls.Cover(solid, own.Hulls) : [];
         foreach (var alike in own.Turned.GroupBy(t => t.Skin))
@@ -47,12 +56,14 @@ sealed partial class MeshWriter
             {
                 var shape = AddModel(nif, piece);
                 Dress(nif, shape, library.Tiled(alike.Key.Skin));
-                var shader = (BSLightingShaderProperty)nif.GetHeader().GetBlockById(nif.GetHeader().GetBlockID(nif.GetShader(shape)));
+                var shader = Lighting(nif, shape);
                 if (alike.Key.DoubleSided) shader.shaderFlags2 |= DoubleSided;
                 if (alike.Key.Fit) shader.textureClampMode = WrapNone;
             }
         }
     }
+
+    static BSLightingShaderProperty Lighting(NifFile nif, NiShape shape) => (BSLightingShaderProperty)nif.GetHeader().GetBlockById(nif.GetHeader().GetBlockID(nif.GetShader(shape)));
 
     /// <returns>Triangles of what was added, for the collision.</returns>
     IReadOnlyList<Vector3> AddImport(NifFile nif, OwnPieces own, Import import)
@@ -61,16 +72,18 @@ sealed partial class MeshWriter
         // The parts are placed together: each one alone would lose its place next to the others.
         var whole = import.Place(Model.Join(parts.Select(p => p.Model).ToList()));
         var solid = new List<Vector3>();
-        int start = 0;
+        int start = 0, kept = 0;
         foreach (var (material, model) in parts)
         {
             var full = whole.Only(whole.Faces.Skip(start).Take(model.Faces.Length));
             start += model.Faces.Length;
             var reduced = Decimator.Reduce(full, (int)Math.Max(12, import.Triangles * (long)full.Triangles / whole.Triangles));
             solid.AddRange(reduced.Solid());
+            kept += reduced.Triangles;
             Console.WriteLine($"  {import.Model} {material.Name}: {full.Triangles} -> {reduced.Triangles} triangles");
             AddDressed(nif, own.Library, import, material, full, reduced, $"{own.Textures}{(parts.Count > 1 || own.Imports.Count > 1 ? "_" + ++madeHere : "")}");
         }
+        if (kept > TooMany * import.Triangles) Console.WriteLine($"HEAVY {own.Textures}: {import.Model} keeps {kept} triangles, for {import.Triangles} asked: its seams and small parts hold");
         return solid;
     }
 
@@ -84,7 +97,7 @@ sealed partial class MeshWriter
         {
             if (import.Bake != null) throw new InvalidOperationException($"{skin} has no colour picture: there is nothing to bake");
             if (material.SeeThrough) throw new InvalidOperationException($"{material.Name} of {import.Model} is see-through, which is not handled: leave it out with \"without\", or give it a material in \"skins\"");
-            AddInOwnPictures(nif, reduced, new(library.Recipe(skin), null, material), library, textures);
+            AddInOwnPictures(nif, reduced, new(library.Recipe(skin), null, material), library.Own(import.Model, skin, material, textures));
         }
         // Without its pictures, a material that is painted falls back to the one that repeats.
         else if (import.Bake is { } bake && library.Has(skin) && (bake.Inlay == null || library.Has(bake.Inlay.Skin)))
@@ -94,16 +107,14 @@ sealed partial class MeshWriter
             var shape = AddModel(nif, reduced);
             var (alongU, alongV) = Directions(nif, shape);
             var inlay = bake.Inlay == null ? null : library.Maps(bake.Inlay.Skin);
-            Dress(nif, shape, Baker.Paint(textures, bake, full, reduced, alongU, alongV, library.Maps(skin), inlay, new(new(Size: bake.Size), null, material), library.Data));
+            Dress(nif, shape, Baker.Paint(textures, bake, full, reduced, alongU, alongV, library.Maps(skin), inlay, new(new(Size: bake.Size, Occlusion: bake.Hollows), library.Read, material), library.Data));
         }
         else foreach (var piece in Import.Boxed(reduced, library.Recipe(skin).Tile).Pieces(MostOfEach)) Dress(nif, AddModel(nif, piece), library.Tiled(skin));
     }
 
     /// A shape has one shader: what glows is set apart from what reflects.
-    static void AddInOwnPictures(NifFile nif, Model model, SkinMaps maps, Library library, string textures)
+    static void AddInOwnPictures(NifFile nif, Model model, SkinMaps maps, GameSkin skin)
     {
-        library.Claim(textures + ".dds");
-        var skin = GameSkin.Tiled(textures, maps, library.Data);
         bool Lights(int f)
         {
             var places = Enumerable.Range(0, 3).Select(k => model.TextureAt[model.Faces[3 * f + k]]).ToList();

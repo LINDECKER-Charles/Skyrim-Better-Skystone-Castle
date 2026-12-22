@@ -1,0 +1,26 @@
+FormKey: 040577:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_DiningPool_DIntCapWall01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, 111, -256
+  Second: 256, 192, 640
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntCapWall01.nif
+  AlternateTextures:
+  - Name: DIntCapWall01:1
+    NewTexture: 040575:BetterSkystoneCastle.esp
+  - Name: DIntCapWall01:3
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntCapWall01:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntCapWall01:5
+    NewTexture: 0404F8:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

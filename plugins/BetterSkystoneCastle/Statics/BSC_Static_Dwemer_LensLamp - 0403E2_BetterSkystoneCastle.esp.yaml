@@ -1,0 +1,8 @@
+FormKey: 0403E2:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_LensLamp
+ObjectBounds:
+  First: -56, -16, -56
+  Second: 56, 0, 56
+Model:
+  File: BSC\Dwemer\LensLamp.nif
+Unused: 0x000000

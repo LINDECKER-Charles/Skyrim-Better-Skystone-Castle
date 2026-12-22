@@ -76,14 +76,13 @@ sealed class PileWriter
             var markers = new List<FormKey>();
             var piled = new List<string>();
             int lit = 0;
-            var lamps = theme.Elements.Where(e => e.Key == Lamps).SelectMany(e => SourcesOf(PiecesOf(e))).ToList();
+            var lamps = LampsOf(theme);
             for (int i = 0; i < theme.Elements.Count && i < Stands.Count; i++)
             {
                 var element = theme.Elements[i];
                 var marker = scope.PlaceHidden(Cell, showroom.Origin, "marker:Glass:" + element.Key, $"BSC_Theme{theme.Key}{element.Key}GlassMarker", disabled: true).FormKey;
                 markers.Add(marker);
-                var samples = here.Where(p => p.EnableParent?.Reference.FormKey == theme.Showroom && Stands[i].Holds(new(p.Placement.Position, p.Placement.Position), showroom.Origin)
-                    && p.VirtualMachineAdapter == null).ToList();
+                var samples = SamplesOf(theme, i);
                 var pieces = PiecesOf(element);
                 var (real, cast) = Write(scope, element, Stands[i], fixedPieces, samples, SourcesOf(pieces), lamps, marker, plain, glass);
                 piled.Add($"{element.Key} {real}");
@@ -96,6 +95,18 @@ sealed class PileWriter
 
         List<IPlacedObjectGetter> PiecesOf(ThemeStates.Element element) =>
             element.Carries.Append(element.Marker).SelectMany(m => showing[m]).Where(p => !here.Any(h => h.FormKey == p.FormKey)).ToList();
+
+        List<PlacedObject> SamplesOf(ThemeStates.Theme theme, int rank) =>
+            here.Where(p => p.EnableParent?.Reference.FormKey == theme.Showroom && Stands[rank].Holds(new(p.Placement.Position, p.Placement.Position), showroom.Origin)
+                && p.VirtualMachineAdapter == null).ToList();
+
+        // Its samples, when the element only lights again the lamps of the castle.
+        IReadOnlyList<PileSource> LampsOf(ThemeStates.Theme theme)
+        {
+            int rank = theme.Elements.ToList().FindIndex(e => e.Key == Lamps);
+            if (rank < 0 || rank >= Stands.Count) return [];
+            return SourcesOf(PiecesOf(theme.Elements[rank])) is { Count: > 0 } own ? own : SourcesOf(SamplesOf(theme, rank));
+        }
     }
 
     FormKey Made(string editorId) => (own.Values.FirstOrDefault(r => r.EditorID == editorId) ?? throw new InvalidOperationException($"the showroom needs {editorId} of the plugin for its glass")).FormKey;
@@ -117,7 +128,7 @@ sealed class PileWriter
         var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
         var shown = sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList();
         var made = maker.Fill(shown, shown.Count > 0 ? lamps : null);
-        if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show, its stand borrows the lamps of {Lamps}");
+        if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show at the height of the eyes, its stand borrows the lamps of {Lamps}");
         foreach (var (left, problem) in maker.LeftOut)
         {
             var sample = given.First(g => g.Piece == left).Reference;

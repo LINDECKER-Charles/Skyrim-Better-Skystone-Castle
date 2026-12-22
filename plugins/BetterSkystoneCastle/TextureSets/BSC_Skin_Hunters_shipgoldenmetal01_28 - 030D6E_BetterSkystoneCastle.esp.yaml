@@ -1,0 +1,7 @@
+FormKey: 030D6E:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Hunters_shipgoldenmetal01_28
+Diffuse: dungeons\ships\shipgoldenmetal01.dds
+NormalOrGloss: dungeons\ships\shipgoldenmetal01_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSoot_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

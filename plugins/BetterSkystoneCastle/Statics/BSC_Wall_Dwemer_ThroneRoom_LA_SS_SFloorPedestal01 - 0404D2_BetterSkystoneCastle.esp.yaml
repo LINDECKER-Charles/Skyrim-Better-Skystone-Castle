@@ -1,0 +1,21 @@
+FormKey: 0404D2:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_ThroneRoom_LA_SS_SFloorPedestal01
+ObjectBounds:
+  First: -304, -368, -183
+  Second: 304, 249, 509
+Model:
+  File: lazz\castle\LA_Sfloorpedestal01.nif
+  AlternateTextures:
+  - Name: SFloorPedestal01:5
+    NewTexture: 040496:BetterSkystoneCastle.esp
+  - Name: SFloorPedestal01:21
+    NewTexture: 04049D:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SFloorPedestal01:25
+    NewTexture: 040497:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SFloorPedestal01:26
+    NewTexture: 04049D:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

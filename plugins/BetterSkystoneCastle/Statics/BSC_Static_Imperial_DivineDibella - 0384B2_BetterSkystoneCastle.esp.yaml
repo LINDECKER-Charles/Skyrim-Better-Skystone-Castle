@@ -1,0 +1,8 @@
+FormKey: 0384B2:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DivineDibella
+ObjectBounds:
+  First: -38, -38, -44
+  Second: 38, 38, 115
+Model:
+  File: BSC\Imperial\DivineDibella.nif
+Unused: 0x000000

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallShell
 Description:
   TargetLanguage: English
   Value: >-
-    Walls of Dwemer stone, plated floors and piers of brass in the throne room, the nave, the entrance and the stairs.
+    Black onyx floors, brass ribs under the vault and plated walls in the entrance, the nave, the throne room and the stairs.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass of the great hall
+  Value: Walls of the Machine
 INAM: 0x00000000
 Flags:
 - MessageBox

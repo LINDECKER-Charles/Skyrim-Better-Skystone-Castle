@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Court of engines
+  Value: The Open Works
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

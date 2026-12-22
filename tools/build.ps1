@@ -118,7 +118,7 @@ function Build-Containers {
         Get-Content -LiteralPath $result.Log -Encoding UTF8 -Tail 20 | Write-Host
         throw 'The generated models and textures cannot be built.'
     }
-    Select-String -LiteralPath $result.Log -Pattern '^(MISSING|FALLBACK) ' -Encoding UTF8 | ForEach-Object { Write-Host $_.Line }
+    Select-String -LiteralPath $result.Log -Pattern '^(MISSING|FALLBACK|HEAVY) ' -Encoding UTF8 | ForEach-Object { Write-Host $_.Line }
     Write-Host "Built the generated models and textures into $data"
 }
 

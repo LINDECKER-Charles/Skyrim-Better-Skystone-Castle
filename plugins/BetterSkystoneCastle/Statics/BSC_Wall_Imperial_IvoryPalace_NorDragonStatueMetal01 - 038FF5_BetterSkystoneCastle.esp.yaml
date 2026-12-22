@@ -1,0 +1,17 @@
+FormKey: 038FF5:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_IvoryPalace_NorDragonStatueMetal01
+FormVersion: 39
+Version2: 4
+ObjectBounds:
+  First: -193, -181, 0
+  Second: 137, 174, 555
+Model:
+  File: Dungeons\Nordic\RuinsDragonStatueMetal01.nif
+  AlternateTextures:
+  - Name: RuinsDragonStatueMetal01:0
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

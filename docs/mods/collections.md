@@ -83,6 +83,14 @@ A door at the end of the treasury leads to the Skyshard Observatory, a dark room
 porch, then the map room. Walking past the porch lights the sky, the map and the crystals; the room stays lit until the player leaves it,
 and is dark again on the next visit. See [Skyshards](skyshards.md).
 
+The pedestals and plinths are two statics of the main plugin, `BSC_Pedestal01Bare` (`0F0100`) and `BSC_Pedestal02Bare` (`0F0101`): the trophy
+pedestals of Hearthfire in marble, ivory and onyx. A patch places these, never the ones of `HearthFires.esm`, so no patch needs that master
+and all collections stand on the same stone. A patch needs the main plugin of the same release: with an older one its pedestals are missing.
+Each decoration theme has the same two in its own dress (`0F0102` to `0F0107`). `tools/supports.ps1` places them: a pedestal then follows the
+bare walls of the hall, and one copy per theme that dresses these walls follows them. **After moving, adding or removing a pedestal in the
+Creation Kit, synchronize the patch, then run `tools/supports.ps1`**: the copies join their pedestal. Until it has run, the marble
+stays in every theme, and `tools/test.ps1` reports it.
+
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
 Modules are 512 units wide: the nave is one module, a chapel two by two, the treasury three by two.

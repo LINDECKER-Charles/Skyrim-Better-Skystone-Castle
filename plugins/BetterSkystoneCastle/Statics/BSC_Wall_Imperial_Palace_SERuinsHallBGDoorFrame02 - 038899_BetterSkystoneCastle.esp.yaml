@@ -1,0 +1,24 @@
+FormKey: 038899:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_Palace_SERuinsHallBGDoorFrame02
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -74, -180, 0
+  Second: 74, 180, 831
+Model:
+  File: DLC01\Architecture\SnowElfRuins\Interior\SERuinsHallBGDoorFrame02.nif
+  AlternateTextures:
+  - Name: SERuinsHallBGDoorFrame02:1
+    NewTexture: 0385D1:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SERuinsHallBGDoorFrame02:5
+    NewTexture: 0387A9:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SERuinsHallBGDoorFrame02:6
+    NewTexture: 0387AA:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

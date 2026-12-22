@@ -1,0 +1,12 @@
+FormKey: 031006:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_gianthand
+ObjectBounds:
+  First: -423, -540, 0
+  Second: 423, 540, 465
+Model:
+  File: bsc\hunters\gianthand.nif
+  AlternateTextures:
+  - Name: SOVBoneHand01:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 021A6D:BetterSkystoneCastle.esp
+EditorID: BSC_DeepTools
+ObjectBounds:
+  First: -62, -35, 0
+  Second: 62, 21, 143
+Name:
+  TargetLanguage: English
+  Value: Keys and Tools
+Model:
+  File: BSC\Containers\Tools.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

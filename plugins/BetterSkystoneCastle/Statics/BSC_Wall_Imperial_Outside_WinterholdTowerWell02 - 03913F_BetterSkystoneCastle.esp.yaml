@@ -1,0 +1,23 @@
+FormKey: 03913F:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_WinterholdTowerWell02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -192, -192, 0
+  Second: 192, 192, 64
+Model:
+  File: Architecture\Winterhold\WinterholdTowerWell02.nif
+  AlternateTextures:
+  - Name: WinterholdTowerWell02:0
+    NewTexture: 039140:BetterSkystoneCastle.esp
+  - Name: WinterholdTowerWell02:1
+    NewTexture: 039141:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WinterholdTowerWell02:4
+    NewTexture: 039142:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

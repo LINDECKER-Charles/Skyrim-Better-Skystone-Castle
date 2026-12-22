@@ -1,0 +1,17 @@
+FormKey: 038FEC:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_IvoryPalace_FarmIntLHFirePit01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -128, 0
+  Second: 128, 128, 48
+Model:
+  File: Architecture\Farmhouse\Interior\FarmIntLHFirePit01.nif
+  AlternateTextures:
+  - Name: FarmIntLHFirePit01:1
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

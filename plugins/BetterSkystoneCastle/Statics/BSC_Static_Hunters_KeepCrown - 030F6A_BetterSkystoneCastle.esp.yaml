@@ -1,0 +1,8 @@
+FormKey: 030F6A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_KeepCrown
+ObjectBounds:
+  First: -728, -811, -133
+  Second: 728, 811, 1474
+Model:
+  File: BSC\Hunters\KeepCrown.nif
+Unused: 0x000000

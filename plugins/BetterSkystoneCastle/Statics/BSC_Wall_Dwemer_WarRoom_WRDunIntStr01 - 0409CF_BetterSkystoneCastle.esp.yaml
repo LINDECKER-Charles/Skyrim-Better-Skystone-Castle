@@ -1,0 +1,26 @@
+FormKey: 0409CF:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_WarRoom_WRDunIntStr01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -128, 93, -5
+  Second: 128, 120, 256
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRDungeon\WRDunIntStr01.nif
+  AlternateTextures:
+  - Name: WRDunIntStr01:31
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+  - Name: WRDunIntStr01:38
+    NewTexture: 040715:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRDunIntStr01:42
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDunIntStr01:45
+    NewTexture: 040702:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

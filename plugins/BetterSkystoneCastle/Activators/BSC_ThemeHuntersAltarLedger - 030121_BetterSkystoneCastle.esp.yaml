@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Altar of the Dragon Priests
+  Value: Ribs of the dragon
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

@@ -1,0 +1,23 @@
+FormKey: 038BD1:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_WRIntCastleWallDoubleHighDoorTrans01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -128, 92, 0
+  Second: 128, 163, 512
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleWallDoubleHighDoorTrans01.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallDoubleHighDoorTrans01:42
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+  - Name: WRIntCastleWallDoubleHighDoorTrans01:54
+    NewTexture: 0386AC:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCastleWallDoubleHighDoorTrans01:55
+    NewTexture: 0386AD:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

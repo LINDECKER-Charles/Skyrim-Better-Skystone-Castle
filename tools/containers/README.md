@@ -33,6 +33,8 @@ Models and textures come from the base game and its three expansions, read from 
 | `at` | Where the middle of its underside goes, once turned: x, y, z. Without z, the piece falls onto the ones before it |
 | `turn` | Degrees around x, then y, then z. Seen from above, z turns clockwise, as in the Creation Kit |
 | `scale` | 1 when left out |
+| `own` | `true`: the origin of the model goes to `at`, not the middle of its underside. For pieces drawn around one body, such as a suit of armour, and for what hangs from a node of another model |
+| `detail` | Share of its faces to keep, above 0 and up to 1, for what is only seen from some steps away: `Simplifier.cs` takes out the faces that show least. Its points stay where they are, and the seams of its texture with them, unless its faces are all apart, as on a cut stone |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
 | `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like |
@@ -121,7 +123,13 @@ A picture is `"<source>/<file>"` of `assets/sources.json`: PNG, JPEG or TIFF. `"
 | `tile` | Units covered by one repeat, on a piece of ours without its own places on the texture. 128 when left out |
 | `cubemap`, `reflection` | What is reflected, a texture of the base game, and how much. `cubemaps/shinycontrastflames_e` at 0.4 for polished stone, `cubemaps/bronze_e` at 1 for brass and gold |
 | `shine`, `specular` | Sharpness of the highlight, worked out from the roughness when left out, and its strength |
+| `sky` | The pictures are panoramas of the whole sky (longitude across, latitude down) and become the round picture of a [dome](#pieces-of-our-own), that has no seam and no pinch: `reach`, in degrees from the zenith down (104 when left out), `elevation` of the middle of the panorama above +y, `roll` around it (90 stands its equator upright), `fade`, two angles from the zenith between which it goes dark |
+| `engraving` | The colour picture is a print: its ink becomes metal of the colour `line`, its paper a plain `ground`. `ink` and `paper` say how dark and how light they are, 0.35 and 0.75 when left out |
+| `flames` | What is lighter than `above` (0 to 1) in the colour picture gives light, with the colour `tint`, the one of a candle when left out: the white flames of a chandelier |
 | `inner` | A second layer seen through the first, for crystal or ice: `picture`, `depth`, `refraction`, `repeat`, `cover` (share of the surface that hides it), `tint` |
+
+
+A material without a picture for its relief, its roughness, its metalness and its hollows has the same relief everywhere: its `_n` texture is four pixels wide.
 
 A `pattern` covers the texture once, whatever `repeat` says:
 
@@ -165,7 +173,7 @@ has holes only if its own model already does. Brass and polished marble need suc
 | `height` | Units from its underside to its top. Left out, `scale`: units per metre, 69.99 when left out too |
 | `at`, `turn` | Where the middle of its underside goes, and degrees around x, then y, then z, as for the parts. Before the turn, the front of a glTF is on -Y |
 | `triangles` | How many it keeps, 10000 when left out. 8,000 to 12,000 for a centrepiece, 2,000 to 4,000 for the rest |
-| `bake` | Paints the material on the model's own places on the texture, with the relief of the full model: `size` in pixels, and `inlay`, another `skin` where the hollows are deeper than `below` (0 to 1) or `under` a height, `soft` wide. Without it, the material repeats along the three axes |
+| `bake` | Paints the material on the model's own places on the texture, with the relief of the full model: `size` in pixels, and `inlay`, another `skin` where the hollows are deeper than `below` (0 to 1) or `under` a height, `soft` wide. `hollows` names the picture of the hollows, in red, when the model does not (the `_arm` file of Poly Haven). Without it, the material repeats along the three axes |
 
 `tools/containers.ps1 -List "<source>/<file>"` shows the nodes, materials and size of a model.
 
@@ -176,6 +184,18 @@ has holes only if its own model already does. Brass and polished marble need suc
 | `sides`, `flat` | 32 when left out; `"flat": true` for facets with sharp edges, like an octagonal foot |
 | `at`, `turn` | Where the point at height 0 of its axis goes, and degrees around x, then y, then z |
 | `solid` | It stops the player as one solid without hollows. `false` when nothing collides with it |
+
+| Hanging field | Meaning |
+|---|---|
+| `hangings` | Cloths in folds before a wall, each showing the picture of its `skin` once: a tapestry. Nothing collides with them |
+| `size`, `at` | Width and height; where the middle of the top goes. The folds come forward from there, towards -Y |
+| `folds`, `depth` | How many there are, 5 when left out, and how far they come forward at the foot, 4 when left out |
+
+| Dome field | Meaning |
+|---|---|
+| `domes` | Skies seen from inside, their middle at the origin, that give their own light. The `skin` is a material with a `sky` |
+| `radius`, `reach` | Its size, and how far down it goes in degrees from the zenith: the `reach` of the material, 104 when left out |
+| `brightness` | 1 shows the picture as it is |
 
 | Other field | Meaning |
 |---|---|
@@ -216,6 +236,9 @@ They are never in git. `assets/sources.json` lists them:
 `tools/assets.ps1`, called by `tools/containers.ps1`, gathers the sources that the recipes use into `work/sources`: from `local/assets-online` wherever they lie there, also in a zip (in a worktree, from the main
 checkout too), then from their links, under a client name that says nothing of who asks. A file whose hash is wrong is never used. A source that is still
 missing is reported on a `MISSING` line with its page, and the build goes on with the `fallback`, on a `FALLBACK` line. **Do not publish a build with a `FALLBACK` line**: it holds copies of files of the base game.
+`BSC-DO-NOT-PUBLISH.txt`, in the folder of the build, lists them; the next build that has every source takes it away. `tools/containers.ps1 -WithoutSources` tries all the stand-ins at once.
+
+Every entry of the manifest is in use: take it out with its last recipe, a test compares them.
 
 After a change in what the recipes use, run `tools/containers.ps1 -Credits`: it writes [`docs/CREDITS.md`](../../docs/CREDITS.md) again, and a test compares them.
 
@@ -233,7 +256,7 @@ of each end: a face a tenth of a unit inside the plinth, and a return along the 
 see-through everywhere. `GlassTemplate` is never looked at: `BSC_Glass` copies its material onto other models (see
 [Papyrus Extender](../../docs/mods/papyrus-extender.md#the-glass-template)).
 
-The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes. All are statics: the doors do not open, nobody sits on the chairs.
+The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes, `Observatory` the charts of the sky, to lay on a floor, and the Milky Way. All are statics: the doors do not open, nobody sits on the chairs.
 A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
 Their materials without `colour` are `Own` (a little shine) and `OwnMetal`: the pictures of the model itself, with the reflection of the material.
 
@@ -264,11 +287,14 @@ worked out again. `tools/audit` compares both maps and refuses a star that is no
 ## What the tool does to the models
 
 - Copies of the same model become one shape: a shelf of forty books costs the game about as much as one book. So do the faces, and the turned pieces, of one
-  material.
+  material. Models that show the pictures of the same source share one set of textures, under the name of the first of them.
 - Bows and books, that bend in the hands of the player, are taken at rest.
 - Blood on weapons is left out.
 
 A recipe that cannot be built is reported with the others, and the command fails: also when it names a texture the base game does not have.
+A `HEAVY` line names an import that keeps more than 1.25 times the triangles its recipe asks for: many small parts, or many seams of the texture, that cannot be simplified further.
+
+The build never removes what earlier recipes made, and makes what no plugin uses yet. `tools/package.ps1` copies only what the mod ships, and refuses a build with stand-ins.
 
 After a change, look at the result: `tools/scenery.ps1 -Sheet` draws a model from its six sides. A new model also needs its line in
 `tools/scenery/models.json`, or in one of the files of `tools/scenery/models/`.

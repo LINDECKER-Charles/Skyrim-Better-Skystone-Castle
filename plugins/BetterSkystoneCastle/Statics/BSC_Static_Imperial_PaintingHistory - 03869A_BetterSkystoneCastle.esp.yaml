@@ -1,0 +1,8 @@
+FormKey: 03869A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_PaintingHistory
+ObjectBounds:
+  First: -48, -13, 0
+  Second: 47, 0, 110
+Model:
+  File: BSC\Imperial\PaintingHistory.nif
+Unused: 0x000000

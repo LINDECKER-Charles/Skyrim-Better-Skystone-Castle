@@ -1,0 +1,27 @@
+FormKey: 0391C2:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_seplanter01vinemaple
+ObjectBounds:
+  First: -85, -74, 0
+  Second: 89, 108, 222
+Model:
+  File: lazz\snowelf\planters\seplanter01vinemaple.nif
+  AlternateTextures:
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: SBigPlanter01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

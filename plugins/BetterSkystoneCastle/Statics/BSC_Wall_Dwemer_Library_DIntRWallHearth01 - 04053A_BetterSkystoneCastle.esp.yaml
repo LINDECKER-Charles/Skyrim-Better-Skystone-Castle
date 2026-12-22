@@ -1,0 +1,29 @@
+FormKey: 04053A:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_Library_DIntRWallHearth01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 352, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntRWallHearth01.nif
+  AlternateTextures:
+  - Name: DIntRWallHearth01:1
+    NewTexture: 040536:BetterSkystoneCastle.esp
+  - Name: DIntRWallHearth01:2
+    NewTexture: 0404E4:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRWallHearth01:3
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntRWallHearth01:4
+    NewTexture: 040497:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntRWallHearth01:5
+    NewTexture: 04049D:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

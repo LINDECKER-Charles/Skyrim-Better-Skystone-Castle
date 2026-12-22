@@ -1,0 +1,9 @@
+{
+  "colour": "pictures/ImperialPorphyry.png",
+  "normal": "Marble009/Marble009_2K-JPG_NormalDX.jpg",
+  "roughness": "Marble009/Marble009_2K-JPG_Roughness.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tile": 160,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.4
+}

@@ -9,7 +9,7 @@ Description:
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Engine houses
+  Value: Walls of the Garrison
 INAM: 0x00000000
 Flags:
 - MessageBox

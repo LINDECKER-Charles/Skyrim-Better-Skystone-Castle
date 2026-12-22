@@ -1,0 +1,12 @@
+FormKey: 021A65:BetterSkystoneCastle.esp
+EditorID: BSC_DeepEnchantedArmor
+ObjectBounds:
+  First: -63, -15, 0
+  Second: 63, 19, 115
+Name:
+  TargetLanguage: English
+  Value: Enchanted Armor
+Model:
+  File: BSC\Containers\EnchantedArmor.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

@@ -98,6 +98,15 @@ public sealed class SourcesTests : IDisposable
         Assert.True(Sources.Credits(used) == File.ReadAllText(Path.Combine(root, "docs", "CREDITS.md")).ReplaceLineEndings("\n"), "docs/CREDITS.md is not up to date: run tools/containers.ps1 -Credits");
     }
 
+    /// A source without a recipe is a licence and a link to look after for nothing.
+    [Fact]
+    public void Every_source_of_the_manifest_is_in_use()
+    {
+        string assets = Path.Combine(Repository.Tools, "..", "assets");
+        var listed = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Source>>(File.ReadAllText(Path.Combine(assets, "sources.json")), Recipe.Format);
+        Assert.Empty(listed.Keys.Except(Outputs.SourcesOf(assets).Select(s => s.Key)));
+    }
+
     /// The credit of a source that asks for one is a condition of its licence: a page of the mod has to carry it too.
     [Fact]
     public void A_source_that_asks_for_credit_says_so_in_its_note() =>

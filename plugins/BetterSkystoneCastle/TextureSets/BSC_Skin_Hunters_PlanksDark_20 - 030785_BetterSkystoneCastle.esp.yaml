@@ -1,0 +1,7 @@
+FormKey: 030785:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Hunters_PlanksDark_20
+Diffuse: BSC\PlanksDark.dds
+NormalOrGloss: BSC\PlanksDark_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSoot_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

@@ -1,0 +1,17 @@
+FormKey: 038902:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_DeepArmoryPalace_CasLgRmFreePillar01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -64, -64, 0
+  Second: 65, 64, 703
+Model:
+  File: DLC01\Dungeons\Castle\LgRooms\CasLgRmFreePillar01.nif
+  AlternateTextures:
+  - Name: CasLgRmFreePillar01:2
+    NewTexture: 0388C4:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

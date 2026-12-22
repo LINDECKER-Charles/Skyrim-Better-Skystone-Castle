@@ -1,0 +1,8 @@
+FormKey: 03915A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_TowerTemple
+ObjectBounds:
+  First: -420, -420, -18
+  Second: 420, 420, 1110
+Model:
+  File: BSC\Imperial\TowerTemple.nif
+Unused: 0x000000

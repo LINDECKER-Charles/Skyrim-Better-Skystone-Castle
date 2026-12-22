@@ -6,8 +6,11 @@ archive the answer here; no answer means do not use.
 
 ## Decision (2026-12-20)
 
-- Better Skystone Castle ships **only its own plugin and scripts**, with `SkystoneCastle.esp` as a master. No Skystone
-  Castle file, and no third-party file, is committed (CI enforces the file types).
+- Better Skystone Castle ships **its own plugins, scripts, models and textures**, with `SkystoneCastle.esp` as a master. No Skystone
+  Castle file, and no file of another mod, is committed or shipped (CI enforces the file types).
+- Its models and textures are built from the recipes of [`assets/`](../../assets), out of models and textures of the base game and its expansions, and
+  of works in the public domain, under CC0 or under CC BY 4.0. Each of these works has its source, author and licence in
+  [`assets/sources.json`](../../assets/sources.json), and its line in the [credits](../CREDITS.md), which go on the mod page as they are.
 - Better Skystone Castle is a **patch** on Skystone Castle SE (owner's call, 2026-12-20). In Lazz's terms a "fork /
   parallel version" is a duplicate or alternate copy of his mod; a master-dependent patch is not one. His written
   permission therefore does **not** gate publishing the repository or a Nexus patch page. The hard rule is unchanged: no

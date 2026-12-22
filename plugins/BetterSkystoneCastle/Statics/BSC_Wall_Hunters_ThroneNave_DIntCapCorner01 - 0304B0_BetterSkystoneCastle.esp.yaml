@@ -1,0 +1,26 @@
+FormKey: 0304B0:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_ThroneNave_DIntCapCorner01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: 111, 111, -256
+  Second: 256, 256, 640
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntCapCorner01.nif
+  AlternateTextures:
+  - Name: DIntCapCorner01:1
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+  - Name: DIntCapCorner01:3
+    NewTexture: 0304A6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntCapCorner01:4
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntCapCorner01:5
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

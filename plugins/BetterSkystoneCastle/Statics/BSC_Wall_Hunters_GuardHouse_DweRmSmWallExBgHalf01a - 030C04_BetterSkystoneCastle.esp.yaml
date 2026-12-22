@@ -1,0 +1,26 @@
+FormKey: 030C04:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_GuardHouse_DweRmSmWallExBgHalf01a
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: 0, -256, 0
+  Second: 256, 256, 412
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmWallExBgHalf01a.nif
+  AlternateTextures:
+  - Name: DweRmSmWallExBgHalf01a:2
+    NewTexture: 030609:BetterSkystoneCastle.esp
+  - Name: DweRmSmWallExBgHalf01a:11
+    NewTexture: 030551:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmSmWallExBgHalf01a:25
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweRmSmWallExBgHalf01a:27
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

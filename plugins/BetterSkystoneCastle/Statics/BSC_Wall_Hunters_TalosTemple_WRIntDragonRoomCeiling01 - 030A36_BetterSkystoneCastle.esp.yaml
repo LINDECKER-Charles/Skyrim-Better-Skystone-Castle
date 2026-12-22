@@ -1,0 +1,18 @@
+FormKey: 030A36:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_TalosTemple_WRIntDragonRoomCeiling01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -759, -160, 86
+  Second: 762, 293, 775
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntDragonRoomCeiling01.nif
+  AlternateTextures:
+  - Name: WRIntDragonRoomCeiling01:52
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCandelabra
 Description:
   TargetLanguage: English
   Value: >-
-    Tall gilded candelabra at the corners of the bays of the Collection Hall.
+    Tall gilded candelabra around the throne, and gilded suns of Auriel under gilded chandeliers in the Collection Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Imperial candelabra
+  Value: Suns and candelabra
 INAM: 0x00000000
 Flags:
 - MessageBox

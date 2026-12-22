@@ -1,0 +1,29 @@
+FormKey: 030640:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_CompanyHall_DIntSmallHallDoor01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -192, -256, 0
+  Second: 192, 256, 352
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntSmallHallDoor01.nif
+  AlternateTextures:
+  - Name: DIntSmallHallDoor01:1
+    NewTexture: 030609:BetterSkystoneCastle.esp
+  - Name: DIntSmallHallDoor01:2
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntSmallHallDoor01:3
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntSmallHallDoor01:4
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntSmallHallDoor01:5
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

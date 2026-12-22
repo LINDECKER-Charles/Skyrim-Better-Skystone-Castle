@@ -1,0 +1,10 @@
+{
+  "colour": "pictures/ImperialSkyGlass.png",
+  "roughness": 0.35,
+  "tint": [0.75, 0.82, 0.9],
+  "glow": "pictures/ImperialSkyGlass.png",
+  "fallback": "architecture/solitude/swoodplaster01",
+  "glowStrength": 0.3,
+  "size": 512,
+  "tile": 512
+}

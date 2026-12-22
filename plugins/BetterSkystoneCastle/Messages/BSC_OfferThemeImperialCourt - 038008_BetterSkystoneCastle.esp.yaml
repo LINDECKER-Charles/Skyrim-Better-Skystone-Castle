@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCourt
 Description:
   TargetLanguage: English
   Value: >-
-    Three great chandeliers, a canopy of Imperial banners under the vault, and two marble Dibellas at the throne.
+    A gilded canopy on porphyry columns over the throne, and three great chandeliers down the nave.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Court of the Divines
+  Value: Court of the Emperor
 INAM: 0x00000000
 Flags:
 - MessageBox

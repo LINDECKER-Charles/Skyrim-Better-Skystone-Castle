@@ -1,0 +1,20 @@
+FormKey: 0308CB:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Cavern_WRIntCastleCeilingStoneOpen01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -256, -97
+  Second: 256, 256, 98
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleCeilingStoneOpen01.nif
+  AlternateTextures:
+  - Name: WRIntCastleCeilingStoneOpen01:54
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+  - Name: WRIntCastleCeilingStoneOpen01:55
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,12 @@
+FormKey: 021A61:BetterSkystoneCastle.esp
+EditorID: BSC_DeepEnchantedClothing
+ObjectBounds:
+  First: -30, -22, 0
+  Second: 30, 22, 100
+Name:
+  TargetLanguage: English
+  Value: Enchanted Clothing and Jewelry
+Model:
+  File: BSC\Containers\EnchantedClothing.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

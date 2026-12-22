@@ -1,0 +1,23 @@
+FormKey: 03064D:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_CompanyHall_WRIntCastleWallDoubleHighCor01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -119, -128, 0
+  Second: 128, 119, 512
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleWallDoubleHighCor01.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallDoubleHighCor01:42
+    NewTexture: 030609:BetterSkystoneCastle.esp
+  - Name: WRIntCastleWallDoubleHighCor01:54
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCastleWallDoubleHighCor01:55
+    NewTexture: 030609:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

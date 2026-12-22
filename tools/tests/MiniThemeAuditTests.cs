@@ -1138,12 +1138,31 @@ public class MiniThemeAuditTests
             Model = new Model { File = @"Lazz\Castle\LA_Ceiling01SS.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, -10, 100, 100, 0),
         };
         themes.Game.Statics.Add(floor);
-        var thing = themes.HideThing(floor.FormKey).Thing;
+        WalkOver(themes.HideThing(floor.FormKey).Thing, height);
+        Assert.Equal(isWalked, themes.Problems().Any(p => p.Contains("goes with a theme, but people walk on it")));
+    }
+
+    /// <summary>A model that makes no walls: only those who stand on it count, not those who walk around it.</summary>
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(0, false)]
+    public void A_hidden_platform_that_people_stand_on(float height, bool isStoodOn)
+    {
+        var platform = new MoveableStatic(new FormKey(themes.Game.ModKey, 0x000A16), SkyrimRelease.SkyrimSE)
+        {
+            Model = new Model { File = @"Clutter\Platform.nif" }, ObjectBounds = PluginBuilder.Bounds(-200, -200, 0, 200, 200, 20),
+        };
+        themes.Game.MoveableStatics.Add(platform);
+        WalkOver(themes.HideThing(platform.FormKey).Thing, height);
+        Assert.Equal(isStoodOn, themes.Problems().Any(p => p.Contains("goes with a theme, but people stand on it")));
+    }
+
+    void WalkOver(PlacedObject thing, float height)
+    {
         var data = new NavigationMeshData();
         foreach (var corner in new P3Float[] { new(-50, -50, height), new(50, -50, height), new(0, 50, height) }) data.Vertices.Add(thing.Placement.Position + corner);
         data.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 2) });
         themes.KeepOverride.NavigationMeshes.Add(new NavigationMesh(new FormKey(themes.Main.ModKey, 0x02F800), SkyrimRelease.SkyrimSE) { Data = data });
-        Assert.Equal(isWalked, themes.Problems().Any(p => p.Contains("goes with a theme, but people walk on it")));
     }
 
     [Fact]
@@ -1241,6 +1260,20 @@ public class MiniThemeAuditTests
         Finds("is no mere wall");
     }
 
+    /// <summary>In the castle's own plugin or in ours: a button that opens a wall, a list that a script reads.</summary>
+    [Fact]
+    public void A_wall_outside_that_something_looks_for()
+    {
+        var (tower, court) = themes.DressOutside();
+        var link = new LinkedReferences();
+        link.Reference.SetTo(tower.Wall.FormKey);
+        court.Copy.LinkedReferences.Add(link);
+        Finds($"names the wall {tower.Wall.FormKey}");
+        court.Copy.LinkedReferences.Clear();
+        Fill(themes.HallRug.Carries, court.Wall.FormKey);
+        Finds($"names the wall {court.Wall.FormKey}");
+    }
+
     [Fact]
     public void A_tower_that_the_controller_does_not_know()
     {
@@ -1295,7 +1328,25 @@ public class MiniThemeAuditTests
     public void A_room_that_forgets_its_fog_as_built()
     {
         themes.KeepOverride.Lighting.FogNearColor = System.Drawing.Color.FromArgb(0, 1, 2, 3);
-        Finds("BSC_Air_00Skystone_Bare is not the fog that 00Skystone has as built");
+        Finds("BSC_Air_00Skystone_Bare: FogColors is not what 00Skystone has as built");
+    }
+
+    [Theory]
+    [InlineData("FogNear")]
+    [InlineData("FogFar")]
+    [InlineData("FogPower")]
+    [InlineData("Template")]
+    public void A_room_that_forgets_the_rest_of_its_air_as_built(string what)
+    {
+        var light = themes.KeepOverride.Lighting;
+        switch (what)
+        {
+            case "FogNear": light.FogNear += 1; break;
+            case "FogFar": light.FogFar += 1; break;
+            case "FogPower": light.FogPower += 1; break;
+            case "Template": themes.KeepOverride.LightingTemplate.SetTo(new FormKey(themes.Game.ModKey, 0x000A17)); break;
+        }
+        Finds($"BSC_Air_00Skystone_Bare: {what} is not what 00Skystone has as built");
     }
 
     [Fact]

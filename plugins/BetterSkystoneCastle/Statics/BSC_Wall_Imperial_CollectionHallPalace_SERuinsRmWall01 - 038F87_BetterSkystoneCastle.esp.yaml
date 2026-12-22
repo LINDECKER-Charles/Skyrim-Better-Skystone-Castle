@@ -1,0 +1,29 @@
+FormKey: 038F87:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_CollectionHallPalace_SERuinsRmWall01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -244, -256, 0
+  Second: 256, 256, 831
+Model:
+  File: DLC01\Architecture\SnowElfRuins\Interior\SERuinsRmWall01.nif
+  AlternateTextures:
+  - Name: SERuinsRmWall01:1
+    NewTexture: 0385D1:BetterSkystoneCastle.esp
+  - Name: SERuinsRmWall01:2
+    NewTexture: 038F82:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SERuinsRmWall01:4
+    NewTexture: 038550:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SERuinsRmWall01:5
+    NewTexture: 0386F0:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SERuinsRmWall01:6
+    NewTexture: 0387AA:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

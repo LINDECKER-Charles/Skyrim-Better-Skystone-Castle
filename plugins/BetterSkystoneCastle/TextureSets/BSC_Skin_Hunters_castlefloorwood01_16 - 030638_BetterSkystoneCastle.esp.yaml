@@ -1,0 +1,7 @@
+FormKey: 030638:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Hunters_castlefloorwood01_16
+Diffuse: dlc01\dungeons\castle\castlefloorwood01.dds
+NormalOrGloss: dlc01\dungeons\castle\castlefloorwood01_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSoot_m.dds
+Environment: cubemaps\ore_quicksilver_e.dds
+Flags: []

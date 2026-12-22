@@ -1,0 +1,20 @@
+FormKey: 0408AA:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_TalosTemple_WRIntFloorSTMid01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -128, -1
+  Second: 128, 128, 0
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRIntFloorSTMid01.nif
+  AlternateTextures:
+  - Name: WRIntFloorSTMid01:8
+    NewTexture: 04049D:BetterSkystoneCastle.esp
+  - Name: WRIntFloorSTMid01:16
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

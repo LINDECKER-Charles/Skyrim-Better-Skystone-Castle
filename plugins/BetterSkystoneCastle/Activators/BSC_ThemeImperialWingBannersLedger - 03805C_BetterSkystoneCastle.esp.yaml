@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Imperial standards
+  Value: Drapes and standards of the wings
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

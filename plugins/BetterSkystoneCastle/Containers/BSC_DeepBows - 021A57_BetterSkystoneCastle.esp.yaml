@@ -1,0 +1,12 @@
+FormKey: 021A57:BetterSkystoneCastle.esp
+EditorID: BSC_DeepBows
+ObjectBounds:
+  First: -56, -32, 0
+  Second: 56, 32, 155
+Name:
+  TargetLanguage: English
+  Value: Bows and Crossbows
+Model:
+  File: BSC\Containers\Bows.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

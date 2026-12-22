@@ -127,6 +127,15 @@ public class PileMakerTests
         Assert.Empty(new PlacementCheck([.. Around(stand), PieceOf(lamp)], Models.Reviews).Problems());
     }
 
+    /// <summary>The ribs of a dragon, reviewed as a piece of a room: a booth has no corner to build with them.</summary>
+    [Fact]
+    public void Architecture_stands_in_a_booth_too()
+    {
+        var made = Fill(12, Source(Pillar, 4));
+        Assert.True(made.Count >= PileMaker.Poor);
+        Assert.Empty(new PlacementCheck([.. Around(Room.Stands[11]), .. made.Select(PieceOf)], Models.Reviews).Problems());
+    }
+
     /// <summary>It stays, for the check of the scenery to ask for its line: leaving it out would hide what is missing.</summary>
     [Fact]
     public void A_sample_that_nobody_has_looked_at_stays()
@@ -146,10 +155,25 @@ public class PileMakerTests
         var smoke = On(28);
         Assert.True(smoke.Fill([Source(Tower, 9)], [Source(Lamp), Source(Statue)]).Count >= PileMaker.Poor);
         Assert.True(smoke.HasBorrowed);
+        // A theme may have a single lamp to lend: glass needs three pieces all the same.
+        Assert.True(On(28).Fill([Source(Tower, 9)], [Source(Lamp)]).Count(p => p.Source.Model == Lamp) >= 3);
         var solid = On(28);
         Assert.DoesNotContain(solid.Fill([Source(Tower, 9), Source(Statue, 4)], [Source(Lamp)]), p => p.Source.Model == Lamp);
         var unseen = On(28);
         Assert.Empty(unseen.Fill([Source(Unseen)], [Source(Lamp)]));
+    }
+
+    /// <summary>The audit counts the panels of a ceiling, but the visitor sees a bare stage under them.</summary>
+    [Fact]
+    public void A_stage_with_nothing_but_a_ceiling_borrows_the_lamps()
+    {
+        PileMaker On(int stand) => new(Models, Room.Stands[stand - 1], Room.Origin, Around(Room.Stands[stand - 1]), []);
+        var stage = On(28);
+        Assert.Contains(stage.Fill([Source(Lamp, 9)], [Source(Statue)]), p => p.Source.Model == Statue);
+        Assert.True(stage.HasBorrowed);
+        var booth = On(5);
+        booth.Fill([Source(Lamp, 9)], [Source(Statue)]);
+        Assert.False(booth.HasBorrowed);
     }
 
     /// <summary>Whatever way its model is made.</summary>

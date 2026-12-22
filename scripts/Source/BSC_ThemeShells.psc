@@ -21,6 +21,9 @@ Float Property Settle = 1.0 AutoReadOnly
 {Seconds left to the other pieces once the witnesses stand.}
 Float Property Reach = 32000.0 AutoReadOnly
 {Outside, a player farther than this from the castle has none of its cells around him, whatever his uGridsToLoad up to 7.}
+Float Property CastleX = -12288.0 AutoReadOnly
+Float Property CastleY = -24576.0 AutoReadOnly
+{The corner that the four cells of the castle share, in World. Not measured from a wall: one that has just been turned on may not tell yet.}
 Float Property Later = 5.0 AutoReadOnly
 {Seconds before a change that had to wait is tried again.}
 
@@ -50,15 +53,15 @@ EndFunction
 ; True when the game has built the room of this shell around the player, or when he is outside, near enough to stand on its walls. The parent
 ; cell of a persistent piece of the world tells nothing: hence the distance.
 Bool Function IsNear(Int aiShell)
+	If IsOutside(aiShell)
+		ObjectReference Walker = Game.GetPlayer()
+		Return Walker.GetWorldSpace() == World && Math.Abs(Walker.GetPositionX() - CastleX) < Reach && Math.Abs(Walker.GetPositionY() - CastleY) < Reach
+	EndIf
 	FormList Pieces = Witnesses.GetAt(aiShell) as FormList
 	If !Pieces || Pieces.GetSize() == 0
 		Return False
 	EndIf
 	ObjectReference Piece = Pieces.GetAt(0) as ObjectReference
-	If Piece && IsOutside(aiShell)
-		ObjectReference Walker = Game.GetPlayer()
-		Return Walker.GetWorldSpace() == World && Walker.GetDistance(Piece) < Reach
-	EndIf
 	Cell Room
 	If Piece
 		Room = Piece.GetParentCell()
@@ -66,46 +69,58 @@ Bool Function IsNear(Int aiShell)
 	Return Room && Room.IsAttached()
 EndFunction
 
-; Inside, every witness must have its model. Outside, only some cells of the castle may be around the player: a piece is missed only when the
-; former one, on the same spot, has its model.
-Bool Function Stands(Int aiShell, Int aiFormer)
-	FormList Pieces = Witnesses.GetAt(aiShell) as FormList
+; akFormers: the witnesses of every shell that goes when this one takes its place. Inside, every witness must have its model. Outside, only some
+; cells of the castle may be around the player: a piece is missed only when a former one, on the same spot, has its model.
+Bool Function Stands(Int aiShell, Form[] akFormers)
 	Bool Compared = IsOutside(aiShell)
-	FormList Formers
-	If Compared
-		If aiFormer < 0
-			Return True ; nothing goes away there
-		EndIf
-		Formers = Witnesses.GetAt(aiFormer) as FormList
+	If Compared && akFormers.Length == 0
+		Return True ; nothing goes away there
 	EndIf
+	FormList Pieces = Witnesses.GetAt(aiShell) as FormList
 	Int Index = Pieces.GetSize()
 	While Index > 0
 		Index -= 1
 		ObjectReference Piece = Pieces.GetAt(Index) as ObjectReference
-		If !Piece || !Piece.Is3DLoaded()
-			ObjectReference Former
-			If Compared
-				Former = Formers.GetAt(Index) as ObjectReference
-			EndIf
-			If !Compared || !Former || Former.Is3DLoaded()
-				Return False
-			EndIf
+		If (!Piece || !Piece.Is3DLoaded()) && (!Compared || AnyStands(akFormers, Index))
+			Return False
 		EndIf
 	EndWhile
 	Return True
 EndFunction
 
-; The shell that goes when the one at aiAt takes its place, or -1.
-Int Function Former(Int[] aiNumbers, Bool[] akWas, Bool[] akWanted, Int aiAt)
+; True when one of these lists of witnesses has its model at aiAt. A list that lacks the piece counts as well: nobody knows.
+Bool Function AnyStands(Form[] akLists, Int aiAt)
+	Int Index = akLists.Length
+	While Index > 0
+		Index -= 1
+		ObjectReference Piece = (akLists[Index] as FormList).GetAt(aiAt) as ObjectReference
+		If !Piece || Piece.Is3DLoaded()
+			Return True
+		EndIf
+	EndWhile
+	Return False
+EndFunction
+
+; The witnesses of every shell that goes when the one at aiAt takes its place. More than one after a change that timed out: the walls of before
+; and those that never came all still stand, and only some of them carry the player.
+Form[] Function Formers(Int[] aiNumbers, Bool[] akWas, Bool[] akWanted, Int aiAt)
 	Form Zone = Zones.GetAt(aiNumbers[aiAt])
+	Int[] Found = Utility.CreateIntArray(aiNumbers.Length)
+	Int Count = 0
 	Int Index = aiNumbers.Length
 	While Index > 0
 		Index -= 1
 		If aiNumbers[Index] >= 0 && akWas[Index] && !akWanted[Index] && Zones.GetAt(aiNumbers[Index]) == Zone
-			Return aiNumbers[Index]
+			Found[Count] = aiNumbers[Index]
+			Count += 1
 		EndIf
 	EndWhile
-	Return -1
+	Form[] Result = Utility.CreateFormArray(Count)
+	While Count > 0
+		Count -= 1
+		Result[Count] = Witnesses.GetAt(Found[Count])
+	EndWhile
+	Return Result
 EndFunction
 
 ; akSign may be None. Waits until every shell wanted on stands wherever the player could walk on it. False when one still does not after Patience.
@@ -117,8 +132,8 @@ Bool Function WaitFor(Int[] aiNumbers, Bool[] akWas, Bool[] akWanted, BSC_Progre
 		Index -= 1
 		If aiNumbers[Index] >= 0 && akWanted[Index] && IsNear(aiNumbers[Index])
 			Near = True
-			Int Goes = Former(aiNumbers, akWas, akWanted, Index)
-			While !Stands(aiNumbers[Index], Goes)
+			Form[] Going = Formers(aiNumbers, akWas, akWanted, Index)
+			While !Stands(aiNumbers[Index], Going)
 				If Waited >= Patience
 					Return False
 				EndIf

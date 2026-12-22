@@ -1,0 +1,26 @@
+FormKey: 03870C:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_CompanyHallPalace_SERuinsRmPillarChunk02
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -92, -293, -92
+  Second: 92, 293, 92
+Model:
+  File: DLC01\Architecture\SnowElfRuins\Interior\SERuinsRmPillarChunk02.nif
+  AlternateTextures:
+  - Name: SERuinsRmPillarChunk02:1
+    NewTexture: 0385D1:BetterSkystoneCastle.esp
+  - Name: SERuinsRmPillarChunk02:4
+    NewTexture: 03870D:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SERuinsRmPillarChunk02:11
+    NewTexture: 0385D2:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SERuinsRmPillarChunk02:12
+    NewTexture: 0385D2:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

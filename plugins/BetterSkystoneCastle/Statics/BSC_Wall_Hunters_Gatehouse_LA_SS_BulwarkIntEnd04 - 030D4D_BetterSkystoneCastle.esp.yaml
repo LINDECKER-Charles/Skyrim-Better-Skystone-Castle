@@ -1,0 +1,21 @@
+FormKey: 030D4D:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_Gatehouse_LA_SS_BulwarkIntEnd04
+ObjectBounds:
+  First: -623, -506, -254
+  Second: 579, 652, 1069
+Model:
+  File: DLC02\Architecture\RavenRock\Bulwark\RRBulwarkIntEnd04.nif
+  AlternateTextures:
+  - Name: RRBulwarkIntEnd04:1
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: RRBulwarkIntEnd04:4
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: RRBulwarkIntEnd04:5
+    NewTexture: 030551:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: RRBulwarkIntEnd04:6
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

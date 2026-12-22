@@ -1,0 +1,15 @@
+FormKey: 030F83:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_rug06
+ObjectBounds:
+  First: -73, -103, -1
+  Second: 73, 104, 3
+Model:
+  File: clutter\common\rug06.nif
+  AlternateTextures:
+  - Name: Rug06:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Rug06:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

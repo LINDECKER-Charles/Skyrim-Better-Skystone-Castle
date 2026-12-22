@@ -71,7 +71,9 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// Without our second copies of some walls: they stand in the first ones, on purpose. The copies of a theme are all there.
     IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id) || (p.Parent != null && copies.Contains(p.Parent))).ToList();
 
-    /// <summary>Adds the budget of the cell, when it is one of the castle, for each theme. After <see cref="Problems"/>.</summary>
+    /// <summary>Adds the budget of the cell for each theme. After <see cref="Problems"/>.</summary>
+    /// <remarks>A room of ours has no castle to be compared with: only its triangles count, against <see cref="Budget.MostTrianglesInCell"/>. People
+    /// are no pieces: the mannequins, and what they wear, come on top.</remarks>
     public void Count(Budget budget)
     {
         if (cell == Outside.World)
@@ -84,7 +86,16 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             }
             return;
         }
-        if (!reader.Themes.HasThemes || reader.IsOurs(cell)) return;
+        if (!reader.Themes.HasThemes) return;
+        if (reader.IsOurs(cell))
+        {
+            foreach (var theme in reader.Themes.Themes)
+            {
+                var shown = Budget.Count.Of(rooms[new ThemeState.Theme(theme.Number)]);
+                budget.Cell(cell, theme.Number, shown, shown, [], 0);
+            }
+            return;
+        }
         var built = Budget.Count.Of(asBuilt);
         int bareLights = reader.Shown(cell, new ThemeState.Bare()).Count(r => reader.BaseOf(r) is Mutagen.Bethesda.Skyrim.ILightGetter);
         foreach (var theme in reader.Themes.Themes)

@@ -1,0 +1,20 @@
+FormKey: 038683:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_DiningHallPalace_FarmIntLHFirePit02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -192, -112, 0
+  Second: 192, 112, 48
+Model:
+  File: Architecture\Farmhouse\Interior\FarmIntLHFirePit02.nif
+  AlternateTextures:
+  - Name: FarmIntLHFirePit02:1
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+  - Name: FarmIntLHFirePit02:2
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,8 @@
+{
+  "colour": "pictures/ImperialOculus.png",
+  "roughness": 0.35,
+  "tint": [0.72, 0.78, 0.86],
+  "glow": "pictures/ImperialOculus.png",
+  "fallback": "architecture/solitude/swoodplaster01",
+  "glowStrength": 0.35
+}

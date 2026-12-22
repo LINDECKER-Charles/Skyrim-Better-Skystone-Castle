@@ -1,0 +1,24 @@
+FormKey: 0F0103:BetterSkystoneCastle.esp
+EditorID: BSC_Pedestal02Hunters
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Model:
+  File: _BYOH\Architecture\BYOHHouse\BYOHBYOHTrophyPedistal02.nif
+  AlternateTextures:
+  - Name: BYOHBYOHTrophyPedistal02:10
+    NewTexture: 021A0A:BetterSkystoneCastle.esp
+  - Name: BYOHBYOHTrophyPedistal02:15
+    NewTexture: 021A0B:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: BYOHBYOHTrophyPedistal02:26
+    NewTexture: 021A0B:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: BYOHBYOHTrophyPedistal02:33
+    NewTexture: 021A0C:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: BYOHBYOHTrophyPedistal02:34
+    NewTexture: 021A0D:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

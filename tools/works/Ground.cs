@@ -10,6 +10,9 @@ static class Ground
     /// <summary>How far above and below a piece somebody would still miss it.</summary>
     const float Headroom = 128;
 
+    /// <summary>How far from the top of a piece the mesh of those who stand on it may lie.</summary>
+    const float Sole = 12;
+
     /// <summary>What a theme may hide of the bare castle: it is looked at or heard, and nobody uses it.</summary>
     public static bool IsScenery(ISkyrimMajorRecordGetter piece) => piece is IStaticGetter or IMoveableStaticGetter or ISoundMarkerGetter or ILightGetter;
 
@@ -26,6 +29,18 @@ static class Ground
         var near = new Geometry.Footprint(box.Min - new P3Float(1, 1, Headroom), box.Max + new P3Float(1, 1, Headroom));
         return meshes.Select(m => m.Data).Where(d => d != null)
             .Any(mesh => mesh.Triangles.Any(t => near.Overlaps(Around(mesh.Vertices[t.Vertices.X], mesh.Vertices[t.Vertices.Y], mesh.Vertices[t.Vertices.Z]))));
+    }
+
+    /// <summary>True when people stand on a piece that makes no wall nor floor of the castle: a platform, a pedestal, a grate. Rugs too, on purpose: a mesh lies as
+    /// close to them as to the grate over a pit. Narrower than <see cref="IsWalked"/>, which refuses a fire because people walk around it. A box of collision has
+    /// nothing to look at, and is there to carry or to stop somebody. A model without bounds, such as a banner, is taken for scenery.</summary>
+    /// <param name="meshes">Navigation meshes of its room.</param>
+    public static bool IsStoodOn(IPlacedObjectGetter piece, IEnumerable<INavigationMeshGetter> meshes, ILinkCache cache)
+    {
+        if (piece.Primitive != null) return true;
+        if (Geometry.BoxOf(piece.Base.FormKey, piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1, cache) is not { } box) return false;
+        return meshes.Select(m => m.Data).Where(d => d != null)
+            .Any(mesh => mesh.Triangles.Any(t => Geometry.Above([mesh.Vertices[t.Vertices.X], mesh.Vertices[t.Vertices.Y], mesh.Vertices[t.Vertices.Z]], box).Any(at => MathF.Abs(at.Z - box.Max.Z) <= Sole)));
     }
 
     static Geometry.Footprint Around(P3Float a, P3Float b, P3Float c) =>

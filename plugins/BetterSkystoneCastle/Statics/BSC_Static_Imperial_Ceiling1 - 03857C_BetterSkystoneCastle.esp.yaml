@@ -1,0 +1,8 @@
+FormKey: 03857C:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_Ceiling1
+ObjectBounds:
+  First: -220, -220, -14
+  Second: 220, 220, 0
+Model:
+  File: BSC\Imperial\Ceiling1.nif
+Unused: 0x000000

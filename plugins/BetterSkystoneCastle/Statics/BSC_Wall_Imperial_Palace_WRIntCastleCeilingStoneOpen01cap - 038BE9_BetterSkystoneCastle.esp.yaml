@@ -1,0 +1,17 @@
+FormKey: 038BE9:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_WRIntCastleCeilingStoneOpen01cap
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -243, 256, -97
+  Second: 243, 256, 89
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleCeilingStoneOpen01cap.nif
+  AlternateTextures:
+  - Name: WRIntCastleCeilingStoneOpen01cap:55
+    NewTexture: 0386AD:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

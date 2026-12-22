@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Mead-hall runner
+  Value: Runner of hides
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

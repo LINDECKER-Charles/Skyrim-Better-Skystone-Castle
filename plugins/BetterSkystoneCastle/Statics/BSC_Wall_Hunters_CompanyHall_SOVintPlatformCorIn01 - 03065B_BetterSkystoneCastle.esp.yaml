@@ -1,0 +1,17 @@
+FormKey: 03065B:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_CompanyHall_SOVintPlatformCorIn01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 9
+  Second: 256, 256, 144
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintPlatformCorIn01.nif
+  AlternateTextures:
+  - Name: SOVintPlatformCorIn01:17
+    NewTexture: 030638:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

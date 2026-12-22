@@ -163,6 +163,14 @@ public class CastleReferenceTests
     }));
 
     [Fact]
+    public void Someone_may_be_given_another_place()
+    {
+        Assert.Empty(Compare(() => castle.Builder.Promote(castle.Guard, "Guard", stand: new P3Float(40, 50, 60))));
+        var guard = castle.Main.EnumerateMajorRecords<PlacedNpc>().Single(p => p.FormKey == castle.Guard);
+        Assert.Equal(new P3Float(40, 50, 60), guard.Placement.Position);
+    }
+
+    [Fact]
     public void Someone_shown_by_a_script_is_persistent_and_starts_hidden()
     {
         var guard = castle.Builder.Promote(castle.Guard, "Guard");
@@ -204,6 +212,7 @@ public class CastleReferenceTests
     public void A_name_only_allows_what_it_tells()
     {
         Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard").Placement = new Placement()), Changed);
+        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Sentry, "Sentry", stand: default(P3Float)).Base.SetTo(castle.Lamp)), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Reserve(castle.Bed, "Cellar", Household); Named(castle.Bed).Placement = new Placement(); }), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Move(castle.Lamp, "Lamp", default, default); Named(castle.Lamp).Owner.SetTo(Household); }), Changed);
 
@@ -256,6 +265,25 @@ public class WorksComparisonTests
 
     [Fact]
     public void The_works_alone_are_no_problem() => Assert.Empty(Compare(_ => { }));
+
+    /// <summary>What <see cref="AirWriter"/> does to a room whose air changes with the theme, and no more than that.</summary>
+    [Fact]
+    public void A_room_may_hold_the_fog_of_its_template_as_its_own()
+    {
+        var dim = new LightingTemplate(FormKey.Factory("900030:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { FogFar = 9000 };
+        var masters = castle.Plugins[1];
+        masters.LightingTemplates.Add(dim);
+        // A room that the plugin holds for the works alone: one with other pieces of ours is not compared with its master.
+        castle.Builder.Borrow(castle.Guard, castle.SectionMarker.FormKey);
+        var ours = castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Cellar");
+        foreach (var room in masters.EnumerateMajorRecords<Cell>().Where(c => c.FormKey == ours.FormKey).Append(ours).ToList())
+        {
+            room.LightingTemplate.SetTo(dim);
+            room.Lighting = new CellLighting { FogFar = 5, Inherits = CellLighting.Inherit.FogFar };
+        }
+        Assert.Empty(Compare(_ => AirWriter.GiveOwnFog(ours, dim)));
+        Assert.Contains(Compare(_ => ours.Lighting.FogFar = 8000), p => p.Contains("is not a copy of its master"));
+    }
 
     [Fact]
     public void Furniture_may_follow_a_marker() => Assert.Empty(Compare(_ => castle.SortChest.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey)));
@@ -320,6 +348,19 @@ public class PluginBuilderTests
 
 public class GeometryTests
 {
+    /// The check of the rooms and the generator turn a leaning piece the same way, the one of the game.
+    [Theory]
+    [InlineData(-177.21, -28.48, 161.97)]
+    [InlineData(20, 0, 90)]
+    [InlineData(0, -35, 210)]
+    public void A_leaning_piece_turns_as_in_the_game(double x, double y, double z)
+    {
+        var turn = new P3Float((float)x, (float)y, (float)z) * Geometry.Degree;
+        var seen = System.Numerics.Vector3.Transform(new(12, -40, 300), CastleScenery.Piece.Rotation(turn.X, turn.Y, turn.Z));
+        var made = Geometry.Rotated(new P3Float(12, -40, 300), turn);
+        Assert.InRange(System.Numerics.Vector3.Distance(seen, new(made.X, made.Y, made.Z)), 0, 0.01f);
+    }
+
     static Geometry.Footprint Box(float x, float y, float size) => new(new(x, y, 0), new(x + size, y + size, size));
 
     [Fact]
@@ -417,9 +458,50 @@ public class DeepArmoryLayoutTests
     [Fact]
     public void Everything_has_a_name_of_its_own()
     {
-        var names = shaft.Pieces.Concat(shaft.Storage).Concat(shaft.Racks).Select(p => p.Key).Concat(shaft.Walls.Select(w => "wall:" + w.Key)).ToList();
+        var names = shaft.Pieces.Concat(shaft.Storage).Concat(shaft.Chests.Select(c => c.Piece)).Concat(shaft.Racks).Concat(shaft.Plaques).Concat(shaft.Cases).Concat(shaft.Mannequins).Select(p => p.Key).Concat(shaft.Walls.Select(w => "wall:" + w.Key)).ToList();
         Assert.Empty(names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key));
         Assert.Single(shaft.Pieces, p => p.Key == "door:inside");
+    }
+
+    /// <summary>As many as the Display Hall of the castle, which was played with: each mannequin costs time on every arrival.</summary>
+    [Fact]
+    public void There_are_no_more_displays_than_the_game_bears()
+    {
+        Assert.InRange(shaft.Mannequins.Length, 1, CastleAudit.DisplayChecks.MostMannequins);
+        Assert.InRange(shaft.Racks.Length + 3 * shaft.Plaques.Length + shaft.Cases.Count(c => c.Base != "0C5892:Skyrim.esm"), 1, CastleAudit.DisplayChecks.MostRacks);
+        Assert.All(shaft.Mannequins, m => Assert.Equal("089A85:Skyrim.esm", m.Base));
+    }
+
+    /// <summary>What the player uses stands within reach of a lamp, at the height where one looks at it: the ambient light alone shows no shelf.</summary>
+    [Fact]
+    public void Everything_that_the_player_uses_is_lit()
+    {
+        // The radius of the lamp of the castle that lights this room: the reference adds its own.
+        const string Lamp = "A5A6EF:SkystoneCastle.esp";
+        const float LampRadius = 512;
+        var lamps = shaft.Pieces.Where(p => p.Key.StartsWith("light:")).ToList();
+        Assert.All(lamps, l => Assert.Equal(Lamp, l.Base));
+        var used = new[]
+        {
+            (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80),
+        };
+        var dark = used.SelectMany(u => u.Pieces.Select(p => (p.Key, At: p.Position + new P3Float(0, 0, u.Height))))
+            .Where(p => !lamps.Any(l => (l.Position - p.At).Magnitude < LampRadius + (l.Radius ?? 0))).Select(p => p.Key);
+        Assert.Empty(dark);
+    }
+
+    /// <summary>One kind of chest is one record: its name and its model go together.</summary>
+    [Fact]
+    public void A_kind_of_chest_has_one_name_and_one_model() =>
+        Assert.All(shaft.Chests.GroupBy(c => c.Kind), kind => Assert.Single(kind.Select(c => (c.Name, c.Model, string.Join(' ', c.Bounds))).Distinct()));
+
+    /// <summary>The box of the great piece that each theme hangs under the vault (docs/DEEP-ARMORY.md).</summary>
+    [Fact]
+    public void The_great_piece_of_a_theme_has_its_place()
+    {
+        var everything = shaft.Pieces.Concat(shaft.Storage).Concat(shaft.Racks).Concat(shaft.Plaques).Concat(shaft.Cases).Concat(shaft.Mannequins).Concat(shaft.Chests.Select(c => c.Piece));
+        // A light and a sound have no body. The vault and its ribs are placed from the floor of the entrance, under the box.
+        Assert.DoesNotContain(everything, p => MathF.Abs(p.At[0]) < 370 && MathF.Abs(p.At[1]) < 640 && p.At[2] is > 330 and < 2700 && !p.Key.StartsWith("light:") && !p.Key.StartsWith("sound:"));
     }
 
     /// <summary>Every step along the galleries is either in front of a stair or a bridge, or behind a wall higher than a jump.</summary>
@@ -510,6 +592,20 @@ public class ShowroomLayoutTests
             var box = Geometry.Footprint.Around(sign.At is [var x, var y, var z] ? new P3Float(x, y, z) : default, Clear, 1);
             Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(box));
             Assert.False(box.Overlaps(Geometry.Footprint.Around(ShowroomWriter.Arrival, Clear, 1)), sign.Key);
+        }
+    }
+
+    /// <summary>Whoever reads a ledger stands in front of it, without a brazier, a bench or a sign between them.</summary>
+    [Fact]
+    public void Nothing_stands_where_a_ledger_is_read()
+    {
+        const float Reach = 90, Reader = 60, OverHead = 200;
+        var furniture = room.Pieces.Where(p => p.Key.StartsWith("room:")).Concat(room.Signs.Select(s => s.Placed)).Where(p => p.Position.Z < OverHead).ToList();
+        foreach (var stand in room.Stands)
+        {
+            var (ledger, turn) = (stand.LedgerAt(default).Position, stand.Desk.Rotation);
+            var reader = Geometry.Footprint.Around(new P3Float(ledger.X, ledger.Y, 0) + Geometry.Rotated(new P3Float(0, -Reach, 0), turn), Reader, 1);
+            foreach (var piece in furniture) Assert.False(reader.Overlaps(Geometry.Footprint.Around(new(piece.Position.X, piece.Position.Y, 0), 1, 1)), $"{piece.Key} in front of the ledger of {stand.Key}");
         }
     }
 

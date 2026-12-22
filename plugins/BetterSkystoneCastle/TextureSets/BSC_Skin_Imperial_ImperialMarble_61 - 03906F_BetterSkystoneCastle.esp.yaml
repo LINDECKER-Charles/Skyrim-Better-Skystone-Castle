@@ -1,0 +1,7 @@
+FormKey: 03906F:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Imperial_ImperialMarble_61
+Diffuse: BSC\ImperialMarble.dds
+NormalOrGloss: dlc01\architecture\snowelfruins\seruinsmarble01_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\ImperialMarble_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

@@ -1,0 +1,20 @@
+FormKey: 038F08:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_StablesPalace_DweRmSmCounter01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -144, -144, 0
+  Second: 144, 144, 65
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmCounter01.nif
+  AlternateTextures:
+  - Name: DweRmSmCounter01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+  - Name: DweRmSmCounter01:25
+    NewTexture: 038B11:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

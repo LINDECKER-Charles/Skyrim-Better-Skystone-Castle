@@ -1,0 +1,26 @@
+FormKey: 038A92:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_DormitoryPalace_WRDunIntCor01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -120, -128, -32
+  Second: 128, 120, 256
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRDungeon\WRDunIntCor01.nif
+  AlternateTextures:
+  - Name: WRDunIntCor01:31
+    NewTexture: 03861D:BetterSkystoneCastle.esp
+  - Name: WRDunIntCor01:38
+    NewTexture: 03864D:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRDunIntCor01:42
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDunIntCor01:45
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

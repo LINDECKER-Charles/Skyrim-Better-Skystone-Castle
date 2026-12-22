@@ -1,0 +1,29 @@
+FormKey: 030E95:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_Outside_DExtCorner01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -368, -368, -256
+  Second: 512, 512, 1152
+Model:
+  File: DLC01\Architecture\Dawnguard\DExtCorner01.nif
+  AlternateTextures:
+  - Name: DExtCorner01:1
+    NewTexture: 030771:BetterSkystoneCastle.esp
+  - Name: DExtCorner01:2
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DExtCorner01:3
+    NewTexture: 0309EF:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DExtCorner01:4
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DExtCorner01:5
+    NewTexture: 030E83:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

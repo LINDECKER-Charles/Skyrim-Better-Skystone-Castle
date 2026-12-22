@@ -39,6 +39,9 @@ sealed class PileMaker
     /// <summary>Pieces that glass can show, on a stand worth a look.</summary>
     const int Solids = 3;
 
+    /// <summary>A stage whose pieces all hang above this looks empty.</summary>
+    const float EyeLevel = 150;
+
     /// <summary>No model gets so small that nobody would know it: the towers of a skyline stand on a stage like toys.</summary>
     const float Smallest = 0.02f, Step = 0.02f;
 
@@ -171,18 +174,19 @@ sealed class PileMaker
 
     public static Vector3 From(P3Float p) => new(p.X, p.Y, p.Z);
 
-    /// <summary>True when the element had nothing solid to show.</summary>
+    /// <summary>True when the element had nothing solid to show, or nothing before the eyes of the visitor.</summary>
     public bool HasBorrowed { get; private set; }
 
     /// <summary>Fills the stand from what the element brings, the most telling first.</summary>
-    /// <param name="spare">What to show when it brings only smoke, dust or glows, which no glass can show: the lamps of the theme.</param>
+    /// <param name="spare">What to show when it brings only smoke, dust or glows, which no glass can show, or only a ceiling: the lamps of the theme.</param>
     public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null)
     {
         Fill(sources);
         bool isSeen = sources.All(s => models.Reviews[s.Model] != null) && pieces.All(p => models.Reviews[p.Model] != null);
-        if (spare is { Count: > 0 } && isSeen && pieces.Count(p => models.CastOf(p.Model) != null) < Solids)
+        var solid = pieces.Where(p => models.CastOf(p.Model) != null).ToList();
+        if (spare is { Count: > 0 } && isSeen && (solid.Count < Solids || (isStage && solid.All(p => Bounds(p).Low.Z > EyeLevel))))
         {
-            Fill(spare);
+            Fill(Good(spare), MoreCopies, isStage ? OnStage : OnDesk);
             HasBorrowed = true;
         }
         return made;
@@ -190,12 +194,15 @@ sealed class PileMaker
 
     void Fill(IReadOnlyList<PileSource> sources)
     {
-        var good = sources.Where(s => WhyNot(s.Model) == null).OrderByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
+        var good = Good(sources);
         int copies = good.Select(s => s.Skin).Concat(used.Keys).Distinct().Count() <= FewModels ? MoreCopies : Copies;
         bool isSmall = !isStage && good.All(s => Size(s) < Small);
         Fill(good, isSmall ? MoreCopies : copies, isStage ? OnStage : isSmall ? OfSmall : OnDesk);
         if (pieces.Count < Poor) Fill(good, MoreCopies, Poor);
     }
+
+    List<PileSource> Good(IReadOnlyList<PileSource> sources) =>
+        sources.Where(s => WhyNot(s.Model) == null).OrderByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
 
     /// <summary>Why a model never goes on a stand, null when it may.</summary>
     public string WhyNot(string model) =>
@@ -230,7 +237,8 @@ sealed class PileMaker
             Hold.Room => mount == Mount.Room && !IsPillar(source),
             Hold.Pillar => mount == Mount.Room && IsPillar(source),
             Hold.Table => mount is Mount.Stands or Mount.Hung && Size(source) < 90,
-            _ => mount is Mount.Stands or Mount.Hung,
+            // A booth has no corner of a room: a pillar, an arch or the rib of a dragon stands on its floor, in small.
+            _ => mount is Mount.Stands or Mount.Hung || (!isStage && mount == Mount.Room),
         };
     }
 

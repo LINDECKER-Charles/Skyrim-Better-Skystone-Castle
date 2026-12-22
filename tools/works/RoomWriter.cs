@@ -15,8 +15,12 @@ sealed class RoomWriter
 
     static readonly FormKey RackToHandle = FormKey.Factory("06D95F:Skyrim.esm"), HandleToRack = FormKey.Factory("06D95E:Skyrim.esm");
 
-    /// What the player activates on a weapon rack. Its script shows and hides it: it must follow nothing.
-    static readonly FormKey RackHandle = FormKey.Factory("06A4A4:Skyrim.esm");
+    /// <summary>What the player activates, by the kind of support: a rack for one weapon, the middle, left and right of a plaque, the large case and the
+    /// dagger case. Its script shows and hides it: it must follow nothing.</summary>
+    static readonly Dictionary<FormKey, FormKey> RackHandles = new[]
+    {
+        ("06A4A3", "06A4A4"), ("0E49CA", "0E49CB"), ("0E49C8", "0E49C9"), ("0E49CC", "0E49CD"), ("0E946E", "0E946D"), ("0D505B", "0D5081"),
+    }.ToDictionary(k => GoodsFactory.Vanilla(k.Item1), k => GoodsFactory.Vanilla(k.Item2));
 
     readonly PluginBuilder plugin;
     readonly Dictionary<string, Layout.Room> rooms;
@@ -84,8 +88,9 @@ sealed class RoomWriter
     /// <param name="origin">Where the room of the layout stands in the cell.</param>
     public void PlaceRack(Cell cell, string room, Layout.Piece rack, P3Float origin)
     {
+        if (!RackHandles.TryGetValue(rack.Object, out var use)) throw new InvalidOperationException($"{rack.Key}: {rack.Base} is not a rack for a player's house");
         var support = plugin.Place(cell, room, rack, origin, persistent: true);
-        var handle = plugin.Place(cell, $"{room}:handle:{rack.Key}", RackHandle, origin + rack.Position, rack.Rotation, rack.Scale, persistent: true, disabled: true);
+        var handle = plugin.Place(cell, $"{room}:handle:{rack.Key}", use, origin + rack.Position, rack.Rotation, rack.Scale, persistent: true, disabled: true);
         Link(support, handle, RackToHandle);
         Link(handle, support, HandleToRack);
 

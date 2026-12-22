@@ -1,0 +1,32 @@
+FormKey: 040681:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_CompanyHall_SOVintColumn02
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -200, -1593, -137
+  Second: 2219, 245, 3414
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintColumn02.nif
+  AlternateTextures:
+  - Name: SovIntColumnPiece:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+  - Name: SovIntColumnPiece:10
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SOVintColumn02:0
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SOVintColumn02:3
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SOVintColumn02:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: SOVintColumn02:10
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

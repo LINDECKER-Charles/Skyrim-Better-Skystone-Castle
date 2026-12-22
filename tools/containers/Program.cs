@@ -23,19 +23,9 @@ static class ContainersProgram
         var store = new SkinStore(Path.Combine(sources, "..", "materials"));
         var library = new Library(assets, data, Sources.Load(assets, sources), files, store);
         var (meshes, writer) = (new MeshReader(files), new MeshWriter(files));
-        int failures = 0;
-        void Try(string recipe, Action build)
-        {
-            try { build(); }
-            catch (Exception problem) when (problem is InvalidOperationException or System.Text.Json.JsonException or IOException)
-            {
-                Console.Error.WriteLine($"{Path.GetRelativePath(assets, recipe)}: {problem.Message}");
-                failures++;
-            }
-        }
-
+        var progress = new Progress(assets, data, library.Fallbacks);
         foreach (var recipe in Outputs.Materials(assets))
-            Try(recipe, () =>
+            progress.Try(recipe, () =>
             {
                 string skin = Path.GetFileNameWithoutExtension(recipe);
                 if (library.Recipe(skin).IsOwn) return;
@@ -43,7 +33,7 @@ static class ContainersProgram
                 Console.WriteLine($"built {Library.PathOf(skin)}.dds");
             });
         foreach (var (recipe, built) in Outputs.Of(assets))
-            Try(recipe, () =>
+            progress.Try(recipe, () =>
             {
                 library.Claim(built);
                 string file = Path.Combine(data, built);
@@ -51,15 +41,14 @@ static class ContainersProgram
                 else
                 {
                     var made = library.Settled(Recipe.Load(recipe), built, meshes);
-                    writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(made, meshes), file, new(made.Imports, made.Turned, made.Hulls, library, Outputs.TexturesOf(built)));
+                    writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(made, meshes), file, new(made.Imports, made.Turned, made.Hangings, made.Domes, made.Hulls, library, Outputs.TexturesOf(built)));
                 }
                 Console.WriteLine($"built {built}");
             });
         foreach (var chart in Outputs.Charts(assets))
-            Try(chart, () => ChartFiles.Write(Chart.Load(chart), Land.Read(game), meshes, writer, data, built => Console.WriteLine($"built {built}")));
-        foreach (string fallback in library.Fallbacks) Console.WriteLine($"FALLBACK {fallback}");
+            progress.Try(chart, () => ChartFiles.Write(Chart.Load(chart), Land.Read(game), meshes, writer, data, built => Console.WriteLine($"built {built}")));
         store.Clean();
-        return failures == 0 ? 0 : 1;
+        return progress.Finish() ? 0 : 1;
     }
 
     static int Credits(string assets, string file)

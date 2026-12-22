@@ -1,0 +1,21 @@
+FormKey: 030936:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Dormitory_WRDunIntCor01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -120, -128, -32
+  Second: 128, 120, 256
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRDungeon\WRDunIntCor01.nif
+  AlternateTextures:
+  - Name: WRDunIntCor01:42
+    NewTexture: 030609:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDunIntCor01:45
+    NewTexture: 030609:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

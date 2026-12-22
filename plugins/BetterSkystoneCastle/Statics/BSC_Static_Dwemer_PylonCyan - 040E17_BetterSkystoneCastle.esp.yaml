@@ -1,0 +1,8 @@
+FormKey: 040E17:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_PylonCyan
+ObjectBounds:
+  First: -65, -65, 0
+  Second: 65, 65, 732
+Model:
+  File: BSC\Dwemer\PylonCyan.nif
+Unused: 0x000000

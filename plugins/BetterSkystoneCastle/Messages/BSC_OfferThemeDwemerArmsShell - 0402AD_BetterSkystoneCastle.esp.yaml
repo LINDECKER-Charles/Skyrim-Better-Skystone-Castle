@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerArmsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The forge, the galleries of arms and the deep armory as a workshop of automatons.
+    The forge as a smelter, galleries of arms in brass and onyx, and four drive shafts in the Deep Armory.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Animunculory
+  Value: Walls of the Smelter
 INAM: 0x00000000
 Flags:
 - MessageBox

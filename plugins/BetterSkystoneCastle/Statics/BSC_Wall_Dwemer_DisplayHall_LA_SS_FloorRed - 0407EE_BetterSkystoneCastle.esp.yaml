@@ -1,0 +1,12 @@
+FormKey: 0407EE:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_DisplayHall_LA_SS_FloorRed
+ObjectBounds:
+  First: -181, -181, -181
+  Second: 181, 181, 181
+Model:
+  File: lazz\castle\LA_FloorRed.nif
+  AlternateTextures:
+  - Name: SMDAFloSol05:8
+    NewTexture: 040715:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

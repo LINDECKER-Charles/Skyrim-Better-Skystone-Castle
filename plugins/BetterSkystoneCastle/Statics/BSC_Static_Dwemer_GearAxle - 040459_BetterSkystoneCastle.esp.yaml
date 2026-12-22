@@ -1,0 +1,8 @@
+FormKey: 040459:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_GearAxle
+ObjectBounds:
+  First: -512, -208, -512
+  Second: 512, 0, 512
+Model:
+  File: BSC\Dwemer\GearAxle.nif
+Unused: 0x000000

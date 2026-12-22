@@ -1,0 +1,12 @@
+FormKey: 021A5B:BetterSkystoneCastle.esp
+EditorID: BSC_DeepOneHanded
+ObjectBounds:
+  First: -39, -38, 0
+  Second: 39, 42, 105
+Name:
+  TargetLanguage: English
+  Value: One-Handed Weapons
+Model:
+  File: BSC\Containers\OneHanded.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

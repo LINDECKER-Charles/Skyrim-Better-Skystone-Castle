@@ -1,0 +1,12 @@
+FormKey: 021A55:BetterSkystoneCastle.esp
+EditorID: BSC_DeepEnchantedWeapons
+ObjectBounds:
+  First: -64, -22, 0
+  Second: 64, 15, 152
+Name:
+  TargetLanguage: English
+  Value: Enchanted Weapons
+Model:
+  File: BSC\Containers\EnchantedWeapons.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

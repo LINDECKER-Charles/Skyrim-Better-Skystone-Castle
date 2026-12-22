@@ -1,0 +1,12 @@
+FormKey: 030F75:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_pelthanging02
+ObjectBounds:
+  First: -96, -8, -96
+  Second: 95, 1, 96
+Model:
+  File: clutter\pelts\pelthanging02.nif
+  AlternateTextures:
+  - Name: PeltHanging02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

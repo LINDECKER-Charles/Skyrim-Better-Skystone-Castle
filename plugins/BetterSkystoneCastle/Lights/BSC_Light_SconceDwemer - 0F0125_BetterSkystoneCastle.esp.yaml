@@ -1,0 +1,21 @@
+FormKey: 0F0125:BetterSkystoneCastle.esp
+VersionControl: 943626
+EditorID: BSC_Light_SconceDwemer
+FormVersion: 37
+Version2: 2
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 256
+Color: '#00FFBE6E'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 22.0676
+FlickerPeriod: 0.16666667
+FlickerIntensityAmplitude: 0.3
+FlickerMovementAmplitude: 16
+FadeValue: 1.5

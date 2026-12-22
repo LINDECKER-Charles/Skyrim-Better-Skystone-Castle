@@ -1,0 +1,39 @@
+FormKey: 038768:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_AzurePalace_SOVintCor01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -420, -428, 0
+  Second: 295, 297, 2646
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintCor01.nif
+  AlternateTextures:
+  - Name: SOVintCor01_piece01:4
+    NewTexture: 038612:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SOVintCor01_piece01:10
+    NewTexture: 038613:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SOVintCor01_piece01:15
+    NewTexture: 038614:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SOVintCor01_piece01:17
+    NewTexture: 0385E0:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: SOVintCor01:4
+    NewTexture: 038612:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: SOVintCor01:10
+    NewTexture: 038613:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: SOVintCor01:15
+    NewTexture: 038614:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: SOVintCor01:17
+    NewTexture: 0385E0:BetterSkystoneCastle.esp
+    Index: 9
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

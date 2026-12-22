@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersHallRug
 Description:
   TargetLanguage: English
   Value: >-
-    The long rug of Dragonsreach down the throne room, and the rugs of the great hall.
+    Hides laid like scales from the gate to the throne and across its hall, and rugs on the stairs.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Mead-hall runner
+  Value: Runner of hides
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Tests of the functions that gather the works of other authors (tools/lib/Assets.ps1), on made-up downloads in a temporary folder. Nothing is fetched.
+    Tests of the functions that gather the works of other authors (tools/lib/Assets.ps1), and of those that choose what is shipped
+    (tools/lib/Package.ps1), on made-up files in a temporary folder. Nothing is fetched.
 #>
 [CmdletBinding()]
 param()
@@ -9,6 +10,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../lib/Common.ps1')
 . (Join-Path $PSScriptRoot '../lib/Assets.ps1')
+. (Join-Path $PSScriptRoot '../lib/Package.ps1')
 
 $script:passed = 0
 $script:failed = 0
@@ -117,6 +119,16 @@ try {
         New-Download 'used/assets/sources.json' '{ "Oak/": 0 }' | Out-Null
         $manifest = '{ "Oak": { "page": "" }, "Oak2": { "page": "" }, "Pine": { "page": "" } }' | ConvertFrom-Json
         Assert-Equal 'Oak' @(Get-UsedSources -AssetsDir (Join-Path $sandbox 'used/assets') -Manifest $manifest | ForEach-Object { $_.Name })
+    }
+    Test-That 'what the plugins and scripts name is shipped, with the textures of these models, and nothing else' {
+        New-Download 'ship/plugins/Mod/Statics/A.yaml' "Model:`n  File: BSC\Hall\Chair.nif`n  Other: Furniture\Bed.nif" | Out-Null
+        New-Download 'ship/plugins/Mod/TextureSets/B.yaml' 'Diffuse: BSC\Oak.dds' | Out-Null
+        New-Download 'ship/scripts/C.psc' 'String Shown = "meshes\\BSC\\Glass.nif"' | Out-Null
+        New-Download 'ship/data/meshes/BSC/Hall/Chair.nif' "`0`0textures\BSC\Hall\Chair_n.dds`0x`0textures\clutter\bed.dds`0" | Out-Null
+        New-Download 'ship/data/BetterSkystoneCastle.esp' "TES4`0MODL`0BSC\Replayed.nif`0" | Out-Null
+        New-Download 'ship/data/meshes/BSC/Unused.nif' 'textures\BSC\Unused.dds' | Out-Null
+        Assert-Equal 'meshes\bsc\glass.nif meshes\bsc\hall\chair.nif meshes\bsc\replayed.nif textures\bsc\hall\chair_n.dds textures\bsc\oak.dds' `
+            @(Get-ReachedFiles -DataPath (Join-Path $sandbox 'ship/data') -SourceDirs (Join-Path $sandbox 'ship/plugins'), (Join-Path $sandbox 'ship/scripts'))
     }
 }
 finally { if (Test-Path -LiteralPath $sandbox) { Remove-Item -LiteralPath $sandbox -Recurse -Force } }

@@ -1,0 +1,29 @@
+FormKey: 038555:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_EntrancePalace_DIntHallEnd01
+FormVersion: 43
+Version2: 3
+ObjectBounds:
+  First: -223, -256, 0
+  Second: 223, 223, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntHallEnd01.nif
+  AlternateTextures:
+  - Name: DIntHallEnd01:1
+    NewTexture: 038550:BetterSkystoneCastle.esp
+  - Name: DIntHallEnd01:2
+    NewTexture: 0384E6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntHallEnd01:3
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntHallEnd01:4
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntHallEnd01:5
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

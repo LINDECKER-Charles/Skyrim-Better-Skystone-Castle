@@ -17,14 +17,14 @@ FormList Property StartsOn Auto
 {The markers of Markers that the plugin starts on. A marker this script has never applied is still in that state.}
 Message Property TryingMessage Auto
 Float Property TrialHours = 2.0 AutoReadOnly
-Int Property Version = 2 AutoReadOnly
+Int Property Version = 3 AutoReadOnly
 {Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once.}
 
 ; Variables of an instance that a save already holds keep their saved values: none of them may rely on its initial value but Refreshed,
 ; whose instance only exists from this version on.
 BSC_ThemeElement Trying
 Float TrialEnds
-Int Refreshed = 2 ; that of Version: a new instance finds the markers as the plugin starts them, and has nothing to repair
+Int Refreshed = 3 ; that of Version: a new instance finds the markers as the plugin starts them, and has nothing to repair
 Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
@@ -89,10 +89,13 @@ Function Update()
 	EndIf
 	Bool Cycling = Refreshed < Version
 	Int Steps = CountChanges(Was, Wanted)
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign && ChangesAround(Shells, Walls, Was, Wanted)
+		Steps += Sign.FadesFrom ; few markers, but hundreds of walls, that stand one in the other until the new ones are there: the screen goes dark
+	EndIf
 	If Cycling
 		Steps += All.Length + IdleLayers.GetSize()
 	EndIf
-	BSC_Progress Sign = BSC_Progress.Get()
 	; Cycling every marker is too long for a black screen: only the messages say how far it is.
 	If Sign
 		Sign.Begin("Decoration of the castle", Steps, !Cycling)
@@ -111,6 +114,19 @@ Int Function CountChanges(Bool[] akWas, Bool[] akWanted)
 		Count += (akWas[Index] != akWanted[Index]) as Int
 	EndWhile
 	Return Count
+EndFunction
+
+; Whether new walls are about to come around the player. Not for a change that is tried again: its walls came the first time, and a screen that goes dark
+; every five seconds would be worse than what it hides.
+Bool Function ChangesAround(BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akWas, Bool[] akWanted)
+	Int Index = aiWalls.Length
+	While Index > 0
+		Index -= 1
+		If aiWalls[Index] >= 0 && akWanted[Index] && !akWas[Index] && akShells.IsNear(aiWalls[Index])
+			Return True
+		EndIf
+	EndWhile
+	Return False
 EndFunction
 
 ; Of the Update number aiMine. akSign may be None; otherwise its caller opened it, and closes it however this ends.
@@ -137,6 +153,9 @@ Function Switch(Int aiMine, Form[] All, BSC_ThemeShells Shells, Int[] Walls, Boo
 	EndIf
 	BSC_Atmosphere Atmosphere = BSC_Atmosphere.Get()
 	If Atmosphere
+		If !Atmosphere.IsRunning()
+			Atmosphere.Start() ; a quest that starts with the game does not always start in a save made before it existed
+		EndIf
 		Atmosphere.Apply()
 	EndIf
 EndFunction
@@ -247,7 +266,8 @@ Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool
 EndFunction
 
 ; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it. Walls that stand
-; around the player are left alone, those of every theme: he would fall, or see the others flash.
+; around the player are left alone, those of every theme: he would fall, or see the others flash. Nothing comes back to them later: RequestRefresh, asked from
+; another room, cycles them.
 Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akOn, BSC_Progress akSign)
 	Int Index = akAll.Length
 	While Index > 0

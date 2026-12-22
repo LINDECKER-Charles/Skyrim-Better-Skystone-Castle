@@ -1,0 +1,11 @@
+{
+  "colour": "Metal048C/Metal048C_2K-JPG_Color.jpg",
+  "normal": "Metal048C/Metal048C_2K-JPG_NormalDX.jpg",
+  "roughness": "Metal048C/Metal048C_2K-JPG_Roughness.jpg",
+  "metalness": "Metal048C/Metal048C_2K-JPG_Metalness.jpg",
+  "fallback": "clutter/goldtrim01",
+  "tint": [0.7, 0.565, 0.33],
+  "tile": 96,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.6
+}

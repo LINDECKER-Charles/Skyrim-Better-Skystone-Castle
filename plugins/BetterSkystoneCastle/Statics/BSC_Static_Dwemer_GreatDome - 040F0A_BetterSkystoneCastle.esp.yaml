@@ -1,0 +1,8 @@
+FormKey: 040F0A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_GreatDome
+ObjectBounds:
+  First: -456, -456, 0
+  Second: 456, 456, 1261
+Model:
+  File: BSC\Dwemer\GreatDome.nif
+Unused: 0x000000

@@ -1,0 +1,23 @@
+FormKey: 040B42:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_GuardHouse_DweFacadeHallSmEndCap01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -153, -256, 0
+  Second: 153, 19, 437
+Model:
+  File: Dungeons\Dwemer\Facades\DweFacadeHallSmEndCap01.nif
+  AlternateTextures:
+  - Name: DweFacadeHallSmEndCap01:2
+    NewTexture: 040715:BetterSkystoneCastle.esp
+  - Name: DweFacadeHallSmEndCap01:11
+    NewTexture: 040933:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFacadeHallSmEndCap01:27
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

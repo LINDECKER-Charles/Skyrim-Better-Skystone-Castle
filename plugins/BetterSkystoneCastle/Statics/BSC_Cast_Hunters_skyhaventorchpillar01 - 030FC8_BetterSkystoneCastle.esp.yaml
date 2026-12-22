@@ -1,0 +1,21 @@
+FormKey: 030FC8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_skyhaventorchpillar01
+ObjectBounds:
+  First: -25, -25, 0
+  Second: 25, 25, 92
+Model:
+  File: architecture\skyhaventemple\clutter\skyhaventorchpillar01.nif
+  AlternateTextures:
+  - Name: SkyHavenTorchPillar01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SkyHavenTorchPillar01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SkyHavenTorchPillar01:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SkyHavenTorchPillar01:24
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

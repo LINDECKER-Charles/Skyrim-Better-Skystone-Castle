@@ -1,0 +1,17 @@
+FormKey: 040846:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_TalosTemple_WRIntDragonRoomRib01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -818, -26, -256
+  Second: 818, 32, 778
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntDragonRoomRib01.nif
+  AlternateTextures:
+  - Name: WRIntDragonRoomRib01:54
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,17 @@
+FormKey: 030B6D:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_GuardHouse_DwePipeCap02
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -11, -55, -55
+  Second: 11, 56, 55
+Model:
+  File: Dungeons\Dwemer\Pipes\DwePipeCap02.nif
+  AlternateTextures:
+  - Name: DwePipeCap02:8
+    NewTexture: 030B5E:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

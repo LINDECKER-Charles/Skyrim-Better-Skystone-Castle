@@ -1,0 +1,8 @@
+FormKey: 0383CD:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DrapeTall
+ObjectBounds:
+  First: -89, -15, -442
+  Second: 89, -1, 7
+Model:
+  File: BSC\Imperial\DrapeTall.nif
+Unused: 0x000000

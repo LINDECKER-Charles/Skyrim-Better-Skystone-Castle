@@ -208,6 +208,33 @@ public class SceneryThemeTests
         Assert.Contains("triangles, more than 1450000", Assert.Single(budget.Problems));
     }
 
+    /// <summary>A room of ours too: nothing else would tell that the largest one grew.</summary>
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    public void A_room_of_ours_keeps_under_the_triangles_of_a_cell(int over, int problems)
+    {
+        // The faces are a glow around a vase: a glow has no body to place, which would take long with so many of them.
+        var empty = room.Element("Hunters", 1, "Shelf");
+        room.Theme("Hunters", 1, empty.Reference);
+        room.Controller();
+        var bare = Counted();
+        long left = Budget.MostTrianglesInCell - long.Parse(System.Text.RegularExpressions.Regex.Match(Assert.Single(bare.Lines), @"triangles (\d+)/").Groups[1].Value);
+        var solid = ThemedRoom.Mesh(Solid.Box(new(-10, -10, 0), new(10, 10, 30)).ToArray());
+        var glow = new MeshPart("glow", new Vector3[3 * (left + over) - solid.Body.Count], [], [], "", false, true);
+        room.Place(room.Static("vase", solid with { Parts = [.. solid.Parts, glow] }), Vector3.Zero);
+        Assert.Equal(problems, Counted().Problems.Count(p => p.Contains("triangles, more than 1450000")));
+
+        Budget Counted()
+        {
+            var judge = new CellJudge(room.Reader(), ThemedRoom.Cell, ThemedRoom.Seen, CollisionLayers.Everything, _ => false);
+            judge.Problems();
+            var budget = new Budget();
+            judge.Count(budget);
+            return budget;
+        }
+    }
+
     [Fact]
     public void A_plugin_without_themes_needs_no_theme_piece() => Assert.Empty(ThemeCoverage.Problems(room.Reader(), room.Mod));
 
