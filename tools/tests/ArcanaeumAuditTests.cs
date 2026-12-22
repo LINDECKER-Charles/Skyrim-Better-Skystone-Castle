@@ -104,6 +104,13 @@ public sealed class ArcanaeumAuditTests : IDisposable
     }
 
     [Fact]
+    public void A_map_of_another_size()
+    {
+        castle.SkyMap.Scale = null;
+        Finds("is shown at scale 1, not 2.35");
+    }
+
+    [Fact]
     public void A_map_that_leans()
     {
         castle.SkyMap.Placement.Rotation = new(0.1f, 0, 0);

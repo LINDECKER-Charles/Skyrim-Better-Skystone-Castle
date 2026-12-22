@@ -26,6 +26,9 @@ sealed class ArcanaeumChecks
     /// What a shape still shows of the lights around it: the game drops the others.
     const int MostLights = 4;
 
+    /// The size of the map: SkyMapChecks knows how high its hills are at this one.
+    const float Scale = 2.35f;
+
     /// How far from flat the map may lie, in radians.
     const float Flat = 0.001f;
 
@@ -78,6 +81,7 @@ sealed class ArcanaeumChecks
     {
         if (InPlace(MapId, "map", persistent: false) is not { } map) return;
         if (map.Base.FormKey != WarMap) report.Problem($"{map} does not show the war map of the game, {WarMap}");
+        if (Math.Abs((map.Scale ?? 1) - Scale) > 0.001f) report.Problem(FormattableString.Invariant($"{map} is shown at scale {map.Scale ?? 1}, not {Scale}"));
         if (Math.Abs(map.Placement.Rotation.X) > Flat || Math.Abs(map.Placement.Rotation.Y) > Flat) report.Problem($"{map} does not lie flat: what stands on it would lean");
         if (Placing.Bounds(plugins.Links, map) is not var (low, high)) return;
         int reaching = hall.OfType<IPlacedObjectGetter>().Count(l => Reaches(l, low, high));
