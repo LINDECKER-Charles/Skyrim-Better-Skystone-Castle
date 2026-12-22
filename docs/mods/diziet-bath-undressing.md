@@ -38,8 +38,11 @@ people undressed in the Company Hall and in the training yard, on dry stone.
   them too when they walk in, and never dresses them again. Read in its source on 2026-12-22, not seen in game.
 - **People who stay undressed**: its spell lasts 100,000 seconds and is only taken back when the trigger sees them leave. A follower who goes
   through a door with the player is not seen (found on a guard, in saves of 2026-12-22). [`BSC_BathPeople`](../../scripts/Source/BSC_BathPeople.psc) looks for
-  them when a game is loaded, when the player changes location, and as long as someone bathes. It reads its list of undressed people (`000821`)
-  and dispels its spell (`000801`), which dresses them. It leaves alone whoever stands near a live trigger of the mod, in any home.
+  them when a game is loaded, when the player enters or leaves the castle, when they are dressed again after the bath of the Dining Hall, and as
+  long as someone it sees bathes. It reads its list of undressed people (`000821`) and dispels its spell (`000801`), which dresses them.
+- **Only in the castle**, and only on people the game has loaded: the other homes have triggers and furniture of the mod that only it knows, so its
+  spell is left alone there. Someone who followed the player out undressed waits for the next visit. The rooms of the castle are one
+  location: someone who leaves the garden or the blood bath by a door waits for the next load, bath or visit.
 - The mod is optional for the main plugin: `BSC_Bather` and `BSC_BathPeople` look its records up by FormID and do without them.
 - Its FormIDs are the ones of the ESL version installed on 2026-12-22. Another version may have others: check them before a release.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `dz_undress_common.esp`, `dz_skystone.esp`, `BetterSkystoneCastle.esp`.
@@ -49,4 +52,4 @@ people undressed in the Company Hall and in the training yard, on dry stone.
 ### To check in game
 
 Nobody undresses in the Company Hall nor in the training yard, with a follower too. A follower still undresses in the bath of the Dining Hall, and
-dresses again after leaving by the door. Whoever was undressed in the save is dressed a few seconds after loading.
+dresses again after leaving by the door with the player. Whoever was undressed in the save is dressed a few seconds after loading it in the castle, or after coming back there.
