@@ -1018,6 +1018,23 @@ public class MiniThemeAuditTests
         Finds("is not seen from as far as");
     }
 
+    /// <summary>As the castle has some: two walls on one spot, of which one is drawn from afar.</summary>
+    [Fact]
+    public void A_wall_that_stands_twice_needs_a_copy_seen_like_each()
+    {
+        var tower = themes.DressOutside().Tower;
+        var world = themes.Main.Worldspaces.Single().TopCell;
+        var near = tower.Wall.Duplicate(new FormKey(tower.Wall.FormKey.ModKey, 0x0FFF00));
+        var nearCopy = tower.Copy.Duplicate(new FormKey(themes.Main.ModKey, 0x030F02));
+        near.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        nearCopy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        world.Persistent.Add(near);
+        world.Persistent.Add(nearCopy);
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("is not seen from as far as"));
+        nearCopy.MajorRecordFlagsRaw |= Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
     [Fact]
     public void Half_of_the_outside_dressed_again()
     {
