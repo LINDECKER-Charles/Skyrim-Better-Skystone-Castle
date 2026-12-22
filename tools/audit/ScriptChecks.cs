@@ -29,20 +29,22 @@ sealed class ScriptChecks
                 foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, NativeOf(record), record.ToString(),
                     plugins.Masters.Any(m => m.ModKey == record.FormKey.ModKey));
         }
-        // A patch of ours is optional: a script that looks into one finds nothing when it is not there, and copes with it.
-        bool IsLeftOut(ModKey mod) => mod.Name.StartsWith("BetterSkystoneCastle-") && plugins.Ours.All(m => m.ModKey != mod);
-        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !IsLeftOut(l.Record.ModKey) && !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
+        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
         checks.CheckOptional();
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
     }
 
-    /// The mods that our scripts can do without, when they are here to be read.
+    /// The mods that our scripts can do without, our own patches among them, when they are here to be read. A patch of ours that is absent is one we have.
     void CheckOptional()
     {
         var absent = new SortedSet<string>();
         foreach (var (script, record, type) in plugins.Sources.OptionalLookups.Where(l => l.Record.ModKey != plugins.Main.ModKey))
-            if (plugins.Masters.All(m => m.ModKey != record.ModKey)) absent.Add(record.ModKey.ToString());
+            if (plugins.Masters.Concat(plugins.Ours).All(m => m.ModKey != record.ModKey))
+            {
+                if (PluginSet.IsOurs(record.ModKey) && plugins.Sources.Patches?.Contains(record.ModKey.Name) == false) report.Problem($"{script} looks up {record}, and no plugin of ours has that name");
+                else absent.Add(record.ModKey.ToString());
+            }
             else if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(record, out var target)) report.Problem($"{script} looks up {record}, which does not exist");
             else if (!Fits(target, type)) report.Problem($"{script} looks up {record} as {type}, but it is {target}");
         if (absent.Count > 0) report.Note($"records that scripts look up in {string.Join(", ", absent)}: not checked, the plugin is not here");
