@@ -101,7 +101,7 @@ public class BathTests
     [Fact]
     public void A_switch_off_from_the_start()
     {
-        ((GlobalShort)Castle.Main.Globals.Single(g => g.EditorID == "BSC_BathUndress")).Data = 0;
+        ((GlobalShort)Switch).Data = 0;
         AssertReported("does not start at 1");
     }
 
@@ -124,6 +124,94 @@ public class BathTests
     {
         Bath.Pools.Items.Add(Bath.Trigger.FormKey.ToLink<ISkyrimMajorRecordGetter>());
         AssertReported("is not the water of a bath");
+    }
+
+    [Fact]
+    public void Water_that_scripts_would_not_find()
+    {
+        Bath.Pool.MajorRecordFlagsRaw = 0;
+        AssertReported("is not persistent: scripts would not find it");
+    }
+
+    [Fact]
+    public void A_bath_outside()
+    {
+        Bath.AddOutside(located: true);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Fact]
+    public void A_bath_outside_the_castle()
+    {
+        Bath.AddOutside(located: false);
+        AssertReported("is out of the location where BSC_BathPeople frees people");
+    }
+
+    /// The location of the rooms does not hold the one of the grounds.
+    [Fact]
+    public void People_freed_in_the_rooms_only()
+    {
+        Bath.AddOutside(located: true);
+        Bath.Quest.VirtualMachineAdapter.Aliases.Single().Scripts.Single().Properties.OfType<ScriptObjectProperty>().Single(p => p.Name == "Castle")
+            .Object.SetTo(Bath.Rooms);
+        AssertReported("is out of the location where BSC_BathPeople frees people");
+    }
+
+    [Fact]
+    public void A_bath_that_nobody_watches()
+    {
+        Bath.Watch.VirtualMachineAdapter = null;
+        AssertReported("no box of ours over");
+    }
+
+    [Fact]
+    public void A_watch_beside_the_bath()
+    {
+        Bath.Watch.Placement.Position += new Noggog.P3Float(500, 0, 0);
+        AssertReported("no box of ours over");
+    }
+
+    [Fact]
+    public void A_watch_that_a_switch_of_the_castle_stops()
+    {
+        Bath.Watch.EnableParent = PluginBuilder.Follow(Castle.DoorToCellar.FormKey);
+        AssertReported("no box of ours over");
+    }
+
+    [Fact]
+    public void A_bath_without_a_switch()
+    {
+        Castle.Main.Globals.Remove(Switch.FormKey);
+        AssertReported("the global BSC_BathUndress is missing");
+    }
+
+    [Fact]
+    public void A_switch_that_scripts_would_not_find()
+    {
+        Castle.Main.Globals.Remove(Switch.FormKey);
+        Castle.Builder.Global("elsewhere", "BSC_BathUndress", 1);
+        Assert.Contains(themed.Problems(), p => p.Contains("BSC_BathUndress") && p.Contains("is not where BSC_Bather looks for it"));
+    }
+
+    [Fact]
+    public void A_bather_without_water()
+    {
+        Bath.Box.VirtualMachineAdapter = null;
+        AssertReported("no BSC_BathWater: nothing undresses the player");
+    }
+
+    [Fact]
+    public void A_bather_that_looks_in_another_room()
+    {
+        MiniCastle.Give(Bath.Quest, "BathCell", Castle.Keep.FormKey);
+        AssertReported("but BSC_Bather looks for the player in");
+    }
+
+    [Fact]
+    public void Water_without_a_box()
+    {
+        Bath.Box.Primitive = null;
+        AssertReported("has no box to walk into");
     }
 
     [Fact]
@@ -153,6 +241,8 @@ public class BathTests
         Castle.Patch.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Baths").WaterHeight = 12;
         AssertReported("the patch would change the room");
     }
+
+    Global Switch => Castle.Main.Globals.Single(g => g.EditorID == "BSC_BathUndress");
 
     PlacedObject InMain(FormKey key) => Castle.Main.EnumerateMajorRecords<PlacedObject>().Single(r => r.FormKey == key);
 

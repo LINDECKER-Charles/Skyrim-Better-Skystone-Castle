@@ -34,8 +34,17 @@ sealed class MiniBath
     /// <summary>The trigger of the other mod in the pool to drain.</summary>
     public PlacedObject OtherTrigger { get; }
 
+    /// <summary>Cell of the baths of the castle.</summary>
+    public FormKey Cell => baths.FormKey;
+
+    /// <summary>Location of the rooms of the castle, a part of the one of the grounds.</summary>
+    public FormKey Rooms => Id(0x000947);
+
     public FormKey Gone { get; private set; }
     public PlacedObject Box { get; private set; }
+
+    /// <summary>Our box over the bath of the castle.</summary>
+    public PlacedObject Watch { get; private set; }
     public Quest Quest { get; private set; }
     public FormList Pools { get; private set; }
 
@@ -51,7 +60,11 @@ sealed class MiniBath
         var water = new Activator(Id(0x000944), Release) { EditorID = "Water", ObjectBounds = PluginBuilder.Bounds(-100, -100, 0, 100, 100, 0) };
         water.WaterType.SetTo(Id(0x000945));
         castle.Activators.Add(water);
-        castle.Locations.Add(new Location(Id(0x000946), Release) { EditorID = "CastleLocation" });
+        castle.Locations.Add(new Location(Id(0x000946), Release) { EditorID = "GroundsLocation" });
+        var rooms = new Location(Rooms, Release) { EditorID = "CastleLocation" };
+        rooms.ParentLocation.SetTo(Id(0x000946));
+        castle.Locations.Add(rooms);
+        baths.Location.SetTo(rooms);
         castle.Waters.Add(new Water(Id(0x000945), Release) { EditorID = "Clear" });
 
         Pool = Place(0x000950, water.FormKey, default, Persistent);
@@ -69,6 +82,8 @@ sealed class MiniBath
         var towel = plugin.PlaceHidden(hall, here, "ref:towel", "BSC_Towel");
         towel.VirtualMachineAdapter = Scripts.Attach("BSC_Refreshment");
         Box.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel.FormKey));
+        Watch = plugin.PlaceBox(plugin.CellOf(baths.FormKey), "bathWatch", plugin.BoxActivator("bathWatch", "BSC_BathWatch", null, null, Size), here, Size, 0, BoxLayer.Enter);
+        Watch.VirtualMachineAdapter = Scripts.Attach("BSC_BathWatch");
         plugin.Global(plugin.Fixed("bathundress", BathWriter.SwitchId), "BSC_BathUndress", 1);
         Quest = plugin.Add(new Quest(plugin.Fixed("bather", BathWriter.QuestId), Release) { EditorID = "BSC_BatherQuest", VirtualMachineAdapter = new QuestAdapter() });
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Bather", Scripts.Of("BathCell", hall.FormKey), Scripts.Of("Surface", here.Z), Scripts.Of("Brim", here.Z + 10)));
@@ -88,7 +103,22 @@ sealed class MiniBath
         plugin.Borrow(DryTrigger.FormKey, Gone);
         var off = OtherTrigger.DeepCopy();
         off.EnableParent = PluginBuilder.Follow(Gone);
-        MiniCastle.AddCell(patch, new Cell(baths.FormKey, Release) { EditorID = baths.EditorID, Flags = baths.Flags }).Temporary.Add(off);
+        var copy = new Cell(baths.FormKey, Release) { EditorID = baths.EditorID, Flags = baths.Flags };
+        copy.Location.SetTo(baths.Location.FormKey);
+        MiniCastle.AddCell(patch, copy).Temporary.Add(off);
+    }
+
+    /// <summary>One more bath, outside: persistent, so recorded in the cell of the world, far from the one where it stands.</summary>
+    /// <param name="located">The cell where it stands has the location of the grounds.</param>
+    public void AddOutside(bool located)
+    {
+        var world = castle.Worldspaces.Single();
+        var ground = world.SubCells.Single().Items.Single().Items.Single();
+        if (located) ground.Location.SetTo(Id(0x000946));
+        var pool = new PlacedObject(Id(0x000955), Release) { MajorRecordFlagsRaw = Persistent, Placement = new Placement { Position = new(6000, 6000, 0) } };
+        pool.Base.SetTo(Pool.Base);
+        world.TopCell.Persistent.Add(pool);
+        Pools.Items.Add(pool.ToLink<ISkyrimMajorRecordGetter>());
     }
 
     FormKey Id(uint id) => new(castle.ModKey, id);

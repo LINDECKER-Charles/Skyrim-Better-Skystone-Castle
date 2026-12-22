@@ -21,8 +21,8 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
     /// Between the water and the floor around it.
     const float Brim = -264;
 
-    /// <summary>00SkystoneLocation, the location of every room of the castle, and of its grounds.</summary>
-    static readonly FormKey Castle = FormKey.Factory("3EEDE1:SkystoneCastle.esp");
+    /// <summary>00SkystoneExtLocation, the location of the grounds. The one of every room, 00SkystoneLocation (3EEDE1), is a child of it.</summary>
+    static readonly FormKey Castle = FormKey.Factory("3EEDE2:SkystoneCastle.esp");
 
     static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
 
@@ -32,12 +32,18 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
     /// Water of the real baths of the castle: both halves of the one of the Dining Hall, the garden, the blood bath of the Underkeep, outside.
     static readonly FormKey[] Pools = new[] { "0C5E90", "B76DB0", "64F713", "AC4D15", "6FBD65" }.Select(id => FormKey.Factory(id + ":SkystoneCastle.esp")).ToArray();
 
+    /// The other baths inside, with the trigger of the castle that undresses people there. The one outside needs none: every door around it leads to
+    /// another location, which BSC_BathPeople is told.
+    static readonly (string Room, FormKey Trigger)[] Watched = [("Garden", FormKey.Factory("6EC955:SkystoneCastle.esp")), ("Underkeep", FormKey.Factory("AF26B6:SkystoneCastle.esp"))];
+
     /// <param name="towel">Keeps the time of the last bath.</param>
     public void Write(FormKey towel)
     {
         var cell = rooms.CellOf(Room);
         var water = plugin.BoxActivator("bathWater", "BSC_BathWater", null, null, PoolWater);
         plugin.PlaceBox(cell, Room + ":bathWater", water, PoolMiddle, PoolWater, 0, BoxLayer.Enter).VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel));
+
+        foreach (var (bath, trigger) in Watched) Watch(bath, plugin.Find<IPlacedObjectGetter>(trigger));
 
         plugin.Global(plugin.Fixed("bathundress", SwitchId), "BSC_BathUndress", 1);
         var quest = plugin.Add(new Quest(plugin.Fixed("bather", QuestId), SkyrimRelease.SkyrimSE)
@@ -55,5 +61,13 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
         quest.Aliases.Add(alias);
         Scripts.AttachToAlias(quest, alias.ID, "BSC_BathPeople", Scripts.Of("Pools", plugin.FormList("Baths", "BSC_Baths", Pools)),
             Scripts.Of("CastleSpell", CastleSpell), Scripts.Of("CastleEffect", CastleEffect), Scripts.Of("Castle", Castle));
+    }
+
+    /// <summary>A box of ours over a trigger that undresses people: a door from room to room tells no script that they left.</summary>
+    void Watch(string bath, IPlacedObjectGetter trigger)
+    {
+        var (at, size) = (trigger.Placement, trigger.Primitive.Bounds);
+        var box = plugin.BoxActivator("bathWatch:" + bath, "BSC_BathWatch" + bath, null, null, size);
+        plugin.PlaceBox(rooms.CellOf(bath), bath + ":bathWatch", box, at.Position, size, at.Rotation.Z, BoxLayer.Enter).VirtualMachineAdapter = Scripts.Attach("BSC_BathWatch");
     }
 }

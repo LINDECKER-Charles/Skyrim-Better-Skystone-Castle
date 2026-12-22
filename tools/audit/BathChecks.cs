@@ -9,12 +9,18 @@ namespace CastleAudit;
 /// <summary>Baths: nobody undresses where the water is gone, and what undresses the player in the bath of the castle knows where it is.</summary>
 sealed class BathChecks
 {
-    const string Water = "BSC_BathWater", Bather = "BSC_Bather", People = "BSC_BathPeople";
+    const string Water = "BSC_BathWater", Watch = "BSC_BathWatch", Bather = "BSC_Bather", People = "BSC_BathPeople";
 
     /// <summary>EditorID of the global that the menu switches: 1 at the start.</summary>
     const string Switch = "BSC_BathUndress";
 
+    /// Our box over the bath of the Dining Hall stops a little under the surface.
+    const float Slack = 20;
+
     const int DisabledFlag = 0x800, DeletedFlag = 0x20;
+
+    /// Side of a cell of the outside.
+    const float CellSize = 4096;
 
     static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
 
@@ -124,7 +130,8 @@ sealed class BathChecks
         || trigger.EnableParent is { } other && other.Reference.FormKey == parent.Reference.FormKey && IsOpposite(other) == IsOpposite(parent);
 
     /// <summary>True when the surface of the pool lies inside the box, seen from above and from the side.</summary>
-    bool Covers(IPlacedObjectGetter pool, IPlacedObjectGetter trigger)
+    /// <param name="slack">How far over the box the surface may be.</param>
+    bool Covers(IPlacedObjectGetter pool, IPlacedObjectGetter trigger, float slack = 0)
     {
         if (pool.Placement is not { } surface || trigger.Placement is not { } at) return false;
         var bounds = BaseOf(pool).ObjectBounds;
@@ -132,7 +139,7 @@ sealed class BathChecks
         var wet = Turned(new P3Float((bounds.Second.X - bounds.First.X) * scale / 2, (bounds.Second.Y - bounds.First.Y) * scale / 2, 0), surface.Rotation.Z);
         var half = Turned(trigger.Primitive.Bounds * 0.5f, at.Rotation.Z);
         var apart = surface.Position - at.Position;
-        return Math.Abs(apart.X) < wet.X + half.X && Math.Abs(apart.Y) < wet.Y + half.Y && Math.Abs(apart.Z) <= half.Z;
+        return Math.Abs(apart.X) < wet.X + half.X && Math.Abs(apart.Y) < wet.Y + half.Y && Math.Abs(apart.Z) <= half.Z + slack;
     }
 
     /// Half extents of the box around a turned one.
@@ -175,10 +182,51 @@ sealed class BathChecks
     void CheckPools(IScriptEntryGetter people)
     {
         if (!plugins.Links.TryResolve<IFormListGetter>(people.One("Pools"), out var pools)) return;
+        var boxes = Placed([plugins.Main]).Where(p => (p.Reference.Script(Water) ?? p.Reference.Script(Watch)) != null && p.Reference.Primitive != null
+            && p.Reference.EnableParent == null && !IsGone(p.Reference)).ToList();
         foreach (var link in pools.Items)
+        {
             if (!plugins.Links.TryResolve<IPlacedObjectGetter>(link.FormKey, out var pool) || !IsWater(pool)) report.Problem($"{pools}: {link.FormKey} is not the water of a bath");
             else if (IsGone(pool)) report.Problem($"{pools}: {pool} is gone: people would stay undressed beside it");
             else if ((pool.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0) report.Problem($"{pools}: {pool} is not persistent: scripts would not find it");
+            else CheckWatch(pool, people.One("Castle"), boxes);
+        }
+    }
+
+    /// Whoever leaves this bath without their clothes is looked for, and freed where they are found.
+    void CheckWatch(IPlacedObjectGetter pool, FormKey castle, IEnumerable<(IPlacedObjectGetter Reference, FormKey Place)> boxes)
+    {
+        var cell = CellOf(pool);
+        if (cell == null || !IsWithin(cell.Location.FormKey, castle)) report.Problem($"{pool} is out of the location where {People} frees people: {cell}");
+        // From room to room the location stays the same. Outside, every door leads to another one.
+        else if (cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) && !boxes.Any(b => b.Place == cell.FormKey && Covers(pool, b.Reference, Slack)))
+            report.Problem($"no box of ours over {pool}: someone who leaves it by a door would stay undressed");
+    }
+
+    /// <summary>Cell where a reference stands. Outside, a persistent one is recorded in the cell of its world, and only its place tells.</summary>
+    ICellGetter CellOf(IPlacedObjectGetter placed)
+    {
+        if (!plugins.Links.TryResolveSimpleContext<IPlacedObjectGetter>(placed.FormKey, out var context)) return null;
+        var cell = (ICellGetter)context.Parent.Record;
+        if (cell.Flags.HasFlag(Cell.Flag.IsInteriorCell)) return plugins.Links.Resolve<ICellGetter>(cell.FormKey);
+        var up = context.Parent;
+        while (up != null && up.Record is not IWorldspaceGetter) up = up.Parent;
+        if (up == null || placed.Placement is not { } at) return cell;
+        var here = new P2Int((int)MathF.Floor(at.Position.X / CellSize), (int)MathF.Floor(at.Position.Y / CellSize));
+        return plugins.Links.ResolveAll<IWorldspaceGetter>(((IWorldspaceGetter)up.Record).FormKey)
+            .SelectMany(w => w.SubCells).SelectMany(b => b.Items).SelectMany(b => b.Items).FirstOrDefault(c => c.Grid?.Point == here);
+    }
+
+    /// True for the location itself and for its parts, as the game takes it.
+    bool IsWithin(FormKey location, FormKey whole)
+    {
+        var seen = new HashSet<FormKey>();
+        while (location != whole)
+        {
+            if (!seen.Add(location) || !plugins.Links.TryResolve<ILocationGetter>(location, out var part)) return false;
+            location = part.ParentLocation.FormKey;
+        }
+        return !whole.IsNull;
     }
 
     void CheckWater(IScriptEntryGetter bather)
