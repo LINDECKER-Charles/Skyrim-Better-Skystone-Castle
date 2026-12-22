@@ -43,7 +43,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
-| `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift |
+| `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json`, `layouts/vip.json` | Pieces of the showroom and of the VIP Quarters |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
