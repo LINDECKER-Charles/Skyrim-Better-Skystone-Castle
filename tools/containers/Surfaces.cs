@@ -44,7 +44,8 @@ sealed record Flat(float[][] Corners, string Texture, string Normals = null, flo
 /// <summary>What makes a flat glass: the shader of the windows and gems of the game, that reflects a picture of the surroundings.</summary>
 /// <param name="Opacity">From 0, invisible, to 1. It belongs to the material, not to the texture.</param>
 /// <param name="Reflection">Cube map of the base game: path under textures, without the extension.</param>
-sealed record GlassLook(float Opacity, string Reflection)
+/// <param name="Repeat">Times the textures are repeated, by the material itself: it goes with the material when that one is copied, unlike the tile of the flat.</param>
+sealed record GlassLook(float Opacity, string Reflection, float Repeat = 1)
 {
     public string ReflectionPath => TexturePath.Of(Reflection);
 
@@ -52,6 +53,7 @@ sealed record GlassLook(float Opacity, string Reflection)
     {
         if (Opacity is not (> 0 and < 1)) throw new InvalidOperationException($"{file}: the \"opacity\" of a glass flat goes from 0 to 1, neither of them");
         if (Reflection == null) throw new InvalidOperationException($"{file}: a glass flat needs a \"reflection\"");
+        if (Repeat <= 0) throw new InvalidOperationException($"{file}: the \"repeat\" of a glass flat must be above zero");
     }
 }
 

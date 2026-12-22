@@ -274,9 +274,9 @@ public sealed class ContainersTests : IDisposable
         Assert.ThrowsAny<Exception>(() => TextureRecipe.Load(file));
     }
 
-    /// BSC_Glass copies this material: its opacity, its two sides, and a light of its own that no animation of the shape brings back.
+    /// BSC_Glass copies this material. It is the one of the wayshrine water used before, except for a light of its own that no animation of the shape brings back.
     [Fact]
-    public void The_glass_template_is_see_through_from_both_sides_and_gives_no_light()
+    public void The_glass_template_is_the_wayshrine_water_without_a_light()
     {
         var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Glass", "GlassTemplate.json"));
         foreach (var flat in recipe.Flats) WriteTexture(flat.ColourPath, flat.NormalsPath, flat.Glass.ReflectionPath);
@@ -289,7 +289,8 @@ public sealed class ContainersTests : IDisposable
         Assert.Equal(1u, shader.GetShaderType());
         Assert.Equal(0.42f, shader.alpha, 3);
         Assert.Equal(1, shader.environmentMapScale);
-        Assert.Equal((0x82400380u, 0x8011u), (shader.shaderFlags1, shader.shaderFlags2)); // the wayshrine water's, and two sides
+        Assert.Equal((0x82400380u, 0x8001u), (shader.shaderFlags1, shader.shaderFlags2)); // one-sided, depth written
+        Assert.Equal((3.4388f, 3.4388f), (MathF.Round(shader.uvScale.u, 4), MathF.Round(shader.uvScale.v, 4)));
         Assert.Equal((0f, 0f, 0f, 0f), (shader.emissiveColor.x, shader.emissiveColor.y, shader.emissiveColor.z, shader.emissiveMultiple));
         Assert.Equal(@"textures\cubemaps\shinyglass_e.dds", nif.GetTexturePathByIndex(shape, 4));
         Assert.True(shape.HasNormals());
@@ -299,6 +300,7 @@ public sealed class ContainersTests : IDisposable
     [InlineData("""{ "opacity": 1, "reflection": "stone" }""")]
     [InlineData("""{ "opacity": 0, "reflection": "stone" }""")]
     [InlineData("""{ "opacity": 0.5 }""")]
+    [InlineData("""{ "opacity": 0.5, "reflection": "stone", "repeat": 0 }""")]
     public void A_faulty_glass_is_refused(string glass)
     {
         string file = Path.Combine(folder, "faulty.json");

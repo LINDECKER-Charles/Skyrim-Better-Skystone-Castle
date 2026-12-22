@@ -145,7 +145,7 @@ sealed class MeshWriter
         nif.CalcTangentsForShape(shape);
     }
 
-    /// <summary>The flags of the wayshrine water of the game, two sides apart. The light of its own is black, and multiplied by zero: a shape
+    /// <summary>The flags of the wayshrine water of the game. The light of its own is black, and multiplied by zero: a shape
     /// that this material is copied to may have an animation of the colour, or of the strength, of its light.</summary>
     void MakeGlass(NifFile nif, NiShape shape, BSLightingShaderProperty shader, GlassLook glass)
     {
@@ -154,6 +154,7 @@ sealed class MeshWriter
         shader.emissiveMultiple = 0;
         shader.alpha = glass.Opacity;
         shader.environmentMapScale = 1;
+        shader.uvScale = new nifly.Vector2(glass.Repeat, glass.Repeat);
         nif.SetTextureSlot(shape, Texture(glass.ReflectionPath), ReflectionSlot);
     }
 

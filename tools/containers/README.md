@@ -58,7 +58,7 @@ A model may also have flat faces and glows, that nothing collides with:
 | `tile` | Units covered by one repeat of the texture, 256 when left out. The texture stands upright: its top towards +z, or +y on a face that lies flat |
 | `offset` | u and v added to the place on the texture, to carry on the texture of a neighbouring face |
 | `doubleSided` | Also drawn from behind |
-| `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game |
+| `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game; `repeat` (1 when left out) is how many times the material repeats its textures |
 
 A flat is lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.
 
