@@ -65,9 +65,6 @@ sealed class HouseholdWriter
 
     public FormKey Key => quest.FormKey;
 
-    /// <summary>Night of the people of the Dining Hall, in the dormitory of the Underkeep.</summary>
-    public FormKey Night { get; private set; }
-
     public void Write()
     {
         foreach (var (package, section) in Restricted)
@@ -121,7 +118,7 @@ sealed class HouseholdWriter
 
     void AddHousehold()
     {
-        var night = Night = Sleep("Underkeep", "dormitory", 23, 6);
+        var night = Sleep("Underkeep", "dormitory", 23, 6);
         AddPerson("Chef", night);
         AddPerson("Server", night);
         AddPerson("Bard", night, Stay(Dining));
@@ -162,7 +159,8 @@ sealed class HouseholdWriter
 
     // ---- Packages, each one written once
 
-    FormKey Sleep(string section, string marker, int from, int to, uint radius = 500) => Once($"Sleep{section}{marker}{from}", (form, name) =>
+    /// <summary>Night in the beds kept near a marker, once its section is built. The beds there must outnumber whoever sleeps at the same hours.</summary>
+    public FormKey Sleep(string section, string marker, int from, int to, uint radius = 500) => Once($"Sleep{section}{marker}{from}", (form, name) =>
         PackageFactory.Sleep(form, name, PackageArea.Near(rooms.Marker(section, marker), radius), Schedule.Between(from, to), plugin.WhenOwned("Section" + section)));
 
     FormKey Stay(Place place) => Once("Stay" + place.Room + place.Marker, (form, name) => PackageFactory.Sandbox(form, name, Around(place), habits: new(Sleep: false)));

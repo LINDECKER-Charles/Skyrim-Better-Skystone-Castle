@@ -67,7 +67,9 @@ static class WorksWriter
         guests.WriteRegister(household.Key);
         var services = new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin);
         services.Write();
-        new TableServiceWriter(plugin, rooms, people, keys.Fixed("tableservice", TableServiceWriter.QuestId)).Write(services.Kitchen, household.Night, services.TooPoor);
+        new TableServiceWriter(plugin, rooms, people, keys.Fixed("tableservice", TableServiceWriter.QuestId)).Write(services.Kitchen,
+            // The six beds of the Underkeep are taken; the Gatehouse has three, and only the envoy sleeps there.
+            household.Sleep("Gatehouse", "beds", 23, 6), services.TooPoor);
         CouncilWriter.Write(plugin, rooms, people, council);
         return household.Key;
     }
