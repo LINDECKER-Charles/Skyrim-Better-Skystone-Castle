@@ -54,6 +54,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json` | The showroom: its room, its 20 stands (desk, ledger spot, sample box), the lectern that chooses the theme, and the boxes a theme may dress |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
+| `layouts/deeparmory-demo.json` | What the option *Fill the Deep Armory* shows on each rack and shelf of `deeparmory.json`, and beside some of its pieces |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves and racks that the player fills, and the hidden walls along the drops |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
@@ -65,6 +66,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
+| `ArmoryDemoWriter` | Show pieces of the Deep Armory, their markers and the quest that turns them on |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |

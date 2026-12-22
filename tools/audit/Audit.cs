@@ -18,6 +18,7 @@ static class Audit
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
         Check("loading sign", ProgressChecks.Run);
+        Check("show pieces of the Deep Armory", ArmoryDemoChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("household", HouseholdChecks.Run);
