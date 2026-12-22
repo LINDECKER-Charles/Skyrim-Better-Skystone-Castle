@@ -1,0 +1,10 @@
+{
+  "colour": "GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Diffuse_1K.png",
+  "normal": "GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png",
+  "normalUp": true,
+  "roughness": "GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Roughness_1K.png",
+  "occlusion": "GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Ambient Occlusion_1K.png",
+  "fallback": "dlc01/dungeons/castle/castlewallstone01",
+  "tint": [0.5, 0.48, 0.46],
+  "tile": 256
+}

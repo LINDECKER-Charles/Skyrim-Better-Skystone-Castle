@@ -122,6 +122,20 @@ public class SceneryThemeTests
         Assert.Throws<InvalidOperationException>(() => reader.Themes.Of(ThemeState.Parse("Owned:1:Nothing")));
     }
 
+    /// <summary>A picture of the dump shows what the shapes wear, not only the model.</summary>
+    [Fact]
+    public void The_dump_tells_the_textures_that_a_piece_wears()
+    {
+        var set = new TextureSet(new FormKey(room.Mod.ModKey, 0x020F00), SkyrimRelease.SkyrimSE) { Diffuse = @"keep\boards.dds", NormalOrGloss = @"keep\boards_n.dds" };
+        room.Mod.TextureSets.Add(set);
+        var worn = room.Block("worn", new(-10, -10, 0), new(10, 10, 20));
+        room.Mod.Statics.Single(s => s.FormKey == worn).Model.AlternateTextures = [new AlternateTexture { Name = "Slabs", Index = 1, NewTexture = set.FormKey.ToLink<ITextureSetGetter>() }];
+        var (dressed, plain) = (room.Place(worn, new(0, 0, 0)), room.Place(table, new(100, 0, 0)));
+        var entries = Dump.Of(room.Reader(), ThemedRoom.Cell, new ThemeState.Bare());
+        Assert.Equal(new Dump.SkinEntry(1, "Slabs", @"keep\boards.dds", @"keep\boards_n.dds", null, null, null), Assert.Single(entries.Single(e => e.Id == dressed.ToString()).Skins));
+        Assert.Null(entries.Single(e => e.Id == plain.ToString()).Skins);
+    }
+
     [Fact]
     public void A_plugin_with_elements_but_no_controller_is_refused()
     {
@@ -165,8 +179,8 @@ public class SceneryThemeTests
     public void A_theme_within_its_budget_passes()
     {
         var budget = new Budget();
-        budget.Cell("00Skystone", 1, new(120, 1300), new(100, 1000), [new("Candle", 512, 512, false, true)], 0);
-        budget.Set(1, 300, 4);
+        budget.Cell("00Skystone", 1, new(180, 2000), new(100, 1000), [new("Candle", 512, 512, false, true)], 0);
+        budget.Set(1, 600, 8);
         Assert.Empty(budget.Problems);
         Assert.Equal(2, budget.Lines.Count);
     }
@@ -175,14 +189,23 @@ public class SceneryThemeTests
     public void A_theme_over_its_budget_is_refused()
     {
         var budget = new Budget();
-        var lamps = Enumerable.Range(0, 6).Select(i => new Budget.Lamp($"Lamp{i}", 512, 0, false, false))
+        var lamps = Enumerable.Range(0, 10).Select(i => new Budget.Lamp($"Lamp{i}", 512, 0, false, false))
             .Append(new("Shadowed", 256, 0, true, true)).Append(new("Wide", 1000, 100, false, true)).ToList();
-        budget.Cell("00Skystone", 2, new(121, 1301), new(100, 1000), lamps, 3);
-        budget.Set(2, 301, 5);
+        budget.Cell("00Skystone", 2, new(181, 2001), new(100, 1000), lamps, 3);
+        budget.Set(2, 601, 9);
         Assert.Equal(7, budget.Problems.Count);
-        Assert.Contains(budget.Problems, p => p.Contains("5 new lights"));
+        Assert.Contains(budget.Problems, p => p.Contains("9 new lights"));
         Assert.Contains(budget.Problems, p => p.Contains("Shadowed casts shadows"));
         Assert.Contains(budget.Problems, p => p.Contains("Wide reaches 1100"));
+    }
+
+    /// <summary>However large the cell already was.</summary>
+    [Fact]
+    public void A_theme_never_goes_over_the_triangles_of_a_cell()
+    {
+        var budget = new Budget();
+        budget.Cell("00SkystoneDining", 1, new(100, Budget.MostTrianglesInCell + 1), new(100, 1_300_000), [], 0);
+        Assert.Contains("triangles, more than 1450000", Assert.Single(budget.Problems));
     }
 
     [Fact]
@@ -216,6 +239,14 @@ public partial class SceneryTests
     [Fact]
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
+
+    /// Taken off its chain, as on a stand of the showroom.
+    [Fact]
+    public void A_bone_may_lie_on_the_floor()
+    {
+        Assert.Empty(Hanging(Hung("000011", 40)));
+        Assert.Contains("hangs in the air", Assert.Single(Hanging(Hung("000011", 70))));
+    }
 
     /// Two long bones made of many small blocks, as real models have many triangles, that touch only end to end. In both, the end that
     /// touches comes last: no even spread of the whole body would sample it.

@@ -900,6 +900,20 @@ Temporary:
   Placement:
     Position: 1868, 8632, 45
 - MutagenObjectType: PlacedObject
+  FormKey: 02139C:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_BathWatch
+  Base: 02139B:BetterSkystoneCastle.esp
+  Primitive:
+    Bounds: 298, 658, 60
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 12
+  Placement:
+    Position: 3308, 8729, 4
+- MutagenObjectType: PlacedObject
   FormKey: 03009F:BetterSkystoneCastle.esp
   Base: 0D0E40:Skyrim.esm
   Radius: -385.55286
@@ -1442,6 +1456,21 @@ Temporary:
     Unknown: 0x000000
   Placement:
     Position: -1558, 8084, -410
+    Rotation: 0, 0, 3.4906585
+- MutagenObjectType: PlacedObject
+  FormKey: 0403D7:BetterSkystoneCastle.esp
+  Base: 000021:Skyrim.esm
+  Primitive:
+    Bounds: 228.8, 168, 148.6
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 49
+  EnableParent:
+    Reference: 04012B:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -1554.4485, 8075.0454, -394.7
     Rotation: 0, 0, 3.4906585
 - MutagenObjectType: PlacedObject
   FormKey: 257DB5:SkystoneCastle.esp

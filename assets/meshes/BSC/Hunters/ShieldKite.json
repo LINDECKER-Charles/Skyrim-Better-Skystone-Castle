@@ -1,0 +1,5 @@
+{
+  "imports": [
+    {"model": "kite_shield/kite_shield_2k.gltf", "skin": "OwnMetal", "height": 92, "at": [0, -4.3, 0], "triangles": 6000, "fallback": "clutter/weaponrack/wrplaqueshield01"}
+  ]
+}

@@ -1,0 +1,21 @@
+FormKey: 040374:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dlc2dweclutterbrazierped02
+ObjectBounds:
+  First: -81, -71, 0
+  Second: 81, 78, 146
+Model:
+  File: dlc02\dungeons\dwemer\clutter\dlc2dweclutterbrazierped02.nif
+  AlternateTextures:
+  - Name: DLC2DweClutterBrazierPed02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DLC2DweClutterBrazierPed02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DLC2DweClutterBrazierPed02:13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DLC2DweClutterBrazierPed02:43
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

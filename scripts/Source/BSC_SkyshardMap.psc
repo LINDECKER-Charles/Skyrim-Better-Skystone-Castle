@@ -37,7 +37,11 @@ EndEvent
 
 Event OnActivate(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()
-		ProgressMessage.Show(AbsorbedShards.GetSize(), Shards.GetSize())
+		Message Text = Guide()
+		If !Text
+			Text = ProgressMessage
+		EndIf
+		Text.Show(AbsorbedShards.GetSize(), Shards.GetSize())
 		Update(True)
 	EndIf
 EndEvent
@@ -124,11 +128,26 @@ Function Mark(Bool[] akFound, Form akShard)
 	EndIf
 EndFunction
 
-; The crystals to show first, so that the map fills up as fast as the game enables them; then all the others are hidden, even those
-; already hidden, so that a pass cut short leaves nothing behind.
+String Function PatchName() Global
+	Return "BetterSkystoneCastle-Skyshards.esp"
+EndFunction
+
+; BSC_SKY_Guide and BSC_SKY_Zones of the patch: looked up, since a map already stored in a save would receive neither a new property nor the
+; new value of an old one.
+Message Function Guide() Global
+	Return Game.GetFormFromFile(0x000BDF, PatchName()) as Message
+EndFunction
+
+FormList Function Zones() Global
+	Return Game.GetFormFromFile(0x000BDC, PatchName()) as FormList
+EndFunction
+
+; The holds first: nine zones, two calls each. Then the crystals to show, so that the map fills up as fast as the game enables them; then
+; all the others are hidden, even those already hidden, so that a pass cut short leaves nothing behind.
 Function Show()
 	Generation += 1
 	Int Mine = Generation
+	ShowZones(Mine)
 	Int Index = 0
 	While Index < Count && Mine == Generation
 		If Shown && (Previewing || Found[Index])
@@ -142,5 +161,20 @@ Function Show()
 			Crystals[Index].DisableNoWait(True)
 		EndIf
 		Index += 1
+	EndWhile
+EndFunction
+
+Function ShowZones(Int aiMine)
+	FormList Holds = Zones()
+	If !Holds
+		Return
+	EndIf
+	Int Index = Holds.GetSize()
+	While Index > 0 && aiMine == Generation
+		Index -= 1
+		BSC_SkyZone Zone = Holds.GetAt(Index) as BSC_SkyZone
+		If Zone
+			Zone.Show(Found, Shown, Previewing)
+		EndIf
 	EndWhile
 EndFunction

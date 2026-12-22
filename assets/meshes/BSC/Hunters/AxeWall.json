@@ -1,0 +1,5 @@
+{
+  "imports": [
+    {"model": "wooden_axe_03/wooden_axe_03_2k.gltf", "skin": "Own", "height": 46, "triangles": 2500, "turn": [0, 0, 90], "fallback": "weapons/iron/waraxe"}
+  ]
+}

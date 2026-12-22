@@ -1,0 +1,12 @@
+FormKey: 03024B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_winterholdbannerpost01
+ObjectBounds:
+  First: -74, -25, -5
+  Second: 74, 4, 4
+Model:
+  File: architecture\winterhold\winterholdbannerpost01.nif
+  AlternateTextures:
+  - Name: WinterholdBannerPost01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

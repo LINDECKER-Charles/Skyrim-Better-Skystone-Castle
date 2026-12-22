@@ -9,6 +9,16 @@ FormList Property Items Auto
 
 Bool ShowingMissing = False
 
+; None of the variables below relies on an initial value: a chest that a save already holds starts them all at 0, False or None.
+; What each piece was last told, so that it is not told twice: 0 not known, 1 hidden, 2 shown.
+Int[] States
+; Load of the game that States comes from. A new version of the mod may give the pieces another order, and only comes with a load.
+Int StatesSession
+; One pass at a time: a change that comes during a pass makes it go round again.
+Bool Refreshing
+Int RefreshingSession
+Bool Again
+
 ; Both events matter: a save made inside the hall loads the chest without the player walking in.
 Event OnLoad()
 	Prepare()
@@ -19,6 +29,7 @@ Event OnCellAttach()
 EndEvent
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
+	Again = True
 	Int Index = Items.Find(akBaseItem)
 	If Index >= 0
 		ShowPiece(Index, True)
@@ -26,6 +37,7 @@ Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefere
 EndEvent
 
 Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
+	Again = True
 	Int Index = Items.Find(akBaseItem)
 	If Index >= 0
 		ShowPiece(Index, IsShown(akBaseItem))
@@ -36,7 +48,7 @@ Function Prepare()
 	BSC_Hall.BringPlayerBack()
 	ReturnToSpot()
 	BSC_Hall.SignUp(Self)
-	Refresh()
+	RefreshFor(None)
 EndFunction
 
 ; A save keeps the chest where it first met it. The linked marker is where the installed version of the hall wants it.
@@ -83,7 +95,7 @@ EndFunction
 
 Function ReturnAllTo(Actor akActor)
 	RemoveAllItems(akActor, True, True)
-	Refresh()
+	RefreshFor(None) ; each item that left has already hidden its piece
 EndFunction
 
 ; Hands one collectible back. Returns False when the collection does not hold it.
@@ -102,12 +114,124 @@ Bool Function ToggleMissing()
 	Return ShowingMissing
 EndFunction
 
+; For what the player asked: says how far it is.
 Function Refresh()
-	Bool Everything = ShowsEverything()
-	Int Index = Items.GetSize()
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign
+		Sign.Begin("Collection", CountChanges(), Is3DLoaded())
+	EndIf
+	RefreshFor(Sign)
+	If Sign
+		Sign.Finish()
+	EndIf
+EndFunction
+
+; Pieces that a refresh would tell something new. Once every piece is known, only a preview that starts or ends leaves something to tell: what must
+; show then holds what shows, or the reverse, and their sizes are enough. Reading the chest itself takes seconds, before any sign could be up.
+Int Function CountChanges()
+	Int Size = GetCollectionSize()
+	If !States || States.Length != Size || StatesSession != CurrentSession()
+		Return Size
+	EndIf
+	Int Unknown = 0
+	Int Visible = 0
+	Int Index = Size
 	While Index > 0
 		Index -= 1
-		ShowPiece(Index, Everything || GetItemCount(Items.GetAt(Index)) > 0)
+		If States[Index] == 0
+			Unknown += 1
+		ElseIf States[Index] == 2
+			Visible += 1
+		EndIf
+	EndWhile
+
+	Int Wanted = Size
+	If !ShowsEverything()
+		Wanted = GetNumItems()
+	EndIf
+	Int Changes = Unknown + Math.Abs(Wanted - Visible) as Int
+	If Changes > Size
+		Return Size
+	EndIf
+	Return Changes
+EndFunction
+
+; akSign may be None. Otherwise it is open, and its caller has counted CountChanges() steps for this chest.
+Function RefreshFor(BSC_Progress akSign)
+	Int Now = CurrentSession()
+	Again = True
+	; A pass of an earlier load may never come back: it does not hold this one.
+	If Refreshing && RefreshingSession == Now
+		If akSign
+			akSign.Step(CountChanges())
+		EndIf
+		Return
+	EndIf
+	Refreshing = True
+	RefreshingSession = Now
+	RenewStates(Now)
+	While Again && RefreshingSession == Now
+		Again = False
+		ShowAll(FindWanted(akSign), akSign, Now)
+		akSign = None ; its steps are counted once
+	EndWhile
+	If RefreshingSession == Now
+		Refreshing = False
+	EndIf
+EndFunction
+
+Int Function CurrentSession()
+	BSC_Works Works = BSC_Works.Get()
+	If !Works
+		Return 0
+	EndIf
+	Return Works.Session
+EndFunction
+
+Function RenewStates(Int aiSession)
+	Int Size = GetCollectionSize()
+	If !States || States.Length != Size || StatesSession != aiSession
+		States = Utility.CreateIntArray(Size)
+		StatesSession = aiSession
+	EndIf
+EndFunction
+
+; What each piece must be. The chest is read item by item, not piece by piece: it holds few of them for a long time.
+Bool[] Function FindWanted(BSC_Progress akSign)
+	Bool Everything = ShowsEverything()
+	Bool[] Wanted = Utility.CreateBoolArray(GetCollectionSize(), Everything)
+	If Everything
+		Return Wanted
+	EndIf
+	Int Index = GetNumItems()
+	While Index > 0
+		Index -= 1
+		Form Item = GetNthForm(Index)
+		Int Piece = -1
+		If Item
+			Piece = Items.Find(Item)
+		EndIf
+		If Piece >= 0 && Piece < Wanted.Length && GetItemCount(Item) > 0
+			Wanted[Piece] = True
+		EndIf
+		If akSign && Index % 50 == 0
+			akSign.Step(0) ; the reading alone may last longer than a sign waits for news
+		EndIf
+	EndWhile
+	Return Wanted
+EndFunction
+
+; Stops when a game was loaded meanwhile: another pass is at work, and knows better.
+Function ShowAll(Bool[] akWanted, BSC_Progress akSign, Int aiSession)
+	Int Index = akWanted.Length
+	Int Uncounted = 0
+	While Index > 0 && RefreshingSession == aiSession
+		Index -= 1
+		Uncounted += ShowPiece(Index, akWanted[Index]) as Int
+		If akSign && (Uncounted == 10 || (Index == 0 && Uncounted > 0))
+			akSign.Step(Uncounted)
+			Uncounted = 0
+		EndIf
 	EndWhile
 EndFunction
 
@@ -119,15 +243,34 @@ Bool Function ShowsEverything()
 	Return ShowingMissing || BSC_Hall.IsPreviewing()
 EndFunction
 
-Function ShowPiece(Int aiIndex, Bool abShow)
-	ObjectReference Piece = Pieces.GetAt(aiIndex) as ObjectReference
-	If !Piece
-		Return
+; False when the piece already had been told so.
+Bool Function ShowPiece(Int aiIndex, Bool abShow)
+	Int Told = 1 + (abShow as Int)
+	Bool Known = States && aiIndex < States.Length
+	If Known
+		If States[aiIndex] == Told
+			Return False
+		EndIf
+		States[aiIndex] = Told
 	EndIf
 
-	If abShow
-		Piece.EnableNoWait()
+	ObjectReference Piece = Pieces.GetAt(aiIndex) as ObjectReference
+	If !Piece
+		Return True
+	EndIf
+	Tell(Piece, Told)
+	; Someone else may have told it the opposite between the two lines above, and been overtaken: the last state written is the right one.
+	While Known && aiIndex < States.Length && States[aiIndex] != Told && States[aiIndex] != 0
+		Told = States[aiIndex]
+		Tell(Piece, Told)
+	EndWhile
+	Return True
+EndFunction
+
+Function Tell(ObjectReference akPiece, Int aiState)
+	If aiState == 2
+		akPiece.EnableNoWait()
 	Else
-		Piece.DisableNoWait()
+		akPiece.DisableNoWait()
 	EndIf
 EndFunction

@@ -1,0 +1,38 @@
+FormKey: 000C46:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_TravelTheReach15
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_ShardTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbsorbedShards
+      Object: 00080A:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 000D1E:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 000CB2:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotFoundMessage
+      Object: 000BE0:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shard
+      Object: 000963:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -30, -114
+  Second: 30, 30, 30
+Name:
+  TargetLanguage: English
+  Value: Skyshard near Karthspire Camp
+Model:
+  File: BSC\Sky\ShardTheReach.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

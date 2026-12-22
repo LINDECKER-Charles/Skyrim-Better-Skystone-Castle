@@ -20,19 +20,22 @@ Name:
   TargetLanguage: English
   Value: Love Bug in a Jar
 Model:
-  File: UniqueTreasures\jar\lovebuginjar.nif
+  File: UniqueTreasures\jar\pinkgloflyinjar.nif
   AlternateTextures:
-  - Name: Dirt02
+  - Name: Dirt01
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Cork02
+  - Name: Cork01
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: Warp02
+  - Name: Warp01
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 4
-  - Name: Bee02:2
+  - Name: Bee01:2
     NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 6
+    Index: 5
+  - Name: Wings01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

@@ -1,0 +1,9 @@
+FormKey: 000B83:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GroundKnownHjaalmarch
+ObjectBounds:
+  First: -520, 117, 2
+  Second: 13, 585, 1101
+Model:
+  File: BSC\Sky\GroundKnownHjaalmarch.nif
+MaxAngle: 90
+Unused: 0x000000

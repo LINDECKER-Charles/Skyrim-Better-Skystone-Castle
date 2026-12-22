@@ -1,0 +1,10 @@
+{
+  "colour": "marble_mosaic_tiles/marble_mosaic_tiles_diff_2k.jpg",
+  "normal": "marble_mosaic_tiles/marble_mosaic_tiles_nor_dx_2k.jpg",
+  "roughness": "marble_mosaic_tiles/marble_mosaic_tiles_rough_2k.jpg",
+  "occlusion": "marble_mosaic_tiles/marble_mosaic_tiles_ao_2k.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tile": 128,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.2
+}

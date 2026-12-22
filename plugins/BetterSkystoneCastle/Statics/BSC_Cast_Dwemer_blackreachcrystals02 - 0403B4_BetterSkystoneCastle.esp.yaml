@@ -1,0 +1,15 @@
+FormKey: 0403B4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_blackreachcrystals02
+ObjectBounds:
+  First: -50, -45, -7
+  Second: 49, 39, 47
+Model:
+  File: clutter\blackreach\blackreachcrystals02.nif
+  AlternateTextures:
+  - Name: BlackreachCrystalS02:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BlackreachCrystalS02:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

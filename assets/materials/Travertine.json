@@ -1,0 +1,10 @@
+{
+  "colour": "Travertine009/Travertine009_2K-JPG_Color.jpg",
+  "normal": "Travertine009/Travertine009_2K-JPG_NormalDX.jpg",
+  "roughness": "Travertine009/Travertine009_2K-JPG_Roughness.jpg",
+  "occlusion": "Travertine009/Travertine009_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tile": 160,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.25
+}

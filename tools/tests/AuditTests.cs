@@ -3,6 +3,7 @@ using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
 
@@ -88,6 +89,29 @@ public class AuditTests
     {
         castle.Plugins.Single(p => p.ModKey == castle.Deed.FormKey.ModKey).Books.Remove(castle.Deed.FormKey);
         Finds("BSC_Castle looks up 7992BB:SkystoneCastle.esp, which does not exist");
+    }
+
+    /// The patch of the Skyshards is not among the plugins of these tests: only its name can be checked.
+    [Theory]
+    [InlineData("BetterSkystoneCastle-Skyshards.esp", 0)]
+    [InlineData("BetterSkystoneCastle-Skyshard.esp", 2)]
+    public void A_patch_of_ours_with_a_misspelled_name(string name, int problems)
+    {
+        string root = Directory.CreateTempSubdirectory("bsc-patch-").FullName, scripts = Path.Combine(root, "scripts", "Source");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "plugins", "BetterSkystoneCastle-Skyshards"));
+            Directory.CreateDirectory(scripts);
+            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc"))
+                File.WriteAllText(Path.Combine(scripts, Path.GetFileName(file)), File.ReadAllText(file).Replace("BetterSkystoneCastle-Skyshards.esp", name));
+            var report = Audit.Run(new PluginSet(castle.Plugins.Take(2).ToList(), castle.Plugins.Skip(2).ToList(), new ScriptSources(scripts)), MiniCastle.Sorted);
+            Assert.Equal(problems, report.Problems.Count(p => p.StartsWith("BSC_SkyshardMap looks up") && p.EndsWith("no plugin of ours has that name")));
+            Assert.Equal(problems == 0, report.Notes.Any(n => n.Contains(name) && n.Contains("not checked")));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
     }
 
     [Fact]
@@ -272,6 +296,83 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_cast_with_the_mesh_of_another_piece_unless_it_is_a_named_sibling()
+    {
+        var cast = castle.Base("BSC_DUCK_Spot");
+        cast.Model.File = @"RLG\CarossellClown02.nif";
+        Finds("is not a cast of its piece");
+        cast.EditorID = "BSC_MCC_RLGCarouselClownSpot";
+        Assert.Empty(themed.Problems());
+        cast.Model.File = @"RLG\CarossellClown03.nif";
+        Finds("is not a cast of its piece");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_its_cast()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "Glow:0", "Soil" }));
+        Finds("has 1 casts for 2 shapes to hide");
+    }
+
+    [Fact]
+    public void A_shape_hidden_twice()
+    {
+        var spot = castle.Base("BSC_DUCK_Spot").FormKey;
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", new[] { spot, spot }), Scripts.Of("Shapes", new[] { "Glow:0", "Glow:0" }));
+        Finds("hides Glow:0 of");
+    }
+
+    [Fact]
+    public void More_shapes_to_hide_than_a_script_array_holds()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", Enumerable.Repeat(castle.Base("BSC_DUCK_Spot").FormKey, 129)),
+            Scripts.Of("Shapes", Enumerable.Range(0, 129).Select(i => $"Glow:{i}")));
+        Finds("has 129 entries: a Papyrus array holds 128");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_a_name()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "" }));
+        Finds("hides a shape without a name");
+    }
+
+    [Fact]
+    public void Shapes_to_hide_of_something_that_is_not_an_empty_place()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Piece").FormKey }), Scripts.Of("Shapes", new[] { "Glow:0" }));
+        Finds("which is not an empty place");
+    }
+
+    [Fact]
+    public void A_list_of_shapes_that_the_casts_do_not_find()
+    {
+        castle.ChestMarker.LinkedReferences.Clear();
+        Finds("the marker of its chest is not linked to it");
+    }
+
+    [Fact]
+    public void A_glass_piece_and_its_templates()
+    {
+        void Given(FormKey plain, FormKey glass) => castle.PlainTemplate.VirtualMachineAdapter = Scripts.Attach("BSC_GlassPiece", Scripts.Of("Plain", plain), Scripts.Of("Glass", glass));
+        Given(castle.PlainTemplate.FormKey, castle.GlassTemplate.FormKey);
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("copies") || p.Contains("is given no template") || p.Contains("is not in the room of"));
+        Given(castle.GlassTemplate.FormKey, castle.GlassTemplate.FormKey);
+        Finds("which is not one of BSC_PlainTemplate");
+        castle.PlainTemplate.VirtualMachineAdapter = Scripts.Attach("BSC_GlassPiece", Scripts.Of("Plain", castle.PlainTemplate.FormKey));
+        Finds("is given no template as Glass");
+        Given(castle.PlainTemplate.FormKey, castle.GlassTemplate.FormKey);
+        castle.Hall.Persistent.Remove(castle.GlassTemplate);
+        castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom").Persistent.Add(castle.GlassTemplate);
+        Finds("is not in the room of");
+        castle.GlassTemplate.EnableParent = PluginBuilder.Follow(castle.Piece.FormKey);
+        Finds("could copy nothing from it");
+    }
+
+    [Fact]
     public void Lights_in_another_order_than_the_shards()
     {
         var lights = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights").Items;
@@ -443,22 +544,95 @@ public class AuditTests
     public void A_crystal_off_the_map()
     {
         castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(200, 0, 0);
-        Finds("does not rest on the picture of a Skyshard map");
+        Finds("does not stand on the picture of a Skyshard map");
     }
 
     [Fact]
     public void A_crystal_over_the_edge_of_the_map()
     {
-        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 77, 0);
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 85, 0);
         Finds("BSC_SKY_DimYard01");
-        Finds("does not rest on the picture of a Skyshard map");
+        Finds("does not stand on the picture of a Skyshard map");
     }
 
     [Fact]
-    public void A_crystal_floating_over_the_map()
+    public void A_crystal_far_above_the_hills()
     {
-        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 20);
-        Finds("does not rest on the picture of a Skyshard map");
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 300);
+        Finds("does not stand on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_over_a_hill()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 90);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Fact]
+    public void A_star_in_front_of_the_sky_chart()
+    {
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position - new Noggog.P3Float(0, 0, 20);
+        Finds("BSC_SKY_DimYard01Sky");
+        Finds("does not stand on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void Two_maps_of_different_sizes()
+    {
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_SkyChart").ObjectBounds.Second = new(120, 100, 1);
+        Finds("do not show the same picture");
+    }
+
+    [Fact]
+    public void A_shard_that_counts_in_no_hold()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.ShardZone, "Members").Data.RemoveAt(1);
+        Finds("BSC_SKY_LitYard02 counts in 0 zones of BSC_SKY_Zones, not in one");
+    }
+
+    [Fact]
+    public void A_hold_that_counts_a_shard_past_the_list()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.ShardZone, "Members").Data.Add(2);
+        Finds("counts Skyshard 2, and BSC_SKY_Lights has 2");
+    }
+
+    [Fact]
+    public void A_hold_that_counts_the_shard_of_another()
+    {
+        castle.ShardZone.EditorID = "BSC_SKY_KnownGarden";
+        Finds("counts BSC_SKY_LitYard01, of another hold");
+    }
+
+    [Fact]
+    public void A_hold_without_its_script()
+    {
+        castle.ShardZone.VirtualMachineAdapter = null;
+        Finds("has no BSC_SkyZone");
+    }
+
+    [Fact]
+    public void A_whole_hold_that_starts_lit()
+    {
+        castle.ShardWhole.MajorRecordFlagsRaw &= ~0x800;
+        Finds("BSC_SKY_WholeYard");
+        Finds("only its Skyshards light it");
+    }
+
+    [Fact]
+    public void A_hold_that_lights_nothing_on_the_floor()
+    {
+        castle.ShardZoneLight.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey);
+        Finds("BSC_SKY_KnownYard");
+        Finds("lights nothing on");
+    }
+
+    [Fact]
+    public void The_light_of_a_hold_beside_its_map()
+    {
+        castle.ShardZoneLight.Placement.Position = castle.ShardZoneLight.Placement.Position + new Noggog.P3Float(5, 0, 0);
+        Finds("lights nothing on");
     }
 
     [Fact]
@@ -467,7 +641,7 @@ public class AuditTests
         castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 10, 0);
         Finds("BSC_SKY_DimYard01");
         Finds("has no twin at its place on");
-        Finds("BSC_SkyMapCeiling");
+        Finds("BSC_SkyChartRef");
     }
 
     [Fact]
@@ -476,7 +650,7 @@ public class AuditTests
         // Straight above its crystal, not mirrored like the picture of the ceiling.
         castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 40, 0);
         Finds("has no twin at its place on");
-        Finds("BSC_SkyMapCeiling");
+        Finds("BSC_SkyChartRef");
     }
 
     [Fact]
@@ -495,6 +669,14 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_star_in_the_colour_of_another_hold()
+    {
+        castle.ShardTwin.Base.SetTo(castle.ShardDim.Base.FormKey);
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("shows the model crystal, not that of Yard");
+    }
+
+    [Fact]
     public void A_shard_light_that_starts_shown()
     {
         castle.ShardLight.MajorRecordFlagsRaw &= ~0x800;
@@ -508,6 +690,151 @@ public class AuditTests
         castle.Hall.Persistent.Add(castle.ShardLight);
         Finds("BSC_SKY_LitYard01");
         Finds("is not on a Skyshard map");
+    }
+
+    // ---- Journeys of the observatory
+
+    Activator Crystal => castle.Base("BSC_SKY_TravelYard01");
+
+    [Fact]
+    public void A_landmark_shown_in_the_dark()
+    {
+        castle.SkyCapital.EnableParent = null;
+        Finds("BSC_SkyCapitalYardRef");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_journey_that_does_not_ask()
+    {
+        MiniCastle.Give(Crystal, "ConfirmMessage", FormKey.Null);
+        Finds("BSC_ShardTravel is not given its ConfirmMessage");
+    }
+
+    [Fact]
+    public void A_journey_that_asks_without_a_place()
+    {
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_SkyTravelConfirm").Description = "Shall I go?";
+        Finds("does not say that the journey leads to Skyshard 1");
+        Finds("does not say that the journey leads to Yard");
+    }
+
+    [Fact]
+    public void A_journey_without_a_name()
+    {
+        Crystal.Name = null;
+        Finds("nothing tells where it leads");
+    }
+
+    [Fact]
+    public void Two_shards_with_the_same_name()
+    {
+        Crystal.Name = "Skyshard 2";
+        Finds("another Skyshard is called \"Skyshard 2\" too");
+    }
+
+    [Fact]
+    public void A_crystal_that_leads_nowhere()
+    {
+        Crystal.VirtualMachineAdapter = null;
+        Finds("BSC_SKY_LitYard01");
+        Finds("leads nowhere");
+    }
+
+    [Fact]
+    public void A_crystal_that_asks_about_another_shard()
+    {
+        MiniCastle.Give(Crystal, "Shard", castle.Placed("ShardYard02").FormKey);
+        Finds("BSC_SKY_LitYard01");
+        Finds("asks whether");
+    }
+
+    [Fact]
+    public void A_crystal_with_a_list_of_its_own()
+    {
+        MiniCastle.Give(Crystal, "AbsorbedShards", castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Shards").FormKey);
+        Finds("looks for its Skyshard in another list than the map");
+    }
+
+    [Fact]
+    public void Two_shards_with_one_landing()
+    {
+        MiniCastle.Give(Crystal, "Destination", castle.Placed("BSC_SKY_LandingYard02").FormKey);
+        Finds("another Skyshard leads to");
+    }
+
+    [Fact]
+    public void The_audit_turns_pieces_like_the_scenery_check()
+    {
+        // North, turned a quarter around z then a quarter around x: east first, and east stays where it is around x.
+        var north = System.Numerics.Vector3.TransformNormal(System.Numerics.Vector3.UnitY, Placing.Turning(new(MathF.PI / 2, 0, MathF.PI / 2)));
+        Assert.True((north - System.Numerics.Vector3.UnitX).Length() < 0.001f, north.ToString());
+    }
+
+    [Fact]
+    public void A_journey_to_a_marker_of_the_map()
+    {
+        castle.Placed("Gate").Base.SetTo(PluginBuilder.Marker);
+        Finds("which is no arrival marker");
+    }
+
+    [Fact]
+    public void A_landing_far_from_its_shard()
+    {
+        castle.ShardLanding.Placement.Position = castle.ShardLanding.Placement.Position - new Noggog.P3Float(1000, 0, 0);
+        Finds("BSC_SKY_LandingYard01");
+        Finds("is 1200 away from");
+    }
+
+    [Fact]
+    public void A_landing_far_above_its_shard()
+    {
+        castle.ShardLanding.Placement.Position = castle.ShardLanding.Placement.Position + new Noggog.P3Float(0, 0, 900);
+        Finds("880 above it");
+    }
+
+    [Fact]
+    public void A_landing_that_turns_its_back()
+    {
+        castle.ShardLanding.Placement.Rotation = new(0, 0, 4.712389f);
+        Finds("BSC_SKY_LandingYard01");
+        Finds("does not face");
+    }
+
+    [Fact]
+    public void A_landing_that_starts_hidden()
+    {
+        castle.ShardLanding.MajorRecordFlagsRaw |= 0x800;
+        Finds("which starts hidden");
+    }
+
+    [Fact]
+    public void A_landing_that_is_not_out_in_the_world()
+    {
+        castle.Patch.Worldspaces.Clear();
+        castle.ShardRoom.Persistent.Add(castle.ShardLanding);
+        Finds("is not in the persistent cell of a world");
+    }
+
+    [Fact]
+    public void A_patch_that_changes_the_world()
+    {
+        castle.Patch.Worldspaces.Single().Name = "Elsewhere";
+        Finds("it would undo them");
+    }
+
+    [Fact]
+    public void A_star_that_shows_before_the_first_journey()
+    {
+        castle.SkyStar.MajorRecordFlagsRaw &= ~0x800;
+        Finds("it waits for the first journey");
+    }
+
+    [Fact]
+    public void A_star_that_leads_to_another_room()
+    {
+        MiniCastle.Give(castle.Main.Activators.Single(a => a.EditorID == "BSC_SkyReturnStar"), "Entrance", castle.DoorInside.FormKey);
+        Finds("does not bring the player back to the room it left");
     }
 
     // ---- Sorting
@@ -599,6 +926,28 @@ public class AuditTests
         castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Sections");
         Finds("the quest does not list every purchase");
     }
+
+    [Fact]
+    public void A_section_added_later_is_listed_apart()
+    {
+        SellLater(castle.Section.FormKey);
+        Finds("a purchase is listed twice");
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Works, "Sections").Objects.RemoveAll(o => o.Object.FormKey == castle.Section.FormKey);
+        // The list itself is looked up by a script of its own.
+        Assert.All(themed.Problems(), p => Assert.Contains("no script looks it up", p));
+    }
+
+    [Fact]
+    public void Something_sold_later_that_is_not_a_purchase()
+    {
+        SellLater(castle.SortChest.FormKey);
+        Finds("the quest does not list every purchase");
+    }
+
+    void SellLater(FormKey purchase) => castle.Main.FormLists.Add(new FormList(new FormKey(castle.Main.ModKey, DeepArmoryWriter.LaterId), SkyrimRelease.SkyrimSE)
+    {
+        EditorID = DeepArmoryWriter.LaterName, Items = new() { purchase.ToLink<ISkyrimMajorRecordGetter>() },
+    });
 
     [Fact]
     public void A_section_built_from_the_start()

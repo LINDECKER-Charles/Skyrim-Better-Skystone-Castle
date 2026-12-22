@@ -1,0 +1,8 @@
+{
+  "colour": "Planks025A/Planks025A_2K-JPG_Color.jpg",
+  "normal": "Planks025A/Planks025A_2K-JPG_NormalDX.jpg",
+  "roughness": "Planks025A/Planks025A_2K-JPG_Roughness.jpg",
+  "occlusion": "Planks025A/Planks025A_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "architecture/whiterun/wrwoodplanks01",
+  "tile": 160
+}

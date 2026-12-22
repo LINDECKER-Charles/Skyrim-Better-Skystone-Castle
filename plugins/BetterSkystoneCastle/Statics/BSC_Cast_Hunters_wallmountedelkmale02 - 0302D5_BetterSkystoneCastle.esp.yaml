@@ -1,0 +1,21 @@
+FormKey: 0302D5:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedelkmale02
+ObjectBounds:
+  First: -114, -109, -54
+  Second: 108, 1, 86
+Model:
+  File: clutter\deadanimals\wallmountedelkmale02.nif
+  AlternateTextures:
+  - Name: ElkMaleHead:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ElkMaleHead:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ElkMaleHead:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WallMountedElkMale02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

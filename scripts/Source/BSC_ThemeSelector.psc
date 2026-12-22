@@ -12,5 +12,6 @@ Function Use()
 	Int Choice = Menu.Show(Themes.OwnedCount(1), Themes.OwnedCount(2), Themes.OwnedCount(3))
 	If Choice >= 0 && Choice < 3
 		Themes.Choose(Choice + 1)
+		BSC_Showroom.Changed()
 	EndIf
 EndFunction

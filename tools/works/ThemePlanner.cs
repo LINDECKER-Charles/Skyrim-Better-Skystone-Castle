@@ -20,10 +20,12 @@ sealed class ThemePlanner
     readonly Showroom showroom;
     readonly Func<string, bool> meshExists;
     readonly int elements;
+    readonly bool dressesOutside;
 
     /// <summary>Elements of each theme.</summary>
     public int Elements => elements;
     readonly List<string> problems = new();
+    readonly HashSet<string> told = new();
 
     /// <summary>A copy of one of Lazz's family pieces under a new base.</summary>
     public sealed record Copy(CastleDecorWriter.Placed Original, FormKey Base, P3Float Position, P3Float Rotation, float Scale);
@@ -32,38 +34,109 @@ sealed class ThemePlanner
     /// <param name="Radius">Of the copy: the original's own unless the rule gives one.</param>
     public sealed record Relit(CastleDecorWriter.Lamp Light, FormKey Base, float? Radius, float? Fade);
 
-    public sealed record NewPiece(Themes.Piece Piece, string Zone);
+    /// <summary>A zone whose architecture an element dresses again.</summary>
+    /// <param name="Coats">The first one that holds a wall dresses it.</param>
+    public sealed record Reshelled(string Zone, IReadOnlyList<Coat> Coats)
+    {
+        public Reshelled(string zone, IReadOnlyList<string> palettes, Themes.ReshellRule limits = null) : this(zone, [new Coat(palettes, limits)]) { }
+
+        /// <summary>The palettes of a wall of the zone. Empty when no coat holds it: its copy then looks as it does.</summary>
+        public IReadOnlyList<string> PalettesOf(CastleDecorWriter.Wall wall) => CoatOf(wall)?.Palettes ?? [];
+
+        public Coat CoatOf(CastleDecorWriter.Wall wall) => Coats.FirstOrDefault(c => c.Limits?.Holds(wall.Reference.Placement.Position) != false);
+    }
+
+    /// <param name="Palettes">Names among the palettes of the theme, in their order.</param>
+    /// <param name="Limits">The rule whose limits it follows. None for the whole zone.</param>
+    public sealed record Coat(IReadOnlyList<string> Palettes, Themes.ReshellRule Limits = null);
+
+    public sealed record NewPiece(Themes.Piece Piece, string Cell, string Zone);
+
+    /// <summary>The air of a whole cell.</summary>
+    public sealed record RoomAir(string Cell, Themes.Fog Fog, FormKey? Light);
 
     /// <param name="Carries">Layers it shows, originals and variants, by name.</param>
     /// <param name="Replaces">Fixtures it hides, those of the file and those the writer derives.</param>
+    /// <param name="Shells">The zones whose architecture it dresses again.</param>
+    /// <param name="Airs">The cells whose fog and light it changes, once each.</param>
     /// <param name="Zones">Every zone it brings something into, or shows something of.</param>
     /// <param name="Needs">The sections to own before it can be bought: see <see cref="NeedsOf"/>.</param>
+    /// <param name="Hides">Things of the bare castle that go while it shows.</param>
     public sealed record ElementPlan(Themes.Element Element, IReadOnlyList<Group> Carries, IReadOnlyList<Fixture> Replaces, IReadOnlyList<Copy> Restyles,
-        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<string> Zones, IReadOnlyList<string> Needs);
+        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<Reshelled> Shells, IReadOnlyList<RoomAir> Airs, IReadOnlyList<string> Zones, IReadOnlyList<string> Needs,
+        IReadOnlyList<CastleDecorWriter.Thing> Hides);
 
     public sealed record ThemePlan(Themes.Theme Theme, IReadOnlyList<ElementPlan> Elements);
 
     /// <param name="meshExists">True for a model under meshes that the game's or the castle's archives hold.</param>
     /// <param name="elements">Elements of each theme: <see cref="Themes.Elements"/>, fewer in tests.</param>
-    public ThemePlanner(CastleDecorWriter decor, Zones zones, ILinkCache cache, Showroom showroom, Func<string, bool> meshExists, int elements = Themes.Elements)
+    /// <param name="dressesOutside">Whether a facade is written: <see cref="Exterior.DressesWalls"/> by default.</param>
+    public ThemePlanner(CastleDecorWriter decor, Zones zones, ILinkCache cache, Showroom showroom, Func<string, bool> meshExists, int elements = Themes.Elements, bool? dressesOutside = null)
     {
         (this.decor, this.zones, this.cache, this.showroom, this.meshExists, this.elements) = (decor, zones, cache, showroom, meshExists, elements);
+        this.dressesOutside = dressesOutside ?? Exterior.DressesWalls;
     }
+
+    /// <summary>The records that the themes borrow from.</summary>
+    public ILinkCache Masters => cache;
 
     /// <summary>Every light of each zone that some element of some theme relights: an element that relights a zone relights all of them.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<CastleDecorWriter.Lamp>> Lights { get; private set; } = new Dictionary<string, IReadOnlyList<CastleDecorWriter.Lamp>>();
+
+    /// <summary>Every wall of each zone that some element of some theme changes: a theme that dresses a zone copies all of them.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<CastleDecorWriter.Wall>> Walls { get; private set; } = new Dictionary<string, IReadOnlyList<CastleDecorWriter.Wall>>();
+
+    /// <summary>The models that make the walls, and their shapes.</summary>
+    public Shells Shells => decor.Shells;
+
+    /// <summary>True for a texture that the archives hold, or that the build of this mod makes.</summary>
+    /// <param name="texture">Path under textures.</param>
+    public bool Exists(string texture) => texture.StartsWith(OurTextures, StringComparison.OrdinalIgnoreCase) || meshExists(@"textures\" + texture);
+
+    /// <summary>Textures of this mod, made at build: the check of the built plugins looks for them, not this one.</summary>
+    const string OurTextures = @"BSC\";
+
+    /// <summary>What each shape of a wall wears under some palettes of a theme, by its number. Null for a shape that keeps its texture.</summary>
+    public IReadOnlyList<Themes.Skin> SkinsOf(Themes.Theme theme, IReadOnlyList<string> palettes, IStaticGetter wall)
+    {
+        var key = (theme.Key, string.Join("+", palettes), wall.FormKey);
+        if (dressed.TryGetValue(key, out var known)) return known;
+        string model = wall.Model.File.GivenPath;
+        var chosen = palettes.Select(p => theme.Palettes[p]).ToList();
+        return dressed[key] = Shells.Of(model).Select((shape, index) => TextureOf(wall, shape, index) is { Length: > 0 } texture ? Palettes.Find(chosen, CastleWorks.Shells.PathOf(model), texture) : null).ToList();
+    }
+
+    readonly Dictionary<(string Theme, string Palettes, FormKey Wall), IReadOnlyList<Themes.Skin>> dressed = new();
+    Dictionary<object, List<CastleDecorWriter.Thing>> hides;
+
+    /// The texture of a shape in the game: the one of the record when it has its own, else the model's. None when the record names a set that no
+    /// file holds: the one with which the game leaves a shape out (<see cref="NoTexture"/>), which must stay so.
+    string TextureOf(IStaticGetter wall, Shells.Shape shape, int index) =>
+        wall.Model.AlternateTextures?.FirstOrDefault(t => t.Index == index) is not { } own ? shape.Texture
+            : cache.TryResolve<ITextureSetGetter>(own.NewTexture.FormKey, out var skin) ? Path.GetFileNameWithoutExtension(skin.Diffuse?.GivenPath) ?? shape.Texture : "";
+
+    /// <summary><c>NullTextureSet</c>, which the program of the game makes itself: Skyrim.esm has no record of it. The castle's gate block leaves out a door
+    /// of its model with it.</summary>
+    public static readonly FormKey NoTexture = FormKey.Factory("000028:Skyrim.esm");
 
     /// <exception cref="InvalidOperationException">Lists every refusal.</exception>
     public IReadOnlyList<ThemePlan> Plan(IReadOnlyList<Themes.Theme> themes)
     {
         problems.Clear();
+        dressed.Clear();
         CheckPrices(themes);
+        // Before the walls: one that an element hides alone is no longer a wall of its zone.
+        hides = themes.SelectMany(t => t.Elements.Select(e => (Element: e, Things: HidesOf($"{t.Key}.{e.Key}", e)))).ToDictionary(h => (object)h.Element, h => h.Things, ReferenceEqualityComparer.Instance);
+        decor.LeaveOut(hides.Values.SelectMany(h => h).Select(h => h.Reference.FormKey));
         var plans = themes.Select(t => new ThemePlan(t, t.Elements.Select(e => Plan(t, e)).ToList())).ToList();
         Lights = plans.SelectMany(t => t.Elements).SelectMany(e => e.Relights).Select(r => r.Light).DistinctBy(l => l.FormKey)
             .GroupBy(l => l.Zone).ToDictionary(g => g.Key, g => (IReadOnlyList<CastleDecorWriter.Lamp>)g.OrderBy(l => l.FormKey.ID).ToList());
+        Walls = plans.SelectMany(t => t.Elements.SelectMany(e => e.Shells).SelectMany(s => decor.WallsIn(s.Zone).Where(w => SkinsOf(t.Theme, s.PalettesOf(w), w.Base).Any(k => k != null))))
+            .DistinctBy(w => w.FormKey).GroupBy(w => w.Zone).ToDictionary(g => g.Key, g => (IReadOnlyList<CastleDecorWriter.Wall>)g.OrderBy(w => w.FormKey.ToString(), StringComparer.Ordinal).ToList());
         foreach (var plan in plans)
         {
             CheckTheme(plan);
+            CheckPalettes(plan);
             CheckShowroom(plan.Theme);
         }
         if (problems.Count > 0) throw new InvalidOperationException($"the themes are refused:\n  {string.Join("\n  ", problems)}");
@@ -77,7 +150,8 @@ sealed class ThemePlanner
         foreach (var theme in themes)
         {
             if (theme.Elements.Length != elements) Refuse(theme.Key, $"has {theme.Elements.Length} elements, not {elements}");
-            if (theme.Elements.Length > showroom.Stands.Length) Refuse(theme.Key, $"has more elements than the showroom has stands ({showroom.Stands.Length})");
+            // The audit refuses an element without a stand: this only lets the themes be worked on before the showroom has them all.
+            if (theme.Elements.Length > showroom.Stands.Length) Tell($"theme {theme.Key}: the showroom has {showroom.Stands.Length} stands for {theme.Elements.Length} elements");
             foreach (var element in theme.Elements.Where(e => e.Price is < Themes.LowestPrice or > Themes.HighestPrice || e.Price % Themes.PriceStep != 0))
                 Refuse($"{theme.Key}.{element.Key}", $"costs {element.Price}: a price is a multiple of {Themes.PriceStep} from {Themes.LowestPrice} to {Themes.HighestPrice}");
         }
@@ -85,6 +159,34 @@ sealed class ThemePlanner
         double mean = themes.Average(t => t.Elements.Sum(e => (double)e.Price));
         foreach (var theme in themes.Where(t => Math.Abs(t.Elements.Sum(e => e.Price) - mean) > mean * Themes.TotalSpread))
             Refuse(theme.Key, $"costs {theme.Elements.Sum(e => e.Price)} in all, more than {Themes.TotalSpread * 100:0}% from the mean of the themes, {mean:F0}");
+    }
+
+    /// <summary>The textures that the palettes give exist, and what they name is worn somewhere in the castle: a name mistyped would change nothing
+    /// without a word.</summary>
+    void CheckPalettes(ThemePlan plan)
+    {
+        foreach (var (name, families) in plan.Theme.Palettes)
+        {
+            string at = $"{plan.Theme.Key}, palette {name}";
+            foreach (var (family, skins) in families)
+            {
+                var models = Shells.Models.Where(m => Palettes.Matches(family, m)).ToList();
+                if (models.Count == 0) Refuse(at, $"{family} matches no model of the walls (layouts/shells.json)");
+                var worn = models.SelectMany(m => Shells.Of(m)).Select(s => s.Texture).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                foreach (var (old, skin) in skins)
+                {
+                    if (models.Count > 0 && old != Palettes.Any && !worn.Contains(old)) Refuse(at, $"{family}: no shape wears {old}");
+                    if (skin == null) continue;
+                    foreach (string path in new[] { skin.Diffuse, skin.Normal ?? ShellWriter.Beside(skin.Diffuse, "_n"), skin.Environment, skin.Mask, skin.Glow }.Where(p => p != null && !Exists(p)))
+                        Refuse(at, $"{old}: no archive holds textures\\{path}");
+                }
+            }
+        }
+        foreach (var twice in plan.Elements.SelectMany(e => e.Shells.Select(s => (s.Zone, e.Element.Key))).GroupBy(s => s.Zone).Where(g => g.Count() > 1))
+            Refuse(plan.Theme.Key, $"dresses the walls of {twice.Key} twice: {string.Join(", ", twice.Select(t => t.Key))}");
+        foreach (var element in plan.Elements)
+            foreach (var shell in element.Shells.Where(s => !Walls.ContainsKey(s.Zone)))
+                Refuse($"{plan.Theme.Key}.{element.Element.Key}", $"changes nothing on the walls of {shell.Zone}");
     }
 
     void CheckTheme(ThemePlan plan)
@@ -99,6 +201,9 @@ sealed class ThemePlanner
         foreach (var clash in styles.GroupBy(s => (s.Kind, s.Zone)).Where(g => g.Select(s => (s.Style, s.Key)).Distinct().Count() > 1))
             Refuse(theme, $"shows two family styles of {clash.Key.Kind} in {clash.Key.Zone}: {string.Join(", ", clash.Select(s => $"{s.Style} ({s.Key})").Distinct())}");
 
+        foreach (var element in plan.Elements)
+            foreach (var thing in element.Hides.Where(h => Lights.TryGetValue(h.Zone, out var lights) && lights.Any(l => l.FormKey == h.Reference.FormKey)))
+                Refuse($"{theme}.{element.Element.Key}", $"hides {thing.Reference.FormKey}, a light that a theme relights: every theme that relights {thing.Zone} takes it out already");
         foreach (var twice in plan.Elements.SelectMany(e => e.Relights.Select(r => (r.Light, e.Element.Key))).GroupBy(r => r.Light.FormKey).Where(g => g.Count() > 1))
             Refuse(theme, $"relights {twice.Key} twice: {string.Join(", ", twice.Select(t => t.Key))}");
         foreach (var element in plan.Elements)
@@ -139,6 +244,13 @@ sealed class ThemePlanner
         var relights = Relight(at, element.Relight, except);
         var pieces = element.Pieces.Select(p => Place(at, p)).Where(p => p != null).ToList();
 
+        var shells = Gathered(at, element.Reshell.SelectMany(rule => rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Inside(at, z, except)).Distinct().Select(z => new Reshelled(z, rule.Palettes, rule))))
+            .Concat(Outside(element.Facade)).ToList();
+        foreach (var bare in shells.Where(s => decor.WallsIn(s.Zone).Count == 0)) Refuse(at, $"dresses the walls of {bare.Zone}, which has none");
+
+        var airs = element.Atmosphere.SelectMany(rule => AirsOf(at, rule, except)).ToList();
+        foreach (var twice in airs.GroupBy(a => a.Cell).Where(g => g.Count() > 1)) Refuse(at, $"gives {twice.Key} two atmospheres: fog and light belong to the whole cell");
+
         var replaces = new List<Fixture>();
         foreach (string text in element.Replaces)
         {
@@ -149,20 +261,109 @@ sealed class ThemePlanner
                 Refuse(at, $"{text}: \"replaces\" names fixtures only, Fixture[.Built|.Common]@<zones>");
                 continue;
             }
-            var hidden = decor.Fixtures.Keys.Where(f => f.Part != FixturePart.Lights && selector.Styles.Contains(f.Part.ToString()) && inZones.Contains(f.Zone)).ToList();
+            var hidden = decor.Fixtures.Keys.Where(f => f.Part < FixturePart.Lights && selector.Styles.Contains(f.Part.ToString()) && inZones.Contains(f.Zone)).ToList();
             if (hidden.Count == 0) Refuse(at, $"{text} matches no chandelier");
             replaces.AddRange(hidden);
         }
         var chandeliers = carries.Where(g => g.Kind == Chandeliers).Select(g => g.Zone).Concat(restyles.Where(c => c.Original.Piece.Kind.IsFixture).Select(c => c.Original.Piece.Zone));
         replaces.AddRange(chandeliers.Select(z => new Fixture(FixturePart.Built, z)).Where(decor.Fixtures.ContainsKey));
         replaces.AddRange(relights.Select(r => new Fixture(FixturePart.Lights, r.Light.Zone)));
+        replaces.AddRange(shells.Select(s => new Fixture(FixturePart.Shell, s.Zone)));
+        replaces.AddRange(hides[element].Select(h => h.Fixture));
         replaces = replaces.Distinct().OrderBy(f => f.Name, StringComparer.Ordinal).ToList();
 
         CheckPosts(at, carries, restyles);
-        var inside = pieces.Select(p => p.Zone).Concat(carries.Select(g => g.Zone)).Concat(restyles.Select(c => c.Original.Piece.Zone)).Concat(relights.Select(r => r.Light.Zone))
-            .Distinct().OrderBy(z => z, StringComparer.Ordinal).ToList();
-        return new ElementPlan(element, carries.OrderBy(g => g.Name, StringComparer.Ordinal).ToList(), replaces, restyles, relights, pieces, inside,
-            NeedsOf(inside.Select(z => zones[z].Section)));
+        var inside = pieces.Select(p => p.Zone).Concat(carries.Select(g => g.Zone)).Concat(restyles.Select(c => c.Original.Piece.Zone)).Concat(relights.Select(r => r.Light.Zone)).Concat(shells.Select(s => s.Zone))
+            .Concat(airs.SelectMany(a => ThemedIn(a.Cell))).Concat(hides[element].Select(h => h.Zone)).Distinct().OrderBy(z => z, StringComparer.Ordinal).ToList();
+        return new ElementPlan(element, carries.OrderBy(g => g.Name, StringComparer.Ordinal).ToList(), replaces, restyles, relights, pieces, shells, airs, inside,
+            NeedsOf(inside.Select(z => zones[z].Section)), hides[element]);
+    }
+
+    /// <summary>The things of the bare castle that an element hides. Refused: what somebody uses or takes, ground and walls that keep people in, what holds
+    /// such a thing up, and what a script, a quest or another reference looks for.</summary>
+    List<CastleDecorWriter.Thing> HidesOf(string at, Themes.Element element)
+    {
+        var found = new List<CastleDecorWriter.Thing>();
+        foreach (string text in element.Hides)
+            if (!FormKey.TryFactory(text, out var key)) Refuse(at, $"hides \"{text}\", which is not a FormKey");
+            else if (found.Any(t => t.Reference.FormKey == key)) Refuse(at, $"hides {key} twice");
+            else if (decor.Find(key) is not { } thing) Refuse(at, $"hides {key}, which stands in no room that the themes decorate");
+            else if (WhyNotHidden(thing) is { } reason) Refuse(at, $"hides {key} ({thing.Base.EditorID}) of {thing.Zone}: {reason}");
+            else found.Add(thing);
+        return found;
+    }
+
+    string WhyNotHidden(CastleDecorWriter.Thing thing)
+    {
+        const int Persistent = 0x400;
+        if (!thing.IsFree) return "it already follows a marker, or the rooms decide it. A layer that no element carries stays away by itself, and \"replaces\" takes a chandelier";
+        if (!Ground.IsScenery(thing.Base)) return "only a STAT, MSTT, SOUN or LIGH may go: somebody uses the rest";
+        if ((thing.Reference.MajorRecordFlagsRaw & Persistent) != 0 || decor.IsLinked(thing.Reference.FormKey)) return "a script, a quest or another reference looks for it";
+        if (thing.Base is IStaticGetter wall && Shells.Of(wall.Model?.File.GivenPath) != null && decor.IsWalked(thing)) return "people walk on it, or along it";
+        return thing.Base is IStaticGetter && decor.HeldBy(thing) is { } held ? $"{held.Reference.FormKey} ({held.Base.EditorID}) stands on it" : null;
+    }
+
+    /// <summary>The zones of a reshell. What names many zones at once leaves out the outside, which only a facade dresses.</summary>
+    IEnumerable<string> Inside(string at, string expression, ISet<string> except)
+    {
+        var found = Expand(at, expression, except) ?? [];
+        var inside = found.Where(z => zones[z].Cell != Exterior.World).ToList();
+        if (inside.Count == 0 && found.Count > 0) Refuse(at, $"dresses {expression}, which lies outside: only the \"facade\" of {Themes.FacadeElement} does, all at once");
+        return inside;
+    }
+
+    /// <summary>Every zone outside: one purchase changes them all.</summary>
+    IEnumerable<Reshelled> Outside(Themes.FacadeRule facade)
+    {
+        if (facade == null) return [];
+        if (!dressesOutside)
+        {
+            Tell("the facades of the themes are left out: Exterior.DressesWalls is off");
+            return [];
+        }
+        return ThemedIn(Exterior.World).Select(z => new Reshelled(z, facade.Palettes));
+    }
+
+    /// <summary>One shell per zone, with the coats of all the rules that name it: the limited ones in the order of the file, then the one that takes the
+    /// rest. A coat that is left no wall is refused: a height mistyped would change nothing without a word.</summary>
+    List<Reshelled> Gathered(string at, IEnumerable<Reshelled> rules)
+    {
+        var shells = rules.GroupBy(s => s.Zone).Select(g => new Reshelled(g.Key, g.SelectMany(s => s.Coats).OrderBy(c => c.Limits?.IsLimited != true).ToList())).ToList();
+        foreach (var shell in shells.Where(s => s.Coats.Count > 1 || s.Coats[0].Limits?.IsLimited == true))
+        {
+            if (shell.Coats.Count(c => c.Limits?.IsLimited != true) > 1)
+            {
+                Refuse(at, $"dresses the walls of {shell.Zone} twice: only one of its rules may be without limits");
+                continue;
+            }
+            var used = decor.WallsIn(shell.Zone).Select(shell.CoatOf).ToHashSet<Coat>(ReferenceEqualityComparer.Instance);
+            foreach (var idle in shell.Coats.Where(c => !used.Contains(c))) Refuse(at, $"{string.Join("+", idle.Palettes)}: its limits leave it no wall of {shell.Zone}");
+        }
+        return shells;
+    }
+
+    IEnumerable<string> ThemedIn(string cell) => zones.All.Where(z => z.Cell == cell && z.Themed).Select(z => z.Key);
+
+    /// <summary>One air per cell of the rule. The rule must name every themed zone of the cell: they all change.</summary>
+    List<RoomAir> AirsOf(string at, Themes.AirRule rule, ISet<string> except)
+    {
+        FormKey? light = null;
+        if (rule.Template != null)
+        {
+            if (!FormKey.TryFactory(rule.Template, out var key) || !cache.TryResolve<ILightingTemplateGetter>(key, out _)) Refuse(at, $"\"{rule.Template}\" is no lighting template (LGTM) of the masters");
+            else light = key;
+        }
+        var named = rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Expand(at, z, except) ?? []).Distinct().ToList();
+        var airs = new List<RoomAir>();
+        foreach (string cell in named.Select(z => zones[z].Cell).Distinct())
+        {
+            var forgotten = ThemedIn(cell).Except(named).ToList();
+            var record = decor.CellOf(cell);
+            if (forgotten.Count > 0) Refuse(at, $"changes the atmosphere of {cell} and leaves out {string.Join(", ", forgotten)}: fog and light belong to the whole cell");
+            else if (!record.Flags.HasFlag(Cell.Flag.IsInteriorCell) || record.Flags.HasFlag(Cell.Flag.ShowSky)) Refuse(at, $"changes the atmosphere of {cell}, where the sky shows: the weather decides there");
+            else airs.Add(new(cell, rule.Fog, light));
+        }
+        return airs;
     }
 
     /// <summary>What an element needs, from the sections of its zones (null for a zone open from the start): nothing when some of it can be
@@ -304,27 +505,53 @@ sealed class ThemePlanner
         return null;
     }
 
+    /// <summary>A zone that another branch makes and that the zones do not have yet: what names it is left out, and told once.</summary>
+    bool IsAwaited(string zone)
+    {
+        if (!Themes.AwaitedZones.Contains(zone) || zones.Contains(zone)) return false;
+        Tell($"the zone {zone} does not exist yet: what the themes put there is left out");
+        return true;
+    }
+
+    void Tell(string note)
+    {
+        if (told.Add(note)) Console.WriteLine($"themes: {note}");
+    }
+
+    /// <returns>Null for a piece that is refused, or whose zone is awaited.</returns>
     NewPiece Place(string at, Themes.Piece piece)
     {
         string where = $"{at}, piece {piece.Key}";
         if (piece.Patch != null) Refuse(where, "belongs to an optional patch: this delivery ships none");
         Base(where, piece.Base);
-        if (!zones.Cells.Contains(piece.Cell))
+        if (piece.Zone != null && IsAwaited(piece.Zone)) return null;
+        if (piece.Zone != null && !zones.Contains(piece.Zone))
         {
-            Refuse(where, $"stands in {piece.Cell}, which has no zone");
+            Refuse(where, $"stands in {piece.Zone}, which is not a zone");
             return null;
         }
-        string zone = zones.Of(piece.Cell, new P3Float(piece.At[0], piece.At[1], piece.At[2]));
+        string cell = piece.Zone != null ? zones[piece.Zone].Cell : piece.Cell;
+        if (!zones.Cells.Contains(cell))
+        {
+            Refuse(where, $"stands in {cell}, which has no zone");
+            return null;
+        }
+        string zone = zones.Of(cell, new P3Float(piece.At[0], piece.At[1], piece.At[2]));
+        if (piece.Zone != null && zone != piece.Zone)
+        {
+            Refuse(where, $"stands in {zone}, not in {piece.Zone}");
+            return null;
+        }
         if (!zones[zone].Themed)
         {
             Refuse(where, $"stands in {zone}, which no theme decorates");
             return null;
         }
-        return new NewPiece(piece, zone);
+        return new NewPiece(piece, cell, zone);
     }
 
-    /// <summary>The base of a piece: a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold. Null, and a
-    /// refusal, otherwise.</summary>
+    /// <summary>The base of a piece: a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold. Null, and
+    /// a refusal, otherwise.</summary>
     FormKey Base(string at, string text)
     {
         if (PluginBuilder.IsMesh(text))
@@ -344,14 +571,14 @@ sealed class ThemePlanner
         }
         switch (record)
         {
-            case IStaticGetter or IMoveableStaticGetter or ILightGetter:
+            case IStaticGetter or IMoveableStaticGetter or ILightGetter or ISoundMarkerGetter:
             case ITreeGetter { Ingredient.IsNull: true }:
                 return key;
             case IFurnitureGetter or IContainerGetter or IActivatorGetter or IDoorGetter or IFloraGetter or ITreeGetter:
                 Refuse(at, $"{key} ({record.EditorID}) is something the player uses: a piece is only looked at");
                 return FormKey.Null;
             default:
-                Refuse(at, $"{key} ({record.EditorID}) is not a STAT, MSTT, LIGH or TREE");
+                Refuse(at, $"{key} ({record.EditorID}) is not a STAT, MSTT, LIGH, SOUN or TREE");
                 return FormKey.Null;
         }
     }

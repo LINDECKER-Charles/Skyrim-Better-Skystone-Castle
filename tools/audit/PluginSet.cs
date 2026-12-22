@@ -23,7 +23,9 @@ sealed class PluginSet : IDisposable
         Castle = masters.SingleOrDefault(m => m.ModKey.Name == CastleName) ?? throw new InvalidOperationException($"{CastleName}.esp is missing");
         Links = masters.Concat(ours).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         Records = Main.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
-        Followers = Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.EnableParent != null).ToLookup(r => r.EnableParent.Reference.FormKey);
+        var onShow = Main.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == ShowroomChecks.Cell)
+            .SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(p => p.FormKey).ToHashSet();
+        Followers = Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.EnableParent != null && !onShow.Contains(r.FormKey)).ToLookup(r => r.EnableParent.Reference.FormKey);
     }
 
     public IReadOnlyList<ISkyrimModGetter> Masters { get; }
@@ -39,7 +41,8 @@ sealed class PluginSet : IDisposable
     /// <summary>Records of the main plugin.</summary>
     public IReadOnlyDictionary<FormKey, IMajorRecordGetter> Records { get; }
 
-    /// <summary>References of the main plugin, by the reference that shows or hides them.</summary>
+    /// <summary>References of the main plugin, by the reference that shows or hides them. Without those of the showroom: what a stand shows of
+    /// an element is no part of the castle (<see cref="StandChecks"/>).</summary>
     public ILookup<FormKey, IPlacedObjectGetter> Followers { get; }
 
     /// <param name="keys">Main file of the FormIDs of the works, or null.</param>
@@ -71,7 +74,7 @@ sealed class PluginSet : IDisposable
         foreach (var file in mods.OfType<IDisposable>()) file.Dispose();
     }
 
-    static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);
+    public static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);
 
     /// Each plugin after its masters.
     static List<ISkyrimModGetter> LoadOrder(Dictionary<ModKey, ISkyrimModGetter> mods)

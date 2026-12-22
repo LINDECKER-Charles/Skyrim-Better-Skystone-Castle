@@ -1,0 +1,7 @@
+{
+  "imports": [
+    {"model": "stone_fire_pit/stone_fire_pit_2k.gltf", "skin": "Own", "height": 26, "triangles": 3900, "fallback": "architecture/windhelm/whfirepit01"}
+  ],
+  "hulls": 1,
+  "material": "Stone"
+}

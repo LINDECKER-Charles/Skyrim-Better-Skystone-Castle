@@ -409,6 +409,104 @@
       "sample": [
         {"key": "planter", "base": "89BDD8:SkystoneCastle.esp", "at": [-45, -10, 63.6], "turn": [0, 0, 0], "scale": 0.5}
       ]
+    },
+    {
+      "key": "HallShell",
+      "title": "Brass of the great hall",
+      "price": 8000,
+      "text": "Walls of Dwemer stone, plated floors and piers of brass in the throne room, the nave, the entrance and the stairs.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "DiningShell",
+      "title": "Refectories of the Deep Elves",
+      "price": 6000,
+      "text": "The dining hall, the library, the kitchen, the pool and the guest rooms in stone and brass.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ChambersShell",
+      "title": "Quarters of the tonal architect",
+      "price": 5000,
+      "text": "Brass and carved stone in the private chambers and in the hall of the company.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ArmsShell",
+      "title": "Animunculory",
+      "price": 6000,
+      "text": "The forge, the galleries of arms and the deep armory as a workshop of automatons.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "UnderShell",
+      "title": "Depths of Blackreach",
+      "price": 5000,
+      "text": "The Underkeep in the stone, the brass and the pale glow of Blackreach.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "GroundsShell",
+      "title": "Engine houses",
+      "price": 5000,
+      "text": "The garden, the guardhouse, the stables and the gatehouse as the machine rooms of a city.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "HallsShell",
+      "title": "Great works",
+      "price": 8000,
+      "text": "The Collection Hall, the crafting wing and the VIP Quarters plated in stone and brass.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Atmosphere",
+      "title": "Steam and machinery",
+      "price": 4000,
+      "text": "Steam from the walls, a cold blue haze, and the beat of the machines.",
+      "atmosphere": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Courtyard",
+      "title": "Court of engines",
+      "price": 6000,
+      "text": "Machines, pipes and blue lamps in the courtyard and before the gate.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Skyline",
+      "title": "Beacons of the Deep Elves",
+      "price": 8000,
+      "text": "Brass spires and blue beacons on the towers and along the road, seen from afar.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
     }
   ]
 }

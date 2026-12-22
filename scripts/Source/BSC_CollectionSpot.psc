@@ -37,10 +37,30 @@ Function Prepare()
 		BSC_Hall.Freeze(Self)
 		Int Load = Loads
 		If Glazed != Load && BSC_Glass.Glaze(Self)
+			HideShapes()
 			Glazed = Load
 		EndIf
 	EndWhile
 	Preparing = False
+EndFunction
+
+; What cannot turn to glass. The list of the collection hangs on the marker of its chest, not on a property: a save made before it holds
+; no value for it. The list is new to that save too, and may not have its script yet.
+Function HideShapes()
+	ObjectReference Marker = Vault.GetLinkedRef()
+	If !Marker || !Marker.GetLinkedRef()
+		Return
+	EndIf
+	BSC_HiddenShapes List = Marker.GetLinkedRef() as BSC_HiddenShapes
+	Int Tries = 10
+	While !List && Tries > 0
+		Utility.Wait(0.5)
+		List = Marker.GetLinkedRef() as BSC_HiddenShapes
+		Tries -= 1
+	EndWhile
+	If List
+		List.HideIn(Self)
+	EndIf
 EndFunction
 
 Event OnActivate(ObjectReference akActionRef)

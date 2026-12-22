@@ -1,0 +1,25 @@
+FormKey: 0301F4:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersArmsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The forge, the galleries of arms and the deep armory in the stone and timber of the Companions.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Halls of the hunt
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

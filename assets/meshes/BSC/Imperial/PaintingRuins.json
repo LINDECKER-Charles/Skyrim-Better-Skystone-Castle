@@ -1,0 +1,8 @@
+{
+  "imports": [
+    {"model": "fancy_picture_frame_02/fancy_picture_frame_02_2k.gltf", "skin": "OwnMetal", "height": 94.31, "at": [0, -6.4, 0], "triangles": 3000, "turn": [0, 90, 0], "only": ["fancy_picture_frame_02"], "without": ["fancy_picture_frame_02_canvas"], "fallback": "clutter/weaponrack/wrplaque01"}
+  ],
+  "flats": [
+    {"corners": [[-36.8, -1.6, 18], [36.8, -1.6, 18], [36.8, -1.6, 76.4], [-36.8, -1.6, 76.4]], "skin": "PaintingRuins", "fit": true}
+  ]
+}

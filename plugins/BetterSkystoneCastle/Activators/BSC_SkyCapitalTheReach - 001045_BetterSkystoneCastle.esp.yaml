@@ -1,0 +1,29 @@
+FormKey: 001045:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalTheReach
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 001063:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0B09FE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -71, -53, -50
+  Second: 71, 53, 202
+Name:
+  TargetLanguage: English
+  Value: Markarth
+Model:
+  File: BSC\Sky\CapitalTheReach.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

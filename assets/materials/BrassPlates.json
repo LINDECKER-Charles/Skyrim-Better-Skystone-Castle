@@ -1,0 +1,11 @@
+{
+  "colour": "MetalPlates002/MetalPlates002_2K-JPG_Color.jpg",
+  "normal": "MetalPlates002/MetalPlates002_2K-JPG_NormalDX.jpg",
+  "roughness": "MetalPlates002/MetalPlates002_2K-JPG_Roughness.jpg",
+  "metalness": "MetalPlates002/MetalPlates002_2K-JPG_Metalness.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tint": [1.35, 1.02, 0.55],
+  "tile": 192,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 1
+}

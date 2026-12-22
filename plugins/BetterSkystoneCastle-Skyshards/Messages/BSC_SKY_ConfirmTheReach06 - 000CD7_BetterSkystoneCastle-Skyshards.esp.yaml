@@ -1,0 +1,18 @@
+FormKey: 000CD7:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_ConfirmTheReach06
+Description:
+  TargetLanguage: English
+  Value: The stars can carry me to the Skyshard near Broken Tower Redoubt at once. Shall I go?
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Travel
+- Text:
+    TargetLanguage: English
+    Value: Stay

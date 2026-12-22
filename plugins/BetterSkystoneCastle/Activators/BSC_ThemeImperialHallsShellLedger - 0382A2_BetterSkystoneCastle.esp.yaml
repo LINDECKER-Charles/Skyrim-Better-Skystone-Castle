@@ -1,0 +1,13 @@
+FormKey: 0382A2:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialHallsShellLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Halls of the Divines
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

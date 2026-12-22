@@ -15,6 +15,8 @@ public sealed class ScriptSourcesTests : IDisposable
     {
         File.WriteAllText(Path.Combine(folder, "Base.psc"), "ScriptName Base Extends ObjectReference\r\nInt Property Price Auto\r\nInt Property Kind = 3 AutoReadOnly Hidden\r\nint property chosen = 0 auto hidden\r\n");
         File.WriteAllText(Path.Combine(folder, "Shop.psc"), "scriptname Shop extends Base\n{Comment}\nObjectReference[] Property Doors Auto\n{Which doors.}\nInt Counter = 0\nForm A = Game.GetFormFromFile(0x7992C1, \"Castle.esp\")\nForm B = Game.GetFormFromFile(0x000800, PluginName())\n");
+        File.WriteAllText(Path.Combine(folder, "Other.psc"), "ScriptName Other Extends Quest\r\n; Optional.\r\nString Function Name() Global\r\n\tReturn \"Other.esp\"\r\nEndFunction\r\n"
+            + "Spell A = Game.GetFormFromFile(0x000801, Name()) as Spell\r\nForm B = Game.GetFormFromFile(0x000802, other.name())\r\nForm C = Game.GetFormFromFile(0x000803, Unknown())\r\n");
         sources = new ScriptSources(folder);
     }
 
@@ -42,6 +44,10 @@ public sealed class ScriptSourcesTests : IDisposable
         var (script, record) = Assert.Single(sources.Lookups);
         Assert.Equal(("Shop", "7992C1:Castle.esp"), (script, record.ToString()));
     }
+
+    [Fact]
+    public void Records_of_a_plugin_named_by_a_function_are_looked_up_with_their_type() =>
+        Assert.Equal(new[] { ("Other", "000801:Other.esp", "Spell"), ("Other", "000802:Other.esp", "Form") }, sources.OptionalLookups.Select(l => (l.Script, l.Record.ToString(), l.Type)));
 
     [Fact]
     public void A_script_without_a_file_is_unknown() => Assert.False(sources.Knows("ObjectReference"));
@@ -112,6 +118,24 @@ public sealed class ThemeScriptTests
             Directory.GetFiles(Repository.Scripts, "*.psc").Where(f => File.ReadAllText(f).Contains(literal, StringComparison.OrdinalIgnoreCase)).Select(Path.GetFileName));
     }
 
+    /// <summary>The only place that takes walls away comes after the wait for those that replace them, and only when they stand: otherwise the player
+    /// falls through the floor.</summary>
+    [Fact]
+    public void Walls_go_only_once_the_new_ones_stand()
+    {
+        var controller = Text(ThemeStates.ControllerScript);
+        var gone = Assert.Single(Regex.Matches(controller, @"Toggle\(All, Walls, Was, Wanted, False, True\b"));
+        Assert.Matches(new Regex(@"Toggle\(All, Walls, Was, Wanted, True, True\b[\s\S]+Bool Ready = Shells\.WaitFor\([^\r\n]*\s+If Run != \w+\s+Return[^\r\n]*\s+ElseIf Ready\s+$"), controller[..gone.Index]);
+    }
+
+    /// <summary>A new instance has nothing to repair: it would cycle hundreds of markers in a new game.</summary>
+    [Fact]
+    public void A_new_controller_starts_at_the_version_of_the_script()
+    {
+        var controller = Text(ThemeStates.ControllerScript);
+        Assert.Equal(Regex.Match(controller, @"^Int Property Version = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
+    }
+
     /// <summary>The pages of the configuration menu are literals that must equal the titles of the theme files, in order.</summary>
     [Fact]
     public void The_menu_pages_are_the_theme_titles()
@@ -120,7 +144,7 @@ public sealed class ThemeScriptTests
         var pages = Regex.Matches(menu, @"^String Property Theme(\d)Page = ""([^""]*)"" AutoReadOnly Hidden\s*$", RegexOptions.Multiline)
             .ToDictionary(m => int.Parse(m.Groups[1].Value), m => m.Groups[2].Value);
         Assert.Equal(Themes.ReadAll().Select(t => (t.Number, t.Title)), pages.Select(p => (p.Key, p.Value)).OrderBy(p => p.Key));
-        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 5\b"), menu);
+        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 6\b"), menu);
         Assert.Contains("Pages = new String[7]", menu);
         foreach (var number in pages.Keys) Assert.Contains($"Pages[{number + 3}] = Theme{number}Page", menu);
     }

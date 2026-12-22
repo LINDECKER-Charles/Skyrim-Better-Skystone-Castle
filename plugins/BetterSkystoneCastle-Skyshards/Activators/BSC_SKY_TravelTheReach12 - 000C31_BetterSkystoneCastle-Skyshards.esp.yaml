@@ -1,0 +1,38 @@
+FormKey: 000C31:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_TravelTheReach12
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_ShardTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbsorbedShards
+      Object: 00080A:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 000D09:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 000C9D:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotFoundMessage
+      Object: 000BE0:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shard
+      Object: 000924:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -30, -114
+  Second: 30, 30, 30
+Name:
+  TargetLanguage: English
+  Value: Skyshard near Bard's Leap Summit
+Model:
+  File: BSC\Sky\ShardTheReach.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

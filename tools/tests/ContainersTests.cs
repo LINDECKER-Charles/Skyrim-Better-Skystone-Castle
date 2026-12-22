@@ -176,6 +176,41 @@ public sealed class ContainersTests : IDisposable
     }
 
     [Fact]
+    public void A_ramp_carries_the_player_along_a_slope()
+    {
+        // Climbs 30 over 40, towards +y.
+        var mesh = Written(new(new[] { new Part("table", P(0, 0, 0)) }, [], Ramps: [new Ramp(P(5, 0, 10), P(5, 40, 40), 20, 8)]));
+        var up = new Vector3(0, -.6f, .8f);
+        Assert.Equal(12 * 3, mesh.Collision.Count);
+        var top = mesh.Collision.Chunk(3).Where(t => t.All(p => Vector3.Dot(p - new Vector3(5, 0, 10), up) > -Skin)).SelectMany(t => t).ToList();
+        Assert.Equal(2 * 3, top.Count);
+        AssertNear(new(-5, 0, 10), Solid.Bounds(top).Low, 2 * Skin);
+        AssertNear(new(15, 40, 40), Solid.Bounds(top).High, 2 * Skin);
+        Assert.All(mesh.Collision, p => Assert.InRange(Vector3.Dot(p - new Vector3(5, 0, 10), up), -8 - Skin, Skin));
+    }
+
+    [Theory]
+    [InlineData("""{ "from": [0, 0, 0], "to": [0, 0, 40], "width": 20, "depth": 8 }""", "goes somewhere")]
+    [InlineData("""{ "from": [0, 0], "to": [0, 9, 40], "width": 20, "depth": 8 }""", "two points")]
+    [InlineData("""{ "from": [0, 0, 0], "to": [0, 9, 40], "depth": 8 }""", "a width")]
+    public void A_ramp_that_leads_nowhere_is_refused(string ramp, string reason)
+    {
+        string file = Path.Combine(folder, "ramp.json");
+        File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0] }], "ramps": [{{ramp}}] }""");
+        Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+    }
+
+    [Fact]
+    public void Flats_of_the_same_texture_make_one_shape()
+    {
+        WriteTexture(@"textures\wood.dds", @"textures\wood_n.dds");
+        Flat Square(float x, string texture) => new([P(x, 0, 0), P(x + 10, 0, 0), P(x + 10, 0, 10), P(x, 0, 10)], texture);
+        using var nif = Read(Written(new(Flats: [Square(0, "stone"), Square(20, "wood"), Square(40, "stone")])));
+        Assert.Equal(new[] { 2 * 3, 4 * 3 }, nif.GetShapes().Select(s => Corners(nif, s).Count).Order());
+        Assert.Equal(50, nif.GetShapes().SelectMany(s => Corners(nif, s)).Max(p => p.X), 2);
+    }
+
+    [Fact]
     public void The_texture_is_laid_upright_from_the_offset()
     {
         var flat = new Flat(new[] { P(0, 0, 0), P(128, 0, 0), P(128, 0, 64), P(0, 0, 64) }, "stone", Tile: 128, Offset: new[] { 0.25f, 0.5f });
@@ -198,6 +233,7 @@ public sealed class ContainersTests : IDisposable
     [InlineData("""{ "glows": [{ "texture": "map", "size": [10] }] }""")]
     [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "uv": [0, 0, 1] }] }""")]
     [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "cutout": 300 }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "skin": "MarbleWhite", "glass": { "opacity": 0.4, "reflection": "cubemaps/shinyglass_e" } }] }""")]
     public void A_faulty_flat_or_glow_is_refused(string text)
     {
         string file = Path.Combine(folder, "faulty.json");
@@ -272,6 +308,40 @@ public sealed class ContainersTests : IDisposable
         string file = Path.Combine(folder, "faulty.json");
         File.WriteAllText(file, text);
         Assert.ThrowsAny<Exception>(() => TextureRecipe.Load(file));
+    }
+
+    /// BSC_Glass copies this material. It is the one of the wayshrine water used before, except for a light of its own that no animation of the shape brings back.
+    [Fact]
+    public void The_glass_template_is_the_wayshrine_water_without_a_light()
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Glass", "GlassTemplate.json"));
+        foreach (var flat in recipe.Flats) WriteTexture(flat.ColourPath, flat.NormalsPath, flat.Glass.ReflectionPath);
+        var mesh = Written(recipe);
+        Assert.Empty(mesh.Collision);
+        using var nif = Read(mesh);
+        var shape = Assert.Single(nif.GetShapes());
+        Assert.Equal("Flat 0", shape.name.get()); // BSC_GlassTemplate gives its texture to that name
+        var shader = Lighting(nif, shape);
+        Assert.Equal(1u, shader.GetShaderType());
+        Assert.Equal(0.42f, shader.alpha, 3);
+        Assert.Equal(1, shader.environmentMapScale);
+        Assert.Equal((0x82400380u, 0x8001u), (shader.shaderFlags1, shader.shaderFlags2)); // one-sided, depth written
+        Assert.Equal((3.4388f, 3.4388f), (MathF.Round(shader.uvScale.u, 4), MathF.Round(shader.uvScale.v, 4)));
+        Assert.Equal((0f, 0f, 0f, 0f), (shader.emissiveColor.x, shader.emissiveColor.y, shader.emissiveColor.z, shader.emissiveMultiple));
+        Assert.Equal(@"textures\cubemaps\shinyglass_e.dds", nif.GetTexturePathByIndex(shape, 4));
+        Assert.True(shape.HasNormals());
+    }
+
+    [Theory]
+    [InlineData("""{ "opacity": 1, "reflection": "stone" }""")]
+    [InlineData("""{ "opacity": 0, "reflection": "stone" }""")]
+    [InlineData("""{ "opacity": 0.5 }""")]
+    [InlineData("""{ "opacity": 0.5, "reflection": "stone", "repeat": 0 }""")]
+    public void A_faulty_glass_is_refused(string glass)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, """{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "texture": "stone", "glass": GLASS }] }""".Replace("GLASS", glass));
+        Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
     }
 
     /// The end of a column of the Collection Hall (SERuinsRmPartition01Endcap01) has a plinth that the walls it ends (SERuinsRmWall01,
@@ -365,7 +435,9 @@ public sealed class ContainersTests : IDisposable
         }
     }
 
-    void WriteModel(string name, params (string Name, Vector3 Low, Vector3 High)[] shapes)
+    void WriteModel(string name, params (string Name, Vector3 Low, Vector3 High)[] shapes) => WriteModel(folder, name, shapes);
+
+    internal static void WriteModel(string folder, string name, params (string Name, Vector3 Low, Vector3 High)[] shapes)
     {
         using var nif = new NifFile();
         nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);

@@ -1,0 +1,12 @@
+FormKey: 030328:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_da13vinegiantcluster01
+ObjectBounds:
+  First: -41, -36, -190
+  Second: 40, 53, 231
+Model:
+  File: clutter\quest\da13vinegiantcluster01.nif
+  AlternateTextures:
+  - Name: DA13VineGiantCluster01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

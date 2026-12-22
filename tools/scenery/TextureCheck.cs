@@ -10,6 +10,24 @@ static class TextureCheck
 {
     public sealed record Result(int Checked, IReadOnlyList<string> Skipped, IReadOnlyList<string> Problems);
 
+    /// <summary>The texture sets of a plugin: every file they name is there, of the game, of the castle or of our build. Nothing else would say so: the
+    /// game draws a missing texture in purple, or a flat wall.</summary>
+    /// <param name="exists">True for a path under textures\ that some archive or folder has.</param>
+    public static Result Files(ISkyrimModGetter plugin, Func<string, bool> exists)
+    {
+        var sets = plugin.TextureSets.ToList();
+        var problems = sets.SelectMany(s => new[] { s.Diffuse, s.NormalOrGloss, s.EnvironmentMaskOrSubsurfaceTint, s.GlowOrDetailMap, s.Height, s.Environment, s.Multilayer, s.BacklightMaskOrSpecular }
+            .Where(t => t != null).Select(t => TexturePath(t.GivenPath)).Distinct().Where(t => !exists(t)).Select(t => $"{s.EditorID} ({s.FormKey}): {t} is in no archive nor folder")).ToList();
+        return new(sets.Count, [], problems);
+    }
+
+    /// <summary>A texture as the files are looked up: under textures, in lower case.</summary>
+    public static string TexturePath(string texture)
+    {
+        string path = texture.Replace('/', '\\').ToLowerInvariant();
+        return path.StartsWith(@"textures\") ? path : @"textures\" + path;
+    }
+
     /// <param name="ours">Our plugins.</param>
     /// <param name="shapes">Numbered shapes of a model, by its path under meshes\, or null when no plugin has it.</param>
     public static Result Run(IEnumerable<ISkyrimModGetter> ours, Func<string, IReadOnlyList<string>> shapes)
@@ -23,7 +41,8 @@ static class TextureCheck
             string path = GameFiles.ModelPath(model.File.GivenPath);
             if (shapes(path) is not { } order)
             {
-                skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
+                if (GameFiles.IsOurs(path)) problems.Add($"{label}: {path} is not built, tools/build.ps1 makes it");
+                else skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
                 continue;
             }
             count++;

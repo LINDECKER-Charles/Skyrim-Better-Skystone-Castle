@@ -16,12 +16,15 @@ enum BoxLayer : uint
 
     /// <summary>L_NAVCUT: the way of the people of the castle, not the player.</summary>
     Path = 49,
+
+    /// <summary>L_INVISIBLE_WALL: people, the player and what they throw. The camera and the light go through it.</summary>
+    Wall = 27,
 }
 
 /// <summary>Creates the records of the works in the main plugin. Knows nothing of what is for sale.</summary>
 sealed class PluginBuilder
 {
-    const uint PersistentFlag = 0x400;
+    public const uint PersistentFlag = 0x400;
     const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
@@ -49,8 +52,14 @@ sealed class PluginBuilder
     readonly Dictionary<string, FormKey> owned;
     readonly Dictionary<string, FormKey> statics;
     readonly HashSet<FormKey> taken;
+    readonly Lazy<Exterior> outside;
+    readonly Ways ways;
+    readonly Lazy<Sizes> sizes;
 
-    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
+    /// <param name="zones">Tell what stands outside from what is seen from afar. The ones of <c>zones.json</c> by default.</param>
+    /// <param name="solids">The room that the pieces of the themes take. The ones of <c>solids.json</c> by default.</param>
+    /// <param name="sizes">The bounds of the models that no record gives. The ones of <c>sizes.json</c> by default.</param>
+    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null, Sizes sizes = null)
     {
         this.mod = mod;
         this.keys = keys;
@@ -60,15 +69,21 @@ sealed class PluginBuilder
         hidden = new();
         owned = new();
         statics = new(StringComparer.OrdinalIgnoreCase);
+        this.sizes = new(() => sizes ?? Sizes.Read());
+        outside = new(() => new Exterior(zones ?? Layout.Zones(), BaseOf));
+        ways = new(masters, BaseOf, solids == null ? null : () => solids);
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
+    /// A record of the masters, or a static of this plugin.
+    IMajorRecordGetter BaseOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
+
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
     {
-        (mod, masters, cells, taken, hidden, owned, statics, allFree, tooPoor) =
-            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.allFree, main.tooPoor);
+        (mod, masters, cells, taken, hidden, owned, statics, outside, ways, sizes, allFree, tooPoor) =
+            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.ways, main.sizes, main.allFree, main.tooPoor);
         keys = scope;
     }
 
@@ -83,7 +98,20 @@ sealed class PluginBuilder
 
     public ModKey ModKey => mod.ModKey;
 
-    public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
+    /// <summary>Every record written so far.</summary>
+    public IEnumerable<IMajorRecordGetter> Records => mod.EnumerateMajorRecords();
+
+    /// <summary>The plugin as written so far.</summary>
+    public ISkyrimModGetter Written => mod;
+
+    /// <summary>A record of the masters, null when there is none.</summary>
+    public IMajorRecordGetter OfMasters(FormKey key) => masters.TryResolve<IMajorRecordGetter>(key, out var record) ? record : null;
+
+    /// <summary>A cell that the plugin holds, or the persistent cell of the world under the name of <see cref="Exterior.World"/>.</summary>
+    public Cell OwnCell(string editorId) => editorId == Exterior.World ? CellOf(Exterior.PersistentCell) : cells.Values.Single(c => c.EditorID == editorId);
+
+    /// <summary>True when the plugin holds a cell of that EditorID: its own, or its version of one of the castle.</summary>
+    public bool Holds(string editorId) => cells.Values.Any(c => c.EditorID == editorId);
 
     /// <summary>New room, lit and heard like another one of this mod.</summary>
     public Cell AddCell(string name, string editorId, string title, Cell like)
@@ -114,6 +142,9 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <inheritdoc cref="FormKeyStore.Fixed"/>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
+
     /// <summary>Record of the masters.</summary>
     public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
 
@@ -128,18 +159,25 @@ sealed class PluginBuilder
         return record;
     }
 
-    public FormKey Global(string name, string editorId, short value = 0)
+    public FormKey Global(string name, string editorId, short value = 0) => Global(keys[name], editorId, value);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey Global(FormKey key, string editorId, short value = 0)
     {
-        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
+        var global = new GlobalShort(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
         mod.Globals.Add(global);
         return global.FormKey;
     }
 
     /// <summary>A list that a script reads: what may grow from one version to the next goes into one, never into an array property, which a
     /// save keeps as it was.</summary>
-    public FormKey FormList(string name, string editorId, IEnumerable<FormKey> items)
+    public FormKey FormList(string name, string editorId, IEnumerable<FormKey> items) => FormList(keys["flst:" + name], editorId, items);
+
+    /// <inheritdoc cref="FormList(string, string, IEnumerable{FormKey})"/>
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
+    public FormKey FormList(FormKey key, string editorId, IEnumerable<FormKey> items)
     {
-        var list = new FormList(keys["flst:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId };
+        var list = new FormList(key, SkyrimRelease.SkyrimSE) { EditorID = editorId };
         foreach (var item in items) list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
         mod.FormLists.Add(list);
         return list.FormKey;
@@ -210,12 +248,52 @@ sealed class PluginBuilder
     /// <param name="persistent">Needed by what a script property or an enable parent points to, and by everything placed outside.</param>
     public PlacedObject Place(Cell cell, string name, FormKey piece, P3Float position, P3Float rotation, float scale = 1,
         string editorId = null, bool persistent = false, bool disabled = false) =>
-        Place(cell, keys[name], piece, position, rotation, scale, editorId, persistent, disabled);
+        cell.FormKey == Exterior.PersistentCell && !persistent ? PlaceOutside(name, piece, position, rotation, scale, editorId, disabled)
+            : Place(cell, keys[name], piece, position, rotation, scale, editorId, persistent, disabled);
+
+    /// <summary>Outside, where the piece stands decides of its cell and of how far it is seen (<see cref="Exterior.KeepingOf"/>).</summary>
+    PlacedObject PlaceOutside(string name, FormKey piece, P3Float position, P3Float rotation, float scale, string editorId, bool disabled)
+    {
+        var keeping = outside.Value.KeepingOf(piece, position, rotation, scale);
+        var home = CellOf(keeping == Exterior.Keeping.Temporary ? Exterior.CastleCells[Exterior.GridOf(position)] : Exterior.PersistentCell);
+        var placed = Place(home, keys[name], piece, position, rotation, scale, editorId, keeping != Exterior.Keeping.Temporary, disabled);
+        if (keeping == Exterior.Keeping.Far) placed.MajorRecordFlagsRaw |= Exterior.FullLod;
+        ways.AddOutside(this, name, placed);
+        return placed;
+    }
+
+    /// <summary>A copy of something the castle placed outside, on the very same spot, in the same kind of cell and seen from as far. Nothing walks around
+    /// it: the navigation meshes were made for the original.</summary>
+    /// <param name="piece">Its base: the one of the original, or the same with other textures.</param>
+    /// <param name="persistent">Persistent even if the original is not.</param>
+    public PlacedObject PlaceTwin(string name, FormKey piece, IPlacedObjectGetter original, bool persistent)
+    {
+        const int Kept = (int)PersistentFlag | Exterior.FullLod | Exterior.VisibleWhenDistant;
+        var at = original.Placement;
+        persistent |= (original.MajorRecordFlagsRaw & (int)PersistentFlag) != 0 || !Exterior.CastleCells.ContainsKey(Exterior.GridOf(at.Position));
+        var twin = Place(CellOf(persistent ? Exterior.PersistentCell : Exterior.CastleCells[Exterior.GridOf(at.Position)]), keys[name], piece, at.Position, at.Rotation, original.Scale ?? 1, persistent: persistent);
+        twin.MajorRecordFlagsRaw |= original.MajorRecordFlagsRaw & Kept;
+        return twin;
+    }
+
+    /// <summary>A piece of a theme that people walk around while it shows, when it stands on a floor of the castle (<see cref="Ways"/>). Those
+    /// placed outside are known already.</summary>
+    public void Bypass(Cell room, string name, PlacedObject piece)
+    {
+        if (room.FormKey != Exterior.PersistentCell && room.FormKey.ModKey != mod.ModKey) ways.Add(this, name, room, piece);
+    }
+
+    /// <summary>To call once everything is placed and follows its marker (<see cref="Ways.Cut"/>).</summary>
+    public (int Inside, int Outside) CutWays() => ways.Cut();
+
+    /// <inheritdoc cref="Ways.Unmeasured"/>
+    public IReadOnlyCollection<string> Unmeasured => ways.Unmeasured;
 
     /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
     public PlacedObject Place(Cell cell, FormKey key, FormKey piece, P3Float position, P3Float rotation, float scale = 1,
         string editorId = null, bool persistent = false, bool disabled = false)
     {
+        if (cell.FormKey == Exterior.PersistentCell && !persistent) throw new InvalidOperationException($"{key}: only persistent references live in the persistent cell of the world");
         var placed = new PlacedObject(key, SkyrimRelease.SkyrimSE)
         {
             EditorID = editorId, Placement = new Placement { Position = position, Rotation = rotation },
@@ -238,7 +316,7 @@ sealed class PluginBuilder
     }
 
     /// <summary>Object of the masters, or a mesh that none of them uses as mere scenery. A mesh becomes one static per scope: a theme never
-    /// leans on a record of another one, so each can change alone.</summary>
+    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>).</summary>
     public FormKey BaseOf(Layout.Piece piece)
     {
         if (!IsMesh(piece.Base)) return piece.Object;
@@ -246,7 +324,7 @@ sealed class PluginBuilder
         if (statics.TryGetValue(scoped, out var known)) return known;
         string name = Path.GetFileNameWithoutExtension(piece.Base);
         string editorId = "BSC_Static_" + (keys.Theme is { } theme ? theme + "_" : "") + name;
-        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base } }).FormKey;
+        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base }, ObjectBounds = sizes.Value.Of(piece.Base) ?? new() }).FormKey;
     }
 
     /// <summary>True for the path of a model rather than a FormKey.</summary>
@@ -295,6 +373,11 @@ sealed class PluginBuilder
     /// <param name="at">Middle of the box.</param>
     public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
         PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
+
+    /// <summary>Stops people and the player where nothing shows it: along a drop. The base game has such boxes.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject Wall(Cell cell, string name, P3Float at, P3Float size) =>
+        PlaceBox(cell, name, CollisionMarker, at, size, 0, BoxLayer.Wall);
 
     /// <summary>Box without a model: what the player walks into, or what stops someone.</summary>
     /// <param name="at">Middle of the box.</param>
