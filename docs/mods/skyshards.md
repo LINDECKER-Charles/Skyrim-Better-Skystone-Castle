@@ -44,12 +44,12 @@
   apart. One that would stand inside the landmark of a capital floats above its roof.
 - The crystals are on the collision layer of the flowers of the game (`L_NONCOLLIDABLE`): the crosshair meets them, people walk through them.
 - A Skyshard is named after the nearest place that the map of the game names, never by the riddle of the mod, which is its author's text.
-- **Landings.** The player never lands on the Skyshard, which is gone once absorbed, nor on the map markers of the mod, disabled by default and
-  sometimes on a slope. The patch has 108 markers of its own (`BSC_SKY_Landing...`), in the persistent cell of Tamriel, 75 to 380 units from their
+- **Landings.** The player never lands on the Skyshard, which is gone once absorbed, nor on the map markers of the mod, which
+  start disabled. The patch has 108 markers of its own (`BSC_SKY_Landing...`), in the persistent cell of Tamriel, 80 to 380 units from their
   Skyshard. Each one was chosen on the navigation mesh of the base game and its DLC, or on the ledge of the Skyshard where nobody walks, then checked with rays
-  against the land and the collision of what stands there: ground under the feet, room for the body and for the star, out of the water, the Skyshard in
+  against the land and the collision of what stands there: land or a static that no quest hides under the feet, room for the body and for the star, out of the water, the Skyshard in
   view (all but that near Pinewatch, hidden by a rock). A mod that changes the land there is not taken into account.
-- The capitals lead to the arrival markers of the game, never to its map markers: that of Dawnstar has no ground under it.
+- The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
 - The preview of the Collection Hall lights every crystal; only those in the list of absorbed Skyshards travel.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
 - The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones and its text by FormID (`BSC_SKY_Zones`,
@@ -65,7 +65,7 @@
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
 - The room keeps what the player asked for in the save: a save made in the lit room, porch included, loads lit.
 - Not seen in game yet: only drawn by our own renderer. Unchecked: the brightness of the lights with the image space of the room, pointing at the crystals,
-  every journey and landing, the star of the way back, the followers on both ways,
+  every journey and landing, the star of the way back, the followers on the way out (nothing of ours brings them along on the way back),
   the porch light and the timing of the lighting. Also to check: a map refreshed right after the room lights up reads the state of its marker, which the game may
   not have switched yet.
 - The author asks not to extract the BSA of the mod: this patch does not need it.
