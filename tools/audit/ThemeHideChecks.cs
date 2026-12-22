@@ -17,7 +17,9 @@ static class ThemeHideChecks
         if (markers.Count == 0) return;
         var report = themes.Report;
         var replaced = themes.Members.SelectMany(m => m.Element.Replaces).ToHashSet();
-        foreach (var idle in markers.Where(m => !replaced.Contains(m))) report.Problem($"{themes.Name(idle)} is replaced by no element: what follows it would never go");
+        // A thing that a delivered theme hid keeps its marker, though no theme hides it any more.
+        var delivered = themes.Rules.Delivered.Select(g => new FormKey(themes.Plugins.Main.ModKey, g.Id)).ToHashSet();
+        foreach (var idle in markers.Where(m => !replaced.Contains(m) && !delivered.Contains(m))) report.Problem($"{themes.Name(idle)} is replaced by no element: what follows it would never go");
         foreach (var marker in markers.Where(m => themes.Plugins.Followers[m].Count() != 1)) report.Problem($"{themes.Name(marker)} has {themes.Plugins.Followers[marker].Count()} followers, not the one thing it hides");
 
         var things = markers.SelectMany(m => themes.Plugins.Followers[m]).ToDictionary(t => t.FormKey);

@@ -7,11 +7,14 @@ using Part = CastleWorks.CastleDecor.FixturePart;
 
 namespace CastleAudit;
 
-/// <summary>A save made while a theme dressed the walls again loads on solid ground, and gets the castle back: what <see cref="Delivered"/> names is shown
-/// by a marker again, no theme can take the castle's own walls away, and until they are back a spare wall stands on the spot of each, without any
+/// <summary>A save made while a theme dressed the walls again loads on solid ground, and gets the castle back: what <see cref="Delivered"/> names keeps the
+/// marker that shows it again, no theme can take the castle's own walls away, and until they are back a spare wall stands on the spot of each, without any
 /// script.</summary>
 static class ThemeShellChecks
 {
+    /// <summary>What the rooms take out of the castle follows it: it is never on.</summary>
+    const string Gone = "BSC_GoneMarker";
+
     const float SameSpot = .01f, SameTurn = .0001f;
     const int Far = Exterior.FullLod | Exterior.VisibleWhenDistant;
 
@@ -31,7 +34,7 @@ static class ThemeShellChecks
         }
         CheckNames(themes);
         CheckScript(themes);
-        CheckWayOut(themes);
+        CheckWaysOut(themes);
     }
 
     /// The controller, and any other script, turns off what it finds in its lists.
@@ -47,25 +50,37 @@ static class ThemeShellChecks
     static string Owner(ThemeContext themes, IFormListGetter list) =>
         themes.Members.FirstOrDefault(m => m.Script.One("Carries") == list.FormKey || m.Script.One("Replaces") == list.FormKey)?.ToString() ?? list.EditorID;
 
-    /// The marker is on in a save that hid the reference: a wall by <c>BSC_ThemeShells</c>, the rest by the controller.
+    /// A reference whose marker was off when a save was made keeps a disabled state of its own there. Cut from that marker, or given to another, it stays hidden for ever: nothing else
+    /// tells it to show. And the marker itself must be one that a script turns on when no theme needs it off.
     static void CheckDelivered(ThemeContext themes)
     {
+        var plugins = themes.Plugins;
+        var applied = themes.ControllerList("Markers").Concat(themes.ControllerList("IdleLayers")).ToHashSet();
         var fixtures = themes.ControllerList("Fixtures").ToHashSet();
-        foreach (var (name, references) in themes.Rules.Delivered)
+        var gone = plugins.Main.EnumerateMajorRecords<IPlacedObjectGetter>().Where(p => p.EditorID == Gone).Select(p => p.FormKey).ToHashSet();
+        foreach (var group in themes.Rules.Delivered)
         {
-            var (part, zone) = Delivered.Parse(name);
-            if (part == Part.Shell && !themes.States.Walls.Values.Contains(zone))
-                themes.Report.Problem($"{new Fixture(part, zone).EditorId} is gone: a save that turned it off keeps the walls of {zone} hidden");
-            foreach (var key in references)
+            var id = new FormKey(plugins.Main.ModKey, group.Id);
+            // Those of a mod that has no patch any more, and the pieces of ours that are no longer made, are in no save.
+            var left = group.References.Where(r => plugins.Links.TryResolve<IPlacedObjectGetter>(r, out _)).Select(r => plugins.Links.Resolve<IPlacedObjectGetter>(r)).ToList();
+            if (left.Count == 0 && group.Fixture?.Part != Part.Shell) continue;
+            if (!plugins.Records.TryGetValue(id, out var marker) || marker.EditorID != group.Marker)
+                themes.Report.Problem($"{group.Marker} is gone from {id}: a save that turned it off keeps the {left.Count} pieces behind it hidden");
+            else if (!(themes.States.Walls.ContainsKey(id) || applied.Contains(id) && (themes.States.Layers.ContainsKey(id) || fixtures.Contains(id))))
+                themes.Report.Problem($"nothing turns {group.Marker} on again: a save that turned it off keeps the {left.Count} pieces behind it hidden");
+            foreach (var placed in left)
             {
-                if (!themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(key, out var placed)) continue; // A piece of ours that is no longer made.
                 var parent = placed.EnableParent;
-                if (parent == null || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)) themes.Report.Problem($"{placed} of {name} follows no marker: a save that hid it never shows it again");
-                else if (part == Part.Shell && !themes.States.Walls.ContainsKey(parent.Reference.FormKey) && !fixtures.Contains(parent.Reference.FormKey) && themes.StartsOn(parent.Reference.FormKey))
-                    themes.Report.Problem($"{placed}, a wall of {zone}, follows {themes.Name(parent.Reference.FormKey)}: nothing turns that marker on in a save that hid the wall");
+                if (parent != null && (parent.Reference.FormKey == id && !parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) || gone.Contains(parent.Reference.FormKey)) || IsTakenOut(placed)) continue;
+                string problem = $"{placed} no longer follows {group.Marker}: a save that hid it with that marker never shows it again";
+                if (themes.Rules.Draft && placed.FormKey.ModKey != plugins.Main.ModKey && placed.FormKey.ModKey != plugins.Castle.ModKey) themes.Report.Note(problem + ". Run tools/supports.ps1");
+                else themes.Report.Problem(problem);
             }
         }
     }
+
+    /// The rooms take it away on purpose.
+    static bool IsTakenOut(IPlacedObjectGetter placed) => placed.EnableParent == null && ThemeContext.IsHidden(placed);
 
     static void CheckSpares(ThemeContext themes, string zone, IReadOnlyList<IPlacedObjectGetter> walls, IReadOnlyList<IPlacedObjectGetter> spares)
     {
@@ -109,7 +124,7 @@ static class ThemeShellChecks
             report.Problem($"{references.Count} references carry {ShellWriter.Script}: a save needs one to get its walls back");
             return;
         }
-        uint[] numbers = [ShellWriter.ReferenceId, ShellWriter.SparesId, ShellWriter.SpareWitnessesId, ShellWriter.WayOutId];
+        uint[] numbers = [ShellWriter.ReferenceId, ShellWriter.SparesId, ShellWriter.SpareWitnessesId, ShellWriter.WaysOutId];
         if (!themes.Plugins.Sources.LookedUpBy(ShellWriter.Script).Order().SequenceEqual(numbers) || references[0].FormKey.ID != ShellWriter.ReferenceId)
             report.Problem($"{ShellWriter.Script} does not look for its reference and its lists where the works put them");
         var script = references[0].Script(ShellWriter.Script);
@@ -141,11 +156,14 @@ static class ThemeShellChecks
     static IReadOnlyList<FormKey> Looked(ThemeContext themes, uint id) => themes.List(new FormKey(themes.Plugins.Main.ModKey, id));
 
     /// Whoever saved in the Deep Armory before it was built again must not stay there.
-    static void CheckWayOut(ThemeContext themes)
+    static void CheckWaysOut(ThemeContext themes)
     {
-        var rooms = themes.Plugins.Main.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID != null).ToList();
-        if (rooms.FirstOrDefault(c => c.EditorID == "BSC_DeepArmory") is not { } armory) return;
-        if (Looked(themes, ShellWriter.WayOutId) is not [var door, var way] || armory.Persistent.All(p => p.FormKey != door) || armory.Persistent.Any(p => p.FormKey == way) || !themes.Plugins.Records.ContainsKey(way))
-            themes.Report.Problem("BSC_DeepArmoryWay does not name the door of the Deep Armory and a marker outside it: a save made there would have no floor");
+        var ways = Looked(themes, ShellWriter.WaysOutId).Chunk(2).ToList();
+        foreach (string name in ShellWriter.Rebuilt)
+            if (themes.Plugins.Main.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == name) is { } room && room.Persistent.Any(IsDoor)
+                && ways.Count(w => w.Length == 2 && room.Persistent.Any(p => p.FormKey == w[0] && IsDoor(p)) && room.Persistent.All(p => p.FormKey != w[1]) && themes.Plugins.Records.ContainsKey(w[1])) != 1)
+                themes.Report.Problem($"BSC_WaysOut does not name the door of {name} and a marker outside it: a save made there would have no floor");
+
+        static bool IsDoor(IPlacedGetter placed) => placed is IPlacedObjectGetter { TeleportDestination: not null };
     }
 }

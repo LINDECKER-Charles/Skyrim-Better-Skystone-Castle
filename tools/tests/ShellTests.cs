@@ -78,7 +78,7 @@ public class ShellWriterTests
     public void What_no_theme_hides_any_more_follows_a_marker_that_stays_on()
     {
         var fixtures = States.Fixtures;
-        var kept = Assert.Single(fixtures, f => f.Value.Part == "Kept").Key;
+        var kept = Assert.Single(fixtures, f => f.Value.Part == "Hidden").Key;
         Assert.Equal([themes.WestLamp.FormKey], Following(kept).Select(p => p.FormKey));
         Assert.All(States.Judged, s => Assert.Contains(kept, States.On(s)));
         Assert.Contains(kept, castle.Main.FormLists.Single(l => l.EditorID == "BSC_ThemeStartsOn").Items.Select(i => i.FormKey));
@@ -92,9 +92,22 @@ public class ShellWriterTests
         var made = new MiniCastle();
         var without = made.AddThemes(MiniThemes.HuntersJson.Replace("\"relight\": [{\"to\": \"0C82C7:Skyrim.esm\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}]", "\"castle\": [\"Carpets@KeepEast\"]"));
         var states = ThemeStates.Read(made.Main);
-        Assert.DoesNotContain(states.Fixtures.Values, f => f.Part == "Lights");
-        var kept = states.Fixtures.Single(f => f.Value == new ThemeStates.Fixture("Kept", "KeepEast")).Key;
+        var kept = states.Fixtures.Single(f => f.Value == new ThemeStates.Fixture("Lights", "KeepEast")).Key;
+        Assert.All(states.Judged, s => Assert.Contains(kept, states.On(s)));
         Assert.Equal(without.EastLamps.Select(l => l.FormKey).Order(), made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == kept).Select(p => p.FormKey).Order());
+    }
+
+    /// <summary>One lamp of two is relit now: the other keeps its marker, goes off with the first, and shows as it is among the lights of the theme.</summary>
+    [Fact]
+    public void A_light_that_a_theme_forgets_stays_lit()
+    {
+        var made = new MiniCastle();
+        var now = made.AddThemes(MiniThemes.HuntersJson.Replace("\"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"", $"\"refs\": [\"{themes.EastLamps[0].FormKey}\"]"));
+        var placed = made.Main.EnumerateMajorRecords<PlacedObject>().ToList();
+        var lights = ThemeStates.Read(made.Main).Fixtures.Single(f => f.Value.Part == "Lights").Key;
+        Assert.Equal(now.EastLamps.Select(l => l.FormKey).Order(), placed.Where(p => p.EnableParent?.Reference.FormKey == lights).Select(p => p.FormKey).Order());
+        var twin = Assert.Single(placed, p => p.FormKey.ModKey == made.Main.ModKey && p.Placement.Position == now.EastLamps[1].Placement.Position && p.Base.FormKey == MiniThemes.Lamp);
+        Assert.StartsWith("BSC_ThemeHunters", placed.Single(p => p.FormKey == twin.EnableParent.Reference.FormKey).EditorID);
     }
 
     /// <summary>The list that the game's castle is written from: every zone that was delivered, and nothing named twice.</summary>
@@ -102,10 +115,14 @@ public class ShellWriterTests
     public void The_delivered_list_names_each_reference_once()
     {
         var delivered = Delivered.Read();
-        Assert.Equal((32, 24, 7), (delivered.Keys.Count(k => k.StartsWith("Shell@")), delivered.Keys.Count(k => k.StartsWith("Lights@")), delivered.Keys.Count(k => k.StartsWith("Hidden@"))));
-        Assert.Distinct(delivered.Values.SelectMany(r => r));
+        int Of(string start) => delivered.Count(g => g.Marker.StartsWith(start));
+        Assert.Equal((32, 24, 7, 414), (Of("BSC_Shell_"), Of("BSC_Lights_"), Of("BSC_Hidden_"), delivered.Count));
+        Assert.Distinct(delivered.SelectMany(g => g.References));
+        Assert.Distinct(delivered.Select(g => g.Id));
         var zones = Layout.Zones();
-        Assert.All(delivered.Keys, k => Assert.True(zones.Contains(Delivered.Parse(k).Zone)));
+        Assert.All(delivered.Where(g => g.Fixture != null), g => Assert.True(zones.Contains(g.Fixture.Value.Zone) && g.Fixture.Value.EditorId == g.Marker));
+        // The pedestals of the six collections hold their cups, eggs and dolls.
+        Assert.Equal(291, delivered.Single(g => g.Marker == "BSC_Shell_CollectionHall").References.Count(r => r.ModKey.Name.StartsWith("BetterSkystoneCastle-")));
     }
 }
 
@@ -121,6 +138,17 @@ public class HiddenThingTests
 
     PlacedObject Floor => themes.Floors[0];
 
+    /// <summary>A lamp that a save holds as put out with the lights of its room would never come back with a marker of its own.</summary>
+    [Fact]
+    public void A_thing_hidden_before_with_another_marker_is_refused()
+    {
+        var lamp = themes.WestLamp;
+        var hiding = Themes.Parse(Hiding(lamp));
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([hiding, themes.Themes[1]], [new("BSC_Lights_KeepWest", 0, [lamp.FormKey])]));
+        Assert.Contains("which a save may hold as hidden behind BSC_Lights_KeepWest", refused.Message);
+        themes.Planner.Plan([hiding, themes.Themes[1]]);
+    }
+
     static string Hiding(params IPlacedObjectGetter[] things) => MiniThemes.HuntersJson.Replace(Banners, $"{Banners} \"hides\": [{string.Join(", ", things.Select(t => $"\"{t.FormKey}\""))}],");
 
     /// <summary>A thing follows its own marker, which the element replaces; the bare castle shows it, and no other thing goes with it.</summary>
@@ -128,7 +156,7 @@ public class HiddenThingTests
     public void A_thing_goes_with_its_own_marker()
     {
         var made = new MiniCastle();
-        made.AddThemes(Hiding(Floor, themes.WestLamp));
+        made.AddThemes(Hiding(Floor, themes.WestLamp), hidden: false);
         var states = ThemeStates.Read(made.Main);
         var hidden = states.Fixtures.Where(f => f.Value.Part == "Hidden").ToList();
         Assert.Equal(2, hidden.Count);
@@ -145,22 +173,16 @@ public class HiddenThingTests
         }
     }
 
-    /// <summary>A reference follows one marker: a wall that an element hides alone has its own, which the controller knows.</summary>
+    /// <summary>A reference follows one marker, and a wall that a save may hold as hidden keeps that of its walls.</summary>
     [Fact]
-    public void A_hidden_wall_no_longer_follows_the_walls_of_its_zone()
-    {
-        var made = new MiniCastle();
-        made.AddThemes(Hiding(Floor));
-        var states = ThemeStates.Read(made.Main);
-        Assert.Equal("Hidden", states.Fixtures[made.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == Floor.FormKey).EnableParent.Reference.FormKey].Part);
-        Assert.Equal(3, made.Main.EnumerateMajorRecords<PlacedObject>().Count(p => p.EnableParent?.Reference.FormKey == states.Spares.Single().Key));
-    }
+    public void A_wall_that_was_hidden_with_its_zone_is_not_hidden_alone() =>
+        Assert.Contains("behind BSC_Shell_KeepWest", Assert.Throws<InvalidOperationException>(() => new MiniCastle().AddThemes(Hiding(Floor))).Message);
 
     [Fact]
     public void Two_elements_may_hide_the_same_thing()
     {
         var made = new MiniCastle();
-        made.AddThemes(Hiding(Floor).Replace(Lights, $"{Lights} \"hides\": [\"{Floor.FormKey}\"],"));
+        made.AddThemes(Hiding(Floor).Replace(Lights, $"{Lights} \"hides\": [\"{Floor.FormKey}\"],"), hidden: false);
         var states = ThemeStates.Read(made.Main);
         var marker = Assert.Single(states.Fixtures, f => f.Value.Part == "Hidden").Key;
         Assert.All(states.Themes[0].Elements, e => Assert.Contains(marker, e.Replaces));

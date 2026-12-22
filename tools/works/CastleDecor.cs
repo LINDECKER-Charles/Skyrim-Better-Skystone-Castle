@@ -261,10 +261,9 @@ static class CastleDecor
         }
     }
 
-    /// <summary><see cref="Shell"/>, the castle's own walls, is no longer for a theme to hide: its markers stay for the saves that know them. Nothing hides
-    /// <see cref="Kept"/> either: what a delivered theme hid and no theme hides any more.</summary>
+    /// <summary><see cref="Shell"/>, the castle's own walls, is no longer for a theme to hide: its markers stay for the saves that know them.</summary>
     /// <remarks>Their FormIDs are given in this order: a new part goes last.</remarks>
-    public enum FixturePart { Built, Common, Lights, Shell, Hidden, Kept }
+    public enum FixturePart { Built, Common, Lights, Shell, Hidden }
 
     /// <summary>A marker that the bare castle shows and that an element may hide.</summary>
     /// <param name="Piece"><see cref="FixturePart.Hidden"/> only: the one reference that follows it. Themes hide different things of a room.</param>

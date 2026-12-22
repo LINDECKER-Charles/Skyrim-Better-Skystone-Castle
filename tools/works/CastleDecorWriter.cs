@@ -200,26 +200,26 @@ sealed class CastleDecorWriter
         return parent;
     }
 
-    /// <summary>What a delivered plugin put behind a marker that a theme could turn off follows such a marker still, or a save made then would leave it hidden
-    /// for good. The walls follow theirs, that the controller does not know; the lights and the things that no theme hides any more follow one that nothing
-    /// replaces, <see cref="FixturePart.Kept"/>. To call once every theme is written.</summary>
+    /// <summary>What a delivered plugin put behind a marker that a theme could turn off follows that marker still: in a save made while it was off, nothing else shows it
+    /// again. The walls follow theirs, that the controller does not know; the marker of lights or things that no theme hides any more is one that nothing replaces, hence
+    /// on. To call once every theme is written.</summary>
     /// <param name="delivered">As <see cref="Delivered.Read"/> gives it.</param>
     /// <returns>For each delivered zone, the marker of its walls and those that are still there.</returns>
-    public IReadOnlyList<Walled> Keep(IReadOnlyDictionary<string, FormKey[]> delivered)
+    public IReadOnlyList<Walled> Keep(IReadOnlyList<Delivered.Group> delivered)
     {
         var kept = new List<Walled>();
         var known = new Dictionary<FormKey, (IPlacedObjectGetter Placed, bool Ours, string Cell)>();
         foreach (var piece in zones.All.Select(z => z.Cell).Distinct().Where(c => c != Exterior.World).SelectMany(c => Around(c).Select(p => (p.Placed, p.Ours, Cell: c)))
             .Concat(Exterior.OwnReferences(castle).Select(p => (Placed: p, Ours: false, Cell: Exterior.World)))) known[piece.Placed.FormKey] = piece;
-        foreach (var (name, references) in delivered.OrderBy(d => d.Key, StringComparer.Ordinal))
+        foreach (var group in delivered.Where(g => g.Fixture != null).OrderBy(g => g.Fixture.Value.Name, StringComparer.Ordinal))
         {
-            var (part, zone) = Delivered.Parse(name);
-            var left = references.Where(known.ContainsKey).Select(r => known[r]).Where(p => p.Ours ? p.Placed.EnableParent == null : !plugin.IsTaken(p.Placed.FormKey)).ToList();
-            var fixture = new Fixture(part == FixturePart.Shell ? part : FixturePart.Kept, zone);
-            if (part != FixturePart.Shell && left.Count == 0) continue;
-            var parent = part == FixturePart.Shell ? marker(fixture.Key, fixture.EditorId, false).FormKey : Fixture(fixture, on: true);
+            var fixture = group.Fixture.Value;
+            bool walls = fixture.Part == FixturePart.Shell;
+            var left = group.References.Where(known.ContainsKey).Select(r => known[r]).Where(p => p.Ours ? p.Placed.EnableParent == null : !plugin.IsTaken(p.Placed.FormKey)).ToList();
+            if (!walls && left.Count == 0) continue;
+            var parent = walls ? marker(fixture.Key, fixture.EditorId, false).FormKey : Fixture(fixture, on: true);
             foreach (var piece in left) Follow(piece.Placed, parent, piece.Ours);
-            if (part == FixturePart.Shell) kept.Add(new(zone, parent, left.Select(p => new Wall(p.Placed, p.Cell)).ToList()));
+            if (walls) kept.Add(new(fixture.Zone, parent, left.Select(p => new Wall(p.Placed, p.Cell)).ToList()));
         }
         return kept;
 
