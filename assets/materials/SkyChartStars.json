@@ -1,0 +1,7 @@
+{
+  "colour": "CellariusChristian/cellarius-1660.jpg",
+  "roughness": 0.9,
+  "crop": [0.128, 0.05, 0.748, 0.89],
+  "fallback": "architecture/whiterun/wrcitybannerinside01",
+  "size": 1024
+}

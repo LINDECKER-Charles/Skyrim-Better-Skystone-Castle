@@ -1,0 +1,7 @@
+{
+  "colour": "cma_1987.65/1987.65.jpg",
+  "roughness": 0.5,
+  "crop": [0.04, 0.05, 0.92, 0.885],
+  "fallback": "architecture/whiterun/wrcitybannerinside01",
+  "size": 1024
+}

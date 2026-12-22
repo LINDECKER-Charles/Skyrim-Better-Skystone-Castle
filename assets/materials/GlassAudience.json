@@ -1,0 +1,9 @@
+{
+  "colour": "cma_1968.188.2/1968.188.2.jpg",
+  "roughness": 0.2,
+  "glow": "cma_1968.188.2/1968.188.2.jpg",
+  "crop": [0.045, 0.07, 0.915, 0.89],
+  "fallback": "architecture/whiterun/wrcitybannerinside01",
+  "size": 1024,
+  "glowStrength": 1.2
+}
