@@ -1,10 +1,13 @@
 # Crafting wing
 
-The **Skystone Crafting Wing** is a new area behind a door on the west wall of the Skystone Armory entrance. A central hall
+The **Skystone Crafting Wing** is a new area behind the double door at the back of the Skystone Armory, in the axis of its entrance. A central hall
 holds the sorting cart; six rooms around it each have their stations, their containers and a merchant. It replaces the
 [old workshop](#the-old-workshop) of the armory.
 
-The **door** is a `WinterholdLDoor01`, the family of the castle's exit door, set with its back flat against the smooth wall of the armory, its foot on the baseboard.
+The **door** is the load door of Castle Volkihar (`CasExFreeLgDoorLoad01`) in the wall made for it, under the arch where a fireplace stood.
+A large ruin brazier burns on each side and the castle's red shield hangs above, so that it is seen from the arrival point. Before, a
+small door stood on the west wall by the entrance: the bench of the castle is back there. In an older save, `BSC_Fixture` moves the
+door to its new place when the armory loads.
 The fireplace of the hub burns three log fires (`FXfireWithEmbersLogs01`), as the hall of Skystone Castle does; the braziers of the forge burn inside their bowl.
 The gold claws on Hearthfire pedestals are gone from the hub and the treasury. Not tested in game.
 
@@ -52,7 +55,7 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
   clearing the flag in the Creation Kit brings a station back, once the decor in its place is moved.
 - **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side.
 - **The three alcoves are walled up** (room `ArmoryWorkshop` of `tools/works/layouts/rooms.json`): closed wall tiles of the same
-  kit, a fireplace in the middle, the blue and red banners, posts and shields of the Dining Hall's north wall, sconces, and the
+  kit, the door of the wing in the middle, the blue and red banners, posts and shields of the Dining Hall's north wall, sconces, and the
   mage and Talos statues in front. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
   removed pieces, never deleted: the stations, three chests, a strong box, two satchels, soul gems and an iron helmet.
 - **Untouched**: the merchant Elyna. The sorting cart does not look into the castle's containers.
