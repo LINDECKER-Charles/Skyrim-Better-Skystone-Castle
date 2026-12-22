@@ -1,16 +1,16 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "armor/dragonscale/dragonscalebootsgo", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24},
+    {"mesh": "armor/dragonscale/dragonscalebootsgo", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.21},
     {"mesh": "armor/dragonscale/dragonscalegauntletsgo", "at": [-30.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.12},
-    {"mesh": "armor/dragonscale/dragonscalecuirassgo", "at": [-60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.28},
-    {"mesh": "armor/dragonscale/dragonscalehelmetgo", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.36},
-    {"mesh": "armor/dragonscale/dragonscaleshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.3},
-    {"mesh": "dlc01/armor/ivory/ivoryboots_gnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.36},
-    {"mesh": "dlc01/armor/ivory/ivorygauntlets_gnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.32},
-    {"mesh": "dlc01/armor/ivory/ivorycuirass_gnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.26},
-    {"mesh": "dlc01/armor/ivory/ivorycrown_gnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.51},
-    {"mesh": "dlc01/armor/auriel/aurielsshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.08}
+    {"mesh": "armor/dragonscale/dragonscalecuirassgo", "at": [-60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.24},
+    {"mesh": "armor/dragonscale/dragonscalehelmetgo", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.19},
+    {"mesh": "armor/dragonscale/dragonscaleshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.11},
+    {"mesh": "dlc01/armor/ivory/ivoryboots_gnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.21},
+    {"mesh": "dlc01/armor/ivory/ivorygauntlets_gnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.15},
+    {"mesh": "dlc01/armor/ivory/ivorycuirass_gnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.09},
+    {"mesh": "dlc01/armor/ivory/ivorycrown_gnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.17},
+    {"mesh": "dlc01/armor/auriel/aurielsshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.04}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 448], [-133, -66, 448]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

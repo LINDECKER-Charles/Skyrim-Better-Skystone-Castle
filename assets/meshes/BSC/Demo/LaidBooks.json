@@ -1,0 +1,7 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-26.0, -3.0, 3.0], "turn": [0, 0, 180], "scale": 0.95, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [26.0, -3.0, 3.0], "turn": [0, 0, 180], "scale": 0.95, "detail": 0.1}
+  ]
+}

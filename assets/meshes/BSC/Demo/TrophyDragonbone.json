@@ -1,9 +1,9 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.35, "detail": 0.05},
-    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.35, "detail": 0.05},
-    {"mesh": "armor/dragonbone/dragonboneshield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.22}
+    {"mesh": "dlc01/weapons/dragonbone/sword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.75, "without": ["Scb"], "detail": 0.08},
+    {"mesh": "dlc01/weapons/dragonbone/sword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.75, "without": ["Scb"], "detail": 0.08},
+    {"mesh": "armor/dragonbone/dragonboneshield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.24}
   ],
   "flats": [
     {"corners": [[-62, -10, 95], [62, -10, 95], [62, -10, 270], [-62, -10, 270]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

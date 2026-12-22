@@ -2,6 +2,7 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleAudit;
 
@@ -9,45 +10,59 @@ namespace CastleAudit;
 /// option of the menu. The places are read from the room, never from what the writer was given.</summary>
 static class ArmoryDemoChecks
 {
-    const string Script = "BSC_ArmoryDemo", Room = "BSC_DeepArmory", Markers = "BSC_ArmoryDemoMarkers", Racks = "BSC_ArmoryDemoRacks", Models = @"BSC\Demo\";
+    const string Script = "BSC_ArmoryDemo", Markers = "BSC_ArmoryDemoMarkers", Areas = "BSC_ArmoryDemoAreas", Models = @"BSC\Demo\";
     const int StartsDisabled = 0x800, Persistent = 0x400;
 
-    /// What the player activates on a weapon rack.
-    static readonly FormKey RackHandle = FormKey.Factory("06A4A4:Skyrim.esm");
+    /// <summary>Containers whose own model shows what they are for: they look full without a show piece. Any other one needs its own.</summary>
+    public static readonly IReadOnlySet<string> LookFull = new HashSet<string>
+    {
+        "BSC_DeepAmmo", "BSC_DeepBooks", "BSC_DeepBows", "BSC_DeepClothing", "BSC_DeepEnchantedArmor", "BSC_DeepEnchantedClothing",
+        "BSC_DeepEnchantedWeapons", "BSC_DeepGems", "BSC_DeepHeavyArmor", "BSC_DeepIngots", "BSC_DeepJewelry", "BSC_DeepLightArmor", "BSC_DeepMisc",
+        "BSC_DeepOneHanded", "BSC_DeepShields", "BSC_DeepSoulGems", "BSC_DeepStaves", "BSC_DeepTools", "BSC_DeepTwoHanded",
+    };
 
-    /// A show piece stands where its rack or its shelf does.
+    /// <summary>What the player fills by hand: the handles of a rack, of the three parts of a plaque, of a large case and of a dagger case, then a mannequin. And the
+    /// case that takes whatever is laid in it.</summary>
+    public static readonly IReadOnlySet<FormKey> Handles = new[] { "06A4A4", "0E49CB", "0E49C9", "0E49CD", "0E946D", "0D5081" }.Select(Vanilla).ToHashSet();
+    public static readonly FormKey Mannequin = Vanilla("089A85"), FlatCase = Vanilla("0C5892");
+
+    /// A show piece stands where its rack or its shelf does. On a mannequin, it stands where its feet do.
     const float Near = 1;
 
     public static void Run(PluginSet plugins, Report report)
     {
         // A plugin without the room has nothing to fill.
-        if (plugins.Main.EnumerateMajorRecords<ICellGetter>().SingleOrDefault(c => c.EditorID == Room) is not { } room) return;
+        if (plugins.Main.EnumerateMajorRecords<ICellGetter>().SingleOrDefault(c => c.EditorID == DisplayChecks.Furnished) is not { } room) return;
         var quests = plugins.Main.Quests.Where(q => q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == Script) == true).ToList();
         var lookedUp = plugins.Sources.LookedUpBy(Script);
         if (quests.Count != 1) report.Problem($"{quests.Count} quests carry {Script}, not one");
         foreach (var quest in quests.Where(q => !lookedUp.Contains(q.FormKey.ID))) report.Problem($"{quest} is not where {Script} looks for it");
 
-        var placed = room.Persistent.Concat(room.Temporary).OfType<IPlacedObjectGetter>().ToDictionary(r => r.FormKey);
+        var all = room.Persistent.Concat(room.Temporary).Where(p => !p.IsDeleted).ToList();
+        var objects = all.OfType<IPlacedObjectGetter>().ToDictionary(r => r.FormKey);
+        // What the player fills by hand, and what the script asks whether it is in use.
+        var filled = objects.Values.Where(r => Handles.Contains(r.Base.FormKey)).Select(r => (r.FormKey, At: r.Placement.Position))
+            .Concat(all.OfType<IPlacedNpcGetter>().Where(p => p.Base.FormKey == Mannequin).Select(p => (p.FormKey, At: p.Placement.Position))).ToDictionary(p => p.FormKey, p => p.At);
         var markers = ListOf(Markers);
-        var racks = ListOf(Racks);
-        var handles = placed.Values.Where(r => r.Base.FormKey == RackHandle).ToList();
+        var places = PlacesByArea();
         foreach (var marker in markers)
-            if (!placed.TryGetValue(marker, out var found)) report.Problem($"{Markers} lists {marker}, which is not in {Room}");
+            if (!objects.TryGetValue(marker, out var found)) report.Problem($"{Markers} lists {marker}, which is not in {DisplayChecks.Furnished}");
             else if ((found.MajorRecordFlagsRaw & StartsDisabled) == 0 || (found.MajorRecordFlagsRaw & Persistent) == 0 || found.EnableParent != null)
                 report.Problem($"{found}: a marker of {Script} starts disabled, stays loaded and follows nothing, or the room fills itself");
-        if (markers.Count != racks.Count + 1) report.Problem($"{Markers} holds {markers.Count} markers for {racks.Count} racks: one more is needed, for everything else");
+        if (!markers.Skip(1).ToHashSet().SetEquals(places.Select(p => p.Marker)) || markers.Count != places.Count + 1)
+            report.Problem($"{Markers} holds {markers.Count} markers, not one for everything else then the {places.Count} of {Areas}");
         if (markers.Distinct().Count() != markers.Count) report.Problem($"{Markers} lists a marker twice");
-        if (!racks.Order(Comparer<FormKey>.Create((a, b) => a.ID.CompareTo(b.ID))).SequenceEqual(handles.Select(h => h.FormKey).Order(Comparer<FormKey>.Create((a, b) => a.ID.CompareTo(b.ID)))))
-            report.Problem($"{Racks} lists {racks.Count} racks, but not exactly the {handles.Count} of {Room}");
-
+        if (places.Count != filled.Count || !places.Select(p => p.Place).ToHashSet().SetEquals(filled.Keys))
+            report.Problem($"{Areas} lists {places.Count} places, but not exactly the {filled.Count} racks and mannequins of {DisplayChecks.Furnished}");
+        foreach (var (place, marker) in places)
+            if (filled.TryGetValue(place, out var at)) CheckPlace(place.ToString(), at, marker);
         int own = 0;
-        for (int i = 0; i < racks.Count && i + 1 < markers.Count; i++)
-            if (placed.TryGetValue(racks[i], out var rack)) CheckPlace(rack, markers[i + 1]);
-        // A kind of container either stands empty, and each has a show piece, or shows what it holds by its own model, and none has.
-        foreach (var kind in placed.Values.Where(r => markers.Count > 0 && plugins.Links.TryResolve<IContainerGetter>(r.Base.FormKey, out _)).GroupBy(r => r.Base.FormKey))
-            if (kind.Any(c => ShownAt(c, markers[0]) > 0))
-                foreach (var shelf in kind) CheckPlace(shelf, markers[0]);
-            else own += kind.Count();
+        if (markers.Count > 0)
+            foreach (var piece in objects.Values)
+                if (piece.Base.FormKey == FlatCase) CheckPlace($"the flat case {piece}", piece.Placement.Position, markers[0]);
+                else if (!plugins.Links.TryResolve<IContainerGetter>(piece.Base.FormKey, out var container)) continue;
+                else if (LookFull.Contains(container.EditorID)) own++;
+                else CheckPlace($"{container.EditorID} {piece}", piece.Placement.Position, markers[0]);
 
         int shown = 0;
         foreach (var piece in markers.Distinct().SelectMany(m => plugins.Followers[m]))
@@ -61,7 +76,7 @@ static class ArmoryDemoChecks
         foreach (var stray in plugins.Records.Values.OfType<IPlacedObjectGetter>())
             if (plugins.Links.TryResolve<IStaticGetter>(stray.Base.FormKey, out var item) && IsShow(item) && (stray.EnableParent == null || !markers.Contains(stray.EnableParent.Reference.FormKey)))
                 report.Problem($"{stray} is a show piece that no marker of {Script} hides");
-        report.Note($"{shown} show pieces in the Deep Armory, {racks.Count} of them on racks; {own} containers show what they hold by themselves");
+        report.Note($"{shown} show pieces in the Deep Armory, {places.Count} of them on racks and mannequins; {own} containers look full by themselves");
 
         IReadOnlyList<FormKey> ListOf(string name)
         {
@@ -71,15 +86,22 @@ static class ArmoryDemoChecks
             return list?.Items.Select(i => i.FormKey).ToList() ?? [];
         }
 
-        void CheckPlace(IPlacedObjectGetter place, FormKey marker)
+        // Each place, right before its marker.
+        IReadOnlyList<(FormKey Place, FormKey Marker)> PlacesByArea() => ListOf(Areas).SelectMany(area =>
         {
-            int here = ShownAt(place, marker);
-            if (here != 1) report.Problem($"{place} has {here} show pieces, not one");
-        }
+            var items = plugins.Main.FormLists.SingleOrDefault(l => l.FormKey == area)?.Items.Select(i => i.FormKey).ToList() ?? [];
+            if (items.Count == 0 || items.Count % 2 != 0) report.Problem($"{Areas}: {area} holds {items.Count} references, not places and markers two by two");
+            return items.Chunk(2).Where(p => p.Length == 2).Select(p => (p[0], p[1]));
+        }).ToList();
 
-        int ShownAt(IPlacedObjectGetter place, FormKey marker) =>
-            plugins.Followers[marker].Count(p => (p.Placement.Position - place.Placement.Position).Magnitude < Near);
+        void CheckPlace(string name, P3Float at, FormKey marker)
+        {
+            int here = plugins.Followers[marker].Count(p => (p.Placement.Position - at).Magnitude < Near);
+            if (here != 1) report.Problem($"{name} has {here} show pieces, not one");
+        }
     }
+
+    static FormKey Vanilla(string id) => FormKey.Factory(id + ":Skyrim.esm");
 
     static bool IsShow(IStaticGetter item) => item.Model?.File.GivenPath.Contains(Models, StringComparison.OrdinalIgnoreCase) == true;
 }

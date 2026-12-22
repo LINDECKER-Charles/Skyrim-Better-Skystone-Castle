@@ -1,18 +1,18 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/quest/tgflagonstatic01", "at": [-78.67, -45.0, 22.0], "scale": 1.2, "detail": 0.11},
-    {"mesh": "clutter/statues/statuedibellagold01", "at": [0.0, -45.0, 22.0], "scale": 0.8, "detail": 0.59},
-    {"mesh": "clutter/quest/tgdrinkinghornstatic", "at": [78.67, -45.0, 22.0], "scale": 1.8, "detail": 0.18},
-    {"mesh": "dlc01/clutter/dlc01chalice", "at": [-78.67, -45.0, 100.0], "scale": 1.3, "detail": 0.27},
-    {"mesh": "dlc02/clutter/heartstone/heartstone", "at": [0.0, -45.0, 100.0], "scale": 2.6, "detail": 0.44},
-    {"mesh": "dlc01/clutter/dlc01chalice", "at": [78.67, -45.0, 100.0], "scale": 1.3, "detail": 0.27},
-    {"mesh": "clutter/quest/ms12whitephialrepaired", "at": [-78.67, -45.0, 178.0], "scale": 2, "detail": 0.38},
-    {"mesh": "clutter/windcallerhorn01", "at": [0.0, -45.0, 178.0], "scale": 1.7, "detail": 0.82},
-    {"mesh": "clutter/quest/ms12whitephialrepaired", "at": [78.67, -45.0, 178.0], "scale": 2, "detail": 0.38},
-    {"mesh": "clutter/warhorns/nordwarhorn", "at": [-78.67, -45.0, 256.0], "scale": 1.2, "detail": 0.44},
-    {"mesh": "clutter/common/strongbox01", "at": [0.0, -45.0, 256.0], "scale": 1.3, "detail": 0.31},
-    {"mesh": "clutter/warhorns/imperialwarhorn", "at": [78.67, -45.0, 256.0], "scale": 0.9, "detail": 0.61}
+    {"mesh": "dlc01/clutter/dlc01chalice", "at": [-78.67, -45.0, 22.0], "scale": 1.5, "detail": 0.15},
+    {"mesh": "clutter/statues/statuedibellagold01", "at": [0.0, -45.0, 22.0], "scale": 0.8, "detail": 0.19},
+    {"mesh": "dlc01/clutter/dlc01chalice", "at": [78.67, -45.0, 22.0], "scale": 1.5, "detail": 0.15},
+    {"mesh": "clutter/gemstones/ruby", "at": [-78.67, -45.0, 100.0], "scale": 5, "detail": 0.3},
+    {"mesh": "dlc02/clutter/heartstone/heartstone", "at": [0.0, -45.0, 100.0], "scale": 2.6, "detail": 0.15},
+    {"mesh": "clutter/gemstones/ruby", "at": [78.67, -45.0, 100.0], "scale": 5, "detail": 0.3},
+    {"mesh": "clutter/quest/ms12whitephialrepaired", "at": [-78.67, -45.0, 178.0], "scale": 2, "detail": 0.21},
+    {"mesh": "clutter/windcallerhorn01", "at": [0.0, -45.0, 178.0], "scale": 1.7, "detail": 0.35},
+    {"mesh": "clutter/quest/ms12whitephialrepaired", "at": [78.67, -45.0, 178.0], "scale": 2, "detail": 0.21},
+    {"mesh": "clutter/warhorns/nordwarhorn", "at": [-78.67, -45.0, 256.0], "scale": 1.2, "detail": 0.19},
+    {"mesh": "clutter/common/strongbox01", "at": [0.0, -45.0, 256.0], "scale": 1.3, "detail": 0.5},
+    {"mesh": "clutter/warhorns/imperialwarhorn", "at": [78.67, -45.0, 256.0], "scale": 0.9, "detail": 0.19}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 382], [-133, -66, 382]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

@@ -1,0 +1,9 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "armor/amuletsandrings/ringofhircinego", "at": [-36.0, -6.0, 3.0], "turn": [0, 0, 0], "scale": 2.6, "detail": 0.5},
+    {"mesh": "armor/amuletsandrings/ringofkhajitgo", "at": [-12.0, -6.0, 3.0], "turn": [0, 0, 0], "scale": 2.6, "detail": 0.6},
+    {"mesh": "armor/amuletsandrings/ringofnamirago", "at": [12.0, -6.0, 3.0], "turn": [0, 0, 0], "scale": 2.6, "detail": 0.6},
+    {"mesh": "armor/amuletsandrings/goldringdiamondgo", "at": [36.0, -6.0, 3.0], "turn": [0, 0, 0], "scale": 2.6, "detail": 0.4}
+  ]
+}
