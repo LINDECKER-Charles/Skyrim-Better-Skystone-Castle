@@ -194,7 +194,7 @@
       {"key": "TargetE2", "base": "066AF6:Skyrim.esm", "at": [2370, 5400, -157]},
       {"key": "WeaponsBarrel", "base": "84FB0D:SkystoneCastle.esp", "at": [1190, 6010, -158], "turn": [0, 0, 20]},
       {"key": "Grindstone", "base": "06E9C2:Skyrim.esm", "at": [2330, 6080, -158], "turn": [0, 0, 180]},
-      {"key": "HayE", "base": "019B13:Skyrim.esm", "at": [2395, 5305, -158], "turn": [0, 0, 40]}
+      {"key": "HayE", "base": "019B13:Skyrim.esm", "at": [2395, 5305, -157.5], "turn": [0, 0, 40]}
     ],
     "uses": [
       {"key": "training", "base": "84A9E6:SkystoneCastle.esp", "at": [2790, 4688, 165], "turn": [0, 0, 180]}
@@ -242,7 +242,7 @@
     "cell": "00SkystoneGarden",
     "gone": ["67D1AD:SkystoneCastle.esp", "67D1AE:SkystoneCastle.esp", "67D1B0:SkystoneCastle.esp"],
     "uses": [
-      {"key": "harvest", "base": "80DB0F:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.6}
+      {"key": "harvest", "base": "83B5EF:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.8}
     ],
     "markers": [
       {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]}
@@ -297,16 +297,16 @@
       {"key": "tile:west", "base": "01018B:Dawnguard.esm", "at": [-512, 1024, 0]},
       {"key": "tile:middle", "base": "010187:Dawnguard.esm", "at": [0, 1024, 0]},
       {"key": "tile:east", "base": "01018F:Dawnguard.esm", "at": [512, 1024, 0]},
-      {"key": "shield:west", "base": "817D54:SkystoneCastle.esp", "at": [-512, 1219, 470], "turn": [90, 0, 180], "scale": 2.6},
+      {"key": "shield:west", "base": "817D54:SkystoneCastle.esp", "at": [-512, 1219, 470], "turn": [90, 0, 180], "scale": 1.6},
       {"key": "post:east", "base": "10967C:Skyrim.esm", "at": [512, 1225, 264], "turn": [0, 0, 180]},
       {"key": "banner:east", "base": "812C43:SkystoneCastle.esp", "at": [512, 1229, 264], "turn": [0, 0, 270]},
-      {"key": "shield:east", "base": "817D55:SkystoneCastle.esp", "at": [512, 1250, 312], "turn": [90, 0, 180], "scale": 1.8},
+      {"key": "shield:east", "base": "817D55:SkystoneCastle.esp", "at": [512, 1250, 312], "turn": [90, 0, 180], "scale": 1.6},
       {"key": "candle:east:1", "base": "07EA40:Skyrim.esm", "at": [372, 1248, 218], "turn": [0, 0, 270]},
       {"key": "candle:east:2", "base": "07EA40:Skyrim.esm", "at": [652, 1248, 218], "turn": [0, 0, 270]},
       {"key": "deep:wall", "base": "000805:Dawnguard.esm", "at": [-512, 1244, 0]},
       {"key": "deep:gargoyle:east", "base": "013B85:Dawnguard.esm", "at": [-365, 1130, 0], "turn": [0, 0, 180]},
       {"key": "door:wall", "base": "000805:Dawnguard.esm", "at": [0, 1244, 0]},
-      {"key": "door:emblem", "base": "817D55:SkystoneCastle.esp", "at": [0, 1219, 470], "turn": [90, 0, 180], "scale": 2.6},
+      {"key": "door:emblem", "base": "817D55:SkystoneCastle.esp", "at": [0, 1219, 470], "turn": [90, 0, 180], "scale": 1.6},
       {"key": "door:brazier:west", "base": "019E27:Skyrim.esm", "at": [-232, 1115, 0]},
       {"key": "door:brazier:east", "base": "019E27:Skyrim.esm", "at": [232, 1115, 0]},
       {"key": "door:fire:west", "base": "033DA9:Skyrim.esm", "at": [-232, 1115, 62]},
@@ -333,7 +333,7 @@
     "cell": "000D74:Skyrim.esm",
     "gone": ["8733EB:SkystoneCastle.esp"],
     "pieces": [
-      {"key": "door", "base": "dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif", "at": [-12390, -24247, -5528], "turn": [0, 0, 270]},
+      {"key": "door", "base": "dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif", "at": [-12391, -24247, -5528], "turn": [0, 0, 270]},
       {"key": "grate", "base": "dungeons\\imperial\\jail\\impjaildoor01.nif", "at": [-12367, -24119.1, -5529], "turn": [0, 0, 90]}
     ]
   }

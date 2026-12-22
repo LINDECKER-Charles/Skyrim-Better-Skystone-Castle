@@ -365,6 +365,7 @@
   "meshes\\lazz\\planters\\planterglazedvinemaple.nif": { "mount": "Stands" },
   "meshes\\lazz\\planters\\ruinsflowervase01.nif": { "mount": "Stands" },
   "meshes\\lazz\\rm_resources\\ingotpile.nif": { "mount": "Stands" },
+  "meshes\\lazz\\food\\basket06vegetables.nif": { "mount": "Stands" },
   "meshes\\lazz\\rm_resources\\veggiebasket.nif": { "mount": "Stands" },
   "meshes\\lazz\\snowelf\\clutter\\la_bust.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\lazz\\snowelf\\clutter\\la_se_dwecluttertrough01.nif": { "mount": "Stands" },
