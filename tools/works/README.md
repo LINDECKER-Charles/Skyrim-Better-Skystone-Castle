@@ -41,7 +41,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | File | Role |
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
-| `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
+| `CastleDecor.cs` | Lazz's decoration, inside and outside: the ten kinds, and the statues of the outside, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, dress again and place, and the air of the rooms |
 | `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
 | `Palettes.cs` | Which texture takes the place of which, on which model |
