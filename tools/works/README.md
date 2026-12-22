@@ -69,16 +69,20 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
-in `formkeys/<Theme>.json`.
+in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
+never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
+build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it
+as outside every block, and `-Replace` takes it out with the works. Bring it into the layouts first.
 
 ## Decoration themes
 
 The castle starts bare: no piece of Lazz's decoration shows until an element of the theme the castle follows is bought, except the
-chandeliers, which hang as built until an element hides them. What a piece holds goes with it: the plants, flora and soil of a pot, the gems
-and other loose items lying in a bowl. Everything with a use stays shown: what a script, a rack, a mannequin, a plaque, a display or a container
-manages, loose items lying on furniture or on a holder, books, flora growing in the ground or in the greenhouse beds, critters, lights,
-crafting stations. A record made by hand in the Creation Kit in a castle cell stays as it is, unless `CastleDecor.HandDecor` names it: a new
-one that is decoration gets its FormID added there. The run prints, per theme, its elements, its price, its pieces, copies and
+chandeliers, which hang as built until an element hides them. What grows in a pot goes with it: its plants, flora and soil. Everything with a
+use stays shown: what a script, a rack, a mannequin, a plaque, a display or a container manages, loose items (gems, soul gems, potions, food,
+ingredients) and every piece around them, a bowl and the tray under it, books, flora growing in the ground or in the greenhouse beds,
+critters, lights, crafting stations. Hidden with a layer, an item to take would be out of reach in every theme that does not show it: the
+audit refuses one under a layer or a fixture. A record made by hand in the Creation Kit in a castle cell stays as it is, unless
+`CastleDecor.HandDecor` names it: a new one that is decoration gets its FormID added there. The run prints, per theme, its elements, its price, its pieces, copies and
 relit lights, the sections its elements need and what each element still lacks, then the layers that no element carries.
 
 What a theme file must respect, and what the writer derives:
@@ -88,7 +92,9 @@ What a theme file must respect, and what the writer derives:
 - `replaces` names chandeliers only (`Fixture@Z`, `Fixture.Built@Z`, `Fixture.Common@Z`). The writer adds `Fixture.Built@Z` where the
   element shows a chandelier variant or restyles the chandeliers, and `Lights@Z` where it relights.
 - An element that relights a zone relights every light of that zone that any theme relights: the lights of a zone go out together.
-- `needs` is derived: the one section that holds everything the element shows, when that section is not open from the start.
+- `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
+  ledger asks for them all; otherwise it is empty. Bought on a new game, such an element would show nowhere the player can go: the audit
+  refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
   box. A piece is a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
 
