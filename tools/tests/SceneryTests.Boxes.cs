@@ -63,14 +63,14 @@ public partial class SceneryTests
         Assert.Empty(Reach(Crosshair, screen, Piece(Shelf, new(0, 385, 0))));
     }
 
-    /// An invisible model has a rigid body, as the click trigger of the plaques: it stops the player, unlike a box without a model. On a layer that
-    /// the crosshair goes through, only the walk can be in the way.
+    /// An invisible model has a rigid body, as the click trigger of the plaques: it stops the player, unlike a box without a model. The barrier
+    /// is higher than a step and lower than the eyes: only the walk can be in the way.
     [Theory]
     [InlineData("", false)]
-    [InlineData(@"meshes	rigger.nif", true)]
+    [InlineData(@"meshes\trigger.nif", true)]
     public void The_player_does_not_walk_through_an_invisible_model(string model, bool stops)
     {
-        var screen = Box(new(0, 150, 0), Trigger) with { Model = model, IsOurs = false, IsUsed = false, Mesh = BoxMesh(new(2 * Half, 10, 2 * Ceiling), Trigger) };
+        var screen = Box(new(0, 150, 0), 1) with { Model = model, IsOurs = false, IsUsed = false, Mesh = BoxMesh(new(2 * Half, 10, 160), 1) };
         var problems = Reach(Crosshair, screen, Piece(Shelf, new(0, 385, 0)));
         if (stops) Assert.Contains("out of reach", Assert.Single(problems)); else Assert.Empty(problems);
     }
