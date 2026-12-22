@@ -77,7 +77,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, `BSC_AtmosphereQuest` `0F0003` and
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003` and
 `BSC_ThemeShellsRef` `0F0013`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
