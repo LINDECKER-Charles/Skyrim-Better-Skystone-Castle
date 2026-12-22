@@ -197,7 +197,7 @@
     "TalosTemple": {
       "*": {
         "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "sovfloor02": "BSC\\PavingDark.dds",
+        "sovfloor02": "BSC\\PlatesDark.dds",
         "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
         "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
         "wrstoneblocks01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
