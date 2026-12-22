@@ -16,7 +16,7 @@ sealed class SkyMapChecks
     /// XMarker: shows nothing, so it is no crystal wherever it stands.
     static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
 
-    const string ZoneScript = "BSC_SkyZone";
+    const string ZoneScript = "BSC_SkyZone", Lit = "_Lit";
 
     /// How far a crystal may sink into its map, and a light drawn for the whole map lie from it.
     const float Resting = 2;
@@ -100,10 +100,19 @@ sealed class SkyMapChecks
         }
         if (!SameTurn(Placing.TurnedFrom(crystal.Map, crystal.Placed), Placing.TurnedFrom(map, twin.Placed)))
             report.Problem($"{twin.Placed} is turned otherwise than its twin {crystal.Placed}");
-        if (lights.Contains(crystal.Placed.FormKey)
-            && (twin.Placed.EnableParent?.Reference.FormKey != crystal.Placed.FormKey || twin.Placed.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)))
+        if (!lights.Contains(crystal.Placed.FormKey)) return;
+        string hold = HoldOf(crystal.Placed.EditorID);
+        foreach (var lit in new[] { crystal.Placed, twin.Placed }.Where(p => !ModelOf(p).EndsWith(hold))) report.Problem($"{lit} shows the model {ModelOf(lit)}, not that of {hold}");
+        if (twin.Placed.EnableParent?.Reference.FormKey != crystal.Placed.FormKey || twin.Placed.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent))
             report.Problem($"{twin.Placed} does not follow {crystal.Placed}: it would not light up with its Skyshard");
     }
+
+    /// The hold in the name of a light, BSC_&lt;TAG&gt;_Lit&lt;Hold&gt;&lt;number&gt;.
+    static string HoldOf(string light) => (light ?? "").Split(Lit).Last().TrimEnd("0123456789".ToCharArray());
+
+    /// Each hold has its own crystal and star, in its colour: their models end with its name.
+    string ModelOf(IPlacedObjectGetter placed) =>
+        plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(placed.Base.FormKey, out var shown) && shown is IModeledGetter { Model: { } model } ? Path.GetFileNameWithoutExtension(model.File.GivenPath) : "";
 
     /// <summary>The map that the crystal stands on: the nearest one whose picture holds it. Null when no map does.</summary>
     Crystal Rest(IPlacedObjectGetter placed, IReadOnlyList<IPlacedObjectGetter> maps)
@@ -140,7 +149,7 @@ sealed class SkyMapChecks
     /// <summary>Every zone of the BSC_&lt;TAG&gt;_Zones list lights the outline of its hold on each map, and each Skyshard counts in one of them.</summary>
     void CheckZones(ISkyrimModGetter mod)
     {
-        const string Lit = "_Lit", Known = "_Known";
+        const string Known = "_Known";
         var lists = mod.FormLists.Where(l => l.EditorID != null).ToDictionary(l => l.EditorID);
         foreach (var (name, zones) in lists.Where(l => l.Key.EndsWith("_Zones")))
         {
@@ -159,7 +168,7 @@ sealed class SkyMapChecks
                     else
                     {
                         counted[member]++;
-                        if (lights[member].Split(Lit).Last().TrimEnd("0123456789".ToCharArray()) != hold) report.Problem($"{zone} counts {lights[member]}, of another hold");
+                        if (HoldOf(lights[member]) != hold) report.Problem($"{zone} counts {lights[member]}, of another hold");
                     }
                 CheckMarker(mod, zone);
                 if (plugins.Links.TryResolve<IPlacedObjectGetter>(script.One("WholeMarker"), out var whole)) CheckMarker(mod, whole);

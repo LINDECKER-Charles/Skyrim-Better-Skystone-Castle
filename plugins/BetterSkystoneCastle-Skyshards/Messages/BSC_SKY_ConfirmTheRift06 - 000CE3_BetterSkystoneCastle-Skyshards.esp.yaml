@@ -1,0 +1,18 @@
+FormKey: 000CE3:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_ConfirmTheRift06
+Description:
+  TargetLanguage: English
+  Value: The stars can carry me to the Skyshard near Autumnshade Clearing at once. Shall I go?
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Travel
+- Text:
+    TargetLanguage: English
+    Value: Stay

@@ -646,6 +646,14 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_star_in_the_colour_of_another_hold()
+    {
+        castle.ShardTwin.Base.SetTo(castle.ShardDim.Base.FormKey);
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("shows the model crystal, not that of Yard");
+    }
+
+    [Fact]
     public void A_shard_light_that_starts_shown()
     {
         castle.ShardLight.MajorRecordFlagsRaw &= ~0x800;
@@ -678,6 +686,14 @@ public class AuditTests
     {
         MiniCastle.Give(Crystal, "ConfirmMessage", FormKey.Null);
         Finds("BSC_ShardTravel is not given its ConfirmMessage");
+    }
+
+    [Fact]
+    public void A_journey_that_asks_without_a_place()
+    {
+        castle.Main.Messages.Single(m => m.EditorID == "BSC_SkyTravelConfirm").Description = "Shall I go?";
+        Finds("does not say that the journey leads to Skyshard 1");
+        Finds("does not say that the journey leads to Yard");
     }
 
     [Fact]
