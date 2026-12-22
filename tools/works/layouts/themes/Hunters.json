@@ -181,7 +181,7 @@
     "SecretCabinet": {
       "*": {
         "wrcitywall01": "BSC\\HuntersSlate.dds",
-        "wrcitywall01plaster": "BSC\\HuntersBone.dds",
+        "wrcitywall01plaster": "BSC\\HuntersSlate.dds",
         "wrcitywall02": "BSC\\HuntersSlate.dds",
         "wrcitywalltrims01": "BSC\\HuntersBraid.dds",
         "wrroofint01": "architecture\\riften\\riftenhouseplanks01.dds",
@@ -191,9 +191,12 @@
     "Dormitory": {
       "*": {
         "wrcitywall01": "architecture\\windhelm\\whwoodbase01.dds",
-        "wrcitywall01plaster": "architecture\\whiterun\\wrwoodbranchwall01.dds",
+        "wrcitywall01plaster": "architecture\\windhelm\\whwoodbase01.dds",
         "wrroofint01": "architecture\\riften\\riftenhouseplanks01.dds",
         "wrslatefloor01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds"
+      },
+      "architecture\\whiterun\\wrinteriors\\wrintwallstrchimney02.nif": {
+        "wrcitywall01": "BSC\\HuntersSlate.dds"
       }
     },
     "WarRoom": {
@@ -205,7 +208,7 @@
         "winterholdwall01": "architecture\\riften\\riftenhouseplanks01.dds",
         "winterholdwall02": "architecture\\windhelm\\whwoodbase01.dds",
         "wrcitywall01": "BSC\\Leather.dds",
-        "wrcitywall01plaster": "architecture\\whiterun\\wrwoodbranchwall01.dds",
+        "wrcitywall01plaster": "BSC\\Leather.dds",
         "wrcitywall02": "BSC\\Leather.dds",
         "wrcitywalltrims01": "BSC\\HuntersTimber.dds",
         "wrfloorboards01alt": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
@@ -215,10 +218,16 @@
     },
     "UnderkeepLounge": {
       "*": {
-        "wrcitywall01": "BSC\\HuntersSlate.dds",
-        "wrcitywall01plaster": "architecture\\whiterun\\wrwoodbranchwall01.dds",
+        "wrcitywall01": "BSC\\WoodRiveted.dds",
+        "wrcitywall01plaster": "BSC\\WoodRiveted.dds",
         "wrroofint01": "architecture\\windhelm\\whwoodbase01.dds",
         "wrslatefloor01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds"
+      },
+      "architecture\\whiterun\\wrinteriors\\wrintwallstrchimney02.nif": {
+        "wrcitywall01": "BSC\\HuntersSlate.dds"
+      },
+      "architecture\\whiterun\\wrinteriors\\wrdungeon\\wrdunintstr01grate.nif": {
+        "wrcitywall01": "BSC\\HuntersSlate.dds"
       }
     },
     "TalosTemple": {
@@ -229,7 +238,7 @@
         "sovstone02": "BSC\\HuntersSlate.dds",
         "sovtrim01": "BSC\\HuntersBraid.dds",
         "wrcitywall01": "BSC\\HuntersSlate.dds",
-        "wrcitywall01plaster": "architecture\\whiterun\\wrwoodbranchwall01.dds",
+        "wrcitywall01plaster": "BSC\\HuntersSlate.dds",
         "wrcitywall02": "BSC\\HuntersSlate.dds",
         "wrcitywalltrims01": "BSC\\HuntersBraid.dds",
         "wrfloorboards01alt": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
@@ -592,11 +601,11 @@
         {"key": "guardHouseHide7", "cell": "00SkystoneGuard", "base": "05C035:Skyrim.esm", "at": [3503, 5429, 307], "scale": 1.15},
         {"key": "guardHouseHide8", "cell": "00SkystoneGuard", "base": "05C036:Skyrim.esm", "at": [4034.4, 5292.0, 280.0], "turn": [0, 0, 90], "scale": 1.15},
         {"key": "vipQuartersHide1", "cell": "BSC_VipQuarters", "base": "05C035:Skyrim.esm", "at": [6431, 8224, 200], "turn": [0, 0, 270], "scale": 1.15},
-        {"key": "vipQuartersHide2", "cell": "BSC_VipQuarters", "base": "05C036:Skyrim.esm", "at": [6780, 7967, 200], "turn": [0, 0, 180], "scale": 1.15},
-        {"key": "vipQuartersHide3", "cell": "BSC_VipQuarters", "base": "05C037:Skyrim.esm", "at": [7168, 7967, 200], "turn": [0, 0, 180], "scale": 1.15},
-        {"key": "vipQuartersHide4", "cell": "BSC_VipQuarters", "base": "05C035:Skyrim.esm", "at": [7680, 7967, 200], "turn": [0, 0, 180], "scale": 1.15},
-        {"key": "vipQuartersHide5", "cell": "BSC_VipQuarters", "base": "05C036:Skyrim.esm", "at": [8704, 7967, 200], "turn": [0, 0, 180], "scale": 1.15},
-        {"key": "vipQuartersHide6", "cell": "BSC_VipQuarters", "base": "05C037:Skyrim.esm", "at": [9216, 7967, 200], "turn": [0, 0, 180], "scale": 1.15},
+        {"key": "vipQuartersHide2", "cell": "BSC_VipQuarters", "base": "05C036:Skyrim.esm", "at": [6780, 7967, 200], "turn": [0, 0, 180], "scale": 0.6},
+        {"key": "vipQuartersHide3", "cell": "BSC_VipQuarters", "base": "05C037:Skyrim.esm", "at": [7168, 7967, 200], "turn": [0, 0, 180], "scale": 0.82},
+        {"key": "vipQuartersHide4", "cell": "BSC_VipQuarters", "base": "05C035:Skyrim.esm", "at": [7680, 7967, 200], "turn": [0, 0, 180], "scale": 0.82},
+        {"key": "vipQuartersHide5", "cell": "BSC_VipQuarters", "base": "05C036:Skyrim.esm", "at": [8704, 7967, 200], "turn": [0, 0, 180], "scale": 0.82},
+        {"key": "vipQuartersHide6", "cell": "BSC_VipQuarters", "base": "05C037:Skyrim.esm", "at": [9216, 7967, 200], "turn": [0, 0, 180], "scale": 0.82},
         {"key": "vipQuartersHide7", "cell": "BSC_VipQuarters", "base": "05C035:Skyrim.esm", "at": [9604.0, 7969.0, 140.0], "turn": [0, 0, 180], "scale": 0.55},
         {"key": "vipQuartersHide8", "cell": "BSC_VipQuarters", "base": "05C036:Skyrim.esm", "at": [9953, 8192, 200], "turn": [0, 0, 90], "scale": 1.15}
       ],
@@ -692,6 +701,29 @@
         {"key": "displayHallPelt10", "cell": "00SkystoneDisplay", "base": "05C017:Skyrim.esm", "at": [645, 2524.8, 658], "turn": [0, 0, 58.9], "scale": 1.16},
         {"key": "displayHallPelt11", "cell": "00SkystoneDisplay", "base": "05C016:Skyrim.esm", "at": [770, 2565.1, 658.7], "turn": [0, 0, 187.2], "scale": 1.12},
         {"key": "displayHallPelt12", "cell": "00SkystoneDisplay", "base": "05C015:Skyrim.esm", "at": [895, 2535.2, 659.4], "turn": [0, 0, 14.0], "scale": 1.07},
+        {"key": "warRoomPelt1", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [684.1, 8289.8, -7.4], "turn": [0, 0, 162.7], "scale": 1.21},
+        {"key": "warRoomPelt2", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [679.4, 8421.7, -6.8], "turn": [0, 0, 226.8], "scale": 1.19},
+        {"key": "warRoomPelt3", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [807.7, 8285.2, -6.2], "turn": [0, 0, 193.9], "scale": 1.22},
+        {"key": "warRoomPelt4", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [817.4, 8418.0, -8.0], "turn": [0, 0, 347.3], "scale": 1.16},
+        {"key": "warRoomPelt5", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [947.1, 8282.6, -7.4], "turn": [0, 0, 299.4], "scale": 1.03},
+        {"key": "warRoomPelt6", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [936.6, 8423.1, -6.8], "turn": [0, 0, 10.8], "scale": 1.12},
+        {"key": "warRoomPelt7", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1073.9, 8294.9, -6.2], "turn": [0, 0, 84.1], "scale": 1.08},
+        {"key": "warRoomPelt8", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1066.1, 8408.8, -8.0], "turn": [0, 0, 100.1], "scale": 1.24},
+        {"key": "warRoomPelt9", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1213.9, 8294.9, -7.4], "turn": [0, 0, 91.4], "scale": 1.19},
+        {"key": "warRoomPelt10", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1205.2, 8407.8, -6.8], "turn": [0, 0, 275.9], "scale": 1.11},
+        {"key": "warRoomPelt11", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1341.2, 8286.7, -6.2], "turn": [0, 0, 305.0], "scale": 1.02},
+        {"key": "warRoomPelt12", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [1329.8, 8423.6, -8.0], "turn": [0, 0, 135.2], "scale": 1.18},
+        {"key": "warRoomPelt13", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1185.2, 8731.2, -7.4], "turn": [0, 0, 280.3], "scale": 1.08},
+        {"key": "warRoomPelt14", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [1292.6, 8727.0, -6.8], "turn": [0, 0, 272.9], "scale": 1.05},
+        {"key": "warRoomPelt15", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1408.8, 8722.8, -6.2], "turn": [0, 0, 167.4], "scale": 1.13},
+        {"key": "warRoomPelt16", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1189.9, 7964.4, -8.0], "turn": [0, 0, 68.6], "scale": 1.18},
+        {"key": "warRoomPelt17", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1293.4, 7972.6, -7.4], "turn": [0, 0, 142.1], "scale": 1.24},
+        {"key": "warRoomPelt18", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [1404.3, 7976.6, -6.8], "turn": [0, 0, 109.5], "scale": 1.21},
+        {"key": "secretCabinetPelt1", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [2454.8, 8733.1, -7.4], "turn": [0, 0, 231.1], "scale": 1.04},
+        {"key": "secretCabinetPelt2", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [2588.8, 8729.8, -6.8], "turn": [0, 0, 3.4], "scale": 1.15},
+        {"key": "secretCabinetPelt3", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [2705.9, 8733.0, -6.2], "turn": [0, 0, 32.4], "scale": 1.15},
+        {"key": "secretCabinetPelt4", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [2815.4, 8736.8, -8.0], "turn": [0, 0, 224.0], "scale": 1.05},
+        {"key": "secretCabinetPelt5", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [2941.6, 8741.0, -7.4], "turn": [0, 0, 311.9], "scale": 1.06},
         {"key": "hallSovrugcmid010", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 8321.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "hallSovrugcmid011", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 8577.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "hallSovrugcmid012", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 8833.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
@@ -1226,7 +1258,6 @@
         {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
         {"key": "gardenLoungeTotem1", "cell": "00SkystoneGarden", "base": "02A8E0:Dragonborn.esm", "at": [-1382, -100, 521], "turn": [0, 0, 270], "scale": 0.7},
         {"key": "gardenLoungeLight1", "cell": "00SkystoneGarden", "base": "0C82C7:Skyrim.esm", "at": [-1267, -100, 640]},
-        {"key": "guardHouseSkull1", "cell": "00SkystoneGuard", "base": "0B2456:Skyrim.esm", "at": [1812, 861, 760], "turn": [0, 0, 90], "scale": 1.3},
         {"key": "guardHouseBear1", "cell": "00SkystoneGuard", "base": "0D9281:Skyrim.esm", "at": [560, 2515.9, 520], "scale": 1.5},
         {"key": "guardHouseCat1", "cell": "00SkystoneGuard", "base": "0D928D:Skyrim.esm", "at": [968, 2516.1, 520], "scale": 1.5},
         {"key": "guardHouseLight1", "cell": "00SkystoneGuard", "base": "0AF8BA:Skyrim.esm", "at": [2300, 861, 640], "radius": 88},
@@ -1268,7 +1299,6 @@
         {"key": "vipQuartersRib6", "cell": "BSC_VipQuarters", "base": "0BBB1A:Skyrim.esm", "at": [8973.4, 8964.1, 343.7], "turn": [-57.93, 2.45, 73.3], "scale": 0.746},
         {"key": "vipQuartersRib7", "cell": "BSC_VipQuarters", "base": "0BBB1A:Skyrim.esm", "at": [9458.6, 7931.9, 343.7], "turn": [57.93, -2.45, -106.7], "scale": 0.746},
         {"key": "vipQuartersRib8", "cell": "BSC_VipQuarters", "base": "0BBB1A:Skyrim.esm", "at": [9485.4, 8964.1, 343.7], "turn": [-57.93, 2.45, 73.3], "scale": 0.746},
-        {"key": "vipQuartersSkull1", "cell": "BSC_VipQuarters", "base": "0B2456:Skyrim.esm", "at": [8192, 8845.7, 440], "turn": [0, 0, 180], "scale": 0.8},
         {"key": "vipQuartersLight1", "cell": "BSC_VipQuarters", "base": "0C82C7:Skyrim.esm", "at": [8192, 8560, 220], "radius": 88},
         {"key": "hallLightApse", "cell": "BSC_CollectionHall", "base": "0CC84E:Skyrim.esm", "at": [8192, 12300, 8442], "radius": 388},
         {"key": "hallLightNave1", "cell": "BSC_CollectionHall", "base": "0C82C7:Skyrim.esm", "at": [8192, 8704, 8752], "radius": 88},
