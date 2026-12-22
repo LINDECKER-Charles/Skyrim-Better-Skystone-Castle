@@ -54,4 +54,25 @@ static class Layout
         using var file = typeof(Layout).Assembly.GetManifestResourceStream($"{name}.json") ?? throw new InvalidOperationException($"no layout named {name}");
         return JsonSerializer.Deserialize<T>(file, Options);
     }
+
+    /// <summary>Every layout of a folder of the layouts (<c>themes</c>), in the order of their names.</summary>
+    /// <param name="parse">Reads one file, and refuses it when it is wrong.</param>
+    public static IReadOnlyList<T> ReadAll<T>(string folder, Func<Stream, T> parse)
+    {
+        string prefix = folder + "/";
+        return typeof(Layout).Assembly.GetManifestResourceNames().Where(n => n.StartsWith(prefix, StringComparison.Ordinal) && n.EndsWith(".json", StringComparison.Ordinal))
+            .Order(StringComparer.Ordinal).Select(name =>
+            {
+                using var file = typeof(Layout).Assembly.GetManifestResourceStream(name);
+                try { return parse(file); }
+                catch (JsonException problem) { throw new InvalidOperationException($"{name}: {problem.Message}"); }
+            }).ToList();
+    }
+
+    /// <summary>The zones of the cells, from <c>zones.json</c>.</summary>
+    public static Zones Zones()
+    {
+        using var file = typeof(Layout).Assembly.GetManifestResourceStream("zones.json") ?? throw new InvalidOperationException("no layout named zones");
+        return CastleWorks.Zones.Parse(file);
+    }
 }
