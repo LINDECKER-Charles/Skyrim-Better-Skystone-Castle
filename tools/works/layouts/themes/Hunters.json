@@ -1238,7 +1238,11 @@
         {"key": "courtyardLight1", "zone": "Courtyard", "base": "0BBAE5:Skyrim.esm", "at": [-12110, -25934, -4912], "radius": -256},
         {"key": "courtyardLight2", "zone": "Courtyard", "base": "0AF8BA:Skyrim.esm", "at": [-12110, -26350, -4400]},
         {"key": "courtyardSmoke1", "zone": "Courtyard", "base": "01643A:Skyrim.esm", "at": [-12110, -25934, -4700], "scale": 1.5},
-        {"key": "courtyardSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -25934, -5100]}
+        {"key": "courtyardSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -25934, -5100]},
+        {"key": "courtyardMammothWest", "zone": "Courtyard", "base": "073CE8:Skyrim.esm", "at": [-12358, -26520, -4660], "scale": 0.8},
+        {"key": "courtyardMammothEast", "zone": "Courtyard", "base": "073CE8:Skyrim.esm", "at": [-11862, -26520, -4660], "scale": 0.8},
+        {"key": "courtyardRackWest", "zone": "Courtyard", "base": "clutter\\common\\tanningrack01.nif", "at": [-12600, -26340, -5189], "turn": [0, 0, 20]},
+        {"key": "courtyardRackEast", "zone": "Courtyard", "base": "clutter\\common\\tanningrack01.nif", "at": [-11620, -26340, -5189], "turn": [0, 0, -20]}
       ],
       "sample": [
         {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [-75, -130, 10], "scale": 0.2},
@@ -1272,7 +1276,29 @@
         {"key": "skylineSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -23380, -5000]},
         {"key": "crownWest", "zone": "Skyline", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [-14685, -24085, -4338]},
         {"key": "crownEast", "zone": "Skyline", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [-9559, -24085, -4338]},
-        {"key": "crownKeep", "zone": "Skyline", "base": "BSC\\Hunters\\KeepCrown.nif", "at": [-12118, -28402, -3764]}
+        {"key": "crownKeep", "zone": "Skyline", "base": "BSC\\Hunters\\KeepCrown.nif", "at": [-12118, -28402, -3764]},
+        {"key": "hoarding0", "zone": "Courtyard", "base": "06F26D:Skyrim.esm", "at": [-14403.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding1", "zone": "Courtyard", "base": "06F269:Skyrim.esm", "at": [-14018.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding2", "zone": "Courtyard", "base": "06F26A:Skyrim.esm", "at": [-13634.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding3", "zone": "Courtyard", "base": "06F26B:Skyrim.esm", "at": [-13249.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding4", "zone": "Courtyard", "base": "06F26D:Skyrim.esm", "at": [-12864.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding5", "zone": "Courtyard", "base": "06F269:Skyrim.esm", "at": [-11778.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding6", "zone": "Courtyard", "base": "06F26A:Skyrim.esm", "at": [-11393.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding7", "zone": "Courtyard", "base": "06F26B:Skyrim.esm", "at": [-11009.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding8", "zone": "Courtyard", "base": "06F26D:Skyrim.esm", "at": [-10624.25, -23952, -4508], "scale": 1.25},
+        {"key": "hoarding9", "zone": "Courtyard", "base": "06F269:Skyrim.esm", "at": [-10240.25, -23952, -4508], "scale": 1.25},
+        {"key": "wallShield0", "zone": "Courtyard", "base": "077FEC:Skyrim.esm", "at": [-14048, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield1", "zone": "Courtyard", "base": "077284:Skyrim.esm", "at": [-13664, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield2", "zone": "Courtyard", "base": "077283:Skyrim.esm", "at": [-13280, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield3", "zone": "Courtyard", "base": "077FEC:Skyrim.esm", "at": [-12896, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield4", "zone": "Courtyard", "base": "077284:Skyrim.esm", "at": [-11424, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield5", "zone": "Courtyard", "base": "077283:Skyrim.esm", "at": [-11040, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield6", "zone": "Courtyard", "base": "077FEC:Skyrim.esm", "at": [-10656, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "wallShield7", "zone": "Courtyard", "base": "077284:Skyrim.esm", "at": [-10272, -23806, -4690], "turn": [0, 0, 90], "scale": 1.6},
+        {"key": "tuskGateWest", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-12470, -23395, -5575], "turn": [0, 0, -22.3], "scale": 1.15},
+        {"key": "tuskGateEast", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-11750, -23395, -5565], "turn": [0, 0, 157.7], "scale": 1.15},
+        {"key": "barrierWest", "zone": "Courtyard", "base": "01AE18:Skyrim.esm", "at": [-12860, -23230, -5580], "turn": [0, 0, 20]},
+        {"key": "barrierEast", "zone": "Courtyard", "base": "01AE18:Skyrim.esm", "at": [-11360, -23230, -5502], "turn": [0, 0, -20]}
       ],
       "sample": [
         {"key": "crown", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [0, -130, 10], "scale": 0.12}
