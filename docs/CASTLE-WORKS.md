@@ -116,7 +116,9 @@ turns on, and keeps in the save what it applied last, so that it only touches wh
 | [`BSC_Section`](../scripts/Source/BSC_Section.psc), [`BSC_VipSection`](../scripts/Source/BSC_VipSection.psc) | A purchase that also blocks the doors that load the section. The second one also opens the VIP Quarters to the followers |
 | [`BSC_Merchant`](../scripts/Source/BSC_Merchant.psc) | A purchase that also brings in a merchant |
 | [`BSC_DecorThemes`](../scripts/Source/BSC_DecorThemes.psc) | The controller of the themes: which theme the castle follows, the trial, and every marker of the decoration |
-| [`BSC_Theme`](../scripts/Source/BSC_Theme.psc), [`BSC_ThemeElement`](../scripts/Source/BSC_ThemeElement.psc) | A theme and its twenty elements. An element is a purchase that never places anything itself: the controller shows its marker |
+| [`BSC_Theme`](../scripts/Source/BSC_Theme.psc), [`BSC_ThemeElement`](../scripts/Source/BSC_ThemeElement.psc) | A theme and its thirty elements. An element is a purchase that never places anything itself: the controller shows its marker |
+| [`BSC_ThemeShells`](../scripts/Source/BSC_ThemeShells.psc) | Tells the controller whether the walls that a theme dresses again stand, before the former ones go |
+| [`BSC_Atmosphere`](../scripts/Source/BSC_Atmosphere.psc), [`BSC_RoomAir`](../scripts/Source/BSC_RoomAir.psc), [`BSC_Air`](../scripts/Source/BSC_Air.psc), [`BSC_CellLight`](../scripts/Source/BSC_CellLight.psc) | Fog and light of the rooms: the quest that changes them around the player, what wakes with each room, one set of values, and the call to the Papyrus Extender |
 | [`BSC_ThemeStand`](../scripts/Source/BSC_ThemeStand.psc), [`BSC_ThemeSelector`](../scripts/Source/BSC_ThemeSelector.psc) | The ledger of an element in the showroom, and the lectern that switches theme |
 | [`BSC_DecorKind`](../scripts/Source/BSC_DecorKind.psc), [`BSC_DecorStand`](../scripts/Source/BSC_DecorStand.psc) | Retired: empty, kept for the saves that still hold their instances |
 | [`BSC_WorksOffer`](../scripts/Source/BSC_WorksOffer.psc) | What the player activates: boards and contracts of the wing |
@@ -138,6 +140,10 @@ plugin whose rooms have changed.
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
+| `BSC_Shell_<Zone>`, `BSC_ThemeShell_<Theme>_<Zone>` | Markers of the walls of a zone: those of the castle, and their copies in a theme |
+| `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
+| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, and the switch (0) that puts the change off until the player is away (1) |
+| `BSC_AtmosphereQuest` (`0F0003`), `BSC_AirRooms`, `BSC_Air_...`, `BSC_Airs_...` | Looked up by FormID: never renumber it. The rooms whose air a theme changes, and their airs: as built, then one per theme |
 | `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its twenty elements in stand order, its set in the showroom, and the message shown when it is chosen |
 | `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |
 | `BSC_OwnsTheme<Theme><Element>`, `BSC_OfferTheme<Theme><Element>` | Its global and its offer (*Buy*, *Try it for two hours*, *Not now*) |
