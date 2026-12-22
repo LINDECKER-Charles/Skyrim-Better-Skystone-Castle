@@ -13,14 +13,21 @@ public class SupportsTests
     const string Plugin = "BetterSkystoneCastle-Ducks.esp";
 
     static readonly OwnObjects.Data Objects = new([], [],
-        [new("Pedestal01Bare", "0F0100", ""), new("Pedestal02Bare", "0F0101", ""), new("Pedestal01Hunters", "0F0102", ""), new("Pedestal02Hunters", "0F0103", ""), new("GoldenSun", "0F0111", "")], []);
+        [new("Pedestal01Bare", "0F0100", ""), new("Pedestal02Bare", "0F0101", ""), new("Pedestal01Hunters", "0F0102", ""), new("Pedestal02Hunters", "0F0103", ""),
+            new("Pedestal01Imperial", "0F0104", ""), new("Pedestal02Imperial", "0F0105", ""), new("GoldenSun", "0F0111", "")], []);
 
-    static readonly IReadOnlyList<Supports.Dress> Dresses = Supports.Dresses(Objects, new Dictionary<string, uint> { [Supports.MarkerKey] = 0x021500 },
-        new Dictionary<string, IReadOnlyDictionary<string, uint>>
-        {
-            ["Imperial"] = new Dictionary<string, uint> { ["theme:Imperial:stand"] = 0x038001 },
-            ["Hunters"] = new Dictionary<string, uint> { ["theme:Hunters:" + Supports.MarkerKey] = 0x030400 },
-        });
+    static readonly string[] Main =
+    [
+        "Persistent:\n" + Marker("021500", "BSC_Shell_CollectionHall") + Marker("021501", "BSC_Shell_Forge"),
+        "Persistent:\n" + Marker("030399", "BSC_ThemeShell_Hunters_Forge") + Marker("030400", "BSC_ThemeShell_Hunters_CollectionHall") + Marker("038001", "BSC_ThemeShell_Imperial_Forge"),
+    ];
+
+    static readonly IReadOnlyList<Supports.Dress> Dresses = Supports.Dresses(Objects, Supports.Markers(Main));
+
+    static string Marker(string id, string name) =>
+        $"- MutagenObjectType: PlacedObject\n  FormKey: {id}:BetterSkystoneCastle.esp\n  MajorRecordFlagsRaw: 1024\n  EditorID: {name}\n  SkyrimMajorRecordFlags:\n  - 0x400\n  Base: 00003B:Skyrim.esm\n";
+
+    static string Windows(string text) => text.Replace("\n", "\r\n");
 
     static string Pedestal(string id, string look, string at, string marker = null) =>
         $"- MutagenObjectType: PlacedObject\n  FormKey: {id}:{Plugin}\n  Base: {look}:BetterSkystoneCastle.esp\n  Scale: 0.9\n"
@@ -29,7 +36,7 @@ public class SupportsTests
     static string Room(params string[] temporary) =>
         $"FormKey: 000800:BetterSkystoneCastle.esp\nEditorID: BSC_CollectionHall\nPersistent:\n- MutagenObjectType: PlacedObject\n  FormKey: 000801:{Plugin}\n  Base: 00003B:Skyrim.esm\nTemporary:\n" + string.Concat(temporary);
 
-    static Supports.Result Dressed(string room, params uint[] used) => Supports.Dressed(room, Plugin, used, Dresses);
+    static Supports.Result Dressed(string room, params uint[] used) => Supports.Dressed(Objects, room, Plugin, used, Dresses);
 
     [Fact]
     public void Only_the_themes_that_dress_the_hall_dress_its_pedestals() =>
@@ -37,7 +44,35 @@ public class SupportsTests
 
     [Fact]
     public void Without_the_walls_of_the_hall_nothing_is_dressed() =>
-        Assert.Contains("Write the works first", Assert.Throws<InvalidOperationException>(() => Supports.Dresses(Objects, new Dictionary<string, uint>(), new Dictionary<string, IReadOnlyDictionary<string, uint>>())).Message);
+        Assert.Contains("write the works", Assert.Throws<InvalidOperationException>(() => Supports.Dresses(Objects, Supports.Markers(Main[1..]))).Message);
+
+    [Fact]
+    public void The_markers_are_read_as_Spriggit_writes_them() =>
+        Assert.Equal(Supports.Markers(Main).OrderBy(m => m.Key), Supports.Markers(Main.Select(Windows)).OrderBy(m => m.Key));
+
+    [Fact]
+    public void The_text_that_Spriggit_writes_is_dressed_as_that_of_a_checkout()
+    {
+        string room = Room(Pedestal("000802", "0F0100", "1, 2, 3"), Pedestal("000803", "0F0101", "4, 5, 6"));
+        var (checkout, spriggit) = (Dressed(room, 0x803), Dressed(Windows(room), 0x803));
+        Assert.Equal((2, 2, 2), (spriggit.Pedestals, spriggit.Copies, spriggit.Added));
+        Assert.Equal(checkout.Text, spriggit.Text);
+        var again = Dressed(Windows(spriggit.Text), 0x805);
+        Assert.Equal((spriggit.Text, 2, 0), (again.Text, again.Copies, again.Added));
+    }
+
+    [Fact]
+    public void A_pedestal_that_is_not_understood_stops_the_tool() =>
+        Assert.Contains("names 2 pedestals, 1 were understood", Assert.Throws<InvalidOperationException>(() =>
+            Dressed(Room(Pedestal("000802", "0F0100", "1, 2, 3"), Pedestal("000803", "0F0101", "4, 5, 6").Replace("  Base", "    Base")))).Message);
+
+    [Fact]
+    public void The_copies_of_a_theme_that_leaves_the_hall_go()
+    {
+        string pedestal = Pedestal("000802", "0F0100", "1, 2, 3", "021500"), hunters = Pedestal("000803", "0F0102", "1, 2, 3", "030400");
+        var result = Dressed(Room(pedestal, hunters, Pedestal("000804", "0F0104", "1, 2, 3", "038400")), 0x804);
+        Assert.Equal((Room(pedestal, hunters), 1), (result.Text, result.Removed));
+    }
 
     [Fact]
     public void A_pedestal_follows_the_bare_walls_and_its_copy_those_of_the_theme()
