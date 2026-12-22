@@ -7,7 +7,7 @@
 | Version | 1.6.0 (2021-12-25) |
 | Permissions | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; Donation Points require permission; no use in sold mods (checked 2026-12-21); [ledger](../nexus/permissions.md) |
 | Role | Required master of `BetterSkystoneCastle-Skyshards.esp` only |
-| What we use | The FormKeys of the 108 placed Skyshards and of the list of absorbed ones. Nothing of its files is shipped, no model, texture or text of it is used |
+| What we use | The FormKeys of the 108 placed Skyshards and of the list of absorbed ones, and their places, to draw the map and to choose our own landings. Nothing of its files is shipped, no model, texture or text of it is used |
 | Patch strategy | [Collection patch](collections.md), prefix `BSC_SKY_` |
 | Compatibility | Needs `Skyshards.esp` |
 | Credit text | Deadmano: Skyshards |
@@ -25,10 +25,12 @@
 - A hold has three states. *Unknown*, none of its Skyshards found: its outline and constellation are faint. *Known*, one at least: its zone,
   its constellation and the ring of its capital light up in its colour, and a beam joins the capital to its place in the sky. *Whole*, all of
   them: a second outline on the map, a wider beam, bright lines and a halo around every star.
-- **Travel**: *Travel to* a capital takes the player there, for free, after a question. It is refused in a fight or with too heavy a load, with the same
-  code as the carriage of the stables (`BSC_Travel`).
-- A Dwemer stand at the entrance of the room: *Consult* gives the count of Skyshards found and checks them all again. Its cyan lights are the
-  only thing that shows before the room lights up.
+- **Travel**: *Travel to* a capital, or *Travel to Skyshard near Riverside Shack* on the crystal of a found Skyshard, takes the player there, for
+  free, after a question. It is refused in a fight or with too heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
+- **Way back**: a star waits beside the place of arrival, *Return to Skyshard Observatory*. It stays there until it is used or until the next
+  journey; there is only one. It has the same rules.
+- A Dwemer stand at the entrance of the room: *Consult* gives the count of Skyshards found, explains the map, the constellations and the journeys, and
+  checks every Skyshard again. Its cyan lights are the only thing that shows before the room lights up.
 
 ## Notes
 
@@ -38,9 +40,20 @@
   the distant models of the base game with their own textures. See [tools/containers](../../tools/containers/README.md#charts).
 - The map, the sky chart, the dome of stars and the capitals are in `BetterSkystoneCastle.esp`; the constellations are in the patch. Without this
   patch the room lights up with its map, its sky and its journeys, and no Skyshard.
-- Each crystal stands where its Skyshard is in the world, at the scale of the map (1 unit for 210), at one of three heights so that neighbours stay apart.
-- The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones by FormID (`BSC_SKY_Zones`), not by
-  a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
+- Each crystal stands where its Skyshard is in the world, at the scale of the map (1 unit for 210), at one of three heights so that neighbours stay
+  apart. One that would stand inside the landmark of a capital floats above its roof.
+- The crystals are on the collision layer of the flowers of the game (`L_NONCOLLIDABLE`): the crosshair meets them, people walk through them.
+- A Skyshard is named after the nearest place that the map of the game names, never by the riddle of the mod, which is its author's text.
+- **Landings.** The player never lands on the Skyshard, which is gone once absorbed, nor on the map markers of the mod, disabled by default and
+  sometimes on a slope. The patch has 108 markers of its own (`BSC_SKY_Landing...`), in the persistent cell of Tamriel, 75 to 380 units from their
+  Skyshard. Each one was chosen on the navigation mesh of the base game and its DLC, or on the ledge of the Skyshard where nobody walks, then checked with rays
+  against the land and the collision of what stands there: ground under the feet, room for the body and for the star, out of the water, the Skyshard in
+  view (all but that near Pinewatch, hidden by a rock). A mod that changes the land there is not taken into account.
+- The capitals lead to the arrival markers of the game, never to its map markers: that of Dawnstar has no ground under it.
+- The preview of the Collection Hall lights every crystal; only those in the list of absorbed Skyshards travel.
+- The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
+- The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones and its text by FormID (`BSC_SKY_Zones`,
+  `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
 - The map, the sky and the faint stars come on at once, then the holds, then the crystals of the found Skyshards, found ones
   first, at about one per frame: about 2 seconds for all 108 at 60 fps. The first visit on a save also reads both lists first, about 108
   calls plus two per found Skyshard. Estimates from the number of script calls, not measured.
@@ -51,7 +64,8 @@
   keeps followers from walking into it.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
 - The room keeps what the player asked for in the save: a save made in the lit room, porch included, loads lit.
-- Not seen in game yet: only drawn by our own renderer. Unchecked: the brightness of the lights with the image space of the room, the journeys with followers,
+- Not seen in game yet: only drawn by our own renderer. Unchecked: the brightness of the lights with the image space of the room, pointing at the crystals,
+  every journey and landing, the star of the way back, the followers on both ways,
   the porch light and the timing of the lighting. Also to check: a map refreshed right after the room lights up reads the state of its marker, which the game may
   not have switched yet.
 - The author asks not to extract the BSA of the mod: this patch does not need it.
