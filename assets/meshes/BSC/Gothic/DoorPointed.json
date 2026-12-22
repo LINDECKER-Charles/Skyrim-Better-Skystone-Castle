@@ -1,0 +1,7 @@
+{
+  "imports": [
+    {"model": "GothicLikeStructures/GothicLikeStructures.glb", "skin": "WoodGate", "scale": 85.3333, "at": [0.0, 0.0, 0.0], "triangles": 3430, "only": ["Door_I_Frame"], "without": ["Door_I_Frame-colonly", "Door_I_A-colonly", "Door_I_B-colonly"], "fallback": "dlc01/dungeons/castle/platforms/casplatfree01"}
+  ],
+  "collision": [[-177, -10, 0, 177, 10, 300], [-130, -10, 300, 130, 10, 390], [-60, -10, 390, 60, 10, 450]],
+  "material": "Stone"
+}

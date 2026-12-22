@@ -1,0 +1,15 @@
+{
+  "imports": [
+    {"model": "treasure_chest/treasure_chest_2k.gltf", "skin": "OwnMetal", "scale": 71.3, "at": [0.0, -0.05, -0.12], "triangles": 5000, "only": ["treasure_chest_bottom", "treasure_chest_handle", "treasure_chest_lock"], "fallback": "clutter/containers/chest01/chest01"},
+    {"model": "treasure_chest/treasure_chest_2k.gltf", "skin": "OwnMetal", "scale": 71.3, "at": [0.0, 27.79, 28.02], "turn": [-105, 0, 0], "triangles": 3000, "only": ["treasure_chest_lid"], "fallback": "clutter/containers/chest01/chest01"}
+  ],
+  "flats": [
+    {"corners": [[-31, -15.5, 17.3], [31, -15.5, 17.3], [31, 15.5, 17.3], [-31, 15.5, 17.3]], "skin": "Leather"}
+  ],
+  "parts": [
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-14, 0, 17], "scale": 0.4},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [14, 0, 17], "scale": 0.4, "turn": [0, 0, 180]},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-2, 2, 19.5], "scale": 0.34, "turn": [0, 0, 70]}
+  ],
+  "collision": [[-34, -18, 0, 34, 18, 30], [-32, 18, 30, 32, 34, 62]]
+}
