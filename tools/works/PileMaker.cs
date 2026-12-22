@@ -36,11 +36,14 @@ sealed class PileMaker
     /// <summary>Below this, a stand looks empty: the models it has are repeated.</summary>
     public const int Poor = 4;
 
+    /// <summary>What comes less than once in so many pieces of an element does not stand for it in a booth.</summary>
+    const int Rare = 50;
+
     /// <summary>Pieces that glass can show, on a stand worth a look.</summary>
     const int Solids = 3;
 
     /// <summary>A stage whose pieces all hang above this looks empty.</summary>
-    const float EyeLevel = 150;
+    public const float EyeLevel = 150;
 
     /// <summary>No model gets so small that nobody would know it: the towers of a skyline stand on a stage like toys.</summary>
     const float Smallest = 0.02f, Step = 0.02f;
@@ -51,10 +54,13 @@ sealed class PileMaker
     /// <summary>Models tried in one place before leaving it empty.</summary>
     const int Tries = 10;
 
+    /// <summary>Ways to lay down what hung on a chain, the flattest first.</summary>
+    const int LaidTurns = 8;
+
     /// <summary>Room between two pieces of a pile, seen as boxes.</summary>
     const float Apart = -2;
 
-    enum Hold { Rug, Wall, Floor, Table, Ceiling, Room, Pillar }
+    enum Hold { Rug, Upright, Wall, Floor, Table, Ceiling, Room, Pillar }
 
     /// <summary>A place on a stand, in its own axes: x to its right, y to its back.</summary>
     /// <param name="Low">Also where a piece stands, unless the place is on top of others.</param>
@@ -70,14 +76,15 @@ sealed class PileMaker
     /// <summary>In the order they are filled: first what tells the most.</summary>
     static readonly Slot[] Desk =
     [
-        At(Hold.Rug, -120, -218, 0.2f, 120, -56, 12),
+        At(Hold.Upright, -62, 20, 100, 62, Panel, 384), At(Hold.Rug, -120, -218, 0.2f, 120, -56, 12),
+        At(Hold.Upright, -170, 20, 100, -66, Panel, 384), At(Hold.Upright, 66, 20, 100, 170, Panel, 384),
         At(Hold.Wall, -172, 20, 110, -62, Panel, 384), At(Hold.Floor, 68, -70, 0.2f, 172, 50, 340),
         .. Swags(172, Roof), At(Hold.Ceiling, -80, -100, 190, 80, 30, Roof),
         At(Hold.Floor, -172, -70, 0.2f, -68, 50, 340), At(Hold.Wall, 62, 20, 110, 172, Panel, 384),
         At(Hold.Table, -62, -20, DeskTop, -24, 24, 140), At(Hold.Table, 24, -20, DeskTop, 62, 24, 140),
         At(Hold.Floor, 72, -215, 0.2f, 172, -80, 150), At(Hold.Floor, -172, -215, 0.2f, -72, -80, 150),
         At(Hold.Floor, -172, -70, 0.2f, -68, 50, 108), At(Hold.Floor, 68, -70, 0.2f, 172, 50, 108),
-        At(Hold.Wall, -60, 20, 130, 60, Panel, 384), At(Hold.Floor, -60, -215, 0.2f, 60, -80, 44),
+        At(Hold.Wall, -60, 20, 130, 60, Panel, 384),
         At(Hold.Rug, -170, -200, 0.2f, -70, -70, 12), At(Hold.Rug, 70, -200, 0.2f, 170, -70, 12),
         At(Hold.Ceiling, -172, -100, 220, -84, 30, Roof), At(Hold.Ceiling, 84, -100, 220, 172, 30, Roof),
         .. Tiles(172, 384),
@@ -112,6 +119,13 @@ sealed class PileMaker
     /// <summary>Kept free for the hand that takes the ledger: this wide, and from here up, from the ledger to the front.</summary>
     const float Reach = 24, OverLedger = 46;
 
+    /// <summary>Where the visitor stands to read it: this wide on each side, from the desk to the front, and up to his head. He walks over what is
+    /// lower. A sample laid by hand may come nearer, as long as he sees the ledger.</summary>
+    const float Reader = 40, DeskEdge = 32, Underfoot = 14, Head = 150;
+
+    /// <summary>A flame and its smoke go with the bowl under them.</summary>
+    const float SameSpot = 10;
+
     static readonly Vector3[] Quarters =
         (from x in new[] { 0, 90, 180, 270 } from y in new[] { 0, 90, 180, 270 } from z in new[] { 0, 90, 180, 270 }
          orderby (x == 0 ? 0 : 1) + (y == 0 ? 0 : 1), x, y, z
@@ -126,14 +140,14 @@ sealed class PileMaker
     readonly List<(Vector3 Low, Vector3 High, Hold Hold)> taken = new();
     readonly List<PiledPiece> made = new();
     readonly Dictionary<string, int> used = new();
-    readonly (Vector3 Low, Vector3 High) free;
+    readonly (Vector3 Low, Vector3 High) free, reader;
 
     /// <summary>What is wrong with the stand itself, or with samples that nobody has looked at: not for the pile to put right.</summary>
     readonly HashSet<string> known;
     Space space;
 
     /// <param name="around">What stands there whatever the theme, the stand itself and its ledger included.</param>
-    /// <param name="samples">Pieces of the theme file on this stand.</param>
+    /// <param name="samples">Pieces laid by hand on this stand.</param>
     public PileMaker(StandModels models, Stand stand, P3Float room, IEnumerable<Piece> around, IEnumerable<(PileSource Source, Piece Piece)> samples)
     {
         (this.models, this.stand) = (models, stand);
@@ -144,11 +158,21 @@ sealed class PileMaker
         this.around = around.ToList();
         var ledger = Local(From(stand.LedgerAt(room).Position));
         free = (new(ledger.X - Reach, -400, ledger.Z - 6), new(ledger.X + Reach, ledger.Y + 16, ledger.Z + OverLedger));
+        reader = (new(ledger.X - Reader, -400, Underfoot), new(ledger.X + Reader, ledger.Y - DeskEdge, Head));
         known = new PlacementCheck(this.around, models.Reviews).Problems().ToHashSet();
-        LeftOut = Keep(samples.ToList()).Select(p => (p, Problems(p).First())).ToList();
+        var all = samples.ToList();
+        var hiding = all.Where(s => Bounds(s.Piece) is var box && Meets(box, (reader.Low with { X = free.Low.X }, reader.High with { X = free.High.X }), 0)).Select(s => s.Piece).ToList();
+        hiding.AddRange(all.Select(s => s.Piece).Except(hiding).Where(p => models.Reviews[p.Model] is { Mount: Mount.Free } && hiding.Any(h => IsOver(p.Position, h.Position))).ToList());
+        all.RemoveAll(s => hiding.Contains(s.Piece));
+        LeftOut = [.. hiding.Select(p => (p, $"{p} stands before the ledger")), .. Keep(all).Select(p => (p, Problems(p).First()))];
     }
 
-    /// <summary>Samples of the theme file that would float here, or hide the ledger: the pile shows the same things in their place. One whose model
+    /// <summary>True for what shares the spot of another piece, whatever the heights: the flame of a brazier.</summary>
+    public static bool IsOver(Vector3 one, Vector3 other) => MathF.Abs(one.X - other.X) < SameSpot && MathF.Abs(one.Y - other.Y) < SameSpot;
+
+    bool HidesLedger((Vector3 Low, Vector3 High) box) => Meets(box, free, 0) || Meets(box, reader, 0);
+
+    /// <summary>Samples that would float here, or hide the ledger: the pile shows the same things in their place. One whose model
     /// nobody has looked at stays, and the check of the scenery reports it.</summary>
     public IReadOnlyList<(Piece Sample, string Problem)> LeftOut { get; }
 
@@ -179,8 +203,10 @@ sealed class PileMaker
 
     /// <summary>Fills the stand from what the element brings, the most telling first.</summary>
     /// <param name="spare">What to show when it brings only smoke, dust or glows, which no glass can show, or only a ceiling: the lamps of the theme.</param>
-    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null)
+    /// <param name="elsewhere">Skins that the other themes show on this stand: what else the element brings comes first, so that the stands differ.</param>
+    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null, IReadOnlySet<string> elsewhere = null)
     {
+        seen = elsewhere ?? new HashSet<string>();
         Fill(sources);
         bool isSeen = sources.All(s => models.Reviews[s.Model] != null) && pieces.All(p => models.Reviews[p.Model] != null);
         var solid = pieces.Where(p => models.CastOf(p.Model) != null).ToList();
@@ -192,12 +218,19 @@ sealed class PileMaker
         return made;
     }
 
+    IReadOnlySet<string> seen = new HashSet<string>();
+
     void Fill(IReadOnlyList<PileSource> sources)
     {
         var good = Good(sources);
         int copies = good.Select(s => s.Skin).Concat(used.Keys).Distinct().Count() <= FewModels ? MoreCopies : Copies;
-        bool isSmall = !isStage && good.All(s => Size(s) < Small);
-        Fill(good, isSmall ? MoreCopies : copies, isStage ? OnStage : isSmall ? OfSmall : OnDesk);
+        // The kinds that make up a booth: one crystal among five hundred bottles is no sample of a cellar.
+        int all = good.Sum(s => s.Count);
+        var usual = isStage ? good : good.Where(s => s.Count * Rare >= all).ToList();
+        bool isSmall = !isStage && usual.All(s => Size(s) < Small);
+        (copies, int most) = (isSmall ? MoreCopies : copies, isStage ? OnStage : isSmall ? OfSmall : OnDesk);
+        Fill(usual.Where(s => !seen.Contains(s.Skin)).ToList(), copies, most);
+        Fill(usual, copies, most);
         if (pieces.Count < Poor) Fill(good, MoreCopies, Poor);
     }
 
@@ -210,8 +243,10 @@ sealed class PileMaker
 
     void Fill(IReadOnlyList<PileSource> good, int copies, int most)
     {
+        bool isAllRugs = good.Count > 0 && good.All(s => Fits(s, Hold.Rug)); // Shown upright as well, or the panel would stay empty.
         foreach (var slot in isStage ? Stage : Desk)
         {
+            if (slot.Hold == Hold.Upright && !isAllRugs) continue;
             if (pieces.Count >= most) break;
             int tries = 0;
             foreach (var source in good.Where(s => Fits(s, slot.Hold) && used.GetValueOrDefault(s.Skin) < copies).OrderBy(s => slot.Hold == Hold.Room ? Rank(s) : used.GetValueOrDefault(s.Skin)).ToList())
@@ -231,7 +266,7 @@ sealed class PileMaker
         var mount = models.Reviews[source.Model].Mount;
         return hold switch
         {
-            Hold.Rug => source.Lies && mount == Mount.Wall,
+            Hold.Rug or Hold.Upright => source.Lies && mount == Mount.Wall,
             Hold.Wall => mount == Mount.Flat || (mount == Mount.Wall && !source.Lies),
             Hold.Ceiling => mount == Mount.Ceiling,
             Hold.Room => mount == Mount.Room && !IsPillar(source),
@@ -289,7 +324,7 @@ sealed class PileMaker
         var middle = (slot.Low + slot.High) / 2;
         var at = new Vector3(middle.X - (low.X + high.X) / 2, middle.Y - (low.Y + high.Y) / 2, slot.Low.Z - low.Z);
         if (slot.Hold == Hold.Room) at.Y = slot.High.Y - 0.4f - high.Y;
-        if (slot.Hold == Hold.Wall)
+        if (slot.Hold is Hold.Wall or Hold.Upright)
         {
             at.Z = middle.Z - (low.Z + high.Z) / 2;
             at.Y = Face(low + at, high + at) - 0.4f - high.Y;
@@ -298,7 +333,7 @@ sealed class PileMaker
         if (slot.Hold == Hold.Ceiling) at.Z = slot.High.Z - high.Z;
         if (slot.OnTop) at.Z = Top(low + at, high + at, slot.High.Z) + 0.1f - low.Z;
         var (from, to) = (low + at, high + at);
-        if (to.Z > slot.High.Z + 1 || Meets((from, to), free, 0)) return false;
+        if (to.Z > slot.High.Z + 1 || HidesLedger((from, to))) return false;
         bool isFlat = slot.Hold is Hold.Rug or Hold.Room; // What stands on a rug, or in the bit of room, may lie within its box.
         if (taken.Any(t => !(isFlat || t.Hold is Hold.Rug or Hold.Room) && Meets((from, to), (t.Low, t.High), Apart))) return false;
         if (isFlat && taken.Any(t => t.Hold == slot.Hold && Meets((from, to), (t.Low, t.High), Apart))) return false;
@@ -322,7 +357,11 @@ sealed class PileMaker
             // The long side of a rug goes across a wide place.
             return Quarters.Where(q => Shows(review.FrontAxis ?? Vector3.UnitZ, q, Vector3.UnitZ)).OrderBy(q => q.Z).Take(4)
                 .OrderByDescending(q => Extent(mesh, q).X).Take(1);
+        if (hold == Hold.Upright)
+            return Quarters.Where(q => Shows(review.FrontAxis ?? Vector3.UnitZ, q, towards)).OrderByDescending(q => MathF.Round(Extent(mesh, q).Z)).Take(1);
         if (hold == Hold.Pillar) return [Vector3.Zero];
+        // Taken off its chain, it lies as flat as it can.
+        if (review is { Mount: Mount.Hung, FrontAxis: null, UpAxis: null }) return Quarters.OrderBy(q => MathF.Round(Extent(mesh, q).Z)).Take(LaidTurns);
         if (hold == Hold.Room) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Openness(mesh, q)).Take(1);
         var front = review.FrontAxis;
         var held = Quarters.Where(q => (front is not { } f || Shows(f, q, towards)) && (review.UpAxis is not { } up || Shows(up, q, Vector3.UnitZ)));

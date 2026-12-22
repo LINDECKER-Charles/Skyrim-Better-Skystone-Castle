@@ -192,6 +192,12 @@ pillar and furniture. What is too large is shown as a model of itself. Two piece
 - A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),
   or for an element that only relights. Its place is relative to the stand, in the box below. A sample that would float, or stand in
   front of the ledger, is left out, and the run says so. One without a review stays, for the check of the scenery to report.
+- The section `samples` of `layouts/showroom.json` does the same from the side of the showroom, theme by theme: what it gives for an element
+  replaces the samples of the theme file on that stand. It holds what makes the same stand differ from one theme to the next.
+- What the other themes already show on a stand comes last there, and in a booth what an element brings less than once in fifty pieces is left out.
+- Nothing stands between the ledger and the visitor, a rug apart. A flame or a light goes with the lamp that is left out.
+- An element of rugs alone shows some of them upright on the panel.
+- The panel behind a stand comes from `BSC\Showroom\Booth<Theme>.nif` and `Stage<Theme>.nif`; it follows the set of the theme.
 - An element that brings only smoke, dust or glows has nothing that glass can show, and one whose pieces all hang from
   the ceiling leaves its stage bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
 - The player takes nothing from a stand: a base that he could use is copied as a static.
