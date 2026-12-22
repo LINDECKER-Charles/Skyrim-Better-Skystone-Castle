@@ -914,13 +914,13 @@
         {"key": "skylineTowerTemple3", "zone": "Skyline", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [-12118.0, -28402.0, -3764.0], "turn": [0.0, 0.0, 0.0], "scale": 1.12},
         {"key": "skylineTowerTemple4", "zone": "Skyline", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [-12519.0, -27543.0, -3469.0], "turn": [0.0, 0.0, 0.0], "scale": 0.66},
         {"key": "skylineTowerTemple5", "zone": "Skyline", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [-11701.0, -27543.0, -3469.0], "turn": [0.0, 0.0, 0.0], "scale": 0.66},
-        {"key": "skylineDrapeTall1", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13830, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
-        {"key": "skylineDrapeTall2", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13440, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
-        {"key": "skylineDrapeTall3", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13050, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
-        {"key": "skylineDrapeTall4", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-11170, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
-        {"key": "skylineDrapeTall5", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-10780, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
-        {"key": "skylineDrapeNarrow1", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-12520, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3},
-        {"key": "skylineDrapeNarrow2", "zone": "Skyline", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-11700, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3}
+        {"key": "skylineDrapeTall1", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13830, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
+        {"key": "skylineDrapeTall2", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13440, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
+        {"key": "skylineDrapeTall3", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-13050, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
+        {"key": "skylineDrapeTall4", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-11170, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
+        {"key": "skylineDrapeTall5", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-10780, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.5},
+        {"key": "skylineDrapeNarrow1", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-12520, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3},
+        {"key": "skylineDrapeNarrow2", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-11700, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3}
       ],
       "sample": [
         {"key": "temple", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [64, -100, 9.8], "turn": [0, 0, 0], "scale": 0.15}
