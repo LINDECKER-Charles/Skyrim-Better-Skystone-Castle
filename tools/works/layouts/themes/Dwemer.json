@@ -2,7 +2,76 @@
   "key": "Dwemer",
   "number": 3,
   "title": "Dwemer Arcanum",
-  "text": "Brass, steam and blue light: the castle as a workshop of the Deep Elves.",
+  "text": "Onyx, brass and cyan light: the castle as a machine of the Deep Elves, still running.",
+  "palettes": {
+    "ThroneNave": {
+      "*": {"dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds", "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "ThroneRoom": {
+      "*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "Entrance": {"*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Stairs": {
+      "*": {"dstonewall01": "BSC\\BrassPlates.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "DiningHall": {
+      "*": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetalbars01.dds", "winterholdwall02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "Library": {
+      "*": {"dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "Kitchen": {"*": {"dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "architecture\\markarth\\mrkmetala01.dds", "dceiling": "architecture\\markarth\\mrkmetala01.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "DiningPool": {"*": {"sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
+    "GuestsWest": {
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "BSC\\PavingDark.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "GuestsEast": {
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dceiling": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "PrivateChambers": {
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+    },
+    "CompanyHall": {"*": {"wrcitywall02": "BSC\\PlatesRusty.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Forge": {
+      "*": {"dfloor02": "BSC\\PlatesDark.dds", "dstonewall01": "BSC\\CopperPlates.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "seruinsmarble01": "BSC\\PlatesDark.dds", "dfloor01": "BSC\\PlatesRusty.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dtrim02": "BSC\\BrassPlates.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsfloor01": "BSC\\PlatesRusty.dds"}
+    },
+    "MannequinGallery": {
+      "*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsfloor01": "BSC\\PavingDark.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\PavingDark.dds", "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds"}
+    },
+    "DisplayHall": {
+      "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "BSC\\MarbleGreen.dds", "seruinswall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "sovcarpets01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds"}
+    },
+    "TalosTemple": {
+      "*": {"wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "sovfloor02": "BSC\\PlatesDark.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrstoneblocks01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywall01plaster": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+    },
+    "Cavern": {"*": {"wrcitywall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "sovfloor02": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "SecretCabinet": {"*": {"wrcitywall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrslatefloor01": "BSC\\PlatesDark.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrroofint01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Dormitory": {"*": {"wrslatefloor01": "BSC\\PavingDark.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "wrroofint01": "BSC\\BrassPlates.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "WarRoom": {
+      "*": {"wrslatefloor01": "BSC\\PavingDark.dds", "dwestonefloor04": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrroofint01": "BSC\\BrassPlates.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+    },
+    "UnderkeepLounge": {"*": {"wrslatefloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrcitywall01": "BSC\\BrassPlates.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrroofint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01plaster": "architecture\\markarth\\mrkmetala01.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Greenhouse": {"*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
+    "GardenLounge": {"*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
+    "GuardHouse": {
+      "*": {"dwestonefloor04": "BSC\\PlatesDark.dds", "dwestonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "dwestonestairs01": "BSC\\PlatesDark.dds"}
+    },
+    "Stables": {
+      "*": {"dwestonefloor04": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dwestoneborders03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dwestonefloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonestairs01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}
+    },
+    "Gatehouse": {"*": {"dlc2rrbulwark01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwark02": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dlc2rrbulwark03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwarkfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\PavingDark.dds"}},
+    "CollectionHall": {
+      "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "CraftingWing": {"*": {"dfloor02": "BSC\\DwemerOnyx.dds", "dceiling": "BSC\\BrassPlates.dds", "dstonewall01": "BSC\\PlatesVerdigris.dds", "dfloor01": "BSC\\PavingDark.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
+    "VipQuarters": {
+      "*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "BSC\\Verdigris.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+    },
+    "Outside": {"*": {"dstonewall01": "BSC\\PlatesVerdigris.dds", "dlc2rrbulwark01": "BSC\\DwemerOnyx.dds", "dlc2rrbulwark03": "BSC\\BrassPlates.dds", "dlc2rrbulwarkfloor01": "BSC\\PavingDark.dds", "dfloor01": "BSC\\PavingDark.dds", "dfloor02": "BSC\\BrassPlates.dds", "dceiling": "BSC\\CopperPlates.dds", "dtrim02": "BSC\\BrassPlates.dds", "seruinsmarble01": "BSC\\Brass.dds", "mrkthirds01": "BSC\\PlatesVerdigris.dds", "mrkstonehorz01": "BSC\\PlatesVerdigris.dds", "mrkcolm01": "BSC\\PlatesVerdigris.dds", "mrkrockdesigns01": "BSC\\BrassPlates.dds", "mrkstoneborders03": "BSC\\BrassPlates.dds", "skyhavenstones01": "BSC\\DwemerOnyx.dds", "skyhavenfloorstones01": "BSC\\DwemerOnyx.dds", "skyhavendetails01": "BSC\\BrassPlates.dds", "skyhavenstonedetails": "BSC\\BrassPlates.dds", "winterholdwall01": "BSC\\DwemerOnyx.dds", "winterholdwall02": "BSC\\DwemerOnyx.dds", "winterholdfloor02": "BSC\\DwemerOnyx.dds"}, "dungeons\\dwemer\\clutter\\*": {"dwestonewall01": "BSC\\PlatesVerdigris.dds", "dwestonefloor02": "BSC\\DwemerOnyx.dds", "dwestoneblocks03": "BSC\\BrassPlates.dds", "dwestoneborders03": "BSC\\BrassPlates.dds", "dwestonefloor04": "BSC\\PlatesDark.dds"}}
+  },
   "dressing": [
     {"key": "bannerW0", "base": "01ED69:Skyrim.esm", "at": [6430.3, 8320, 350], "turn": [0, 0, 180], "scale": 0.75},
     {"key": "bannerW1", "base": "01ED66:Skyrim.esm", "at": [6430.3, 8704, 350], "turn": [0, 0, 180], "scale": 0.75},
@@ -18,28 +87,17 @@
       "key": "Gear",
       "title": "The Great Gear",
       "price": 15000,
-      "text": "A brass gear as wide as the nave hangs under the vault, with Dwemer lamps around it.",
+      "text": "Two brass wheels, each as wide as the nave, mesh under the vault; a third rises behind the throne.",
       "castle": [],
       "except": [],
       "replaces": ["Fixture@ThroneNave"],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "gear", "cell": "00Skystone", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [2604, 1754, 548], "turn": [0, 0, 0], "scale": 0.85},
-        {"key": "rod0", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2787.8, 1937.8, 187], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "rod1", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2420.2, 1937.8, 187], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "rod2", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2420.2, 1570.2, 187], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "rod3", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2787.8, 1570.2, 187], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "dch0", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [2040, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
-        {"key": "dch1", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3168, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
-        {"key": "hub", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "rod4", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2604, 1754, 132], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "ring0", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2934, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "ring1", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 2084, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "ring2", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2274, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "ring3", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1424, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "dch2", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [1650, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
-        {"key": "dch3", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3560, 1754, 372], "turn": [0, 0, 0], "scale": 0.7}
+        {"key": "wheelW", "base": "BSC\\Dwemer\\GearHung.nif", "at": [1900, 1754, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00Skystone"},
+        {"key": "wheelE", "base": "BSC\\Dwemer\\GearHung.nif", "at": [2880, 1754, 608], "turn": [0, 0, 11], "scale": 1, "cell": "00Skystone"},
+        {"key": "wheelThrone", "base": "BSC\\Dwemer\\GearVault.nif", "at": [3848, 1754, 562], "turn": [0, 0, 90], "scale": 0.6, "cell": "00Skystone"},
+        {"key": "wheelEntrance", "base": "BSC\\Dwemer\\GearHung.nif", "at": [560, 1770, 607], "turn": [0, 0, 4], "scale": 0.36, "cell": "00Skystone"}
       ],
       "sample": [
         {"key": "wheel", "base": "01F7D1:Skyrim.esm", "at": [0, 52.16, 160], "turn": [0, 0, 0], "scale": 0.8},
@@ -59,7 +117,6 @@
         {"kind": "Heraldry", "zones": "#Hall", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3}
       ],
       "relight": [],
-      "pieces": [],
       "sample": [
         {"key": "bannerW", "base": "01ED69:Skyrim.esm", "at": [-55, 47, 220], "turn": [0, 0, 270], "scale": 0.6},
         {"key": "bannerE", "base": "01ED69:Skyrim.esm", "at": [55, 47, 220], "turn": [0, 0, 270], "scale": 0.6}
@@ -76,15 +133,15 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "dr0", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1530, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr1", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1786, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr2", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2042, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr3", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2298, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr4", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2554, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr5", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2810, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "dr6", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [3066, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "drW", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [1274, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
-        {"key": "drE", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [3322, 1754, 1], "turn": [0, 0, 270], "scale": 1.0}
+        {"key": "dr0", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1530, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr1", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1786, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr2", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2042, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr3", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2298, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr4", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2554, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr5", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2810, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "dr6", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [3066, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "drW", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [1274, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "drE", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [3322, 1754, 1], "turn": [0, 0, 270], "scale": 1}
       ],
       "sample": [
         {"key": "runner", "base": "01ED36:Skyrim.esm", "at": [0, -130, 0.2], "turn": [0, 0, 90], "scale": 0.5}
@@ -94,36 +151,58 @@
       "key": "HallLight",
       "title": "Aetherial glow",
       "price": 3000,
-      "text": "Steady brass-warm light, and cyan fire on the piers of the throne room.",
+      "text": "Cyan light from the hearts of the great wheels and on the piers, and steady warm light everywhere else in the great hall.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [
-        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "077761:Skyrim.esm"},
-        {"refs": ["4EC280:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp"], "to": "0B9E2A:Skyrim.esm", "radius": 256},
-        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "075D7B:Skyrim.esm", "radius": 512},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "ThroneRoom", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 224},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Entrance", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 164},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Stairs", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 124},
+        {"refs": ["4EC280:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp"], "to": "0F0147:BetterSkystoneCastle.esp", "radius": 224},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0F0142:BetterSkystoneCastle.esp", "radius": 512},
         {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "0CC850:Skyrim.esm"}
       ],
-      "pieces": [],
+      "pieces": [
+        {"key": "heartW", "base": "0F0140:BetterSkystoneCastle.esp", "at": [1900, 1754, 440], "radius": 644, "cell": "00Skystone"},
+        {"key": "heartE", "base": "0F0140:BetterSkystoneCastle.esp", "at": [2880, 1754, 440], "radius": 644, "cell": "00Skystone"},
+        {"key": "heartThrone", "base": "0F0140:BetterSkystoneCastle.esp", "at": [3780, 1754, 450], "radius": 344, "cell": "00Skystone"}
+      ],
       "sample": [
         {"key": "lantern", "base": "0E72C8:Skyrim.esm", "at": [0, -130, 0.6], "turn": [0, 0, 0], "scale": 0.8},
-        {"key": "light", "base": "0B9E2A:Skyrim.esm", "at": [0, -130, 100], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "light", "base": "0B9E2A:Skyrim.esm", "at": [0, -130, 100], "turn": [0, 0, 0], "scale": 1}
       ]
     },
     {
       "key": "Lamps",
       "title": "Dwemer lamps",
       "price": 4500,
-      "text": "Brass lamps of the Dwemer in every room but the nave, the guardhouse and the Collection Hall.",
+      "text": "Lens lamps on the piers, a brass kettle over the dining table, rings of light over the library, and brass lamps in most other rooms.",
       "castle": [],
-      "except": ["ThroneNave", "GuardHouse", "CollectionHall"],
-      "replaces": [],
+      "except": ["ThroneNave", "GuardHouse", "CollectionHall", "DiningHall", "Library"],
+      "replaces": ["Fixture@DiningHall", "Fixture@Library"],
       "restyle": [
         {"kind": "Chandeliers", "zones": "*", "families": [["0E769A:Skyrim.esm"]], "heights": {"0E769A:Skyrim.esm": 386}}
       ],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "lensS0", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [1836, 1102, 270], "turn": [0, 0, 180], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensN0", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [1836, 2406, 270], "turn": [0, 0, 0], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensS1", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2348, 1102, 270], "turn": [0, 0, 180], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensN1", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2348, 2406, 270], "turn": [0, 0, 0], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensS2", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2860, 1102, 270], "turn": [0, 0, 180], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensN2", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2860, 2406, 270], "turn": [0, 0, 0], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensS3", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [3372, 1102, 270], "turn": [0, 0, 180], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "lensN3", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [3372, 2406, 270], "turn": [0, 0, 0], "scale": 1.05, "cell": "00Skystone"},
+        {"key": "kettle", "base": "0264F9:Dragonborn.esm", "at": [0, -1024, 452], "turn": [0, 0, 0], "scale": 0.5, "cell": "00SkystoneDining"},
+        {"key": "haloE", "base": "BSC\\Dwemer\\Halo.nif", "at": [-1790, -1024, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00SkystoneDining"},
+        {"key": "haloW", "base": "BSC\\Dwemer\\Halo.nif", "at": [-3330, -1024, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00SkystoneDining"},
+        {"key": "lensGuestsWS", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [-2076, -3006, 230], "turn": [0, 0, 180], "scale": 0.5, "cell": "00SkystoneDining"},
+        {"key": "lensGuestsWN", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [-2076, -2666, 230], "turn": [0, 0, 0], "scale": 0.5, "cell": "00SkystoneDining"},
+        {"key": "lensGuestsES", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2076, -3006, 230], "turn": [0, 0, 180], "scale": 0.5, "cell": "00SkystoneDining"},
+        {"key": "lensGuestsEN", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2076, -2666, 230], "turn": [0, 0, 0], "scale": 0.5, "cell": "00SkystoneDining"}
+      ],
       "sample": [
         {"key": "lanternW", "base": "0E72C8:Skyrim.esm", "at": [-55, -15, 63.8], "turn": [0, 0, 0], "scale": 0.3},
         {"key": "lanternE", "base": "0E72C8:Skyrim.esm", "at": [55, -15, 63.8], "turn": [0, 0, 0], "scale": 0.3}
@@ -133,15 +212,32 @@
       "key": "WingBanners",
       "title": "Brass banners of the wings",
       "price": 3000,
-      "text": "Banners of the Deep Elves on every other wall.",
+      "text": "Banners of the Deep Elves on every other wall, and brass grilles in the Collection Hall.",
       "castle": ["Heraldry.Posts@#Wings"],
-      "except": [],
+      "except": ["CollectionHall"],
       "replaces": [],
       "restyle": [
         {"kind": "Heraldry", "zones": "#Wings", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3}
       ],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "hallDweptnwall010", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 8322, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall011", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 8062, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall012", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 8834, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall013", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 8574, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall014", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 9346, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall015", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 9086, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall016", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 9858, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall017", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 9598, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall018", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 10370, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall019", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 10110, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall0110", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 10882, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall0111", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 10622, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall0112", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 11394, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall0113", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 11134, 8442], "turn": [0, 0, 270], "scale": 0.68},
+        {"key": "hallDweptnwall0114", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [6942, 11906, 8442], "turn": [0, 0, 90], "scale": 0.68},
+        {"key": "hallDweptnwall0115", "cell": "BSC_CollectionHall", "base": "059D5C:Skyrim.esm", "at": [9442, 11646, 8442], "turn": [0, 0, 270], "scale": 0.68}
+      ],
       "sample": [
         {"key": "bannerW", "base": "01ED66:Skyrim.esm", "at": [-55, 47, 220], "turn": [0, 0, 270], "scale": 0.6},
         {"key": "bannerE", "base": "01ED66:Skyrim.esm", "at": [55, 47, 220], "turn": [0, 0, 270], "scale": 0.6}
@@ -151,13 +247,33 @@
       "key": "WingCarpets",
       "title": "Azure carpets",
       "price": 2500,
-      "text": "Blue rugs in every other room.",
+      "text": "Blue rugs in every other room, and a floor of brass plates through the Collection Hall.",
       "castle": ["Carpets.Blue@#Wings"],
-      "except": [],
+      "except": ["CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "hallDweplatmid010", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 8176, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid011", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 8424.3, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid012", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 8672.6, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid013", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 8921, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid014", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 9169.3, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid015", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 9417.6, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid016", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 9665.9, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid017", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 9914.2, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid018", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 10162.6, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid019", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 10410.9, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0110", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 10659.2, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0111", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 10907.5, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0112", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 11155.8, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0113", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 11404.2, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0114", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 11652.5, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0115", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 11900.8, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0116", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 12149.1, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0117", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 12397.4, 8132.5], "turn": [0, 0, 0], "scale": 0.97},
+        {"key": "hallDweplatmid0118", "cell": "BSC_CollectionHall", "base": "0F0114:BetterSkystoneCastle.esp", "at": [8192, 12645.8, 8132.5], "turn": [0, 0, 0], "scale": 0.97}
+      ],
       "sample": [
         {"key": "runner", "base": "01ED39:Skyrim.esm", "at": [0, -130, 0.2], "turn": [0, 0, 90], "scale": 0.5}
       ]
@@ -166,33 +282,56 @@
       "key": "WingLight",
       "title": "Aetherial lamps of the wings",
       "price": 2000,
-      "text": "Steady brass-warm light in every other room.",
+      "text": "Each room of the wings in its own light: embers in the forge and the company hall, cyan in the dining hall and the galleries, warm brass elsewhere.",
       "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [],
-      "relight": [
-        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "077761:Skyrim.esm"}
+      "restyle": [
+        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["08D28A:Skyrim.esm"]], "scale": 0.6, "lift": 90}
       ],
-      "pieces": [],
+      "relight": [
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "CompanyHall", "to": "0F0148:BetterSkystoneCastle.esp", "radius": 204},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "PrivateChambers", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 184},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Forge", "to": "0F0148:BetterSkystoneCastle.esp", "radius": 224},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "MannequinGallery", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 204},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Library", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 124},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Kitchen", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 204},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "DiningHall", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 264},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "GuestsWest", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 104},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "GuestsEast", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 84},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "DisplayHall", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 164},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Greenhouse", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 104},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "GardenLounge", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 164},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Gatehouse", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 144},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "GuardHouse", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 204},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Stables", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 144},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Dormitory", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 104},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "UnderkeepLounge", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 84},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "WarRoom", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 64},
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "SecretCabinet", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 44},
+        {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "0F0124:BetterSkystoneCastle.esp"},
+        {"base": "035F62:Skyrim.esm", "zones": "CollectionHall", "to": "0F0125:BetterSkystoneCastle.esp"}
+      ],
       "sample": [
         {"key": "sconce", "base": "0E72C9:Skyrim.esm", "at": [0, 45.56, 160], "turn": [0, 0, 90], "scale": 0.55},
-        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, -14, 160], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, -14, 160], "turn": [0, 0, 0], "scale": 1}
       ]
     },
     {
       "key": "Centurions",
       "title": "Centurion guards",
       "price": 4000,
-      "text": "Two sphere centurions stand guard at the throne.",
+      "text": "Two steam centurions stand guard before the throne, and two more in the court of the guardhouse.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "cenS", "cell": "00Skystone", "base": "0EC19B:Skyrim.esm", "at": [3680, 1612, 22], "turn": [0, 0, 90], "scale": 0.9},
-        {"key": "cenN", "cell": "00Skystone", "base": "0EC19B:Skyrim.esm", "at": [3680, 1892, 22], "turn": [0, 0, 90], "scale": 0.9}
+        {"key": "guardS", "base": "0EC19C:Skyrim.esm", "at": [3372, 1290, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
+        {"key": "guardN", "base": "0EC19C:Skyrim.esm", "at": [3372, 2218, 0], "turn": [0, 0, 90], "scale": 1.2, "cell": "00Skystone"},
+        {"key": "court0", "base": "0EC19C:Skyrim.esm", "at": [1180, 6240, -158], "turn": [0, 0, 315], "scale": 1.5, "cell": "00SkystoneGuard"},
+        {"key": "court1", "base": "0EC19C:Skyrim.esm", "at": [1180, 4960, -158], "turn": [0, 0, 225], "scale": 1.5, "cell": "00SkystoneGuard"}
       ],
       "sample": [
         {"key": "sphere", "base": "0EC19B:Skyrim.esm", "at": [0, -120, 0], "turn": [0, 0, 0], "scale": 0.6}
@@ -202,7 +341,7 @@
       "key": "Astrolabes",
       "title": "Astrolabes",
       "price": 2500,
-      "text": "Brass astrolabes on the tables of the throne room aisles.",
+      "text": "Great armillaries over the private chambers and the display hall, and astrolabes on the tables of the throne room and the library.",
       "castle": [],
       "except": [],
       "replaces": [],
@@ -213,7 +352,10 @@
         {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2092, 732, 65.5], "turn": [0, 0, 30], "scale": 0.55},
         {"key": "astro2", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2597, 732, 65.5], "turn": [0, 0, 60], "scale": 0.55},
         {"key": "astro3", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 731, 63.5], "turn": [0, 0, 45], "scale": 0.45},
-        {"key": "astro4", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 2777, 63.5], "turn": [0, 0, 315], "scale": 0.45}
+        {"key": "astro4", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 2777, 63.5], "turn": [0, 0, 315], "scale": 0.45},
+        {"key": "armillaryChambers", "base": "BSC\\Dwemer\\Armillary.nif", "at": [6984, 2279, 900], "turn": [0, 0, 0], "scale": 0.9, "cell": "00Skystone"},
+        {"key": "astroLibrary", "base": "0190D5:Dawnguard.esm", "at": [-3330, -1024, 63], "turn": [0, 0, 20], "scale": 0.45, "cell": "00SkystoneDining"},
+        {"key": "armillaryArms", "base": "BSC\\Dwemer\\Armillary.nif", "at": [-970, 2550, 1475], "turn": [0, 0, 30], "scale": 1.3, "cell": "00SkystoneDisplay"}
       ],
       "sample": [
         {"key": "astrolabe", "base": "0190D5:Dawnguard.esm", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
@@ -223,7 +365,7 @@
       "key": "Mechanisms",
       "title": "Wall mechanisms",
       "price": 2500,
-      "text": "Gear assemblies in place of the paintings of the throne room and the dining hall.",
+      "text": "Wheels on the walls of the great hall and the gatehouse, dials in the galleries, a turbine in the pool, and a line shaft in the crafting wing.",
       "castle": [],
       "except": [],
       "replaces": [],
@@ -232,23 +374,42 @@
         {"kind": "Paintings", "zones": "DiningHall", "families": [["020FEA:Dragonborn.esm"]], "scale": 0.6, "turn": [0, 180, 0]}
       ],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "wheelS0", "base": "BSC\\Dwemer\\GearWall.nif", "at": [2092, 535, 330], "turn": [0, 0, 180], "scale": 0.44, "cell": "00Skystone"},
+        {"key": "wheelN0", "base": "BSC\\Dwemer\\GearWall.nif", "at": [2092, 2972, 330], "turn": [0, 0, 0], "scale": 0.44, "cell": "00Skystone"},
+        {"key": "wheelS1", "base": "BSC\\Dwemer\\GearWall.nif", "at": [2604, 535, 330], "turn": [0, 0, 180], "scale": 0.44, "cell": "00Skystone"},
+        {"key": "wheelN1", "base": "BSC\\Dwemer\\GearWall.nif", "at": [2604, 2972, 330], "turn": [0, 0, 0], "scale": 0.44, "cell": "00Skystone"},
+        {"key": "turbine", "base": "BSC\\Dwemer\\GearAxle.nif", "at": [0, -4063, -190], "turn": [0, 0, 180], "scale": 0.88, "cell": "00SkystoneDining"},
+        {"key": "dialGalleryS", "base": "BSC\\Dwemer\\Dial.nif", "at": [-1530, 280, 640], "turn": [0, 0, 180], "scale": 0.9, "cell": "00SkystoneArmory"},
+        {"key": "dialGalleryN", "base": "BSC\\Dwemer\\Dial.nif", "at": [-1530, 1768, 640], "turn": [0, 0, 0], "scale": 0.9, "cell": "00SkystoneArmory"},
+        {"key": "wheelGateW", "base": "BSC\\Dwemer\\GearWall.nif", "at": [430, 1897, 775], "turn": [0, 0, 180], "scale": 0.72, "cell": "00SkystoneGatehouse"},
+        {"key": "wheelGateE", "base": "BSC\\Dwemer\\GearWall.nif", "at": [1159, 1897, 775], "turn": [0, 0, 180], "scale": 0.72, "cell": "00SkystoneGatehouse"},
+        {"key": "shaft0", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [8190, 8500, 608], "turn": [0, 0, 90], "scale": 1, "cell": "BSC_CraftingWing"},
+        {"key": "shaft1", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [8190, 9652, 608], "turn": [0, 0, 90], "scale": 1, "cell": "BSC_CraftingWing"},
+        {"key": "shaftWheel0", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [8190, 8250, 516], "turn": [90, 0, 0], "scale": 0.3, "cell": "BSC_CraftingWing"},
+        {"key": "shaftWheel1", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [8190, 8800, 516], "turn": [90, 0, 9], "scale": 0.3, "cell": "BSC_CraftingWing"},
+        {"key": "shaftWheel2", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [8190, 9350, 516], "turn": [90, 0, 3], "scale": 0.3, "cell": "BSC_CraftingWing"},
+        {"key": "shaftWheel3", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [8190, 9860, 516], "turn": [90, 0, 12], "scale": 0.3, "cell": "BSC_CraftingWing"}
+      ],
       "sample": [
         {"key": "assembly", "base": "020FEA:Dragonborn.esm", "at": [0, 35.55, 160], "turn": [0, 0, 0], "scale": 0.5}
       ]
     },
     {
       "key": "Colossus",
-      "title": "Steam colossus",
+      "title": "Steam colossi",
       "price": 3000,
-      "text": "A steam centurion towers over the Collection Hall.",
+      "text": "Two steam centurions wait in their docks at the apse of the Collection Hall.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "colossus", "cell": "BSC_CollectionHall", "base": "0EC19C:Skyrim.esm", "at": [8560, 9500, 8192], "turn": [0, 0, 45], "scale": 1.3}
+        {"key": "hallDwecenturionambush010", "cell": "BSC_CollectionHall", "base": "0F0115:BetterSkystoneCastle.esp", "at": [7500, 12800, 8192], "turn": [0, 0, 90], "scale": 1},
+        {"key": "hallSteamcenturionstatic0", "cell": "BSC_CollectionHall", "base": "0EC19C:Skyrim.esm", "at": [7510, 12800, 8200], "turn": [0, 0, 270], "scale": 0.92},
+        {"key": "hallDwecenturionambush011", "cell": "BSC_CollectionHall", "base": "0F0115:BetterSkystoneCastle.esp", "at": [8884, 12800, 8192], "turn": [0, 0, 270], "scale": 1},
+        {"key": "hallSteamcenturionstatic1", "cell": "BSC_CollectionHall", "base": "0EC19C:Skyrim.esm", "at": [8874, 12800, 8200], "turn": [0, 0, 90], "scale": 0.92}
       ],
       "sample": [
         {"key": "colossus", "base": "0EC19C:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.45}
@@ -256,18 +417,21 @@
     },
     {
       "key": "Columns",
-      "title": "Brass columns",
+      "title": "Brass arch and mains",
       "price": 2000,
-      "text": "Great brass columns in the Collection Hall and the crafting wing.",
+      "text": "A great arch in the temple, a brass column in the crafting wing, and copper mains to its workshops.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "colW", "cell": "BSC_CollectionHall", "base": "020FE0:Dragonborn.esm", "at": [7800, 10510, 8192], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "colE", "cell": "BSC_CollectionHall", "base": "020FE0:Dragonborn.esm", "at": [8580, 10510, 8192], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "colHub", "cell": "BSC_CraftingWing", "base": "020FE0:Dragonborn.esm", "at": [9187, 8449, 0], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "colHub", "cell": "BSC_CraftingWing", "base": "020FE0:Dragonborn.esm", "at": [9187, 8449, 0], "turn": [0, 0, 0], "scale": 1},
+        {"key": "archTemple", "base": "BSC\\Dwemer\\Arch.nif", "at": [-1318, 8350, -377], "turn": [0, 0, 90], "scale": 2.3, "cell": "00SkystoneUnderkeep"},
+        {"key": "branch0", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 8460, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
+        {"key": "branch1", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
+        {"key": "branch2", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [8780, 8460, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
+        {"key": "branch3", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [8780, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"}
       ],
       "sample": [
         {"key": "columnW", "base": "020FE0:Dragonborn.esm", "at": [-70, -130, 0], "turn": [0, 0, 0], "scale": 0.3},
@@ -276,9 +440,9 @@
     },
     {
       "key": "Firepots",
-      "title": "Brass fire pots",
+      "title": "Hot mains and fire pots",
       "price": 2000,
-      "text": "Brass fire pots on the walls of the Company Hall, and braziers before them.",
+      "text": "Hot copper mains on the wall of the Company Hall, with brass fire pots and braziers.",
       "castle": [],
       "except": [],
       "replaces": [],
@@ -288,7 +452,12 @@
         {"key": "potS", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 1330, 60], "turn": [0, 0, 90], "scale": 0.7},
         {"key": "potN", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 2178, 60], "turn": [0, 0, 90], "scale": 0.7},
         {"key": "brazS", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 1400, -300], "turn": [0, 0, 90], "scale": 0.9},
-        {"key": "brazN", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 2136, -300], "turn": [0, 0, 90], "scale": 0.9}
+        {"key": "brazN", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 2136, -300], "turn": [0, 0, 90], "scale": 0.9},
+        {"key": "pipes0", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 1420, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "pipes1", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 2036, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "pipes2", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 2776, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "glowS", "base": "0F0141:BetterSkystoneCastle.esp", "at": [6400, 1420, -90], "radius": 384, "cell": "00Skystone"},
+        {"key": "glowN", "base": "0F0141:BetterSkystoneCastle.esp", "at": [6400, 2776, -90], "radius": 384, "cell": "00Skystone"}
       ],
       "sample": [
         {"key": "potW", "base": "02652D:Dragonborn.esm", "at": [-60, 46, 150], "turn": [0, 0, 0], "scale": 0.5},
@@ -299,14 +468,16 @@
       "key": "Console",
       "title": "War console",
       "price": 2000,
-      "text": "A Dwemer console of levers and lenses in the lounge of the Underkeep.",
+      "text": "A map of light in the war room, and a console of levers and lenses in the lounge of the Underkeep.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "console", "cell": "00SkystoneUnderkeep", "base": "02BF1C:Dragonborn.esm", "at": [1852, 9346, 11], "turn": [0, 0, 0], "scale": 0.8}
+        {"key": "console", "cell": "00SkystoneUnderkeep", "base": "02BF1C:Dragonborn.esm", "at": [1852, 9346, 11], "turn": [0, 0, 0], "scale": 0.8},
+        {"key": "mapBeam", "base": "105D2A:Skyrim.esm", "at": [1374, 8350, 14], "turn": [0, 0, 90], "scale": 0.2, "cell": "00SkystoneUnderkeep"},
+        {"key": "glowMap", "base": "0F0142:BetterSkystoneCastle.esp", "at": [1290, 8350, 120], "radius": 264, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
         {"key": "console", "base": "02BF1C:Dragonborn.esm", "at": [45, -15, 70.1], "turn": [0, 0, 0], "scale": 0.25}
@@ -316,22 +487,36 @@
       "key": "Crystals",
       "title": "Blackreach crystals",
       "price": 3000,
-      "text": "Glowing crystals of Blackreach in the cavern, the garden lounge and the Collection Hall.",
+      "text": "The mushrooms, crystals and captive sun of Blackreach in the Underkeep, the dining pool and the garden lounge.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "cav0", "cell": "00SkystoneUnderkeep", "base": "0CE0D6:Skyrim.esm", "at": [-1846, 8836, -362], "turn": [0, 0, 20], "scale": 0.6},
-        {"key": "cav1", "cell": "00SkystoneUnderkeep", "base": "0CE0CC:Skyrim.esm", "at": [-1910, 7924, -361], "turn": [0, 0, 140], "scale": 0.5},
-        {"key": "cav2", "cell": "00SkystoneUnderkeep", "base": "0CE0D3:Skyrim.esm", "at": [-1526, 8836, -361], "turn": [0, 0, 75], "scale": 0.5},
-        {"key": "cav3", "cell": "00SkystoneUnderkeep", "base": "0CE0D8:Skyrim.esm", "at": [-1558, 8084, -410], "turn": [0, 0, 200], "scale": 0.8},
         {"key": "gar0", "cell": "00SkystoneGarden", "base": "0CE0D6:Skyrim.esm", "at": [-476, -96, 452], "turn": [0, 0, 300], "scale": 0.5},
         {"key": "gar1", "cell": "00SkystoneGarden", "base": "0CE0D8:Skyrim.esm", "at": [-924, 128, 450], "turn": [0, 0, 30], "scale": 0.6},
-        {"key": "hallW", "cell": "BSC_CollectionHall", "base": "0CE0D3:Skyrim.esm", "at": [7820, 9500, 8212], "turn": [0, 0, 15], "scale": 0.7},
-        {"key": "hallR3W", "cell": "BSC_CollectionHall", "base": "0CE0CC:Skyrim.esm", "at": [7800, 11530, 8207], "turn": [0, 0, 60], "scale": 1.0},
-        {"key": "hallR3E", "cell": "BSC_CollectionHall", "base": "0CE0D8:Skyrim.esm", "at": [8580, 11530, 8197], "turn": [0, 0, 250], "scale": 1.2}
+        {"key": "poolMushW", "base": "0CACD9:Skyrim.esm", "at": [-688, -3906, -299], "turn": [0, 0, 40], "scale": 0.75, "cell": "00SkystoneDining"},
+        {"key": "poolPileW", "base": "0CE0D0:Skyrim.esm", "at": [-560, -3561, -234], "turn": [0, 0, 10], "scale": 0.8, "cell": "00SkystoneDining"},
+        {"key": "poolPileE", "base": "0CE0D0:Skyrim.esm", "at": [579, -3480, -234], "turn": [0, 0, 100], "scale": 0.8, "cell": "00SkystoneDining"},
+        {"key": "poolGlow", "base": "0F0140:BetterSkystoneCastle.esp", "at": [0, -3700, -150], "radius": 644, "cell": "00SkystoneDining"},
+        {"key": "sun", "base": "0DB9D6:Skyrim.esm", "at": [-560, 8350, 655], "turn": [0, 0, 0], "scale": 0.27, "cell": "00SkystoneUnderkeep"},
+        {"key": "glowSun", "base": "0F0145:BetterSkystoneCastle.esp", "at": [-560, 8350, 20], "radius": 768, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach0", "base": "0CACDD:Skyrim.esm", "at": [-1880, 8180, -400], "turn": [0, 0, 0], "scale": 0.95, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach1", "base": "0CACDB:Skyrim.esm", "at": [-2206, 8483, -419], "turn": [0, 0, 80], "scale": 0.72, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach2", "base": "0CE0F1:Skyrim.esm", "at": [-2346, 8062, -430], "turn": [0, 0, 200], "scale": 0.8, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach3", "base": "0CACD9:Skyrim.esm", "at": [-1779, 8898, -399], "turn": [0, 0, 130], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach4", "base": "0CACDD:Skyrim.esm", "at": [-2990, 8300, -545], "turn": [0, 0, 30], "scale": 1.1, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach5", "base": "0CACD9:Skyrim.esm", "at": [-1880, 7626, -399], "turn": [0, 0, 300], "scale": 1, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach6", "base": "0CE0CD:Skyrim.esm", "at": [-1697, 8233, -372], "turn": [0, 0, 40], "scale": 1.1, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach7", "base": "0CE0D7:Skyrim.esm", "at": [-2072, 8714, -341], "turn": [0, 0, 120], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach8", "base": "0CE0C0:Skyrim.esm", "at": [-1627, 8474, -385], "turn": [0, 0, 0], "scale": 0.8, "cell": "00SkystoneUnderkeep"},
+        {"key": "fern0", "base": "landscape\\plants\\blackreachfern02.nif", "at": [-1671, 8704, -363], "turn": [0, 0, 60], "scale": 1, "cell": "00SkystoneUnderkeep"},
+        {"key": "fern1", "base": "landscape\\plants\\blackreachfern02.nif", "at": [-1949, 8334, -378], "turn": [0, 0, 200], "scale": 1, "cell": "00SkystoneUnderkeep"},
+        {"key": "reachShards", "base": "055F7A:Skyrim.esm", "at": [-3080, 8430, -548], "turn": [0, 0, 0], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
+        {"key": "reachGlow", "base": "0F0140:BetterSkystoneCastle.esp", "at": [-2000, 8350, -130], "radius": 644, "cell": "00SkystoneUnderkeep"},
+        {"key": "reachDepth", "base": "0F0144:BetterSkystoneCastle.esp", "at": [-2900, 8350, -250], "radius": 444, "cell": "00SkystoneUnderkeep"},
+        {"key": "glowBath", "base": "0F0140:BetterSkystoneCastle.esp", "at": [1950, 9150, 50], "radius": 204, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
         {"key": "crystal", "base": "0CE0D8:Skyrim.esm", "at": [0, -130, 8.2], "turn": [0, 0, 0], "scale": 0.6}
@@ -341,26 +526,28 @@
       "key": "Heads",
       "title": "Centurion heads",
       "price": 2500,
-      "text": "Heads of centurions on the piers of the throne room.",
+      "text": "Heads of centurions on the piers of the throne room, and one on a stand in the secret cabinet.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "headS0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1835, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
-        {"key": "headS1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2347, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
-        {"key": "headS2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2859, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
-        {"key": "headS3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3370, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
-        {"key": "headS4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3883, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
-        {"key": "headN0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1837, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "headN1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2350, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "headN2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2861, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "headN3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3373, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "headN4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3885, 2376, 360], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "headS0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1835, 1132, 360], "turn": [0, 0, 180], "scale": 1},
+        {"key": "headS1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2347, 1132, 360], "turn": [0, 0, 180], "scale": 1},
+        {"key": "headS2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2859, 1132, 360], "turn": [0, 0, 180], "scale": 1},
+        {"key": "headS3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3370, 1132, 360], "turn": [0, 0, 180], "scale": 1},
+        {"key": "headS4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3883, 1132, 360], "turn": [0, 0, 180], "scale": 1},
+        {"key": "headN0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1837, 2376, 360], "turn": [0, 0, 0], "scale": 1},
+        {"key": "headN1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2350, 2376, 360], "turn": [0, 0, 0], "scale": 1},
+        {"key": "headN2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2861, 2376, 360], "turn": [0, 0, 0], "scale": 1},
+        {"key": "headN3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3373, 2376, 360], "turn": [0, 0, 0], "scale": 1},
+        {"key": "headN4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3885, 2376, 360], "turn": [0, 0, 0], "scale": 1},
+        {"key": "lexiconStand", "base": "BSC\\Dwemer\\LexiconStand.nif", "at": [2884, 8812, -10], "turn": [0, 0, 0], "scale": 0.72, "cell": "00SkystoneUnderkeep"},
+        {"key": "lexiconHead", "base": "0264FD:Dragonborn.esm", "at": [2884, 8815, 87.2], "turn": [0, 0, 180], "scale": 0.45, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
-        {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [0, 1.4200000000000017, 165], "turn": [0, 0, 0], "scale": 0.6}
+        {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [0, 1.42, 165], "turn": [0, 0, 0], "scale": 0.6}
       ]
     },
     {
@@ -373,9 +560,8 @@
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
       "sample": [
-        {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [45, -2, 48.2], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [45, -2, 48.2], "turn": [0, 0, 0], "scale": 1}
       ]
     },
     {
@@ -388,125 +574,362 @@
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
       "sample": [
-        {"key": "potion", "base": "20B1F1:SkystoneCastle.esp", "at": [-32, -6, 63.6], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "poison", "base": "20B1F9:SkystoneCastle.esp", "at": [-22, 0, 63.6], "turn": [0, 0, 0], "scale": 1.0},
-        {"key": "gem", "base": "20B1EB:SkystoneCastle.esp", "at": [-40, -2, 72.7], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "potion", "base": "20B1F1:SkystoneCastle.esp", "at": [-32, -6, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "poison", "base": "20B1F9:SkystoneCastle.esp", "at": [-22, 0, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "gem", "base": "20B1EB:SkystoneCastle.esp", "at": [-40, -2, 72.7], "turn": [0, 0, 0], "scale": 1}
       ]
     },
     {
       "key": "Gardens",
       "title": "Underground gardens",
       "price": 1500,
-      "text": "Plants, mushrooms, pots and ivy in every room.",
+      "text": "Plants, pots and ivy in every room but the Collection Hall, and lit mushrooms in the greenhouse.",
       "castle": ["Plants@*", "Pottery@*"],
-      "except": [],
+      "except": ["CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "mush0", "base": "0CACD9:Skyrim.esm", "at": [-1748, -1072, 361], "turn": [0, 0, 0], "scale": 0.8, "cell": "00SkystoneGarden"},
+        {"key": "mush1", "base": "0CE0B4:Skyrim.esm", "at": [-1643, -901, 360], "turn": [0, 0, 60], "scale": 0.9, "cell": "00SkystoneGarden"},
+        {"key": "mush2", "base": "0CACDD:Skyrim.esm", "at": [-800, -1080, 360], "turn": [0, 0, 140], "scale": 0.75, "cell": "00SkystoneGarden"},
+        {"key": "mush3", "base": "0CE0B4:Skyrim.esm", "at": [-926, -894, 360], "turn": [0, 0, 0], "scale": 0.9, "cell": "00SkystoneGarden"},
+        {"key": "glowBeds", "base": "0F0144:BetterSkystoneCastle.esp", "at": [-1270, -1080, 560], "radius": 504, "cell": "00SkystoneGarden"}
+      ],
       "sample": [
         {"key": "planter", "base": "89BDD8:SkystoneCastle.esp", "at": [-45, -10, 63.6], "turn": [0, 0, 0], "scale": 0.5}
       ]
     },
     {
       "key": "HallShell",
-      "title": "Brass of the great hall",
+      "title": "Walls of the Machine",
       "price": 8000,
-      "text": "Walls of Dwemer stone, plated floors and piers of brass in the throne room, the nave, the entrance and the stairs.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Black onyx floors, brass ribs under the vault and plated walls in the entrance, the nave, the throne room and the stairs.",
+      "reshell": [
+        {"zones": ["ThroneNave"], "palettes": ["ThroneNave"]},
+        {"zones": ["ThroneRoom"], "palettes": ["ThroneRoom"]},
+        {"zones": ["Entrance"], "palettes": ["Entrance"]},
+        {"zones": ["Stairs"], "palettes": ["Stairs"]}
+      ],
+      "pieces": [
+        {"key": "mainS0", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [2176, 1160, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00Skystone"},
+        {"key": "mainN0", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [2176, 2348, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00Skystone"},
+        {"key": "mainS1", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [3328, 1160, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00Skystone"},
+        {"key": "mainN1", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [3328, 2348, 608], "turn": [0, 0, 0], "scale": 1, "cell": "00Skystone"},
+        {"key": "archThrone", "base": "BSC\\Dwemer\\Arch.nif", "at": [3763, 1754, 5], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "arch2", "base": "BSC\\Dwemer\\Arch.nif", "at": [1240, 1762, 0], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"}
+      ],
+      "sample": [
+        {"key": "column", "base": "BSC\\Dwemer\\ColumnBrass.nif", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
     },
     {
       "key": "DiningShell",
-      "title": "Refectories of the Deep Elves",
+      "title": "Walls of the Kettle",
       "price": 6000,
-      "text": "The dining hall, the library, the kitchen, the pool and the guest rooms in stone and brass.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Plated walls and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.",
+      "reshell": [
+        {"zones": ["DiningHall"], "palettes": ["DiningHall"]},
+        {"zones": ["Library"], "palettes": ["Library"]},
+        {"zones": ["Kitchen"], "palettes": ["Kitchen"]},
+        {"zones": ["DiningPool"], "palettes": ["DiningPool"]},
+        {"zones": ["GuestsWest"], "palettes": ["GuestsWest"]},
+        {"zones": ["GuestsEast"], "palettes": ["GuestsEast"]}
+      ],
+      "pieces": [
+        {"key": "mainW", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [-340, -1024, 608], "turn": [0, 0, 90], "scale": 0.62, "cell": "00SkystoneDining"},
+        {"key": "mainE", "base": "BSC\\Dwemer\\MainBrass.nif", "at": [340, -1024, 608], "turn": [0, 0, 90], "scale": 0.62, "cell": "00SkystoneDining"},
+        {"key": "glowKettle", "base": "0F0141:BetterSkystoneCastle.esp", "at": [0, -1024, 420], "radius": 444, "cell": "00SkystoneDining"},
+        {"key": "glowE", "base": "0F0142:BetterSkystoneCastle.esp", "at": [-1790, -1024, 470], "radius": 364, "cell": "00SkystoneDining"},
+        {"key": "glowW", "base": "0F0142:BetterSkystoneCastle.esp", "at": [-3330, -1024, 470], "radius": 364, "cell": "00SkystoneDining"},
+        {"key": "boilerN", "base": "BSC\\Dwemer\\Boiler.nif", "at": [1416, -1436, 0], "turn": [0, 0, 270], "scale": 1, "cell": "00SkystoneDining"},
+        {"key": "mainKitchen", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [1500, -560, 608], "turn": [0, 0, 0], "scale": 0.9, "cell": "00SkystoneDining"},
+        {"key": "wheelGuestsW", "base": "BSC\\Dwemer\\GearHung.nif", "at": [-2076, -2836, 352], "turn": [0, 0, 0], "scale": 0.4, "cell": "00SkystoneDining"},
+        {"key": "wheelGuestsE", "base": "BSC\\Dwemer\\GearHung.nif", "at": [2076, -2836, 352], "turn": [0, 0, 7], "scale": 0.4, "cell": "00SkystoneDining"}
+      ],
+      "sample": [
+        {"key": "boiler", "base": "BSC\\Dwemer\\Boiler.nif", "at": [60, -120, 0], "turn": [0, 0, 0], "scale": 0.45}
+      ]
     },
     {
       "key": "ChambersShell",
-      "title": "Quarters of the tonal architect",
+      "title": "Hull of the Chambers",
       "price": 5000,
-      "text": "Brass and carved stone in the private chambers and in the hall of the company.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Private chambers lined like the hull of a vessel, and hot mains along the hall of the company.",
+      "reshell": [
+        {"zones": ["PrivateChambers"], "palettes": ["PrivateChambers"]},
+        {"zones": ["CompanyHall"], "palettes": ["CompanyHall"]}
+      ],
+      "pieces": [
+        {"key": "dial0", "base": "BSC\\Dwemer\\Dial.nif", "at": [6750, 519, 640], "turn": [0, 0, 180], "scale": 0.75, "cell": "00Skystone"},
+        {"key": "dial1", "base": "BSC\\Dwemer\\Dial.nif", "at": [7250, 519, 640], "turn": [0, 0, 180], "scale": 0.75, "cell": "00Skystone"},
+        {"key": "dial2", "base": "BSC\\Dwemer\\Dial.nif", "at": [7750, 519, 640], "turn": [0, 0, 180], "scale": 0.75, "cell": "00Skystone"},
+        {"key": "glowTable", "base": "0F0143:BetterSkystoneCastle.esp", "at": [6980, 2260, 470], "radius": 304, "cell": "00Skystone"},
+        {"key": "main0", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [6000, 1420, 210], "turn": [0, 0, 0], "scale": 0.75, "cell": "00Skystone"},
+        {"key": "main1", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [6000, 2880, 210], "turn": [0, 0, 0], "scale": 0.75, "cell": "00Skystone"}
+      ],
+      "sample": [
+        {"key": "pipe", "base": "BSC\\Dwemer\\PipeUprightBrass.nif", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
     },
     {
       "key": "ArmsShell",
-      "title": "Animunculory",
+      "title": "Walls of the Smelter",
       "price": 6000,
-      "text": "The forge, the galleries of arms and the deep armory as a workshop of automatons.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "The forge as a smelter, and the galleries of arms in ribbed brass and onyx.",
+      "reshell": [
+        {"zones": ["Forge"], "palettes": ["Forge"]},
+        {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery"]},
+        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]}
+      ],
+      "pieces": [
+        {"key": "crucible", "base": "dlc02\\dungeons\\dwemer\\animated\\dwekagrumezpanel01\\dwekagrumezpanel01.nif", "at": [0, 860, 556], "turn": [0, 0, 0], "scale": 0.65, "cell": "00SkystoneArmory"},
+        {"key": "piston0", "base": "08E813:Skyrim.esm", "at": [-300, 1205, 454], "turn": [0, 90, 0], "scale": 0.8, "cell": "00SkystoneArmory"},
+        {"key": "piston1", "base": "08E813:Skyrim.esm", "at": [300, 1205, 454], "turn": [0, 90, 0], "scale": 0.8, "cell": "00SkystoneArmory"},
+        {"key": "piston2", "base": "08E813:Skyrim.esm", "at": [-655, 870, 454], "turn": [0, 90, 0], "scale": 0.8, "cell": "00SkystoneArmory"},
+        {"key": "piston3", "base": "08E813:Skyrim.esm", "at": [655, 560, 454], "turn": [0, 90, 0], "scale": 0.8, "cell": "00SkystoneArmory"},
+        {"key": "glowForge", "base": "0F0141:BetterSkystoneCastle.esp", "at": [0, 860, 230], "radius": 504, "cell": "00SkystoneArmory"},
+        {"key": "mainW", "base": "BSC\\Dwemer\\MainWall.nif", "at": [-1724, 1010, 740], "turn": [0, 0, 270], "scale": 1.6, "cell": "00SkystoneArmory"},
+        {"key": "mainE", "base": "BSC\\Dwemer\\MainWall.nif", "at": [-1346, 1010, 740], "turn": [0, 0, 90], "scale": 1.6, "cell": "00SkystoneArmory"},
+        {"key": "glowArms", "base": "0F0140:BetterSkystoneCastle.esp", "at": [-970, 2550, 1010], "radius": 564, "cell": "00SkystoneDisplay"}
+      ],
+      "sample": [
+        {"key": "column", "base": "BSC\\Dwemer\\ColumnVerdigris.nif", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
     },
     {
       "key": "UnderShell",
-      "title": "Depths of Blackreach",
+      "title": "Walls of the Deep",
       "price": 5000,
-      "text": "The Underkeep in the stone, the brass and the pale glow of Blackreach.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Every room of the Underkeep in the dark stone and brass of Blackreach.",
+      "reshell": [
+        {"zones": ["TalosTemple"], "palettes": ["TalosTemple"]},
+        {"zones": ["Cavern"], "palettes": ["Cavern"]},
+        {"zones": ["SecretCabinet"], "palettes": ["SecretCabinet"]},
+        {"zones": ["Dormitory"], "palettes": ["Dormitory"]},
+        {"zones": ["WarRoom"], "palettes": ["WarRoom"]},
+        {"zones": ["UnderkeepLounge"], "palettes": ["UnderkeepLounge"]}
+      ],
+      "pieces": [
+        {"key": "dialBunks0", "base": "BSC\\Dwemer\\Dial.nif", "at": [900, 7856, 160], "turn": [0, 0, 180], "scale": 0.3, "cell": "00SkystoneUnderkeep"},
+        {"key": "dialBunks1", "base": "BSC\\Dwemer\\Dial.nif", "at": [1300, 7862, 160], "turn": [0, 0, 180], "scale": 0.3, "cell": "00SkystoneUnderkeep"},
+        {"key": "dialBunks2", "base": "BSC\\Dwemer\\Dial.nif", "at": [1700, 7856, 160], "turn": [0, 0, 180], "scale": 0.3, "cell": "00SkystoneUnderkeep"},
+        {"key": "lensBath", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [2053, 9150, 170], "turn": [0, 0, 90], "scale": 0.8, "cell": "00SkystoneUnderkeep"}
+      ],
+      "sample": [
+        {"key": "crystals", "base": "BSC\\Dwemer\\CrystalCluster.nif", "at": [60, -120, 0], "turn": [0, 0, 0], "scale": 0.7}
+      ]
     },
     {
       "key": "GroundsShell",
-      "title": "Engine houses",
+      "title": "Walls of the Garrison",
       "price": 5000,
       "text": "The garden, the guardhouse, the stables and the gatehouse as the machine rooms of a city.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "reshell": [
+        {"zones": ["Greenhouse"], "palettes": ["Greenhouse"]},
+        {"zones": ["GardenLounge"], "palettes": ["GardenLounge"]},
+        {"zones": ["GuardHouse"], "palettes": ["GuardHouse"]},
+        {"zones": ["Stables"], "palettes": ["Stables"]},
+        {"zones": ["Gatehouse"], "palettes": ["Gatehouse"]}
+      ],
+      "pieces": [
+        {"key": "heatW", "base": "BSC\\Dwemer\\MainWall.nif", "at": [-1982, -1080, 652], "turn": [0, 0, 270], "scale": 1.1, "cell": "00SkystoneGarden"},
+        {"key": "heatE", "base": "BSC\\Dwemer\\MainWall.nif", "at": [-553, -1080, 652], "turn": [0, 0, 90], "scale": 1.1, "cell": "00SkystoneGarden"},
+        {"key": "haloFountain", "base": "BSC\\Dwemer\\Halo.nif", "at": [-1267, -480, 966], "turn": [0, 0, 0], "scale": 1, "cell": "00SkystoneGarden"},
+        {"key": "glowFountain", "base": "0F0140:BetterSkystoneCastle.esp", "at": [-1267, -480, 760], "radius": 504, "cell": "00SkystoneGarden"},
+        {"key": "wheelCourt", "base": "BSC\\Dwemer\\GearHung.nif", "at": [2050, 5600, 712], "turn": [0, 0, 0], "scale": 1, "cell": "00SkystoneGuard"},
+        {"key": "glowCourt", "base": "0F0140:BetterSkystoneCastle.esp", "at": [2050, 5600, 540], "radius": 768, "cell": "00SkystoneGuard"},
+        {"key": "glowFloor", "base": "0F0143:BetterSkystoneCastle.esp", "at": [2050, 5600, 100], "radius": 644, "cell": "00SkystoneGuard"},
+        {"key": "wheelStables", "base": "BSC\\Dwemer\\GearHung.nif", "at": [1860, 2440, 485], "turn": [0, 0, 0], "scale": 0.6, "cell": "00SkystoneStables"},
+        {"key": "glowStables", "base": "0F0143:BetterSkystoneCastle.esp", "at": [1860, 2440, 390], "radius": 364, "cell": "00SkystoneStables"},
+        {"key": "glowGate", "base": "0F0143:BetterSkystoneCastle.esp", "at": [796, 2080, 640], "radius": 444, "cell": "00SkystoneGatehouse"}
+      ],
+      "sample": [
+        {"key": "pipe", "base": "BSC\\Dwemer\\PipeUprightCopper.nif", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
     },
     {
       "key": "HallsShell",
-      "title": "Great works",
+      "title": "Walls of the Vault",
       "price": 8000,
-      "text": "The Collection Hall, the crafting wing and the VIP Quarters plated in stone and brass.",
-      "reshell": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "The Collection Hall, the crafting wing and the VIP Quarters in onyx, stone and brass.",
+      "reshell": [
+        {"zones": ["CollectionHall"], "palettes": ["CollectionHall"]},
+        {"zones": ["CraftingWing"], "palettes": ["CraftingWing"]},
+        {"zones": ["VipQuarters"], "palettes": ["VipQuarters"]}
+      ],
+      "pieces": [
+        {"key": "glowPortsW", "base": "0B9F27:Skyrim.esm", "at": [7160, 8448, 330], "radius": 364, "cell": "BSC_VipQuarters"},
+        {"key": "glowPortsE", "base": "0B9F27:Skyrim.esm", "at": [9220, 8448, 330], "radius": 364, "cell": "BSC_VipQuarters"},
+        {"key": "hallDlc2dweclutterbrazierped010", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [7048, 8448, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped011", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [9336, 8448, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped012", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [7048, 9472, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped013", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [9336, 9472, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped014", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [7048, 10496, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped015", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [9336, 10496, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped016", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [7048, 11520, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dweclutterbrazierped017", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [9336, 11520, 8192], "turn": [0, 0, 0], "scale": 0.9},
+        {"key": "hallDlc2dwereadrmintdome010", "cell": "BSC_CollectionHall", "base": "0264F9:Dragonborn.esm", "at": [8192, 12544, 8866], "turn": [0, 0, 0], "scale": 0.5},
+        {"key": "hallDomeLight", "cell": "BSC_CollectionHall", "base": "0F0127:BetterSkystoneCastle.esp", "at": [8192, 12544, 8712], "radius": 364}
+      ],
+      "sample": [
+        {"key": "still", "base": "BSC\\Dwemer\\Still.nif", "at": [60, -120, 0], "turn": [0, 0, 0], "scale": 0.45}
+      ]
     },
     {
       "key": "Atmosphere",
-      "title": "Steam and machinery",
+      "title": "Breath of the Machine",
       "price": 4000,
-      "text": "Steam from the walls, a cold blue haze, and the beat of the machines.",
-      "atmosphere": [],
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Steam from the joints, a blue haze between the walls, and the beat of the wheels.",
+      "atmosphere": [
+        {"zones": ["00Skystone"], "fog": {"near": 1200, "far": 12650, "color": [14, 80, 90], "power": 1}},
+        {"zones": ["00SkystoneDining"], "fog": {"near": 900, "far": 11900, "color": [18, 72, 80], "power": 1}},
+        {"zones": ["00SkystoneArmory"], "fog": {"near": 900, "far": 10550, "color": [96, 44, 18], "power": 1}},
+        {"zones": ["00SkystoneDisplay"], "fog": {"near": 1400, "far": 14050, "color": [16, 74, 84], "power": 1}},
+        {"zones": ["00SkystoneUnderkeep"], "fog": {"near": 500, "far": 8000, "color": [0, 120, 135], "power": 1}},
+        {"zones": ["00SkystoneGarden"], "fog": {"near": 900, "far": 9900, "color": [26, 92, 78], "power": 1}},
+        {"zones": ["00SkystoneGuard"], "fog": {"near": 1400, "far": 18200, "color": [40, 66, 60], "power": 1}},
+        {"zones": ["00SkystoneStables"], "fog": {"near": 900, "far": 10100, "color": [70, 54, 30], "power": 1}},
+        {"zones": ["BSC_CraftingWing"], "fog": {"near": 1200, "far": 16650, "color": [70, 62, 44], "power": 1}},
+        {"zones": ["BSC_VipQuarters"], "fog": {"near": 1200, "far": 14800, "color": [10, 62, 78], "power": 1}},
+        {"zones": ["CollectionHall"], "template": "0D7B14:Skyrim.esm", "fog": {"near": 700, "far": 4800, "color": [48, 92, 88], "power": 0.8}}
+      ],
+      "pieces": [
+        {"key": "beamW", "base": "0CE2BE:Skyrim.esm", "at": [1900, 1754, 40], "scale": 0.35, "cell": "00Skystone"},
+        {"key": "beamE", "base": "0CE2BE:Skyrim.esm", "at": [2880, 1754, 40], "scale": 0.35, "cell": "00Skystone"},
+        {"key": "steamMainS", "base": "0E4E24:Skyrim.esm", "at": [2752, 1160, 460], "cell": "00Skystone"},
+        {"key": "steamMainN", "base": "0E4E24:Skyrim.esm", "at": [2752, 2348, 460], "cell": "00Skystone"},
+        {"key": "crackS", "base": "016D4B:Skyrim.esm", "at": [3372, 1160, 470], "cell": "00Skystone"},
+        {"key": "crackN", "base": "016D4B:Skyrim.esm", "at": [3372, 2348, 470], "cell": "00Skystone"},
+        {"key": "archSteam1S", "base": "0E4E24:Skyrim.esm", "at": [1240, 1580, 20], "cell": "00Skystone"},
+        {"key": "archSteam1N", "base": "0E4E24:Skyrim.esm", "at": [1240, 1944, 20], "cell": "00Skystone"},
+        {"key": "motesTable", "base": "043499:Skyrim.esm", "at": [6980, 2260, 420], "cell": "00Skystone"},
+        {"key": "plumePipes", "base": "0E4E24:Skyrim.esm", "at": [6450, 1420, 60], "scale": 1.3, "cell": "00Skystone"},
+        {"key": "crackMain", "base": "016D4B:Skyrim.esm", "at": [6000, 2880, 75], "cell": "00Skystone"},
+        {"key": "humWheels", "base": "038B89:Dragonborn.esm", "at": [2390, 1754, 560], "cell": "00Skystone"},
+        {"key": "humThrone", "base": "0E324A:Skyrim.esm", "at": [3830, 1754, 450], "cell": "00Skystone"},
+        {"key": "hissPipes", "base": "0FDBF1:Skyrim.esm", "at": [6450, 2036, -50], "cell": "00Skystone"},
+        {"key": "tickArmillary", "base": "0E3277:Skyrim.esm", "at": [6980, 2260, 700], "cell": "00Skystone"},
+        {"key": "steamW", "base": "0E4E24:Skyrim.esm", "at": [-340, -1381, 500], "cell": "00SkystoneDining"},
+        {"key": "steamE", "base": "0E4E24:Skyrim.esm", "at": [340, -667, 500], "cell": "00SkystoneDining"},
+        {"key": "wisps", "base": "01643A:Skyrim.esm", "at": [0, -1063, 60], "scale": 0.6, "cell": "00SkystoneDining"},
+        {"key": "motesE", "base": "043499:Skyrim.esm", "at": [-1790, -1024, 300], "cell": "00SkystoneDining"},
+        {"key": "motesW", "base": "043499:Skyrim.esm", "at": [-3330, -1024, 300], "cell": "00SkystoneDining"},
+        {"key": "steamBoilerN", "base": "0E4E24:Skyrim.esm", "at": [1416, -1436, 260], "cell": "00SkystoneDining"},
+        {"key": "poolSwirl", "base": "0B945E:Skyrim.esm", "at": [0, -3700, -250], "scale": 1.4, "cell": "00SkystoneDining"},
+        {"key": "flameKettle", "base": "0383D6:Dragonborn.esm", "at": [0, -1063, 60], "cell": "00SkystoneDining"},
+        {"key": "hissKitchen", "base": "0FDBF1:Skyrim.esm", "at": [1416, -1436, 200], "cell": "00SkystoneDining"},
+        {"key": "humTurbine", "base": "038B8A:Dragonborn.esm", "at": [0, -3905, -190], "cell": "00SkystoneDining"},
+        {"key": "tickLibrary", "base": "0E3281:Skyrim.esm", "at": [-2560, -1024, 500], "cell": "00SkystoneDining"},
+        {"key": "embers", "base": "0CD823:Skyrim.esm", "at": [0, 860, 280], "scale": 0.5, "cell": "00SkystoneArmory"},
+        {"key": "steamPistonW", "base": "0E4E24:Skyrim.esm", "at": [-300, 1205, 300], "cell": "00SkystoneArmory"},
+        {"key": "steamPistonE", "base": "0E4E24:Skyrim.esm", "at": [300, 1205, 300], "cell": "00SkystoneArmory"},
+        {"key": "crackMainW", "base": "016D4B:Skyrim.esm", "at": [-1690, 1200, 700], "cell": "00SkystoneArmory"},
+        {"key": "flameForge", "base": "0383D6:Dragonborn.esm", "at": [0, 860, 400], "cell": "00SkystoneArmory"},
+        {"key": "humGallery", "base": "0E324A:Skyrim.esm", "at": [-1530, 300, 760], "cell": "00SkystoneArmory"},
+        {"key": "dustArms", "base": "06ED5F:Skyrim.esm", "at": [-970, 2550, 1450], "cell": "00SkystoneDisplay"},
+        {"key": "humArms", "base": "0E325F:Skyrim.esm", "at": [-970, 2550, 1180], "cell": "00SkystoneDisplay"},
+        {"key": "mistN", "base": "0B945E:Skyrim.esm", "at": [-560, 8800, -430], "cell": "00SkystoneUnderkeep"},
+        {"key": "mistS", "base": "0B945E:Skyrim.esm", "at": [-560, 7900, -430], "cell": "00SkystoneUnderkeep"},
+        {"key": "sporesReach0", "base": "043499:Skyrim.esm", "at": [-1950, 8000, -200], "cell": "00SkystoneUnderkeep"},
+        {"key": "sporesReach1", "base": "043499:Skyrim.esm", "at": [-2300, 8350, -200], "cell": "00SkystoneUnderkeep"},
+        {"key": "sporesReach2", "base": "043499:Skyrim.esm", "at": [-2700, 8450, -200], "cell": "00SkystoneUnderkeep"},
+        {"key": "mistWater", "base": "01643D:Skyrim.esm", "at": [-2300, 8350, -400], "cell": "00SkystoneUnderkeep"},
+        {"key": "mistDepth", "base": "0DCA19:Skyrim.esm", "at": [-3050, 8350, -300], "cell": "00SkystoneUnderkeep"},
+        {"key": "plumeBath", "base": "0E4E24:Skyrim.esm", "at": [1950, 9150, -5], "scale": 1.4, "cell": "00SkystoneUnderkeep"},
+        {"key": "tickSun", "base": "0E3277:Skyrim.esm", "at": [-560, 8350, 300], "cell": "00SkystoneUnderkeep"},
+        {"key": "hissBath", "base": "0FDBF1:Skyrim.esm", "at": [1950, 9150, 60], "cell": "00SkystoneUnderkeep"},
+        {"key": "sporesBeds0", "base": "043499:Skyrim.esm", "at": [-1700, -1000, 520], "cell": "00SkystoneGarden"},
+        {"key": "sporesBeds1", "base": "043499:Skyrim.esm", "at": [-860, -1000, 520], "cell": "00SkystoneGarden"},
+        {"key": "mistFountain", "base": "0B945E:Skyrim.esm", "at": [-1267, -480, 400], "scale": 0.4, "cell": "00SkystoneGarden"},
+        {"key": "humLounge", "base": "0E324A:Skyrim.esm", "at": [-1267, -480, 840], "cell": "00SkystoneGarden"},
+        {"key": "steamCourt0", "base": "0E4E24:Skyrim.esm", "at": [1180, 6240, 200], "cell": "00SkystoneGuard"},
+        {"key": "steamCourt1", "base": "0E4E24:Skyrim.esm", "at": [1180, 4960, 200], "cell": "00SkystoneGuard"},
+        {"key": "humCourt", "base": "038B89:Dragonborn.esm", "at": [2050, 5600, 640], "cell": "00SkystoneGuard"},
+        {"key": "crackStables", "base": "016D4B:Skyrim.esm", "at": [1860, 2440, 400], "cell": "00SkystoneStables"},
+        {"key": "humStables", "base": "0E324A:Skyrim.esm", "at": [1860, 2440, 440], "cell": "00SkystoneStables"},
+        {"key": "steamGate", "base": "0E4E24:Skyrim.esm", "at": [796, 1960, 460], "cell": "00SkystoneGatehouse"},
+        {"key": "humGate", "base": "0E325F:Skyrim.esm", "at": [796, 1940, 650], "cell": "00SkystoneGatehouse"},
+        {"key": "steamBranch0", "base": "0E4E24:Skyrim.esm", "at": [7600, 8460, 470], "cell": "BSC_CraftingWing"},
+        {"key": "steamBranch1", "base": "0E4E24:Skyrim.esm", "at": [7600, 9470, 470], "cell": "BSC_CraftingWing"},
+        {"key": "steamBranch2", "base": "0E4E24:Skyrim.esm", "at": [8780, 8460, 470], "cell": "BSC_CraftingWing"},
+        {"key": "steamBranch3", "base": "0E4E24:Skyrim.esm", "at": [8780, 9470, 470], "cell": "BSC_CraftingWing"},
+        {"key": "humShaft", "base": "0E325F:Skyrim.esm", "at": [8190, 9100, 500], "cell": "BSC_CraftingWing"},
+        {"key": "hissShaft", "base": "0FDBF1:Skyrim.esm", "at": [7600, 9470, 470], "cell": "BSC_CraftingWing"},
+        {"key": "hallSteam0", "cell": "BSC_CollectionHall", "base": "0E4E24:Skyrim.esm", "at": [7440, 12700, 8330]},
+        {"key": "hallSteam1", "cell": "BSC_CollectionHall", "base": "0E4E24:Skyrim.esm", "at": [8944, 12700, 8330]},
+        {"key": "hallSound", "cell": "BSC_CollectionHall", "base": "0FDC04:Skyrim.esm", "at": [8192, 10240, 8500]},
+        {"key": "hallHiss0", "cell": "BSC_CollectionHall", "base": "0FDBF1:Skyrim.esm", "at": [7500, 12800, 8300]},
+        {"key": "hallHiss1", "cell": "BSC_CollectionHall", "base": "0FDBF1:Skyrim.esm", "at": [8884, 12800, 8300]}
+      ],
+      "sample": [
+        {"key": "valve", "base": "BSC\\Dwemer\\PipeValveBrass.nif", "at": [70, -60, 0], "turn": [0, 0, 0], "scale": 1.2},
+        {"key": "riser", "base": "BSC\\Dwemer\\PipeUprightCopper.nif", "at": [120, -10, 0], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "bend", "base": "BSC\\Dwemer\\PipeBendBrass.nif", "at": [-120, -10, 0], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "boiler", "base": "BSC\\Dwemer\\Boiler.nif", "at": [-90, -90, 0], "turn": [0, 0, 0], "scale": 0.4},
+        {"key": "steam", "base": "0E4E24:Skyrim.esm", "at": [70, -60, 70], "turn": [0, 0, 0], "scale": 0.4}
+      ]
     },
     {
       "key": "Courtyard",
-      "title": "Court of engines",
+      "title": "The Open Works",
       "price": 6000,
-      "text": "Machines, pipes and blue lamps in the courtyard and before the gate.",
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "A great wheel over the gate, two colossi before it, a ring of light over the fountain, and green fires at the door of the keep.",
+      "pieces": [
+        {"key": "plinthW", "base": "BSC\\Dwemer\\ColossusPlinth.nif", "at": [-12800, -23000, -5541], "turn": [0, 0, 180], "scale": 1, "zone": "Courtyard"},
+        {"key": "colossusW", "base": "0EC19C:Skyrim.esm", "at": [-12800, -23000, -5375], "turn": [0, 0, 180], "scale": 1.6, "zone": "Courtyard"},
+        {"key": "plinthE", "base": "BSC\\Dwemer\\ColossusPlinth.nif", "at": [-11360, -22900, -5490], "turn": [0, 0, 180], "scale": 1, "zone": "Courtyard"},
+        {"key": "colossusE", "base": "0EC19C:Skyrim.esm", "at": [-11360, -22900, -5324], "turn": [0, 0, 180], "scale": 1.6, "zone": "Courtyard"},
+        {"key": "wheelGate", "base": "BSC\\Dwemer\\GearAxle.nif", "at": [-12110, -23522, -4480], "turn": [0, 0, 180], "scale": 1, "zone": "Skyline"},
+        {"key": "ring", "base": "BSC\\Dwemer\\FountainRing.nif", "at": [-12110, -25934, -5172], "turn": [0, 0, 0], "scale": 1, "zone": "Courtyard"},
+        {"key": "pylonWellW", "base": "BSC\\Dwemer\\PylonCyan.nif", "at": [-12545, -25002, -5206], "turn": [0, 0, 0], "scale": 0.55, "zone": "Courtyard"},
+        {"key": "pylonWellE", "base": "BSC\\Dwemer\\PylonCyan.nif", "at": [-11675, -25002, -5206], "turn": [0, 0, 0], "scale": 0.55, "zone": "Courtyard"},
+        {"key": "flameW", "base": "0E76A2:Skyrim.esm", "at": [-12531, -26582, -4721], "turn": [0, 0, 0], "scale": 1, "zone": "Courtyard"},
+        {"key": "flameE", "base": "0E76A2:Skyrim.esm", "at": [-11686, -26582, -4721], "turn": [0, 0, 0], "scale": 1, "zone": "Courtyard"},
+        {"key": "glowRing", "base": "0F0140:BetterSkystoneCastle.esp", "at": [-12110, -25880, -4842], "radius": 644, "zone": "Courtyard"},
+        {"key": "glowFacade", "base": "0F0140:BetterSkystoneCastle.esp", "at": [-12110, -26480, -4215], "radius": 444, "zone": "Courtyard"},
+        {"key": "glowGate", "base": "0F0144:BetterSkystoneCastle.esp", "at": [-12110, -23130, -4560], "radius": 644, "zone": "Courtyard"},
+        {"key": "hissRing", "base": "0FDBF1:Skyrim.esm", "at": [-12110, -25934, -4842], "turn": [0, 0, 0], "scale": 1, "zone": "Courtyard"},
+        {"key": "humGate", "base": "0FE72A:Skyrim.esm", "at": [-12110, -23400, -4480], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"}
+      ],
+      "sample": [
+        {"key": "ring", "base": "BSC\\Dwemer\\FountainRing.nif", "at": [60, -120, 0], "turn": [0, 0, 0], "scale": 0.2}
+      ]
     },
     {
       "key": "Skyline",
-      "title": "Beacons of the Deep Elves",
+      "title": "Domes of the Deep Elves",
       "price": 8000,
-      "text": "Brass spires and blue beacons on the towers and along the road, seen from afar.",
-      "pieces": [],
-      "sample": [],
-      "pending": "to be furnished"
+      "text": "Domes of verdigris on every tower, lit from inside, and beacons on the walls and along the road.",
+      "facade": {"palettes": ["Outside"], "note": "verdigris walls, brass pilasters, onyx edges"},
+      "pieces": [
+        {"key": "domeWest", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-14685, -24085, -4338], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "domeEast", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-9559, -24085, -4338], "turn": [0, 0, 22.5], "scale": 1, "zone": "Skyline"},
+        {"key": "spireWest", "base": "BSC\\Dwemer\\TowerSpire.nif", "at": [-12519, -27543, -3469], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "spireEast", "base": "BSC\\Dwemer\\TowerSpire.nif", "at": [-11701, -27543, -3469], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "domeGreat", "base": "BSC\\Dwemer\\GreatDome.nif", "at": [-12118, -28402, -3764], "turn": [0, 0, 22.5], "scale": 1, "zone": "Skyline"},
+        {"key": "pylonKnoll", "base": "BSC\\Dwemer\\PylonGreen.nif", "at": [-11200, -21500, -5630], "turn": [0, 0, 20], "scale": 1, "zone": "Skyline"},
+        {"key": "pylonRoadS", "base": "BSC\\Dwemer\\PylonGreen.nif", "at": [-13700, -20400, -6392], "turn": [0, 0, 15], "scale": 1, "zone": "Skyline"},
+        {"key": "pylonRoadN", "base": "BSC\\Dwemer\\PylonGreen.nif", "at": [-13500, -19100, -6407], "turn": [0, 0, 15], "scale": 1, "zone": "Skyline"},
+        {"key": "lampBend", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-9900, -20300, -6010], "turn": [0, 0, 0], "scale": 1.4, "zone": "Skyline"},
+        {"key": "lampRoad", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-16600, -22900, -6190], "turn": [0, 0, 0], "scale": 1.4, "zone": "Skyline"},
+        {"key": "lampWallW0", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-13838, -24071, -4504], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "lampWallW1", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-13400, -24071, -4504], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "lampWallE0", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-10800, -24071, -4504], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "lampWallE1", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-10382, -24071, -4504], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "lampKeepW", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-12806, -26783, -4074], "turn": [0, 0, 0], "scale": 1.2, "zone": "Skyline"},
+        {"key": "lampKeepE", "base": "BSC\\Dwemer\\LampPost.nif", "at": [-11414, -26783, -4074], "turn": [0, 0, 0], "scale": 1.2, "zone": "Skyline"},
+        {"key": "ventGuard", "base": "BSC\\Dwemer\\RoofVent.nif", "at": [-13700, -25720, -4376], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "ventStables", "base": "BSC\\Dwemer\\RoofVent.nif", "at": [-10517, -25722, -4352], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
+        {"key": "glowDomeW", "base": "0F0144:BetterSkystoneCastle.esp", "at": [-14685, -23285, -4240], "radius": 644, "zone": "Courtyard"},
+        {"key": "glowDomeE", "base": "0F0144:BetterSkystoneCastle.esp", "at": [-9559, -23285, -4240], "radius": 644, "zone": "Courtyard"},
+        {"key": "glowKnoll", "base": "0F7CC2:Skyrim.esm", "at": [-11200, -21400, -5160], "radius": 644, "zone": "Skyline"},
+        {"key": "glowRoad", "base": "0F7CC2:Skyrim.esm", "at": [-13600, -19750, -6000], "radius": 644, "zone": "Skyline"}
+      ],
+      "sample": [
+        {"key": "dome", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [60, -120, 0], "turn": [0, 0, 0], "scale": 0.13}
+      ]
     }
   ]
 }

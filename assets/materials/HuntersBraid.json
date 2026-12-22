@@ -1,0 +1,10 @@
+{
+  "colour": "pictures/HuntersBraid.png",
+  "normal": "pictures/HuntersBraid_n.png",
+  "roughness": 0.4,
+  "metalness": 0.3,
+  "fallback": "dlc01/architecture/snowelfruins/seruinsbronzeinlay01",
+  "tile": 96,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.6
+}

@@ -1568,6 +1568,21 @@
       { "path": "teleportCircle.png", "sha256": "c2cbe70ace8a2a2d4859ec421ebc8f5ac22c4380da4e9d26af9c99cadbebfd87", "url": "https://opengameart.org/sites/default/files/teleportCircle.png" }
     ]
   },
+  "TerpsichoreLyran": {
+    "title": "Terpsichore Lyran (1968.212), Antonio Canova, 1816",
+    "author": "Cleveland Museum of Art",
+    "licence": "CC0-1.0",
+    "page": "https://sketchfab.com/3d-models/1968212-terpsichore-lyran-6827af1276ab407ebbfa1e7d0a4b9a19",
+    "credit": "\"Terpsichore Lyran (1968.212), Antonio Canova, 1816\" by Cleveland Museum of Art, Sketchfab (CC0)",
+    "manual": "the site gives its files only to a signed-in account, as a glTF zip",
+    "files": [
+      { "path": "scene.bin", "sha256": "5fedaa756412d6f1ebb670f9ba282feeb19a33600b8c19216e5b4ff0650fcf78" },
+      { "path": "scene.gltf", "sha256": "98b0fc8908f985cab334e044e605d9448f3d69e1c55f4b5ed0e792751f4f140b" },
+      { "path": "textures/Terpsichore_Mats_baseColor.jpeg", "sha256": "ad62481fee7693ff4541568b0b2d6df073befb681df8284caeab1b0ea8a375aa" },
+      { "path": "textures/Terpsichore_Mats_metallicRoughness.png", "sha256": "7a25fdba6cdca0cbc1cd83e65529b3b8d9a4ff4c60cdf3eccdab103f7b6adf68" },
+      { "path": "textures/Terpsichore_Mats_normal.png", "sha256": "4bc5d6d3450a40c8e6235babf0e0ec41dfe5d0ead3483912a998ac42e72e3c8e" }
+    ]
+  },
   "thatch_roof_angled": {
     "title": "Thatch Roof Angled",
     "author": "Dimitrios Savva and Rob Tuytel",

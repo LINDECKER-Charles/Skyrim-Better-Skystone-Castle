@@ -1,0 +1,9 @@
+{
+  "colour": "pictures/DwemerGlassGreen.png",
+  "roughness": 0.25,
+  "glow": "pictures/DwemerGlassGreen.png",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tile": 64,
+  "size": 256,
+  "glowStrength": 2
+}

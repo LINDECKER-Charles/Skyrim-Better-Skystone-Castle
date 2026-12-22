@@ -1,0 +1,9 @@
+{
+  "colour": "DurerNorthern/durer-north.jpg",
+  "roughness": 0.7,
+  "fallback": "architecture/whiterun/wrcitybannerinside01",
+  "crop": [0.056, 0.1758, 0.8094, 0.7598],
+  "engraving": {"line": [0.95, 0.74, 0.38], "ground": [0.018, 0.04, 0.085], "ink": 0.35, "paper": 0.72},
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.9
+}

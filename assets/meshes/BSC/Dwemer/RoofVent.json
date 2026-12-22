@@ -1,0 +1,12 @@
+{
+  "turned": [
+    {"profile": [[0, 0], [58, 0], [58, 16], [44, 26]], "skin": "Brass", "sides": 16},
+    {"profile": [[42, 20], [42, 190]], "skin": "PlatesVerdigris", "sides": 20},
+    {"profile": [[37, 0], [40, -5.2], [46, -5.2], [49, 0], [46, 5.2], [40, 5.2], [37, 0]], "skin": "Brass", "sides": 20, "at": [0, 0, 100], "solid": false},
+    {"profile": [[40, 0], [40, 44]], "skin": "DwemerGlassGreen", "sides": 20, "at": [0, 0, 190], "solid": false},
+    {"profile": [[38, 0], [43.51, 3.2], [44.52, 8], [44.52, 12.8], [42.76, 16], [36, 16]], "skin": "Brass", "sides": 20, "at": [0, 0, 182], "solid": false},
+    {"profile": [[38, 0], [78, 0], [72, 14], [30, 54], [10, 66], [0, 66]], "skin": "PlatesVerdigris", "sides": 20, "at": [0, 0, 234], "solid": false}
+  ],
+  "collision": [[-42, -42, 0, 42, 42, 290]],
+  "material": "Metal"
+}

@@ -101,6 +101,61 @@ public sealed class MaterialTests : IDisposable
         AssertNear(new(255, 120, 0, 255), Pixel(Built("Deep", "_i")));
     }
 
+    /// The panorama says where it was looked at: red goes round once with the longitude, green goes down with the latitude.
+    [Fact]
+    public void A_panorama_becomes_a_round_sky_that_has_no_seam()
+    {
+        mini.Picture("Work/sky.png", 256, 128, (x, y) => Rgb((int)(127.5f + 127 * MathF.Cos((x - 127.5f) / 256 * MathF.Tau)), y * 2, 0));
+        mini.Material("Sky", """{ "colour": "Work/sky.png", "fallback": "stone", "size": 256, "sky": { "reach": 120, "fade": [100, 118] } }""");
+        mini.Library().Tiled("Sky");
+        static int At(float degrees) => (int)(128 + 127.5f * degrees / 120);
+        AssertNear(new(255, 128, 0, 255), Pixel(Built("Sky"), 128, 256 - At(90)), 6); // +y, on the horizon: the middle of the panorama
+        AssertNear(new(0, 128, 0, 255), Pixel(Built("Sky"), 128, At(90)), 6); // behind: its two edges
+        AssertNear(new(127, 128, 0, 255), Pixel(Built("Sky"), At(90), 128), 6);
+        Assert.InRange(Pixel(Built("Sky"), 128, 128).Y, 0, 4); // the zenith: the top of the panorama
+        AssertNear(new(0, 0, 0, 255), Pixel(Built("Sky"), 128, 1), 1);
+        for (int x = 110; x < 146; x++) Assert.True(MathF.Abs(Pixel(Built("Sky"), x, At(60)).X - Pixel(Built("Sky"), x + 1, At(60)).X) < 8, "a seam where the panorama closes");
+    }
+
+    [Fact]
+    public void A_sky_is_lifted_and_rolled_around_the_middle_of_its_panorama()
+    {
+        mini.Picture("Work/sky.png", 256, 128, (_, y) => Math.Abs(y - 63.5f) < 6 ? Rgb(255, 255, 255) : Rgb(0, 0, 0));
+        mini.Material("Upright", """{ "colour": "Work/sky.png", "fallback": "stone", "size": 256, "sky": { "reach": 90, "roll": 90 } }""");
+        mini.Material("Lifted", """{ "colour": "Work/sky.png", "fallback": "stone", "size": 256, "sky": { "reach": 90, "elevation": 90 } }""");
+        var library = mini.Library();
+        library.Tiled("Upright");
+        library.Tiled("Lifted");
+        foreach (int y in new[] { 10, 128, 245 }) Assert.True(Pixel(Built("Upright"), 128, y).X > 250); // its equator goes from +y to -y through the zenith
+        Assert.True(Pixel(Built("Upright"), 60, 128).X < 5);
+        Assert.True(Pixel(Built("Lifted"), 128, 128).X > 250 && Pixel(Built("Lifted"), 60, 128).X > 250 && Pixel(Built("Lifted"), 128, 60).X < 5);
+    }
+
+    [Fact]
+    public void The_ink_of_a_print_becomes_metal_in_a_plain_ground()
+    {
+        mini.Picture("Work/print.png", 16, 16, (x, _) => x < 8 ? Rgb(20, 20, 20) : Rgb(240, 230, 200));
+        mini.Material("Chart", """{ "colour": "Work/print.png", "roughness": 0.4, "fallback": "stone", "cubemap": "shiny_e", "engraving": { "line": [0.8, 0.6, 0.2], "ground": [0, 0.1, 0.2] } }""");
+        mini.Library().Tiled("Chart");
+        AssertNear(new(0.55f * 204, 0.55f * 153, 0.55f * 51, 255), Pixel(Built("Chart"), 2, 8), 4);
+        AssertNear(new(0, 26, 51, 255), Pixel(Built("Chart"), 13, 8), 4);
+        Assert.True(Pixel(Built("Chart", "_m"), 2, 8).X > Pixel(Built("Chart", "_m"), 13, 8).X + 60);
+    }
+
+    [Fact]
+    public void A_relief_that_is_the_same_everywhere_takes_four_pixels()
+    {
+        Plain("Work/c.png", 90, 90, 90, 64);
+        Plain("Work/n.png", 128, 128, 255, 64);
+        mini.Material("Print", """{ "colour": "Work/c.png", "roughness": 0.9, "fallback": "stone", "size": 64 }""");
+        mini.Material("Carved", """{ "colour": "Work/c.png", "normal": "Work/n.png", "roughness": 0.9, "fallback": "stone", "size": 64 }""");
+        var library = mini.Library();
+        library.Tiled("Print");
+        library.Tiled("Carved");
+        AssertNear(new(128, 128, 255, (0.15f + 0.45f * 0.1f) * 255), Pixel(Built("Print", "_n")));
+        Assert.True(new FileInfo(Built("Print", "_n")).Length < 1000 && new FileInfo(Built("Carved", "_n")).Length > 4000);
+    }
+
     [Fact]
     public void Without_its_source_a_material_is_a_texture_of_the_base_game()
     {
@@ -134,6 +189,10 @@ public sealed class MaterialTests : IDisposable
     [InlineData("""{ "colour": "Work/c.png", "fallback": "stone", "glow": "Work/c.png", "inner": { "picture": "Work/c.png" } }""")]
     [InlineData("""{ "colour": "Work/unknown.png", "fallback": "stone" }""")]
     [InlineData("""{ "colour": "Work/text.png", "fallback": "stone" }""")]
+    [InlineData("""{ "colour": "Work/c.png", "fallback": "stone", "sky": { "reach": 180 } }""")]
+    [InlineData("""{ "colour": "Work/c.png", "fallback": "stone", "sky": { "fade": [90, 80] } }""")]
+    [InlineData("""{ "colour": "Work/c.png", "fallback": "stone", "engraving": { "line": [1, 1, 1] } }""")]
+    [InlineData("""{ "colour": "Work/c.png", "fallback": "stone", "engraving": { "line": [1, 1, 1], "ground": [0, 0, 0], "ink": 0.8 } }""")]
     [InlineData("""{ "size": 64 }""")] // only dresses models
     public void A_faulty_material_is_refused(string json)
     {

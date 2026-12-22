@@ -23,7 +23,11 @@ sealed class SkinMaps
         (Recipe, this.own) = (recipe, own ?? OwnMaterial.None);
         Raster Named(string picture) => picture == null ? null : Sized(Raster.Read(read(picture), picture));
         Raster Owned(string map) => own?.Picture(map) is { } bytes ? Sized(Raster.Read(bytes, $"{map} of {own.Name}")) : null;
-        Raster Sized(Raster picture) => (recipe.Crop == null ? picture : picture.Cropped(recipe.Crop)).Towards(Math.Max(4, recipe.Size / recipe.Repeat));
+        Raster Sized(Raster picture)
+        {
+            var taken = recipe.Crop == null ? picture : picture.Cropped(recipe.Crop);
+            return recipe.Sky == null ? taken.Towards(Math.Max(4, recipe.Size / recipe.Repeat)) : recipe.Sky.Round(taken, recipe.Size);
+        }
 
         (colour, occlusion, glow, opacity) = (Named(recipe.Colour) ?? Owned("colour"), Named(recipe.Occlusion) ?? Owned("occlusion"), Named(recipe.Glow) ?? Owned("glow"), Named(recipe.Opacity));
         (normal, normalUp) = recipe.Normal != null ? (Named(recipe.Normal), recipe.NormalUp) : (Owned("normal"), true);
@@ -34,7 +38,7 @@ sealed class SkinMaps
         InnerLayer = Named(recipe.Inner?.Picture)?.Map(c => c * (recipe.Inner.Tint is { } i ? new Vector4(i[0], i[1], i[2], 1) : Vector4.One));
         if (recipe.Contrast != 1 && colour != null) mean = Rgb(colour.Mean());
         if (recipe.Pattern is { } drawn) pattern = new(drawn, Raster.Read(read(drawn.Map), drawn.Map).Towards(recipe.Size), laid);
-        Glows = pattern?.Glows == true || glow != null || this.own.Glow != Vector3.Zero && recipe.IsOwn;
+        Glows = pattern?.Glows == true || glow != null || recipe.Flames != null || this.own.Glow != Vector3.Zero && recipe.IsOwn;
         MeanRough = rough?.Mean().X ?? recipe.Roughness?.Number ?? (metalRough?.Mean().Y ?? 1) * this.own.Rough;
     }
 
@@ -50,11 +54,19 @@ sealed class SkinMaps
     public int Size => Math.Min(Recipe.Size, (int)BitOperations.RoundUpToPowerOf2((uint)new[] { colour, normal, metalRough, rough, metal, glow, opacity }.Where(r => r != null)
         .Select(r => Math.Max(r.Width, r.Height) * Recipe.Repeat).Append(pattern?.Width ?? 4).Max()));
 
+    /// <summary>Its relief and its highlight are the same everywhere: a texture of four pixels says it all.</summary>
+    public bool IsSmooth => normal == null && metalRough == null && rough == null && metal == null && occlusion == null && Recipe.Engraving == null && pattern == null;
+
     public Texel At(Vector2 uv)
     {
         var at = uv * Recipe.Repeat;
         var plain = Repeated(Recipe.Upright ? new(at.Y, at.X) : at);
         if (Recipe.Upright) plain = plain with { Normal = new(plain.Normal.Y, plain.Normal.X, plain.Normal.Z) };
+        if (Recipe.Engraving is { } e)
+        {
+            float line = e.LineAt(plain.Colour);
+            plain = plain with { Colour = Vector3.Lerp(new(e.Ground[0], e.Ground[1], e.Ground[2]), new(e.Line[0], e.Line[1], e.Line[2]), line), Metal = line };
+        }
         return pattern == null ? plain : pattern.Over(plain, uv, 1f / Size);
     }
 
@@ -74,6 +86,7 @@ sealed class SkinMaps
 
     Vector3 GlowAt(Vector2 uv)
     {
+        if (Recipe.Flames is { } flames) return flames.Light(colour == null ? Vector3.One : Rgb(colour.At(uv)));
         if (glow == null && !(own.Glow != Vector3.Zero && Recipe.IsOwn)) return Vector3.Zero;
         var given = glow == null ? Vector3.One : Rgb(glow.At(uv));
         return Vector3.Clamp(Recipe.Glow == null ? given * own.Glow : given, Vector3.Zero, Vector3.One);

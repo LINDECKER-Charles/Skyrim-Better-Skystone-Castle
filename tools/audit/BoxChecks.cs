@@ -20,7 +20,7 @@ static class BoxChecks
     {
         CheckShapeless(plugins, report);
         var boxes = plugins.Ours
-            .SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.FormKey.ModKey == m.ModKey && r.Primitive != null))
+            .SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.FormKey.ModKey == m.ModKey && r.Primitive != null && !DisplayChecks.IsMannequinBox(r)))
             .Select(r => (Box: r, Base: plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var activator) ? activator : null))
             .Where(b => b.Base != null)
             .ToList();

@@ -9,16 +9,19 @@ using Mutagen.Bethesda.Skyrim;
 //     The FormKeys of the themes are read from and written to the folder formkeys next to that file.
 //   patches <game Data> <castle plugin> <plugin> <output folder> <patch>...
 //     Writes the patches there, with their rooms described as in the plugin.
+//   supports <FormKeys file> <folder of the text of the plugins>
+//     Called by tools/supports.ps1: the pedestals of the collection patches in the dress of each theme.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
 try
 {
+    if (args[0] == "supports") return Supports.Run(args[1], args[2]);
     var masters = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm" }
         .Select(name => Path.Combine(args[1], name)).Append(args[2]).Select(Open).ToList();
     return args[0] switch
     {
-        "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily(args[1], Path.GetDirectoryName(Path.GetFullPath(args[2]))),
+        "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily([args[1], .. new[] { args[2], args[3] }.Select(p => Path.GetDirectoryName(Path.GetFullPath(p)))]),
             StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), Path.GetDirectoryName(Path.GetFullPath(args[3])))),
         "patches" => Patches(masters, args[3], args[4], args[5..]),
         "compare" => Compare(masters, args[3], args[4]),
@@ -33,7 +36,7 @@ catch (InvalidOperationException problem)
 
 static ISkyrimModGetter Open(string file) => SkyrimMod.CreateFromBinaryOverlay(file, Release);
 
-/// <param name="meshExists">The models a theme may name by path: those of the game's Data and of the castle's folder.</param>
+/// <param name="meshExists">The models a theme may name by path: those of the game's Data, of the castle's folder, and ours, built next to the plugin.</param>
 /// <param name="models">The same models, with ours: they fill the stands of the showroom.</param>
 static int Apply(List<ISkyrimModGetter> masters, string input, string output, string keyFile, bool replace, Func<string, bool> meshExists, StandModels models)
 {
