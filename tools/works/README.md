@@ -109,7 +109,7 @@ roof, rugs on the floor, small things on the desk. A stage starts with a bit of 
 pillar and furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
 
 - Each piece is judged by the check of `tools/scenery` before it is kept. A model without a line in `tools/scenery/models*` is therefore never
-  piled: an element whose stand looks poor most often lacks reviews.
+  piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
 - A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
   the game has one.
 - A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),

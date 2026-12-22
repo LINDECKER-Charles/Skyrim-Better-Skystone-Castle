@@ -34,7 +34,7 @@ sealed class PileMaker
     const int Copies = 2, FewModels = 3, MoreCopies = 4;
 
     /// <summary>Below this, a stand looks empty: the models it has are repeated.</summary>
-    const int Poor = 4;
+    public const int Poor = 4;
 
     /// <summary>No model gets so small that nobody would know it: the towers of a skyline stand on a stage like toys.</summary>
     const float Smallest = 0.02f, Step = 0.02f;
@@ -53,7 +53,8 @@ sealed class PileMaker
     /// <summary>A place on a stand, in its own axes: x to its right, y to its back.</summary>
     /// <param name="Low">Also where a piece stands, unless the place is on top of others.</param>
     /// <param name="OnTop">The piece comes down on whatever is there.</param>
-    sealed record Slot(Hold Hold, Vector3 Low, Vector3 High, bool OnTop = false);
+    /// <param name="Least">Width under which a piece belongs elsewhere: a swag spans the stand, a chandelier does not.</param>
+    sealed record Slot(Hold Hold, Vector3 Low, Vector3 High, bool OnTop = false, float Least = 0);
 
     static Slot At(Hold hold, float x0, float y0, float z0, float x1, float y1, float z1, bool onTop = false) => new(hold, new(x0, y0, z0), new(x1, y1, z1), onTop);
 
@@ -65,7 +66,7 @@ sealed class PileMaker
     [
         At(Hold.Rug, -120, -218, 0.2f, 120, -56, 12),
         At(Hold.Wall, -172, 20, 110, -62, Panel, 384), At(Hold.Floor, 68, -70, 0.2f, 172, 50, 340),
-        At(Hold.Ceiling, -80, -100, 190, 80, 30, Roof),
+        .. Swags(172, Roof), At(Hold.Ceiling, -80, -100, 190, 80, 30, Roof),
         At(Hold.Floor, -172, -70, 0.2f, -68, 50, 340), At(Hold.Wall, 62, 20, 110, 172, Panel, 384),
         At(Hold.Table, -62, -20, DeskTop, -24, 24, 140), At(Hold.Table, 24, -20, DeskTop, 62, 24, 140),
         At(Hold.Floor, 72, -215, 0.2f, 172, -80, 150), At(Hold.Floor, -172, -215, 0.2f, -72, -80, 150),
@@ -84,13 +85,17 @@ sealed class PileMaker
         At(Hold.Rug, -120, -330, StageTop, 200, -120, 24, true),
         At(Hold.Floor, -120, -110, StageTop, 40, 40, 380, true), At(Hold.Floor, 50, -110, StageTop, 210, 40, 380, true),
         At(Hold.Wall, -220, 20, 110, -80, Panel, 400), At(Hold.Wall, -70, 20, 110, 70, Panel, 400), At(Hold.Wall, 80, 20, 110, 220, Panel, 400),
-        At(Hold.Ceiling, -100, -170, 200, 100, 20, StageRoof),
+        .. Swags(225, StageRoof), At(Hold.Ceiling, -100, -170, 200, 100, 20, StageRoof),
         At(Hold.Floor, -60, -220, StageTop, 70, -115, 200, true), At(Hold.Floor, 90, -220, StageTop, 210, -115, 200, true),
         At(Hold.Floor, -225, -200, StageTop, -110, 40, 300, true),
         At(Hold.Floor, -80, -335, StageTop, 60, -225, 110, true), At(Hold.Floor, 80, -335, StageTop, 225, -225, 110, true),
         At(Hold.Ceiling, -225, -170, 220, -110, 20, StageRoof), At(Hold.Ceiling, 110, -170, 220, 225, 20, StageRoof),
         .. Tiles(225, 400),
     ];
+
+    /// <summary>What hangs from one side of the stand to the other, one behind the next.</summary>
+    static IEnumerable<Slot> Swags(float side, float top) =>
+        from y in new[] { 4, -44, -92 } select At(Hold.Ceiling, -side, y, top - 160, side, y + 46, top) with { Least = side };
 
     /// <summary>Small places all over the panel, for what is left once the large ones are taken: the outer ones first, at the height of the eyes.</summary>
     static IEnumerable<Slot> Tiles(float side, float top) =>
@@ -164,13 +169,17 @@ sealed class PileMaker
     /// <summary>Fills the stand from what the element brings, the most telling first.</summary>
     public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources)
     {
-        var good = sources.Where(s => models.Reviews[s.Model] != null && models.Meshes[s.Model].Parts.Count > 0 && models.CastOf(s.Model) != null).OrderByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
+        var good = sources.Where(s => WhyNot(s.Model) == null).OrderByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
         int copies = good.Select(s => s.Skin).Concat(used.Keys).Distinct().Count() <= FewModels ? MoreCopies : Copies;
         bool isSmall = !isStage && good.All(s => Size(s) < Small);
         Fill(good, isSmall ? MoreCopies : copies, isStage ? OnStage : isSmall ? OfSmall : OnDesk);
         if (pieces.Count < Poor) Fill(good, MoreCopies, Poor);
         return made;
     }
+
+    /// <summary>Why a model never goes on a stand, null when it may.</summary>
+    public string WhyNot(string model) =>
+        models.Reviews[model] == null ? "no line in tools/scenery/models" : models.Meshes[model].Parts.Count == 0 ? "nothing to see in it" : models.CastOf(model) == null ? "cannot be glass" : null;
 
     void Fill(IReadOnlyList<PileSource> good, int copies, int most)
     {
@@ -236,6 +245,7 @@ sealed class PileMaker
             var (size, room) = (high - low, slot.High - slot.Low);
             float fits = MathF.Min(MathF.Min(room.X / MathF.Max(size.X, 1), room.Y / MathF.Max(size.Y, 1)), room.Z / MathF.Max(size.Z, 1));
             float most = MathF.Min(MathF.Max(Vector3.Distance(low, high) < Small ? Enlarged : 1, source.Scale), fits);
+            if (most * size.X < slot.Least) continue;
             for (float scale = most; scale >= MathF.Max(Smallest, most * Shrunk); scale *= 0.75f)
             {
                 float rounded = MathF.Max(Smallest, MathF.Floor(scale / Step) * Step);
@@ -289,6 +299,8 @@ sealed class PileMaker
         var front = review.FrontAxis;
         var held = Quarters.Where(q => (front is not { } f || Shows(f, q, towards)) && (review.UpAxis is not { } up || Shows(up, q, Vector3.UnitZ)));
         if (review.Mount == Mount.Flat && front is { } side) held = Quarters.Where(q => Shows(side, q, towards));
+        // A swag, a hedge: its broad side.
+        if (front == null && review.UpAxis != null) held = held.OrderByDescending(q => MathF.Round(Extent(mesh, q).X));
         // Without a front, and lying on any side: as it is made.
         return held.Take(front == null && review.UpAxis == null ? 1 : 2);
     }

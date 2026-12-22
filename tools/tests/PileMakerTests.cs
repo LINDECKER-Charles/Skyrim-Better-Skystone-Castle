@@ -11,7 +11,7 @@ namespace CastleTests;
 public class PileMakerTests
 {
     const string Banner = @"meshes\banner.nif", Statue = @"meshes\statue.nif", Lamp = @"meshes\lamp.nif", Rug = @"meshes\rug.nif", Cup = @"meshes\cup.nif", Unseen = @"meshes\unseen.nif",
-        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif",
+        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Swag = @"meshes\swag.nif",
         Desk = @"meshes\desk.nif", Stage = @"meshes\stage.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
 
     static readonly Showroom Room = Showroom.Read();
@@ -20,6 +20,7 @@ public class PileMakerTests
         (Banner, Block(new(-40, -2, -160), new(40, 2, 0)), new(Mount.Wall, "-Y")),
         (Statue, Block(new(-30, -30, 0), new(30, 30, 200)), new(Mount.Stands, "+X")),
         (Lamp, Block(new(-50, -50, -120), new(50, 50, 0)), new(Mount.Ceiling)),
+        (Swag, Block(new(-40, -500, -200), new(40, 500, 0)), new(Mount.Ceiling)),
         (Rug, Block(new(-60, -130, 0), new(60, 130, 2)), new(Mount.Wall, "+Z", null)),
         (Cup, Block(new(-6, -6, 0), new(6, 6, 14)), new(Mount.Stands)),
         (Unseen, Block(new(-30, -30, 0), new(30, 30, 60)), null),
@@ -124,6 +125,19 @@ public class PileMakerTests
         Assert.Equal("lamp", Assert.Single(maker.LeftOut).Sample.Id);
         var lamp = maker.Fill([Source(Lamp)])[0];
         Assert.Empty(new PlacementCheck([.. Around(stand), PieceOf(lamp)], Models.Reviews).Problems());
+    }
+
+    /// <summary>Whatever way its model is made.</summary>
+    [Fact]
+    public void A_swag_spans_its_stand()
+    {
+        var made = Fill(14, Source(Swag, 8));
+        Assert.True(made.Count >= 3, $"{made.Count}");
+        Assert.All(made.Take(3), p =>
+        {
+            var (low, high) = Solid.Bounds(PieceOf(p).Body);
+            Assert.True(high.X - low.X > 172 && high.X - low.X > 3 * (high.Y - low.Y), $"{p}");
+        });
     }
 
     [Fact]

@@ -119,6 +119,12 @@ sealed class PileWriter
         given.RemoveAll(g => maker.LeftOut.Any(l => l.Sample == g.Piece));
         foreach (var (sample, _) in given) sample.EnableParent = PluginBuilder.Follow(element.Marker);
 
+        if (given.Count + made.Count < PileMaker.Poor)
+        {
+            var unused = sources.Select(s => (s.Model, Why: maker.WhyNot(s.Model))).Where(s => s.Why != null).Distinct().Select(s => $"{s.Model} ({s.Why})").ToList();
+            Console.WriteLine($"showroom of {scope.Theme}: the stand of {element.Key} is poor, with {given.Count + made.Count} pieces of {sources.Count} models. Not used: {(unused.Count == 0 ? "none" : string.Join(", ", unused))}");
+        }
+
         var counts = new Dictionary<string, int>();
         string Name(string kind, string model)
         {
