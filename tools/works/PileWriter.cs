@@ -24,6 +24,9 @@ sealed class PileWriter
     /// <summary>Records of the glass of the Collection Hall, made by hand.</summary>
     const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Stone = "BSC_CastStone";
 
+    /// <summary>The element that lights the great hall, in every theme.</summary>
+    const string Lamps = "HallLight";
+
     /// <summary>Persistent, and held in place: what the glass is copied from must be loaded with the room.</summary>
     const int AlwaysThere = 0x20000400;
 
@@ -73,6 +76,7 @@ sealed class PileWriter
             var markers = new List<FormKey>();
             var piled = new List<string>();
             int lit = 0;
+            var lamps = theme.Elements.Where(e => e.Key == Lamps).SelectMany(e => SourcesOf(PiecesOf(e))).ToList();
             for (int i = 0; i < theme.Elements.Count && i < Stands.Count; i++)
             {
                 var element = theme.Elements[i];
@@ -80,8 +84,8 @@ sealed class PileWriter
                 markers.Add(marker);
                 var samples = here.Where(p => p.EnableParent?.Reference.FormKey == theme.Showroom && Stands[i].Holds(new(p.Placement.Position, p.Placement.Position), showroom.Origin)
                     && p.VirtualMachineAdapter == null).ToList();
-                var pieces = element.Carries.Append(element.Marker).SelectMany(m => showing[m]).Where(p => !here.Any(h => h.FormKey == p.FormKey)).ToList();
-                var (real, cast) = Write(scope, element, Stands[i], fixedPieces, samples, SourcesOf(pieces), marker, plain, glass);
+                var pieces = PiecesOf(element);
+                var (real, cast) = Write(scope, element, Stands[i], fixedPieces, samples, SourcesOf(pieces), lamps, marker, plain, glass);
                 piled.Add($"{element.Key} {real}");
                 lit += cast;
             }
@@ -89,6 +93,9 @@ sealed class PileWriter
             Console.WriteLine($"showroom of {theme.Key}: {lit} pieces of glass before anything is bought; pieces on the stands: {string.Join(", ", piled)}");
         }
         WriteController(casts);
+
+        List<IPlacedObjectGetter> PiecesOf(ThemeStates.Element element) =>
+            element.Carries.Append(element.Marker).SelectMany(m => showing[m]).Where(p => !here.Any(h => h.FormKey == p.FormKey)).ToList();
     }
 
     FormKey Made(string editorId) => (own.Values.FirstOrDefault(r => r.EditorID == editorId) ?? throw new InvalidOperationException($"the showroom needs {editorId} of the plugin for its glass")).FormKey;
@@ -102,13 +109,15 @@ sealed class PileWriter
 
     /// <returns>Pieces of the pile and pieces of glass.</returns>
     (int Real, int Glass) Write(PluginBuilder scope, ThemeStates.Element element, Stand stand, IReadOnlyList<Piece> fixedPieces, IReadOnlyList<PlacedObject> samples,
-        IReadOnlyList<PileSource> sources, FormKey glassMarker, FormKey plain, FormKey glass)
+        IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> lamps, FormKey glassMarker, FormKey plain, FormKey glass)
     {
         var given = samples.Select(p => (Reference: p, Piece: PieceOf(p, element.Marker.ToString()))).ToList();
         var (from, to) = (PileMaker.From(stand.BoxIn(showroom.Origin).Min) - new System.Numerics.Vector3(40), PileMaker.From(stand.BoxIn(showroom.Origin).Max) + new System.Numerics.Vector3(40));
         var around = fixedPieces.Where(p => Solid.Bounds(p.Body) is var (low, high) && low.X < to.X && high.X > from.X && low.Y < to.Y && high.Y > from.Y).Append(Ledger(stand));
         var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
-        var made = maker.Fill(sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList());
+        var shown = sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList();
+        var made = maker.Fill(shown, shown.Count > 0 ? lamps : null);
+        if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show, its stand borrows the lamps of {Lamps}");
         foreach (var (left, problem) in maker.LeftOut)
         {
             var sample = given.First(g => g.Piece == left).Reference;
@@ -119,7 +128,7 @@ sealed class PileWriter
         given.RemoveAll(g => maker.LeftOut.Any(l => l.Sample == g.Piece));
         foreach (var (sample, _) in given) sample.EnableParent = PluginBuilder.Follow(element.Marker);
 
-        if (given.Count + made.Count < PileMaker.Poor)
+        if (shown.Count > 0 && given.Count + made.Count < PileMaker.Poor)
         {
             var unused = sources.Select(s => (s.Model, Why: maker.WhyNot(s.Model))).Where(s => s.Why != null).Distinct().Select(s => $"{s.Model} ({s.Why})").ToList();
             Console.WriteLine($"showroom of {scope.Theme}: the stand of {element.Key} is poor, with {given.Count + made.Count} pieces of {sources.Count} models. Not used: {(unused.Count == 0 ? "none" : string.Join(", ", unused))}");

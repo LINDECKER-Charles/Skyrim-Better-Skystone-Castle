@@ -127,6 +127,31 @@ public class PileMakerTests
         Assert.Empty(new PlacementCheck([.. Around(stand), PieceOf(lamp)], Models.Reviews).Problems());
     }
 
+    /// <summary>It stays, for the check of the scenery to ask for its line: leaving it out would hide what is missing.</summary>
+    [Fact]
+    public void A_sample_that_nobody_has_looked_at_stays()
+    {
+        var stand = Room.Stands[2];
+        var maker = new PileMaker(Models, stand, Room.Origin, Around(stand), [(Source(Unseen), Put(Unseen, Room.Origin + stand.Desk.Position + new P3Float(120, -20, 300)))]);
+        Assert.Empty(maker.LeftOut);
+        Assert.NotEmpty(maker.Fill([Source(Banner)]));
+    }
+
+    /// <summary>Smoke cannot be glass: before it is bought, its stand would be empty.</summary>
+    [Fact]
+    public void An_element_of_smoke_alone_borrows_the_lamps()
+    {
+        var models = Models with { Nodes = model => model == Tower ? [new("", true, new("", "effect shader"), [])] : Models.Nodes(model) };
+        PileMaker On(int stand) => new(models, Room.Stands[stand - 1], Room.Origin, Around(Room.Stands[stand - 1]), []);
+        var smoke = On(28);
+        Assert.True(smoke.Fill([Source(Tower, 9)], [Source(Lamp), Source(Statue)]).Count >= PileMaker.Poor);
+        Assert.True(smoke.HasBorrowed);
+        var solid = On(28);
+        Assert.DoesNotContain(solid.Fill([Source(Tower, 9), Source(Statue, 4)], [Source(Lamp)]), p => p.Source.Model == Lamp);
+        var unseen = On(28);
+        Assert.Empty(unseen.Fill([Source(Unseen)], [Source(Lamp)]));
+    }
+
     /// <summary>Whatever way its model is made.</summary>
     [Fact]
     public void A_swag_spans_its_stand()

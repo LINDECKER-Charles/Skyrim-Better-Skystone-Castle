@@ -36,6 +36,9 @@ sealed class PileMaker
     /// <summary>Below this, a stand looks empty: the models it has are repeated.</summary>
     public const int Poor = 4;
 
+    /// <summary>Pieces that glass can show, on a stand worth a look.</summary>
+    const int Solids = 3;
+
     /// <summary>No model gets so small that nobody would know it: the towers of a skyline stand on a stage like toys.</summary>
     const float Smallest = 0.02f, Step = 0.02f;
 
@@ -122,8 +125,8 @@ sealed class PileMaker
     readonly Dictionary<string, int> used = new();
     readonly (Vector3 Low, Vector3 High) free;
 
-    /// <summary>What is wrong with the stand itself: not for the pile to put right.</summary>
-    readonly IReadOnlyList<string> known;
+    /// <summary>What is wrong with the stand itself, or with samples that nobody has looked at: not for the pile to put right.</summary>
+    readonly HashSet<string> known;
     Space space;
 
     /// <param name="around">What stands there whatever the theme, the stand itself and its ledger included.</param>
@@ -138,20 +141,22 @@ sealed class PileMaker
         this.around = around.ToList();
         var ledger = Local(From(stand.LedgerAt(room).Position));
         free = (new(ledger.X - Reach, -400, ledger.Z - 6), new(ledger.X + Reach, ledger.Y + 16, ledger.Z + OverLedger));
-        known = new PlacementCheck(this.around, models.Reviews).Problems().ToList();
+        known = new PlacementCheck(this.around, models.Reviews).Problems().ToHashSet();
         LeftOut = Keep(samples.ToList()).Select(p => (p, Problems(p).First())).ToList();
     }
 
-    /// <summary>Samples of the theme file that would float here, or hide the ledger: the pile shows the same things in their place.</summary>
+    /// <summary>Samples of the theme file that would float here, or hide the ledger: the pile shows the same things in their place. One whose model
+    /// nobody has looked at stays, and the check of the scenery reports it.</summary>
     public IReadOnlyList<(Piece Sample, string Problem)> LeftOut { get; }
 
     /// <summary>Keeps the samples that are well placed, whatever their order: one may stand on the next.</summary>
     /// <returns>The others.</returns>
     List<Piece> Keep(List<(PileSource Source, Piece Piece)> samples)
     {
-        while (samples.FindIndex(s => !Problems(s.Piece).Any()) is >= 0 and var next)
+        while (samples.FindIndex(s => models.Reviews[s.Piece.Model] == null || !Problems(s.Piece).Any()) is >= 0 and var next)
         {
             var (source, piece) = samples[next];
+            known.UnionWith(Problems(piece));
             samples.RemoveAt(next);
             pieces.Add(piece);
             used[source.Skin] = used.GetValueOrDefault(source.Skin) + 1;
@@ -166,15 +171,30 @@ sealed class PileMaker
 
     public static Vector3 From(P3Float p) => new(p.X, p.Y, p.Z);
 
+    /// <summary>True when the element had nothing solid to show.</summary>
+    public bool HasBorrowed { get; private set; }
+
     /// <summary>Fills the stand from what the element brings, the most telling first.</summary>
-    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources)
+    /// <param name="spare">What to show when it brings only smoke, dust or glows, which no glass can show: the lamps of the theme.</param>
+    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null)
+    {
+        Fill(sources);
+        bool isSeen = sources.All(s => models.Reviews[s.Model] != null) && pieces.All(p => models.Reviews[p.Model] != null);
+        if (spare is { Count: > 0 } && isSeen && pieces.Count(p => models.CastOf(p.Model) != null) < Solids)
+        {
+            Fill(spare);
+            HasBorrowed = true;
+        }
+        return made;
+    }
+
+    void Fill(IReadOnlyList<PileSource> sources)
     {
         var good = sources.Where(s => WhyNot(s.Model) == null).OrderByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
         int copies = good.Select(s => s.Skin).Concat(used.Keys).Distinct().Count() <= FewModels ? MoreCopies : Copies;
         bool isSmall = !isStage && good.All(s => Size(s) < Small);
         Fill(good, isSmall ? MoreCopies : copies, isStage ? OnStage : isSmall ? OfSmall : OnDesk);
         if (pieces.Count < Poor) Fill(good, MoreCopies, Poor);
-        return made;
     }
 
     /// <summary>Why a model never goes on a stand, null when it may.</summary>
