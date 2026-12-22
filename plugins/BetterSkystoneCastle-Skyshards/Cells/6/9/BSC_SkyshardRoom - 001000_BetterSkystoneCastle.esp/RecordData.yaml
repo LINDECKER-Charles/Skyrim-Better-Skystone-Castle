@@ -64,7 +64,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE1:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8513.36, 14157.4, 8271.75
 - MutagenObjectType: PlacedObject
@@ -74,7 +74,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE2:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8152, 14181.85, 8263.62
 - MutagenObjectType: PlacedObject
@@ -84,7 +84,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE3:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7903.86, 14244.7, 8260.31
 - MutagenObjectType: PlacedObject
@@ -94,7 +94,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE4:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8153.57, 14317.03, 8260.03
 - MutagenObjectType: PlacedObject
@@ -104,7 +104,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE5:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8098.84, 14082.77, 8276.18
 - MutagenObjectType: PlacedObject
@@ -114,7 +114,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE6:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7988.3, 13968.13, 8270.16
 - MutagenObjectType: PlacedObject
@@ -124,7 +124,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE7:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8076.83, 13836.68, 8285.68
 - MutagenObjectType: PlacedObject
@@ -134,7 +134,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE8:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7431.29, 14399.65, 8265.23
 - MutagenObjectType: PlacedObject
@@ -144,7 +144,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BE9:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7586.82, 14260.17, 8258.07
 - MutagenObjectType: PlacedObject
@@ -154,7 +154,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BEA:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7483.64, 14565.71, 8261.04
 - MutagenObjectType: PlacedObject
@@ -164,7 +164,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BEB:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8736.23, 14354.43, 8247.09
 - MutagenObjectType: PlacedObject
@@ -174,7 +174,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BEC:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8920.67, 14247.31, 8258.68
 - MutagenObjectType: PlacedObject
@@ -184,7 +184,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BED:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8512.15, 14831.52, 8246.75
 - MutagenObjectType: PlacedObject
@@ -194,7 +194,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BEE:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8258.62, 14634.53, 8254.83
 - MutagenObjectType: PlacedObject
@@ -204,7 +204,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BEF:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8401.11, 14486.27, 8255.11
 - MutagenObjectType: PlacedObject
@@ -214,7 +214,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF0:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7894.38, 14524.48, 8254.44
 - MutagenObjectType: PlacedObject
@@ -224,9 +224,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF1:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 7951.79, 14661.1, 8246.6
+    Position: 7951.79, 14661.1, 8316.09
 - MutagenObjectType: PlacedObject
   FormKey: 000A00:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -234,7 +234,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF2:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7723.74, 14608.88, 8248.92
 - MutagenObjectType: PlacedObject
@@ -244,7 +244,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF3:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7464.44, 14812.91, 8258.16
 - MutagenObjectType: PlacedObject
@@ -254,7 +254,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF4:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8692.19, 13930.37, 8290.25
 - MutagenObjectType: PlacedObject
@@ -264,7 +264,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF5:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8992.87, 13763.11, 8293.53
 - MutagenObjectType: PlacedObject
@@ -274,7 +274,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF6:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8992.87, 13997.52, 8281.73
 - MutagenObjectType: PlacedObject
@@ -284,9 +284,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF7:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 7823.67, 14849.14, 8265.76
+    Position: 7823.67, 14849.14, 8322.33
 - MutagenObjectType: PlacedObject
   FormKey: 000A18:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -294,7 +294,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF8:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8318.22, 14205.78, 8264.56
 - MutagenObjectType: PlacedObject
@@ -304,7 +304,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BF9:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7966.42, 14347.75, 8256.84
 - MutagenObjectType: PlacedObject
@@ -314,7 +314,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFA:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7835.44, 14199.52, 8295.6
 - MutagenObjectType: PlacedObject
@@ -324,7 +324,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFB:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8264.92, 13936.67, 8285.46
 - MutagenObjectType: PlacedObject
@@ -334,7 +334,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFC:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7809.27, 13991.97, 8255.12
 - MutagenObjectType: PlacedObject
@@ -344,7 +344,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFD:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7798.02, 14140.15, 8270.96
 - MutagenObjectType: PlacedObject
@@ -354,7 +354,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFE:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7289.5, 14219.9, 8257.13
 - MutagenObjectType: PlacedObject
@@ -364,7 +364,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000BFF:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7628.62, 14508.81, 8261.03
 - MutagenObjectType: PlacedObject
@@ -374,7 +374,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C00:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8963.11, 14627.08, 8246.05
 - MutagenObjectType: PlacedObject
@@ -384,7 +384,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C01:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8988.72, 14147.33, 8266.76
 - MutagenObjectType: PlacedObject
@@ -394,7 +394,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C02:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8633.94, 14689.58, 8261.57
 - MutagenObjectType: PlacedObject
@@ -404,7 +404,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C03:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8688.03, 14555.92, 8265.38
 - MutagenObjectType: PlacedObject
@@ -414,7 +414,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C04:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8094.21, 14757.2, 8249.99
 - MutagenObjectType: PlacedObject
@@ -424,7 +424,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C05:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8453.07, 14358.82, 8268.29
 - MutagenObjectType: PlacedObject
@@ -434,7 +434,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C06:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8136.54, 14625.39, 8251.4
 - MutagenObjectType: PlacedObject
@@ -444,9 +444,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C07:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 7899.1, 14764.46, 8246.26
+    Position: 7899.1, 14764.46, 8322.33
 - MutagenObjectType: PlacedObject
   FormKey: 000A58:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -454,7 +454,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C08:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7556.98, 14748.61, 8257.1
 - MutagenObjectType: PlacedObject
@@ -464,7 +464,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C09:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8617.08, 13838.92, 8274.86
 - MutagenObjectType: PlacedObject
@@ -474,7 +474,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0A:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8616.21, 14047.95, 8288.04
 - MutagenObjectType: PlacedObject
@@ -484,7 +484,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0B:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8904.75, 13912.9, 8289.24
 - MutagenObjectType: PlacedObject
@@ -494,7 +494,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0C:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8300.67, 14344.02, 8266.21
 - MutagenObjectType: PlacedObject
@@ -504,7 +504,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0D:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7775.95, 14366.03, 8263.28
 - MutagenObjectType: PlacedObject
@@ -514,7 +514,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0E:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8414.24, 14065.63, 8332.68
 - MutagenObjectType: PlacedObject
@@ -524,7 +524,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C0F:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7741.24, 14241.24, 8269.35
 - MutagenObjectType: PlacedObject
@@ -534,7 +534,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C10:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8393.25, 14232.87, 8271.76
 - MutagenObjectType: PlacedObject
@@ -544,7 +544,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C11:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8305.13, 13809.34, 8258.29
 - MutagenObjectType: PlacedObject
@@ -554,7 +554,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C12:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8121.16, 13969.21, 8275.14
 - MutagenObjectType: PlacedObject
@@ -564,7 +564,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C13:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7895.33, 14061.7, 8272.53
 - MutagenObjectType: PlacedObject
@@ -574,7 +574,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C14:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8893.29, 14015.66, 8287.83
 - MutagenObjectType: PlacedObject
@@ -584,7 +584,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C15:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8732.37, 13798.07, 8272.66
 - MutagenObjectType: PlacedObject
@@ -594,7 +594,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C16:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8502.85, 13921.94, 8289.46
 - MutagenObjectType: PlacedObject
@@ -604,9 +604,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C17:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 8749.08, 14434.02, 8247.92
+    Position: 8749.08, 14434.02, 8316.83
 - MutagenObjectType: PlacedObject
   FormKey: 000A98:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -614,7 +614,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C18:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8879.76, 14466.48, 8249.21
 - MutagenObjectType: PlacedObject
@@ -624,7 +624,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C19:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8418.46, 14713.62, 8260
 - MutagenObjectType: PlacedObject
@@ -634,7 +634,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1A:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8871.32, 14830.32, 8246
 - MutagenObjectType: PlacedObject
@@ -644,7 +644,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1B:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8239.7, 14757.39, 8249.44
 - MutagenObjectType: PlacedObject
@@ -654,7 +654,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1C:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8516.08, 14543.87, 8259.13
 - MutagenObjectType: PlacedObject
@@ -664,7 +664,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1D:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7987.54, 14462.2, 8265.57
 - MutagenObjectType: PlacedObject
@@ -674,7 +674,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1E:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7778.21, 14542.9, 8249.49
 - MutagenObjectType: PlacedObject
@@ -684,7 +684,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C1F:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7722.91, 14917.95, 8246.56
 - MutagenObjectType: PlacedObject
@@ -694,7 +694,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C20:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7446.83, 14720.84, 8247.53
 - MutagenObjectType: PlacedObject
@@ -704,7 +704,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C21:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7352.2, 14522.83, 8263.64
 - MutagenObjectType: PlacedObject
@@ -714,7 +714,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C22:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7479.54, 14199.82, 8268.31
 - MutagenObjectType: PlacedObject
@@ -724,7 +724,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C23:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7308.03, 14406.38, 8278.22
 - MutagenObjectType: PlacedObject
@@ -734,7 +734,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C24:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8720.91, 14135.18, 8253.18
 - MutagenObjectType: PlacedObject
@@ -744,7 +744,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C25:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8608.57, 14264.81, 8254.83
 - MutagenObjectType: PlacedObject
@@ -754,7 +754,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C26:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8906.46, 14326.15, 8260.6
 - MutagenObjectType: PlacedObject
@@ -764,9 +764,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C27:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 8069.56, 13897.8, 8297.32
+    Position: 8069.56, 13897.8, 8334.66
 - MutagenObjectType: PlacedObject
   FormKey: 000AD8:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -774,7 +774,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C28:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8005.06, 14041.38, 8270.23
 - MutagenObjectType: PlacedObject
@@ -784,7 +784,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C29:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7824.21, 14958.13, 8250.31
 - MutagenObjectType: PlacedObject
@@ -794,7 +794,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2A:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7607.32, 14865.88, 8258.21
 - MutagenObjectType: PlacedObject
@@ -804,9 +804,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2B:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 7985.38, 14581.87, 8250.23
+    Position: 7985.38, 14581.87, 8316.09
 - MutagenObjectType: PlacedObject
   FormKey: 000AE8:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -814,7 +814,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2C:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8003.07, 14737.25, 8246.29
 - MutagenObjectType: PlacedObject
@@ -824,7 +824,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2D:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8241.8, 14532.73, 8267.46
 - MutagenObjectType: PlacedObject
@@ -834,7 +834,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2E:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8276.46, 14439.48, 8261.61
 - MutagenObjectType: PlacedObject
@@ -844,7 +844,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C2F:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7595.14, 14454.68, 8298.08
 - MutagenObjectType: PlacedObject
@@ -854,9 +854,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C30:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 7386.23, 14305.17, 8265.69
+    Position: 7386.23, 14305.17, 8333.75
 - MutagenObjectType: PlacedObject
   FormKey: 000AFC:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -864,7 +864,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C31:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7706.37, 14137.52, 8254.02
 - MutagenObjectType: PlacedObject
@@ -874,7 +874,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C32:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8803.62, 13956.83, 8289.53
 - MutagenObjectType: PlacedObject
@@ -884,7 +884,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C33:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8893.96, 13714.54, 8268.88
 - MutagenObjectType: PlacedObject
@@ -894,7 +894,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C34:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8789.77, 14051.48, 8285.03
 - MutagenObjectType: PlacedObject
@@ -904,7 +904,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C35:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7652.77, 14378.76, 8269.4
 - MutagenObjectType: PlacedObject
@@ -914,7 +914,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C36:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8255.46, 14077.89, 8271.08
 - MutagenObjectType: PlacedObject
@@ -924,7 +924,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C37:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7713.14, 14403.38, 8290.03
 - MutagenObjectType: PlacedObject
@@ -934,7 +934,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C38:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8838.14, 14666.68, 8253.7
 - MutagenObjectType: PlacedObject
@@ -944,7 +944,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C39:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8520.39, 14657.4, 8264.82
 - MutagenObjectType: PlacedObject
@@ -954,7 +954,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3A:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8972.33, 14560.46, 8272.05
 - MutagenObjectType: PlacedObject
@@ -964,7 +964,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B76:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3B:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8769.28, 14228.85, 8252.61
 - MutagenObjectType: PlacedObject
@@ -974,7 +974,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B77:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3C:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7903.91, 13899.2, 8260.42
 - MutagenObjectType: PlacedObject
@@ -984,7 +984,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B70:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3D:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7696.31, 14790.65, 8257.16
 - MutagenObjectType: PlacedObject
@@ -994,7 +994,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3E:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7832.03, 14474.91, 8257.22
 - MutagenObjectType: PlacedObject
@@ -1004,7 +1004,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C3F:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7803.95, 14679.79, 8248.66
 - MutagenObjectType: PlacedObject
@@ -1014,7 +1014,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B71:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C40:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8068, 14522.02, 8256.08
 - MutagenObjectType: PlacedObject
@@ -1024,9 +1024,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B73:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C41:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 8693.7, 14803.12, 8254.43
+    Position: 8693.7, 14803.12, 8324.55
 - MutagenObjectType: PlacedObject
   FormKey: 000B40:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -1034,7 +1034,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C42:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8519.51, 14449.1, 8256.54
 - MutagenObjectType: PlacedObject
@@ -1044,7 +1044,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B72:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C43:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8207.58, 14442.22, 8294.03
 - MutagenObjectType: PlacedObject
@@ -1054,7 +1054,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C44:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7494.85, 14468.27, 8261.01
 - MutagenObjectType: PlacedObject
@@ -1064,7 +1064,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C45:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7625.52, 14216.78, 8292.07
 - MutagenObjectType: PlacedObject
@@ -1074,7 +1074,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B74:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C46:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7534.9, 14355.09, 8255.93
 - MutagenObjectType: PlacedObject
@@ -1084,7 +1084,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C47:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8819.64, 13845.27, 8288.04
 - MutagenObjectType: PlacedObject
@@ -1094,7 +1094,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C48:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 9066.42, 13798.67, 8288.38
 - MutagenObjectType: PlacedObject
@@ -1104,7 +1104,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B78:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C49:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8913.33, 13983.32, 8312
 - MutagenObjectType: PlacedObject
@@ -1114,9 +1114,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C4A:BetterSkystoneCastle-Skyshards.esp
   Placement:
-    Position: 8248.18, 14266.73, 8262.53
+    Position: 8248.18, 14266.73, 8333.44
 - MutagenObjectType: PlacedObject
   FormKey: 000B64:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -1124,7 +1124,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C4B:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 7856.55, 14365.41, 8261.38
 - MutagenObjectType: PlacedObject
@@ -1134,7 +1134,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 000B75:BetterSkystoneCastle-Skyshards.esp
+  Base: 000C4C:BetterSkystoneCastle-Skyshards.esp
   Placement:
     Position: 8075.41, 14403.52, 8258.81
 - MutagenObjectType: PlacedObject

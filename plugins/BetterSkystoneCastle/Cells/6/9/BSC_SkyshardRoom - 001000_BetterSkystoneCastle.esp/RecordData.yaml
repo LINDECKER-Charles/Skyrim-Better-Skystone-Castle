@@ -692,6 +692,16 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 8192, 14336, 8224
+- MutagenObjectType: PlacedObject
+  FormKey: 00105E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SkyReturnStarRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00105D:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 13400, 8282
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 001008:BetterSkystoneCastle.esp

@@ -13,6 +13,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Destination
       Object: 0B09FF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -62, -53, -50
   Second: 62, 53, 323
