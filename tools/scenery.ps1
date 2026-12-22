@@ -47,10 +47,6 @@
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
     lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
 
-.PARAMETER Shells
-    Writes again tools/works/layouts/shells.json: the shapes and textures of each model it names, which the themes dress again. Then lists the
-    models of the rooms that it does not name. To add one, add its line with an empty list, and run this again.
-
 .PARAMETER NoBuild
     The tool is already compiled.
 
@@ -85,7 +81,6 @@ param(
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
     [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
-    [Parameter(ParameterSetName = 'Shells', Mandatory)] [switch] $Shells,
     [switch] $NoBuild
 )
 
@@ -111,7 +106,6 @@ elseif ($Solids) {
     $layouts = Join-Path $PSScriptRoot 'works\layouts'
     & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions
 }
-elseif ($Shells) { & dotnet $program shells (Join-Path $PSScriptRoot 'works\layouts\shells.json') @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 elseif ($View) { & dotnet $program view $data (Resolve-UserPath $View) $State @masters @ours '--versions' @versions }
 elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }

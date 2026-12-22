@@ -20,7 +20,6 @@ static class SceneryProgram
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
                 "solids" => Solids(args[1], args[2], args[3], args[4..]),
-                "shells" => Shells(args[1], args[2..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
         }
@@ -127,17 +126,6 @@ static class SceneryProgram
         foreach (var problem in result.Problems) Console.WriteLine($"PROBLEM {problem}");
         Console.WriteLine($"glass: {result.Pieces} piece(s) checked, {result.Hidden} shape(s) hidden, {result.Accepted} left opaque on purpose, {result.Problems.Count} problem(s)");
         return result.Problems.Count;
-    }
-
-    /// shells <layouts/shells.json> <plugins in load order, ours last> [--versions <other copies of the masters>]: writes again the shapes of every
-    /// model that the file names, then lists the walls, floors and the like of our cells and of the castle's that it does not name
-    static int Shells(string file, string[] args)
-    {
-        var (plugins, versions) = SplitVersions(args);
-        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        int missing = ShellFile.Update(file, new GameFiles(plugins, fallbacks: versions));
-        foreach (var (model, count) in ShellFile.Unnamed(file, mods)) Console.WriteLine($"not in the file: {model} ({count} times)");
-        return missing == 0 ? 0 : 1;
     }
 
     /// solids <layouts/solids.json> <folder of the theme files> <folder of our built files> <plugins in load order, ours last> [--versions <other copies

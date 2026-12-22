@@ -32,6 +32,14 @@ static partial class SupportChecks
         }
     }
 
+    /// <summary>The markers that the pedestals of the patches still follow, of walls that this draft no longer has.</summary>
+    public static IReadOnlySet<FormKey> Left(PluginSet plugins)
+    {
+        var pedestals = plugins.Main.Statics.Where(s => PedestalName().IsMatch(s.EditorID ?? "")).Select(s => s.FormKey).ToHashSet();
+        return plugins.Ours.Where(m => m != plugins.Main).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(p => pedestals.Contains(p.Base.FormKey) && p.EnableParent != null)
+            .Select(p => p.EnableParent.Reference.FormKey).Where(m => m.ModKey == plugins.Main.ModKey && !plugins.Records.ContainsKey(m)).ToHashSet();
+    }
+
     /// <summary>What shows the walls of the hall, by dress.</summary>
     static IReadOnlyDictionary<string, FormKey> Markers(PluginSet plugins)
     {

@@ -37,7 +37,7 @@ sealed class ThemeWriter
     {
         if (plugin.Theme != null) throw new InvalidOperationException("the themes are written from the main builder");
         (this.plugin, this.decor, this.showroom, this.planner, this.sectionOf) = (plugin, decor, showroom, planner, sectionOf);
-        shells = new(plugin, decor, showroom, planner);
+        shells = new(plugin, decor);
         airs = new(plugin, decor.CellOf, planner.Masters, (showroom.Cell, showroom.Origin));
     }
 
@@ -46,12 +46,13 @@ sealed class ThemeWriter
 
     /// <summary>Plans every theme, refuses what does not fit, then writes them all, and the controller with its lists.</summary>
     /// <param name="controller">FormID of the controller, which its script looks up by number (<see cref="Themes.ControllerId"/>).</param>
-    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller)
+    /// <param name="delivered">What older saves may hold as hidden: <see cref="Delivered"/> by default, tests give their own.</param>
+    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller, IReadOnlyDictionary<string, FormKey[]> delivered = null)
     {
         var plans = planner.Plan(files);
         var alreadyOwned = plugin.Message("BSC_ThemeAlreadyOwned", "This is already part of the castle.");
         foreach (var plan in plans) themes.Add(Write(plan, alreadyOwned));
-        shells.WriteReference();
+        shells.Write(showroom.Cell, showroom.Origin, delivered ?? Delivered.Read());
         airs.Write(themes.SelectMany(t => t.Plan.Elements.Zip(t.Elements).SelectMany(e => e.First.Airs.Select(a => new AirWriter.Air(a.Cell, t.Plan.Theme.Key, e.Second, a.Fog, a.Light)))),
             decor.Fixed("atmosphere", AirWriter.QuestId));
         WriteController(controller);
@@ -95,7 +96,6 @@ sealed class ThemeWriter
         var marker = scope.PlaceHidden(showroom.Cell, showroom.Origin, "marker:" + element.Key, id + "Marker", disabled: true).FormKey;
 
         var layers = plan.Carries.Select(g => g.IsOriginal ? decor.Layers[g] : decor.Variant(g)).ToList();
-        layers.AddRange(plan.Shells.Select(s => shells.Write(scope, theme, element, s)));
         foreach (var copy in plan.Restyles)
             Follow(scope.Place(decor.CellOf(copy.Original.Cell), $"restyle:{element.Key}:{copy.Original.FormKey}", copy.Base, copy.Position, copy.Rotation, copy.Scale), marker);
         foreach (var relit in plan.Relights)
@@ -166,9 +166,8 @@ sealed class ThemeWriter
         var fixtures = decor.Fixtures.OrderBy(f => f.Key.Name, StringComparer.Ordinal).Select(f => f.Value).ToList();
         var carried = themes.SelectMany(t => t.Carried).Distinct().ToHashSet();
         var layers = decor.Layers.OrderBy(l => l.Key.Name, StringComparer.Ordinal).ToList();
-        // The layers in the order of their names, then what is no layer: the copies of the walls, which only their theme shows.
         var shown = layers.Where(l => carried.Contains(l.Value)).Select(l => l.Value).ToList();
-        var markers = sets.Concat(fixtures).Concat(themes.SelectMany(t => t.Markers)).Concat(shown).Concat(themes.SelectMany(t => t.Carried).Distinct().Except(shown)).ToList();
+        var markers = sets.Concat(fixtures).Concat(themes.SelectMany(t => t.Markers)).Concat(shown).ToList();
         var idle = layers.Where(l => l.Key.IsOriginal && !carried.Contains(l.Value)).Select(l => l.Value).ToList();
         var startsOn = sets.Take(1).Concat(fixtures).ToList();
 
@@ -188,7 +187,7 @@ sealed class ThemeWriter
     /// <summary>Per theme: what it brings and costs. Then what no theme shows: a note for the authors, not an error.</summary>
     void Summarize()
     {
-        Console.WriteLine($"themes: {shells.Count} walls dressed again in {planner.Walls.Count} zones, {themes.Sum(t => t.Plan.Elements.Sum(e => e.Airs.Count))} rooms given another air");
+        Console.WriteLine($"themes: {shells.Count} walls of the castle in {shells.Zones} zones that older saves may hide, {themes.Sum(t => t.Plan.Elements.Sum(e => e.Airs.Count))} rooms given another air");
         foreach (var written in themes)
         {
             var plan = written.Plan;

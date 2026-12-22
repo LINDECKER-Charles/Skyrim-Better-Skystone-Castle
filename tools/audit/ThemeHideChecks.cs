@@ -22,7 +22,7 @@ static class ThemeHideChecks
 
         var things = markers.SelectMany(m => themes.Plugins.Followers[m]).ToDictionary(t => t.FormKey);
         var links = new[] { themes.Plugins.Castle, themes.Plugins.Main }.SelectMany(m => m.EnumerateMajorRecords()).SelectMany(r => r.EnumerateFormLinks()).Select(l => l.FormKey).Where(things.ContainsKey).ToHashSet();
-        var shells = Shells.Read();
+        var walls = CastleDecorWriter.WallModels();
         foreach (var thing in things.Values)
         {
             if (!themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(thing.Base.FormKey, out var piece) || !Ground.IsScenery(piece))
@@ -30,7 +30,7 @@ static class ThemeHideChecks
             if ((thing.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) != 0 || links.Contains(thing.FormKey)) report.Problem($"{thing} goes with a theme, but something looks for it");
             if (piece is not (IStaticGetter or IMoveableStaticGetter)) continue;
             var meshes = MeshesAround(themes, thing.FormKey).ToList();
-            if (piece is IStaticGetter wall && shells.Of(wall.Model?.File.GivenPath) != null && Ground.IsWalked(thing, meshes, themes.Plugins.Links))
+            if (piece is IStaticGetter wall && CastleDecorWriter.IsWall(wall, walls) && Ground.IsWalked(thing, meshes, themes.Plugins.Links))
                 report.Problem($"{thing} goes with a theme, but people walk on it, or along it");
             else if (Ground.IsStoodOn(thing, meshes, themes.Plugins.Links)) report.Problem($"{thing} goes with a theme, but people stand on it");
         }

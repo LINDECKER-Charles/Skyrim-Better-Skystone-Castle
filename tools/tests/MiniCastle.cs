@@ -157,7 +157,8 @@ sealed class MiniCastle
     /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default:
     /// <see cref="MiniThemeAudit"/> builds its own themes by hand on the same castle, one record at a time.</summary>
     /// <param name="hunters">The file of the first theme, <see cref="MiniThemes.HuntersJson"/> by default.</param>
-    public MiniThemes AddThemes(string hunters = null) => new(Builder, keys, game, castle, Main, Keep, Hall, Section.FormKey, hunters);
+    /// <param name="hidden">False when no earlier version hid anything: the walls then follow no marker.</param>
+    public MiniThemes AddThemes(string hunters = null, bool hidden = true) => new(Builder, keys, game, castle, Main, Keep, Hall, Section.FormKey, hunters, hidden);
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
     /// <param name="scripts">Papyrus sources, the real ones by default.</param>
@@ -672,12 +673,8 @@ sealed class MiniThemes
         Lectern = FormKey.Factory("0F4B4B:Skyrim.esm"), Desk = FormKey.Factory("0D70EC:Skyrim.esm"), Floor = FormKey.Factory("900020:SkystoneCastle.esp"),
         Wall = FormKey.Factory("900021:SkystoneCastle.esp");
 
-    /// <summary>The architecture of the keep: a floor of two shapes, and a wall whose stone shines.</summary>
-    public static readonly Shells Walls = new(new Dictionary<string, Shells.Shape[]>
-    {
-        [@"keep\floor.nif"] = [new("Slabs", "dfloor01"), new("Joints", "dtrim01")],
-        [@"keep\wall.nif"] = [new("Stone", "dstonewall01", @"cubemaps\stone_e.dds")],
-    });
+    /// <summary>The models of the walls of the keep.</summary>
+    public static readonly string[] Walls = [@"keep\floor.nif", @"keep\wall.nif"];
 
     public const string ZonesJson = """
         {"zones": [
@@ -717,7 +714,7 @@ sealed class MiniThemes
         ]}
         """;
 
-    public MiniThemes(PluginBuilder builder, FormKeyStore keys, SkyrimMod game, SkyrimMod castle, SkyrimMod main, Cell keep, Cell like, FormKey cellar, string hunters = null)
+    public MiniThemes(PluginBuilder builder, FormKeyStore keys, SkyrimMod game, SkyrimMod castle, SkyrimMod main, Cell keep, Cell like, FormKey cellar, string hunters = null, bool hidden = true)
     {
         Place(keep, Banner, new(0, 0, 300));
         Place(keep, Post, new(0, 4, 300));
@@ -732,6 +729,13 @@ sealed class MiniThemes
         Floors[1].Scale = 1.5f;
         Floors[1].Placement.Rotation = new(0, 0, 1);
 
+        // The version before hid the walls of the west, the lights of the east and the lamp of the west, and a wall that is gone since.
+        Delivered = !hidden ? [] : new()
+        {
+            ["Shell@KeepWest"] = [.. Floors.Take(4).Select(f => f.FormKey), new(castle.ModKey, 0x0FFFFE)],
+            ["Lights@KeepEast"] = EastLamps.Select(l => l.FormKey).ToArray(),
+            [$"Hidden@KeepWest:{WestLamp.FormKey}"] = [WestLamp.FormKey],
+        };
         Zones = CastleWorks.Zones.Parse(ZonesJson);
         Showroom = CastleWorks.Showroom.Parse(ShowroomJson) with { Models = Models };
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
@@ -739,11 +743,11 @@ sealed class MiniThemes
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
         ShowroomCell = showroom.Cell.FormKey;
-        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], [], shells: Walls);
+        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], [], wallModels: Walls);
         Decor.Write();
         Planner = new ThemePlanner(Decor, Zones, cache, Showroom, _ => true, Elements);
         Writer = new ThemeWriter(builder, Decor, showroom, Planner, s => s == "Cellar" ? cellar : throw new InvalidOperationException($"no section {s}"));
-        Writer.Write(Themes, keys.Fixed(CastleWorks.Themes.ControllerKey, CastleWorks.Themes.ControllerId));
+        Writer.Write(Themes, keys.Fixed(CastleWorks.Themes.ControllerKey, CastleWorks.Themes.ControllerId), Delivered);
     }
 
     /// <summary>The bases that the themes and the decoration of the keep use.</summary>
@@ -777,6 +781,9 @@ sealed class MiniThemes
         (@"BSC\Showroom\Booth.nif", [.. Solid.Box(new(-128, 54, 0), new(128, 60, 392)), .. Solid.Box(new(-128, -120, 392), new(128, 60, 400))], new(Mount.Stands)),
         (@"furniture\noble\nobledesk01.nif", [.. Solid.Box(new(-64, -45, 0), new(64, 45, 63.5f))], new(Mount.Stands)),
         (@"Clutter\Quest\TGRBusinessLedger.nif", [.. Solid.Box(new(-20, -14, 0), new(20, 14, 6))], new(Mount.Stands)));
+
+    /// <summary>What an older save may hold as hidden.</summary>
+    public Dictionary<string, FormKey[]> Delivered { get; }
 
     public Zones Zones { get; }
     public ILinkCache Cache { get; }
