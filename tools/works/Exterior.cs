@@ -15,7 +15,7 @@ sealed class Exterior
     public const string World = "Tamriel";
 
     /// <summary>The one switch of the walls outside: false leaves out every <c>facade</c> of the themes, and the castle keeps its grey walls. The rest of
-    /// the themes does not change.</summary>
+    /// the themes does not change. The markers of the grey walls go as well: a save in which a theme has hidden those may not show them again.</summary>
     public static readonly bool DressesWalls = true;
 
     public static readonly FormKey WorldKey = FormKey.Factory("00003C:Skyrim.esm");

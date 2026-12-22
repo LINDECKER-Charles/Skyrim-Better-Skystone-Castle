@@ -28,6 +28,7 @@ static class FacadeChecks
             foreach (var shell in themes.States.Shells.Where(s => s.Value.Zone == bare[marker]))
                 CheckCopies(themes, themes.Plugins.Followers[marker].ToList(), themes.Plugins.Followers[shell.Key].ToList());
         }
+        CheckNames(themes, bare.Keys.SelectMany(m => themes.Plugins.Followers[m]).Select(w => w.FormKey).ToHashSet());
         CheckWitnesses(themes, bare);
     }
 
@@ -36,6 +37,16 @@ static class FacadeChecks
     {
         if (!themes.Plugins.Links.TryResolve<IStaticGetter>(wall.Base.FormKey, out _) || wall.TeleportDestination != null || wall.VirtualMachineAdapter != null)
             themes.Report.Problem($"{wall} would go with the walls outside, and is no mere wall");
+    }
+
+    /// <summary>What looks for a wall (a script, a quest, a linked reference, something that follows it) would find it gone. Only the lists of witnesses may
+    /// name one: they are there to ask whether it stands. A cell also gives the links of what it holds, which speaks for itself.</summary>
+    static void CheckNames(ThemeContext themes, IReadOnlySet<FormKey> walls)
+    {
+        var told = themes.Carrying(ShellWriter.Script).SelectMany(r => themes.List(r.Script(ShellWriter.Script).One("Witnesses")) ?? []).ToHashSet();
+        foreach (var record in new[] { themes.Plugins.Castle, themes.Plugins.Main }.SelectMany(m => m.EnumerateMajorRecords()).Where(r => r is not (ICellGetter or IWorldspaceGetter) && !told.Contains(r.FormKey)))
+            foreach (var wall in record.EnumerateFormLinks().Select(l => l.FormKey).Where(walls.Contains).Distinct())
+                themes.Report.Problem($"{record} names the wall {wall}, which goes when a theme dresses the outside");
     }
 
     static void CheckCopies(ThemeContext themes, IReadOnlyList<IPlacedObjectGetter> walls, IReadOnlyList<IPlacedObjectGetter> copies)
