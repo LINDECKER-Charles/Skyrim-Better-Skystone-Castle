@@ -27,7 +27,7 @@ static class ClearanceCheck
     /// <param name="castle">The cell as Lazz built it: its pieces that already enter the band are anchors.</param>
     public static Result Run(IReadOnlyList<Shape> floors, IReadOnlyList<Piece> judged, IReadOnlyList<Piece> castle)
     {
-        var anchors = castle.Where(p => !p.IsOurs && p.Collision.Count > 0 && Enters(p, floors)).ToList();
+        var anchors = castle.Where(p => !p.IsOurs && p.Collision.Count > 0 && judged.Any(j => Vector3.Distance(j.Position, p.Position) <= Anchor) && Enters(p, floors)).ToList();
         var (problems, exempted) = (new List<string>(), new List<string>());
         foreach (var piece in judged.Where(p => p.Collision.Count > 0 && Enters(p, floors)))
         {
@@ -62,12 +62,17 @@ static class ClearanceCheck
                 if (faceHigh.X < low.X || faceLow.X > high.X || faceHigh.Y < low.Y || faceLow.Y > high.Y) continue;
                 if (high.Z < faceLow.Z + Low || low.Z > faceHigh.Z + High) continue;
                 foreach (var (x, y) in Points(Vector2.Max(new(faceLow.X, faceLow.Y), new(low.X, low.Y)), Vector2.Min(new(faceHigh.X, faceHigh.Y), new(high.X, high.Y))))
-                    if (floor.Height(face, new(x, y, 0)) is { } ground && body.Cast(new(x, y, ground + Low), Vector3.UnitZ) is { Owner: >= 0 } hit
-                        && (hit.Distance <= High - Low || hit.IsBehind))
+                    if (floor.Height(face, new(x, y, 0)) is { } ground
+                        && (body.Cast(new(x, y, ground + Low), Vector3.UnitZ, High - Low).Owner >= 0 || IsInside(body, new(x, y, ground + (Low + High) / 2))))
                         return true;
             }
         return false;
     }
+
+    /// <summary>A point that the piece surrounds: its faces lie on every side. What faces outward is not asked, since the collision of a
+    /// model, cut into strips, does not tell it. A piece that spans the whole band holds its middle.</summary>
+    static bool IsInside(Space body, Vector3 point) =>
+        new[] { Vector3.UnitX, -Vector3.UnitX, Vector3.UnitY, -Vector3.UnitY, Vector3.UnitZ, -Vector3.UnitZ }.All(way => body.Cast(point, way).Owner >= 0);
 
     /// The points of a grid over a part of the floor, its edges included.
     static IEnumerable<(float X, float Y)> Points(Vector2 from, Vector2 to)

@@ -175,12 +175,15 @@ sealed class PlacementCheck
             return near && (Meets(one, other) || Meets(other, one));
         }
 
-        /// Sample points of one piece reach the other.
+        /// Sample points of one piece reach the other. Only the points near the other are sampled: a bone touches its chain at its tip.
         bool Meets(int from, int to)
         {
             var shape = check.overlaps.Shape(pieces[to]);
+            var (low, high) = Solid.Bounds(pieces[to].Body);
+            var margin = new Vector3(Touch);
+            var near = Solid.Points(pieces[from].Body).Where(p => Vector3.Clamp(p, low - margin, high + margin) == p).ToList();
             // Cast from a little behind the point, so that a face right on it counts.
-            return Spread(Solid.Points(pieces[from].Body).ToList()).Any(p => Ways.Any(way => shape.Cast(p - way * Touch, way, 2 * Touch).Owner >= 0)
+            return Spread(near).Any(p => Ways.Any(way => shape.Cast(p - way * Touch, way, 2 * Touch).Owner >= 0)
                 || (check.overlaps.IsInside(p, pieces[to]) && Ways.Min(way => shape.Cast(p, way).Distance) <= Sunk));
         }
     }
