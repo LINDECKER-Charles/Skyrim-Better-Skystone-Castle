@@ -58,7 +58,7 @@ sealed class PeopleWriter
     void Write(People.Hire person)
     {
         var actor = persons[person.Key] = person.Reference is { } reference
-            ? plugin.Promote(FormKey.Factory(reference + ":SkystoneCastle.esp"), person.Key).FormKey
+            ? plugin.Promote(FormKey.Factory(reference + ":SkystoneCastle.esp"), person.Key, stand: person.Stand is { } at ? new(at[0], at[1], at[2]) : null).FormKey
             : PlaceNewcomer(person);
 
         string key = "Person" + person.Key;

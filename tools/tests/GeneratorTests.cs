@@ -163,6 +163,14 @@ public class CastleReferenceTests
     }));
 
     [Fact]
+    public void Someone_may_be_given_another_place()
+    {
+        Assert.Empty(Compare(() => castle.Builder.Promote(castle.Guard, "Guard", stand: new P3Float(40, 50, 60))));
+        var guard = castle.Main.EnumerateMajorRecords<PlacedNpc>().Single(p => p.FormKey == castle.Guard);
+        Assert.Equal(new P3Float(40, 50, 60), guard.Placement.Position);
+    }
+
+    [Fact]
     public void Someone_shown_by_a_script_is_persistent_and_starts_hidden()
     {
         var guard = castle.Builder.Promote(castle.Guard, "Guard");
@@ -204,6 +212,7 @@ public class CastleReferenceTests
     public void A_name_only_allows_what_it_tells()
     {
         Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard").Placement = new Placement()), Changed);
+        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard", stand: default(P3Float)).Base.SetTo(castle.Lamp)), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Reserve(castle.Bed, "Cellar", Household); Named(castle.Bed).Placement = new Placement(); }), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Move(castle.Lamp, "Lamp", default, default); Named(castle.Lamp).Owner.SetTo(Household); }), Changed);
 

@@ -422,14 +422,16 @@ sealed class PluginBuilder
 
     /// <summary>Someone of the castle that scripts show, hide and send around, which only works on a persistent reference.</summary>
     /// <param name="parent">Marker to follow. Without one, they start hidden and a script decides.</param>
-    public PlacedNpc Promote(FormKey person, string name, FormKey? parent = null)
+    /// <param name="stand">Where they stand from now on, when it is not where the castle puts them.</param>
+    public PlacedNpc Promote(FormKey person, string name, FormKey? parent = null, P3Float? stand = null)
     {
         var context = Take(person);
         var cell = (ICellGetter)context.Parent.Record;
         // Outside, persistent references live in the persistent cell of the world.
         var home = CellOf(cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) ? cell.FormKey : WorldOf(context).TopCell.FormKey);
         var placed = (PlacedNpc)context.Record.DeepCopy();
-        placed.EditorID = CastleReferences.Person + name;
+        placed.EditorID = (stand == null ? CastleReferences.Person : CastleReferences.Posted) + name;
+        if (stand is { } at) placed.Placement = new Placement { Position = at, Rotation = placed.Placement.Rotation };
         placed.MajorRecordFlagsRaw |= (int)(parent == null ? PersistentFlag | DisabledFlag : PersistentFlag);
         placed.EnableParent = parent is { } marker ? Follow(marker) : null;
         home.Persistent.Add(placed);

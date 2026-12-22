@@ -8,11 +8,11 @@ namespace CastleWorks;
 /// what may change on them, so that the works can be taken back and checked.</summary>
 static class CastleReferences
 {
-    public const string Person = "BSC_CastlePerson", Bed = "BSC_CastleBed", Moved = "BSC_CastleMoved";
+    public const string Person = "BSC_CastlePerson", Posted = "BSC_CastlePosted", Bed = "BSC_CastleBed", Moved = "BSC_CastleMoved";
 
     const int Persistent = 0x400, Disabled = 0x800;
 
-    static readonly string[] Names = { Person, Bed, Moved };
+    static readonly string[] Names = { Person, Posted, Bed, Moved };
 
     public static bool IsNamed(IPlacedGetter placed) => placed.EditorID is { } name && Names.Any(n => name.StartsWith(n, StringComparison.Ordinal));
 
@@ -29,9 +29,10 @@ static class CastleReferences
         copy.EditorID = null;
         switch (copy)
         {
-            case PlacedNpc person when named.EditorID.StartsWith(Person, StringComparison.Ordinal):
+            case PlacedNpc person when named.EditorID.StartsWith(Person, StringComparison.Ordinal) || named.EditorID.StartsWith(Posted, StringComparison.Ordinal):
                 person.EnableParent = null;
                 person.MajorRecordFlagsRaw &= ~(Persistent | Disabled);
+                if (named.EditorID.StartsWith(Posted, StringComparison.Ordinal)) person.Placement = null;
                 break;
             case PlacedObject bed when named.EditorID.StartsWith(Bed, StringComparison.Ordinal):
                 bed.Owner.Clear();
