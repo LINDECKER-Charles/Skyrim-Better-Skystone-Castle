@@ -1,7 +1,7 @@
 # tools/works
 
 Writes the [castle works](../../docs/CASTLE-WORKS.md) and the [household](../../docs/HOUSEHOLD.md) into `BetterSkystoneCastle.esp`: sections to build,
-showroom, people for hire, guests, and the services of each room. Run it through [`tools/works.ps1`](../works.ps1). Needs the .NET 9 SDK and
+showroom and its decoration themes, people for hire, guests, and the services of each room. Run it through [`tools/works.ps1`](../works.ps1). Needs the .NET 9 SDK and
 `castlePluginPath` in `local.settings.json`: the plugin of Skystone Castle, only read. Each checkout has its own `local.settings.json`, so add it there first.
 
 `plugins/` stays the source of truth. This tool exists because the works touch every room: when another branch rebuilds a room,
@@ -31,6 +31,7 @@ into the catalogue first, or edit by hand from then on. Edits to anything else a
 | `reference <id>, which locates the rooms, is gone` | The anchor of the cell was deleted | Pick another reference in `Rooms.cs` |
 | `the plugin already holds the works` | Second run | `-Replace` |
 | `PROBLEM ...` | Comparison: something other than the works changed. Audit (`tools/audit`): a link, a script property, a door, a menu or a list is wrong | Nothing was written. Fix the cause, run again |
+| `the themes are refused: ...` | A theme file does not fit the castle: every refusal is listed, with its theme and element | Fix the theme file, never the rule |
 
 After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cell>` must find 0 problem.
 
@@ -39,14 +40,20 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | File | Role |
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
-| `Decorations.cs` | The ten kinds of decoration: what belongs to each, prices, styles |
+| `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture |
+| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
+| `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
-| `layouts/showroom.json`, `layouts/vip.json` | Pieces of the showroom and of the VIP Quarters |
+| `layouts/showroom.json` | The showroom: its room, its 20 stands (desk, ledger spot, sample box), the lectern that chooses the theme, and the boxes a theme may dress |
+| `layouts/vip.json` | Pieces of the VIP Quarters |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
-| `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
+| `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
+| `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
+| `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
+| `MeshIndex.cs` | The models a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
@@ -54,10 +61,39 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
 | `WorksComparison.cs` | Compares the plugin before and after: nothing but the works may change. The checks of the result are in `tools/audit` |
-| `formkeys.json` | FormID of every record, by name. Saves rely on it: never edit it, never delete it |
+| `formkeys.json`, `formkeys/<Theme>.json` | FormID of every record, by name: the main file, and one file per theme. Saves rely on them: never edit them, never delete them |
 
 **Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
 
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
+in `formkeys/<Theme>.json`.
+
+## Decoration themes
+
+The castle starts bare: no piece of Lazz's decoration shows until an element of the theme the castle follows is bought, except the
+chandeliers, which hang as built until an element hides them. The run prints, per theme, its elements, its price, its pieces, copies and
+relit lights, the sections its elements need and what each element still lacks, then the layers that no element carries.
+
+What a theme file must respect, and what the writer derives:
+
+- A selector is `<Kind>[.<Style>]@<Zone|Cell|*|#Set>`. It must match something, over every zone it names; `except` leaves zones out of
+  `castle`, `restyle` and `relight`.
+- `replaces` names chandeliers only (`Fixture@Z`, `Fixture.Built@Z`, `Fixture.Common@Z`). The writer adds `Fixture.Built@Z` where the
+  element shows a chandelier variant or restyles the chandeliers, and `Lights@Z` where it relights.
+- An element that relights a zone relights every light of that zone that any theme relights: the lights of a zone go out together.
+- `needs` is derived: the one section that holds everything the element shows, when that section is not open from the start.
+- Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
+  box. A piece is a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+
+### Rules for every later version
+
+1. Never rename a theme key or an element key once delivered. A renamed key gets new FormIDs, and saves lose the element.
+2. Never change a theme's `number`.
+3. A version that moves pieces from one marker to another raises `BSC_DecorThemes.Version`. Examples: a zone redrawn, a group carried
+   differently, a fixture split. Every save then cycles every marker once, on its first load, and children whose state was stored catch up.
+4. Anything that may grow goes into a FormList: elements, carries, replaces, needs, markers. Never into an array property.
+5. A new script variable never relies on its initial value in an existing instance.
+6. The developer option *Refresh the decorations* repairs any save whose pieces disagree with their markers.

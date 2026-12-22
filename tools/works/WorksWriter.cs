@@ -17,10 +17,20 @@ static class WorksWriter
     /// LA_SS_NPCs, which the people of the castle followed.
     static readonly FormKey FormerSwitch = FormKey.Factory("938EE9:SkystoneCastle.esp");
 
+    /// <summary>What the works are written from. The files of <c>layouts</c> by default; tests give their own.</summary>
+    /// <param name="MeshExists">True for a model that the game or the castle holds. By default, the archives and loose files of the game's Data.</param>
+    /// <param name="Elements">Elements of each theme.</param>
+    public sealed record Inputs(IReadOnlyList<Themes.Theme> Themes = null, Zones Zones = null, Showroom Showroom = null, Func<string, bool> MeshExists = null,
+        int Elements = CastleWorks.Themes.Elements);
+
     /// <param name="masters">Masters of the plugin, in load order. The castle comes last.</param>
     /// <param name="patches">Collection patches: they furnish the same rooms.</param>
-    public static void Write(SkyrimMod mod, FormKeyStore keys, IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> patches)
+    public static void Write(SkyrimMod mod, FormKeyStore keys, IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> patches, Inputs inputs = null)
     {
+        inputs ??= new();
+        var themes = inputs.Themes ?? Themes.ReadAll();
+        var zones = inputs.Zones ?? Layout.Zones();
+        var room = inputs.Showroom ?? Showroom.Read();
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var cache = masters.Append(mod).Concat(patches).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var castle = masters[^1];
@@ -35,20 +45,28 @@ static class WorksWriter
         var rooms = new RoomWriter(plugin, castle);
         rooms.Write(plugin.PlaceHidden(hall, Rooms.Collections.OriginIn(hall), "marker:Gone", "BSC_GoneMarker", true).FormKey);
         var household = WriteHousehold(plugin, keys, rooms, hall, Rooms.Collections.OriginIn(hall), sections);
-        var showroom = new ShowroomWriter(plugin, wing);
-        var kinds = new KindWriter(plugin, cache, castle, showroom);
-        showroom.Write(kinds.Controllers);
-        kinds.Write();
+        // Taken first: its script looks it up by number.
+        var controller = keys.Fixed(Themes.ControllerKey, Themes.ControllerId);
+        var showroom = new ShowroomWriter(plugin, wing, room);
+        showroom.Write();
+        showroom.OpenAlcove();
+        // After the rooms and the household: what they already decided of a piece wins.
+        var decor = new CastleDecorWriter(plugin, keys, cache, castle, zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), Rooms.All,
+            Layout.Read<Layout.Room[]>("rooms"));
+        decor.Write();
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
+        var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
+        new ThemeWriter(plugin, decor, showroom, planner, section => sections.TryGetValue(section, out var key) ? key
+            : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);
         rooms.CheckUses();
 
         mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
-            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Decors", kinds.Controllers.Values),
-                Scripts.Of("Household", household), Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
+            Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Household", household),
+                Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
         if (mod.Worldspaces.Any(w => w.SubCells.Count > 0)) throw new InvalidOperationException("exterior cells were pulled into the plugin");
 
-        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {kinds.Controllers.Count} kinds of decoration");
+        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements");
     }
 
     /// <summary>The rooms that do something, and everyone who lives there.</summary>
