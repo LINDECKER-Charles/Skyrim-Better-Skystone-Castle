@@ -13,6 +13,7 @@
       in BSC_CollectionHall, only the pieces of the themes (-ThemesOnly);
     - textures: each alternate texture of our records gives the number of the shape it names, and glass pieces leave nothing
       opaque (tools/scenery.ps1 -Textures);
+    - stand-ins: each model and texture can also be built without the works of other authors (tools/containers.ps1 -WithoutSources);
     - navmesh: people can walk in our rooms as they are now, and through their doors, and the pieces of the themes keep out of their
       way in the castle's cells (tools/navmesh.ps1 -Check);
     - xEdit: its own error check, on each plugin.
@@ -100,6 +101,7 @@ if (-not $WithoutGame) {
     $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'scenery of the themes in BSC_CollectionHall' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', 'BSC_CollectionHall', '-ThemesOnly', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
+    $steps += New-ScriptStep 'stand-ins' (Join-Path $PSScriptRoot 'containers.ps1') @('-WithoutSources', '-NoBuild')
     $steps += New-ScriptStep 'navmesh' (Join-Path $PSScriptRoot 'navmesh.ps1') @('-Check', '-NoBuild', '-DataPath', $data)
     $skipped += 'scenery of the own pieces of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet; the pieces of the themes are judged)'
 
