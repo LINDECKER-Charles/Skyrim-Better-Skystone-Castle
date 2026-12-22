@@ -14,7 +14,7 @@ static class GlassChecks
     public static void Run(PluginSet plugins, Report report)
     {
         string clear = plugins.Main.TextureSets.Single(t => t.EditorID == Clear).Diffuse?.GivenPath;
-        if (string.IsNullOrEmpty(clear)) report.Problem($"{Clear} has no diffuse: the leaves and symbols of the places would turn to glass");
+        if (string.IsNullOrEmpty(clear)) report.Problem($"{Clear} has no diffuse: BSC_Glass would leave every place as it is");
         else
             // What a template gives its shapes must not pass for the diffuse of the cleared ones: they would be kept see-through.
             foreach (string name in new[] { Plain, Glass })
