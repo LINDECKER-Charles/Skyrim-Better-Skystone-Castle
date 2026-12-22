@@ -990,7 +990,7 @@
         {"key": "throneRoomSkull1", "cell": "00Skystone", "base": "031D54:Dragonborn.esm", "at": [3742, 1754, 425], "turn": [0, 0, 270], "scale": 2.4},
         {"key": "throneRoomLight1", "cell": "00Skystone", "base": "0BBAE5:Skyrim.esm", "at": [4000, 1754, 330], "radius": 232},
         {"key": "throneRoomLight4", "cell": "00Skystone", "base": "0CC84E:Skyrim.esm", "at": [3400, 1754, 330], "radius": -62},
-        {"key": "throneRoomSkullChain", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3857, 1754, 708]}
+        {"key": "throneRoomSkullChain", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3824, 1754, 702]}
       ],
       "sample": [
         {"key": "panel", "base": "BSC\\Hunters\\PanelHall.nif", "at": [0, 46, 150]}
@@ -1136,7 +1136,7 @@
         {"key": "dormitoryPelt1", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [752.8, 7594.4, -6], "turn": [0, 0, 288.7], "scale": 1.22},
         {"key": "dormitoryPelt2", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [884.6, 7594, -5.4], "turn": [0, 0, 230.7], "scale": 1.05},
         {"key": "dormitoryPelt3", "cell": "00SkystoneUnderkeep", "base": "05C017:Skyrim.esm", "at": [987.1, 7598.3, -4.8], "turn": [0, 0, 106.1], "scale": 1.11},
-        {"key": "dormitoryPelt4", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1130.1, 7592.6, -4.2], "turn": [0, 0, 357.5], "scale": 1.21},
+        {"key": "dormitoryPelt4", "cell": "00SkystoneUnderkeep", "base": "05C015:Skyrim.esm", "at": [1130.1, 7592.6, -9.5], "turn": [0, 0, 357.5], "scale": 1.21},
         {"key": "dormitoryPelt5", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [1227.5, 7597.1, -9.7], "turn": [0, 0, 297.5], "scale": 1.19},
         {"key": "dormitoryPelt6", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [1373.5, 7597.1, -5.4], "turn": [0, 0, 128.1], "scale": 1.06},
         {"key": "dormitoryPelt7", "cell": "00SkystoneUnderkeep", "base": "05C016:Skyrim.esm", "at": [1491.9, 7591.2, -4.8], "turn": [0, 0, 241.5], "scale": 1.22},
@@ -1152,7 +1152,7 @@
         {"key": "talosTempleSkull1", "cell": "00SkystoneUnderkeep", "base": "031D54:Dragonborn.esm", "at": [-1793.9, 8357, 330], "turn": [0, 0, 90], "scale": 3.4},
         {"key": "talosTempleLight1", "cell": "00SkystoneUnderkeep", "base": "0CC84E:Skyrim.esm", "at": [-380, 8347, 60], "radius": 188},
         {"key": "talosTempleLight2", "cell": "00SkystoneUnderkeep", "base": "0C82C7:Skyrim.esm", "at": [-1400, 8357, 200]},
-        {"key": "talosTempleSkullChain", "cell": "00SkystoneUnderkeep", "base": "02BD92:Skyrim.esm", "at": [-1957, 8357, 921], "scale": 2.35}
+        {"key": "talosTempleSkullChain", "cell": "00SkystoneUnderkeep", "base": "02BD92:Skyrim.esm", "at": [-1912, 8357, 918], "scale": 2.35}
       ],
       "sample": [
         {"key": "panel", "base": "BSC\\Hunters\\PanelUnder.nif", "at": [0, 46, 150]}
@@ -1178,7 +1178,7 @@
         {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
         {"key": "gardenLoungeTotem1", "cell": "00SkystoneGarden", "base": "02A8E0:Dragonborn.esm", "at": [-1382, -100, 521], "turn": [0, 0, 270], "scale": 0.7},
         {"key": "gardenLoungeLight1", "cell": "00SkystoneGarden", "base": "0C82C7:Skyrim.esm", "at": [-1267, -100, 640]},
-        {"key": "guardHouseSkull1", "cell": "00SkystoneGuard", "base": "0B2456:Skyrim.esm", "at": [1830, 861, 760], "turn": [0, 0, 90], "scale": 1.3},
+        {"key": "guardHouseSkull1", "cell": "00SkystoneGuard", "base": "0B2456:Skyrim.esm", "at": [1812, 861, 760], "turn": [0, 0, 90], "scale": 1.3},
         {"key": "guardHouseBear1", "cell": "00SkystoneGuard", "base": "0D9281:Skyrim.esm", "at": [560, 2515.9, 520], "scale": 1.5},
         {"key": "guardHouseCat1", "cell": "00SkystoneGuard", "base": "0D928D:Skyrim.esm", "at": [968, 2516.1, 520], "scale": 1.5},
         {"key": "guardHouseLight1", "cell": "00SkystoneGuard", "base": "0AF8BA:Skyrim.esm", "at": [2300, 861, 640], "radius": 88},
@@ -1352,7 +1352,7 @@
       "key": "Courtyard",
       "title": "Dragon court",
       "price": 6000,
-      "text": "A claw of tusks holds a fire over the fountain, before a tapestry of the hunt on the keep.",
+      "text": "A claw of tusks holds a fire over the fountain.",
       "pieces": [
         {"key": "courtyardRib1", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-11972.1, -25842.9, -4727.8], "turn": [-179.39, -3.86, -166.78], "scale": 0.554},
         {"key": "courtyardRib2", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-12120, -25769, -4727.8], "turn": [176.96, -2.45, -106.7], "scale": 0.554},
@@ -1361,7 +1361,6 @@
         {"key": "courtyardRib5", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-12100, -26099, -4727.8], "turn": [-176.96, 2.45, 73.3], "scale": 0.554},
         {"key": "courtyardRib6", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-11962.2, -26007.9, -4727.8], "turn": [-176.36, -1.4, 133.19], "scale": 0.554},
         {"key": "courtyardFlame1", "zone": "Courtyard", "base": "0CD823:Skyrim.esm", "at": [-12110, -25934, -5112], "scale": 2.6},
-        {"key": "courtyardTapestry1", "zone": "Courtyard", "base": "0E9D70:Skyrim.esm", "at": [-12110, -26705, -4228], "turn": [0, 0, 90], "scale": 0.38},
         {"key": "courtyardLight1", "zone": "Courtyard", "base": "0BBAE5:Skyrim.esm", "at": [-12110, -25934, -4912], "radius": -256},
         {"key": "courtyardLight2", "zone": "Courtyard", "base": "0AF8BA:Skyrim.esm", "at": [-12110, -26350, -4400]},
         {"key": "courtyardSmoke1", "zone": "Courtyard", "base": "01643A:Skyrim.esm", "at": [-12110, -25934, -4700], "scale": 1.5},
@@ -1386,7 +1385,7 @@
         {"key": "skylinePyre3", "zone": "Skyline", "base": "0B8321:Skyrim.esm", "at": [-12118, -28402, -3764], "scale": 1.2},
         {"key": "skylineRib25", "zone": "Skyline", "base": "0BBB1A:Skyrim.esm", "at": [-12314.3, -21188.1, -4541.7], "turn": [177.35, 22.39, -17.71], "scale": 2.121},
         {"key": "skylineRib26", "zone": "Skyline", "base": "0BBB1A:Skyrim.esm", "at": [-11944.8, -21119.6, -4551.9], "turn": [-177.21, -28.48, 161.97], "scale": 1.691},
-        {"key": "skylineSkull1", "zone": "Courtyard", "base": "0B2456:Skyrim.esm", "at": [-12110, -23341, -4700], "scale": 1.5},
+        {"key": "skylineSkull1", "zone": "Courtyard", "base": "0B2456:Skyrim.esm", "at": [-12110, -23503, -4670], "scale": 1.2},
         {"key": "skylineLight1", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-14685, -24085, -4078], "radius": -256},
         {"key": "skylineLight2", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-9559, -24085, -4078], "radius": -256},
         {"key": "skylineLight3", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-12118, -28402, -3464], "radius": -256},
