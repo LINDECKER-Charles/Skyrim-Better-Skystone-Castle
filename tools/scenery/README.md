@@ -9,18 +9,81 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records (see below) |
+| `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
+| `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
-Only the pieces that our plugins placed are judged, against everything in the room. Each room is looked at as a new game shows it, then with
-everything bought, once per style of decoration. What nothing in the plugin brings in and the hidden stocks of the merchants are left out.
-A style that takes the place of a piece of the castle may hang where that piece hangs, even when nothing holds it there.
+Only the pieces that our plugins placed are judged, against everything in the room. What nothing in the plugin brings in and the hidden stocks
+of the merchants are left out. Each room is looked at in the states of the decoration themes, which `ThemeStates.cs` works out:
+
+| State | Other purchases | Decoration shown |
+|---|---|---|
+| `NewGame` | as the plugin starts them | the fixtures (Lazz's chandeliers and lights), showroom set 1 |
+| `Bare` | all bought | the same |
+| `Theme1`..`Theme3` | all bought | the 20 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
+| `Alone:<n>:<Element>` | all bought | that element on the bare castle |
+| `AsBuilt` | all bought | the fixtures and every layer of Lazz's originals: a reference, never judged |
+| `Owned:<n>:<E1>,<E2>` | all bought | those elements of the theme: for the renders only |
+
+A piece is judged once in `NewGame`, `Bare` and the three themes together: two themes may use the same place, two elements of one theme may
+not. Then each element that has a piece in the room is judged alone on the bare castle, its own pieces again: a piece that rests on the piece
+of another element floats there. Together, the whole themes and the elements alone cover any part of a theme that the player owns. The bare
+castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
+bare castle, then in each theme.
+
+What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
+nothing holds it there.
+
+A plugin made before the themes (the decoration kinds and their `Styles`) has no state of the themes: it is judged as a new game, then with
+everything bought in each of its styles, as before. That reading goes once no plugin has a `BSC_DecorKind` with styles.
+
+### Only the themes
+
+`-ThemesOnly` judges only the pieces that an element shows: its own, and those of the layers it carries. The rest of the room is read, as what
+holds them, but not judged, and the doors are not sealed. `tools/test.ps1` judges the Collection Hall so, until its own models have their lines.
+
+### The themes are judged at all
+
+A check that finds no piece of a theme would pass in silence. Whatever cells are checked, the run fails with `PROBLEM themes:` when:
+
+| Problem | Meaning |
+|---|---|
+| has *n* BSC_ThemeElement reference(s) and no BSC_DecorThemes | The controller is missing, or its script was renamed: no state of the themes can be worked out |
+| no state shows a theme piece | Nothing follows the marker of an element, nor a layer that one carries |
+| theme *n* with all its elements shows the same as the bare castle | Every element of that theme shows nothing |
+
+A renamed `BSC_Theme` or `BSC_ThemeElement` script stops the run: the list of a theme names a reference that is not an element. Each cell
+prints `theme pieces judged: n`, the pieces of ours shown by an element that were judged in it.
+
+### Budget
+
+With the themes, every full run prints a table: for each cell of the castle and each theme, the references with a model and the triangles shown
+against the castle as built (`AsBuilt`), and the lights added to the bare castle; then, for each showroom set, its references and lights. These
+are problems:
+
+| Budget | Limit |
+|---|---|
+| References shown, with a model | at most 1.2 times the castle as built |
+| Triangles of the models shown | at most 1.3 times the castle as built |
+| New lights: lights shown in the theme, minus those of the bare castle | at most 4 per cell |
+| A light of the theme that casts shadows | none |
+| Radius of a light of the theme: its base's, plus its reference's | at most 1,024 |
+| One showroom set: everything that follows its marker | at most 300 references and 4 lights |
+
+### Dump
+
+`-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
+and every light. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
+also its base's colour, radius and flags, and the radius that its reference adds. `-Cell` and `-Skip` choose the cells. The renders are made
+from these files.
 
 ## What it refuses
 
 | Problem | Meaning |
 |---|---|
-| nobody has looked at *model* yet | The model has no line in `models.json` |
+| nobody has looked at *model* yet | The model has no line in `models.json`, nor in a file of `models/` |
 | leans | Its top does not point up |
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
+| hangs in the air: nothing of its own holds it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
@@ -76,7 +139,9 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 1. Write its path in a text file and draw it with `-Sheet`. Each row shows it from its -Y, +X, +Y, -X, +Z (above) and -Z (below) sides, then its
    collision.
 2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
-3. Add its line to `models.json`, one line per model, in alphabetical order.
+3. Add its line to `models.json`, one line per model, in alphabetical order. The pieces of a theme get theirs in `models/<Theme>.json`
+   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json`: each author writes its own file. Every file of
+   `models/` is read after `models.json`; one model may have a line in two files only when they are the same.
 
 ```json
 "meshes\\clutter\\upperclass\\upperwardrobe01.nif": { "mount": "Stands", "front": "-Y" },
@@ -84,13 +149,19 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
 
 Never guess a line: the check is only worth what was looked at.
+
+`Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
+piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
+pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
+than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes; a `Hung` piece left over is reported. Nothing else is
+checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
 ## Alternate textures
 

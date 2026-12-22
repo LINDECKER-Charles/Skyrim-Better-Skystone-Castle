@@ -18,7 +18,9 @@ tools/navmesh.ps1 -Prove                            # compares the derived field
 
 ## What it does
 
-1. Reads the collision of what stands in the room, in a new game and with everything bought, in every style.
+1. Reads the collision of what stands in the room, in every state that `tools/scenery` judges: a new game, everything bought with no element of
+   the decoration themes, and each theme whole. An element alone, or a few of them, shows a part of its theme: its pieces are in that union.
+   A plugin made before the themes is read in a new game and with everything bought, in every style.
 2. Works out the floor for someone 18 wide on each side and 128 high, who climbs 22 and walks up to 45 degrees (DotRecast). Only the shell of the room can be walked on: furniture and heaps are holes.
 3. Keeps what can be reached from a load door, and the patches where someone of ours stands (islands).
 4. Links each load door on both sides: the mesh names the door, and the door names its triangle. On the castle's side its mesh is overridden whole. When it stops short of the door, two triangles are added over free floor.
@@ -58,6 +60,20 @@ Problems of a plugin (`-Check`):
 | `is linked to ... triangles instead of one`, `do not arrive on its triangle`, `does not name the triangle that leads to it` | The door is not linked, or its arrival marker moved: run the tool again. |
 | `missing in the map`, `the map puts it in another cell`, `the map does not have its doors`, `the map (NAVI) names ...`, `an island is a mesh without doors` | The map of the meshes no longer goes with them: run the tool again. |
 | `its header does not name its cell`, `no triangle`, `points to nothing`, `its neighbour is ...`, `flat or upside down`, `lies over another one`, `the list of doors disagree`, `its extent is not the one of its points`, `its grid cannot be read`, `missing in its grid`, `cuts an edge` | The mesh itself is broken. Ours: run the tool again. |
+
+## The themes in the castle's cells
+
+The cells of the castle keep their own meshes: the pieces that an element of the decoration themes brings there are not cut out of them.
+`-Check` therefore looks at every follower of the marker of an element in a castle cell, its own pieces and the restyle copies, against the
+walkable triangles of the cell (ours where we override a mesh of the castle, the castle's otherwise; every floor under a piece, not only the
+nearest). A piece whose collision lies in the column above a triangle, between 22 and 250 above it, is a problem:
+
+`<piece> stands where the people of the castle walk: hang it 250 above the floor, put it against a wall, or stand it over a hole of the castle's mesh`
+
+Pieces without collision pass, and so does what stays under 22, a rug. Lazz's own pieces, shown through the layers, are not judged: he placed
+them. Some of them already stand in that band. A copy at the very place of one of them, a restyle, passes; so does a piece whose origin lies
+within 16 units of the origin of one of them and whose collision stays inside its column: banners on Lazz's banner posts, heads in the niches of
+the piers. Each is printed with the piece of Lazz that lets it be, then each cell says how many pieces of the themes it looked at.
 
 ## What is proven, and what is not
 
