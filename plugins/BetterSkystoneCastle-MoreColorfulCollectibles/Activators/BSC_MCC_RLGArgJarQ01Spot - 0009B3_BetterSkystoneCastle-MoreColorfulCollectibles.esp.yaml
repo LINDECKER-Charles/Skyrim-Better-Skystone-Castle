@@ -20,103 +20,68 @@ Name:
   TargetLanguage: English
   Value: Argonian in a Jar
 Model:
-  File: RLG\ArgonianinJarClutter.nif
+  File: RLG\DraugrinJarClutter.nif
   AlternateTextures:
-  - Name: shrub01
-    NewTexture: 000898:BetterSkystoneCastle.esp
-  - Name: shrub02
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 1
   - Name: soil
     NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Draugr
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: draugr02
+    NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
-  - Name: arg01
+  - Name: Draugr03
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 4
-  - Name: arg02
+  - Name: Draugr04
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 5
-  - Name: arg03
+  - Name: draugr05
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 6
-  - Name: arg04
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DragonsTungue
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 7
-  - Name: arg05
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TamiraPlant
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 8
-  - Name: arg06
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: :168
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 9
-  - Name: arg07
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: deathbell:46
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 10
-  - Name: arg08
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SaltPileBowl01:56
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 11
-  - Name: arg09
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 12
-  - Name: arg10
+  - Name: SaltPileIngredient:73
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 13
-  - Name: arg11
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 14
-  - Name: rock
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 15
-  - Name: Jar
+  - Name: :81
     NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: :98
+    NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 16
-  - Name: Cork
+  - Name: :106
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 17
-  - Name: urn
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 18
-  - Name: :88
+  - Name: :123
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 19
-  - Name: BoneMealBowl01:90
-    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: bug05
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 20
-  - Name: :101
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 21
-  - Name: :108
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 22
-  - Name: :110
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 23
-  - Name: :121
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 24
-  - Name: :128
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 25
-  - Name: :130
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 26
-  - Name: :141
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 27
   - Name: :148
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 28
-  - Name: :150
+    Index: 22
+  - Name: :156
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: :173
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 29
-  - Name: :161
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 30
-  - Name: :168
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 31
-  - Name: :170
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 32
+    Index: 25
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
