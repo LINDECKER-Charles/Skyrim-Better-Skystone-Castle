@@ -1387,4 +1387,12 @@ public class AuditTests
         Finds("the check of the purchases stopped: no BSC_WorksQuest");
         Finds("2 records are named BSC_BinOneHanded");
     }
+
+    [Fact]
+    public void The_audit_turns_pieces_like_the_scenery_check()
+    {
+        // North, turned a quarter around z then a quarter around x: east first, and east stays where it is around x.
+        var north = System.Numerics.Vector3.TransformNormal(System.Numerics.Vector3.UnitY, Placing.Turning(new(MathF.PI / 2, 0, MathF.PI / 2)));
+        Assert.True((north - System.Numerics.Vector3.UnitX).Length() < 0.001f, north.ToString());
+    }
 }
