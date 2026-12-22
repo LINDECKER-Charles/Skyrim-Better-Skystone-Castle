@@ -725,6 +725,14 @@ public class MiniThemeAuditTests
         Finds("the plugin's next FormID is 048000, not past 048000");
     }
 
+    /// What Mutagen gives a plugin built from its text, which keeps no next FormID: the record after the controller.
+    [Fact]
+    public void A_next_FormID_among_the_looked_up_ones()
+    {
+        themes.Main.ModHeader.Stats.NextFormID = themes.Controller.FormKey.ID + 1;
+        Finds($"the plugin's next FormID is {themes.Controller.FormKey.ID + 1:X6}, among the FormIDs that scripts look up, from 0F0000");
+    }
+
     [Fact]
     public void The_looked_up_FormIDs_stay_above_the_next_one()
     {

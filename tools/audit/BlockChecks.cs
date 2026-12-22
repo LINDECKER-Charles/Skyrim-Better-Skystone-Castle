@@ -25,6 +25,8 @@ static class BlockChecks
         uint next = plugins.Main.ModHeader.Stats.NextFormID;
         uint highest = own.Select(r => r.FormKey.ID).Concat(keys == null ? [] : keys.Names.Keys).Where(id => id < FormKeyStore.LookedUp).DefaultIfEmpty(0u).Max();
         if (next < FormKeyStore.ThemesEnd) report.Problem($"the plugin's next FormID is {next:X6}, below {FormKeyStore.ThemesEnd:X6}: the Creation Kit would make records in the blocks of the themes");
+        else if (next >= FormKeyStore.LookedUp)
+            report.Problem($"the plugin's next FormID is {next:X6}, among the FormIDs that scripts look up, from {FormKeyStore.LookedUp:X6}: the Creation Kit would make records there");
         else if (next <= highest) report.Problem($"the plugin's next FormID is {next:X6}, not past {highest:X6}, which is already given");
 
         if (keys == null) report.Note("FormID blocks: no FormID files given, so the keys are not checked");

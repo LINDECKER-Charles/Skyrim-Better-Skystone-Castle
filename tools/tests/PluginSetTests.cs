@@ -19,6 +19,8 @@ public sealed class PluginSetTests : IDisposable
                 MastersListOrdering = new MastersListOrderingByLoadOrder(castle.Plugins.Select(p => p.ModKey)),
                 // The game itself uses the low FormIDs.
                 LowerRangeDisallowedHandler = new NoCheckIfLowerRangeDisallowed(),
+                // As the works write it: past the blocks of the themes, below the FormIDs that scripts look up.
+                NextFormID = NextFormIDOption.NoCheck,
             });
     }
 
