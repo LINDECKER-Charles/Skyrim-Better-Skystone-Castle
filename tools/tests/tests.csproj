@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <!-- As tools/containers, that reads pictures with the decoder of Windows. -->
+    <TargetFramework>net9.0-windows</TargetFramework>
     <RootNamespace>CastleTests</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
