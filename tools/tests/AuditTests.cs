@@ -12,13 +12,16 @@ public class AuditTests
     static readonly FormKey Nothing = FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp");
     static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
-    readonly MiniCastle castle = new();
+    /// The castle with its decoration themes: the audit refuses a castle without them.
+    readonly MiniThemeAudit themed = new();
+
+    MiniCastle castle => themed.Castle;
 
     /// Other problems may come with it: one defect can break several rules.
-    void Finds(string text) => Assert.Contains(castle.Problems(), p => p.Contains(text));
+    void Finds(string text) => Assert.Contains(themed.Problems(), p => p.Contains(text));
 
     [Fact]
-    public void A_sound_castle_has_no_problem() => Assert.Empty(castle.Problems());
+    public void A_sound_castle_has_no_problem() => Assert.Empty(themed.Problems());
 
     // ---- Records
 
@@ -113,7 +116,7 @@ public class AuditTests
     [Fact]
     public void A_property_that_points_to_a_temporary_reference()
     {
-        MiniCastle.Give(castle.Section, "Shown", castle.PaidRug.FormKey);
+        MiniCastle.Give(castle.Section, "Shown", castle.Boards.FormKey);
         Finds("which is not persistent");
     }
 
@@ -289,7 +292,7 @@ public class AuditTests
     public void A_sky_room_box_without_a_layer_is_walked_into()
     {
         castle.SkyBox.CollisionLayer = null;
-        Assert.Empty(castle.Problems());
+        Assert.Empty(themed.Problems());
     }
 
     [Fact]
@@ -569,7 +572,7 @@ public class AuditTests
 
     [Fact]
     public void An_example_that_is_not_in_the_game() => Assert.Contains("sorting example Goose is not an item of the game",
-        Audit.Run(castle.Set(), new[] { ("Goose", "Misc") }).Problems);
+        Audit.Run(themed.Set(), new[] { ("Goose", "Misc") }, MiniThemeAudit.Rules).Problems);
 
     void AddRule(int type, FormKey bin)
     {
@@ -579,7 +582,7 @@ public class AuditTests
         MiniCastle.Property<ScriptObjectListProperty>(castle.SortChest, "RuleBins").Objects.Add(new ScriptObjectProperty { Object = bin.ToLink<ISkyrimMajorRecordGetter>() });
     }
 
-    // ---- Purchases, decorations, locks
+    // ---- Purchases, locks
 
     [Fact]
     public void A_quest_that_scripts_would_not_find()
@@ -593,7 +596,7 @@ public class AuditTests
     [Fact]
     public void A_purchase_the_quest_does_not_list()
     {
-        castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Decors");
+        castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Sections");
         Finds("the quest does not list every purchase");
     }
 
@@ -628,14 +631,14 @@ public class AuditTests
     [Fact]
     public void Boards_that_sell_something_else()
     {
-        MiniCastle.Give(castle.Boards, "Purchase", castle.Placed("BSC_DecorRugsRef").FormKey);
+        MiniCastle.Give(castle.Boards, "Purchase", themed.HallRug.Reference.FormKey);
         Finds("offers something else");
     }
 
     [Fact]
     public void Two_purchases_paid_for_at_once()
     {
-        MiniCastle.Give(castle.Placed("BSC_DecorRugsRef"), "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
+        MiniCastle.Give(themed.HallRug.Reference, "Owned", MiniCastle.Property<ScriptObjectProperty>(castle.Section, "Owned").Object.FormKey);
         Finds("two purchases share their global variable");
     }
 
@@ -644,71 +647,6 @@ public class AuditTests
     {
         castle.Main.Messages.Single(m => m.EditorID == "BSC_OfferSectionCellar").Description = "Dig it?";
         Finds("does not fit BSC_Section");
-    }
-
-    [Fact]
-    public void A_decoration_without_its_stand()
-    {
-        castle.Stand.VirtualMachineAdapter = null;
-        Finds("the stands do not sell the decorations of the quest");
-    }
-
-    [Fact]
-    public void Two_stands_for_one_decoration()
-    {
-        castle.BuiltRug.VirtualMachineAdapter = castle.Stand.VirtualMachineAdapter.DeepCopy();
-        Finds("two stands sell the same decoration");
-    }
-
-    [Fact]
-    public void A_menu_without_the_right_buttons()
-    {
-        castle.Main.Messages.Single(m => m.EditorID == "BSC_MenuDecorRugs").MenuButtons.RemoveAt(0);
-        Finds("Rugs: 3 buttons do not match 2 styles");
-    }
-
-    [Fact]
-    public void A_style_with_a_piece_missing()
-    {
-        castle.PaidRug.EnableParent = null;
-        Finds("Rugs: style 1 has 0 pieces for 1");
-    }
-
-    [Fact]
-    public void A_decoration_that_brings_nothing()
-    {
-        castle.PaidRug.EnableParent = castle.BuiltRug.EnableParent = null;
-        Finds("Rugs: nothing is sold");
-    }
-
-    [Fact]
-    public void Two_styles_with_one_marker()
-    {
-        var styles = MiniCastle.Property<ScriptObjectListProperty>(castle.Rugs, "Styles").Objects;
-        styles[1].Object.SetTo(styles[0].Object.FormKey);
-        Finds("Rugs: one marker per style is needed");
-    }
-
-    [Fact]
-    public void A_decoration_shown_before_it_is_paid_for()
-    {
-        castle.Placed("BSC_DecorRugsRedMarker").MajorRecordFlagsRaw = 0x400;
-        Finds("Rugs: marker 2 is in the wrong state at the start");
-    }
-
-    [Fact]
-    public void A_room_deprived_of_what_it_needs()
-    {
-        MiniCastle.Property<ScriptBoolProperty>(castle.Rugs, "BuiltIn").Data = true;
-        Finds("Rugs: marker 0 is in the wrong state at the start");
-        Finds("Rugs: 4 buttons do not match 2 styles");
-    }
-
-    [Fact]
-    public void A_style_shown_while_another_is_chosen()
-    {
-        castle.PaidRug.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
-        Finds("is shown when it should not");
     }
 
     [Fact]
@@ -1019,7 +957,7 @@ public class AuditTests
     {
         SleepNearTheTable();
         AddBed("Bed", 1);
-        Assert.DoesNotContain(castle.Problems(), p => p.Contains("places of theirs to lie down"));
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("places of theirs to lie down"));
     }
 
     [Fact]
@@ -1248,13 +1186,13 @@ public class AuditTests
         var folder = Directory.CreateTempSubdirectory("bsc-scripts-").FullName;
         try
         {
-            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+            foreach (var file in Directory.GetFiles(MiniThemeScripts.Folder, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
             File.WriteAllText(Path.Combine(folder, "BSC_TestWater.psc"), "ScriptName BSC_TestWater Extends ObjectReference\r\nEvent OnTriggerEnter(ObjectReference akActionRef)\r\nEndEvent\r\n");
             var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.BoxActivator("water", "BSC_Water", null, null, new(100, 100, 50)), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Enter);
             water.CollisionLayer = null;
             water.VirtualMachineAdapter = Scripts.Attach("BSC_TestWater");
             change(water);
-            return castle.Problems(folder);
+            return themed.Problems(folder);
         }
         finally
         {
@@ -1268,7 +1206,7 @@ public class AuditTests
     public void A_fixture_stands_on_its_place()
     {
         castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
-        Assert.Empty(castle.Problems());
+        Assert.Empty(themed.Problems());
         Assert.Equal("BSC_Fixture", castle.Page.VirtualMachineAdapter.Scripts.Last().Name);
     }
 
@@ -1277,7 +1215,7 @@ public class AuditTests
     public void A_guest_room_brought_back_to_its_place()
     {
         castle.Builder.Fix(castle.Hall, castle.Household.GuestRoom, "room:spot");
-        Assert.Empty(castle.Problems());
+        Assert.Empty(themed.Problems());
     }
 
     [Fact]
@@ -1311,7 +1249,7 @@ public class AuditTests
         castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
         castle.Vendor.VendorValues.NotSellBuy = true;
         castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
-        Assert.Empty(castle.Problems());
+        Assert.Empty(themed.Problems());
     }
 
     [Fact]
@@ -1336,7 +1274,7 @@ public class AuditTests
     public void A_list_of_the_trade_with_a_stray_item_is_only_noted()
     {
         castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
-        var report = Audit.Run(castle.Set(), MiniCastle.Sorted);
+        var report = themed.Run();
         Assert.Empty(report.Problems);
         Assert.Contains(report.Notes, n => n.Contains("never shown") && n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) fail VendorItemsWeapons: Rock"));
         Assert.Contains(report.Notes, n => n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) out of the trade of the Armory: Rock (Misc)"));
