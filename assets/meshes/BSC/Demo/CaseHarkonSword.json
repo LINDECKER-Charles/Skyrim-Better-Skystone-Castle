@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "dlc01/weapons/vampire/sword", "at": [35.09, -1.87, 59.92], "turn": [0.0, -10.5, -90.0], "own": true, "detail": 0.17}
+  ]
+}

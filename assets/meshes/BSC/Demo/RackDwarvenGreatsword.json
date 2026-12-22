@@ -1,6 +1,6 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "weapons/dwarven/dwarvengreatsword", "at": [0.0, 4.64, 115.17], "turn": [-90, 0, 0], "own": true, "detail": 0.41}
+    {"mesh": "weapons/dwarven/dwarvengreatsword", "at": [0.0, 4.64, 115.17], "turn": [-90, 0, 0], "own": true, "detail": 0.35}
   ]
 }

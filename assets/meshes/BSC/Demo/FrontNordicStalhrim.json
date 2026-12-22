@@ -1,16 +1,16 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedbootsm_gnd", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.11},
-    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedglovesm_gnd", "at": [-30.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.08},
-    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedcuirassm_gnd", "at": [-60.0, -43.0, 92.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.2},
-    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedhelmetm_gnd", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.25},
-    {"mesh": "dlc02/armor/nordicshield/nordicshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.23},
-    {"mesh": "dlc02/armor/stahlrimheavy/bootsgnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.2},
-    {"mesh": "dlc02/armor/stahlrimheavy/gauntletsgnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.25},
-    {"mesh": "dlc02/armor/stahlrimheavy/cuirassgnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.3, "detail": 0.18},
-    {"mesh": "dlc02/armor/stahlrimheavy/helmetgnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.25},
-    {"mesh": "dlc02/armor/stalhrimshield/stalhrimshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.11}
+    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedbootsm_gnd", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.3},
+    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedglovesm_gnd", "at": [-30.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.15},
+    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedcuirassm_gnd", "at": [-60.0, -43.0, 92.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.15},
+    {"mesh": "dlc02/armor/nordiccarved/nordiccarvedhelmetm_gnd", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.17},
+    {"mesh": "dlc02/armor/nordicshield/nordicshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.4},
+    {"mesh": "dlc02/armor/stahlrimheavy/bootsgnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.17},
+    {"mesh": "dlc02/armor/stahlrimheavy/gauntletsgnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.15},
+    {"mesh": "dlc02/armor/stahlrimheavy/cuirassgnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.3, "detail": 0.06},
+    {"mesh": "dlc02/armor/stahlrimheavy/helmetgnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.15},
+    {"mesh": "dlc02/armor/stalhrimshield/stalhrimshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.13}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 448], [-133, -66, 448]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

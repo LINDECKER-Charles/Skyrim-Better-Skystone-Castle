@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "weapons/maceofmolagbal/testmaceofmolagbal", "at": [-7.86, -1.65, 62.57], "turn": [0.0, -34.5, 90.0], "without": ["Scb"], "own": true, "detail": 0.09}
+  ]
+}

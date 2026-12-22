@@ -1,19 +1,19 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "dlc01/armor/ivory/ivorycrown_gnd", "at": [-78.67, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.8, "detail": 0.37},
-    {"mesh": "clutter/quest/barenziahscrowncomplete", "at": [0.0, -45.0, 22.0], "scale": 1.1, "detail": 0.59},
-    {"mesh": "armor/bonecrown/bonecrowngo", "at": [78.67, -45.0, 22.0], "scale": 1.5, "detail": 0.14},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_steel_go", "at": [-78.67, -45.0, 100.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_ultra_go", "at": [0.0, -45.0, 100.0], "scale": 2.3, "detail": 0.39},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_wood_go", "at": [78.67, -45.0, 100.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_corondrum_go", "at": [-88.5, -45.0, 178.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_ebony_go", "at": [-29.5, -45.0, 178.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_greenstone_go", "at": [29.5, -45.0, 178.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_moonstone_go", "at": [88.5, -45.0, 178.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_iron_go", "at": [-78.67, -45.0, 256.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_marble_go", "at": [0.0, -45.0, 256.0], "scale": 2.3, "detail": 0.5},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_bronze_go", "at": [78.67, -45.0, 256.0], "scale": 2.3, "detail": 0.5}
+    {"mesh": "dlc01/armor/ivory/ivorycrown_gnd", "at": [-78.67, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.8, "detail": 0.17},
+    {"mesh": "clutter/quest/barenziahscrowncomplete", "at": [0.0, -45.0, 22.0], "scale": 1.1, "detail": 0.35},
+    {"mesh": "armor/bonecrown/bonecrowngo", "at": [78.67, -45.0, 22.0], "scale": 1.5, "detail": 0.19},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_steel_go", "at": [-78.67, -45.0, 100.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_ultra_go", "at": [0.0, -45.0, 100.0], "scale": 2.3, "detail": 0.15},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_wood_go", "at": [78.67, -45.0, 100.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_corondrum_go", "at": [-88.5, -45.0, 178.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_ebony_go", "at": [-29.5, -45.0, 178.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_greenstone_go", "at": [29.5, -45.0, 178.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_moonstone_go", "at": [88.5, -45.0, 178.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_iron_go", "at": [-78.67, -45.0, 256.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_marble_go", "at": [0.0, -45.0, 256.0], "scale": 2.3, "detail": 0.17},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_bronze_go", "at": [78.67, -45.0, 256.0], "scale": 2.3, "detail": 0.17}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 382], [-133, -66, 382]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

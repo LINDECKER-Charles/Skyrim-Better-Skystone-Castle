@@ -1,7 +1,7 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/daedric/azurastar", "at": [0.0, 0.0, 92.0], "turn": [0, 0, 0], "scale": 1.6, "detail": 0.75}
+    {"mesh": "clutter/daedric/azurastar", "at": [0.0, 0.0, 92.0], "turn": [0, 0, 0], "scale": 1.6, "detail": 0.24}
   ],
   "flats": [
     {"corners": [[28, 28, 0], [-28, 28, 0], [-28, 28, 10], [28, 28, 10]], "skin": "MarbleBlack"},

@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "weapons/mehrunesrazor/mehrunesrazor", "at": [11.22, -0.32, 6.68], "turn": [0.0, -20.5, -90.0], "without": ["Scb"], "own": true, "detail": 0.4}
+  ]
+}

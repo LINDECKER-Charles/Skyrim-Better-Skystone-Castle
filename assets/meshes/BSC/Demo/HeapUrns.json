@@ -1,21 +1,19 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [18.86, 0.0, 20.18], "turn": [0, 0, 165], "scale": 1.81, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-24.06, 17.67, 15.62], "turn": [0, 0, 77], "scale": 1.67, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [3.61, -33.61, 12.49], "turn": [0, 0, 202], "scale": 1.58, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [30.47, 31.6, 9.94], "turn": [0, 0, 333], "scale": 1.5, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-55.74, -7.71, 7.73], "turn": [0, 0, 24], "scale": 1.43, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [52.61, -27.06, 5.76], "turn": [0, 0, 37], "scale": 1.37, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-17.27, 52.61, 3.96], "turn": [0, 0, 274], "scale": 1.32, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-34.1, -51.67, 2.3], "turn": [0, 0, 48], "scale": 1.27, "detail": 0.42},
-    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [73.23, 20.89, 0.74], "turn": [0, 0, 187], "scale": 1.22, "detail": 0.42},
-    {"mesh": "clutter/sburialurn01", "at": [-26.0, 26.0, 8.0], "turn": [0, 0, 0], "scale": 1.2, "detail": 0.34},
-    {"mesh": "clutter/quest/tggoldenurnstatic01", "at": [34.0, 18.0, 14.0], "turn": [0, 0, 60], "scale": 1.9, "detail": 0.13},
-    {"mesh": "clutter/quest/tggoldenpitcherstatic01", "at": [8.0, -30.0, 16.0], "turn": [0, 70, 40], "scale": 1.4, "detail": 0.12},
-    {"mesh": "clutter/quest/tggoldengobletstatic01", "at": [-46.0, -30.0, 8.0], "turn": [0, 0, 0], "scale": 1.5, "detail": 0.12},
-    {"mesh": "armor/daedric/daedrichelmetgo", "at": [50.0, -28.0, 10.0], "turn": [0, 0, 200], "scale": 1.15, "detail": 0.2},
-    {"mesh": "clutter/gemstones/sapphire", "at": [-8.0, -52.0, 8.0], "turn": [0, 0, 0], "scale": 3.6, "detail": 0.83},
-    {"mesh": "clutter/gemstones/amethyst", "at": [22.0, -52.0, 8.0], "turn": [0, 0, 20], "scale": 3.6}
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [18.86, 0.0, 20.18], "turn": [0, 0, 165], "scale": 1.81, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-24.06, 17.67, 15.62], "turn": [0, 0, 77], "scale": 1.67, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [3.61, -33.61, 12.49], "turn": [0, 0, 202], "scale": 1.58, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [30.47, 31.6, 9.94], "turn": [0, 0, 333], "scale": 1.5, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-55.74, -7.71, 7.73], "turn": [0, 0, 24], "scale": 1.43, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [52.61, -27.06, 5.76], "turn": [0, 0, 37], "scale": 1.37, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [-17.27, 52.61, 3.96], "turn": [0, 0, 274], "scale": 1.32, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile01", "at": [-34.1, -51.67, 2.3], "turn": [0, 0, 48], "scale": 1.27, "detail": 0.27},
+    {"mesh": "dlc02/clutter/dlc2coinpile02", "at": [73.23, 20.89, 0.74], "turn": [0, 0, 187], "scale": 1.22, "detail": 0.27},
+    {"mesh": "clutter/sburialurn01", "at": [-26.0, 26.0, 8.0], "turn": [0, 0, 0], "scale": 1.2, "detail": 0.27},
+    {"mesh": "clutter/sburialurn01", "at": [34.0, 18.0, 8.0], "turn": [0, 0, 60], "scale": 0.95, "detail": 0.27},
+    {"mesh": "armor/daedric/daedrichelmetgo", "at": [50.0, -28.0, 10.0], "turn": [0, 0, 200], "scale": 1.15, "detail": 0.15},
+    {"mesh": "clutter/gemstones/sapphire", "at": [-8.0, -52.0, 8.0], "turn": [0, 0, 0], "scale": 3.6, "detail": 0.4},
+    {"mesh": "clutter/gemstones/amethyst", "at": [22.0, -52.0, 8.0], "turn": [0, 0, 20], "scale": 3.6, "detail": 0.5}
   ]
 }

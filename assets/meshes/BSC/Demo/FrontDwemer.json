@@ -1,19 +1,19 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/dwemer/tg01/tg01dwemerurn", "at": [-78.67, -45.0, 22.0], "detail": 0.23},
-    {"mesh": "clutter/dwemer/dwarvengyro", "at": [0.0, -45.0, 22.0], "scale": 1.6, "detail": 0.4},
-    {"mesh": "clutter/dwemer/tg01/tg01dwemerurn", "at": [78.67, -45.0, 22.0], "detail": 0.23},
-    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [-78.67, -45.0, 100.0], "scale": 2.2, "detail": 0.6},
-    {"mesh": "clutter/dwemer/dwelexiconcuberunes01", "at": [0.0, -45.0, 100.0], "scale": 2.4, "detail": 0.16},
-    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [78.67, -45.0, 100.0], "scale": 2.2, "detail": 0.6},
-    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [-88.5, -45.0, 178.0], "scale": 1.5},
-    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [-29.5, -45.0, 178.0], "scale": 1.5},
-    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [29.5, -45.0, 178.0], "scale": 1.5},
-    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [88.5, -45.0, 178.0], "scale": 1.5},
-    {"mesh": "clutter/dwemer/dwarvengyro", "at": [-78.67, -45.0, 256.0], "scale": 1.5, "detail": 0.4},
-    {"mesh": "clutter/dwemer/dwelexiconcubeblank01", "at": [0.0, -45.0, 256.0], "scale": 2.2, "detail": 0.13},
-    {"mesh": "clutter/dwemer/dwarvengyro", "at": [78.67, -45.0, 256.0], "scale": 1.5, "detail": 0.4}
+    {"mesh": "clutter/dwemer/tg01/tg01dwemerurn", "at": [-78.67, -45.0, 22.0], "detail": 0.17},
+    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [0.0, -45.0, 22.0], "scale": 2.6, "detail": 0.21},
+    {"mesh": "clutter/dwemer/tg01/tg01dwemerurn", "at": [78.67, -45.0, 22.0], "detail": 0.17},
+    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [-78.67, -45.0, 100.0], "scale": 2.2, "detail": 0.21},
+    {"mesh": "clutter/dwemer/dwelexiconcuberunes01", "at": [0.0, -45.0, 100.0], "scale": 2.4, "detail": 0.05},
+    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [78.67, -45.0, 100.0], "scale": 2.2, "detail": 0.21},
+    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [-88.5, -45.0, 178.0], "scale": 1.5, "detail": 0.4},
+    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [-29.5, -45.0, 178.0], "scale": 1.5, "detail": 0.4},
+    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [29.5, -45.0, 178.0], "scale": 1.5, "detail": 0.4},
+    {"mesh": "dungeons/mines/ore/ingotdwarven", "at": [88.5, -45.0, 178.0], "scale": 1.5, "detail": 0.4},
+    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [-78.67, -45.0, 256.0], "scale": 2.2, "detail": 0.21},
+    {"mesh": "clutter/dwemer/dwelexiconcubeblank01", "at": [0.0, -45.0, 256.0], "scale": 2.2, "detail": 0.04},
+    {"mesh": "clutter/dwemer/dwepuzzlecube", "at": [78.67, -45.0, 256.0], "scale": 2.2, "detail": 0.21}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 382], [-133, -66, 382]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

@@ -1,0 +1,11 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "armor/circlets/circlet1_go", "at": [-40.0, -12.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24},
+    {"mesh": "armor/circlets/circlet3_go", "at": [-13.0, -12.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.27},
+    {"mesh": "armor/circlets/circlet5_go", "at": [13.0, -12.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24},
+    {"mesh": "armor/circlets/circlet7_go", "at": [40.0, -12.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24},
+    {"mesh": "armor/circlets/circlet9_go", "at": [-26.0, 9.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24},
+    {"mesh": "armor/circlets/circlet10_go", "at": [26.0, 9.0, 3.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.24}
+  ]
+}

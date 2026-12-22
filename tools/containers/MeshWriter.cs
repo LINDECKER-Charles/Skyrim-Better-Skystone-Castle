@@ -48,14 +48,16 @@ sealed partial class MeshWriter
         foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail)))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
+            var outline = sameModel.Key.Detail < 1 ? new Outline() : null;
             foreach (var shape in source.GetShapes().Where(s => MeshReader.IsShown(source, s) && source.GetShader(s) != null)) // without a material, the game draws nothing either
             {
                 string shapeName = shape.name?.get() ?? "";
                 var places = sameModel.Where(p => Assembly.Keeps(p.Part, shapeName)).Select(p => p.Place).ToList();
                 if (places.Count == 0) continue;
-                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail);
+                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline);
                 if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
+            outline?.Check(sameModel.Key.File, sameModel.Key.Detail);
         }
         foreach (var alike in assembly.Flats.Where(f => f.Skin == null).GroupBy(f => (f.ColourPath, f.NormalsPath, f.DoubleSided, f.Glass))) AddFlat(nif, alike.First(), alike.Select(f => f.Shape()).ToList());
         foreach (var glow in assembly.Glows) AddGlow(nif, glow, own?.Library);
@@ -111,15 +113,15 @@ sealed partial class MeshWriter
         }
     }
 
-    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail)
+    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline)
     {
         if (shape.GetBlockName() != "BSTriShape") throw new InvalidOperationException($"{shape.name.get()} is a {shape.GetBlockName()}, that changes with the character who wears it: use the model of the item on the ground");
         int each = Math.Max(1, MostOfEach / (int)Math.Max(shape.GetNumVertices(), shape.GetNumTriangles()));
-        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail)).ToList();
+        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail, outline)).ToList();
     }
 
     /// One shape that holds the model at each of its places.
-    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail)
+    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline)
     {
         var inModel = MeshReader.Place(source, shape);
         var (corners, normals, uvs) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape));
@@ -128,7 +130,12 @@ sealed partial class MeshWriter
         var faces = new vectorTriangle();
         shape.GetTriangles(faces);
         var left = faces.SelectMany(f => new int[] { f.p1, f.p2, f.p3 }).ToArray();
-        if (detail < 1) left = Simplifier.Reduce(corners.Select(p => new Vector3(p.x, p.y, p.z)).ToList(), left, detail);
+        if (outline != null)
+        {
+            var (points, whole) = (corners.Select(p => inModel.ApplyTransform(p)).Select(p => new Vector3(p.x, p.y, p.z)).ToList(), left);
+            left = Simplifier.Reduce(points, whole, detail);
+            outline.Add(points, whole, left);
+        }
         var kept = detail < 1 ? left.Distinct().Order().ToArray() : Enumerable.Range(0, corners.Count).ToArray();
         var number = kept.Select((point, i) => (point, i)).ToDictionary(k => k.point, k => k.i);
 

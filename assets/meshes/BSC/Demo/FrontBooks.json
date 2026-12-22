@@ -1,15 +1,14 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-88.5, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-29.5, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [29.5, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [88.5, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/elderscroll/elderscrollfurled", "at": [0.0, -45.0, 100.0], "scale": 1.15, "detail": 0.49},
-    {"mesh": "clutter/elderscroll/elderscrollfurled", "at": [0.0, -45.0, 178.0], "scale": 1.15, "detail": 0.49},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-78.67, -45.0, 256.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [0.0, -45.0, 256.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17},
-    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [78.67, -45.0, 256.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.17}
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-78.67, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [0.0, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [78.67, -45.0, 22.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/elderscroll/elderscrollfurled", "at": [0.0, -45.0, 100.0], "scale": 1.15, "detail": 0.24},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-59.0, -45.0, 178.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [59.0, -45.0, 178.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [-59.0, -45.0, 256.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1},
+    {"mesh": "clutter/books/book02/dlc2blackbook01", "at": [59.0, -45.0, 256.0], "turn": [-90, 0, 180], "scale": 1.9, "detail": 0.1}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 382], [-133, -66, 382]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},
