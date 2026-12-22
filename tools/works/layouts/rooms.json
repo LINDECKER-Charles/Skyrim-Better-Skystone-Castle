@@ -139,7 +139,9 @@
     "gone": ["2DC7E5:SkystoneCastle.esp", "2DC7E6:SkystoneCastle.esp", "2DC7E7:SkystoneCastle.esp", "2DC7E8:SkystoneCastle.esp", "2DC7E9:SkystoneCastle.esp", "2DC7EA:SkystoneCastle.esp", "A0415A:SkystoneCastle.esp", "83B621:SkystoneCastle.esp", "2EBB7A:SkystoneCastle.esp", "2EBB93:SkystoneCastle.esp", "2EBB94:SkystoneCastle.esp", "2EBB86:SkystoneCastle.esp", "2EBB84:SkystoneCastle.esp", "2EBB85:SkystoneCastle.esp", "8364A2:SkystoneCastle.esp", "836496:SkystoneCastle.esp", "836498:SkystoneCastle.esp", "83649B:SkystoneCastle.esp", "836493:SkystoneCastle.esp", "83649F:SkystoneCastle.esp", "8364A0:SkystoneCastle.esp", "836497:SkystoneCastle.esp", "836495:SkystoneCastle.esp", "8364A1:SkystoneCastle.esp", "83649A:SkystoneCastle.esp", "2EBB8C:SkystoneCastle.esp", "2EBBA5:SkystoneCastle.esp"],
     "pieces": [
       {"key": "HeadChairWest", "base": "03B4B1:Skyrim.esm", "at": [-312, -944, 0], "turn": [0, 0, 180]},
-      {"key": "HeadChairEast", "base": "03B4B1:Skyrim.esm", "at": [312, -944, 0], "turn": [0, 0, 180]}
+      {"key": "HeadChairEast", "base": "03B4B1:Skyrim.esm", "at": [312, -944, 0], "turn": [0, 0, 180]},
+      {"key": "ServeRoundEast", "base": "104805:Skyrim.esm", "at": [493, -1410, 0], "turn": [0, 0, 180]},
+      {"key": "ServeRoundNorth", "base": "104805:Skyrim.esm", "at": [-357, -527, 0], "turn": [0, 0, 270]}
     ],
     "uses": [
       {"key": "orders", "base": "2904FB:SkystoneCastle.esp", "at": [2060, -1652, 66.1], "turn": [0, 0, 180]},
