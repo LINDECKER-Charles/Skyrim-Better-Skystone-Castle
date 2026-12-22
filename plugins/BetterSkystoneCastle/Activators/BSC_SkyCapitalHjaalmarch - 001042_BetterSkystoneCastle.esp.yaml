@@ -18,7 +18,7 @@ VirtualMachineAdapter:
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -62, -53, -50
-  Second: 62, 53, 235
+  Second: 62, 53, 260
 Name:
   TargetLanguage: English
   Value: Morthal
