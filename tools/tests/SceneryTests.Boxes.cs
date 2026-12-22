@@ -63,6 +63,18 @@ public partial class SceneryTests
         Assert.Empty(Reach(Crosshair, screen, Piece(Shelf, new(0, 385, 0))));
     }
 
+    /// An invisible model has a rigid body, as the click trigger of the plaques: it stops the player, unlike a box without a model. On a layer that
+    /// the crosshair goes through, only the walk can be in the way.
+    [Theory]
+    [InlineData("", false)]
+    [InlineData(@"meshes	rigger.nif", true)]
+    public void The_player_does_not_walk_through_an_invisible_model(string model, bool stops)
+    {
+        var screen = Box(new(0, 150, 0), Trigger) with { Model = model, IsOurs = false, IsUsed = false, Mesh = BoxMesh(new(2 * Half, 10, 2 * Ceiling), Trigger) };
+        var problems = Reach(Crosshair, screen, Piece(Shelf, new(0, 385, 0)));
+        if (stops) Assert.Contains("out of reach", Assert.Single(problems)); else Assert.Empty(problems);
+    }
+
     [Fact]
     public void A_box_has_no_front_to_check() =>
         Assert.Empty(new PlacementCheck(Room().Append(Box(new(0, 0, 150), Click)).ToList(), Seen).Problems());
@@ -165,6 +177,46 @@ public partial class SceneryTests
             Assert.Empty(Reach(Crosshair, trigger));
             var shelf = Fixed(new(-Half, 300, 0), new(Half, 330, 150)) with { Name = "shelf" };
             Assert.Contains("out of reach: shelf is in the way", Assert.Single(Reach(Crosshair, shelf, trigger)));
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    /// A named activator of ours that the crosshair cannot meet is reported, not left out: an invisible model without collision, a missing model,
+    /// no model and no box. One without a name is not used, and stays out.
+    [Theory]
+    [InlineData("empty", "Read", @"meshes\test\empty.nif is missing or has no collision")]
+    [InlineData("missing", "Read", @"meshes\test\missing.nif is missing or has no collision")]
+    [InlineData("", "Read", "it has neither a model nor a box")]
+    [InlineData("empty", "", null)]
+    [InlineData("", "", null)]
+    public void A_named_activator_that_nothing_can_meet_cannot_be_used(string model, string name, string problem)
+    {
+        string folder = Directory.CreateTempSubdirectory("bsc-unseen-").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(folder, "meshes", "test"));
+            using (var nif = new NifFile())
+            {
+                nif.CreateNamedBSFadeNode(NiVersion.getSSE(), "empty");
+                Assert.Equal(0, nif.Save(Path.Combine(folder, "meshes", "test", "empty.nif")));
+            }
+            var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+            var page = mod.Activators.AddNew("BSC_Page");
+            page.Name = name == "" ? null : name;
+            if (model != "") page.Model = new Model { File = $@"test\{model}.nif" };
+            var cell = new Cell(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+            cell.Temporary.Add(new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE)
+            {
+                Base = page.ToNullableLink<IPlaceableObjectGetter>(), Placement = new() { Position = new(0, 200, 100) },
+            });
+            mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+            var pieces = new SceneReader([mod], new MeshReader(new GameFiles([], folder))).Read("Room", withBoxes: true);
+
+            if (problem == null) Assert.Empty(pieces);
+            else Assert.Contains($"cannot be used: the crosshair goes through it, {problem}", Assert.Single(Reach(Crosshair, pieces.ToArray())));
         }
         finally
         {

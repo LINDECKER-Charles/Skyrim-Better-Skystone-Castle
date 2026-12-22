@@ -18,6 +18,7 @@ static class BoxChecks
 
     public static void Run(PluginSet plugins, Report report)
     {
+        CheckShapeless(plugins, report);
         var boxes = plugins.Ours
             .SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.FormKey.ModKey == m.ModKey && r.Primitive != null))
             .Select(r => (Box: r, Base: plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var activator) ? activator : null))
@@ -44,6 +45,15 @@ static class BoxChecks
             }
         }
         report.Note($"{boxes.Count} boxes on an activator: {clicks} to click, {triggers} to enter");
+    }
+
+    /// A named activator placed without a model nor a box has nothing for the crosshair to meet: tools/scenery could not judge its reach either.
+    static void CheckShapeless(PluginSet plugins, Report report)
+    {
+        foreach (var reference in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.FormKey.ModKey == m.ModKey && r.Primitive == null)))
+            if (plugins.Links.TryResolve<IActivatorGetter>(reference.Base.FormKey, out var activator) && !string.IsNullOrEmpty(activator.Name?.String)
+                && string.IsNullOrEmpty(activator.Model?.File.ToString()))
+                report.Problem($"{reference}: {activator.EditorID} has a name but neither a model nor a box: the crosshair cannot meet it");
     }
 
     static IEnumerable<string> ScriptsOf(IPlacedObjectGetter box, IActivatorGetter activator) =>

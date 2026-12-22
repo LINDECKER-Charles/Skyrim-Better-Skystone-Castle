@@ -106,20 +106,33 @@ sealed class SceneReader
     Piece Read(IPlacedObjectGetter reference, bool isOurs, bool withBoxes)
     {
         if (reference.Placement == null || !links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item)) return null;
-        if (item is IActivatorGetter activator && string.IsNullOrEmpty(activator.Model?.File.ToString())) return withBoxes ? Box(reference, activator, isOurs) : null;
+        if (item is IActivatorGetter activator && string.IsNullOrEmpty(activator.Model?.File.ToString()))
+            return withBoxes ? Box(reference, activator, isOurs) ?? Unreadable(reference, activator, isOurs, "") : null;
         if (item is not IModeledGetter { Model: { } model } || item is ILightGetter) return null;
         if ((item.MajorRecordFlagsRaw & IsMarker) != 0) return null; // Only the Creation Kit shows them.
         string path = GameFiles.ModelPath(model.File.ToString());
         var mesh = meshes[path];
         var (at, turn) = (reference.Placement.Position, reference.Placement.Rotation);
         if (mesh.Parts.Count == 0)
-            return withBoxes && item is IActivatorGetter invisible && mesh.Collision.Count > 0
-                ? new(reference.FormKey.ToString(), invisible.EditorID ?? invisible.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z),
-                    reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(invisible.Name?.String), false, true)
-                : null;
+            return !withBoxes || item is not IActivatorGetter invisible ? null
+                : mesh.Collision.Count > 0
+                    ? new(reference.FormKey.ToString(), invisible.EditorID ?? invisible.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z),
+                        reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(invisible.Name?.String), false, true)
+                    : Unreadable(reference, invisible, isOurs, path);
 
         bool isUsed = item is IContainerGetter or IDoorGetter or IActivatorGetter or IFurnitureGetter or IBookGetter;
         return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, isUsed, item is IDoorGetter);
+    }
+
+    /// <summary>An activator of ours that the player should use, but that has nothing the crosshair could meet: no model and no box, a model
+    /// that is missing, or an invisible one without collision. Read without any collision, so that the reach check reports it instead of
+    /// leaving it out. Null for the others, which nobody uses.</summary>
+    static Piece Unreadable(IPlacedObjectGetter reference, IActivatorGetter activator, bool isOurs, string model)
+    {
+        if (!isOurs || string.IsNullOrEmpty(activator.Name?.String)) return null;
+        var (at, turn) = (reference.Placement.Position, reference.Placement.Rotation);
+        return new(reference.FormKey.ToString(), activator.EditorID ?? activator.FormKey.ToString(), model, Mesh.Empty, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z),
+            reference.Scale ?? 1, isOurs, true, false, true);
     }
 
     /// <summary>The box of an activator without a model, on the collision layer of its reference. The player uses it when it has a name.

@@ -60,7 +60,8 @@ sealed class ReachCheck
     string Problem(int index, List<Vector3> walked)
     {
         var piece = pieces[index];
-        if (piece.Collision.Count == 0) return "cannot be used: the crosshair goes through it";
+        if (piece.Collision.Count == 0)
+            return "cannot be used: the crosshair goes through it" + (!piece.IsBox ? "" : piece.Model == "" ? ", it has neither a model nor a box" : $", {piece.Model} is missing or has no collision");
         if (picked[index].Count == 0)
             return $"cannot be used: the crosshair goes through it, its collision is on {string.Join(", ", piece.Mesh.UsedLayers.Order().Select(layers.Name))}";
         var (low, high) = Solid.Bounds(picked[index]);

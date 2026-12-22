@@ -814,6 +814,13 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_named_activator_without_a_model_nor_a_box()
+    {
+        castle.AddClickBox().Primitive = null;
+        Finds("BSC_ClickCook has a name but neither a model nor a box");
+    }
+
+    [Fact]
     public void A_box_clicked_through_its_script_alone()
     {
         var box = castle.AddClickBox();
