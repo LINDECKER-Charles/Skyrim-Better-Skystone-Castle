@@ -12,6 +12,9 @@ sealed class Papyrus
     {
         /// <param name="target">An object of the host, an <see cref="Instance"/> for a native function of its parent, or a <see cref="Library"/>.</param>
         object Call(object target, string function, object[] arguments);
+
+        /// <summary>What an object is once cast to a script or a type of the game; None when it is not one. By default it stays what it is.</summary>
+        object Cast(object value, string type) => value;
     }
 
     /// <summary>A script named by its global functions, as in <c>Utility.Wait</c>.</summary>
@@ -164,6 +167,16 @@ sealed class Papyrus
                 return null;
             };
         }
+        if (Regex.Match(line, @"^(.+)\.(\w+)\s*=(?!=)\s*(.+)$") is { Success: true } given)
+        {
+            var (owner, value) = (new Expression(given.Groups[1].Value).Whole(), new Expression(given.Groups[3].Value).Whole());
+            return frame =>
+            {
+                if (owner(frame) is not Instance other) throw new InvalidOperationException($"{line} on something without a script");
+                other[given.Groups[2].Value] = value(frame);
+                return null;
+            };
+        }
         var call = new Expression(line).Whole();
         return frame =>
         {
@@ -257,17 +270,17 @@ sealed class Papyrus
             if (Take("!")) { var denied = Unary(); return f => !True(denied(f)); }
             if (Take("-")) { var negated = Unary(); return f => Compute("-", 0, negated(f)); }
             var value = Postfix();
-            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => As(from(f), type); }
+            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => As(f, from(f), type); }
             return value;
         }
 
         /// An object keeps its identity: the host decides what it is by its class. Only a list and a number change.
-        static object As(object value, string type) => type.ToLowerInvariant() switch
+        static object As(Frame frame, object value, string type) => type.ToLowerInvariant() switch
         {
             "int" => value is bool yes ? (yes ? 1 : 0) : Convert.ToInt32(Math.Truncate(Convert.ToDouble(value))),
             "float" => Convert.ToDouble(value),
             "bool" => True(value),
-            _ => value,
+            _ => value == null ? null : frame.Self.Host.Cast(value, type),
         };
 
         Func<Frame, object> Postfix()

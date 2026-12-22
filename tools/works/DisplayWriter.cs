@@ -48,6 +48,12 @@ sealed class DisplayWriter
     public void Case(Layout.Piece glass)
     {
         plugin.Place(cell, room, glass, origin);
+        RackOf(glass);
+    }
+
+    /// <summary>What holds the weapon in a glass case, when it is made for one.</summary>
+    public void RackOf(Layout.Piece glass)
+    {
         if (CaseRacks.TryGetValue(glass.Base, out var rack)) rooms.PlaceRack(cell, room, glass with { Key = glass.Key + ":rack", Base = rack }, origin);
     }
 
