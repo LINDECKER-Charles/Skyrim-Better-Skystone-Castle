@@ -170,6 +170,15 @@ public sealed class ImportTests : IDisposable
     }
 
     [Fact]
+    public void Pieces_and_faces_of_one_material_are_drawn_as_one_shape()
+    {
+        const string Face = """{ "corners": [[0, Y, 0], [60, Y, 0], [60, Y, 90]], "skin": "Stone" }""", Rod = """{ "profile": [[4, 0], [4, 40]], "skin": "Brass", "at": [X, 0, 0] }""";
+        using var nif = Built($$"""{ "turned": [{{Rod.Replace("X", "0")}}, {{Rod.Replace("X", "50")}}], "flats": [{{Face.Replace("Y", "0")}}, {{Face.Replace("Y", "-5")}}] }""");
+        Assert.Equal([2, 128], nif.GetShapes().Select(s => Corners(nif, s).Count / 3).Order());
+        Assert.Equal(2, Blocks(nif).OfType<bhkConvexVerticesShape>().Count()); // but each rod stops the player by itself
+    }
+
+    [Fact]
     public void Nothing_collides_with_a_turned_piece_that_is_not_solid()
     {
         using var nif = Built("""{ "turned": [{ "profile": [[4, 0], [4, 40]], "skin": "Stone", "solid": false }] }""");

@@ -49,10 +49,10 @@ sealed partial class MeshWriter
                 if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
         }
-        foreach (var flat in assembly.Flats) AddFlat(nif, flat, own?.Library);
+        foreach (var flat in assembly.Flats.Where(f => f.Skin == null)) AddFlat(nif, flat);
         foreach (var glow in assembly.Glows) AddGlow(nif, glow, own?.Library);
         madeHere = 0;
-        if (own != null) AddOwn(nif, own, assembly.Material);
+        if (own != null) AddOwn(nif, own, assembly);
         RemoveLeftovers(nif);
         Directory.CreateDirectory(Path.GetDirectoryName(file));
         if (nif.Save(file) != 0) throw new InvalidOperationException($"cannot write {file}");
@@ -126,19 +126,11 @@ sealed partial class MeshWriter
     }
 
     /// <summary>A face lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.</summary>
-    void AddFlat(NifFile nif, Flat flat, Library library)
+    void AddFlat(NifFile nif, Flat flat)
     {
-        var shape = AddSurface(nif, "Flat", flat.Shape(flat.Skin == null ? Flat.GameTile : library.Recipe(flat.Skin).Tile));
+        var shape = AddSurface(nif, "Flat", flat.Shape());
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
-        if (flat.Skin != null)
-        {
-            Dress(nif, shape, library.Tiled(flat.Skin));
-            if (flat.DoubleSided) shader.shaderFlags2 |= DoubleSided;
-            if (flat.Fit) shader.textureClampMode = WrapNone;
-            nif.CalcTangentsForShape(shape);
-            return;
-        }
         shader.SetShaderType(0);
         shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
         shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);

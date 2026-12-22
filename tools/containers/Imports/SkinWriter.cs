@@ -24,17 +24,35 @@ sealed partial class MeshWriter
     /// Above this, a corner of a triangle gives light.
     const float Lit = 0.1f;
 
-    void AddOwn(NifFile nif, OwnPieces own, Material material)
+    void AddOwn(NifFile nif, OwnPieces own, Assembly assembly)
     {
+        AddSkinnedFlats(nif, assembly.Flats, own.Library);
         var solid = own.Imports.SelectMany(import => AddImport(nif, own, import)).ToList();
         var hulls = solid.Count > 0 && own.Hulls > 0 ? Hulls.Cover(solid, own.Hulls) : [];
-        foreach (var turned in own.Turned)
+        foreach (var alike in own.Turned.GroupBy(t => t.Skin))
         {
-            var model = turned.Shape(own.Library.Recipe(turned.Skin).Tile);
-            foreach (var piece in model.Pieces(MostOfEach)) Dress(nif, AddModel(nif, piece), own.Library.Tiled(turned.Skin));
-            if (turned.Solid) hulls.AddRange(Hulls.Cover(model.Solid().ToList(), 1));
+            var models = alike.Select(t => (t.Solid, Model: t.Shape(own.Library.Recipe(t.Skin).Tile))).ToList();
+            foreach (var piece in Model.Join(models.Select(m => m.Model).ToList()).Pieces(MostOfEach)) Dress(nif, AddModel(nif, piece), own.Library.Tiled(alike.Key));
+            hulls.AddRange(models.Where(m => m.Solid).SelectMany(m => Hulls.Cover(m.Model.Solid().ToList(), 1)));
         }
-        if (hulls.Count > 0) AddHulls(nif, hulls, material);
+        if (hulls.Count > 0) AddHulls(nif, hulls, assembly.Material);
+    }
+
+    /// Faces of one material become one shape: the frame of a window has fifty of them.
+    static void AddSkinnedFlats(NifFile nif, IEnumerable<Flat> flats, Library library)
+    {
+        foreach (var alike in flats.Where(f => f.Skin != null).GroupBy(f => (f.Skin, f.Fit, f.DoubleSided)))
+        {
+            var faces = alike.Select(f => f.Shape(library.Recipe(f.Skin).Tile)).Select(s => new Model(s.Corners, s.Corners.Select(_ => s.Normal).ToArray(), s.TextureAt, s.Triangles)).ToList();
+            foreach (var piece in Model.Join(faces).Pieces(MostOfEach))
+            {
+                var shape = AddModel(nif, piece);
+                Dress(nif, shape, library.Tiled(alike.Key.Skin));
+                var shader = (BSLightingShaderProperty)nif.GetHeader().GetBlockById(nif.GetHeader().GetBlockID(nif.GetShader(shape)));
+                if (alike.Key.DoubleSided) shader.shaderFlags2 |= DoubleSided;
+                if (alike.Key.Fit) shader.textureClampMode = WrapNone;
+            }
+        }
     }
 
     /// <returns>Triangles of what was added, for the collision.</returns>
