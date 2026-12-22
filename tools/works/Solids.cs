@@ -38,7 +38,8 @@ sealed class Solids
         return null;
     }
 
-    static string PathOf(string model)
+    /// <summary>A model as these files name it: under meshes, in lower case, with backslashes.</summary>
+    public static string PathOf(string model)
     {
         string path = model.Replace('/', '\\').ToLowerInvariant();
         return path.StartsWith(@"meshes\", StringComparison.Ordinal) ? path[@"meshes\".Length..] : path;

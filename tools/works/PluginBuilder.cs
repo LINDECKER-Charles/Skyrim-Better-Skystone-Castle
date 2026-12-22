@@ -51,10 +51,12 @@ sealed class PluginBuilder
     readonly HashSet<FormKey> taken;
     readonly Lazy<Exterior> outside;
     readonly Ways ways;
+    readonly Lazy<Sizes> sizes;
 
     /// <param name="zones">Tell what stands outside from what is seen from afar. The ones of <c>zones.json</c> by default.</param>
     /// <param name="solids">The room that the pieces of the themes take. The ones of <c>solids.json</c> by default.</param>
-    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null)
+    /// <param name="sizes">The bounds of the models that no record gives. The ones of <c>sizes.json</c> by default.</param>
+    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null, Sizes sizes = null)
     {
         this.mod = mod;
         this.keys = keys;
@@ -64,17 +66,21 @@ sealed class PluginBuilder
         hidden = new();
         owned = new();
         statics = new(StringComparer.OrdinalIgnoreCase);
-        outside = new(() => new Exterior(zones ?? Layout.Zones(), masters));
-        ways = new(masters, key => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key), solids == null ? null : () => solids);
+        this.sizes = new(() => sizes ?? Sizes.Read());
+        outside = new(() => new Exterior(zones ?? Layout.Zones(), BaseOf));
+        ways = new(masters, BaseOf, solids == null ? null : () => solids);
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
+    /// A record of the masters, or a static of this plugin.
+    IMajorRecordGetter BaseOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
+
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
     {
-        (mod, masters, cells, taken, hidden, owned, statics, outside, ways, allFree, tooPoor) =
-            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.ways, main.allFree, main.tooPoor);
+        (mod, masters, cells, taken, hidden, owned, statics, outside, ways, sizes, allFree, tooPoor) =
+            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.ways, main.sizes, main.allFree, main.tooPoor);
         keys = scope;
     }
 
@@ -226,7 +232,7 @@ sealed class PluginBuilder
     /// <summary>Outside, where the piece stands decides of its cell and of how far it is seen (<see cref="Exterior.KeepingOf"/>).</summary>
     PlacedObject PlaceOutside(string name, FormKey piece, P3Float position, P3Float rotation, float scale, string editorId, bool disabled)
     {
-        var keeping = outside.Value.KeepingOf(piece, position, scale);
+        var keeping = outside.Value.KeepingOf(piece, position, rotation, scale);
         var home = CellOf(keeping == Exterior.Keeping.Temporary ? Exterior.CastleCells[Exterior.GridOf(position)] : Exterior.PersistentCell);
         var placed = Place(home, keys[name], piece, position, rotation, scale, editorId, keeping != Exterior.Keeping.Temporary, disabled);
         if (keeping == Exterior.Keeping.Far) placed.MajorRecordFlagsRaw |= Exterior.FullLod;
@@ -274,7 +280,7 @@ sealed class PluginBuilder
     }
 
     /// <summary>Object of the masters, or a mesh that none of them uses as mere scenery. A mesh becomes one static per scope: a theme never
-    /// leans on a record of another one, so each can change alone.</summary>
+    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>).</summary>
     public FormKey BaseOf(Layout.Piece piece)
     {
         if (!IsMesh(piece.Base)) return piece.Object;
@@ -282,7 +288,7 @@ sealed class PluginBuilder
         if (statics.TryGetValue(scoped, out var known)) return known;
         string name = Path.GetFileNameWithoutExtension(piece.Base);
         string editorId = "BSC_Static_" + (keys.Theme is { } theme ? theme + "_" : "") + name;
-        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base } }).FormKey;
+        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base }, ObjectBounds = sizes.Value.Of(piece.Base) ?? new() }).FormKey;
     }
 
     /// <summary>True for the path of a model rather than a FormKey.</summary>
