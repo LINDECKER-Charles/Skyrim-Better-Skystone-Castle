@@ -20,7 +20,7 @@ Name:
   TargetLanguage: English
   Value: Carousel Clown Fish 1
 Model:
-  File: RLG\CarossellClown.nif
+  File: RLG\CarossellClown02.nif
   AlternateTextures:
   - Name: Head
     NewTexture: 000897:BetterSkystoneCastle.esp
@@ -30,7 +30,7 @@ Model:
   - Name: base
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: fish
+  - Name: TropicalFish11
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
 ActivateTextOverride:
