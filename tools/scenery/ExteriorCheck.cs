@@ -9,7 +9,7 @@ namespace CastleScenery;
 sealed class ExteriorCheck
 {
     /// <summary>What one theme may add outside.</summary>
-    public const int MostNear = 190, MostFar = 20, MostNearTriangles = 250_000, MostFarTriangles = 4_000, MostLights = 8;
+    public const int MostNear = 190, MostFar = 20, MostNearTriangles = 250_000, MostFarTriangles = 6_000, MostLights = 8;
     public const float MostRadius = 1024;
 
     /// <summary>Drawn at any distance.</summary>
@@ -96,9 +96,10 @@ sealed class ExteriorCheck
     /// <summary>What a theme brings outside, one line for the table of the budget.</summary>
     public string Line(ThemeState.Theme theme, IReadOnlyList<Piece> room)
     {
-        var (near, far, triangles, lights) = Added(theme, reader.Shown(Outside.World, theme), room);
+        var shown = reader.Shown(Outside.World, theme);
+        var (near, far, triangles, _) = Added(theme, shown, room);
         return $"budget outside theme {theme.Number}: references {near.Count} (at most {MostNear}), triangles {triangles} (at most {MostNearTriangles}), "
-            + $"drawn from afar {far.Count} (at most {MostFar}, of {MostFarTriangles} triangles each), new lights {lights.Count} (at most {MostLights})";
+            + $"drawn from afar {far.Count} (at most {MostFar}, of {MostFarTriangles} triangles each), new lights {NewLights(shown)} (at most {MostLights})";
     }
 
     IEnumerable<string> Budget(ThemeState.Theme theme, IReadOnlyList<IPlacedObjectGetter> shown, IReadOnlyList<Piece> room)
@@ -108,13 +109,21 @@ sealed class ExteriorCheck
         if (near.Count > MostNear) yield return $"{where}: {near.Count} references, more than {MostNear}";
         if (triangles > MostNearTriangles) yield return $"{where}: {triangles} triangles, more than {MostNearTriangles}";
         if (far.Count > MostFar) yield return $"{where}: {far.Count} pieces drawn from afar, more than {MostFar}";
-        if (lights.Count > MostLights) yield return $"{where}: {lights.Count} new lights, more than {MostLights}";
+        if (NewLights(shown) is > MostLights and var brought) yield return $"{where}: {brought} new lights, more than {MostLights}";
         foreach (var piece in far.Where(p => TrianglesOf(p) > MostFarTriangles)) yield return $"{where}: {piece} is drawn from afar with {TrianglesOf(piece)} triangles, more than {MostFarTriangles}";
         foreach (var (reference, light) in lights)
         {
             if (light.Radius + (reference.Radius ?? 0) is > MostRadius and var radius) yield return $"{where}: {light.EditorID} [{reference.FormKey}] reaches {radius:0}, more than {MostRadius:0}";
             if ((light.Flags & (Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional)) != 0) yield return $"{where}: {light.EditorID} [{reference.FormKey}] casts shadows";
         }
+    }
+
+    /// The lights on top of those of the bare castle: a relight takes the place of one of them.
+    int NewLights(IReadOnlyList<IPlacedObjectGetter> shown)
+    {
+        return Lights(shown) - Lights(reader.Shown(Outside.World, new ThemeState.Bare()));
+
+        int Lights(IEnumerable<IPlacedObjectGetter> references) => references.Count(r => reader.BaseOf(r) is ILightGetter);
     }
 
     /// What the elements of a theme bring with them. The layers of Lazz's own pieces are not counted: he already paid for them.

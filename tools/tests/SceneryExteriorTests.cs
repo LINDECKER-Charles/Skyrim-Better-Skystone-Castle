@@ -85,12 +85,14 @@ public class SceneryExteriorTests
         Assert.Contains(problems, p => p.Contains("stands in the arrival of a door"));
     }
 
-    [Fact]
-    public void What_is_drawn_from_afar_is_light()
+    [Theory]
+    [InlineData(500, false)]
+    [InlineData(501, true)]
+    public void What_is_drawn_from_afar_is_light(int cubes, bool refused)
     {
         var cube = Solid.Box(new(-30, -30, 0), new(30, 30, 200)).ToArray();
-        world.Place(world.Room.Static("fine", ThemedRoom.Mesh(Enumerable.Repeat(cube, 334).SelectMany(c => c).ToArray())), ThemedOutside.Free, far: true);
-        Assert.Contains(world.Problems(), p => p.Contains("drawn from afar with 4008 triangles"));
+        world.Place(world.Room.Static("fine", ThemedRoom.Mesh(Enumerable.Repeat(cube, cubes).SelectMany(c => c).ToArray())), ThemedOutside.Free, far: true);
+        Assert.Equal(refused, world.Problems().Any(p => p.Contains($"drawn from afar with {cubes * 12} triangles")));
     }
 
     [Fact]
