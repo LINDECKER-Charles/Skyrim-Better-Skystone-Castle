@@ -30,14 +30,15 @@ only move in once hired. Six of them already lived in Skystone Castle; Durgash g
 ## Service at the tables
 
 Besides the order book of the kitchen, the player can order at the table. From 7 to 23, the server (Lielle Caria) and the waitress walk between the tables of
-the Dining Hall once they are hired: the server at the long table, where the castle gave her serving spots, the waitress at the round tables. When the player sits down there, one of them comes over: the server, or the waitress when there is no server.
+the Dining Hall once they are hired: the server at the long table, where the castle gave her serving spots, the waitress at the round tables. When the player sits down there, one of them comes over: the waitress, or the server when there is no waitress.
 Talking to either of them opens a menu instead of a conversation:
 
 - **Order a meal**: the order book of the chef opens, with its dishes, prices and limits. A meal still takes a chef and a server.
 - **Bring my plate**: while a meal is on the table, eat it wherever the player sits.
 - **Something to drink**: ale, Nord mead, wine, Alto wine or a sweet roll, at twice what the game says they are worth.
 
-Any choice sends her back to the tables, and so does getting up.
+Any choice sends her back to the tables, and so does getting up or leaving the hall; an hour later she stops waiting anyway. When a meal is laid while the
+player still sits there, she comes back to bring the plate. The waitress sleeps in the Gatehouse once it is built: the six beds of the Underkeep are taken.
 
 ## Guests
 
@@ -174,8 +175,8 @@ back at once.
   line of terms; `MostLines` on the register changes it.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
-- Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress is
-  missing from the page Staff of the configuration menu; everything else knows her.
+- Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress
+  comes last on the page Staff of the configuration menu, after the people the household already knew.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The
