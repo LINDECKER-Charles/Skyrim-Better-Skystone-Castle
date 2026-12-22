@@ -128,7 +128,7 @@ sealed class PileWriter
         var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
         var shown = sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList();
         var made = maker.Fill(shown, shown.Count > 0 ? lamps : null);
-        if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show, its stand borrows the lamps of {Lamps}");
+        if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show at the height of the eyes, its stand borrows the lamps of {Lamps}");
         foreach (var (left, problem) in maker.LeftOut)
         {
             var sample = given.First(g => g.Piece == left).Reference;
