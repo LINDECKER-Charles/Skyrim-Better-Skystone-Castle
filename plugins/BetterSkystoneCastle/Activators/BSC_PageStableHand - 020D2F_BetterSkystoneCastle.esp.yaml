@@ -1,8 +1,13 @@
 FormKey: 020D2F:BetterSkystoneCastle.esp
 EditorID: BSC_PageStableHand
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: Stable Hand (Larrius Rane)
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

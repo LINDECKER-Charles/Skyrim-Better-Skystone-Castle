@@ -1,8 +1,13 @@
 FormKey: 020CE7:BetterSkystoneCastle.esp
 EditorID: BSC_PageCaptain
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: Captain of the Guard (Areas Varro)
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

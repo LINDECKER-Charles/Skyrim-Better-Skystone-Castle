@@ -1,8 +1,13 @@
 FormKey: 020DD1:BetterSkystoneCastle.esp
 EditorID: BSC_GuestKeyEast2
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: 'Key: East Room 2'
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

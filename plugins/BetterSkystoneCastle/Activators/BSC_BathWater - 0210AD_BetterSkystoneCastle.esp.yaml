@@ -1,0 +1,7 @@
+FormKey: 0210AD:BetterSkystoneCastle.esp
+EditorID: BSC_BathWater
+ObjectBounds:
+  First: -748, -392, -88
+  Second: 748, 392, 88
+MarkerColor: '#00CC4C33'
+Flags: []

@@ -1,8 +1,13 @@
 FormKey: 020D04:BetterSkystoneCastle.esp
 EditorID: BSC_PageCanteen
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: Canteen Keeper (Virene Desele)
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

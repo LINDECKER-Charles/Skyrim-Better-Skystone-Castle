@@ -1139,7 +1139,7 @@ Temporary:
   Primitive:
     Bounds: 90, 70, 60
     Color: '#00CC4C33'
-    Unknown: 0.25
+    Unknown: 0.15
     Type: Box
   CollisionLayer: 49
   Placement:

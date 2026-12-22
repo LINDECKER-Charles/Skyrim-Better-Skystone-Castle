@@ -1,8 +1,13 @@
 FormKey: 020D20:BetterSkystoneCastle.esp
 EditorID: BSC_PageBlacksmith
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: Blacksmith (Elyna Geles)
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read
