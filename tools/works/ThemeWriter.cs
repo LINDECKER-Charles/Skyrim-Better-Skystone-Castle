@@ -107,8 +107,10 @@ sealed class ThemeWriter
         foreach (var piece in plan.Pieces)
         {
             var layout = Mesh(piece.Piece.ToLayout());
-            Follow(scope.Place(decor.CellOf(piece.Piece.Cell), $"piece:{element.Key}:{piece.Piece.Key}", scope.BaseOf(layout), layout.Position, layout.Rotation, layout.Scale), marker,
-                piece.Piece.Radius);
+            var (room, name) = (decor.CellOf(piece.Piece.Cell), $"piece:{element.Key}:{piece.Piece.Key}");
+            var placed = scope.Place(room, name, scope.BaseOf(layout), layout.Position, layout.Rotation, layout.Scale);
+            Follow(placed, marker, piece.Piece.Radius);
+            scope.Bypass(room, name, placed);
         }
 
         var replaces = plan.Replaces.Select(f => decor.Fixtures[f]).ToList();

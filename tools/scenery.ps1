@@ -38,6 +38,10 @@
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
 
+.PARAMETER Solids
+    Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
+    lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
+
 .PARAMETER NoBuild
     The tool is already compiled.
 
@@ -67,6 +71,7 @@ param(
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
+    [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
     [switch] $NoBuild
 )
 
@@ -88,6 +93,10 @@ $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
+elseif ($Solids) {
+    $layouts = Join-Path $PSScriptRoot 'works\layouts'
+    & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions
+}
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }
 else {

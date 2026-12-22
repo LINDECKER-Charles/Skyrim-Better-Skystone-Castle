@@ -63,12 +63,17 @@ Problems of a plugin (`-Check`):
 
 ## The themes in the castle's cells
 
-The cells of the castle keep their own meshes: the pieces that an element of the decoration themes brings there are not cut out of them.
+The cells of the castle keep their own meshes: the pieces that an element of the decoration themes brings there are not cut out of them. Under
+a piece that stands in the way, the works lay a box of layer L_NAVCUT that shows with it, and people walk around it (`tools/works/README.md`).
 `-Check` therefore looks at every follower of the marker of an element in a castle cell, its own pieces and the restyle copies, against the
 walkable triangles of the cell (ours where we override a mesh of the castle, the castle's otherwise; every floor under a piece, not only the
 nearest). A piece whose collision lies in the column above a triangle, between 22 and 250 above it, is a problem:
 
-`<piece> stands where the people of the castle walk: hang it 250 above the floor, put it against a wall, or stand it over a hole of the castle's mesh`
+`<piece> stands where the people of the castle walk: hang it 250 above the floor, put it against a wall, or give it a size (tools/scenery.ps1 -Solids, then the works) so that they walk around it`
+
+The boxes are judged in each theme whole. `a piece stands N units from <place>: leave 160` names a door, a bed, a workbench, someone or a
+marker where someone is sent. `people can no longer walk from ... to ...` means that the boxes close the way; with `on a way 160 wide`, that they
+make it narrower than that, where the castle is not narrower itself.
 
 Pieces without collision pass, and so does what stays under 22, a rug. Lazz's own pieces, shown through the layers, are not judged: he placed
 them. Some of them already stand in that band. A copy at the very place of one of them, a restyle, passes; so does a piece whose origin lies

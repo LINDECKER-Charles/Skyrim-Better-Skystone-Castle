@@ -54,7 +54,7 @@ public class ExteriorTests
     public void A_piece_on_the_way_of_people_cuts_it_as_long_as_it_shows()
     {
         world.Place("statue", MiniWorld.Statue, MiniWorld.Court, scale: 2, turn: 1);
-        Assert.Equal(1, world.Builder.CutWaysOutside());
+        Assert.Equal(1, world.Builder.CutWays().Outside);
         var cut = world.Main.EnumerateMajorRecords<IPlacedObjectGetter>().Single(p => p.CollisionLayer == (uint)BoxLayer.Path);
         Assert.Equal((world.Marker, 1f), (cut.EnableParent.Reference.FormKey, cut.Placement.Rotation.Z));
         // The piece with room for shoulders around it, and down into the slope.
@@ -70,7 +70,7 @@ public class ExteriorTests
         world.Place("pebble", MiniWorld.Pebble, MiniWorld.Court);
         world.Place("light", MiniWorld.Flame, MiniWorld.Court);
         world.Place("on a table", MiniWorld.Pebble, MiniWorld.Court + new P3Float(0, 0, 60));
-        Assert.Equal(0, world.Builder.CutWaysOutside());
+        Assert.Equal(0, world.Builder.CutWays().Outside);
     }
 
     [Fact]
