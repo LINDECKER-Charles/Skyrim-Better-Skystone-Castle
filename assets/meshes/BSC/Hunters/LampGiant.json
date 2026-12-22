@@ -1,0 +1,7 @@
+{
+  "imports": [
+    {"model": "StatueWithLamp/Statue_With_Lamp_LP.obj", "skin": "PavingDark", "height": 320, "triangles": 6300, "turn": [0, 0, 180], "fallback": "architecture/windhelm/whstatuetalos02"}
+  ],
+  "hulls": 8,
+  "material": "Stone"
+}

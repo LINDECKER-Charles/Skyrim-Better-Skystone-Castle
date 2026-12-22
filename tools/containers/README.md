@@ -212,9 +212,14 @@ of each end: a face a tenth of a unit inside the plinth, and a return along the 
 the Creation Kit scales a reference 10 times at most. `Clear` is
 see-through everywhere.
 
+The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes. All are statics: the doors do not open, nobody sits on the chairs.
+A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
+Their materials without `colour` are `Own` (a little shine) and `OwnMetal`: the pictures of the model itself, with the reflection of the material.
+
 ## What the tool does to the models
 
-- Copies of the same model become one shape: a shelf of forty books costs the game about as much as one book.
+- Copies of the same model become one shape: a shelf of forty books costs the game about as much as one book. So do the faces, and the turned pieces, of one
+  material.
 - Bows and books, that bend in the hands of the player, are taken at rest.
 - Blood on weapons is left out.
 
