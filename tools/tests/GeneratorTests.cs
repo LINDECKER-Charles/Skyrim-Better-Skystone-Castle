@@ -513,6 +513,20 @@ public class ShowroomLayoutTests
         }
     }
 
+    /// <summary>Whoever reads a ledger stands in front of it, without a brazier, a bench or a sign between them.</summary>
+    [Fact]
+    public void Nothing_stands_where_a_ledger_is_read()
+    {
+        const float Reach = 90, Reader = 60, OverHead = 200;
+        var furniture = room.Pieces.Where(p => p.Key.StartsWith("room:")).Concat(room.Signs.Select(s => s.Placed)).Where(p => p.Position.Z < OverHead).ToList();
+        foreach (var stand in room.Stands)
+        {
+            var (ledger, turn) = (stand.LedgerAt(default).Position, stand.Desk.Rotation);
+            var reader = Geometry.Footprint.Around(new P3Float(ledger.X, ledger.Y, 0) + Geometry.Rotated(new P3Float(0, -Reach, 0), turn), Reader, 1);
+            foreach (var piece in furniture) Assert.False(reader.Overlaps(Geometry.Footprint.Around(new(piece.Position.X, piece.Position.Y, 0), 1, 1)), $"{piece.Key} in front of the ledger of {stand.Key}");
+        }
+    }
+
     [Fact]
     public void A_stand_box_holds_a_sample_and_its_ledger()
     {
