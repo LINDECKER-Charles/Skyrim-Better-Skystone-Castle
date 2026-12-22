@@ -139,8 +139,9 @@ static class Polygon
     }
 
     /// <summary>Positive when the corners turn counterclockwise.</summary>
+    /// Measured from the first corner: far from the origin, the area of a thin strip would drown in the rounding.
     public static float Area(IReadOnlyList<Vector2> corners) =>
-        Enumerable.Range(0, corners.Count).Sum(i => Cross(corners[i], corners[(i + 1) % corners.Count])) / 2;
+        Enumerable.Range(0, corners.Count).Sum(i => Cross(corners[i] - corners[0], corners[(i + 1) % corners.Count] - corners[0])) / 2;
 
     static float Area(Vector2 a, Vector2 b, Vector2 c) => Cross(b - a, c - a) / 2;
 

@@ -1,0 +1,10 @@
+{
+  "turned": [
+    {"profile": [[0.0, -44.0], [10.0, -40.0], [16.0, -30.0], [34.0, -12.0], [38.0, -8.0], [38.0, 0.0], [0.0, 0.0]], "skin": "GoldWorn", "sides": 24, "solid": false}
+  ],
+  "parts": [
+    {"mesh": "clutter/shrines/shrineakatosh", "at": [-0.41, 0.37, 0.06], "turn": [0, 0, 270], "scale": 2.1, "skins": {"akatoshhourglass": "GoldWorn"}}
+  ],
+  "collision": [],
+  "material": "Stone"
+}
