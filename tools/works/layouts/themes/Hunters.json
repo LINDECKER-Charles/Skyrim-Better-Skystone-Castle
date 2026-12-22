@@ -74,9 +74,9 @@
       "*": {
         "dceiling": "BSC\\HuntersSoot.dds",
         "dfloor01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
-        "dfloor02": "BSC\\HuntersTimber.dds",
+        "dfloor02": "architecture\\whiterun\\wrwoodbeam02.dds",
         "dstonewall01": "architecture\\riften\\riftenhouseplanks01.dds",
-        "dtrim02": "architecture\\whiterun\\wrwoodbeam02.dds"
+        "dtrim02": "BSC\\HuntersTimber.dds"
       }
     },
     "DiningPool": {
