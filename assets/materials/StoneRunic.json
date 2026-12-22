@@ -1,0 +1,9 @@
+{
+  "colour": "Marble016/Marble016_2K-JPG_Color.jpg",
+  "roughness": 0.85,
+  "fallback": "architecture/whiterun/wrstoneblocks01",
+  "tint": [1.05, 1.1, 1.15],
+  "contrast": 0.3,
+  "tile": 256,
+  "pattern": {"map": "pictures/PatternRunes.png", "skin": "GoldWorn", "relief": 15, "repeat": 4}
+}

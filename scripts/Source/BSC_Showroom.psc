@@ -25,7 +25,7 @@ EndFunction
 ; After anything that may change what the stands show.
 Function Changed() Global
 	BSC_Showroom Room = Get()
-	If Room
+	If Room && Room.IsVisited()
 		Room.Refresh()
 	EndIf
 EndFunction

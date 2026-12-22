@@ -12,7 +12,7 @@ VirtualMachineAdapter:
       Object: 020EC6:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: ConfirmMessage
-      Object: 00104A:BetterSkystoneCastle.esp
+      Object: 000CFA:BetterSkystoneCastle-Skyshards.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Destination
       Object: 000C8E:BetterSkystoneCastle-Skyshards.esp

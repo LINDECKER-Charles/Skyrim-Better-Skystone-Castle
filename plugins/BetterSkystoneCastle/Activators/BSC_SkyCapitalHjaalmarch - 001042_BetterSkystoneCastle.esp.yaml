@@ -9,7 +9,7 @@ VirtualMachineAdapter:
       Object: 020EC6:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: ConfirmMessage
-      Object: 00104A:BetterSkystoneCastle.esp
+      Object: 001060:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Destination
       Object: 09F28A:Skyrim.esm
@@ -18,7 +18,7 @@ VirtualMachineAdapter:
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -62, -53, -50
-  Second: 62, 53, 260
+  Second: 62, 53, 235
 Name:
   TargetLanguage: English
   Value: Morthal

@@ -82,7 +82,8 @@ are problems:
 `-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
 and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
 from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
-also its base's colour, radius and flags, and the radius that its reference adds. `-Cell` and `-Skip` choose the cells. The renders are made
+also its base's colour, radius and flags, and the radius that its reference adds. `skins` lists the shapes that wear another texture than the
+model's, with the files they take: without it, a wall dressed again would be drawn as before. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
 
 ## The outside
