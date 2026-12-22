@@ -78,7 +78,8 @@ sealed class PeopleWriter
 
     FormKey PlaceNewcomer(People.Hire person)
     {
-        var npc = npcs.Adventurer(People.Newcomers.Single(n => n.Key == person.Key), person.Name);
+        var newcomer = People.Newcomers.Single(n => n.Key == person.Key);
+        var npc = person is People.Adventurer ? npcs.Adventurer(newcomer, person.Name) : npcs.Household(newcomer, person.Name);
         var (room, marker) = person.Post.Value;
         var post = rooms.Spot(room, marker);
         return plugin.PlacePerson(rooms.CellOf(room), "person:" + person.Key, "BSC_Person_" + person.Key, npc.FormKey, post.Position, post.Rotation.Z).FormKey;

@@ -42,8 +42,21 @@ Function Apply()
 		Household.Start()
 	EndIf
 	ApplyAll(Household.Staff)
+	ApplyTableService()
 	Household.ApplyRooms()
 	BringBackHorse()
+EndFunction
+
+; Its waitresses again: the household of a save made before them does not list the new one.
+Function ApplyTableService()
+	BSC_TableService Service = BSC_TableService.Get()
+	If !Service
+		Return
+	EndIf
+	If !Service.IsRunning()
+		Service.Start()
+	EndIf
+	ApplyAll(Service.Staff)
 EndFunction
 
 ; The switch that could turn it off in an earlier save is gone.
@@ -78,6 +91,10 @@ Function SetAllOwned(Bool abOwned)
 	SetOwned(Merchants, abOwned)
 	SetOwned(Decors, abOwned)
 	SetOwned(Household.Staff, abOwned)
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		SetOwned(Service.Staff, abOwned)
+	EndIf
 EndFunction
 
 ; What is taken back also forgets what the player chose for it.

@@ -9,6 +9,9 @@ sealed class FormKeyStore
     /// <summary>Everything from here on belongs to the works.</summary>
     public const uint First = 0x020000;
 
+    /// <summary>From here on, FormIDs that a script looks up by number: each one is chosen in the code, never given by the store.</summary>
+    public const uint LookedUp = 0x0F0000;
+
     readonly string file;
     readonly ModKey mod;
     readonly SortedDictionary<string, uint> ids;
@@ -23,7 +26,7 @@ sealed class FormKeyStore
             : new(StringComparer.Ordinal);
     }
 
-    public uint Next => ids.Count == 0 ? First : ids.Values.Max() + 1;
+    public uint Next => ids.Values.Where(id => id < LookedUp).DefaultIfEmpty(First - 1).Max() + 1;
 
     public IReadOnlyList<string> Unused => ids.Keys.Where(k => !used.Contains(k)).ToList();
 
@@ -35,6 +38,16 @@ sealed class FormKeyStore
             if (!ids.TryGetValue(name, out var id)) ids[name] = id = Next;
             return new FormKey(mod, id);
         }
+    }
+
+    /// <summary>Record that a script finds by its FormID: the number cannot depend on the order in which the records are written.</summary>
+    public FormKey Fixed(string name, uint id)
+    {
+        if (id < LookedUp) throw new InvalidOperationException($"{name}: {id:X6} is not in the range of the FormIDs that scripts look up");
+        if (ids.FirstOrDefault(p => p.Value == id && p.Key != name) is { Key: { } other }) throw new InvalidOperationException($"{name}: {id:X6} belongs to {other}");
+        if (ids.TryGetValue(name, out var known) && known != id) throw new InvalidOperationException($"{name} already has {known:X6}");
+        ids[name] = id;
+        return this[name];
     }
 
     public void Save() => File.WriteAllText(file, JsonSerializer.Serialize(ids, new JsonSerializerOptions { WriteIndented = true }).ReplaceLineEndings("\n") + "\n");

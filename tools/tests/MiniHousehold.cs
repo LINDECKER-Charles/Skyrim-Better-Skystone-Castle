@@ -6,10 +6,14 @@ using Noggog;
 
 namespace CastleTests;
 
-/// <summary>The smallest household that passes every check: a cook for hire, a guest with a room, a kitchen with one dish and one seat.</summary>
+/// <summary>The smallest household that passes every check: a cook for hire, a guest with a room, a kitchen with one dish and one seat, and the cook
+/// who also waits at the tables.</summary>
 sealed class MiniHousehold
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
+
+    /// <summary>Name of the NPC the guest is made of.</summary>
+    public const string GuestName = "Hilde";
 
     readonly PluginBuilder plugin;
     readonly Cell hall;
@@ -20,11 +24,14 @@ sealed class MiniHousehold
     public PlacedObject Contract { get; }
     public PlacedNpc Guest { get; }
     public PlacedObject GuestRoom { get; }
+    public PlacedObject Register { get; }
     public PlacedObject Kitchen { get; }
     public PlacedObject Plate { get; }
     public PlacedObject Table { get; }
     public Package Stroll { get; }
     public Quest Quest { get; }
+    public Quest TableService { get; }
+    public QuestAlias Waitress { get; }
 
     /// <param name="castle">Plugin with an NPC, a leveled item and a dish named in the arguments.</param>
     /// <param name="section">Purchase that must come before the cook and the guest.</param>
@@ -56,10 +63,14 @@ sealed class MiniHousehold
         Quest = plugin.Add(new Quest(plugin.Key("household"), Release) { EditorID = "BSC_HouseholdQuest", VirtualMachineAdapter = new QuestAdapter() });
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household", Scripts.Of("Staff", new[] { CookHired.FormKey }), Scripts.Of("Rooms", new[] { GuestRoom.FormKey }),
             Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("Caterers", new[] { CookHired.FormKey })));
-        var alias = new QuestAlias { ID = 0, Name = "Guest", Flags = QuestAlias.Flag.Optional };
+        // After the aliases that saves already know.
+        var alias = new QuestAlias { ID = 50, Name = "Guest", Flags = QuestAlias.Flag.Optional };
         alias.ForcedReference.SetTo(Guest);
         alias.PackageData.Add(Stroll);
         Quest.Aliases.Add(alias);
+        Register = Place("register", "BSC_GuestRegister", Scripts.Of("Household", Quest.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuRegister", "Which rooms?", "Register", "The rooms", "Leave")),
+            Scripts.Of("Wings", new[] { "The rooms" }), Scripts.Of("WingStarts", new[] { 0 }), Scripts.Of("RoomTitles", new[] { "Room" }), Scripts.Of("Names", new[] { GuestName }),
+            Scripts.Of("Trades", new[] { "baker" }), Scripts.Of("GiftNames", new[] { "a loaf" }));
 
         var laid = plugin.PlaceHidden(hall, here, "marker:laid", "BSC_Laid", true);
         var served = plugin.PlaceHidden(hall, here, "marker:soup", "BSC_Soup", true);
@@ -70,6 +81,18 @@ sealed class MiniHousehold
         Plate = Place("plate", "BSC_Plate", Scripts.Of("Kitchen", Kitchen.FormKey));
         Plate.EnableParent = PluginBuilder.Follow(laid.FormKey);
         plugin.Place(hall, "dish", dish, here, default).EnableParent = PluginBuilder.Follow(served.FormKey);
+
+        TableService = plugin.Add(new Quest(new FormKey(Quest.FormKey.ModKey, TableServiceWriter.QuestId), Release) { EditorID = "BSC_TableServiceQuest", VirtualMachineAdapter = new QuestAdapter() });
+        TableService.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_TableService", Scripts.Of("Staff", new[] { CookHired.FormKey }),
+            Scripts.Of("Called", plugin.Global("glob:Called", "BSC_Called")), Scripts.Of("Tables", Table.FormKey)));
+        // The number that saves know her by.
+        Waitress = new QuestAlias { ID = 1, Name = "Waitress", Flags = QuestAlias.Flag.Optional };
+        Waitress.ForcedReference.SetTo(Cook);
+        TableService.Aliases.Add(Waitress);
+        Scripts.AttachToAlias(TableService, Waitress.ID, "BSC_Waitress", Scripts.Of("Kitchen", Kitchen.FormKey),
+            Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What?", "Waitress", "Order", "Plate", "Drink", "Leave")),
+            Scripts.Of("DrinkMenu", plugin.Message("BSC_MenuDrinks", "What?", "Waitress", "Soup", "Leave")),
+            Scripts.Of("Drinks", new[] { meal.FormKey }), Scripts.Of("DrinkPrices", new[] { 10 }), Scripts.Of("TooPoorMessage", wait), Scripts.Of("NothingServedMessage", wait));
     }
 
     PlacedObject Place(string name, string script, params ScriptProperty[] properties)

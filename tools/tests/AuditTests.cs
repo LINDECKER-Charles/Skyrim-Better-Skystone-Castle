@@ -808,6 +808,76 @@ public class AuditTests
     }
 
     [Fact]
+    public void An_alias_that_takes_the_number_saves_know_for_someone_else()
+    {
+        castle.Household.Quest.Aliases[0].ID = 7;
+        Finds("alias Guest takes number 7, which saves know as Server");
+    }
+
+    [Fact]
+    public void An_alias_that_saves_know_under_another_number()
+    {
+        castle.Household.Quest.Aliases[0].Name = "Server";
+        Finds("alias Server is number 50, saves know it as number 7");
+    }
+
+    [Fact]
+    public void Two_aliases_of_the_household_with_one_number()
+    {
+        var twin = new QuestAlias { ID = 50, Name = "Twin", Flags = QuestAlias.Flag.Optional };
+        twin.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        castle.Household.Quest.Aliases.Add(twin);
+        Finds("two aliases of BSC_HouseholdQuest are number 50");
+    }
+
+    [Fact]
+    public void A_waitress_under_another_number_than_saves_know()
+    {
+        castle.Household.Waitress.ID = 2;
+        Finds("alias Waitress is number 2, saves know it as number 1");
+    }
+
+    [Fact]
+    public void An_alias_of_the_table_service_put_before_the_ones_saves_know()
+    {
+        var extra = new QuestAlias { ID = 0, Name = "Extra", Flags = QuestAlias.Flag.Optional };
+        extra.ForcedReference.SetTo(castle.Household.Cook.FormKey);
+        castle.Household.TableService.Aliases.Add(extra);
+        Finds("alias Extra takes number 0, which saves know as Server");
+    }
+
+    [Fact]
+    public void A_table_service_with_someone_who_cannot_be_hired()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Staff").Objects[0].Object
+            .SetTo(castle.Household.Kitchen.FormKey);
+        Finds("lists someone who cannot be hired");
+    }
+
+    [Fact]
+    public void A_waitress_who_is_nobody_for_hire()
+    {
+        castle.Household.Waitress.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        Finds("alias Waitress waits at the tables, and is nobody for hire");
+    }
+
+    [Fact]
+    public void Drinks_that_do_not_line_up_with_their_prices()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Aliases[0].Scripts[0].Properties.OfType<ScriptIntListProperty>().Single().Data.Add(5);
+        Finds("the lists of BSC_Waitress do not line up");
+    }
+
+    [Fact]
+    public void A_table_service_where_its_script_does_not_look()
+    {
+        var other = castle.Builder.Add(new Quest(castle.Builder.Key("quest:Elsewhere"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Elsewhere", VirtualMachineAdapter = new QuestAdapter() });
+        other.VirtualMachineAdapter.Scripts.Add(castle.Household.TableService.VirtualMachineAdapter.Scripts[0].DeepCopy());
+        Finds("BSC_Elsewhere");
+        Finds("is not where BSC_TableService looks for it");
+    }
+
+    [Fact]
     public void Someone_the_household_could_not_start_without()
     {
         castle.Household.Quest.Aliases[0].Flags = 0;
@@ -841,10 +911,52 @@ public class AuditTests
     [InlineData("BSC_MenuCook", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuRegister", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuWaitress", "has 3 buttons, not 4")]
+    [InlineData("BSC_MenuDrinks", "has 1 buttons, not 2")]
     public void A_menu_with_a_button_missing(string menu, string problem)
     {
         castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
         Finds(problem);
+    }
+
+    [Theory]
+    [InlineData("RoomTitles")]
+    [InlineData("Names")]
+    [InlineData("Trades")]
+    [InlineData("GiftNames")]
+    public void A_guest_register_that_does_not_line_up_with_the_rooms(string list)
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, list).Data.Add("one too many");
+        Finds("the lists of the guest register do not line up with the guest rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_that_gives_a_guest_another_name()
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, "Names").Data[0] = "Someone";
+        Finds("gives the name Someone to");
+    }
+
+    [Fact]
+    public void A_guest_register_whose_wings_leave_rooms_out()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.Register, "WingStarts").Data[0] = 1;
+        Finds("the wings of the guest register do not split the rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_of_another_household()
+    {
+        MiniCastle.Give(castle.Household.Register, "Household", castle.Household.Kitchen.FormKey);
+        Finds("reads the rooms of another household");
+    }
+
+    [Fact]
+    public void Two_guest_registers()
+    {
+        castle.Household.Kitchen.VirtualMachineAdapter = castle.Household.Register.VirtualMachineAdapter.DeepCopy();
+        Finds("2 guest registers, not one");
     }
 
     [Fact]
@@ -866,6 +978,50 @@ public class AuditTests
     {
         castle.Household.Plate.EnableParent = null;
         Finds("some plates are missing");
+    }
+
+    // ---- Beds
+
+    /// The waitress sleeps near the table of the household, where the cook may own beds.
+    void SleepNearTheTable()
+    {
+        var night = castle.Builder.Add(PackageFactory.Sleep(castle.Builder.Key("pack:Night"), "BSC_PackNight", PackageArea.Near(castle.Household.Table.FormKey, 300),
+            Schedule.Between(22, 6)));
+        castle.Household.Waitress.PackageData.Add(night.ToLink<IPackageGetter>());
+    }
+
+    void AddBed(string name, int places, float away = 0)
+    {
+        var bed = castle.Builder.Add(new Furniture(castle.Builder.Key("furn:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_" + name, Flags = (Furniture.Flag)0x80000000 });
+        bed.Markers = new(Enumerable.Range(0, places).Select(_ => new FurnitureMarker { Enabled = true }));
+        var at = castle.Household.Table.Placement!.Position;
+        castle.Builder.Place(castle.Hall, "bed:" + name, bed.FormKey, new(at.X + away, at.Y, at.Z), default).Owner.SetTo(castle.Household.Cook.Base.FormKey);
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_has_a_bed_of_their_own()
+    {
+        SleepNearTheTable();
+        AddBed("Bed", 1);
+        Assert.DoesNotContain(castle.Problems(), p => p.Contains("places of theirs to lie down"));
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_sleeps_where_there_is_no_bed_of_theirs()
+    {
+        SleepNearTheTable();
+        AddBed("FarBed", 1, away: 400);
+        Finds("1 people for hire sleep near BSC_Table");
+        Finds("with 0 places of theirs to lie down");
+    }
+
+    [Fact]
+    public void Someone_for_hire_whose_only_furniture_is_a_seat()
+    {
+        SleepNearTheTable();
+        AddBed("Chair", 1);
+        castle.Main.Furniture.Single(f => f.EditorID == "BSC_Chair").Flags = (Furniture.Flag)0x40000000;
+        Finds("with 0 places of theirs to lie down");
     }
 
     // ---- VIP Quarters

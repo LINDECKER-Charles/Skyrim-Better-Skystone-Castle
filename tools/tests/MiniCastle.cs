@@ -52,6 +52,7 @@ sealed class MiniCastle
 
     public Quest Works { get; private set; }
     public MiniHousehold Household { get; private set; }
+    public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -163,7 +164,7 @@ sealed class MiniCastle
         game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });
         game.Keywords.Add(new Keyword(Id(game, 0x000807), Release) { EditorID = "Restores" });
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
-        game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord" });
+        game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
     }
 
@@ -287,6 +288,7 @@ sealed class MiniCastle
         Stand.VirtualMachineAdapter = Scripts.Attach("BSC_DecorStand", Scripts.Of("Kind", Rugs.FormKey), Scripts.Of("ChangedMessage", Builder.Message("BSC_DecorChanged", "Done.")));
 
         Household = new MiniHousehold(Builder, Hall, Here, Id(game, 0x000809), Id(game, 0x00080A), Id(game, 0x000804), Section.FormKey);
+        Council = new MiniCouncil(Builder, Hall, Here, Household);
         Vips = new MiniVips(Builder, Hall, Here, Household.Quest.FormKey);
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
         Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }), Scripts.Of("Decors", new[] { Rugs.FormKey }),

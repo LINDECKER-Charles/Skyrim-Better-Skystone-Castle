@@ -154,6 +154,8 @@ static class PackageArea
 /// <summary>Conditions of a package. All must hold.</summary>
 static class PackageCondition
 {
+    static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm");
+
     public static Condition GlobalIs(FormKey global, float value)
     {
         var data = new GetGlobalValueConditionData { RunOnTypeIndex = -1 };
@@ -163,6 +165,15 @@ static class PackageCondition
 
     /// <summary>Whoever travels with the player does nothing else. The factions of the followers do not tell: some mods leave them there once they part ways.</summary>
     public static Condition NotFollowing() => Equal(new GetPlayerTeammateConditionData { RunOnTypeIndex = -1 }, 0);
+
+    /// <summary>The player is in a cell. Run on the player, it does not depend on where the actor of the package is.</summary>
+    public static Condition PlayerIn(FormKey cell)
+    {
+        var data = new GetInCellConditionData { RunOnType = Condition.RunOnType.Reference, RunOnTypeIndex = -1 };
+        data.Reference.SetTo(PlayerRef);
+        data.Cell.Link.SetTo(cell);
+        return Equal(data, 1);
+    }
 
     /// <summary>One of the two is enough.</summary>
     public static Condition[] Either(Condition one, Condition other)

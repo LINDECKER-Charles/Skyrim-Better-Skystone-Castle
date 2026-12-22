@@ -24,6 +24,10 @@ sealed class NpcFactory
     public Npc Guest(Layout.Guest guest) =>
         Create(guest.Key, guest.Name, FormKey.Factory(guest.Face), FormKey.Factory(guest.Outfit), plugin.Find<INpcGetter>(Servant));
 
+    /// <summary>Someone who works for the household, with the temper and skills of the people of the castle.</summary>
+    public Npc Household(People.Newcomer newcomer, string name) =>
+        Create(newcomer.Key, name, Vanilla(newcomer.Face), Vanilla(newcomer.Outfit), plugin.Find<INpcGetter>(Servant));
+
     /// <summary>Adventurer who grows with the player, like the hirelings of the game.</summary>
     public Npc Adventurer(People.Newcomer newcomer, string name)
     {
