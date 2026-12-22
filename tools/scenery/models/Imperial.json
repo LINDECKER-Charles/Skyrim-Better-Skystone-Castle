@@ -1,9 +1,10 @@
 {
   "meshes\\architecture\\solitude\\clutter\\sbannerlmid01.nif": { "mount": "Ceiling" },
-  "meshes\\architecture\\solitude\\clutter\\sbannerlong01.nif": { "mount": "Ceiling" },
+  "meshes\\architecture\\solitude\\clutter\\sbannerlong01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\architecture\\solitude\\clutter\\sbannerltall01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\architecture\\solitude\\clutter\\sbigplanter01.nif": { "mount": "Stands" },
   "meshes\\architecture\\windhelm\\whheadbust1.nif": { "mount": "Wall", "front": "+X" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintcastlewallstrwin01drapery01.nif": { "mount": "Wall", "front": "-Y", "gap": 24 },
   "meshes\\bsc\\imperial\\ceiling1.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\ceiling2.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\ceiling3.nif": { "mount": "Ceiling" },
@@ -54,6 +55,7 @@
   "meshes\\clutter\\imperial\\impwallsconce02candleon01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\clutter\\statues\\statuedibella.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\seaurielsunpedestal01.nif": { "mount": "Stands" },
   "meshes\\effects\\ambient\\fxambbeamxbdustbig02.nif": { "mount": "Free" },
   "meshes\\effects\\fxwaterfallthinsheet.nif": { "mount": "Free" },
   "meshes\\landscape\\trees\\wrtempletreesapling01.nif": { "mount": "Stands" }
