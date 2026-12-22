@@ -6,6 +6,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 |---|---|
 | `tools/scenery.ps1` | Checks every interior cell that our main plugin touches |
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
+| `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records (see below) |
@@ -72,9 +73,32 @@ are problems:
 ### Dump
 
 `-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
-and every light. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
+and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
+from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
 also its base's colour, radius and flags, and the radius that its reference adds. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
+
+## The outside
+
+`Tamriel` is the name of the world around the castle, for `-Cell`, `-Skip` and `-Dump`. `Outside.cs` reads the cells (-5, -8) to (-2, -5) as the last
+plugin leaves them: the ground, the references, the ways of people. Only what stands near a piece of ours is read with its model. Walls that seal a
+room and the reach of the crosshair mean nothing there; these rules take their place (`ExteriorCheck.cs`), for the pieces of the themes only:
+
+| Problem | Meaning |
+|---|---|
+| its foot hangs over | On a slope, a fifth of the foot of a `Stands` piece has more than 24 units of air under it. Sink it or take a smaller one |
+| buried | More than 35 % of it is underground |
+| stands in | It fills a place that must stay empty: the perch of a dragon, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
+| people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes, except for a piece named by its model: name it by its record |
+| people can no longer stand at the door, or walk from one door to another | The boxes of a theme close the way |
+
+| Budget of a theme outside | Limit |
+|---|---|
+| Pieces not drawn from afar | 190, and 250,000 triangles in all |
+| Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
+| New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
+
+The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 ## What it refuses
 
