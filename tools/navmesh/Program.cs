@@ -141,10 +141,14 @@ static class NavmeshProgram
                 .Select(m => Shape.Of(m.Data)).ToList();
             var judged = scenes.Judged.SelectMany(s => scenes.Read(cell.EditorID, s)).Where(p => p.IsOurs && p.Parent != null && markers.Contains(p.Parent)).DistinctBy(p => p.Id).ToList();
             if (judged.Count == 0) continue;
-            var result = ClearanceCheck.Run(floors, judged, scenes.Read(cell.EditorID, new ThemeState.AsBuilt()), restyled);
+            var states = scenes.Judged.Where(s => s is ThemeState.Theme).Select(s => (State: s, Cuts: Cut.Among(scenes.Shown(cell.EditorID, s)).Where(c => c.Parent != null && markers.Contains(c.Parent)).ToList())).ToList();
+            var result = ClearanceCheck.Run(floors, judged, scenes.Read(cell.EditorID, new ThemeState.AsBuilt()), restyled, states.SelectMany(s => s.Cuts).Distinct().ToList());
             foreach (var line in result.Exempted) Console.WriteLine($"{cell.EditorID}: {line}");
             problems.AddRange(result.Problems.Select(p => $"{cell.EditorID}: {p}"));
-            Console.WriteLine($"{cell.EditorID}: {judged.Count} piece(s) of the themes kept clear of the castle's floor, {result.Exempted.Count} at the place of the castle's own");
+            var doors = scenes.Arrivals(cell.EditorID).Select(a => new WayMap.Place("the door", a)).ToList();
+            var posts = rooms.Posts(cell.FormKey);
+            problems.AddRange(states.SelectMany(s => ClearanceCheck.Closed(floors, s.Cuts, doors, posts).Select(p => $"{cell.EditorID}, {s.State}: {p}")));
+            Console.WriteLine($"{cell.EditorID}: {judged.Count} piece(s) of the themes kept clear of the castle's floor, {result.Exempted.Count} at the place of the castle's own, {states.Sum(s => s.Cuts.Count)} to walk around");
         }
         return problems;
     }

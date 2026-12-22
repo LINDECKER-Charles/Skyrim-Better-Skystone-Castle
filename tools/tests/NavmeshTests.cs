@@ -384,6 +384,45 @@ public class ClearanceTests
         Assert.Single(ClearanceCheck.Run([upper, Floor], [Block("000010", new(200, 200, 230), 40)], []).Problems);
     }
 
+    static readonly WayMap.Place West = new("the door", new(20, 200, 0)), East = new("the door", new(380, 200, 0));
+
+    static Cut Around(string parent, Vector3 at, Vector3 half) => new(parent, Matrix4x4.Identity, at, half);
+
+    /// <summary>The box counts for the piece it shows with, and for no other.</summary>
+    [Theory]
+    [InlineData("Element", 36, true)]
+    [InlineData("Another", 36, false)]
+    [InlineData("Element", 10, false)] // Narrower than the piece.
+    public void A_piece_that_people_walk_around_passes(string parent, float half, bool passes)
+    {
+        var piece = Block("000010", new(200, 200, 0), 200) with { Parent = "Element" };
+        Assert.Equal(passes, ClearanceCheck.Run([Floor], [piece], [], null, [Around(parent, new(200, 200, 90), new(half, half, 120))]).Problems.Count == 0);
+    }
+
+    [Fact]
+    public void A_box_with_room_around_it_closes_nothing() =>
+        Assert.Empty(ClearanceCheck.Closed([Floor], [Around("Element", new(200, 40, 90), new(20, 20, 120))], [West, East], []));
+
+    [Fact]
+    public void A_box_beside_a_door_or_a_post_is_reported()
+    {
+        var cuts = new[] { Around("Element", new(200, 40, 90), new(20, 20, 120)) };
+        Assert.Contains("a piece stands 80 units from Anvil at (200, 140, 0): leave 160", ClearanceCheck.Closed([Floor], cuts, [], [new("Anvil", new(200, 140, 0))]));
+        // On the floor above.
+        Assert.Empty(ClearanceCheck.Closed([Floor], cuts, [], [new("Anvil", new(200, 140, 400))]));
+    }
+
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(60, null)]
+    [InlineData(150, "on a way 160 wide")]
+    [InlineData(200, "people can no longer walk from the door at (20, 200, 0) to the door at (380, 200, 0)")]
+    public void Boxes_leave_a_wide_way_between_the_doors(float half, string problem)
+    {
+        var problems = ClearanceCheck.Closed([Floor], half == 0 ? [] : [Around("Element", new(200, half == 200 ? 200 : 100, 90), new(10, half, 120))], [West, East], []).ToList();
+        if (problem == null) Assert.DoesNotContain(problems, p => p.Contains("no longer")); else Assert.Contains(problems, p => p.Contains(problem));
+    }
+
     /// A floor piece that only theme 2 shows still stands in one of our rooms: the floor goes round it.
     [Fact]
     public void A_floor_piece_of_another_theme_cuts_the_mesh_of_our_room()
