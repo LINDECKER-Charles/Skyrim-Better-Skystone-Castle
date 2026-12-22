@@ -37,9 +37,9 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
         return mesh.Parts.Where(p => !p.IsGlow && Keeps(part, p.Name)).SelectMany(p => p.Corners).ToList();
     }
 
-    /// <summary>Blood is drawn on weapons that have just hit something.</summary>
+    /// <summary>Blood is drawn on weapons that have just hit something. The Bloodskal Blade is named after it.</summary>
     public static bool Keeps(Part part, string shape) =>
-        !shape.Contains("Blood", StringComparison.OrdinalIgnoreCase) && part.Without?.Any(w => shape.StartsWith(w, StringComparison.OrdinalIgnoreCase)) != true;
+        !shape.Replace("BloodSword", "").Contains("Blood", StringComparison.OrdinalIgnoreCase) && part.Without?.Any(w => shape.StartsWith(w, StringComparison.OrdinalIgnoreCase)) != true;
 
     /// Height of the underside of a piece that falls from above onto the others. Both ways, so that a rim is not missed between two corners.
     static float Landing(IReadOnlyList<Vector3> piece, float low, IReadOnlyList<IReadOnlyList<Vector3>> below)

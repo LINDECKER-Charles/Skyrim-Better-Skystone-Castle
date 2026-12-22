@@ -14,7 +14,7 @@ public class UniquePackerTests
     [Fact]
     public void Everything_has_a_place_inside_its_bay_and_apart_from_the_rest()
     {
-        Bay wall = new("w", "wall", "men", [1000, 0, 0], [256, 24, 260], East), table = new("t", "case", "men", [0, 0, 80], [110, 44, 40]);
+        Bay wall = new("w", "wall", "men", [1000, 0, 0], [256, 24, 230], East, 30), table = new("t", "case", "men", [0, 0, 80], [110, 44, 40]);
         var lots = Enumerable.Range(0, 9).Select(i => Arm($"sword{i}", 20, 80 + i)).Concat(Enumerable.Range(0, 12).Select(i => Small($"ring{i}", 8))).ToList();
         var result = UniquePacker.Fill([wall, table], lots);
         Assert.Empty(result.Left);
@@ -55,6 +55,15 @@ public class UniquePackerTests
     }
 
     /// <summary>A few things spread over the walls: none is crammed while the next one is empty.</summary>
+    /// <summary>A place that names an item is for it alone, even when something else could stand there.</summary>
+    [Fact]
+    public void A_place_keeps_what_it_names()
+    {
+        var relics = new[] { Arm("first", 20, 80, tier: 1), Arm("second", 20, 80, tier: 1) };
+        var result = UniquePacker.Fill([new("n", "niche", "men", [0, 0, 0], [80, 40, 160]), new("m", "niche", "men", [200, 0, 0], [80, 40, 100], Holds: ["second"])], relics);
+        Assert.Equal([("first", "n"), ("second", "m")], result.Placed.Select(p => (p.Item.Key, p.Bay)).Order());
+    }
+
     [Fact]
     public void Two_walls_share_what_there_is()
     {

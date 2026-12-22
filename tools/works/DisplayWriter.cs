@@ -15,8 +15,11 @@ sealed class DisplayWriter
 
     static readonly FormKey Heading = GoodsFactory.Vanilla("000034");
 
-    /// Shield in the middle, a weapon on each side.
-    static readonly (string Part, string Base)[] PlaqueParts = [("shield", "0E49CA:Skyrim.esm"), ("left", "0E49C8:Skyrim.esm"), ("right", "0E49CC:Skyrim.esm")];
+    /// <summary>Shield in the middle, a weapon on each side.</summary>
+    public static readonly (string Part, string Base)[] PlaqueParts = [("shield", "0E49CA:Skyrim.esm"), ("left", "0E49C8:Skyrim.esm"), ("right", "0E49CC:Skyrim.esm")];
+
+    /// <summary>The only case of the game that holds no rack.</summary>
+    public const string FlatCase = "0C5892:Skyrim.esm";
 
     /// The rack inside each kind of glass case, at the very same place.
     static readonly Dictionary<string, string> CaseRacks = new() { ["0C5891:Skyrim.esm"] = "0E946E:Skyrim.esm", ["0C5893:Skyrim.esm"] = "0D505B:Skyrim.esm" };

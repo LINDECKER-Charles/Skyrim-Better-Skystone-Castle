@@ -12,8 +12,8 @@ sealed class UniquePacker
     const float Gap = 6, RowGap = 8;
     /// Between the back of a piece and the wall: no two faces share a plane.
     const float OffWall = 0.5f;
-    /// Where the lowest row of a wall starts, unless the bay says so.
-    const float FromFloor = 30;
+    /// How much further than the depth of a wall a piece may stand out: nothing is in front of it.
+    const float StandsOut = 10;
     const string Stand = "stand", Wall = "wall", Case = "case", Shelf = "shelf", Niche = "niche", Pedestal = "pedestal";
 
     /// <summary>What a bay may ask for, beside a family, an origin, a suit or an item by its name.</summary>
@@ -32,15 +32,17 @@ sealed class UniquePacker
         public string Kind => given.Kind;
         public string Key => given.Key;
         public float Wide => given.Size[0];
-        public float Deep => given.Size[1];
+        public float Deep => given.Size[1] + (given.Kind == Wall ? StandsOut : 0);
         public float High => given.Size[2];
-        public float From => given.From > 0 ? given.From : FromFloor;
+        public float From => given.From;
         public Matrix4x4 Turn { get; } = Piece.Rotation(0, 0, (given.Turn?[2] ?? 0) * Geometry.Degree);
         public Vector3 InRoom(Vector3 at) => Vector3.Transform(at, Turn) + new Vector3(given.At[0], given.At[1], given.At[2]);
 
         /// <summary>Its fixed places. One, in its middle, when it is made for one thing.</summary>
         public IReadOnlyList<Vector3> Spots { get; } = given.Spots is { Length: > 0 } spots ? spots.Select(s => new Vector3(s[0], s[1], s[2])).ToList()
             : given.Kind is Niche or Pedestal or Stand ? [new(0, -given.Size[1] / 2, 0)] : [];
+
+        public bool Names(Lot lot) => given.Holds?.Contains(lot.Pieces[0].Item.Key) == true;
 
         /// <summary>0 for what was made for this lot, 1 for what asks for nothing, 2 for what waits for something else.</summary>
         public int Rank(Lot lot)
@@ -94,16 +96,21 @@ sealed class UniquePacker
         var rows = bays.Where(b => b.Spots.Count == 0).Select(b => new Rows(b, load)).ToList();
         // The great ones choose first, then the big ones: a small piece fits in what is left.
         foreach (var lot in lots.OrderBy(l => l.IsSuit ? 0 : l.Tier == 1 ? 1 : 2).ThenBy(l => Array.IndexOf(Order, l.Pieces[0].Item.Family)).ThenByDescending(Tallest))
-            if (!(lot.IsSuit ? Alone(lot, Stand) : lot.Tier == 1 ? Alone(lot, Niche, Pedestal) || InRow(lot) || Alone(lot, Wall, Case, Shelf) : Alone(lot, Wall, Case, Shelf) || InRow(lot)))
+            if (!(lot.IsSuit ? Alone(lot, Stand) : lot.Tier == 1 ? Named(lot) || Alone(lot, Niche, Pedestal) || InRow(lot) || Alone(lot, Wall, Case, Shelf) : Named(lot) || Alone(lot, Wall, Case, Shelf) || InRow(lot)))
                 left.Add(lot);
         // What found no row may still stand alone, once the great relics have chosen.
         left.RemoveAll(lot => !lot.IsSuit && Alone(lot, Niche, Pedestal));
         foreach (var bay in rows) placed.AddRange(bay.Place());
         return this;
 
-        bool Alone(Lot lot, params string[] kinds)
+        // A place that names the item keeps it, whatever kind of place it is.
+        bool Named(Lot lot) => Into(lot, s => s.Bay.Names(lot));
+
+        bool Alone(Lot lot, params string[] kinds) => Into(lot, s => kinds.Contains(s.Bay.Kind));
+
+        bool Into(Lot lot, Func<Single, bool> wanted)
         {
-            var place = singles.Where(s => !s.Taken && kinds.Contains(s.Bay.Kind) && s.HoldOf(lot) != null).OrderBy(s => s.Bay.Rank(lot)).ThenBy(s => s.Bay.High).FirstOrDefault();
+            var place = singles.Where(s => !s.Taken && wanted(s) && s.HoldOf(lot) != null).OrderBy(s => s.Bay.Rank(lot)).ThenBy(s => s.Bay.High).FirstOrDefault();
             if (place != null) placed.AddRange(place.Put(lot));
             return place != null;
         }
@@ -150,7 +157,7 @@ sealed class UniquePacker
             var hold = HoldOf(lot).Value;
             var pieces = lot.In(hold);
             var size = BoxOf(pieces) is var (low, high) ? high - low : default;
-            return PutAt(Bay, pieces, hold == Hold.Hangs ? new(at.X, -OffWall - size.Y / 2, (at.Z > 0 ? at.Z : Bay.High / 2) - size.Z / 2) : at);
+            return PutAt(Bay, pieces, hold == Hold.Hangs ? new(at.X, -OffWall - size.Y / 2, (at.Z > 0 ? at.Z : Bay.From + Bay.High / 2) - size.Z / 2) : at);
         }
     }
 
@@ -163,7 +170,7 @@ sealed class UniquePacker
         public Bay Bay { get; } = bay;
         bool Hangs => Bay.Kind == Wall;
         float Start => Hangs ? Bay.From : 0;
-        float Room => (Hangs ? Bay.High - Start : Bay.Deep) - rows.Sum(r => r.Across + RowGap);
+        float Room => (Hangs ? Bay.High : Bay.Deep) - rows.Sum(r => r.Across + RowGap);
 
         Vector3 SizeOf(Lot lot) => BoxOf(lot.In(Hangs ? Hold.Hangs : Hold.Lies)) is var (low, high) ? high - low : default;
 
