@@ -54,6 +54,7 @@ static class NavmeshProgram
     {
         var (mod, writer, _) = Generate(gameData, castleFile, ours, plugin, keyFile, others);
         var problems = writer.Problems.ToList();
+        problems.AddRange(Clearance(mod, writer.Castle, writer.Rooms));
         var (was, now) = (Records(SkyrimMod.CreateFromBinary(plugin, Release)), Records(mod));
         problems.AddRange(now.Keys.Except(was.Keys).Select(k => $"{k} is missing"));
         problems.AddRange(was.Keys.Except(now.Keys).Select(k => $"{k} should no longer be there"));
@@ -119,6 +120,29 @@ static class NavmeshProgram
             Console.WriteLine($"{missing}: not given, the floor goes through its pieces");
         var meshes = new MeshReader(new GameFiles([.. masterFiles, plugin, .. patchFiles], ours));
         return (mod, masters[GameMasters.Length], new RoomReader(all, meshes), masters.Select(m => m.ModKey).ToList());
+    }
+
+    /// <summary>The pieces that the elements of the themes bring into the cells of the castle, against the castle's own meshes.</summary>
+    static IEnumerable<string> Clearance(ISkyrimModGetter mod, ISkyrimModGetter castle, RoomReader rooms)
+    {
+        var scenes = rooms.Scenes;
+        if (!scenes.Themes.HasThemes) return [];
+        var problems = new List<string>();
+        var markers = SceneReader.Parents(scenes.ElementMarkers.Keys);
+        var castleCells = castle.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).ToDictionary(c => c.FormKey);
+        foreach (var cell in mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => castleCells.ContainsKey(c.FormKey)).OrderBy(c => c.EditorID, StringComparer.Ordinal))
+        {
+            var ourMeshes = cell.NavigationMeshes.ToDictionary(m => m.FormKey);
+            var floors = castleCells[cell.FormKey].NavigationMeshes.Select(m => ourMeshes.GetValueOrDefault(m.FormKey) ?? m).Concat(ourMeshes.Values.Where(m => m.FormKey.ModKey == mod.ModKey))
+                .Select(m => Shape.Of(m.Data)).ToList();
+            var judged = scenes.Judged.SelectMany(s => scenes.Read(cell.EditorID, s)).Where(p => p.IsOurs && p.Parent != null && markers.Contains(p.Parent)).DistinctBy(p => p.Id).ToList();
+            if (judged.Count == 0) continue;
+            var result = ClearanceCheck.Run(floors, judged, scenes.Read(cell.EditorID, new ThemeState.AsBuilt()));
+            foreach (var line in result.Exempted) Console.WriteLine($"{cell.EditorID}: {line}");
+            problems.AddRange(result.Problems.Select(p => $"{cell.EditorID}: {p}"));
+            Console.WriteLine($"{cell.EditorID}: {judged.Count} piece(s) of the themes kept clear of the castle's floor, {result.Exempted.Count} at the place of the castle's own");
+        }
+        return problems;
     }
 
     static ISkyrimModGetter Open(string file) => SkyrimMod.CreateFromBinaryOverlay(file, Release);

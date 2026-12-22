@@ -19,6 +19,7 @@ public partial class SceneryTests
         [Chandelier] = new(Mount.Ceiling),
         [Flame] = new(Mount.Free),
         [Banner] = new(Mount.Wall, "-Y", Gap: 24),
+        [Bone] = new(Mount.Hung, Up: null),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -29,6 +30,7 @@ public partial class SceneryTests
         [Chandelier] = Block(new(-30, -30, -80), new(30, 30, 0)),
         [Flame] = Block(new(-5, -5, 0), new(5, 5, 10)),
         [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
+        [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
@@ -176,11 +178,22 @@ public partial class SceneryTests
         Assert.Contains("cannot be used", Assert.Single(Reach(shelf with { Mesh = shelf.Mesh with { Collision = Array.Empty<Vector3>() } })));
     }
 
-    [Fact]
-    public void Every_reviewed_model_reads_as_a_sound_line()
+    /// models.json and each file of the models folder beside it, by their own author.
+    public static TheoryData<string> ModelFiles()
     {
-        var file = Path.Combine(Repository.Tools, "scenery", "models.json");
-        var reviews = Reviews.Load(file);
+        var folder = Path.Combine(Repository.Tools, "scenery");
+        var files = new TheoryData<string> { "models.json" };
+        if (Directory.Exists(Path.Combine(folder, Reviews.Folder)))
+            foreach (var file in Directory.GetFiles(Path.Combine(folder, Reviews.Folder), "*.json").Order(StringComparer.Ordinal)) files.Add(Path.GetRelativePath(folder, file));
+        return files;
+    }
+
+    [Theory]
+    [MemberData(nameof(ModelFiles))]
+    public void Every_reviewed_model_reads_as_a_sound_line(string name)
+    {
+        var file = Path.Combine(Repository.Tools, "scenery", name);
+        var reviews = Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"));
         using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
         var names = json.RootElement.EnumerateObject().Select(p => p.Name).ToList();
         Assert.Equal(names.Distinct(), names);

@@ -15,7 +15,8 @@
     File of the FormIDs, tools/works/formkeys.json by default.
 
 .PARAMETER Check
-    Changes nothing: fails when the meshes of the plugin are wrong, or no longer the ones of its rooms.
+    Changes nothing: fails when the meshes of the plugin are wrong, or no longer the ones of its rooms, or when a piece of the decoration
+    themes stands where the people of a castle cell walk (see tools/navmesh/README.md).
 
 .PARAMETER Picture
     Changes nothing: draws each room from above with its meshes, as PNG files in this folder.

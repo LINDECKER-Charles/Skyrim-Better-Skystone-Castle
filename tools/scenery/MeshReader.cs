@@ -13,6 +13,9 @@ sealed class MeshReader
 
     public MeshReader(GameFiles files) => this.files = files;
 
+    /// <summary>Models already read, by their path as <see cref="GameFiles.ModelPath"/> writes it: made-up rooms. Any other is missing.</summary>
+    public MeshReader(IReadOnlyDictionary<string, Mesh> models) : this(new GameFiles([])) => known = new(models);
+
     /// <returns>An empty mesh when the file is missing or shows nothing.</returns>
     public Mesh this[string path]
     {

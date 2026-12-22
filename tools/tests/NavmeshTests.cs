@@ -287,3 +287,105 @@ public class NavmeshFloorTests
         return mod;
     }
 }
+
+/// <summary>The pieces of the themes: in our rooms, the floor goes round them in any theme; in the castle's, they keep out of the way of the
+/// people who walk on its own meshes.</summary>
+public class ClearanceTests
+{
+    /// A floor of 400 by 400 at height 0, two triangles.
+    static readonly Shape Floor = new([new(0, 0, 0), new(400, 0, 0), new(400, 400, 0), new(0, 400, 0)], [new(0, 1, 2), new(0, 2, 3)], []);
+
+    static Piece Block(string id, Vector3 at, float height, bool isOurs = true)
+    {
+        var corners = Solid.Box(new(-20, -20, 0), new(20, 20, height)).ToArray();
+        return new(id, "block", @"meshes\block.nif", new(Array.Empty<MeshPart>(), corners), at, Matrix4x4.Identity, 1, isOurs, false, false);
+    }
+
+    static ClearanceCheck.Result Run(Piece piece, params Piece[] castle) => ClearanceCheck.Run([Floor], [piece], castle);
+
+    [Theory]
+    [InlineData(100, true)]
+    [InlineData(300, false)]
+    [InlineData(0, true)] // Stands on the floor, and rises into the band.
+    public void A_piece_in_the_height_of_a_body_above_a_walkable_triangle_is_reported(float height, bool reported)
+    {
+        var problems = Run(Block("000010", new(200, 200, height), 40)).Problems;
+        if (reported) Assert.Contains("stands where the people of the castle walk", Assert.Single(problems)); else Assert.Empty(problems);
+    }
+
+    [Fact]
+    public void A_pillar_through_the_whole_band_is_reported() => Assert.Single(Run(Block("000010", new(200, 200, 0), 400)).Problems);
+
+    /// The collision of a model, cut into strips, does not tell which side faces out: the check does not ask.
+    [Theory]
+    [InlineData(300, false)]
+    [InlineData(0, true)]
+    public void Faces_turned_inward_change_nothing(float height, bool reported)
+    {
+        var block = Block("000010", new(200, 200, height), 400);
+        var inward = block.Mesh.Collision.Chunk(3).SelectMany(t => new[] { t[0], t[2], t[1] }).ToArray();
+        Assert.Equal(reported, Run(block with { Mesh = new(Array.Empty<MeshPart>(), inward) }).Problems.Count == 1);
+    }
+
+    [Fact]
+    public void A_rug_passes() => Assert.Empty(Run(Block("000010", new(200, 200, 0), 4)).Problems);
+
+    [Fact]
+    public void A_piece_beside_the_mesh_passes() => Assert.Empty(Run(Block("000010", new(600, 200, 100), 40)).Problems);
+
+    [Fact]
+    public void A_piece_without_collision_passes() =>
+        Assert.Empty(Run(Block("000010", new(200, 200, 100), 40) with { Mesh = new(Array.Empty<MeshPart>(), Array.Empty<Vector3>()) }).Problems);
+
+    /// Lazz's post stands in the band: a copy of it at its place, a restyle, passes; the same copy 40 units away does not.
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(40, false)]
+    public void A_copy_at_a_piece_of_the_castle_that_stands_in_the_way_passes(float away, bool passes)
+    {
+        var post = Block("000001", new(100, 100, 0), 200, isOurs: false);
+        var result = Run(Block("000010", new(100 + away, 100, 0), 180), post);
+        Assert.Equal(passes, result.Problems.Count == 0);
+        Assert.Equal(passes ? 1 : 0, result.Exempted.Count);
+        if (passes) Assert.Contains("000001", Assert.Single(result.Exempted));
+    }
+
+    [Theory]
+    [InlineData(10, 30, true)] // Near its origin, within its column.
+    [InlineData(10, 120, false)] // Near its origin, wider than its column.
+    public void A_new_piece_at_the_anchor_of_the_castle_passes_inside_its_column(float away, float width, bool passes)
+    {
+        var post = Block("000001", new(100, 100, 0), 200, isOurs: false) with
+        {
+            Mesh = new(Array.Empty<MeshPart>(), Solid.Box(new(-40, -40, 0), new(40, 40, 200)).ToArray()),
+        };
+        var banner = Block("000010", new(100 + away, 100, 0), 40) with { Mesh = new(Array.Empty<MeshPart>(), Solid.Box(new(-width / 2, -10, 100), new(width / 2, 10, 140)).ToArray()) };
+        Assert.Equal(passes, Run(banner, post).Problems.Count == 0);
+    }
+
+    [Fact]
+    public void Floors_over_one_another_are_each_looked_at()
+    {
+        var upper = new Shape([new(0, 0, 400), new(400, 0, 400), new(400, 400, 400), new(0, 400, 400)], [new(0, 1, 2), new(0, 2, 3)], []);
+        // 300 above the lower floor, 100 below the upper one: only the lower floor sees it.
+        Assert.Single(ClearanceCheck.Run([upper, Floor], [Block("000010", new(200, 200, 230), 40)], []).Problems);
+    }
+
+    /// A floor piece that only theme 2 shows still stands in one of our rooms: the floor goes round it.
+    [Fact]
+    public void A_floor_piece_of_another_theme_cuts_the_mesh_of_our_room()
+    {
+        var room = new ThemedRoom();
+        var table = room.Block("table", new(-60, -60, 0), new(60, 60, 100));
+        var (hunters, imperial) = (room.Element("Hunters", 1, "Rug"), room.Element("Imperial", 2, "Desk"));
+        room.Place(table, new(0, 0, 0), imperial.Marker);
+        room.Theme("Hunters", 1, hunters.Reference);
+        room.Theme("Imperial", 2, imperial.Reference);
+        room.Controller();
+        var read = new RoomReader([room.Mod], new MeshReader(new Dictionary<string, Mesh>
+        {
+            [ThemedRoom.Path("table")] = ThemedRoom.Mesh(Solid.Box(new(-60, -60, 0), new(60, 60, 100)).ToArray()),
+        })).Read(ThemedRoom.Cell, room.CellKey);
+        Assert.Equal(12 * 3, read.Things.Count);
+    }
+}

@@ -16,6 +16,9 @@ sealed class Space
 
     readonly Face[] faces;
     readonly List<Node> nodes = new();
+    /// A space made from another: the owners it hides, and what it adds on top.
+    readonly Space under, added;
+    readonly IReadOnlySet<int> hidden;
 
     /// <param name="pieces">Corners, three per triangle, and the number that a hit reports.</param>
     public Space(IEnumerable<(int Owner, IReadOnlyList<Vector3> Corners)> pieces)
@@ -24,11 +27,30 @@ sealed class Space
         if (faces.Length > 0) Split(0, faces.Length);
     }
 
+    Space(Space under, Space added, IReadOnlySet<int> hidden) => (faces, this.under, this.added, this.hidden) = ([], under, added, hidden);
+
+    /// <summary>This space with some owners hidden and other pieces added, without sorting its triangles again: one room seen in several states.</summary>
+    /// <param name="added">Their owners must differ from those of this space.</param>
+    public Space With(IEnumerable<(int Owner, IReadOnlyList<Vector3> Corners)> added, IReadOnlySet<int> hidden) =>
+        under == null ? new(this, new Space(added), hidden) : throw new InvalidOperationException("a space is made from one that was sorted, not from another made one");
+
     /// <summary>First face on the way.</summary>
     /// <param name="ignored">Owner to look through.</param>
     /// <returns>Infinity when nothing is met before the limit. IsBehind tells that the face looks the other way, as seen from inside a piece.</returns>
     public (float Distance, int Owner, bool IsBehind) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
     {
+        if (under != null)
+        {
+            var top = added.Cast(from, direction, limit, ignored);
+            var below = under.Cast(from, direction, MathF.Min(limit, top.Distance), ignored, hidden);
+            return below.Owner >= 0 ? below : top;
+        }
+        return Cast(from, direction, limit, ignored, null);
+    }
+
+    (float Distance, int Owner, bool IsBehind) Cast(Vector3 from, Vector3 direction, float limit, int ignored, IReadOnlySet<int> skipped)
+    {
+        if (under != null) throw new InvalidOperationException("a space made from another one is cast through its own Cast");
         (float best, int met) = (limit, -1);
         if (faces.Length == 0) return (float.PositiveInfinity, -1, false);
         var inverse = new Vector3(1 / direction.X, 1 / direction.Y, 1 / direction.Z);
@@ -47,7 +69,7 @@ sealed class Space
                 continue;
             }
             for (int i = node.First; i < node.First + node.Count; i++)
-                if (faces[i].Owner != ignored && Meet(faces[i], from, direction) is var distance && distance < best) (best, met) = (distance, i);
+                if (faces[i].Owner != ignored && skipped?.Contains(faces[i].Owner) != true && Meet(faces[i], from, direction) is var distance && distance < best) (best, met) = (distance, i);
         }
         return met < 0 ? (float.PositiveInfinity, -1, false) : (best, faces[met].Owner, Vector3.Dot(faces[met].Normal, direction) > 0);
     }

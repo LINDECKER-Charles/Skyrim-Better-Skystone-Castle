@@ -17,5 +17,6 @@
     <InternalsVisibleTo Include="navmesh" />
     <InternalsVisibleTo Include="tests" />
     <None Update="models.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="models\*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="models" />
   </ItemGroup>
 </Project>

@@ -38,22 +38,26 @@ sealed class ReachCheck
     /// <param name="bought">The same room, with everything bought.</param>
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
     /// <param name="layers">The layers that the crosshair meets.</param>
-    public static IEnumerable<string> Problems(IReadOnlyList<Piece> newGame, IReadOnlyList<Piece> bought, IReadOnlyList<Vector3> arrivals, CollisionLayers layers = null)
+    /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
+    public static IEnumerable<string> Problems(IReadOnlyList<Piece> newGame, IReadOnlyList<Piece> bought, IReadOnlyList<Vector3> arrivals, CollisionLayers layers = null, Func<Piece, bool> judged = null)
     {
         // Behind the boards of a section that is not built yet, a piece waits for the purchase.
         var waiting = bought.Select(p => $"{p}: {Beyond}").ToHashSet();
-        return new ReachCheck(newGame, bought, layers).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought, layers: layers).Problems(arrivals));
+        return new ReachCheck(newGame, bought, layers).Problems(arrivals, judged).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought, layers: layers).Problems(arrivals, judged));
     }
 
     /// <summary>Every place where the player can stand, walking from the doors of the room.</summary>
     public IReadOnlyList<Vector3> Standing(IReadOnlyList<Vector3> arrivals) => Walk(arrivals);
 
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
-    public IEnumerable<string> Problems(IReadOnlyList<Vector3> arrivals)
+    /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
+    public IEnumerable<string> Problems(IReadOnlyList<Vector3> arrivals, Func<Piece, bool> judged = null)
     {
+        var asked = pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsUsed && judged?.Invoke(p.Piece) != false).ToList();
+        if (asked.Count == 0 && judged != null) return [];
         var walked = Walk(arrivals);
         if (walked.Count == 0) return new[] { "the player cannot walk from any of its doors" };
-        return pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsUsed).AsParallel().AsOrdered()
+        return asked.AsParallel().AsOrdered()
             .Select(p => Problem(p.Index, walked) is { } problem ? $"{p.Piece}: {problem}" : null).Where(p => p != null).ToList();
     }
 

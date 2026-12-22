@@ -10,7 +10,8 @@ Une position « logique » ne prouve rien : l'avant d'un modèle, son origine et
 ## Boucle
 
 1. Construire le plugin (`tools/build.ps1`) ou travailler sur `work/Data`.
-2. `tools/scenery.ps1 -Cell <EditorID de la cellule>` (20 s environ). Objectif : **0 problème**.
+2. `tools/scenery.ps1 -Cell <EditorID de la cellule>` (20 s environ). Objectif : **0 problème**. La salle est jugée dans chaque état des
+   thèmes de décoration (château nu, chaque thème entier, chaque élément seul) ; `-ThemesOnly` ne juge que les pièces des thèmes.
 3. Corriger la pose, pas le contrôle. Un signalement qui paraît faux se vérifie sur une image avant toute exception.
 4. `tools/test.ps1`, qui rejoue le contrôle sur toutes les salles.
 
@@ -22,6 +23,7 @@ Une position « logique » ne prouve rien : l'avant d'un modèle, son origine et
 | shows its back | Avant supposé à tort | Tourner de 180° autour de z |
 | hangs in the air | Mur en retrait de sa plinthe, ou arc qui dépasse | Mesurer le mur à cette hauteur, reculer la pièce |
 | floats | Origine du modèle décalée, support retiré | Poser d'après les bornes du modèle, pas d'après son origine |
+| hangs in the air: nothing of its own holds it | Pièce `Hung` qui ne touche rien de son élément tenu par le plafond | La rapprocher de sa chaîne, ou de la pièce `Ceiling` du même marqueur |
 | out of reach | Obstacle, ou collision pleine d'un sol ou d'un mur | Regarder la colonne de collision des pièces de la salle |
 | cannot be used | Modèle sans collision | Changer de modèle |
 
@@ -30,7 +32,10 @@ Une position « logique » ne prouve rien : l'avant d'un modèle, son origine et
 1. Écrire son chemin (`meshes\...\x.nif`) dans un fichier texte de `work/`.
 2. `tools/scenery.ps1 -Sheet work\modeles.txt -Picture work\modeles.png`, puis regarder l'image.
 3. Colonnes : vu depuis -Y, +X, +Y, -X, du dessus, du dessous, puis la collision. L'avant est l'axe de la colonne où l'on voit la face destinée au visiteur.
-4. Ajouter la ligne dans `tools/scenery/models.json` (ordre alphabétique ; champs décrits dans `tools/scenery/README.md`).
+4. Ajouter la ligne dans `tools/scenery/models.json` (ordre alphabétique ; champs décrits dans `tools/scenery/README.md`). Un modèle d'un
+   thème de décoration va dans `tools/scenery/models/<Thème>.json` (`Hunters`, `Imperial`, `Dwemer`), ceux de la salle d'exposition dans
+   `tools/scenery/models/framework.json` : chaque auteur n'écrit que son fichier. Un même modèle dans deux fichiers doit y avoir la même ligne.
+   Ce qui pend d'une autre pièce du même élément (os sur sa chaîne) prend la monture `Hung`.
 
 ## Pièges déjà rencontrés
 
