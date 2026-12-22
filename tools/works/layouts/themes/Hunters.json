@@ -1351,7 +1351,7 @@
       "key": "Courtyard",
       "title": "Dragon court",
       "price": 6000,
-      "text": "A claw of tusks holds a fire over the fountain, between two tapestries of the hunt.",
+      "text": "A claw of tusks holds a fire over the fountain, before a tapestry of the hunt on the keep.",
       "pieces": [
         {"key": "courtyardRib1", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-11972.1, -25842.9, -4727.8], "turn": [-179.39, -3.86, -166.78], "scale": 0.554},
         {"key": "courtyardRib2", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-12120, -25769, -4727.8], "turn": [176.96, -2.45, -106.7], "scale": 0.554},
@@ -1360,8 +1360,7 @@
         {"key": "courtyardRib5", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-12100, -26099, -4727.8], "turn": [-176.96, 2.45, 73.3], "scale": 0.554},
         {"key": "courtyardRib6", "zone": "Courtyard", "base": "0BBB1A:Skyrim.esm", "at": [-11962.2, -26007.9, -4727.8], "turn": [-176.36, -1.4, 133.19], "scale": 0.554},
         {"key": "courtyardFlame1", "zone": "Courtyard", "base": "0CD823:Skyrim.esm", "at": [-12110, -25934, -5112], "scale": 2.6},
-        {"key": "courtyardTapestry1", "zone": "Skyline", "base": "0E9D70:Skyrim.esm", "at": [-12440, -26706, -4090], "turn": [0, 0, 90], "scale": 0.62},
-        {"key": "courtyardTapestry2", "zone": "Skyline", "base": "0E9D70:Skyrim.esm", "at": [-11780, -26706, -4090], "turn": [0, 0, 90], "scale": 0.62},
+        {"key": "courtyardTapestry1", "zone": "Skyline", "base": "0E9D70:Skyrim.esm", "at": [-12110, -26705, -4228], "turn": [0, 0, 90], "scale": 0.8},
         {"key": "courtyardLight1", "zone": "Courtyard", "base": "0BBAE5:Skyrim.esm", "at": [-12110, -25934, -4912], "radius": -256},
         {"key": "courtyardLight2", "zone": "Courtyard", "base": "0AF8BA:Skyrim.esm", "at": [-12110, -26350, -4400]},
         {"key": "courtyardSmoke1", "zone": "Courtyard", "base": "01643A:Skyrim.esm", "at": [-12110, -25934, -4700], "scale": 1.5},
