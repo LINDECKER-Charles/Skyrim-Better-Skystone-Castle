@@ -19,7 +19,10 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
     static readonly P3Float PoolMiddle = new(-1, -3660, -357.5f), PoolWater = new(1496, 784, 175);
 
     /// Between the water and the floor around it.
-    const float Brim = -258;
+    const float Brim = -264;
+
+    /// <summary>00SkystoneLocation, the location of every room of the castle, and of its grounds.</summary>
+    static readonly FormKey Castle = FormKey.Factory("3EEDE1:SkystoneCastle.esp");
 
     static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
 
@@ -51,6 +54,6 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
         alias.ForcedReference.SetTo(Player);
         quest.Aliases.Add(alias);
         Scripts.AttachToAlias(quest, alias.ID, "BSC_BathPeople", Scripts.Of("Pools", plugin.FormList("Baths", "BSC_Baths", Pools)),
-            Scripts.Of("CastleSpell", CastleSpell), Scripts.Of("CastleEffect", CastleEffect));
+            Scripts.Of("CastleSpell", CastleSpell), Scripts.Of("CastleEffect", CastleEffect), Scripts.Of("Castle", Castle));
     }
 }

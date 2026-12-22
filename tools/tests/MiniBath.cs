@@ -51,6 +51,7 @@ sealed class MiniBath
         var water = new Activator(Id(0x000944), Release) { EditorID = "Water", ObjectBounds = PluginBuilder.Bounds(-100, -100, 0, 100, 100, 0) };
         water.WaterType.SetTo(Id(0x000945));
         castle.Activators.Add(water);
+        castle.Locations.Add(new Location(Id(0x000946), Release) { EditorID = "CastleLocation" });
         castle.Waters.Add(new Water(Id(0x000945), Release) { EditorID = "Clear" });
 
         Pool = Place(0x000950, water.FormKey, default, Persistent);
@@ -76,7 +77,7 @@ sealed class MiniBath
         Quest.Aliases.Add(alias);
         var pools = plugin.FormList("Baths", "BSC_Baths", [Pool.FormKey]);
         Pools = main.FormLists[pools];
-        Scripts.AttachToAlias(Quest, 0, "BSC_BathPeople", Scripts.Of("Pools", pools), Scripts.Of("CastleSpell", spell), Scripts.Of("CastleEffect", effect));
+        Scripts.AttachToAlias(Quest, 0, "BSC_BathPeople", Scripts.Of("Pools", pools), Scripts.Of("CastleSpell", spell), Scripts.Of("CastleEffect", effect), Scripts.Of("Castle", Id(0x000946)));
     }
 
     /// <summary>Takes the water out of the second pool with its triggers: the one of the castle in our plugin, the one of the other mod in a patch.</summary>
