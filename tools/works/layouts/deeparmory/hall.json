@@ -1,0 +1,28 @@
+{
+  "pieces": [
+    {"key": "light:hall:w:n", "base": "088238:Skyrim.esm", "at": [-760, -547, -135], "radius": 344},
+    {"key": "sconce:low:w:0", "base": "07EA40:Skyrim.esm", "at": [-941.0, -1307.0, -190], "turn": [0, 0, 180], "scale": 1.15},
+    {"key": "sconce:low:w:512", "base": "07EA40:Skyrim.esm", "at": [-941.0, -795.0, -190], "turn": [0, 0, 180], "scale": 1.15},
+    {"key": "arch:plinth:w", "base": "0028A6:Dawnguard.esm", "at": [-395, -435, -315], "scale": 0.6},
+    {"key": "arch:gargoyle:w", "base": "013B85:Dawnguard.esm", "at": [-395, -435, -302], "turn": [0, 0, 180], "scale": 1.1},
+    {"key": "arch:sconce:w", "base": "07EA40:Skyrim.esm", "at": [-330.0, -343.0, -175], "turn": [0, 0, 270], "scale": 1.15},
+    {"key": "light:arch:w", "base": "088252:Skyrim.esm", "at": [-360, -477, -135], "radius": 304},
+    {"key": "light:hall:e:n", "base": "088238:Skyrim.esm", "at": [760, -547, -135], "radius": 344},
+    {"key": "sconce:low:e:0", "base": "07EA40:Skyrim.esm", "at": [941.0, -1307.0, -190], "scale": 1.15},
+    {"key": "sconce:low:e:512", "base": "07EA40:Skyrim.esm", "at": [941.0, -795.0, -190], "scale": 1.15},
+    {"key": "arch:plinth:e", "base": "0028A6:Dawnguard.esm", "at": [395, -435, -315], "scale": 0.6},
+    {"key": "arch:gargoyle:e", "base": "013B85:Dawnguard.esm", "at": [395, -435, -302], "turn": [0, 0, 180], "scale": 1.1},
+    {"key": "arch:sconce:e", "base": "07EA40:Skyrim.esm", "at": [330.0, -343.0, -175], "turn": [0, 0, 270], "scale": 1.15},
+    {"key": "light:arch:e", "base": "088252:Skyrim.esm", "at": [360, -477, -135], "radius": 304},
+    {"key": "hall:rug:0", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -1177, -359]},
+    {"key": "hall:rug:1", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -737, -359]},
+    {"key": "dwemer:sphere", "base": "015BD8:HearthFires.esm", "at": [1142.0, -1563.0, -360], "turn": [0, 0, 270]},
+    {"key": "light:dwemer", "base": "02EE00:Skyrim.esm", "at": [1122.0, -1563.0, -130], "radius": 174},
+    {"key": "orc:malacath", "base": "10A177:Skyrim.esm", "at": [1142.0, -1051.0, -360], "turn": [0, 0, 90]},
+    {"key": "light:orc", "base": "088252:Skyrim.esm", "at": [1102.0, -1051.0, -130], "radius": 174},
+    {"key": "light:nords:s", "base": "088238:Skyrim.esm", "at": [-1102.0, -1563.0, -130], "radius": 174},
+    {"key": "light:nords:n", "base": "088238:Skyrim.esm", "at": [-1102.0, -1051.0, -130], "radius": 174}
+  ],
+  "bays": [],
+  "desks": []
+}

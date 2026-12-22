@@ -398,13 +398,13 @@ public sealed class UniqueScriptTests
             if (from == Chest) Vault.Call("OnItemRemoved", thing.Form, 1, null, null);
         }
 
-        public bool Is(object value, string type) => type.ToLowerInvariant() switch
+        public object Cast(object value, string type) => type.ToLowerInvariant() switch
         {
-            "formlist" => value is List,
-            "quest" => value is Mission,
-            "bsc_uniquevault" => value == Vault,
-            "objectreference" => value is Piece,
-            "globalvariable" => value is Setting,
+            "formlist" => value as List,
+            "quest" => value as Mission,
+            "bsc_uniquevault" => value == Vault ? value : null,
+            "objectreference" => value as Piece,
+            "globalvariable" => value as Setting,
             _ => throw new NotSupportedException($"as {type}"),
         };
 

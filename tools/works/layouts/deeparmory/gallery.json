@@ -1,0 +1,32 @@
+{
+  "pieces": [
+    {"key": "founder:w", "base": "0B626C:Skyrim.esm", "at": [-1170.0, -1563.0, 0], "turn": [0, 0, 270], "scale": 1.1},
+    {"key": "nook:w:lectern", "base": "0F4B4B:Skyrim.esm", "at": [-1042.0, -1051.0, 0], "turn": [0, 0, 90]},
+    {"key": "nook:w:rug", "base": "093D45:Skyrim.esm", "at": [-982.0, -1051.0, 0.6], "scale": 1.1},
+    {"key": "nook:w:lamp:a", "base": "01F249:Skyrim.esm", "at": [-1072.0, -1201.0, 0], "scale": 0.9},
+    {"key": "light:nook:w", "base": "088238:Skyrim.esm", "at": [-1102.0, -1051.0, 200], "radius": 214},
+    {"key": "light:founder:w", "base": "088238:Skyrim.esm", "at": [-1120, -1563, 215], "radius": 214},
+    {"key": "founder:w:lamp:0", "base": "0368B2:Skyrim.esm", "at": [-1072.0, -1663.0, 0]},
+    {"key": "founder:w:lamp:1", "base": "0368B2:Skyrim.esm", "at": [-1072.0, -1463.0, 0]},
+    {"key": "light:gallery:w:s", "base": "088238:Skyrim.esm", "at": [-760, -2067, 230], "radius": 344},
+    {"key": "light:gallery:w:n", "base": "088238:Skyrim.esm", "at": [-760, -547, 230], "radius": 344},
+    {"key": "sconce:w:-512", "base": "07EA40:Skyrim.esm", "at": [-876.0, -1819.0, 150], "turn": [0, 0, 180], "scale": 1.15},
+    {"key": "sconce:w:0", "base": "07EA40:Skyrim.esm", "at": [-876.0, -1307.0, 150], "turn": [0, 0, 180], "scale": 1.15},
+    {"key": "sconce:w:512", "base": "07EA40:Skyrim.esm", "at": [-876.0, -795.0, 150], "turn": [0, 0, 180], "scale": 1.15},
+    {"key": "founder:e", "base": "0D1846:Skyrim.esm", "at": [1136.0, -1563.0, 0], "turn": [0, 0, 270], "scale": 0.95},
+    {"key": "nook:e:lectern", "base": "0F4B4B:Skyrim.esm", "at": [1042.0, -1051.0, 0], "turn": [0, 0, 270]},
+    {"key": "nook:e:rug", "base": "093D45:Skyrim.esm", "at": [982.0, -1051.0, 0.6], "turn": [0, 0, 180], "scale": 1.1},
+    {"key": "nook:e:lamp:a", "base": "01F249:Skyrim.esm", "at": [1072.0, -901.0, 0], "scale": 0.9},
+    {"key": "light:nook:e", "base": "088238:Skyrim.esm", "at": [1102.0, -1051.0, 200], "radius": 214},
+    {"key": "light:founder:e", "base": "088238:Skyrim.esm", "at": [1120, -1563, 215], "radius": 214},
+    {"key": "founder:e:lamp:0", "base": "0368B2:Skyrim.esm", "at": [1072.0, -1463.0, 0]},
+    {"key": "founder:e:lamp:1", "base": "0368B2:Skyrim.esm", "at": [1072.0, -1663.0, 0]},
+    {"key": "light:gallery:e:s", "base": "088238:Skyrim.esm", "at": [760, -2067, 230], "radius": 344},
+    {"key": "light:gallery:e:n", "base": "088238:Skyrim.esm", "at": [760, -547, 230], "radius": 344},
+    {"key": "sconce:e:-512", "base": "07EA40:Skyrim.esm", "at": [876.0, -1819.0, 150], "scale": 1.15},
+    {"key": "sconce:e:0", "base": "07EA40:Skyrim.esm", "at": [876.0, -1307.0, 150], "scale": 1.15},
+    {"key": "sconce:e:512", "base": "07EA40:Skyrim.esm", "at": [876.0, -795.0, 150], "scale": 1.15}
+  ],
+  "bays": [],
+  "desks": []
+}

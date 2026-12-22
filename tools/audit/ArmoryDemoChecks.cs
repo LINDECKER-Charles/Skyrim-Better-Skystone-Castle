@@ -38,7 +38,9 @@ static class ArmoryDemoChecks
         if (quests.Count != 1) report.Problem($"{quests.Count} quests carry {Script}, not one");
         foreach (var quest in quests.Where(q => !lookedUp.Contains(q.FormKey.ID))) report.Problem($"{quest} is not where {Script} looks for it");
 
-        var all = room.Persistent.Concat(room.Temporary).Where(p => !p.IsDeleted).ToList();
+        // What the earlier room held things in, and the chest that takes them, are no places to show anything.
+        var unseen = ArmoryMoveChecks.Unseen(plugins.Main);
+        var all = room.Persistent.Concat(room.Temporary).Where(p => !p.IsDeleted && !unseen.Contains(p.FormKey)).ToList();
         var objects = all.OfType<IPlacedObjectGetter>().ToDictionary(r => r.FormKey);
         // What the player fills by hand, and what the script asks whether it is in use.
         var filled = objects.Values.Where(r => Handles.Contains(r.Base.FormKey)).Select(r => (r.FormKey, At: r.Placement.Position))

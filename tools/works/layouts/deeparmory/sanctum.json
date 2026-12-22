@@ -1,0 +1,25 @@
+{
+  "pieces": [
+    {"key": "molag", "base": "019D7D:Dawnguard.esm", "at": [0.0, 683.0, -468]},
+    {"key": "god:azura", "base": "03A484:Dragonborn.esm", "at": [-359.5, 542.4, -468], "turn": [0, 0, 38.0], "scale": 1.1},
+    {"key": "god:nocturnal", "base": "10E8B0:Skyrim.esm", "at": [-299.0, 688.4, -468], "turn": [0, 0, 324.25], "scale": 0.85},
+    {"key": "god:boethiah", "base": "039E34:Dragonborn.esm", "at": [-182.5, 795.1, -468], "turn": [0, 0, 340.5], "scale": 1.1},
+    {"key": "god:mephala", "base": "03A481:Dragonborn.esm", "at": [182.5, 795.1, -468], "turn": [0, 0, 289.5], "scale": 1.1},
+    {"key": "god:vaermina", "base": "0AA93D:Skyrim.esm", "at": [299.0, 688.4, -468], "turn": [0, 0, 35.75], "scale": 1.15},
+    {"key": "god:peryite", "base": "089B82:Skyrim.esm", "at": [359.5, 542.4, -468], "turn": [0, 0, 52.0], "scale": 0.62},
+    {"key": "light:apse", "base": "106910:Skyrim.esm", "at": [0, 593, -122], "radius": 594},
+    {"key": "light:molag", "base": "088252:Skyrim.esm", "at": [0, 523, -312], "radius": 264},
+    {"key": "light:crossing", "base": "088252:Skyrim.esm", "at": [0, -17, -152], "radius": 394},
+    {"key": "apse:lamp:w", "base": "0368B2:Skyrim.esm", "at": [-330, 323, -468], "scale": 1.4},
+    {"key": "light:apse:w", "base": "088238:Skyrim.esm", "at": [-300, 343, -312], "radius": 204},
+    {"key": "light:arm:w", "base": "088238:Skyrim.esm", "at": [-720, -27, -252], "radius": 264},
+    {"key": "light:arm:w:end", "base": "088238:Skyrim.esm", "at": [-1080, -27, -252], "radius": 264},
+    {"key": "apse:lamp:e", "base": "0368B2:Skyrim.esm", "at": [330, 323, -468], "scale": 1.4},
+    {"key": "light:apse:e", "base": "088238:Skyrim.esm", "at": [300, 343, -312], "radius": 204},
+    {"key": "light:arm:e", "base": "088238:Skyrim.esm", "at": [720, -27, -252], "radius": 264},
+    {"key": "light:arm:e:end", "base": "088238:Skyrim.esm", "at": [1080, -27, -252], "radius": 264},
+    {"key": "dragon:altar", "base": "081D63:Skyrim.esm", "at": [-1118.0, -27.0, -482], "turn": [0, 0, 90]}
+  ],
+  "bays": [],
+  "desks": []
+}

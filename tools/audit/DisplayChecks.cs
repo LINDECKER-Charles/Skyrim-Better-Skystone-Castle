@@ -44,8 +44,10 @@ static class DisplayChecks
             foreach (var cell in mod.EnumerateMajorRecords<ICellGetter>())
             {
                 var ours = cell.Persistent.Concat(cell.Temporary).Where(p => p.FormKey.ModKey == mod.ModKey && !p.IsDeleted).ToList();
+                // Holders of the earlier Deep Armory wait out of sight to be emptied: they are linked like the others, but nobody uses them any more.
+                var retired = ArmoryMoveChecks.Retired(mod);
                 if (ours.Count == 0) continue;
-                var here = new Room(cell, ours.ToDictionary(p => p.FormKey), report);
+                var here = new Room(cell, ours.ToDictionary(p => p.FormKey), retired, report);
                 var supports = ours.OfType<IPlacedObjectGetter>().Where(p => Handles.ContainsKey(p.Base.FormKey)).ToList();
                 var bodies = ours.OfType<IPlacedNpcGetter>().Where(p => p.Base.FormKey == Mannequin).ToList();
                 foreach (var support in supports) here.CheckRack(support);
@@ -55,10 +57,10 @@ static class DisplayChecks
                         if (plugins.Links.TryResolve<IContainerGetter>(piece.Base.FormKey, out _)) here.CheckChest(piece);
                         else if (Cases.Contains(piece.Base.FormKey)) here.CheckCase(piece);
                 here.CheckLeft(supports, bodies);
-                if (supports.Count > MostRacks) report.Problem($"{cell.EditorID}: {supports.Count} rack slots, more than {MostRacks}");
-                if (bodies.Count > MostMannequins) report.Problem($"{cell.EditorID}: {bodies.Count} mannequins, more than {MostMannequins}");
-                racks += supports.Count;
-                mannequins += bodies.Count;
+                if (supports.Count(s => !retired.Contains(s.FormKey)) is var used and > MostRacks) report.Problem($"{cell.EditorID}: {used} rack slots, more than {MostRacks}");
+                if (bodies.Count(b => !retired.Contains(b.FormKey)) is var dressed and > MostMannequins) report.Problem($"{cell.EditorID}: {dressed} mannequins, more than {MostMannequins}");
+                racks += supports.Count(s => !retired.Contains(s.FormKey));
+                mannequins += bodies.Count(b => !retired.Contains(b.FormKey));
             }
         report.Note($"{racks} rack slots and {mannequins} mannequins of ours");
     }
@@ -66,7 +68,7 @@ static class DisplayChecks
     static FormKey Vanilla(string id) => FormKey.Factory(id + ":Skyrim.esm");
 
     /// <summary>What our plugin placed in a cell: a rack or a mannequin never links out of it.</summary>
-    sealed class Room(ICellGetter cell, IReadOnlyDictionary<FormKey, IPlacedGetter> placed, Report report)
+    sealed class Room(ICellGetter cell, IReadOnlyDictionary<FormKey, IPlacedGetter> placed, IReadOnlySet<FormKey> retired, Report report)
     {
         readonly HashSet<FormKey> used = new();
 
@@ -82,7 +84,7 @@ static class DisplayChecks
             if (!used.Add(handle.FormKey)) report.Problem($"{name}: shares the handle {handle.FormKey} with another rack");
             if (Linked(handle.LinkedReferences, ToSupport)?.FormKey != support.FormKey) report.Problem($"{name}: its handle {handle.FormKey} does not link back");
             if (!Has(handle, Disabled)) report.Problem($"{name}: its handle {handle.FormKey} does not start disabled: its script turns it on");
-            if (Has(support, Disabled)) report.Problem($"{name}: starts disabled");
+            if (Has(support, Disabled) && !retired.Contains(support.FormKey)) report.Problem($"{name}: starts disabled");
             CheckKept(name, support);
             CheckKept(name, handle);
             if (Apart(support.Placement, handle.Placement)) report.Problem($"{name}: its handle {handle.FormKey} is not at its place");
@@ -92,7 +94,7 @@ static class DisplayChecks
         {
             string name = $"{cell.EditorID}: mannequin {body.FormKey}";
             CheckKept(name, body);
-            if (Has(body, Disabled)) report.Problem($"{name}: starts disabled: its script would never dress it again");
+            if (Has(body, Disabled) && !retired.Contains(body.FormKey)) report.Problem($"{name}: starts disabled: its script would never dress it again");
             if (Linked(body.LinkedReferences, FormKey.Null) is not IPlacedObjectGetter marker || marker.Base.FormKey != Heading)
                 report.Problem($"{name}: no marker to stand on: its script sends it nowhere");
             else

@@ -25,7 +25,7 @@ enum BoxLayer : uint
 sealed class PluginBuilder
 {
     public const uint PersistentFlag = 0x400;
-    const uint DisabledFlag = 0x800;
+    public const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
 
@@ -34,7 +34,7 @@ sealed class PluginBuilder
     public static readonly FormKey ClickTrigger = FormKey.Factory("0E49CB:Skyrim.esm");
 
     /// <summary>XMarkerHeading: a place and a heading, that only the Creation Kit shows.</summary>
-    static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
+    public static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
 
     /// <summary>Base of the boxes that keep people away.</summary>
     static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");

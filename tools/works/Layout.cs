@@ -55,6 +55,8 @@ static class Layout
         return JsonSerializer.Deserialize<T>(file, Options);
     }
 
+    public static T Parse<T>(Stream file) => JsonSerializer.Deserialize<T>(file, Options);
+
     /// <summary>Every layout of a folder of the layouts (<c>themes</c>), in the order of their names.</summary>
     /// <param name="parse">Reads one file, and refuses it when it is wrong.</param>
     public static IReadOnlyList<T> ReadAll<T>(string folder, Func<Stream, T> parse)
