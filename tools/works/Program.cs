@@ -74,7 +74,8 @@ static int Poses(List<ISkyrimModGetter> masters, string ours, string output, str
     var catalogue = Uniques.Read();
     var writer = UniqueWriter.ToLook(masters, catalogue, models);
     var entries = new List<object>();
-    foreach (var item in catalogue.Items.Where(i => i.Set != null)) Console.WriteLine($"WORN {item.Key} {writer.WornModel(item)?.File.GivenPath}");
+    foreach (var item in catalogue.Items.Where(i => i.Set != null)) 
+        if (writer.WornModel(item)?.File.GivenPath is { } worn) Console.WriteLine($"WORN {item.Key} {worn} | {string.Join(", ", models.Shapes(CastleScenery.GameFiles.ModelPath(worn)) ?? [])}");
     foreach (var item in catalogue.Items.Where(i => only.Length == 0 || only.Any(o => i.Family == o || i.Key.Contains(o))))
         foreach (var hold in Enum.GetValues<Uniques.Hold>())
         {
@@ -85,7 +86,7 @@ static int Poses(List<ISkyrimModGetter> masters, string ours, string output, str
                 id = item.Key, model = shown.Model, scale = shown.Scale, rotation = new[] { turn.X, turn.Y, turn.Z },
                 position = new[] { n % InRow * Step - (shown.Low.X + shown.High.X) / 2, -(shown.Low.Y + shown.High.Y) / 2, -(n / InRow) * Step - (shown.Low.Z + shown.High.Z) / 2 },
             });
-            Console.WriteLine($"{n / InRow + 1}.{n % InRow + 1} {item.Key} {hold} {size.X:0} x {size.Y:0} x {size.Z:0} {shown.Model}{(models.Meshes[shown.Model].Parts.Any(p => p.Name.Contains("Blood", StringComparison.OrdinalIgnoreCase)) ? " BLOOD" : "")}");
+            Console.WriteLine($"{n / InRow + 1}.{n % InRow + 1} {item.Key} {hold} {size.X:0} x {size.Y:0} x {size.Z:0} {shown.Model}{(models.Meshes[shown.Model].Collision.Count == 0 ? " NO COLLISION" : "")} | {string.Join(", ", models.Shapes(shown.Model))}{(models.CastOf(shown.Model) == null ? " | NO GLASS" : "")}");
         }
     File.WriteAllText(output, System.Text.Json.JsonSerializer.Serialize(entries));
     return 0;

@@ -60,7 +60,9 @@ static class WorksWriter
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
-        var later = new DeepArmoryWriter(plugin, keys, wing).Write(rooms, sectionWriter);
+        var armory = new DeepArmoryWriter(plugin, keys, wing);
+        var later = armory.Write(rooms, sectionWriter);
+        armory.Collect(masters, Uniques.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
         new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key
             : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);

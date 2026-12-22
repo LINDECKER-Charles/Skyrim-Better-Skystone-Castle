@@ -25,9 +25,6 @@ sealed class UniqueWriter
 
     static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
 
-    /// <summary>The chest and the register of a part of the collection, in the axes of a bay.</summary>
-    public sealed record Desk(string Stratum, Layout.Piece Register, Layout.Piece Chest);
-
     readonly PluginBuilder plugin;
     readonly Cell cell;
     readonly P3Float origin;
@@ -49,9 +46,10 @@ sealed class UniqueWriter
         return new(new PluginBuilder(mod, new FormKeyStore("look.json", mod.ModKey), cache), null, default, catalogue, models, null);
     }
 
-    /// <param name="glass">Where the samples of the glass stand, out of sight.</param>
-    public void Write(IReadOnlyList<UniquePacker.Bay> bays, IReadOnlyList<Desk> desks, P3Float glass)
+    /// <param name="shaft">The room: its bays, its registers, and where the samples of the glass stand, out of sight.</param>
+    public void Write(DeepArmoryWriter.Shaft shaft)
     {
+        var (bays, desks, glass) = (shaft.Bays, shaft.Desks, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
         var items = catalogue.Enabled ? catalogue.Items : [];
         var lots = LotsOf(items);
         var shown = UniquePacker.Fill(bays, lots);
@@ -74,7 +72,7 @@ sealed class UniqueWriter
         };
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Uniques"));
         plugin.Add(quest);
-        Console.WriteLine($"{items.Length} unique items in {vaults.Count} parts, {Uniques.Suits(items).Count()} suits, {shown.Placed.Select(p => p.Bay).Distinct().Count()} of {bays.Count} places used");
+        Console.WriteLine($"{items.Length} unique items in {vaults.Count} parts, {Uniques.Suits(items).Count()} suits, {shown.Placed.Select(p => p.Bay).Distinct().Count()} of {bays.Length} places used");
     }
 
     // ---- What takes a place
@@ -113,13 +111,13 @@ sealed class UniqueWriter
 
     // ---- One part of the collection
 
-    FormKey Write(Uniques.Stratum stratum, Desk desk, IReadOnlyList<UniquePacker.Placed> shown)
+    FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Desk desk, IReadOnlyList<UniquePacker.Placed> shown)
     {
         string name = $"BSC_Unique_{stratum.Key}";
         var goods = new GoodsFactory(plugin);
         var like = plugin.Find<IContainerGetter>("PlayerHouseChest");
         var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", like.Model.File.GivenPath, like.ObjectBounds.DeepCopy());
-        var vault = plugin.Place(cell, "unique", desk.Chest with { Key = "chest:" + stratum.Key }, origin, chest, persistent: true);
+        var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, desk.Chest.At, desk.Chest.Turn), origin, chest, persistent: true);
         vault.EditorID = name + "_Chest";
 
         // The order of the catalogue: that of the places in the room may change with it.
@@ -142,7 +140,7 @@ sealed class UniqueWriter
         Link(vault, spot);
         if (hidden.Count > 0) Link(spot, HiddenShapes(stratum, hidden));
 
-        var register = plugin.Place(cell, "unique", desk.Register with { Key = "register:" + stratum.Key }, origin, Named(Register), persistent: true);
+        var register = plugin.Place(cell, "unique", new Layout.Piece("register:" + stratum.Key, null, desk.Register.At, desk.Register.Turn), origin, Named(Register), persistent: true);
         register.EditorID = name + "_Register";
         register.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueLedger", Scripts.Of("Vault", vault.FormKey), Scripts.Of("LeftMessage", Say("Left", "%.0f pieces stay with me: a quest still needs them.")),
             Scripts.Of("Menu", plugin.Message(name + "_Menu", "%.0f of %.0f pieces are on display here.\n\nWhatever is in the chest beside this register is on display.", stratum.Title,
@@ -228,9 +226,12 @@ sealed class UniqueWriter
         return model;
     }
 
-    /// <summary>What the body wears: the armature that has the model our piece is made from.</summary>
+    /// <summary>What a man of the north wears: a helmet has a model for each kind of head.</summary>
     public IModelGetter WornModel(Uniques.Item item) => (plugin.OfMasters(item.Shown) as IArmorGetter)?.Armature.Select(a => plugin.OfMasters(a.FormKey)).OfType<IArmorAddonGetter>()
-        .Select(a => a.WorldModel?.Male).FirstOrDefault(m => m != null);
+        .Where(a => a.WorldModel?.Male != null).OrderByDescending(a => a.AdditionalRaces.Select(r => r.FormKey).Append(a.Race.FormKey).Count(Northern.Contains)).FirstOrDefault()?.WorldModel.Male;
+
+    /// DefaultRace, that stands for all the people of a common shape, and NordRace.
+    static readonly FormKey[] Northern = [FormKey.Factory("000019:Skyrim.esm"), FormKey.Factory("013746:Skyrim.esm")];
 
     /// <summary>The same model in the pale stone of the casts, as in the Collection Hall: what the player sees without the extender that makes glass of it.</summary>
     /// <param name="hidden">Names of what stays opaque.</param>

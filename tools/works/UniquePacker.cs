@@ -12,24 +12,43 @@ sealed class UniquePacker
     const float Gap = 6, RowGap = 8;
     /// Between the back of a piece and the wall: no two faces share a plane.
     const float OffWall = 0.5f;
-    /// Where the lowest row of a wall starts, unless the bay says otherwise.
+    /// Where the lowest row of a wall starts, unless the bay says so.
     const float FromFloor = 30;
     const string Stand = "stand", Wall = "wall", Case = "case", Shelf = "shelf", Niche = "niche", Pedestal = "pedestal";
 
-    static readonly string[] Alone = [Niche, Pedestal, Stand];
+    /// <summary>What a bay may ask for, beside a family, an origin, a suit or an item by its name.</summary>
+    public const string Arms = "arms", Shields = "shield", Small = "small", Relics = "relic", Guild = "guild";
 
-    /// <summary>A place of the room for the collection. Its axes: +Y goes into the wall, the visitor stands on the side of -Y.</summary>
-    /// <param name="Kind">wall, case, shelf, niche, pedestal or stand.</param>
-    /// <param name="At">Middle of its back edge: on the floor, or on the surface that things lie on.</param>
-    /// <param name="Size">Width, depth and height that are free.</param>
-    /// <param name="Holds">Only these kinds of items.</param>
-    /// <param name="Spots">How many pieces or suits stand side by side in it, one when left out: niches, pedestals and stands only.</param>
-    /// <param name="From">Height of the lowest row of a wall.</param>
-    public sealed record Bay(string Key, string Kind, string Stratum, float[] At, float[] Turn, float[] Size, string[] Holds = null, int Spots = 1, float? From = null)
+    static readonly Dictionary<string, string[]> Groups = new()
     {
-        public Matrix4x4 Frame => Piece.Rotation(0, 0, (Turn?[2] ?? 0) * Geometry.Degree) * Matrix4x4.CreateTranslation(At[0], At[1], At[2]);
+        [Arms] = ["greatsword", "battleaxe", "warhammer", "staff", "bow", "sword", "axe", "mace", "dagger", "ammo"],
+        [Small] = ["mask", "claw", "book", "scroll", "gem", "circlet", "amulet", "ring"],
+        [Relics] = ["trophy", "helmet", "cuirass", "robe", "gauntlets", "boots", "relic", "other"],
+    };
 
-        public bool Takes(Lot lot) => Stratum == lot.Stratum && (Holds == null || lot.Pieces.All(p => Holds.Contains(p.Item.Family)));
+    /// <summary>A place of the room, in its own axes: +Y goes into the wall, the visitor stands on the side of -Y.</summary>
+    sealed class Bay(DeepArmoryWriter.Bay given)
+    {
+        public string Kind => given.Kind;
+        public string Key => given.Key;
+        public float Wide => given.Size[0];
+        public float Deep => given.Size[1];
+        public float High => given.Size[2];
+        public float From => given.From > 0 ? given.From : FromFloor;
+        public Matrix4x4 Turn { get; } = Piece.Rotation(0, 0, (given.Turn?[2] ?? 0) * Geometry.Degree);
+        public Vector3 InRoom(Vector3 at) => Vector3.Transform(at, Turn) + new Vector3(given.At[0], given.At[1], given.At[2]);
+
+        /// <summary>Its fixed places. One, in its middle, when it is made for one thing.</summary>
+        public IReadOnlyList<Vector3> Spots { get; } = given.Spots is { Length: > 0 } spots ? spots.Select(s => new Vector3(s[0], s[1], s[2])).ToList()
+            : given.Kind is Niche or Pedestal or Stand ? [new(0, -given.Size[1] / 2, 0)] : [];
+
+        /// <summary>0 for what was made for this lot, 1 for what asks for nothing, 2 for what waits for something else.</summary>
+        public int Rank(Lot lot)
+        {
+            bool guild = given.Key.StartsWith(Guild + ":", StringComparison.Ordinal);
+            if (given.Holds is not { Length: > 0 }) return guild ? lot.Is(Guild) ? 0 : 2 : 1;
+            return !given.Holds.Any(lot.Is) ? 2 : guild && !lot.Is(Guild) ? 1 : 0;
+        }
     }
 
     /// <summary>A model as it is shown: its turn, and the room that it takes from its own origin.</summary>
@@ -42,6 +61,10 @@ sealed class UniquePacker
     {
         public IReadOnlyList<Shown> Pieces => Hangs ?? Lies;
         public bool IsSuit => Pieces[0].Item.Worn;
+
+        /// <summary>Whether a word that a bay asks for means it.</summary>
+        public bool Is(string word) => Pieces.Any(p => word == p.Item.Key || word == p.Item.Set || word == p.Item.Origin || word == p.Item.Family || Groups.TryGetValue(word, out var group) && group.Contains(p.Item.Family));
+
         public IReadOnlyList<Shown> In(Hold hold) => hold == Hold.Hangs ? Hangs : Lies;
     }
 
@@ -51,44 +74,47 @@ sealed class UniquePacker
     /// <param name="Left">What no bay has room for.</param>
     public sealed record Result(IReadOnlyList<Placed> Placed, IReadOnlyList<Lot> Left);
 
+    /// <summary>Share of a row that things may take: as little as is enough, so that no bay is crammed while the next one is empty.</summary>
+    static readonly float[] Loads = [.3f, .4f, .5f, .6f, .7f, .8f, .9f, 1];
+
     readonly List<Placed> placed = [];
     readonly List<Lot> left = [];
 
     /// <param name="lots">In the order of the catalogue: among equals, the first one gets the best place.</param>
-    public static Result Fill(IReadOnlyList<Bay> bays, IReadOnlyList<Lot> lots)
+    public static Result Fill(IReadOnlyList<DeepArmoryWriter.Bay> bays, IReadOnlyList<Lot> lots)
     {
-        var packer = new UniquePacker();
-        foreach (var part in lots.GroupBy(l => l.Stratum)) packer.Fill(bays.Where(b => b.Stratum == part.Key).ToList(), part.ToList());
-        return new(packer.placed, packer.left);
+        var parts = lots.GroupBy(l => l.Stratum).Select(part => Loads.Select(load => new UniquePacker().Fill(bays.Where(b => b.Stratum == part.Key).Select(b => new Bay(b)).ToList(), part.ToList(), load))
+            .Aggregate((best, next) => best.left.Count <= next.left.Count ? best : next)).ToList();
+        return new(parts.SelectMany(p => p.placed).ToList(), parts.SelectMany(p => p.left).ToList());
     }
 
-    void Fill(List<Bay> bays, List<Lot> lots)
+    UniquePacker Fill(List<Bay> bays, List<Lot> lots, float load)
     {
-        var singles = bays.Where(b => Alone.Contains(b.Kind)).SelectMany(b => Enumerable.Range(0, b.Spots).Select(i => new Single(b, i))).ToList();
-        var rows = bays.Where(b => !Alone.Contains(b.Kind)).Select(b => new Rows(b)).ToList();
+        var singles = bays.SelectMany(b => b.Spots.Select(s => new Single(b, s))).ToList();
+        var rows = bays.Where(b => b.Spots.Count == 0).Select(b => new Rows(b, load)).ToList();
         // The great ones choose first, then the big ones: a small piece fits in what is left.
         foreach (var lot in lots.OrderBy(l => l.IsSuit ? 0 : l.Tier == 1 ? 1 : 2).ThenBy(l => Array.IndexOf(Order, l.Pieces[0].Item.Family)).ThenByDescending(Tallest))
-            if (!(lot.IsSuit ? IntoSingle(lot, Stand) : lot.Tier == 1 ? lot.Prefers.Where(Alone.Contains).Concat([Niche, Pedestal]).Any(k => IntoSingle(lot, k)) || IntoRows(lot) : IntoRows(lot)))
+            if (!(lot.IsSuit ? Alone(lot, Stand) : lot.Tier == 1 ? Alone(lot, Niche, Pedestal) || InRow(lot) || Alone(lot, Wall, Case, Shelf) : Alone(lot, Wall, Case, Shelf) || InRow(lot)))
                 left.Add(lot);
         // What found no row may still stand alone, once the great relics have chosen.
-        foreach (var lot in left.Where(l => !l.IsSuit && l.Stratum == lots[0].Stratum).ToList())
-            if (IntoSingle(lot, Niche) || IntoSingle(lot, Pedestal)) left.Remove(lot);
+        left.RemoveAll(lot => !lot.IsSuit && Alone(lot, Niche, Pedestal));
         foreach (var bay in rows) placed.AddRange(bay.Place());
+        return this;
 
-        bool IntoSingle(Lot lot, string kind)
+        bool Alone(Lot lot, params string[] kinds)
         {
-            var place = singles.Where(s => !s.Taken && s.Bay.Kind == kind && s.Bay.Takes(lot) && s.HoldOf(lot) != null).OrderBy(s => s.Bay.Size[2]).FirstOrDefault();
-            if (place == null) return false;
-            placed.AddRange(place.Put(lot));
-            return true;
+            var place = singles.Where(s => !s.Taken && kinds.Contains(s.Bay.Kind) && s.HoldOf(lot) != null).OrderBy(s => s.Bay.Rank(lot)).ThenBy(s => s.Bay.High).FirstOrDefault();
+            if (place != null) placed.AddRange(place.Put(lot));
+            return place != null;
         }
 
-        bool IntoRows(Lot lot) => lot.Prefers.Any(kind => rows.Any(r => r.Bay.Kind == kind && r.Bay.Takes(lot) && r.TryAdd(lot)));
+        // Where it is wanted first, whatever the kind of place, then where nothing else is waited for.
+        bool InRow(Lot lot) => rows.Where(r => lot.Prefers.Contains(r.Bay.Kind)).OrderBy(r => r.Bay.Rank(lot)).ThenBy(r => Array.IndexOf(lot.Prefers, r.Bay.Kind)).Any(r => r.TryAdd(lot));
     }
 
     /// Kinds that hang or lie beside one another.
-    static readonly string[] Order = ["greatsword", "battleaxe", "warhammer", "staff", "bow", "crossbow", "sword", "axe", "mace", "dagger", "ammo", "shield", "mask", "helmet", "cuirass", "robe", "gauntlets", "boots",
-        "claw", "book", "scroll", "relic", "other", "gem", "circlet", "amulet", "ring"];
+    static readonly string[] Order = ["greatsword", "battleaxe", "warhammer", "staff", "bow", "sword", "axe", "mace", "dagger", "ammo", "shield", "mask", "helmet", "cuirass", "robe", "gauntlets", "boots",
+        "trophy", "claw", "book", "scroll", "relic", "other", "gem", "circlet", "amulet", "ring"];
 
     static float Tallest(Lot lot) => lot.Pieces.Max(p => p.High.Z) - lot.Pieces.Min(p => p.Low.Z);
 
@@ -99,23 +125,23 @@ sealed class UniquePacker
     {
         var (low, high) = BoxOf(pieces);
         var origin = at - new Vector3((low.X + high.X) / 2, (low.Y + high.Y) / 2, low.Z);
-        return pieces.Select(p => new Placed(p.Item, p.Model, Vector3.Transform(origin, bay.Frame), p.Turn * Piece.Rotation(0, 0, (bay.Turn?[2] ?? 0) * Geometry.Degree), p.Scale, bay.Key)).ToList();
+        return pieces.Select(p => new Placed(p.Item, p.Model, bay.InRoom(origin), p.Turn * bay.Turn, p.Scale, bay.Key)).ToList();
     }
 
     /// <summary>A place for one lot.</summary>
-    sealed class Single(Bay bay, int index)
+    sealed class Single(Bay bay, Vector3 at)
     {
         public Bay Bay { get; } = bay;
         public bool Taken { get; private set; }
-        float Width => Bay.Size[0] / Bay.Spots;
 
-        /// <summary>What hangs has the back of a niche; on a pedestal nothing does.</summary>
-        public Hold? HoldOf(Lot lot) => new[] { Hold.Hangs, Hold.Lies }.Where(h => (h == Hold.Lies || Bay.Kind == Niche) && lot.In(h) is { } pieces && Fits(pieces)).Select(h => (Hold?)h).FirstOrDefault();
+        /// <summary>What hangs has the back of a niche, or a wall; on a pedestal nothing does.</summary>
+        public Hold? HoldOf(Lot lot) => new[] { Hold.Hangs, Hold.Lies }.Where(h => (h == Hold.Hangs ? Bay.Kind is Niche or Wall : Bay.Kind != Wall) && lot.In(h) is { } pieces && Fits(pieces))
+            .Select(h => (Hold?)h).FirstOrDefault();
 
         bool Fits(IReadOnlyList<Shown> pieces)
         {
             var size = BoxOf(pieces) is var (low, high) ? high - low : default;
-            return size.X <= Width && size.Y <= Bay.Size[1] && size.Z <= Bay.Size[2];
+            return size.X <= Bay.Wide / Bay.Spots.Count && size.Y <= Bay.Deep && size.Z <= Bay.High;
         }
 
         public IEnumerable<Placed> Put(Lot lot)
@@ -124,21 +150,20 @@ sealed class UniquePacker
             var hold = HoldOf(lot).Value;
             var pieces = lot.In(hold);
             var size = BoxOf(pieces) is var (low, high) ? high - low : default;
-            float x = -Bay.Size[0] / 2 + Width * (index + 0.5f);
-            return PutAt(Bay, pieces, hold == Hold.Hangs ? new(x, -OffWall - size.Y / 2, (Bay.Size[2] - size.Z) / 2) : new(x, -Bay.Size[1] / 2, 0));
+            return PutAt(Bay, pieces, hold == Hold.Hangs ? new(at.X, -OffWall - size.Y / 2, (at.Z > 0 ? at.Z : Bay.High / 2) - size.Z / 2) : at);
         }
     }
 
     /// <summary>A wall, a case or a shelf: rows of pieces, each row in its middle. A row goes along the wall; the next one is above it, or in front of it on a table.</summary>
-    sealed class Rows(Bay bay)
+    sealed class Rows(Bay bay, float load)
     {
         sealed class Row { public float Across, Along; public List<Lot> Lots = []; }
 
         readonly List<Row> rows = [];
         public Bay Bay { get; } = bay;
         bool Hangs => Bay.Kind == Wall;
-        float Start => Hangs ? Bay.From ?? FromFloor : 0;
-        float Room => (Hangs ? Bay.Size[2] - Start : Bay.Size[1]) - rows.Sum(r => r.Across + RowGap);
+        float Start => Hangs ? Bay.From : 0;
+        float Room => (Hangs ? Bay.High - Start : Bay.Deep) - rows.Sum(r => r.Across + RowGap);
 
         Vector3 SizeOf(Lot lot) => BoxOf(lot.In(Hangs ? Hold.Hangs : Hold.Lies)) is var (low, high) ? high - low : default;
 
@@ -147,9 +172,9 @@ sealed class UniquePacker
             if (lot.In(Hangs ? Hold.Hangs : Hold.Lies) == null) return false;
             var size = SizeOf(lot);
             var (across, along, over) = Hangs ? (size.Z, size.X, size.Y) : (size.Y, size.X, size.Z);
-            if (over > (Hangs ? Bay.Size[1] : Bay.Size[2]) || along > Bay.Size[0]) return false;
+            if (over > (Hangs ? Bay.Deep : Bay.High) || along > Bay.Wide) return false;
             // A row holds pieces of about one height: a ring does not hang among swords.
-            var row = rows.FirstOrDefault(r => across <= r.Across && across >= r.Across * 0.6f && r.Along + Gap + along <= Bay.Size[0]);
+            var row = rows.FirstOrDefault(r => across <= r.Across && across >= r.Across * 0.6f && r.Along + Gap + along <= Bay.Wide * load);
             if (row == null)
             {
                 if (across > Room || Bay.Kind == Shelf && rows.Count > 0) return false;
@@ -168,7 +193,7 @@ sealed class UniquePacker
             // On a table, the tall ones stand behind.
             foreach (var row in Hangs ? rows : rows.OrderByDescending(r => r.Lots.Max(l => SizeOf(l).Z)).ToList())
             {
-                float gap = (Bay.Size[0] - row.Lots.Sum(l => SizeOf(l).X)) / (row.Lots.Count + 1), x = -Bay.Size[0] / 2 + gap;
+                float gap = (Bay.Wide - row.Lots.Sum(l => SizeOf(l).X)) / (row.Lots.Count + 1), x = -Bay.Wide / 2 + gap;
                 foreach (var lot in row.Lots)
                 {
                     var size = SizeOf(lot);

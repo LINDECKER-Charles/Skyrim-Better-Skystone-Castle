@@ -76,6 +76,7 @@ static class Uniques
     /// <param name="Records">Every version of the item. Any of them fills its place.</param>
     /// <param name="Shows">The one whose name and model are shown.</param>
     /// <param name="Mesh">Model of ours that shows it instead: the piece as someone wears it, or a weapon without the blood drawn on it.</param>
+    /// <param name="Origin">Who it comes from: guild, dwemer, vampire... A bay may ask for it.</param>
     /// <param name="Set">Armour that belongs together.</param>
     /// <param name="Tier">1 for the great relics, which stand alone, 3 for the small things.</param>
     /// <param name="Pair">The same word on the items that a quest gives one of: they count for one.</param>
@@ -83,7 +84,7 @@ static class Uniques
     /// <param name="Optional">The player only keeps it by leaving a quest unfinished: it does not count.</param>
     /// <param name="QuestItem">Held for a quest while it runs.</param>
     /// <param name="Warning">What the empty place says about it, when the player could lose it by using it.</param>
-    public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Stratum, int Tier, string Set = null, string Mesh = null,
+    public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Origin, string Stratum, int Tier, string Set = null, string Mesh = null,
         string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null)
     {
         /// <summary>What must be there together for a choice to be made: the suit, or the item alone.</summary>
