@@ -76,6 +76,7 @@
   "meshes\\clutter\\chopping block\\axe01.nif": { "mount": "Flat", "front": "+Z", "up": null },
   "meshes\\clutter\\civilwar\\civilwarmap01.nif": { "mount": "Wall", "front": "+Z", "up": "+Y" },
   "meshes\\clutter\\civilwar\\civilwartable01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\civilwar\\cwmapflagfortred01.nif": { "mount": "Stands" },
   "meshes\\clutter\\common\\archerytarget01.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\common\\scroll01.nif": { "mount": "Stands", "up": null },
   "meshes\\clutter\\common\\strongbox01.nif": { "mount": "Stands", "front": "+Y" },

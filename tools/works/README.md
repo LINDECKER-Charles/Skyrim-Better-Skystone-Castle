@@ -49,6 +49,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
+| `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
 | `WorksComparison.cs` | Compares the plugin before and after: nothing but the works may change. The checks of the result are in `tools/audit` |

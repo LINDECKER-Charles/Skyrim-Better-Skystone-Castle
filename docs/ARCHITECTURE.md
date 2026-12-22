@@ -212,6 +212,10 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 - VIP Quarters: one alias per bed on a quest of their own (priority 55), because an alias is the only way to give a home to a follower of any mod without a change to
   their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss.
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
+- Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
+  that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
+- Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
+  (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
 
 **Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).
