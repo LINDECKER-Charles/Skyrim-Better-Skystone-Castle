@@ -3,7 +3,7 @@ EditorID: BSC_OfferThemeImperialService
 Description:
   TargetLanguage: English
   Value: >-
-    Gold plates and goblets, bread and fruit on every table.
+    Gold plates and goblets, bread and fruit on every table but those of the library.
 
 
     Price: %.0f gold.

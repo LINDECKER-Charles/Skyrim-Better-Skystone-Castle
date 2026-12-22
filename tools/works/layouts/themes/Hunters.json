@@ -151,7 +151,7 @@
       "key": "WingRugs",
       "title": "Rugs of the wings",
       "price": 2500,
-      "text": "Rugs of Jorrvaskr and Sovngarde in every other room.",
+      "text": "Rugs of Jorrvaskr and Sovngarde in every room of the wings but the Collection Hall.",
       "castle": ["Carpets@#Wings"],
       "except": ["CollectionHall"],
       "replaces": [],

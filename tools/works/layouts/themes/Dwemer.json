@@ -286,7 +286,7 @@
       "relight": [],
       "pieces": [
         {"key": "potS", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 1330, 60], "turn": [0, 0, 90], "scale": 0.7},
-        {"key": "potN", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 2264, 60], "turn": [0, 0, 90], "scale": 0.7},
+        {"key": "potN", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 2178, 60], "turn": [0, 0, 90], "scale": 0.7},
         {"key": "brazS", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 1400, -300], "turn": [0, 0, 90], "scale": 0.9},
         {"key": "brazN", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 2136, -300], "turn": [0, 0, 90], "scale": 0.9}
       ],
