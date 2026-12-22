@@ -1,5 +1,6 @@
 using CastleAudit;
 using CastleWorks;
+using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -9,6 +10,7 @@ namespace CastleTests;
 public class AuditTests
 {
     static readonly FormKey Nothing = FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp");
+    static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
     readonly MiniCastle castle = new();
 
@@ -779,6 +781,137 @@ public class AuditTests
     {
         castle.Placed("BSC_VipShown").MajorRecordFlagsRaw = 0x400;
         Finds("VIP Quarters starts built");
+    }
+
+    // ---- Boxes without a model
+
+    [Fact]
+    public void A_click_box_on_a_layer_the_crosshair_goes_through()
+    {
+        castle.Page.CollisionLayer = 12;
+        Finds("a click box on layer 12 (L_TRIGGER) cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_click_box_without_a_layer()
+    {
+        castle.Page.CollisionLayer = null;
+        Finds("a click box without a collision layer");
+    }
+
+    [Fact]
+    public void A_click_box_that_is_not_a_box()
+    {
+        castle.Page.Primitive.Type = PlacedPrimitive.TypeEnum.Sphere;
+        Finds("a click box of type Sphere");
+    }
+
+    [Fact]
+    public void A_box_clicked_through_its_script_alone()
+    {
+        castle.Main.Activators.Single(a => a.EditorID == "BSC_PageCook").Name = null;
+        castle.Page.VirtualMachineAdapter = Scripts.Attach("BSC_Usable");
+        castle.Page.CollisionLayer = 12;
+        Finds("cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_box_on_a_layer_that_is_not_in_the_masters()
+    {
+        castle.Page.CollisionLayer = 77;
+        Finds("layer 77 (no such layer)");
+    }
+
+    [Fact]
+    public void An_enter_trigger_without_a_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => { }));
+
+    [Fact]
+    public void An_enter_trigger_on_the_trigger_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => water.CollisionLayer = 12));
+
+    [Fact]
+    public void An_enter_trigger_on_the_layer_of_click_boxes()
+    {
+        var problems = ProblemsWithWater(water => water.CollisionLayer = 15);
+        Assert.Contains(problems, p => p.Contains("an enter trigger on layer 15 (L_NONCOLLIDABLE): the player never enters it"));
+        Assert.Contains(problems, p => p.Contains("the crosshair stops on it"));
+    }
+
+    [Fact]
+    public void An_enter_trigger_with_a_name() =>
+        Assert.Contains(ProblemsWithWater(water => castle.Main.Activators.Single(a => a.EditorID == "BSC_Water").Name = "Water"), p => p.Contains("an enter trigger whose base has a name"));
+
+    /// No script of ours handles OnTriggerEnter yet: the real sources, and one more.
+    IReadOnlyList<string> ProblemsWithWater(Action<PlacedObject> change)
+    {
+        var folder = Directory.CreateTempSubdirectory("bsc-scripts-").FullName;
+        try
+        {
+            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+            File.WriteAllText(Path.Combine(folder, "BSC_TestWater.psc"), "ScriptName BSC_TestWater Extends ObjectReference\r\nEvent OnTriggerEnter(ObjectReference akActionRef)\r\nEndEvent\r\n");
+            var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.Activator("water", "BSC_Water", null, null, null), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Trigger);
+            water.CollisionLayer = null;
+            water.VirtualMachineAdapter = Scripts.Attach("BSC_TestWater");
+            change(water);
+            return castle.Problems(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    // ---- Vendors
+
+    [Fact]
+    public void A_list_of_exclusions_without_its_flag()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        Finds("its buy/sell list VendorItemsMisc only excludes");
+    }
+
+    [Fact]
+    public void A_list_of_exclusions_with_its_flag_trades_everything_else()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void An_item_of_the_stock_that_the_list_refuses()
+    {
+        castle.Stock.Items.Add(MiniCastle.Stocked(Rock, 2));
+        Finds("BSC_VendorArmory 010042:BetterSkystoneCastle.esp: Rock in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_leveled_list_of_another_trade()
+    {
+        var rocks = new LeveledItem(FormKey.Factory("000843:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemRocks", Entries = new() { MiniCastle.Entry(Rock) } };
+        var heaps = new LeveledItem(FormKey.Factory("000844:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemHeaps", Entries = new() { MiniCastle.Entry(rocks.FormKey) } };
+        castle.Plugins[0].LeveledItems.Add(rocks);
+        castle.Plugins[0].LeveledItems.Add(heaps);
+        castle.Stock.Items.Add(MiniCastle.Stocked(heaps.FormKey, 1));
+        Finds("LItemHeaps in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_list_of_the_trade_with_a_stray_item_is_only_noted()
+    {
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        var report = Audit.Run(castle.Set(), MiniCastle.Sorted);
+        Assert.Empty(report.Problems);
+        Assert.Contains(report.Notes, n => n.Contains("never shown") && n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) fail VendorItemsWeapons: Rock"));
+    }
+
+    [Fact]
+    public void An_item_that_a_list_of_exclusions_names()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Plugins[0].Weapons.Single(w => w.EditorID == "Sword").Keywords.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<IKeywordGetter>());
+        Finds("LItemSwords in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsMisc (everything not in it): Sword");
     }
 
     [Fact]

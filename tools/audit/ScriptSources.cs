@@ -12,6 +12,7 @@ sealed class ScriptSources
     readonly Dictionary<string, Dictionary<string, string>> properties = new(StringComparer.OrdinalIgnoreCase);
     readonly List<(string Script, FormKey Record)> lookups = new();
     readonly Dictionary<string, List<uint>> own = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
 
     public ScriptSources(string folder)
     {
@@ -23,6 +24,7 @@ sealed class ScriptSources
             properties[header.Groups[1].Value] = Regex.Matches(text, @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)([^\r\n]*)", Options)
                 .Where(m => !Regex.IsMatch(m.Groups[3].Value, "ReadOnly|Hidden", RegexOptions.IgnoreCase))
                 .ToDictionary(m => m.Groups[2].Value, m => m.Groups[1].Value, StringComparer.OrdinalIgnoreCase);
+            events[header.Groups[1].Value] = Regex.Matches(text, @"^\s*event\s+(\w+)", Options).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
             own[header.Groups[1].Value] = Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*BSC_Hall\.PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
                 .Select(m => (header.Groups[1].Value, new FormKey(ModKey.FromFileName(m.Groups[2].Value), Convert.ToUInt32(m.Groups[1].Value, 16)))));
@@ -46,6 +48,9 @@ sealed class ScriptSources
             parents.TryGetValue(script, out script);
         }
     }
+
+    /// <summary>True when the script, or one it extends, has a handler for the event, in any state.</summary>
+    public bool Handles(string script, string name) => Line(script).Where(Knows).Any(s => events[s].Contains(name));
 
     public bool Extends(string script, string type) => Line(script).Contains(type, StringComparer.OrdinalIgnoreCase);
 

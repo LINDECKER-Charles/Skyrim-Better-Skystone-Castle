@@ -11,7 +11,8 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, two shards with their lights,
+/// a page to click and a merchant of weapons. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -68,9 +69,23 @@ sealed class MiniCastle
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
 
+    /// Box without a model that the player clicks.
+    public PlacedObject Page { get; private set; }
+
+    public Faction Vendor { get; private set; }
+    public Container Stock { get; private set; }
+
+    /// Leveled list of the stock, beside its gold: a sword.
+    public LeveledItem Wares { get; private set; }
+
+    /// What the merchant of weapons buys and sells, and what a general store does not.
+    public FormList WeaponsList { get; private set; }
+    public FormList ExclusionsList { get; private set; }
+
     public MiniCastle()
     {
         AddItems();
+        AddLayers();
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
@@ -89,10 +104,13 @@ sealed class MiniCastle
         AddCollection();
         AddGlass();
         AddShards();
+        AddPage();
+        AddVendor();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
-    public IReadOnlyList<string> Problems() => Audit.Run(Set(), Sorted).Problems;
+    /// <param name="scripts">Papyrus sources, the real ones by default.</param>
+    public IReadOnlyList<string> Problems(string scripts = null) => Audit.Run(Set(scripts), Sorted).Problems;
 
     /// <summary>All the plugins, masters first.</summary>
     public IReadOnlyList<SkyrimMod> Plugins => new[] { game, castle, Main, Patch };
@@ -101,7 +119,8 @@ sealed class MiniCastle
 
     public Activator Base(string name) => Patch.Activators.Single(a => a.EditorID == name);
 
-    public PluginSet Set() => new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(Repository.Scripts));
+    public PluginSet Set(string scripts = null) =>
+        new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(scripts ?? Repository.Scripts));
 
     public static T Property<T>(IHaveVirtualMachineAdapter record, string name) where T : ScriptProperty =>
         record.VirtualMachineAdapter.Scripts.Single().Properties.OfType<T>().Single(p => p.Name == name);
@@ -128,6 +147,16 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord" });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+    }
+
+    /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
+    void AddLayers()
+    {
+        var layers = new[] { (0x08876D, 12u, "L_TRIGGER"), (0x088770, 15u, "L_NONCOLLIDABLE"), (0x08877F, 30u, "L_CHARCONTROLLER"), (0x088789, 40u, "L_ITEMPICKER") }
+            .ToDictionary(l => l.Item3, l => new CollisionLayer(Id(game, (uint)l.Item1), Release) { EditorID = l.Item3, Name = l.Item3, Index = l.Item2, CollidesWith = new() });
+        foreach (var (layer, other) in new[] { ("L_TRIGGER", "L_CHARCONTROLLER"), ("L_NONCOLLIDABLE", "L_ITEMPICKER"), ("L_CHARCONTROLLER", "L_TRIGGER"), ("L_ITEMPICKER", "L_NONCOLLIDABLE") })
+            layers[layer].CollidesWith.Add(layers[other].ToLink<ICollisionLayerGetter>());
+        foreach (var layer in layers.Values) game.CollisionLayers.Add(layer);
     }
 
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
@@ -343,6 +372,59 @@ sealed class MiniCastle
         }
         Patch.FormLists.Add(shards);
         Patch.FormLists.Add(lights);
+    }
+
+    void AddPage()
+    {
+        var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", null);
+        Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Trigger);
+    }
+
+    /// A merchant of weapons: the sword passes its list, the gold is its money.
+    void AddVendor()
+    {
+        var weapon = new Keyword(Id(game, 0x000840), Release) { EditorID = "VendorItemWeapon" };
+        game.Keywords.Add(weapon);
+        game.Keywords.Add(new Keyword(FormKey.Factory("0FF9FB:Skyrim.esm"), Release) { EditorID = "VendorNoSale" });
+        game.Keywords.Add(new Keyword(FormKey.Factory("0914EF:Skyrim.esm"), Release) { EditorID = "VendorItemKey" });
+        game.Weapons.Single(w => w.EditorID == "Sword").Keywords = new() { weapon.ToLink<IKeywordGetter>() };
+        WeaponsList = new FormList(Id(game, 0x000841), Release) { EditorID = "VendorItemsWeapons" };
+        WeaponsList.Items.Add(weapon.ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList = new FormList(FormKey.Factory("06CB48:Skyrim.esm"), Release) { EditorID = "VendorItemsMisc" };
+        ExclusionsList.Items.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList.Items.Add(FormKey.Factory("0914EF:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        game.FormLists.Add(WeaponsList);
+        game.FormLists.Add(ExclusionsList);
+        Wares = new LeveledItem(Id(game, 0x000842), Release) { EditorID = "LItemSwords", Entries = new() };
+        Wares.Entries.Add(Entry(Id(game, 0x000801)));
+        game.LeveledItems.Add(Wares);
+
+        Stock = new Container(Id(Main, 0x010040), Release) { EditorID = "BSC_StockArmory", Items = new() };
+        Stock.Items.Add(Stocked(Wares.FormKey, 1));
+        Stock.Items.Add(Stocked(Id(game, 0x00000F), 100));
+        Main.Containers.Add(Stock);
+        var chest = Place(Main, Hall, 0x010041, "BSC_StockArmoryRef", Stock.FormKey, true);
+        Vendor = new Faction(Id(Main, 0x010042), Release)
+        {
+            EditorID = "BSC_VendorArmory", Flags = Faction.FactionFlag.Vendor | Faction.FactionFlag.CanBeOwner, VendorValues = new VendorValues { EndHour = 24 },
+        };
+        Vendor.VendorBuySellList.SetTo(WeaponsList);
+        Vendor.MerchantContainer.SetTo(chest);
+        Main.Factions.Add(Vendor);
+    }
+
+    public static LeveledItemEntry Entry(FormKey item)
+    {
+        var entry = new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = 1 } };
+        entry.Data.Reference.SetTo(item);
+        return entry;
+    }
+
+    public static ContainerEntry Stocked(FormKey item, int count)
+    {
+        var entry = new ContainerEntry { Item = new ContainerItem { Count = count } };
+        entry.Item.Item.SetTo(item);
+        return entry;
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)
