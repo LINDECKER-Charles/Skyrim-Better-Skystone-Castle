@@ -1,0 +1,133 @@
+using System.Numerics;
+
+namespace CastleScenery;
+
+/// <summary>What people see from where they can stand: the back of a face that has only a front, which the game does not draw, so that they look into the
+/// model or through it, and the void between two pieces.</summary>
+sealed class BackCheck
+{
+    /// Height of the eyes, and places looked from at most: spread over the room, not every step of the walk.
+    const float Eyes = 112;
+    const int MostPlaces = 220;
+    /// Directions looked in from each place, all around.
+    const int Looks = 2048;
+    /// Smallest part of what one sees from one place, in square degrees, that shows a back: a fist held out is about 50.
+    public const float LeastBack = 80;
+    /// Same for the void, which is black and still where the rest is lit.
+    public const float LeastVoid = 80;
+    /// A closer one is inside something the walk goes through: the leaf of a door that counts as open.
+    const float Near = 40;
+    const float WholeSphere = 41253;
+    /// Share of all that one sees from a place that may be backs and void: beyond it, the walk went through a wall and looks at the room from outside,
+    /// unless as many places as this say the same.
+    const float Outside = 0.06f, MostOutside = 0.4f;
+    /// Places that must see it: fewer are steps of the walk too close to something.
+    const int LeastPlaces = 4;
+
+    readonly IReadOnlyList<Worn> room;
+    readonly Space space;
+    /// Sky, water, beams and mist: they close a hole as well as a wall does.
+    readonly Space veils;
+    readonly IReadOnlyList<Vector3> eyes;
+
+    /// <param name="standing">Every place where people can stand.</param>
+    public BackCheck(IReadOnlyList<Worn> room, IReadOnlyList<Vector3> standing)
+    {
+        this.room = room;
+        // Twice the number of the shape, and one more for the faces that show from both sides.
+        space = new(room.SelectMany((w, i) => w.Shape.Look.IsEffect ? [] : Split(w, i)));
+        veils = new(room.Select((w, i) => (Owner: i, w)).Where(w => w.w.Shape.Look.IsEffect).Select(w => (w.Owner, (IReadOnlyList<Vector3>)w.w.Corners)));
+        eyes = Spread(standing).Select(p => p + Vector3.UnitZ * Eyes).ToList();
+    }
+
+    public int Places => eyes.Count;
+
+    /// <summary>Places that <see cref="Find"/> left out: they are outside the walls.</summary>
+    public int LeftOut { get; private set; }
+
+    static IEnumerable<(int, IReadOnlyList<Vector3>)> Split(Worn worn, int index)
+    {
+        // Seen through, or with holes: what lies behind cannot be told, and it hides nothing for sure.
+        if (worn.Shape.Look.IsDoubleSided || !worn.IsSolid) return [(2 * index + 1, worn.Corners)];
+        var corners = worn.Corners;
+        var ways = new HashSet<(Vector3, Vector3, Vector3)>();
+        for (int i = 0; i + 2 < corners.Length; i += 3) ways.Add(Turned(corners[i], corners[i + 1], corners[i + 2]));
+        var (one, both) = (new List<Vector3>(), new List<Vector3>());
+        for (int i = 0; i + 2 < corners.Length; i += 3)
+            (ways.Contains(Turned(corners[i], corners[i + 2], corners[i + 1])) ? both : one).AddRange([corners[i], corners[i + 1], corners[i + 2]]);
+        return [(2 * index, one), (2 * index + 1, both)];
+    }
+
+    /// The same face whatever corner it starts with, but not turned over.
+    static (Vector3, Vector3, Vector3) Turned(Vector3 a, Vector3 b, Vector3 c)
+    {
+        static bool Before(Vector3 p, Vector3 q) => p.X != q.X ? p.X < q.X : p.Y != q.Y ? p.Y < q.Y : p.Z < q.Z;
+        return Before(a, b) && Before(a, c) ? (a, b, c) : Before(b, a) && Before(b, c) ? (b, c, a) : (c, a, b);
+    }
+
+    static IEnumerable<Vector3> Spread(IReadOnlyList<Vector3> standing)
+    {
+        for (float step = 64; ; step *= 1.25f)
+        {
+            var places = standing.DistinctBy(p => ((int)MathF.Floor(p.X / step), (int)MathF.Floor(p.Y / step), (int)MathF.Floor(p.Z / 128))).ToList();
+            if (places.Count <= MostPlaces) return places;
+        }
+    }
+
+    /// <summary>Whether someone sees a point of a face that looks along the normal. Without any place to stand, whether it has air before it.</summary>
+    public bool IsSeen(Vector3 at, Vector3 normal)
+    {
+        const float Far = 3000, Off = FlickerCheck.Apart + 0.3f, Air = 24;
+        var from = at + normal * Off;
+        if (eyes.Count == 0) return float.IsInfinity(space.Cast(from, normal, Air).Distance);
+        return eyes.Where(e => Vector3.Distance(e, at) < Far && Vector3.Dot(e - at, normal) > 0.05f * Vector3.Distance(e, at)).OrderBy(e => Vector3.DistanceSquared(e, at)).Any(e => IsClear(from, e));
+    }
+
+    /// Only a face turned to the eye hides something from it: the others are not drawn.
+    bool IsClear(Vector3 from, Vector3 eye)
+    {
+        for (int passed = 0; passed < 6; passed++)
+        {
+            float left = Vector3.Distance(from, eye);
+            var way = (eye - from) / left;
+            var hit = space.Cast(from, way, left);
+            if (hit.Owner < 0) return true;
+            if (hit.IsBehind || (hit.Owner & 1) == 1) return room[hit.Owner / 2].IsSolid == false;
+            from += way * (hit.Distance + 0.05f);
+        }
+        return false;
+    }
+
+    public IEnumerable<Defect> Find()
+    {
+        var ways = Enumerable.Range(0, Looks).Select(Way).ToArray();
+        var seen = eyes.AsParallel().AsOrdered().Select(eye => ways.Select(way => (Eye: eye, Way: way, Hit: space.Cast(eye, way)))
+            .Where(s => s.Hit.Owner < 0 ? veils.Cast(eye, s.Way).Owner < 0 : (s.Hit.Owner & 1) == 0 && s.Hit.IsBehind && s.Hit.Distance > Near).ToList()).ToList();
+        var inside = seen.Where(s => s.Count <= Looks * Outside).ToList();
+        if (inside.Count < seen.Count * (1 - MostOutside)) inside = seen;
+        LeftOut = seen.Count - inside.Count;
+        var found = inside.SelectMany(s => s.GroupBy(s => s.Hit.Owner < 0 ? -1 : s.Hit.Owner / 2)
+            .Select(g => (Owner: g.Key, g.First().Eye, Part: g.Count() * WholeSphere / Looks, At: g.First().Eye + g.First().Way * (g.Key < 0 ? 1000 : g.First().Hit.Distance)))).ToList();
+        foreach (var same in found.GroupBy(f => f.Owner).OrderBy(g => g.Key))
+        {
+            var worst = same.MaxBy(s => s.Part);
+            float least = same.Key < 0 ? LeastVoid : LeastBack;
+            int places = same.Count(s => s.Part >= least);
+            if (places < Math.Min(LeastPlaces, eyes.Count)) continue;
+            string from = $"from {FlickerCheck.Place(worst.Eye)}, towards {FlickerCheck.Place(worst.At)}, over {worst.Part:0} square degrees; from {places} of {eyes.Count} places";
+            if (same.Key < 0) yield return new("void", $"nothing stands there, {from}", room.Any(w => w.Piece.IsOurs), worst.Part);
+            else
+            {
+                var worn = room[same.Key];
+                yield return new("back", $"{worn.Label} is seen from behind, where it has no face, {from}", worn.Piece.IsOurs || GameFiles.IsOurs(worn.Piece.Model), worst.Part);
+            }
+        }
+    }
+
+    /// Directions spread evenly over a sphere.
+    static Vector3 Way(int number)
+    {
+        float z = 1 - 2 * (number + 0.5f) / Looks, turn = number * 2.399963f, flat = MathF.Sqrt(1 - z * z);
+        return new(flat * MathF.Cos(turn), flat * MathF.Sin(turn), z);
+    }
+}
