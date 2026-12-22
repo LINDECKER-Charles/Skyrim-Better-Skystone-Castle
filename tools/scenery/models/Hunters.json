@@ -1,4 +1,18 @@
 {
+  "meshes\\architecture\\sovengarde\\sovbrazier01.nif": { "mount": "Stands" },
+  "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovdrapery01.nif": { "mount": "Ceiling" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugaendl.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugaendr.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugamid01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrdragonskullmounted01.nif": { "mount": "Wall", "front": "+Y" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintshield01.nif": { "mount": "Wall", "front": "-X" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintshield03.nif": { "mount": "Wall", "front": "-X" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrjorrvaskrrugsquare01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\clutter\\common\\candlelanternwithcandle01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\deadanimals\\wallmountedelkmale02.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\deadanimals\\wallmountedgoat01.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\deadanimals\\wallmountedwolf01.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\dragonpriestmaskaltar\\altar\\dragonpriestmaskaltarintact01.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonehead.nif": { "mount": "Hung", "up": null },
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonboneleg_l.nif": { "mount": "Hung", "up": null },
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonboneleg_r.nif": { "mount": "Hung", "up": null },
@@ -9,5 +23,6 @@
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonetorso.nif": { "mount": "Hung", "up": null },
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonewing_l.nif": { "mount": "Hung", "up": null },
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonewing_r.nif": { "mount": "Hung", "up": null },
+  "meshes\\dungeons\\nordic\\ruinsdragonstatue01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\dungeons\\ship\\questitems\\shipanchorchain01.nif": { "mount": "Ceiling" }
 }
