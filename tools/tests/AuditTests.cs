@@ -443,22 +443,95 @@ public class AuditTests
     public void A_crystal_off_the_map()
     {
         castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(200, 0, 0);
-        Finds("does not rest on the picture of a Skyshard map");
+        Finds("does not stand on the picture of a Skyshard map");
     }
 
     [Fact]
     public void A_crystal_over_the_edge_of_the_map()
     {
-        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 77, 0);
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 85, 0);
         Finds("BSC_SKY_DimYard01");
-        Finds("does not rest on the picture of a Skyshard map");
+        Finds("does not stand on the picture of a Skyshard map");
     }
 
     [Fact]
-    public void A_crystal_floating_over_the_map()
+    public void A_crystal_far_above_the_hills()
     {
-        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 20);
-        Finds("does not rest on the picture of a Skyshard map");
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 300);
+        Finds("does not stand on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_over_a_hill()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 90);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Fact]
+    public void A_star_in_front_of_the_sky_chart()
+    {
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position - new Noggog.P3Float(0, 0, 20);
+        Finds("BSC_SKY_DimYard01Sky");
+        Finds("does not stand on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void Two_maps_of_different_sizes()
+    {
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_SkyChart").ObjectBounds.Second = new(120, 100, 1);
+        Finds("do not show the same picture");
+    }
+
+    [Fact]
+    public void A_shard_that_counts_in_no_hold()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.ShardZone, "Members").Data.RemoveAt(1);
+        Finds("BSC_SKY_LitYard02 counts in 0 zones of BSC_SKY_Zones, not in one");
+    }
+
+    [Fact]
+    public void A_hold_that_counts_a_shard_past_the_list()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.ShardZone, "Members").Data.Add(2);
+        Finds("counts Skyshard 2, and BSC_SKY_Lights has 2");
+    }
+
+    [Fact]
+    public void A_hold_that_counts_the_shard_of_another()
+    {
+        castle.ShardZone.EditorID = "BSC_SKY_KnownGarden";
+        Finds("counts BSC_SKY_LitYard01, of another hold");
+    }
+
+    [Fact]
+    public void A_hold_without_its_script()
+    {
+        castle.ShardZone.VirtualMachineAdapter = null;
+        Finds("has no BSC_SkyZone");
+    }
+
+    [Fact]
+    public void A_whole_hold_that_starts_lit()
+    {
+        castle.ShardWhole.MajorRecordFlagsRaw &= ~0x800;
+        Finds("BSC_SKY_WholeYard");
+        Finds("only its Skyshards light it");
+    }
+
+    [Fact]
+    public void A_hold_that_lights_nothing_on_the_floor()
+    {
+        castle.ShardZoneLight.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey);
+        Finds("BSC_SKY_KnownYard");
+        Finds("lights nothing on");
+    }
+
+    [Fact]
+    public void The_light_of_a_hold_beside_its_map()
+    {
+        castle.ShardZoneLight.Placement.Position = castle.ShardZoneLight.Placement.Position + new Noggog.P3Float(5, 0, 0);
+        Finds("lights nothing on");
     }
 
     [Fact]
@@ -467,7 +540,7 @@ public class AuditTests
         castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 10, 0);
         Finds("BSC_SKY_DimYard01");
         Finds("has no twin at its place on");
-        Finds("BSC_SkyMapCeiling");
+        Finds("BSC_SkyChartRef");
     }
 
     [Fact]
@@ -476,7 +549,7 @@ public class AuditTests
         // Straight above its crystal, not mirrored like the picture of the ceiling.
         castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 40, 0);
         Finds("has no twin at its place on");
-        Finds("BSC_SkyMapCeiling");
+        Finds("BSC_SkyChartRef");
     }
 
     [Fact]

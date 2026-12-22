@@ -89,6 +89,13 @@ sealed class MiniCastle
     public PlacedObject ShardDim { get; private set; }
     public PlacedObject ShardDimTwin { get; private set; }
 
+    /// <summary>What lights up with the only hold of the yard: when one of its shards is found, and when both are.</summary>
+    public PlacedObject ShardZone { get; private set; }
+    public PlacedObject ShardWhole { get; private set; }
+
+    /// <summary>The light of <see cref="ShardZone"/> on the floor.</summary>
+    public PlacedObject ShardZoneLight { get; private set; }
+
     /// Invisible click trigger over a page.
     public PlacedObject Page { get; private set; }
 
@@ -407,6 +414,27 @@ sealed class MiniCastle
         }
         Patch.FormLists.Add(shards);
         Patch.FormLists.Add(lights);
+
+        var outline = Crystal(0x000814, "BSC_SKY_Outline");
+        ShardWhole = ZoneMarker(0x000862, "BSC_SKY_WholeYard", outline, out _);
+        var known = ZoneMarker(0x000860, "BSC_SKY_KnownYard", outline, out var zoneLight);
+        known.VirtualMachineAdapter = Scripts.Attach("BSC_SkyZone", Scripts.Of("Members", new[] { 0, 1 }), Scripts.Of("WholeMarker", ShardWhole.FormKey));
+        (ShardZone, ShardZoneLight) = (known, zoneLight);
+        var zones = new FormList(Id(Patch, 0x000815), Release) { EditorID = "BSC_SKY_Zones" };
+        zones.Items.Add(known.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        Patch.FormLists.Add(zones);
+    }
+
+    /// <summary>A hidden marker with a light that lies on each map.</summary>
+    PlacedObject ZoneMarker(uint id, string name, Static light, out PlacedObject onFloor)
+    {
+        var marker = Place(Patch, ShardRoom, id, name, PluginBuilder.Marker, true);
+        marker.MajorRecordFlagsRaw |= Disabled;
+        marker.Placement.Position = SkyMap.Placement.Position + new P3Float(10, 0, 100);
+        onFloor = OnMaps(id + 0x10, name + "Light", light, 0, 0, out var inSky);
+        onFloor.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        inSky.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        return marker;
     }
 
     void AddPage()
@@ -513,6 +541,8 @@ sealed class MiniCastle
             EditorID = "BSC_SkyMapPlane", Model = new Model { File = "map.nif" }, ObjectBounds = new ObjectBounds { First = new(-100, -100, 0), Second = new(100, 100, 1) },
         };
         Main.Statics.Add(map);
+        var chart = new Static(Id(Main, 0x001002), Release) { EditorID = "BSC_SkyChart", Model = new Model { File = "map.nif" }, ObjectBounds = map.ObjectBounds.DeepCopy() };
+        Main.Statics.Add(chart);
         var box = new Activator(Id(Main, 0x001003), Release) { EditorID = "BSC_SkyRoomTrigger" };
         Main.Activators.Add(box);
         var sound = new SoundMarker(Id(Main, 0x001004), Release) { EditorID = "BSC_SkyRoomLightUp" };
@@ -528,7 +558,7 @@ sealed class MiniCastle
             Scripts.Of("HalfWidth", 500f), Scripts.Of("HalfLength", 400f), Scripts.Of("HalfHeight", 300f));
         SkyMap = Place(Main, room, 0x00100C, "BSC_SkyMapFloor", map.FormKey, false);
         SkyMap.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-        SkyCeiling = Place(Main, room, 0x00100F, "BSC_SkyMapCeiling", map.FormKey, false);
+        SkyCeiling = Place(Main, room, 0x00100F, "BSC_SkyChartRef", chart.FormKey, false);
         SkyCeiling.Placement = new Placement { Position = new(Here.X, Here.Y, Here.Z + 1000), Rotation = new(3.1415927f, 0, 0) };
         SkyCeiling.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
         SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
