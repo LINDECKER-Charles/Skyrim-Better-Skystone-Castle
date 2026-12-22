@@ -269,12 +269,14 @@ public class CastleDecorTests
         return key;
     }
 
-    /// Gems lying in a bowl go with the bowl. What lies on a rug, on a holder or on furniture stays: the player takes it. Weapons and books are
-    /// never loose: racks, mannequins and shelves show them, and a book may be read or cast.
+    /// A bowl that holds gems, a soul gem or a potion stays as Lazz left it, and what it holds with it: hidden, they would be out of the player's
+    /// reach. What lies on a rug, on a holder or on furniture stays too. Weapons and books are never loose: racks, mannequins and shelves show
+    /// them, and a book may be read or cast, so a bowl that holds only them is decoration.
     [Fact]
-    public void Loose_items_follow_the_piece_they_lie_in()
+    public void A_piece_that_holds_what_the_player_takes_stays_out()
     {
         var bowl = Place(Base(castle, 0x900008, @"clutter\silver\silverbowl01.nif"), new(0, 0, 100));
+        var otherBowl = Place(new FormKey(castle.ModKey, 0x900008), new(6000, 0, 100));
         var rug = Place(Base(castle, 0x900001, @"lazz\rugs\la_rugbig.nif"), new(2000, 0, 0));
         var holder = Place(Base(game, 0x900009, @"clutter\soulgem\soulgemholder.nif"), new(4000, 0, 100));
         var gem = Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A);
@@ -283,32 +285,40 @@ public class CastleDecorTests
         var sword = Item(k => new Weapon(k, Release), (m, r) => m.Weapons.Add(r), 0x90000D);
         var tome = Item(k => new Book(k, Release), (m, r) => m.Books.Add(r), 0x90000E);
         var inBowl = new[] { Place(gem, new(1, 0, 105)), Place(soulGem, new(-1, 2, 104)), Place(potion, new(0, -3, 110)) };
-        var swordInBowl = Place(sword, new(2, 2, 106));
-        var tomeInBowl = Place(tome, new(-2, -2, 106));
+        var swordInBowl = Place(sword, new(6002, 2, 106));
+        var tomeInBowl = Place(tome, new(5998, -2, 106));
         var onRug = Place(gem, new(2000, 0, 1));
         var onHolder = Place(soulGem, new(4000, 0, 115));
-        var hidden = Place(gem, new(0, 1, 105));
-        hidden.MajorRecordFlagsRaw |= 0x800;
 
         var decor = Classifier().Castle("Keep", cell, _ => false);
-        Assert.Equal(inBowl, decor.Pieces.Single(p => p.Placed == bowl).Held);
-        Assert.Empty(decor.Pieces.Single(p => p.Placed == rug).Held);
-        Assert.DoesNotContain(decor.Pieces, p => p.Placed == holder);
-        var held = decor.Pieces.SelectMany(p => p.Held.Prepend(p.Placed)).ToList();
-        Assert.All(new[] { swordInBowl, tomeInBowl, onRug, onHolder, hidden }, stays => Assert.DoesNotContain(stays, held));
+        var decorated = decor.Pieces.SelectMany(p => p.Held.Prepend(p.Placed)).ToList();
+        Assert.All(inBowl.Append(bowl).Append(holder).Append(onRug).Append(onHolder).Append(swordInBowl).Append(tomeInBowl), stays => Assert.DoesNotContain(stays, decorated));
+        Assert.Contains(decor.Pieces, p => p.Placed == otherBowl);
+        Assert.Contains(decor.Pieces, p => p.Placed == rug);
     }
 
-    /// An item lies in the innermost of the pieces around it.
+    /// A tray under the bowl stays with it: hidden, it would leave the bowl hanging.
     [Fact]
-    public void An_item_lies_in_the_innermost_piece()
+    public void Every_piece_around_an_item_stays_out()
     {
         var tray = Place(Base(castle, 0x900008, @"clutter\silver\silvertray01.nif"), new(0, 0, 100));
         var bowl = Place(Base(castle, 0x900009, @"clutter\silver\silverbowl01.nif"), new(0, 0, 105));
-        var gem = Place(Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A), new(0, 0, 110));
+        Place(Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A), new(0, 0, 110));
 
         var decor = Classifier().Castle("Keep", cell, _ => false);
-        Assert.Equal(new[] { gem }, decor.Pieces.Single(p => p.Placed == bowl).Held);
-        Assert.Empty(decor.Pieces.Single(p => p.Placed == tray).Held);
+        Assert.DoesNotContain(decor.Pieces, p => p.Placed == bowl || p.Placed == tray);
+    }
+
+    /// A piece left out still counts in the turns of its kind: the copies of the pieces after it keep their bases.
+    [Fact]
+    public void A_piece_left_out_keeps_the_turns_of_the_others()
+    {
+        var model = Base(castle, 0x900008, @"clutter\silver\silverbowl01.nif");
+        Place(model, new(0, 0, 100));
+        var after = Place(model, new(3000, 0, 100));
+        Place(Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A), new(0, 0, 105));
+
+        Assert.Equal(1, Classifier().Castle("Keep", cell, _ => false).Pieces.Single(p => p.Placed == after).Turn);
     }
 
     // ---- Decoration made by hand

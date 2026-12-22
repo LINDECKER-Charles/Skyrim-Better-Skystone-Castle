@@ -5,7 +5,7 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleAudit;
 
 /// <summary>Rule 10: the castle stays bare until something is bought. In a new game, and with every other purchase made, none of the castle's
-/// decoration shows but through a fixture: the chandeliers, their glows and the lights.</summary>
+/// decoration shows but through a fixture: the chandeliers, their glows and the lights. Nothing the player takes waits behind a marker.</summary>
 static class BareCastleCheck
 {
     public static void Run(ThemeContext themes)
@@ -23,7 +23,18 @@ static class BareCastleCheck
             if (Shows(themes, piece.Placed, newGame) is { } inNewGame) report.Problem($"{piece.Placed} ({piece.Kind} of {piece.Zone}) shows in a new game: {inNewGame}");
             else if (Shows(themes, piece.Placed, bare) is { } inBare) report.Problem($"{piece.Placed} ({piece.Kind} of {piece.Zone}) shows in the bare castle: {inBare}");
         }
+
+        // What the player takes never waits behind a layer or a fixture: in the bare castle, and in every theme that does not show it, it
+        // would be out of his reach.
+        foreach (var marker in states.Layers.Keys.Concat(states.Fixtures.Keys))
+            foreach (var piece in themes.Plugins.Followers[marker].Where(p => IsTaken(themes, p)))
+                report.Problem($"{piece} follows {themes.Name(marker)}, but the player takes it: hidden with it, it is out of his reach");
     }
+
+    /// <summary>An item that the player picks up: a gem, a soul gem, a potion, food, an ingredient.</summary>
+    static bool IsTaken(ThemeContext themes, IPlacedObjectGetter piece) =>
+        themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var item)
+        && item is IMiscItemGetter or ISoulGemGetter or IIngestibleGetter or IIngredientGetter;
 
     /// <summary>Why a piece shows outside a fixture in a state of the markers; null when it does not, or when the rooms decide it.</summary>
     static string Shows(ThemeContext themes, IPlacedObjectGetter piece, IReadOnlyDictionary<FormKey, bool> markers)

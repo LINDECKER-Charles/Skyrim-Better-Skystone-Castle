@@ -565,6 +565,16 @@ public class MiniThemeAuditTests
         Finds($"{themes.AlcoveBanner} (Heraldry of ThroneRoom) shows in a new game: it follows no marker");
     }
 
+    /// A gem under a layer would wait for a theme that shows that layer: in the bare castle and in every other theme, the player cannot take it.
+    [Fact]
+    public void An_item_the_player_takes_hidden_with_a_layer()
+    {
+        var gem = new FormKey(themes.Game.ModKey, 0x000EF0);
+        themes.Game.MiscItems.Add(new MiscItem(gem, SkyrimRelease.SkyrimSE) { EditorID = "GemRuby" });
+        var placed = themes.Lazz(gem, MiniThemeAudit.Throne + new P3Float(0, -300, 80), themes.RugsBuilt);
+        Assert.Contains(themes.Problems(), p => p.Contains(placed.FormKey.ToString()) && p.Contains("follows BSC_Layer_Carpets_Built_ThroneRoom, but the player takes it"));
+    }
+
     [Fact]
     public void A_rug_of_the_works_stays_neutral()
     {

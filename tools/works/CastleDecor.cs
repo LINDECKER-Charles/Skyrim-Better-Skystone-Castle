@@ -320,7 +320,7 @@ static class CastleDecor
     /// <summary>A piece of the castle that a kind tags, and where it goes.</summary>
     /// <param name="Family">Index of its family in the kind, or -1.</param>
     /// <param name="Turn">Number of the piece in its kind, over the whole run: the bases of a variant or a restyle take turns by it.</param>
-    /// <param name="Held">What would hang in the air without it, and follows it: the plants and soil of a pot, the loose items lying in it.</param>
+    /// <param name="Held">What would hang in the air without it, and follows it: the plants and soil of a pot.</param>
     public sealed record Piece(IPlacedObjectGetter Placed, Kind Kind, string Style, string Zone, int Family, int Turn, IReadOnlyList<IPlacedObjectGetter> Held)
     {
         /// <summary>The layer the piece follows. None for a chandelier.</summary>
@@ -376,7 +376,8 @@ static class CastleDecor
                 if (ModelOf(piece, cache) is { } model && Of(model) is { } kind) found.Add((piece, kind));
             var held = new HashSet<FormKey>();
             var result = found.Select(f => Classify(cell, f.Placed, f.Kind, GrowingIn(f.Placed, ordered, taken).Where(p => held.Add(p.FormKey)).ToList())).ToList();
-            result = WithContents(result, ordered.Where(p => IsLoose(p) && !taken(p.FormKey) && !held.Contains(p.FormKey)));
+            // After Classify: a piece left out still counts in the turns of its kind, so the copies of the others keep their bases.
+            result = WithoutHolders(result, ordered.Where(p => IsLoose(p) && !taken(p.FormKey) && !held.Contains(p.FormKey)));
             return new(cell, WithPosts(result), GlowsOf(cell, ordered.Where(p => IsFree(p) && !taken(p.FormKey)), result));
         }
 
@@ -432,21 +433,15 @@ static class CastleDecor
             return glows;
         }
 
-        /// <summary>Loose items that lie in a piece go with it: they would hang in the air without it. A rug holds nothing up, nor does a chandelier;
-        /// an item that lies in nothing that a kind tags, such as a soul gem on its holder, stays where the player takes it.</summary>
-        List<Piece> WithContents(List<Piece> pieces, IEnumerable<IPlacedObjectGetter> loose)
+        /// <summary>A piece that holds an item the player takes stays out of the decoration, and the item with it: hidden with a layer, the item
+        /// would be out of his reach in every theme that does not show that layer, and in the bare castle. Every piece around the item stays,
+        /// a tray under a bowl too, so that nothing is left hanging. A rug holds nothing up, nor does a chandelier.</summary>
+        List<Piece> WithoutHolders(List<Piece> pieces, IEnumerable<IPlacedObjectGetter> loose)
         {
             var holders = pieces.Where(p => !p.Kind.IsFixture && p.Kind.Key != CarpetKind.Key).Select(p => (Piece: p, Box: Geometry.FootprintOf(p.Placed, cache)))
                 .Where(h => h.Box != null).ToList();
-            var contents = new Dictionary<Piece, List<IPlacedObjectGetter>>();
-            foreach (var item in loose)
-            {
-                var at = item.Placement.Position;
-                // The innermost holder: a bowl on a tray holds what lies in the bowl.
-                var holder = holders.Where(h => Holds(h.Box.Value, at)).OrderByDescending(h => h.Box.Value.Min.Z).FirstOrDefault().Piece;
-                if (holder != null) (contents.TryGetValue(holder, out var list) ? list : contents[holder] = new()).Add(item);
-            }
-            return pieces.Select(p => contents.TryGetValue(p, out var items) ? p with { Held = p.Held.Concat(items).ToList() } : p).ToList();
+            var holding = loose.SelectMany(item => holders.Where(h => Holds(h.Box.Value, item.Placement.Position)).Select(h => h.Piece)).ToHashSet();
+            return pieces.Where(p => !holding.Contains(p)).ToList();
         }
 
         /// <summary>Plants and soil of a pot: they would hang in the air without it.</summary>
