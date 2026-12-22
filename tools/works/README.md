@@ -133,6 +133,8 @@ What a theme file must respect, and what the writer derives:
   refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
   box. A piece is a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+- A model of ours wears textures of the game or of Skystone Castle: `tools/scenery.ps1 -Textures` refuses any other. `"moves": true`, for a model given by its path,
+  makes a movable static of it: a flag, or whatever moves by a behaviour graph.
 
 ### Walls of older saves
 

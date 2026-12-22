@@ -11,7 +11,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, that glass pieces leave nothing opaque, and that what the themes, the Deep Armory and the showroom place looks like Skyrim (see below) |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -217,6 +217,18 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### It stays Skyrim
+
+The same command reads every record of ours that a theme, the Deep Armory or the showroom places (`StyleCheck.cs`), and names who places it.
+
+| Problem | Meaning |
+|---|---|
+| not of Skyrim | A model of ours, or a texture set, names a texture that the archives of the game, its add-ons and Skystone Castle do not have. Use one of theirs, on the shape it was made for. `StyleCheck.Allowed` lists the few that may stay, with the reason |
+| a static keeps it still | The model of a record of ours moves by a behaviour graph, a flag for one: give the piece `"moves": true`. One that should stay still gets a line in `StyleCheck.Still` |
+
+A record of the game placed as it is passes. The candles, the torches and the pipe gears of the game are statics whose model holds its own animation:
+the game places hundreds of them without a script, so they are taken to move there. That has not been watched in game.
 
 ### Glass
 

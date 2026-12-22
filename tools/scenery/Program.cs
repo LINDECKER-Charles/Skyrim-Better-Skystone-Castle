@@ -111,7 +111,19 @@ static class SceneryProgram
         foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
         foreach (var problem in problems) Console.WriteLine($"PROBLEM {problem}");
         Console.WriteLine($"textures: {result.Checked} model(s) and {sets.Sum(s => s.Checked)} texture set(s) checked, {result.Skipped.Count} skipped, {problems.Count} problem(s)");
-        return Glass(ours, plugins, files) + problems.Count == 0 ? 0 : 1;
+        return Glass(ours, plugins, files) + problems.Count + Style(ours, plugins, files) == 0 ? 0 : 1;
+    }
+
+    /// <returns>Number of pieces of the themes, the Deep Armory and the showroom that do not look like Skyrim, or that should move.</returns>
+    static int Style(IReadOnlyList<ISkyrimModGetter> ours, string[] plugins, GameFiles files)
+    {
+        var sources = new GameFiles(plugins.Where(p => StyleCheck.Sources.Contains(Path.GetFileName(p), StringComparer.OrdinalIgnoreCase)));
+        var known = new Dictionary<string, StyleCheck.Look>();
+        var (count, findings) = StyleCheck.Run(ours.Single(m => m.ModKey.Name == "BetterSkystoneCastle"), sources.IsArchived,
+            path => known.TryGetValue(path, out var look) ? look : known[path] = files.Read(path) is { } bytes ? StyleCheck.Read(bytes) : null);
+        foreach (var finding in findings) Console.WriteLine($"PROBLEM {finding}");
+        Console.WriteLine($"style: {count} record(s) of ours placed by the themes, the Deep Armory and the showroom, {findings.Count} problem(s)");
+        return findings.Count;
     }
 
     /// <returns>Number of problems: shapes of the glass pieces that would stay opaque.</returns>

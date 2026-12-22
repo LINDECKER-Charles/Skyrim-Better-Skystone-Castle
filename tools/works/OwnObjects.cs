@@ -28,7 +28,7 @@ static class OwnObjects
     /// <param name="Id">FormID in this plugin, in hexadecimal.</param>
     /// <param name="Like">FormKey of a record whose model and bounds it takes: a static, or something the player uses, which then only shows.</param>
     /// <param name="Skins">One per shape of the model, null for a shape that keeps its textures. None at all: the model as it is.</param>
-    /// <param name="Moves">The model has an animation: a movable static, which plays it. Not to be changed once delivered.</param>
+    /// <param name="Moves">The model moves by a behaviour graph: a movable static, which plays it. Not to be changed once delivered.</param>
     public record Object(string Key, string Id, string Like, string[] Skins = null, bool Moves = false);
 
     /// <param name="Color">Red, green and blue, 0 to 255.</param>

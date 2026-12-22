@@ -65,7 +65,7 @@ static class Themes
     /// <param name="Patch">Mod of the optional patch that holds it. None in this delivery.</param>
     /// <param name="Zone">Instead of <paramref name="Cell"/>: the zone where it stands. Needed outside, where <paramref name="At"/> is in the
     /// coordinates of the world.</param>
-    /// <param name="Moves">For a model given by its path that has an animation, a gear or a flag: a movable static, which plays it, instead of a static.</param>
+    /// <param name="Moves">For a model given by its path that moves by a behaviour graph: a movable static, which plays it. A static plays what its model holds by itself, as the flames of candles and the pipe gears of the game.</param>
     public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null,
         bool Moves = false)
     {

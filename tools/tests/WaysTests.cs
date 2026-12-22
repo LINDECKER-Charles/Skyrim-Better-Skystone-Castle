@@ -124,7 +124,7 @@ public class WaysTests
         Assert.Equal([@"bsc\lost.nif"], builder.Unmeasured);
     }
 
-    /// <summary>A static never plays the animation of its model. The same model may stand still elsewhere: two records.</summary>
+    /// <summary>A static never plays the behaviour graph of its model. The same model may stand still elsewhere: two records.</summary>
     [Fact]
     public void A_model_that_moves_is_no_static()
     {
