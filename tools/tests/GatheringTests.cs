@@ -1,3 +1,4 @@
+using CastleWorks;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -28,6 +29,28 @@ public class GatheringTests
         data.Global.Link.SetTo(new FormKey(ModKey.FromFileName("SkystoneCastle.esp"), 0x000999));
         castle.Council.Gathering.Conditions.Add(new ConditionFloat { Data = data });
         Assert.DoesNotContain(castle.Problems(), p => p.Contains("which no script sets"));
+    }
+
+    /// The table service holds its global on the script of the quest itself, not on an alias.
+    [Fact]
+    public void A_global_that_a_quest_sets()
+    {
+        WaitForTheWaitress();
+        Assert.DoesNotContain(castle.Problems(), p => p.Contains("which no script sets"));
+    }
+
+    [Fact]
+    public void A_global_that_the_quest_no_longer_sets()
+    {
+        WaitForTheWaitress();
+        castle.Household.TableService.VirtualMachineAdapter!.Scripts.Single().Properties.RemoveAll(p => p.Name == "Called");
+        Finds("which no script sets");
+    }
+
+    void WaitForTheWaitress()
+    {
+        var called = castle.Household.TableService.VirtualMachineAdapter!.Scripts.Single().Properties.OfType<ScriptObjectProperty>().Single(p => p.Name == "Called");
+        castle.Council.Gathering.Conditions.Add(PackageCondition.GlobalIs(called.Object.FormKey, 1));
     }
 
     [Fact]
