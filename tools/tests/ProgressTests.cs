@@ -80,6 +80,16 @@ public sealed class ProgressTests
     public void The_screen_only_stays_black_for_a_sign_that_still_stands() =>
         Assert.Matches(new Regex(@"Utility\.Wait\([^\n]*\n(?:\s*Silent = 0\n)?\s*If Mine == Turn && Dark == Black\n\s*ToBlack\(\)\.PopTo\(Hold\(\)\)"), Body("BSC_Progress", "Darken"));
 
+    /// <summary>The sign tells the pieces that change: the size of a collection says nothing about them.</summary>
+    [Fact]
+    public void The_signs_of_the_collections_count_what_changes()
+    {
+        Assert.Contains("Sign.Begin(\"Collection\", CountChanges(),", Body("BSC_CollectionVault", "Refresh"));
+        Assert.Contains("Vault.CountChanges()", Body("BSC_ConfigMenu", "CountChanges"));
+        foreach (var (script, function) in new[] { ("BSC_CollectionVault", "Refresh"), ("BSC_CollectionVault", "RefreshFor"), ("BSC_ConfigMenu", "OnUpdate"), ("BSC_ConfigMenu", "CountChanges"), ("BSC_ConfigMenu", "RefreshExhibit") })
+            Assert.DoesNotContain("GetCollectionSize()", Body(script, function));
+    }
+
     /// <summary>A pass skips what is up to date. Each purchase says it for itself: being bought and being there are two things for an adventurer.</summary>
     [Fact]
     public void A_pass_asks_each_purchase_whether_it_is_up_to_date()

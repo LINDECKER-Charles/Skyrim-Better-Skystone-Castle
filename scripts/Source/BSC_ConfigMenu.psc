@@ -186,27 +186,32 @@ EndEvent
 Event OnUpdate()
 	PreviewAsked = False
 	; Counted first, so that one sign goes from nothing to everything over all the exhibits.
+	Bool[] Changing = new Bool[128]
 	Int Steps = 0
-	Bool Near = False
+	Int Near = 0
 	Int Index = Exhibits.GetSize()
 	While Index > 0
 		Index -= 1
-		Steps += CountPieces(Exhibits.GetAt(Index))
-		Near = Near || IsNear(Exhibits.GetAt(Index))
+		Int Changes = CountChanges(Exhibits.GetAt(Index))
+		If Changes > 0 && Index < Changing.Length
+			Changing[Index] = True
+			Steps += Changes
+			If IsNear(Exhibits.GetAt(Index))
+				Near += Changes
+			EndIf
+		EndIf
 	EndWhile
 
 	BSC_Progress Sign = BSC_Progress.Get()
 	If Sign
-		Sign.Begin("Collection Hall", Steps, Near)
+		Sign.Begin("Collection Hall", Steps, Near >= Sign.FadesFrom) ; what changes in another room is no reason to darken this one
 	EndIf
-	Index = Exhibits.GetSize()
-	While Index > 0
-		Index -= 1
-		RefreshExhibit(Exhibits.GetAt(Index), Sign)
-	EndWhile
+	RefreshExhibits(Changing, True, Sign)
 	If Sign
 		Sign.Finish()
 	EndIf
+	; The others have nothing to show for the wait: they are only read again, to be safe, and that takes seconds.
+	RefreshExhibits(Changing, False, None)
 EndEvent
 
 ; Option numbers depend on the page: the ones of the other page must not answer.
@@ -595,21 +600,39 @@ Function SetPreview(Bool abPreview)
 EndFunction
 
 ; The entry of an uninstalled patch is None: every cast fails and it is skipped.
-Int Function CountPieces(Form akExhibit)
+Int Function CountChanges(Form akExhibit)
 	BSC_CollectionVault Vault = akExhibit as BSC_CollectionVault
 	If Vault
-		Return Vault.GetCollectionSize()
+		Return Vault.CountChanges()
 	EndIf
-	BSC_SkyshardMap ShardMap = akExhibit as BSC_SkyshardMap
-	If ShardMap
-		Return ShardMap.Lights.GetSize()
+	Return CountCrystals(akExhibit as BSC_SkyshardMap)
+EndFunction
+
+; The preview only shows or hides the crystals not absorbed yet, and none of them while the observatory is dark.
+Int Function CountCrystals(BSC_SkyshardMap akMap)
+	If !akMap || BSC_SkyRoom.IsDark(akMap)
+		Return 0
 	EndIf
-	Return 0
+	Int Missing = akMap.Lights.GetSize() - akMap.AbsorbedShards.GetSize()
+	If Missing < 0
+		Return 0
+	EndIf
+	Return Missing
 EndFunction
 
 Bool Function IsNear(Form akExhibit)
 	ObjectReference Exhibit = akExhibit as ObjectReference
 	Return Exhibit && Exhibit.Is3DLoaded()
+EndFunction
+
+Function RefreshExhibits(Bool[] akChanging, Bool abChanging, BSC_Progress akSign)
+	Int Index = Exhibits.GetSize()
+	While Index > 0
+		Index -= 1
+		If (Index < akChanging.Length && akChanging[Index]) == abChanging
+			RefreshExhibit(Exhibits.GetAt(Index), akSign)
+		EndIf
+	EndWhile
 EndFunction
 
 ; akSign is open, or None.
@@ -624,7 +647,7 @@ Function RefreshExhibit(Form akExhibit, BSC_Progress akSign)
 	If ShardMap
 		ShardMap.Refresh()
 		If akSign
-			akSign.Step(ShardMap.Lights.GetSize())
+			akSign.Step(CountCrystals(ShardMap))
 		EndIf
 	EndIf
 EndFunction

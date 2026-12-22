@@ -118,7 +118,7 @@ EndFunction
 Function Refresh()
 	BSC_Progress Sign = BSC_Progress.Get()
 	If Sign
-		Sign.Begin("Collection", GetCollectionSize(), Is3DLoaded())
+		Sign.Begin("Collection", CountChanges(), Is3DLoaded())
 	EndIf
 	RefreshFor(Sign)
 	If Sign
@@ -126,14 +126,44 @@ Function Refresh()
 	EndIf
 EndFunction
 
-; akSign may be None. Otherwise it is open, and its caller has counted GetCollectionSize() steps for this chest.
+; Pieces that a refresh would tell something new. Once every piece is known, only a preview that starts or ends leaves something to tell: what must
+; show then holds what shows, or the reverse, and their sizes are enough. Reading the chest itself takes seconds, before any sign could be up.
+Int Function CountChanges()
+	Int Size = GetCollectionSize()
+	If !States || States.Length != Size || StatesSession != CurrentSession()
+		Return Size
+	EndIf
+	Int Unknown = 0
+	Int Visible = 0
+	Int Index = Size
+	While Index > 0
+		Index -= 1
+		If States[Index] == 0
+			Unknown += 1
+		ElseIf States[Index] == 2
+			Visible += 1
+		EndIf
+	EndWhile
+
+	Int Wanted = Size
+	If !ShowsEverything()
+		Wanted = GetNumItems()
+	EndIf
+	Int Changes = Unknown + Math.Abs(Wanted - Visible) as Int
+	If Changes > Size
+		Return Size
+	EndIf
+	Return Changes
+EndFunction
+
+; akSign may be None. Otherwise it is open, and its caller has counted CountChanges() steps for this chest.
 Function RefreshFor(BSC_Progress akSign)
 	Int Now = CurrentSession()
 	Again = True
 	; A pass of an earlier load may never come back: it does not hold this one.
 	If Refreshing && RefreshingSession == Now
 		If akSign
-			akSign.Step(GetCollectionSize())
+			akSign.Step(CountChanges())
 		EndIf
 		Return
 	EndIf
@@ -142,7 +172,7 @@ Function RefreshFor(BSC_Progress akSign)
 	RenewStates(Now)
 	While Again && RefreshingSession == Now
 		Again = False
-		ShowAll(FindWanted(), akSign, Now)
+		ShowAll(FindWanted(akSign), akSign, Now)
 		akSign = None ; its steps are counted once
 	EndWhile
 	If RefreshingSession == Now
@@ -167,7 +197,7 @@ Function RenewStates(Int aiSession)
 EndFunction
 
 ; What each piece must be. The chest is read item by item, not piece by piece: it holds few of them for a long time.
-Bool[] Function FindWanted()
+Bool[] Function FindWanted(BSC_Progress akSign)
 	Bool Everything = ShowsEverything()
 	Bool[] Wanted = Utility.CreateBoolArray(GetCollectionSize(), Everything)
 	If Everything
@@ -184,6 +214,9 @@ Bool[] Function FindWanted()
 		If Piece >= 0 && Piece < Wanted.Length && GetItemCount(Item) > 0
 			Wanted[Piece] = True
 		EndIf
+		If akSign && Index % 50 == 0
+			akSign.Step(0) ; the reading alone may last longer than a sign waits for news
+		EndIf
 	EndWhile
 	Return Wanted
 EndFunction
@@ -194,9 +227,8 @@ Function ShowAll(Bool[] akWanted, BSC_Progress akSign, Int aiSession)
 	Int Uncounted = 0
 	While Index > 0 && RefreshingSession == aiSession
 		Index -= 1
-		ShowPiece(Index, akWanted[Index])
-		Uncounted += 1
-		If akSign && (Uncounted == 10 || Index == 0)
+		Uncounted += ShowPiece(Index, akWanted[Index]) as Int
+		If akSign && (Uncounted == 10 || (Index == 0 && Uncounted > 0))
 			akSign.Step(Uncounted)
 			Uncounted = 0
 		EndIf
@@ -211,19 +243,20 @@ Bool Function ShowsEverything()
 	Return ShowingMissing || BSC_Hall.IsPreviewing()
 EndFunction
 
-Function ShowPiece(Int aiIndex, Bool abShow)
+; False when the piece already had been told so.
+Bool Function ShowPiece(Int aiIndex, Bool abShow)
 	Int Told = 1 + (abShow as Int)
 	Bool Known = States && aiIndex < States.Length
 	If Known
 		If States[aiIndex] == Told
-			Return
+			Return False
 		EndIf
 		States[aiIndex] = Told
 	EndIf
 
 	ObjectReference Piece = Pieces.GetAt(aiIndex) as ObjectReference
 	If !Piece
-		Return
+		Return True
 	EndIf
 	Tell(Piece, Told)
 	; Someone else may have told it the opposite between the two lines above, and been overtaken: the last state written is the right one.
@@ -231,6 +264,7 @@ Function ShowPiece(Int aiIndex, Bool abShow)
 		Told = States[aiIndex]
 		Tell(Piece, Told)
 	EndWhile
+	Return True
 EndFunction
 
 Function Tell(ObjectReference akPiece, Int aiState)
