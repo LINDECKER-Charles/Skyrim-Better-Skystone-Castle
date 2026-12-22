@@ -1276,10 +1276,6 @@
         {"zones": ["Gatehouse"], "palettes": ["Gatehouse"]}
       ],
       "pieces": [
-        {"key": "greenhouseRib1", "cell": "00SkystoneGarden", "base": "0BBB1A:Skyrim.esm", "at": [-1878.3, -885.2, 607.4], "turn": [-4.52, -57.12, -12.9], "scale": 0.821},
-        {"key": "greenhouseRib2", "cell": "00SkystoneGarden", "base": "0BBB1A:Skyrim.esm", "at": [-655.7, -914.8, 607.4], "turn": [4.52, 57.12, 167.1], "scale": 0.821},
-        {"key": "greenhouseRib3", "cell": "00SkystoneGarden", "base": "0BBB1A:Skyrim.esm", "at": [-1878.3, -1235.2, 607.4], "turn": [-4.52, -57.12, -12.9], "scale": 0.821},
-        {"key": "greenhouseRib4", "cell": "00SkystoneGarden", "base": "0BBB1A:Skyrim.esm", "at": [-655.7, -1264.8, 607.4], "turn": [4.52, 57.12, 167.1], "scale": 0.821},
         {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
         {"key": "gardenLoungeTotem1", "cell": "00SkystoneGarden", "base": "02A8E0:Dragonborn.esm", "at": [-1382, -100, 521], "turn": [0, 0, 270], "scale": 0.7},
         {"key": "gardenLoungeLight1", "cell": "00SkystoneGarden", "base": "0C82C7:Skyrim.esm", "at": [-1267, -100, 640]},
