@@ -45,8 +45,8 @@
 - The crystals are on the collision layer of the flowers of the game (`L_NONCOLLIDABLE`): the crosshair meets them, people walk through them.
 - A Skyshard is named after the nearest place that the map of the game names, never by the riddle of the mod, which is its author's text.
 - **Landings.** The player never lands on the Skyshard, which is gone once absorbed, nor on the map markers of the mod, which
-  start disabled. The patch has 108 markers of its own (`BSC_SKY_Landing...`), in the persistent cell of Tamriel, 80 to 380 units from their
-  Skyshard. Each one was chosen on the navigation mesh of the base game and its DLC, or on the ledge of the Skyshard where nobody walks, then checked with rays
+  start disabled. The patch has 108 markers of its own (`BSC_SKY_Landing...`), in the persistent cell of Tamriel, 94 to 380 units from their
+  Skyshard. Most were chosen on the navigation mesh of the base game and its DLC, the others on open ground or on the ledge of the Skyshard, then all checked with rays
   against the land and the collision of what stands there: land or a static that no quest hides under the feet, room for the body and for the star, out of the water, the Skyshard in
   view (all but that near Pinewatch, hidden by a rock). A mod that changes the land there is not taken into account.
 - **`tools/test.ps1` does not read the ground of the landings**: it only checks how far each one is from its Skyshard, its height, the way it faces and its
