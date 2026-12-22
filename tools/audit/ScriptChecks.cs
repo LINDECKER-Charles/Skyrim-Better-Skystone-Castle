@@ -118,6 +118,7 @@ sealed class ScriptChecks
         "keyword" => target is IKeywordGetter,
         "package" => target is IPackageGetter,
         "spell" => target is ISpellGetter,
+        "magiceffect" => target is IMagicEffectGetter,
         "cell" => target is ICellGetter,
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
