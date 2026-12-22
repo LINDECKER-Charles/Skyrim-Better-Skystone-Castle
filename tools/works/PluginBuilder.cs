@@ -431,7 +431,7 @@ sealed class PluginBuilder
         var home = CellOf(cell.Flags.HasFlag(Cell.Flag.IsInteriorCell) ? cell.FormKey : WorldOf(context).TopCell.FormKey);
         var placed = (PlacedNpc)context.Record.DeepCopy();
         placed.EditorID = (stand == null ? CastleReferences.Person : CastleReferences.Posted) + name;
-        if (stand is { } at) placed.Placement = new Placement { Position = at, Rotation = placed.Placement.Rotation };
+        if (stand is { } at) placed.Placement = new Placement { Position = at, Rotation = placed.Placement?.Rotation ?? default };
         placed.MajorRecordFlagsRaw |= (int)(parent == null ? PersistentFlag | DisabledFlag : PersistentFlag);
         placed.EnableParent = parent is { } marker ? Follow(marker) : null;
         home.Persistent.Add(placed);

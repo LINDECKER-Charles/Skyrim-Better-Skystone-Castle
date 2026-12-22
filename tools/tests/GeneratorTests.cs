@@ -212,7 +212,7 @@ public class CastleReferenceTests
     public void A_name_only_allows_what_it_tells()
     {
         Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard").Placement = new Placement()), Changed);
-        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Guard, "Guard", stand: default(P3Float)).Base.SetTo(castle.Lamp)), Changed);
+        Assert.Contains(Compare(() => castle.Builder.Promote(castle.Sentry, "Sentry", stand: default(P3Float)).Base.SetTo(castle.Lamp)), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Reserve(castle.Bed, "Cellar", Household); Named(castle.Bed).Placement = new Placement(); }), Changed);
         Assert.Contains(Compare(() => { castle.Builder.Move(castle.Lamp, "Lamp", default, default); Named(castle.Lamp).Owner.SetTo(Household); }), Changed);
 
