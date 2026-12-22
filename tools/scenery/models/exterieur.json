@@ -1,0 +1,7 @@
+{
+  "meshes\\clutter\\civilwar\\civilwarbanner01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\giant\\giantobelisk01.nif": { "mount": "Stands" },
+  "meshes\\dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\dungeons\\dwemer\\rubble\\dwerubblecolumn02.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\imperial\\jail\\impjaildoor01.nif": { "mount": "Room" }
+}
