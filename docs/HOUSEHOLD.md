@@ -130,6 +130,8 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 - The pages, the keys of the guest rooms and the plates of a meal show nothing the crosshair can catch: an invisible activator stands over each one,
   with the model of the click trigger of the weapon plaques of the player homes (`WeaponRackCOAMidACTIVATORPlayerHouse`) and its fixed collision.
   Boxes without a model, as the base game uses, gave no prompt over the pages in game, so the audit refuses them for anything to click.
+  The keys were boxes before, unturned and a little further in the room; a save keeps a persistent reference where it first met it, so each key's
+  trigger links to an `XMarkerHeading` at its place, and `BSC_Fixture` moves it there when it loads (as for the door of the crafting wing).
 - **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes.
   Followers use the words of the base game.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
@@ -143,6 +145,8 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 
 - Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
+- To check on a save made before the click triggers: aim at each key of the guest rooms. From the console, `prid` on a key's trigger
+  (`BSC_GuestKey<Room>`), then `getpos x` and `getangle z`, give the placement of the plugin (x 5516.5, angle 90), not the old one (5522.5, 0).
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.

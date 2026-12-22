@@ -875,6 +875,32 @@ public class AuditTests
         }
     }
 
+    // ---- Fixtures
+
+    [Fact]
+    public void A_fixture_stands_on_its_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        Assert.Empty(castle.Problems());
+        Assert.Equal("BSC_Fixture", castle.Page.VirtualMachineAdapter.Scripts.Last().Name);
+    }
+
+    [Fact]
+    public void A_fixture_away_from_its_place()
+    {
+        var spot = castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        spot.Placement.Rotation = new(0, 0, MathF.PI / 2);
+        Finds("but BSC_Fixture moves it to");
+    }
+
+    [Fact]
+    public void A_fixture_without_a_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        castle.Page.LinkedReferences.Clear();
+        Finds("BSC_Fixture without a linked reference");
+    }
+
     // ---- Vendors
 
     [Fact]

@@ -89,6 +89,7 @@ sealed class MiniCastle
         AddLayers();
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
+        game.Statics.Add(new Static(FormKey.Factory("000034:Skyrim.esm"), Release) { EditorID = "XMarkerHeading" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
         game.Packages.Add(new Package(PackageFactory.SleepTemplate, Release) { EditorID = "Sleep" });
         var keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);

@@ -69,6 +69,8 @@ sealed class GuestWriter
             Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Spendings", room.Guests.Select(g => g.Spending)), Scripts.Of("Tips", room.Guests.Select(g => g.Tip)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),
             Scripts.Of("GiftCounts", room.Guests.Select(g => g.GiftCount)), Scripts.Of("Menu", menu), Scripts.Of("LivingMessages", living), Scripts.Of("WelcomeMessage", welcome),
             Scripts.Of("HangingKey", key.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Guest" + room.Key, "BSC_Occupant" + room.Key)));
+        // Saves made before the click trigger keep the box where it stood, unturned.
+        plugin.Fix(rooms.CellOf(Hall), control, $"guestRoom:{room.Key}:spot");
         Rooms.Add(control.FormKey);
     }
 

@@ -30,6 +30,9 @@ sealed class PluginBuilder
     /// L_STATIC collision of 29 x 16 x 40 that the crosshair meets, its origin on its back face, its local +Y out of the wall.</summary>
     public static readonly FormKey ClickTrigger = FormKey.Factory("0E49CB:Skyrim.esm");
 
+    /// <summary>XMarkerHeading: a place and a heading, that only the Creation Kit shows.</summary>
+    static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
+
     /// <summary>Base of the boxes that keep people away.</summary>
     static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
 
@@ -257,6 +260,20 @@ sealed class PluginBuilder
         box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = size, Color = BoxColor, Unknown = .15f };
         box.CollisionLayer = (uint)layer;
         return box;
+    }
+
+    /// <summary>A persistent reference that an earlier version placed elsewhere: a save keeps it where it first met it. A marker linked to it
+    /// keeps the placement of this version, and BSC_Fixture brings it back there when it loads.</summary>
+    /// <param name="name">Name of the marker in tools/works/formkeys.json.</param>
+    public PlacedObject Fix(Cell cell, PlacedObject placed, string name)
+    {
+        var spot = Place(cell, name, Heading, placed.Placement.Position, placed.Placement.Rotation, persistent: true);
+        var link = new LinkedReferences();
+        link.Reference.SetTo(spot);
+        placed.LinkedReferences.Add(link);
+        if (placed.VirtualMachineAdapter == null) placed.VirtualMachineAdapter = Scripts.Attach("BSC_Fixture");
+        else placed.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Fixture"));
+        return spot;
     }
 
     /// <summary>True when the plugin or the works already decide of this reference of the castle.</summary>

@@ -20,6 +20,7 @@ static class Audit
         Check("VIP Quarters", VipChecks.Run);
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("fixtures", FixtureChecks.Run);
         Check("vendors", VendorChecks.Run);
         return report;
 
