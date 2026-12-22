@@ -20,6 +20,7 @@ enum Mount
     /// Is part of the walls and floors.
     Room,
     /// Hangs from another piece of the same enable parent, which hangs from the ceiling in the end: a bone on its chain, a chain on its hook.
+    /// Or lies on what is below it, once taken down.
     Hung,
 }
 

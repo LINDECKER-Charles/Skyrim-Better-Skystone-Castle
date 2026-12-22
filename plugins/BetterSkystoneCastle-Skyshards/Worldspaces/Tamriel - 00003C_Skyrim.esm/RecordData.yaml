@@ -1,0 +1,1129 @@
+FormKey: 00003C:Skyrim.esm
+EditorID: Tamriel
+Version2: 10
+Name:
+  TargetLanguage: English
+  Value: Skyrim
+Climate: 000812:Skyrim.esm
+Water: 000018:Skyrim.esm
+LodWater: 000018:Skyrim.esm
+LodWaterHeight: -14000
+LandDefaults:
+  DefaultLandHeight: -27000
+  DefaultWaterHeight: -14000
+MapData:
+  NorthwestCellCoords: -30, 15
+  SoutheastCellCoords: 40, -40
+  CameraMinHeight: 50000
+  CameraMaxHeight: 80000
+  CameraInitialPitch: 50
+WorldMapOffsetScale: 1
+DistantLodMultiplier: 1
+ObjectBoundsMin: -57, -43
+ObjectBoundsMax: 62, 51
+Music: 01BA72:Skyrim.esm
+HdLodDiffuseTexture: Data\Textures\Landscape\Mountains\MountainSlab02.dds
+HdLodNormalTexture: Data\Textures\Landscape\Mountains\MountainSlab02_N.dds
+TopCell:
+  FormKey: 000D74:Skyrim.esm
+  IsCompressed: True
+  MajorRecordFlagsRaw: 263168
+  Version2: 6
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - Compressed
+  Flags:
+  - HasWater
+  Grid:
+    Flags: -1563376896
+  OcclusionData: 0x03000000000000000000000000000000000000000000000000000000000000000000000000000000000080010000000000000001880000000000000000000000040000C102370020AEFFAF01D83B0009FC3FF60B0C100000000000000000000004000041010300000000000000000000000000000000000000000000000000001E73F9FFFE3F001BACBFFEFBFA030000FCEB6F0000F09FF9EDFF7F0000101C00FE63C70024F055F02E3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  WaterHeight: -2.1474836E+09
+  Regions:
+  - 041449:Skyrim.esm
+  - 08EED7:Skyrim.esm
+  - 0C5858:Skyrim.esm
+  - 0C5859:Skyrim.esm
+  - 0CAD0A:Skyrim.esm
+  Persistent:
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C4D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 75084.414, -33512.145, 952.99506
+      Rotation: 0, 0, 0.006743911
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C4E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -632, -28264, -3383.2388
+      Rotation: 0, 0, 5.220612
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C4F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -53047.688, -14856.098, -5100.883
+      Rotation: 0, 0, 2.268934
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C50:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -624.1286, 104, -5557.61
+      Rotation: 0, 0, 0.9398542
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C51:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -12048, -48816, 3225.7834
+      Rotation: 0, 0, 2.661335
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C52:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -35213.01, -72865.99, 1468.4373
+      Rotation: 0, 0, 2.948981
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C53:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -16766.766, -100761.1, 11979.595
+      Rotation: 0, 0, 1.047197
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C54:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -152087.53, 17734.645, -1955.5483
+      Rotation: 0, 0, 3.490653
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C55:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -119487.8, -11933.5, -7219.137
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C56:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -141316.28, 52332.703, -3925.003
+      Rotation: 0, 0, 0.9839102
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C57:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 121844.1, 8253.346, -13444.102
+      Rotation: 0, 0, 2.908186
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C58:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 160616, -14612, -5768.9575
+      Rotation: 0, 0, 0.01868444
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C59:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 74987.38, 108347.8, -11822.048
+      Rotation: 0, 0, 4.188786
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5A:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 21720, 66744, -8755
+      Rotation: 0, 0, 5.561005
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5B:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 51591.246, 35561.207, -8649.425
+      Rotation: 0, 0, 5.908387
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5C:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -54848, 43616, -8547.417
+      Rotation: 0, 0, 5.97281
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -42746.766, 72302.984, -13545.473
+      Rotation: 0, 0, 5.750947
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -90600.85, 61481.957, -12093.021
+      Rotation: 0, 0, 4.886919
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C5F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -145112, 104184, -5281.9736
+      Rotation: 0, 0, 5.86047
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C60:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift01
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 112800, -81072, 12058.031
+      Rotation: 0, 0, 5.216142
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C61:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 175858.06, -116243.5, 13352.688
+      Rotation: 0, 0, 5.774724
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C62:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 175680, -66728, 6851.8726
+      Rotation: 0, 0, 2.55401
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C63:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -69861.85, 111940.33, -2764.6978
+      Rotation: 0, 0, 1.396266
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C64:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 34184.1, -23280.535, -3268.7974
+      Rotation: 0, 0, 5.759588
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C65:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -39661.6, 6511.541, -7692.78
+      Rotation: 0, 0, 5.673379
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C66:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -67252.49, -24647.562, 445.36963
+      Rotation: 0, 0, 6.153393
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C67:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 23088.248, -79734.92, 9065.225
+      Rotation: 0, 0, 5.119605
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C68:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -72827.03, -67868.62, 3588.2947
+      Rotation: 0, 0, 2.848403
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C69:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -75100.586, -36736, 324.9331
+      Rotation: 0, 0, 3.321142
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6A:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -181913.9, -20454.9, 8627.435
+      Rotation: 0, 0, 0.1702411
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6B:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -110741.46, 40313.234, -5043.5845
+      Rotation: 0, 0, 0.1745389
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6C:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 169685.78, 65225.297, -13133.684
+      Rotation: 0, 0, 5.297267
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 174668.14, -35130.004, 459.98462
+      Rotation: 0, 0, 2.443449
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold02
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 100468.16, 78283.15, -5041.8613
+      Rotation: 0, 0, 5.934133
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C6F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 111740.29, 50231.355, -2722.4043
+      Rotation: 0, 0, 0.1745248
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C70:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -12815.963, 92751.234, -11595.656
+      Rotation: 0, 0, 4.014255
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C71:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 62467.027, 8806.421, -899.71234
+      Rotation: 0, 0, 6.055994
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C72:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -3911.266, 64894.4, -10551.962
+      Rotation: 0, 0, 5.235988
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C73:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -54096, 94152, -13829.392
+      Rotation: 0, 0, 1.439593
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C74:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar03
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -125910.48, 90758.4, -7456.418
+      Rotation: 0, 0, 1.047193
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C75:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 97074.016, -100149.33, 19128.926
+      Rotation: 0, 0, 4.537846
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C76:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 96792, -56480, 10730.5
+      Rotation: 0, 0, 5.76485
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C77:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 157464, -84592, 11739.295
+      Rotation: 0, 0, 4.403843
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C78:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 30536, 5728, -1495.1648
+      Rotation: 0, 0, 5.642274
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C79:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -79676.55, 10671.26, -3851.7842
+      Rotation: 0, 0, 3.658129
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7A:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 54270.8, -52497.1, 39215.633
+      Rotation: 0, 0, 3.141593
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7B:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun11
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -86952, -15856, 48.237396
+      Rotation: 0, 0, 5.681746
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7C:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun12
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 49553.1, -17344.832, 864.69165
+      Rotation: 0, 0, 1.326453
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 31385.016, -106551.05, 17338.53
+      Rotation: 0, 0, 6.108653
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -7246.143, -72647.336, 2996.922
+      Rotation: 0, 0, 3.909538
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C7F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -54673.387, -53555.145, 2410.5474
+      Rotation: 0, 0, 6.108661
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C80:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 154696, -63024, 10655.599
+      Rotation: 0, 0, 1.833216
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C81:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 120891.38, -108797.54, 14802.126
+      Rotation: 0, 0, 1.396198
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C82:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 73088.5, -82751.5, 12237.764
+      Rotation: 0, 0, 4.712389
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C83:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 124466.87, 24683.268, -12116.106
+      Rotation: 0, 0, 0.8726506
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C84:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 151944, 31712, -12358.5
+      Rotation: 0, 0, 2.476355
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C85:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 54960, 83504, -5932
+      Rotation: 0, 0, 1.587112
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C86:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 150403.25, 107954.59, -12959.348
+      Rotation: 0, 0, 5.061461
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C87:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 17632, 92880, -11918
+      Rotation: 0, 0, 3.221358
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C88:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 75427.64, 47715.527, -6332.035
+      Rotation: 0, 0, 1.032767
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C89:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -35192, 30808, -2489.8396
+      Rotation: 0, 0, 4.076015
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8A:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -79202.63, 47435.617, -11851.287
+      Rotation: 0, 0, 5.875809
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8B:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar04
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -90872, 126248, -13897.39
+      Rotation: 0, 0, 6.058031
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8C:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar05
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -148769.1, 85084, -6241.2725
+      Rotation: 0, 0, 4.188764
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -168809.92, 43289.047, -2893.583
+      Rotation: 0, 0, 0.1396415
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -141976, -24584, -726.1214
+      Rotation: 0, 0, 6.070381
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C8F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -177954.3, 18821.729, 4348.8613
+      Rotation: 0, 0, 5.818194
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C90:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 118528, -38112, -9759.287
+      Rotation: 0, 0, 0.7971122
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C91:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 94987.234, -10587.123, -8924.609
+      Rotation: 0, 0, 2.625338
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C92:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 157843.22, 2094.134, -4801.69
+      Rotation: 0, 0, 4.88692
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C93:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -18032, -87648, 1045
+      Rotation: 0, 0, 3.574438
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C94:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -31718.564, -57840.445, 1299.0195
+      Rotation: 0, 0, 0.3490704
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C95:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -69493.14, 134758.33, -10345.789
+      Rotation: 0, 0, 5.270969
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C96:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -115088.95, 115490.6, -4861.1177
+      Rotation: 0, 0, 4.537817
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C97:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -35656, 55696, -11184.038
+      Rotation: 0, 0, 5.50479
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C98:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -32152, 88640, -13608.477
+      Rotation: 0, 0, 2.733787
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C99:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 18239.766, 45408.1, -1100.1143
+      Rotation: 0, 0, 5.235988
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9A:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 25470.496, 25792.441, -5056
+      Rotation: 0, 0, 5.513348
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9B:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -117786.17, 28997.041, 1753.0056
+      Rotation: 0, 0, 0.3490578
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9C:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach11
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -161630.88, -2388.553, -1959.418
+      Rotation: 0, 0, 0.1745261
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9D:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach12
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -94520, -37352, 1732.441
+      Rotation: 0, 0, 2.330003
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9E:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 135912, -75304, 11332
+      Rotation: 0, 0, 1.907439
+  - MutagenObjectType: PlacedObject
+    FormKey: 000C9F:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift11
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 154952.34, -126123.64, 14786.318
+      Rotation: 0, 0, 2.828851
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA0:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift12
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 133237.5, -55729.367, 8747.686
+      Rotation: 0, 0, 5.759591
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA1:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun13
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -105599.2, 13248.782, 710.7605
+      Rotation: 0, 0, 3.665191
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA2:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun14
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 21103.566, -49972.043, 783.87604
+      Rotation: 0, 0, 4.53785
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA3:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun15
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -92816, 18224, -3339.687
+      Rotation: 0, 0, 5.429686
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA4:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold06
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 143368, 73816.92, -9082.855
+      Rotation: 0, 0, 3.564287
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA5:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold07
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 76745.09, 71712.76, -3039.7158
+      Rotation: 0, 0, 4.605644
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA6:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch11
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 171588.94, 51236.566, -13537.341
+      Rotation: 0, 0, 5.410535
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA7:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingEastmarch12
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 128788.77, -18409.164, -10134.56
+      Rotation: 0, 0, 0.349096
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA8:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingFalkreath10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -52950.51, -87672.95, -2088.4285
+      Rotation: 0, 0, 0.3490488
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CA9:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHaafingar08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -96336, 99792, -7413.122
+      Rotation: 0, 0, 4.079948
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAA:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -68020.98, 33254.242, -7220.007
+      Rotation: 0, 0, 0.2296726
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAB:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch11
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -74015.67, 76536.11, -12232.734
+      Rotation: 0, 0, 2.410259
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAC:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingHjaalmarch12
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -18406.367, 43453.17, -7845.081
+      Rotation: 0, 0, 3.312633
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAD:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWinterhold08
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 113008, 102112, -8655.48
+      Rotation: 0, 0, 6.009374
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAE:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale09
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 76223.3, 27952.5, -8049.349
+      Rotation: 0, 0, 1.570796
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CAF:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingThePale10
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 10798.379, 26419.104, -704.36206
+      Rotation: 0, 0, 0.6981306
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB0:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach13
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -138808, 32168, -4205
+      Rotation: 0, 0, 3.111473
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB1:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach14
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -111280.09, -21003.092, -1948.3923
+      Rotation: 0, 0, 5.836461
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB2:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheReach15
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -130490.8, 8265.2, -8039.5527
+      Rotation: 0, 0, 2.094392
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB3:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift13
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 139409.17, -99038.64, 10700.231
+      Rotation: 0, 0, 6.253576
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB4:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift14
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 191064.7, -108733.7, 10602.82
+      Rotation: 0, 0, 1.04622
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB5:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingTheRift15
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 159190.69, -69714.33, 9469.418
+      Rotation: 0, 0, 3.776133
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB6:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun16
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: 19509.951, -10327.23, -4214.743
+      Rotation: 0, 0, 4.537853
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB7:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun17
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -62992, 10480, -4956.036
+      Rotation: 0, 0, 2.185563
+  - MutagenObjectType: PlacedObject
+    FormKey: 000CB8:BetterSkystoneCastle-Skyshards.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: BSC_SKY_LandingWhiterun18
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -16813.52, 18201.875, -6279.0757
+      Rotation: 0, 0, 5.904879
+  MajorFlags:
+  - Persistent
+  - 0x40000

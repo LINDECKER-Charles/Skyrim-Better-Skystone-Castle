@@ -12,7 +12,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
 | `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
 | `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
-| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the two maps of the Skyshard Observatory |
+| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the relief map and in the constellations of the Skyshard Observatory |
 
 ## In game
 
@@ -79,8 +79,8 @@ on a pedestal in the middle, the others on two-step marble plinths along the wal
 | Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
 | Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
 
-A door at the end of the treasury leads to the Skyshard Observatory, a dark room of its own with the Skyshard maps on its floor and ceiling: a
-porch, then the map room. Walking past the porch lights the sky, the maps and the crystals; the room stays lit until the player leaves it,
+A door at the end of the treasury leads to the Skyshard Observatory, a dark room of its own with a relief map of Skyrim under its constellations: a
+porch, then the map room. Walking past the porch lights the sky, the map and the crystals; the room stays lit until the player leaves it,
 and is dark again on the next visit. See [Skyshards](skyshards.md).
 
 Small pieces are shown larger than life, but only as far as

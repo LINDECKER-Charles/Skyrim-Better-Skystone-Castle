@@ -56,8 +56,10 @@ static class WorksWriter
         decor.Write();
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
+        // Not one of the sections of the quest: BSC_LaterPurchases holds it.
+        var later = new DeepArmoryWriter(plugin, keys, wing).Write(rooms, sectionWriter);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
-        new ThemeWriter(plugin, decor, showroom, planner, section => sections.TryGetValue(section, out var key) ? key
+        new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key
             : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);
         var ways = plugin.CutWays();
         rooms.CheckUses();
@@ -67,7 +69,7 @@ static class WorksWriter
                 Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
         CheckWorlds(mod);
 
-        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
+        Console.WriteLine($"{sections.Count + 1} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
         foreach (string model in plugin.Unmeasured.Order(StringComparer.Ordinal))
             Console.WriteLine($"NOTE {model} has no size: people walk through it. Run tools/scenery.ps1 -Solids, then the works again");
     }

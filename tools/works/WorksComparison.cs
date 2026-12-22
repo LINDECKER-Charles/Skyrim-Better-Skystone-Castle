@@ -12,11 +12,11 @@ namespace CastleWorks;
 sealed class WorksComparison
 {
     readonly Dictionary<FormKey, IMajorRecordGetter> origins = new();
-    readonly Dictionary<FormKey, ILightingTemplateGetter> templates = new();
     readonly SkyrimMod before;
     readonly SkyrimMod after;
     readonly Dictionary<FormKey, IMajorRecordGetter> records;
     readonly List<string> problems = new();
+    readonly Dictionary<FormKey, ILightingTemplateGetter> templates = new();
 
     WorksComparison(IReadOnlyList<ISkyrimModGetter> masters, SkyrimMod before, SkyrimMod after)
     {
@@ -24,10 +24,10 @@ sealed class WorksComparison
         this.after = after;
         records = after.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
 
+        foreach (var template in masters.SelectMany(m => m.LightingTemplates)) templates[template.FormKey] = template;
         // The last master has the last word. Each one is read once: they hold hundreds of thousands of records.
         var borrowed = records.Keys.Where(k => k.ModKey != after.ModKey).ToHashSet();
         foreach (var record in masters.SelectMany(m => m.EnumerateMajorRecords()).Where(r => borrowed.Contains(r.FormKey))) origins[record.FormKey] = record;
-        foreach (var template in masters.SelectMany(m => m.LightingTemplates)) templates[template.FormKey] = template;
     }
 
     /// <summary>Problems found, none when only the works changed. Takes the works out of <paramref name="before"/>.</summary>
@@ -114,14 +114,14 @@ sealed class WorksComparison
     /// Furniture of the plugin that follows a marker of the works, and is otherwise as it was.
     static bool SameButParent(IPlacedGetter one, IPlacedGetter other) => Text(CastleReferences.WithoutChanges(one, one)) == Text(CastleReferences.WithoutChanges(other, one));
 
-    /// A cell of another plugin is only there to receive references: apart from them, it must be the one of its master. A room whose air follows the
-    /// theme holds the fog of its template as its own, which looks the same.
+    /// A cell of another plugin is only there to receive references: apart from them, it must be the one of its master.
     void CheckCopy(IMajorRecordGetter record)
     {
         var master = OfMaster(record);
+        // A room whose fog a theme changes takes the one of its template as its own, to the same values.
         if (master is ICellGetter castle && record is ICellGetter ours && AirWriter.HasOwnFog(castle, ours))
         {
-            var room = castle.DeepCopy();
+            var room = castle.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
             AirWriter.GiveOwnFog(room, templates.GetValueOrDefault(castle.LightingTemplate.FormKey));
             master = room;
         }

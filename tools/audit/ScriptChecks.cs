@@ -29,7 +29,9 @@ sealed class ScriptChecks
                 foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, NativeOf(record), record.ToString(),
                     plugins.Masters.Any(m => m.ModKey == record.FormKey.ModKey));
         }
-        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
+        // A patch of ours is optional: a script that looks into one finds nothing when it is not there, and copes with it.
+        bool IsLeftOut(ModKey mod) => mod.Name.StartsWith("BetterSkystoneCastle-") && plugins.Ours.All(m => m.ModKey != mod);
+        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !IsLeftOut(l.Record.ModKey) && !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
         checks.CheckOptional();
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");

@@ -1,6 +1,6 @@
 {
   "imports": [
-    {"model": "large_iron_gate/large_iron_gate_2k.gltf", "skin": "OwnMetal", "height": 230, "triangles": 14000, "fallback": "architecture/riften/rtirongate01"}
+    {"model": "large_iron_gate/large_iron_gate_2k.gltf", "skin": "OwnMetal", "height": 230, "triangles": 10000, "fallback": "architecture/riften/rtirongate01"}
   ],
   "hulls": 1,
   "material": "Metal"
