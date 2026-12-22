@@ -44,7 +44,7 @@ black and zero alpha add nothing: with Papyrus Extender they keep it, and stay h
 shape of the model and gives its number in the order of the Creation Kit, which `tools/scenery.ps1 -Textures` checks.
 
 A texture cannot make a mesh see-through: [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc) copies the material of a glass template,
-hidden behind the walls, onto every lit shape of the cast, whatever it wears; the shapes that wear `BSC_CastClear` keep that texture and
+hidden behind the walls, onto every lit shape of the cast, whatever it wears, and hides the shapes that cannot take it; the shapes that wear `BSC_CastClear` keep that texture and
 stay invisible. Without Papyrus Extender the textures of the cast are what the player sees. Details and trade-offs:
 [Papyrus Extender](papyrus-extender.md#how-bsc_glass-uses-it).
 
@@ -97,14 +97,14 @@ no longer line up.
 ## Limits
 
 - The chapels and the glass casts have not been tested in game yet.
-- 28 shapes of More Colorful Collectibles (soil, fish) have no vertex normals and stay opaque inside their glass cast; their texture is
-  the soul gem of the base game, or of a soul gem retexture: see [Papyrus Extender](papyrus-extender.md#texture-replacers-and-mesh-replacers).
+- What cannot turn to glass (soil of the jars, fireflies, glows) is hidden, and three carousel fish borrow the mesh of another one: see
+  [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
-  the glass, never the blending of a shape. Double-sided shapes become single-sided. Not seen in game yet.
+  the glass, never the blending of a shape. Every shape becomes double-sided. Not seen in game yet.
 - The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the
   shapes: with Papyrus Extender every shape still turns to glass, but a leaf that should vanish may stay or another shape vanish; without
   it, the original textures of the replaced mesh show.
-- The glass casts, beards and glows that a cast meant to keep turn to glass with the rest; effect shaders (embers, glows) stay as they are.
+- The glass casts, beards and glows that a cast meant to keep turn to glass with the rest.
 - `worldstone.nif` (Skyrim's Unique Treasures) lists one of its shapes twice. Its stone entry is numbered as if it were listed once; if the
   game counts it twice, the entry misses without Papyrus Extender. Not seen in game.
 - A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
