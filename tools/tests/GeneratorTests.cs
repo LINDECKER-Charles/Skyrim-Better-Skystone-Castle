@@ -778,7 +778,7 @@ public class ThemeWriterTests
             Assert.Equal(lamp.Radius, copy.Radius);
             Assert.Equal(lights, ParentOf(lamp.FormKey));
         }
-        Assert.False(Placed.ContainsKey(themes.WestLamp.FormKey));
+        Assert.NotEqual(lights, ParentOf(themes.WestLamp.FormKey));
     }
 
     [Fact]
@@ -849,9 +849,11 @@ public class ThemeWriterTests
     {
         var states = States;
         var lists = castle.Main.FormLists.ToDictionary(l => l.EditorID, l => l.Items.Select(i => i.FormKey).ToList());
-        Assert.Equal(states.Markers.Order(), lists["BSC_ThemeMarkers"].Concat(lists["BSC_ThemeIdleMarkers"]).Order());
+        // The castle's own walls and the spare ones are nobody's to switch.
+        var walls = states.Walls.Keys.Concat(states.Spares.Keys).ToList();
+        Assert.Equal(states.Markers.Except(walls).Order(), lists["BSC_ThemeMarkers"].Concat(lists["BSC_ThemeIdleMarkers"]).Order());
         Assert.Equal(lists["BSC_ThemeFixtures"].Prepend(states.Themes[0].Showroom).Order(), lists["BSC_ThemeStartsOn"].Order());
-        Assert.Equal(states.On(new ThemeState.NewGame()).Order(), lists["BSC_ThemeStartsOn"].Order());
+        Assert.Equal(states.On(new ThemeState.NewGame()).Except(walls).Order(), lists["BSC_ThemeStartsOn"].Order());
         var idle = themes.Decor.Layers[new CastleDecor.Group("Heraldry", "Built", "KeepEast")];
         Assert.Contains(idle, lists["BSC_ThemeIdleMarkers"]);
     }

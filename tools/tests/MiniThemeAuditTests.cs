@@ -1031,109 +1031,156 @@ public class MiniThemeAuditTests
         FindsNothingAbout("the quest does not list every purchase");
     }
 
-    // ---- The walls dressed again
+    // ---- The walls that an older save may hold as hidden
 
     [Fact]
-    public void Walls_dressed_again_have_no_problem()
+    public void Walls_that_come_back_have_no_problem()
     {
-        themes.DressFloor();
+        themes.AddFloor();
+        themes.AddOutside();
         Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
     }
 
     [Fact]
-    public void A_hidden_floor_without_a_copy()
+    public void A_marker_of_walls_that_is_gone()
     {
-        var floor = themes.DressFloor();
-        var second = themes.Lazz(floor.Original.Base.FormKey, MiniThemeAudit.Throne + new P3Float(256, 0, 0), floor.Marker);
-        Finds($"Hunters.HallRug hides {themes.Ours(second)}, a wall of ThroneRoom, and shows no copy of it");
+        var floor = themes.AddFloor();
+        themes.Remove(floor.Marker);
+        Finds("BSC_Shell_ThroneRoom is gone: a save that turned it off keeps the walls of ThroneRoom hidden");
     }
 
     [Fact]
-    public void A_copy_of_a_floor_that_stands_elsewhere()
+    public void A_wall_that_no_longer_follows_its_marker()
     {
-        themes.DressFloor().Copy.Placement.Position += new P3Float(0, 0, 8);
-        Finds("a wall of ThroneRoom, and shows no copy of it");
+        var floor = themes.AddFloor();
+        floor.Original.EnableParent = null;
+        Finds("Shell@ThroneRoom follows no marker: a save that hid it never shows it again");
+        floor.Original.EnableParent = PluginBuilder.Follow(themes.RugsBuilt.FormKey);
+        floor.Original.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
+        Finds("Shell@ThroneRoom follows no marker: a save that hid it never shows it again");
     }
 
     [Fact]
-    public void A_copy_of_a_floor_turned_or_scaled_otherwise()
+    public void A_wall_behind_a_marker_that_nothing_turns_on()
     {
-        var floor = themes.DressFloor();
-        floor.Copy.Placement.Rotation = new P3Float(0, 0, 1.57f);
-        Finds("a wall of ThroneRoom, and shows no copy of it");
-        floor.Copy.Placement.Rotation = default;
-        floor.Copy.Scale = 1.1f;
-        Finds("a wall of ThroneRoom, and shows no copy of it");
+        var floor = themes.AddFloor();
+        floor.Original.EnableParent = PluginBuilder.Follow(floor.SpareMarker.FormKey);
+        Finds("a wall of ThroneRoom, follows BSC_Spare_ThroneRoom: nothing turns that marker on");
     }
 
     [Fact]
-    public void A_copy_of_a_floor_that_never_shows()
+    public void Markers_of_walls_that_start_off()
     {
-        Disable(themes.DressFloor().Copy);
-        Finds("a wall of ThroneRoom, and shows no copy of it");
+        var floor = themes.AddFloor();
+        Disable(floor.Marker);
+        Disable(floor.SpareMarker);
+        Finds("BSC_Shell_ThroneRoom is not a persistent marker that starts on");
+        Finds("BSC_Spare_ThroneRoom is not a persistent marker that starts on");
     }
 
-    /// <summary>The bare floor has its witness on the same spot: two copies would pass, three do not.</summary>
+    /// <summary>The controller turns off what its lists hold.</summary>
     [Fact]
-    public void A_floor_copied_more_often_than_it_stands()
+    public void Walls_that_a_theme_could_take_away()
     {
-        var floor = themes.DressFloor();
-        Assert.DoesNotContain(themes.Problems(), p => p.Contains("copies of one wall"));
-        foreach (uint id in new uint[] { 0x030F00, 0x030F01 })
-        {
-            var more = floor.Copy.Duplicate(new FormKey(themes.Main.ModKey, id));
-            themes.KeepOverride.Temporary.Add(more);
-        }
-        Finds("shows 3 copies of one wall of ThroneRoom");
-    }
-
-    [Fact]
-    public void A_floor_hidden_and_its_copy_not_carried()
-    {
-        themes.DressFloor();
-        themes.HallRug.Carries.Items.RemoveAt(themes.HallRug.Carries.Items.Count - 1);
-        Finds("a wall of ThroneRoom, and shows no copy of it");
-        Finds("BSC_ThemeShell_Hunters_ThroneRoom is carried by no element");
+        var floor = themes.AddFloor();
+        Add(themes.HallRug.Replaces, floor.Marker.FormKey);
+        Add(themes.Markers, floor.SpareMarker.FormKey);
+        Finds("Hunters.HallRug names BSC_Shell_ThroneRoom: nothing may take the walls of the castle away");
+        Finds("BSC_ThemeMarkers names BSC_Spare_ThroneRoom: nothing may take the walls of the castle away");
     }
 
     [Fact]
-    public void Walls_shown_over_those_of_the_castle()
+    public void Walls_without_spare_ones()
     {
-        themes.DressFloor();
-        themes.HallRug.Replaces.Items.RemoveAt(themes.HallRug.Replaces.Items.Count - 1);
-        Finds("Hunters.HallRug shows walls in ThroneRoom without replacing Shell@ThroneRoom");
+        var floor = themes.AddFloor();
+        themes.Remove(floor.Spare);
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
+        themes.Remove(floor.SpareMarker);
+        Finds("no spare wall carries the player in ThroneRoom");
     }
 
     [Fact]
-    public void Two_elements_that_dress_the_same_walls()
+    public void A_spare_wall_that_stands_elsewhere()
     {
-        var floor = themes.DressFloor();
-        Add(themes.Dragon.Replaces, floor.Marker.FormKey);
-        Finds("theme Hunters dresses the walls of ThroneRoom twice: Hunters.HallRug and Hunters.Dragon");
+        themes.AddFloor().Spare.Placement.Position += new P3Float(0, 0, 8);
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
     }
 
     [Fact]
-    public void The_walls_of_another_theme()
+    public void A_spare_wall_turned_or_scaled_otherwise()
     {
-        var floor = themes.DressFloor();
-        Add(themes.Court.Carries, floor.CopyMarker.FormKey);
-        Finds("Imperial.Court carries BSC_ThemeShell_Hunters_ThroneRoom, the walls of another theme");
+        var floor = themes.AddFloor();
+        floor.Spare.Placement.Rotation = new P3Float(0, 0, 1.57f);
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
+        floor.Spare.Placement.Rotation = default;
+        floor.Spare.Scale = 1.1f;
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
+    }
+
+    /// <summary>Its textures are those of its base.</summary>
+    [Fact]
+    public void A_spare_wall_in_another_dress()
+    {
+        themes.AddFloor().Spare.Base.SetTo(themes.Rug.Base.FormKey);
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
     }
 
     [Fact]
-    public void Walls_that_the_controller_does_not_wait_for()
+    public void A_spare_wall_that_never_shows()
     {
-        themes.DressFloor();
-        themes.ShellMarkers.Items.RemoveAt(1);
-        Finds("BSC_ThemeShells.Markers lacks BSC_ThemeShell_Hunters_ThroneRoom");
-        Finds("BSC_ThemeShells has 1 markers and 2 lists of witnesses");
+        Disable(themes.AddFloor().Spare);
+        Finds("a wall of ThroneRoom, has no spare one on its spot");
+    }
+
+    [Fact]
+    public void A_spare_wall_too_many()
+    {
+        var floor = themes.AddFloor();
+        themes.KeepOverride.Temporary.Add(floor.Spare.Duplicate(new FormKey(themes.Main.ModKey, 0x030F00)));
+        Finds("ThroneRoom has 2 spare walls for 1");
+    }
+
+    [Fact]
+    public void A_spare_tower_that_nobody_sees_from_the_road()
+    {
+        themes.AddOutside().Tower.Spare.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    [Fact]
+    public void Walls_that_the_script_does_not_know()
+    {
+        themes.AddFloor();
+        themes.ShellMarkers.Items.Clear();
+        Finds("BSC_ThemeShells.Markers lacks BSC_Shell_ThroneRoom");
+        themes.Spares.Items.Clear();
+        Finds("nothing takes BSC_Spare_ThroneRoom away");
+    }
+
+    /// <summary>It would take the spare walls of one zone away when those of the other stand.</summary>
+    [Fact]
+    public void Lists_that_do_not_go_side_by_side()
+    {
+        themes.AddFloor();
+        themes.AddOutside();
+        themes.ShellMarkers.Items.Reverse();
+        Finds("the lists of BSC_ThemeShells do not go side by side");
     }
 
     [Fact]
     public void A_witness_that_is_not_persistent()
     {
-        themes.DressFloor().Copy.MajorRecordFlagsRaw &= ~0x400;
-        Finds("of BSC_ThemeShell_Hunters_ThroneRoom is not a persistent piece that follows it");
+        themes.AddFloor().Spare.MajorRecordFlagsRaw &= ~0x400;
+        Finds("the witnesses of BSC_Shell_ThroneRoom and of BSC_Spare_ThroneRoom are not persistent pieces");
+    }
+
+    /// <summary>The cells of the outside come and go one by one.</summary>
+    [Fact]
+    public void A_cell_of_the_courtyard_without_a_witness()
+    {
+        var (tower, court) = themes.AddOutside();
+        court.Original.Placement.Position += new P3Float(0, 4096, 0);
+        Finds("no witness for the walls of Courtyard in the cell");
     }
 
     [Fact]
@@ -1141,6 +1188,22 @@ public class MiniThemeAuditTests
     {
         themes.Shells.VirtualMachineAdapter = null;
         Finds("0 references carry BSC_ThemeShells");
+    }
+
+    /// <summary>What the room built again leaves of the former one needs no spare: whoever saved there is taken outside.</summary>
+    [Fact]
+    public void A_deep_armory_without_a_way_out()
+    {
+        var room = new Cell(new FormKey(themes.Main.ModKey, 0x030F10), SkyrimRelease.SkyrimSE) { EditorID = "BSC_DeepArmory" };
+        room.Flags = Cell.Flag.IsInteriorCell;
+        MiniCastle.AddCell(themes.Main, room);
+        Finds("BSC_DeepArmoryWay does not name the door");
+        var door = themes.Place(room, new FormKey(themes.Main.ModKey, 0x030F11), themes.Rug.Base.FormKey, default, persistent: true);
+        var way = themes.Place(themes.Showroom, new FormKey(themes.Main.ModKey, 0x030F12), PluginBuilder.Marker, default, persistent: true);
+        Fill(themes.WayOut, door.FormKey, way.FormKey);
+        FindsNothingAbout("BSC_DeepArmoryWay");
+        Fill(themes.WayOut, door.FormKey, door.FormKey);
+        Finds("BSC_DeepArmoryWay does not name the door");
     }
 
     // ---- What an element hides of the bare castle
@@ -1226,118 +1289,6 @@ public class MiniThemeAuditTests
     {
         themes.HideThing().Thing.MajorRecordFlagsRaw |= 0x400;
         Finds("goes with a theme, but something looks for it");
-    }
-
-    [Fact]
-    public void A_zone_that_the_script_would_not_pair()
-    {
-        themes.DressFloor();
-        themes.ShellZones.Items.RemoveAt(1);
-        Finds("BSC_ThemeShells.Zones does not give the castle's own walls");
-    }
-
-    // ---- The walls outside
-
-    [Fact]
-    public void Walls_outside_dressed_again_have_no_problem()
-    {
-        themes.DressOutside();
-        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
-    }
-
-    [Fact]
-    public void A_copy_of_a_tower_that_nobody_sees_from_the_road()
-    {
-        themes.DressOutside().Tower.Copy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
-        Finds("is not seen from as far as");
-    }
-
-    [Fact]
-    public void A_copy_drawn_from_afar_whose_original_is_not()
-    {
-        themes.DressOutside().Court.Copy.MajorRecordFlagsRaw |= Exterior.FullLod;
-        Finds("is not seen from as far as");
-    }
-
-    /// <summary>As the castle has some: two walls on one spot, of which one is drawn from afar.</summary>
-    [Fact]
-    public void A_wall_that_stands_twice_needs_a_copy_seen_like_each()
-    {
-        var tower = themes.DressOutside().Tower;
-        var world = themes.Main.Worldspaces.Single().TopCell;
-        var near = tower.Wall.Duplicate(new FormKey(tower.Wall.FormKey.ModKey, 0x0FFF00));
-        var nearCopy = tower.Copy.Duplicate(new FormKey(themes.Main.ModKey, 0x030F02));
-        near.MajorRecordFlagsRaw &= ~Exterior.FullLod;
-        nearCopy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
-        world.Persistent.Add(near);
-        world.Persistent.Add(nearCopy);
-        Assert.DoesNotContain(themes.Problems(), p => p.Contains("is not seen from as far as"));
-        nearCopy.MajorRecordFlagsRaw |= Exterior.FullLod;
-        Finds("is not seen from as far as");
-    }
-
-    [Fact]
-    public void Half_of_the_outside_dressed_again()
-    {
-        var court = themes.DressOutside().Court;
-        themes.HallRug.Carries.Items.RemoveAll(i => i.FormKey == court.CopyMarker.FormKey);
-        themes.HallRug.Replaces.Items.RemoveAll(i => i.FormKey == court.Marker.FormKey);
-        Finds("Hunters.HallRug dresses the walls of Skyline and not of Courtyard");
-    }
-
-    [Fact]
-    public void A_door_that_would_go_with_the_walls()
-    {
-        themes.DressOutside().Tower.Wall.TeleportDestination = new TeleportDestination();
-        Finds("is no mere wall");
-    }
-
-    /// <summary>In the castle's own plugin or in ours: a button that opens a wall, a list that a script reads.</summary>
-    [Fact]
-    public void A_wall_outside_that_something_looks_for()
-    {
-        var (tower, court) = themes.DressOutside();
-        var link = new LinkedReferences();
-        link.Reference.SetTo(tower.Wall.FormKey);
-        court.Copy.LinkedReferences.Add(link);
-        Finds($"names the wall {tower.Wall.FormKey}");
-        court.Copy.LinkedReferences.Clear();
-        Fill(themes.HallRug.Carries, court.Wall.FormKey);
-        Finds($"names the wall {court.Wall.FormKey}");
-    }
-
-    [Fact]
-    public void A_tower_that_the_controller_does_not_know()
-    {
-        var tower = themes.DressOutside().Tower;
-        Fill(tower.Told, tower.Marker.FormKey);
-        Finds("every wall of Skyline that is drawn from afar");
-    }
-
-    [Fact]
-    public void A_cell_of_the_courtyard_without_a_witness()
-    {
-        var (tower, court) = themes.DressOutside();
-        Fill(court.Told, tower.Wall.FormKey);
-        Finds("0 witnesses for the 1 walls of Courtyard in the cell");
-    }
-
-    [Fact]
-    public void Witnesses_that_do_not_go_one_by_one()
-    {
-        var (tower, court) = themes.DressOutside();
-        Fill(tower.CopyTold, court.Copy.FormKey);
-        Finds("the witnesses of BSC_ThemeShell_Hunters_Skyline do not go one by one with those of BSC_Shell_Skyline");
-    }
-
-    [Fact]
-    public void Walls_outside_that_the_script_takes_for_a_room()
-    {
-        themes.DressOutside();
-        themes.ShellsOutside.Items.RemoveAt(0);
-        Finds("BSC_ThemeShells.Outside does not name the walls outside");
-        MiniThemeAudit.Give(themes.Shells, "World", Exterior.PersistentCell);
-        Finds("BSC_ThemeShells.World is not the world of the castle");
     }
 
     // ---- The air of the rooms

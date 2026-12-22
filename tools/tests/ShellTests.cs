@@ -6,216 +6,106 @@ using Noggog;
 
 namespace CastleTests;
 
-/// <summary>What takes the place of a texture, by the palettes of a theme.</summary>
-public class PalettesTests
-{
-    static Themes.Skin Skin(string name) => new(name + ".dds");
-
-    static Dictionary<string, Dictionary<string, Themes.Skin>> Palette(params (string Family, string Old, string New)[] rules) =>
-        rules.GroupBy(r => r.Family).ToDictionary(g => g.Key, g => g.ToDictionary(r => r.Old, r => r.New == null ? null : Skin(r.New)));
-
-    static string Find(string texture, params Dictionary<string, Dictionary<string, Themes.Skin>>[] palettes) => Palettes.Find(palettes, @"keep\floor.nif", texture)?.Diffuse;
-
-    [Fact]
-    public void The_longest_family_that_names_the_texture_decides() =>
-        Assert.Equal("near.dds", Find("slate", Palette(("*", "slate", "far"), (@"keep\*", "slate", "near"))));
-
-    [Fact]
-    public void A_name_comes_before_any_texture_even_in_a_shorter_family() =>
-        Assert.Equal("named.dds", Find("slate", Palette(("*", "slate", "named"), (@"keep\*", "*", "any"))));
-
-    [Fact]
-    public void The_first_palette_that_says_something_decides()
-    {
-        var first = Palette(("*", "slate", "first"));
-        var second = Palette((@"keep\floor.nif", "slate", "second"), ("*", "wood", "other"));
-        Assert.Equal("first.dds", Find("slate", first, second));
-        Assert.Equal("other.dds", Find("WOOD", first, second));
-        Assert.Null(Find("glass", first, second));
-    }
-
-    [Fact]
-    public void Null_keeps_the_texture_whatever_the_next_palette_says() => Assert.Null(Find("slate", Palette(("*", "slate", null)), Palette(("*", "*", "any"))));
-
-    [Fact]
-    public void A_family_is_a_whole_path()
-    {
-        Assert.True(Palettes.Matches(@"keep\fl*", @"keep\floor.nif"));
-        Assert.False(Palettes.Matches("floor.nif", @"keep\floor.nif"));
-        Assert.False(Palettes.Matches(@"keep\floor.nif", @"keep\floorznif"));
-    }
-}
-
-/// <summary>The walls that an element dresses again, as the writers make them.</summary>
+/// <summary>The walls that a delivered theme had hidden, as the works bring them back.</summary>
 public class ShellWriterTests
 {
-    const string From = "\"replaces\": [\"Fixture.Built@KeepWest\"],";
-    const string Reshell = From + " \"reshell\": [{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}],";
-
-    static string Hunters(string palettes = "{\"Wood\": {\"*\": {\"dfloor01\": \"keep\\\\boards.dds\", \"dstonewall01\": \"keep\\\\logs.dds\"}}}", string reshell = Reshell) =>
-        MiniThemes.HuntersJson.Replace("\"elements\": [", $"\"palettes\": {palettes}, \"elements\": [").Replace(From, reshell);
-
     readonly MiniCastle castle = new();
     readonly MiniThemes themes;
 
-    public ShellWriterTests() => themes = castle.AddThemes(Hunters());
+    public ShellWriterTests() => themes = castle.AddThemes();
 
     ThemeStates States => ThemeStates.Read(castle.Main);
     List<PlacedObject> Following(FormKey marker) => castle.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == marker).ToList();
-    FormKey Bare => States.Fixtures.Single(f => f.Value.Part == "Shell").Key;
-    FormKey Dressed => States.Shells.Single().Key;
+    IReadOnlyList<FormKey> List(uint id) => castle.Main.FormLists[new FormKey(castle.Main.ModKey, id)].Items.Select(i => i.FormKey).ToList();
+    FormKey Own => Assert.Single(States.Walls, w => w.Value == "KeepWest").Key;
+    FormKey Spare => Assert.Single(States.Spares, w => w.Value == "KeepWest").Key;
 
+    /// <summary>Nothing of the themes names either: whatever the player buys, both keep the state that the plugin or the script gives them.</summary>
     [Fact]
-    public void The_castle_has_one_marker_of_walls_that_starts_on_and_the_theme_one_that_starts_off()
+    public void Both_markers_start_on_and_no_theme_knows_them()
     {
-        Assert.Equal(new ThemeStates.Fixture("Shell", "KeepWest"), States.Fixtures[Bare]);
-        Assert.Equal(new ThemeStates.Shell("Hunters", "KeepWest"), States.Shells[Dressed]);
-        var banners = States.Themes[0].Elements[0];
-        Assert.Contains(Dressed, banners.Carries);
-        Assert.Contains(Bare, banners.Replaces);
-        Assert.Contains(Bare, States.On(new ThemeState.NewGame()));
-        Assert.DoesNotContain(Dressed, States.On(new ThemeState.NewGame()));
-        Assert.Contains(Dressed, States.On(new ThemeState.Theme(1)));
-        Assert.DoesNotContain(Bare, States.On(new ThemeState.Theme(1)));
+        foreach (var marker in new[] { Own, Spare })
+        {
+            Assert.Equal(0x400, castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == marker).MajorRecordFlagsRaw & 0xC00);
+            Assert.DoesNotContain(marker, States.Themes.SelectMany(t => t.Elements).SelectMany(e => e.Carries.Concat(e.Replaces)));
+            foreach (string list in new[] { "BSC_ThemeMarkers", "BSC_ThemeFixtures", "BSC_ThemeStartsOn", "BSC_ThemeIdleMarkers" })
+                Assert.DoesNotContain(marker, castle.Main.FormLists.Single(l => l.EditorID == list).Items.Select(i => i.FormKey));
+        }
     }
 
-    /// <summary>Same model, place, turn and scale. The walls of the other zone are left alone.</summary>
     [Fact]
-    public void Each_wall_of_the_zone_has_a_copy_on_the_same_spot()
+    public void The_walls_of_the_castle_show_in_every_state_and_the_spare_ones_in_none()
     {
-        var copies = Following(Dressed);
-        Assert.Equal(4, copies.Count);
-        foreach (var wall in themes.Floors.Take(4))
-            Assert.Single(copies, c => c.Placement.Position == wall.Placement.Position && c.Placement.Rotation == wall.Placement.Rotation && (c.Scale ?? 1) == (wall.Scale ?? 1));
-        Assert.Equal(themes.Floors.Take(4).Select(f => f.FormKey).Order(), Following(Bare).Select(f => f.FormKey).Where(k => k.ModKey.Name == "SkystoneCastle").Order());
-        Assert.All(copies, c => Assert.Equal(1, FormKeyStore.ThemeOf(c.FormKey.ID)));
+        foreach (var state in States.Judged.Concat(States.Alone).Append(new ThemeState.AsBuilt()))
+        {
+            Assert.Contains(Own, States.On(state));
+            Assert.DoesNotContain(Spare, States.On(state));
+        }
     }
 
-    /// <summary>A room of this mod is made of statics that the works have just written: the link cache does not know them.</summary>
+    /// <summary>The very same static, hence the same textures: nobody sees the change. The walls of the other zone are left alone.</summary>
     [Fact]
-    public void A_wall_whose_model_is_ours_is_a_wall_too()
+    public void Each_wall_has_a_spare_one_on_its_spot()
+    {
+        var walls = themes.Floors.Take(4).ToList();
+        Assert.Equal(walls.Select(f => f.FormKey).Order(), Following(Own).Select(f => f.FormKey).Where(k => k.ModKey != castle.Main.ModKey).Order());
+        var spares = Following(Spare);
+        Assert.Equal(4, spares.Count);
+        foreach (var wall in walls)
+            Assert.Single(spares, s => s.Base.FormKey == wall.Base.FormKey && s.Placement.Position == wall.Placement.Position && s.Placement.Rotation == wall.Placement.Rotation && (s.Scale ?? 1) == (wall.Scale ?? 1));
+        Assert.All(spares, s => Assert.Equal(0, FormKeyStore.ThemeOf(s.FormKey.ID)));
+    }
+
+    /// <summary>The originals are not persistent: second ones of some of them answer for all, and the script compares them with the spare ones.</summary>
+    [Fact]
+    public void Persistent_pieces_answer_for_each_marker_on_the_same_spots()
+    {
+        var placed = castle.Main.EnumerateMajorRecords<PlacedObject>().ToDictionary(p => p.FormKey);
+        var reference = placed[new FormKey(castle.Main.ModKey, ShellWriter.ReferenceId)];
+        IReadOnlyList<FormKey> Told(FormKey list) => castle.Main.FormLists[list].Items.Select(i => i.FormKey).ToList();
+        var own = Told(Told(((ScriptObjectProperty)reference.VirtualMachineAdapter.Scripts.Single().Properties.Single(p => p.Name == "Witnesses")).Object.FormKey).Single());
+        var spare = Told(List(ShellWriter.SpareWitnessesId).Single());
+        Assert.Equal(ShellWriter.Witnesses, own.Count);
+        Assert.Equal(own.Select(w => placed[w].Placement.Position), spare.Select(w => placed[w].Placement.Position));
+        Assert.All(own.Concat(spare), w => Assert.NotEqual(0, placed[w].MajorRecordFlagsRaw & 0x400));
+        Assert.All(own, w => Assert.Equal(Own, placed[w].EnableParent.Reference.FormKey));
+        Assert.All(spare, w => Assert.Equal(Spare, placed[w].EnableParent.Reference.FormKey));
+        Assert.Equal([Spare], List(ShellWriter.SparesId));
+    }
+
+    /// <summary>The lights of the east are relit still, so they follow the marker of the relight. Nothing hides the lamp of the west any more.</summary>
+    [Fact]
+    public void What_no_theme_hides_any_more_follows_a_marker_that_stays_on()
+    {
+        var fixtures = States.Fixtures;
+        var kept = Assert.Single(fixtures, f => f.Value.Part == "Kept").Key;
+        Assert.Equal([themes.WestLamp.FormKey], Following(kept).Select(p => p.FormKey));
+        Assert.All(States.Judged, s => Assert.Contains(kept, States.On(s)));
+        Assert.Contains(kept, castle.Main.FormLists.Single(l => l.EditorID == "BSC_ThemeStartsOn").Items.Select(i => i.FormKey));
+        Assert.Equal(themes.EastLamps.Select(l => l.FormKey).Order(), Following(fixtures.Single(f => f.Value.Part == "Lights").Key).Select(p => p.FormKey).Order());
+    }
+
+    /// <summary>A theme file that no longer relights anything: its lights would stay off for ever in a save that has them so.</summary>
+    [Fact]
+    public void Lights_that_no_theme_relights_any_more_come_back()
     {
         var made = new MiniCastle();
-        var mini = made.AddThemes();
-        var floor = made.Builder.Place(made.Keep, "room:logs", made.Builder.Add(new Static(made.Builder.Key("stat:Logs"), SkyrimRelease.SkyrimSE) { Model = new Model { File = @"Keep\Wall.nif" } }).FormKey, mini.Floors[2].Placement.Position, default);
-        Assert.False(mini.Cache.TryResolve<IStaticGetter>(floor.Base.FormKey, out _));
-        var decor = new CastleDecorWriter(made.Builder, made.Keys, mini.Cache, (ISkyrimModGetter)made.Plugins[1], mini.Zones, (_, _, _) => null, [], [], shells: MiniThemes.Walls);
-        Assert.Contains(decor.WallsIn("KeepWest"), w => w.FormKey == floor.FormKey);
+        var without = made.AddThemes(MiniThemes.HuntersJson.Replace("\"relight\": [{\"to\": \"0C82C7:Skyrim.esm\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}]", "\"castle\": [\"Carpets@KeepEast\"]"));
+        var states = ThemeStates.Read(made.Main);
+        Assert.DoesNotContain(states.Fixtures.Values, f => f.Part == "Lights");
+        var kept = states.Fixtures.Single(f => f.Value == new ThemeStates.Fixture("Kept", "KeepEast")).Key;
+        Assert.Equal(without.EastLamps.Select(l => l.FormKey).Order(), made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == kept).Select(p => p.FormKey).Order());
     }
 
-    /// <summary>The number of a shape is its place among the shapes of its model, and a shape without a rule keeps its texture.</summary>
+    /// <summary>The list that the game's castle is written from: every zone that was delivered, and nothing named twice.</summary>
     [Fact]
-    public void A_copy_wears_the_textures_of_the_palette_on_the_shapes_that_wore_the_old_ones()
+    public void The_delivered_list_names_each_reference_once()
     {
-        var floor = Assert.Single(castle.Main.Statics, s => s.EditorID == "BSC_Wall_Hunters_Wood_Floor");
-        Assert.Equal(@"Keep\Floor.nif", floor.Model.File.GivenPath);
-        var slabs = Assert.Single(floor.Model.AlternateTextures);
-        Assert.Equal(("Slabs", 0), (slabs.Name, slabs.Index));
-        var skin = castle.Main.TextureSets.Single(t => t.FormKey == slabs.NewTexture.FormKey);
-        Assert.Equal((@"keep\boards.dds", @"keep\boards_n.dds"), (skin.Diffuse?.GivenPath, skin.NormalOrGloss?.GivenPath));
-        Assert.Null(skin.Environment);
-    }
-
-    /// <summary>A shape whose shader reflects keeps its cube map when the palette gives none.</summary>
-    [Fact]
-    public void A_shape_that_shines_keeps_a_cube_map()
-    {
-        var wall = castle.Main.Statics.Single(s => s.EditorID == "BSC_Wall_Hunters_Wood_Wall");
-        var skin = castle.Main.TextureSets.Single(t => t.FormKey == wall.Model.AlternateTextures.Single().NewTexture.FormKey);
-        Assert.Equal(@"cubemaps\stone_e.dds", skin.Environment?.GivenPath);
-    }
-
-    /// <summary>The originals are not persistent: persistent copies of some of them answer for all.</summary>
-    [Fact]
-    public void Persistent_pieces_answer_for_each_marker()
-    {
-        var witnesses = States.Witnesses;
-        Assert.Equal(2 * ShellWriter.Witnesses, witnesses.Count);
-        var placed = castle.Main.EnumerateMajorRecords<PlacedObject>().Where(p => witnesses.Contains(p.FormKey)).ToList();
-        Assert.All(placed, p => Assert.NotEqual(0, p.MajorRecordFlagsRaw & 0x400));
-        Assert.Equal(ShellWriter.Witnesses, placed.Count(p => p.EnableParent.Reference.FormKey == Bare));
-        Assert.Equal(ShellWriter.Witnesses, placed.Count(p => p.EnableParent.Reference.FormKey == Dressed));
-    }
-
-    [Fact]
-    public void The_script_finds_its_reference_at_its_number_even_without_walls()
-    {
-        foreach (var made in new[] { castle, WithThemes(null) })
-            Assert.Equal("BSC_ThemeShellsRef", made.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == ShellWriter.ReferenceId).EditorID);
-    }
-
-    static MiniCastle WithThemes(string hunters)
-    {
-        var made = new MiniCastle();
-        made.AddThemes(hunters);
-        return made;
-    }
-
-    [Theory]
-    [InlineData("{\"Wood\": {\"elsewhere\\\\*\": {\"dfloor01\": \"keep\\\\boards.dds\"}, \"*\": {\"dfloor01\": \"keep\\\\boards.dds\"}}}", "matches no model of the walls")]
-    [InlineData("{\"Wood\": {\"*\": {\"dfloor01\": \"keep\\\\boards.dds\", \"dflor02\": \"keep\\\\boards.dds\"}}}", "no shape wears dflor02")]
-    [InlineData("{\"Wood\": {\"*\": {\"dfloor01\": null}}}", "changes nothing on the walls of KeepWest")]
-    public void A_palette_that_would_change_nothing_is_refused(string palettes, string problem) => Refuses(Hunters(palettes), problem);
-
-    [Fact]
-    public void Two_elements_of_a_theme_cannot_dress_one_zone() =>
-        Refuses(Hunters().Replace("\"relight\": [{\"to\"", "\"reshell\": [{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}], \"relight\": [{\"to\""), "dresses the walls of KeepWest twice");
-
-    /// The west holds two floors, then two walls 256 further.
-    const string Coats = "{\"Wood\": {\"*\": {\"*\": \"keep\\\\boards.dds\"}}, \"Gold\": {\"*\": {\"*\": \"keep\\\\gold.dds\"}}}";
-
-    static string TwoRules(string limits, string rest = "{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}") =>
-        Hunters(Coats, From + $" \"reshell\": [{rest}, {{\"zones\": [\"KeepWest\"], \"palettes\": [\"Gold\"], {limits}}}],");
-
-    static List<string> SkinsOf(MiniCastle made)
-    {
-        var marker = ThemeStates.Read(made.Main).Shells.Single().Key;
-        return made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == marker).OrderBy(p => p.Placement.Position.Y).ThenBy(p => p.Placement.Position.X)
-            .Select(p => made.Main.Statics.FirstOrDefault(s => s.FormKey == p.Base.FormKey)?.EditorID ?? "as it was").ToList();
-    }
-
-    /// <summary>One marker and one copy of each wall, whatever the number of rules; the rule without limits takes the rest, even written first.</summary>
-    [Theory]
-    [InlineData("\"box\": [-10, 200, -10, 1000, 300, 10]")]
-    [InlineData("\"box\": [-10, 256, -10, 257, 257, 10], \"above\": 0, \"below\": 1")]
-    public void A_rule_with_limits_dresses_the_walls_it_holds_and_the_other_one_the_rest(string limits) =>
-        Assert.Equal(["BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Gold_Wall", "BSC_Wall_Hunters_Gold_Wall"], SkinsOf(WithThemes(TwoRules(limits))));
-
-    [Fact]
-    public void Heights_hold_from_above_to_below()
-    {
-        var rule = new Themes.ReshellRule(["Forge"], ["Wood"], Above: 150, Below: 400);
-        Assert.Equal(new[] { false, true, true, false }, new[] { 149.9f, 150, 399.9f, 400 }.Select(z => rule.Holds(new(0, 0, z))));
-        Assert.True(new Themes.ReshellRule(["Forge"], ["Wood"]).Holds(default));
-    }
-
-    /// <summary>No theme changes the other walls: they stay where they are, without a marker nor a copy.</summary>
-    [Fact]
-    public void What_no_rule_holds_is_left_alone() =>
-        Assert.Equal(["BSC_Wall_Hunters_Wood_Floor"], SkinsOf(WithThemes(Hunters(Coats, Reshell.Replace("[\"Wood\"]}", "[\"Wood\"], \"box\": [200, -10, -10, 300, 10, 10]}")))));
-
-    [Theory]
-    [InlineData("\"above\": 5000", "Gold: its limits leave it no wall of KeepWest")]
-    [InlineData("\"note\": \"no limit\"", "only one of its rules may be without limits")]
-    public void Rules_that_cannot_both_hold_are_refused(string limits, string problem) => Refuses(TwoRules(limits), problem);
-
-    [Fact]
-    public void A_zone_without_walls_is_refused() =>
-        Refuses(Hunters(reshell: Reshell.Replace("[\"KeepWest\"]", "[\"Vault\"]")), "dresses the walls of Vault, which has none");
-
-    [Fact]
-    public void A_texture_that_no_archive_holds_is_refused_but_not_one_of_ours()
-    {
-        var planner = new ThemePlanner(themes.Decor, themes.Zones, themes.Cache, themes.Showroom, path => !path.StartsWith("textures"), MiniThemes.Elements);
-        var refused = Assert.Throws<InvalidOperationException>(() => planner.Plan([Themes.Parse(Hunters()), themes.Themes[1]]));
-        Assert.Contains(@"no archive holds textures\keep\boards_n.dds", refused.Message);
-        planner.Plan([Themes.Parse(Hunters("{\"Wood\": {\"*\": {\"*\": \"BSC\\\\Boards.dds\"}}}")), themes.Themes[1]]);
-    }
-
-    void Refuses(string hunters, string problem)
-    {
-        Assert.NotEqual(Hunters(), hunters);
-        Assert.Contains(problem, Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), themes.Themes[1]])).Message);
+        var delivered = Delivered.Read();
+        Assert.Equal((32, 24, 7), (delivered.Keys.Count(k => k.StartsWith("Shell@")), delivered.Keys.Count(k => k.StartsWith("Lights@")), delivered.Keys.Count(k => k.StartsWith("Hidden@"))));
+        Assert.Distinct(delivered.Values.SelectMany(r => r));
+        var zones = Layout.Zones();
+        Assert.All(delivered.Keys, k => Assert.True(zones.Contains(Delivered.Parse(k).Zone)));
     }
 }
 
@@ -227,7 +117,7 @@ public class HiddenThingTests
     readonly MiniCastle castle = new();
     readonly MiniThemes themes;
 
-    public HiddenThingTests() => themes = castle.AddThemes();
+    public HiddenThingTests() => themes = castle.AddThemes(hidden: false);
 
     PlacedObject Floor => themes.Floors[0];
 
@@ -255,17 +145,15 @@ public class HiddenThingTests
         }
     }
 
-    /// <summary>A reference follows one marker: what an element hides alone is no wall of its zone any more, for no theme.</summary>
+    /// <summary>A reference follows one marker: a wall that an element hides alone has its own, which the controller knows.</summary>
     [Fact]
-    public void A_hidden_wall_is_no_longer_dressed()
+    public void A_hidden_wall_no_longer_follows_the_walls_of_its_zone()
     {
-        const string Wood = "\"palettes\": {\"Wood\": {\"*\": {\"*\": \"keep\\\\boards.dds\"}}}, \"elements\": [";
         var made = new MiniCastle();
-        made.AddThemes(Hiding(Floor).Replace("\"elements\": [", Wood).Replace("\"hides\"", "\"reshell\": [{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}], \"hides\""));
-        var shell = ThemeStates.Read(made.Main).Shells.Single().Key;
-        var copies = made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == shell).ToList();
-        Assert.Equal(3, copies.Count);
-        Assert.DoesNotContain(copies, c => c.Placement.Position == Floor.Placement.Position);
+        made.AddThemes(Hiding(Floor));
+        var states = ThemeStates.Read(made.Main);
+        Assert.Equal("Hidden", states.Fixtures[made.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == Floor.FormKey).EnableParent.Reference.FormKey].Part);
+        Assert.Equal(3, made.Main.EnumerateMajorRecords<PlacedObject>().Count(p => p.EnableParent?.Reference.FormKey == states.Spares.Single().Key));
     }
 
     [Fact]

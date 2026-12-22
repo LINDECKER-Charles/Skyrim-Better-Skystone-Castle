@@ -20,6 +20,9 @@ sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, s
             .ToDictionary(p => p.Name, p => p.Pending),
     };
 
+    /// <summary>What a save may hold as hidden: <see cref="CastleWorks.Delivered"/>, or what a test gives.</summary>
+    public IReadOnlyDictionary<string, Mutagen.Bethesda.Plugins.FormKey[]> Delivered { get; init; } = CastleWorks.Delivered.Read();
+
     /// <summary>What an element still misses, or null.</summary>
     public string PendingOf(string theme, string element) => Pending.TryGetValue($"{theme}.{element}", out var what) ? what : null;
 }

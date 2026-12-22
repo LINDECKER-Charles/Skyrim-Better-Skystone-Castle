@@ -110,6 +110,13 @@ public class SupportsTests
             SupportChecks.Run(castle.Set(), draft, report);
             return report.Problems;
         }
+
+        public IReadOnlyList<string> Links(bool draft)
+        {
+            var report = new Report();
+            RecordChecks.Run(Castle.Set(), draft, report);
+            return report.Problems;
+        }
     }
 
     [Fact]
@@ -158,6 +165,19 @@ public class SupportsTests
         var shown = new Shown();
         shown.Pedestal.MajorRecordFlagsRaw |= 0x800;
         Assert.Contains("is disabled", Assert.Single(shown.Problems(draft: true)));
+    }
+
+    /// <summary>Its pedestals name a marker that is gone until <c>tools/supports.ps1</c> has run, and that runs after the works.</summary>
+    [Fact]
+    public void A_draft_of_the_works_may_undress_the_hall_before_the_pedestals()
+    {
+        var shown = new Shown();
+        shown.Undress();
+        Assert.Contains(shown.Links(draft: false), p => p.EndsWith($"{shown.Hunters.FormKey} does not exist"));
+        Assert.DoesNotContain(shown.Links(draft: true), p => p.Contains(shown.Hunters.FormKey.ToString()));
+        shown.Castle.Hall.Persistent.Remove(shown.Bare);
+        shown.Pedestal.Base.SetTo(PluginBuilder.Marker);
+        Assert.Contains(shown.Links(draft: true), p => p.EndsWith($"{shown.Bare.FormKey} does not exist"));
     }
 
     [Fact]

@@ -44,9 +44,9 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
 | `CastleDecor.cs` | Lazz's decoration, inside and outside: the ten kinds, and the statues of the outside, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
-| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, dress again and place, and the air of the rooms |
-| `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
-| `Palettes.cs` | Which texture takes the place of which, on which model |
+| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, hide and place, and the air of the rooms |
+| `Delivered.cs`, `layouts/delivered.json` | What the version of 2026-12-22 let a theme hide of the bare castle: its walls, by zone, lights and things. A save may hold any of it as hidden. The list never changes |
+| `layouts/walls.json` | The models that make walls, floors and ceilings: an element hides none of them where people walk |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game, some in other textures or colours: the pedestals of the collections, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
 | `Supports.cs` | One pedestal under each piece of the collections, the same in every theme, for `tools/supports.ps1`: it edits the text of the patches in place |
@@ -68,7 +68,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
 | `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
-| `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `ShellWriter` | What brings the castle's own walls back in a save where a theme had hidden them (see [Walls of older saves](#walls-of-older-saves)) |
 | `Ground.cs` | What may not go from a room: what people walk or stand on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `PatchCells` | Gives our patches the records of the rooms as the main plugin leaves them: a patch loads last, and an older copy would take back the fog of a theme. `works.ps1` runs it after each replay; run `tools/sync.ps1` for all the plugins next |
@@ -93,7 +93,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
@@ -118,21 +118,13 @@ What a theme file must respect, and what the writer derives:
 - `replaces` names chandeliers only (`Fixture@Z`, `Fixture.Built@Z`, `Fixture.Common@Z`). The writer adds `Fixture.Built@Z` where the
   element shows a chandelier variant or restyles the chandeliers, and `Lights@Z` where it relights.
 - An element that relights a zone relights every light of that zone that any theme relights: the lights of a zone go out together.
-- `reshell` dresses the walls, floors and ceilings of zones again with the `palettes` of the theme: by family of models (a path where `*` stands
-  for any text), then by the name of the texture that a shape wears. The first palette of the rule that says something of a texture decides;
-  `null` keeps the texture. A palette that matches nothing, or a file that no archive holds, is refused. A theme dresses a zone once. A wall that
-  follows a marker already, or that was changed by hand in the Creation Kit, keeps its look: the run says how many. The element hides `Shell@Z`.
-  A rule may be limited to the walls whose origin lies `above` (included) or `below` (excluded) a height of the cell, or in a `box`
-  (`[x0, y0, z0, x1, y1, z1]`): a slab is the ceiling of one floor and the ground of the next. An element may have several rules for a zone; the first
-  one whose limits hold a wall dresses it, the one without limits takes the rest. A rule left without a wall is refused.
+- No element touches the walls, floors and ceilings of the castle, nor its outside: a theme adds pieces to the castle that Lazz built.
 - `hides` names, by FormKey, references of the bare castle that go while the element shows: the fire of a hearth, an emblem. Each has its own marker,
-  `Hidden@Z`, that every theme shares, and is no longer among the walls of its zone. Refused: anything but a STAT, MSTT, SOUN or LIGH, what
+  `Hidden@Z`, that every theme shares. Refused: anything but a STAT, MSTT, SOUN or LIGH, what
   follows a marker already or was changed by hand, what a record names or the game keeps in mind (persistent), a light that a theme relights, a wall
   that people walk on or along, any other piece that they stand on (a navigation mesh within 12 units of its top: platform, pedestal, grate, rug too)
   or that is a mere box of collision, and what holds something to use or take. Of a MSTT only what lies on its top counts: the bounds of a mist hold
   half a room.
-- `facade`, for the element `Skyline` only, gives `palettes` to every wall of the castle outside, both zones at once: a part alone would show a seam
-  on each tower. A `reshell` never reaches there: what names many zones leaves the outside out, what names only the outside is refused.
 - `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its
   cells. None where the sky shows. New values come on a new reference, since a save keeps those of a reference it knows.
 - `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
@@ -140,6 +132,23 @@ What a theme file must respect, and what the writer derives:
   refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
   box. A piece is a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+
+### Walls of older saves
+
+The version of 2026-12-22 hid the castle's own walls behind copies in the textures of a theme. The copies are gone; a save made then still holds the
+walls as hidden, and the player may load it standing on one. `layouts/delivered.json` says what followed which marker, and `CastleDecorWriter.Keep`
+gives each reference a marker that is on:
+
+- The walls keep `BSC_Shell_<Zone>`, under the same FormID. It starts on, and no list of the controller holds it: nothing turns it off any more.
+  `BSC_ThemeShells` turns them all on, first thing when a game is loaded.
+- A script is too late for whoever stands on such a floor. So each wall has a **spare** one, the same static on the same spot, behind `BSC_Spare_<Zone>`:
+  no save knows this marker, and the plugin starts it on. The floor is there with the room, before any script. Once pieces of both sets have their
+  model around the player, the script turns the spare ones of that room off. A new game turns them all off at once.
+- Lights and things that no theme relights or hides any more follow `BSC_Kept_<Zone>`, a fixture that no element replaces.
+- The Deep Armory was built again: it has no spare walls. A player who saved in it is moved outside its door, once (`BSC_DecorThemes.Version` 4).
+
+The audit (`ThemeShellChecks`) checks all of it against the plugin, and `OlderSaveTests` plays the real scripts on such saves. **Never** build a version
+without these markers, nor take a line out of `delivered.json`: a save would keep a room without its floor.
 
 ### In the way of people
 
@@ -170,11 +179,6 @@ no piece. What it becomes follows from its place:
 - An arch or a gate gets one solid box, its opening included: the player walks under it, the others go around. Never put one over a way.
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
-- A `facade` copies the statics that the castle itself placed there and whose model `layouts/shells.json` names. A copy keeps the cell, the persistence
-  and the far drawing of its original. Doors, the gate, its buttons and what a script or a marker holds stay as they are.
-- `Exterior.DressesWalls` is the switch of every facade. At `false`, the rules are read and left out with a note, no wall outside enters the plugin,
-  and nothing else changes: the pieces, domes and hangings of the themes stand on the grey walls. Before such a build is installed over one with
-  facades, the grey walls must stand in the save (*Take all back*, wait outside, save): their markers go with the switch.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Piles of the showroom
