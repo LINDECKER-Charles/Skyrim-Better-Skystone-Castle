@@ -5,7 +5,7 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>The Deep Armory: a shaft three floors deep under the armory, crossed by stairs and bridges, with vaults at the end of its galleries. A
+/// <summary>The Deep Armory: a vaulted hall under the armory with a gallery around it, side chapels, and a sanctum a few steps lower. A
 /// section to build, bought after the castle was delivered: the quest of a save does not list it, so it goes in <see cref="LaterId"/>.</summary>
 sealed class DeepArmoryWriter
 {
@@ -28,15 +28,46 @@ sealed class DeepArmoryWriter
 
     /// <param name="Arrival">Where the player arrives, in front of the door.</param>
     /// <param name="Pieces">The door that leads out is <c>door:inside</c>.</param>
-    /// <param name="Walls">Boxes that nobody sees, along the edges: a railing alone can be jumped over, and the fall kills.</param>
+    /// <param name="Walls">Boxes that nobody sees, where a railing is not enough.</param>
     /// <param name="Storage">Shelves the player opens, each kind under its own name.</param>
     /// <param name="Chests">Containers sorted by what they hold, and the tall shelves of the galleries.</param>
     /// <param name="Racks">Racks the player fills with weapons.</param>
     /// <param name="Plaques">Plaques for a shield and two weapons.</param>
     /// <param name="Cases">Glass cases: for a weapon, a dagger, or what is laid in them.</param>
     /// <param name="Mannequins">Mannequins the player dresses, by the place of their base.</param>
+    /// <param name="MoveChest">Where <see cref="ArmoryMoveWriter"/> puts what the player left in the retired holders.</param>
+    /// <param name="Retired">Holders of the earlier room that this one has not. A save may still have the things of the player in them.</param>
     public record Shaft(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Storage, Chest[] Chests, Layout.Piece[] Racks, Layout.Piece[] Plaques,
-        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls);
+        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls, Layout.Piece MoveChest = null, Holders Retired = null, Bay[] Bays = null, Desk[] Desks = null, float[] Glass = null);
+
+    /// <summary>The dressing of one part of the room, in a file of its own under <c>layouts/deeparmory</c>.</summary>
+    public record Part(Layout.Piece[] Pieces, Bay[] Bays, Desk[] Desks);
+
+    /// <summary>A finished piece of furniture, or a stretch of wall, with free room for things on show. Its own +Y goes into the wall, whoever looks stands at -Y.</summary>
+    /// <param name="Kind">wall, case, niche, stand, pedestal or shelf.</param>
+    /// <param name="Stratum">People that the things on show come from: men, guilds, nords, elders, vampires, dragon or daedra.</param>
+    /// <param name="At">Middle of the back edge: at floor level for a wall, a niche or a stand, on the surface for the others.</param>
+    /// <param name="Size">Width, depth, height.</param>
+    /// <param name="From">Walls only: height above the floor where the usable area starts.</param>
+    /// <param name="Holds">What is wanted there first: origins, families, sets or keys of the catalogue.</param>
+    /// <param name="Spots">Fixed places, in the axes of the bay.</param>
+    public record Bay(string Key, string Kind, string Stratum, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null);
+
+    /// <summary>Where the register of a stratum stands, and the chest that goes with it.</summary>
+    public record Desk(string Stratum, Spot Register, Spot Chest);
+
+    public record Spot(float[] At, float[] Turn = null);
+
+    /// <summary>The room and its dressing.</summary>
+    public static Shaft Read()
+    {
+        var room = Layout.Read<Shaft>("deeparmory");
+        var parts = Layout.ReadAll("deeparmory", Layout.Parse<Part>);
+        return room with { Pieces = [.. room.Pieces, .. parts.SelectMany(p => p.Pieces)], Bays = [.. parts.SelectMany(p => p.Bays)], Desks = [.. parts.SelectMany(p => p.Desks)] };
+    }
+
+    /// <summary>Everything the player puts things in, under the key it always had: a key is a FormID, and a save finds its content by that number.</summary>
+    public record Holders(Layout.Piece[] Storage, Chest[] Chests, Layout.Piece[] Racks, Layout.Piece[] Plaques, Layout.Piece[] Cases, Layout.Piece[] Mannequins);
 
     /// <param name="Kind">Name of its record. Chests of a kind share it, each with its own content.</param>
     /// <param name="Model">Built by tools/containers.</param>
@@ -56,7 +87,7 @@ sealed class DeepArmoryWriter
     readonly PluginBuilder plugin;
     readonly FormKeyStore keys;
     readonly Cell cell;
-    readonly Shaft shaft = Layout.Read<Shaft>("deeparmory");
+    readonly Shaft shaft = Read();
 
     /// <param name="like">Room of this mod that gives its sounds.</param>
     public DeepArmoryWriter(PluginBuilder plugin, FormKeyStore keys, Cell like)
@@ -81,17 +112,20 @@ sealed class DeepArmoryWriter
             var placed = plugin.Place(cell, "deep", piece, Origin, persistent: piece.Key == "door:inside");
             if (piece.Key == "door:inside") inside = placed;
         }
-        foreach (var shelf in shaft.Storage) plugin.Place(cell, "deep", shelf, Origin, shelves[shelf.Base], persistent: true);
-        foreach (var kind in shaft.Chests.GroupBy(c => (c.Kind, c.Name, c.Model)))
-        {
-            var chest = goods.Chest("Deep" + kind.Key.Kind, kind.Key.Name, kind.Key.Model, kind.First().Box);
-            foreach (var one in kind) plugin.Place(cell, "deep", one.Piece, Origin, chest, persistent: true);
-        }
-        foreach (var rack in shaft.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
+        var chests = shaft.Chests.Concat(shaft.Retired.Chests).GroupBy(c => (c.Kind, c.Name, c.Model))
+            .ToDictionary(kind => kind.Key.Kind, kind => goods.Chest("Deep" + kind.Key.Kind, kind.Key.Name, kind.Key.Model, kind.First().Box));
         var displays = new DisplayWriter(plugin, rooms, cell, "deep", Origin);
-        foreach (var plaque in shaft.Plaques) displays.Plaque(plaque);
-        foreach (var glass in shaft.Cases) displays.Case(glass);
-        foreach (var mannequin in shaft.Mannequins) displays.Stand(mannequin);
+        var kept = Added(() =>
+        {
+            Hold(new(shaft.Storage, shaft.Chests, shaft.Racks, shaft.Plaques, shaft.Cases, shaft.Mannequins));
+            foreach (var glass in shaft.Cases) displays.Case(glass);
+        });
+        var retired = Added(() =>
+        {
+            Hold(shaft.Retired);
+            foreach (var glass in shaft.Retired.Cases) displays.RackOf(glass);
+        });
+        new ArmoryMoveWriter(plugin, keys, cell).Write(retired, kept, Origin, shaft.Arrival, shaft.MoveChest);
         foreach (var wall in shaft.Walls) plugin.Wall(cell, "deep:wall:" + wall.Key, Origin + wall.Middle, wall.Extent);
         new ArmoryDemoWriter(plugin, keys, cell).Write(shaft, Origin);
 
@@ -109,25 +143,42 @@ sealed class DeepArmoryWriter
         Console.WriteLine($"{shaft.Pieces.Length} pieces, {shaft.Storage.Length + shaft.Chests.Length} shelves and chests to fill, {shaft.Racks.Length} racks, {shaft.Plaques.Length} plaques, "
             + $"{shaft.Cases.Length} glass cases, {shaft.Mannequins.Length} mannequins and {shaft.Walls.Length} hidden walls in the Deep Armory");
         return control;
+
+        void Hold(Holders holders)
+        {
+            foreach (var shelf in holders.Storage) plugin.Place(cell, "deep", shelf, Origin, shelves[shelf.Base], persistent: true);
+            foreach (var chest in holders.Chests) plugin.Place(cell, "deep", chest.Piece, Origin, chests[chest.Kind], persistent: true);
+            foreach (var rack in holders.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
+            foreach (var plaque in holders.Plaques) displays.Plaque(plaque);
+            foreach (var mannequin in holders.Mannequins) displays.Stand(mannequin);
+        }
     }
 
-    /// <summary>A cool dusk that leaves the warm light to the lamps but shows what the shelves hold, and a dark haze over the far side: the stairs lose themselves in it, but
-    /// the player still sees where the next one starts. Nothing comes from the template: its amber haze is as bright as the lamps.</summary>
+    /// <summary>What a step places in the room.</summary>
+    IReadOnlyList<IPlaced> Added(Action step)
+    {
+        var before = cell.Persistent.Concat(cell.Temporary).ToHashSet();
+        step();
+        return cell.Persistent.Concat(cell.Temporary).Where(p => !before.Contains(p)).ToList();
+    }
+
+    /// <summary>A soft grey light in which every bay can be read, warmer than the stone, and a haze that only the far side of the room meets: the lamps do the
+    /// rest. Nothing comes from the template: its amber haze is as bright as the lamps.</summary>
     static CellLighting Light(ICellLightingGetter like)
     {
         var light = like.DeepCopy();
         light.Inherits = 0;
-        light.AmbientColor = Color.FromArgb(0, 112, 124, 130);
+        light.AmbientColor = Color.FromArgb(0, 138, 133, 125);
         light.DirectionalColor = Color.FromArgb(0, 0, 0, 0);
         var colors = light.AmbientColors;
-        colors.DirectionalXPlus = colors.DirectionalYPlus = Color.FromArgb(0, 117, 128, 134);
-        colors.DirectionalXMinus = colors.DirectionalYMinus = Color.FromArgb(0, 107, 119, 126);
-        colors.DirectionalZPlus = Color.FromArgb(0, 84, 94, 100);
-        colors.DirectionalZMinus = Color.FromArgb(0, 134, 144, 148);
-        (light.FogNear, light.FogFar, light.FogPower, light.FogMax, light.FogClipDistance) = (1500, 9000, .8f, .8f, 0);
-        (light.FogNearColor, light.FogFarColor) = (Color.FromArgb(0, 8, 11, 14), Color.FromArgb(0, 18, 25, 31));
-        // Past the far corner of the shaft: a lamp never goes out as one walks away from it.
-        (light.LightFadeBegin, light.LightFadeEnd) = (7000, 9000);
+        colors.DirectionalXPlus = colors.DirectionalYPlus = Color.FromArgb(0, 143, 138, 129);
+        colors.DirectionalXMinus = colors.DirectionalYMinus = Color.FromArgb(0, 132, 128, 121);
+        colors.DirectionalZPlus = Color.FromArgb(0, 104, 101, 97);
+        colors.DirectionalZMinus = Color.FromArgb(0, 158, 152, 142);
+        (light.FogNear, light.FogFar, light.FogPower, light.FogMax, light.FogClipDistance) = (1500, 6500, .8f, .6f, 0);
+        (light.FogNearColor, light.FogFarColor) = (Color.FromArgb(0, 12, 12, 12), Color.FromArgb(0, 26, 26, 27));
+        // Past the far corner of the room: a lamp never goes out as one walks away from it.
+        (light.LightFadeBegin, light.LightFadeEnd) = (5000, 6500);
         return light;
     }
 }
