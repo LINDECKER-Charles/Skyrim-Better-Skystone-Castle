@@ -5,6 +5,7 @@
   "metalness": "velour_velvet/velour_velvet_metal_2k.jpg",
   "occlusion": "velour_velvet/velour_velvet_ao_2k.jpg",
   "fallback": "architecture/whiterun/wrcarpet01",
-  "tint": [0.75, 0.6, 0.6],
-  "tile": 96
+  "tint": [0.5, 0.38, 0.4],
+  "repeat": 3,
+  "tile": 192
 }

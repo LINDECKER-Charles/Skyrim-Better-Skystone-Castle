@@ -1,0 +1,8 @@
+{
+  "colour": "pictures/PatternFurColour.png",
+  "roughness": 0.95,
+  "fallback": "clutter/common/leather01",
+  "tint": [0.82, 0.88, 0.95],
+  "tile": 256,
+  "pattern": {"map": "pictures/PatternFur.png", "relief": 9}
+}

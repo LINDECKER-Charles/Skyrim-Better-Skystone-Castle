@@ -15,6 +15,9 @@ namespace CastleContainers;
 /// <param name="Fallback">Colour texture of the base game that takes its place when a source is missing: path under textures, without the extension.</param>
 /// <param name="Size">Width and height of the textures, a power of two. Smaller pictures give smaller textures.</param>
 /// <param name="Tint">Multiplies the colour: red, green, blue.</param>
+/// <param name="Contrast">How far the colours are from their mean: 1 leaves them, less evens them out.</param>
+/// <param name="Repeat">Times the pictures repeat within the texture: smaller stones or boards on a piece of the game, whose own places on the texture cannot change.</param>
+/// <param name="Upright">The pictures are laid on their side: boards that lie in them stand on the wall.</param>
 /// <param name="Tile">Units covered by one repeat, on a shape without its own places on the texture.</param>
 /// <param name="Cubemap">What is reflected: texture of the base game, same form as the fallback. None: no reflection.</param>
 /// <param name="Reflection">Strength of the reflection. The game has 0.4 on its polished stone and 1 to 1.5 on its bronze.</param>
@@ -24,7 +27,7 @@ namespace CastleContainers;
 /// <param name="Inner">A second layer seen through the first: crystal, ice, stained glass, deep polished stone.</param>
 sealed record SkinRecipe(string Colour = null, string Normal = null, bool NormalUp = false, Level Roughness = null, Level Metalness = null, string Occlusion = null, string Glow = null,
     string Opacity = null, float[] Crop = null, string Fallback = null, int Size = 1024, float[] Tint = null, float Tile = 128, string Cubemap = null, float Reflection = 1,
-    float? Shine = null, float Specular = 1, float GlowStrength = 2, Inner Inner = null)
+    float? Shine = null, float Specular = 1, float GlowStrength = 2, Inner Inner = null, float Contrast = 1, int Repeat = 1, bool Upright = false, Pattern Pattern = null)
 {
     public static SkinRecipe Load(string file)
     {
@@ -36,6 +39,8 @@ sealed record SkinRecipe(string Colour = null, string Normal = null, bool Normal
         if (skin.Crop is { } c && (c.Length != 4 || c[0] < 0 || c[1] < 0 || c[2] <= 0 || c[3] <= 0 || c[0] + c[2] > 1.0001f || c[1] + c[3] > 1.0001f)) throw Wrong("\"crop\" needs x, y, width and height, inside the picture that goes from 0 to 1");
         if (skin.Pictures.Any() && skin.Fallback == null) throw Wrong("a material that names pictures needs a \"fallback\", a texture of the base game for who does not have them");
         if (skin.Inner != null && (skin.Inner.Picture == null || skin.Colour == null)) throw Wrong("an inner layer needs a picture, under a material that has a colour picture");
+        if (skin.Contrast < 0 || skin.Repeat < 1) throw Wrong("\"contrast\" starts at 0 and \"repeat\", a whole number, at 1");
+        if (skin.Pattern is { } drawn && (drawn.Problem != null || skin.Colour == null)) throw Wrong(drawn.Problem ?? "a pattern needs a material that has a colour picture");
         if (skin.Glow != null && skin.Inner != null) throw Wrong("a shape has one shader: it cannot glow and have an inner layer");
         return skin;
     }
@@ -43,7 +48,7 @@ sealed record SkinRecipe(string Colour = null, string Normal = null, bool Normal
     /// <summary>It dresses models in their own pictures, and is no texture by itself.</summary>
     [JsonIgnore] public bool IsOwn => Colour == null;
     [JsonIgnore] public string CubemapPath => Cubemap == null ? null : TexturePath.Of(Cubemap);
-    [JsonIgnore] public IEnumerable<string> Pictures => new[] { Colour, Normal, Roughness?.Picture, Metalness?.Picture, Occlusion, Glow, Opacity, Inner?.Picture }.Where(p => p != null);
+    [JsonIgnore] public IEnumerable<string> Pictures => new[] { Colour, Normal, Roughness?.Picture, Metalness?.Picture, Occlusion, Glow, Opacity, Inner?.Picture, Pattern?.Map }.Where(p => p != null);
 }
 
 /// <summary>The layer under the surface, that slides with the eye: multilayer parallax of the game.</summary>
