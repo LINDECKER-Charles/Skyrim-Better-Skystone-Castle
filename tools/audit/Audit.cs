@@ -25,6 +25,7 @@ static class Audit
         Check("VIP Quarters", VipChecks.Run);
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);
