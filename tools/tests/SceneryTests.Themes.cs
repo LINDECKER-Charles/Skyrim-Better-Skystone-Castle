@@ -217,6 +217,14 @@ public partial class SceneryTests
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
 
+    /// Taken off its chain, as on a stand of the showroom.
+    [Fact]
+    public void A_bone_may_lie_on_the_floor()
+    {
+        Assert.Empty(Hanging(Hung("000011", 40)));
+        Assert.Contains("hangs in the air", Assert.Single(Hanging(Hung("000011", 70))));
+    }
+
     /// Two long bones made of many small blocks, as real models have many triangles, that touch only end to end. In both, the end that
     /// touches comes last: no even spread of the whole body would sample it.
     [Fact]
