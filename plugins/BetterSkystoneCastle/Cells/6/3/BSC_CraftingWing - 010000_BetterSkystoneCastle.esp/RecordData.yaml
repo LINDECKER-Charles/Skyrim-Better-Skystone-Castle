@@ -14097,7 +14097,7 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 010211:BetterSkystoneCastle.esp
   Base: 2C3085:SkystoneCastle.esp
-  Scale: 2.4
+  Scale: 1.6
   EnableParent:
     Reference: 0212B6:BetterSkystoneCastle.esp
     Unknown: 0x000000
