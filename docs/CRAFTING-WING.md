@@ -35,6 +35,9 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   The audit checks each list against its merchant's buy list and trade (`tools/audit/VendorChecks.cs`): an entry with nothing of either is
   refused. Almost everything passes; a few items of the vanilla lists do not and never show (spell tomes of the blacksmith's special loot,
   scrolls without the scroll keyword, some ingredients of the apothecary list).
+  On a save where a merchant was already hired, the stock chest keeps what it held until it restocks (`iDaysToRespawnVendor`, 2 days in
+  Skyrim.esm; load-order overrides not checked): judge the goods after that, or from the console `prid` on its `BSC_Stock<Room>Ref`, then
+  `resetinventory`. Not tested.
 
 ## The old workshop
 
