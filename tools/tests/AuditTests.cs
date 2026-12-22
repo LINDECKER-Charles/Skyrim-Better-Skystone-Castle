@@ -631,6 +631,14 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_table_service_with_someone_who_cannot_be_hired()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Staff").Objects[0].Object
+            .SetTo(castle.Household.Kitchen.FormKey);
+        Finds("lists someone who cannot be hired");
+    }
+
+    [Fact]
     public void A_waitress_who_is_nobody_for_hire()
     {
         castle.Household.Waitress.ForcedReference.SetTo(castle.Household.Guest.FormKey);
@@ -688,6 +696,8 @@ public class AuditTests
     [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
     [InlineData("BSC_MenuRegister", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuWaitress", "has 3 buttons, not 4")]
+    [InlineData("BSC_MenuDrinks", "has 1 buttons, not 2")]
     public void A_menu_with_a_button_missing(string menu, string problem)
     {
         castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
