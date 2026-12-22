@@ -1,4 +1,5 @@
 {
   "meshes\\bsc\\arcanaeum\\entry.nif": { "mount": "Room" },
-  "meshes\\bsc\\arcanaeum\\shardspot.nif": { "mount": "Stands" }
+  "meshes\\bsc\\arcanaeum\\shardspot.nif": { "mount": "Stands" },
+  "meshes\\bsc\\arcanaeum\\sill.nif": { "mount": "Room" }
 }
