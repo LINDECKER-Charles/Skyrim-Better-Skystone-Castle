@@ -284,27 +284,40 @@ public sealed class ContainersTests : IDisposable
         var mesh = Written(recipe);
         Assert.Empty(mesh.Collision);
         using var nif = Read(mesh);
-        var triangles = nif.GetShapes().SelectMany(s => Corners(nif, s)).ToList();
-        for (int i = 0; i < triangles.Count; i += 3)
-            AssertNear(-Vector3.UnitY, Vector3.Normalize(Vector3.Cross(triangles[i + 1] - triangles[i], triangles[i + 2] - triangles[i])));
-        Assert.All(triangles, p => Assert.InRange(p.Y, 0.01f, 1)); // just inside the cap, behind the end of the wall
-        Assert.All(triangles, p => Assert.True(MathF.Abs(p.X) <= Plinth(p.Z) + 0.01f, $"{p} sticks out of the plinth"));
+        var (back, returns) = (new List<Vector3>(), new List<Vector3>());
+        foreach (var triangle in nif.GetShapes().SelectMany(s => Corners(nif, s)).Chunk(3))
+        {
+            var facing = Vector3.Normalize(Vector3.Cross(triangle[1] - triangle[0], triangle[2] - triangle[0]));
+            if (Vector3.Distance(facing, -Vector3.UnitY) < 1e-3f) back.AddRange(triangle);
+            else if (triangle.All(p => MathF.Abs(p.X) is > 91 and < 92 && Vector3.Distance(facing, Vector3.UnitX * MathF.Sign(p.X)) < 1e-3f)) returns.AddRange(triangle);
+            else Assert.Fail($"a triangle of the seal faces {facing}, neither the chapels nor away from the wall");
+        }
+        Assert.All(back, p => Assert.InRange(p.Y, 0.01f, 0.25f)); // just inside the cap
+        Assert.All(back, p => Assert.True(MathF.Abs(p.X) <= Plinth(p.Z) + 0.01f, $"{p} sticks out of the plinth"));
+        Assert.All(returns, p => Assert.InRange(p.Y, -2.5f, 0.25f)); // inside the wall, but for the gap up to the seal
+        float seal = back.Max(p => p.Y);
 
         for (float z = 0.5f; z < 72; z += 1)
-            for (float x = 92.25f; x < Plinth(z); x += 0.5f)
-                foreach (float side in new[] { -1f, 1f })
-                    Assert.True(Covered(triangles, side * x, z), $"the back of the plinth is open at x {side * x}, z {z}");
+            foreach (float side in new[] { -1f, 1f })
+            {
+                for (float x = 92.25f; x < Plinth(z); x += 0.5f)
+                    Assert.True(Covered(back, side * x, z, p => p.X), $"the back of the plinth is open at x {side * x}, z {z}");
+                // Between the end of the wall at y = 0 and the seal, a glance along the wall would pass.
+                for (float y = 0.005f; y < seal; y += 0.01f)
+                    Assert.True(Covered(returns.Where(p => MathF.Sign(p.X) == side).ToList(), y, z, p => p.Y), $"the end of the wall is open at side {side}, y {y}, z {z}");
+            }
     }
 
     /// Half-width of the plinth at its back, measured on the model of the game; 92 above it, as the wall.
     static float Plinth(float z) => z <= 60 ? 124 : z <= 64 ? 124 - (z - 60) : z <= 68 ? 108 : z <= 72 ? 108 - (z - 68) : 92;
 
-    static bool Covered(IReadOnlyList<Vector3> triangles, float x, float z)
+    /// Whether a triangle holds the point, seen along the axis that is left out.
+    static bool Covered(IReadOnlyList<Vector3> triangles, float across, float z, Func<Vector3, float> axis)
     {
+        var p = new Vector2(across, z);
         for (int i = 0; i < triangles.Count; i += 3)
         {
-            var (a, b, c) = (new Vector2(triangles[i].X, triangles[i].Z), new Vector2(triangles[i + 1].X, triangles[i + 1].Z), new Vector2(triangles[i + 2].X, triangles[i + 2].Z));
-            var p = new Vector2(x, z);
+            var (a, b, c) = (new Vector2(axis(triangles[i]), triangles[i].Z), new Vector2(axis(triangles[i + 1]), triangles[i + 1].Z), new Vector2(axis(triangles[i + 2]), triangles[i + 2].Z));
             float Side(Vector2 from, Vector2 to) => (to.X - from.X) * (p.Y - from.Y) - (to.Y - from.Y) * (p.X - from.X);
             var (ab, bc, ca) = (Side(a, b), Side(b, c), Side(c, a));
             if ((ab >= 0 && bc >= 0 && ca >= 0) || (ab <= 0 && bc <= 0 && ca <= 0)) return true;

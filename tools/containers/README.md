@@ -42,7 +42,7 @@ A model may also have flat faces and glows, that nothing collides with:
 ```json
 {
   "flats": [
-    { "corners": [[90, 0.5, -2], [124, 0.5, -2], [124, 0.5, 60], [90, 0.5, 60]], "texture": "dlc01/architecture/snowelfruins/seruinswall01", "tile": 243.3, "offset": [-0.3721, 0.4949] }
+    { "corners": [[90, 0.1, -2], [124, 0.1, -2], [124, 0.1, 60], [90, 0.1, 60]], "texture": "dlc01/architecture/snowelfruins/seruinswall01", "tile": 243.3, "offset": [-0.3721, 0.4949] }
   ],
   "glows": [
     { "texture": "dungeons/imperial/battlemap02", "size": [136.67, 100.48], "uv": [0, 0, 1, 0.7334], "cutout": 248 }
@@ -82,7 +82,8 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 
 `EndcapSeal` closes the back of the plinth of `SERuinsRmPartition01Endcap01`: the end of a column of the Collection Hall is made for the plinth of
 `SERuinsRmPartition01/02`, and the walls it ends there have none, which left a hole on each side of each column foot. It is placed at the exact place
-of each end, a half unit inside it. `MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
+of each end: a face a tenth of a unit inside the plinth, and a return along the end of each wall, hidden in it, that closes the gap between the two.
+`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
 the Creation Kit scales a reference 10 times at most. `Clear` is
 see-through everywhere.
 

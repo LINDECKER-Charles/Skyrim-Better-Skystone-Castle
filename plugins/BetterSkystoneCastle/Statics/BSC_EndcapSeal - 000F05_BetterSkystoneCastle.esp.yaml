@@ -1,0 +1,9 @@
+FormKey: 000F05:BetterSkystoneCastle.esp
+EditorID: BSC_EndcapSeal
+ObjectBounds:
+  First: -124, -2, -2
+  Second: 124, 1, 72
+Model:
+  File: BSC\Seals\EndcapSeal.nif
+MaxAngle: 90
+Unused: 0x000000

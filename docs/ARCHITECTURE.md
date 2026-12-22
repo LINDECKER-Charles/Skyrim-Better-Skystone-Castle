@@ -90,7 +90,10 @@ conditions, still two copies); saving into the real Data folder (pollutes the ga
 Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them with the Creation Kit's
 `PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled), the SKSE sources (`<game>\Data\Scripts\Source`) and the vanilla sources
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
-are never committed. Our own meshes and textures will go under `assets/`; none exist yet.
+are never committed. Our own meshes and textures are not committed either: `assets/` holds their recipes (JSON), and
+[`tools/containers`](../tools/containers/README.md) builds them into `work/Data/meshes` and `work/Data/textures` at build time: models of the
+base game put together, flat faces and glows that name textures of the base game by path, plain textures. `tools/check-repo.ps1` refuses any
+`.nif` or `.dds` in git.
 
 **Trade-off.** The Bethesda compiler is not deterministic, so `.pex` are not reproducible; they are therefore not
 versioned and will be built locally at packaging time. Caprica is installed as an alternative
