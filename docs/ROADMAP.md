@@ -49,6 +49,8 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
 - [x] Tie the inhabitants of the castle to the sections they live in
 - [x] Pages, guest keys and meal plates clicked through an invisible activator; the audit refuses a click box without a model
+- [x] The player undresses in the bath and is dressed again on leaving it; nobody undresses in the drained pools, with or without Diziet's mod
+- [ ] Test in game: [undressing in the bath](HOUSEHOLD.md#undressing-in-the-bath), every way out, and people who stayed undressed
 - [ ] Test in game: prompt over each page, key and plate; entering the bath
 
 ### Household

@@ -31,6 +31,8 @@ static class ThemeChecks
         CheckElements(themes);
         CheckMenu(themes);
         ThemeMarkerChecks.Run(themes);
+        ThemeShellChecks.Run(themes);
+        ThemeAirChecks.Run(themes);
         BareCastleCheck.Run(themes);
         ShowroomChecks.Run(themes);
         report.Note($"decoration themes: {string.Join(", ", themes.States.Themes.Select(t => $"{t.Key} {t.Elements.Count} elements"))}; {themes.States.Layers.Count} layers, "
@@ -122,7 +124,7 @@ static class ThemeChecks
     static IReadOnlyList<string> BehindBoards(ThemeContext themes, ThemeContext.Member member)
     {
         var zones = themes.Plugins.Followers[member.Element.Marker].Select(themes.ZoneOf)
-            .Concat(member.Element.Carries.Where(themes.States.Layers.ContainsKey).Select(c => themes.States.Layers[c].Zone)
+            .Concat(member.Element.Carries.Select(c => themes.States.Layers.TryGetValue(c, out var layer) ? layer.Zone : themes.States.Shells.TryGetValue(c, out var shell) ? shell.Zone : null).Where(z => z != null)
                 .Select(z => themes.Zones.Contains(z) ? themes.Zones[z] : null)).ToList();
         return zones.Count == 0 || zones.Any(z => z?.Section == null) ? [] : zones.Select(z => z.Key).Distinct().Order(StringComparer.Ordinal).ToList();
     }

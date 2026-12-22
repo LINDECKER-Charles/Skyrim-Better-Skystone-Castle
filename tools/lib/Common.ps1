@@ -129,7 +129,7 @@ function Get-CollectionListProblems {
 
 # Some scripts look records up by a literal FormID (Game.GetFormFromFile), which no compiler checks: returns one message
 # per literal without a matching record in the main plugin. The ones of another plugin are left to the audit when it is named in full. A function
-# other than PluginName names an optional plugin, which none of our tools reads.
+# other than PluginName names an optional plugin: left to the audit too, which reads it when one of our patches needs it.
 function Get-ScriptFormIdProblems {
     param([Parameter(Mandatory)] [string] $ScriptsDir, [Parameter(Mandatory)] [string] $PluginDir)
 

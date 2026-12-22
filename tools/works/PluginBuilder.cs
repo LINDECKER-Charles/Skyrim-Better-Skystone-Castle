@@ -92,6 +92,9 @@ sealed class PluginBuilder
     /// <summary>A cell that the plugin holds, or the persistent cell of the world under the name of <see cref="Exterior.World"/>.</summary>
     public Cell OwnCell(string editorId) => editorId == Exterior.World ? CellOf(Exterior.PersistentCell) : cells.Values.Single(c => c.EditorID == editorId);
 
+    /// <summary>True when the plugin holds a cell of that EditorID: its own, or its version of one of the castle.</summary>
+    public bool Holds(string editorId) => cells.Values.Any(c => c.EditorID == editorId);
+
     /// <summary>New room, lit and heard like another one of this mod.</summary>
     public Cell AddCell(string name, string editorId, string title, Cell like)
     {
@@ -121,6 +124,9 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <inheritdoc cref="FormKeyStore.Fixed"/>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
+
     /// <summary>Record of the masters.</summary>
     public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
 
@@ -135,9 +141,12 @@ sealed class PluginBuilder
         return record;
     }
 
-    public FormKey Global(string name, string editorId, short value = 0)
+    public FormKey Global(string name, string editorId, short value = 0) => Global(keys[name], editorId, value);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey Global(FormKey key, string editorId, short value = 0)
     {
-        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
+        var global = new GlobalShort(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
         mod.Globals.Add(global);
         return global.FormKey;
     }
