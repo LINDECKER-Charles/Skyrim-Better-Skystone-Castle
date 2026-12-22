@@ -28,8 +28,11 @@ static class ThemeHideChecks
             if (!themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(thing.Base.FormKey, out var piece) || !Ground.IsScenery(piece))
                 report.Problem($"{thing} goes with a theme, but its base is no static, light or sound: somebody uses it");
             if ((thing.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) != 0 || links.Contains(thing.FormKey)) report.Problem($"{thing} goes with a theme, but something looks for it");
-            if (piece is IStaticGetter wall && shells.Of(wall.Model?.File.GivenPath) != null && Ground.IsWalked(thing, MeshesAround(themes, thing.FormKey), themes.Plugins.Links))
+            if (piece is not (IStaticGetter or IMoveableStaticGetter)) continue;
+            var meshes = MeshesAround(themes, thing.FormKey).ToList();
+            if (piece is IStaticGetter wall && shells.Of(wall.Model?.File.GivenPath) != null && Ground.IsWalked(thing, meshes, themes.Plugins.Links))
                 report.Problem($"{thing} goes with a theme, but people walk on it, or along it");
+            else if (Ground.IsStoodOn(thing, meshes, themes.Plugins.Links)) report.Problem($"{thing} goes with a theme, but people stand on it");
         }
     }
 

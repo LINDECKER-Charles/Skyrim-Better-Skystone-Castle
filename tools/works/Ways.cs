@@ -21,6 +21,9 @@ sealed class Ways
     /// How far a piece may reach over the edge of the walkable floor: in a fire pit that people already walk around, a box would only widen the pit.
     const float Brush = 5;
 
+    /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang.
+    const float Headroom = 250;
+
     readonly ILinkCache masters;
     readonly Func<FormKey, IMajorRecordGetter> baseOf;
     readonly Lazy<Solids> solids;
@@ -65,31 +68,55 @@ sealed class Ways
         var floor = FloorOf(standing.Floor);
         if (floor.Count == 0 || baseOf(piece.Base.FormKey) is not { } record || solids.Value.Of(record) is not var (low, high)) return false;
         var (at, turn, scale) = (piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1);
-        // Upright, the box turns with the piece; leaning, it holds the whole of it.
-        bool upright = turn.X == 0 && turn.Y == 0;
-        if (!upright)
+        // Upright, the box turns with the piece; leaning, it holds what people meet of it, and not what goes over their heads.
+        if (turn.X != 0 || turn.Y != 0)
         {
-            var corners = Corners(low * scale, high * scale).Select(c => Geometry.Rotated(c, turn)).ToList();
-            low = new(corners.Min(c => c.X), corners.Min(c => c.Y), corners.Min(c => c.Z));
-            high = new(corners.Max(c => c.X), corners.Max(c => c.Y), corners.Max(c => c.Z));
+            var corners = Corners(low * scale, high * scale).Select(c => Geometry.Rotated(c, turn)).ToArray();
             (turn, scale) = (default, 1);
+            (low, high) = Around(corners);
+            var met = Under().ToList();
+            if (met.Count == 0) return false;
+            (low, high) = Around(Below(corners, met.Max(t => t.Max(p => p.Z)) + Headroom - at.Z));
         }
-        var (aside, back) = (Math.Min(Brush / scale, (high.X - low.X) / 4), Math.Min(Brush / scale, (high.Y - low.Y) / 4));
-        var within = new[] { (low.X + aside, low.Y + back), (high.X - aside, low.Y + back), (high.X - aside, high.Y - back), (low.X + aside, high.Y - back) }
-            .Select(c => at + Geometry.Rotated(new P3Float(c.Item1, c.Item2, 0) * scale, turn)).ToArray();
-        var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
-        // Higher than a step, and low enough to meet people. A cup on a table is neither.
-        if (top - bottom <= Step) return false;
-        var under = floor.Where(t => top > t.Min(p => p.Z) + Step && bottom < t.Max(p => p.Z) + Reach && Overlap(within, t)).ToList();
+        var under = Under().ToList();
         if (under.Count == 0) return false;
 
         // Down to the floor, for a piece that hangs over it.
+        var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
         bottom = Math.Min(bottom, under.Min(t => t.Min(p => p.Z))) - (standing.Home == null ? UnderOutside : UnderInside);
         var middle = at + Geometry.Rotated(new P3Float(low.X + high.X, low.Y + high.Y, 0) * (scale / 2), turn);
         var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), "way:" + standing.Name, new(middle.X, middle.Y, (bottom + top) / 2),
             new((high.X - low.X) * scale + 2 * Beside, (high.Y - low.Y) * scale + 2 * Beside, top - bottom), turn.Z);
         if (piece.EnableParent != null) cut.EnableParent = PluginBuilder.Follow(piece.EnableParent.Reference.FormKey);
         return true;
+
+        IEnumerable<P3Float[]> Under() => Meeting(floor, at, turn, low * scale, high * scale);
+    }
+
+    /// <summary>The triangles of a floor where people meet a box, <paramref name="low"/> and <paramref name="high"/> being its corners from its origin, before it turns.</summary>
+    static IEnumerable<P3Float[]> Meeting(IReadOnlyList<P3Float[]> floor, P3Float at, P3Float turn, P3Float low, P3Float high)
+    {
+        // Higher than a step, and low enough to meet people. A cup on a table is neither.
+        if (high.Z - low.Z <= Step) return [];
+        var (aside, back) = (Math.Min(Brush, (high.X - low.X) / 4), Math.Min(Brush, (high.Y - low.Y) / 4));
+        var within = new[] { (low.X + aside, low.Y + back), (high.X - aside, low.Y + back), (high.X - aside, high.Y - back), (low.X + aside, high.Y - back) }
+            .Select(c => at + Geometry.Rotated(new P3Float(c.Item1, c.Item2, 0), turn)).ToArray();
+        return floor.Where(t => at.Z + high.Z > t.Min(p => p.Z) + Step && at.Z + low.Z < t.Max(p => p.Z) + Reach && Overlap(within, t));
+    }
+
+    static (P3Float Low, P3Float High) Around(IReadOnlyCollection<P3Float> points) =>
+        (new(points.Min(c => c.X), points.Min(c => c.Y), points.Min(c => c.Z)), new(points.Max(c => c.X), points.Max(c => c.Y), points.Max(c => c.Z)));
+
+    /// <summary>The corners of what lies under a height, of a box whose corners are in the order of <see cref="Corners"/>.</summary>
+    static List<P3Float> Below(P3Float[] corners, float height)
+    {
+        var kept = corners.Where(c => c.Z <= height).ToList();
+        // An edge joins two corners whose numbers differ by one binary digit.
+        for (int from = 0; from < corners.Length; from++)
+            foreach (int side in new[] { 1, 2, 4 })
+                if ((from & side) == 0 && corners[from] is var a && corners[from | side] is var b && a.Z <= height != b.Z <= height)
+                    kept.Add(a + (b - a) * ((height - a.Z) / (b.Z - a.Z)));
+        return kept;
     }
 
     static IEnumerable<P3Float> Corners(P3Float low, P3Float high) =>

@@ -3,7 +3,7 @@
   "parts": [
     {"mesh": "armor/daedric/daedricboots_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.35},
     {"mesh": "armor/daedric/daedricgauntlets_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.2},
-    {"mesh": "armor/daedric/daedriccuirass_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.2},
+    {"mesh": "armor/daedric/daedriccuirass_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.17},
     {"mesh": "armor/daedric/daedrichelmet_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.33}
   ],
   "flats": [
