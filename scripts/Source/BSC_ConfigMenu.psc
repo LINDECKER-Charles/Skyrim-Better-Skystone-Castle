@@ -32,6 +32,7 @@ Int ThemeOwnAllOption
 Int ThemeBackOption
 Int StatusOption
 Int BathOption
+Int ArmoryOption
 ; Number of the theme on the page, 0 on the other pages.
 Int PageTheme
 
@@ -52,7 +53,7 @@ String ShownPage
 ; The menu of a save made by an earlier version is updated too: SkyUI calls OnVersionUpdate for both. Raise it whenever a page, or a variable
 ; that must not keep its old value, changes.
 Int Function GetVersion()
-	Return 6
+	Return 7
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
@@ -91,6 +92,7 @@ Event OnPageReset(String a_page)
 		AddHeaderOption("Developer")
 		AddStatus()
 		PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
+		ShowArmoryDemo()
 		FreeOption = AddToggleOption("Everything is free", BSC_Works.Get().AllFree.GetValueInt() == 1)
 		RefreshOption = AddAction("Refresh the decorations")
 	EndIf
@@ -103,6 +105,8 @@ Event OnOptionHighlight(Int a_option)
 		SetInfoText("Ticked: whoever bathes in the castle undresses for it, you included, and dresses again afterwards. Clear it to keep everyone dressed.")
 	ElseIf a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
+	ElseIf a_option == ArmoryOption
+		SetInfoText("Only to see it full: legendary gear on every rack and shelf. Show pieces, nothing can be taken. Racks and shelves still work: a shelf opens as usual, and a rack you use shows your weapon instead within seconds. Switching it off brings back your room. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == RefreshOption
@@ -137,6 +141,8 @@ Event OnOptionSelect(Int a_option)
 		ToggleBath()
 	ElseIf a_option == PreviewOption
 		SetPreview(!IsPreviewing())
+	ElseIf a_option == ArmoryOption
+		SetArmoryDemo(!BSC_ArmoryDemo.Get().IsOn())
 	ElseIf a_option == FreeOption
 		SetFree(BSC_Works.Get().AllFree.GetValueInt() != 1)
 	ElseIf a_option == BuildAllOption
@@ -177,6 +183,8 @@ EndEvent
 Event OnOptionDefault(Int a_option)
 	If a_option == PreviewOption
 		SetPreview(False)
+	ElseIf a_option == ArmoryOption
+		SetArmoryDemo(False)
 	ElseIf a_option == FreeOption
 		SetFree(False)
 	EndIf
@@ -231,6 +239,7 @@ Function ForgetOptions()
 	ThemeBackOption = -1
 	StatusOption = -1
 	BathOption = -1
+	ArmoryOption = -1
 	PageTheme = 0
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
@@ -256,7 +265,8 @@ String Function StatusText()
 EndFunction
 
 Bool Function IsWaiting()
-	Return PreviewAsked || BSC_Works.Get().IsWaiting()
+	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
+	Return PreviewAsked || BSC_Works.Get().IsWaiting() || (Demo && Demo.IsWaiting())
 EndFunction
 
 ; An option that starts something long: its value says that it waits for the menu to close, once clicked.
@@ -596,6 +606,24 @@ Function SetPreview(Bool abPreview)
 	SetToggleOptionValue(PreviewOption, abPreview)
 	PreviewAsked = True
 	RegisterForSingleUpdate(0.1)
+	TellWaiting()
+EndFunction
+
+; Greyed out while there is no room to fill. It can always be switched off.
+Function ShowArmoryDemo()
+	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
+	If !Demo
+		AddTextOption("Fill the Deep Armory", "Not ready yet", OPTION_FLAG_DISABLED)
+	ElseIf Demo.IsOn() || Demo.IsBuilt()
+		ArmoryOption = AddToggleOption("Fill the Deep Armory", Demo.IsOn())
+	Else
+		AddTextOption("Fill the Deep Armory", "Build it first", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
+Function SetArmoryDemo(Bool abShown)
+	BSC_ArmoryDemo.Get().Ask(abShown)
+	SetToggleOptionValue(ArmoryOption, abShown)
 	TellWaiting()
 EndFunction
 
