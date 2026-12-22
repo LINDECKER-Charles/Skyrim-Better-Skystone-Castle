@@ -10,7 +10,7 @@ static class Catalog
 
     // ---- Sections
 
-    public const string VipQuarters = "VipQuarters";
+    public const string VipQuarters = "VipQuarters", DeepArmory = "DeepArmory";
 
     /// <param name="Side">Point on the side the player comes from. Only for doors that load no other cell.</param>
     public record Gate(string Door, P3Float? Side = null);
@@ -39,6 +39,7 @@ static class Catalog
         new("Stables", "Stables", 3000, "The stables have a roof and nothing else: no carriage, and no beds for the hands.", new[] { Door("1A556A") }),
         new("Gatehouse", "Gatehouse", 2500, "The gatehouse stands empty. An envoy could settle my bounties from there.", new[] { Door("8733E7") }),
         new(VipQuarters, "VIP Quarters", 6000, "The way to the old pool is walled up. The masons would fit out a house of its own behind the armory, with twenty beds for the people who travel with me. They stay for free, and I can send them there from anywhere."),
+        new(DeepArmory, "Deep Armory", 20000, "Behind the armory a shaft goes down into the rock, three floors deep. The masons would line it with galleries, bridges and stairs, under a vault as high as a temple, with room for every weapon and every treasure I bring home."),
     };
 
     static Gate Door(string id) => new(id + Castle);
