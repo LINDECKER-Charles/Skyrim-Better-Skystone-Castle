@@ -17,6 +17,7 @@ static class Audit
         Check("glass", GlassChecks.Run);
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
+        Check("loading sign", ProgressChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("household", HouseholdChecks.Run);
@@ -29,6 +30,8 @@ static class Audit
         Check("vendors", VendorChecks.Run);
         Check("Skyshard Observatory", SkyRoomChecks.Run);
         Check("Skyshard maps", SkyMapChecks.Run);
+        Check("baths", BathChecks.Run);
+        Check("cells of the patches", PatchCellChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

@@ -65,9 +65,7 @@ static class Themes
     /// <param name="Patch">Mod of the optional patch that holds it. None in this delivery.</param>
     /// <param name="Zone">Instead of <paramref name="Cell"/>: the zone where it stands. Needed outside, where <paramref name="At"/> is in the
     /// coordinates of the world.</param>
-    /// <param name="Far">Outside only: drawn whole from afar. For the silhouettes, twenty of them per theme at most.</param>
-    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null,
-        bool Far = false)
+    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null)
     {
         public Layout.Piece ToLayout() => new(Key, Base, At, Turn, Scale, Radius);
     }
@@ -243,8 +241,8 @@ static class Themes
         pieces ??= [];
         foreach (var piece in pieces)
             Require(!string.IsNullOrWhiteSpace(piece.Key) && !string.IsNullOrWhiteSpace(piece.Base) && piece.At is { Length: 3 } && (piece.Turn == null || piece.Turn.Length == 3)
-                && piece.Scale > 0 && (inCell ? piece.Cell != null ^ piece.Zone != null : piece.Cell == null && piece.Zone == null) && (!piece.Far || piece.Zone != null),
-                $"{at}: piece {piece.Key} needs a key, a base, \"at\" [x, y, z], \"turn\" of 3 when given, a scale above 0, and {(inCell ? "a cell or a zone, \"far\" with a zone only" : "no cell")}");
+                && piece.Scale > 0 && (inCell ? piece.Cell != null ^ piece.Zone != null : piece.Cell == null && piece.Zone == null),
+                $"{at}: piece {piece.Key} needs a key, a base, \"at\" [x, y, z], \"turn\" of 3 when given, a scale above 0, and {(inCell ? "a cell or a zone" : "no cell")}");
         Unique(pieces.Select(p => p.Key), $"{at}: two pieces are keyed");
         return pieces;
     }

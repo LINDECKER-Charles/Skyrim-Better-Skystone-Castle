@@ -10,11 +10,11 @@ namespace CastleContainers;
 /// <param name="Collision">Boxes that stop the player and the crosshair: x, y, z of two opposite corners. Left out: one box around the parts.</param>
 /// <param name="Material">What steps and blows sound like.</param>
 /// <param name="Flats">Flat faces, that nothing collides with.</param>
+/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
 /// <param name="Glows">Pictures that give their own light, that nothing collides with.</param>
 /// <param name="Imports">Models from elsewhere, converted.</param>
 /// <param name="Turned">Pieces turned on a lathe.</param>
 /// <param name="Hulls">Solids that stop the player around the imports, at most. None when left out.</param>
-/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
 sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Collision = null, Material Material = Material.Wood,
     IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null,
     IReadOnlyList<Import> Imports = null, IReadOnlyList<Turned> Turned = null, int Hulls = 0, IReadOnlyList<Ramp> Ramps = null)
@@ -33,9 +33,9 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
         foreach (var glow in recipe.Glows) glow.Check(file);
-        foreach (var ramp in recipe.Ramps) ramp.Check(file);
         foreach (var import in recipe.Imports) import.Check(file);
         foreach (var turned in recipe.Turned) turned.Check(file);
+        foreach (var ramp in recipe.Ramps) ramp.Check(file);
         return recipe;
     }
 
