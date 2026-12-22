@@ -13,6 +13,10 @@ sealed class Exterior
     /// <summary>Name of the world in the layouts and in <c>zones.json</c>. No cell bears it.</summary>
     public const string World = "Tamriel";
 
+    /// <summary>The one switch of the walls outside: false leaves out every <c>facade</c> of the themes, and the castle keeps its grey walls. The rest of
+    /// the themes does not change.</summary>
+    public static readonly bool DressesWalls = true;
+
     public static readonly FormKey WorldKey = FormKey.Factory("00003C:Skyrim.esm");
 
     /// <summary>Holds every persistent reference of the world, wherever it stands.</summary>
@@ -32,6 +36,9 @@ sealed class Exterior
 
     /// <summary>Drawn whole at any distance. The game only heeds it on a persistent reference.</summary>
     public const int FullLod = 0x10000;
+
+    /// <summary>Has a far model of its own.</summary>
+    public const int VisibleWhenDistant = 0x8000;
 
     /// <summary>What is smaller than this in every direction is not worth drawing from afar.</summary>
     public const int FarSize = 128;

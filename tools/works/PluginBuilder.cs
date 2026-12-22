@@ -21,7 +21,7 @@ enum BoxLayer : uint
 /// <summary>Creates the records of the works in the main plugin. Knows nothing of what is for sale.</summary>
 sealed class PluginBuilder
 {
-    const uint PersistentFlag = 0x400;
+    public const uint PersistentFlag = 0x400;
     const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
@@ -232,6 +232,20 @@ sealed class PluginBuilder
         if (keeping == Exterior.Keeping.Far) placed.MajorRecordFlagsRaw |= Exterior.FullLod;
         ways.AddOutside(this, name, placed);
         return placed;
+    }
+
+    /// <summary>A copy of something the castle placed outside, on the very same spot, in the same kind of cell and seen from as far. Nothing walks around
+    /// it: the navigation meshes were made for the original.</summary>
+    /// <param name="piece">Its base: the one of the original, or the same with other textures.</param>
+    /// <param name="persistent">Persistent even if the original is not.</param>
+    public PlacedObject PlaceTwin(string name, FormKey piece, IPlacedObjectGetter original, bool persistent)
+    {
+        const int Kept = (int)PersistentFlag | Exterior.FullLod | Exterior.VisibleWhenDistant;
+        var at = original.Placement;
+        persistent |= (original.MajorRecordFlagsRaw & (int)PersistentFlag) != 0 || !Exterior.CastleCells.ContainsKey(Exterior.GridOf(at.Position));
+        var twin = Place(CellOf(persistent ? Exterior.PersistentCell : Exterior.CastleCells[Exterior.GridOf(at.Position)]), keys[name], piece, at.Position, at.Rotation, original.Scale ?? 1, persistent: persistent);
+        twin.MajorRecordFlagsRaw |= original.MajorRecordFlagsRaw & Kept;
+        return twin;
     }
 
     /// <summary>A piece of a theme that people walk around while it shows, when it stands on a floor of the castle (<see cref="Ways"/>). Those

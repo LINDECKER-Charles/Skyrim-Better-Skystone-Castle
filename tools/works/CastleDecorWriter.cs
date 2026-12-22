@@ -52,6 +52,8 @@ sealed class CastleDecorWriter
     /// <param name="Ours">A record of this plugin, whose enable parent is set rather than borrowed.</param>
     public sealed record Wall(IPlacedObjectGetter Reference, IStaticGetter Base, string Cell, string Zone, bool Ours)
     {
+        public bool IsOutside => Cell == Exterior.World;
+        public bool IsPersistent => (Reference.MajorRecordFlagsRaw & (int)PluginBuilder.PersistentFlag) != 0;
         public FormKey FormKey => Reference.FormKey;
     }
 
@@ -212,7 +214,8 @@ sealed class CastleDecorWriter
         foreach (string name in zones.All.Where(z => z.Themed).Select(z => z.Cell).Distinct())
         {
             var original = castle.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == name);
-            foreach (var piece in original == null ? [] : original.Persistent.Concat(original.Temporary).OfType<IPlacedObjectGetter>())
+            // Outside, the rocks and the trees of the game that the castle moved are not its walls.
+            foreach (var piece in name == Exterior.World ? Exterior.OwnReferences(castle) : original == null ? [] : original.Persistent.Concat(original.Temporary).OfType<IPlacedObjectGetter>())
             {
                 if (!IsFree(piece) || StaticOf(piece) is not { } model) continue;
                 if (plugin.IsTaken(piece.FormKey)) changedByHand++;
@@ -256,6 +259,8 @@ sealed class CastleDecorWriter
             for (int i = 2; i <= MostMeshes; i++) keys.Reserve($"nav:{room}:{i}");
         foreach (var zone in zones.All.Where(z => z.Themed))
             for (int i = 1; i <= ShellWriter.Witnesses; i++) keys.Reserve(WitnessKey(zone.Key, i));
+        foreach (var zone in zones.All.Where(z => z.Themed && z.Cell == Exterior.World))
+            for (int i = ShellWriter.Witnesses + 1; i <= ShellWriter.CellWitnesses * Exterior.CastleCells.Count; i++) keys.Reserve(WitnessKey(zone.Key, i));
     }
 
     FormKey Fixture(Fixture fixture, bool on)

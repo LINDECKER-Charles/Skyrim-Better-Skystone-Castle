@@ -104,7 +104,8 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 | Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
 | New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
 
-The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
+pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 ## What it refuses
 

@@ -119,6 +119,7 @@ sealed class ScriptChecks
         "package" => target is IPackageGetter,
         "spell" => target is ISpellGetter,
         "cell" => target is ICellGetter,
+        "worldspace" => target is IWorldspaceGetter,
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "sound" => target is ISoundMarkerGetter,

@@ -18,13 +18,18 @@ sealed class ShellWriter
     /// <summary>Walls of each zone whose presence tells that the whole of it is there: the controller waits for their models.</summary>
     public const int Witnesses = 3;
 
+    /// <summary>Outside, the walls that are drawn from afar are persistent and all of them tell. The others come and go with their cell: this many
+    /// in each cell tell for them.</summary>
+    public const int CellWitnesses = 2;
+
     readonly PluginBuilder plugin;
     readonly CastleDecorWriter decor;
     readonly ShowroomWriter showroom;
     readonly ThemePlanner planner;
 
     /// <summary>Every shell marker, those of the castle first, each with the persistent references that follow it.</summary>
-    readonly List<(FormKey Marker, FormKey Witnesses)> written = new();
+    readonly List<(FormKey Marker, FormKey Witnesses, FormKey Bare)> written = new();
+    readonly List<FormKey> outside = new();
     readonly HashSet<string> zones = new(StringComparer.Ordinal);
     readonly Dictionary<(string Theme, string Palettes, FormKey Base), FormKey> statics = new();
     readonly Dictionary<(string Theme, string Skin), FormKey> skins = new();
@@ -42,40 +47,48 @@ sealed class ShellWriter
         var witnesses = WitnessesOf(walls);
         if (zones.Add(shell.Zone))
         {
-            // The originals are not persistent, and making them so would lose them in a save: copies of three of them, on the very same spot, answer for all.
-            var stand = witnesses.Select((w, i) =>
+            var bare = decor.Shell(shell.Zone, walls);
+            // Most originals are not persistent, and making them so would lose them in a save: copies of a few, on the very same spot, answer for all.
+            int twins = 0;
+            var stand = witnesses.Select(w =>
             {
-                var twin = Copy(plugin, CastleDecorWriter.WitnessKey(shell.Zone, i + 1), w, w.Reference.Base.FormKey, persistent: true);
-                twin.EnableParent = PluginBuilder.Follow(decor.Shell(shell.Zone, walls));
+                if (w.IsOutside && w.IsPersistent) return w.FormKey;
+                var twin = Copy(plugin, CastleDecorWriter.WitnessKey(shell.Zone, ++twins), w, w.Reference.Base.FormKey, persistent: true);
+                twin.EnableParent = PluginBuilder.Follow(bare);
                 return twin.FormKey;
             }).ToList();
-            written.Add((decor.Shell(shell.Zone, walls), plugin.FormList("ShellWitnesses" + shell.Zone, "BSC_ShellWitnesses_" + shell.Zone, stand)));
+            written.Add((bare, plugin.FormList("ShellWitnesses" + shell.Zone, "BSC_ShellWitnesses_" + shell.Zone, stand), bare));
+            if (walls[0].IsOutside) outside.Add(bare);
         }
 
         // In the room itself: what a theme keeps in the showroom follows its showroom set.
         var marker = scope.Place(decor.CellOf(witnesses[0].Cell), "marker:Shell:" + shell.Zone, PluginBuilder.Marker, witnesses[0].Reference.Placement.Position, default, 1,
             $"BSC_ThemeShell_{theme.Key}_{shell.Zone}", persistent: true, disabled: true).FormKey;
-        var answering = new List<FormKey>();
+        var answering = new Dictionary<FormKey, FormKey>();
         foreach (var wall in walls)
         {
             bool answers = witnesses.Contains(wall);
             var copy = Copy(scope, $"reshell:{element.Key}:{wall.FormKey}", wall, Dressed(scope, theme, shell, wall), answers);
             copy.EnableParent = PluginBuilder.Follow(marker);
-            if (answers) answering.Add(copy.FormKey);
+            if (answers) answering[wall.FormKey] = copy.FormKey;
         }
         Count += walls.Count;
-        written.Add((marker, scope.FormList("ShellWitnesses" + shell.Zone, $"BSC_Theme{theme.Key}ShellWitnesses_{shell.Zone}", answering)));
+        // In the order of the castle's own list: outside, the script compares them one by one.
+        written.Add((marker, scope.FormList("ShellWitnesses" + shell.Zone, $"BSC_Theme{theme.Key}ShellWitnesses_{shell.Zone}", witnesses.Select(w => answering[w.FormKey])), decor.Shell(shell.Zone, walls)));
         return marker;
     }
 
-    /// <summary>The reference that tells the controller of the shells. Written even when no theme dresses anything: the script looks it up. The two
-    /// lists go together, entry by entry.</summary>
+    /// <summary>The reference that tells the controller of the shells. Written even when no theme dresses anything: the script looks it up. Its
+    /// first three lists go together, entry by entry.</summary>
     public void WriteReference()
     {
         var reference = plugin.PlaceHidden(showroom.Cell, showroom.Origin, decor.Fixed("ref:ThemeShells", ReferenceId), "BSC_ThemeShellsRef");
         reference.VirtualMachineAdapter = Scripts.Attach(Script,
             Scripts.Of("Markers", plugin.FormList("ShellMarkers", "BSC_ShellMarkers", written.Select(w => w.Marker))),
             Scripts.Of("Witnesses", plugin.FormList("ShellWitnesses", "BSC_ShellWitnesses", written.Select(w => w.Witnesses))),
+            Scripts.Of("Zones", plugin.FormList("ShellZones", "BSC_ShellZones", written.Select(w => w.Bare))),
+            Scripts.Of("Outside", plugin.FormList("ShellsOutside", "BSC_ShellsOutside", outside)),
+            Scripts.Of("World", Exterior.WorldKey),
             Scripts.Of("WhenAway", plugin.Global("glob:ShellWhenAway", "BSC_ShellWhenAway")));
     }
 
@@ -83,7 +96,8 @@ sealed class ShellWriter
     PlacedObject Copy(PluginBuilder scope, string name, CastleDecorWriter.Wall wall, FormKey piece, bool persistent)
     {
         var original = wall.Reference;
-        var copy = scope.Place(decor.CellOf(wall.Cell), name, piece, original.Placement.Position, original.Placement.Rotation, original.Scale ?? 1, persistent: persistent);
+        var copy = wall.IsOutside ? scope.PlaceTwin(name, piece, original, persistent)
+            : scope.Place(decor.CellOf(wall.Cell), name, piece, original.Placement.Position, original.Placement.Rotation, original.Scale ?? 1, persistent: persistent);
         copy.Emittance.SetTo(original.Emittance.FormKeyNullable);
         copy.MultiBoundReference.SetTo(original.MultiBoundReference.FormKeyNullable);
         return copy;
@@ -136,12 +150,19 @@ sealed class ShellWriter
     /// <summary>The file of the same material: <c>stone.dds</c> gives <c>stone_n.dds</c>.</summary>
     public static string Beside(string diffuse, string suffix) => diffuse[..^".dds".Length] + suffix + ".dds";
 
-    /// <summary>A few walls as far as possible from one another, the most central first: when they stand, so do those between them.</summary>
     static IReadOnlyList<CastleDecorWriter.Wall> WitnessesOf(IReadOnlyList<CastleDecorWriter.Wall> walls)
+    {
+        if (!walls[0].IsOutside) return Spread(walls, Witnesses);
+        return walls.Where(w => w.IsPersistent).Concat(walls.Where(w => !w.IsPersistent).GroupBy(w => Exterior.GridOf(w.Reference.Placement.Position)).OrderBy(g => g.Key.X).ThenBy(g => g.Key.Y)
+            .SelectMany(g => Spread(g.ToList(), CellWitnesses))).ToList();
+    }
+
+    /// <summary>A few walls as far as possible from one another, the most central first: when they stand, so do those between them.</summary>
+    static IReadOnlyList<CastleDecorWriter.Wall> Spread(IReadOnlyList<CastleDecorWriter.Wall> walls, int count)
     {
         var middle = walls.Aggregate(default(P3Float), (sum, w) => sum + w.Reference.Placement.Position) / walls.Count;
         var chosen = new List<CastleDecorWriter.Wall> { walls.MinBy(w => ((w.Reference.Placement.Position - middle).Magnitude, w.FormKey.ID)) };
-        while (chosen.Count < Math.Min(Witnesses, walls.Count))
+        while (chosen.Count < Math.Min(count, walls.Count))
             chosen.Add(walls.Except(chosen).MaxBy(w => (chosen.Min(c => (w.Reference.Placement.Position - c.Reference.Placement.Position).Magnitude), w.FormKey.ID)));
         return chosen;
     }

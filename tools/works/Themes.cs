@@ -27,10 +27,13 @@ static class Themes
 
     /// <summary>The elements after <see cref="FirstDelivered"/>: the same keys, in the same order, in every theme.</summary>
     public static readonly string[] SharedElements =
-        ["HallShell", "DiningShell", "ChambersShell", "ArmsShell", "UnderShell", "GroundsShell", "HallsShell", AtmosphereElement, "Courtyard", "Skyline"];
+        ["HallShell", "DiningShell", "ChambersShell", "ArmsShell", "UnderShell", "GroundsShell", "HallsShell", AtmosphereElement, "Courtyard", FacadeElement];
 
     /// <summary>The only element that gives an <see cref="Element.Atmosphere"/>.</summary>
     public const string AtmosphereElement = "Atmosphere";
+
+    /// <summary>The only element that dresses the walls outside again: <see cref="Element.Facade"/>.</summary>
+    public const string FacadeElement = "Skyline";
 
     /// <summary>Zones that another branch makes. While <c>zones.json</c> lacks one, what names it is left out with a note rather than refused.</summary>
     public static readonly string[] AwaitedZones = ["Courtyard", "Skyline", "DeepArmory"];
@@ -105,6 +108,12 @@ static class Themes
     /// <param name="Note">For the authors: lights, shaders. Never written in the plugin.</param>
     public record ReshellRule(string[] Zones, string[] Palettes, string Note = null);
 
+    /// <summary>Dresses the walls of the castle again as they are seen from outside, all of them at once: a part alone would show a seam on every tower.
+    /// Left out, with a note, when <see cref="Exterior.DressesWalls"/> is off.</summary>
+    /// <param name="Palettes">As in <see cref="ReshellRule"/>.</param>
+    /// <param name="Note">For the authors.</param>
+    public record FacadeRule(string[] Palettes, string Note = null);
+
     /// <summary>The air of the cells of some zones. Fog and light belong to a whole cell: the zones of one rule cover every themed zone of each of
     /// their cells.</summary>
     /// <param name="Zones">Zone expressions.</param>
@@ -129,9 +138,10 @@ static class Themes
     /// <param name="Pending">What is still missing. No delivered file has one.</param>
     /// <param name="Reshell">The architecture it dresses again.</param>
     /// <param name="Atmosphere">Fog and light of the cells, for the element <see cref="AtmosphereElement"/> only.</param>
+    /// <param name="Facade">The walls outside, for the element <see cref="FacadeElement"/> only.</param>
     public record Element(string Key, string Title, int Price, string Text, string[] Castle = null, string[] Except = null, string[] Replaces = null,
         RestyleRule[] Restyle = null, RelightRule[] Relight = null, Piece[] Pieces = null, Piece[] Sample = null, string Pending = null, ReshellRule[] Reshell = null,
-        AirRule[] Atmosphere = null);
+        AirRule[] Atmosphere = null, FacadeRule Facade = null);
 
     /// <param name="Key">Goes into EditorIDs and names the FormID file. Never changes once delivered.</param>
     /// <param name="Number">1 to <see cref="Count"/>: the value of <c>BSC_DecorTheme</c>, the order of the selector and of the menu pages, and the
@@ -172,7 +182,7 @@ static class Themes
         var dressing = Pieces(theme.Dressing, $"{at}, dressing", false);
         var palettes = Checked(theme.Palettes ?? [], at);
         foreach (var element in elements)
-            foreach (string name in element.Reshell.SelectMany(r => r.Palettes))
+            foreach (string name in element.Reshell.SelectMany(r => r.Palettes).Concat(element.Facade?.Palettes ?? []))
                 Require(palettes.ContainsKey(name), $"{at}, element {element.Key}: there is no palette {name}");
         return theme with { Elements = elements, Dressing = dressing, Palettes = palettes };
     }
@@ -221,6 +231,7 @@ static class Themes
                 && (rule.Refs != null || (rule.Base != null && rule.Zones != null)), $"{at}: a relight needs \"to\", and either \"base\" with \"zones\" or \"refs\"");
         foreach (var rule in element.Reshell ?? [])
             Require(AreNamed(rule.Zones) && AreNamed(rule.Palettes), $"{at}: a reshell needs zones and palettes");
+        Require(element.Facade == null || (element.Key == FacadeElement && AreNamed(element.Facade.Palettes)), $"{at}: only the element {FacadeElement} has a facade, with palettes");
         Require(element.Atmosphere == null || element.Key == AtmosphereElement, $"{at}: only the element {AtmosphereElement} gives an atmosphere");
         foreach (var rule in element.Atmosphere ?? [])
         {
