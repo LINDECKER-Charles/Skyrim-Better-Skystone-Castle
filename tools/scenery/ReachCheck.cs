@@ -51,7 +51,9 @@ sealed class ReachCheck
         if (piece.Collision.Count == 0) return "cannot be used: the crosshair goes through it";
         var (low, high) = Solid.Bounds(piece.Collision);
         var centre = (low + high) / 2;
-        var targets = new[] { centre, new(centre.X, centre.Y, high.Z - (high.Z - low.Z) * 0.15f), new(centre.X, centre.Y, low.Z + (high.Z - low.Z) * 0.25f) };
+        // The middle of a double door is the seam between its leaves: the middles of its largest faces are aimed at too.
+        var targets = new[] { centre, new(centre.X, centre.Y, high.Z - (high.Z - low.Z) * 0.15f), new(centre.X, centre.Y, low.Z + (high.Z - low.Z) * 0.25f) }
+            .Concat(LargestFaces(piece.Collision, 4)).ToArray();
         var near = walked.Select(p => p + Vector3.UnitZ * Eyes).Where(e => Vector3.Distance(e, Vector3.Clamp(e, low, high)) < Reach).ToList();
         if (near.Count == 0) return Beyond;
 
@@ -67,6 +69,10 @@ sealed class ReachCheck
         var blocker = pieces[blockers.MaxBy(b => b.Value).Key];
         return boards.Contains(blocker.Id) ? null : $"out of reach: {blocker.Name} is in the way";
     }
+
+    static IEnumerable<Vector3> LargestFaces(IReadOnlyList<Vector3> corners, int count) =>
+        Enumerable.Range(0, corners.Count / 3).Select(i => (A: corners[3 * i], B: corners[3 * i + 1], C: corners[3 * i + 2]))
+            .OrderByDescending(f => Vector3.Cross(f.B - f.A, f.C - f.A).LengthSquared()).Take(count).Select(f => (f.A + f.B + f.C) / 3);
 
     /// Every place the player can stand, one step after another. One grid for all the doors: they mostly lead to the same floors.
     List<Vector3> Walk(IReadOnlyList<Vector3> arrivals)
