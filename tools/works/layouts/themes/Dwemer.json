@@ -360,13 +360,13 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "astro0", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [1609, 732, 65.5], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2092, 732, 65.5], "turn": [0, 0, 30], "scale": 0.55},
+        {"key": "astro0", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [1604, 729.5, 65.5], "turn": [0, 0, 322], "scale": 0.4},
+        {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2090, 710, 65.5], "turn": [0, 0, 0], "scale": 0.5},
         {"key": "astro2", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2597, 732, 65.5], "turn": [0, 0, 60], "scale": 0.55},
         {"key": "astro3", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 731, 63.5], "turn": [0, 0, 45], "scale": 0.45},
         {"key": "astro4", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 2777, 63.5], "turn": [0, 0, 315], "scale": 0.45},
         {"key": "armillaryChambers", "base": "BSC\\Dwemer\\Armillary.nif", "at": [6984, 2279, 900], "turn": [0, 0, 0], "scale": 0.9, "cell": "00Skystone"},
-        {"key": "astroLibrary", "base": "0190D5:Dawnguard.esm", "at": [-3330, -1024, 63], "turn": [0, 0, 20], "scale": 0.45, "cell": "00SkystoneDining"},
+        {"key": "astroLibrary", "base": "0190D5:Dawnguard.esm", "at": [-3338, -1063, 63], "turn": [0, 0, 0], "scale": 0.35, "cell": "00SkystoneDining"},
         {"key": "armillaryArms", "base": "BSC\\Dwemer\\Armillary.nif", "at": [-970, 2550, 1475], "turn": [0, 0, 30], "scale": 1.3, "cell": "00SkystoneDisplay"}
       ],
       "sample": [
@@ -431,14 +431,13 @@
       "key": "Columns",
       "title": "Brass arch and mains",
       "price": 2000,
-      "text": "A great arch in the temple, a brass column in the crafting wing, and copper mains to its workshops.",
+      "text": "A great arch in the temple, and copper mains to the workshops of the crafting wing.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "colHub", "cell": "BSC_CraftingWing", "base": "020FE0:Dragonborn.esm", "at": [9187, 8449, 0], "turn": [0, 0, 0], "scale": 1},
         {"key": "archTemple", "base": "BSC\\Dwemer\\Arch.nif", "at": [-1318, 8350, -377], "turn": [0, 0, 90], "scale": 2.3, "cell": "00SkystoneUnderkeep"},
         {"key": "branch0", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 8460, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
         {"key": "branch1", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
@@ -446,8 +445,7 @@
         {"key": "branch3", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [8780, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"}
       ],
       "sample": [
-        {"key": "columnW", "base": "020FE0:Dragonborn.esm", "at": [-70, -130, 0], "turn": [0, 0, 0], "scale": 0.3},
-        {"key": "columnE", "base": "020FE0:Dragonborn.esm", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.3}
+        {"key": "arch", "base": "BSC\\Dwemer\\Arch.nif", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.36}
       ]
     },
     {
@@ -613,7 +611,7 @@
       "key": "HallShell",
       "title": "Walls of the Machine",
       "price": 8000,
-      "text": "Black onyx floors, brass ribs under the vault and plated walls in the entrance, the nave, the throne room and the stairs.",
+      "text": "Black onyx under a brass vault from the entrance to the throne room, and stairs in panels of brass.",
       "reshell": [
         {"zones": ["ThroneNave"], "palettes": ["ThroneNave"]},
         {"zones": ["ThroneRoom"], "palettes": ["ThroneRoom"]},
@@ -636,7 +634,7 @@
       "key": "DiningShell",
       "title": "Walls of the Kettle",
       "price": 6000,
-      "text": "Plated walls and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.",
+      "text": "Onyx, basalt and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.",
       "reshell": [
         {"zones": ["DiningHall"], "palettes": ["DiningHall"]},
         {"zones": ["Library"], "palettes": ["Library"]},
@@ -928,7 +926,7 @@
       "key": "Skyline",
       "title": "Domes of the Deep Elves",
       "price": 8000,
-      "text": "Domes of verdigris on every tower, lit from inside, and beacons on the walls and along the road.",
+      "text": "Domes and spires of verdigris on the towers, and beacons on the walls and along the road.",
       "facade": {"palettes": ["Outside"], "note": "verdigris walls, brass pilasters, onyx edges"},
       "pieces": [
         {"key": "domeWest", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-14685, -24085, -4338], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
