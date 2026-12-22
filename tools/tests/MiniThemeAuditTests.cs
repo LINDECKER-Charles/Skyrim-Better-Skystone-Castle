@@ -917,6 +917,20 @@ public class MiniThemeAuditTests
         Finds("a wall of ThroneRoom, and shows no copy of it");
     }
 
+    /// <summary>The bare floor has its witness on the same spot: two copies would pass, three do not.</summary>
+    [Fact]
+    public void A_floor_copied_more_often_than_it_stands()
+    {
+        var floor = themes.DressFloor();
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("copies of one wall"));
+        foreach (uint id in new uint[] { 0x030F00, 0x030F01 })
+        {
+            var more = floor.Copy.Duplicate(new FormKey(themes.Main.ModKey, id));
+            themes.KeepOverride.Temporary.Add(more);
+        }
+        Finds("shows 3 copies of one wall of ThroneRoom");
+    }
+
     [Fact]
     public void A_floor_hidden_and_its_copy_not_carried()
     {

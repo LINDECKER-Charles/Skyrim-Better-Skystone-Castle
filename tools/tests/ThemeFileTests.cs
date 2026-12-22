@@ -149,6 +149,8 @@ public class ThemeFileTests
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"zone\": \"Y\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": []}]}", "a reshell needs zones and palettes")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"]}]}", "there is no palette Brass")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"], \"above\": 400, \"below\": 150}]}", "above 400 and below 150 holds nothing")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"], \"box\": [0, 0, 100, 10, 10, 0]}]}", "the lower corner first")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"template\": \"0487E6:Skyrim.esm\"}]}", "only the element Atmosphere")]
     [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"]}], \"title\": \"One\"", "a fog or a template")]
     [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"fog\": {\"near\": 0, \"far\": 10, \"color\": [0, 0, 300]}}], \"title\": \"One\"", "from 0 to 255")]
