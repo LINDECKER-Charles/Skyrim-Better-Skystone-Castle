@@ -70,7 +70,9 @@ sealed class PlacementCheck
     {
         null => $"nobody has looked at {pieces[index].Model} yet",
         { Mount: Mount.Free or Mount.Room } => null,
-        { Mount: Mount.Hung } => held.Value.Contains(index) ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it",
+        // Taken off its chain, a bone may also lie on what is below it.
+        { Mount: Mount.Hung } => held.Value.Contains(index) || Gap(index, pieces[index], -Vector3.UnitZ, FootHeld, Sunk) <= RestingGap
+            ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it",
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 

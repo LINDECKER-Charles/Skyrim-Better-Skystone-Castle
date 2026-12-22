@@ -54,13 +54,14 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
-| `layouts/showroom.json` | The showroom: its room, its 20 stands (desk, ledger spot, sample box), the lectern that chooses the theme, and the boxes a theme may dress |
+| `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves and racks that the player fills, and the hidden walls along the drops |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
+| `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
 | `ShellWriter` | The walls that an element dresses again: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
@@ -81,7 +82,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003` and
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
 `BSC_ThemeShellsRef` `0F0013`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
@@ -144,6 +145,29 @@ no piece. What it becomes follows from its place:
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.
+
+### Piles of the showroom
+
+A stand shows its element without any work in the theme file. `PileMaker` takes the models that the element shows in the castle, the largest
+and the most frequent first, and gives each the place it suits: what hangs on a wall goes on the panel, what hangs from a ceiling under the
+roof, rugs on the floor, small things on the desk. A stage starts with a bit of room in its new skin, a corner if the element has one, then a
+pillar and furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
+
+- Each piece is judged by the check of `tools/scenery` before it is kept. A model without a line in `tools/scenery/models*` is therefore never
+  piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
+- A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
+  the game has one.
+- A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),
+  or for an element that only relights. Its place is relative to the stand, in the box below. A sample that would float, or stand in
+  front of the ledger, is left out, and the run says so. One without a review stays, for the check of the scenery to report.
+- An element that brings only smoke, dust or glows has nothing that glass can show: its stand borrows the lamps of `HallLight`. Better, give it solid samples.
+- The player takes nothing from a stand: a base that he could use is copied as a static.
+- Each piece of a pile has its twin in glass at the same place. The run prints how many there are per theme.
+
+| Stand | x | y (the visitor stands on the negative side) | z |
+|---|---|---|---|
+| 1 to 20, booth | -174 to 174 | -222 to 69, the panel from 54 | 0 to 392; the desk top is at 63.5 |
+| 21 to 30, stage | -234 to 234 | -346 to 69, the panel from 54 | 10 to 412 |
 
 ### Rules for every later version
 

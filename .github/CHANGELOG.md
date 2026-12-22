@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   see-through with powerofthree's Papyrus Extender (optional), opaque without it. Not tested in game yet.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
 - **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired. Not tested in game yet.
-- **Showroom**: one room that sells ten kinds of decoration for the whole castle, each with its styles. Not tested in game yet.
+- **Showroom**: one room that sells the elements of the decoration themes. Each stand shows a pile that sums up its element, in see-through glass until
+  it is bought, for real afterwards; the element on trial is signalled. Booths, stages and signs, for up to thirty elements. Not tested in game yet.
 - **Household**: every room of the castle does something. Not tested in game yet.
   - Company Hall, in the former baths under the throne room: 30 people to hire (guards, staff, adventurers), for a price paid once, with accounts and a strongbox.
   - Ten guest rooms, 30 guests to choose from: they pay rent, buy food and drink, tip or not, leave gifts, sleep in their bed, come to the table and walk around.
