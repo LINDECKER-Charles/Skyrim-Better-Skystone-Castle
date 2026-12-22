@@ -158,7 +158,7 @@ sealed class ThemeWriter
             Scripts.Of("Themes", plugin.FormList("Themes", "BSC_Themes", themes.Select(t => t.Reference))),
             Scripts.Of("Markers", plugin.FormList("ThemeMarkers", "BSC_ThemeMarkers", markers)),
             Scripts.Of("Fixtures", plugin.FormList("ThemeFixtures", "BSC_ThemeFixtures", fixtures)),
-            Scripts.Of("Idle", plugin.FormList("ThemeIdle", "BSC_ThemeIdleMarkers", idle)),
+            Scripts.Of("IdleLayers", plugin.FormList("ThemeIdle", "BSC_ThemeIdleMarkers", idle)),
             Scripts.Of("StartsOn", plugin.FormList("ThemeStartsOn", "BSC_ThemeStartsOn", startsOn)),
             Scripts.Of("TryingMessage", plugin.Message("BSC_ThemeTrying", "For two hours, the castle shows it as if it were yours.")));
         Controller = controller.FormKey;

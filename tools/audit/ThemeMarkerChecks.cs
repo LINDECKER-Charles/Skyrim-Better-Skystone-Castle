@@ -161,13 +161,13 @@ static class ThemeMarkerChecks
         var expected = states.Themes.Select(t => t.Showroom).Concat(states.Fixtures.Keys).Concat(themes.Members.Select(m => m.Element.Marker)).Concat(carried).ToHashSet();
         var idle = states.Layers.Where(l => l.Value.IsOriginal && !carried.Contains(l.Key)).Select(l => l.Key).ToHashSet();
         var markers = themes.ControllerList("Markers").ToHashSet();
-        var listedIdle = themes.ControllerList("Idle").ToHashSet();
+        var listedIdle = themes.ControllerList("IdleLayers").ToHashSet();
         Compare(themes, "Markers", markers, expected);
-        Compare(themes, "Idle", listedIdle, idle);
+        Compare(themes, "IdleLayers", listedIdle, idle);
         Compare(themes, "Fixtures", themes.ControllerList("Fixtures").ToHashSet(), states.Fixtures.Keys.ToHashSet(), missing: false);
-        foreach (var both in markers.Intersect(listedIdle)) themes.Report.Problem($"{themes.Name(both)} is both in the controller's Markers and in its Idle");
+        foreach (var both in markers.Intersect(listedIdle)) themes.Report.Problem($"{themes.Name(both)} is both in the controller's Markers and in its IdleLayers");
         foreach (var neither in states.Layers.Keys.Concat(states.Fixtures.Keys).Where(m => !markers.Contains(m) && !listedIdle.Contains(m)))
-            themes.Report.Problem($"{themes.Name(neither)} is neither in the controller's Markers nor in its Idle: nothing would ever apply it");
+            themes.Report.Problem($"{themes.Name(neither)} is neither in the controller's Markers nor in its IdleLayers: nothing would ever apply it");
         Compare(themes, "StartsOn", themes.ControllerList("StartsOn").ToHashSet(), markers.Where(m => themes.Plugins.Records.ContainsKey(m) && themes.StartsOn(m)).ToHashSet());
     }
 

@@ -123,6 +123,13 @@ sealed class FormKeyStore
 
     IEnumerable<KeyFile> AllFiles => files.Themes.Values.Prepend(files.Main);
 
+    /// <summary>Keys of the main file, as <see cref="Save"/> would write them.</summary>
+    public IReadOnlyDictionary<string, uint> MainIds => files.Main.Ids;
+
+    /// <summary>Keys of each theme file, by theme key, with their prefix.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, uint>> ThemeIds =>
+        files.Themes.ToDictionary(t => t.Key, t => (IReadOnlyDictionary<string, uint>)t.Value.Ids, StringComparer.Ordinal);
+
     /// <summary>The FormID of a record written in this run. Each name is asked for once.</summary>
     /// <param name="name">Without the prefix of the scope.</param>
     public FormKey this[string name]

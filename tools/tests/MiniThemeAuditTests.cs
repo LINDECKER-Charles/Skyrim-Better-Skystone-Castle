@@ -454,7 +454,7 @@ public class MiniThemeAuditTests
     {
         Add(themes.Markers, themes.BooksIdle.FormKey);
         Finds("the controller's Markers holds BSC_Layer_Books_Common_ThroneRoom, which does not belong there");
-        Finds("BSC_Layer_Books_Common_ThroneRoom is both in the controller's Markers and in its Idle");
+        Finds("BSC_Layer_Books_Common_ThroneRoom is both in the controller's Markers and in its IdleLayers");
     }
 
     [Fact]
@@ -468,15 +468,15 @@ public class MiniThemeAuditTests
     public void An_idle_layer_left_out()
     {
         themes.Idle.Items.Clear();
-        Finds("the controller's Idle lacks BSC_Layer_Books_Common_ThroneRoom");
-        Finds("BSC_Layer_Books_Common_ThroneRoom is neither in the controller's Markers nor in its Idle");
+        Finds("the controller's IdleLayers lacks BSC_Layer_Books_Common_ThroneRoom");
+        Finds("BSC_Layer_Books_Common_ThroneRoom is neither in the controller's Markers nor in its IdleLayers");
     }
 
     [Fact]
     public void A_carried_layer_among_the_idle()
     {
         Add(themes.Idle, themes.RugsBuilt.FormKey);
-        Finds("the controller's Idle holds BSC_Layer_Carpets_Built_ThroneRoom, which does not belong there");
+        Finds("the controller's IdleLayers holds BSC_Layer_Carpets_Built_ThroneRoom, which does not belong there");
     }
 
     [Fact]

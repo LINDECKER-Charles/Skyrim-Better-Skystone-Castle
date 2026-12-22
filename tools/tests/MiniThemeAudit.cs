@@ -8,7 +8,7 @@ using Noggog;
 
 namespace CastleTests;
 
-/// <summary>The smallest castle whose decoration themes pass the audit: <see cref="MiniCastle"/>, whose kinds of decoration give way to two
+/// <summary>The smallest castle whose decoration themes pass the audit: <see cref="MiniCastle"/> with two
 /// themes of two elements each, in the throne room of <c>00Skystone</c>.</summary>
 /// <remarks>
 /// Lazz's decoration there: a rug of a family and a plain one, a banner on its post, an idle pile of books, a chandelier with its glow, and a
@@ -114,7 +114,7 @@ sealed class MiniThemeAudit
     {
         game = (SkyrimMod)Castle.Plugins[0];
         lazz = (SkyrimMod)Castle.Plugins[1];
-        StripKinds();
+        CheckUnthemed();
         keep = lazz.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "00Skystone");
         keepOverride = Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "00Skystone");
         Showroom = AddCell(0x02EFFF, ShowroomChecks.Cell);
@@ -169,7 +169,7 @@ sealed class MiniThemeAudit
         StartsOn = MainList("BSC_ThemeStartsOn");
         Controller = Put(Castle.Hall, new FormKey(Main.ModKey, ControllerId), PluginBuilder.Marker, MiniCastle.Here, "BSC_DecorThemesRef", persistent: true);
         Controller.VirtualMachineAdapter = Scripts.Attach(ThemeStates.ControllerScript, Scripts.Of("Theme", ActiveTheme.FormKey), Scripts.Of("Themes", Themes.FormKey),
-            Scripts.Of("Markers", Markers.FormKey), Scripts.Of("Fixtures", Fixtures.FormKey), Scripts.Of("Idle", Idle.FormKey), Scripts.Of("StartsOn", StartsOn.FormKey),
+            Scripts.Of("Markers", Markers.FormKey), Scripts.Of("Fixtures", Fixtures.FormKey), Scripts.Of("IdleLayers", Idle.FormKey), Scripts.Of("StartsOn", StartsOn.FormKey),
             Scripts.Of("TryingMessage", Castle.Builder.Message("BSC_ThemeTrying", "For two hours, the castle shows it as if it were yours.")));
 
         Hunters = AddTheme("Hunters", 1, MiniThemeScripts.Pages[0]);
@@ -238,22 +238,11 @@ sealed class MiniThemeAudit
 
     // ---- The castle as Lazz built it
 
-    /// The ten kinds of decoration were sold with their own stands: the themes take their place.
-    void StripKinds()
+    /// The themes are built here by hand, one record at a time: a castle that already has a controller would hold two.
+    void CheckUnthemed()
     {
         if (Main.EnumerateMajorRecords<PlacedObject>().Any(p => p.VirtualMachineAdapter?.Scripts.Any(s => s.Name == ThemeStates.ControllerScript) == true))
             throw new InvalidOperationException("MiniCastle has decoration themes of its own now: move the tests of the themes onto it");
-        Castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Decors");
-        var kinds = Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.VirtualMachineAdapter?.Scripts.Any(s => s.Name is "BSC_DecorKind" or "BSC_DecorStand") == true).ToList();
-        var markers = kinds.SelectMany(k => k.VirtualMachineAdapter.Scripts).Where(s => s.Name == "BSC_DecorKind")
-            .SelectMany(s => s.Properties.OfType<ScriptObjectProperty>().Where(p => p.Name == "Shown").Select(p => p.Object.FormKey)
-                .Concat(s.Properties.OfType<ScriptObjectListProperty>().Where(p => p.Name == "Styles").SelectMany(p => p.Objects.Select(o => o.Object.FormKey)))).ToHashSet();
-        var gone = kinds.Select(k => k.FormKey).Concat(markers).ToHashSet();
-        foreach (var cell in Main.EnumerateMajorRecords<Cell>())
-        {
-            cell.Persistent.RemoveAll(p => gone.Contains(p.FormKey) || p is PlacedObject { EnableParent: { } parent } && markers.Contains(parent.Reference.FormKey));
-            cell.Temporary.RemoveAll(p => gone.Contains(p.FormKey) || p is PlacedObject { EnableParent: { } parent } && markers.Contains(parent.Reference.FormKey));
-        }
     }
 
     Cell AddCell(uint id, string name)
@@ -270,21 +259,21 @@ sealed class MiniThemeAudit
     FormKey GameStatic(uint id, string model)
     {
         var still = new Static(new FormKey(game.ModKey, id), Release) { EditorID = Path.GetFileNameWithoutExtension(model), Model = new Model { File = model } };
-        game.Statics.Add(still);
+        game.Statics.Set(still);
         return still.FormKey;
     }
 
     FormKey GameLight(uint id, string name, Light.Flag flags)
     {
         var light = new Light(new FormKey(game.ModKey, id), Release) { EditorID = name, Radius = 256, Flags = flags };
-        game.Lights.Add(light);
+        game.Lights.Set(light);
         return light.FormKey;
     }
 
     FormKey LazzStatic(uint id, string model)
     {
         var still = new Static(new FormKey(lazz.ModKey, id), Release) { EditorID = "LA_" + Path.GetFileNameWithoutExtension(model), Model = new Model { File = model } };
-        lazz.Statics.Add(still);
+        lazz.Statics.Set(still);
         return still.FormKey;
     }
 

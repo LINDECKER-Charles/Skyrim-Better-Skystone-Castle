@@ -89,7 +89,7 @@ $steps = @(
 if (-not $WithoutGame) {
     $plugins = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
     Update-CheckFolder -Path $checkDir -Plugins $plugins -Settings $settings
-    $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource) }
+    $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource, (Join-Path $PSScriptRoot 'works\formkeys.json')) }
     $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
 
     $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)

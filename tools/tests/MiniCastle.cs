@@ -10,8 +10,8 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
 
-/// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass,
+/// <summary>The smallest set of plugins that passes every check of the audit once decoration themes are added (<see cref="MiniThemeAudit"/>,
+/// <see cref="AddThemes"/>): a game with a few items, a castle with a cellar, our plugin with one section, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass,
 /// the observatory with its two maps, one light, and two shards whose crystals rest on both maps, a page to click and a merchant of weapons.
 /// A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
@@ -64,10 +64,6 @@ sealed class MiniCastle
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
     public PlacedObject Boards { get; private set; }
-    public PlacedObject Rugs { get; private set; }
-    public PlacedObject Stand { get; private set; }
-    public PlacedObject BuiltRug { get; private set; }
-    public PlacedObject PaidRug { get; private set; }
     public PlacedObject SortChest { get; private set; }
     public Container Bin { get; private set; }
     public FormList Items { get; private set; }
@@ -136,8 +132,8 @@ sealed class MiniCastle
         AddVendor();
     }
 
-    /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default: the audit
-    /// of the kinds that were for sale does not know the themes.</summary>
+    /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default:
+    /// <see cref="MiniThemeAudit"/> builds its own themes by hand on the same castle, one record at a time.</summary>
     /// <param name="hunters">The file of the first theme, <see cref="MiniThemes.HuntersJson"/> by default.</param>
     public MiniThemes AddThemes(string hunters = null) => new(Builder, keys, game, castle, Main, Keep, Hall, Section.FormKey, hunters);
 
@@ -275,7 +271,7 @@ sealed class MiniCastle
         return placed;
     }
 
-    // ---- The works: one section, and rugs in one style more than the one of the castle
+    // ---- The works: one section, and the people of the castle
 
     void AddWorks()
     {
@@ -287,27 +283,11 @@ sealed class MiniCastle
         Boards.EnableParent = PluginBuilder.Follow(SectionMarker.FormKey, opposite: true);
         Boards.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", Section.FormKey));
 
-        var common = Builder.PlaceHidden(Hall, Here, "marker:RugsCommon", "BSC_DecorRugsCommonMarker", true);
-        var asBuilt = Builder.PlaceHidden(Hall, Here, "marker:RugsBuilt", "BSC_DecorRugsBuiltMarker", true);
-        var asRed = Builder.PlaceHidden(Hall, Here, "marker:RugsRed", "BSC_DecorRugsRedMarker", true);
-        BuiltRug = PlaceNew("rug:built", "Rug", false);
-        BuiltRug.EnableParent = PluginBuilder.Follow(asBuilt.FormKey);
-        PaidRug = PlaceNew("rug:red", "Red rug", false);
-        PaidRug.EnableParent = PluginBuilder.Follow(asRed.FormKey);
-        Rugs = Builder.PlaceHidden(Hall, Here, "ref:Rugs", "BSC_DecorRugsRef");
-        Rugs.VirtualMachineAdapter = Scripts.Attach("BSC_DecorKind", Builder.Priced("DecorRugs", "Rugs", 50, "Unroll them?", "Buy", "Not now").Concat(new[]
-        {
-            Scripts.Of("Shown", common.FormKey), Scripts.Of("Styles", new[] { asBuilt.FormKey, asRed.FormKey }), Scripts.Of("BuiltIn", false),
-            Scripts.Of("Menu", Builder.Message("BSC_MenuDecorRugs", "Which rugs?", "Rugs", "As built", "Red", "None", "Leave")),
-        }).ToArray());
-        Stand = PlaceNew("stand", "Rugs", false);
-        Stand.VirtualMachineAdapter = Scripts.Attach("BSC_DecorStand", Scripts.Of("Kind", Rugs.FormKey), Scripts.Of("ChangedMessage", Builder.Message("BSC_DecorKindChanged", "Done.")));
-
         Household = new MiniHousehold(Builder, Hall, Here, Id(game, 0x000809), Id(game, 0x00080A), Id(game, 0x000804), Section.FormKey);
         Council = new MiniCouncil(Builder, Hall, Here, Household);
         Vips = new MiniVips(Builder, Hall, Here, Household.Quest.FormKey);
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
-        Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }), Scripts.Of("Decors", new[] { Rugs.FormKey }),
+        Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }),
             Scripts.Of("Household", Household.Quest.FormKey), Scripts.Of("Vips", Vips.Quest.FormKey), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
     }
@@ -599,7 +579,7 @@ sealed class MiniThemes
         """;
 
     public const string HuntersJson = """
-        {"key": "Hunters", "number": 1, "title": "Hall of the Hunters", "text": "Trophies.", "elements": [
+        {"key": "Hunters", "number": 1, "title": "Hall of the Dragon Hunters", "text": "Trophies.", "elements": [
           {"key": "Banners", "title": "Banners", "price": 1000, "text": "Red banners.", "castle": ["Heraldry.Built@KeepWest", "Heraldry.Posts@KeepWest", "Carpets@KeepWest"],
            "replaces": ["Fixture.Built@KeepWest"], "sample": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [0, 20, 100], "scale": 0.5}]},
           {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}]}

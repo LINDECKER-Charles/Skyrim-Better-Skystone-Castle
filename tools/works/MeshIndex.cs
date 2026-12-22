@@ -24,13 +24,17 @@ sealed class MeshIndex
     /// <param name="folders">The game's Data, the folder of the castle: their archives and their loose files.</param>
     public static Func<string, bool> Of(params string[] folders) => new MeshIndex(folders.Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray()).Has;
 
-    /// <summary>The game's Data, as the install tells it.</summary>
+    /// <summary>As <see cref="Of"/>, read on the first model asked for: a run whose themes name no model never opens an archive.</summary>
+    public static Func<string, bool> Lazily(params string[] folders) => Lazily(() => Of(folders));
+
+    /// <summary>The game's Data, as the install tells it, read on the first model asked for.</summary>
     /// <exception cref="InvalidOperationException">No game installed.</exception>
-    /// Read on the first model asked for: a run whose themes name no model never opens an archive.
-    public static Func<string, bool> OfGame()
+    public static Func<string, bool> OfGame() => Lazily(() => GameLocations.TryGetDataFolder(GameRelease.SkyrimSE, out var data) ? Of(data.Path)
+        : throw new InvalidOperationException("the game's Data cannot be found, to check the models of the themes"));
+
+    static Func<string, bool> Lazily(Func<Func<string, bool>> make)
     {
-        var index = new Lazy<Func<string, bool>>(() => GameLocations.TryGetDataFolder(GameRelease.SkyrimSE, out var data) ? Of(data.Path)
-            : throw new InvalidOperationException("the game's Data cannot be found, to check the models of the themes"));
+        var index = new Lazy<Func<string, bool>>(make);
         return model => index.Value(model);
     }
 

@@ -1,3 +1,4 @@
+using CastleAudit;
 using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda;
@@ -598,6 +599,19 @@ public class ThemeWriterTests
         Assert.Contains(idle, lists["BSC_ThemeIdleMarkers"]);
     }
 
+    /// <summary>The audit of the themes reads what these writers write, with the FormID files they fill: the two meet here. The menu's page
+    /// literals are the real titles, so the first theme bears the real one.</summary>
+    [Fact]
+    public void The_themes_as_written_pass_the_audit()
+    {
+        // As the works program does when it writes the plugin.
+        castle.Main.ModHeader.Stats.NextFormID = castle.Keys.NextFormID;
+        var plugins = castle.Plugins;
+        var set = new PluginSet(plugins.Take(2).ToList(), plugins.Skip(2).ToList(), new ScriptSources(Repository.Scripts),
+            new KeyFiles(castle.Keys.MainIds, castle.Keys.ThemeIds));
+        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules).Problems);
+    }
+
     /// <summary>What a theme carries never moves a FormID of the main file: a variant carried later finds its FormIDs kept.</summary>
     [Fact]
     public void What_a_theme_carries_leaves_the_main_file_alone()
@@ -681,8 +695,8 @@ public class ThemeWriterTests
     public void The_selector_counts_the_elements_of_each_theme()
     {
         var menu = castle.Main.Messages.Single(m => m.EditorID == "BSC_ThemeSelectorMenu");
-        Assert.Equal("Which theme should the castle follow?\n\nHall of the Hunters: %.0f of 2 elements\nImperial Court: %.0f of 2", menu.Description.String);
-        Assert.Equal(new[] { "Hall of the Hunters", "Imperial Court", "Leave" }, menu.MenuButtons.Select(b => b.Text.String));
+        Assert.Equal("Which theme should the castle follow?\n\nHall of the Dragon Hunters: %.0f of 2 elements\nImperial Court: %.0f of 2", menu.Description.String);
+        Assert.Equal(new[] { "Hall of the Dragon Hunters", "Imperial Court", "Leave" }, menu.MenuButtons.Select(b => b.Text.String));
     }
 
     [Fact]
