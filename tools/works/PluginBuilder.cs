@@ -312,6 +312,7 @@ sealed class PluginBuilder
     {
         var placed = Place(cell, $"{room}:{layout.Key}", piece ?? BaseOf(layout), origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
         placed.Radius = layout.Radius;
+        if (layout.Fade is { } fade) placed.LightData = new LightData { FadeOffset = fade };
         return placed;
     }
 

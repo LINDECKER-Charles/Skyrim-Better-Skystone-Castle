@@ -128,6 +128,11 @@ sealed class SceneReader
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
 
+    /// <summary>Where each door that leads to the cell drops people, for any cell: read from the other side of its own doors.</summary>
+    public IReadOnlyList<Vector3> ArrivalsByDoors(string cell) => References(cell).OfType<IPlacedObjectGetter>().Select(r => r.TeleportDestination).Where(t => t != null)
+        .Select(t => links.TryResolve<IPlacedObjectGetter>(t.Door.FormKey, out var door) ? door.TeleportDestination : null).Where(t => t != null)
+        .Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
+
     /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
     int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 

@@ -88,6 +88,17 @@ public class ArmoryMoveAuditTests
     }
 
     [Fact]
+    public void A_chest_of_the_unique_items_has_a_marker_of_its_own()
+    {
+        var items = List(ArmoryMoveWriter.KeptName).Items;
+        var chest = (PlacedObject)Of(items[0].FormKey);
+        items.RemoveAt(1);
+        items.RemoveAt(0);
+        chest.VirtualMachineAdapter = Scripts.Attach(UniqueChecks.VaultScript);
+        Assert.DoesNotContain(Problems(ArmoryMoveChecks.Run), p => p.Contains("has no marker"));
+    }
+
+    [Fact]
     public void A_marker_that_would_send_a_piece_elsewhere()
     {
         var spot = (PlacedObject)Of(List(ArmoryMoveWriter.KeptName).Items[1].FormKey);

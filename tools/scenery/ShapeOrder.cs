@@ -56,6 +56,9 @@ static class ShapeOrder
         }).ToList();
     }
 
+    /// <summary>Places in the file of the numbered blocks of an open model, the first one at index 0.</summary>
+    public static IReadOnlyList<int> Places(NifFile nif) => Order(Blocks(nif));
+
     static List<Block> Blocks(NifFile nif)
     {
         var header = nif.GetHeader();

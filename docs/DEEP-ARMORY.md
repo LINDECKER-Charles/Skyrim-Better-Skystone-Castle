@@ -1,6 +1,6 @@
 # Deep Armory
 
-The museum of the castle: a hall of two storeys under the armory, where every unique item of Skyrim and its three expansions has a place of its own.
+The museum of the castle: a hall of two storeys under the armory, where every [unique item](UNIQUE-ITEMS.md) of Skyrim and its three expansions has a place of its own.
 A door with its own blazon, beside the one of the crafting wing, leads out onto the gallery; the hall lies below, and the sanctum behind its great arch.
 
 It is a [section](CASTLE-WORKS.md#sections) to build: 20,000 gold, at the boards across its door.

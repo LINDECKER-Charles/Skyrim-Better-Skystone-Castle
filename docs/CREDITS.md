@@ -52,7 +52,6 @@ or reduced to fewer triangles. Their authors do not endorse the mod.
 | [The Milky Way panorama](https://www.eso.org/public/images/eso0932a/) | ESO/S. Brunier | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | ESO/S. Brunier |
 | [Fabric 026](https://ambientcg.com/a/Fabric026) | ambientCG | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Created using Fabric 026 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License. |
 | [Fancy Picture Frame 02](https://polyhaven.com/a/fancy_picture_frame_02) | Rico Cilliers and Rob Tuytel | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Fancy Picture Frame 02" by Rico Cilliers and Rob Tuytel, Poly Haven (CC0) |
-| [Gothic-Like Structures](https://loafbrr.itch.io/gothic-like-structures) | loafbrr | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Gothic-Like Structures by loafbrr (CC0) |
 | [Gothic Statue](https://polyhaven.com/a/gothic_statue) | Benny Weimer | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Gothic Statue" by Benny Weimer, Poly Haven (CC0) |
 | [Horse Statue 01](https://polyhaven.com/a/horse_statue_01) | Rico Cilliers | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Horse Statue 01" by Rico Cilliers, Poly Haven (CC0) |
 | [Kite Shield](https://polyhaven.com/a/kite_shield) | Ulan Cabanilla | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Kite Shield" by Ulan Cabanilla, Poly Haven (CC0) |
