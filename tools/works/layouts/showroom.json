@@ -174,5 +174,54 @@
     [-1500, 64, 460, 1500, 2350, 600],
     [-300, -223, 0, -160, -63, 400],
     [160, -223, 0, 300, -63, 400]
-  ]
+  ],
+  "samples": {
+    "Hunters": {
+      "HallLight": [
+        {"key": "pit", "base": "BSC\\Hunters\\FirePit.nif", "at": [112, -140, 0]},
+        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [112, -140, 14], "scale": 0.35},
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [112, -140, 70]},
+        {"key": "pitLong", "base": "BSC\\Hunters\\FirePitLong.nif", "at": [-118, -120, 0], "turn": [0, 0, 90], "scale": 0.6},
+        {"key": "flameLong", "base": "0CD823:Skyrim.esm", "at": [-118, -120, 14], "scale": 0.35}
+      ],
+      "Braziers": [
+        {"key": "brazierE", "base": "0BD064:Skyrim.esm", "at": [115, -140, 0], "scale": 0.55},
+        {"key": "flameE", "base": "0CD823:Skyrim.esm", "at": [115, -140, 50], "scale": 0.33},
+        {"key": "brazierW", "base": "0BD064:Skyrim.esm", "at": [-115, -140, 0], "scale": 0.55},
+        {"key": "flameW", "base": "0CD823:Skyrim.esm", "at": [-115, -140, 50], "scale": 0.33}
+      ]
+    },
+    "Imperial": {
+      "HallRunners": [
+        {"key": "upright", "base": "BSC\\Showroom\\RunnerUpright.nif", "at": [0, 52.7, 374], "scale": 0.5},
+        {"key": "uprightW", "base": "BSC\\Showroom\\RunnerUpright.nif", "at": [-112, 52.7, 374], "scale": 0.4},
+        {"key": "uprightE", "base": "BSC\\Showroom\\RunnerUpright.nif", "at": [112, 52.7, 374], "scale": 0.4},
+        {"key": "runner", "base": "BSC\\Imperial\\Runner.nif", "at": [0, -130, 0.3], "scale": 0.4}
+      ],
+      "Court": [
+        {"key": "ciborium", "base": "BSC\\Imperial\\Ciborium.nif", "at": [112, -110, 0.2], "scale": 0.19}
+      ],
+      "Planters": [
+        {"key": "tub", "base": "BSC\\Imperial\\OliveTubLow.nif", "at": [112, -110, 0.2], "scale": 0.5}
+      ],
+      "WingRunners": [
+        {"key": "uprightW", "base": "BSC\\Showroom\\RunnerUpright.nif", "at": [-62, 52.7, 374], "scale": 0.45},
+        {"key": "uprightE", "base": "BSC\\Showroom\\RunnerUpright.nif", "at": [62, 52.7, 374], "scale": 0.45},
+        {"key": "runner", "base": "BSC\\Imperial\\Runner.nif", "at": [0, -130, 0.3], "scale": 0.4}
+      ]
+    },
+    "Dwemer": {
+      "HallLight": [
+        {"key": "lanternW", "base": "0E72C8:Skyrim.esm", "at": [-112, -140, 0.6], "scale": 0.8},
+        {"key": "light", "base": "0B9E2A:Skyrim.esm", "at": [-112, -140, 100]},
+        {"key": "lanternE", "base": "0E72C8:Skyrim.esm", "at": [112, -140, 0.6], "scale": 0.8}
+      ],
+      "Centurions": [
+        {"key": "sphere", "base": "0EC19B:Skyrim.esm", "at": [112, -160, 0], "scale": 0.6}
+      ],
+      "Astrolabes": [
+        {"key": "astrolabe", "base": "0190D5:Dawnguard.esm", "at": [112, -140, 0], "scale": 0.5}
+      ]
+    }
+  }
 }

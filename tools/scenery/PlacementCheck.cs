@@ -16,6 +16,9 @@ sealed class PlacementCheck
     /// Room needed to look at a piece from the front.
     const float Clearance = 60;
     const int Samples = 60;
+    /// What lies on something touches it over this part of its length at least, on both sides of its middle: less, and it is balanced on a tip.
+    const float Laid = 0.3f;
+    const int LaidSamples = 600;
 
     readonly Reviews reviews;
     readonly IReadOnlyList<Piece> pieces;
@@ -71,8 +74,8 @@ sealed class PlacementCheck
         null => $"nobody has looked at {pieces[index].Model} yet",
         { Mount: Mount.Free or Mount.Room } => null,
         // Taken off its chain, a bone may also lie on what is below it.
-        { Mount: Mount.Hung } => held.Value.Contains(index) || Gap(index, pieces[index], -Vector3.UnitZ, FootHeld, Sunk) <= RestingGap
-            ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it",
+        { Mount: Mount.Hung } => held.Value.Contains(index) || Lies(index, pieces[index])
+            ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it, and it does not lie on what is below it",
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
@@ -117,6 +120,22 @@ sealed class PlacementCheck
         if (float.IsInfinity(sunk)) outer.AddRange(outer.SelectMany(p => new[] { p + new Vector3(Joint, Joint, 0), p - new Vector3(Joint, Joint, 0) }).ToList());
         var distances = outer.Select(p => space.Cast(p - side * inside, side, float.PositiveInfinity, index).Distance - inside - (edge - Vector3.Dot(p, side))).OrderBy(d => d).ToList();
         return distances[(int)(share * (distances.Count - 1))];
+    }
+
+    /// Whether a piece lies on what is below it, as a thing without a foot does.
+    bool Lies(int index, Piece piece)
+    {
+        var (low, high) = Solid.Bounds(piece.Body);
+        float inside = Math.Clamp((high.Z - low.Z) / 2, 1, Sunk);
+        var touching = Spread(Solid.Points(piece.Body).Where(p => p.Z < low.Z + Sunk).ToList(), LaidSamples)
+            .Where(p => space.Cast(p + Vector3.UnitZ * inside, -Vector3.UnitZ, float.PositiveInfinity, index).Distance - inside <= RestingGap).ToList();
+        if (touching.Count == 0) return false;
+        var (from, to) = Solid.Bounds(touching);
+        var (size, middle) = (high - low, (low + high) / 2);
+        // Along its longest side: a round bone touches the floor in a line.
+        return size.X > size.Y ? Holds(from.X, to.X, size.X, middle.X) : Holds(from.Y, to.Y, size.Y, middle.Y);
+
+        static bool Holds(float from, float to, float length, float middle) => to - from >= Laid * length && from <= middle && to >= middle;
     }
 
     /// What stands right in front of a piece whose back is freer. Null when it faces the open side.
@@ -190,8 +209,8 @@ sealed class PlacementCheck
         }
     }
 
-    static List<Vector3> Spread(List<Vector3> points) =>
-        points.Count <= Samples ? points : Enumerable.Range(0, Samples).Select(i => points[(int)((long)i * points.Count / Samples)]).ToList();
+    static List<Vector3> Spread(List<Vector3> points, int most = Samples) =>
+        points.Count <= most ? points : Enumerable.Range(0, most).Select(i => points[(int)((long)i * points.Count / most)]).ToList();
 
     static string Name(Vector3 way)
     {

@@ -122,7 +122,7 @@ night or glow, and trees as the game's models have them.
 | nobody has looked at *model* yet | The model has no line in `models.json`, nor in a file of `models/` |
 | leans | Its top does not point up |
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
-| hangs in the air: nothing of its own holds it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
+| hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
@@ -200,7 +200,7 @@ Never guess a line: the check is only worth what was looked at.
 piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
 than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
-below it, taken down. Nothing else is
+below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
 ## Alternate textures

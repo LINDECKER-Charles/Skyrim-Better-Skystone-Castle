@@ -672,6 +672,15 @@ public class MiniThemeAuditTests
     }
 
     [Fact]
+    public void A_controller_of_the_showroom_that_its_script_does_not_find()
+    {
+        themes.Remove(themes.Glazier);
+        var moved = themes.Place(themes.Showroom, new FormKey(themes.Main.ModKey, PileWriter.ControllerId + 1), PluginBuilder.Marker, themes.Glazier.Placement.Position);
+        moved.VirtualMachineAdapter = themes.Glazier.VirtualMachineAdapter.DeepCopy();
+        Finds($"BSC_Showroom.Get looks for another reference than {moved}");
+    }
+
+    [Fact]
     public void A_controller_of_the_showroom_that_can_be_hidden()
     {
         Follow(themes.Glazier, themes.Hunters.Set);
@@ -755,6 +764,29 @@ public class MiniThemeAuditTests
     {
         foreach (var piece in themes.Dragon.Glass.Skip(1)) themes.Remove(piece);
         Finds("the stand of Hunters.Dragon looks empty: 4 pieces and 1 of glass");
+    }
+
+    [Fact]
+    public void A_stage_with_a_ceiling_and_nothing_under_it()
+    {
+        var ledger = themes.Dragon.Ledger.Placement.Position;
+        var stage = new Static(themes.ThemeId("Hunters", "stat:Stage"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_Stage", Model = new Model { File = "BSC\\Showroom\\Stage.nif" } };
+        themes.Main.Statics.Add(stage);
+        themes.Place(themes.Showroom, themes.ThemeId("Hunters", "stage"), stage.FormKey, new(ledger.X, ledger.Y, 0)).EnableParent = PluginBuilder.Follow(themes.Hunters.Set.FormKey);
+        themes.BonesCast.ObjectBounds = PluginBuilder.Bounds(-5, -5, -10, 5, 5, 0);
+        void Hang(float height) { foreach (var piece in themes.Dragon.Pile.Concat(themes.Dragon.Glass)) piece.Placement.Position = new(piece.Placement.Position.X, piece.Placement.Position.Y, height); }
+
+        Hang(PileMaker.EyeLevel + 9);
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("looks empty"));
+        Hang(PileMaker.EyeLevel + 11);
+        Finds("the stage of Hunters.Dragon looks empty: all of its glass hangs more than 150 above it");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_that_shows_when_its_marker_is_off()
+    {
+        themes.Dragon.Glass[1].EnableParent.Flags |= EnableParent.Flag.SetEnableStateToOppositeOfParent;
+        Finds($"{themes.Dragon.Glass[1]} hides when the glass of its stand shows");
     }
 
     [Fact]

@@ -12,7 +12,7 @@ public class PileMakerTests
 {
     const string Banner = @"meshes\banner.nif", Statue = @"meshes\statue.nif", Lamp = @"meshes\lamp.nif", Rug = @"meshes\rug.nif", Cup = @"meshes\cup.nif", Unseen = @"meshes\unseen.nif",
         Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Swag = @"meshes\swag.nif",
-        Desk = @"meshes\desk.nif", Stage = @"meshes\stage.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
+        Skull = @"meshes\skull.nif", Desk = @"meshes\desk.nif", Stage = @"meshes\stage.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
 
     static readonly Showroom Room = Showroom.Read();
 
@@ -33,6 +33,8 @@ public class PileMakerTests
         (Stage, [.. Block(new(-240, -350, 0), new(240, 54, 10)), .. Block(new(-240, 54, 0), new(240, 69, 412)), .. Block(new(-240, -210, 412), new(240, 69, 420)), .. Block(new(-226, -344, 10), new(-174, -302, 97.4f))], new(Mount.Stands)),
         (Booth, [.. Block(new(-180, 54, 0), new(180, 69, 392)), .. Block(new(-180, -120, 392), new(180, 69, 400))], new(Mount.Stands)),
         (Ledger, Block(new(-20, -14, 0), new(20, 14, 6)), new(Mount.Stands)),
+        (Skull, [.. Block(new(-40, -30, 40), new(40, 30, 160)), .. Block(new(-6, -6, 0), new(6, 6, 40))], new(Mount.Hung, null, null)),
+        (Flame, Block(new(-8, -8, 0), new(8, 8, 20)), new(Mount.Free)),
         (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)));
 
     const string Booth = @"meshes\booth.nif";
@@ -88,6 +90,81 @@ public class PileMakerTests
         var pile = new Space(Fill(number, Source(Statue, 9), Source(Cup, 50), Source(Tower)).Select((p, i) => (i, PieceOf(p).Body)));
         foreach (float height in new[] { 8f, 20, 40 })
             Assert.True(float.IsInfinity(pile.Cast(new Vector3(ledger.X, ledger.Y, ledger.Z + height), towards).Distance), $"at {height}");
+    }
+
+    /// <summary>Nor stands before it, at any height that the visitor would not step over.</summary>
+    [Theory, MemberData(nameof(Sides))]
+    public void Nothing_stands_where_the_ledger_is_read(int number)
+    {
+        var stand = Room.Stands[number - 1];
+        var ledger = stand.LedgerAt(Room.Origin).Position;
+        var back = Matrix4x4.Transpose(Piece.Rotation(0, 0, stand.Desk.Rotation.Z));
+        foreach (var made in Fill(number, Source(Statue, 9), Source(Cup, 50), Source(Tower), Source(Rug, 3, lies: true)))
+        {
+            var (low, high) = Solid.Bounds(PieceOf(made).Body.Select(p => Vector3.Transform(p - new Vector3(ledger.X, ledger.Y, 0), back)));
+            Assert.False(low.X < 40 && high.X > -40 && low.Y < -40 && high.Z > 14 && low.Z < 150, $"{made} from {low} to {high}");
+        }
+    }
+
+    /// <summary>A brazier before the desk hides the ledger. Its flame goes with it, and the one at the side stays.</summary>
+    [Fact]
+    public void A_sample_before_the_ledger_is_left_out_with_its_flame()
+    {
+        var stand = Room.Stands[3];
+        var at = Room.Origin + stand.Desk.Position;
+        Piece Sample(string id, string model, P3Float from, float scale) => Put(model, at + from, scale: scale) with { Id = id };
+        var maker = new PileMaker(Models, stand, Room.Origin, Around(stand),
+            [(Source(Statue), Sample("front", Statue, new(0, -130, 0), 0.25f)), (Source(Flame), Sample("flame", Flame, new(0, -130, 50), 1)), (Source(Statue), Sample("side", Statue, new(110, -130, 0), 0.5f))]);
+        Assert.Equal(["front", "flame"], maker.LeftOut.Select(l => l.Sample.Id));
+        Assert.Contains("stands before the ledger", maker.LeftOut[0].Problem);
+    }
+
+    /// <summary>A stand of nothing but rugs shows some of them upright, on the panel.</summary>
+    [Fact]
+    public void Rugs_hang_on_the_panel_too()
+    {
+        var stand = Room.Stands[2];
+        var made = Fill(3, Source(Rug, 9, lies: true), Source(Rug, 4, lies: true) with { Skin = "other" });
+        var ways = made.Select(p => MathF.Abs(Vector3.TransformNormal(Vector3.UnitZ, PieceOf(p).Turn).Z) > 0.9f).ToList();
+        Assert.True(ways.Count(lies => !lies) >= 2 && ways.Contains(true), string.Join(", ", ways));
+        Assert.Empty(new PlacementCheck([.. Around(stand), .. made.Select(PieceOf)], Models.Reviews).Problems());
+        Assert.All(Fill(3, Source(Rug, 9, lies: true), Source(Banner)).Where(p => p.Source.Model == Rug), p => Assert.True(MathF.Abs(Vector3.TransformNormal(Vector3.UnitZ, PieceOf(p).Turn).Z) > 0.9f));
+    }
+
+    /// <summary>What hung on a chain lies down on a stage, instead of standing on its tip.</summary>
+    [Fact]
+    public void A_skull_lies_down()
+    {
+        foreach (int number in new[] { 3, 25 })
+        {
+            var made = Fill(number, Source(Skull));
+            Assert.NotEmpty(made);
+            Assert.All(made, p => Assert.True(MathF.Abs(Vector3.TransformNormal(Vector3.UnitZ, Piece.Rotation(p.Turn.X, p.Turn.Y, p.Turn.Z)).Z) < 0.1f, $"{p}"));
+        }
+    }
+
+    /// <summary>Two themes that bring the same things do not show the same ones.</summary>
+    [Fact]
+    public void What_another_theme_shows_comes_last()
+    {
+        var sources = Enumerable.Range(0, 12).Select(i => Source(i < 6 ? Statue : Cup, 12 - i) with { Skin = $"{i:00}" }).ToArray();
+        IReadOnlyList<PiledPiece> Pile(IReadOnlySet<string> elsewhere) => new PileMaker(Models, Room.Stands[17], Room.Origin, Around(Room.Stands[17]), []).Fill(sources, null, elsewhere);
+        var first = Pile(new HashSet<string>()).Select(p => p.Source.Skin).ToHashSet();
+        Assert.Empty(Pile(first).Take(4).Where(p => first.Contains(p.Source.Skin)));
+    }
+
+    /// <summary>What this file lays by hand is for elements that exist, in the box of their stand and away from the ledger.</summary>
+    [Fact]
+    public void The_samples_laid_by_hand_belong_to_elements()
+    {
+        var themes = Themes.ReadAll();
+        foreach (var (theme, elements) in Room.Samples)
+            foreach (var (element, samples) in elements)
+            {
+                Assert.Contains(themes.Single(t => t.Key == theme).Elements, e => e.Key == element);
+                Assert.Equal(samples.Length, samples.Select(s => s.Key).Distinct().Count());
+                Assert.All(samples, s => Assert.True(s.At is { Length: 3 } && (MathF.Abs(s.At[0]) >= 20 || s.At[1] >= -60 || s.Base.Contains("Runner")), $"{theme}.{element}.{s.Key}"));
+            }
     }
 
     [Fact]

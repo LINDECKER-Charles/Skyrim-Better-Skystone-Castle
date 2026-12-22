@@ -55,8 +55,13 @@ sealed record ShowroomSign(string Key, string Title, string Text, float[] At, fl
 /// <param name="Dressing">Boxes <c>[x0, y0, z0, x1, y1, z1]</c> that a theme may dress: on the walls above the stands, under the ceiling, and
 /// beside the way in. Never a stand box nor an aisle.</param>
 /// <param name="Signs">Lecterns like the selector, one per part of the room.</param>
-sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null, ShowroomSign[] Signs = null)
+/// <param name="Samples">By theme, then by element: what lies on its stand instead of the samples of the theme file, relative to the stand like them.</param>
+sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null, ShowroomSign[] Signs = null,
+    Dictionary<string, Dictionary<string, Themes.Piece[]>> Samples = null)
 {
+    /// <returns>Null when the theme file decides.</returns>
+    public IReadOnlyList<Themes.Piece> SamplesOf(string theme, string element) => Samples?.GetValueOrDefault(theme)?.GetValueOrDefault(element);
+
     /// <summary>Away from the origin of the cell, like the other rooms of this mod. The theme files give samples relative to their stand and
     /// dressing in cell coordinates.</summary>
     public static readonly P3Float Room = new(8192, 8192, 0);
