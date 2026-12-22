@@ -26,6 +26,7 @@
   heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
 - **Way back**: a star waits beside the place of arrival and brings the player back to the arcanaeum. It stays there until it is used or until the next
   journey; there is only one. It has the same rules. The followers who stand around come back with the player, except those told to wait.
+- The bookcases are those of the game, with its books in them: what they hold can be taken, and what the player puts there stays.
 - A lectern: *Consult* gives the count of Skyshards found, explains the map and the journeys, and checks every Skyshard again.
 
 ## Notes
@@ -56,7 +57,9 @@
   `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
 - `BSC_SkyshardMap` keeps its crystals in a Papyrus array: a map holds 128 Skyshards at most, and the audit refuses more.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
-- A save made inside the former Skyshard Observatory brings the player to the arcanaeum when it is loaded.
+- A save made inside the former Skyshard Observatory brings the player to the arcanaeum when it is loaded, with the followers left there, even those told
+  to wait. From another place, only a follower of the game's own system (`DialogueFollower`) is found there. What was dropped on its floor stays there, out of reach.
+- The arcanaeum is in the cell of the hall: the fog that a decoration theme gives to the Collection Hall shows in it too.
 - Not seen in game yet. Unchecked: the door, the places of the Skyshards on the map, pointing at a crystal or a flag among its neighbours, the
   marks of the holds, every journey and landing, the star of the way back, the followers (`Game.FastTravel` brings them on the way out,
   `BSC_Travel.MovePartyTo` on the way back).
