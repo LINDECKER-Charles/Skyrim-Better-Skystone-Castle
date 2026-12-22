@@ -11,6 +11,9 @@ sealed class MiniHousehold
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
+    /// <summary>Name of the NPC the guest is made of.</summary>
+    public const string GuestName = "Hilde";
+
     readonly PluginBuilder plugin;
     readonly Cell hall;
     readonly P3Float here;
@@ -20,6 +23,7 @@ sealed class MiniHousehold
     public PlacedObject Contract { get; }
     public PlacedNpc Guest { get; }
     public PlacedObject GuestRoom { get; }
+    public PlacedObject Register { get; }
     public PlacedObject Kitchen { get; }
     public PlacedObject Plate { get; }
     public PlacedObject Table { get; }
@@ -60,6 +64,9 @@ sealed class MiniHousehold
         alias.ForcedReference.SetTo(Guest);
         alias.PackageData.Add(Stroll);
         Quest.Aliases.Add(alias);
+        Register = Place("register", "BSC_GuestRegister", Scripts.Of("Household", Quest.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuRegister", "Which rooms?", "Register", "The rooms", "Leave")),
+            Scripts.Of("Wings", new[] { "The rooms" }), Scripts.Of("WingStarts", new[] { 0 }), Scripts.Of("RoomTitles", new[] { "Room" }), Scripts.Of("Names", new[] { GuestName }),
+            Scripts.Of("Trades", new[] { "baker" }), Scripts.Of("GiftNames", new[] { "a loaf" }));
 
         var laid = plugin.PlaceHidden(hall, here, "marker:laid", "BSC_Laid", true);
         var served = plugin.PlaceHidden(hall, here, "marker:soup", "BSC_Soup", true);

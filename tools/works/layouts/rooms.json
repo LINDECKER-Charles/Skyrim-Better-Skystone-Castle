@@ -15,6 +15,7 @@
       {"key": "desk", "base": "0D70ED:Skyrim.esm", "at": [5567.5, 1475.0, -300.2], "turn": [0.0, 0.0, 90.0]},
       {"key": "deskQuill", "base": "A3BE2A:SkystoneCastle.esp", "at": [5556.0, 1409.0, -236.9], "turn": [0.0, 0.0, 90.0]},
       {"key": "deskCandle", "base": "0368C2:Skyrim.esm", "at": [5524.0, 1458.0, -237.0]},
+      {"key": "registerTable", "base": "0D5ACE:Skyrim.esm", "at": [5745.0, 1180.0, -300.0]},
       {"key": "brazier:south", "base": "08278D:Skyrim.esm", "at": [5575.0, 1272.0, -220.3]},
       {"key": "brazierFire:south", "base": "0CD823:Skyrim.esm", "at": [5575.0, 1270.0, -202.4], "scale": 0.87},
       {"key": "brazierLight:south", "base": "A5A6EF:SkystoneCastle.esp", "at": [5575.0, 1272.0, -145.4]},
@@ -72,6 +73,7 @@
       {"key": "page:Sosia", "base": "A4B144:SkystoneCastle.esp", "at": [6348.9, 1129.45, -162.4], "turn": [90.0, 0.0, 177.7], "scale": 1.15},
       {"key": "page:Outcast", "base": "A4B144:SkystoneCastle.esp", "at": [6315.9, 1129.45, -162.4], "turn": [90.0, 0.0, 178.3], "scale": 1.15},
       {"key": "accounts", "base": "05BDB2:Skyrim.esm", "at": [5559.5, 1473.0, -234.2], "turn": [0.0, 0.0, 270.0]},
+      {"key": "register", "base": "05BDB2:Skyrim.esm", "at": [5745.0, 1180.0, -234.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
       {"key": "strongbox", "base": "149F7C:SkystoneCastle.esp", "at": [5548.0, 1532.0, -236.9], "turn": [0.0, 0.0, 90.0]},
       {"key": "room:1", "base": "0D7D50:Skyrim.esm", "at": [5515.5, 1406.1, -163.5], "turn": [0.0, 0.0, 270.0]},
       {"key": "key:1", "base": "Clutter\\Key01.nif", "at": [5522.9, 1399.7, -172.8], "turn": [90.0, 0.0, 0.0], "scale": 0.8},
@@ -108,6 +110,7 @@
     ],
     "blocked": [
       {"key": "desk", "at": [5545.0, 1475.0, -268.0], "size": [74, 170, 90]},
+      {"key": "registerTable", "at": [5745.0, 1180.0, -268.0], "size": [56, 56, 90]},
       {"key": "brazier:south", "at": [5575.0, 1272.0, -268.0], "size": [84, 84, 90]},
       {"key": "brazier:north", "at": [6462.0, 2212.0, -268.0], "size": [84, 84, 90]},
       {"key": "hallTable", "at": [6090.0, 2868.0, -206.0], "size": [318, 214, 90]},
