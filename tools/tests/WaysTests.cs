@@ -124,6 +124,19 @@ public class WaysTests
         Assert.Equal([@"bsc\lost.nif"], builder.Unmeasured);
     }
 
+    /// <summary>A static never plays the animation of its model. The same model may stand still elsewhere: two records.</summary>
+    [Fact]
+    public void A_model_that_moves_is_no_static()
+    {
+        var turning = builder.BaseOf(new("gear", @"BSC\Boiler.nif", [0, 0, 0], Moves: true));
+        var still = builder.BaseOf(new("scrap", @"BSC\Boiler.nif", [0, 0, 0]));
+        Assert.Equal(turning, builder.BaseOf(new("other", @"BSC\Boiler.nif", [0, 0, 0], Moves: true)));
+        Assert.Equal((@"BSC\Boiler.nif", "BSC_Moving_Boiler"), (((IMoveableStaticGetter)builder.RecordOf(turning)).Model.File.GivenPath, builder.RecordOf(turning).EditorID));
+        Assert.Equal("BSC_Static_Boiler", ((IStaticGetter)builder.RecordOf(still)).EditorID);
+        Place("gear", turning, new(700, 300, 0));
+        Assert.Equal(1, builder.CutWays().Inside);
+    }
+
     /// <summary>tools/navmesh works the floor of our rooms out around the pieces.</summary>
     [Fact]
     public void In_a_room_of_ours_nothing_is_cut()

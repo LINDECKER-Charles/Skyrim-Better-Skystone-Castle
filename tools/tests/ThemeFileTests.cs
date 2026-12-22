@@ -148,16 +148,9 @@ public class ThemeFileTests
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pending\": \" \"}", "empty pending")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"hides\": [\" \"]}", "an empty selector")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"zone\": \"Y\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": []}]}", "a reshell needs zones and palettes")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"]}]}", "there is no palette Brass")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"], \"above\": 400, \"below\": 150}]}", "above 400 and below 150 holds nothing")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"], \"box\": [0, 0, 100, 10, 10, 0]}]}", "the lower corner first")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"template\": \"0487E6:Skyrim.esm\"}]}", "only the element Atmosphere")]
     [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"]}], \"title\": \"One\"", "a fog or a template")]
     [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"fog\": {\"near\": 0, \"far\": 10, \"color\": [0, 0, 300]}}], \"title\": \"One\"", "from 0 to 255")]
-    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"brass\": {\"*\": {\"dfloor01\": null}}},", "not a palette name")]
-    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"Brass\": {\"*\": {\"dfloor01.dds\": null}}},", "is not the name of a texture")]
-    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"Brass\": {\"*\": {\"dfloor01\": \"textures\\\\a.dds\"}}},", "is not the path of a texture")]
     public void A_file_of_the_wrong_shape_is_refused(string from, string to, string problem) =>
         Assert.Contains(problem, Assert.Throws<InvalidOperationException>(() => Themes.Parse(Minimal.Replace(from, to))).Message);
 
@@ -168,18 +161,23 @@ public class ThemeFileTests
         Assert.Contains("titled", Assert.Throws<InvalidOperationException>(() => Themes.Parse(two)).Message);
     }
 
+    /// <summary>The castle keeps the look of its author: the three fields that dressed its walls again are refused by name, all at once.</summary>
     [Fact]
-    public void A_reshell_reads_its_palettes()
+    public void Textures_on_the_walls_are_refused()
     {
-        var theme = Themes.Parse(Minimal.Replace("\"title\": \"T\",", """
-            "title": "T", "palettes": {"Brass": {"*": {"dfloor01": "dungeons\\dwemerruins\\dwestonefloor04.dds", "dtrim02": null},
-              "dlc01\\architecture\\dawnguard\\dint*": {"dfloor02": {"diffuse": "a\\b.dds", "environment": "cubemaps\\c.dds"}}}},
-            """).Replace("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\", \"#Hall\"], \"palettes\": [\"Brass\"], \"note\": \"warm lamps\"}]}"));
-        var all = theme.Palettes["Brass"]["*"];
-        Assert.Equal(new Themes.Skin(@"dungeons\dwemerruins\dwestonefloor04.dds"), all["dfloor01"]);
-        Assert.Null(all["dtrim02"]);
-        Assert.Equal(new Themes.Skin(@"a\b.dds", Environment: @"cubemaps\c.dds"), theme.Palettes["Brass"][@"dlc01\architecture\dawnguard\dint*"]["dfloor02"]);
-        Assert.Equal(new[] { "Forge", "#Hall" }, Assert.Single(theme.Elements[0].Reshell).Zones);
+        var message = Assert.Throws<InvalidOperationException>(() => Themes.Parse(Minimal.Replace("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {},")
+            .Replace("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [], \"facade\": null}"))).Message;
+        Assert.Contains("the castle keep their own look", message);
+        Assert.EndsWith("Take out Test: \"palettes\", One: \"reshell\", One: \"facade\"", message);
+    }
+
+    [Fact]
+    public void A_model_that_moves_says_so()
+    {
+        const string gear = """{"key": "gear", "cell": "00Skystone", "base": "dungeons\\dwemer\\gear.nif", "at": [0, 0, 0], "moves": true}""";
+        string Of(string piece) => Minimal.Replace("\"text\": \"T\"}", $"\"text\": \"T\", \"pieces\": [{piece}]}}");
+        Assert.True(Assert.Single(Themes.Parse(Of(gear)).Elements[0].Pieces).ToLayout().Moves);
+        Assert.Contains("piece gear \"moves\"", Assert.Throws<InvalidOperationException>(() => Themes.Parse(Of(gear.Replace(@"dungeons\\dwemer\\gear.nif", "0DEDCE:Skyrim.esm")))).Message);
     }
 
     [Fact]

@@ -69,9 +69,11 @@ static class Themes
     /// <param name="Patch">Mod of the optional patch that holds it. None in this delivery.</param>
     /// <param name="Zone">Instead of <paramref name="Cell"/>: the zone where it stands. Needed outside, where <paramref name="At"/> is in the
     /// coordinates of the world.</param>
-    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null)
+    /// <param name="Moves">For a model given by its path that has an animation, a gear or a flag: a movable static, which plays it, instead of a static.</param>
+    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, string Cell = null, string Patch = null, string Zone = null,
+        bool Moves = false)
     {
-        public Layout.Piece ToLayout() => new(Key, Base, At, Turn, Scale, Radius);
+        public Layout.Piece ToLayout() => new(Key, Base, At, Turn, Scale, Radius, Moves);
     }
 
     /// <summary>A new base for the castle's own family pieces of one kind, standing where they stand.</summary>
@@ -177,9 +179,30 @@ static class Themes
         return themes;
     }
 
-    public static Theme Parse(Stream json) => Checked(JsonSerializer.Deserialize<Theme>(json, Options));
+    /// <summary>What a theme file could say until 2026-12-22, and no longer: the player wants the castle of Lazz under the themes, which only add to it.</summary>
+    static readonly string[] Retired = ["reshell", "facade", "palettes"];
 
-    public static Theme Parse(string json) => Checked(JsonSerializer.Deserialize<Theme>(json, Options));
+    public static Theme Parse(Stream json)
+    {
+        using var reader = new StreamReader(json);
+        return Parse(reader.ReadToEnd());
+    }
+
+    public static Theme Parse(string json)
+    {
+        using (var file = JsonDocument.Parse(json)) RefuseRetired(file.RootElement);
+        return Checked(JsonSerializer.Deserialize<Theme>(json, Options));
+    }
+
+    static void RefuseRetired(JsonElement theme)
+    {
+        if (theme.ValueKind != JsonValueKind.Object) return;
+        var elements = theme.TryGetProperty("elements", out var list) && list.ValueKind == JsonValueKind.Array ? list.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.Object) : [];
+        var found = elements.Prepend(theme).SelectMany(part => Retired.Where(name => part.TryGetProperty(name, out _)).Select(name => $"{NameOf(part)}: \"{name}\"")).ToList();
+        Require(found.Count == 0, $"the walls, floors, ceilings and the outside of the castle keep their own look: a theme adds pieces and changes no texture. Take out {string.Join(", ", found)}");
+
+        static string NameOf(JsonElement part) => part.TryGetProperty("key", out var key) ? key.ToString() : "?";
+    }
 
     /// <summary>Fills the lists a file leaves out with empty ones, and refuses a file of the wrong shape.</summary>
     static Theme Checked(Theme theme)
@@ -273,6 +296,7 @@ static class Themes
             Require(!string.IsNullOrWhiteSpace(piece.Key) && !string.IsNullOrWhiteSpace(piece.Base) && piece.At is { Length: 3 } && (piece.Turn == null || piece.Turn.Length == 3)
                 && piece.Scale > 0 && (inCell ? piece.Cell != null ^ piece.Zone != null : piece.Cell == null && piece.Zone == null),
                 $"{at}: piece {piece.Key} needs a key, a base, \"at\" [x, y, z], \"turn\" of 3 when given, a scale above 0, and {(inCell ? "a cell or a zone" : "no cell")}");
+        foreach (var piece in pieces.Where(p => p.Moves)) Require(PluginBuilder.IsMesh(piece.Base), $"{at}: piece {piece.Key} \"moves\", which is for a model given by its path: a record of the game is what it is");
         Unique(pieces.Select(p => p.Key), $"{at}: two pieces are keyed");
         return pieces;
     }

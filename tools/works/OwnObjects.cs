@@ -28,7 +28,8 @@ static class OwnObjects
     /// <param name="Id">FormID in this plugin, in hexadecimal.</param>
     /// <param name="Like">FormKey of a record whose model and bounds it takes: a static, or something the player uses, which then only shows.</param>
     /// <param name="Skins">One per shape of the model, null for a shape that keeps its textures. None at all: the model as it is.</param>
-    public record Object(string Key, string Id, string Like, string[] Skins = null);
+    /// <param name="Moves">The model has an animation: a movable static, which plays it. Not to be changed once delivered.</param>
+    public record Object(string Key, string Id, string Like, string[] Skins = null, bool Moves = false);
 
     /// <param name="Color">Red, green and blue, 0 to 255.</param>
     public record Lamp(string Key, string Id, string Like, int[] Color, float Fade);
@@ -41,7 +42,12 @@ static class OwnObjects
     public static void Write(SkyrimMod mod, FormKeyStore keys, ILinkCache masters, Data data)
     {
         var skins = new Dictionary<string, FormKey>(StringComparer.Ordinal);
-        foreach (var item in data.Statics) mod.Statics.Add(Static(item));
+        foreach (var item in data.Statics)
+        {
+            var made = Static(item);
+            if (!item.Moves) mod.Statics.Add(made);
+            else mod.MoveableStatics.Add(new MoveableStatic(made.FormKey, SkyrimRelease.SkyrimSE) { EditorID = made.EditorID, ObjectBounds = made.ObjectBounds, Model = made.Model, Flags = MoveableStatic.Flag.OnLocalMap });
+        }
         foreach (var lamp in data.Lights) mod.Lights.Add(Light(lamp));
 
         Static Static(Object item)
