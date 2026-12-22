@@ -1,0 +1,10 @@
+{
+  "colour": "PavingStones063/PavingStones063_2K-JPG_Color.jpg",
+  "normal": "PavingStones063/PavingStones063_2K-JPG_NormalDX.jpg",
+  "roughness": "PavingStones063/PavingStones063_2K-JPG_Roughness.jpg",
+  "occlusion": "PavingStones063/PavingStones063_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tile": 256,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.15
+}

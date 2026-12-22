@@ -1,0 +1,8 @@
+{
+  "colour": "PavingStones079/PavingStones079_2K-JPG_Color.jpg",
+  "normal": "PavingStones079/PavingStones079_2K-JPG_NormalDX.jpg",
+  "roughness": "PavingStones079/PavingStones079_2K-JPG_Roughness.jpg",
+  "occlusion": "PavingStones079/PavingStones079_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "architecture/whiterun/wrstoneblocks01",
+  "tile": 256
+}

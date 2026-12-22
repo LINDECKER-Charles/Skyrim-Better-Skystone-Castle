@@ -1,13 +1,12 @@
 FormKey: 000F02:BetterSkystoneCastle.esp
 EditorID: BSC_GlassTemplate
 ObjectBounds:
-  First: -48, 0, 0
-  Second: 48, 128, 80
+  First: -8, -1, -8
+  Second: 8, 1, 8
 Model:
-  File: DLC01\Furniture\WayshrineWaterScoopMarker\WayshrineScoopMarker.nif
+  File: BSC\Glass\GlassTemplate.nif
   AlternateTextures:
-  - Name: WaterRipple:0
+  - Name: Flat 0
     NewTexture: 000F00:BetterSkystoneCastle.esp
-    Index: 1
 MaxAngle: 90
 Unused: 0x000000

@@ -29,3 +29,21 @@ Function Apply()
 		Doors[Index].BlockActivation(Closed)
 	EndWhile
 EndFunction
+
+Bool Function IsUpToDate()
+	If !Parent.IsUpToDate()
+		Return False
+	ElseIf !Doors
+		Return True
+	EndIf
+
+	Bool Closed = !IsOwned()
+	Int Index = Doors.Length
+	While Index > 0
+		Index -= 1
+		If Doors[Index].IsActivationBlocked() != Closed
+			Return False
+		EndIf
+	EndWhile
+	Return True
+EndFunction

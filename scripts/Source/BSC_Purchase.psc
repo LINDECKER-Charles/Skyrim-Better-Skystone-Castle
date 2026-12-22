@@ -68,6 +68,11 @@ Function Apply()
 	Place(IsOwned())
 EndFunction
 
+; False when Apply has something to change. It reads what Apply decides from: a script that decides otherwise there says so here too.
+Bool Function IsUpToDate()
+	Return Shown && Shown.IsDisabled() != IsOwned()
+EndFunction
+
 Function Place(Bool abShown)
 	If abShown
 		Shown.EnableNoWait()

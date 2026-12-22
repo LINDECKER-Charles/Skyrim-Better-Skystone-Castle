@@ -42,11 +42,15 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [x] Showroom: ten kinds of decoration for the whole castle, bought in one place (replaced by the themes below)
 - [x] Three decoration themes of twenty elements, on a bare castle, bought one by one, switched at will; not tested in game
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
+- [x] Loading sign: messages at each quarter, black screen for the large changes around the player; the works only touch what changes
+- [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
 - [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
 - [x] Tie the inhabitants of the castle to the sections they live in
 - [x] Pages, guest keys and meal plates clicked through an invisible activator; the audit refuses a click box without a model
+- [x] The player undresses in the bath and is dressed again on leaving it; nobody undresses in the drained pools, with or without Diziet's mod
+- [ ] Test in game: [undressing in the bath](HOUSEHOLD.md#undressing-in-the-bath), every way out, and people who stayed undressed
 - [ ] Test in game: prompt over each page, key and plate; entering the bath
 
 ### Household
@@ -60,8 +64,11 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Guest register: current guest, terms and the three candidates of each room
 - [x] Service at the tables: server and a waitress (500 gold) who come over when the player sits down
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
-- [x] Navigation meshes of the four rooms of this mod, linked to the castle on both sides of their doors
+- [x] [Deep Armory](DEEP-ARMORY.md): a shaft of three storeys under the armory, with racks and shelves
+- [x] Navigation meshes of the five rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
+- [ ] Test in game: Deep Armory, its frame rate, its stairs, its hidden walls (a jump over each parapet), its light, its racks and shelves
+- [ ] Deep Armory: mannequins in the armor vaults
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters

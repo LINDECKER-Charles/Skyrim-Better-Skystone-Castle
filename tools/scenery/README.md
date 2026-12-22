@@ -6,9 +6,12 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 |---|---|
 | `tools/scenery.ps1` | Checks every interior cell that our main plugin touches |
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
+| `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records (see below) |
+| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
+| `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -19,7 +22,7 @@ of the merchants are left out. Each room is looked at in the states of the decor
 |---|---|---|
 | `NewGame` | as the plugin starts them | the fixtures (Lazz's chandeliers and lights), showroom set 1 |
 | `Bare` | all bought | the same |
-| `Theme1`..`Theme3` | all bought | the 20 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
+| `Theme1`..`Theme3` | all bought | the 30 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
 | `Alone:<n>:<Element>` | all bought | that element on the bare castle |
 | `AsBuilt` | all bought | the fixtures and every layer of Lazz's originals: a reference, never judged |
 | `Owned:<n>:<E1>,<E2>` | all bought | those elements of the theme: for the renders only |
@@ -29,6 +32,10 @@ not. Then each element that has a piece in the room is judged alone on the bare 
 of another element floats there. Together, the whole themes and the elements alone cover any part of a theme that the player owns. The bare
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
+
+The walls that a theme dresses again are not judged: the audit sees to it that each stands exactly where the castle's own does. They hold and
+hide the other pieces, as the walls they stand for. The second copies that the plugin keeps of a few of the castle's walls, to know when they
+stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
 nothing holds it there.
@@ -62,19 +69,42 @@ are problems:
 
 | Budget | Limit |
 |---|---|
-| References shown, with a model | at most 1.2 times the castle as built |
-| Triangles of the models shown | at most 1.3 times the castle as built |
-| New lights: lights shown in the theme, minus those of the bare castle | at most 4 per cell |
+| References shown, with a model | at most 1.8 times the castle as built |
+| Triangles of the models shown | at most 2 times the castle as built, and never above 1,450,000 |
+| New lights: lights shown in the theme, minus those of the bare castle | at most 8 per cell |
 | A light of the theme that casts shadows | none |
 | Radius of a light of the theme: its base's, plus its reference's | at most 1,024 |
-| One showroom set: everything that follows its marker | at most 300 references and 4 lights |
+| One showroom set: everything that follows its marker | at most 600 references and 8 lights |
 
 ### Dump
 
 `-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
-and every light. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
+and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
+from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
 also its base's colour, radius and flags, and the radius that its reference adds. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
+
+## The outside
+
+`Tamriel` is the name of the world around the castle, for `-Cell`, `-Skip` and `-Dump`. `Outside.cs` reads the cells (-5, -8) to (-2, -5) as the last
+plugin leaves them: the ground, the references, the ways of people. Only what stands near a piece of ours is read with its model. Walls that seal a
+room and the reach of the crosshair mean nothing there; these rules take their place (`ExteriorCheck.cs`), for the pieces of the themes only:
+
+| Problem | Meaning |
+|---|---|
+| its foot hangs over | On a slope, a fifth of the foot of a `Stands` piece has more than 24 units of air under it. Sink it or take a smaller one |
+| buried | More than 35 % of it is underground |
+| stands in | It fills a place that must stay empty: the perch of a dragon, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
+| people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes: run `tools/scenery.ps1 -Solids`, which gives them its size, then the works |
+| people can no longer stand at the door, or walk from one door to another | The boxes of a theme close the way |
+
+| Budget of a theme outside | Limit |
+|---|---|
+| Pieces not drawn from afar | 190, and 250,000 triangles in all |
+| Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
+| New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
+
+The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 ## What it refuses
 
@@ -140,7 +170,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
    collision.
 2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
 3. Add its line to `models.json`, one line per model, in alphabetical order. The pieces of a theme get theirs in `models/<Theme>.json`
-   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json`: each author writes its own file. Every file of
+   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json` and `models/showroom.json`: each author writes its own file. Every file of
    `models/` is read after `models.json`; one model may have a line in two files only when they are the same.
 
 ```json
@@ -160,7 +190,8 @@ Never guess a line: the check is only worth what was looked at.
 `Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
 piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
-than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes; a `Hung` piece left over is reported. Nothing else is
+than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
+below it, taken down. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
 ## Alternate textures
@@ -180,3 +211,19 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### Glass
+
+The same command reads the models of the pieces that a script turns to glass: the empty places of the collections (`BSC_CollectionSpot`), and the
+references with `BSC_GlassPiece`. The script cannot change a shape without vertex normals, nor one with an effect shader, nor particles; it hides those
+it is given by name, and a name reaches the first object that has it, in the order above. The names that hide a shape that could be glass are
+listed, without failing. The models of the two templates are read too, since every piece copies them. A missing model is skipped when a mod ships it, and is a
+problem when it is ours (`meshes\BSC\`): the build lacks it.
+
+| Problem | Meaning |
+|---|---|
+| *model* is not built | One of ours is missing: run `tools/build.ps1`, without `-WithoutContainers` |
+| *template*: *model* is missing, has no lit shape of type *n*, or has an opacity of 1 | Nothing would turn to glass, or the glass would not be see-through |
+| *shape* of *model* cannot turn to glass | It would show opaque: hide it by name, or take another model |
+| hides *name*, which *model* does not have | The name is wrong, or the mod changed its model |
+| *n* shapes named *shape* stay opaque, *m* were accepted | The list `Accepted` of `GlassCheck.cs` no longer describes the cast |

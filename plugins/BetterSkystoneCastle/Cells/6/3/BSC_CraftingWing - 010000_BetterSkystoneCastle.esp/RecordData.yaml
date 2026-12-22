@@ -10677,8 +10677,8 @@ Persistent:
   Base: 107F04:Skyrim.esm
   TeleportDestination:
     Door: 0101F5:BetterSkystoneCastle.esp
-    Position: 40, 0, 2
-    Rotation: 0, 0, 1.5707964
+    Position: 0, 1130, 2
+    Rotation: 0, 0, 3.1415927
   NavigationDoorLink:
     NavMesh: 021094:BetterSkystoneCastle.esp
     TeleportMarkerTriangle: 22

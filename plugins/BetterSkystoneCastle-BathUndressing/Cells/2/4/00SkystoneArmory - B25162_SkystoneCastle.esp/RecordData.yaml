@@ -1,0 +1,77 @@
+FormKey: B25162:SkystoneCastle.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: 00SkystoneArmory
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Skystone Armory
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogFar: 12000
+  DirectionalRotationZ: 90
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00594B3B'
+    DirectionalXMinus: '#00484B36'
+    DirectionalYPlus: '#00514E39'
+    DirectionalYMinus: '#00514739'
+    DirectionalZPlus: '#00262319'
+    DirectionalZMinus: '#007B7258'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+LightingTemplate: 06AB01:Skyrim.esm
+WaterHeight: 0
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000C02:dz_skystone.esp
+  EditorID: dz_trigger3
+  Base: 000D68:dz_undress_common.esp
+  Primitive:
+    Bounds: 964, 1606, 248
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  LocationReference: 3EEDE1:SkystoneCastle.esp
+  EnableParent:
+    Reference: 020C32:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 2813, 1021, 142
+- MutagenObjectType: PlacedObject
+  FormKey: 000C03:dz_skystone.esp
+  EditorID: dz_trigger2
+  Base: 000D68:dz_undress_common.esp
+  Primitive:
+    Bounds: 536, 468, 986
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  LocationReference: 3EEDE1:SkystoneCastle.esp
+  EnableParent:
+    Reference: 020C32:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 3070, 2552, 511
+MajorFlags:
+- 0x40000

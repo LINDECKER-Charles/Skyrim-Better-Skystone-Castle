@@ -1,0 +1,8 @@
+{
+  "colour": "thatch_roof_angled/thatch_roof_angled_diff_2k.jpg",
+  "normal": "thatch_roof_angled/thatch_roof_angled_nor_dx_2k.jpg",
+  "roughness": "thatch_roof_angled/thatch_roof_angled_rough_2k.jpg",
+  "occlusion": "thatch_roof_angled/thatch_roof_angled_ao_2k.jpg",
+  "fallback": "architecture/farmhouse/thatch02",
+  "tile": 192
+}

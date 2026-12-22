@@ -84,6 +84,15 @@ sealed class MiniThemeAudit
     public FormList Idle { get; }
     public FormList StartsOn { get; }
     public PlacedObject Selector { get; }
+    public PlacedObject Shells { get; }
+    public FormList ShellMarkers { get; }
+    public FormList ShellWitnesses { get; }
+
+    /// <summary>What turns the piles of the showroom to glass: its controller, the lists of its markers, and the sign of a trial.</summary>
+    public PlacedObject Glazier { get; }
+    public FormList Casts { get; }
+    public FormList Spots { get; }
+    public PlacedObject TrialSign { get; }
 
     public Theme Hunters { get; }
     public Theme Imperial { get; }
@@ -105,7 +114,7 @@ sealed class MiniThemeAudit
     public sealed record Theme(string Key, int Number, string Title, PlacedObject Reference, PlacedObject Set, FormList Elements);
 
     public sealed record Element(string Theme, string Key, PlacedObject Reference, PlacedObject Marker, FormList Carries, FormList Replaces, FormList Needs,
-        PlacedObject Ledger, PlacedObject Sample, PlacedObject Piece)
+        PlacedObject Ledger, PlacedObject Sample, PlacedObject Piece, PlacedObject GlassMarker, IReadOnlyList<PlacedObject> Pile, IReadOnlyList<PlacedObject> Glass)
     {
         public ScriptEntry Script => Reference.VirtualMachineAdapter.Scripts.Single();
     }
@@ -172,6 +181,13 @@ sealed class MiniThemeAudit
             Scripts.Of("Markers", Markers.FormKey), Scripts.Of("Fixtures", Fixtures.FormKey), Scripts.Of("IdleLayers", Idle.FormKey), Scripts.Of("StartsOn", StartsOn.FormKey),
             Scripts.Of("TryingMessage", Castle.Builder.Message("BSC_ThemeTrying", "For two hours, the castle shows it as if it were yours.")));
 
+        PlainTemplate = Put(Showroom, new FormKey(Main.ModKey, nextMain++), Castle.PlainTemplate.Base.FormKey, MiniCastle.Here, "BSC_ShowroomPlainRef", persistent: true);
+        GlassTemplate = Put(Showroom, new FormKey(Main.ModKey, nextMain++), Castle.GlassTemplate.Base.FormKey, MiniCastle.Here, "BSC_ShowroomGlassRef", persistent: true);
+        var stone = new AlternateTexture { Name = "Bones:0", Index = 0 };
+        stone.NewTexture.SetTo(Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone").FormKey);
+        BonesCast = new Static(new FormKey(Main.ModKey, nextMain++), Release) { EditorID = "BSC_CastBones", Model = new Model { File = "Theme\\Bones.nif", AlternateTextures = new() { stone } } };
+        Main.Statics.Add(BonesCast);
+
         Hunters = AddTheme("Hunters", 1, MiniThemeScripts.Pages[0]);
         HallRug = AddElement(Hunters, 0, "HallRug", "Mead-hall runner", 1000, carries: [RugsBuilt, RugsCommon], replaces: []);
         Dragon = AddElement(Hunters, 1, "Dragon", "The hanging dragon", 2000, carries: [Posts], replaces: [NaveBuilt, ThroneLights]);
@@ -188,7 +204,65 @@ sealed class MiniThemeAudit
         Selector.EditorID = "BSC_ThemeSelectorRef";
         Selector.VirtualMachineAdapter = Scripts.Attach(ShowroomChecks.SelectorScript, Scripts.Of("Menu", menu));
 
+        Casts = MainList("BSC_ShowroomCasts");
+        Fill(Casts, Cast(Hunters, HallRug, Dragon), Cast(Imperial, Court, Senate));
+        Spots = MainList("BSC_ShowroomSpots");
+        Fill(Spots, Enumerable.Range(0, 2).Select(i => Put(Showroom, new FormKey(Main.ModKey, nextMain++), PluginBuilder.Marker, MiniCastle.Here + new P3Float(400 * i, 400, 0), persistent: true).FormKey).ToArray());
+        TrialSign = Put(Showroom, new FormKey(Main.ModKey, nextMain++), PluginBuilder.Marker, MiniCastle.Here, "BSC_ShowroomTrialRef", persistent: true, disabled: true);
+        Glazier = Put(Showroom, new FormKey(Main.ModKey, PileWriter.ControllerId), PluginBuilder.Marker, MiniCastle.Here, "BSC_ShowroomRef", persistent: true);
+        Glazier.VirtualMachineAdapter = Scripts.Attach(PileWriter.ControllerScript, Scripts.Of("Casts", Casts.FormKey), Scripts.Of("Spots", Spots.FormKey), Scripts.Of("TrialSign", TrialSign.FormKey));
+
+        Shells = Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new FormKey(Main.ModKey, ShellWriter.ReferenceId), "BSC_ThemeShellsRef");
+        ShellMarkers = MainList("BSC_ShellMarkers");
+        ShellWitnesses = MainList("BSC_ShellWitnesses");
+        Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey),
+            Scripts.Of("WhenAway", Castle.Builder.Global("glob:ShellWhenAway", "BSC_ShellWhenAway")));
+        // By its real writer, with a room that a theme fills with fog.
+        new AirWriter(Castle.Builder, _ => keepOverride, new ISkyrimModGetter[] { Castle.Plugins[0], Castle.Plugins[1] }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (Castle.Hall, MiniCastle.Here))
+            .Write([new("00Skystone", "Imperial", Court.Reference.FormKey, new(100, 5000, [90, 80, 70]), null)], new FormKey(Main.ModKey, AirWriter.QuestId));
         FillLists();
+
+        FormKey Cast(Theme theme, params Element[] elements) =>
+            ThemeList(theme.Key, "flst:Casts", $"BSC_Theme{theme.Key}Casts", elements.Select(e => e.GlassMarker.FormKey)).FormKey;
+    }
+
+    public PlacedObject PlainTemplate { get; }
+    public PlacedObject GlassTemplate { get; }
+
+    /// <summary>The bones of the stands, in the stone that turns to glass.</summary>
+    public Static BonesCast { get; }
+
+    /// <summary>The air of the keep: the reference that wakes with it, its fog as built and the one of <see cref="Court"/>.</summary>
+    public PlacedObject KeepAir => Castle.Placed("BSC_Air_00Skystone");
+    public PlacedObject BuiltAir => Castle.Placed("BSC_Air_00Skystone_Bare");
+    public PlacedObject CourtAir => Castle.Placed("BSC_Air_00Skystone_Imperial");
+    public FormList KeepAirs => Main.FormLists.Single(l => l.EditorID == "BSC_Airs_00Skystone");
+
+    /// <summary>The floor of the throne room, that <see cref="HallRug"/> dresses again once <see cref="DressFloor"/> is called.</summary>
+    public sealed record Floor(PlacedObject Original, PlacedObject Twin, PlacedObject Marker, PlacedObject Copy, PlacedObject CopyMarker);
+
+    /// <summary>Adds the walls of a zone: two floors of Lazz's, their marker, and what an element shows instead.</summary>
+    public Floor DressFloor()
+    {
+        var stone = LazzStatic(0x000A53, "Architecture\\Floor01.nif");
+        var wood = new Static(ThemeId("Hunters", "stat:shell:Wood:000A53"), Release) { EditorID = "BSC_Wall_Hunters_Wood_Floor01", Model = new Model { File = "architecture\\floor01.nif" } };
+        Main.Statics.Add(wood);
+        var marker = FixtureMarker(CastleDecor.FixturePart.Shell, "ThroneRoom");
+        var original = Lazz(stone, Throne, marker);
+        var twin = Put(keepOverride, new FormKey(Main.ModKey, nextMain++), stone, Throne, persistent: true);
+        twin.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        var copyMarker = Put(Castle.Hall, ThemeId("Hunters", "marker:Shell:ThroneRoom"), PluginBuilder.Marker, MiniCastle.Here, "BSC_ThemeShell_Hunters_ThroneRoom", persistent: true, disabled: true);
+        var copy = Put(keepOverride, ThemeId("Hunters", $"reshell:HallRug:{original.FormKey}"), wood.FormKey, Throne, persistent: true);
+        copy.EnableParent = PluginBuilder.Follow(copyMarker.FormKey);
+        foreach (var (list, item) in new[] { (HallRug.Carries, copyMarker), (HallRug.Replaces, marker), (Markers, marker), (Markers, copyMarker), (Fixtures, marker), (StartsOn, marker), (ShellMarkers, marker), (ShellMarkers, copyMarker) })
+            list.Items.Add(item.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        foreach (var (name, witness) in new[] { ("Bare", twin), ("Hunters", copy) })
+        {
+            var one = MainList("BSC_ShellWitnesses_" + name);
+            Fill(one, witness.FormKey);
+            ShellWitnesses.Items.Add(one.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        }
+        return new(original, twin, marker, copy, copyMarker);
     }
 
     const uint ControllerId = CastleWorks.Themes.ControllerId;
@@ -371,11 +445,20 @@ sealed class MiniThemeAudit
         ledger.VirtualMachineAdapter = Scripts.Attach("BSC_ThemeStand", Scripts.Of("Element", reference.FormKey),
             Scripts.Of("AlreadyOwned", Castle.Builder.Message($"BSC_ThemeOwned{theme.Key}{key}", "This is already part of the castle.")),
             Scripts.Of("ChangedMessage", Castle.Builder.Message($"BSC_ThemeChanged{theme.Key}{key}", "The castle has been rearranged.")));
-        var sample = Put(Showroom, ThemeId(theme.Key, $"showroom:{key}:sample"), Bones, stand);
-        sample.EnableParent = PluginBuilder.Follow(theme.Set.FormKey);
+        var glassMarker = Put(Showroom, ThemeId(theme.Key, "marker:Glass:" + key), PluginBuilder.Marker, MiniCastle.Here, name + "GlassMarker", persistent: true, disabled: true);
+        var (pile, glass) = (new List<PlacedObject>(), new List<PlacedObject>());
+        for (int i = 0; i < 4; i++)
+        {
+            pile.Add(Put(Showroom, ThemeId(theme.Key, $"showroom:{key}:pile:{i}"), Bones, stand + new P3Float(40 * i, 0, 0)));
+            pile[i].EnableParent = PluginBuilder.Follow(marker.FormKey);
+            glass.Add(Put(Showroom, ThemeId(theme.Key, $"showroom:{key}:glass:{i}"), BonesCast.FormKey, stand + new P3Float(40 * i, 0, 0)));
+            glass[i].EnableParent = PluginBuilder.Follow(glassMarker.FormKey);
+            glass[i].VirtualMachineAdapter = Scripts.Attach(PileWriter.GlassScript, Scripts.Of("Plain", PlainTemplate.FormKey), Scripts.Of("Glass", GlassTemplate.FormKey));
+        }
+        var sample = pile[0];
         var piece = Put(keepOverride, ThemeId(theme.Key, $"piece:{key}:bones"), Bones, Throne + new P3Float(200 * rank, 100 * theme.Number, 0));
         piece.EnableParent = PluginBuilder.Follow(marker.FormKey);
-        return new Element(theme.Key, key, reference, marker, lists[0], lists[1], lists[2], ledger, sample, piece);
+        return new Element(theme.Key, key, reference, marker, lists[0], lists[1], lists[2], ledger, sample, piece, glassMarker, pile, glass);
     }
 
     /// <summary>A restyle or relight copy of one of Lazz's pieces, with a new base, where the original stands.</summary>

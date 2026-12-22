@@ -1,0 +1,12 @@
+{
+  "colour": "MetalWalkway014/MetalWalkway014_2K-JPG_Color.jpg",
+  "normal": "MetalWalkway014/MetalWalkway014_2K-JPG_NormalDX.jpg",
+  "roughness": "MetalWalkway014/MetalWalkway014_2K-JPG_Roughness.jpg",
+  "metalness": "MetalWalkway014/MetalWalkway014_2K-JPG_Metalness.jpg",
+  "occlusion": "MetalWalkway014/MetalWalkway014_2K-JPG_AmbientOcclusion.jpg",
+  "opacity": "MetalWalkway014/MetalWalkway014_2K-JPG_Opacity.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tile": 128,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.6
+}

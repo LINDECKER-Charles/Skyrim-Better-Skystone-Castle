@@ -1,4 +1,5 @@
 using CastleAudit;
+using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -61,6 +62,7 @@ sealed class MiniCastle
     public MiniHousehold Household { get; private set; }
     public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
+    public MiniBath Bath { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
     public PlacedObject Boards { get; private set; }
@@ -70,6 +72,8 @@ sealed class MiniCastle
     public FormList Pieces { get; private set; }
     public PlacedObject Piece { get; private set; }
     public PlacedObject Spot { get; private set; }
+    public PlacedObject ChestMarker { get; private set; }
+    public PlacedObject HiddenShapes { get; private set; }
     public TextureSet Glass { get; private set; }
     public TextureSet Clear { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
@@ -135,6 +139,7 @@ sealed class MiniCastle
         works = new FormKey(Main.ModKey, WorksWriter.QuestId);
         Builder = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
         AddWorks();
+        Bath.AddWorks(Builder, Hall, Main);
         AddSorting();
         AddCollection();
         AddGlass();
@@ -142,7 +147,11 @@ sealed class MiniCastle
         AddShards();
         AddPage();
         AddVendor();
+        Progress = ProgressWriter.Write(Main, keys);
     }
+
+    /// <summary>Loading sign of the works, by its real writer.</summary>
+    public Quest Progress { get; }
 
     /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default:
     /// <see cref="MiniThemeAudit"/> builds its own themes by hand on the same castle, one record at a time.</summary>
@@ -188,6 +197,10 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+        // What the loading sign looks up: the black screen of the game, and the location of the castle.
+        foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
+            game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
+        castle.Locations.Add(new Location(Id(castle, 0x3EEDE2), Release) { EditorID = "00SkystoneExtLocation" });
     }
 
     /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
@@ -203,7 +216,7 @@ sealed class MiniCastle
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags) => AddCell(mod, new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags });
 
     /// In the block and sub-block of its FormID, where Mutagen looks for it when a reference of the cell is overridden.
-    static Cell AddCell(SkyrimMod mod, Cell cell)
+    internal static Cell AddCell(SkyrimMod mod, Cell cell)
     {
         int id = (int)cell.FormKey.ID;
         var block = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == id % 10);
@@ -229,6 +242,7 @@ sealed class MiniCastle
         Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
         Habit = Id(castle, 0x000934);
         castle.Packages.Add(PackageFactory.Sandbox(Habit, "CellarHabit", PackageArea.NearEditorLocation(500), conditions: PackageCondition.NotFollowing()));
+        Bath = new MiniBath(castle, AddCell(castle, 0x000906, "Baths", Cell.Flag.IsInteriorCell), Here);
         AddWorld();
         AddSale(yard);
     }
@@ -363,9 +377,21 @@ sealed class MiniCastle
         Spot = Place(Patch, room, 0x00080B, "BSC_DUCK_SpotRef", cast.FormKey, false);
         Spot.MajorRecordFlagsRaw |= HeldInPlace;
         Spot.EnableParent = PluginBuilder.Follow(Piece.FormKey, opposite: true);
+        ChestMarker = Place(Patch, room, 0x00080C, "BSC_DUCK_ChestSpot", PluginBuilder.Marker, true);
+        Link(vault, ChestMarker);
+        HiddenShapes = Place(Patch, room, 0x00080D, "BSC_DUCK_HiddenShapes", PluginBuilder.Marker, true);
+        HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", new[] { cast.FormKey }), Scripts.Of("Shapes", new[] { "Glow:0" }));
+        Link(ChestMarker, HiddenShapes);
 
         Items.Items.Add(duck.ToLink<ISkyrimMajorRecordGetter>());
         Pieces.Items.Add(Piece.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    static void Link(PlacedObject from, PlacedObject to)
+    {
+        var link = new LinkedReferences();
+        link.Reference.SetTo(to);
+        from.LinkedReferences.Add(link);
     }
 
     /// The two references that the glass of the casts is copied from.
@@ -640,7 +666,15 @@ sealed class MiniThemes
     public static readonly FormKey Banner = FormKey.Factory("812C43:SkystoneCastle.esp"), Shield = FormKey.Factory("817D55:SkystoneCastle.esp"),
         Post = FormKey.Factory("10967C:Skyrim.esm"), Rug = FormKey.Factory("900001:SkystoneCastle.esp"), Horn = FormKey.Factory("024F20:Skyrim.esm"),
         Lamp = FormKey.Factory("900010:SkystoneCastle.esp"), Candle = FormKey.Factory("0C82C7:Skyrim.esm"), Standard = FormKey.Factory("097ED9:Skyrim.esm"),
-        Lectern = FormKey.Factory("0F4B4B:Skyrim.esm"), Desk = FormKey.Factory("0D70EC:Skyrim.esm");
+        Lectern = FormKey.Factory("0F4B4B:Skyrim.esm"), Desk = FormKey.Factory("0D70EC:Skyrim.esm"), Floor = FormKey.Factory("900020:SkystoneCastle.esp"),
+        Wall = FormKey.Factory("900021:SkystoneCastle.esp");
+
+    /// <summary>The architecture of the keep: a floor of two shapes, and a wall whose stone shines.</summary>
+    public static readonly Shells Walls = new(new Dictionary<string, Shells.Shape[]>
+    {
+        [@"keep\floor.nif"] = [new("Slabs", "dfloor01"), new("Joints", "dtrim01")],
+        [@"keep\wall.nif"] = [new("Stone", "dstonewall01", @"cubemaps\stone_e.dds")],
+    });
 
     public const string ZonesJson = """
         {"zones": [
@@ -652,7 +686,10 @@ sealed class MiniThemes
         """;
 
     public const string ShowroomJson = """
-        {"pieces": [],
+        {"pieces": [
+           {"key": "floor", "base": "BSC\\Showroom\\Floor.nif", "at": [0, 0, 0]},
+           {"key": "booth:01", "base": "BSC\\Showroom\\Booth.nif", "at": [-300, 700, 0]},
+           {"key": "booth:02", "base": "BSC\\Showroom\\Booth.nif", "at": [300, 700, 0]}],
          "stands": [
            {"key": "stand:01", "base": "0D70EC:Skyrim.esm", "at": [-300, 700, 0], "ledger": [-300, 674, 65.8, 0], "box": [-428, 476, 0, -172, 760, 400]},
            {"key": "stand:02", "base": "0D70EC:Skyrim.esm", "at": [300, 700, 0], "ledger": [300, 674, 65.8, 0], "box": [172, 476, 0, 428, 760, 400]}],
@@ -663,8 +700,9 @@ sealed class MiniThemes
     public const string HuntersJson = """
         {"key": "Hunters", "number": 1, "title": "Hall of the Dragon Hunters", "text": "Trophies.", "elements": [
           {"key": "Banners", "title": "Banners", "price": 1000, "text": "Red banners.", "castle": ["Heraldry.Built@KeepWest", "Heraldry.Posts@KeepWest", "Carpets@KeepWest"],
-           "replaces": ["Fixture.Built@KeepWest"], "sample": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [0, 20, 100], "scale": 0.5}]},
-          {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}]}
+           "replaces": ["Fixture.Built@KeepWest"], "sample": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [0, 53, 300], "scale": 0.5}]},
+          {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}],
+           "sample": [{"key": "horn", "base": "024F20:Skyrim.esm", "at": [0, -20, 378]}]}
         ], "dressing": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [8192, 8922, 500]}]}
         """;
 
@@ -687,14 +725,18 @@ sealed class MiniThemes
         WestLamp = Place(keep, Lamp, new(200, 0, 200));
         EastLamps = [Place(keep, Lamp, new(2000, 100, 200)), Place(keep, Lamp, new(2200, 100, 200))];
         EastLamps[0].Radius = 64;
+        Floors = [Place(keep, Floor, new(0, 0, 0)), Place(keep, Floor, new(256, 0, 0)), Place(keep, Wall, new(0, 256, 0)), Place(keep, Wall, new(256, 256, 0)), Place(keep, Floor, new(2000, 0, 0))];
+        Floors[1].Scale = 1.5f;
+        Floors[1].Placement.Rotation = new(0, 0, 1);
 
         Zones = CastleWorks.Zones.Parse(ZonesJson);
-        Showroom = CastleWorks.Showroom.Parse(ShowroomJson);
+        Showroom = CastleWorks.Showroom.Parse(ShowroomJson) with { Models = Models };
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
         var cache = Cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
-        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], []);
+        ShowroomCell = showroom.Cell.FormKey;
+        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], [], shells: Walls);
         Decor.Write();
         Planner = new ThemePlanner(Decor, Zones, cache, Showroom, _ => true, Elements);
         Writer = new ThemeWriter(builder, Decor, showroom, Planner, s => s == "Cellar" ? cellar : throw new InvalidOperationException($"no section {s}"));
@@ -712,21 +754,40 @@ sealed class MiniThemes
         Static(game, Standard, @"clutter\banners\civilwarbannerimp01.nif");
         Static(game, Lectern, @"furniture\noble\noblelectern01.nif");
         Static(game, Desk, @"furniture\noble\nobledesk01.nif");
+        Static(castle, Floor, @"Keep\Floor.nif");
+        Static(castle, Wall, @"Keep\Wall.nif");
         castle.Lights.Add(new Light(Lamp, Release) { EditorID = "Lamp", Radius = 300 });
         game.Lights.Add(new Light(Candle, Release) { EditorID = "Candle", Radius = 256 });
     }
 
     public const int Elements = 2;
 
+    /// <summary>The same models as shapes, for the piles of the stands. The rug lies in the keep, so it lies on its stand.</summary>
+    public static StandModels Models => MiniModels.Of(
+        (@"lazz\castle\la_bannerskystonered.nif", [.. Solid.Box(new(-40, -2, -100), new(40, 2, 100))], new(Mount.Wall, "-Y")),
+        (@"lazz\castle\la_shieldskystonered.nif", [.. Solid.Box(new(-30, -4, -30), new(30, 4, 30))], new(Mount.Wall, "-Y")),
+        (@"architecture\winterhold\winterholdbannerpost01.nif", [.. Solid.Box(new(-60, -4, -4), new(60, 4, 4))], new(Mount.Wall, "-Y")),
+        (@"lazz\rugs\la_rugbig.nif", [.. Solid.Box(new(-120, -60, 0), new(120, 60, 2))], new(Mount.Wall, "+Z", null)),
+        (@"clutter\candles\candlehornchandelier01.nif", [.. Solid.Box(new(-60, -60, -80), new(60, 60, 0))], new(Mount.Ceiling)),
+        (@"clutter\banners\civilwarbannerimp01.nif", [.. Solid.Box(new(-40, -2, -200), new(40, 2, 0))], new(Mount.Wall, "-Y")),
+        (@"BSC\Showroom\Floor.nif", [.. Solid.Box(new(-2000, -2000, -20), new(2000, 2000, 0))], new(Mount.Room)),
+        (@"BSC\Showroom\Booth.nif", [.. Solid.Box(new(-128, 54, 0), new(128, 60, 392)), .. Solid.Box(new(-128, -120, 392), new(128, 60, 400))], new(Mount.Stands)),
+        (@"furniture\noble\nobledesk01.nif", [.. Solid.Box(new(-64, -45, 0), new(64, 45, 63.5f))], new(Mount.Stands)),
+        (@"Clutter\Quest\TGRBusinessLedger.nif", [.. Solid.Box(new(-20, -14, 0), new(20, 14, 6))], new(Mount.Stands)));
+
     public Zones Zones { get; }
     public ILinkCache Cache { get; }
     public Showroom Showroom { get; }
+    public FormKey ShowroomCell { get; }
     public IReadOnlyList<Themes.Theme> Themes { get; }
     public CastleDecorWriter Decor { get; }
     public ThemePlanner Planner { get; }
     public ThemeWriter Writer { get; }
     public PlacedObject WestLamp { get; }
     public PlacedObject[] EastLamps { get; }
+
+    /// <summary>Two floors and two walls of the west, then the floor of the east.</summary>
+    public PlacedObject[] Floors { get; }
 
     static void Static(SkyrimMod mod, FormKey key, string model) =>
         mod.Statics.Add(new Static(key, Release) { EditorID = Path.GetFileNameWithoutExtension(model), Model = new Model { File = model }, ObjectBounds = PluginBuilder.Bounds(-10, -10, 0, 10, 10, 20) });

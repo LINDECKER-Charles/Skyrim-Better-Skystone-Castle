@@ -21,12 +21,15 @@ sealed class ThemeWriter
     readonly ShowroomWriter showroom;
     readonly ThemePlanner planner;
     readonly Func<string, FormKey> sectionOf;
+    readonly ShellWriter shells;
+    readonly AirWriter airs;
     readonly List<Written> themes = new();
 
     /// <summary>What was written of one theme.</summary>
     /// <param name="Showroom">Its showroom set: ledgers, samples and dressing follow it.</param>
-    /// <param name="Markers">Its element markers, in the order of the stands.</param>
-    sealed record Written(ThemePlanner.ThemePlan Plan, FormKey Reference, FormKey Showroom, IReadOnlyList<FormKey> Markers, IReadOnlyList<FormKey> Carried);
+    /// <param name="Elements">The references of its elements, in the order of the stands.</param>
+    /// <param name="Markers">Their markers, in the same order.</param>
+    sealed record Written(ThemePlanner.ThemePlan Plan, FormKey Reference, FormKey Showroom, IReadOnlyList<FormKey> Elements, IReadOnlyList<FormKey> Markers, IReadOnlyList<FormKey> Carried);
 
     /// <param name="plugin">The main builder. Each theme writes through its own scope.</param>
     /// <param name="sectionOf">The purchase of a section, by its key.</param>
@@ -34,6 +37,8 @@ sealed class ThemeWriter
     {
         if (plugin.Theme != null) throw new InvalidOperationException("the themes are written from the main builder");
         (this.plugin, this.decor, this.showroom, this.planner, this.sectionOf) = (plugin, decor, showroom, planner, sectionOf);
+        shells = new(plugin, decor, showroom, planner);
+        airs = new(plugin, decor.CellOf, planner.Masters, (showroom.Cell, showroom.Origin));
     }
 
     /// <summary>The controller, once written.</summary>
@@ -46,6 +51,9 @@ sealed class ThemeWriter
         var plans = planner.Plan(files);
         var alreadyOwned = plugin.Message("BSC_ThemeAlreadyOwned", "This is already part of the castle.");
         foreach (var plan in plans) themes.Add(Write(plan, alreadyOwned));
+        shells.WriteReference();
+        airs.Write(themes.SelectMany(t => t.Plan.Elements.Zip(t.Elements).SelectMany(e => e.First.Airs.Select(a => new AirWriter.Air(a.Cell, t.Plan.Theme.Key, e.Second, a.Fog, a.Light)))),
+            decor.Fixed("atmosphere", AirWriter.QuestId));
         WriteController(controller);
         showroom.WriteSelector(files.Select(t => t.Title).ToList(), planner.Elements);
         Summarize();
@@ -64,7 +72,7 @@ sealed class ThemeWriter
         for (int i = 0; i < plan.Elements.Count; i++)
         {
             var element = plan.Elements[i];
-            var (one, marker, layers) = Write(scope, theme, element, set, showroom.Layout.Stands[i], alreadyOwned);
+            var (one, marker, layers) = Write(scope, theme, element, set, i < showroom.Layout.Stands.Length ? showroom.Layout.Stands[i] : null, alreadyOwned);
             references.Add(one);
             markers.Add(marker);
             carried.AddRange(layers);
@@ -76,9 +84,10 @@ sealed class ThemeWriter
         var reference = scope.PlaceHidden(showroom.Cell, showroom.Origin, "theme", id + "Ref");
         reference.VirtualMachineAdapter = Scripts.Attach(ThemeScript, Scripts.Of("Number", theme.Number), Scripts.Of("Title", theme.Title), Scripts.Of("Elements", elements),
             Scripts.Of("Showroom", set), Scripts.Of("ChosenMessage", chosen));
-        return new Written(plan, reference.FormKey, set, markers, carried);
+        return new Written(plan, reference.FormKey, set, references, markers, carried);
     }
 
+    /// <param name="stand">None while the showroom has fewer stands than the themes have elements.</param>
     (FormKey Reference, FormKey Marker, IReadOnlyList<FormKey> Layers) Write(PluginBuilder scope, Themes.Theme theme, ThemePlanner.ElementPlan plan, FormKey set, Stand stand, FormKey alreadyOwned)
     {
         var element = plan.Element;
@@ -86,6 +95,7 @@ sealed class ThemeWriter
         var marker = scope.PlaceHidden(showroom.Cell, showroom.Origin, "marker:" + element.Key, id + "Marker", disabled: true).FormKey;
 
         var layers = plan.Carries.Select(g => g.IsOriginal ? decor.Layers[g] : decor.Variant(g)).ToList();
+        layers.AddRange(plan.Shells.Select(s => shells.Write(scope, theme, element, s)));
         foreach (var copy in plan.Restyles)
             Follow(scope.Place(decor.CellOf(copy.Original.Cell), $"restyle:{element.Key}:{copy.Original.FormKey}", copy.Base, copy.Position, copy.Rotation, copy.Scale), marker);
         foreach (var relit in plan.Relights)
@@ -106,8 +116,10 @@ sealed class ThemeWriter
         foreach (var piece in plan.Pieces)
         {
             var layout = Mesh(piece.Piece.ToLayout());
-            Follow(scope.Place(decor.CellOf(piece.Piece.Cell), $"piece:{element.Key}:{piece.Piece.Key}", scope.BaseOf(layout), layout.Position, layout.Rotation, layout.Scale), marker,
-                piece.Piece.Radius);
+            var (room, name) = (decor.CellOf(piece.Cell), $"piece:{element.Key}:{piece.Piece.Key}");
+            var placed = scope.Place(room, name, scope.BaseOf(layout), layout.Position, layout.Rotation, layout.Scale);
+            Follow(placed, marker, piece.Piece.Radius);
+            scope.Bypass(room, name, placed);
         }
 
         var replaces = plan.Replaces.Select(f => decor.Fixtures[f]).ToList();
@@ -125,10 +137,17 @@ sealed class ThemeWriter
                 Scripts.Of("Needs", needs),
             }).ToArray());
 
+        if (stand != null) Show(scope, element, id, reference.FormKey, set, stand, alreadyOwned);
+        return (reference.FormKey, marker, layers);
+    }
+
+    /// <summary>The ledger that sells an element, and its sample, on its stand.</summary>
+    void Show(PluginBuilder scope, Themes.Element element, string id, FormKey reference, FormKey set, Stand stand, FormKey alreadyOwned)
+    {
         var (at, turn) = stand.LedgerAt(showroom.Origin);
         var book = scope.Activator("ledger:" + element.Key, id + "Ledger", element.Title, "Consult", LedgerModel, PluginBuilder.Bounds(-20, -14, 0, 20, 14, 6));
         var ledger = scope.Place(showroom.Cell, $"showroom:{element.Key}:ledger", book, at, turn, Stand.LedgerScale, id + "LedgerRef");
-        ledger.VirtualMachineAdapter = Scripts.Attach(StandScript, Scripts.Of("Element", reference.FormKey), Scripts.Of("AlreadyOwned", alreadyOwned),
+        ledger.VirtualMachineAdapter = Scripts.Attach(StandScript, Scripts.Of("Element", reference), Scripts.Of("AlreadyOwned", alreadyOwned),
             Scripts.Of("ChangedMessage", showroom.Changed));
         Follow(ledger, set);
         foreach (var sample in element.Sample)
@@ -136,7 +155,6 @@ sealed class ThemeWriter
             var (position, rotation) = stand.Place(sample, showroom.Origin);
             Follow(scope.Place(showroom.Cell, $"showroom:{element.Key}:{sample.Key}", scope.BaseOf(Mesh(sample.ToLayout())), position, rotation, sample.Scale), set, sample.Radius);
         }
-        return (reference.FormKey, marker, layers);
     }
 
     /// <summary>The controller and its lists: every marker it decides, the fixtures among them, the layers that nothing carries, and the
@@ -147,7 +165,9 @@ sealed class ThemeWriter
         var fixtures = decor.Fixtures.OrderBy(f => f.Key.Name, StringComparer.Ordinal).Select(f => f.Value).ToList();
         var carried = themes.SelectMany(t => t.Carried).Distinct().ToHashSet();
         var layers = decor.Layers.OrderBy(l => l.Key.Name, StringComparer.Ordinal).ToList();
-        var markers = sets.Concat(fixtures).Concat(themes.SelectMany(t => t.Markers)).Concat(layers.Where(l => carried.Contains(l.Value)).Select(l => l.Value)).ToList();
+        // The layers in the order of their names, then what is no layer: the copies of the walls, which only their theme shows.
+        var shown = layers.Where(l => carried.Contains(l.Value)).Select(l => l.Value).ToList();
+        var markers = sets.Concat(fixtures).Concat(themes.SelectMany(t => t.Markers)).Concat(shown).Concat(themes.SelectMany(t => t.Carried).Distinct().Except(shown)).ToList();
         var idle = layers.Where(l => l.Key.IsOriginal && !carried.Contains(l.Value)).Select(l => l.Value).ToList();
         var startsOn = sets.Take(1).Concat(fixtures).ToList();
 
@@ -167,6 +187,7 @@ sealed class ThemeWriter
     /// <summary>Per theme: what it brings and costs. Then what no theme shows: a note for the authors, not an error.</summary>
     void Summarize()
     {
+        Console.WriteLine($"themes: {shells.Count} walls dressed again in {planner.Walls.Count} zones, {themes.Sum(t => t.Plan.Elements.Sum(e => e.Airs.Count))} rooms given another air");
         foreach (var written in themes)
         {
             var plan = written.Plan;

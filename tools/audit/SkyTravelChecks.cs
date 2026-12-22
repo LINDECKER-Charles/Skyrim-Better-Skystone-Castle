@@ -15,7 +15,7 @@ sealed class SkyTravelChecks
 
     /// XMarkerHeading, a place and the way to look. A map marker is none: it hangs over the middle of a town, and only the map follows its link to the
     /// place where travelers arrive.
-    static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
+    public static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
 
     /// How far from its Skyshard, on the ground and in height, the player lands: further, and they would have to look for it.
     const float Furthest = 400, Highest = 160;

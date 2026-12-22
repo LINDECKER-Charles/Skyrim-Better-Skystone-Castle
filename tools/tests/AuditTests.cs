@@ -273,6 +273,83 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_cast_with_the_mesh_of_another_piece_unless_it_is_a_named_sibling()
+    {
+        var cast = castle.Base("BSC_DUCK_Spot");
+        cast.Model.File = @"RLG\CarossellClown02.nif";
+        Finds("is not a cast of its piece");
+        cast.EditorID = "BSC_MCC_RLGCarouselClownSpot";
+        Assert.Empty(themed.Problems());
+        cast.Model.File = @"RLG\CarossellClown03.nif";
+        Finds("is not a cast of its piece");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_its_cast()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "Glow:0", "Soil" }));
+        Finds("has 1 casts for 2 shapes to hide");
+    }
+
+    [Fact]
+    public void A_shape_hidden_twice()
+    {
+        var spot = castle.Base("BSC_DUCK_Spot").FormKey;
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", new[] { spot, spot }), Scripts.Of("Shapes", new[] { "Glow:0", "Glow:0" }));
+        Finds("hides Glow:0 of");
+    }
+
+    [Fact]
+    public void More_shapes_to_hide_than_a_script_array_holds()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", Enumerable.Repeat(castle.Base("BSC_DUCK_Spot").FormKey, 129)),
+            Scripts.Of("Shapes", Enumerable.Range(0, 129).Select(i => $"Glow:{i}")));
+        Finds("has 129 entries: a Papyrus array holds 128");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_a_name()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "" }));
+        Finds("hides a shape without a name");
+    }
+
+    [Fact]
+    public void Shapes_to_hide_of_something_that_is_not_an_empty_place()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Piece").FormKey }), Scripts.Of("Shapes", new[] { "Glow:0" }));
+        Finds("which is not an empty place");
+    }
+
+    [Fact]
+    public void A_list_of_shapes_that_the_casts_do_not_find()
+    {
+        castle.ChestMarker.LinkedReferences.Clear();
+        Finds("the marker of its chest is not linked to it");
+    }
+
+    [Fact]
+    public void A_glass_piece_and_its_templates()
+    {
+        void Given(FormKey plain, FormKey glass) => castle.PlainTemplate.VirtualMachineAdapter = Scripts.Attach("BSC_GlassPiece", Scripts.Of("Plain", plain), Scripts.Of("Glass", glass));
+        Given(castle.PlainTemplate.FormKey, castle.GlassTemplate.FormKey);
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("copies") || p.Contains("is given no template") || p.Contains("is not in the room of"));
+        Given(castle.GlassTemplate.FormKey, castle.GlassTemplate.FormKey);
+        Finds("which is not one of BSC_PlainTemplate");
+        castle.PlainTemplate.VirtualMachineAdapter = Scripts.Attach("BSC_GlassPiece", Scripts.Of("Plain", castle.PlainTemplate.FormKey));
+        Finds("is given no template as Glass");
+        Given(castle.PlainTemplate.FormKey, castle.GlassTemplate.FormKey);
+        castle.Hall.Persistent.Remove(castle.GlassTemplate);
+        castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom").Persistent.Add(castle.GlassTemplate);
+        Finds("is not in the room of");
+        castle.GlassTemplate.EnableParent = PluginBuilder.Follow(castle.Piece.FormKey);
+        Finds("could copy nothing from it");
+    }
+
+    [Fact]
     public void Lights_in_another_order_than_the_shards()
     {
         var lights = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights").Items;
@@ -826,6 +903,28 @@ public class AuditTests
         castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Sections");
         Finds("the quest does not list every purchase");
     }
+
+    [Fact]
+    public void A_section_added_later_is_listed_apart()
+    {
+        SellLater(castle.Section.FormKey);
+        Finds("a purchase is listed twice");
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Works, "Sections").Objects.RemoveAll(o => o.Object.FormKey == castle.Section.FormKey);
+        // The list itself is looked up by a script of its own.
+        Assert.All(themed.Problems(), p => Assert.Contains("no script looks it up", p));
+    }
+
+    [Fact]
+    public void Something_sold_later_that_is_not_a_purchase()
+    {
+        SellLater(castle.SortChest.FormKey);
+        Finds("the quest does not list every purchase");
+    }
+
+    void SellLater(FormKey purchase) => castle.Main.FormLists.Add(new FormList(new FormKey(castle.Main.ModKey, DeepArmoryWriter.LaterId), SkyrimRelease.SkyrimSE)
+    {
+        EditorID = DeepArmoryWriter.LaterName, Items = new() { purchase.ToLink<ISkyrimMajorRecordGetter>() },
+    });
 
     [Fact]
     public void A_section_built_from_the_start()

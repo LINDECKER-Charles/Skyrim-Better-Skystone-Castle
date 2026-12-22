@@ -9,24 +9,34 @@ sealed record Surface(Vector3[] Corners, Vector3 Normal, Vector2[] TextureAt, in
 /// <param name="Corners">x, y, z of each corner, in order, counterclockwise seen from the front. They lie in one plane.</param>
 /// <param name="Texture">Colour texture of the base game: path under textures, without the extension.</param>
 /// <param name="Normals">Its normal map, same form. The colour texture followed by _n when left out.</param>
-/// <param name="Tile">Units covered by one repeat of the texture, across and down the face.</param>
+/// <param name="Tile">Units covered by one repeat of the texture, across and down the face. 256 when left out, or the tile of the material.</param>
 /// <param name="Offset">u and v added to the place on the texture: to carry on the texture of a neighbouring face.</param>
 /// <param name="DoubleSided">Also drawn from behind.</param>
-sealed record Flat(float[][] Corners, string Texture, string Normals = null, float Tile = 256, float[] Offset = null, bool DoubleSided = false)
+/// <param name="Skin">Material of assets/materials, instead of a texture of the base game.</param>
+/// <param name="Fit">The texture is shown once, stretched over the whole face: a painting, a tapestry, a window.</param>
+/// <param name="Glass">See-through, with a reflection. An ordinary wall when left out. Not with a skin, whose material decides the shader.</param>
+sealed record Flat(float[][] Corners, string Texture = null, string Normals = null, float? Tile = null, float[] Offset = null, bool DoubleSided = false, string Skin = null, bool Fit = false, GlassLook Glass = null)
 {
+    /// <summary>Units covered by one repeat of a texture of the base game, unless the face says otherwise.</summary>
+    public const float GameTile = 256;
+
     public string ColourPath => TexturePath.Of(Texture);
     public string NormalsPath => TexturePath.Of(Normals ?? Texture + "_n");
 
     public void Check(string file)
     {
         if (Corners is not { Length: >= 3 } || Corners.Any(c => c is not { Length: 3 })) throw new InvalidOperationException($"{file}: a flat needs three corners or more, of three numbers each");
-        if (Texture == null) throw new InvalidOperationException($"{file}: a flat needs a texture");
+        if (Texture == null == (Skin == null)) throw new InvalidOperationException($"{file}: a flat needs a texture or a skin");
+        if (Fit && (Tile != null || Offset != null)) throw new InvalidOperationException($"{file}: a flat that fits its texture has no tile nor offset");
         if (Tile <= 0 || Offset is { Length: not 2 }) throw new InvalidOperationException($"{file}: a flat needs a tile above zero and two numbers in \"offset\"");
+        if (Glass != null && Skin != null) throw new InvalidOperationException($"{file}: a flat is of glass or has a skin, not both");
+        Glass?.Check(file);
         Shape();
     }
 
     /// <summary>The texture is laid flat on the face, upright: its top towards +z, or towards +y on a face that lies flat.</summary>
-    public Surface Shape()
+    /// <param name="usual">Units covered by one repeat, when the face does not say.</param>
+    public Surface Shape(float usual = GameTile)
     {
         var corners = Corners.Select(c => new Vector3(c[0], c[1], c[2])).ToArray();
         var normal = Polygon.Normal(corners);
@@ -34,8 +44,31 @@ sealed record Flat(float[][] Corners, string Texture, string Normals = null, flo
         up = Vector3.Normalize(up - Vector3.Dot(up, normal) * normal);
         var across = Vector3.Cross(up, normal);
         var flat = corners.Select(c => new Vector2(Vector3.Dot(c, across), Vector3.Dot(c, up))).ToArray();
+        if (Fit)
+        {
+            var (left, top) = (flat.Min(p => p.X), flat.Max(p => p.Y));
+            var size = new Vector2(flat.Max(p => p.X) - left, top - flat.Min(p => p.Y));
+            return new(corners, normal, flat.Select(p => new Vector2(p.X - left, top - p.Y) / size).ToArray(), Polygon.Triangles(flat));
+        }
+        float tile = Tile ?? usual;
         var (u, v) = Offset is { } o ? (o[0], o[1]) : (0f, 0f);
-        return new(corners, normal, flat.Select(p => new Vector2(p.X / Tile + u, -p.Y / Tile + v)).ToArray(), Polygon.Triangles(flat));
+        return new(corners, normal, flat.Select(p => new Vector2(p.X / tile + u, -p.Y / tile + v)).ToArray(), Polygon.Triangles(flat));
+    }
+}
+
+/// <summary>What makes a flat glass: the shader of the windows and gems of the game, that reflects a picture of the surroundings.</summary>
+/// <param name="Opacity">From 0, invisible, to 1. It belongs to the material, not to the texture.</param>
+/// <param name="Reflection">Cube map of the base game: path under textures, without the extension.</param>
+/// <param name="Repeat">Times the textures are repeated, by the material itself: it goes with the material when that one is copied, unlike the tile of the flat.</param>
+sealed record GlassLook(float Opacity, string Reflection, float Repeat = 1)
+{
+    public string ReflectionPath => TexturePath.Of(Reflection);
+
+    public void Check(string file)
+    {
+        if (Opacity is not (> 0 and < 1)) throw new InvalidOperationException($"{file}: the \"opacity\" of a glass flat goes from 0 to 1, neither of them");
+        if (Reflection == null) throw new InvalidOperationException($"{file}: a glass flat needs a \"reflection\"");
+        if (Repeat <= 0) throw new InvalidOperationException($"{file}: the \"repeat\" of a glass flat must be above zero");
     }
 }
 
@@ -45,13 +78,14 @@ sealed record Flat(float[][] Corners, string Texture, string Normals = null, flo
 /// <param name="Uv">Part of the picture that is shown: u, v at the corner -x +y, then u, v at the corner +x -y. All of it when left out.</param>
 /// <param name="Cutout">Where the alpha of the picture is below this, from 0 to 255, it is cut out. Never when left out.</param>
 /// <param name="Brightness">1 shows the picture as it is.</param>
-sealed record Glow(string Texture, float[] Size, float[] Uv = null, int? Cutout = null, float Brightness = 1)
+/// <param name="Skin">Material of assets/materials whose colour is the picture, instead of one of the base game.</param>
+sealed record Glow(string Texture, float[] Size, float[] Uv = null, int? Cutout = null, float Brightness = 1, string Skin = null)
 {
     public string PicturePath => TexturePath.Of(Texture);
 
     public void Check(string file)
     {
-        if (Texture == null || Size is not { Length: 2 } || Size.Any(s => s <= 0)) throw new InvalidOperationException($"{file}: a glow needs a texture and a size of two numbers above zero");
+        if (Texture == null == (Skin == null) || Size is not { Length: 2 } || Size.Any(s => s <= 0)) throw new InvalidOperationException($"{file}: a glow needs a texture or a skin, and a size of two numbers above zero");
         if (Uv is { Length: not 4 }) throw new InvalidOperationException($"{file}: \"uv\" of a glow needs four numbers");
         if (Cutout is < 0 or > 255) throw new InvalidOperationException($"{file}: \"cutout\" goes from 0 to 255");
         if (Brightness <= 0) throw new InvalidOperationException($"{file}: \"brightness\" must be above zero");

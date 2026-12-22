@@ -20,6 +20,7 @@ static class ShowroomChecks
         CheckLedgers(themes);
         CheckSamples(themes);
         CheckSelector(themes);
+        StandChecks.Run(themes);
     }
 
     static void CheckSets(ThemeContext themes)
@@ -65,18 +66,20 @@ static class ShowroomChecks
         }
     }
 
-    /// What a theme shows in the showroom besides its ledgers, samples and dressing, follows its set and nothing else.
+    /// What a theme shows in the showroom follows its set, or, for the pile of a stand and its glass, a marker of an element.
     static void CheckSamples(ThemeContext themes)
     {
         var showroom = themes.Plugins.Main.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == Cell);
         if (showroom == null) return;
-        foreach (var theme in themes.States.Themes)
+        var glass = StandChecks.GlassMarkers(themes.Plugins);
+        foreach (var (theme, rank) in themes.States.Themes.Select((t, i) => (t, i)))
         {
-            var own = theme.Elements.SelectMany(e => new[] { e.Reference, e.Marker }).Append(theme.Reference).Append(theme.Showroom).ToHashSet();
+            var markers = theme.Elements.Select(e => e.Marker).Concat(rank < glass.Count ? glass[rank] : []).Append(theme.Showroom).ToHashSet();
+            var own = markers.Concat(theme.Elements.Select(e => e.Reference)).Append(theme.Reference).ToHashSet();
             foreach (var piece in showroom.Persistent.Concat(showroom.Temporary).OfType<IPlacedObjectGetter>()
                 .Where(p => p.FormKey.ModKey == themes.Plugins.Main.ModKey && CastleWorks.FormKeyStore.ThemeOf(p.FormKey.ID) == theme.Number && !own.Contains(p.FormKey)))
-                if (piece.EnableParent is not { } parent || parent.Reference.FormKey != theme.Showroom || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent))
-                    themes.Report.Problem($"{piece}, of theme {theme.Key} in the showroom, follows {(piece.EnableParent == null ? "nothing" : themes.Name(piece.EnableParent.Reference.FormKey))} rather than its showroom set");
+                if (piece.EnableParent is not { } parent || !markers.Contains(parent.Reference.FormKey) || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent))
+                    themes.Report.Problem($"{piece}, of theme {theme.Key} in the showroom, follows {(piece.EnableParent == null ? "nothing" : themes.Name(piece.EnableParent.Reference.FormKey))} rather than its showroom set or an element of the theme");
         }
     }
 

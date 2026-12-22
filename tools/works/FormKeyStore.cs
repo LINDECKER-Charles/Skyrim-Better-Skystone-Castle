@@ -160,12 +160,18 @@ sealed class FormKeyStore
     /// <summary>Record that a script finds by its FormID: the number cannot depend on the order in which the records are written.</summary>
     public FormKey Fixed(string name, uint id)
     {
+        Pin(name, id);
+        return this[name];
+    }
+
+    /// <summary>Gives a name its number before the writer of its record asks for it, by <see cref="this[string]"/>.</summary>
+    public void Pin(string name, uint id)
+    {
         if (own.Theme != null) throw new InvalidOperationException($"{name}: only the main file holds FormIDs that scripts look up");
         if (id < LookedUp) throw new InvalidOperationException($"{name}: {id:X6} is not in the range of the FormIDs that scripts look up");
         if (AllFiles.SelectMany(f => f.Ids).FirstOrDefault(p => p.Value == id && p.Key != name) is { Key: { } other }) throw new InvalidOperationException($"{name}: {id:X6} belongs to {other}");
         if (files.Main.Ids.TryGetValue(name, out var known) && known != id) throw new InvalidOperationException($"{name} already has {known:X6}");
         files.Main.Ids[name] = id;
-        return this[name];
     }
 
     /// <summary>The scope of a theme: every name gets the prefix <c>theme:&lt;Key&gt;:</c> and its FormID in the theme's block.</summary>

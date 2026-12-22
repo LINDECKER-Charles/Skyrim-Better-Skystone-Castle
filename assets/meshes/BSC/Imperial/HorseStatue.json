@@ -1,0 +1,13 @@
+{
+  "imports": [
+    {"model": "horse_statue_01/horse_statue_01_2k.gltf", "skin": "Own", "height": 150, "at": [0, 0, 56], "triangles": 10000, "fallback": "clutter/statues/statuedibella"}
+  ],
+  "turned": [
+    {"profile": [[0, 0], [66, 0], [66, 8], [58, 12]], "skin": "MarbleGreen", "sides": 8, "flat": true},
+    {"profile": [[56, 0], [54, 4], [54, 34], [56, 38]], "skin": "MarbleWhite", "sides": 8, "flat": true, "at": [0, 0, 12]},
+    {"profile": [[58, 0], [64, 4], [64, 6], [0, 6]], "skin": "MarbleGreen", "sides": 8, "flat": true, "at": [0, 0, 50]},
+    {"profile": [[55.5, -0.0], [55.79, -0.88], [56.54, -1.43], [57.46, -1.43], [58.21, -0.88], [58.5, -0.0], [58.21, 0.88], [57.46, 1.43], [56.54, 1.43], [55.79, 0.88], [55.5, 0.0]], "skin": "GoldWorn", "sides": 40, "at": [0, 0, 12], "solid": false}
+  ],
+  "hulls": 6,
+  "material": "Stone"
+}

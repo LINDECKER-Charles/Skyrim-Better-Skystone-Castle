@@ -1,0 +1,9 @@
+{
+  "colour": "Lava002/Lava002_2K-JPG_Color.jpg",
+  "normal": "Lava002/Lava002_2K-JPG_NormalDX.jpg",
+  "roughness": "Lava002/Lava002_2K-JPG_Roughness.jpg",
+  "glow": "Lava002/Lava002_2K-JPG_Emission.jpg",
+  "fallback": "architecture/whiterun/wrstoneblocks01",
+  "tile": 256,
+  "glowStrength": 2
+}

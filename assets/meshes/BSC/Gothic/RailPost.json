@@ -1,0 +1,7 @@
+{
+  "imports": [
+    {"model": "GothicLikeStructures/GothicLikeStructures.glb", "skin": "GothicDressed", "height": 102, "triangles": 272, "only": ["GuardRail_C_CornerPost_A"], "without": ["GuardRail_C_CornerPost_A-colonly"], "fallback": "dlc01/dungeons/castle/platforms/casplatrail512"}
+  ],
+  "collision": [[-23.8, -23.8, 0, 23.8, 23.8, 102]],
+  "material": "Stone"
+}

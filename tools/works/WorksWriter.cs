@@ -34,7 +34,7 @@ static class WorksWriter
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var cache = masters.Append(mod).Concat(patches).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var castle = masters[^1];
-        var plugin = new PluginBuilder(mod, keys, masterCache);
+        var plugin = new PluginBuilder(mod, keys, masterCache, zones);
         var hall = plugin.OwnCell(Rooms.Collections.Cell);
         var wing = plugin.OwnCell(Rooms.Crafting.Cell);
 
@@ -56,17 +56,31 @@ static class WorksWriter
         decor.Write();
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
+        // Not one of the sections of the quest: BSC_LaterPurchases holds it.
+        var later = new DeepArmoryWriter(plugin, keys, wing).Write(rooms, sectionWriter);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
-        new ThemeWriter(plugin, decor, showroom, planner, section => sections.TryGetValue(section, out var key) ? key
+        new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key
             : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);
+        var ways = plugin.CutWays();
         rooms.CheckUses();
 
         mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
             Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Household", household),
                 Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
-        if (mod.Worldspaces.Any(w => w.SubCells.Count > 0)) throw new InvalidOperationException("exterior cells were pulled into the plugin");
+        CheckWorlds(mod);
 
-        Console.WriteLine($"{sections.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements");
+        Console.WriteLine($"{sections.Count + 1} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
+        foreach (string model in plugin.Unmeasured.Order(StringComparer.Ordinal))
+            Console.WriteLine($"NOTE {model} has no size: people walk through it. Run tools/scenery.ps1 -Solids, then the works again");
+    }
+
+    /// The only cells of the world that the works may touch: the persistent one, and those the castle stands on.
+    static void CheckWorlds(SkyrimMod mod)
+    {
+        var strays = mod.Worldspaces.SelectMany(w => w.EnumerateMajorRecords<ICellGetter>()).Where(c => !Exterior.MayHold(c.FormKey)).ToList();
+        if (strays.Count > 0) throw new InvalidOperationException($"exterior cells were pulled into the plugin: {string.Join(", ", strays.Select(c => c.FormKey))}");
+        var heavy = mod.Worldspaces.SelectMany(w => w.EnumerateMajorRecords<ICellGetter>()).Where(c => c.Landscape != null || c.NavigationMeshes.Count > 0).ToList();
+        if (heavy.Count > 0) throw new InvalidOperationException($"the ground or the ways of the world were pulled into the plugin: {string.Join(", ", heavy.Select(c => c.FormKey))}");
     }
 
     /// <summary>The rooms that do something, and everyone who lives there.</summary>

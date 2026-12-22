@@ -1,4 +1,6 @@
 using System.Numerics;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Skyrim;
 
 namespace CastleScenery;
@@ -16,6 +18,8 @@ static class SceneryProgram
                 "dump" => DumpState(args[1], args[2], args[3], args[4], args[5], args[6..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
+                "solids" => Solids(args[1], args[2], args[3], args[4..]),
+                "shells" => Shells(args[1], args[2..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
         }
@@ -77,7 +81,7 @@ static class SceneryProgram
     }
 
     /// textures <plugins in load order, ours last> [--versions <other copies of the masters>]: the alternate textures of our records name the
-    /// shapes their number stands for
+    /// shapes their number stands for, the files of our texture sets are there, and every shape of a glass piece can turn to glass, or is hidden
     static int Textures(string[] args)
     {
         var (plugins, versions) = SplitVersions(args);
@@ -87,10 +91,50 @@ static class SceneryProgram
         var known = new Dictionary<string, IReadOnlyList<string>>();
         var result = TextureCheck.Run(ours, path => known.TryGetValue(path, out var order) ? order
             : known[path] = files.Read(path) is { } bytes ? ShapeOrder.Number(bytes) : null);
+        // Those of a patch are the ones of its mod, which may not be installed.
+        var sets = ours.Where(m => m.ModKey.Name == "BetterSkystoneCastle").Select(m => TextureCheck.Files(m, files.Has)).ToList();
+        var problems = result.Problems.Concat(sets.SelectMany(s => s.Problems)).ToList();
+        foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
+        foreach (var problem in problems) Console.WriteLine($"PROBLEM {problem}");
+        Console.WriteLine($"textures: {result.Checked} model(s) and {sets.Sum(s => s.Checked)} texture set(s) checked, {result.Skipped.Count} skipped, {problems.Count} problem(s)");
+        return Glass(ours, plugins, files) + problems.Count == 0 ? 0 : 1;
+    }
+
+    /// <returns>Number of problems: shapes of the glass pieces that would stay opaque.</returns>
+    static int Glass(IReadOnlyList<ISkyrimModGetter> ours, string[] plugins, GameFiles files)
+    {
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var known = new Dictionary<string, IReadOnlyList<GlassShapes.Node>>();
+        var result = GlassCheck.Run(ours, key => mods.TryResolve<ISkyrimMajorRecordGetter>(key, out var record) ? record : null,
+            path => known.TryGetValue(path, out var nodes) ? nodes : known[path] = files.Read(path) is { } bytes ? GlassShapes.Read(bytes) : null);
+        foreach (var note in result.Notes) Console.WriteLine($"  {note}");
         foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
         foreach (var problem in result.Problems) Console.WriteLine($"PROBLEM {problem}");
-        Console.WriteLine($"textures: {result.Checked} model(s) checked, {result.Skipped.Count} skipped, {result.Problems.Count} problem(s)");
-        return result.Problems.Count == 0 ? 0 : 1;
+        Console.WriteLine($"glass: {result.Pieces} piece(s) checked, {result.Hidden} shape(s) hidden, {result.Accepted} left opaque on purpose, {result.Problems.Count} problem(s)");
+        return result.Problems.Count;
+    }
+
+    /// shells <layouts/shells.json> <plugins in load order, ours last> [--versions <other copies of the masters>]: writes again the shapes of every
+    /// model that the file names, then lists the walls, floors and the like of our cells and of the castle's that it does not name
+    static int Shells(string file, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        int missing = ShellFile.Update(file, new GameFiles(plugins, fallbacks: versions));
+        foreach (var (model, count) in ShellFile.Unnamed(file, mods)) Console.WriteLine($"not in the file: {model} ({count} times)");
+        return missing == 0 ? 0 : 1;
+    }
+
+    /// solids <layouts/solids.json> <folder of the theme files> <folder of our built files> <plugins in load order, ours last> [--versions <other copies
+    /// of the masters>]: writes again how much room the pieces of the themes take
+    static int Solids(string file, string themes, string ours, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var meshes = new MeshReader(new GameFiles(plugins, ours, versions));
+        var lost = SolidFile.Update(file, Directory.GetFiles(themes, "*.json").Order(StringComparer.Ordinal), mods, path => meshes[path]);
+        foreach (string model in lost) Console.WriteLine($"PROBLEM {model} is missing or empty");
+        return lost.Count == 0 ? 0 : 1;
     }
 
     /// sheet <text file with one model per line> <picture> <plugins>: one row per model, seen from its -Y, +X, +Y, -X, +Z and -Z sides, then its collision seen from -Y

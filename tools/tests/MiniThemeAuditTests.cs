@@ -61,7 +61,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_controller_that_its_script_would_not_find()
     {
-        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 1));
+        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFF));
         themes.Remove(themes.Controller);
         themes.Castle.Hall.Persistent.Add(moved);
         Finds("is not where BSC_DecorThemes.Get() looks for it");
@@ -304,7 +304,7 @@ public class MiniThemeAuditTests
     public void A_piece_that_the_player_would_use()
     {
         themes.Dragon.Piece.Base.SetTo(themes.Chair);
-        Finds($"{themes.Dragon.Piece} follows Hunters.Dragon but its base is no static, light or tree");
+        Finds($"{themes.Dragon.Piece} follows Hunters.Dragon but its base is no static, light, tree or sound");
     }
 
     [Fact]
@@ -660,8 +660,132 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_sample_that_follows_something_else()
     {
-        Follow(themes.Dragon.Sample, themes.Dragon.Marker);
-        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeHuntersDragonMarker rather than its showroom set");
+        Follow(themes.Dragon.Sample, themes.Court.Marker);
+        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeImperialCourtMarker rather than its showroom set or an element of the theme");
+    }
+
+    [Fact]
+    public void A_showroom_without_its_controller()
+    {
+        themes.Glazier.VirtualMachineAdapter = null;
+        Finds("0 references carry BSC_Showroom, not one");
+    }
+
+    [Fact]
+    public void A_controller_of_the_showroom_that_can_be_hidden()
+    {
+        Follow(themes.Glazier, themes.Hunters.Set);
+        Finds($"{themes.Glazier} must be persistent, always enabled and in the showroom");
+    }
+
+    [Fact]
+    public void A_stand_without_a_spot_for_the_sign_of_a_trial()
+    {
+        themes.Spots.Items.RemoveAt(1);
+        Finds("the sign of a trial has 1 spots in the showroom for 2 stands");
+    }
+
+    [Fact]
+    public void A_sign_of_a_trial_that_is_always_there()
+    {
+        themes.TrialSign.MajorRecordFlagsRaw = 0x400;
+        Finds("the sign of a trial must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_theme_without_a_list_of_its_glass()
+    {
+        themes.Casts.Items.RemoveAt(1);
+        Finds("the controller of the showroom lists the glass of 1 themes, not of 2");
+    }
+
+    [Fact]
+    public void An_element_without_its_glass_marker()
+    {
+        themes.List(themes.Casts.Items[0].FormKey).Items.RemoveAt(1);
+        Finds("theme Hunters has 1 glass markers for 2 elements");
+    }
+
+    [Fact]
+    public void Two_elements_with_one_glass_marker()
+    {
+        var list = themes.List(themes.Casts.Items[0].FormKey);
+        Fill(list, themes.Dragon.GlassMarker.FormKey, themes.Dragon.GlassMarker.FormKey);
+        Finds("two elements of theme Hunters share the glass marker BSC_ThemeHuntersDragonGlassMarker");
+    }
+
+    /// <summary>The glass of the three themes stands on the same stands: all of it starts off.</summary>
+    [Fact]
+    public void A_glass_marker_that_starts_on()
+    {
+        themes.Dragon.GlassMarker.MajorRecordFlagsRaw = 0x400;
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_glass_marker_that_the_controller_of_the_themes_applies()
+    {
+        Add(themes.Markers, themes.Dragon.GlassMarker.FormKey);
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_that_stays_stone()
+    {
+        themes.Dragon.Glass[1].VirtualMachineAdapter = null;
+        Finds($"{themes.Dragon.Glass[1]} would stay stone");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_in_its_own_colours()
+    {
+        themes.Dragon.Glass[1].Base.SetTo(themes.Bones);
+        Finds($"{themes.Dragon.Glass[1]} does not wear BSC_CastStone from end to end");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_without_its_real_piece()
+    {
+        themes.Dragon.Glass[1].Placement.Position += new P3Float(0, 5, 0);
+        Finds($"{themes.Dragon.Glass[1]} is glass of nothing");
+    }
+
+    [Fact]
+    public void A_poor_stand()
+    {
+        foreach (var piece in themes.Dragon.Glass.Skip(1)) themes.Remove(piece);
+        Finds("the stand of Hunters.Dragon looks empty: 4 pieces and 1 of glass");
+    }
+
+    [Fact]
+    public void A_piece_on_a_stand_that_the_player_could_use()
+    {
+        themes.Dragon.Pile[2].Base.SetTo(themes.Chair);
+        Finds($"{themes.Dragon.Pile[2]} is on the stand of Hunters.Dragon but its base is no static, light or tree");
+    }
+
+    [Fact]
+    public void Too_much_glass()
+    {
+        for (int i = 0; i <= StandChecks.MostGlass; i++) More(themes.Dragon.Glass[0], $"showroom:Dragon:more:{i}");
+        Finds($"theme Hunters has {StandChecks.MostGlass + 9} pieces of glass in the showroom, more than {StandChecks.MostGlass}");
+    }
+
+    [Fact]
+    public void Too_many_references_and_lights_in_the_showroom()
+    {
+        for (int i = 0; i <= StandChecks.MostLights; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:light:{i}").Base.SetTo(themes.WarmLight);
+        Finds($"theme Hunters has {StandChecks.MostLights + 1} lights in the showroom, more than {StandChecks.MostLights}");
+        for (int i = 0; i < StandChecks.MostReferences; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:more:{i}");
+        Finds("references in the showroom, more than 600");
+    }
+
+    PlacedObject More(PlacedObject piece, string key)
+    {
+        var more = themes.Place(themes.Showroom, themes.ThemeId("Hunters", key), piece.Base.FormKey, piece.Placement.Position);
+        more.EnableParent = piece.EnableParent.DeepCopy();
+        more.VirtualMachineAdapter = piece.VirtualMachineAdapter?.DeepCopy();
+        return more;
     }
 
     // ---- 12. Selector
@@ -706,7 +830,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_record_among_the_looked_up_that_no_script_looks_up()
     {
-        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 4), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
+        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFFF), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
         themes.Main.Globals.Add(stray);
         Finds($"{stray} lies among the FormIDs that scripts look up, from 0F0000, but no script looks it up");
     }
@@ -873,5 +997,189 @@ public class MiniThemeAuditTests
     {
         themes.Hunters.Elements.Items.RemoveAt(1);
         FindsNothingAbout("the quest does not list every purchase");
+    }
+
+    // ---- The walls dressed again
+
+    [Fact]
+    public void Walls_dressed_again_have_no_problem()
+    {
+        themes.DressFloor();
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
+    }
+
+    [Fact]
+    public void A_hidden_floor_without_a_copy()
+    {
+        var floor = themes.DressFloor();
+        var second = themes.Lazz(floor.Original.Base.FormKey, MiniThemeAudit.Throne + new P3Float(256, 0, 0), floor.Marker);
+        Finds($"Hunters.HallRug hides {themes.Ours(second)}, a wall of ThroneRoom, and shows no copy of it");
+    }
+
+    [Fact]
+    public void A_copy_of_a_floor_that_stands_elsewhere()
+    {
+        themes.DressFloor().Copy.Placement.Position += new P3Float(0, 0, 8);
+        Finds("a wall of ThroneRoom, and shows no copy of it");
+    }
+
+    [Fact]
+    public void A_copy_of_a_floor_turned_or_scaled_otherwise()
+    {
+        var floor = themes.DressFloor();
+        floor.Copy.Placement.Rotation = new P3Float(0, 0, 1.57f);
+        Finds("a wall of ThroneRoom, and shows no copy of it");
+        floor.Copy.Placement.Rotation = default;
+        floor.Copy.Scale = 1.1f;
+        Finds("a wall of ThroneRoom, and shows no copy of it");
+    }
+
+    [Fact]
+    public void A_copy_of_a_floor_that_never_shows()
+    {
+        Disable(themes.DressFloor().Copy);
+        Finds("a wall of ThroneRoom, and shows no copy of it");
+    }
+
+    /// <summary>The bare floor has its witness on the same spot: two copies would pass, three do not.</summary>
+    [Fact]
+    public void A_floor_copied_more_often_than_it_stands()
+    {
+        var floor = themes.DressFloor();
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("copies of one wall"));
+        foreach (uint id in new uint[] { 0x030F00, 0x030F01 })
+        {
+            var more = floor.Copy.Duplicate(new FormKey(themes.Main.ModKey, id));
+            themes.KeepOverride.Temporary.Add(more);
+        }
+        Finds("shows 3 copies of one wall of ThroneRoom");
+    }
+
+    [Fact]
+    public void A_floor_hidden_and_its_copy_not_carried()
+    {
+        themes.DressFloor();
+        themes.HallRug.Carries.Items.RemoveAt(themes.HallRug.Carries.Items.Count - 1);
+        Finds("a wall of ThroneRoom, and shows no copy of it");
+        Finds("BSC_ThemeShell_Hunters_ThroneRoom is carried by no element");
+    }
+
+    [Fact]
+    public void Walls_shown_over_those_of_the_castle()
+    {
+        themes.DressFloor();
+        themes.HallRug.Replaces.Items.RemoveAt(themes.HallRug.Replaces.Items.Count - 1);
+        Finds("Hunters.HallRug shows walls in ThroneRoom without replacing Shell@ThroneRoom");
+    }
+
+    [Fact]
+    public void Two_elements_that_dress_the_same_walls()
+    {
+        var floor = themes.DressFloor();
+        Add(themes.Dragon.Replaces, floor.Marker.FormKey);
+        Finds("theme Hunters dresses the walls of ThroneRoom twice: Hunters.HallRug and Hunters.Dragon");
+    }
+
+    [Fact]
+    public void The_walls_of_another_theme()
+    {
+        var floor = themes.DressFloor();
+        Add(themes.Court.Carries, floor.CopyMarker.FormKey);
+        Finds("Imperial.Court carries BSC_ThemeShell_Hunters_ThroneRoom, the walls of another theme");
+    }
+
+    [Fact]
+    public void Walls_that_the_controller_does_not_wait_for()
+    {
+        themes.DressFloor();
+        themes.ShellMarkers.Items.RemoveAt(1);
+        Finds("BSC_ThemeShells.Markers lacks BSC_ThemeShell_Hunters_ThroneRoom");
+        Finds("BSC_ThemeShells has 1 markers and 2 lists of witnesses");
+    }
+
+    [Fact]
+    public void A_witness_that_is_not_persistent()
+    {
+        themes.DressFloor().Copy.MajorRecordFlagsRaw &= ~0x400;
+        Finds("of BSC_ThemeShell_Hunters_ThroneRoom is not a persistent piece that follows it");
+    }
+
+    [Fact]
+    public void Shells_that_their_script_would_not_find()
+    {
+        themes.Shells.VirtualMachineAdapter = null;
+        Finds("0 references carry BSC_ThemeShells");
+    }
+
+    // ---- The air of the rooms
+
+    [Fact]
+    public void A_room_that_takes_its_fog_from_its_template()
+    {
+        themes.KeepOverride.Lighting.Inherits |= CellLighting.Inherit.FogColor;
+        Finds("00Skystone takes its fog from its lighting template");
+    }
+
+    [Fact]
+    public void A_room_under_the_sky()
+    {
+        themes.KeepOverride.Flags |= Cell.Flag.ShowSky;
+        Finds("00Skystone shows the sky");
+    }
+
+    [Fact]
+    public void A_room_that_forgets_its_fog_as_built()
+    {
+        themes.KeepOverride.Lighting.FogNearColor = System.Drawing.Color.FromArgb(0, 1, 2, 3);
+        Finds("BSC_Air_00Skystone_Bare is not the fog that 00Skystone has as built");
+    }
+
+    [Fact]
+    public void Two_airs_of_one_theme_for_a_room()
+    {
+        Add(themes.KeepAirs, themes.CourtAir.FormKey);
+        Finds("theme Imperial gives 00Skystone 2 airs");
+    }
+
+    [Fact]
+    public void A_room_without_its_air_as_built()
+    {
+        themes.KeepAirs.Items.RemoveAt(0);
+        Finds("the airs of 00Skystone are not the room as built, then one per theme");
+    }
+
+    [Fact]
+    public void An_air_without_a_script()
+    {
+        themes.CourtAir.VirtualMachineAdapter = null;
+        Finds("the airs of 00Skystone hold BSC_Air_00Skystone_Imperial, which has no BSC_Air");
+    }
+
+    [Fact]
+    public void An_air_of_no_element()
+    {
+        ((ScriptObjectProperty)themes.CourtAir.VirtualMachineAdapter.Scripts[0].Properties.Single(p => p.Name == "Element")).Object.SetTo(themes.KeepAir.FormKey);
+        Finds("BSC_Air_00Skystone_Imperial belongs to no element of a theme");
+    }
+
+    [Fact]
+    public void A_fog_of_one_colour()
+    {
+        ((ScriptIntListProperty)themes.CourtAir.VirtualMachineAdapter.Scripts[0].Properties.Single(p => p.Name == "FogColors")).Data.RemoveAt(0);
+        Finds("does not have two colours of three parts");
+    }
+
+    [Fact]
+    public void A_room_that_the_quest_does_not_know()
+    {
+        themes.Main.FormLists.Single(l => l.EditorID == "BSC_AirRooms").Items.Clear();
+        Finds("is not in Rooms");
+    }
+
+    [Fact]
+    public void No_quest_of_the_air()
+    {
+        themes.Main.Quests.Remove(new FormKey(themes.Main.ModKey, AirWriter.QuestId));
+        Finds("0 quests carry BSC_Atmosphere, not one");
     }
 }

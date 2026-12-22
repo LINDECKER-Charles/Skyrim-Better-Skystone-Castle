@@ -68,6 +68,8 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Scale: 0.8
+  LinkedReferences:
+  - Reference: 00098A:BetterSkystoneCastle-WorldOfDucky.esp
   Placement:
     Position: 7466, 8846, 8192
 - MutagenObjectType: PlacedObject
@@ -664,6 +666,28 @@ Persistent:
   Placement:
     Position: 7386, 8836.078, 8290.915
     Rotation: -0.50312483, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00098A:BetterSkystoneCastle-WorldOfDucky.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_WOD_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 000887:BetterSkystoneCastle-WorldOfDucky.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - DaggerEffect01
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7466, 8846, 8192
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000906:BetterSkystoneCastle-WorldOfDucky.esp

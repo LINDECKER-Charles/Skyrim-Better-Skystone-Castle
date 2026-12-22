@@ -1,0 +1,11 @@
+{
+  "colour": "MetalPlates010/MetalPlates010_2K-JPG_Color.jpg",
+  "normal": "MetalPlates010/MetalPlates010_2K-JPG_NormalDX.jpg",
+  "roughness": "MetalPlates010/MetalPlates010_2K-JPG_Roughness.jpg",
+  "metalness": "MetalPlates010/MetalPlates010_2K-JPG_Metalness.jpg",
+  "occlusion": "MetalPlates010/MetalPlates010_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tile": 192,
+  "cubemap": "cubemaps/ore_iron_e",
+  "reflection": 0.5
+}

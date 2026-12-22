@@ -1,0 +1,12 @@
+{
+  "imports": [
+    {"model": "gothic_statue/gothic_statue_2k.gltf", "skin": "GoldWorn", "height": 150, "at": [0, 0, 40], "triangles": 9000, "bake": {"size": 2048}, "fallback": "clutter/statues/statuedibella"}
+  ],
+  "turned": [
+    {"profile": [[0, 0], [66.0, 0], [66.0, 8], [0, 8]], "skin": "MarbleBlack", "sides": 4, "flat": true},
+    {"profile": [[0, 0], [61.0, 0], [61.0, 26], [0, 26]], "skin": "MarbleWhite", "sides": 4, "flat": true, "at": [0, 0, 8]},
+    {"profile": [[0, 0], [65.0, 0], [65.0, 6], [0, 6]], "skin": "MarbleBlack", "sides": 4, "flat": true, "at": [0, 0, 34]}
+  ],
+  "hulls": 5,
+  "material": "Stone"
+}
