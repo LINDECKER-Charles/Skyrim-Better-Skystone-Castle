@@ -1,12 +1,14 @@
 using System.Text.RegularExpressions;
-using CastleScenery;
+using CastleWorks;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
 /// <summary>The pedestals of the collections, that the patches place: each stands whatever theme is on, once, in the one look that they all have.</summary>
-/// <remarks>The statics of the dresses that the themes had until 2026-12-22 keep their numbers, and nothing may place them. On a draft of the works, what
+/// <remarks>Each follows the marker of the walls of the hall, <see cref="Supports.MarkerName"/>. A save made while a theme dressed these walls holds the
+/// pedestals as disabled: without their enable parent, nothing turns them on again and they are lost for that player. The marker itself comes on when the
+/// save loads. The statics of the dresses that the themes had until 2026-12-22 keep their numbers, and nothing may place them. On a draft of the works, what
 /// <c>tools/supports.ps1</c> is about to put right is only noted.</remarks>
 static partial class SupportChecks
 {
@@ -17,6 +19,7 @@ static partial class SupportChecks
     public static void Run(PluginSet plugins, bool draft, Report report)
     {
         Action<string> mend = draft ? report.Note : report.Problem;
+        var marker = FormKey.Factory(Supports.Marker);
         var statics = plugins.Main.Statics.Select(s => (s.FormKey, Name: PedestalName().Match(s.EditorID ?? ""))).Where(s => s.Name.Success).ToDictionary(s => s.FormKey, s => s.Name.Groups[1].Value);
         foreach (var patch in plugins.Ours.Where(m => m != plugins.Main))
         {
@@ -28,8 +31,12 @@ static partial class SupportChecks
                 else
                 {
                     standing.Add(pedestal);
-                    if (pedestal.EnableParent != null || ThemeContext.IsHidden(pedestal)) mend($"{pedestal} does not always show, its piece would float: run tools/supports.ps1");
+                    if (ThemeContext.IsHidden(pedestal)) report.Problem($"{pedestal} is disabled, its piece would float");
+                    if (pedestal.EnableParent is not { } parent || parent.Reference.FormKey != marker || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent))
+                        mend($"{pedestal} does not follow {Supports.MarkerName} [{marker}]: a save that holds it as disabled would hide it for ever. Run tools/supports.ps1");
                 }
+            if (standing.Count > 0 && (!plugins.Records.TryGetValue(marker, out var walls) || walls.EditorID != Supports.MarkerName))
+                report.Problem($"{patch.ModKey}: its pedestals follow {marker}, which is not {Supports.MarkerName}");
             foreach (var twins in standing.GroupBy(Spot).Where(g => g.Count() > 1)) report.Problem($"{twins.First()} stands {twins.Count()} times in one place");
         }
     }

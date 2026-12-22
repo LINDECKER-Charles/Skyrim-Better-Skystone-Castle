@@ -3,8 +3,9 @@
     Leaves one pedestal under each piece of the collection patches, the same in every decoration theme, in plugins/.
 
 .DESCRIPTION
-    The patches used to hold one copy of each pedestal per theme, and markers that showed one of them at a time. This takes the copies out and lets
-    the pedestals stand by themselves. Run it before tools/build.ps1.
+    The patches used to hold one copy of each pedestal per theme, and markers that showed one of them at a time. This takes the copies out.
+    The pedestals that stay follow the marker of the walls of the hall, BSC_Shell_CollectionHall, and get it back when it is missing: a save made
+    under a theme holds them as disabled, and only that marker turns them on again. Run it before tools/build.ps1.
 
     The last line tells how many pedestals stand. It fails when it finds none, or understands fewer than the text of a patch names.
 

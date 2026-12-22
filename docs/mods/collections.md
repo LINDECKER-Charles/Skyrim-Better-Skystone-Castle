@@ -88,6 +88,8 @@ pedestals of Hearthfire as the game has them, stone panels in a wooden frame. A 
 needs that master and all collections stand on the same stone. A patch needs the main plugin of the same release: with an older one its pedestals
 are missing. They are the same in every decoration theme. Until 2026-12-22 each theme had its own copies, on `0F0102` to `0F0107`: these numbers stay
 in the plugin, and nothing places them any more. `tools/supports.ps1` takes such copies out of the text of the patches, and `tools/test.ps1` reports any that is left.
+Each pedestal keeps `BSC_Shell_CollectionHall` (`021438`) as its enable parent: a save made under a theme holds it as disabled, and only that marker shows it again.
+**After adding a pedestal in the Creation Kit, synchronize the patch, then run `tools/supports.ps1`**, which gives it the marker.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
