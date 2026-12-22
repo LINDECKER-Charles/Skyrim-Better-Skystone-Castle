@@ -746,10 +746,8 @@
         {"zones": ["PrivateChambers"], "palettes": ["Azure", "Palace"]}
       ],
       "pieces": [
-        {"key": "privateChambersCeiling11", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling1.nif", "at": [6748.0, 2777.0, 898.0], "turn": [0.0, 0.0, 90.0], "scale": 0.95},
-        {"key": "privateChambersCeiling21", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling2.nif", "at": [7260.0, 2777.0, 898.0], "turn": [0.0, 0.0, 90.0], "scale": 0.95},
-        {"key": "privateChambersCeiling31", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling3.nif", "at": [6748.0, 2266.0, 898.0], "turn": [0.0, 0.0, 90.0], "scale": 0.95},
-        {"key": "privateChambersCeiling41", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling4.nif", "at": [7260.0, 1754.0, 898.0], "turn": [0.0, 0.0, 90.0], "scale": 0.95},
+        {"key": "privateChambersCeiling11", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling1.nif", "at": [7010.0, 2497.0, 898.0], "turn": [0.0, 0.0, 180.0], "scale": 0.95},
+        {"key": "privateChambersCeiling21", "cell": "00Skystone", "base": "BSC\\Imperial\\Ceiling2.nif", "at": [7010.0, 1953.0, 898.0], "turn": [0.0, 0.0, 180.0], "scale": 0.95},
         {"key": "privateChambersWindowTall3", "cell": "00Skystone", "base": "BSC\\Imperial\\WindowTall.nif", "at": [7995, 1190, 340], "turn": [0.0, 0.0, 90.0], "scale": 0.6},
         {"key": "companyHallTapestry", "cell": "00Skystone", "base": "BSC\\Imperial\\TapestryAeneas7.nif", "at": [6515, 2005, -212], "turn": [0, 0, 90], "scale": 0.95}
       ],
