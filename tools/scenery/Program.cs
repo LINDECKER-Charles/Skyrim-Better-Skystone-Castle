@@ -1,4 +1,6 @@
 using System.Numerics;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Skyrim;
 
 namespace CastleScenery;
@@ -94,7 +96,7 @@ static class SceneryProgram
     }
 
     /// textures <plugins in load order, ours last> [--versions <other copies of the masters>]: the alternate textures of our records name the
-    /// shapes their number stands for, and the files of our texture sets are there
+    /// shapes their number stands for, the files of our texture sets are there, and every shape of a glass piece can turn to glass, or is hidden
     static int Textures(string[] args)
     {
         var (plugins, versions) = SplitVersions(args);
@@ -110,7 +112,21 @@ static class SceneryProgram
         foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
         foreach (var problem in problems) Console.WriteLine($"PROBLEM {problem}");
         Console.WriteLine($"textures: {result.Checked} model(s) and {sets.Sum(s => s.Checked)} texture set(s) checked, {result.Skipped.Count} skipped, {problems.Count} problem(s)");
-        return problems.Count == 0 ? 0 : 1;
+        return Glass(ours, plugins, files) + problems.Count == 0 ? 0 : 1;
+    }
+
+    /// <returns>Number of problems: shapes of the glass pieces that would stay opaque.</returns>
+    static int Glass(IReadOnlyList<ISkyrimModGetter> ours, string[] plugins, GameFiles files)
+    {
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var known = new Dictionary<string, IReadOnlyList<GlassShapes.Node>>();
+        var result = GlassCheck.Run(ours, key => mods.TryResolve<ISkyrimMajorRecordGetter>(key, out var record) ? record : null,
+            path => known.TryGetValue(path, out var nodes) ? nodes : known[path] = files.Read(path) is { } bytes ? GlassShapes.Read(bytes) : null);
+        foreach (var note in result.Notes) Console.WriteLine($"  {note}");
+        foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
+        foreach (var problem in result.Problems) Console.WriteLine($"PROBLEM {problem}");
+        Console.WriteLine($"glass: {result.Pieces} piece(s) checked, {result.Hidden} shape(s) hidden, {result.Accepted} left opaque on purpose, {result.Problems.Count} problem(s)");
+        return result.Problems.Count;
     }
 
     /// shells <layouts/shells.json> <plugins in load order, ours last> [--versions <other copies of the masters>]: writes again the shapes of every

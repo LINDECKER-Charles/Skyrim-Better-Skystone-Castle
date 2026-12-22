@@ -1,0 +1,11 @@
+{
+  "flats": [
+    {
+      "corners": [[-8, 0, -8], [8, 0, -8], [0, 0, 8]],
+      "texture": "effects/icespellbacklight",
+      "normals": "clutter/plainglasstile01_n",
+      "tile": 16,
+      "glass": { "opacity": 0.42, "reflection": "cubemaps/shinyglass_e", "repeat": 3.438775 }
+    }
+  ]
+}

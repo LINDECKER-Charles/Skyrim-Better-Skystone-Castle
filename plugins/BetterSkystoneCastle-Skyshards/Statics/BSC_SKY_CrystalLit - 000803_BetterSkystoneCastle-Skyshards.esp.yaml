@@ -1,8 +1,0 @@
-FormKey: 000803:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_CrystalLit
-ObjectBounds:
-  First: -50, -45, -7
-  Second: 49, 39, 47
-Model:
-  File: Clutter\Blackreach\BlackreachCrystalS02.nif
-Unused: 0x000000

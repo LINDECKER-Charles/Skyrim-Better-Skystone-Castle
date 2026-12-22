@@ -1,0 +1,29 @@
+FormKey: 001043:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalThePale
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 09F270:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -71, -53, -50
+  Second: 71, 53, 300
+Name:
+  TargetLanguage: English
+  Value: Dawnstar
+Model:
+  File: BSC\Sky\CapitalThePale.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

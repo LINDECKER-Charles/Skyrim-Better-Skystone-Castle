@@ -10,7 +10,11 @@ Function Use()
 	If !Element
 	ElseIf Element.IsOwned()
 		AlreadyOwned.Show()
-	ElseIf Element.Propose()
-		ChangedMessage.Show()
+	Else
+		Bool IsBought = Element.Propose()
+		BSC_Showroom.Changed() ; bought or on trial, the glass of the stand gives way to the real thing
+		If IsBought
+			ChangedMessage.Show()
+		EndIf
 	EndIf
 EndFunction

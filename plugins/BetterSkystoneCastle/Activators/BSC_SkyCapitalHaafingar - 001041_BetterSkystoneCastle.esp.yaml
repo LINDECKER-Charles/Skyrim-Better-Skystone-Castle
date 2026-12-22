@@ -1,0 +1,29 @@
+FormKey: 001041:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalHaafingar
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0B09FF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -62, -53, -50
+  Second: 62, 53, 323
+Name:
+  TargetLanguage: English
+  Value: Solitude
+Model:
+  File: BSC\Sky\CapitalHaafingar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

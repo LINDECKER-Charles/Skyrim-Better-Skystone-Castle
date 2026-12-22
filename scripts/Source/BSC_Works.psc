@@ -16,58 +16,167 @@ BSC_Works Function Get() Global
 	Return Game.GetFormFromFile(0x02033E, BSC_Hall.PluginName()) as BSC_Works
 EndFunction
 
+; None of these relies on an initial value: a save made before they existed starts them all at 0 or False.
+Bool Busy
+Bool Again
+Bool Everything ; the next pass applies every purchase, not only the ones that do not look as they should
+Bool Asked      ; the player waits for the next pass: it says how far it is
+
+; Number of times a game was loaded: what a script remembers of the state of a room only holds within one of them.
+Int Property Session = 0 Auto Hidden
+
 ; References of a plugin that has just been added to a save may not have their scripts yet: the first pass waits.
 Event OnInit()
-	ApplySoon(1.0)
+	Everything = True
+	RegisterForSingleUpdate(1.0)
 EndEvent
 
 Event OnUpdate()
 	Apply()
 EndEvent
 
-; Updates only run once the game is unpaused, so a menu never waits for the whole castle.
+; For what the player asked. Updates only run once the game is unpaused, so a menu never waits for the whole castle.
 Function ApplySoon(Float afDelay = 0.1)
+	Asked = True
 	RegisterForSingleUpdate(afDelay)
 EndFunction
 
-; Asked when a game is loaded.
+; What was asked waits for the menu to close.
+Bool Function IsWaiting()
+	Return Asked
+EndFunction
+
+; Asked when a game is loaded. A save made in the middle of Apply may come back without its running call: Busy would then stay set for good.
 Function Loaded()
+	Busy = False
+	Again = False
+	Everything = True
+	Session += 1
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.Loaded()
 	EndIf
-	ApplySoon(1.0)
+	RegisterForSingleUpdate(1.0)
 EndFunction
 
+; One pass at a time: a request that comes during a pass is taken by that pass, which goes round again.
 Function Apply()
-	ApplyAll(Sections)
-	ApplyAll(Merchants)
-	; The decoration themes have their own controller: a save made before it existed finds it by FormID.
+	Again = True
+	If Busy
+		Return
+	EndIf
+	Busy = True
+	While Again
+		Again = False
+		Bool Full = Everything
+		Bool Signed = Asked
+		Everything = False
+		Asked = False
+		Pass(Full, Signed)
+	EndWhile
+	Busy = False
+EndFunction
+
+; abFull also repairs what no purchase looks at, such as the packages of the people.
+Function Pass(Bool abFull, Bool abSigned)
+	BSC_Purchase[] Waiting = new BSC_Purchase[128]
+	Int Count = CollectAll(Waiting, abFull)
+	BSC_Progress Sign
+	If abSigned
+		Sign = BSC_Progress.Get()
+	EndIf
+	; Open around everything: the themes count their own steps in the same sign, and darken the screen when they have much to change.
+	If Sign
+		Sign.Begin("Works in the castle", Count, False)
+	EndIf
+
+	; First, because it is what the player looks at. The decoration themes have their own controller: a save made before it existed finds it by FormID.
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.Apply()
 	EndIf
+	StartQuests()
+	Int Index = 0
+	While Index < Count
+		Waiting[Index].Apply()
+		If Sign
+			Sign.Step()
+		EndIf
+		Index += 1
+	EndWhile
+	ApplyRooms(abFull)
+	BringBackHorse()
 
-	; A quest that starts with the game does not always start in a save made before it existed.
+	If Sign
+		Sign.Finish()
+	EndIf
+EndFunction
+
+; A quest that starts with the game does not always start in a save made before it existed.
+Function StartQuests()
 	If !Household.IsRunning()
 		Household.Start()
 	EndIf
-	ApplyAll(Household.Staff)
-	ApplyTableService()
-	Household.ApplyRooms()
-	BringBackHorse()
-EndFunction
-
-; Its waitresses again: the household of a save made before them does not list the new one.
-Function ApplyTableService()
 	BSC_TableService Service = BSC_TableService.Get()
-	If !Service
-		Return
-	EndIf
-	If !Service.IsRunning()
+	If Service && !Service.IsRunning()
 		Service.Start()
 	EndIf
-	ApplyAll(Service.Staff)
+	; Undresses the player in the bath, and frees whoever left one without their clothes.
+	BSC_Bather.Wake()
+EndFunction
+
+; Every purchase but the elements of the themes. Returns how many there are to apply.
+Int Function CollectAll(BSC_Purchase[] akWaiting, Bool abFull)
+	Int Count = Collect(Sections, akWaiting, 0, abFull)
+	FormList Later = BSC_Additions.LaterPurchases()
+	If Later
+		Int Index = 0
+		While Index < Later.GetSize()
+			Count = Add(Later.GetAt(Index) as BSC_Purchase, akWaiting, Count, abFull)
+			Index += 1
+		EndWhile
+	EndIf
+	Count = Collect(Merchants, akWaiting, Count, abFull)
+	Count = Collect(Household.Staff, akWaiting, Count, abFull)
+	; The household of a save made before the table service does not list its new waitress.
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		Count = Collect(Service.Staff, akWaiting, Count, abFull)
+	EndIf
+	Return Count
+EndFunction
+
+Int Function Collect(BSC_Purchase[] akPurchases, BSC_Purchase[] akWaiting, Int aiCount, Bool abFull)
+	Int Index = 0
+	While Index < akPurchases.Length
+		aiCount = Add(akPurchases[Index], akWaiting, aiCount, abFull)
+		Index += 1
+	EndWhile
+	Return aiCount
+EndFunction
+
+; Whether it is up to date is read from the castle itself, never remembered: a purchase is also applied from its boards or its contract, without
+; going through here.
+Int Function Add(BSC_Purchase akPurchase, BSC_Purchase[] akWaiting, Int aiCount, Bool abFull)
+	If !akPurchase || aiCount >= akWaiting.Length || akWaiting.Find(akPurchase) >= 0
+		Return aiCount
+	ElseIf !abFull && akPurchase.IsUpToDate()
+		Return aiCount
+	EndIf
+	akWaiting[aiCount] = akPurchase
+	Return aiCount + 1
+EndFunction
+
+; The key of a room hangs while nobody lives there. A guest chosen at the board is already there: only a room emptied from elsewhere waits.
+Function ApplyRooms(Bool abFull)
+	Int Index = Household.Rooms.Length
+	While Index > 0
+		Index -= 1
+		BSC_GuestRoom Room = Household.Rooms[Index]
+		If abFull || Room.HangingKey.IsDisabled() == (Room.Current() < 0)
+			Room.Apply()
+		EndIf
+	EndWhile
 EndFunction
 
 ; The switch that could turn it off in an earlier save is gone.
@@ -75,14 +184,6 @@ Function BringBackHorse()
 	If FormerSwitch && FormerSwitch.IsDisabled()
 		FormerSwitch.EnableNoWait()
 	EndIf
-EndFunction
-
-Function ApplyAll(BSC_Purchase[] akPurchases)
-	Int Index = akPurchases.Length
-	While Index > 0
-		Index -= 1
-		akPurchases[Index].Apply()
-	EndWhile
 EndFunction
 
 Function BuildAll()
@@ -102,7 +203,7 @@ Function StartOver()
 EndFunction
 
 Function SetAllOwned(Bool abOwned)
-	SetOwned(Sections, abOwned)
+	SetSectionsOwned(abOwned)
 	SetOwned(Merchants, abOwned)
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
@@ -115,16 +216,34 @@ Function SetAllOwned(Bool abOwned)
 	EndIf
 EndFunction
 
-; What is taken back also forgets what the player chose for it.
+Function SetSectionsOwned(Bool abOwned)
+	SetOwned(Sections, abOwned)
+	FormList Later = BSC_Additions.LaterPurchases()
+	Int Index = 0
+	If Later
+		Index = Later.GetSize()
+	EndIf
+	While Index > 0
+		Index -= 1
+		SetOneOwned(Later.GetAt(Index) as BSC_Purchase, abOwned)
+	EndWhile
+EndFunction
+
 Function SetOwned(BSC_Purchase[] akPurchases, Bool abOwned)
 	Household.Settle()
 	Int Index = akPurchases.Length
 	While Index > 0
 		Index -= 1
-		If abOwned
-			akPurchases[Index].SetOwned(True)
-		Else
-			akPurchases[Index].StartOver()
-		EndIf
+		SetOneOwned(akPurchases[Index], abOwned)
 	EndWhile
+EndFunction
+
+; What is taken back also forgets what the player chose for it.
+Function SetOneOwned(BSC_Purchase akPurchase, Bool abOwned)
+	If !akPurchase
+	ElseIf abOwned
+		akPurchase.SetOwned(True)
+	Else
+		akPurchase.StartOver()
+	EndIf
 EndFunction

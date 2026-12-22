@@ -61,7 +61,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_controller_that_its_script_would_not_find()
     {
-        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 1));
+        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFF));
         themes.Remove(themes.Controller);
         themes.Castle.Hall.Persistent.Add(moved);
         Finds("is not where BSC_DecorThemes.Get() looks for it");
@@ -660,8 +660,132 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_sample_that_follows_something_else()
     {
-        Follow(themes.Dragon.Sample, themes.Dragon.Marker);
-        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeHuntersDragonMarker rather than its showroom set");
+        Follow(themes.Dragon.Sample, themes.Court.Marker);
+        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeImperialCourtMarker rather than its showroom set or an element of the theme");
+    }
+
+    [Fact]
+    public void A_showroom_without_its_controller()
+    {
+        themes.Glazier.VirtualMachineAdapter = null;
+        Finds("0 references carry BSC_Showroom, not one");
+    }
+
+    [Fact]
+    public void A_controller_of_the_showroom_that_can_be_hidden()
+    {
+        Follow(themes.Glazier, themes.Hunters.Set);
+        Finds($"{themes.Glazier} must be persistent, always enabled and in the showroom");
+    }
+
+    [Fact]
+    public void A_stand_without_a_spot_for_the_sign_of_a_trial()
+    {
+        themes.Spots.Items.RemoveAt(1);
+        Finds("the sign of a trial has 1 spots in the showroom for 2 stands");
+    }
+
+    [Fact]
+    public void A_sign_of_a_trial_that_is_always_there()
+    {
+        themes.TrialSign.MajorRecordFlagsRaw = 0x400;
+        Finds("the sign of a trial must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_theme_without_a_list_of_its_glass()
+    {
+        themes.Casts.Items.RemoveAt(1);
+        Finds("the controller of the showroom lists the glass of 1 themes, not of 2");
+    }
+
+    [Fact]
+    public void An_element_without_its_glass_marker()
+    {
+        themes.List(themes.Casts.Items[0].FormKey).Items.RemoveAt(1);
+        Finds("theme Hunters has 1 glass markers for 2 elements");
+    }
+
+    [Fact]
+    public void Two_elements_with_one_glass_marker()
+    {
+        var list = themes.List(themes.Casts.Items[0].FormKey);
+        Fill(list, themes.Dragon.GlassMarker.FormKey, themes.Dragon.GlassMarker.FormKey);
+        Finds("two elements of theme Hunters share the glass marker BSC_ThemeHuntersDragonGlassMarker");
+    }
+
+    /// <summary>The glass of the three themes stands on the same stands: all of it starts off.</summary>
+    [Fact]
+    public void A_glass_marker_that_starts_on()
+    {
+        themes.Dragon.GlassMarker.MajorRecordFlagsRaw = 0x400;
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_glass_marker_that_the_controller_of_the_themes_applies()
+    {
+        Add(themes.Markers, themes.Dragon.GlassMarker.FormKey);
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_that_stays_stone()
+    {
+        themes.Dragon.Glass[1].VirtualMachineAdapter = null;
+        Finds($"{themes.Dragon.Glass[1]} would stay stone");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_in_its_own_colours()
+    {
+        themes.Dragon.Glass[1].Base.SetTo(themes.Bones);
+        Finds($"{themes.Dragon.Glass[1]} does not wear BSC_CastStone from end to end");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_without_its_real_piece()
+    {
+        themes.Dragon.Glass[1].Placement.Position += new P3Float(0, 5, 0);
+        Finds($"{themes.Dragon.Glass[1]} is glass of nothing");
+    }
+
+    [Fact]
+    public void A_poor_stand()
+    {
+        foreach (var piece in themes.Dragon.Glass.Skip(1)) themes.Remove(piece);
+        Finds("the stand of Hunters.Dragon looks empty: 4 pieces and 1 of glass");
+    }
+
+    [Fact]
+    public void A_piece_on_a_stand_that_the_player_could_use()
+    {
+        themes.Dragon.Pile[2].Base.SetTo(themes.Chair);
+        Finds($"{themes.Dragon.Pile[2]} is on the stand of Hunters.Dragon but its base is no static, light or tree");
+    }
+
+    [Fact]
+    public void Too_much_glass()
+    {
+        for (int i = 0; i <= StandChecks.MostGlass; i++) More(themes.Dragon.Glass[0], $"showroom:Dragon:more:{i}");
+        Finds($"theme Hunters has {StandChecks.MostGlass + 9} pieces of glass in the showroom, more than {StandChecks.MostGlass}");
+    }
+
+    [Fact]
+    public void Too_many_references_and_lights_in_the_showroom()
+    {
+        for (int i = 0; i <= StandChecks.MostLights; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:light:{i}").Base.SetTo(themes.WarmLight);
+        Finds($"theme Hunters has {StandChecks.MostLights + 1} lights in the showroom, more than {StandChecks.MostLights}");
+        for (int i = 0; i < StandChecks.MostReferences; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:more:{i}");
+        Finds("references in the showroom, more than 600");
+    }
+
+    PlacedObject More(PlacedObject piece, string key)
+    {
+        var more = themes.Place(themes.Showroom, themes.ThemeId("Hunters", key), piece.Base.FormKey, piece.Placement.Position);
+        more.EnableParent = piece.EnableParent.DeepCopy();
+        more.VirtualMachineAdapter = piece.VirtualMachineAdapter?.DeepCopy();
+        return more;
     }
 
     // ---- 12. Selector
@@ -706,7 +830,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_record_among_the_looked_up_that_no_script_looks_up()
     {
-        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 4), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
+        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFFF), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
         themes.Main.Globals.Add(stray);
         Finds($"{stray} lies among the FormIDs that scripts look up, from 0F0000, but no script looks it up");
     }
@@ -915,6 +1039,20 @@ public class MiniThemeAuditTests
     {
         Disable(themes.DressFloor().Copy);
         Finds("a wall of ThroneRoom, and shows no copy of it");
+    }
+
+    /// <summary>The bare floor has its witness on the same spot: two copies would pass, three do not.</summary>
+    [Fact]
+    public void A_floor_copied_more_often_than_it_stands()
+    {
+        var floor = themes.DressFloor();
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("copies of one wall"));
+        foreach (uint id in new uint[] { 0x030F00, 0x030F01 })
+        {
+            var more = floor.Copy.Duplicate(new FormKey(themes.Main.ModKey, id));
+            themes.KeepOverride.Temporary.Add(more);
+        }
+        Finds("shows 3 copies of one wall of ThroneRoom");
     }
 
     [Fact]

@@ -1,0 +1,38 @@
+FormKey: 000C3A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_TravelEastmarch11
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_ShardTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbsorbedShards
+      Object: 00080A:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 000CA6:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotFoundMessage
+      Object: 000BE0:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shard
+      Object: 000940:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -30, -114
+  Second: 30, 30, 30
+Name:
+  TargetLanguage: English
+  Value: Skyshard near Refugees' Rest
+Model:
+  File: BSC\Sky\ShardEastmarch.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

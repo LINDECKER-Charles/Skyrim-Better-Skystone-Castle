@@ -104,21 +104,13 @@ sealed class ServiceWriter
 
     static FormKey Plate(string id) => FormKey.Factory(id + ":SkystoneCastle.esp");
 
-    /// The bath of the castle (LA_SS_Pool), and its water as wide and long as the trigger 6EC954 of the castle. It goes from the bottom of the pool
-    /// to under the surface (-260), so that walking on the floor (-256) or sitting on the ledges (-247) does not count as a bath.
-    static readonly FormKey Pool = FormKey.Factory("938EE8:SkystoneCastle.esp");
-    static readonly P3Float PoolMiddle = new(-1, -3660, -357.5f), PoolWater = new(1496, 784, 175);
-
     /// The towel, or stepping into the water.
     void WriteBaths()
     {
         var towel = Place(new("DiningHall", "bath", "Towel", "Bathe", "BSC_Refreshment") { Hours = 24, NotYet = "Another bath would do me no good yet. Hours left: %.0f." },
             Scripts.Of("Benefit", goods.Potion("Bath", "Hot Bath", Services.Bath, null)),
             Scripts.Of("DoneMessage", plugin.Message("BSC_Bathed", "The hot water washes away dirt, weariness and disease.")));
-        var water = plugin.BoxActivator("bathWater", "BSC_BathWater", null, null, PoolWater);
-        var box = plugin.PlaceBox(rooms.CellOf("DiningHall"), "DiningHall:bathWater", water, PoolMiddle, PoolWater, 0, BoxLayer.Enter);
-        box.EnableParent = PluginBuilder.Follow(Pool);
-        box.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel));
+        new BathWriter(plugin, rooms).Write(towel);
     }
 
     // ---- Lessons

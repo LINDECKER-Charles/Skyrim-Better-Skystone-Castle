@@ -27,11 +27,13 @@ static class ExteriorChecks
     {
         var zones = Layout.Zones();
         int pieces = 0, far = 0;
-        foreach (var world in plugins.Ours.SelectMany(m => m.Worldspaces))
+        foreach (var (mod, world) in plugins.Ours.SelectMany(m => m.Worldspaces.Select(w => (m, w))))
         {
             if (world.FormKey != World)
             {
-                report.Problem($"{world}: our plugins only add to the world of Skyrim");
+                // The arrivals of the observatory: SkyTravelChecks judges them, and that the patch repeats the world as it was.
+                if (mod == plugins.Main || world.EnumerateMajorRecords<IPlacedGetter>().Any(p => !IsArrival(p)))
+                    report.Problem($"{world}: our plugins only add to the world of Skyrim, and a patch its arrivals to the others");
                 continue;
             }
             foreach (var cell in world.EnumerateMajorRecords<ICellGetter>())
@@ -51,6 +53,8 @@ static class ExteriorChecks
         }
         report.Note($"{pieces} references outside, {far} drawn from afar");
     }
+
+    static bool IsArrival(IPlacedGetter placed) => placed is IPlacedObjectGetter piece && piece.Base.FormKey == SkyTravelChecks.Heading;
 
     static void CheckPlace(PluginSet plugins, Zones zones, ICellGetter cell, IPlacedGetter placed, Report report)
     {

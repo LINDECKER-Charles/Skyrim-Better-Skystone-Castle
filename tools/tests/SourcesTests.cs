@@ -63,6 +63,25 @@ public sealed class SourcesTests : IDisposable
     }
 
     [Fact]
+    public void A_picture_of_our_own_needs_no_source_and_no_credit()
+    {
+        string folder = Directory.CreateTempSubdirectory("bsc-pictures").FullName;
+        try
+        {
+            File.WriteAllBytes(Path.Combine(folder, "Sky.png"), [1, 2, 3]);
+            var sources = new Sources(new Dictionary<string, Source>(), null, folder);
+            Assert.True(sources.Has("pictures/Sky.png"));
+            Assert.Equal(new byte[] { 1, 2, 3 }, sources.Read("pictures/Sky.png"));
+            Assert.Equal(64, sources.HashOf("pictures/Sky.png").Length);
+            Assert.Empty(sources.UsedBy(["pictures/Sky.png"]));
+            Assert.Throws<InvalidOperationException>(() => sources.Has("pictures/Night.png"));
+            Assert.Throws<InvalidOperationException>(() => sources.Has("pictures/../Sky.png"));
+            Assert.Throws<InvalidOperationException>(() => Of(MiniAssets.Sample, "pictures"));
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+
+    [Fact]
     public void Credits_name_the_work_its_author_its_licence_and_its_page()
     {
         string text = Sources.Credits([KeyValuePair.Create("Sky", MiniAssets.Sample with { Title = "Sky | Night", Licence = "CC-BY-4.0" })]);

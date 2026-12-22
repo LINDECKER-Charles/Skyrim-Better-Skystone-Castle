@@ -41,6 +41,7 @@
     Checks the alternate textures of our records instead of the rooms: the number of each one must be the one of the shape it names, in
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
+    Also checks that every shape of the pieces that turn to glass can do so, or is hidden.
 
 .PARAMETER Solids
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works

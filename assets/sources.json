@@ -1,4 +1,29 @@
 {
+  "AntlerChandelier": {
+    "title": "Large_Antler_Chandelier_FBX",
+    "author": "GetDeadEntertainment",
+    "licence": "CC-BY-4.0",
+    "page": "https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb",
+    "credit": "\"Large_Antler_Chandelier_FBX\" by GetDeadEntertainment (https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb), CC BY 4.0; converted and reduced for this mod.",
+    "manual": "the site asks for an account",
+    "note": "The credit has to be shown wherever the mod is shared.",
+    "files": [
+      { "path": "scene.gltf", "sha256": "79491759d6b2dd0c939276d58b8ac8ed26329f4115366343400f90101aa231a6" },
+      { "path": "scene.bin", "sha256": "9985ee5923a7488c49009383ec5f345b0832d00b62463a1182c900e1803292bd" },
+      { "path": "textures/Candle01_baseColor.png", "sha256": "3660cd0133f036852a97cf849edbafddbf261aa35a83aa71562923f91b39ca87" },
+      { "path": "textures/Candle01_metallicRoughness.png", "sha256": "6689182309210d58a347a44f3154d0f75666e7b2f9adbcb8ff9ed8a3a1692df6" },
+      { "path": "textures/Candle01_normal.png", "sha256": "9e5cc82fc779214562fc78eaab09f54c0d5d1740a5b7bcf28842d7f33196c5f8" },
+      { "path": "textures/chain_wood2_baseColor.png", "sha256": "49aa6bcb1c1fec21186192c7d0aac1640b30673e9d84b76667cb4905001d302c" },
+      { "path": "textures/chain_wood2_metallicRoughness.png", "sha256": "3bb875c847230f856867302e8d6e91f7f5edac90b44d2f9ab5ab3952f20eb960" },
+      { "path": "textures/chain_wood2_normal.png", "sha256": "61cd2dd93cf49523894d535c335a1d63443b34969af3edfc993f6c27bf7ee796" },
+      { "path": "textures/Horns_top_Bottom2_baseColor.png", "sha256": "ec8dbff4a5cd5832f804f752fb86db140efe633257243cf5d0ebf0481f56c3d5" },
+      { "path": "textures/Horns_top_Bottom2_metallicRoughness.png", "sha256": "9267a7cf2ade34745fe6959126517a259f2a8906c11f845dcfbe0cdf2a4f13bb" },
+      { "path": "textures/Horns_top_Bottom2_normal.png", "sha256": "dee3fb2f44cc216b01d9ff16f3e2cae02a08c67981f9953c364fe2fabd52d35d" },
+      { "path": "textures/wood_baseColor.png", "sha256": "d27a6333c4a8d03740e391c0044e05d8ccac464e28d2b28b399829746e05998e" },
+      { "path": "textures/wood_metallicRoughness.png", "sha256": "fb37f9c2eee37efc2dfdb42fb08549182e2129b9ee67e74a2b7e69aeaf7c21b2" },
+      { "path": "textures/wood_normal.png", "sha256": "20b282d9fb0fb78c6fdb136b827b66fa141b0c6fd2b1c9215b1a5b2fab5a02fd" }
+    ]
+  },
   "brass_candleholders": {
     "title": "Brass Candleholders",
     "author": "Tina",
@@ -511,6 +536,22 @@
       { "path": "dark_paneled_wood_rough_2k.jpg", "sha256": "f94c9b62f0272114f74895d12b8c3000e64f6121944c08c219a83a4940f27e5e", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_rough_2k.jpg" }
     ]
   },
+  "DragonSkull": {
+    "title": "Dragon Skull 2",
+    "author": "Jungle Jim",
+    "licence": "CC-BY-4.0",
+    "page": "https://sketchfab.com/3d-models/dragon-skull-2-ba4939ca6aad41c18b6309757d9940bd",
+    "credit": "\"Dragon Skull 2\" by Jungle Jim (https://sketchfab.com/3d-models/dragon-skull-2-ba4939ca6aad41c18b6309757d9940bd), CC BY 4.0; converted and reduced for this mod.",
+    "manual": "the site asks for an account",
+    "note": "The credit has to be shown wherever the mod is shared.",
+    "files": [
+      { "path": "scene.gltf", "sha256": "0c2f4221a4c6a9708918099d9907d89374ae82f1df10b8107d21f766d9fa8323" },
+      { "path": "scene.bin", "sha256": "c80c811ccda6051a8495835029fcf5828186b94aa875187b58a8f1acfb9f9f64" },
+      { "path": "textures/Material.001_baseColor.png", "sha256": "5b75142bea696de6421647dca0ebb496466c9195b4af1bac8292fb200b7e65ad" },
+      { "path": "textures/Material.001_metallicRoughness.png", "sha256": "811caf89760ed59fe4ae4eab2049c432431617214a78483a50298dc38f3aeda8" },
+      { "path": "textures/Material.001_normal.png", "sha256": "9f7e7eac60b9f31b9a19713b8c838d14fb612c3c1fbe0c43858d4eeca5813f03" }
+    ]
+  },
   "DurerNorthern": {
     "title": "The Northern Celestial Hemisphere",
     "author": "Albrecht Dürer",
@@ -597,7 +638,15 @@
     "credit": "Gothic-Like Structures by loafbrr (CC0)",
     "manual": "the site gives no direct link",
     "files": [
-      { "path": "GothicLikeStructures.glb", "sha256": "e0a6cfd7ac660c2398c09c47918ed737aa8cdc8e80d8d6cb0f46b0ad16a92822" }
+      { "path": "GothicLikeStructures.glb", "sha256": "e0a6cfd7ac660c2398c09c47918ed737aa8cdc8e80d8d6cb0f46b0ad16a92822" },
+      { "path": "textures/FloorBricks_B/Floor_Brick_B_Ambient Occlusion_1K.png", "sha256": "7f9f57e05b2d216706c59c0a3289cd168412dfc182bfc6cbe3ee2778421baad3" },
+      { "path": "textures/FloorBricks_B/Floor_Brick_B_Diffuse_1K.png", "sha256": "7389709ec91823ef1bead17a646f7acc34a108e463119c38e4ba1a2ab4de9e15" },
+      { "path": "textures/FloorBricks_B/Floor_Brick_B_Normal_1K.png", "sha256": "4284d495be0d2adfdb93e8004fa0c7773d87367991e2c55c2a0bd7c2f8e62fd0" },
+      { "path": "textures/FloorBricks_B/Floor_Brick_B_Roughness_1K.png", "sha256": "0ce3b5c97f01af8b9a5cecc2f296053828a4dd45a6d9d691c9c437b914ac4585" },
+      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Ambient Occlusion_1K.png", "sha256": "43d536b32593a7236524e9487ebff00bd7e99f98c0dc496766bf442828f835eb" },
+      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Diffuse_1K.png", "sha256": "9637e80fc77b05745faab16dee899932456bab3ad94e4846bb251525f01cbaea" },
+      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png", "sha256": "b215851a3c5f518fc895c2d13e1519640823a8dac72948f8b76ef9307eb0a147" },
+      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Roughness_1K.png", "sha256": "0bde2419eaf44aca9f34209c21cd864093d055893a61f4e92784aa9bd5eee500" }
     ]
   },
   "horse_statue_01": {
@@ -632,6 +681,20 @@
       { "path": "textures/kite_shield_clamps_trim_arm_2k.jpg", "sha256": "ef7267a8eda652f58f8549981d1b1f1bcfc38e83fac062a679d48a7120be7f16" },
       { "path": "textures/kite_shield_clamps_trim_diff_2k.jpg", "sha256": "b5ddcb4d88cfc52cfba99eb35aa16f8e9bae98207646b38163f701ca4c2e0bc2" },
       { "path": "textures/kite_shield_clamps_trim_nor_gl_2k.jpg", "sha256": "8a67f02d7470744edf40ca864a78b282c2d53b2f582b97e7086c40e190986e6e" }
+    ]
+  },
+  "KungsaraBench": {
+    "title": "The Kungsåra Bench",
+    "author": "Historiska (Swedish History Museum)",
+    "licence": "CC-BY-4.0",
+    "page": "https://sketchfab.com/3d-models/the-kungsara-bench-3c2b1ebcba444ec58c00dc2d89e69db6",
+    "credit": "\"The Kungsåra Bench\" by Historiska (Swedish History Museum) (https://sketchfab.com/3d-models/the-kungsara-bench-3c2b1ebcba444ec58c00dc2d89e69db6), CC BY 4.0; converted and reduced for this mod.",
+    "manual": "the site asks for an account",
+    "note": "The credit has to be shown wherever the mod is shared.",
+    "files": [
+      { "path": "scene.gltf", "sha256": "1dd704a2a9ec20174b646fbbf791a5edf27f74a90e7aa49681156e7ce7324340" },
+      { "path": "scene.bin", "sha256": "7d27fdea1a237cf9a8760eb606e6c6def3ab2a33845dd92200c6ae95ac625031" },
+      { "path": "textures/tex_u1_v1_baseColor.jpeg", "sha256": "1edc66aba85f4eacd3cac4d9910d44bb90bab68ac33955f7768f5081f1796a23" }
     ]
   },
   "Lantern": {
