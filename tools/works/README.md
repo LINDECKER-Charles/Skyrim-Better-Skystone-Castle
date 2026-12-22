@@ -18,7 +18,9 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 2. Settle the other conflicts as usual.
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
-5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\build.ps1`, then `.\tools\test.ps1`.
+5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\supports.ps1`, `.\tools\build.ps1`, then
+   `.\tools\test.ps1`. `supports.ps1` changes something only when a theme dresses the walls of the Collection Hall for the first time, or when a
+   pedestal was moved: commit the patches with the rest.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
@@ -47,6 +49,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Palettes.cs` | Which texture takes the place of which, on which model |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game in other textures or colours: the pedestals of the collections in four dresses, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
+| `Supports.cs` | The pedestals of the collection patches in the dress of each theme, for `tools/supports.ps1`: it edits the text of the patches in place, after the works have numbered the markers of the walls |
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |

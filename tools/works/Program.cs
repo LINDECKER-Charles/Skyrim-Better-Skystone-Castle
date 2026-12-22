@@ -7,11 +7,14 @@ using Mutagen.Bethesda.Skyrim;
 // Called by tools/works.ps1.
 //   apply <game Data> <castle plugin> <plugin> <output> <FormKeys file> [--replace]
 //     The FormKeys of the themes are read from and written to the folder formkeys next to that file.
+//   supports <FormKeys file> <folder of the text of the plugins>
+//     Called by tools/supports.ps1: the pedestals of the collection patches in the dress of each theme.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
 try
 {
+    if (args[0] == "supports") return Supports.Run(args[1], args[2]);
     var masters = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm" }
         .Select(name => Path.Combine(args[1], name)).Append(args[2]).Select(Open).ToList();
     return args[0] switch
