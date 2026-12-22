@@ -40,6 +40,7 @@ static class SceneryProgram
             var rooms = Enumerable.Range(0, reader.Styles).Select(s => (int?)s).Prepend(null).Select(s => reader.Read(cell, s, withBoxes: true)).ToList();
             var arrivals = reader.Arrivals(cell);
             found.UnionWith(ReachCheck.Problems(rooms[0], rooms[1], arrivals, layers));
+            found.UnionWith(new SealCheck(rooms[1], new ReachCheck(rooms[1], layers: layers).Standing(arrivals)).Problems());
             var accepted = new PlacementCheck(rooms[1], reviews).Accepted(rooms.Skip(2).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position));
             foreach (var pieces in rooms) found.UnionWith(new PlacementCheck(pieces, reviews).Problems(known, accepted));
             foreach (var problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");

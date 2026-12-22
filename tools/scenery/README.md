@@ -25,6 +25,7 @@ A style that takes the place of a piece of the castle may hang where that piece 
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
+| leaves a gap | A door that does not close its opening: looking past its edges, the eye lands more than 12 units behind its back, or on nothing |
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
 What a new game keeps behind the boards of a section only has to be reached once everything is bought.
@@ -51,6 +52,12 @@ An activator without a model is a box that only the Creation Kit draws: the page
 them as boxes on the collision layer of their reference (XTRI; without one, a trigger, that the crosshair goes through). One of ours with a name must be
 reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no front: they
 are left out of the placement and overlap checks and need no line in `models.json`. Spheres and planes are left out. The navmesh tool does not read them.
+
+### Doors
+
+Each door of ours is looked at from where the player stands one to three metres away, on either side, facing it rather than grazing it: the eye aims
+4 units past its sides and its top. A door that sits in a doorway lands on the frame or the wall right beside it. A door that stands in front of a wall
+shows the gap behind it, and the eye lands that far behind its back. The way through a door is the thinnest side of its model.
 
 ## Placing a model that is new here
 
