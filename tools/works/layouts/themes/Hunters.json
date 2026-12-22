@@ -491,7 +491,9 @@
         {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["024F20:Skyrim.esm"]], "scale": 1.428, "lift": -60}
       ],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "companyAntlers", "cell": "00Skystone", "base": "BSC\\Hunters\\AntlerChandelier.nif", "at": [6109, 1765, 186]}
+      ],
       "sample": [
         {"key": "horn", "base": "01F249:Skyrim.esm", "at": [-80, -20, 0], "turn": [0, 0, 0], "scale": 1}
       ]
@@ -719,7 +721,7 @@
       "key": "Shields",
       "title": "Shields of the Companions",
       "price": 1500,
-      "text": "Round shields of the Companions between the banners of the entrance corridor.",
+      "text": "Round shields of the Companions along the entrance corridor, and a trophy of axes on each side of its arch.",
       "castle": [],
       "except": [],
       "replaces": [],
@@ -731,7 +733,9 @@
         {"key": "shS1", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [940, 1531, 210], "turn": [0, 0, 90], "scale": 0.8},
         {"key": "shN1", "cell": "00Skystone", "base": "077FEC:Skyrim.esm", "at": [940, 1977, 210], "turn": [0, 0, 270], "scale": 0.8},
         {"key": "shS2", "cell": "00Skystone", "base": "077FEC:Skyrim.esm", "at": [1180, 1531, 210], "turn": [0, 0, 90], "scale": 0.8},
-        {"key": "shN2", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [1180, 1977, 210], "turn": [0, 0, 270], "scale": 0.8}
+        {"key": "shN2", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [1180, 1977, 210], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "entranceTrophyS", "cell": "00Skystone", "base": "BSC\\Hunters\\ShieldTrophy.nif", "at": [268.5, 1606, 165], "turn": [0, 0, 270]},
+        {"key": "entranceTrophyN", "cell": "00Skystone", "base": "BSC\\Hunters\\ShieldTrophy.nif", "at": [268.5, 1902, 165], "turn": [0, 0, 270]}
       ],
       "sample": [
         {"key": "shield1", "base": "077FEC:Skyrim.esm", "at": [-50, 45.5, 210], "turn": [0, 0, 270], "scale": 0.8},

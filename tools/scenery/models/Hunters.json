@@ -27,7 +27,7 @@
   "meshes\\bsc\\hunters\\panelunder.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\hunters\\towercrown.nif": { "mount": "Room" },
   "meshes\\clutter\\bones\\mammothribcage.nif": { "mount": "Ceiling", "up": null },
-  "meshes\\clutter\\bones\\mammothskull1.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\bones\\mammothskull1.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\clutter\\common\\candlelanternwithcandle01.nif": { "mount": "Stands" },
   "meshes\\clutter\\deadanimals\\wallmountedbear02.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\clutter\\deadanimals\\wallmountedelkmale02.nif": { "mount": "Wall", "front": "-Y" },
