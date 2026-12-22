@@ -11,7 +11,7 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, two shards with their lights, and the observatory with its map and one light. A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -67,6 +67,10 @@ sealed class MiniCastle
     public TextureSet Glass { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
+    public PlacedObject SkyBox { get; private set; }
+    public PlacedObject LitMarker { get; private set; }
+    public PlacedObject SkyMap { get; private set; }
+    public PlacedObject SkyLight { get; private set; }
 
     public MiniCastle()
     {
@@ -89,6 +93,7 @@ sealed class MiniCastle
         AddCollection();
         AddGlass();
         AddShards();
+        AddSkyRoom();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
@@ -353,5 +358,43 @@ sealed class MiniCastle
         };
         Patch.Activators.Add(activator);
         return activator;
+    }
+
+    // ---- The Skyshard Observatory: a box to walk into, the marker it turns on, a map and a light that follow it
+
+    void AddSkyRoom()
+    {
+        var room = AddCell(Main, 0x001000, "BSC_SkyshardRoom", Cell.Flag.IsInteriorCell);
+        var glow = new Light(Id(game, 0x000880), Release) { EditorID = "BlueGlow", Radius = 256 };
+        game.Lights.Add(glow);
+        var map = new Static(Id(Main, 0x001001), Release)
+        {
+            EditorID = "BSC_SkyMapPlane", Model = new Model { File = "map.nif" }, ObjectBounds = new ObjectBounds { First = new(-100, -100, 0), Second = new(100, 100, 1) },
+        };
+        Main.Statics.Add(map);
+        var box = new Activator(Id(Main, 0x001003), Release) { EditorID = "BSC_SkyRoomTrigger" };
+        Main.Activators.Add(box);
+        var sound = new SoundMarker(Id(Main, 0x001004), Release) { EditorID = "BSC_SkyRoomLightUp" };
+        Main.SoundMarkers.Add(sound);
+
+        LitMarker = Place(Main, room, 0x00100A, "BSC_SkyRoomLitMarker", PluginBuilder.Marker, true);
+        LitMarker.MajorRecordFlagsRaw |= Disabled;
+        SkyBox = Place(Main, room, 0x00100B, "BSC_SkyRoomTriggerRef", box.FormKey, false);
+        SkyBox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(500, 400, 300) };
+        SkyBox.CollisionLayer = 12;
+        SkyBox.VirtualMachineAdapter = Scripts.Attach("BSC_SkyRoom", Scripts.Of("LitMarker", LitMarker.FormKey), Scripts.Of("LightUpSound", sound.FormKey),
+            Scripts.Of("HalfWidth", 500f), Scripts.Of("HalfLength", 400f), Scripts.Of("HalfHeight", 300f));
+        SkyMap = Place(Main, room, 0x00100C, "BSC_SkyMapFloor", map.FormKey, false);
+        SkyMap.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
+        SkyLight.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+    }
+
+    /// <summary>One more light like the first one, in the observatory.</summary>
+    public PlacedObject AddSkyLight(uint id)
+    {
+        var light = Place(Main, Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom"), id, $"BSC_SkyLight{id:X}", SkyLight.Base.FormKey, false);
+        light.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        return light;
     }
 }

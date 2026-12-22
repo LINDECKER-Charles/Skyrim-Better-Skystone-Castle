@@ -121,6 +121,7 @@ sealed class ScriptChecks
         "cell" => target is ICellGetter,
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
+        "sound" => target is ISoundMarkerGetter,
         "actor" => target is IPlacedNpcGetter,
         "objectreference" => target is IPlacedGetter,
         "form" => true,

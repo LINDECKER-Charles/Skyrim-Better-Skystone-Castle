@@ -274,6 +274,104 @@ public class AuditTests
         Finds("BSC_SKY_Shards, entry 0: ShardYard01 lights BSC_SKY_LitYard02");
     }
 
+    // ---- Skyshard Observatory
+
+    [Fact]
+    public void A_sky_room_box_that_the_player_points_at()
+    {
+        castle.SkyBox.CollisionLayer = 15;
+        Finds("is on collision layer 15, not 12: walking in would never light the room");
+    }
+
+    [Fact]
+    public void A_sky_room_box_without_a_layer_is_walked_into()
+    {
+        castle.SkyBox.CollisionLayer = null;
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void A_sky_room_without_a_box()
+    {
+        castle.SkyBox.Primitive = null;
+        Finds("has no box: nobody can walk into it");
+    }
+
+    [Fact]
+    public void A_box_that_its_script_does_not_know()
+    {
+        MiniCastle.Property<ScriptFloatProperty>(castle.SkyBox, "HalfWidth").Data = 400;
+        Finds("does not know the size of its box");
+    }
+
+    [Fact]
+    public void A_turned_box()
+    {
+        castle.SkyBox.Placement.Rotation = new(0, 0, 1.5707964f);
+        Finds("only knows an upright box");
+    }
+
+    [Fact]
+    public void A_sky_room_that_starts_lit()
+    {
+        castle.LitMarker.MajorRecordFlagsRaw &= ~0x800;
+        Finds("must be persistent and start disabled");
+    }
+
+    [Fact]
+    public void A_lit_marker_that_follows_something()
+    {
+        castle.LitMarker.EnableParent = PluginBuilder.Follow(castle.SkyMap.FormKey);
+        Finds("must be persistent and start disabled");
+    }
+
+    [Fact]
+    public void A_lit_marker_that_the_script_does_not_look_for()
+    {
+        var other = castle.AddSkyLight(0x00100E);
+        other.Base.SetTo(PluginBuilder.Marker);
+        other.EnableParent = null;
+        other.MajorRecordFlagsRaw = 0xC00;
+        MiniCastle.Give(castle.SkyBox, "LitMarker", other.FormKey);
+        Finds("BSC_SkyRoom.IsDark looks for another marker");
+    }
+
+    [Fact]
+    public void A_light_on_in_the_dark()
+    {
+        castle.SkyLight.EnableParent = null;
+        Finds("shines in the dark");
+    }
+
+    [Fact]
+    public void A_light_that_follows_the_marker_the_other_way()
+    {
+        castle.SkyLight.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey, opposite: true);
+        Finds("shines in the dark");
+    }
+
+    [Fact]
+    public void A_map_on_in_the_dark()
+    {
+        castle.SkyMap.EnableParent = null;
+        Finds("BSC_SkyMapFloor");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_light_with_shadows()
+    {
+        castle.Plugins[0].Lights.Single(l => l.EditorID == "BlueGlow").Flags |= Light.Flag.ShadowOmnidirectional;
+        Finds("casts shadows");
+    }
+
+    [Fact]
+    public void Too_many_lights_on_the_map()
+    {
+        for (uint id = 0x001020; id < 0x001024; id++) castle.AddSkyLight(id);
+        Finds("is reached by 5 lights, more than 4");
+    }
+
     // ---- Sorting
 
     [Fact]
