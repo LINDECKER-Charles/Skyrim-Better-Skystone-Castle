@@ -40,6 +40,7 @@
   "meshes\\bsc\\imperial\\runner.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\skylight.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\standard.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\imperial\\thronecasing.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\bsc\\imperial\\towertemple.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\urn.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\urnpedestal.nif": { "mount": "Stands" },
@@ -57,6 +58,7 @@
   "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\dlc01\\architecture\\snowelfruins\\seaurielsunpedestal01.nif": { "mount": "Stands" },
   "meshes\\effects\\ambient\\fxambbeamxbdustbig02.nif": { "mount": "Free" },
+  "meshes\\effects\\fxfirewithembers01.nif": { "mount": "Free" },
   "meshes\\effects\\fxwaterfallthinsheet.nif": { "mount": "Free" },
   "meshes\\landscape\\trees\\wrtempletreesapling01.nif": { "mount": "Stands" }
 }

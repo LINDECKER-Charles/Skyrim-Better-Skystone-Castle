@@ -28,7 +28,7 @@
     "GuestsEast": {"*": {"dfloor01": "BSC\\FloorMarbleMosaic.dds", "dstonewall01": "BSC\\ImperialDamask.dds", "seruinsfloor01": "BSC\\FloorMarbleMosaic.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "DiningPool": {"*": {"dceiling": "BSC\\ImperialHeaven.dds", "dstonewall01": "BSC\\ImperialMarble.dds"}, "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds"}, "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorGreen.dds"}},
     "Library": {"*": {"dceiling": "BSC\\ImperialNight.dds", "dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialPorphyry.dds"}, "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialBlack.dds"}},
-    "Kitchen": {"*": {"dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialIvory.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialBlack.dds"}},
+    "Kitchen": {"*": {"dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialMarble.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialBlack.dds"}},
     "DiningHall": {"*": {"dceiling": "BSC\\ImperialHeaven.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds", "dstonewall01": "BSC\\ImperialGreen.dds", "stonewall02": "BSC\\ImperialMarble.dds", "winterholdwall02": "BSC\\ImperialHeaven.dds"}, "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds"}, "*\\la_slggtrador01.nif": {"dstonewall01": "BSC\\ImperialMarble.dds"}},
     "MannequinGallery": {"*": {"dfloor01": "BSC\\FloorOchre.dds", "seruinsfloor01": "BSC\\FloorOchre.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "Forge": {"*": {"dfloor01": "BSC\\ImperialPorphyry.dds", "dstonewall01": "BSC\\ImperialBlack.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialPorphyry.dds"}},
@@ -44,8 +44,8 @@
     "Stables": {"*\\dweplatbgmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}, "*\\dweplatmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}},
     "Gatehouse": {"*": {"dfloor01": "BSC\\FloorRings.dds", "seruinsfloor01": "BSC\\FloorRings.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "CollectionHall": {"*": {"seruinsfloor01": "BSC\\FloorChecker.dds"}},
-    "Ivory": {"*": {"dfloor01": "BSC\\Travertine.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\Travertine.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
-    "VipQuarters": {"*": {"dfloor01": "BSC\\MarbleRose.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\MarbleRose.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "Ivory": {"*": {"dfloor01": "BSC\\Travertine.dds", "dstonewall01": "BSC\\ImperialMarble.dds", "seruinsfloor01": "BSC\\Travertine.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "VipQuarters": {"*": {"dfloor01": "BSC\\MarbleRose.dds", "dstonewall01": "BSC\\ImperialMarble.dds", "seruinsfloor01": "BSC\\MarbleRose.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "DormitoryCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialIvory.dds"}},
     "WarRoomCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialMarble.dds"}},
     "UnderkeepLoungeCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialHeaven.dds"}},
@@ -68,15 +68,15 @@
     {"key": "plE0", "base": "070D88:Skyrim.esm", "at": [9883.0, 8640.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
     {"key": "plW1", "base": "070D88:Skyrim.esm", "at": [6501.0, 9092.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
     {"key": "plE1", "base": "070D88:Skyrim.esm", "at": [9883.0, 9092.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
-    {"key": "candW", "base": "0CE026:Skyrim.esm", "at": [7962.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-    {"key": "candE", "base": "0CE026:Skyrim.esm", "at": [8422.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+    {"key": "candW", "base": "0F0116:BetterSkystoneCastle.esp", "at": [7962.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+    {"key": "candE", "base": "0F0116:BetterSkystoneCastle.esp", "at": [8422.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
   ],
   "elements": [
     {
       "key": "Court",
       "title": "Court of the Emperor",
       "price": 15000,
-      "text": "A gilded canopy on porphyry columns over the throne, and three great chandeliers down the nave.",
+      "text": "A throne cased in marble and gold under a gilded canopy on porphyry columns, and three great chandeliers down the nave.",
       "castle": [],
       "except": [],
       "replaces": ["Fixture@ThroneNave"],
@@ -88,7 +88,10 @@
         {"key": "imch2", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [3116.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
         {"key": "throneRoomCiborium1", "cell": "00Skystone", "base": "BSC\\Imperial\\Ciborium.nif", "at": [3610, 1754, -2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "throneRoomCore1", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1557, -2], "turn": [0, 0, 0], "scale": 1},
-        {"key": "throneRoomCore2", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1951, -2], "turn": [0, 0, 0], "scale": 1}
+        {"key": "throneRoomCore2", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1951, -2], "turn": [0, 0, 0], "scale": 1},
+        {"key": "throneRoomCore3", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3715, 1509, -2], "turn": [0, 0, 0], "scale": 1},
+        {"key": "throneRoomCore4", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3715, 1999, -2], "turn": [0, 0, 0], "scale": 1},
+        {"key": "throneRoomCasing", "cell": "00Skystone", "base": "BSC\\Imperial\\ThroneCasing.nif", "at": [3610, 1754, 88], "turn": [0, 0, 270], "scale": 1}
       ],
       "sample": [
         {"key": "ciborium", "base": "BSC\\Imperial\\Ciborium.nif", "at": [66, -100, 0.2], "turn": [0, 0, 0], "scale": 0.19}
@@ -131,13 +134,13 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "throneNaveRunner1", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [1580.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "throneNaveRunner2", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [2092.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "throneNaveRunner3", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [2604.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "throneNaveRunner4", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [2910.0, 1754.0, 1.0], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
-        {"key": "entranceRunner1", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [44.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "entranceRunner2", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [556.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "entranceRunner3", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [1068.0, 1754.0, 2.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+        {"key": "throneNaveRunner1", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [1464.0, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "throneNaveRunner2", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [1942.9, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "throneNaveRunner3", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [2421.7, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "throneNaveRunner4", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [2900.6, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "entranceRunner1", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [27.4, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "entranceRunner2", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [506.3, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353},
+        {"key": "entranceRunner3", "cell": "00Skystone", "base": "BSC\\Imperial\\Runner.nif", "at": [985.1, 1754, 2], "turn": [0.0, 0.0, 0.0], "scale": 0.9353}
       ],
       "sample": [
         {"key": "runner", "base": "BSC\\Imperial\\Runner.nif", "at": [0, -120, 0.3], "turn": [0, 0, 0], "scale": 0.4}
@@ -180,7 +183,7 @@
       "relight": [],
       "pieces": [],
       "sample": [
-        {"key": "cand", "base": "0CE026:Skyrim.esm", "at": [90.0, -40.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "cand", "base": "0F0116:BetterSkystoneCastle.esp", "at": [90.0, -40.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
         {"key": "candle", "base": "0C56C4:Skyrim.esm", "at": [-30.0, -30.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
       ]
     },
@@ -366,7 +369,7 @@
         {"key": "deepLamp8", "cell": "BSC_DeepArmory", "base": "074ED2:Skyrim.esm", "at": [9392, 7247, -2300], "turn": [0, 0, 0], "scale": 1, "radius": 400}
       ],
       "sample": [
-        {"key": "sconce", "base": "05D6EA:Skyrim.esm", "at": [0.0, 46.0, 220.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
+        {"key": "sconce", "base": "0F0117:BetterSkystoneCastle.esp", "at": [0.0, 46.0, 220.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
         {"key": "light", "base": "08278A:Skyrim.esm", "at": [0.0, 20.0, 220.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0, "radius": -256}
       ]
     },
@@ -374,7 +377,7 @@
       "key": "Candelabra",
       "title": "Suns and candelabra",
       "price": 2000,
-      "text": "Tall gilded candelabra around the throne, and gilded suns of Auriel under gilded chandeliers in the Collection Hall.",
+      "text": "Tall gilded candelabra before the throne, and gilded suns of Auriel under gilded chandeliers in the Collection Hall.",
       "castle": [],
       "except": [],
       "replaces": [],
@@ -383,10 +386,10 @@
       ],
       "relight": [],
       "pieces": [
-        {"key": "cand0", "cell": "00Skystone", "base": "0CE026:Skyrim.esm", "at": [3470, 1490, 0], "turn": [0, 0, 0], "scale": 1},
-        {"key": "cand1", "cell": "00Skystone", "base": "0CE026:Skyrim.esm", "at": [3470, 2018, 0], "turn": [0, 0, 0], "scale": 1},
-        {"key": "cand2", "cell": "00Skystone", "base": "0CE026:Skyrim.esm", "at": [3760, 1490, 0], "turn": [0, 0, 0], "scale": 1},
-        {"key": "cand3", "cell": "00Skystone", "base": "0CE026:Skyrim.esm", "at": [3760, 2018, 0], "turn": [0, 0, 0], "scale": 1},
+        {"key": "cand0", "cell": "00Skystone", "base": "0F0116:BetterSkystoneCastle.esp", "at": [3470, 1490, 0], "turn": [0, 0, 0], "scale": 1},
+        {"key": "cand1", "cell": "00Skystone", "base": "0F0116:BetterSkystoneCastle.esp", "at": [3470, 2018, 0], "turn": [0, 0, 0], "scale": 1},
+        {"key": "cand2", "cell": "00Skystone", "base": "0F0116:BetterSkystoneCastle.esp", "at": [3272, 1462, 0], "turn": [0, 0, 0], "scale": 1},
+        {"key": "cand3", "cell": "00Skystone", "base": "0F0116:BetterSkystoneCastle.esp", "at": [3272, 2046, 0], "turn": [0, 0, 0], "scale": 1},
         {"key": "hallSeaurielsunpedestal010", "cell": "BSC_CollectionHall", "base": "0F0111:BetterSkystoneCastle.esp", "at": [7042, 8448, 8192.0], "turn": [0, 0, 0], "scale": 0.68},
         {"key": "hallSeaurielsunpedestal011", "cell": "BSC_CollectionHall", "base": "0F0111:BetterSkystoneCastle.esp", "at": [9342, 8448, 8192.0], "turn": [0, 0, 0], "scale": 0.68},
         {"key": "hallSeaurielsunpedestal012", "cell": "BSC_CollectionHall", "base": "0F0111:BetterSkystoneCastle.esp", "at": [7042, 9472, 8192.0], "turn": [0, 0, 0], "scale": 0.68},
@@ -397,7 +400,7 @@
         {"key": "hallSeaurielsunpedestal017", "cell": "BSC_CollectionHall", "base": "0F0111:BetterSkystoneCastle.esp", "at": [9342, 11520, 8192.0], "turn": [0, 0, 0], "scale": 0.68}
       ],
       "sample": [
-        {"key": "cand", "base": "0CE026:Skyrim.esm", "at": [90.0, -80.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.6}
+        {"key": "cand", "base": "0F0116:BetterSkystoneCastle.esp", "at": [90.0, -80.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.6}
       ]
     },
     {
@@ -521,16 +524,16 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "sc0", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 600.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
-        {"key": "sc1", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 856.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
-        {"key": "sc2", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 1624.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
-        {"key": "sc3", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 1880.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
-        {"key": "sc4", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 2648.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
-        {"key": "sc5", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 2904.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0}
+        {"key": "sc0", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 600.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc1", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 856.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc2", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 1624.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc3", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 1880.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc4", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 2648.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc5", "cell": "00Skystone", "base": "0F0117:BetterSkystoneCastle.esp", "at": [4428.0, 2904.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0}
       ],
       "sample": [
-        {"key": "sconceW", "base": "05D6EA:Skyrim.esm", "at": [-60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
-        {"key": "sconceE", "base": "05D6EA:Skyrim.esm", "at": [60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0}
+        {"key": "sconceW", "base": "0F0117:BetterSkystoneCastle.esp", "at": [-60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
+        {"key": "sconceE", "base": "0F0117:BetterSkystoneCastle.esp", "at": [60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0}
       ]
     },
     {
@@ -757,12 +760,11 @@
       "key": "ArmsShell",
       "title": "Armories of the Legion",
       "price": 6000,
-      "text": "Black marble and porphyry in the forge, white marble in the galleries of arms and in the depths, columns of Victory around the hoard, and daylight over the mannequins.",
+      "text": "Black marble and porphyry in the forge, white marble in the galleries of arms, columns of Victory around the hoard, and daylight over the mannequins.",
       "reshell": [
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery", "Palace"]},
         {"zones": ["Forge"], "palettes": ["Forge", "Palace"]},
-        {"zones": ["DisplayHall"], "palettes": ["Palace"]},
-        {"zones": ["DeepArmory"], "palettes": ["DeepArmory", "Palace"]}
+        {"zones": ["DisplayHall"], "palettes": ["Palace"]}
       ],
       "pieces": [
         {"key": "mannequinGallerySkylight1", "cell": "00SkystoneArmory", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1540.0, 512.0, 1074.0], "turn": [0.0, 0.0, 0.0], "scale": 1.2},
@@ -945,16 +947,17 @@
       "key": "Courtyard",
       "title": "Court of honour",
       "price": 6000,
-      "text": "Two columns of Victory before the gate, gilded Victories on the pillars, and junipers in marble tubs.",
+      "text": "Two columns of Victory lit from their feet before the gate, a warm light on the keep, and junipers in marble tubs.",
       "pieces": [
         {"key": "courtyardOliveTub1", "zone": "Courtyard", "base": "BSC\\Imperial\\OliveTub.nif", "at": [-12545.0, -25002.0, -5206.0], "turn": [0.0, 0.0, 0.0], "scale": 1.4},
         {"key": "courtyardOliveTub2", "zone": "Courtyard", "base": "BSC\\Imperial\\OliveTub.nif", "at": [-11675.0, -25002.0, -5206.0], "turn": [0.0, 0.0, 0.0], "scale": 1.4},
-        {"key": "courtyardVictoryGold1", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryGold.nif", "at": [-12531.0, -26582.0, -4721.0], "turn": [0.0, 0.0, 180.0], "scale": 0.36},
-        {"key": "courtyardVictoryGold2", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryGold.nif", "at": [-11686.0, -26582.0, -4721.0], "turn": [0.0, 0.0, 180.0], "scale": 0.36},
         {"key": "courtyardVictoryColumn1", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [-12800.0, -22900.0, -5575.0], "turn": [0.0, 0.0, 0.0], "scale": 0.62},
         {"key": "courtyardVictoryGold3", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryGold.nif", "at": [-12800.0, -22900.0, -4659.0], "turn": [0.0, 0.0, 180.0], "scale": 0.62},
         {"key": "courtyardVictoryColumn2", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [-11420.0, -22900.0, -5530.0], "turn": [0.0, 0.0, 0.0], "scale": 0.62},
-        {"key": "courtyardVictoryGold4", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryGold.nif", "at": [-11420.0, -22900.0, -4614.0], "turn": [0.0, 0.0, 180.0], "scale": 0.62}
+        {"key": "courtyardVictoryGold4", "zone": "Courtyard", "base": "BSC\\Imperial\\VictoryGold.nif", "at": [-11420.0, -22900.0, -4614.0], "turn": [0.0, 0.0, 180.0], "scale": 0.62},
+        {"key": "courtyardLampColumn1", "zone": "Courtyard", "base": "0F0149:BetterSkystoneCastle.esp", "at": [-12800, -22700, -5380], "radius": 344},
+        {"key": "courtyardLampColumn2", "zone": "Courtyard", "base": "0F0149:BetterSkystoneCastle.esp", "at": [-11420, -22700, -5340], "radius": 344},
+        {"key": "courtyardLampKeep", "zone": "Courtyard", "base": "0F0149:BetterSkystoneCastle.esp", "at": [-12110, -26480, -4215], "radius": 444}
       ],
       "sample": [
         {"key": "column", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [92, -90, 0.2], "turn": [0, 0, 0], "scale": 0.12}
@@ -964,7 +967,7 @@
       "key": "Skyline",
       "title": "Temples on the towers",
       "price": 8000,
-      "text": "White marble on every wall of the castle, domed temples on its towers, and great crimson drapes, seen from afar.",
+      "text": "White marble on every wall of the castle, domed temples lit on its towers, crimson drapes and standards along the walls, and two urns of fire where the road leaves for the castle.",
       "pieces": [
         {"key": "skylineTowerTemple1", "zone": "Skyline", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [-14685.0, -24085.0, -4338.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "skylineTowerTemple2", "zone": "Skyline", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [-9559.0, -24085.0, -4338.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
@@ -977,7 +980,18 @@
         {"key": "skylineDrapeTall4", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-11145, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.42},
         {"key": "skylineDrapeTall5", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeTall.nif", "at": [-10761, -23909, -4620], "turn": [0.0, 0.0, 180.0], "scale": 1.42},
         {"key": "skylineDrapeNarrow1", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-12520, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3},
-        {"key": "skylineDrapeNarrow2", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-11700, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3}
+        {"key": "skylineDrapeNarrow2", "zone": "Courtyard", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-11700, -26709, -4460], "turn": [0.0, 0.0, 180.0], "scale": 1.3},
+        {"key": "skylineStandard1", "zone": "Skyline", "base": "BSC\\Imperial\\Standard.nif", "at": [-13838, -24071, -4504], "turn": [0, 0, 180], "scale": 1.2},
+        {"key": "skylineStandard2", "zone": "Skyline", "base": "BSC\\Imperial\\Standard.nif", "at": [-13400, -24071, -4504], "turn": [0, 0, 180], "scale": 1.2},
+        {"key": "skylineStandard3", "zone": "Skyline", "base": "BSC\\Imperial\\Standard.nif", "at": [-10800, -24071, -4504], "turn": [0, 0, 180], "scale": 1.2},
+        {"key": "skylineStandard4", "zone": "Skyline", "base": "BSC\\Imperial\\Standard.nif", "at": [-10382, -24071, -4504], "turn": [0, 0, 180], "scale": 1.2},
+        {"key": "skylineRoadUrn1", "zone": "Skyline", "base": "BSC\\Imperial\\UrnPedestalGold.nif", "at": [-13700, -20400, -6394], "turn": [0, 0, 0], "scale": 1.5},
+        {"key": "skylineRoadUrn2", "zone": "Skyline", "base": "BSC\\Imperial\\UrnPedestalGold.nif", "at": [-13500, -19100, -6411], "turn": [0, 0, 0], "scale": 1.5},
+        {"key": "skylineRoadFire1", "zone": "Skyline", "base": "033DA4:Skyrim.esm", "at": [-13700, -20400, -6042], "turn": [0, 0, 0], "scale": 1},
+        {"key": "skylineRoadFire2", "zone": "Skyline", "base": "033DA4:Skyrim.esm", "at": [-13500, -19100, -6059], "turn": [0, 0, 0], "scale": 1},
+        {"key": "skylineLampTemple1", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-14685, -24085, -4030], "radius": -256},
+        {"key": "skylineLampTemple2", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-9559, -24085, -4030], "radius": -256},
+        {"key": "skylineLampRoad", "zone": "Skyline", "base": "0BBAE5:Skyrim.esm", "at": [-13600, -19750, -6000], "radius": 132}
       ],
       "sample": [
         {"key": "temple", "base": "BSC\\Imperial\\TowerTemple.nif", "at": [64, -100, 9.8], "turn": [0, 0, 0], "scale": 0.15}
