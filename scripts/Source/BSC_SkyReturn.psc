@@ -25,6 +25,6 @@ Function Use()
 		CannotTravelMessage.Show()
 	ElseIf ConfirmMessage.Show() == 0
 		Disable()
-		Game.GetPlayer().MoveTo(Entrance)
+		BSC_Travel.MovePartyTo(Entrance)
 	EndIf
 EndFunction
