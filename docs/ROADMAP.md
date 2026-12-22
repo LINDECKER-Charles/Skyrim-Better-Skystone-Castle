@@ -39,7 +39,8 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 Brought forward at the owner's request: the castle is [built piece by piece](CASTLE-WORKS.md) instead of being given at once.
 
 - [x] Ten sections to build, six merchants to hire
-- [x] Showroom: ten kinds of decoration for the whole castle, bought in one place
+- [x] Showroom: ten kinds of decoration for the whole castle, bought in one place (replaced by the themes below)
+- [x] Three decoration themes of twenty elements, on a bare castle, bought one by one, switched at will; not tested in game
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
 - [x] Rework the sections one by one: every room does something, the others are closed
