@@ -1,0 +1,407 @@
+using System.Text.RegularExpressions;
+
+namespace CastleTests;
+
+/// <summary>What the scripts of the unique items decide, run on their own text: which record fills a place, which one comes back, what stays with the player, and
+/// how much is counted.</summary>
+public sealed class UniqueScriptTests
+{
+    readonly Skyrim game = new();
+
+    // ---- One place, several records
+
+    [Fact]
+    public void Any_record_of_an_item_fills_its_place()
+    {
+        game.Give(Skyrim.Chillrend46);
+        Assert.Equal(1, game.StoreAll());
+        Assert.Equal([Skyrim.Chillrend46.Name], game.Chest.Select(t => t.Form.Name));
+        Assert.Equal(["Chillrend"], game.Shown);
+    }
+
+    /// <summary>The very thing that was placed, with what a smith and an enchanter did to it: it is moved, never made again.</summary>
+    [Fact]
+    public void The_thing_that_was_placed_is_the_one_that_comes_back()
+    {
+        var mine = game.Give(Skyrim.Chillrend40, "tempered, legendary");
+        game.Activate("Chillrend");
+        Assert.Same(mine, Assert.Single(game.Chest));
+        Assert.True(game.TakeBack("Chillrend"));
+        Assert.Same(mine, Assert.Single(game.Bag));
+        Assert.Empty(game.Shown);
+    }
+
+    [Fact]
+    public void A_second_record_of_the_same_item_stays_with_the_player()
+    {
+        game.Give(Skyrim.Chillrend40);
+        game.Give(Skyrim.Chillrend46);
+        Assert.Equal(1, game.StoreAll());
+        Assert.Single(game.Bag);
+        Assert.Equal(0, game.StoreAll());
+    }
+
+    /// <summary>Two records put in the chest by hand: the place empties with the last one.</summary>
+    [Fact]
+    public void A_place_stays_full_while_one_of_its_records_is_there()
+    {
+        game.PutInChest(Skyrim.Chillrend40);
+        game.PutInChest(Skyrim.Chillrend46);
+        Assert.Equal(1, game.Count());
+        game.TakeBack("Chillrend");
+        Assert.Equal(["Chillrend"], game.Shown);
+        game.TakeBack("Chillrend");
+        Assert.Empty(game.Shown);
+        Assert.Equal(0, game.Count());
+    }
+
+    [Fact]
+    public void What_has_no_place_here_shows_nothing()
+    {
+        game.PutInChest(new("Sweet Roll"));
+        Assert.Empty(game.Shown);
+        Assert.Equal(0, game.Count());
+    }
+
+    /// <summary>A game was loaded: what each piece shows is read again from the chest alone.</summary>
+    [Fact]
+    public void The_chest_alone_says_what_shows()
+    {
+        game.PutInChest(Skyrim.Chillrend46);
+        game.PutInChest(Skyrim.Claw);
+        game.ForgetPieces();
+        game.Vault.Call("Prepare");
+        Assert.Equal(["Chillrend", "Claw"], game.Shown.Order());
+    }
+
+    // ---- Quests
+
+    /// <summary>The extender reads the mark of the inventory; without it the quest that marks the item tells.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void An_item_that_a_quest_needs_stays_on_the_player(bool extender)
+    {
+        game.Extender = extender;
+        game.Give(Skyrim.Claw);
+        game.Give(Skyrim.Ring);
+        game.Need(Skyrim.Claw);
+        Assert.Equal(1, game.StoreAll());
+        Assert.Equal(1, game.Vault["LeftForQuests"]);
+        game.Activate("Claw");
+        Assert.Equal([Skyrim.Claw], game.Bag.Select(t => t.Form));
+        Assert.Equal(["Needed"], game.Said);
+
+        game.NeedNothing();
+        game.Activate("Claw");
+        Assert.Empty(game.Bag);
+        Assert.Equal(["Claw", "Ring"], game.Shown.Order());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void One_level_of_an_item_may_go_while_a_quest_needs_another(bool extender)
+    {
+        game.Extender = extender;
+        game.Give(Skyrim.Chillrend40);
+        game.Give(Skyrim.Chillrend46);
+        game.Need(Skyrim.Chillrend46);
+        Assert.Equal(1, game.StoreAll());
+        Assert.Equal([Skyrim.Chillrend46], game.Bag.Select(t => t.Form));
+    }
+
+    /// <summary>No quest is known to mark it: without the extender nobody can tell that it is free.</summary>
+    [Theory]
+    [InlineData(true, 1)]
+    [InlineData(false, 0)]
+    public void An_item_of_an_unknown_quest_needs_the_extender(bool extender, int stored)
+    {
+        game.Extender = extender;
+        game.Give(Skyrim.Sword);
+        Assert.Equal(stored, game.StoreAll());
+        Assert.Equal(1 - stored, game.Bag.Count);
+    }
+
+    /// <summary>The one function that takes something from the player asks about quests first, whoever calls it.</summary>
+    [Fact]
+    public void Nothing_is_taken_without_asking_about_quests()
+    {
+        var scripts = Directory.GetFiles(Repository.Scripts, "BSC_Unique*.psc").Append(Path.Combine(Repository.Scripts, "BSC_QuestItems.psc")).ToDictionary(f => Path.GetFileNameWithoutExtension(f), f => Regex.Replace(File.ReadAllText(f), ";[^\n]*", ""));
+        var takes = scripts.SelectMany(s => Regex.Matches(s.Value, @"\w+\.(?:RemoveItem|RemoveAllItems|DropObject|UnequipItem)\(", RegexOptions.IgnoreCase).Select(m => (s.Key, m.Value))).ToList();
+        Assert.Equal([("BSC_UniqueVault", "akActor.RemoveItem(")], takes);
+        Assert.Matches(new Regex(@"If BSC_QuestItems\.IsNeeded\(Record, akForQuests\)\s+Answer = Needed\s+ElseIf [^\n]*\n\s*akActor\.RemoveItem\("), scripts["BSC_UniqueVault"]);
+    }
+
+    // ---- Worn and favorite
+
+    [Fact]
+    public void What_is_worn_or_a_favorite_only_goes_by_hand()
+    {
+        game.Give(Skyrim.Chillrend40);
+        game.Give(Skyrim.Ring);
+        game.Worn.Add(Skyrim.Chillrend40);
+        game.Favorites.Add(Skyrim.Ring);
+        Assert.Equal(0, game.StoreAll());
+        Assert.Equal(0, game.Vault["LeftForQuests"]);
+        game.Activate("Chillrend");
+        game.Activate("Ring");
+        Assert.Empty(game.Bag);
+        Assert.Empty(game.Said);
+    }
+
+    [Fact]
+    public void A_place_whose_item_is_not_carried_says_so()
+    {
+        game.Activate("Claw");
+        Assert.Equal(["NotCarried"], game.Said);
+    }
+
+    // ---- Suits
+
+    [Fact]
+    public void A_suit_goes_and_comes_back_at_once_even_worn()
+    {
+        game.Give(Skyrim.Hood);
+        game.Give(Skyrim.Boots);
+        game.Give(Skyrim.Ring);
+        game.Worn.Add(Skyrim.Hood);
+        game.Suit.Call("Handle", 0, Skyrim.Player);
+        Assert.Equal(["Boots", "Hood"], game.Shown.Order());
+        Assert.Equal([Skyrim.Ring], game.Bag.Select(t => t.Form));
+        game.Suit.Call("Handle", 1, Skyrim.Player);
+        Assert.Empty(game.Shown);
+        Assert.Equal(3, game.Bag.Count);
+    }
+
+    [Fact]
+    public void A_suit_keeps_back_the_piece_that_a_quest_needs()
+    {
+        game.Give(Skyrim.Hood);
+        game.Give(Skyrim.Boots);
+        game.Need(Skyrim.Boots);
+        game.Suit.Call("Handle", 0, Skyrim.Player);
+        Assert.Equal([Skyrim.Boots], game.Bag.Select(t => t.Form));
+        Assert.Equal(["Needed"], game.Said);
+    }
+
+    // ---- The count
+
+    /// <summary>Nine places: the star or the black star count for one, the key for nothing.</summary>
+    [Fact]
+    public void Items_that_a_quest_gives_one_of_count_for_one()
+    {
+        Assert.Equal(7, game.Vault.Call("CountTotal"));
+        game.PutInChest(Skyrim.Star);
+        Assert.Equal(1, game.Count());
+        game.PutInChest(Skyrim.BlackStar);
+        Assert.Equal(1, game.Count());
+        game.PutInChest(Skyrim.Key);
+        Assert.Equal(1, game.Count());
+        Assert.Equal(["BlackStar", "Key", "Star"], game.Shown.Order());
+    }
+
+    [Fact]
+    public void The_count_reaches_the_total()
+    {
+        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Ring, Skyrim.Sword, Skyrim.Hood, Skyrim.Boots, Skyrim.BlackStar }) game.PutInChest(item);
+        Assert.Equal(game.Vault.Call("CountTotal"), game.Count());
+    }
+
+    /// <summary>The preview shows everything and counts nothing.</summary>
+    [Fact]
+    public void A_preview_gives_nothing_and_counts_nothing()
+    {
+        game.PutInChest(Skyrim.Claw);
+        game.Previewing = true;
+        game.Vault.Call("RefreshFor", [null]);
+        Assert.Equal(9, game.Shown.Count());
+        Assert.Equal(1, game.Count());
+        Assert.False(game.TakeBack("Ring"));
+        Assert.Empty(game.Bag);
+
+        game.Previewing = false;
+        game.Vault.Call("RefreshFor", [null]);
+        Assert.Equal(["Claw"], game.Shown);
+    }
+
+    /// <summary>A piece taken during the preview goes on showing, as the others do.</summary>
+    [Fact]
+    public void A_piece_taken_during_the_preview_still_shows()
+    {
+        game.PutInChest(Skyrim.Chillrend40);
+        game.Previewing = true;
+        game.Vault.Call("RefreshFor", [null]);
+        game.TakeBack("Chillrend");
+        Assert.Contains("Chillrend", game.Shown);
+        Assert.Equal(0, game.Count());
+    }
+
+    [Theory]
+    [InlineData("BSC_UniqueVault")]
+    [InlineData("BSC_UniqueSpot")]
+    [InlineData("BSC_Uniques")]
+    public void No_variable_relies_on_an_initial_value(string script) =>
+        Assert.Empty(Regex.Matches(Skyrim.Source(script), @"^(?!\s)\w+(?:\[\])? (\w+) *=", RegexOptions.Multiline));
+
+    /// <summary>The scripts that the delivered patches and the saves use know nothing of the unique items.</summary>
+    [Fact]
+    public void The_scripts_of_the_collections_do_not_know_the_unique_items() =>
+        Assert.All(Directory.GetFiles(Repository.Scripts, "BSC_Collection*.psc"), f => Assert.DoesNotContain("Unique", File.ReadAllText(f)));
+
+    /// <summary>One chest, its places, a player, his quests: what the scripts ask of the game, and nothing more.</summary>
+    sealed class Skyrim : Papyrus.IHost
+    {
+        public sealed record Item(string Name);
+        public sealed class Thing(Item form, string mark)
+        {
+            public Item Form { get; } = form;
+            public string Mark { get; } = mark;
+        }
+        sealed class List(params object[] items) { public object[] Items { get; } = items; }
+        sealed class Piece(string name) { public string Name { get; } = name; public bool On { get; set; } }
+        sealed class Mission { public bool Runs { get; set; } }
+        sealed class Text(string name) { public string Name { get; } = name; }
+        sealed class Setting { }
+
+        public static readonly Item Chillrend40 = new("Chillrend 40"), Chillrend46 = new("Chillrend 46"), Claw = new("Claw"), Ring = new("Ring"), Sword = new("Sword"),
+            Hood = new("Hood"), Boots = new("Boots"), Star = new("Star"), BlackStar = new("Black Star"), Key = new("Key");
+        public static readonly object Player = "the player";
+
+        readonly Dictionary<string, Papyrus.Instance> libraries = [];
+        readonly List items, pieces, guards;
+        readonly Mission quest = new();
+        readonly Dictionary<string, object> entries;
+        readonly HashSet<Item> marked = [];
+
+        public Skyrim()
+        {
+            var chillrend = new List(Chillrend46, Chillrend40);
+            entries = new() { ["Chillrend"] = chillrend, ["Claw"] = Claw, ["Ring"] = Ring, ["Sword"] = Sword, ["Hood"] = Hood, ["Boots"] = Boots, ["Star"] = Star, ["BlackStar"] = BlackStar, ["Key"] = Key };
+            items = new(entries.Values.ToArray());
+            pieces = new(entries.Keys.Select(k => (object)new Piece(k)).ToArray());
+            guards = new(new List(quest), Claw, Chillrend46, Boots, new List(), Sword);
+            Vault = new([Source("BSC_CollectionVault"), Source("BSC_UniqueVault")], this);
+            Vault["Items"] = items;
+            Vault["Pieces"] = pieces;
+            Vault["Variants"] = new List(chillrend, Chillrend46, Chillrend40);
+            Vault["Uncounted"] = new List(Key);
+            Vault["Choices"] = new List(new List(Star, BlackStar));
+            Suit = new(Source("BSC_UniqueSuit"), this);
+            Suit["Vault"] = Vault;
+            Suit["Suit"] = new List(Hood, Boots);
+            foreach (string message in new[] { "Nothing", "Needed" }) Suit[message + "Message"] = new Text(message);
+            Vault.Call("Prepare");
+        }
+
+        public static string Source(string script) => File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")).ReplaceLineEndings("\n");
+
+        public Papyrus.Instance Vault { get; }
+        public Papyrus.Instance Suit { get; }
+        public List<Thing> Bag { get; } = [];
+        public List<Thing> Chest { get; } = [];
+        public HashSet<Item> Worn { get; } = [];
+        public HashSet<Item> Favorites { get; } = [];
+        public List<string> Said { get; } = [];
+        public bool Extender { get; set; } = true;
+        public bool Previewing { get; set; }
+        public IEnumerable<string> Shown => pieces.Items.Cast<Piece>().Where(p => p.On).Select(p => p.Name);
+
+        public Thing Give(Item item, string mark = "")
+        {
+            var thing = new Thing(item, mark);
+            Bag.Add(thing);
+            return thing;
+        }
+
+        public void PutInChest(Item item) => Move(Give(item), Bag, Chest);
+
+        /// <summary>The quest marks these items, and runs.</summary>
+        public void Need(Item item)
+        {
+            marked.Add(item);
+            quest.Runs = true;
+        }
+
+        public void NeedNothing()
+        {
+            marked.Clear();
+            quest.Runs = false;
+        }
+
+        public int StoreAll() => (int)Vault.Call("StoreFrom", Player);
+        public int Count() => (int)Vault.Call("CountHeld");
+        public bool TakeBack(string place) => (bool)Vault.Call("ReturnTo", entries[place], Player);
+
+        /// <summary>What a loaded game leaves of the pieces, and of what the chest remembers of them.</summary>
+        public void ForgetPieces()
+        {
+            foreach (Piece piece in pieces.Items) piece.On = false;
+            Vault["States"] = null;
+        }
+
+        /// <summary>The player activates the empty place.</summary>
+        public void Activate(string place)
+        {
+            var spot = new Papyrus.Instance([Source("BSC_CollectionSpot"), Source("BSC_UniqueSpot")], this);
+            spot["Item"] = entries[place];
+            spot["Vault"] = Vault;
+            spot["NeededMessage"] = new Text("Needed");
+            spot["NotCarriedMessage"] = new Text("NotCarried");
+            spot.Call("OnActivate", Player);
+        }
+
+        List<Thing> Of(object holder) => holder == Player ? Bag : Chest;
+
+        void Move(Thing thing, List<Thing> from, List<Thing> to)
+        {
+            from.Remove(thing);
+            to.Add(thing);
+            Worn.Remove(thing.Form);
+            if (to == Chest) Vault.Call("OnItemAdded", thing.Form, 1, null, null);
+            if (from == Chest) Vault.Call("OnItemRemoved", thing.Form, 1, null, null);
+        }
+
+        public bool Is(object value, string type) => type.ToLowerInvariant() switch
+        {
+            "formlist" => value is List,
+            "quest" => value is Mission,
+            "bsc_uniquevault" => value == Vault,
+            "objectreference" => value is Piece,
+            "globalvariable" => value is Setting,
+            _ => throw new NotSupportedException($"as {type}"),
+        };
+
+        public object Call(object target, string function, object[] arguments)
+        {
+            switch (target, function)
+            {
+                case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
+                case (Papyrus.Library { Name: "Game" }, "IsObjectFavorited"): return Favorites.Contains(arguments[0]);
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F0052 => new Setting(), 0x0F0053 => guards, var id => throw new NotSupportedException($"{id:X6}") };
+                case (Papyrus.Library { Name: "SKSE" }, "GetPluginVersion"): return Extender ? 6 : -1;
+                case (Papyrus.Library { Name: "PO3_SKSEFunctions" }, "GetQuestItems"): return Extender ? marked.Where(m => Of(arguments[0]).Any(t => t.Form == m)).ToArray<object>() : throw new InvalidOperationException("the extender is not there");
+                case (Papyrus.Library { Name: "BSC_Works" or "BSC_Progress" }, "Get"): return null;
+                case (Papyrus.Library { Name: "Utility" }, _) when Regex.IsMatch(function, "^Create(Bool|Int)Array$"):
+                    return Enumerable.Repeat(arguments.Length > 1 ? arguments[1] : function == "CreateBoolArray" ? false : 0, (int)arguments[0]).ToArray();
+                case (Papyrus.Library library, _) when library.Name.StartsWith("BSC_"):
+                    if (!libraries.TryGetValue(library.Name, out var script)) libraries[library.Name] = script = new(Source(library.Name), this);
+                    return script.Call(function, arguments);
+                case (List list, "GetSize"): return list.Items.Length;
+                case (List list, "GetAt"): return list.Items.ElementAtOrDefault((int)arguments[0]);
+                case (List list, "Find"): return Array.IndexOf(list.Items, arguments[0]);
+                case (Mission mission, "IsRunning"): return mission.Runs;
+                case (Setting, "GetValueInt"): return Previewing ? 1 : 0;
+                case (Text text, "Show"): Said.Add(text.Name); return 0;
+                case (Piece piece, "EnableNoWait" or "DisableNoWait"): piece.On = function[0] == 'E'; return null;
+                case (string, "IsEquipped"): return Worn.Contains(arguments[0]);
+                case (_, "GetItemCount"): return Of(target).Count(t => arguments[0] is List list ? list.Items.Contains(t.Form) : t.Form == arguments[0]);
+                case (_, "RemoveItem"): Move(Of(target).First(t => t.Form == arguments[0]), Of(target), Of(arguments[3])); return null;
+                case (Papyrus.Instance, "GetNumItems"): return Chest.Select(t => t.Form).Distinct().Count();
+                case (Papyrus.Instance, "GetNthForm"): return Chest.Select(t => t.Form).Distinct().ElementAtOrDefault((int)arguments[0]);
+                case (Papyrus.Instance, "GetLinkedRef"): return null;
+                default: throw new NotSupportedException($"{target}.{function}");
+            }
+        }
+    }
+}
