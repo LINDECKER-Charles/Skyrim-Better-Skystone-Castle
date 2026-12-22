@@ -787,7 +787,10 @@
         {"key": "hallSovbonerib013", "cell": "BSC_CollectionHall", "base": "0BBB1A:Skyrim.esm", "at": [8669, 12533, 8192.0], "turn": [0, 0, 180], "scale": 0.85}
       ],
       "sample": [
-        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [0, -130, 0], "scale": 0.2}
+        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [-50, -130, 0], "scale": 0.2},
+        {"key": "ribEast", "base": "0BBB1A:Skyrim.esm", "at": [50, -130, 0], "turn": [0, 0, 180], "scale": 0.2},
+        {"key": "stickW", "base": "086015:Skyrim.esm", "at": [-30, -5, 63.6]},
+        {"key": "stickE", "base": "086015:Skyrim.esm", "at": [30, -5, 63.6]}
       ]
     },
     {
@@ -838,7 +841,7 @@
         {"key": "drN3", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3628, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44}
       ],
       "sample": [
-        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 343.3], "turn": [0, 0, 90], "scale": 0.16}
+        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 369], "turn": [0, 0, 90], "scale": 0.16}
       ]
     },
     {
@@ -1345,7 +1348,11 @@
       "sample": [
         {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 10], "scale": 0.5},
         {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 56], "scale": 0.3},
-        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [0, -130, 100], "scale": 0.15}
+        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [0, -130, 100], "scale": 0.15},
+        {"key": "brazierW", "base": "0BD064:Skyrim.esm", "at": [-120, -110, 10], "scale": 0.5},
+        {"key": "flameW", "base": "0CD823:Skyrim.esm", "at": [-120, -110, 56], "scale": 0.3},
+        {"key": "brazierE", "base": "0BD064:Skyrim.esm", "at": [120, -110, 10], "scale": 0.5},
+        {"key": "flameE", "base": "0CD823:Skyrim.esm", "at": [120, -110, 56], "scale": 0.3}
       ]
     },
     {
@@ -1367,7 +1374,9 @@
         {"key": "courtyardSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -25934, -5100]}
       ],
       "sample": [
-        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [0, -130, 10], "scale": 0.2},
+        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [-75, -130, 10], "scale": 0.2},
+        {"key": "ribEast", "base": "0BBB1A:Skyrim.esm", "at": [75, -130, 10], "turn": [0, 0, 180], "scale": 0.2},
+        {"key": "ribBack", "base": "0BBB1A:Skyrim.esm", "at": [0, -60, 10], "turn": [0, 0, 90], "scale": 0.2},
         {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 50], "scale": 0.35}
       ]
     },
