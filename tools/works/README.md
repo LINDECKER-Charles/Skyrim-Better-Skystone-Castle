@@ -48,6 +48,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
+| `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
@@ -55,4 +56,5 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `formkeys.json` | FormID of every record, by name. Saves rely on it: never edit it, never delete it |
 
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
-never given to another record.
+never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
+(`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
