@@ -24,8 +24,9 @@ Not tested in game yet.
 | Stables | 3,000 | Carriage to the nine holds | Outside |
 | Gatehouse | 2,500 | Settle a bounty in any hold | Outside |
 | VIP Quarters | 6,000 | [Beds for twenty followers](HOUSEHOLD.md#vip-quarters), sent there from anywhere | East end of the armory, where the way to the pool was |
+| Deep Armory | 20,000 | [Three storeys of racks and shelves](DEEP-ARMORY.md) under the armory | Back wall of the armory, left of the door of the crafting wing |
 
-Price of all the sections: 76,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
+Price of all the sections: 96,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
 
 **Closed for good**: the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
 Quarters stands where the way to the pool was, and the door of the jail is a plain one behind a grate. No reference of Skystone Castle is deleted, so this can be undone.
@@ -154,7 +155,8 @@ plugin whose rooms have changed.
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves: a save keeps the list of `BSC_WorksQuest` as it was |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
-| `BSC_Showroom`, `BSC_VipQuarters` | Cells of the twenty stands and of the beds of the followers |
+| `BSC_LaterPurchases` (`0F000B`) | Sections added after the first saves, such as the Deep Armory (`0F0005`): a save keeps the lists of `BSC_Works` as they were. Looked up by FormID: never renumber them |
+| `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory` | Cells of the twenty stands, of the beds of the followers and of the Deep Armory |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
@@ -206,7 +208,7 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   need the key of the house, which comes with the castle.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
-- The navigation meshes of the four rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters) are written by
+- The navigation meshes of the five rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory) are written by
   [`tools/navmesh`](../tools/navmesh/README.md), not by the Creation Kit. Checked against the meshes of the game, not seen in game. After a change of
   furniture in one of these rooms, run `tools/navmesh.ps1` again: `tools/test.ps1` fails until it is done.
 - A mod that changes the same pieces of Skystone Castle conflicts with ours: its decorations, and the furniture of the rooms that were rebuilt.
