@@ -143,7 +143,7 @@ sealed class ShowroomWriter
     /// <param name="elements">Elements of each theme.</param>
     public PlacedObject WriteSelector(IReadOnlyList<string> titles, int elements)
     {
-        string text = "Which theme should the castle follow?\n\n" + string.Join("\n", titles.Select(t => $"{t}: %.0f of {elements} elements"));
+        string text = "Which theme should the castle follow?\n\n" + string.Join("\n", titles.Select((t, i) => $"{t}: %.0f of {elements}" + (i == 0 ? " elements" : "")));
         var menu = plugin.Message("BSC_ThemeSelectorMenu", text, "Decoration themes", titles.Append("Leave").ToArray());
         var lectern = plugin.Activator("themeSelector", "BSC_ThemeLectern", "Themes of the castle", "Choose", Layout.Selector.Object);
         var selector = plugin.Place(Cell, "ref:ThemeSelector", lectern, Origin + Layout.Selector.Position, Layout.Selector.Rotation, Layout.Selector.Scale, "BSC_ThemeSelectorRef");
