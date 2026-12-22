@@ -242,7 +242,7 @@
     "cell": "00SkystoneGarden",
     "gone": ["67D1AD:SkystoneCastle.esp", "67D1AE:SkystoneCastle.esp", "67D1B0:SkystoneCastle.esp"],
     "uses": [
-      {"key": "harvest", "base": "83B5EF:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.8}
+      {"key": "harvest", "base": "80DAFA:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.7}
     ],
     "markers": [
       {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]}
@@ -333,7 +333,7 @@
     "cell": "000D74:Skyrim.esm",
     "gone": ["8733EB:SkystoneCastle.esp"],
     "pieces": [
-      {"key": "door", "base": "dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif", "at": [-12391, -24247, -5528], "turn": [0, 0, 270]},
+      {"key": "door", "base": "dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif", "at": [-12390, -24247, -5528.5], "turn": [0, 0, 270]},
       {"key": "grate", "base": "dungeons\\imperial\\jail\\impjaildoor01.nif", "at": [-12367, -24119.1, -5529], "turn": [0, 0, 90]}
     ]
   }
