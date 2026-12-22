@@ -15,9 +15,29 @@
       "replaces": ["Fixture@ThroneNave"],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "dragHead", "cell": "00Skystone", "base": "031D54:Dragonborn.esm", "at": [2369.1, 1749.3, 386.4], "turn": [0, 15, -90], "scale": 0.95},
+        {"key": "dragNeck", "cell": "00Skystone", "base": "031D51:Dragonborn.esm", "at": [2516.4, 1753.1, 423.9], "turn": [0, 15, -90], "scale": 0.95},
+        {"key": "dragTorso", "cell": "00Skystone", "base": "031D57:Dragonborn.esm", "at": [2700, 1755, 440], "turn": [0, 3, -90], "scale": 0.95},
+        {"key": "dragTail1", "cell": "00Skystone", "base": "031D4F:Dragonborn.esm", "at": [2923, 1755, 439.6], "turn": [0, -2, -90], "scale": 0.95},
+        {"key": "dragTail2", "cell": "00Skystone", "base": "031D4E:Dragonborn.esm", "at": [3148.8, 1747.4, 422.8], "turn": [0, -7, -90], "scale": 0.95},
+        {"key": "dragTail3", "cell": "00Skystone", "base": "031D58:Dragonborn.esm", "at": [3372.5, 1742.6, 415.5], "turn": [0, -12, -90], "scale": 0.95},
+        {"key": "dragLegL", "cell": "00Skystone", "base": "031D53:Dragonborn.esm", "at": [2936.8, 1679, 437.7], "turn": [0, 53, -102.6], "scale": 0.95},
+        {"key": "dragLegR", "cell": "00Skystone", "base": "031D52:Dragonborn.esm", "at": [2944.9, 1848.1, 446.9], "turn": [0, 53, -67.7], "scale": 0.95},
+        {"key": "dragWingL", "cell": "00Skystone", "base": "031D56:Dragonborn.esm", "at": [2389.3, 1528.1, 477.7], "turn": [6.01, 2.98, -51.69], "scale": 0.95},
+        {"key": "dragWingR", "cell": "00Skystone", "base": "031D55:Dragonborn.esm", "at": [2394.5, 1999.8, 458.9], "turn": [-6.01, 2.98, -128.31], "scale": 0.95},
+        {"key": "chain0", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2476.8, 1755, 650.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain1", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2714.2, 1755, 732.1], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain2", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3150.2, 1755, 657.1], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain3", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3444, 1755, 622.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain4", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2272.7, 1546, 692.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain5", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2043.4, 1325.5, 665.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain6", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2272.6, 1981.7, 687.9], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain7", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2043.2, 2202.3, 660.8], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain8", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2878, 1794, 734.9], "turn": [0, 0, 0], "scale": 1.0}
+      ],
       "sample": [],
-      "pending": "pieces, sample"
+      "pending": "sample"
     },
     {
       "key": "HallBanners",

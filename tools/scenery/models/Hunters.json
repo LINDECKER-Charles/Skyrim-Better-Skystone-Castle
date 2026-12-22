@@ -1,0 +1,13 @@
+{
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonehead.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonboneleg_l.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonboneleg_r.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonboneneck.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonetail_segment01.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonetail_segment02.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonetail_segment03.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonetorso.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonewing_l.nif": { "mount": "Hung", "up": null },
+  "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonewing_r.nif": { "mount": "Hung", "up": null },
+  "meshes\\dungeons\\ship\\questitems\\shipanchorchain01.nif": { "mount": "Ceiling" }
+}
