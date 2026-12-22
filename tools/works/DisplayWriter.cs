@@ -59,10 +59,11 @@ sealed class DisplayWriter
 
     /// <summary>A mannequin on its base. Its script sends it to the marker on each arrival, and the box in front of it passes the hand of the player on.</summary>
     /// <param name="stand">The place of its base on the floor; it looks towards its own +Y.</param>
-    public void Stand(Layout.Piece stand)
+    /// <param name="onBase">False where the room has a plinth of its own under it, as high as the base.</param>
+    public void Stand(Layout.Piece stand, bool onBase = true)
     {
         var (feet, turn) = (origin + stand.Position, stand.Rotation);
-        plugin.Place(cell, $"{room}:base:{stand.Key}", MannequinBase, feet, default);
+        if (onBase) plugin.Place(cell, $"{room}:base:{stand.Key}", MannequinBase, feet, default);
         var place = feet + new P3Float(0, 0, OnBase);
         var marker = plugin.Place(cell, $"{room}:marker:{stand.Key}", Heading, place, turn, persistent: true);
         var box = plugin.PlaceBox(cell, $"{room}:box:{stand.Key}", MannequinTrigger, feet + new P3Float(0, 0, BoxMiddle), BoxSize, turn.Z, (BoxLayer)Clicked, persistent: true);

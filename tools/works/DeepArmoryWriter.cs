@@ -150,7 +150,7 @@ sealed class DeepArmoryWriter
             foreach (var chest in holders.Chests) plugin.Place(cell, "deep", chest.Piece, Origin, chests[chest.Kind], persistent: true);
             foreach (var rack in holders.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
             foreach (var plaque in holders.Plaques) displays.Plaque(plaque);
-            foreach (var mannequin in holders.Mannequins) displays.Stand(mannequin);
+            foreach (var mannequin in holders.Mannequins) displays.Stand(mannequin, onBase: false);
         }
     }
 
