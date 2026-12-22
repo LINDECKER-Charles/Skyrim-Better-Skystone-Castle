@@ -411,10 +411,8 @@
         {"key": "hallSovrugcmid0113", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 11649.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "hallSovrugcmid0114", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 11905.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "hallSovrugcmid0115", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 12161.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
-        {"key": "hallSovrugcmid0116", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 12417.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
-        {"key": "hallSovrugcmid0117", "cell": "BSC_CollectionHall", "base": "0E9D7C:Skyrim.esm", "at": [8192, 12673.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
-        {"key": "hallSovrugcendl0", "cell": "BSC_CollectionHall", "base": "0E9D7D:Skyrim.esm", "at": [8192, 12801.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
-        {"key": "hallSovrugcendr0", "cell": "BSC_CollectionHall", "base": "0E9D7E:Skyrim.esm", "at": [8192, 8193.5, 8192.6], "turn": [0, 0, 0], "scale": 1}
+        {"key": "hallSovrugcendr0", "cell": "BSC_CollectionHall", "base": "0E9D7E:Skyrim.esm", "at": [8192, 8193.5, 8192.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "hallSovrugcendl0", "cell": "BSC_CollectionHall", "base": "0E9D7D:Skyrim.esm", "at": [8192, 12289.5, 8192.6]}
       ],
       "sample": [
         {"key": "rug", "base": "0CE659:Skyrim.esm", "at": [0, -132, 0.2], "turn": [0, 0, 0], "scale": 0.5}
@@ -460,13 +458,7 @@
         {"key": "throneRoomSmoke1", "cell": "00Skystone", "base": "01643A:Skyrim.esm", "at": [3617, 1374, 330]},
         {"key": "throneRoomSmoke2", "cell": "00Skystone", "base": "01643A:Skyrim.esm", "at": [3617, 2130, 330]},
         {"key": "throneRoomSound1", "cell": "00Skystone", "base": "100FA5:Skyrim.esm", "at": [3617, 1374, 170]},
-        {"key": "throneRoomSound2", "cell": "00Skystone", "base": "100FA5:Skyrim.esm", "at": [3617, 2130, 170]},
-        {"key": "hallSovbrazier010", "cell": "BSC_CollectionHall", "base": "0BD064:Skyrim.esm", "at": [7560, 12800, 8192], "turn": [0, 0, 0], "scale": 0.8},
-        {"key": "hallSovbrazier011", "cell": "BSC_CollectionHall", "base": "0BD064:Skyrim.esm", "at": [8824, 12800, 8192], "turn": [0, 0, 0], "scale": 0.8},
-        {"key": "hallFlame0", "cell": "BSC_CollectionHall", "base": "0CD823:Skyrim.esm", "at": [7560, 12800, 8266], "turn": [0, 0, 0], "scale": 0.8},
-        {"key": "hallFlame1", "cell": "BSC_CollectionHall", "base": "0CD823:Skyrim.esm", "at": [8824, 12800, 8266], "turn": [0, 0, 0], "scale": 0.8},
-        {"key": "hallFire0", "cell": "BSC_CollectionHall", "base": "0F0126:BetterSkystoneCastle.esp", "at": [7570, 12800, 8342], "radius": 164},
-        {"key": "hallFire1", "cell": "BSC_CollectionHall", "base": "0F0126:BetterSkystoneCastle.esp", "at": [8814, 12800, 8342], "radius": 164}
+        {"key": "throneRoomSound2", "cell": "00Skystone", "base": "100FA5:Skyrim.esm", "at": [3617, 2130, 170]}
       ],
       "sample": [
         {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.6},
@@ -562,9 +554,7 @@
         {"key": "hallSovstonetotem014", "cell": "BSC_CollectionHall", "base": "0BD06E:Skyrim.esm", "at": [7024, 10496, 8192], "turn": [0, 0, 90], "scale": 0.3},
         {"key": "hallSovstonetotem015", "cell": "BSC_CollectionHall", "base": "0BD06E:Skyrim.esm", "at": [9360, 10496, 8192], "turn": [0, 0, 90], "scale": 0.3},
         {"key": "hallSovstonetotem016", "cell": "BSC_CollectionHall", "base": "0BD06E:Skyrim.esm", "at": [7024, 11520, 8192], "turn": [0, 0, 90], "scale": 0.3},
-        {"key": "hallSovstonetotem017", "cell": "BSC_CollectionHall", "base": "0BD06E:Skyrim.esm", "at": [9360, 11520, 8192], "turn": [0, 0, 90], "scale": 0.3},
-        {"key": "hallNorhosmuraldragon010", "cell": "BSC_CollectionHall", "base": "02C5D1:Skyrim.esm", "at": [7459, 12800, 8522], "turn": [0, 0, 0], "scale": 0.85},
-        {"key": "hallNorhosmuraldragon011", "cell": "BSC_CollectionHall", "base": "02C5D1:Skyrim.esm", "at": [8925, 12800, 8522], "turn": [0, 0, 180], "scale": 0.85}
+        {"key": "hallSovstonetotem017", "cell": "BSC_CollectionHall", "base": "0BD06E:Skyrim.esm", "at": [9360, 11520, 8192], "turn": [0, 0, 90], "scale": 0.3}
       ],
       "sample": [
         {"key": "totemW", "base": "0BD06E:Skyrim.esm", "at": [-55, -130, 0], "scale": 0.12},
@@ -990,7 +980,6 @@
       "price": 5000,
       "text": "Slate and black boards in the Underkeep. The hand of a giant comes down through the vault of the cavern, a dragon skull hangs before Talos and furs cover the floor of the war room.",
       "pieces": [
-        {"key": "cavernHand1", "cell": "00SkystoneUnderkeep", "base": "BSC\\Hunters\\GiantHand.nif", "at": [-2878.9, 8399.4, -200], "turn": [0, 0, 20], "scale": 0.8},
         {"key": "cavernLight1", "cell": "00SkystoneUnderkeep", "base": "0C82C7:Skyrim.esm", "at": [-2540, 8360, -250], "radius": 88},
         {"key": "cavernLight2", "cell": "00SkystoneUnderkeep", "base": "0AF8BA:Skyrim.esm", "at": [-1300, 8357, -300]},
         {"key": "secretCabinetLight1", "cell": "00SkystoneUnderkeep", "base": "0CC84E:Skyrim.esm", "at": [2720, 9060, 120], "radius": -192},
@@ -1013,7 +1002,15 @@
         {"key": "talosTempleSkull1", "cell": "00SkystoneUnderkeep", "base": "031D54:Dragonborn.esm", "at": [-1793.9, 8357, 330], "turn": [0, 0, 90], "scale": 3.4},
         {"key": "talosTempleLight1", "cell": "00SkystoneUnderkeep", "base": "0CC84E:Skyrim.esm", "at": [-380, 8347, 60], "radius": 188},
         {"key": "talosTempleLight2", "cell": "00SkystoneUnderkeep", "base": "0C82C7:Skyrim.esm", "at": [-1400, 8357, 200]},
-        {"key": "talosTempleSkullChain", "cell": "00SkystoneUnderkeep", "base": "02BD92:Skyrim.esm", "at": [-1912, 8357, 918], "scale": 2.35}
+        {"key": "talosTempleSkullChain", "cell": "00SkystoneUnderkeep", "base": "02BD92:Skyrim.esm", "at": [-1912, 8357, 918], "scale": 2.35},
+        {"key": "cavernHand1", "cell": "00SkystoneUnderkeep", "base": "0BBB1C:Skyrim.esm", "at": [-2878.9, 8399.4, -200], "turn": [0, 0, 20], "scale": 0.8},
+        {"key": "warRib0", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1545.44, 8611.56, -12], "turn": [0, 0, 22.7], "scale": 0.32},
+        {"key": "warRib1", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1706.83, 8704.73, -12], "turn": [0, 0, 52.7], "scale": 0.32},
+        {"key": "warRib2", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1893.17, 8704.73, -12], "turn": [0, 0, 82.7], "scale": 0.32},
+        {"key": "warRib3", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1893.17, 8009.27, -12], "turn": [0, 0, 232.7], "scale": 0.32},
+        {"key": "warRib4", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1706.83, 8009.27, -12], "turn": [0, 0, 262.7], "scale": 0.32},
+        {"key": "warRib5", "cell": "00SkystoneUnderkeep", "base": "0BBB1A:Skyrim.esm", "at": [1545.44, 8102.44, -12], "turn": [0, 0, 292.7], "scale": 0.32},
+        {"key": "loungeBarrel", "cell": "00SkystoneUnderkeep", "base": "06068F:Skyrim.esm", "at": [664, 8990, 84], "turn": [0, 0, 90], "scale": 0.6}
       ],
       "sample": []
     },
@@ -1023,18 +1020,51 @@
       "price": 5000,
       "text": "The garden, the guardhouse, the stables and the gatehouse in timber. A bear and a sabre cat watch over the guardhouse, mammoth skulls over the gatehouse.",
       "pieces": [
-        {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
         {"key": "gardenLoungeLight1", "cell": "00SkystoneGarden", "base": "0C82C7:Skyrim.esm", "at": [-1267, -100, 640]},
         {"key": "guardHouseBear1", "cell": "00SkystoneGuard", "base": "0D9281:Skyrim.esm", "at": [560, 2515.9, 520], "scale": 1.5},
         {"key": "guardHouseCat1", "cell": "00SkystoneGuard", "base": "0D928D:Skyrim.esm", "at": [968, 2516.1, 520], "scale": 1.5},
         {"key": "guardHouseLight1", "cell": "00SkystoneGuard", "base": "0AF8BA:Skyrim.esm", "at": [2300, 861, 640], "radius": 88},
         {"key": "guardHouseLight2", "cell": "00SkystoneGuard", "base": "0AF8BA:Skyrim.esm", "at": [764, 2540, 440], "radius": 88},
-        {"key": "stablesLight1", "cell": "00SkystoneStables", "base": "0AF8BA:Skyrim.esm", "at": [1872, 2522, 300], "radius": -62},
         {"key": "gatehouseMammoth1", "cell": "00SkystoneGatehouse", "base": "073CE8:Skyrim.esm", "at": [192, 2084, 560], "turn": [0, 0, 180], "scale": 0.5},
         {"key": "gatehouseMammoth2", "cell": "00SkystoneGatehouse", "base": "073CE8:Skyrim.esm", "at": [576, 2084, 560], "turn": [0, 0, 180], "scale": 0.5},
         {"key": "gatehouseMammoth3", "cell": "00SkystoneGatehouse", "base": "073CE8:Skyrim.esm", "at": [960, 2084, 560], "turn": [0, 0, 180], "scale": 0.5},
         {"key": "gatehouseMammoth4", "cell": "00SkystoneGatehouse", "base": "073CE8:Skyrim.esm", "at": [1344, 2084, 560], "turn": [0, 0, 180], "scale": 0.5},
-        {"key": "gatehouseLight1", "cell": "00SkystoneGatehouse", "base": "0AF8BA:Skyrim.esm", "at": [771, 2160, 330]}
+        {"key": "gatehouseLight1", "cell": "00SkystoneGatehouse", "base": "0AF8BA:Skyrim.esm", "at": [771, 2160, 330]},
+        {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
+        {"key": "stablesLight1", "cell": "00SkystoneStables", "base": "0AF8BA:Skyrim.esm", "at": [1872, 2522, 300]},
+        {"key": "greenhouseElk", "cell": "00SkystoneGarden", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophyelk01.nif", "at": [-1490, -1010, 367], "turn": [0, 0, 330]},
+        {"key": "greenhouseCat", "cell": "00SkystoneGarden", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophysabrecat01.nif", "at": [-1040, -900, 367], "turn": [0, 0, 60]},
+        {"key": "greenhouseWolf", "cell": "00SkystoneGarden", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophywolfgrey01.nif", "at": [-1020, -1150, 367], "turn": [0, 0, 20]},
+        {"key": "arenaBeam0", "cell": "00SkystoneGuard", "base": "0DCD43:Skyrim.esm", "at": [711, 5718, 178.35], "turn": [0, 0, 90], "scale": 0.85},
+        {"key": "arenaSwag0", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [711, 5290, 578], "turn": [0, 0, 270], "scale": 1.1},
+        {"key": "arenaSwag1", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [711, 5570, 578], "turn": [0, 0, 270], "scale": 1.1},
+        {"key": "arenaSwag2", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [711, 5865, 578], "turn": [0, 0, 270], "scale": 1.1},
+        {"key": "arenaSwag3", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [711, 6145, 578], "turn": [0, 0, 270], "scale": 1.1},
+        {"key": "arenaShield00", "cell": "00SkystoneGuard", "base": "077FEC:Skyrim.esm", "at": [763, 5142, 290], "turn": [0, 0, 180], "scale": 0.8},
+        {"key": "arenaShield01", "cell": "00SkystoneGuard", "base": "077284:Skyrim.esm", "at": [763, 5712, 290], "turn": [0, 0, 180], "scale": 0.8},
+        {"key": "arenaShield02", "cell": "00SkystoneGuard", "base": "077283:Skyrim.esm", "at": [763, 6300, 290], "turn": [0, 0, 180], "scale": 0.8},
+        {"key": "arenaBeam1", "cell": "00SkystoneGuard", "base": "0DCD43:Skyrim.esm", "at": [2870, 5718, 178.35], "turn": [0, 0, 90], "scale": 0.85},
+        {"key": "arenaSwag4", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [2870, 5290, 578], "turn": [0, 0, 90], "scale": 1.1},
+        {"key": "arenaSwag5", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [2870, 5570, 578], "turn": [0, 0, 90], "scale": 1.1},
+        {"key": "arenaSwag6", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [2870, 5865, 578], "turn": [0, 0, 90], "scale": 1.1},
+        {"key": "arenaSwag7", "cell": "00SkystoneGuard", "base": "078028:Skyrim.esm", "at": [2870, 6145, 578], "turn": [0, 0, 90], "scale": 1.1},
+        {"key": "arenaShield10", "cell": "00SkystoneGuard", "base": "077FEC:Skyrim.esm", "at": [2823, 5142, 290], "scale": 0.8},
+        {"key": "arenaShield11", "cell": "00SkystoneGuard", "base": "077284:Skyrim.esm", "at": [2823, 5712, 290], "scale": 0.8},
+        {"key": "arenaShield12", "cell": "00SkystoneGuard", "base": "077283:Skyrim.esm", "at": [2823, 6300, 290], "scale": 0.8},
+        {"key": "arenaSkull", "cell": "00SkystoneGuard", "base": "031D54:Dragonborn.esm", "at": [1820, 6300, 430], "turn": [0, 0, 180], "scale": 3},
+        {"key": "gatehouseBeam0", "cell": "00SkystoneGatehouse", "base": "02FFE9:Skyrim.esm", "at": [384, 2082, 660], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "gatehouseBeam1", "cell": "00SkystoneGatehouse", "base": "02FFE9:Skyrim.esm", "at": [768, 2082, 660], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "gatehouseBeam2", "cell": "00SkystoneGatehouse", "base": "02FFE9:Skyrim.esm", "at": [1152, 2082, 660], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "stablesElk", "cell": "00SkystoneStables", "base": "03F94E:Skyrim.esm", "at": [1880, 2789, 425], "turn": [0, 0, 180], "scale": 0.8},
+        {"key": "stablesHound", "cell": "00SkystoneStables", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophywolfgrey01.nif", "at": [1690, 2380, 88], "turn": [0, 0, 20]},
+        {"key": "stablesRing0", "cell": "00SkystoneStables", "base": "038B0B:Skyrim.esm", "at": [1520, 2440, 303]},
+        {"key": "stablesGame00", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingrabbit01.nif", "at": [1520, 2440, 303], "turn": [0, 0, 40]},
+        {"key": "stablesGame01", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingpheasant01.nif", "at": [1520, 2440, 303], "turn": [0, 0, 160]},
+        {"key": "stablesGame02", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingpheasant02.nif", "at": [1520, 2440, 303], "turn": [0, 0, 280]},
+        {"key": "stablesRing1", "cell": "00SkystoneStables", "base": "038B0B:Skyrim.esm", "at": [1520, 2620, 303]},
+        {"key": "stablesGame10", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingpheasant01.nif", "at": [1520, 2620, 303], "turn": [0, 0, 75]},
+        {"key": "stablesGame11", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingpheasant02.nif", "at": [1520, 2620, 303], "turn": [0, 0, 195]},
+        {"key": "stablesGame12", "cell": "00SkystoneStables", "base": "clutter\\deadanimals\\hangingrabbit01.nif", "at": [1520, 2620, 303], "turn": [0, 0, 315]}
       ],
       "sample": []
     },
