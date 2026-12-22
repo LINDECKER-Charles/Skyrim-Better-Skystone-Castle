@@ -24,16 +24,14 @@
       "title": "Brass banners of the great hall",
       "price": 3000,
       "text": "Banners of the Deep Elves on the walls of the great hall.",
-      "castle": ["Heraldry.Posts@#Hall"],
+      "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [
-        {"kind": "Heraldry", "zones": "#Hall", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.1}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "restyle of Heraldry in #Hall into DweBanner01 01ED69 / DweBanner02 01ED66 with Heraldry.Posts@#Hall (taken out at G1: the model has no reviewed line), sample"
     },
     {
       "key": "HallRunner",
@@ -61,7 +59,7 @@
       "relight": [
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "077761:Skyrim.esm"},
         {"refs": ["4EC280:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp"], "to": "0B9E2A:Skyrim.esm", "radius": 256},
-        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "075D7B:Skyrim.esm"},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "075D7B:Skyrim.esm", "radius": 512},
         {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "0CC850:Skyrim.esm"}
       ],
       "pieces": [],
@@ -76,29 +74,25 @@
       "castle": [],
       "except": ["ThroneNave"],
       "replaces": [],
-      "restyle": [
-        {"kind": "Chandeliers", "zones": "*", "families": [["0E769A:Skyrim.esm"]], "heights": {"0E769A:Skyrim.esm": 386}}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "restyle of the Built chandeliers into DweChandelier01On 0E769A, heights 386 (taken out at G1: no reviewed line, and two copies in 00SkystoneGuard fail the clearance check), sample"
     },
     {
       "key": "WingBanners",
       "title": "Brass banners of the wings",
       "price": 3000,
       "text": "Banners of the Deep Elves on every other wall.",
-      "castle": ["Heraldry.Posts@#Wings"],
+      "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [
-        {"kind": "Heraldry", "zones": "#Wings", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.1}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "restyle of Heraldry in #Wings into DweBanner01 01ED69 / DweBanner02 01ED66 with Heraldry.Posts@#Wings (taken out at G1: the model has no reviewed line), sample"
     },
     {
       "key": "WingCarpets",
@@ -166,13 +160,11 @@
       "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [
-        {"kind": "Paintings", "zones": "*", "families": [["020FEA:Dragonborn.esm"]]}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "restyle of the Paintings into DLC2DweMillGearAssembly01 020FEA (taken out at G1: the copies lean, top to the floor, so turn is wrong, and 15 fail the clearance check), sample"
     },
     {
       "key": "Colossus",

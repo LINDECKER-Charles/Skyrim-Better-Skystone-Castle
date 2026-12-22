@@ -24,16 +24,14 @@
       "title": "Banners of Solitude",
       "price": 3500,
       "text": "The Imperial dragon in red and gold, on every wall and pier of the great hall.",
-      "castle": ["Heraldry.Posts@#Hall"],
+      "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [
-        {"kind": "Heraldry", "zones": "#Hall", "families": [["097ED9:Skyrim.esm"], null], "scale": 1.1}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "pieces, sample"
+      "pending": "restyle of Heraldry in #Hall into CivilWarBannerImp01 097ED9 with Heraldry.Posts@#Hall (taken out at G1: the model has no reviewed line), pieces, sample"
     },
     {
       "key": "HallRunners",
@@ -60,7 +58,7 @@
       "restyle": [],
       "relight": [
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "08278A:Skyrim.esm"},
-        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0DA06D:Skyrim.esm"},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0DA06D:Skyrim.esm", "radius": 512},
         {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "057A6B:Skyrim.esm"}
       ],
       "pieces": [],
@@ -73,29 +71,27 @@
       "price": 4000,
       "text": "Iron-ring chandeliers of the Empire in every room but the nave.",
       "castle": ["Chandeliers.Ring@*"],
-      "except": ["ThroneNave"],
+      "except": ["ThroneNave", "CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "the Collection Hall (taken out at G1: its chandeliers hang 37 under the ceiling, and so do their copies), sample"
     },
     {
       "key": "WingBanners",
       "title": "Imperial standards",
       "price": 3500,
       "text": "The Imperial dragon on every other wall of the castle.",
-      "castle": ["Heraldry.Posts@#Wings"],
+      "castle": [],
       "except": [],
       "replaces": [],
-      "restyle": [
-        {"kind": "Heraldry", "zones": "#Wings", "families": [["097ED9:Skyrim.esm"], null], "scale": 1.1}
-      ],
+      "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "restyle of Heraldry in #Wings into CivilWarBannerImp01 097ED9 with Heraldry.Posts@#Wings (taken out at G1: the model has no reviewed line), sample"
     },
     {
       "key": "WingRunners",
@@ -231,13 +227,13 @@
       "price": 3000,
       "text": "Gold plates and goblets, bread and fruit on every table.",
       "castle": ["Tableware.Gold@*", "Tableware.Common@*"],
-      "except": [],
+      "except": ["Library"],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "the library (taken out at G1: the gold goblet copy of A3BE2F stands on a book of Library, so it floats when Service is owned alone), sample"
     },
     {
       "key": "Candles",

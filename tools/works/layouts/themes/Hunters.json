@@ -71,13 +71,13 @@
       "price": 3000,
       "text": "Chandeliers of horn in every room but the nave.",
       "castle": ["Chandeliers.Horn@*"],
-      "except": ["ThroneNave"],
+      "except": ["ThroneNave", "CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "the Collection Hall (taken out at G1: its chandeliers hang 37 under the ceiling, and so do their copies), sample"
     },
     {
       "key": "WingBanners",
@@ -99,13 +99,13 @@
       "price": 2500,
       "text": "Rugs of Jorrvaskr and Sovngarde in every other room.",
       "castle": ["Carpets@#Wings"],
-      "except": [],
+      "except": ["CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [],
       "sample": [],
-      "pending": "sample"
+      "pending": "the Collection Hall (taken out at G1: its round rugs LA_SS_RugRound08 fail scenery, nothing behind them), sample"
     },
     {
       "key": "WingLight",
