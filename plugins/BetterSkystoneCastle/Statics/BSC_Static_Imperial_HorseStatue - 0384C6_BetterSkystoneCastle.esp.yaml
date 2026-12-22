@@ -1,0 +1,8 @@
+FormKey: 0384C6:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_HorseStatue
+ObjectBounds:
+  First: -66, -66, 0
+  Second: 66, 66, 206
+Model:
+  File: BSC\Imperial\HorseStatue.nif
+Unused: 0x000000

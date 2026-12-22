@@ -1,0 +1,12 @@
+FormKey: 040FCD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_crystalcluster
+ObjectBounds:
+  First: -44, -49, 0
+  Second: 44, 49, 90
+Model:
+  File: bsc\dwemer\crystalcluster.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

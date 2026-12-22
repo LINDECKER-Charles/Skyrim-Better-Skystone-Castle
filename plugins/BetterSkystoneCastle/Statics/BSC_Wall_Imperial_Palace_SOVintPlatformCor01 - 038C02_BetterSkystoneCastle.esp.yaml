@@ -1,0 +1,17 @@
+FormKey: 038C02:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_SOVintPlatformCor01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -432, -263, 0
+  Second: 251, 320, 160
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintPlatformCor01.nif
+  AlternateTextures:
+  - Name: SOVintPlatformCor01:17
+    NewTexture: 0385E0:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

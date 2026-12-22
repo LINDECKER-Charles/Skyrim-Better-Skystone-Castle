@@ -1,0 +1,29 @@
+FormKey: 040717:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_Forge_DIntRCorner01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -223, -256, 0
+  Second: 256, 223, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntRCorner01.nif
+  AlternateTextures:
+  - Name: DIntRCorner01:1
+    NewTexture: 040702:BetterSkystoneCastle.esp
+  - Name: DIntRCorner01:2
+    NewTexture: 040703:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRCorner01:3
+    NewTexture: 0404F7:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntRCorner01:4
+    NewTexture: 040704:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntRCorner01:5
+    NewTexture: 0404F8:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

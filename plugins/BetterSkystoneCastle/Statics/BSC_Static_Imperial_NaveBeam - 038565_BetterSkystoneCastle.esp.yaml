@@ -1,0 +1,8 @@
+FormKey: 038565:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_NaveBeam
+ObjectBounds:
+  First: -256, -42, 540
+  Second: 256, 42, 606
+Model:
+  File: BSC\Imperial\NaveBeam.nif
+Unused: 0x000000

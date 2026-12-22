@@ -1,0 +1,29 @@
+FormKey: 040E23:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_Outside_DExtTower01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -592, -592, -63
+  Second: 592, 592, 1152
+Model:
+  File: DLC01\Architecture\Dawnguard\DExtTower01.nif
+  AlternateTextures:
+  - Name: DExtTower01:1
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+  - Name: DExtTower01:2
+    NewTexture: 0405D5:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DExtTower01:3
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DExtTower01:4
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DExtTower01:5
+    NewTexture: 040E25:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

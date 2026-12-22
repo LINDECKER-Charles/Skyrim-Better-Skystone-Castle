@@ -1,0 +1,20 @@
+FormKey: 040E6B:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Outside_SkyHavenTmpExtPlatCorIn01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -512, -512, -1024
+  Second: 512, 512, 7
+Model:
+  File: Architecture\SkyHavenTemple\Clutter\SkyHavenTmpExtPlatCorIn01.nif
+  AlternateTextures:
+  - Name: SkyHavenTmpExtPlatCorIn01:2
+    NewTexture: 040B14:BetterSkystoneCastle.esp
+  - Name: SkyHavenTmpExtPlatCorIn01:11
+    NewTexture: 040B14:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

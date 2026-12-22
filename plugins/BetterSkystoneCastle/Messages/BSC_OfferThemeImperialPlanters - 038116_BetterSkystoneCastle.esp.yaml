@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialPlanters
 Description:
   TargetLanguage: English
   Value: >-
-    Great stone planters of Solitude in the VIP Quarters.
+    Junipers in marble tubs in the dining hall and the lounge of the Underkeep, great stone planters in the VIP Quarters.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Palace planters
+  Value: Planters of the palace
 INAM: 0x00000000
 Flags:
 - MessageBox

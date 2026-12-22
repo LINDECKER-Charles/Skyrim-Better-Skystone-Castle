@@ -1,0 +1,15 @@
+FormKey: 03084A:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_DisplayHall_LA_SS_SMdASteps
+ObjectBounds:
+  First: -160, -160, -168
+  Second: 160, 160, 160
+Model:
+  File: Lazz\SnowElf\LA_SE_SmdaSteps.nif
+  AlternateTextures:
+  - Name: SMdASteps:5
+    NewTexture: 03079D:BetterSkystoneCastle.esp
+  - Name: SMdASteps:21
+    NewTexture: 03079D:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

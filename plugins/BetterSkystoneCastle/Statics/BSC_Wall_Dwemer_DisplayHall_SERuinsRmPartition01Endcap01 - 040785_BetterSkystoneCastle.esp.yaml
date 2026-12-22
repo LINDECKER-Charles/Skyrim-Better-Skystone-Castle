@@ -1,0 +1,20 @@
+FormKey: 040785:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_DisplayHall_SERuinsRmPartition01Endcap01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -319, 0, 0
+  Second: 319, 319, 928
+Model:
+  File: DLC01\Architecture\SnowElfRuins\Interior\SERuinsRmPartition01Endcap01.nif
+  AlternateTextures:
+  - Name: SERuinsRmPartition01Endcap01:1
+    NewTexture: 04075C:BetterSkystoneCastle.esp
+  - Name: SERuinsRmPartition01Endcap01:4
+    NewTexture: 040497:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

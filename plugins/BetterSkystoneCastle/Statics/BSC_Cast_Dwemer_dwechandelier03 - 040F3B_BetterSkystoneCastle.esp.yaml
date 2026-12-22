@@ -1,0 +1,15 @@
+FormKey: 040F3B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwechandelier03
+ObjectBounds:
+  First: -132, -132, -77
+  Second: 132, 132, 387
+Model:
+  File: dungeons\dwemer\dwechandelier03.nif
+  AlternateTextures:
+  - Name: DweChandelier02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweChandelier02:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

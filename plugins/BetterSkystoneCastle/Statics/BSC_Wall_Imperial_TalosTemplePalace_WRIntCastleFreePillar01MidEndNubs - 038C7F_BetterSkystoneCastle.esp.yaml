@@ -1,0 +1,20 @@
+FormKey: 038C7F:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_TalosTemplePalace_WRIntCastleFreePillar01MidEndNubs
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -35, -36, -56
+  Second: 38, 36, 537
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleFreePillar01MidEndNubs.nif
+  AlternateTextures:
+  - Name: WRIntCastleFreePillar01MidEndNubs:0
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+  - Name: WRIntCastleFreePillar01MidEndNubs:4
+    NewTexture: 038A80:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,24 @@
+FormKey: 040F49:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_armillary
+ObjectBounds:
+  First: -178, -175, -406
+  Second: 178, 175, 0
+Model:
+  File: bsc\dwemer\armillary.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Own 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Own 3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Own 4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

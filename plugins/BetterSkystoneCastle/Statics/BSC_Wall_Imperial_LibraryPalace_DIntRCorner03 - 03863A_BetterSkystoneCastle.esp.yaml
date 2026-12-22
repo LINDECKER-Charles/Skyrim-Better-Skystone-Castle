@@ -1,0 +1,29 @@
+FormKey: 03863A:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_LibraryPalace_DIntRCorner03
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 223, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntRCorner03.nif
+  AlternateTextures:
+  - Name: DIntRCorner03:1
+    NewTexture: 038550:BetterSkystoneCastle.esp
+  - Name: DIntRCorner03:2
+    NewTexture: 038633:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRCorner03:3
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntRCorner03:4
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntRCorner03:5
+    NewTexture: 038634:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

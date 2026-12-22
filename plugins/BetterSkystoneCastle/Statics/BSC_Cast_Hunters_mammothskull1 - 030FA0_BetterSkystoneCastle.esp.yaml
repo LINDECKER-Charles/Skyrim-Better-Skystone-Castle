@@ -1,0 +1,12 @@
+FormKey: 030FA0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_mammothskull1
+ObjectBounds:
+  First: -91, -118, -97
+  Second: 91, 118, 97
+Model:
+  File: clutter\bones\mammothskull1.nif
+  AlternateTextures:
+  - Name: MammothSkull:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

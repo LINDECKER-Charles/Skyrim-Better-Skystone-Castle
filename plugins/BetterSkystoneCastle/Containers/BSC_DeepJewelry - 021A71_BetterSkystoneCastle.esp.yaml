@@ -1,0 +1,12 @@
+FormKey: 021A71:BetterSkystoneCastle.esp
+EditorID: BSC_DeepJewelry
+ObjectBounds:
+  First: -36, -26, 0
+  Second: 30, 22, 95
+Name:
+  TargetLanguage: English
+  Value: Jewelry
+Model:
+  File: BSC\Containers\Jewelry.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

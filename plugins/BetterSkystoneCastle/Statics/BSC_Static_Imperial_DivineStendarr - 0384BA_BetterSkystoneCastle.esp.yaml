@@ -1,0 +1,8 @@
+FormKey: 0384BA:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DivineStendarr
+ObjectBounds:
+  First: -38, -38, -44
+  Second: 38, 38, 66
+Model:
+  File: BSC\Imperial\DivineStendarr.nif
+Unused: 0x000000

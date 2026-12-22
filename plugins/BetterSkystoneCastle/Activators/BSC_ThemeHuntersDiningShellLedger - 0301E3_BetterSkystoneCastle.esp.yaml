@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Longhouse tables
+  Value: Carved oak and slate
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

@@ -1,0 +1,12 @@
+FormKey: 021A67:BetterSkystoneCastle.esp
+EditorID: BSC_DeepHeavyArmor
+ObjectBounds:
+  First: -70, -26, 0
+  Second: 65, 26, 109
+Name:
+  TargetLanguage: English
+  Value: Heavy Armor
+Model:
+  File: BSC\Containers\HeavyArmor.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

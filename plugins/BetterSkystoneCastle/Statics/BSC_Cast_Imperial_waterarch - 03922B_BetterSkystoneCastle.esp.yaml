@@ -1,0 +1,18 @@
+FormKey: 03922B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_waterarch
+ObjectBounds:
+  First: -166, -166, 0
+  Second: 166, 0, 436
+Model:
+  File: bsc\imperial\waterarch.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Own 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

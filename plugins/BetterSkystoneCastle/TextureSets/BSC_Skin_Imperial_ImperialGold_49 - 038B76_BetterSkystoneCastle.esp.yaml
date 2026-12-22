@@ -1,0 +1,7 @@
+FormKey: 038B76:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Imperial_ImperialGold_49
+Diffuse: BSC\ImperialGold.dds
+NormalOrGloss: dungeons\dwemerruins\dwemetalsheet01_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\ImperialGold_m.dds
+Environment: cubemaps\bronze_e.dds
+Flags: []

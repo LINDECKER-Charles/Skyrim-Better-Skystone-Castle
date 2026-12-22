@@ -1,0 +1,12 @@
+FormKey: 021A5D:BetterSkystoneCastle.esp
+EditorID: BSC_DeepTwoHanded
+ObjectBounds:
+  First: -31, -32, 0
+  Second: 31, 34, 137
+Name:
+  TargetLanguage: English
+  Value: Two-Handed Weapons
+Model:
+  File: BSC\Containers\TwoHanded.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

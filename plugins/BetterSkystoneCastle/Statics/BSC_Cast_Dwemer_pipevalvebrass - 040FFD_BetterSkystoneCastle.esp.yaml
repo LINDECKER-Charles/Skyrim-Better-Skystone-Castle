@@ -1,0 +1,12 @@
+FormKey: 040FFD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_pipevalvebrass
+ObjectBounds:
+  First: -18, -21, 0
+  Second: 18, 21, 50
+Model:
+  File: bsc\dwemer\pipevalvebrass.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

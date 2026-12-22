@@ -1,0 +1,8 @@
+FormKey: 0384B4:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DivineJulianos
+ObjectBounds:
+  First: -38, -38, -44
+  Second: 38, 38, 44
+Model:
+  File: BSC\Imperial\DivineJulianos.nif
+Unused: 0x000000

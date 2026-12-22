@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Court of the Divines
+  Value: Court of the Emperor
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

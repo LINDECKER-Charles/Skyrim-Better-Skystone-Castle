@@ -1,0 +1,12 @@
+FormKey: 038719:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_CompanyHallPalace_LA_SS_wrDunIntCellarColumn
+ObjectBounds:
+  First: -151, -152, -39
+  Second: 152, 151, 263
+Model:
+  File: Lazz\SpinaDeMul_Expansion\wrDunIntCellarColumn.nif
+  AlternateTextures:
+  - Name: column
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

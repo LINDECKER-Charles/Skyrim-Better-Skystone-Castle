@@ -1,0 +1,12 @@
+FormKey: 0F0112:BetterSkystoneCastle.esp
+EditorID: BSC_GoldenAuriel
+ObjectBounds:
+  First: -150, -317, -13
+  Second: 150, 278, 878
+Model:
+  File: DLC01\Clutter\AurielStatue\StatueOfAuriel.nif
+  AlternateTextures:
+  - Name: StaueOfAuriel:0
+    NewTexture: 021A0E:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

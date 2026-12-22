@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerAtmosphere
 Description:
   TargetLanguage: English
   Value: >-
-    Steam from the walls, a cold blue haze, and the beat of the machines.
+    Steam from the joints, a blue haze between the walls, and the beat of the wheels.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Steam and machinery
+  Value: Breath of the Machine
 INAM: 0x00000000
 Flags:
 - MessageBox

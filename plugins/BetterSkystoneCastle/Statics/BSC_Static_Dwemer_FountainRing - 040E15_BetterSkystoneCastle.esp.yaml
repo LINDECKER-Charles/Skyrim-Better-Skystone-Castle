@@ -1,0 +1,8 @@
+FormKey: 040E15:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_FountainRing
+ObjectBounds:
+  First: -331, -30, -1
+  Second: 331, 30, 661
+Model:
+  File: BSC\Dwemer\FountainRing.nif
+Unused: 0x000000

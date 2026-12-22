@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerDiningShell
 Description:
   TargetLanguage: English
   Value: >-
-    The dining hall, the library, the kitchen, the pool and the guest rooms in stone and brass.
+    Plated walls and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Refectories of the Deep Elves
+  Value: Walls of the Kettle
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,8 @@
+FormKey: 0384BC:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_DivineZenithar
+ObjectBounds:
+  First: -42, -38, -44
+  Second: 55, 38, 28
+Model:
+  File: BSC\Imperial\DivineZenithar.nif
+Unused: 0x000000

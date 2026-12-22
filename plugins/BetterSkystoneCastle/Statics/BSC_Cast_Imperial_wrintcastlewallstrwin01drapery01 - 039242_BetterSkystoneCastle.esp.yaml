@@ -1,0 +1,12 @@
+FormKey: 039242:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_wrintcastlewallstrwin01drapery01
+ObjectBounds:
+  First: -94, 93, 48
+  Second: 92, 111, 513
+Model:
+  File: architecture\whiterun\wrclutter\wrintcastlewallstrwin01drapery01.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallStrWin01Drapery01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

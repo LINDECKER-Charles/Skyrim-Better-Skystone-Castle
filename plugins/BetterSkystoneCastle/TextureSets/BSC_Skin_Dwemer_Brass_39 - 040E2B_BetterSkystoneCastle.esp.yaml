@@ -1,0 +1,7 @@
+FormKey: 040E2B:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_Brass_39
+Diffuse: BSC\Brass.dds
+NormalOrGloss: BSC\Brass_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\Brass_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

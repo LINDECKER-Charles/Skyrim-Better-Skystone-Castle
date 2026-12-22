@@ -1,0 +1,23 @@
+FormKey: 038D03:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_GuardHousePalace_DweFacadeHallSmExBg01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -153, -256, 0
+  Second: 153, 0, 437
+Model:
+  File: Dungeons\Dwemer\Facades\DweFacadeHallSmExBg01.nif
+  AlternateTextures:
+  - Name: DweFacadeHallSmExBg01:2
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+  - Name: DweFacadeHallSmExBg01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFacadeHallSmExBg01:27
+    NewTexture: 03860F:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

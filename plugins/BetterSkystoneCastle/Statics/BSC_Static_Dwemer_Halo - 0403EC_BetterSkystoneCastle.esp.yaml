@@ -1,0 +1,8 @@
+FormKey: 0403EC:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_Halo
+ObjectBounds:
+  First: -358, -358, -115
+  Second: 358, 358, 0
+Model:
+  File: BSC\Dwemer\Halo.nif
+Unused: 0x000000

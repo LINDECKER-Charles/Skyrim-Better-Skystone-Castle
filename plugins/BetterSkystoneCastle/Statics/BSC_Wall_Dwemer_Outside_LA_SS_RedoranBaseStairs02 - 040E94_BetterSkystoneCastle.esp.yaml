@@ -1,0 +1,15 @@
+FormKey: 040E94:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_Outside_LA_SS_RedoranBaseStairs02
+ObjectBounds:
+  First: -721, -723, -411
+  Second: 721, 719, 1040
+Model:
+  File: Lazz\Castle\LA_RedoranBaseStairs02.nif
+  AlternateTextures:
+  - Name: RedoranBaseStairs02:2
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+  - Name: RedoranBaseStairs02:3
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,21 @@
+FormKey: 031047:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrburialpyre01
+ObjectBounds:
+  First: -123, -124, 0
+  Second: 111, 124, 104
+Model:
+  File: architecture\whiterun\wrclutter\wrburialpyre01.nif
+  AlternateTextures:
+  - Name: WRBurialPyre01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRBurialPyre01:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRBurialPyre01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRBurialPyre01:58
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

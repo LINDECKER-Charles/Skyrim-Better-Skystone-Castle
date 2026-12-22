@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerChambersShell
 Description:
   TargetLanguage: English
   Value: >-
-    Brass and carved stone in the private chambers and in the hall of the company.
+    Private chambers lined like the hull of a vessel, and hot mains along the hall of the company.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Quarters of the tonal architect
+  Value: Hull of the Chambers
 INAM: 0x00000000
 Flags:
 - MessageBox

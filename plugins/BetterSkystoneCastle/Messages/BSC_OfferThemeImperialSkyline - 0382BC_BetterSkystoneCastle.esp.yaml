@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialSkyline
 Description:
   TargetLanguage: English
   Value: >-
-    Great banners and beacons on the towers and along the road, seen from afar.
+    White marble on every wall of the castle, domed temples on its towers, and great crimson drapes, seen from afar.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Standards of the Empire
+  Value: Temples on the towers
 INAM: 0x00000000
 Flags:
 - MessageBox

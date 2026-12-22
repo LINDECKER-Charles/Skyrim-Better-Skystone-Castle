@@ -1,0 +1,15 @@
+FormKey: 0391D6:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_navebeam
+ObjectBounds:
+  First: -256, -42, 540
+  Second: 256, 42, 606
+Model:
+  File: bsc\imperial\navebeam.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

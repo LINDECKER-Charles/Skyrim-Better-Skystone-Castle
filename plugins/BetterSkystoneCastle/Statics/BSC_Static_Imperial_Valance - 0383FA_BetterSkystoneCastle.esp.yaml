@@ -1,0 +1,8 @@
+FormKey: 0383FA:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_Valance
+ObjectBounds:
+  First: -200, -3, -95
+  Second: 200, 3, 0
+Model:
+  File: BSC\Imperial\Valance.nif
+Unused: 0x000000

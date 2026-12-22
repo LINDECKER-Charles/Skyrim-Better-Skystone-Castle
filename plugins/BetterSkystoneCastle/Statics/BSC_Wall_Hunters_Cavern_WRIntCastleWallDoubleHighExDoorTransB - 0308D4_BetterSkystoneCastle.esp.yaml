@@ -1,0 +1,21 @@
+FormKey: 0308D4:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Cavern_WRIntCastleWallDoubleHighExDoorTransB
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, 100, 0
+  Second: 128, 155, 512
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleWallDoubleHighExDoorTransB.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallDoubleHighExDoorTransB:20
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRIntCastleWallDoubleHighExDoorTransB:21
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

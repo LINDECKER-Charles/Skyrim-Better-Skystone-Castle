@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersSentinels
 Description:
   TargetLanguage: English
   Value: >-
-    Two stone dragons guard the way to the altar of the Collection Hall.
+    Stone totems between the bays of the Collection Hall, and two carved dragons at its apse.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Dragon sentinels
+  Value: Totems of Sovngarde
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,20 @@
+FormKey: 038529:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_SkyHavenPuzzlePillarBase01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -95, -95, 0
+  Second: 95, 95, 19
+Model:
+  File: Architecture\SkyHavenTemple\Pillar\SkyHavenPuzzlePillarBase01.nif
+  AlternateTextures:
+  - Name: SkyHavenPuzzlePillarBase01:2
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+  - Name: SkyHavenPuzzlePillarBase01:8
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

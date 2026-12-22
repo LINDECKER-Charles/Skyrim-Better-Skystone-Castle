@@ -1,0 +1,18 @@
+FormKey: 04067A:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_PrivateChambers_LA_SS_WhFirePlace01SS
+ObjectBounds:
+  First: -305, -382, -48
+  Second: 474, 382, 742
+Model:
+  File: Lazz\Castle\LA_WhFirePlace01SS.nif
+  AlternateTextures:
+  - Name: WHfireplace01:37
+    NewTexture: 0404E4:BetterSkystoneCastle.esp
+  - Name: WHfireplace01:38
+    NewTexture: 0404E4:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WHfireplace01:50
+    NewTexture: 0404E4:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

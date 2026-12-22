@@ -1,0 +1,26 @@
+FormKey: 040C41:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_GuardHouse_DweRmSmCorInHalfR01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, 0, 0
+  Second: 234, 250, 412
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmCorInHalfR01.nif
+  AlternateTextures:
+  - Name: DweRmSmCorInHalfR01:2
+    NewTexture: 040715:BetterSkystoneCastle.esp
+  - Name: DweRmSmCorInHalfR01:11
+    NewTexture: 040933:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmSmCorInHalfR01:25
+    NewTexture: 040497:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweRmSmCorInHalfR01:27
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerColossus
 Description:
   TargetLanguage: English
   Value: >-
-    A steam centurion towers over the Collection Hall.
+    Two steam centurions wait in their docks at the apse of the Collection Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Steam colossus
+  Value: Steam colossi
 INAM: 0x00000000
 Flags:
 - MessageBox

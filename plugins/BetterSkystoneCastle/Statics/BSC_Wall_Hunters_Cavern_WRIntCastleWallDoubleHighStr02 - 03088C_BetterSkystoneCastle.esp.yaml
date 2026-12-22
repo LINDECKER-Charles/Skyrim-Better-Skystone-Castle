@@ -1,0 +1,23 @@
+FormKey: 03088C:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Cavern_WRIntCastleWallDoubleHighStr02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, 92, 0
+  Second: 128, 119, 512
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleWallDoubleHighStr02.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallDoubleHighStr02:42
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: WRIntCastleWallDoubleHighStr02:54
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCastleWallDoubleHighStr02:55
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

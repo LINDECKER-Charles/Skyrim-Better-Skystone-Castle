@@ -1,0 +1,26 @@
+FormKey: 030A3A:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_TalosTemple_WRIntDragonRoomWallStr01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, 213, 0
+  Second: 256, 255, 768
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntDragonRoomWallStr01.nif
+  AlternateTextures:
+  - Name: WRIntDragonRoomWallStr01:42
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: WRIntDragonRoomWallStr01:45
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntDragonRoomWallStr01:54
+    NewTexture: 0305CB:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRIntDragonRoomWallStr01:55
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

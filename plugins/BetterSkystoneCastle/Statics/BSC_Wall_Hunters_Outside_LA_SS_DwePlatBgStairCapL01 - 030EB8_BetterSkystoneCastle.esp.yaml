@@ -1,0 +1,21 @@
+FormKey: 030EB8:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_Outside_LA_SS_DwePlatBgStairCapL01
+ObjectBounds:
+  First: -628, -811, -730
+  Second: 385, 120, 194
+Model:
+  File: Lazz\Castle\LA_DwePlatBgStairCapL01.nif
+  AlternateTextures:
+  - Name: DwePlatBgStairCapL01:4
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: DwePlatBgStairCapL01:11
+    NewTexture: 030771:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DwePlatBgStairCapL01:25
+    NewTexture: 030771:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DwePlatBgStairCapL01:27
+    NewTexture: 030771:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

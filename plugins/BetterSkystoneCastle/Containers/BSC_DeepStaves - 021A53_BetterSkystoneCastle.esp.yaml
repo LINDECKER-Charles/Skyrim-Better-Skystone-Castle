@@ -1,0 +1,12 @@
+FormKey: 021A53:BetterSkystoneCastle.esp
+EditorID: BSC_DeepStaves
+ObjectBounds:
+  First: -35, -36, 0
+  Second: 31, 31, 156
+Name:
+  TargetLanguage: English
+  Value: Staves
+Model:
+  File: BSC\Containers\Staves.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

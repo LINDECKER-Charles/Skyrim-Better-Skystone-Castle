@@ -1,0 +1,23 @@
+FormKey: 038BB6:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_WRIntDragonRoomArch03
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -56, -256, 9
+  Second: 48, 256, 325
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntDragonRoomArch03.nif
+  AlternateTextures:
+  - Name: WRIntDragonRoomArch03:52
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+  - Name: WRIntDragonRoomArch03:54
+    NewTexture: 0386AC:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntDragonRoomArch03:55
+    NewTexture: 0386AD:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

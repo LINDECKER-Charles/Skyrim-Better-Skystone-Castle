@@ -1,0 +1,17 @@
+FormKey: 038AAE:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_DormitoryPalace_WRIntCHFloorStoneMid01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -128, 0
+  Second: 128, 128, 0
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRJorvaskr\WRIntCHFloorStoneMid01.nif
+  AlternateTextures:
+  - Name: WRIntCHFloorStoneMid01:56
+    NewTexture: 0384E6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,18 @@
+FormKey: 040AED:BetterSkystoneCastle.esp
+VersionControl: 946188
+EditorID: BSC_Wall_Dwemer_GardenLounge_BYOHBYOHGreenhsPlanter01
+FormVersion: 43
+Version2: 3
+ObjectBounds:
+  First: -126, -55, -1
+  Second: 126, 55, 47
+Model:
+  File: _BYOH\Architecture\BYOHHouse\BYOHBYOHGreenhsPlanter01.nif
+  AlternateTextures:
+  - Name: BYOHBYOHGreenhsPlanter01:33
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

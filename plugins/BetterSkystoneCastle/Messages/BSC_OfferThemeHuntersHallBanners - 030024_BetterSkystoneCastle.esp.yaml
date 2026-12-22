@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersHallBanners
 Description:
   TargetLanguage: English
   Value: >-
-    The red banners and shields of Skystone, and the banners of Jorrvaskr on the piers of the great hall.
+    Hanging hides on the piers of the great hall, in place of its banners.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Banners of House Skystone
+  Value: Hides of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallShell
 Description:
   TargetLanguage: English
   Value: >-
-    Pale walls, marble floors and gilded trim in the throne room, the nave, the entrance and the stairs.
+    White marble, porphyry floors and gilded trim, two rows of columns down the nave and painted ceilings above.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Marble of the great hall
+  Value: Basilica of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

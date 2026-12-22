@@ -1,0 +1,8 @@
+FormKey: 04082C:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_MainWall
+ObjectBounds:
+  First: -320, -90, -40
+  Second: 320, 0, 40
+Model:
+  File: BSC\Dwemer\MainWall.nif
+Unused: 0x000000

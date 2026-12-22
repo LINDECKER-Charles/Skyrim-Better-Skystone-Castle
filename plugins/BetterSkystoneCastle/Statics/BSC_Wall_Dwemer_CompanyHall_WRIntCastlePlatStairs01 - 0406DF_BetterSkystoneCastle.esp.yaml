@@ -1,0 +1,26 @@
+FormKey: 0406DF:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_CompanyHall_WRIntCastlePlatStairs01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -96, -512, -64
+  Second: 96, 512, 0
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastlePlatStairs01.nif
+  AlternateTextures:
+  - Name: WRIntCastlePlatStairs01Piece:17
+    NewTexture: 040498:BetterSkystoneCastle.esp
+  - Name: WRIntCastlePlatStairs01Piece:20
+    NewTexture: 0404F6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCastlePlatStairs01:17
+    NewTexture: 040498:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRIntCastlePlatStairs01:20
+    NewTexture: 0404F6:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

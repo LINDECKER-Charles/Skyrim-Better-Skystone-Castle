@@ -1,0 +1,21 @@
+FormKey: 030EE3:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_Outside_LA_SS_RedoranBaseStairs01
+ObjectBounds:
+  First: -769, -800, -490
+  Second: 769, 756, 1144
+Model:
+  File: Lazz\Castle\LA_RedoranBaseStairs01.nif
+  AlternateTextures:
+  - Name: RedoranBaseStairs01:0
+    NewTexture: 0309EF:BetterSkystoneCastle.esp
+  - Name: RedoranBaseStairs01:2
+    NewTexture: 030771:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: RedoranBaseStairs01:3
+    NewTexture: 0309EF:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: RedoranBaseStairs01:4
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

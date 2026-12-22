@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerSkyline
 Description:
   TargetLanguage: English
   Value: >-
-    Brass spires and blue beacons on the towers and along the road, seen from afar.
+    Domes of verdigris on every tower, lit from inside, and beacons on the walls and along the road.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Beacons of the Deep Elves
+  Value: Domes of the Deep Elves
 INAM: 0x00000000
 Flags:
 - MessageBox

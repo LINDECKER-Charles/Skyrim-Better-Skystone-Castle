@@ -1,0 +1,8 @@
+FormKey: 030AA6:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_GiantHand
+ObjectBounds:
+  First: -423, -540, 0
+  Second: 423, 540, 465
+Model:
+  File: BSC\Hunters\GiantHand.nif
+Unused: 0x000000

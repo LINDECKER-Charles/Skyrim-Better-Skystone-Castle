@@ -1,0 +1,20 @@
+FormKey: 038559:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_EntrancePalace_DweSteppedDias01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -325, -325, 0
+  Second: 325, 325, 84
+Model:
+  File: DLC01\Dungeons\Dwemer\Animated\DweSpecialForge01\DweSteppedDias01.nif
+  AlternateTextures:
+  - Name: DweSteppedDias01:4
+    NewTexture: 03855A:BetterSkystoneCastle.esp
+  - Name: DweSteppedDias01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

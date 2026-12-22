@@ -1,0 +1,21 @@
+FormKey: 0F0120:BetterSkystoneCastle.esp
+VersionControl: 943626
+EditorID: BSC_Light_ChandelierHunters
+FormVersion: 37
+Version2: 3
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 256
+Color: '#00FFB670'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 2.7052
+FlickerPeriod: 0.33333334
+FlickerIntensityAmplitude: 0.3
+FlickerMovementAmplitude: 14
+FadeValue: 2.55

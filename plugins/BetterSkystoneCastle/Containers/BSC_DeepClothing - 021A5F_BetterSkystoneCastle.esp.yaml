@@ -1,0 +1,12 @@
+FormKey: 021A5F:BetterSkystoneCastle.esp
+EditorID: BSC_DeepClothing
+ObjectBounds:
+  First: -65, -26, 0
+  Second: 65, 26, 89
+Name:
+  TargetLanguage: English
+  Value: Clothing
+Model:
+  File: BSC\Containers\Clothing.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

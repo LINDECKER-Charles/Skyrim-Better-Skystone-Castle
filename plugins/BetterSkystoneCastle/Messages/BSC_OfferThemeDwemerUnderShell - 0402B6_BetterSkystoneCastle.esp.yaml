@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerUnderShell
 Description:
   TargetLanguage: English
   Value: >-
-    The Underkeep in the stone, the brass and the pale glow of Blackreach.
+    Every room of the Underkeep in the dark stone and brass of Blackreach.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Depths of Blackreach
+  Value: Walls of the Deep
 INAM: 0x00000000
 Flags:
 - MessageBox

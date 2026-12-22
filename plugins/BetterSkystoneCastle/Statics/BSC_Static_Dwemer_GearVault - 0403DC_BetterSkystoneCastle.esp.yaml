@@ -1,0 +1,8 @@
+FormKey: 0403DC:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_GearVault
+ObjectBounds:
+  First: -512, -58, -512
+  Second: 512, 0, 512
+Model:
+  File: BSC\Dwemer\GearVault.nif
+Unused: 0x000000

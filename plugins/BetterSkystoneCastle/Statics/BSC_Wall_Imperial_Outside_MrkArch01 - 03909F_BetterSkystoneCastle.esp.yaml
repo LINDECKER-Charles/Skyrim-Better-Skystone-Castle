@@ -1,0 +1,24 @@
+FormKey: 03909F:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_MrkArch01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -115, -388, -272
+  Second: 115, 388, 534
+Model:
+  File: Architecture\Markarth\MrkArch01.nif
+  AlternateTextures:
+  - Name: MrkArch01:51
+    NewTexture: 039093:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkArch01:56
+    NewTexture: 039095:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: MrkArch01:58
+    NewTexture: 039094:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

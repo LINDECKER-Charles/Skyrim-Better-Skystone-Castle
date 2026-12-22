@@ -1,0 +1,19 @@
+FormKey: 0F0113:BetterSkystoneCastle.esp
+EditorID: BSC_GoldenChandelier
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Model:
+  File: DLC01\Architecture\SnowElfRuins\SERuinsChandelier01.nif
+  AlternateTextures:
+  - Name: SERuinsChandelier01:5
+    NewTexture: 021A14:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SERuinsChandelier01:6
+    NewTexture: 021A14:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SERuinsChandelier01:16
+    NewTexture: 021A14:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000
