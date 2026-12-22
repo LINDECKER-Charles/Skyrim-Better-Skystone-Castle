@@ -165,17 +165,6 @@
         "seruinswall01": "BSC\\HuntersSlate.dds"
       }
     },
-    "DeepArmory": {
-      "*": {
-        "castlefloorstone01": {"diffuse": "dlc01\\dungeons\\castle\\castlefloorwood01.dds", "mask": "BSC\\HuntersSoot_m.dds"},
-        "castlefloorstone03": {"diffuse": "dlc01\\dungeons\\castle\\castlefloorwood01.dds", "mask": "BSC\\HuntersSoot_m.dds"},
-        "castlestairstone01": {"diffuse": "dlc01\\dungeons\\castle\\castlefloorwood01.dds", "mask": "BSC\\HuntersSoot_m.dds"},
-        "castlewallstone01": "BSC\\HuntersSlate.dds",
-        "castlewallstone02": {"diffuse": "architecture\\windhelm\\whwoodbase01.dds", "mask": "BSC\\HuntersSoot_m.dds"},
-        "castlewallstone03": "BSC\\HuntersSlate.dds",
-        "seruinsbronzeinlay01": "BSC\\HuntersBraid.dds"
-      }
-    },
     "Cavern": {
       "*": {
         "sovfloor02": "BSC\\HuntersSlate.dds",
@@ -1104,8 +1093,7 @@
       "reshell": [
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery"]},
         {"zones": ["Forge"], "palettes": ["Forge"]},
-        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]},
-        {"zones": ["DeepArmory"], "palettes": ["DeepArmory"]}
+        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]}
       ],
       "pieces": [
         {"key": "mannequinGalleryRib1", "cell": "00SkystoneArmory", "base": "0BBB1A:Skyrim.esm", "at": [-1401.4, 1071.2, 648.3], "turn": [19.9, -34.46, 133.7], "scale": 0.462},
@@ -1124,35 +1112,7 @@
         {"key": "displayHallSkeleton1", "cell": "00SkystoneDisplay", "base": "0BBB08:Skyrim.esm", "at": [-1100, 2545, 1380], "turn": [0, 0, 90], "scale": 0.32},
         {"key": "displayHallLight1", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-980, 2545, 1150], "radius": 188},
         {"key": "displayHallLight2", "cell": "00SkystoneDisplay", "base": "0C82C7:Skyrim.esm", "at": [286, 2546, 1000]},
-        {"key": "displayHallLight3", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-2000, 2545, 1100], "radius": 88},
-        {"key": "deepArmoryRib1", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, -1060.2, -104.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib2", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, -1099.8, -104.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib3", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, -540.2, -104.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib4", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, -579.8, -104.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib5", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, -20.2, -104.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib6", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, -59.8, -104.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib7", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, 499.8, -104.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib8", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, 460.2, -104.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib9", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, 1019.8, -104.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib10", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, 980.2, -104.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib11", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, -1060.2, -2056.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib12", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, -1099.8, -2056.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib13", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, -540.2, -2056.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib14", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, -579.8, -2056.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib15", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, 499.8, -2056.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib16", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, 460.2, -2056.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmoryRib17", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [-243.1, 1019.8, -2056.2], "turn": [-2.48, -8.79, -16.32], "scale": 1.1},
-        {"key": "deepArmoryRib18", "zone": "DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [243.1, 980.2, -2056.2], "turn": [2.48, 8.79, 163.68], "scale": 1.1},
-        {"key": "deepArmorySpine1", "zone": "DeepArmory", "base": "031D50:Dragonborn.esm", "at": [0, -770, 690], "scale": 1.1},
-        {"key": "deepArmorySpine2", "zone": "DeepArmory", "base": "031D50:Dragonborn.esm", "at": [0, 0, 690], "scale": 1.1},
-        {"key": "deepArmorySpine3", "zone": "DeepArmory", "base": "031D50:Dragonborn.esm", "at": [0, 770, 690], "scale": 1.1},
-        {"key": "deepArmorySkull1", "zone": "DeepArmory", "base": "031D54:Dragonborn.esm", "at": [0, 1180, 560], "turn": [0, 0, 180], "scale": 4.6},
-        {"key": "deepArmoryLight1", "zone": "DeepArmory", "base": "0CC84E:Skyrim.esm", "at": [0, 980, 420], "radius": 188},
-        {"key": "deepArmoryLight2", "zone": "DeepArmory", "base": "0BBAE5:Skyrim.esm", "at": [0, 0, -2650], "radius": 256},
-        {"key": "deepArmoryLight3", "zone": "DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [0, -820, 230]},
-        {"key": "deepArmoryLight4", "zone": "DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [0, 820, 230]},
-        {"key": "deepArmoryLight5", "zone": "DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [0, -820, -1722]},
-        {"key": "deepArmoryLight6", "zone": "DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [0, 820, -1722]}
+        {"key": "displayHallLight3", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-2000, 2545, 1100], "radius": 88}
       ],
       "sample": [
         {"key": "panel", "base": "BSC\\Hunters\\PanelArms.nif", "at": [0, 46, 150]}
@@ -1350,8 +1310,7 @@
         {"zones": ["00SkystoneStables"], "fog": {"near": 500, "far": 6500, "color": [132, 96, 54], "power": 1.2}, "note": "hay dust"},
         {"zones": ["BSC_CollectionHall"], "fog": {"near": 1200, "far": 7000, "color": [150, 106, 48], "power": 1.2, "farColor": [190, 136, 58]}, "note": "golden mist that fills the end of the nave"},
         {"zones": ["BSC_CraftingWing"], "fog": {"near": 500, "far": 8250, "color": [146, 88, 40], "power": 1.2}, "note": "work smoke"},
-        {"zones": ["BSC_VipQuarters"], "fog": {"near": 700, "far": 11700, "color": [168, 112, 62], "power": 1.3}, "note": "clean, warm"},
-        {"zones": ["DeepArmory"], "fog": {"near": 900, "far": 6300, "color": [190, 96, 32], "power": 1.2}, "note": "ember glow that rises from the bottom"}
+        {"zones": ["BSC_VipQuarters"], "fog": {"near": 700, "far": 11700, "color": [168, 112, 62], "power": 1.3}, "note": "clean, warm"}
       ],
       "pieces": [
         {"key": "companyHallSmoke1", "cell": "00Skystone", "base": "01643A:Skyrim.esm", "at": [6109, 1765, -100], "scale": 0.8},
@@ -1394,10 +1353,6 @@
         {"key": "craftingWingSmoke1", "cell": "BSC_CraftingWing", "base": "01643A:Skyrim.esm", "at": [7629, 10721, 300], "scale": 0.7},
         {"key": "craftingWingSound1", "cell": "BSC_CraftingWing", "base": "0DDE3C:Skyrim.esm", "at": [8192, 9700, 20]},
         {"key": "vipQuartersSound1", "cell": "BSC_VipQuarters", "base": "0DDE3C:Skyrim.esm", "at": [8192, 8700, 20]},
-        {"key": "deepArmorySmoke1", "zone": "DeepArmory", "base": "01643A:Skyrim.esm", "at": [0, 0, -2500], "scale": 1.6},
-        {"key": "deepArmoryDust1", "zone": "DeepArmory", "base": "06ED5F:Skyrim.esm", "at": [0, 0, -400]},
-        {"key": "deepArmorySound1", "zone": "DeepArmory", "base": "100FA5:Skyrim.esm", "at": [0, 420, -2880]},
-        {"key": "deepArmorySound2", "zone": "DeepArmory", "base": "012EA2:Skyrim.esm", "at": [0, 0, 900]},
         {"key": "hallSound", "cell": "BSC_CollectionHall", "base": "100F8E:Skyrim.esm", "at": [8192, 10240, 8500]},
         {"key": "hallWind", "cell": "BSC_CollectionHall", "base": "012EA2:Skyrim.esm", "at": [8192, 10752, 8950]},
         {"key": "hallDust1", "cell": "BSC_CollectionHall", "base": "06ED5F:Skyrim.esm", "at": [8192, 12420, 8192], "scale": 0.6}
