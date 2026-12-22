@@ -1,4 +1,5 @@
 using CastleAudit;
+using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -584,7 +585,10 @@ sealed class MiniThemes
         """;
 
     public const string ShowroomJson = """
-        {"pieces": [],
+        {"pieces": [
+           {"key": "floor", "base": "BSC\\Showroom\\Floor.nif", "at": [0, 0, 0]},
+           {"key": "booth:01", "base": "BSC\\Showroom\\Booth.nif", "at": [-300, 700, 0]},
+           {"key": "booth:02", "base": "BSC\\Showroom\\Booth.nif", "at": [300, 700, 0]}],
          "stands": [
            {"key": "stand:01", "base": "0D70EC:Skyrim.esm", "at": [-300, 700, 0], "ledger": [-300, 674, 65.8, 0], "box": [-428, 476, 0, -172, 760, 400]},
            {"key": "stand:02", "base": "0D70EC:Skyrim.esm", "at": [300, 700, 0], "ledger": [300, 674, 65.8, 0], "box": [172, 476, 0, 428, 760, 400]}],
@@ -596,7 +600,8 @@ sealed class MiniThemes
         {"key": "Hunters", "number": 1, "title": "Hall of the Dragon Hunters", "text": "Trophies.", "elements": [
           {"key": "Banners", "title": "Banners", "price": 1000, "text": "Red banners.", "castle": ["Heraldry.Built@KeepWest", "Heraldry.Posts@KeepWest", "Carpets@KeepWest"],
            "replaces": ["Fixture.Built@KeepWest"], "sample": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [0, 20, 100], "scale": 0.5}]},
-          {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}]}
+          {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}],
+           "sample": [{"key": "horn", "base": "024F20:Skyrim.esm", "at": [0, -20, 378]}]}
         ], "dressing": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [8192, 8922, 500]}]}
         """;
 
@@ -621,11 +626,12 @@ sealed class MiniThemes
         EastLamps[0].Radius = 64;
 
         Zones = CastleWorks.Zones.Parse(ZonesJson);
-        Showroom = CastleWorks.Showroom.Parse(ShowroomJson);
+        Showroom = CastleWorks.Showroom.Parse(ShowroomJson) with { Models = Models };
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
         var cache = Cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
+        ShowroomCell = showroom.Cell.FormKey;
         Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], []);
         Decor.Write();
         Planner = new ThemePlanner(Decor, Zones, cache, Showroom, _ => true, Elements);
@@ -650,9 +656,23 @@ sealed class MiniThemes
 
     public const int Elements = 2;
 
+    /// <summary>The same models as shapes, for the piles of the stands. The rug lies in the keep, so it lies on its stand.</summary>
+    public static StandModels Models => MiniModels.Of(
+        (@"lazz\castle\la_bannerskystonered.nif", [.. Solid.Box(new(-40, -2, -100), new(40, 2, 100))], new(Mount.Wall, "-Y")),
+        (@"lazz\castle\la_shieldskystonered.nif", [.. Solid.Box(new(-30, -4, -30), new(30, 4, 30))], new(Mount.Wall, "-Y")),
+        (@"architecture\winterhold\winterholdbannerpost01.nif", [.. Solid.Box(new(-60, -4, -4), new(60, 4, 4))], new(Mount.Wall, "-Y")),
+        (@"lazz\rugs\la_rugbig.nif", [.. Solid.Box(new(-120, -60, 0), new(120, 60, 2))], new(Mount.Wall, "+Z", null)),
+        (@"clutter\candles\candlehornchandelier01.nif", [.. Solid.Box(new(-60, -60, -80), new(60, 60, 0))], new(Mount.Ceiling)),
+        (@"clutter\banners\civilwarbannerimp01.nif", [.. Solid.Box(new(-40, -2, -200), new(40, 2, 0))], new(Mount.Wall, "-Y")),
+        (@"BSC\Showroom\Floor.nif", [.. Solid.Box(new(-2000, -2000, -20), new(2000, 2000, 0))], new(Mount.Room)),
+        (@"BSC\Showroom\Booth.nif", [.. Solid.Box(new(-128, 54, 0), new(128, 60, 392)), .. Solid.Box(new(-128, -120, 392), new(128, 60, 400))], new(Mount.Stands)),
+        (@"furniture\noble\nobledesk01.nif", [.. Solid.Box(new(-64, -45, 0), new(64, 45, 63.5f))], new(Mount.Stands)),
+        (@"Clutter\Quest\TGRBusinessLedger.nif", [.. Solid.Box(new(-20, -14, 0), new(20, 14, 6))], new(Mount.Stands)));
+
     public Zones Zones { get; }
     public ILinkCache Cache { get; }
     public Showroom Showroom { get; }
+    public FormKey ShowroomCell { get; }
     public IReadOnlyList<Themes.Theme> Themes { get; }
     public CastleDecorWriter Decor { get; }
     public ThemePlanner Planner { get; }

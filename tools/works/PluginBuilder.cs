@@ -83,6 +83,12 @@ sealed class PluginBuilder
 
     public ModKey ModKey => mod.ModKey;
 
+    /// <summary>The plugin as written so far.</summary>
+    public ISkyrimModGetter Written => mod;
+
+    /// <summary>A record of the masters, null when there is none.</summary>
+    public IMajorRecordGetter OfMasters(FormKey key) => masters.TryResolve<IMajorRecordGetter>(key, out var record) ? record : null;
+
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
 
     /// <summary>New room, lit and heard like another one of this mod.</summary>
@@ -113,6 +119,9 @@ sealed class PluginBuilder
     }
 
     public FormKey Key(string name) => keys[name];
+
+    /// <summary>The FormID, chosen by hand, of a record that a script looks up (<see cref="FormKeyStore.Fixed"/>).</summary>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
 
     /// <summary>Record of the masters.</summary>
     public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);

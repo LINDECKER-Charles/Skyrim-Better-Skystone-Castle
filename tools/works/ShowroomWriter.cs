@@ -5,16 +5,20 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>A stand of the showroom: a desk, the spot of its ledger on it, and the box its sample stands in. Each theme shows element
+/// <summary>A stand of the showroom: a desk or a stage, the spot of its ledger, and the box its pile stands in. Each theme shows element
 /// <c>i</c> on stand <c>i</c>. Relative to the origin of the room, like everything in <c>showroom.json</c>.</summary>
+/// <param name="Base">What the stand is built on. The model of a stage, or a desk in front of a booth of <see cref="Showroom.Pieces"/>.</param>
 /// <param name="Ledger"><c>[x, y, z, turn]</c>, the turn about z in degrees.</param>
-/// <param name="Box"><c>[x0, y0, z0, x1, y1, z1]</c>: what the samples of the stand fill, the strip of wall behind it included.</param>
+/// <param name="Box"><c>[x0, y0, z0, x1, y1, z1]</c>: what the pile of the stand fills, up to the panel behind it.</param>
 sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Scale, float[] Ledger, float[] Box)
 {
     /// <summary>The ledgers of the kinds that were for sale had this size.</summary>
     public const float LedgerScale = .8f;
 
     public Layout.Piece Desk => new(Key, Base, At, Turn, Scale == 0 ? 1 : Scale);
+
+    /// <summary>A stage for what is large, with its own panel and roof, rather than a desk in a booth.</summary>
+    public bool IsStage => PluginBuilder.IsMesh(Base);
 
     /// <summary>Where a sample of this stand goes: its position from the stand's origin, turned with the stand, its rotation added to the
     /// stand's.</summary>
@@ -34,6 +38,14 @@ sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Sca
     public bool Overlaps(Geometry.Footprint piece, P3Float origin) => BoxIn(origin).Overlaps(piece) || Showroom.Inside(piece, BoxIn(origin));
 }
 
+/// <summary>A lectern that tells which stands are where.</summary>
+/// <param name="Title">What the player reads by pointing at it.</param>
+/// <param name="Text">What it says once read.</param>
+sealed record ShowroomSign(string Key, string Title, string Text, float[] At, float[] Turn = null)
+{
+    public Layout.Piece Placed => new(Key, null, At, Turn);
+}
+
 /// <summary>The showroom of <c>layouts/showroom.json</c>: the room, its stands, the lectern that chooses the theme, and the boxes that a theme
 /// may dress.</summary>
 /// <param name="Pieces">The room and what does not change with the theme: walls, lights, the door.</param>
@@ -41,7 +53,8 @@ sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Sca
 /// <param name="Book">What lies open on it.</param>
 /// <param name="Dressing">Boxes <c>[x0, y0, z0, x1, y1, z1]</c> that a theme may dress: on the walls above the stands, under the ceiling, and
 /// beside the way in. Never a stand box nor an aisle.</param>
-sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null)
+/// <param name="Signs">Lecterns like the selector, one per part of the room.</param>
+sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null, ShowroomSign[] Signs = null)
 {
     /// <summary>Away from the origin of the cell, like the other rooms of this mod. The theme files give samples relative to their stand and
     /// dressing in cell coordinates.</summary>
@@ -56,6 +69,9 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
     };
 
     public P3Float Origin { get; init; } = Room;
+
+    /// <summary>The models of the game: the stands are filled from what each element brings, seen as the visitor would.</summary>
+    public StandModels Models { get; init; }
 
     public static Showroom Read()
     {
@@ -73,9 +89,13 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
                 || stand.Box[2] >= stand.Box[5])
                 throw new InvalidOperationException($"showroom: {stand.Key} needs \"at\" [x, y, z], \"ledger\" [x, y, z, turn] and \"box\" [x0, y0, z0, x1, y1, z1]");
         if ((room.Dressing ?? []).Any(b => b is not { Length: 6 } || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5])) throw new InvalidOperationException("showroom: a dressing box is [x0, y0, z0, x1, y1, z1]");
-        var keys = room.Pieces.Select(p => p.Key).Concat(room.Stands.Select(s => s.Key)).Append(room.Selector.Key).Concat(room.Book == null ? [] : [room.Book.Key]).ToList();
+        var signs = room.Signs ?? [];
+        if (signs.FirstOrDefault(s => s.At is not { Length: 3 } || string.IsNullOrEmpty(s.Title) || string.IsNullOrEmpty(s.Text)) is { } mute)
+            throw new InvalidOperationException($"showroom: {mute.Key} needs \"at\" [x, y, z], a title and a text");
+        var keys = room.Pieces.Select(p => p.Key).Concat(room.Stands.Select(s => s.Key)).Concat(signs.Select(s => s.Key)).Append(room.Selector.Key)
+            .Concat(room.Book == null ? [] : [room.Book.Key]).ToList();
         if (keys.GroupBy(k => k).FirstOrDefault(g => g.Count() > 1) is { } twice) throw new InvalidOperationException($"showroom: two pieces are keyed {twice.Key}");
-        return room with { Dressing = room.Dressing ?? [] };
+        return room with { Dressing = room.Dressing ?? [], Signs = signs };
     }
 
     /// <summary>True when a piece of dressing, in cell coordinates, lies in one of the dressing boxes.</summary>
@@ -125,7 +145,7 @@ sealed class ShowroomWriter
     /// <summary>Marker or controller of the works, out of sight.</summary>
     public PlacedObject PlaceHidden(string name, string editorId, bool disabled = false) => plugin.PlaceHidden(Cell, Origin, name, editorId, disabled);
 
-    /// <summary>The room, the desks of the stands and the door. What the stands show comes with the themes.</summary>
+    /// <summary>The room, its stands, its signs and the door. What the stands show comes with the themes.</summary>
     public void Write()
     {
         Changed = plugin.Message("BSC_DecorChanged", "The castle has been rearranged.");
@@ -136,9 +156,20 @@ sealed class ShowroomWriter
         }
         foreach (var stand in Layout.Stands) plugin.Place(Cell, Room, stand.Desk, Origin);
         if (Layout.Book != null) plugin.Place(Cell, Room, Layout.Book, Origin);
+        foreach (var sign in Layout.Signs) Write(sign);
     }
 
-    /// <summary>The lectern that chooses the theme the castle follows. Free, at any time.</summary>
+    void Write(ShowroomSign sign)
+    {
+        string name = string.Concat(sign.Key.Split(':').Select(w => char.ToUpperInvariant(w[0]) + w[1..]));
+        var text = plugin.Message($"BSC_Showroom{name}", sign.Text, sign.Title);
+        var lectern = plugin.Activator(sign.Key, $"BSC_Showroom{name}Lectern", sign.Title, "Read", Layout.Selector.Object);
+        var placed = plugin.Place(Cell, Room, sign.Placed, Origin, lectern);
+        placed.VirtualMachineAdapter = Scripts.Attach("BSC_ShowroomSign", Scripts.Of("Text", text));
+    }
+
+    /// <summary>The lectern that chooses the theme the castle follows. Free, at any time. It comes last, once the themes are written: the piles of
+    /// the stands are made from them (<see cref="PileWriter"/>).</summary>
     /// <param name="titles">Of the themes, in the order of their numbers.</param>
     /// <param name="elements">Elements of each theme.</param>
     public PlacedObject WriteSelector(IReadOnlyList<string> titles, int elements)
@@ -148,6 +179,7 @@ sealed class ShowroomWriter
         var lectern = plugin.Activator("themeSelector", "BSC_ThemeLectern", "Themes of the castle", "Choose", Layout.Selector.Object);
         var selector = plugin.Place(Cell, "ref:ThemeSelector", lectern, Origin + Layout.Selector.Position, Layout.Selector.Rotation, Layout.Selector.Scale, "BSC_ThemeSelectorRef");
         selector.VirtualMachineAdapter = Scripts.Attach("BSC_ThemeSelector", Scripts.Of("Menu", menu));
+        new PileWriter(plugin, this).Write();
         return selector;
     }
 

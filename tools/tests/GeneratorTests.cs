@@ -414,7 +414,27 @@ public class ShowroomLayoutTests
     readonly Showroom room = Showroom.Read();
 
     [Fact]
-    public void There_is_a_stand_for_each_element() => Assert.Equal(Themes.Elements, room.Stands.Length);
+    public void There_is_a_stand_for_each_element()
+    {
+        Assert.Equal(30, room.Stands.Length);
+        Assert.True(room.Stands.Length >= Themes.Elements);
+    }
+
+    /// <summary>The last ten elements dress whole rooms and what lies outside: they get the stages.</summary>
+    [Fact]
+    public void The_largest_elements_have_the_stages() => Assert.Equal(Enumerable.Range(21, 10).Select(i => $"stand:{i:00}"), room.Stands.Where(s => s.IsStage).Select(s => s.Key));
+
+    [Fact]
+    public void Signs_stand_out_of_the_way()
+    {
+        Assert.NotEmpty(room.Signs);
+        foreach (var sign in room.Signs)
+        {
+            var box = Geometry.Footprint.Around(sign.At is [var x, var y, var z] ? new P3Float(x, y, z) : default, Clear, 1);
+            Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(box));
+            Assert.False(box.Overlaps(Geometry.Footprint.Around(ShowroomWriter.Arrival, Clear, 1)), sign.Key);
+        }
+    }
 
     [Fact]
     public void A_stand_box_holds_a_sample_and_its_ledger()
@@ -597,7 +617,59 @@ public class ThemeWriterTests
         Assert.Equal(themes.Showroom.Stands[0].LedgerAt(themes.Showroom.Origin).Position, ledger.Placement.Position);
         var sample = Named("theme:Hunters:showroom:Banners:banner");
         Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 720, 100), sample.Placement.Position);
+        Assert.Equal(Element("Banners").Marker, sample.EnableParent.Reference.FormKey);
     }
+
+    /// <summary>The pile is made of what the element shows in the castle: the banner, its post and the rug of the keep.</summary>
+    [Fact]
+    public void The_pile_of_an_element_is_made_of_its_pieces()
+    {
+        var pile = OnShow(Element("Banners").Marker);
+        Assert.True(pile.Count >= 4);
+        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Post);
+        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Rug);
+        Assert.All(pile, p => Assert.True(themes.Showroom.Stands[0].Holds(new(p.Placement.Position, p.Placement.Position), themes.Showroom.Origin)));
+        Assert.NotEmpty(OnShow(Element("Court").Marker));
+    }
+
+    /// <summary>The three themes share the stands: the glass of an element has a marker of its own, that starts off.</summary>
+    [Fact]
+    public void Each_piece_of_a_pile_has_its_twin_in_glass()
+    {
+        var marker = Named("theme:Hunters:marker:Glass:Banners");
+        Assert.Equal(0x400 | 0x800, marker.MajorRecordFlagsRaw & 0xC00);
+        var (pile, glass) = (OnShow(Element("Banners").Marker), OnShow(marker.FormKey));
+        Assert.Equal(pile.Select(p => p.Placement.Position).OrderBy(p => p.X).ThenBy(p => p.Z).ThenBy(p => p.Y), glass.Select(p => p.Placement.Position).OrderBy(p => p.X).ThenBy(p => p.Z).ThenBy(p => p.Y));
+        var stone = castle.Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone").FormKey;
+        Assert.All(glass, p =>
+        {
+            Assert.Equal("BSC_GlassPiece", p.VirtualMachineAdapter.Scripts.Single().Name);
+            Assert.All(castle.Main.Statics[p.Base.FormKey].Model.AlternateTextures, t => Assert.Equal(stone, t.NewTexture.FormKey));
+        });
+    }
+
+    [Fact]
+    public void The_showroom_lists_the_glass_of_every_element()
+    {
+        var controller = castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == PileWriter.ControllerId);
+        var script = controller.VirtualMachineAdapter.Scripts.Single();
+        FormList List(string property) => castle.Main.FormLists[((ScriptObjectProperty)script.Properties.Single(p => p.Name == property)).Object.FormKey];
+        Assert.Equal(themes.Showroom.Stands.Length, List("Spots").Items.Count);
+        var casts = List("Casts").Items.Select(l => castle.Main.FormLists[l.FormKey].Items.Select(i => i.FormKey).ToList()).ToList();
+        Assert.Equal(States.Themes.Select(t => t.Elements.Select(e => Named($"theme:{t.Key}:marker:Glass:{e.Key}").FormKey).ToList()).ToList(), casts);
+    }
+
+    /// <summary>It only relights: its pile is made of the sample of the theme file.</summary>
+    [Fact]
+    public void An_element_of_light_alone_piles_its_sample()
+    {
+        var pile = OnShow(Element("Lights").Marker);
+        Assert.InRange(pile.Count, 3, PileMaker.OnDesk);
+        Assert.All(pile, p => Assert.Equal(MiniThemes.Horn, p.Base.FormKey));
+    }
+
+    List<PlacedObject> OnShow(FormKey marker) => castle.Main.EnumerateMajorRecords<Cell>().Where(c => c.FormKey == themes.ShowroomCell)
+        .SelectMany(c => c.Temporary.Concat(c.Persistent).OfType<PlacedObject>()).Where(p => p.EnableParent?.Reference.FormKey == marker).ToList();
 
     [Fact]
     public void The_controller_lists_every_marker_and_starts_the_first_set_and_the_fixtures()
