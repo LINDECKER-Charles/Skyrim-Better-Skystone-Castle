@@ -43,64 +43,87 @@ The stations, the sorting chest and the registers work without a merchant.
 | Apothecary (Thalorin) | 1,500 |
 | Cook (Hrodvar) | 1,000 |
 
-## Decorations
+## Themes
 
-Decorations are sold in one room, the **showroom**, for the whole castle at once. Its door is in the north alcove of the entrance corridor,
-before the throne room. Ten stands show one kind of decoration each, on a real display, with a ledger in front of it.
+The castle starts **bare**: in a new game none of Lazz's decoration shows. Only the chandeliers, the glow beside them and the lights stay,
+so that every room keeps its light. Furniture, containers, racks, mannequins, crafting stations, books, critters and what the player can take
+are never decoration: they stay too, and so does whatever holds an item to take, a bowl of gems for one.
 
-1. Activate the ledger of a stand and pay for the kind. Its pieces appear in every room of the castle.
-2. Activate it again to change the style, as often as wanted, for free.
+The castle is dressed through one of three **themes**. Each is sold as twenty **elements**, bought one by one: the theme fills up a little at a
+time, and never comes whole. Each theme has its own banners, floors, light colour, statuary and a signature that fills the nave of the throne
+room, so that the three cannot be mistaken for one another.
 
-| Kind | Price | Styles besides *As built* | Can be removed |
-|---|---|---|---|
-| Banners and shields | 3,000 | Red, blue, green, black | Yes |
-| Chandeliers | 2,500 | Snow elf, horn, iron ring, two iron rings | No: they light the rooms, and are there from the start |
-| Paintings and trophies | 2,500 | Wilderness, moon and ice, towers and fires | Yes |
-| Carpets | 2,000 | Red, blue, green | Yes |
-| Plants and ivy | 2,000 | | Yes |
-| Books and scrolls | 2,000 | | Yes |
-| Tableware and food | 1,500 | Gilded | Yes |
-| Bottles and curiosities | 1,500 | | Yes |
-| Candles | 1,200 | | Yes |
-| Pottery and baskets | 1,200 | | Yes |
+| Theme | Signature in the nave | Its twenty elements |
+|---|---|---|
+| Hall of the Dragon Hunters | The bones of a dragon hang on chains under the vault | 62,500 gold |
+| Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 61,000 gold |
+| Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 62,500 gold |
 
-Until a kind is paid for, the castle goes without it. Furniture, containers, racks, lamps and crafting stations are never decorations: they stay.
-So does the light of the candles, or some corners would be too dark. What grows in a pot comes and goes with it.
-Carpets, banners, chandeliers and plants also cover the Collection Hall and the crafting wing.
+Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
+of the theme the castle follows: twenty stands, each with a sample of its element and a ledger.
+
+1. Activate a ledger: *Buy* pays and shows the element at once in every room it covers. *Try it for two hours* shows it as if it were bought,
+   for two hours of game time (about six minutes); a new trial replaces the old one, buying or switching ends it.
+2. Activate the **lectern** near the door to switch theme: free, always allowed, even toward a theme with nothing bought. The castle then shows
+   what is owned of that theme, and the showroom its catalogue.
+
+What was bought of a theme stays owned when the castle follows another one. An element whose pieces all stand behind the boards of sections
+not yet built asks for those sections first: *First build the East Guest Rooms.* The showroom holds only the ledgers of the theme followed:
+to buy from another theme, switch to it first.
 
 ## Configuration menu
 
 Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not meant for a normal game.
 
 - **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the
-  [collections](mods/collections.md).
-- **Castle Progress**: one box per section, merchant and kind of decoration. Ticking a box gives it, clearing it takes it back.
-  *Own everything* and *Start over* do it for the whole castle, *Take all back* for one list.
+  [collections](mods/collections.md). *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
+- **Castle Progress**: one box per section and merchant, and one line per theme: elements owned, and which theme the castle follows.
+  Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole castle, the sixty elements
+  included (*Start over* also brings the castle back to the first theme), *Take all back* for one list.
 - **Castle Progress**, *Skystone Castle*: the purchase of the castle itself. Ticking it gives the key and the deed and removes the sign; clearing it takes
   both back from the player and puts the castle on sale again. Only at the gate, where the sign stands: it is greyed out elsewhere.
 - **Staff**: one box per person for hire. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels.
 
 - **VIP Quarters**: whose bed is whose. Select a bed to end the stay of its owner.
+- **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum**: one page per theme. *The castle follows this theme* switches to it;
+  *Elements owned* counts them; *Own the whole theme* and *Take all back* do it for its twenty elements, one box each.
 
 Changes apply when the menu closes. Gold is never given back.
 
 ## How it works
 
 One global variable per purchase (`BSC_Owns...`, 0 or 1) is the only record of what is owned. Everything visible is worked out
-from it by `Apply`, so buying, taking back and starting over all do the same two things: write the global, then apply. The style
-of a kind of decoration is kept by its script.
+from it by `Apply`, so buying, taking back and starting over all do the same two things: write the global, then apply. A second global,
+`BSC_DecorTheme`, holds the theme the castle follows.
+
+Every piece of decoration has exactly one *enable parent*, a marker:
+
+- a **layer** holds Lazz's pieces of one kind, style and zone (`BSC_Layer_<Kind>_<Style>_<Zone>`), and starts off;
+- a **fixture** holds the chandeliers, their glows or the lights of a zone (`BSC_Fixture_Built_<Zone>`, `BSC_Fixture_Common_<Zone>`,
+  `BSC_Lights_<Zone>`), and starts on;
+- the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
+  light at the very same place;
+- the **set of a theme** holds its ledgers, samples and the dressing of the showroom.
+
+The controller, `BSC_DecorThemesRef`, alone turns these markers on and off. It shows the set of the theme followed, the marker of each element
+of that theme that is owned or on trial, and the layers those elements carry; it hides the fixtures they replace and shows the others.
+Several elements, or several themes, share a layer without owning it: the controller works out each marker from scratch, turns off before it
+turns on, and keeps in the save what it applied last, so that it only touches what changes.
 
 | Script | Role |
 |---|---|
 | [`BSC_Purchase`](../scripts/Source/BSC_Purchase.psc) | Price, offer, payment, and the marker that shows what was bought |
 | [`BSC_Section`](../scripts/Source/BSC_Section.psc), [`BSC_VipSection`](../scripts/Source/BSC_VipSection.psc) | A purchase that also blocks the doors that load the section. The second one also opens the VIP Quarters to the followers |
 | [`BSC_Merchant`](../scripts/Source/BSC_Merchant.psc) | A purchase that also brings in a merchant |
-| [`BSC_DecorKind`](../scripts/Source/BSC_DecorKind.psc), [`BSC_DecorStand`](../scripts/Source/BSC_DecorStand.psc) | A kind of decoration with its styles, and its ledger in the showroom |
+| [`BSC_DecorThemes`](../scripts/Source/BSC_DecorThemes.psc) | The controller of the themes: which theme the castle follows, the trial, and every marker of the decoration |
+| [`BSC_Theme`](../scripts/Source/BSC_Theme.psc), [`BSC_ThemeElement`](../scripts/Source/BSC_ThemeElement.psc) | A theme and its twenty elements. An element is a purchase that never places anything itself: the controller shows its marker |
+| [`BSC_ThemeStand`](../scripts/Source/BSC_ThemeStand.psc), [`BSC_ThemeSelector`](../scripts/Source/BSC_ThemeSelector.psc) | The ledger of an element in the showroom, and the lectern that switches theme |
+| [`BSC_DecorKind`](../scripts/Source/BSC_DecorKind.psc), [`BSC_DecorStand`](../scripts/Source/BSC_DecorStand.psc) | Retired: empty, kept for the saves that still hold their instances |
 | [`BSC_WorksOffer`](../scripts/Source/BSC_WorksOffer.psc) | What the player activates: boards and contracts of the wing |
 | [`BSC_Works`](../scripts/Source/BSC_Works.psc), [`BSC_WorksLoader`](../scripts/Source/BSC_WorksLoader.psc) | The quest that lists every purchase, and applies them when a game is loaded |
 
 Boards and contracts have the marker of their purchase as *enable parent*, with the opposite state. They stand without any
-script having run, and go when the marker is enabled. The pieces of a style follow its marker the usual way.
+script having run, and go when the marker is enabled.
 
 ## Records
 
@@ -109,21 +132,45 @@ plugin whose rooms have changed.
 
 | Record | Role |
 |---|---|
-| `BSC_WorksQuest` | Lists of the sections, merchants and kinds of decoration. `BSC_Works` looks it up by FormID: never renumber it |
-| `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref`, `BSC_Decor<Kind>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
-| `BSC_Showroom`, `BSC_VipQuarters` | Cells of the ten stands and of the beds of the followers |
+| `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
+| `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
+| `BSC_Showroom`, `BSC_VipQuarters` | Cells of the twenty stands and of the beds of the followers |
+| `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
+| `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
+| `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
+| `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its twenty elements in stand order, its set in the showroom, and the message shown when it is chosen |
+| `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |
+| `BSC_OwnsTheme<Theme><Element>`, `BSC_OfferTheme<Theme><Element>` | Its global and its offer (*Buy*, *Try it for two hours*, *Not now*) |
+| `BSC_ThemeSelectorRef` | The lectern |
 | `BSC_...Marker` | Enable parent of what the purchase shows or clears away |
 | `BSC_Owns...`, `BSC_AllFree` | Global variables |
 | `BSC_Offer...`, `BSC_Menu...` | Messages. The price in the text comes from the script |
 | `BSC_Boards<Section>`, `BSC_Contract<Merchant>` | Activators |
 
+Each theme takes its FormIDs from a block of its own (`030000`, `038000`, `040000`, `8000` each), so that a theme can grow without
+moving the records of another. The plugin's next FormID is `048000` or above, past every block and below the FormIDs that scripts look up.
+
 **Never delete the markers in the Creation Kit** (the rows of X outside the west wall of the Collection Hall and of the wing): they hold
-the purchases. **To change a price or add a style**: edit the catalogue of [`tools/works`](../tools/works/README.md), then run it.
+the purchases. **Never edit the themes in the Creation Kit**: their files in [`tools/works`](../tools/works/README.md) are their only source,
+and a replay writes them again. **To change a price, a text or a piece**: edit the catalogue or the theme file, then run it.
 
 ## Limits
 
 - Not tested in game. Checked outside the game: links and script properties of every record, which rooms stay reachable for each
-  section left closed, how every piece is placed (floating, leaning, showing its back, sunk into another), once per style.
+  section left closed, how every piece is placed (floating, leaning, showing its back, sunk into another) in a new game, in the bare castle,
+  in each theme and with each element alone, that the pieces of the themes stay out of the way of the people of the castle, and what each
+  cell costs in references, triangles and lights.
+- **Themes, unverified in the engine**: the SKSE functions `FormList.ToArray` and arrays of more than 128 from `CreateBoolArray` (the
+  compiler proves they exist, not how they behave); `OnUpdateGameTime` on a persistent reference in a cell that is not loaded, which ends a
+  trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a
+  piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations* in the configuration menu
+  repairs a castle whose pieces disagree with their markers.
+- A theme switch turns 100 to 300 markers on or off. If each call waits for a frame, it takes a few seconds, in the background. The
+  lectern is in the showroom, away from the castle's loaded rooms, and the menu applies once it is closed.
+- Light comes from swapping the castle's own lights for others at the same place, never from new ones: the lighting template and the
+  imagespace of a cell cannot change, so the Dwemer theme keeps the orange flames of the piers.
+- The ten kinds of decoration of the version of 2026-12-21 are retired. A save that owned some keeps none of them, and the gold is not given
+  back. None of the saves read on 2026-12-22 owned any.
 - **Existing save**: every section locks the first time the save is loaded with this version, the merchants and the people of the castle leave, and the
   decorations go. Load it in a room that stays open. The configuration menu gives back what the save already had.
   Take your things out of the Armory Pool, of the jail and of the armory's alcoves (three chests, a strong box, two satchels, three
@@ -136,3 +183,5 @@ the purchases. **To change a price or add a style**: edit the catalogue of [`too
   [`tools/navmesh`](../tools/navmesh/README.md), not by the Creation Kit. Checked against the meshes of the game, not seen in game. After a change of
   furniture in one of these rooms, run `tools/navmesh.ps1` again: `tools/test.ps1` fails until it is done.
 - A mod that changes the same pieces of Skystone Castle conflicts with ours: its decorations, and the furniture of the rooms that were rebuilt.
+- The themes use only the models of the game, of its DLC and of Skystone Castle: nothing else is needed, nothing is shipped. The castle's own
+  art is Lazz's; the other models are the game's.

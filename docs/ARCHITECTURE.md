@@ -182,8 +182,9 @@ undoing is the same operation as buying, and a state half applied is repaired by
 - Boards outside need an override of the Tamriel worldspace record, copied unchanged from the master.
 - Every decorative piece of Skystone Castle, of the hall and of the wing has an enable parent: thousands of references of the castle are overridden. A mod
   that moves the same pieces conflicts with ours.
-- Decorations are sold by kind for the whole castle, not by room: one decision for the player, ten globals instead of one per room, and one room
-  that sells them instead of a lectern everywhere. The price is that two rooms cannot have different styles.
+- Decorations are sold for the whole castle, not by room, in one room that sells them instead of a lectern everywhere. Since 2026-12-22 they
+  come as the elements of three themes (decision 10), not as ten kinds with styles: sixty globals instead of ten, for a castle that the player
+  dresses a piece at a time. The price is still that two rooms cannot follow different themes.
 - The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
 
 **Alternatives.** Stages of a quest (they only go forward: no undoing); one script per door with its own state (nothing to list in the
@@ -237,6 +238,41 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 
 **Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).
+
+## 10. Decoration themes: markers that a controller alone applies
+
+**Decision (2026-12-22).** The castle starts bare and is dressed through three themes of twenty elements each, bought one by one; the
+player switches theme at will ([`CASTLE-WORKS.md`](CASTLE-WORKS.md#themes)). Every piece of decoration has one enable parent, a marker: a
+**layer** for Lazz's pieces of one kind, style and zone, a **fixture** for the chandeliers and lights a room needs, the **marker of an element**
+for what it adds, the **set** of a theme for its showroom. A controller (`BSC_DecorThemes`, FormID `0F0001`) works out the wanted state of
+every marker from the theme followed and the elements owned, and alone turns them on and off. Elements share layers: two elements, or two
+themes, that show the same carpets of the same room carry one layer between them. Everything that may grow is a FormList, never an array
+property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1) × 8000`), with a key file of its own.
+
+**Why.**
+- *One parent per piece, one controller*: an enable parent is the engine's own way of showing a group, it costs no script per piece, and
+  it holds in a save that was never applied. Elements that turned their markers on themselves would fight over shared layers: buying one
+  element and taking back another would hide what the first still shows.
+- *Shared layers rather than copies*: Lazz's own pieces show the castle as he built it, in every theme that wants them, and a theme
+  adds or restyles only what makes it its own.
+- *FormLists*: a save keeps the value of a script property as it was, so an array that grows in a later version would stay short in old
+  saves. A save keeps the property that points to a FormList, never the list: the list grows with the plugin.
+- *Blocks*: three themes written by three people, or a fourth theme later, never renumber the records of another, and a record made in
+  the Creation Kit inside a block is caught by the audit.
+
+**Trade-offs.**
+- About 3,400 references of the castle and of our rooms are overridden only to get an enable parent. A mod that moves them conflicts with ours.
+- Swapping a theme changes 100 to 300 markers. The controller keeps in the save what it applied last and only touches what changes, but
+  the speed of those calls in the engine is not measured.
+- Lighting only swaps the castle's own lights for others at the same place: the lighting template and imagespace of a cell stay.
+- An element's pieces may only stand where the people of the castle do not walk on its own navigation meshes, which the themes do not cut:
+  large statuary goes to the rooms of this mod, whose meshes are written again around every theme.
+- What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
+  renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Version` so that every save cycles its markers once.
+
+**Alternatives.** A style per kind for the whole castle, as before (one choice per kind, no theme that reads as one); the elements toggling
+their own markers (no shared layer without one element hiding another's pieces); copies of every piece per theme (thousands of records more,
+and Lazz's own art no longer shown as he placed it); the Creation Kit for the content (no replay, no check of three themes written in parallel).
 
 ## Known limitations
 
