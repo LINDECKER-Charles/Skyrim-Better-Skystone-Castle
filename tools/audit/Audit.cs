@@ -25,6 +25,7 @@ static class Audit
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
         Check("fixtures", FixtureChecks.Run);
+        Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);
         Check("Skyshard Observatory", SkyRoomChecks.Run);
         Check("Skyshard maps", SkyMapChecks.Run);
