@@ -34,6 +34,7 @@ Models and textures come from the base game and its three expansions, read from 
 | `scale` | 1 when left out |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
+| `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like |
 | `material` | `Wood` when left out, or `Stone`: the sound of steps and blows |
 
 The floor is at z = 0, the front faces -Y and the back, for the wall, +Y.
@@ -61,7 +62,8 @@ A model may also have flat faces and glows, that nothing collides with:
 | `doubleSided` | Also drawn from behind |
 | `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game; `repeat` (1 when left out) is how many times the material repeats its textures |
 
-A flat is lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.
+A flat is lit like the walls of the game: specular, casting and receiving shadows, without vertex colours. The flats of a recipe that share their
+textures make one shape.
 
 | Glow field | Meaning |
 |---|---|

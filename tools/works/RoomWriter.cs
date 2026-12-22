@@ -42,7 +42,7 @@ sealed class RoomWriter
             bool outside = !cell.Flags.HasFlag(Cell.Flag.IsInteriorCell);
             foreach (var reference in room.Gone ?? []) plugin.Borrow(FormKey.Factory(reference), gone);
             foreach (var piece in room.Pieces ?? []) plugin.Place(cell, room.Key, piece, default, persistent: outside);
-            foreach (var rack in room.Racks ?? []) PlaceRack(cell, room.Key, rack);
+            foreach (var rack in room.Racks ?? []) PlaceRack(cell, room.Key, rack, default);
             foreach (var box in room.Blocked ?? []) plugin.Block(cell, $"{room.Key}:path:{box.Key}", box.Middle, box.Extent);
             foreach (var bed in room.Beds ?? []) plugin.Reserve(FormKey.Factory(bed), room.Key, Residents);
             foreach (var marker in room.Moved ?? []) plugin.Move(marker.Object, marker.Key, marker.Position, marker.Rotation);
@@ -80,10 +80,12 @@ sealed class RoomWriter
 
     static string Name(string room, string key) => $"{room}:{key}";
 
-    void PlaceRack(Cell cell, string room, Layout.Piece rack)
+    /// <summary>A weapon rack that the player fills: its support, and what they activate.</summary>
+    /// <param name="origin">Where the room of the layout stands in the cell.</param>
+    public void PlaceRack(Cell cell, string room, Layout.Piece rack, P3Float origin)
     {
-        var support = plugin.Place(cell, room, rack, default, persistent: true);
-        var handle = plugin.Place(cell, $"{room}:handle:{rack.Key}", RackHandle, rack.Position, rack.Rotation, rack.Scale, persistent: true, disabled: true);
+        var support = plugin.Place(cell, room, rack, origin, persistent: true);
+        var handle = plugin.Place(cell, $"{room}:handle:{rack.Key}", RackHandle, origin + rack.Position, rack.Rotation, rack.Scale, persistent: true, disabled: true);
         Link(support, handle, RackToHandle);
         Link(handle, support, HandleToRack);
 

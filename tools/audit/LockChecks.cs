@@ -10,7 +10,7 @@ static class LockChecks
     public static void Run(PluginSet plugins, Report report)
     {
         var castle = new CastleMap(plugins.Castle, plugins.Main);
-        var sections = PurchaseChecks.QuestScript(plugins).Many("Sections");
+        var sections = PurchaseChecks.Sections(plugins);
         var closing = sections.SelectMany(s => plugins.OnlyScript(s).Many("Doors").Select(door => (door, s))).ToLookup(x => x.door, x => x.s);
         foreach (var door in closing.Where(d => d.Count() > 1)) report.Problem($"door {door.Key} belongs to two sections");
         foreach (var door in closing.Where(d => !castle.HasDoor(d.Key))) report.Problem($"a section closes {door.Key}, which is not a door between two rooms");
