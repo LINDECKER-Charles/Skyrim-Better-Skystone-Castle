@@ -217,6 +217,22 @@ public partial class SceneryTests
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
 
+    /// Two long bones made of many small blocks, as real models have many triangles, that touch only end to end. In both, the end that
+    /// touches comes last: no even spread of the whole body would sample it.
+    [Fact]
+    public void Dense_bones_that_touch_only_at_their_ends_hang()
+    {
+        var upper = Dense("000011", Ceiling - 80, i => Solid.Box(new(-10, -10, -i - 1), new(10, 10, -i))); // 120..220, its bottom last.
+        var lower = Dense("000012", Ceiling - 180, i => Solid.Box(new(-10, -10, i - 100), new(10, 10, i - 99))); // 20..120, its top last.
+        Assert.Empty(Hanging(HeldChandelier, upper, lower));
+    }
+
+    static Piece Dense(string id, float top, Func<int, IEnumerable<Vector3>> block)
+    {
+        var corners = Enumerable.Range(0, 100).SelectMany(block).ToArray();
+        return Hung(id, top) with { Mesh = new(new[] { new MeshPart("bone", corners, new Vector2[corners.Length], Enumerable.Repeat(Vector3.One, corners.Length).ToArray(), "", false, false) }, corners) };
+    }
+
     [Fact]
     public void A_chain_of_hung_pieces_hangs() =>
         Assert.Empty(Hanging(HeldChandelier, Hung("000011", Ceiling - 80), Hung("000012", Ceiling - 120), Hung("000013", Ceiling - 160)));

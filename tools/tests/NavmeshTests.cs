@@ -314,6 +314,20 @@ public class ClearanceTests
     }
 
     [Fact]
+    public void A_pillar_through_the_whole_band_is_reported() => Assert.Single(Run(Block("000010", new(200, 200, 0), 400)).Problems);
+
+    /// The collision of a model, cut into strips, does not tell which side faces out: the check does not ask.
+    [Theory]
+    [InlineData(300, false)]
+    [InlineData(0, true)]
+    public void Faces_turned_inward_change_nothing(float height, bool reported)
+    {
+        var block = Block("000010", new(200, 200, height), 400);
+        var inward = block.Mesh.Collision.Chunk(3).SelectMany(t => new[] { t[0], t[2], t[1] }).ToArray();
+        Assert.Equal(reported, Run(block with { Mesh = new(Array.Empty<MeshPart>(), inward) }).Problems.Count == 1);
+    }
+
+    [Fact]
     public void A_rug_passes() => Assert.Empty(Run(Block("000010", new(200, 200, 0), 4)).Problems);
 
     [Fact]
