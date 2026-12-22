@@ -93,7 +93,8 @@ First delivery, brought forward at the owner's request: the **Collection Hall** 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
 - [x] Skyshard Observatory behind the treasury: dark room, maps on floor and ceiling, lit while the player is inside
 - [x] Relief map of the nine holds and constellations in the observatory, with free journeys to the capitals
-- [ ] Test the observatory in game: lighting on entry and after a load inside, porch light, timing of the crystals, brightness of the sky, journeys
+- [x] Journeys to each found Skyshard, on 108 landings of our own, and a star to come back
+- [ ] Test the observatory in game: lighting on entry and after a load inside, porch light, timing of the crystals, brightness of the sky, journeys, landings, way back
 - [x] Developer switch in the configuration menu: fill the whole hall
 - [x] One spot per collectible, placed by hand
 - [x] One chapel per collection, glass casts in place of the missing pieces
