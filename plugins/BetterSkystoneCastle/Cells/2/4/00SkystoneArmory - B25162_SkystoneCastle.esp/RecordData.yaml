@@ -2627,7 +2627,7 @@ Temporary:
   Base: 0D068D:Skyrim.esm
   Scale: 0.32
   Placement:
-    Position: -512, 1140, 5.1
+    Position: -700, 1140, 5.1
 - MutagenObjectType: PlacedObject
   FormKey: 0102C0:BetterSkystoneCastle.esp
   Base: 0D70ED:Skyrim.esm
