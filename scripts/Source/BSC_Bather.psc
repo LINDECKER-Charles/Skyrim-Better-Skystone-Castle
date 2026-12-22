@@ -100,6 +100,8 @@ State Dressing
 
 	Event OnUpdate()
 		PutOnMissing()
+		; Whoever came along through the same door.
+		WatchPeople()
 		Rest()
 	EndEvent
 EndState

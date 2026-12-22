@@ -7,12 +7,13 @@ FormList Property Pools Auto
 Spell Property CastleSpell Auto
 {What the castle undresses people with.}
 MagicEffect Property CastleEffect Auto
+Location Property Castle Auto
+{Its rooms. Elsewhere, the other mod undresses people in baths that only it knows.}
 
 ; Seconds between two looks, only while someone is undressed.
 Float Property Interval = 5.0 AutoReadOnly
-; Around the middle of a pool of the castle, and around a trigger of the other mod, which may be the way in of a larger room.
-Float Property PoolReach = 700.0 AutoReadOnly
-Float Property OtherReach = 1500.0 AutoReadOnly
+; Around the middle of a pool: up to the far corners of the widest trigger, the one of the Dining Hall (721).
+Float Property PoolReach = 750.0 AutoReadOnly
 
 ; Diziet's Player Home Bath Undressing: optional.
 String Function OtherName() Global
@@ -47,7 +48,7 @@ Bool Function FreeAll()
 	Spell OtherSpell = None
 	MagicEffect OtherEffect = None
 	FormList Undressed = None
-	If Game.IsPluginInstalled(OtherName())
+	If Game.GetPlayer().IsInLocation(Castle) && Game.IsPluginInstalled(OtherName())
 		OtherSpell = Game.GetFormFromFile(0x000801, OtherName()) as Spell
 		OtherEffect = Game.GetFormFromFile(0x000800, OtherName()) as MagicEffect
 		Undressed = Game.GetFormFromFile(0x000821, OtherName()) as FormList
@@ -98,7 +99,7 @@ Bool Function Free(Actor akWho, Spell akOtherSpell, MagicEffect akOtherEffect)
 	If (!ByCastle && !ByOther) || akWho == Game.GetPlayer() || akWho.IsDead() || !akWho.Is3DLoaded()
 		Return False
 	EndIf
-	If IsInBath(akWho, ByOther)
+	If IsInBath(akWho)
 		Return True
 	EndIf
 
@@ -111,7 +112,7 @@ Bool Function Free(Actor akWho, Spell akOtherSpell, MagicEffect akOtherEffect)
 	Return False
 EndFunction
 
-Bool Function IsInBath(Actor akWho, Bool abByOther)
+Bool Function IsInBath(Actor akWho)
 	Int Index = Pools.GetSize()
 	While Index > 0
 		Index -= 1
@@ -119,11 +120,7 @@ Bool Function IsInBath(Actor akWho, Bool abByOther)
 			Return True
 		EndIf
 	EndWhile
-	If !abByOther
-		Return False
-	EndIf
-	; Its triggers that undress people, in any home: the way in, the way out, the player with everyone, everyone but the player.
-	Return IsNearTrigger(akWho, 0x000804) || IsNearTrigger(akWho, 0x000805) || IsNearTrigger(akWho, 0x000D68) || IsNearTrigger(akWho, 0x000D69)
+	Return False
 EndFunction
 
 Bool Function IsNear(Actor akWho, ObjectReference akPool)
@@ -135,9 +132,4 @@ Bool Function IsNear(Actor akWho, ObjectReference akPool)
 		Return False
 	EndIf
 	Return akWho.GetDistance(akPool) < PoolReach
-EndFunction
-
-Bool Function IsNearTrigger(Actor akWho, Int aiBase)
-	ObjectReference WayIn = Game.FindClosestReferenceOfTypeFromRef(Game.GetFormFromFile(aiBase, OtherName()), akWho, OtherReach)
-	Return WayIn && !WayIn.IsDisabled()
 EndFunction
