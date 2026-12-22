@@ -22,13 +22,17 @@ Form[] Function HeldBy(ObjectReference akHolder) Global
 	Return Marked
 EndFunction
 
-Bool Function IsNeeded(Form akRecord, Form[] akHeld) Global
+; By hand, the item of a completed quest may go: some quests keep their mark for ever, as the one of the Attunement Sphere. The register does not take that decision.
+Bool Function IsNeeded(Form akRecord, Form[] akHeld, Bool abByHand) Global
 	If CanTell()
-		Return akHeld && akHeld.Find(akRecord) >= 0
+		Bool Marked = akHeld && akHeld.Find(akRecord) >= 0
+		If !Marked || !abByHand
+			Return Marked
+		EndIf
 	EndIf
 	FormList Quests = BSC_Uniques.GroupOf(Guards(), akRecord)
 	If !Quests
-		Return False
+		Return CanTell()
 	EndIf
 	Int Index = Quests.GetSize()
 	If Index == 0
@@ -37,7 +41,7 @@ Bool Function IsNeeded(Form akRecord, Form[] akHeld) Global
 	While Index > 0
 		Index -= 1
 		Quest Marking = Quests.GetAt(Index) as Quest
-		If Marking && Marking.IsRunning()
+		If Marking && Marking.IsRunning() && !(abByHand && Marking.IsCompleted())
 			Return True
 		EndIf
 	EndWhile

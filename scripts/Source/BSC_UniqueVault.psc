@@ -8,7 +8,7 @@ FormList Property Variants Auto
 FormList Property Uncounted Auto
 {Entries of Items that have a place but do not count in the total: the player only keeps them by leaving a quest unfinished.}
 FormList Property Choices Auto
-{FormLists of entries of Items that a quest gives one of: together they count for one.}
+{One FormList for each choice that a quest gives. It holds a FormList for each side, and a side holds its entries of Items. A choice counts for one, once a side is complete.}
 
 ; What Offer answers.
 Int Property Missing = 0 AutoReadOnly Hidden
@@ -22,9 +22,12 @@ Int Property LeftForQuests Auto Hidden
 Bool ShowingAll
 ; Whether the chest holds each entry, whatever the room shows.
 Bool[] Held
-; How each entry counts: 0 for one, -1 not at all, a choice by its number from 1. Read again each time a game is loaded.
+; How each entry counts: 0 for one, -1 not at all, above 0 the number of its side of a choice. Read again each time a game is loaded.
 Int[] Kinds
 Int KindsSession
+; For each side, how many entries it holds, and which choice it belongs to. There is no side 0.
+Int[] SideSizes
+Int[] SideChoices
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Parent.OnItemAdded(akBaseItem, aiItemCount, akItemReference, akSourceContainer)
@@ -133,7 +136,7 @@ Int Function Take(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand
 			Record = Group.GetAt(Index)
 		EndIf
 		If Record && akActor.GetItemCount(Record) > 0
-			If BSC_QuestItems.IsNeeded(Record, akForQuests)
+			If BSC_QuestItems.IsNeeded(Record, akForQuests, abByHand)
 				Answer = Needed
 			ElseIf abByHand || !(akActor.IsEquipped(Record) || Game.IsObjectFavorited(Record))
 				akActor.RemoveItem(Record, 1, abSilent, Self)
@@ -219,21 +222,37 @@ Int Function CountTotal()
 	Return Count(False)
 EndFunction
 
+; A choice counts for one as soon as one of its sides is complete, whatever the others hold: the count never goes past the total.
 Int Function Count(Bool abHeld)
 	LearnKinds()
-	Bool[] Seen = Utility.CreateBoolArray(Choices.GetSize() + 1)
 	Int Counted = 0
-	Int Index = Kinds.Length
+	Int[] Lacking = Utility.CreateIntArray(SideSizes.Length)
+	Int Index = SideSizes.Length
+	While Index > 0
+		Index -= 1
+		Lacking[Index] = SideSizes[Index]
+	EndWhile
+	Index = Kinds.Length
 	While Index > 0
 		Index -= 1
 		If !abHeld || (Held && Index < Held.Length && Held[Index])
 			Int Kind = Kinds[Index]
 			If Kind == 0
 				Counted += 1
-			ElseIf Kind > 0 && !Seen[Kind]
-				Seen[Kind] = True
-				Counted += 1
+			ElseIf Kind > 0
+				Lacking[Kind] = Lacking[Kind] - 1
 			EndIf
+		EndIf
+	EndWhile
+
+	; The sides of a choice follow one another: a new choice starts where the number changes.
+	Int Done = -1
+	Index = SideSizes.Length
+	While Index > 1
+		Index -= 1
+		If Lacking[Index] <= 0 && SideChoices[Index] != Done
+			Done = SideChoices[Index]
+			Counted += 1
 		EndIf
 	EndWhile
 	Return Counted
@@ -246,12 +265,31 @@ Function LearnKinds()
 		Return
 	EndIf
 	Int[] Learned = Utility.CreateIntArray(Size)
+	Int Sides = 0
 	Int Number = Choices.GetSize()
 	While Number > 0
-		SetKind(Learned, Choices.GetAt(Number - 1) as FormList, Number)
 		Number -= 1
+		Sides += (Choices.GetAt(Number) as FormList).GetSize()
+	EndWhile
+	Int[] Sizes = Utility.CreateIntArray(Sides + 1)
+	Int[] Owners = Utility.CreateIntArray(Sides + 1)
+	Number = Choices.GetSize()
+	While Number > 0
+		Number -= 1
+		FormList Choice = Choices.GetAt(Number) as FormList
+		Int Part = Choice.GetSize()
+		While Part > 0
+			Part -= 1
+			FormList Side = Choice.GetAt(Part) as FormList
+			Sizes[Sides] = Side.GetSize()
+			Owners[Sides] = Number
+			SetKind(Learned, Side, Sides)
+			Sides -= 1
+		EndWhile
 	EndWhile
 	SetKind(Learned, Uncounted, -1)
+	SideSizes = Sizes
+	SideChoices = Owners
 	Kinds = Learned
 	KindsSession = Now
 EndFunction

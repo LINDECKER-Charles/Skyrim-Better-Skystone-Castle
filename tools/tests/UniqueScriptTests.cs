@@ -123,6 +123,21 @@ public sealed class UniqueScriptTests
         Assert.Equal(1 - stored, game.Bag.Count);
     }
 
+    /// <summary>The quest of the Attunement Sphere never takes its mark back: the player may still place it himself.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_item_of_a_completed_quest_goes_by_hand_only(bool extender)
+    {
+        game.Extender = extender;
+        game.Give(Skyrim.Claw);
+        game.Need(Skyrim.Claw);
+        game.Complete();
+        Assert.Equal(0, game.StoreAll());
+        game.Activate("Claw");
+        Assert.Equal(["Claw"], game.Shown);
+    }
+
     /// <summary>The one function that takes something from the player asks about quests first, whoever calls it.</summary>
     [Fact]
     public void Nothing_is_taken_without_asking_about_quests()
@@ -130,7 +145,7 @@ public sealed class UniqueScriptTests
         var scripts = Directory.GetFiles(Repository.Scripts, "BSC_Unique*.psc").Append(Path.Combine(Repository.Scripts, "BSC_QuestItems.psc")).ToDictionary(f => Path.GetFileNameWithoutExtension(f), f => Regex.Replace(File.ReadAllText(f), ";[^\n]*", ""));
         var takes = scripts.SelectMany(s => Regex.Matches(s.Value, @"\w+\.(?:RemoveItem|RemoveAllItems|DropObject|UnequipItem)\(", RegexOptions.IgnoreCase).Select(m => (s.Key, m.Value))).ToList();
         Assert.Equal([("BSC_UniqueVault", "akActor.RemoveItem(")], takes);
-        Assert.Matches(new Regex(@"If BSC_QuestItems\.IsNeeded\(Record, akForQuests\)\s+Answer = Needed\s+ElseIf [^\n]*\n\s*akActor\.RemoveItem\("), scripts["BSC_UniqueVault"]);
+        Assert.Matches(new Regex(@"If BSC_QuestItems\.IsNeeded\(Record, akForQuests, abByHand\)\s+Answer = Needed\s+ElseIf [^\n]*\n\s*akActor\.RemoveItem\("), scripts["BSC_UniqueVault"]);
     }
 
     // ---- Worn and favorite
@@ -201,6 +216,22 @@ public sealed class UniqueScriptTests
         Assert.Equal(["BlackStar", "Key", "Star"], game.Shown.Order());
     }
 
+    /// <summary>A suit against a ring: the suit counts once it is whole, and both together never count for two.</summary>
+    [Fact]
+    public void A_choice_counts_once_one_of_its_sides_is_complete()
+    {
+        game.Choose([[Skyrim.Hood, Skyrim.Boots], [Skyrim.Ring]], [[Skyrim.Star], [Skyrim.BlackStar]]);
+        Assert.Equal(5, game.Vault.Call("CountTotal"));
+        game.PutInChest(Skyrim.Hood);
+        Assert.Equal(0, game.Count());
+        game.PutInChest(Skyrim.Boots);
+        Assert.Equal(1, game.Count());
+        game.PutInChest(Skyrim.Ring);
+        Assert.Equal(1, game.Count());
+        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Sword, Skyrim.Star, Skyrim.BlackStar, Skyrim.Key }) game.PutInChest(item);
+        Assert.Equal(5, game.Count());
+    }
+
     [Fact]
     public void The_count_reaches_the_total()
     {
@@ -260,7 +291,7 @@ public sealed class UniqueScriptTests
         }
         sealed class List(params object[] items) { public object[] Items { get; } = items; }
         sealed class Piece(string name) { public string Name { get; } = name; public bool On { get; set; } }
-        sealed class Mission { public bool Runs { get; set; } }
+        sealed class Mission { public bool Runs { get; set; } public bool Done { get; set; } }
         sealed class Text(string name) { public string Name { get; } = name; }
         sealed class Setting { }
 
@@ -286,7 +317,7 @@ public sealed class UniqueScriptTests
             Vault["Pieces"] = pieces;
             Vault["Variants"] = new List(chillrend, Chillrend46, Chillrend40);
             Vault["Uncounted"] = new List(Key);
-            Vault["Choices"] = new List(new List(Star, BlackStar));
+            Vault["Choices"] = new List(new List(new List(Star), new List(BlackStar)));
             Suit = new(Source("BSC_UniqueSuit"), this);
             Suit["Vault"] = Vault;
             Suit["Suit"] = new List(Hood, Boots);
@@ -323,11 +354,16 @@ public sealed class UniqueScriptTests
             quest.Runs = true;
         }
 
+        /// <summary>The quest is over, but runs on and keeps its mark.</summary>
+        public void Complete() => quest.Done = true;
+
         public void NeedNothing()
         {
             marked.Clear();
             quest.Runs = false;
         }
+
+        public void Choose(params Item[][][] choices) => Vault["Choices"] = new List(choices.Select(c => new List(c.Select(s => new List(s)).ToArray())).ToArray());
 
         public int StoreAll() => (int)Vault.Call("StoreFrom", Player);
         public int Count() => (int)Vault.Call("CountHeld");
@@ -391,6 +427,7 @@ public sealed class UniqueScriptTests
                 case (List list, "GetAt"): return list.Items.ElementAtOrDefault((int)arguments[0]);
                 case (List list, "Find"): return Array.IndexOf(list.Items, arguments[0]);
                 case (Mission mission, "IsRunning"): return mission.Runs;
+                case (Mission mission, "IsCompleted"): return mission.Done;
                 case (Setting, "GetValueInt"): return Previewing ? 1 : 0;
                 case (Text text, "Show"): Said.Add(text.Name); return 0;
                 case (Piece piece, "EnableNoWait" or "DisableNoWait"): piece.On = function[0] == 'E'; return null;
