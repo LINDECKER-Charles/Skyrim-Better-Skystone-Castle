@@ -155,6 +155,9 @@ public class SupportsTests
 
         public void Remove(PlacedObject placed) => room.Temporary.Remove(placed);
 
+        /// <summary>The hall without the walls of the theme.</summary>
+        public void Undress() => Castle.Hall.Persistent.Remove(Hunters);
+
         public IReadOnlyList<string> Problems(bool draft = false)
         {
             var report = new Report();
@@ -167,12 +170,32 @@ public class SupportsTests
     public void One_pedestal_per_dress_is_right() => Assert.Empty(new Shown().Problems());
 
     [Fact]
-    public void Marble_in_every_theme_is_no_problem()
+    public void Marble_is_no_problem_while_no_theme_dresses_the_hall()
     {
         var shown = new Shown();
         shown.Remove(shown.Copy);
         shown.Pedestal.EnableParent = null;
+        shown.Undress();
         Assert.Empty(shown.Problems());
+    }
+
+    [Fact]
+    public void Marble_between_the_walls_of_a_theme_is_found_but_on_a_draft()
+    {
+        var shown = new Shown();
+        shown.Remove(shown.Copy);
+        shown.Pedestal.EnableParent = null;
+        Assert.Contains("keep their marble while the walls of the hall change", Assert.Single(shown.Problems()));
+        Assert.Empty(shown.Problems(draft: true));
+    }
+
+    [Fact]
+    public void The_copy_of_a_theme_that_left_the_hall_is_found_but_on_a_draft()
+    {
+        var shown = new Shown();
+        shown.Undress();
+        Assert.Contains(shown.Problems(), p => p.Contains("whose walls the hall does not have"));
+        Assert.Empty(shown.Problems(draft: true));
     }
 
     [Fact]
