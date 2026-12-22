@@ -18,6 +18,7 @@ static class SceneryProgram
                 "dump" => DumpState(args[1], args[2], args[3], args[4], args[5], args[6..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
+                "solids" => Solids(args[1], args[2], args[3], args[4..]),
                 "shells" => Shells(args[1], args[2..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
@@ -122,6 +123,18 @@ static class SceneryProgram
         int missing = ShellFile.Update(file, new GameFiles(plugins, fallbacks: versions));
         foreach (var (model, count) in ShellFile.Unnamed(file, mods)) Console.WriteLine($"not in the file: {model} ({count} times)");
         return missing == 0 ? 0 : 1;
+    }
+
+    /// solids <layouts/solids.json> <folder of the theme files> <folder of our built files> <plugins in load order, ours last> [--versions <other copies
+    /// of the masters>]: writes again how much room the pieces of the themes take
+    static int Solids(string file, string themes, string ours, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var meshes = new MeshReader(new GameFiles(plugins, ours, versions));
+        var lost = SolidFile.Update(file, Directory.GetFiles(themes, "*.json").Order(StringComparer.Ordinal), mods, path => meshes[path]);
+        foreach (string model in lost) Console.WriteLine($"PROBLEM {model} is missing or empty");
+        return lost.Count == 0 ? 0 : 1;
     }
 
     /// sheet <text file with one model per line> <picture> <plugins>: one row per model, seen from its -Y, +X, +Y, -X, +Z and -Z sides, then its collision seen from -Y

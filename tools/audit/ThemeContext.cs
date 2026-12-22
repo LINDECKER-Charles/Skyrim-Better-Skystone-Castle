@@ -127,6 +127,8 @@ sealed class ThemeContext
         }
         foreach (var cell in Plugins.Castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID != null && CastleDecor.HandDecor.ContainsKey(c.EditorID)))
             found.Add(classifier.Hand(cell.EditorID, ownCells[cell.FormKey].SelectMany(Placed).Where(p => p.FormKey.ModKey == Plugins.Main.ModKey).ToList()));
+        var outside = Exterior.OwnReferences(Plugins.Castle).Where(p => p.Placement != null && Zones[Zones.Of(Exterior.World, p.Placement.Position)].Themed).ToList();
+        found.Add(classifier.Castle(Exterior.World, outside, _ => false));
         return found.SelectMany(c => c.Pieces.SelectMany(p => p.Held.Select(held => new Decorated(held, p.Kind.Key, p.Zone, -1)).Prepend(new Decorated(p.Placed, p.Kind.Key, p.Zone, p.Family)))
             .Concat(c.Glows.Select(g => new Decorated(g.Placed, "Glow", g.Fixture.Zone, -1)))).ToList();
     }

@@ -9,6 +9,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
+| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
 | `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
@@ -94,7 +95,7 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 | its foot hangs over | On a slope, a fifth of the foot of a `Stands` piece has more than 24 units of air under it. Sink it or take a smaller one |
 | buried | More than 35 % of it is underground |
 | stands in | It fills a place that must stay empty: the perch of a dragon, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
-| people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes, except for a piece named by its model: name it by its record |
+| people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes: run `tools/scenery.ps1 -Solids`, which gives them its size, then the works |
 | people can no longer stand at the door, or walk from one door to another | The boxes of a theme close the way |
 
 | Budget of a theme outside | Limit |
