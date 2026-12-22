@@ -216,6 +216,7 @@
   "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dweastrolabemodel01.nif": { "mount": "Stands" },
   "meshes\\dlc02\\furniture\\craftingstaffworkbench01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\dungeons\\azurasstar\\azurascrystalcluster05.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\animated\\astrolabe\\lexiconstand\\dwelexiconstandblank01.nif": { "mount": "Stands" },
   "meshes\\dungeons\\dwemer\\clutter\\dwecenturionbust01.nif": { "mount": "Wall", "front": "-Y", "lean": 45 },
   "meshes\\dungeons\\dwemer\\clutter\\dweclutterpedestal01.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\dungeons\\dwemer\\clutter\\dweclutterpedestal02.nif": { "mount": "Stands" },
