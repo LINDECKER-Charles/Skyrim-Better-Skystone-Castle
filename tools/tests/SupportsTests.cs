@@ -10,7 +10,7 @@ namespace CastleTests;
 /// <summary>The pedestals of the collections, the same in every theme: the text that <c>tools/supports.ps1</c> writes, and the audit of the result.</summary>
 public class SupportsTests
 {
-    const string Plugin = "BetterSkystoneCastle-Ducks.esp";
+    const string Plugin = "BetterSkystoneCastle-Ducks.esp", Walls = "021438";
 
     static readonly OwnObjects.Data Objects = new([], [], [new("Pedestal01Bare", "0F0100", ""), new("Pedestal02Bare", "0F0101", ""), new("Pedestal01Hunters", "0F0102", ""),
         new("Pedestal02Imperial", "0F0105", ""), new("GoldenSun", "0F0111", "")], []);
@@ -25,12 +25,18 @@ public class SupportsTests
     static Supports.Result Alone(string room) => Supports.Alone(Objects, room, Plugin);
 
     [Fact]
-    public void The_copies_go_and_the_pedestal_stands_by_itself()
+    public void The_copies_go_and_the_pedestal_keeps_following_the_walls()
     {
         string other = $"- MutagenObjectType: PlacedObject\n  FormKey: 000805:{Plugin}\n  Base: 000900:{Plugin}\n  EnableParent:\n    Reference: 021500:BetterSkystoneCastle.esp\n    Unknown: 0x000000\n  Placement:\n    Position: 1, 2, 3\n";
-        var result = Alone(Room(Pedestal("000802", "0F0100", "021500"), other, Pedestal("000803", "0F0102", "030400"), Pedestal("000804", "0F0105", "038400")));
-        Assert.Equal((Room(Pedestal("000802", "0F0100"), other), 1, 2), (result.Text, result.Pedestals, result.Removed));
+        var result = Alone(Room(Pedestal("000802", "0F0100", Walls), other, Pedestal("000803", "0F0102", "030400"), Pedestal("000804", "0F0105", "038400")));
+        Assert.Equal((Room(Pedestal("000802", "0F0100", Walls), other), 1, 2), (result.Text, result.Pedestals, result.Removed));
     }
+
+    /// <summary>A save may hold the pedestal as disabled: only its marker turns it on again.</summary>
+    [Theory]
+    [InlineData(null), InlineData("021500")]
+    public void A_pedestal_that_lost_its_marker_gets_it_back(string marker) =>
+        Assert.Equal(Room(Pedestal("000802", "0F0100", Walls), Pedestal("000803", "0F0101", Walls)), Alone(Room(Pedestal("000802", "0F0100", marker), Pedestal("000803", "0F0101", Walls))).Text);
 
     [Fact]
     public void Run_again_it_changes_nothing()
@@ -72,13 +78,15 @@ public class SupportsTests
         readonly Cell room;
         readonly FormKey bare, hunters;
         uint next = 0x000A00;
-        public readonly PlacedObject Pedestal;
+        public readonly PlacedObject Pedestal, Walls;
 
         public Shown()
         {
             room = castle.Patch.EnumerateMajorRecords<Cell>().Single(c => c.FormKey == castle.Hall.FormKey);
             (bare, hunters) = (Look(0x0F0100, "BSC_Pedestal01Bare"), Look(0x0F0102, "BSC_Pedestal01Hunters"));
             Pedestal = Another();
+            Walls = new PlacedObject(FormKey.Factory(Supports.Marker), SkyrimRelease.SkyrimSE) { EditorID = Supports.MarkerName, Placement = new Placement() };
+            castle.Hall.Persistent.Add(Walls);
         }
 
         FormKey Look(uint id, string name)
@@ -90,7 +98,7 @@ public class SupportsTests
 
         public PlacedObject Another(bool dressed = false)
         {
-            var placed = new PlacedObject(new FormKey(castle.Patch.ModKey, next++), SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = new P3Float(1, 2, 3) }, Scale = .9f };
+            var placed = new PlacedObject(new FormKey(castle.Patch.ModKey, next++), SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = new P3Float(1, 2, 3) }, Scale = .9f, EnableParent = PluginBuilder.Follow(FormKey.Factory(Supports.Marker)) };
             placed.Base.SetTo(dressed ? hunters : bare);
             room.Temporary.Add(placed);
             return placed;
@@ -105,7 +113,7 @@ public class SupportsTests
     }
 
     [Fact]
-    public void A_pedestal_alone_is_right() => Assert.Empty(new Shown().Problems());
+    public void A_pedestal_that_follows_the_walls_is_right() => Assert.Empty(new Shown().Problems());
 
     [Fact]
     public void A_pedestal_beside_another_is_right()
@@ -132,13 +140,32 @@ public class SupportsTests
         Assert.Empty(shown.Problems(draft: true));
     }
 
-    [Fact]
-    public void A_pedestal_that_follows_the_walls_is_found_but_on_a_draft()
+    [Theory]
+    [InlineData("without"), InlineData("another"), InlineData("opposite")]
+    public void A_pedestal_that_does_not_follow_the_walls_is_found_but_on_a_draft(string how)
     {
         var shown = new Shown();
-        shown.Pedestal.EnableParent = PluginBuilder.Follow(FormKey.Factory("021500:BetterSkystoneCastle.esp"));
-        Assert.Contains("does not always show", Assert.Single(shown.Problems()));
+        if (how == "without") shown.Pedestal.EnableParent = null;
+        else if (how == "another") shown.Pedestal.EnableParent = PluginBuilder.Follow(FormKey.Factory("021500:BetterSkystoneCastle.esp"));
+        else shown.Pedestal.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
+        Assert.Contains("does not follow BSC_Shell_CollectionHall", Assert.Single(shown.Problems()));
         Assert.Empty(shown.Problems(draft: true));
+    }
+
+    [Fact]
+    public void A_pedestal_that_starts_disabled_is_found()
+    {
+        var shown = new Shown();
+        shown.Pedestal.MajorRecordFlagsRaw |= 0x800;
+        Assert.Contains("is disabled", Assert.Single(shown.Problems(draft: true)));
+    }
+
+    [Fact]
+    public void A_number_that_is_no_longer_the_marker_of_the_walls_is_found()
+    {
+        var shown = new Shown();
+        shown.Walls.EditorID = "BSC_Shell_Another";
+        Assert.Contains("which is not BSC_Shell_CollectionHall", Assert.Single(shown.Problems(draft: true)));
     }
 
     [Fact]

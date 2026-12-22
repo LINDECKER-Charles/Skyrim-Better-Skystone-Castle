@@ -4,12 +4,16 @@ using System.Text.RegularExpressions;
 namespace CastleWorks;
 
 /// <summary>Gives the collections one pedestal under each piece, the same whatever theme is on, in the text of the patches (<c>plugins/</c>).</summary>
-/// <remarks>Until 2026-12-22, a pedestal followed the walls of the bare hall and had one copy per theme, in the dress of that theme. The copies go and the
-/// pedestal stands by itself. The room of a patch is reworked by hand in the Creation Kit, so everything else stays as it is, letter for letter; run
-/// again, it changes nothing.</remarks>
+/// <remarks>Until 2026-12-22, a pedestal followed the walls of the bare hall and had one copy per theme, in the dress of that theme. The copies go, and the
+/// pedestal keeps following <see cref="Marker"/>. The room of a patch is reworked by hand in the Creation Kit, so everything else stays as it is, letter
+/// for letter; run again, it changes nothing.</remarks>
 static partial class Supports
 {
     const string Hall = "BSC_CollectionHall", Main = "BetterSkystoneCastle";
+
+    /// <summary>EditorID and FormKey of the marker that the pedestals follow, that of the walls of the hall. It must stay on them: a save made while a theme
+    /// dressed these walls holds each pedestal as disabled, and only its enable parent turns it on again.</summary>
+    public const string MarkerName = "BSC_Shell_CollectionHall", Marker = "021438:" + Main + ".esp";
 
     /// <summary>What <see cref="Alone"/> did.</summary>
     /// <param name="Text">With LF, whatever the text given had.</param>
@@ -39,7 +43,7 @@ static partial class Supports
         var pedestals = Of(standing);
         var copies = Of(dressed);
         records.RemoveAll(copies.Contains);
-        foreach (var pedestal in pedestals) Free(pedestal);
+        foreach (var pedestal in pedestals) Follow(pedestal, plugin);
         return new(string.Join('\n', records.SelectMany(r => r)), pedestals.Count, copies.Count);
 
         List<List<string>> Of(IReadOnlySet<string> statics)
@@ -52,13 +56,18 @@ static partial class Supports
 
     static string BaseOf(List<string> record) => record.Find(l => l.StartsWith("  Base: ", StringComparison.Ordinal))?["  Base: ".Length..];
 
-    /// <summary>Nothing hides a pedestal any more.</summary>
-    static void Free(List<string> record)
+    /// <summary>Gives a pedestal <see cref="Marker"/> as its enable parent, whatever it had.</summary>
+    static void Follow(List<string> record, string plugin)
     {
-        int at = record.IndexOf("  EnableParent:");
-        if (at < 0) return;
-        int after = record.FindIndex(at + 1, l => !l.StartsWith("   ", StringComparison.Ordinal));
-        record.RemoveRange(at, (after < 0 ? record.Count : after) - at);
+        int old = record.IndexOf("  EnableParent:");
+        if (old >= 0)
+        {
+            int after = record.FindIndex(old + 1, l => !l.StartsWith("   ", StringComparison.Ordinal));
+            record.RemoveRange(old, (after < 0 ? record.Count : after) - old);
+        }
+        int at = record.IndexOf("  Placement:");
+        if (at < 0) throw new InvalidOperationException($"{plugin}: a pedestal stands nowhere: {string.Join(' ', record.Select(l => l.Trim()))}");
+        record.InsertRange(at, ["  EnableParent:", $"    Reference: {Marker}", "    Unknown: 0x000000"]);
     }
 
     /// <summary>Called by <c>tools/supports.ps1</c>.</summary>
