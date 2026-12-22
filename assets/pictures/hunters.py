@@ -45,16 +45,14 @@ def bone():
     noise = Noise(5)
     grain, fine, stain, pores = noise(70, 2.5, 1.2), noise(260, 8), noise(3, 2, 1.6), noise(120, 60)
     warp = noise(5, 2, 1.8)
-    first = np.abs((X * 7 + warp * .16) % 1 - .5)
+    first = np.abs((X * 5 + warp * .16) % 1 - .5)
     crack = np.clip(1 - first / .016, 0, 1) * (noise(4, 2, 1.5) > -.3)
-    second = np.abs((X * 13 + warp * .22 + .3) % 1 - .5)
-    crack = np.maximum(crack, .7 * np.clip(1 - second / .009, 0, 1) * (noise(5, 3, 1.5) > .1))
     pore = np.clip((pores - 1.7) * 1.4, 0, 1)
-    height = .55 + .05 * grain + .035 * fine - .5 * crack - .25 * pore
-    colour = np.clip(.80 + .045 * grain + .03 * fine, 0, 1.1)[..., None] * np.array([222, 216, 198.])
-    stained = np.clip(.16 + .24 * stain - .05 * grain, 0, 1)[..., None]
+    height = .55 + .04 * grain + .03 * fine - .4 * crack - .25 * pore
+    colour = np.clip(.90 + .025 * grain + .02 * fine, 0, 1.1)[..., None] * np.array([222, 216, 198.])
+    stained = np.clip(.08 + .18 * stain - .04 * grain, 0, 1)[..., None]
     colour *= 1 - stained * .55 * (1 - np.array([.78, .66, .48]))
-    colour *= (1 - .7 * crack[..., None]) * (1 - .45 * pore[..., None])
+    colour *= (1 - .5 * crack[..., None]) * (1 - .45 * pore[..., None])
     save('Bone', np.rot90(colour).copy(), np.rot90(height).copy(), 6)
 
 
