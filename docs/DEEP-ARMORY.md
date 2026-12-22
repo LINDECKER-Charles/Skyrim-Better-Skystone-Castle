@@ -63,6 +63,6 @@ the order of `BSC_ArmoryDemoRacks` (`0F001B`). `BSC_ArmoryDemo`, on the quest `0
 
 ## Limits
 
-- The room is large: about 1,150 references and 1,300,000 triangles, under the ceiling of 1,450,000 set for this mod. Its frame rate has not been measured.
+- The room is large: about 1,270,000 triangles, and 1,445,000 seen full, under the ceiling of 1,450,000 set for this mod. Its frame rate has not been measured.
 - The hidden walls also stop arrows and spells across the void.
 - The racks and the shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.
