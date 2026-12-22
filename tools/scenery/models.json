@@ -63,6 +63,7 @@
   "meshes\\bsc\\containers\\twohanded.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\seals\\endcapseal.nif": { "mount": "Room" },
   "meshes\\bsc\\sky\\mapplane.nif": { "mount": "Free" },
+  "meshes\\bsc\\sky\\skymap.nif": { "mount": "Free", "front": "+Z", "up": "+Y" },
   "meshes\\clutter\\barset\\barleft01.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\barset\\barright01.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\barset\\barstraight01.nif": { "mount": "Stands", "front": "-X" },

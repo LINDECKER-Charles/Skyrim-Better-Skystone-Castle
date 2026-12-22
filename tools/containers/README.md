@@ -82,7 +82,8 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 
 `EndcapSeal` closes the back of the plinth of `SERuinsRmPartition01Endcap01`: the end of a column of the Collection Hall is made for the plinth of
 `SERuinsRmPartition01/02`, and the walls it ends there have none, which left a hole on each side of each column foot. It is placed at the exact place
-of each end, a half unit inside it. `MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `Clear` is
+of each end, a half unit inside it. `MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
+the Creation Kit scales a reference 10 times at most. `Clear` is
 see-through everywhere.
 
 ## What the tool does to the models
