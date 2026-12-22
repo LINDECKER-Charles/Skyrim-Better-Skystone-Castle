@@ -1,0 +1,22 @@
+{
+  "meshes\\clutter\\blackreach\\blackreachcrystall01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\blackreach\\blackreachcrystall04.nif": { "mount": "Stands" },
+  "meshes\\clutter\\blackreach\\blackreachcrystalm01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\blackreach\\blackreachcrystalm03.nif": { "mount": "Stands" },
+  "meshes\\clutter\\dwemer\\dwebanner01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
+  "meshes\\clutter\\dwemer\\dwebanner02.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
+  "meshes\\clutter\\dwemer\\dwerunner01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\clutter\\dwemer\\dwerunnerend01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\clutter\\spherecenturionstatic.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\clutter\\steamcenturionstatic.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\dlc01\\dungeons\\dwemer\\clutter\\dweastrolabemodel01.nif": { "mount": "Stands" },
+  "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dlc2dwecluttercolmlarge01.nif": { "mount": "Stands" },
+  "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dlc2nchardakconsole.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif": { "mount": "Hung", "up": null },
+  "meshes\\dungeons\\dwemer\\clutter\\mrkmillgearassembly01.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\dungeons\\dwemer\\dwechandelier01bareon.nif": { "mount": "Hung", "up": null },
+  "meshes\\dungeons\\dwemer\\dwechandelier01on.nif": { "mount": "Ceiling" },
+  "meshes\\dungeons\\dwemer\\dwechandelierextension.nif": { "mount": "Ceiling" },
+  "meshes\\dungeons\\dwemer\\dwefloorlanternon.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\dwewallsconce01on.nif": { "mount": "Wall", "front": "+X" }
+}
