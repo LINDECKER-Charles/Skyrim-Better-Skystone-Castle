@@ -1,3 +1,4 @@
+using CastleAudit;
 using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -233,6 +234,20 @@ public class BathTests
     {
         Bath.Quest.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptFloatProperty>().Single(p => p.Name == "Brim").Data = -1000;
         AssertReported("would be dressed again in the water");
+    }
+
+    /// What BSC_BathPeople and BSC_Bather look up in Diziet's mod, which the castle does without everywhere else in these tests.
+    [Fact]
+    public void Records_of_the_other_mod_that_are_not_what_scripts_believe()
+    {
+        var other = new SkyrimMod(ModKey.FromFileName("dz_undress_common.esp"), SkyrimRelease.SkyrimSE);
+        other.Spells.Add(new Spell(new FormKey(other.ModKey, 0x000801), SkyrimRelease.SkyrimSE));
+        other.Spells.Add(new Spell(new FormKey(other.ModKey, 0x000800), SkyrimRelease.SkyrimSE));
+        var set = new PluginSet([.. Castle.Plugins.Take(2), other], Castle.Plugins.Skip(2).ToList(), new ScriptSources(Repository.Scripts));
+        var problems = Audit.Run(set, MiniCastle.Sorted).Problems.Where(p => p.Contains(":dz_undress_common.esp")).ToList();
+        Assert.Equal(4, problems.Count);
+        Assert.Contains(problems, p => p.StartsWith("BSC_BathPeople looks up 000800:dz_undress_common.esp as MagicEffect, but it is "));
+        Assert.Contains("BSC_Bather looks up 000819:dz_undress_common.esp, which does not exist", problems);
     }
 
     [Fact]

@@ -11,12 +11,15 @@ sealed class ScriptSources
     readonly Dictionary<string, string> parents = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> properties = new(StringComparer.OrdinalIgnoreCase);
     readonly List<(string Script, FormKey Record)> lookups = new();
+    readonly List<(string Script, FormKey Record, string Type)> optional = new();
     readonly Dictionary<string, List<uint>> own = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> literals = new(StringComparer.OrdinalIgnoreCase);
 
     public ScriptSources(string folder)
     {
+        var names = new Dictionary<(string, string), string>();
+        var named = new List<(string Script, string Owner, string Function, uint Id, string Type)>();
         foreach (var file in Directory.GetFiles(folder, "*.psc"))
         {
             var text = File.ReadAllText(file);
@@ -31,7 +34,16 @@ sealed class ScriptSources
             own[header.Groups[1].Value] = Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*BSC_Hall\.PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
                 .Select(m => (header.Groups[1].Value, new FormKey(ModKey.FromFileName(m.Groups[2].Value), Convert.ToUInt32(m.Groups[1].Value, 16)))));
+            string script = header.Groups[1].Value;
+            foreach (Match name in Regex.Matches(text, @"^\s*String\s+Function\s+(\w+)\(\)[^\r\n]*\s+Return\s+""([^""]+\.es[mpl])""", Options))
+                names[Named(script, name.Groups[1].Value)] = name.Groups[2].Value;
+            named.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*(?:(\w+)\.)?(\w+)\(\)\)(?:\s+as\s+(\w+))?", Options)
+                .Select(m => (script, m.Groups[2].Success ? m.Groups[2].Value : script, m.Groups[3].Value, Convert.ToUInt32(m.Groups[1].Value, 16), m.Groups[4].Success ? m.Groups[4].Value : "Form")));
         }
+        foreach (var (script, owner, function, id, type) in named)
+            if (names.TryGetValue(Named(owner, function), out var plugin)) optional.Add((script, new FormKey(ModKey.FromFileName(plugin), id), type));
+
+        static (string, string) Named(string script, string function) => (script.ToLowerInvariant(), function.ToLowerInvariant());
     }
 
     /// <summary>FormID of the only record that a script looks up in the main plugin.</summary>
@@ -49,6 +61,10 @@ sealed class ScriptSources
 
     /// <summary>Records that a script looks up by FormID in a plugin named in full: no compiler checks them.</summary>
     public IReadOnlyList<(string Script, FormKey Record)> Lookups => lookups;
+
+    /// <summary>Records that a script looks up in a plugin named by a function, as <c>String Function Name() Return "Plugin.esp"</c>, with the type it
+    /// takes them for: the ones of our main plugin, and of the mods it can do without.</summary>
+    public IReadOnlyList<(string Script, FormKey Record, string Type)> OptionalLookups => optional;
 
     public bool Knows(string script) => properties.ContainsKey(script);
 

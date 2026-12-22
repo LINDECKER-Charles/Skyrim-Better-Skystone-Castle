@@ -31,7 +31,19 @@ sealed class ScriptChecks
         }
         foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
+        checks.CheckOptional();
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
+    }
+
+    /// The mods that our scripts can do without, when they are here to be read.
+    void CheckOptional()
+    {
+        var absent = new SortedSet<string>();
+        foreach (var (script, record, type) in plugins.Sources.OptionalLookups.Where(l => l.Record.ModKey != plugins.Main.ModKey))
+            if (plugins.Masters.All(m => m.ModKey != record.ModKey)) absent.Add(record.ModKey.ToString());
+            else if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(record, out var target)) report.Problem($"{script} looks up {record}, which does not exist");
+            else if (!Fits(target, type)) report.Problem($"{script} looks up {record} as {type}, but it is {target}");
+        if (absent.Count > 0) report.Note($"records that scripts look up in {string.Join(", ", absent)}: not checked, the plugin is not here");
     }
 
     static string NativeOf(IMajorRecordGetter record) => record switch
