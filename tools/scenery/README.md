@@ -186,10 +186,13 @@ right here and still land on another shape in game. A model found nowhere is lis
 The same command reads the models of the pieces that a script turns to glass: the empty places of the collections (`BSC_CollectionSpot`), and the
 references with `BSC_GlassPiece`. The script cannot change a shape without vertex normals, nor one with an effect shader, nor particles; it hides those
 it is given by name, and a name reaches the first object that has it, in the order above. The names that hide a shape that could be glass are
-listed, without failing.
+listed, without failing. The models of the two templates are read too, since every piece copies them. A missing model is skipped when a mod ships it, and is a
+problem when it is ours (`meshes\BSC\`): the build lacks it.
 
 | Problem | Meaning |
 |---|---|
+| *model* is not built | One of ours is missing: run `tools/build.ps1`, without `-WithoutContainers` |
+| *template*: *model* is missing, has no lit shape of type *n*, or has an opacity of 1 | Nothing would turn to glass, or the glass would not be see-through |
 | *shape* of *model* cannot turn to glass | It would show opaque: hide it by name, or take another model |
 | hides *name*, which *model* does not have | The name is wrong, or the mod changed its model |
 | *n* shapes named *shape* stay opaque, *m* were accepted | The list `Accepted` of `GlassCheck.cs` no longer describes the cast |

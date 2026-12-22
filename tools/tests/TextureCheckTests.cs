@@ -62,6 +62,14 @@ public class TextureCheckTests
         Assert.Contains(result.Skipped, s => s.Contains(@"meshes\elsewhere.nif"));
     }
 
+    [Fact]
+    public void A_model_of_ours_that_was_not_built()
+    {
+        var result = Check(@"meshes\bsc\glass\glasstemplate.nif", ("Flat 0", 0));
+        Assert.Empty(result.Skipped);
+        Assert.Contains(result.Problems, p => p.Contains(@"meshes\bsc\glass\glasstemplate.nif is not built"));
+    }
+
     /// An ESL copy of a plugin installed apart is read only for what the mod of the chosen plugin lacks.
     [Fact]
     public void The_files_of_another_copy_of_a_plugin_come_last()

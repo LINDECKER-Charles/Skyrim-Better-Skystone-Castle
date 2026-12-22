@@ -78,6 +78,41 @@ public class GlassCheckTests
         Assert.Contains(Check().Skipped, s => s.Contains(@"meshes\elsewhere.nif"));
     }
 
+    [Fact]
+    public void A_model_of_ours_that_was_not_built()
+    {
+        Cast("Soil").Model.File = @"BSC\elsewhere.nif";
+        Assert.Contains(Check().Problems, p => p.Contains(@"meshes\bsc\elsewhere.nif is not built"));
+    }
+
+    [Fact]
+    public void A_template_without_its_model()
+    {
+        Template("elsewhere.nif");
+        Assert.Contains(Check().Problems, p => p.Contains(@"BSC_GlassTemplate: meshes\elsewhere.nif is missing"));
+    }
+
+    [Fact]
+    public void A_template_that_holds_nothing_to_copy()
+    {
+        Template("jar.nif");
+        Assert.Contains(Check().Problems, p => p.Contains("has no lit shape of type 1"));
+    }
+
+    [Fact]
+    public void A_template_that_is_not_see_through()
+    {
+        Template("water.nif");
+        Assert.Empty(Problems(0.42f));
+        Assert.Contains(Problems(1), p => p.Contains("'Water' of meshes\\water.nif has an opacity of 1"));
+
+        // The first shape of the type is the one that counts, not the bowl after it.
+        IReadOnlyList<string> Problems(float opacity) => GlassCheck.Run([patch], _ => null,
+            _ => [Group("Root", 1, 2), new("Water", true, new("Water", null, 1, opacity), []), new("Bowl", true, new("Bowl", null, 1, 1), [])]).Problems;
+    }
+
+    void Template(string model) => patch.Statics.Add(new Static(new(Patch, 0x820), Release) { EditorID = "BSC_GlassTemplate", Model = new Model { File = model } });
+
     GlassCheck.Result Check(params (string Cast, (string, int, string) Kept)[] accepted) =>
         GlassCheck.Run([patch], key => patch.Statics.FirstOrDefault(s => s.FormKey == key), path => path == @"meshes\jar.nif" ? Jar : null, accepted.ToDictionary(a => a.Cast, a => a.Kept));
 
