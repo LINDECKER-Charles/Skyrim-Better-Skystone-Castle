@@ -1,0 +1,33 @@
+FormKey: 0412FD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_booktowermini
+ObjectBounds:
+  First: -12, -14, -2
+  Second: 12, 14, 15
+Model:
+  File: lazz\booksets\booktowermini.nif
+  AlternateTextures:
+  - Name: Book01a:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Book01a:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Book01a:0111111
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: :28
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: :40
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: :44
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: :56
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: :60
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+MaxAngle: 90
+Unused: 0x000000

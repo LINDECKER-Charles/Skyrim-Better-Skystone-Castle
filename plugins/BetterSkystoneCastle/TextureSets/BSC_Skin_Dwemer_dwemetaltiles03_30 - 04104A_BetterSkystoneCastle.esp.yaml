@@ -1,0 +1,6 @@
+FormKey: 04104A:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_dwemetaltiles03_30
+Diffuse: dungeons\dwemerruins\dwemetaltiles03.dds
+NormalOrGloss: dungeons\dwemerruins\dwemetaltiles03_n.dds
+Environment: cubemaps\bronze_e.dds
+Flags: []

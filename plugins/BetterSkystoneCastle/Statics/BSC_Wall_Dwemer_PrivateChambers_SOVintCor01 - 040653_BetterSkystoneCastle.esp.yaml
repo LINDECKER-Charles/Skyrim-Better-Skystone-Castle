@@ -9,6 +9,8 @@ ObjectBounds:
 Model:
   File: Architecture\Sovengarde\SovngardeInterior\SOVintCor01.nif
   AlternateTextures:
+  - Name: SOVintCor01_piece01:0
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
   - Name: SOVintCor01_piece01:4
     NewTexture: 04049E:BetterSkystoneCastle.esp
     Index: 1
@@ -18,6 +20,9 @@ Model:
   - Name: SOVintCor01_piece01:17
     NewTexture: 040582:BetterSkystoneCastle.esp
     Index: 4
+  - Name: SOVintCor01:0
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 5
   - Name: SOVintCor01:4
     NewTexture: 04049E:BetterSkystoneCastle.esp
     Index: 6

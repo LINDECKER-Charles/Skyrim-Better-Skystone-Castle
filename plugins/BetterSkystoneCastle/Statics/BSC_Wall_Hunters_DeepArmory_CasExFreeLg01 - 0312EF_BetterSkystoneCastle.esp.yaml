@@ -1,0 +1,23 @@
+FormKey: 0312EF:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_DeepArmory_CasExFreeLg01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -27, -256
+  Second: 256, 27, 703
+Model:
+  File: DLC01\Dungeons\Castle\LgHalls\CasExFreeLg01.nif
+  AlternateTextures:
+  - Name: CasExFreeLg01:1
+    NewTexture: 031072:BetterSkystoneCastle.esp
+  - Name: CasExFreeLg01:2
+    NewTexture: 031073:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: CasExFreeLg01:9
+    NewTexture: 031074:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

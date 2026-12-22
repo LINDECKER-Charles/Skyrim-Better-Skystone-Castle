@@ -10,7 +10,7 @@ Model:
   File: DLC01\Architecture\Dawnguard\DIntRCorner04.nif
   AlternateTextures:
   - Name: DIntRCorner04:1
-    NewTexture: 03864D:BetterSkystoneCastle.esp
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
   - Name: DIntRCorner04:2
     NewTexture: 038633:BetterSkystoneCastle.esp
     Index: 1

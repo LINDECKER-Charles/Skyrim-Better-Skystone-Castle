@@ -1,7 +1,0 @@
-FormKey: 0388C3:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Imperial_ImperialMarble_41
-Diffuse: BSC\ImperialMarble.dds
-NormalOrGloss: dlc01\dungeons\castle\castlewallstone01_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\ImperialMarble_m.dds
-Environment: cubemaps\ore_iron_e.dds
-Flags: []

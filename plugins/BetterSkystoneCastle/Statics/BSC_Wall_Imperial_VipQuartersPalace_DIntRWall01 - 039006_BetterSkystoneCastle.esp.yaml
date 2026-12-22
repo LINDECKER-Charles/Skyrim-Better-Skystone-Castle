@@ -10,7 +10,7 @@ Model:
   File: DLC01\Architecture\Dawnguard\DIntRWall01.nif
   AlternateTextures:
   - Name: DIntRWall01:1
-    NewTexture: 03864D:BetterSkystoneCastle.esp
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
   - Name: DIntRWall01:2
     NewTexture: 039002:BetterSkystoneCastle.esp
     Index: 1

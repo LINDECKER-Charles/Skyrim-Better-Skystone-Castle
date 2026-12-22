@@ -18,7 +18,7 @@ Model:
     NewTexture: 0404C6:BetterSkystoneCastle.esp
     Index: 2
   - Name: WRDunIntStr01:45
-    NewTexture: 040702:BetterSkystoneCastle.esp
+    NewTexture: 040715:BetterSkystoneCastle.esp
     Index: 3
 MaxAngle: 90
 Unused: '[]'

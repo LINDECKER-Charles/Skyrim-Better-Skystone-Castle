@@ -1,0 +1,7 @@
+FormKey: 038ED0:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Imperial_ImperialGreen_55
+Diffuse: BSC\ImperialGreen.dds
+NormalOrGloss: BSC\ImperialGreen_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\ImperialGreen_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

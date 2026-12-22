@@ -596,16 +596,6 @@ Temporary:
   Placement:
     Position: -12545, -25002, -5206
 - MutagenObjectType: PlacedObject
-  FormKey: 03905E:BetterSkystoneCastle.esp
-  Base: 03905D:BetterSkystoneCastle.esp
-  Scale: 0.36
-  EnableParent:
-    Reference: 0382AD:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: -12531, -26582, -4721
-    Rotation: 0, 0, 3.1415927
-- MutagenObjectType: PlacedObject
   FormKey: 0390A8:BetterSkystoneCastle.esp
   Base: 0390A7:BetterSkystoneCastle.esp
   EnableParent:

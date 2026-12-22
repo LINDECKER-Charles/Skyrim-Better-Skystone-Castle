@@ -1,0 +1,12 @@
+FormKey: 041327:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_caslgrmfreepillar01
+ObjectBounds:
+  First: -65, -65, -1
+  Second: 66, 65, 704
+Model:
+  File: dlc01\dungeons\castle\lgrooms\caslgrmfreepillar01.nif
+  AlternateTextures:
+  - Name: CasLgRmFreePillar01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

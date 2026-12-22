@@ -7,9 +7,9 @@ Model:
   File: Lazz\Castle\LA_WDFreeWall01SS.nif
   AlternateTextures:
   - Name: Box001
-    NewTexture: 03864D:BetterSkystoneCastle.esp
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
   - Name: Frame
-    NewTexture: 03864D:BetterSkystoneCastle.esp
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
     Index: 1
 MaxAngle: 90
 Unused: 0x000000

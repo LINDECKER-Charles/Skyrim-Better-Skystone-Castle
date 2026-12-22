@@ -1,0 +1,15 @@
+FormKey: 0393D7:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_mead01
+ObjectBounds:
+  First: -4, -4, 0
+  Second: 4, 4, 22
+Model:
+  File: clutter\ingredients\mead01.nif
+  AlternateTextures:
+  - Name: Mead01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Mead01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,7 @@
+FormKey: 0386CE:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Imperial_ImperialFloorPorphyry_32
+Diffuse: BSC\ImperialFloorPorphyry.dds
+NormalOrGloss: BSC\ImperialFloorPorphyry_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\ImperialFloorPorphyry_m.dds
+Environment: cubemaps\ore_quicksilver_e.dds
+Flags: []

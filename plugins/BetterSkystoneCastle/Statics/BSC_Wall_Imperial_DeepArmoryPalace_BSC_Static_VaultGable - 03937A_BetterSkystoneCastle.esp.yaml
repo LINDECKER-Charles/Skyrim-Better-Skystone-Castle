@@ -1,0 +1,11 @@
+FormKey: 03937A:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_DeepArmoryPalace_BSC_Static_VaultGable
+Model:
+  File: BSC\Deep\VaultGable.nif
+  AlternateTextures:
+  - Name: Flat 0
+    NewTexture: 0392A7:BetterSkystoneCastle.esp
+  - Name: Flat 1
+    NewTexture: 0392A8:BetterSkystoneCastle.esp
+    Index: 1
+Unused: 0x000000
