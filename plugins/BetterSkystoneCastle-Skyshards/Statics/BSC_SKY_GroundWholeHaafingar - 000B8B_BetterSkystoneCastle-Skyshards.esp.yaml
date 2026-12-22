@@ -1,0 +1,9 @@
+FormKey: 000B8B:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GroundWholeHaafingar
+ObjectBounds:
+  First: -835, 294, 2
+  Second: -250, 675, 1274
+Model:
+  File: BSC\Sky\GroundWholeHaafingar.nif
+MaxAngle: 90
+Unused: 0x000000

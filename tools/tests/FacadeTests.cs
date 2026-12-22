@@ -45,7 +45,11 @@ public class FacadeTests
 
         var cache = world.Masters.Append(world.Main).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var like = new Cell(new FormKey(world.Main.ModKey, 0x000800), Release) { EditorID = "Hall", Flags = Cell.Flag.IsInteriorCell };
-        var layout = Showroom.Parse(MiniThemes.ShowroomJson);
+        // What the showroom makes its glass from.
+        world.Main.TextureSets.Add(new TextureSet(new FormKey(world.Main.ModKey, 0x000820), Release) { EditorID = "BSC_CastStone" });
+        foreach (var (id, name) in new[] { (0x000822u, "BSC_PlainTemplate"), (0x000824u, "BSC_GlassTemplate") })
+            world.Main.Statics.Add(new Static(new FormKey(world.Main.ModKey, id), Release) { EditorID = name });
+        var layout = Showroom.Parse(MiniThemes.ShowroomJson) with { Models = MiniThemes.Models };
         var showroom = new ShowroomWriter(world.Builder, like, layout);
         showroom.Write();
         var decor = new CastleDecorWriter(world.Builder, world.Keys, cache, world.Castle, Layout.Zones(), (name, id, disabled) => showroom.PlaceHidden(name, id, disabled), [], [], shells: MiniThemes.Walls);

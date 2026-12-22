@@ -87,24 +87,52 @@ Function Update()
 	If PutOff(Shells, Walls, Was, Wanted)
 		RegisterForSingleUpdate(Shells.Later)
 	EndIf
-	Toggle(All, Walls, Was, Wanted, False, False) ; off first: two themes never stand in one place
-	Toggle(All, Walls, Was, Wanted, True, False)
-	Toggle(All, Walls, Was, Wanted, True, True) ; the walls are the exception: there is always a floor
+	Bool Cycling = Refreshed < Version
+	Int Steps = CountChanges(Was, Wanted)
+	If Cycling
+		Steps += All.Length + IdleLayers.GetSize()
+	EndIf
+	BSC_Progress Sign = BSC_Progress.Get()
+	; Cycling every marker is too long for a black screen: only the messages say how far it is.
+	If Sign
+		Sign.Begin("Decoration of the castle", Steps, !Cycling)
+	EndIf
+	Switch(Mine, All, Shells, Walls, Was, Wanted, Sign)
+	If Sign
+		Sign.Finish()
+	EndIf
+EndFunction
+
+Int Function CountChanges(Bool[] akWas, Bool[] akWanted)
+	Int Count = 0
+	Int Index = akWas.Length
+	While Index > 0
+		Index -= 1
+		Count += (akWas[Index] != akWanted[Index]) as Int
+	EndWhile
+	Return Count
+EndFunction
+
+; Of the Update number aiMine. akSign may be None; otherwise its caller opened it, and closes it however this ends.
+Function Switch(Int aiMine, Form[] All, BSC_ThemeShells Shells, Int[] Walls, Bool[] Was, Bool[] Wanted, BSC_Progress akSign)
+	Toggle(All, Walls, Was, Wanted, False, False, akSign) ; off first: two themes never stand in one place
+	Toggle(All, Walls, Was, Wanted, True, False, akSign)
+	Toggle(All, Walls, Was, Wanted, True, True, akSign) ; the walls are the exception: there is always a floor
 	Applied = All
 	AppliedOn = Either(Was, Wanted, Walls)
 	If HasWallsToHide(Walls, Was, Wanted)
-		Bool Ready = Shells.WaitFor(Walls, Was, Wanted)
-		If Run != Mine
+		Bool Ready = Shells.WaitFor(Walls, Was, Wanted, akSign)
+		If Run != aiMine
 			Return ; another Update has read the globals since, and what this one wanted may be old
 		ElseIf Ready
-			Toggle(All, Walls, Was, Wanted, False, True)
+			Toggle(All, Walls, Was, Wanted, False, True, akSign)
 			AppliedOn = Wanted
 		Else
 			RegisterForSingleUpdate(Shells.Later) ; both stand meanwhile, one in the other
 		EndIf
 	EndIf
 	If Refreshed < Version
-		Refresh(All, Shells, Walls, AppliedOn)
+		Refresh(All, Shells, Walls, AppliedOn, akSign)
 		Refreshed = Version
 	EndIf
 	BSC_Atmosphere Atmosphere = BSC_Atmosphere.Get()
@@ -199,7 +227,7 @@ Bool[] Function States(Form[] akAll)
 	Return Result
 EndFunction
 
-Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool abOn, Bool abWalls)
+Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool abOn, Bool abWalls, BSC_Progress akSign)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
@@ -211,18 +239,24 @@ Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool
 			Else
 				Marker.DisableNoWait()
 			EndIf
+			If akSign
+				akSign.Step()
+			EndIf
 		EndIf
 	EndWhile
 EndFunction
 
 ; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it. Walls that stand
 ; around the player are left alone, those of every theme: he would fall, or see the others flash.
-Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akOn)
+Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akOn, BSC_Progress akSign)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
 		If aiWalls[Index] < 0 || !akShells.IsNear(aiWalls[Index])
 			Cycle(akAll[Index] as ObjectReference, akOn[Index])
+		EndIf
+		If akSign
+			akSign.Step()
 		EndIf
 	EndWhile
 	Form[] Unused = ToArray(IdleLayers)
@@ -230,6 +264,9 @@ Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] a
 	While Index > 0
 		Index -= 1
 		Cycle(Unused[Index] as ObjectReference, False)
+		If akSign
+			akSign.Step()
+		EndIf
 	EndWhile
 EndFunction
 

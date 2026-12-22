@@ -1,0 +1,10 @@
+FormKey: 0213FA:BetterSkystoneCastle.esp
+EditorID: BSC_ShowroomSignWalls
+Description:
+  TargetLanguage: English
+  Value: 'Around the hall behind this row, from the left: the walls and floors of the rooms, then the air, the courtyard and the skyline.'
+Name:
+  TargetLanguage: English
+  Value: Stands 21 to 30
+INAM: 0x00000000
+DisplayTime: 2

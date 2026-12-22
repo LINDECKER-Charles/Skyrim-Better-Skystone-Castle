@@ -1,0 +1,13 @@
+{
+  "colour": "Metal046B/Metal046B_2K-JPG_Color.jpg",
+  "normal": "Metal046B/Metal046B_2K-JPG_NormalDX.jpg",
+  "roughness": "Metal046B/Metal046B_2K-JPG_Roughness.jpg",
+  "metalness": "Metal046B/Metal046B_2K-JPG_Metalness.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tint": [1.2, 1.22, 1.28],
+  "repeat": 2,
+  "tile": 256,
+  "cubemap": "cubemaps/ore_iron_e",
+  "reflection": 0.6,
+  "pattern": {"map": "pictures/PatternHammered.png", "skin": "IronRusty", "relief": 24, "repeat": 2}
+}

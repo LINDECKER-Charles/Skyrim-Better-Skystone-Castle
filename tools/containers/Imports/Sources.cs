@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
@@ -29,20 +30,25 @@ sealed class Sources
         ["CC-BY-4.0"] = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
     };
 
+    /// <summary>Name that recipes give, in place of a source, to the pictures that our own scripts drew: assets/pictures, versioned.</summary>
+    public const string Ours = "pictures";
+
     readonly IReadOnlyDictionary<string, Source> byName;
-    readonly string folder;
+    readonly string folder, pictures;
 
     /// <param name="folder">Where the files are. Null when only the manifest matters.</param>
-    public Sources(IReadOnlyDictionary<string, Source> byName, string folder = null)
+    /// <param name="pictures">Folder of <see cref="Ours"/>.</param>
+    public Sources(IReadOnlyDictionary<string, Source> byName, string folder = null, string pictures = null)
     {
-        (this.byName, this.folder) = (byName, folder);
+        (this.byName, this.folder, this.pictures) = (byName, folder, pictures);
+        if (byName.ContainsKey(Ours)) throw new InvalidOperationException($"sources.json: {Ours} is the name of our own pictures");
         foreach (var (name, source) in byName) Check(name, source);
     }
 
     public static Sources Load(string assets, string folder = null)
     {
         string file = Path.Combine(assets, "sources.json");
-        return new(File.Exists(file) ? JsonSerializer.Deserialize<Dictionary<string, Source>>(File.ReadAllText(file), Recipe.Format) : [], folder);
+        return new(File.Exists(file) ? JsonSerializer.Deserialize<Dictionary<string, Source>>(File.ReadAllText(file), Recipe.Format) : [], folder, Path.Combine(assets, Ours));
     }
 
     static void Check(string name, Source source)
@@ -70,19 +76,27 @@ sealed class Sources
         return parts.Length == 2 && source.Files.Any(f => f.Path == parts[1]) ? (parts[0], source, parts[1]) : throw new InvalidOperationException($"{path}: assets/sources.json does not list this file of {parts[0]}");
     }
 
+    /// <summary>File of one of our own pictures, or null for the path of a source. Always there: git holds it.</summary>
+    string OwnPicture(string path)
+    {
+        if (!path.StartsWith(Ours + "/", StringComparison.Ordinal)) return null;
+        string name = path[(Ours.Length + 1)..], file = pictures == null ? null : Path.Combine(pictures, name);
+        return name != Path.GetFileName(name) || !File.Exists(file) ? throw new InvalidOperationException($"{path}: assets/{Ours} has no such file") : file;
+    }
+
     /// <summary>Whether every file of the source is there: a model without one of its pictures would be half dressed.</summary>
-    public bool Has(string path) => Find(path) is var (name, source, _) && source.Files.All(f => File.Exists(Path.Combine(folder, name, f.Path)));
+    public bool Has(string path) => OwnPicture(path) != null || Find(path) is var (name, source, _) && source.Files.All(f => File.Exists(Path.Combine(folder, name, f.Path)));
 
     /// <summary>Where the file is on the disk.</summary>
-    public string PathOf(string path) => Find(path) is var (name, _, file) ? Path.Combine(folder, name, file) : null;
+    public string PathOf(string path) => OwnPicture(path) ?? (Find(path) is var (name, _, file) ? Path.Combine(folder, name, file) : null);
 
-    public string HashOf(string path) => Find(path) is var (_, source, file) ? source.Files.First(f => f.Path == file).Sha256 : null;
+    public string HashOf(string path) => OwnPicture(path) is { } own ? Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(own))) : Find(path) is var (_, source, file) ? source.Files.First(f => f.Path == file).Sha256 : null;
 
     public byte[] Read(string path) => File.ReadAllBytes(PathOf(path));
 
     /// <summary>Name and entry of the sources that the recipes use, by name.</summary>
     public IReadOnlyList<KeyValuePair<string, Source>> UsedBy(IEnumerable<string> paths) =>
-        paths.Select(p => Find(p).Name).Distinct().Order(StringComparer.OrdinalIgnoreCase).Select(n => KeyValuePair.Create(n, byName[n])).ToList();
+        paths.Where(p => OwnPicture(p) == null).Select(p => Find(p).Name).Distinct().Order(StringComparer.OrdinalIgnoreCase).Select(n => KeyValuePair.Create(n, byName[n])).ToList();
 
     /// <summary>Text of docs/CREDITS.md.</summary>
     public static string Credits(IEnumerable<KeyValuePair<string, Source>> used)

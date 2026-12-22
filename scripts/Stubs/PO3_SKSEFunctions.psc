@@ -4,4 +4,6 @@ repository, never compiled to a .pex nor shipped: in game the real script comes 
 
 Function SetShaderType(ObjectReference akRef, ObjectReference akTemplate, String asDiffusePath, Int aiShaderType, Int aiTextureType, Bool abNoWeapons, Bool abNoAlphaProperty) Global Native
 
+Function ToggleChildNode(ObjectReference akRef, String asNodeName, Bool abDisable) Global Native
+
 Function SetLightingTemplate(Cell akCell, LightingTemplate akLightingTemplate) Global Native

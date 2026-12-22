@@ -93,4 +93,4 @@ DLC, Creation Club, Skystone Castle SE, our dev folder) and are integration cand
 | Plugin | From | Author | Nexus id | What | Permissions | Status |
 |---|---|---|---|---|---|---|
 | `GSSkystoneCastlePatch.esp` | General Stores Collection of Home Addons | Draco1122 | 95585 (SSE) | Auto-sort (General Stores) patch for Skystone Castle | modify ask, asset use ask, no upload/conversion (page 95585, section 2) | plugin name only; file contents not inspected |
-| `dz_skystone.esp` | "Diziet's Player Home Bath Undressing for SkyrimSE" | ? (name suggests Diziet) | ? | Pool/bath undressing for Skystone Castle | ? | author and id unverified |
+| `dz_skystone.esp` | "Diziet's Player Home Bath Undressing for SkyrimSE" | ? (name suggests Diziet) | 30265 (SSE) | Pool/bath undressing for Skystone Castle: its own trigger over each bath | ? (page not readable without an account) | patched, see [its page](../mods/diziet-bath-undressing.md) |

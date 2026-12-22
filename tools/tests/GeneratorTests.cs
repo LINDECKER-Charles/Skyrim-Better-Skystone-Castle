@@ -25,6 +25,8 @@ public class WorksRemoverTests
     public void The_rest_of_the_plugin_stays()
     {
         var others = Others();
+        // The copy of this cell of the castle only holds a box of the works.
+        Assert.True(others.Remove(castle.Bath.Cell));
         WorksRemover.Remove(castle.Main);
         Assert.Equal(others, Others());
         Assert.NotEmpty(others);
@@ -403,6 +405,50 @@ public class CatalogTests
     public void Every_theme_fits_in_the_selector() => Assert.InRange(Themes.ReadAll().Count + 1, 2, MostButtons);
 }
 
+/// <summary>The shaft of <c>deeparmory.json</c>. The walk itself is checked on the navigation mesh.</summary>
+public class DeepArmoryLayoutTests
+{
+    /// Half of the void, how far a deck reaches on each side of its middle, and how far from the edge its hidden wall may stand.
+    const float HalfX = 1792, HalfY = 1280, HalfDeck = 128, Reach = 48;
+    const float Storey = 976, HeadHeight = 128;
+
+    readonly DeepArmoryWriter.Shaft shaft = Layout.Read<DeepArmoryWriter.Shaft>("deeparmory");
+
+    [Fact]
+    public void Everything_has_a_name_of_its_own()
+    {
+        var names = shaft.Pieces.Concat(shaft.Storage).Concat(shaft.Racks).Select(p => p.Key).Concat(shaft.Walls.Select(w => "wall:" + w.Key)).ToList();
+        Assert.Empty(names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key));
+        Assert.Single(shaft.Pieces, p => p.Key == "door:inside");
+    }
+
+    /// <summary>Every step along the galleries is either in front of a stair or a bridge, or behind a wall higher than a jump.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Nobody_falls_off_a_gallery(int level)
+    {
+        float floor = -level * Storey;
+        var ways = shaft.Pieces.Where(p => p.Key.StartsWith($"bridge:{level}:") || p.Key.StartsWith($"arm:{level}:") || p.Key.StartsWith($"arm:{level - 1}:")).ToList();
+        var open = Edge().Where(at => !shaft.Walls.Any(w => Stands(w, at, floor))).ToList();
+        Assert.NotEmpty(open);
+        Assert.All(open, at => Assert.True(ways.Any(w => MathF.Min(MathF.Abs(w.At[0] - at.X), MathF.Abs(w.At[1] - at.Y)) <= HalfDeck), $"nothing stops a fall at {at.X}, {at.Y}"));
+        // Three stairs or bridges at most on a side: the rest is closed.
+        Assert.InRange(open.Count, 1, Edge().Count() / 3);
+    }
+
+    static bool Stands(Layout.Box wall, P2Float at, float floor) =>
+        MathF.Abs(wall.At[0] - at.X) <= MathF.Max(wall.Size[0] / 2, Reach) && MathF.Abs(wall.At[1] - at.Y) <= MathF.Max(wall.Size[1] / 2, Reach)
+        && wall.At[2] - wall.Size[2] / 2 <= floor && wall.At[2] + wall.Size[2] / 2 >= floor + 2 * HeadHeight;
+
+    static IEnumerable<P2Float> Edge()
+    {
+        for (float x = -HalfX + 16; x < HalfX; x += 32) foreach (float y in new[] { -HalfY, HalfY }) yield return new(x, y);
+        for (float y = -HalfY + 16; y < HalfY; y += 32) foreach (float x in new[] { -HalfX, HalfX }) yield return new(x, y);
+    }
+}
+
 /// <summary>The showroom of <c>showroom.json</c>: a stand for each element, the lectern by the door, and the spot of the last autosave free.</summary>
 public class ShowroomLayoutTests
 {
@@ -414,7 +460,58 @@ public class ShowroomLayoutTests
     readonly Showroom room = Showroom.Read();
 
     [Fact]
-    public void There_is_a_stand_for_each_element() => Assert.Equal(Themes.Elements, room.Stands.Length);
+    public void There_is_a_stand_for_each_element()
+    {
+        Assert.Equal(30, room.Stands.Length);
+        Assert.True(room.Stands.Length >= Themes.Elements);
+    }
+
+    /// <summary>The last ten elements dress whole rooms and what lies outside: they get the stages.</summary>
+    [Fact]
+    public void The_largest_elements_have_the_stages() => Assert.Equal(Enumerable.Range(21, 10).Select(i => $"stand:{i:00}"), room.Stands.Where(s => s.IsStage).Select(s => s.Key));
+
+    /// <summary>What fills a booth stands in front of it: the check of the scenery cannot judge its front. A booth is turned like its desk, and
+    /// the ledger lies on the side of the aisle.</summary>
+    [Fact]
+    public void A_booth_opens_on_the_side_of_its_ledger()
+    {
+        foreach (var stand in room.Stands)
+        {
+            if (!stand.IsStage)
+            {
+                var booth = Assert.Single(room.Pieces, p => p.Key == "booth:" + stand.Key);
+                Assert.Equal((stand.At[0], stand.At[1], stand.Desk.Rotation.Z), (booth.At[0], booth.At[1], booth.Rotation.Z));
+            }
+            var towards = Geometry.Rotated(new P3Float(0, -1, 0), stand.Desk.Rotation);
+            var ledger = stand.LedgerAt(default).Position - stand.Desk.Position;
+            Assert.True(ledger.X * towards.X + ledger.Y * towards.Y > 20, stand.Key);
+            Assert.Equal(stand.Desk.Rotation.Z, stand.LedgerAt(default).Rotation.Z, 0.001f);
+        }
+    }
+
+    /// <summary>With themes of twenty elements, no empty stage, and no sign that sends the player to one.</summary>
+    [Fact]
+    public void A_stand_without_an_element_is_not_built()
+    {
+        var part = room.For(20);
+        Assert.Equal((20, 0), (part.Stands.Length, part.Stands.Count(s => s.IsStage)));
+        Assert.DoesNotContain(part.Pieces, p => p.Key.EndsWith(":stand:21"));
+        Assert.Equal(room.Pieces.Count(p => p.Key.StartsWith("shell:")), part.Pieces.Count(p => p.Key.StartsWith("shell:")));
+        Assert.Equal(room.Signs.Length - 1, part.Signs.Length);
+        Assert.Equal(room.Pieces.Length, room.For(30).Pieces.Length);
+    }
+
+    [Fact]
+    public void Signs_stand_out_of_the_way()
+    {
+        Assert.NotEmpty(room.Signs);
+        foreach (var sign in room.Signs)
+        {
+            var box = Geometry.Footprint.Around(sign.At is [var x, var y, var z] ? new P3Float(x, y, z) : default, Clear, 1);
+            Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(box));
+            Assert.False(box.Overlaps(Geometry.Footprint.Around(ShowroomWriter.Arrival, Clear, 1)), sign.Key);
+        }
+    }
 
     [Fact]
     public void A_stand_box_holds_a_sample_and_its_ledger()
@@ -596,8 +693,60 @@ public class ThemeWriterTests
         Assert.Equal(States.Themes[0].Showroom, ledger.EnableParent.Reference.FormKey);
         Assert.Equal(themes.Showroom.Stands[0].LedgerAt(themes.Showroom.Origin).Position, ledger.Placement.Position);
         var sample = Named("theme:Hunters:showroom:Banners:banner");
-        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 720, 100), sample.Placement.Position);
+        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 753, 300), sample.Placement.Position);
+        Assert.Equal(Element("Banners").Marker, sample.EnableParent.Reference.FormKey);
     }
+
+    /// <summary>The pile is made of what the element shows in the castle: the banner, its post and the rug of the keep.</summary>
+    [Fact]
+    public void The_pile_of_an_element_is_made_of_its_pieces()
+    {
+        var pile = OnShow(Element("Banners").Marker);
+        Assert.True(pile.Count >= 4);
+        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Post);
+        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Rug);
+        Assert.All(pile, p => Assert.True(themes.Showroom.Stands[0].Holds(new(p.Placement.Position, p.Placement.Position), themes.Showroom.Origin)));
+        Assert.NotEmpty(OnShow(Element("Court").Marker));
+    }
+
+    /// <summary>The three themes share the stands: the glass of an element has a marker of its own, that starts off.</summary>
+    [Fact]
+    public void Each_piece_of_a_pile_has_its_twin_in_glass()
+    {
+        var marker = Named("theme:Hunters:marker:Glass:Banners");
+        Assert.Equal(0x400 | 0x800, marker.MajorRecordFlagsRaw & 0xC00);
+        var (pile, glass) = (OnShow(Element("Banners").Marker), OnShow(marker.FormKey));
+        Assert.Equal(pile.Select(p => p.Placement.Position).OrderBy(p => p.X).ThenBy(p => p.Z).ThenBy(p => p.Y), glass.Select(p => p.Placement.Position).OrderBy(p => p.X).ThenBy(p => p.Z).ThenBy(p => p.Y));
+        var stone = castle.Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone").FormKey;
+        Assert.All(glass, p =>
+        {
+            Assert.Equal("BSC_GlassPiece", p.VirtualMachineAdapter.Scripts.Single().Name);
+            Assert.All(castle.Main.Statics[p.Base.FormKey].Model.AlternateTextures, t => Assert.Equal(stone, t.NewTexture.FormKey));
+        });
+    }
+
+    [Fact]
+    public void The_showroom_lists_the_glass_of_every_element()
+    {
+        var controller = castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == PileWriter.ControllerId);
+        var script = controller.VirtualMachineAdapter.Scripts.Single();
+        FormList List(string property) => castle.Main.FormLists[((ScriptObjectProperty)script.Properties.Single(p => p.Name == property)).Object.FormKey];
+        Assert.Equal(themes.Showroom.Stands.Length, List("Spots").Items.Count);
+        var casts = List("Casts").Items.Select(l => castle.Main.FormLists[l.FormKey].Items.Select(i => i.FormKey).ToList()).ToList();
+        Assert.Equal(States.Themes.Select(t => t.Elements.Select(e => Named($"theme:{t.Key}:marker:Glass:{e.Key}").FormKey).ToList()).ToList(), casts);
+    }
+
+    /// <summary>It only relights: its pile is made of the sample of the theme file.</summary>
+    [Fact]
+    public void An_element_of_light_alone_piles_its_sample()
+    {
+        var pile = OnShow(Element("Lights").Marker);
+        Assert.InRange(pile.Count, 3, PileMaker.OnDesk);
+        Assert.All(pile, p => Assert.Equal(MiniThemes.Horn, p.Base.FormKey));
+    }
+
+    List<PlacedObject> OnShow(FormKey marker) => castle.Main.EnumerateMajorRecords<Cell>().Where(c => c.FormKey == themes.ShowroomCell)
+        .SelectMany(c => c.Temporary.Concat(c.Persistent).OfType<PlacedObject>()).Where(p => p.EnableParent?.Reference.FormKey == marker).ToList();
 
     [Fact]
     public void The_controller_lists_every_marker_and_starts_the_first_set_and_the_fixtures()
@@ -655,13 +804,13 @@ public class ThemeWriterTests
     [InlineData("\"Heraldry.Posts@KeepWest\", ", "", "they would float")]
     [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets.Red@Vault\"]", "matches nothing")]
     [InlineData("\"zones\": \"KeepEast\"}", "\"zones\": \"Showroom\"}", "no theme decorates Showroom")]
-    [InlineData("\"at\": [0, 20, 100]", "\"at\": [0, 20, 1000]", "does not fit in the box of stand:01")]
+    [InlineData("\"at\": [0, 53, 300]", "\"at\": [0, 53, 1000]", "does not fit in the box of stand:01")]
     [InlineData("[8192, 8922, 500]", "[8192, 8192, 0]", "outside the dressing boxes")]
     [InlineData("\"to\": \"0C82C7:Skyrim.esm\"", "\"to\": \"0F4B4B:Skyrim.esm\"", "is not a light")]
     [InlineData("\"Fixture.Built@KeepWest\"", "\"Carpets@KeepWest\"", "names fixtures only")]
     [InlineData("\"relight\": [{\"to\"", "\"castle\": [\"Carpets@KeepWest\"], \"relight\": [{\"to\"", "carries Carpets.Common@KeepWest twice: Banners, Lights")]
     [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"relight\": [{\"to\": \"same\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}],", ":SkystoneCastle.esp twice: Banners, Lights")]
-    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 20, 100]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 20, 100]", "something the player uses")]
+    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 53, 300]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 53, 300]", "something the player uses")]
     [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"restyle\": [{\"kind\": \"Statues\", \"zones\": \"KeepEast\", \"families\": [null]}],", "not a kind of decoration")]
     [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets@Nowhere\"]", "is neither a zone")]
     [InlineData("[8192, 8922, 500]", "[7892, 8792, 100]", "stands in the box of stand:01")]

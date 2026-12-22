@@ -121,7 +121,7 @@ public class CastleDecorTests
         var decor = rooms.SelectMany(r => (r.Pieces ?? []).Select(p => (r.Key, p.Key))).Where(p => CastleDecor.IsRoomDecor(p.Item1, p.Item2)).Select(p => $"{p.Item1}:{p.Item2}");
         Assert.Equal(new[]
         {
-            "ArmoryWorkshop:post:west", "ArmoryWorkshop:banner:west", "ArmoryWorkshop:shield:west",
+            "ArmoryWorkshop:shield:west",
             "ArmoryWorkshop:post:east", "ArmoryWorkshop:banner:east", "ArmoryWorkshop:shield:east",
         }, decor);
         Assert.False(CastleDecor.IsRoomDecor("ArmoryWorkshop", "candle:west:1"));

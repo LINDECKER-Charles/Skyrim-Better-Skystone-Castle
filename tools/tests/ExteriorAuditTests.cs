@@ -43,6 +43,15 @@ public class ExteriorAuditTests
         Breaks("only add to the world of Skyrim");
     }
 
+    /// <summary>The arrivals of the observatory stand in the mini world of the patch from the start; a piece of the castle may not join them.</summary>
+    [Fact]
+    public void A_patch_only_adds_arrivals_to_another_world()
+    {
+        Assert.Empty(Problems());
+        castle.Patch.Worldspaces.Single().TopCell.Persistent.Add(Placed(Own(), MiniWorld.Court));
+        Breaks("a patch its arrivals to the others");
+    }
+
     [Fact]
     public void The_ground_and_the_ways_stay_out_of_the_plugin()
     {
@@ -102,6 +111,27 @@ public class ExteriorAuditTests
     {
         Far(MiniWorld.Court);
         Breaks("which nobody sees from there");
+    }
+
+    [Fact]
+    public void A_piece_drawn_from_afar_is_judged_from_its_middle()
+    {
+        var dome = new Static(Own(), Release) { EditorID = "Dome", ObjectBounds = PluginBuilder.Bounds(-400, -400, 768, 400, 400, 1088) };
+        castle.Main.Statics.Add(dome);
+        var far = Far(new(-12118, -28402, -3764 - 768));
+        far.Base.SetTo(dome);
+        Assert.Empty(Problems());
+        far.Placement.Position = new(-12118, -28402, -3764 - 1600);
+        Breaks("which nobody sees from there");
+    }
+
+    [Fact]
+    public void A_model_of_ours_has_bounds()
+    {
+        var lost = new Static(Own(), Release) { EditorID = "Lost" };
+        castle.Main.Statics.Add(lost);
+        Temporary(East, MiniWorld.Court).Base.SetTo(lost);
+        Breaks("has no bounds");
     }
 
     void Breaks(string problem) => Assert.Contains(Problems(), p => p.Contains(problem));

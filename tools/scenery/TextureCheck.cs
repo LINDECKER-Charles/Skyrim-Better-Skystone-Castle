@@ -21,7 +21,8 @@ static class TextureCheck
         return new(sets.Count, [], problems);
     }
 
-    static string TexturePath(string texture)
+    /// <summary>A texture as the files are looked up: under textures, in lower case.</summary>
+    public static string TexturePath(string texture)
     {
         string path = texture.Replace('/', '\\').ToLowerInvariant();
         return path.StartsWith(@"textures\") ? path : @"textures\" + path;
@@ -40,7 +41,8 @@ static class TextureCheck
             string path = GameFiles.ModelPath(model.File.GivenPath);
             if (shapes(path) is not { } order)
             {
-                skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
+                if (GameFiles.IsOurs(path)) problems.Add($"{label}: {path} is not built, tools/build.ps1 makes it");
+                else skipped.Add($"{label}: {path} is in no plugin it needs, the mod that ships it is not installed");
                 continue;
             }
             count++;

@@ -206,7 +206,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 010000:BetterSkystoneCastle.esp
 - NavigationMesh: 021095:BetterSkystoneCastle.esp
-  Point: 8191.2954, 8705.995, -0.19180411
+  Point: 8153.543, 9102.138, 1.0609285
   LinkedDoors:
   - Unknown: -460622861
     Door: 0203F8:BetterSkystoneCastle.esp
@@ -223,6 +223,15 @@ MapInfos:
   Parent:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 020F04:BetterSkystoneCastle.esp
+- NavigationMesh: 021A05:BetterSkystoneCastle.esp
+  Point: 8195.234, 8308.859, -1740.9069
+  LinkedDoors:
+  - Unknown: -460622861
+    Door: 021732:BetterSkystoneCastle.esp
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 0214B4:BetterSkystoneCastle.esp
 - NavigationMesh: 43FF29:SkystoneCastle.esp
   Point: -863.3324, 2522.4685, 753.5867
   LinkedDoors:
@@ -268,6 +277,8 @@ MapInfos:
     Door: 0101F5:BetterSkystoneCastle.esp
   - Unknown: -460622861
     Door: 021056:BetterSkystoneCastle.esp
+  - Unknown: -460622861
+    Door: 0219D3:BetterSkystoneCastle.esp
   Unknown2: -1511415748
   Parent:
     MutagenObjectType: NavigationMapInfoCellParent

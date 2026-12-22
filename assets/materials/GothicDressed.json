@@ -1,0 +1,10 @@
+{
+  "colour": "Travertine009/Travertine009_2K-JPG_Color.jpg",
+  "normal": "Travertine009/Travertine009_2K-JPG_NormalDX.jpg",
+  "roughness": "Travertine009/Travertine009_2K-JPG_Roughness.jpg",
+  "occlusion": "Travertine009/Travertine009_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "dlc01/dungeons/castle/castlewallstone02",
+  "tint": [0.4, 0.43, 0.47],
+  "specular": 0.35,
+  "tile": 128
+}

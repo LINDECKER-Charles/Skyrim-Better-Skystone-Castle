@@ -75,6 +75,16 @@ public class WaysTests
         Assert.Equal((0, 0), builder.CutWays());
     }
 
+    /// <summary>A brazier in a fire pit of the castle, which the floor already leaves out: the box would close the way beside the pit.</summary>
+    [Theory]
+    [InlineData(1016, 0)] // 4 units over the edge of the floor.
+    [InlineData(1010, 1)] // 10 units.
+    public void What_only_brushes_the_edge_of_the_floor_cuts_nothing(float x, int boxes)
+    {
+        Place("column", Column, new(x, 500, 0));
+        Assert.Equal((boxes, 0), builder.CutWays());
+    }
+
     [Fact]
     public void What_hangs_low_is_walked_around_from_the_floor_up()
     {

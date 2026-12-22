@@ -1,0 +1,9 @@
+{
+  "colour": "pictures/lamp-teal.png",
+  "roughness": 0.35,
+  "glow": "pictures/lamp-teal.png",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "size": 512,
+  "tile": 64,
+  "glowStrength": 1.1
+}

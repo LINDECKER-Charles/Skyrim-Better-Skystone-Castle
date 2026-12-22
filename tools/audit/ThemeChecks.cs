@@ -32,8 +32,8 @@ static class ThemeChecks
         CheckMenu(themes);
         ThemeMarkerChecks.Run(themes);
         ThemeShellChecks.Run(themes);
-        FacadeChecks.Run(themes);
         ThemeHideChecks.Run(themes);
+        FacadeChecks.Run(themes);
         ThemeAirChecks.Run(themes);
         BareCastleCheck.Run(themes);
         ShowroomChecks.Run(themes);
@@ -111,7 +111,7 @@ static class ThemeChecks
                 report.Problem($"theme {theme.Key} costs {total} in all, more than {ThemeRules.TotalSpread * 100:0}% from the mean of the themes, {mean:0}");
         }
 
-        var sections = PurchaseChecks.QuestScript(themes.Plugins).Many("Sections").ToHashSet();
+        var sections = PurchaseChecks.Sections(themes.Plugins).ToHashSet();
         foreach (var member in themes.Members)
         {
             foreach (var twice in member.Element.Needs.GroupBy(n => n).Where(g => g.Count() > 1)) report.Problem($"{member} needs {themes.Name(twice.Key)} {twice.Count()} times");

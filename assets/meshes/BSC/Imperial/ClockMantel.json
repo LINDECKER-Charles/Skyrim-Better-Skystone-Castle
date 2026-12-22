@@ -1,6 +1,6 @@
 {
   "imports": [
-    {"model": "mantel_clock_01/mantel_clock_01_2k.gltf", "skin": "OwnMetal", "height": 22, "triangles": 3000, "without": ["mantel_clock_01_glass"], "fallback": "clutter/silver/silvercandlestick01off"}
+    {"model": "mantel_clock_01/mantel_clock_01_2k.gltf", "skin": "Own", "height": 22, "triangles": 2000, "without": ["mantel_clock_01_glass"], "fallback": "clutter/silver/silvercandlestick01off"}
   ],
   "hulls": 1
 }

@@ -8,9 +8,10 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
 | `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
+| `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
-| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, and that the files of our texture sets are there (see below) |
+| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
 | `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
@@ -95,9 +96,9 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 |---|---|
 | its foot hangs over | On a slope, a fifth of the foot of a `Stands` piece has more than 24 units of air under it. Sink it or take a smaller one |
 | buried | More than 35 % of it is underground |
-| stands in | It fills a place that must stay empty: the perch of a dragon, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
+| stands in | It fills a place that must stay empty: the perch of a dragon, the post of a guard, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
 | people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes: run `tools/scenery.ps1 -Solids`, which gives them its size, then the works |
-| people can no longer stand at the door, or walk from one door to another | The boxes of a theme close the way |
+| people can no longer stand at the door, or walk from one place to another | The boxes of a theme close the way between two doors, the junction of the road, the ground before the gate, its passage or the wall walks |
 
 | Budget of a theme outside | Limit |
 |---|---|
@@ -107,6 +108,12 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 
 The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
 pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+
+The places to keep clear and the ends of the ways are named in the code (`Places`, `Ends`): one that the plugins no longer have is a problem too. A `NOTE` lists
+the large pieces that rise over the walls without being drawn from afar: right for what is only worth it from near, a mistake on a tower.
+
+`-View` draws what these rules cannot judge: whether the theme is worth seeing. The first frame shows only what is drawn from afar, as from the plain. No sky, fog,
+night or glow, and trees as the game's models have them.
 
 ## What it refuses
 
@@ -172,7 +179,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
    collision.
 2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
 3. Add its line to `models.json`, one line per model, in alphabetical order. The pieces of a theme get theirs in `models/<Theme>.json`
-   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json`: each author writes its own file. Every file of
+   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json` and `models/showroom.json`: each author writes its own file. Every file of
    `models/` is read after `models.json`; one model may have a line in two files only when they are the same.
 
 ```json
@@ -192,7 +199,8 @@ Never guess a line: the check is only worth what was looked at.
 `Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
 piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
-than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes; a `Hung` piece left over is reported. Nothing else is
+than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
+below it, taken down. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
 ## Alternate textures
@@ -212,3 +220,19 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### Glass
+
+The same command reads the models of the pieces that a script turns to glass: the empty places of the collections (`BSC_CollectionSpot`), and the
+references with `BSC_GlassPiece`. The script cannot change a shape without vertex normals, nor one with an effect shader, nor particles; it hides those
+it is given by name, and a name reaches the first object that has it, in the order above. The names that hide a shape that could be glass are
+listed, without failing. The models of the two templates are read too, since every piece copies them. A missing model is skipped when a mod ships it, and is a
+problem when it is ours (`meshes\BSC\`): the build lacks it.
+
+| Problem | Meaning |
+|---|---|
+| *model* is not built | One of ours is missing: run `tools/build.ps1`, without `-WithoutContainers` |
+| *template*: *model* is missing, has no lit shape of type *n*, or has an opacity of 1 | Nothing would turn to glass, or the glass would not be see-through |
+| *shape* of *model* cannot turn to glass | It would show opaque: hide it by name, or take another model |
+| hides *name*, which *model* does not have | The name is wrong, or the mod changed its model |
+| *n* shapes named *shape* stay opaque, *m* were accepted | The list `Accepted` of `GlassCheck.cs` no longer describes the cast |

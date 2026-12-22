@@ -18,6 +18,9 @@ sealed class Ways
     /// What a box adds around a piece, for the shoulders of those who walk by, and under it, down to the low side of a slope.
     const float Beside = 16, UnderOutside = 96, UnderInside = 32;
 
+    /// How far a piece may reach over the edge of the walkable floor: in a fire pit that people already walk around, a box would only widen the pit.
+    const float Brush = 5;
+
     readonly ILinkCache masters;
     readonly Func<FormKey, IMajorRecordGetter> baseOf;
     readonly Lazy<Solids> solids;
@@ -71,11 +74,13 @@ sealed class Ways
             high = new(corners.Max(c => c.X), corners.Max(c => c.Y), corners.Max(c => c.Z));
             (turn, scale) = (default, 1);
         }
-        var foot = new[] { (low.X, low.Y), (high.X, low.Y), (high.X, high.Y), (low.X, high.Y) }.Select(c => at + Geometry.Rotated(new P3Float(c.Item1, c.Item2, 0) * scale, turn)).ToArray();
+        var (aside, back) = (Math.Min(Brush / scale, (high.X - low.X) / 4), Math.Min(Brush / scale, (high.Y - low.Y) / 4));
+        var within = new[] { (low.X + aside, low.Y + back), (high.X - aside, low.Y + back), (high.X - aside, high.Y - back), (low.X + aside, high.Y - back) }
+            .Select(c => at + Geometry.Rotated(new P3Float(c.Item1, c.Item2, 0) * scale, turn)).ToArray();
         var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
         // Higher than a step, and low enough to meet people. A cup on a table is neither.
         if (top - bottom <= Step) return false;
-        var under = floor.Where(t => top > t.Min(p => p.Z) + Step && bottom < t.Max(p => p.Z) + Reach && Overlap(foot, t)).ToList();
+        var under = floor.Where(t => top > t.Min(p => p.Z) + Step && bottom < t.Max(p => p.Z) + Reach && Overlap(within, t)).ToList();
         if (under.Count == 0) return false;
 
         // Down to the floor, for a piece that hangs over it.

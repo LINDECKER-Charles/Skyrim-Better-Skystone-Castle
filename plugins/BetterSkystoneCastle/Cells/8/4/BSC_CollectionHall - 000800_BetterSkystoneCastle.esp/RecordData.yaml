@@ -12005,6 +12005,55 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 5600, 8512, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 0219D4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SectionDeepArmoryMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8704, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 0F0005:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SectionDeepArmoryRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_DeepArmory
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AllFree
+        Object: 020001:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Doors
+        Objects:
+        - Name: ''
+          Object: 0219D3:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Offer
+        Object: 0219D6:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owned
+        Object: 0219D5:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Price
+        Data: 20000
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shown
+        Object: 0219D4:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringProperty
+        Name: Title
+        Data: Deep Armory
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020002:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5344, 8640, 8192
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 00089A:BetterSkystoneCastle.esp

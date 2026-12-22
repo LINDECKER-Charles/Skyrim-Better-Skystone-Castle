@@ -1,0 +1,25 @@
+FormKey: 030218:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersAtmosphere
+Description:
+  TargetLanguage: English
+  Value: >-
+    Smoke under the vaults, embers over the hearths, and the sounds of a mead hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Smoke and embers
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

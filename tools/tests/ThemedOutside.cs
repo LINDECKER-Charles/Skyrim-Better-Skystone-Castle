@@ -20,6 +20,7 @@ sealed class ThemedOutside
     readonly ThemedRoom room = new();
     readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
     readonly Cell ground, persistent, ours, oursPersistent;
+    readonly NavigationMeshData ways = new() { Parent = new WorldspaceNavmeshParent() };
     uint next = 0x020800;
 
     public ThemedOutside()
@@ -30,10 +31,11 @@ sealed class ThemedOutside
         for (int x = 1; x < Outside.Points; x++)
             for (int y = 0; y < Outside.Points; y++) steps[x, y] = (sbyte)(-12288 + 128 * x > Slope ? 8 : 0);
         ground.Landscape = new Landscape(new FormKey(castle.ModKey, 0x000A10), Release) { VertexHeightMap = new LandscapeVertexHeightMap { Offset = Ground / 8, HeightMap = steps } };
-        var data = new NavigationMeshData { Parent = new WorldspaceNavmeshParent() };
-        data.Vertices.AddRange([Way(-64, South), Way(64, South), Way(64, North), Way(-64, North)]);
-        data.Triangles.AddRange([new NavmeshTriangle { Vertices = new(0, 1, 2) }, new NavmeshTriangle { Vertices = new(0, 2, 3) }]);
-        ground.NavigationMeshes.Add(new NavigationMesh(new FormKey(castle.ModKey, 0x000A11), Release) { Data = data });
+        ground.NavigationMeshes.Add(new NavigationMesh(new FormKey(castle.ModKey, 0x000A11), Release) { Data = ways });
+        Walk(South, North);
+        // What the judge looks for is all there, out of the way: the places to keep clear in a row, and a little floor under each end of the ways.
+        foreach (var end in ExteriorCheck.Ends) Walk(end.At - new Vector3(0, 48, 0), end.At + new Vector3(0, 48, 0));
+        foreach (var (place, i) in ExteriorCheck.Places.Select((p, i) => (p, i))) kept[place.Reference] = Castle(place.Reference, new(-20000, -32000 + 1000 * i, Ground));
         Door(0x000B01, South);
         Door(0x000B02, North);
 
@@ -41,9 +43,28 @@ sealed class ThemedOutside
         var (element, marker) = room.Element("Hunters", 1, "Court");
         room.Theme("Hunters", 1, element);
         Marker = marker;
-
-        static P3Float Way(float x, Vector3 at) => new(at.X + x, at.Y, at.Z);
     }
+
+    readonly Dictionary<FormKey, PlacedObject> kept = new();
+
+    /// <summary>A way 128 wide that people walk between two points, one north of the other.</summary>
+    public void Walk(Vector3 south, Vector3 north)
+    {
+        short first = (short)ways.Vertices.Count;
+        ways.Vertices.AddRange([Side(-64, south), Side(64, south), Side(64, north), Side(-64, north)]);
+        ways.Triangles.AddRange([Face(1, 2), Face(2, 3)]);
+
+        static P3Float Side(float x, Vector3 at) => new(at.X + x, at.Y, at.Z);
+        NavmeshTriangle Face(short second, short third) => new() { Vertices = new(first, (short)(first + second), (short)(first + third)) };
+    }
+
+    /// <summary>Puts something that must stay clear somewhere (<see cref="ExteriorCheck.Places"/>).</summary>
+    public void Move(FormKey place, Vector3 to) => kept[place].Placement.Position = new(to.X, to.Y, to.Z);
+
+    public void Forget(FormKey place) => persistent.Persistent.Remove(kept[place]);
+
+    /// <summary>Takes every way away.</summary>
+    public void Close() => ways.Triangles.Clear();
 
     public FormKey Marker { get; }
 
@@ -65,6 +86,14 @@ sealed class ThemedOutside
         if (far) placed.MajorRecordFlagsRaw = 0x400 | ExteriorCheck.FullLod;
         (far ? oursPersistent.Persistent : ours.Temporary).Add(placed);
         return placed;
+    }
+
+    /// <summary>The lines about the pieces that rise over the walls and are only seen from near.</summary>
+    public IReadOnlyList<string> OnlyNear()
+    {
+        var reader = Reader();
+        var theme = new ThemeState.Theme(1);
+        return new ExteriorCheck(reader, Seen).OnlyNear(theme, reader.Read(Outside.World, theme)).ToList();
     }
 
     /// <summary>A box that people walk around, with the element.</summary>

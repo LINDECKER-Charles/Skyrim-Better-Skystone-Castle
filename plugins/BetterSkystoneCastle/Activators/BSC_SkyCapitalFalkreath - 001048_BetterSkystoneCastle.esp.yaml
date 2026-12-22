@@ -1,0 +1,29 @@
+FormKey: 001048:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalFalkreath
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 001066:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0A6BEB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -74, -53, -50
+  Second: 74, 53, 151
+Name:
+  TargetLanguage: English
+  Value: Falkreath
+Model:
+  File: BSC\Sky\CapitalFalkreath.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

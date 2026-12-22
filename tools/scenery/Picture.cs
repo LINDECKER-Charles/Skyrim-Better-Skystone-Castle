@@ -53,6 +53,50 @@ sealed class Picture
         }
     }
 
+    /// <summary>Draws what someone sees from a place, near things larger than far ones, in broad daylight.</summary>
+    /// <param name="at">What they look at: the middle of the frame.</param>
+    /// <param name="field">Width of what they see, in degrees.</param>
+    public void Look(IReadOnlyList<MeshPart> parts, TextureReader textures, Vector3 eye, Vector3 at, float field, (int Left, int Top, int Right, int Bottom) frame)
+    {
+        const float Near = 16;
+        var sun = Vector3.Normalize(new Vector3(0.4f, 0.7f, 0.9f));
+        var sight = Vector3.Normalize(at - eye);
+        var right = Vector3.Normalize(Vector3.Cross(sight, Vector3.UnitZ));
+        var up = Vector3.Cross(right, sight);
+        float scale = (frame.Right - frame.Left) / 2f / MathF.Tan(field * MathF.PI / 360);
+        var shape = new List<(Vector3 Seen, Vector2 Texture)>();
+        foreach (var part in parts)
+        {
+            var texture = textures[part.Texture];
+            for (int i = 0; i + 2 < part.Corners.Length; i += 3)
+            {
+                var normal = Vector3.Cross(part.Corners[i + 1] - part.Corners[i], part.Corners[i + 2] - part.Corners[i]);
+                float light = normal.Length() < 1e-9f ? 0 : 0.35f + 0.65f * MathF.Abs(Vector3.Dot(Vector3.Normalize(normal), sun));
+                // What is behind the eye is cut off: it leaves three corners, four or none.
+                shape.Clear();
+                for (int c = 0; c < 3; c++)
+                {
+                    var (one, next) = (Seen(i + c), Seen(i + (c + 1) % 3));
+                    if (one.Seen.Z >= Near) shape.Add(one);
+                    if (one.Seen.Z >= Near == next.Seen.Z >= Near) continue;
+                    float cut = (Near - one.Seen.Z) / (next.Seen.Z - one.Seen.Z);
+                    shape.Add((Vector3.Lerp(one.Seen, next.Seen, cut), Vector2.Lerp(one.Texture, next.Texture, cut)));
+                }
+                for (int c = 1; c + 1 < shape.Count; c++)
+                    Fill(Placed(shape[0].Seen), Placed(shape[c].Seen), Placed(shape[c + 1].Seen), [shape[0].Texture, shape[c].Texture, shape[c + 1].Texture], part.Tint[i], texture, light, part.HasHoles, frame);
+            }
+
+            (Vector3 Seen, Vector2 Texture) Seen(int corner)
+            {
+                var p = part.Corners[corner] - eye;
+                return (new(Vector3.Dot(p, right), Vector3.Dot(p, up), Vector3.Dot(p, sight)), part.TextureAt[corner]);
+            }
+        }
+
+        // The depth of a flat face runs straight across the picture as one over the distance.
+        Vector3 Placed(Vector3 p) => new((frame.Left + frame.Right) / 2f + p.X / p.Z * scale, (frame.Top + frame.Bottom) / 2f - p.Y / p.Z * scale, -1 / p.Z);
+    }
+
     void Fill(Vector3 a, Vector3 b, Vector3 c, ReadOnlySpan<Vector2> uv, Vector3 tint, Texture texture, float light, bool hasHoles, (int Left, int Top, int Right, int Bottom) frame)
     {
         float area = (b.X - a.X) * (c.Y - a.Y) - (c.X - a.X) * (b.Y - a.Y);

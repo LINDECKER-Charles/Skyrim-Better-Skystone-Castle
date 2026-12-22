@@ -155,7 +155,7 @@ static class Themes
     /// <param name="Facade">The walls outside, for the element <see cref="FacadeElement"/> only.</param>
     public record Element(string Key, string Title, int Price, string Text, string[] Castle = null, string[] Except = null, string[] Replaces = null,
         RestyleRule[] Restyle = null, RelightRule[] Relight = null, Piece[] Pieces = null, Piece[] Sample = null, string Pending = null, ReshellRule[] Reshell = null,
-        AirRule[] Atmosphere = null, FacadeRule Facade = null, string[] Hides = null);
+        AirRule[] Atmosphere = null, string[] Hides = null, FacadeRule Facade = null);
 
     /// <param name="Key">Goes into EditorIDs and names the FormID file. Never changes once delivered.</param>
     /// <param name="Number">1 to <see cref="Count"/>: the value of <c>BSC_DecorTheme</c>, the order of the selector and of the menu pages, and the

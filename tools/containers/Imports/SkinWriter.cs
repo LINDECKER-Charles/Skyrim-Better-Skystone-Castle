@@ -15,10 +15,9 @@ sealed record OwnPieces(IReadOnlyList<Import> Imports, IReadOnlyList<Turned> Tur
 /// <summary>The shapes that do not come from the game: imported models and turned pieces, with materials of our own.</summary>
 sealed partial class MeshWriter
 {
-    /// Flags of the lighting shader that all the fixed models of the game have, by the names of nif.xml: own emit, remappable textures.
-    const uint OwnEmit = 1 << 22, Remappable = 1 << 25, EnvironmentMapping = 1 << 7;
-    const uint VertexColours = 1 << 5, GlowMap = 1 << 6, Layered = 1 << 24;
-    const uint PlainShader = 0, EnvironmentShader = 1, GlowShader = 2, LayeredShader = 11;
+    /// Flags of the lighting shader, by the names of nif.xml.
+    const uint GlowMap = 1 << 6, Layered = 1 << 24;
+    const uint GlowShader = 2, LayeredShader = 11;
     /// The texture stops at its edges.
     const uint WrapNone = 0;
     /// Above this, a corner of a triangle gives light.
@@ -148,8 +147,8 @@ sealed partial class MeshWriter
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
         bool layered = !glowing && skin.InnerLayer != null, reflects = !glowing && !layered && skin.CubemapPath != null;
-        shader.SetShaderType(glowing ? GlowShader : layered ? LayeredShader : reflects ? EnvironmentShader : PlainShader);
-        shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | OwnEmit | Remappable | ZBufferTest | (reflects ? EnvironmentMapping : 0);
+        shader.SetShaderType(glowing ? GlowShader : layered ? LayeredShader : reflects ? ReflectingShader : PlainShader);
+        shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | OwnEmit | RemappableTextures | ZBufferTest | (reflects ? EnvironmentMapping : 0);
         shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (glowing ? GlowMap : 0) | (layered ? Layered : 0) | (shape.HasVertexColors() ? VertexColours : 0);
         shader.emissiveColor = glowing ? new nifly.Vector3(1, 1, 1) : new nifly.Vector3(0, 0, 0);
         shader.emissiveMultiple = glowing ? skin.Recipe.GlowStrength : 1;
@@ -173,13 +172,7 @@ sealed partial class MeshWriter
             nif.SetTextureSlot(shape, skin.CubemapPath, 4);
             nif.SetTextureSlot(shape, skin.Mask, 5);
         }
-        if (skin.Cutout is { } cutout) CutOut(header, shape, (byte)Math.Clamp(cutout * 255, 1, 254));
-    }
-
-    static void CutOut(NiHeader header, NiShape shape, byte threshold)
-    {
-        using var alpha = new NiAlphaProperty { flags = AlphaTestGreater, threshold = threshold };
-        shape.SetAlphaPropertyRef(Add(header, alpha));
+        if (skin.Cutout is { } cutout) SetAlpha(nif, shape, AlphaTestGreater, (byte)Math.Clamp(cutout * 255, 1, 254));
     }
 
     /// A fixed body made of hulls, one or a list of them. Same body as the boxes.

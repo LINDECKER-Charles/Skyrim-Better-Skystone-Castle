@@ -5,11 +5,11 @@ using Noggog;
 
 namespace CastleAudit;
 
-/// <summary>Where a reference puts its model. The game turns around x, then y, then z, each one clockwise seen from the end of its axis.</summary>
+/// <summary>Where a reference puts its model. The game turns around z, then y, then x, each one clockwise seen from the end of its axis.</summary>
 static class Placing
 {
     public static Matrix4x4 Turning(P3Float rotation) =>
-        Matrix4x4.CreateRotationX(-rotation.X) * Matrix4x4.CreateRotationY(-rotation.Y) * Matrix4x4.CreateRotationZ(-rotation.Z);
+        Matrix4x4.CreateRotationZ(-rotation.Z) * Matrix4x4.CreateRotationY(-rotation.Y) * Matrix4x4.CreateRotationX(-rotation.X);
 
     public static Vector3 ToVector(P3Float point) => new(point.X, point.Y, point.Z);
 

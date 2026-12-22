@@ -22,8 +22,12 @@
 .PARAMETER Dump
     Folder where to write, instead of checking, what -State shows in each cell: one JSON file per cell, for the renders.
 
+.PARAMETER View
+    Draws the outside of the castle in the state -State, from six places where people see it, instead of checking: the plain, the road, the
+    gate, the courtyard. A PNG file.
+
 .PARAMETER State
-    The state of the decoration themes that -Dump writes: NewGame, Bare, AsBuilt, Theme1..Theme3, Alone:<n>:<Element> or
+    The state of the decoration themes that -Dump writes or -View draws: NewGame, Bare, AsBuilt, Theme1..Theme3, Alone:<n>:<Element> or
     Owned:<n>:<Element1>,<Element2>...
 
 .PARAMETER Sheet
@@ -37,6 +41,7 @@
     Checks the alternate textures of our records instead of the rooms: the number of each one must be the one of the shape it names, in
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
+    Also checks that every shape of the pieces that turn to glass can do so, or is hidden.
 
 .PARAMETER Solids
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
@@ -59,6 +64,9 @@
     tools/scenery.ps1 -Cell 00Skystone -Dump work/dump/Theme2 -State Theme2
 
 .EXAMPLE
+    tools/scenery.ps1 -View work/theme2.png -State Theme2
+
+.EXAMPLE
     tools/scenery.ps1 -Sheet work/models.txt -Picture work/models.png
 
 .EXAMPLE
@@ -71,7 +79,8 @@ param(
     [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
-    [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $State,
+    [Parameter(ParameterSetName = 'View', Mandatory)] [string] $View,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [string] $State,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
@@ -104,6 +113,7 @@ elseif ($Solids) {
 }
 elseif ($Shells) { & dotnet $program shells (Join-Path $PSScriptRoot 'works\layouts\shells.json') @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
+elseif ($View) { & dotnet $program view $data (Resolve-UserPath $View) $State @masters @ours '--versions' @versions }
 elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }
 else {
     $options = @(if ($ThemesOnly) { '--themes-only' })
