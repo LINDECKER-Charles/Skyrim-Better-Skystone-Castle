@@ -3,7 +3,7 @@
   "parts": [
     {"mesh": "armor/nightingale/m/boots_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.18},
     {"mesh": "armor/nightingale/m/gauntlets_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "without": ["Gauntlets_Hands_1stperson"], "own": true, "detail": 0.14},
-    {"mesh": "armor/nightingale/m/torso_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.22},
+    {"mesh": "armor/nightingale/m/torso_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.19},
     {"mesh": "armor/nightingale/m/cowl_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.37}
   ],
   "flats": [

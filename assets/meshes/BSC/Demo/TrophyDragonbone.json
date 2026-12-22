@@ -1,8 +1,8 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 0, 45], "scale": 1.35, "detail": 0.05},
-    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 0, -45], "scale": 1.35, "detail": 0.05},
+    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.35, "detail": 0.05},
+    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.35, "detail": 0.05},
     {"mesh": "armor/dragonbone/dragonboneshield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.22}
   ],
   "flats": [

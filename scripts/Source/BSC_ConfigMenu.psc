@@ -106,7 +106,7 @@ Event OnOptionHighlight(Int a_option)
 	ElseIf a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == ArmoryOption
-		SetInfoText("Only to see it full: legendary gear on every rack and shelf. Show pieces, nothing can be taken. Racks and shelves still work: a shelf opens as usual, and a rack you use shows your weapon instead within seconds. Switching it off brings back your room. Applied when the menu closes.")
+		SetInfoText("Only to see it full: show pieces on the wall racks and the vault shelves, that nobody can take. Both still work, and a rack you use shows your weapon within seconds. Mannequins, plaques and glass cases are not filled. Off brings back your room. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == RefreshOption
