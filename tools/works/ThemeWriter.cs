@@ -120,6 +120,7 @@ sealed class ThemeWriter
                 piece.Piece.Radius);
         }
 
+        foreach (var thing in plan.Hides) decor.Hide(thing);
         var replaces = plan.Replaces.Select(f => decor.Fixtures[f]).ToList();
         var carries = scope.FormList("Carries" + element.Key, id + "Carries", layers);
         var hides = scope.FormList("Replaces" + element.Key, id + "Replaces", replaces);

@@ -140,10 +140,12 @@ static class Themes
     /// <param name="Sample">Shown on its stand of the showroom.</param>
     /// <param name="Pending">What is still missing. No delivered file has one.</param>
     /// <param name="Reshell">The architecture it dresses again.</param>
+    /// <param name="Hides">References of the bare castle that go while it shows, by FormKey: a fire that it replaces, an emblem. Never what somebody uses,
+    /// takes, walks on or looks for.</param>
     /// <param name="Atmosphere">Fog and light of the cells, for the element <see cref="AtmosphereElement"/> only.</param>
     public record Element(string Key, string Title, int Price, string Text, string[] Castle = null, string[] Except = null, string[] Replaces = null,
         RestyleRule[] Restyle = null, RelightRule[] Relight = null, Piece[] Pieces = null, Piece[] Sample = null, string Pending = null, ReshellRule[] Reshell = null,
-        AirRule[] Atmosphere = null);
+        AirRule[] Atmosphere = null, string[] Hides = null);
 
     /// <param name="Key">Goes into EditorIDs and names the FormID file. Never changes once delivered.</param>
     /// <param name="Number">1 to <see cref="Count"/>: the value of <c>BSC_DecorTheme</c>, the order of the selector and of the menu pages, and the
@@ -223,7 +225,7 @@ static class Themes
         Require(!string.IsNullOrWhiteSpace(element.Title) && !string.IsNullOrWhiteSpace(element.Text), $"{at}: a title and a text are needed");
         Require(element.Price > 0, $"{at}: no price");
         Require(element.Pending == null || element.Pending.Trim().Length > 0, $"{at}: an empty pending");
-        foreach (var list in new[] { element.Castle, element.Except, element.Replaces })
+        foreach (var list in new[] { element.Castle, element.Except, element.Replaces, element.Hides })
             Require(list == null || list.All(s => !string.IsNullOrWhiteSpace(s)), $"{at}: an empty selector");
         foreach (var rule in element.Restyle ?? [])
             Require(!string.IsNullOrWhiteSpace(rule.Kind) && !string.IsNullOrWhiteSpace(rule.Zones) && rule.Families is { Length: > 0 }
@@ -247,7 +249,7 @@ static class Themes
         }
         return element with
         {
-            Reshell = element.Reshell ?? [], Atmosphere = element.Atmosphere ?? [],
+            Hides = element.Hides ?? [], Reshell = element.Reshell ?? [], Atmosphere = element.Atmosphere ?? [],
             Castle = element.Castle ?? [], Except = element.Except ?? [], Replaces = element.Replaces ?? [], Restyle = element.Restyle ?? [],
             Relight = element.Relight ?? [], Pieces = Pieces(element.Pieces, at, true), Sample = Pieces(element.Sample, $"{at}, sample", false),
         };

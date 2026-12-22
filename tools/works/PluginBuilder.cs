@@ -83,6 +83,9 @@ sealed class PluginBuilder
 
     public ModKey ModKey => mod.ModKey;
 
+    /// <summary>Every record written so far.</summary>
+    public IEnumerable<IMajorRecordGetter> Records => mod.EnumerateMajorRecords();
+
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
 
     /// <summary>True when the plugin holds a cell of that EditorID: its own, or its version of one of the castle.</summary>
