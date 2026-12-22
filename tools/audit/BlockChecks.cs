@@ -11,13 +11,14 @@ static class BlockChecks
     public static void Run(PluginSet plugins, ThemeRules rules, Report report)
     {
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        var lookedUp = plugins.Sources.AllLookedUp;
+        // The statics and lights that the patches and the themes name have chosen numbers too.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;
             if (id is >= FormKeyStore.ThemesEnd and < FormKeyStore.LookedUp)
                 report.Problem($"{record} lies outside every block of FormIDs: the main one ends at {FormKeyStore.MainLast:X6}, the themes' at {FormKeyStore.ThemesEnd - 1:X6}");
-            else if (id >= FormKeyStore.LookedUp && !lookedUp.Contains(id))
+            else if (id >= FormKeyStore.LookedUp && !chosen.Contains(id))
                 report.Problem($"{record} lies among the FormIDs that scripts look up, from {FormKeyStore.LookedUp:X6}, but no script looks it up");
         }
 
