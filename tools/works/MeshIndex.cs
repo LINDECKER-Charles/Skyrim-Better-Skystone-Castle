@@ -21,7 +21,7 @@ sealed class MeshIndex
             }
     }
 
-    /// <param name="folders">The game's Data, the folder of the castle: their archives and their loose files.</param>
+    /// <param name="folders">The game's Data, the folder of the castle, the one of our plugin, where tools/build.ps1 puts our models: their archives and their loose files.</param>
     public static Func<string, bool> Of(params string[] folders) => new MeshIndex(folders.Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray()).Has;
 
     /// <summary>As <see cref="Of"/>, read on the first model asked for: a run whose themes name no model never opens an archive.</summary>
