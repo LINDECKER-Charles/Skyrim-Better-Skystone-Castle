@@ -1,0 +1,21 @@
+FormKey: 0210C3:BetterSkystoneCastle.esp
+EditorID: BSC_MenuPersonWaitress
+Description:
+  TargetLanguage: English
+  Value: 'Walks between the tables of the Dining Hall and comes to mine when I sit down: she passes my orders to the chef, brings my plate, and sells drinks. A meal still takes a chef and a server.'
+Name:
+  TargetLanguage: English
+  Value: Waitress (Elise Duvant)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send for them
+- Text:
+    TargetLanguage: English
+    Value: End the contract
+- Text:
+    TargetLanguage: English
+    Value: Leave

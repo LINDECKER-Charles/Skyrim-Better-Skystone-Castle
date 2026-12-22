@@ -1,0 +1,22 @@
+FormKey: 0210BF:BetterSkystoneCastle.esp
+EditorID: BSC_OfferPersonWaitress
+Description:
+  TargetLanguage: English
+  Value: >-
+    Walks between the tables of the Dining Hall and comes to mine when I sit down: she passes my orders to the chef, brings my plate, and sells drinks. A meal still takes a chef and a server.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Waitress (Elise Duvant)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

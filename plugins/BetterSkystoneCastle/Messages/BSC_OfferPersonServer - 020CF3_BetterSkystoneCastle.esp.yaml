@@ -3,7 +3,7 @@ EditorID: BSC_OfferPersonServer
 Description:
   TargetLanguage: English
   Value: >-
-    Lays the table of the Dining Hall and brings in what the chef cooked.
+    Lays the table of the Dining Hall, brings in what the chef cooked, and takes my orders at the tables.
 
 
     Price: %.0f gold.

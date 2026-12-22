@@ -712,6 +712,52 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 0, -1150, 6
+- MutagenObjectType: PlacedObject
+  FormKey: 0210B7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DiningHall_post_Waitress
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -525, -1227, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210B8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DiningHall_serve_RoundEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 104805:Skyrim.esm
+  Owner: 0210BC:BetterSkystoneCastle.esp
+  Placement:
+    Position: 493, -1410, 0
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0210B9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DiningHall_serve_RoundNorth
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 104805:Skyrim.esm
+  Owner: 0210BC:BetterSkystoneCastle.esp
+  Placement:
+    Position: -357, -527, 0
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedNpc
+  FormKey: 0210BD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_Person_Waitress
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0210BC:BetterSkystoneCastle.esp
+  Placement:
+    Position: -525, -1227, 0
+    Rotation: 0, 0, 1.5707964
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
 - MutagenObjectType: PlacedNpc
   FormKey: 6C4100:SkystoneCastle.esp
   MajorRecordFlagsRaw: 3072

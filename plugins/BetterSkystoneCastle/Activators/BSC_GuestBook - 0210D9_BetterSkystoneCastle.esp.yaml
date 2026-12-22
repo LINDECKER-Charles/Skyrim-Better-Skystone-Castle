@@ -1,0 +1,13 @@
+FormKey: 0210D9:BetterSkystoneCastle.esp
+EditorID: BSC_GuestBook
+ObjectBounds:
+  First: -30, -19, -2
+  Second: 30, 19, 2
+Name:
+  TargetLanguage: English
+  Value: Guest Register
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

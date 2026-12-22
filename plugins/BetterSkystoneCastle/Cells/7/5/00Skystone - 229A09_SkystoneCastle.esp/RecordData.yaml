@@ -6006,6 +6006,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6079,6 +6080,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020D87:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210C5:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1406.1, -163.5
     Rotation: 0, 0, 1.5707964
@@ -6099,6 +6102,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6172,6 +6176,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020D94:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210C6:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1440.8, -163.5
     Rotation: 0, 0, 1.5707964
@@ -6192,6 +6198,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6265,6 +6272,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DA0:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210C7:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1475.5, -163.5
     Rotation: 0, 0, 1.5707964
@@ -6285,6 +6294,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6358,6 +6368,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DAC:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210C8:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1510.2, -163.5
     Rotation: 0, 0, 1.5707964
@@ -6378,6 +6390,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6451,6 +6464,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DB8:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210C9:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1544.9, -163.5
     Rotation: 0, 0, 1.5707964
@@ -6471,6 +6486,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6544,6 +6560,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DC4:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210CA:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1406.1, -196
     Rotation: 0, 0, 1.5707964
@@ -6564,6 +6582,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6637,6 +6656,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DD1:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210CB:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1440.8, -196
     Rotation: 0, 0, 1.5707964
@@ -6657,6 +6678,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6730,6 +6752,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DDD:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210CC:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1475.5, -196
     Rotation: 0, 0, 1.5707964
@@ -6750,6 +6774,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6823,6 +6848,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DE9:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210CD:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1510.2, -196
     Rotation: 0, 0, 1.5707964
@@ -6843,6 +6870,7 @@ Persistent:
   - 0x400
   VirtualMachineAdapter:
     Scripts:
+    - Name: BSC_Fixture
     - Name: BSC_GuestRoom
       Properties:
       - MutagenObjectType: ScriptIntListProperty
@@ -6916,6 +6944,8 @@ Persistent:
         Object: 020D7C:BetterSkystoneCastle.esp
   Base: 020DF5:BetterSkystoneCastle.esp
   Scale: 0.75
+  LinkedReferences:
+  - Reference: 0210CE:BetterSkystoneCastle.esp
   Placement:
     Position: 5516.5, 1544.9, -196
     Rotation: 0, 0, 1.5707964
@@ -6951,6 +6981,96 @@ Persistent:
   Placement:
     Position: 5525, 2030, -300
     Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1406.1, -163.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1440.8, -163.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1475.5, -163.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1510.2, -163.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1544.9, -163.5
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210CA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1406.1, -196
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210CB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1440.8, -196
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210CC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1475.5, -196
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210CD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1510.2, -196
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210CE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5516.5, 1544.9, -196
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 229AC9:SkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -11921,7 +12041,7 @@ Temporary:
   Base: 01541C:Skyrim.esm
   Scale: 1.15
   Placement:
-    Position: 5888, 1129.45, -162.4
+    Position: 5904.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.243043
 - MutagenObjectType: PlacedObject
   FormKey: 020CC4:BetterSkystoneCastle.esp
@@ -11944,13 +12064,13 @@ Temporary:
   Base: 020CC2:BetterSkystoneCastle.esp
   Scale: 0.68
   Placement:
-    Position: 5888, 1127.2, -162.4
+    Position: 5904.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CC8:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
   Placement:
-    Position: 5888, 1129.45, -191.6
+    Position: 5904.5, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.2535143
 - MutagenObjectType: PlacedObject
   FormKey: 020CCB:BetterSkystoneCastle.esp
@@ -11973,7 +12093,7 @@ Temporary:
   Base: 020CC9:BetterSkystoneCastle.esp
   Scale: 0.68
   Placement:
-    Position: 5888, 1127.2, -191.6
+    Position: 5904.5, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CCF:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
@@ -12182,7 +12302,7 @@ Temporary:
   Base: 015421:Skyrim.esm
   Scale: 1.15
   Placement:
-    Position: 6228.7, 1129.45, -191.6
+    Position: 5871.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2325706
 - MutagenObjectType: PlacedObject
   FormKey: 020D06:BetterSkystoneCastle.esp
@@ -12205,7 +12325,7 @@ Temporary:
   Base: 020D04:BetterSkystoneCastle.esp
   Scale: 0.68
   Placement:
-    Position: 6228.7, 1127.2, -191.6
+    Position: 5871.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D0A:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
@@ -12746,6 +12866,190 @@ Temporary:
   Placement:
     Position: 5559.5, 1473, -234.2
     Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0210B5:BetterSkystoneCastle.esp
+  Base: 0D5ACE:Skyrim.esm
+  Placement:
+    Position: 5745, 1180, -300
+- MutagenObjectType: PlacedObject
+  FormKey: 0210B6:BetterSkystoneCastle.esp
+  Base: 000021:Skyrim.esm
+  Primitive:
+    Bounds: 56, 56, 90
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 49
+  Placement:
+    Position: 5745, 1180, -268
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C1:BetterSkystoneCastle.esp
+  Base: 015421:Skyrim.esm
+  Scale: 1.15
+  Placement:
+    Position: 6228.7, 1129.45, -191.6
+    Rotation: 1.5707964, 0, 0.010471975
+- MutagenObjectType: PlacedObject
+  FormKey: 0210C4:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Contract
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AwayMessage
+        Object: 020CA1:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: MeetingPlace
+        Object: 020C6E:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0210C3:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Person
+        Object: 0210C0:BetterSkystoneCastle.esp
+  Base: 0210C2:BetterSkystoneCastle.esp
+  Scale: 0.68
+  Placement:
+    Position: 6228.7, 1127.2, -191.6
+- MutagenObjectType: PlacedObject
+  FormKey: 0210DA:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GuestRegister
+      Properties:
+      - MutagenObjectType: ScriptStringListProperty
+        Name: GiftNames
+        Data:
+        - a silver or gold ring
+        - ore and charcoal
+        - cures and restoring potions
+        - a book
+        - bottles from the last port
+        - game
+        - a book of songs and tales
+        - uncommon ingredients
+        - a crate of vegetables
+        - blessed restoring potions
+        - a piece of jewelry
+        - the catch of the day
+        - a weapon to sell or break down
+        - a small gem
+        - Honningbrew mead
+        - a soul gem
+        - pelts, hides and tusks
+        - common ingredients
+        - a scroll
+        - leather and strips
+        - moon sugar
+        - a potion or a poison
+        - ingots
+        - a book found on the road
+        - prepared food
+        - healing potions
+        - honeycombs
+        - a sheaf of arrows
+        - wine, ale and mead
+        - salt
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Household
+        Object: 02033F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0210D8:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Names
+        Data:
+        - Livia Marcello
+        - Burzub gro-Shatur
+        - Hjalda Frost-Step
+        - Calindor
+        - Ezzariq
+        - Faelwen
+        - Corentin Montclair
+        - Nirelle
+        - Holgar
+        - Tilvura Dralas
+        - Cassius Varo
+        - Reeds-At-Dawn
+        - Rahim
+        - Ingrith
+        - Bjarte
+        - Edmond Lavoie
+        - Sigrunn
+        - Swims-With-Lanterns
+        - Caranwe
+        - Drusilla Terent
+        - Dar'vasha
+        - Kisharra
+        - Torleik
+        - Decimus Albin
+        - Ulagra gra-Mog
+        - Father Marius
+        - Hallfrid
+        - Thaerin
+        - Velas Ondren
+        - Samira
+      - MutagenObjectType: ScriptStringListProperty
+        Name: RoomTitles
+        Data:
+        - West Room 1
+        - West Room 2
+        - West Room 3
+        - West Room 4
+        - West Room 5
+        - East Room 1
+        - East Room 2
+        - East Room 3
+        - East Room 4
+        - East Room 5
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Trades
+        Data:
+        - noble
+        - miner
+        - pilgrim
+        - scholar
+        - sailor
+        - hunter
+        - bard
+        - alchemist
+        - farmer
+        - priest
+        - merchant
+        - fisher
+        - armourer
+        - jeweller
+        - brewer
+        - enchanter
+        - trapper
+        - herbalist
+        - mage
+        - tailor
+        - caravaneer
+        - fortune teller
+        - smelter
+        - courier
+        - cook
+        - priest
+        - beekeeper
+        - fletcher
+        - wine merchant
+        - spice merchant
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Wings
+        Data:
+        - West Guest Rooms
+        - East Guest Rooms
+      - MutagenObjectType: ScriptIntListProperty
+        Name: WingStarts
+        Data:
+        - 0
+        - 5
+  Base: 0210D9:BetterSkystoneCastle.esp
+  Scale: 0.8
+  Placement:
+    Position: 5745, 1180, -234
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 229A1E:SkystoneCastle.esp
   Base: 011C62:Dawnguard.esm
