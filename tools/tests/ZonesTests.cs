@@ -75,6 +75,8 @@ public class ZonesTests
     [InlineData(-12110, -23560, -4504, "Skyline")] // the roof of the gate
     [InlineData(-12519, -27543, -3469, "Skyline")] // a rear tower
     [InlineData(-8800, -25900, -3400, "Skyline")] // the east cliff
+    [InlineData(-13700, -25720, -4376, "Skyline")] // the roof of the guard house
+    [InlineData(-10517, -25722, -4352, "Skyline")] // the roof of the stables
     [InlineData(-15400, -25900, -4264, "Skyline")] // the west ridge
     [InlineData(-11200, -21500, -5617, "Skyline")] // the knoll
     [InlineData(-16600, -22900, -6178, "Skyline")] // the main road

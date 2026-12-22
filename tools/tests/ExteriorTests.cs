@@ -57,8 +57,9 @@ public class ExteriorTests
         Assert.Equal(1, world.Builder.CutWaysOutside());
         var cut = world.Main.EnumerateMajorRecords<IPlacedObjectGetter>().Single(p => p.CollisionLayer == (uint)BoxLayer.Path);
         Assert.Equal((world.Marker, 1f), (cut.EnableParent.Reference.FormKey, cut.Placement.Rotation.Z));
-        Assert.Equal(new P3Float(240, 160, 600), cut.Primitive.Bounds);
-        Assert.Equal(MiniWorld.Court.Z + 300, cut.Placement.Position.Z);
+        // The piece with room for shoulders around it, and down into the slope.
+        Assert.Equal(new P3Float(240 + 32, 160 + 32, 600 + 96), cut.Primitive.Bounds);
+        Assert.Equal(MiniWorld.Court.Z + 600, cut.Placement.Position.Z + cut.Primitive.Bounds.Z / 2);
     }
 
     [Fact]

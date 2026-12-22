@@ -27,6 +27,9 @@ sealed class Exterior
         [new(-3, -6)] = FormKey.Factory("009A6B:Skyrim.esm"),
     };
 
+    /// The cells of the castle, its road and its cliffs: what the themes may decorate.
+    static readonly P2Int FirstCell = new(-5, -8), LastCell = new(-2, -5);
+
     /// <summary>Drawn whole at any distance. The game only heeds it on a persistent reference.</summary>
     public const int FullLod = 0x10000;
 
@@ -37,6 +40,9 @@ sealed class Exterior
 
     /// How far over the ground of the navigation mesh a piece may start and still be in the way, and what one steps over.
     const float Reach = 100, Step = 24;
+
+    /// What a box adds around a piece, for the shoulders of those who walk by, and under it, down to the low side of a slope.
+    const float Beside = 16, Under = 96;
 
     public enum Keeping { Temporary, Persistent, Far }
 
@@ -95,7 +101,7 @@ sealed class Exterior
                 middle = at + Geometry.Rotated(new P3Float(low.X + high.X, low.Y + high.Y, low.Z + high.Z) * (scale / 2), turn);
                 size = new P3Float(high.X - low.X, high.Y - low.Y, high.Z - low.Z) * scale;
             }
-            var cut = builder.Block(builder.CellOf(PersistentCell), "way:" + name, middle, size, upright ? turn.Z : 0);
+            var cut = builder.Block(builder.CellOf(PersistentCell), "way:" + name, middle - new P3Float(0, 0, Under / 2), size + new P3Float(2 * Beside, 2 * Beside, Under), upright ? turn.Z : 0);
             if (piece.EnableParent != null) cut.EnableParent = PluginBuilder.Follow(piece.EnableParent.Reference.FormKey);
             boxes++;
         }
@@ -110,8 +116,10 @@ sealed class Exterior
             && box.Max.Z > t.Min(p => p.Z) + Step && box.Min.Z < t.Max(p => p.Z) + Reach);
     }
 
-    /// The triangles of the navigation meshes of the cells of the castle, as the last master that has each one gives it.
-    IReadOnlyList<P3Float[]> ReadWays() => CastleCells.Values
-        .SelectMany(c => masters.ResolveAll<ICellGetter>(c)).SelectMany(c => c.NavigationMeshes).DistinctBy(m => m.FormKey).Where(m => m.Data != null)
+    /// The triangles of the navigation meshes around the castle, as the last master that has each one gives it.
+    IReadOnlyList<P3Float[]> ReadWays() => masters.PriorityOrder.OfType<ISkyrimModGetter>()
+        .SelectMany(m => m.Worldspaces).Where(w => w.FormKey == WorldKey).SelectMany(w => w.SubCells).SelectMany(b => b.Items).SelectMany(s => s.Items)
+        .Where(c => c.Grid?.Point is { } at && at.X >= FirstCell.X && at.X <= LastCell.X && at.Y >= FirstCell.Y && at.Y <= LastCell.Y)
+        .SelectMany(c => c.NavigationMeshes).DistinctBy(m => m.FormKey).Where(m => !m.IsDeleted && m.Data != null)
         .SelectMany(m => m.Data.Triangles.Select(t => new[] { m.Data.Vertices[t.Vertices.X], m.Data.Vertices[t.Vertices.Y], m.Data.Vertices[t.Vertices.Z] })).ToList();
 }
