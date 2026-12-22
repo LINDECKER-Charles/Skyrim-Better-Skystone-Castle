@@ -69,7 +69,7 @@ Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 ## Layout
 
 A nave leads from the door to the treasury. Four chapels open on each side: **one collection per chapel**, its finest piece
-on a pedestal in the middle, the others on two-step marble plinths along the walls.
+on a pedestal in the middle, the others on two-step stone plinths along the walls.
 
 | From the door | West (left) | East (right) |
 |---|---|---|
@@ -84,12 +84,10 @@ porch, then the map room. Walking past the porch lights the sky, the map and the
 and is dark again on the next visit. See [Skyshards](skyshards.md).
 
 The pedestals and plinths are two statics of the main plugin, `BSC_Pedestal01Bare` (`0F0100`) and `BSC_Pedestal02Bare` (`0F0101`): the trophy
-pedestals of Hearthfire in marble, ivory and onyx. A patch places these, never the ones of `HearthFires.esm`, so no patch needs that master
-and all collections stand on the same stone. A patch needs the main plugin of the same release: with an older one its pedestals are missing.
-Each decoration theme has the same two in its own dress (`0F0102` to `0F0107`). `tools/supports.ps1` places them: a pedestal then follows the
-bare walls of the hall, and one copy per theme that dresses these walls follows them. **After moving, adding or removing a pedestal in the
-Creation Kit, synchronize the patch, then run `tools/supports.ps1`**: the copies join their pedestal. Until it has run, the marble
-stays in every theme, and `tools/test.ps1` reports it.
+pedestals of Hearthfire as the game has them, stone panels in a wooden frame. A patch places these, never the ones of `HearthFires.esm`, so no patch
+needs that master and all collections stand on the same stone. A patch needs the main plugin of the same release: with an older one its pedestals
+are missing. They are the same in every decoration theme. Until 2026-12-22 each theme had its own copies, on `0F0102` to `0F0107`: these numbers stay
+in the plugin, and nothing places them any more. `tools/supports.ps1` takes such copies out of the text of the patches, and `tools/test.ps1` reports any that is left.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
