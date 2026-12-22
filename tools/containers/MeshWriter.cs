@@ -1,4 +1,5 @@
 using System.Numerics;
+using CastleContainers.Charts;
 using CastleScenery;
 using nifly;
 using Vector3 = System.Numerics.Vector3;
@@ -17,25 +18,20 @@ sealed class MeshWriter
     const string CollisionName = "Collision";
     /// Flags of the shaders, as the game names them.
     const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
-    const uint ZBufferWrite = 1, DoubleSided = 1 << 4, EnvMapLightFade = 1 << 15;
+    const uint ZBufferWrite = 1, DoubleSided = 1 << 4, VertexColours = 1 << 5, EnvMapLightFade = 1 << 15;
     /// The texture repeats both ways.
     const uint WrapBoth = 3;
     /// No blending; drawn where the alpha of the texture is above the threshold.
     const ushort AlphaTestGreater = 4844;
+    /// Added to what is behind: the blending of the beams and glows of the game.
+    const ushort Added = 4109;
     readonly GameFiles files;
 
     public MeshWriter(GameFiles files) => this.files = files;
 
     public void Write(string name, Assembly assembly, string file)
     {
-        using var nif = new NifFile();
-        nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
-        if (assembly.Boxes.Count > 0)
-        {
-            using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
-            nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
-        }
-        foreach (var (low, high) in assembly.Boxes) AddCollision(nif, low, high, assembly.Material);
+        using var nif = Started(name, assembly.Boxes, assembly.Material);
         foreach (var sameModel in assembly.Placed.GroupBy(p => p.Part.File))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key)));
@@ -49,6 +45,32 @@ sealed class MeshWriter
         foreach (var flat in assembly.Flats) AddFlat(nif, flat);
         foreach (var glow in assembly.Glows) AddGlow(nif, glow);
         RemoveLeftovers(nif);
+        Save(nif, file);
+    }
+
+    /// <summary>Writes a model made of light. Its textures are those of the base game, or built along with it.</summary>
+    public void Write(string name, LightModel model, string file)
+    {
+        using var nif = Started(name, model.Boxes ?? [], Material.Stone);
+        foreach (var light in model.Shapes) AddLight(nif, light);
+        Save(nif, file);
+    }
+
+    static NifFile Started(string name, IReadOnlyList<(Vector3 Low, Vector3 High)> boxes, Material material)
+    {
+        var nif = new NifFile();
+        nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
+        if (boxes.Count > 0)
+        {
+            using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
+            nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
+        }
+        foreach (var (low, high) in boxes) AddCollision(nif, low, high, material);
+        return nif;
+    }
+
+    static void Save(NifFile nif, string file)
+    {
         Directory.CreateDirectory(Path.GetDirectoryName(file));
         if (nif.Save(file) != 0) throw new InvalidOperationException($"cannot write {file}");
     }
@@ -144,21 +166,50 @@ sealed class MeshWriter
     void AddGlow(NifFile nif, Glow glow)
     {
         var shape = AddSurface(nif, "Glow", glow.Shape());
+        SetEffect(nif, shape, Texture(glow.PicturePath), ZBufferWrite | DoubleSided, glow.Brightness);
+        if (glow.Cutout is { } cutout) SetAlpha(nif, shape, AlphaTestGreater, (byte)cutout);
+    }
+
+    /// <summary>The same shader, its picture times the colour of each corner. What is added to its background leaves no trace in the depths of
+    /// the room: two lights never hide each other.</summary>
+    void AddLight(NifFile nif, LightShape light)
+    {
+        if (light.Corners.Count > MostOfEach || light.Triangles.Count / 3 > MostOfEach) throw new InvalidOperationException($"{light.Name} has more than {MostOfEach} corners or faces");
+        var (corners, faces, uvs, colours) = (new vectorVector3(), new vectorTriangle(), new vectorVector2(), new vectorColor4());
+        foreach (var c in light.Corners) corners.Add(new nifly.Vector3(c.X, c.Y, c.Z));
+        foreach (var uv in light.TextureAt) uvs.Add(new nifly.Vector2(uv.X, uv.Y));
+        foreach (var c in light.Colours) colours.Add(new Color4(c.X, c.Y, c.Z, 1));
+        for (int i = 0; i < light.Triangles.Count; i += 3)
+            faces.Add(new Triangle((ushort)light.Triangles[i], (ushort)light.Triangles[i + 1], (ushort)light.Triangles[i + 2]));
+        var shape = nif.CreateShapeFromData(light.Name, corners, faces, uvs, null);
+        if (nif.GetParentNode(shape) == null) nif.SetParentNode(shape, nif.GetRootNode());
+        shape.SetVertexColors(true);
+        nif.SetColorsForShape(shape, colours);
+        shape.UpdateBounds();
+        SetEffect(nif, shape, light.Texture, VertexColours | (light.IsAdded ? 0u : ZBufferWrite) | (light.HasTwoSides ? DoubleSided : 0u), light.Brightness);
+        if (light.IsAdded) SetAlpha(nif, shape, Added, 0);
+        else if (light.Cutout > 0) SetAlpha(nif, shape, AlphaTestGreater, light.Cutout);
+    }
+
+    /// <summary>The effect shader of the glows and spells: it does not look at the lights of the room.</summary>
+    static void SetEffect(NifFile nif, NiShape shape, string texture, uint secondFlags, float brightness)
+    {
         var header = nif.GetHeader();
         using var shader = new BSEffectShaderProperty
         {
-            shaderFlags1 = ZBufferTest, shaderFlags2 = ZBufferWrite | DoubleSided,
-            sourceTexture = new NiString(Texture(glow.PicturePath)), textureClampMode = WrapBoth,
-            baseColor = new Color4(1, 1, 1, 1), baseColorScale = glow.Brightness,
+            shaderFlags1 = ZBufferTest, shaderFlags2 = secondFlags,
+            sourceTexture = new NiString(texture), textureClampMode = WrapBoth,
+            baseColor = new Color4(1, 1, 1, 1), baseColorScale = brightness,
             falloffStartAngle = 1, falloffStopAngle = 1, falloffStartOpacity = 1, falloffStopOpacity = 1,
             uvOffset = new nifly.Vector2(0, 0), uvScale = new nifly.Vector2(1, 1),
         };
         header.ReplaceBlock(header.GetBlockID(nif.GetShader(shape)), shader.Clone());
-        if (glow.Cutout is { } cutout)
-        {
-            using var alpha = new NiAlphaProperty { flags = AlphaTestGreater, threshold = (byte)cutout };
-            shape.SetAlphaPropertyRef(Add(header, alpha));
-        }
+    }
+
+    static void SetAlpha(NifFile nif, NiShape shape, ushort flags, byte threshold)
+    {
+        using var alpha = new NiAlphaProperty { flags = flags, threshold = threshold };
+        shape.SetAlphaPropertyRef(Add(nif.GetHeader(), alpha));
     }
 
     string Texture(string path) => files.Has(path) ? path : throw new InvalidOperationException($"{path} is not a texture of the base game");

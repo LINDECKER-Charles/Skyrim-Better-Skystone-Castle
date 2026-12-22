@@ -365,7 +365,9 @@ public sealed class ContainersTests : IDisposable
         }
     }
 
-    void WriteModel(string name, params (string Name, Vector3 Low, Vector3 High)[] shapes)
+    void WriteModel(string name, params (string Name, Vector3 Low, Vector3 High)[] shapes) => WriteModel(folder, name, shapes);
+
+    internal static void WriteModel(string folder, string name, params (string Name, Vector3 Low, Vector3 High)[] shapes)
     {
         using var nif = new NifFile();
         nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);

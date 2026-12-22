@@ -5,6 +5,7 @@
 .DESCRIPTION
     assets/containers/X.json becomes meshes\BSC\Containers\X.nif: models of the base game put together, as each recipe says.
     assets/meshes/A/X.json becomes meshes\A\X.nif, and assets/textures/A/X.json becomes textures\A\X.dds.
+    assets/charts/X.json becomes the models and pictures of the Skyshard Observatory, under meshes\BSC\Sky and textures\BSC\Sky.
     Called by tools/build.ps1. See tools/containers/README.md.
 
 .PARAMETER DataPath

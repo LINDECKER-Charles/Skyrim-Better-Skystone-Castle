@@ -1,3 +1,4 @@
+using CastleContainers.Charts;
 using CastleScenery;
 
 namespace CastleContainers;
@@ -10,14 +11,11 @@ static class ContainersProgram
         var files = new GameFiles(args[2..]);
         var (meshes, writer) = (new MeshReader(files), new MeshWriter(files));
         int failures = 0;
-        foreach (var (recipe, built) in Outputs.Of(args[0]))
+        void Build(string recipe, Action build)
         {
             try
             {
-                string file = Path.Combine(args[1], built);
-                if (Outputs.IsTexture(built)) TextureRecipe.Load(recipe).Write(file);
-                else writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(Recipe.Load(recipe), meshes), file);
-                Console.WriteLine($"built {built}");
+                build();
             }
             catch (Exception problem) when (problem is InvalidOperationException or System.Text.Json.JsonException)
             {
@@ -25,6 +23,16 @@ static class ContainersProgram
                 failures++;
             }
         }
+        foreach (var (recipe, built) in Outputs.Of(args[0]))
+            Build(recipe, () =>
+            {
+                string file = Path.Combine(args[1], built);
+                if (Outputs.IsTexture(built)) TextureRecipe.Load(recipe).Write(file);
+                else writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(Recipe.Load(recipe), meshes), file);
+                Console.WriteLine($"built {built}");
+            });
+        foreach (var chart in Outputs.Charts(args[0]))
+            Build(chart, () => ChartFiles.Write(Chart.Load(chart), Land.Read(args[2]), meshes, writer, args[1], built => Console.WriteLine($"built {built}")));
         return failures == 0 ? 0 : 1;
     }
 }
@@ -42,6 +50,9 @@ static class Outputs
             foreach (var recipe in Recipes(Path.Combine(assets, folder), SearchOption.AllDirectories))
                 yield return (recipe, Path.Combine(folder, Path.ChangeExtension(Path.GetRelativePath(Path.Combine(assets, folder), recipe), extension)));
     }
+
+    /// <summary>Charts: each one becomes the many files that <see cref="ChartFiles.Of"/> lists.</summary>
+    public static IEnumerable<string> Charts(string assets) => Recipes(Path.Combine(assets, "charts"), SearchOption.TopDirectoryOnly);
 
     public static bool IsTexture(string built) => built.EndsWith(".dds", StringComparison.OrdinalIgnoreCase);
 

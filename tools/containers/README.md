@@ -1,7 +1,7 @@
 # containers
 
 Builds the models and textures that the base game does not have: the storage containers of the Crafting Wing and of the castle, the floor of the
-hub, the seals of the Collection Hall, the map of the sky room and plain textures. A container shows what it holds: swords in a basket, keys on a board,
+hub, the seals of the Collection Hall, the map and the sky of the Skyshard Observatory, and plain textures. A container shows what it holds: swords in a basket, keys on a board,
 red potions on a shelf. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
 
 | Recipe | Becomes |
@@ -9,6 +9,7 @@ red potions on a shelf. Called by `tools/containers.ps1`, itself called by `tool
 | `assets/containers/<Name>.json` | `meshes\BSC\Containers\<Name>.nif` |
 | `assets/meshes/<Folder>/<Name>.json` | `meshes\<Folder>\<Name>.nif`, e.g. `meshes\BSC\Seals\EndcapSeal.nif` |
 | `assets/textures/<Folder>/<Name>.json` | `textures\<Folder>\<Name>.dds`, e.g. `textures\BSC\Clear.dds` |
+| `assets/charts/Skyrim.json` | All of `meshes\BSC\Sky` but `MapPlane`, and `textures\BSC\Sky` (see [Charts](#charts)) |
 
 Only models and textures of the base game are used, read from the archives next to `Skyrim.esm`: nothing of another mod is copied, and what is built is
 never versioned.
@@ -83,9 +84,29 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 `EndcapSeal` closes the back of the plinth of `SERuinsRmPartition01Endcap01`: the end of a column of the Collection Hall is made for the plinth of
 `SERuinsRmPartition01/02`, and the walls it ends there have none, which left a hole on each side of each column foot. It is placed at the exact place
 of each end: a face a tenth of a unit inside the plinth, and a return along the end of each wall, hidden in it, that closes the gap between the two.
-`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
-the Creation Kit scales a reference 10 times at most. `Clear` is
+`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `Clear` is
 see-through everywhere.
+
+## Charts
+
+`assets/charts/Skyrim.json` describes the map of the Skyshard Observatory; `Charts/` turns it into its models and pictures. Nothing in it comes from
+another map: the borders were drawn over the relief of the game, and the land is read from `Skyrim.esm` when building.
+
+| Field | Meaning |
+|---|---|
+| `centre`, `scale` | Place of the world in the middle of the map, and units of the world for one of the map |
+| `floor` | Width and depth of the map, in its units |
+| `sea`, `heights` | Height of the sea in the world, and how much the relief is flattened |
+| `sky` | Where the sky chart stands from the map (`at`), its `tilt` in degrees from flat to upright, and its `scale` |
+| `lines` | Pieces of border in units of the world, each written once: two holds that share one cannot disagree. They are rounded when drawn |
+| `holds` | `name` as in the EditorIDs, `title`, `colour`, `outline` (its lines in turn, whichever way each was drawn: they must close), `titleAt`, `capital`, `shards` |
+| `capital` | `name`, `at`, height of its name (`nameAt`), and its `model`: distant models of the base game, turned to face the south |
+
+Its lights use the effect shader of the game with the flags of its own glows (`Sky\SovngardeSky.nif`): added to what is behind (4109), vertex colours, never
+written in the depths of the room. The relief, the crystals and the capitals hide what is behind them.
+
+The pose of the sky chart, the places of the crystals and stars and the size of each model are copied into the records: after a change of the chart, they must be
+worked out again. `tools/audit` compares both maps and refuses a star that is not at the place of its crystal.
 
 ## What the tool does to the models
 
@@ -96,4 +117,4 @@ see-through everywhere.
 A recipe that cannot be built is reported with the others, and the command fails: also when it names a texture the base game does not have.
 
 After a change, look at the result: `tools/scenery.ps1 -Sheet` draws a model from its six sides. A new model also needs its line in
-`tools/scenery/models.json`.
+`tools/scenery/models.json`, or in a file of `tools/scenery/models/`.
