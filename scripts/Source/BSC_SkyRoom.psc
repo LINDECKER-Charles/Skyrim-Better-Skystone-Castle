@@ -22,24 +22,29 @@ Bool Function IsDark(ObjectReference akExhibit) Global
 	Return Marker && Marker.IsDisabled() && akExhibit.GetParentCell() == Marker.GetParentCell()
 EndFunction
 
+; What the player asks for: set by the events only, kept in the save. Apply() runs again until it has applied the latest value, so a late
+; dark request cannot outlive a newer lit one.
+Bool Wanted = False
+
 Event OnTriggerEnter(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()
-		LightUp(True)
+		Wanted = True
+		Apply(True)
 	EndIf
 EndEvent
 
-; Stepping out of the box keeps the room lit: only leaving the cell darkens it. A save loaded inside the box fires no OnTriggerEnter; one made
-; while the room was lit must not leave it lit for a player who arrives through the door.
+; Stepping out of the box keeps the room lit: only leaving the cell darkens it. A save loaded inside the box fires no OnTriggerEnter; a player
+; who arrives through the door finds the room as the last visit left it, that is dark. Applied in any case: no crystal outlives a visit.
 Event OnCellAttach()
 	If Holds(Game.GetPlayer())
-		LightUp(False)
-	Else
-		Darken()
+		Wanted = True
 	EndIf
+	Apply(False)
 EndEvent
 
 Event OnCellDetach()
-	Darken()
+	Wanted = False
+	Apply(False)
 EndEvent
 
 Bool Function Holds(ObjectReference akRef)
@@ -50,23 +55,23 @@ Bool Function Holds(ObjectReference akRef)
 		&& Math.Abs(akRef.GetPositionZ() - GetPositionZ()) <= HalfHeight + Reach
 EndFunction
 
-Function LightUp(Bool abWithSound)
-	If LitMarker.IsEnabled()
-		Return
-	EndIf
-	LitMarker.EnableNoWait()
-	If abWithSound
-		LightUpSound.Play(Self)
-	EndIf
-	ShowShards(True)
-EndFunction
-
-; The crystals are hidden even when the room already is dark: none may outlive a visit.
-Function Darken()
-	If LitMarker.IsEnabled()
-		LitMarker.DisableNoWait()
-	EndIf
-	ShowShards(False)
+; The crystals are set even when the marker already is: a pass cut short may have left them otherwise.
+Function Apply(Bool abWithSound)
+	Bool Done = !Wanted
+	While Done != Wanted
+		Done = Wanted
+		If Done
+			If LitMarker.IsDisabled()
+				LitMarker.EnableNoWait()
+				If abWithSound
+					LightUpSound.Play(Self)
+				EndIf
+			EndIf
+		ElseIf LitMarker.IsEnabled()
+			LitMarker.DisableNoWait()
+		EndIf
+		ShowShards(Done)
+	EndWhile
 EndFunction
 
 ; The map belongs to a patch: it signed up in BSC_Exhibits, and the main plugin knows nothing else of it. One that has not signed up
