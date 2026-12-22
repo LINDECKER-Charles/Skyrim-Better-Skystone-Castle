@@ -126,12 +126,12 @@ Temporary:
   FormKey: 00100E:BetterSkystoneCastle.esp
   EditorID: BSC_SkyDomeRef
   Base: 001002:BetterSkystoneCastle.esp
-  Scale: 0.35
+  Scale: 2.8
   EnableParent:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8192, 14336, 9310
+    Position: 8192, 14336, 9040
 - MutagenObjectType: PlacedObject
   FormKey: 00100F:BetterSkystoneCastle.esp
   EditorID: BSC_SkyBeam
