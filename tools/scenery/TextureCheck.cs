@@ -21,7 +21,8 @@ static class TextureCheck
         return new(sets.Count, [], problems);
     }
 
-    static string TexturePath(string texture)
+    /// <summary>A texture as the files are looked up: under textures, in lower case.</summary>
+    public static string TexturePath(string texture)
     {
         string path = texture.Replace('/', '\\').ToLowerInvariant();
         return path.StartsWith(@"textures\") ? path : @"textures\" + path;

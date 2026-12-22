@@ -14,6 +14,7 @@ static class SceneryProgram
             {
                 "check" => Check(args[1], args[2], args[3], args[4..]),
                 "dump" => DumpState(args[1], args[2], args[3], args[4], args[5], args[6..]),
+                "view" => DrawOutside(args[1], args[2], args[3], args[4..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
                 "solids" => Solids(args[1], args[2], args[3], args[4..]),
@@ -75,6 +76,20 @@ static class SceneryProgram
         _ = reader.Themes.Of(shown); // An unknown theme or element fails here, before anything is written.
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
             Console.WriteLine($"{cell}: {Dump.Write(reader, cell, shown, folder)}");
+        return 0;
+    }
+
+    /// view <folder of our built files> <picture> <state> <plugins in load order, ours last> [--versions <other copies of the masters>]: the outside,
+    /// from the places where people see it
+    static int DrawOutside(string ours, string picture, string state, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var files = new GameFiles(plugins, ours, versions);
+        var reader = new SceneReader(mods, new MeshReader(files));
+        var shown = ThemeState.Parse(state);
+        _ = reader.Themes.Of(shown); // An unknown theme or element fails here.
+        foreach (string frame in View.Draw(reader, shown, new TextureReader(files), picture)) Console.WriteLine($"from {frame}");
         return 0;
     }
 
