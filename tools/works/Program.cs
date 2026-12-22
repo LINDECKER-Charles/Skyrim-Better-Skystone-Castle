@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Skyrim;
 
 // Called by tools/works.ps1.
 //   apply <game Data> <castle plugin> <plugin> <output> <FormKeys file> [--replace]
+//     The FormKeys of the themes are read from and written to the folder formkeys next to that file.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
@@ -42,14 +43,14 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
 
     UseNamesOf(masters, mod);
     mod.ModHeader.Description = "Better Skystone Castle: Collection Hall, Crafting Wing and construction of the castle. Requires Skystone Castle SE and SKSE64.";
-    mod.ModHeader.Stats.NextFormID = keys.Next;
+    mod.ModHeader.Stats.NextFormID = keys.NextFormID;
     mod.WriteToBinary(output, new BinaryWriteParameters
     {
         MastersListOrdering = new MastersListOrderingByLoadOrder(masters.Select(m => m.ModKey)),
         NextFormID = NextFormIDOption.NoCheck,
     });
     keys.Save();
-    Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.Next:X6}");
+    Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.NextFormID:X6}");
     return 0;
 }
 
