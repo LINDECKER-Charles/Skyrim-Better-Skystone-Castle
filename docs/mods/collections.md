@@ -36,11 +36,14 @@ in advance and disabled until its item is in the chest.
 
 The cast ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
 opposite state: the game itself shows one or the other, and no script has to keep them in step. It uses the mesh of the item with
-other textures, all from the base game (`BSC_CastStone`, `BSC_CastClear`, `BSC_CastDark`): no file of the original mod is
-copied. Glass stays glass, leaves and glows are hidden.
+other textures (`BSC_CastStone`, `BSC_CastDark`: base game textures; `BSC_CastClear`: `textures\BSC\Clear.dds`, fully transparent,
+generated at build time): no file of the original mod is copied. Glass stays glass, leaves and glows are hidden; with Papyrus Extender the glows turn to glass with the rest. Each texture names a
+shape of the model and gives its number in the order of the Creation Kit, which `tools/scenery.ps1 -Textures` checks.
 
 A texture cannot make a mesh see-through: [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc) copies the material of a glass template,
-hidden behind the walls, onto every shape that wears `BSC_CastStone`. Without Papyrus Extender that texture is what the player sees.
+hidden behind the walls, onto every lit shape of the cast, whatever it wears; the shapes that wear `BSC_CastClear` keep that texture and
+stay invisible. Without Papyrus Extender the textures of the cast are what the player sees. Details and trade-offs:
+[Papyrus Extender](papyrus-extender.md#how-bsc_glass-uses-it).
 
 The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
@@ -87,7 +90,16 @@ no longer line up.
 ## Limits
 
 - The chapels and the glass casts have not been tested in game yet.
-- Some soil and fish of More Colorful Collectibles stay opaque inside their glass cast: see [Papyrus Extender](papyrus-extender.md#notes).
+- 28 shapes of More Colorful Collectibles (soil, fish) have no vertex normals and stay opaque inside their glass cast; their texture is
+  the soul gem of the base game, or of a soul gem retexture: see [Papyrus Extender](papyrus-extender.md#texture-replacers-and-mesh-replacers).
+- How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
+  the glass, never the blending of a shape. Double-sided shapes become single-sided. Not seen in game yet.
+- The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the
+  shapes: with Papyrus Extender every shape still turns to glass, but a leaf that should vanish may stay or another shape vanish; without
+  it, the original textures of the replaced mesh show.
+- The glass casts, beards and glows that a cast meant to keep turn to glass with the rest; effect shaders (embers, glows) stay as they are.
+- `worldstone.nif` (Skyrim's Unique Treasures) lists one of its shapes twice. Its stone entry is numbered as if it were listed once; if the
+  game counts it twice, the entry misses without Papyrus Extender. Not seen in game.
 - A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
   not, type `coc BSC_CollectionHall` in the console.
 - The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.

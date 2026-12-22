@@ -26,9 +26,6 @@ Model:
     NewTexture: 000897:BetterSkystoneCastle.esp
   - Name: Soil
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 1
-  - Name: plant
-    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 2
   - Name: plant
     NewTexture: 000898:BetterSkystoneCastle.esp
@@ -36,12 +33,15 @@ Model:
   - Name: plant
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 4
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
   - Name: Wings01:1
     NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 5
+    Index: 6
   - Name: Bee01:2
     NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 6
+    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

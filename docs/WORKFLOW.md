@@ -35,6 +35,7 @@ mod is left alone. Logs are in `work\test\logs`.
 | `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections (`tools/audit`) |
 | `containers build` | A [container](../tools/containers/README.md) that cannot be put together from its recipe |
 | `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
+| `textures` | An alternate texture whose number points at another shape than the one it names, in the model of the collection mod ([details](../tools/scenery/README.md#alternate-textures)). A model that no installed mod ships is reported as skipped |
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
 | `navmesh` | People can walk in the rooms of this mod as they are now, and through their doors ([details](../tools/navmesh/README.md)). Fails when furniture moved since the meshes were written: run `tools/navmesh.ps1`, then `tools/sync.ps1` |
 | `xEdit` | Its own error check. Needs `xDumpPath` in `local.settings.json`, otherwise reported as skipped |

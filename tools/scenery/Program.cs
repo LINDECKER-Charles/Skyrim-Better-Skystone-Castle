@@ -14,6 +14,7 @@ static class SceneryProgram
             {
                 "check" => Check(args[1], args[2], args[3], args[4..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
+                "textures" => Textures(args[1..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
         }
@@ -49,6 +50,21 @@ static class SceneryProgram
         }
         Console.WriteLine($"scenery: {problems} problem(s)");
         return problems == 0 ? 0 : 1;
+    }
+
+    /// textures <plugins in load order, ours last>: the alternate textures of our records name the shapes their number stands for
+    static int Textures(string[] plugins)
+    {
+        var ours = plugins.Where(p => Path.GetFileName(p).StartsWith("BetterSkystoneCastle", StringComparison.OrdinalIgnoreCase))
+            .Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var files = new GameFiles(plugins);
+        var known = new Dictionary<string, IReadOnlyList<string>>();
+        var result = TextureCheck.Run(ours, path => known.TryGetValue(path, out var order) ? order
+            : known[path] = files.Read(path) is { } bytes ? ShapeOrder.Number(bytes) : null);
+        foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
+        foreach (var problem in result.Problems) Console.WriteLine($"PROBLEM {problem}");
+        Console.WriteLine($"textures: {result.Checked} model(s) checked, {result.Skipped.Count} skipped, {result.Problems.Count} problem(s)");
+        return result.Problems.Count == 0 ? 0 : 1;
     }
 
     /// sheet <text file with one model per line> <picture> <plugins>: one row per model, seen from its -Y, +X, +Y, -X, +Z and -Z sides, then its collision seen from -Y

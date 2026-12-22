@@ -8,6 +8,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records (see below) |
 
 Only the pieces that our plugins placed are judged, against everything in the room. Each room is looked at as a new game shows it, then with
 everything bought, once per style of decoration. What nothing in the plugin brings in and the hidden stocks of the merchants are left out.
@@ -81,3 +82,20 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
 
 Never guess a line: the check is only worth what was looked at.
+
+## Alternate textures
+
+A record that dresses a model with other textures (the glass casts of the Collection Hall, the templates of their glass) names each shape
+and gives its number. The number is what counts: it must be the one the Creation Kit gives, depth first through the scene graph from the
+root, children in the order of their node, particle systems counted. It is not the order of the blocks in the file. A child that a node
+lists twice is counted once, where it is first met (`worldstone.nif` of Skyrim's Unique Treasures); whether the game counts it twice is
+not known.
+
+The model read is the one of the mod that ships the plugin our record needs: its archives, then its loose files, then those of any other
+mod with a plugin of the same name (an ESL version installed apart). A mesh replacer of the player is not read, so a number can be
+right here and still land on another shape in game. A model found nowhere is listed as `SKIPPED`, never passed in silence.
+
+| Problem | Meaning |
+|---|---|
+| shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
+| shape *n* of *model* is missing | The model has fewer shapes than that |
