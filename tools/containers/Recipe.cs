@@ -5,23 +5,28 @@ using CastleScenery;
 
 namespace CastleContainers;
 
-/// <summary>A model that the base game does not have: pieces of the base game put together, flat faces and glowing pictures.</summary>
+/// <summary>A model that the base game does not have: pieces of the base game put together, flat faces, glowing pictures, and pieces of our own.</summary>
 /// <param name="Parts">In the order they are put down: a piece can only rest on the ones before it.</param>
 /// <param name="Collision">Boxes that stop the player and the crosshair: x, y, z of two opposite corners. Left out: one box around the parts.</param>
 /// <param name="Material">What steps and blows sound like.</param>
 /// <param name="Flats">Flat faces, that nothing collides with.</param>
-/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
 /// <param name="Glows">Pictures that give their own light, that nothing collides with.</param>
+/// <param name="Imports">Models from elsewhere, converted.</param>
+/// <param name="Turned">Pieces turned on a lathe.</param>
+/// <param name="Hulls">Solids that stop the player around the imports, at most. None when left out.</param>
+/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
 sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Collision = null, Material Material = Material.Wood,
-    IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null, IReadOnlyList<Ramp> Ramps = null)
+    IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null,
+    IReadOnlyList<Import> Imports = null, IReadOnlyList<Turned> Turned = null, int Hulls = 0, IReadOnlyList<Ramp> Ramps = null)
 {
     internal static readonly JsonSerializerOptions Format = new() { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, Converters = { new JsonStringEnumConverter(allowIntegerValues: false) } };
 
     public static Recipe Load(string file)
     {
         var recipe = JsonSerializer.Deserialize<Recipe>(File.ReadAllText(file), Format);
-        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Ramps = recipe.Ramps ?? [] };
-        if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count == 0) throw new InvalidOperationException($"{file} has no parts, flats nor glows");
+        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Imports = recipe.Imports ?? [], Turned = recipe.Turned ?? [], Ramps = recipe.Ramps ?? [] };
+        if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count + recipe.Imports.Count + recipe.Turned.Count == 0) throw new InvalidOperationException($"{file} has no parts, flats, glows, imports nor turned pieces");
+        if (recipe.Hulls is < 0 or > MostHulls) throw new InvalidOperationException($"{file}: \"hulls\" goes from 0 to {MostHulls}");
         if (recipe.Parts.FirstOrDefault(p => p.Mesh == null || p.At is not { Length: 2 or 3 } || p.Turn is { Length: not 3 }) is { } bad)
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
         if (recipe.Collision?.Any(b => b.Length != 6 || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5]) == true)
@@ -29,12 +34,21 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         foreach (var flat in recipe.Flats) flat.Check(file);
         foreach (var glow in recipe.Glows) glow.Check(file);
         foreach (var ramp in recipe.Ramps) ramp.Check(file);
+        foreach (var import in recipe.Imports) import.Check(file);
+        foreach (var turned in recipe.Turned) turned.Check(file);
         return recipe;
     }
+
+    /// More solids than this cost the game more than they are worth.
+    const int MostHulls = 64;
+
+    /// <summary>Materials of assets/materials that the model wears.</summary>
+    [JsonIgnore] public IEnumerable<string> Skins => Imports.SelectMany(i => (i.Skins?.Values ?? Enumerable.Empty<string>()).Append(i.Skin).Append(i.Bake?.Inlay?.Skin))
+        .Concat(Turned.Select(t => t.Skin)).Concat(Flats.Select(f => f.Skin)).Concat(Glows.Select(g => g.Skin)).Concat(Parts.SelectMany(p => p.Skins?.Values ?? Enumerable.Empty<string>())).Where(s => s != null).Distinct();
 }
 
 /// <summary>Materials of the game: the value is the hash of their name, in lower case.</summary>
-enum Material : uint { Wood = 500811281, Stone = 3741512247 }
+enum Material : uint { Wood = 500811281, Stone = 3741512247, Metal = 1288358971 }
 
 /// <summary>A box that goes up or down, that the player walks on: stairs climb as smoothly as a slope.</summary>
 /// <param name="From">x, y, z of the middle of one end of its upper face.</param>
@@ -74,13 +88,24 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="At">Where the middle of its underside goes, once turned. Without a height, the piece falls onto what is already there.</param>
 /// <param name="Turn">Degrees around x, then y, then z.</param>
 /// <param name="Without">Shapes of the model to leave out, by the start of their name.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null)
+/// <param name="Skins">Materials of assets/materials, by the colour texture they take the place of: its name without folder nor extension.</param>
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
     /// <summary>Same direction as the angles of a reference in the game: seen from above, z turns clockwise.</summary>
-    public Matrix4x4 Pose => Turn == null ? Matrix4x4.Identity
-        : Matrix4x4.CreateRotationX(Radians(Turn[0])) * Matrix4x4.CreateRotationY(Radians(Turn[1])) * Matrix4x4.CreateRotationZ(-Radians(Turn[2]));
+    [JsonIgnore] public Matrix4x4 Pose => Turned(Turn);
+
+    /// <param name="turn">Degrees around x, then y, then z. Null: not turned.</param>
+    public static Matrix4x4 Turned(float[] turn) => turn == null ? Matrix4x4.Identity
+        : Matrix4x4.CreateRotationX(Radians(turn[0])) * Matrix4x4.CreateRotationY(Radians(turn[1])) * Matrix4x4.CreateRotationZ(-Radians(turn[2]));
+
+    /// <summary>Tells apart the copies of one model that do not wear the same materials.</summary>
+    [JsonIgnore] public string SkinNames => string.Join(";", Skins?.Select(s => $"{s.Key}={s.Value}") ?? []);
+
+    /// <param name="texture">Colour texture of a shape of the model.</param>
+    /// <returns>Null when the shape keeps its own.</returns>
+    public string SkinOf(string texture) => Skins?.FirstOrDefault(s => s.Key.Equals(Path.GetFileNameWithoutExtension(texture), StringComparison.OrdinalIgnoreCase)).Value;
 
     static float Radians(float degrees) => degrees * MathF.PI / 180;
 }

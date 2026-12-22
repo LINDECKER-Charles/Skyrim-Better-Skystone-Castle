@@ -10,8 +10,8 @@ sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, s
     /// <summary>Largest gap between the total price of a theme and the mean of all of them.</summary>
     public const double TotalSpread = .1;
 
-    /// <summary>Three themes of twenty elements, none pending.</summary>
-    public static readonly ThemeRules Game = new(3, 20, new Dictionary<string, string>());
+    /// <summary>Three themes of thirty elements, none pending.</summary>
+    public static readonly ThemeRules Game = new(3, CastleWorks.Themes.Elements, new Dictionary<string, string>());
 
     /// <summary>The game's, with the pending elements of the theme files built into the works.</summary>
     public static ThemeRules FromThemeFiles() => Game with

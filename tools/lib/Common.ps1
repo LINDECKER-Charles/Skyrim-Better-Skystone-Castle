@@ -273,7 +273,9 @@ function Get-Tool {
         & dotnet build $project -c Release --nologo -v quiet | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "tools/$Name does not compile." }
     }
-    $program = Join-Path $project "bin\Release\net9.0\$Name.dll"
+    # The folder has the name of the framework, which is not the same for all the tools.
+    $framework = Select-String -LiteralPath (Join-Path $project "$Name.csproj") -Pattern '<TargetFramework>(.+)</TargetFramework>' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+    $program = Join-Path $project "bin\Release\$framework\$Name.dll"
     Assert-File $program "Program of tools/$Name"
     $program
 }

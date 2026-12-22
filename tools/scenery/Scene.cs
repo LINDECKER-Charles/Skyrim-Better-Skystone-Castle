@@ -64,6 +64,9 @@ sealed class SceneReader
         this.mods = mods;
         this.meshes = meshes;
         links = mods.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        Outside = new(mods);
+        ground = new(Outside.Ground);
+        nearOurs = new(ReadNearOurs);
         teleports = mods.Where(m => m.ModKey.Name.Contains("SkystoneCastle")).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>())
             .Select(r => r.TeleportDestination).Where(t => t != null).ToList();
         var main = mods.Where(m => m.ModKey.Name == MainName).ToList();
@@ -104,17 +107,22 @@ sealed class SceneReader
     public IReadOnlyList<ThemeState> Judged => Themes.HasThemes ? Themes.Judged.ToList()
         : new ThemeState[] { new ThemeState.NewGame(), new ThemeState.Bare() }.Concat(Enumerable.Range(1, Math.Max(0, Styles - 1)).Select(s => new LegacyStyle(s))).ToList();
 
-    /// <summary>Interior cells that our main plugin adds or changes.</summary>
+    /// <summary>Interior cells that our main plugin adds or changes, then the outside when it places something there.</summary>
     public IEnumerable<string> Cells => mods.Single(m => m.ModKey.Name == MainName).Cells.Records
-        .SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Select(c => c.EditorID);
+        .SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Select(c => c.EditorID).Concat(Outside.References.Any(IsOurs) ? [CastleScenery.Outside.World] : []);
+
+    /// <summary>The world around the castle.</summary>
+    public Outside Outside { get; }
+
+    static bool IsOurs(IPlacedGetter reference) => reference.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal);
 
     /// <summary>Whether our main plugin adds the cell, rather than changing one of the castle.</summary>
-    public bool IsOurs(string cell) => Cell(cell).First().FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal);
+    public bool IsOurs(string cell) => cell != CastleScenery.Outside.World && Cell(cell).First().FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal);
 
     /// <summary>Where each door that leads to the cell drops the player.</summary>
     public IReadOnlyList<Vector3> Arrivals(string cell)
     {
-        var doors = Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(r => r.FormKey).ToHashSet();
+        var doors = References(cell).Select(r => r.FormKey).ToHashSet();
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
 
@@ -131,7 +139,7 @@ sealed class SceneReader
         var shown = state.OthersBought ? bought.Concat(styles.Select(s => s[style < s.Count ? style : 0])).ToHashSet() : null;
         var hidden = state.OthersBought ? styles.SelectMany(s => s).Except(shown).ToHashSet() : null;
         var placed = new Dictionary<FormKey, IPlacedObjectGetter>();
-        foreach (var reference in Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>()) placed[reference.FormKey] = reference;
+        foreach (var reference in References(cell).OfType<IPlacedObjectGetter>()) placed[reference.FormKey] = reference;
         return placed.Values.Where(p => IsShown(p) && !stocks.Contains(p.FormKey)).ToList();
 
         // The marker is often in another cell.
@@ -147,17 +155,40 @@ sealed class SceneReader
 
     /// <param name="state">A new game when left out.</param>
     /// <param name="withBoxes">Activators that nothing shows are read too, as boxes.</param>
-    public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false) =>
-        Shown(cell, state).Select(r => read.GetOrAdd((r.FormKey, withBoxes), _ => Read(r, r.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal), withBoxes))).Where(p => p != null).ToList();
+    /// <remarks>Outside, only what stands near a reference of ours is read, and the ground.</remarks>
+    public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false)
+    {
+        bool outside = cell == CastleScenery.Outside.World;
+        var shown = Shown(cell, state).Where(r => !outside || nearOurs.Value.Contains(r.FormKey));
+        var pieces = shown.Select(r => read.GetOrAdd((r.FormKey, withBoxes), _ => Read(r, IsOurs(r), withBoxes))).Where(p => p != null);
+        return (outside ? pieces.Prepend(ground.Value) : pieces).ToList();
+    }
+
+    readonly Lazy<Piece> ground;
+    /// The references outside that stand near one of ours, whatever the state shows: every state is judged among the same neighbours.
+    readonly Lazy<IReadOnlySet<FormKey>> nearOurs;
+
+    IReadOnlySet<FormKey> ReadNearOurs() => CastleScenery.Outside.Around(Outside.References.OfType<IPlacedObjectGetter>().ToList(),
+        r => new Vector3(r.Placement.Position.X, r.Placement.Position.Y, r.Placement.Position.Z), RadiusOf, IsOurs).Select(r => r.FormKey).ToHashSet();
+
+    /// How far a reference reaches around its position, from the bounds of its base. Null when they are not known.
+    float? RadiusOf(IPlacedObjectGetter reference)
+    {
+        if (BaseOf(reference) is not IObjectBoundedGetter { ObjectBounds: { } bounds }) return null;
+        float reach = Math.Max(new Vector3(bounds.First.X, bounds.First.Y, bounds.First.Z).Length(), new Vector3(bounds.Second.X, bounds.Second.Y, bounds.Second.Z).Length());
+        return reach == 0 ? null : reach * (reference.Scale ?? 1);
+    }
 
     /// <summary>Every reference of the cell, shown or not.</summary>
-    public IReadOnlySet<FormKey> Placed(string cell) => Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(r => r.FormKey).ToHashSet();
+    public IReadOnlySet<FormKey> Placed(string cell) => References(cell).Select(r => r.FormKey).ToHashSet();
 
     /// <summary>The references of our main plugin that a marker shows and hides directly, in every cell.</summary>
     public IReadOnlyList<IPlacedObjectGetter> Followers(FormKey marker) => followers.Value[marker].ToList();
 
     /// <summary>The base object of a reference, null when it is not found.</summary>
     public ISkyrimMajorRecordGetter BaseOf(IPlacedObjectGetter reference) => links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item) ? item : null;
+
+    IEnumerable<IPlacedGetter> References(string cell) => cell == CastleScenery.Outside.World ? Outside.References : Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary));
 
     /// The cell in each plugin that has it, the last one winning.
     IEnumerable<ICellGetter> Cell(string name) => mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.EditorID == name);

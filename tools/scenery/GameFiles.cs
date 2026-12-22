@@ -43,6 +43,10 @@ sealed class GameFiles
         return path.StartsWith(@"meshes\") ? path : @"meshes\" + path;
     }
 
+    /// <summary>A model that our own build makes: missing, the build is at fault, not a mod that is not installed.</summary>
+    /// <param name="path">As <see cref="ModelPath"/> gives it.</param>
+    public static bool IsOurs(string path) => path.StartsWith(@"meshes\bsc\");
+
     static bool HoldsScenery(string archive) => !archive.Contains("Voices") && !archive.Contains("Sounds") && !archive.Contains("Animations");
 
     void Index(string archive)

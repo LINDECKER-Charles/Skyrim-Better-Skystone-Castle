@@ -122,7 +122,8 @@ sealed class ThemedRoom
         return list.FormKey;
     }
 
-    public SceneReader Reader() => new([Mod], new MeshReader(models));
+    /// <param name="masters">Read before the main plugin.</param>
+    public SceneReader Reader(params ISkyrimModGetter[] masters) => new([.. masters, Mod], new MeshReader(models));
 
     public static Mesh Mesh(Vector3[] corners) =>
         new([new MeshPart("block", corners, new Vector2[corners.Length], Enumerable.Repeat(Vector3.One, corners.Length).ToArray(), "", false, false)], corners);

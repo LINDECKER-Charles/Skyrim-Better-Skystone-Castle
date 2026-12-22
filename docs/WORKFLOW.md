@@ -31,9 +31,9 @@ mod is left alone. Logs are in `work\test\logs`.
 | Check | What it catches |
 |---|---|
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
-| `check-repo tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
+| `check-repo tests`, `assets tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
 | `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections (`tools/audit`) |
-| `containers build` | A [container](../tools/containers/README.md) that cannot be put together from its recipe |
+| `containers build` | A [model or a material](../tools/containers/README.md) that cannot be built from its recipe. A texture or a model of the base game that stands in for a missing source is reported as skipped |
 | `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
 | `textures` | An alternate texture whose number points at another shape than the one it names, in the model of the collection mod ([details](../tools/scenery/README.md#alternate-textures)). A model that no installed mod ships is reported as skipped |
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |

@@ -12,7 +12,7 @@ static class ThemeMarkerChecks
     const string Chandeliers = CastleDecor.Chandeliers, Heraldry = CastleDecor.Heraldry;
 
     /// Every model that a theme may place, and nothing the player could use: no furniture, container, activator, door or flora.
-    static readonly Type[] Placeable = [typeof(IStaticGetter), typeof(IMoveableStaticGetter), typeof(ILightGetter), typeof(ITreeGetter)];
+    static readonly Type[] Placeable = [typeof(IStaticGetter), typeof(IMoveableStaticGetter), typeof(ILightGetter), typeof(ITreeGetter), typeof(ISoundMarkerGetter)];
 
     const Light.Flag Shadows = Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional;
 
@@ -44,7 +44,7 @@ static class ThemeMarkerChecks
             if (piece.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)) report.Problem($"{piece} hides when {member} shows");
             if (FormKeyStore.ThemeOf(piece.FormKey.ID) != member.Theme.Number) report.Problem($"{piece} follows {member} but lies outside the FormIDs of theme {member.Theme.Key}");
             if (!themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var model) || !IsPlaceable(model))
-                report.Problem($"{piece} follows {member} but its base is no static, light or tree: the player could use it");
+                report.Problem($"{piece} follows {member} but its base is no static, light, tree or sound: the player could use it");
         }
 
         // A relight copy follows the marker too: an element with neither follower nor layer brings nothing at all.

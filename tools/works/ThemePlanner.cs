@@ -24,6 +24,7 @@ sealed class ThemePlanner
     /// <summary>Elements of each theme.</summary>
     public int Elements => elements;
     readonly List<string> problems = new();
+    readonly HashSet<string> told = new();
 
     /// <summary>A copy of one of Lazz's family pieces under a new base.</summary>
     public sealed record Copy(CastleDecorWriter.Placed Original, FormKey Base, P3Float Position, P3Float Rotation, float Scale);
@@ -77,7 +78,8 @@ sealed class ThemePlanner
         foreach (var theme in themes)
         {
             if (theme.Elements.Length != elements) Refuse(theme.Key, $"has {theme.Elements.Length} elements, not {elements}");
-            if (theme.Elements.Length > showroom.Stands.Length) Refuse(theme.Key, $"has more elements than the showroom has stands ({showroom.Stands.Length})");
+            // The audit refuses an element without a stand: this only lets the themes be worked on before the showroom has them all.
+            if (theme.Elements.Length > showroom.Stands.Length) Tell($"theme {theme.Key}: the showroom has {showroom.Stands.Length} stands for {theme.Elements.Length} elements");
             foreach (var element in theme.Elements.Where(e => e.Price is < Themes.LowestPrice or > Themes.HighestPrice || e.Price % Themes.PriceStep != 0))
                 Refuse($"{theme.Key}.{element.Key}", $"costs {element.Price}: a price is a multiple of {Themes.PriceStep} from {Themes.LowestPrice} to {Themes.HighestPrice}");
         }
@@ -304,17 +306,43 @@ sealed class ThemePlanner
         return null;
     }
 
+    /// <summary>A zone that another branch makes and that the zones do not have yet: what names it is left out, and told once.</summary>
+    bool IsAwaited(string zone)
+    {
+        if (!Themes.AwaitedZones.Contains(zone) || zones.Contains(zone)) return false;
+        Tell($"the zone {zone} does not exist yet: what the themes put there is left out");
+        return true;
+    }
+
+    void Tell(string note)
+    {
+        if (told.Add(note)) Console.WriteLine($"themes: {note}");
+    }
+
+    /// <returns>Null for a piece that is refused, or whose zone is awaited.</returns>
     NewPiece Place(string at, Themes.Piece piece)
     {
         string where = $"{at}, piece {piece.Key}";
         if (piece.Patch != null) Refuse(where, "belongs to an optional patch: this delivery ships none");
         Base(where, piece.Base);
-        if (!zones.Cells.Contains(piece.Cell))
+        if (piece.Zone != null && IsAwaited(piece.Zone)) return null;
+        if (piece.Zone != null && !zones.Contains(piece.Zone))
         {
-            Refuse(where, $"stands in {piece.Cell}, which has no zone");
+            Refuse(where, $"stands in {piece.Zone}, which is not a zone");
             return null;
         }
-        string zone = zones.Of(piece.Cell, new P3Float(piece.At[0], piece.At[1], piece.At[2]));
+        string cell = piece.Zone != null ? zones[piece.Zone].Cell : piece.Cell;
+        if (!zones.Cells.Contains(cell))
+        {
+            Refuse(where, $"stands in {cell}, which has no zone");
+            return null;
+        }
+        string zone = zones.Of(cell, new P3Float(piece.At[0], piece.At[1], piece.At[2]));
+        if (piece.Zone != null && zone != piece.Zone)
+        {
+            Refuse(where, $"stands in {zone}, not in {piece.Zone}");
+            return null;
+        }
         if (!zones[zone].Themed)
         {
             Refuse(where, $"stands in {zone}, which no theme decorates");
@@ -323,8 +351,8 @@ sealed class ThemePlanner
         return new NewPiece(piece, zone);
     }
 
-    /// <summary>The base of a piece: a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold. Null, and a
-    /// refusal, otherwise.</summary>
+    /// <summary>The base of a piece: a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold. Null, and
+    /// a refusal, otherwise.</summary>
     FormKey Base(string at, string text)
     {
         if (PluginBuilder.IsMesh(text))
@@ -344,14 +372,14 @@ sealed class ThemePlanner
         }
         switch (record)
         {
-            case IStaticGetter or IMoveableStaticGetter or ILightGetter:
+            case IStaticGetter or IMoveableStaticGetter or ILightGetter or ISoundMarkerGetter:
             case ITreeGetter { Ingredient.IsNull: true }:
                 return key;
             case IFurnitureGetter or IContainerGetter or IActivatorGetter or IDoorGetter or IFloraGetter or ITreeGetter:
                 Refuse(at, $"{key} ({record.EditorID}) is something the player uses: a piece is only looked at");
                 return FormKey.Null;
             default:
-                Refuse(at, $"{key} ({record.EditorID}) is not a STAT, MSTT, LIGH or TREE");
+                Refuse(at, $"{key} ({record.EditorID}) is not a STAT, MSTT, LIGH, SOUN or TREE");
                 return FormKey.Null;
         }
     }

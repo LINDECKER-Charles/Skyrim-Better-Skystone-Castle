@@ -20,12 +20,15 @@ Name:
   TargetLanguage: English
   Value: Torchbug Snowglobe
 Model:
-  File: RLG\globes\TorchbugSnowGlobeClutter.nif
+  File: RLG\globes\BeeSnowGlobeClutter.nif
   AlternateTextures:
-  - Name: Base
+  - Name: Line001
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Soil
+  - Name: soil
     NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: plant
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 2
   - Name: plant
     NewTexture: 000898:BetterSkystoneCastle.esp
@@ -36,12 +39,66 @@ Model:
   - Name: plant
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 5
-  - Name: Wings01:1
+  - Name: Wings:1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 6
-  - Name: Bee01:2
+  - Name: Bee:0
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 7
+  - Name: Leaf0301
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: Leaf0201
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Leaf0101
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Stem05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: Petal05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: Stamen05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: Stem04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Flower04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: Stamen04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: Stamen
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: Flower
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: Stem
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: Stem02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: Petal02
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: Stamen02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: Stem01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: Petal01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: Stamen01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

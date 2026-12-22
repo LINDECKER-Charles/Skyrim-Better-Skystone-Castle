@@ -1,0 +1,10 @@
+{
+  "colour": "Metal035/Metal035_2K-JPG_Color.jpg",
+  "normal": "Metal035/Metal035_2K-JPG_NormalDX.jpg",
+  "roughness": "Metal035/Metal035_2K-JPG_Roughness.jpg",
+  "metalness": "Metal035/Metal035_2K-JPG_Metalness.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tile": 96,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 1
+}

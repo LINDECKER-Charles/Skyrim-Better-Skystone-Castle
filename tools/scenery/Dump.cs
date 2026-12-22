@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Mutagen.Bethesda.Skyrim;
 
 namespace CastleScenery;
@@ -7,7 +8,7 @@ namespace CastleScenery;
 static class Dump
 {
     const int IsMarker = 0x800000;
-    static readonly JsonSerializerOptions Format = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    static readonly JsonSerializerOptions Format = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
     /// <param name="Rotation">In radians, as the record holds it.</param>
     /// <param name="Light">Lights only.</param>
@@ -16,6 +17,18 @@ static class Dump
     /// <param name="Color">Red, green and blue of the base, 0 to 255.</param>
     /// <param name="Radius">The radius of the base; the reference adds <paramref name="ReferenceRadius"/> to it.</param>
     public sealed record LightEntry(int[] Color, float Radius, string Flags, float ReferenceRadius);
+
+    /// <summary>The ground outside: <paramref name="Heights"/> in rows from south to north, each from west to east, from the south west
+    /// <paramref name="Corner"/>.</summary>
+    /// <param name="Step">Distance between two heights.</param>
+    public sealed record GroundEntry(float[] Corner, float Step, float?[][] Heights);
+
+    static GroundEntry GroundOf(Outside outside)
+    {
+        var heights = outside.Heights;
+        return new([Outside.Corner.X, Outside.Corner.Y], Outside.CellSize / (Outside.Points - 1), Enumerable.Range(0, heights.GetLength(1))
+            .Select(y => Enumerable.Range(0, heights.GetLength(0)).Select(x => float.IsNaN(heights[x, y]) ? (float?)null : heights[x, y]).ToArray()).ToArray());
+    }
 
     public static IReadOnlyList<Entry> Of(SceneReader reader, string cell, ThemeState state) =>
         reader.Shown(cell, state).Where(r => r.Placement != null).Select(r => (Reference: r, Base: reader.BaseOf(r))).Where(r => r.Base != null).Select(r => EntryOf(r.Reference, r.Base))
@@ -26,7 +39,7 @@ static class Dump
     {
         Directory.CreateDirectory(folder);
         string file = Path.Combine(folder, cell + ".json");
-        File.WriteAllText(file, JsonSerializer.Serialize(new { Cell = cell, State = state.ToString(), References = Of(reader, cell, state) }, Format));
+        File.WriteAllText(file, JsonSerializer.Serialize(new { Cell = cell, State = state.ToString(), References = Of(reader, cell, state), Ground = cell == Outside.World ? GroundOf(reader.Outside) : null }, Format));
         return file;
     }
 

@@ -6,7 +6,7 @@ using Vector3 = System.Numerics.Vector3;
 namespace CastleContainers;
 
 /// <summary>Writes an assembly as one model, so that the player points at one thing. Pieces that share a material become one shape.</summary>
-sealed class MeshWriter
+sealed partial class MeshWriter
 {
     /// Game units per Havok unit, and thickness of the skin that Havok keeps around a shape.
     const float Scale = 69.99125f, Skin = 0.01f;
@@ -17,20 +17,25 @@ sealed class MeshWriter
     const string CollisionName = "Collision";
     /// Flags of the shaders, as the game names them.
     const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
+    const uint EnvironmentMapping = 1 << 7, OwnEmit = 1 << 22, RemappableTextures = 1 << 25;
     const uint ZBufferWrite = 1, DoubleSided = 1 << 4, EnvMapLightFade = 1 << 15;
     /// The texture repeats both ways.
     const uint WrapBoth = 3;
+    /// Shader types: plain, and with the reflection of a cube map, whose texture has its slot.
+    const uint PlainShader = 0, ReflectingShader = 1;
+    const uint ReflectionSlot = 4;
     /// No blending; drawn where the alpha of the texture is above the threshold.
     const ushort AlphaTestGreater = 4844;
     readonly GameFiles files;
 
     public MeshWriter(GameFiles files) => this.files = files;
 
-    public void Write(string name, Assembly assembly, string file)
+    /// <param name="own">What does not come from the game. Null when all of it does.</param>
+    public void Write(string name, Assembly assembly, string file, OwnPieces own = null)
     {
         using var nif = new NifFile();
         nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
-        if (assembly.Boxes.Count + assembly.Ramps.Count > 0)
+        if (assembly.Boxes.Count + assembly.Ramps.Count > 0 || own?.IsSolid == true)
         {
             using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
             nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
@@ -41,18 +46,22 @@ sealed class MeshWriter
             var (x, y, z) = ramp.Axes;
             AddCollision(nif, new() { translation = Of(ramp.Centre), rotation = new Matrix3(x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z) }, ramp.Size, assembly.Material);
         }
-        foreach (var sameModel in assembly.Placed.GroupBy(p => p.Part.File))
+        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames)))
         {
-            using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key)));
+            using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
             foreach (var shape in source.GetShapes().Where(s => MeshReader.IsShown(source, s)))
             {
                 string shapeName = shape.name?.get() ?? "";
                 var places = sameModel.Where(p => Assembly.Keeps(p.Part, shapeName)).Select(p => p.Place).ToList();
-                if (places.Count > 0) AddShapes(nif, source, shape, places);
+                if (places.Count == 0) continue;
+                var copies = AddShapes(nif, source, shape, places);
+                if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
         }
-        foreach (var alike in assembly.Flats.GroupBy(f => (f.ColourPath, f.NormalsPath, f.DoubleSided))) AddFlat(nif, alike.First(), alike.Select(f => f.Shape()).ToList());
-        foreach (var glow in assembly.Glows) AddGlow(nif, glow);
+        foreach (var alike in assembly.Flats.Where(f => f.Skin == null).GroupBy(f => (f.ColourPath, f.NormalsPath, f.DoubleSided, f.Glass))) AddFlat(nif, alike.First(), alike.Select(f => f.Shape()).ToList());
+        foreach (var glow in assembly.Glows) AddGlow(nif, glow, own?.Library);
+        madeHere = 0;
+        if (own != null) AddOwn(nif, own, assembly);
         RemoveLeftovers(nif);
         Directory.CreateDirectory(Path.GetDirectoryName(file));
         if (nif.Save(file) != 0) throw new InvalidOperationException($"cannot write {file}");
@@ -76,16 +85,15 @@ sealed class MeshWriter
         }
     }
 
-    static void AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places)
+    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places)
     {
         if (shape.GetBlockName() != "BSTriShape") throw new InvalidOperationException($"{shape.name.get()} is a {shape.GetBlockName()}, that changes with the character who wears it: use the model of the item on the ground");
         int each = Math.Max(1, MostOfEach / (int)Math.Max(shape.GetNumVertices(), shape.GetNumTriangles()));
-        for (int first = 0; first < places.Count; first += each)
-            AddShape(nif, source, shape, places.Skip(first).Take(each).ToList());
+        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some)).ToList();
     }
 
     /// One shape that holds the model at each of its places.
-    static void AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places)
+    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places)
     {
         var inModel = MeshReader.Place(source, shape);
         var (corners, normals, uvs) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape));
@@ -123,6 +131,7 @@ sealed class MeshWriter
         nif.CalcTangentsForShape(copy);
         copy.UpdateBounds();
         nif.SetParentNode(copy, nif.GetRootNode());
+        return copy;
     }
 
     /// <summary>A face lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.</summary>
@@ -132,7 +141,7 @@ sealed class MeshWriter
         var shape = AddSurface(nif, "Flat", faces);
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
-        shader.SetShaderType(0);
+        shader.SetShaderType(PlainShader);
         shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
         shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);
         shader.emissiveColor = new nifly.Vector3(0, 0, 0);
@@ -143,28 +152,38 @@ sealed class MeshWriter
         shader.specularStrength = 1;
         nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
         nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
+        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
         nif.CalcTangentsForShape(shape);
     }
 
+    /// <summary>The flags of the wayshrine water of the game. The light of its own is black, and multiplied by zero: a shape
+    /// that this material is copied to may have an animation of the colour, or of the strength, of its light.</summary>
+    void MakeGlass(NifFile nif, NiShape shape, BSLightingShaderProperty shader, GlassLook glass)
+    {
+        shader.SetShaderType(ReflectingShader);
+        shader.shaderFlags1 = EnvironmentMapping | ReceiveShadows | CastShadows | OwnEmit | RemappableTextures | ZBufferTest;
+        shader.emissiveMultiple = 0;
+        shader.alpha = glass.Opacity;
+        shader.environmentMapScale = 1;
+        shader.uvScale = new nifly.Vector2(glass.Repeat, glass.Repeat);
+        nif.SetTextureSlot(shape, Texture(glass.ReflectionPath), ReflectionSlot);
+    }
+
     /// <summary>A picture drawn as it is, without light, from both sides: the effect shader of glows and spells.</summary>
-    void AddGlow(NifFile nif, Glow glow)
+    void AddGlow(NifFile nif, Glow glow, Library library)
     {
         var shape = AddSurface(nif, "Glow", [glow.Shape()]);
         var header = nif.GetHeader();
         using var shader = new BSEffectShaderProperty
         {
             shaderFlags1 = ZBufferTest, shaderFlags2 = ZBufferWrite | DoubleSided,
-            sourceTexture = new NiString(Texture(glow.PicturePath)), textureClampMode = WrapBoth,
+            sourceTexture = new NiString(glow.Skin == null ? Texture(glow.PicturePath) : library.Tiled(glow.Skin).Colour), textureClampMode = WrapBoth,
             baseColor = new Color4(1, 1, 1, 1), baseColorScale = glow.Brightness,
             falloffStartAngle = 1, falloffStopAngle = 1, falloffStartOpacity = 1, falloffStopOpacity = 1,
             uvOffset = new nifly.Vector2(0, 0), uvScale = new nifly.Vector2(1, 1),
         };
         header.ReplaceBlock(header.GetBlockID(nif.GetShader(shape)), shader.Clone());
-        if (glow.Cutout is { } cutout)
-        {
-            using var alpha = new NiAlphaProperty { flags = AlphaTestGreater, threshold = (byte)cutout };
-            shape.SetAlphaPropertyRef(Add(header, alpha));
-        }
+        if (glow.Cutout is { } cutout) CutOut(header, shape, (byte)cutout);
     }
 
     string Texture(string path) => files.Has(path) ? path : throw new InvalidOperationException($"{path} is not a texture of the base game");
@@ -215,9 +234,16 @@ sealed class MeshWriter
 
         using var shape = new bhkBoxShape { radius = Skin, dimensions = new nifly.Vector3(half.X - Skin, half.Y - Skin, half.Z - Skin) };
         shape.SetMaterial((uint)material);
+        AddBody(nif, node, Add(header, shape));
+    }
+
+    /// A body that nothing moves, on a node of its own.
+    static void AddBody(NifFile nif, NiNode node, uint shape)
+    {
+        var header = nif.GetHeader();
         using var body = new bhkRigidBody
         {
-            shapeRef = new NiBlockRefbhkShape(Add(header, shape)),
+            shapeRef = new NiBlockRefbhkShape(shape),
             collisionFilter = Fixed(), collisionFilterCopy = Fixed(),
             collisionResponse = hkResponseType.RESPONSE_SIMPLE_CONTACT, processContactCallbackDelay = 0xFFFF,
             linearDamping = 0.099609375f, angularDamping = 0.049804688f, timeFactor = 1, gravityFactor = 1, friction = 0.5f, restitution = 0.4f,

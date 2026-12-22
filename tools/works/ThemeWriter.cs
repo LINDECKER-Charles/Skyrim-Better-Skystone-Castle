@@ -64,7 +64,7 @@ sealed class ThemeWriter
         for (int i = 0; i < plan.Elements.Count; i++)
         {
             var element = plan.Elements[i];
-            var (one, marker, layers) = Write(scope, theme, element, set, showroom.Layout.Stands[i], alreadyOwned);
+            var (one, marker, layers) = Write(scope, theme, element, set, i < showroom.Layout.Stands.Length ? showroom.Layout.Stands[i] : null, alreadyOwned);
             references.Add(one);
             markers.Add(marker);
             carried.AddRange(layers);
@@ -79,6 +79,7 @@ sealed class ThemeWriter
         return new Written(plan, reference.FormKey, set, markers, carried);
     }
 
+    /// <param name="stand">None while the showroom has fewer stands than the themes have elements.</param>
     (FormKey Reference, FormKey Marker, IReadOnlyList<FormKey> Layers) Write(PluginBuilder scope, Themes.Theme theme, ThemePlanner.ElementPlan plan, FormKey set, Stand stand, FormKey alreadyOwned)
     {
         var element = plan.Element;
@@ -125,10 +126,17 @@ sealed class ThemeWriter
                 Scripts.Of("Needs", needs),
             }).ToArray());
 
+        if (stand != null) Show(scope, element, id, reference.FormKey, set, stand, alreadyOwned);
+        return (reference.FormKey, marker, layers);
+    }
+
+    /// <summary>The ledger that sells an element, and its sample, on its stand.</summary>
+    void Show(PluginBuilder scope, Themes.Element element, string id, FormKey reference, FormKey set, Stand stand, FormKey alreadyOwned)
+    {
         var (at, turn) = stand.LedgerAt(showroom.Origin);
         var book = scope.Activator("ledger:" + element.Key, id + "Ledger", element.Title, "Consult", LedgerModel, PluginBuilder.Bounds(-20, -14, 0, 20, 14, 6));
         var ledger = scope.Place(showroom.Cell, $"showroom:{element.Key}:ledger", book, at, turn, Stand.LedgerScale, id + "LedgerRef");
-        ledger.VirtualMachineAdapter = Scripts.Attach(StandScript, Scripts.Of("Element", reference.FormKey), Scripts.Of("AlreadyOwned", alreadyOwned),
+        ledger.VirtualMachineAdapter = Scripts.Attach(StandScript, Scripts.Of("Element", reference), Scripts.Of("AlreadyOwned", alreadyOwned),
             Scripts.Of("ChangedMessage", showroom.Changed));
         Follow(ledger, set);
         foreach (var sample in element.Sample)
@@ -136,7 +144,6 @@ sealed class ThemeWriter
             var (position, rotation) = stand.Place(sample, showroom.Origin);
             Follow(scope.Place(showroom.Cell, $"showroom:{element.Key}:{sample.Key}", scope.BaseOf(Mesh(sample.ToLayout())), position, rotation, sample.Scale), set, sample.Radius);
         }
-        return (reference.FormKey, marker, layers);
     }
 
     /// <summary>The controller and its lists: every marker it decides, the fixtures among them, the layers that nothing carries, and the

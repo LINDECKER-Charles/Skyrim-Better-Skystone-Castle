@@ -1,0 +1,9 @@
+{
+  "colour": "Marble021/Marble021_2K-JPG_Color.jpg",
+  "normal": "Marble021/Marble021_2K-JPG_NormalDX.jpg",
+  "roughness": "Marble021/Marble021_2K-JPG_Roughness.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tile": 160,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.4
+}

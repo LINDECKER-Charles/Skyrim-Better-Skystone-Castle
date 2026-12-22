@@ -44,6 +44,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
+| `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
@@ -100,6 +101,23 @@ What a theme file must respect, and what the writer derives:
   refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
   box. A piece is a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+
+### Outside
+
+A piece whose `cell` is `Tamriel` stands outside, in the coordinates of the world. Its zone is `Courtyard` or `Skyline`; `Wilds`, all the rest, takes
+no piece. What it becomes follows from its place:
+
+| Place | Reference |
+|---|---|
+| The four cells of the castle | Temporary, in that cell |
+| Elsewhere | Persistent, in the persistent cell of the world |
+| `Skyline`, 128 units or more in some direction | Persistent and `Is Full LOD`, so that it is drawn at any distance. Never a light |
+
+- The game keeps the navigation meshes as they are: a piece in the way gets a box that cuts it (collision layer `L_NAVCUT`), with the same
+  enable parent. Its size comes from the bounds of the record, so a piece named by its model path gets none. On a way, name the record.
+- The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
+- The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
+- `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Rules for every later version
 

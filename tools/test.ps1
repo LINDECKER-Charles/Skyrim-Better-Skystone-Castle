@@ -11,7 +11,8 @@
     - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
     - scenery: pieces turned the right way, held by something, within reach, in every state of the decoration themes (tools/scenery.ps1);
       in BSC_CollectionHall, only the pieces of the themes (-ThemesOnly);
-    - textures: each alternate texture of our records gives the number of the shape it names (tools/scenery.ps1 -Textures);
+    - textures: each alternate texture of our records gives the number of the shape it names, and glass pieces leave nothing
+      opaque (tools/scenery.ps1 -Textures);
     - navmesh: people can walk in our rooms as they are now, and through their doors, and the pieces of the themes keep out of their
       way in the castle's cells (tools/navmesh.ps1 -Check);
     - xEdit: its own error check, on each plugin.
@@ -80,10 +81,14 @@ if (-not $WithoutGame -and @($built | Where-Object { $_.ExitCode -ne 0 }).Count 
 }
 Write-Results $built
 Exit-OnFailure $built
+foreach ($result in @($built | Where-Object { $_.Name -eq 'containers build' })) {
+    $skipped += @(Select-String -LiteralPath $result.Log -Pattern '^FALLBACK (.+)$' -Encoding UTF8 | ForEach-Object { "source missing, the base game stands in: $($_.Matches[0].Groups[1].Value)" })
+}
 
 $steps = @(
     New-ScriptStep 'check-repo' (Join-Path $PSScriptRoot 'check-repo.ps1')
     New-ScriptStep 'check-repo tests' (Join-Path $PSScriptRoot 'tests\check-repo.tests.ps1')
+    New-ScriptStep 'assets tests' (Join-Path $PSScriptRoot 'tests\assets.tests.ps1')
     @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
 )
 if (-not $WithoutGame) {

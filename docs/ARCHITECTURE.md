@@ -92,8 +92,17 @@ Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them 
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures are not committed either: `assets/` holds their recipes (JSON), and
 [`tools/containers`](../tools/containers/README.md) builds them into `work/Data/meshes` and `work/Data/textures` at build time: models of the
-base game put together, flat faces and glows that name textures of the base game by path, plain textures. `tools/check-repo.ps1` refuses any
-`.nif` or `.dds` in git.
+base game put together, flat faces and glows that name textures of the base game by path, plain textures, and textures and models converted
+from works of other authors under CC0, CC BY or in the public domain. `tools/check-repo.ps1` refuses any `.nif` or `.dds` in git, and anything
+but recipes in `assets/`.
+
+**Works of other authors** are not in git either. [`assets/sources.json`](../assets/sources.json) gives the page, the direct link, the SHA-256, the licence, the
+author and the credit of each one; `tools/assets.ps1` finds or fetches them and checks the hashes, and [`CREDITS.md`](CREDITS.md) is generated from
+the same file for those that a recipe uses. A source that is missing does not stop the build: the recipe names a texture or a model of
+the base game that stands in.
+
+**Trade-off.** A build with a stand-in holds a copy of a file of the base game. It is meant for work on something else, and is not to be published:
+the build names each one on a `FALLBACK` line, and `tools/test.ps1` reports it as skipped.
 
 **Trade-off.** The Bethesda compiler is not deterministic, so `.pex` are not reproducible; they are therefore not
 versioned and will be built locally at packaging time. Caprica is installed as an alternative
