@@ -1,5 +1,6 @@
 using CastleAudit;
 using CastleWorks;
+using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -726,6 +727,50 @@ public class AuditTests
     {
         castle.Household.Plate.EnableParent = null;
         Finds("some plates are missing");
+    }
+
+    // ---- Beds
+
+    /// The waitress sleeps near the table of the household, where the cook may own beds.
+    void SleepNearTheTable()
+    {
+        var night = castle.Builder.Add(PackageFactory.Sleep(castle.Builder.Key("pack:Night"), "BSC_PackNight", PackageArea.Near(castle.Household.Table.FormKey, 300),
+            Schedule.Between(22, 6)));
+        castle.Household.Waitress.PackageData.Add(night.ToLink<IPackageGetter>());
+    }
+
+    void AddBed(string name, int places, float away = 0)
+    {
+        var bed = castle.Builder.Add(new Furniture(castle.Builder.Key("furn:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_" + name, Flags = (Furniture.Flag)0x80000000 });
+        bed.Markers = new(Enumerable.Range(0, places).Select(_ => new FurnitureMarker { Enabled = true }));
+        var at = castle.Household.Table.Placement!.Position;
+        castle.Builder.Place(castle.Hall, "bed:" + name, bed.FormKey, new(at.X + away, at.Y, at.Z), default).Owner.SetTo(castle.Household.Cook.Base.FormKey);
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_has_a_bed_of_their_own()
+    {
+        SleepNearTheTable();
+        AddBed("Bed", 1);
+        Assert.DoesNotContain(castle.Problems(), p => p.Contains("places of theirs to lie down"));
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_sleeps_where_there_is_no_bed_of_theirs()
+    {
+        SleepNearTheTable();
+        AddBed("FarBed", 1, away: 400);
+        Finds("1 people for hire sleep near BSC_Table");
+        Finds("with 0 places of theirs to lie down");
+    }
+
+    [Fact]
+    public void Someone_for_hire_whose_only_furniture_is_a_seat()
+    {
+        SleepNearTheTable();
+        AddBed("Chair", 1);
+        castle.Main.Furniture.Single(f => f.EditorID == "BSC_Chair").Flags = (Furniture.Flag)0x40000000;
+        Finds("with 0 places of theirs to lie down");
     }
 
     // ---- VIP Quarters

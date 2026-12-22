@@ -46,6 +46,7 @@ sealed class HouseholdChecks
         checks.CheckRegister(checks.household.Many("Rooms"));
         checks.CheckAliasNumbers();
         checks.CheckWaitresses(staff);
+        BedChecks.Run(plugins, report, staff.Select(s => plugins.OnlyScript(s).One("Who")).ToHashSet());
         if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
         checks.CheckServices(staff);
         checks.CheckMenus();
