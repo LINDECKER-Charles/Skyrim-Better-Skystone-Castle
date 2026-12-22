@@ -5,7 +5,8 @@ namespace CastleScenery;
 /// <summary>What the player sees and bumps into, in the frame of the model.</summary>
 /// <param name="Parts">Visible shapes.</param>
 /// <param name="Collision">Triangles that stop the player and the crosshair. Empty when nothing does.</param>
-sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collision)
+/// <param name="Layers">Collision layer of each triangle, from its rigid body. Null when it is not known: the crosshair then meets every triangle.</param>
+sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collision, IReadOnlyList<int> Layers = null)
 {
     public static readonly Mesh Empty = new(Array.Empty<MeshPart>(), Array.Empty<Vector3>());
 
@@ -13,6 +14,12 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
     public IReadOnlyList<Vector3> Body { get; } = Parts.Any(p => !p.IsGlow)
         ? Parts.Where(p => !p.IsGlow).SelectMany(p => p.Corners).ToList()
         : Parts.SelectMany(p => p.Corners).ToList();
+
+    /// <summary>Collision layers of the triangles, each one once.</summary>
+    public IEnumerable<int> UsedLayers => Layers?.Distinct() ?? [];
+
+    /// <summary>Whether the crosshair meets a triangle of the collision.</summary>
+    public bool IsPicked(int triangle, CollisionLayers layers) => Layers == null || layers.IsPicked(Layers[triangle]);
 }
 
 /// <param name="Corners">Three per triangle.</param>

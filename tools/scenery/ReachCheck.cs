@@ -8,33 +8,45 @@ sealed class ReachCheck
 {
     /// Size of a step of the search, half width and height of the player, highest step the player climbs, height of the eyes.
     const float Stride = 16, HalfWidth = 20, Height = 120, Climb = 34, Eyes = 112;
-    /// Reach of the crosshair.
-    const float Reach = 170;
+    /// Reach of the crosshair: the setting fActivatePickLength:Interface, 180 in SkyrimSE.exe, that no master changes. The game casts a ray of that
+    /// length from the camera along the crosshair, and takes the first thing it meets on a layer that the crosshair meets. See the README.
+    public const float Reach = 180;
     const string Beyond = "out of reach: the player cannot come near it";
     static readonly Vector3[] Sole = { Vector3.Zero, new(5, 3, 0), new(-3, 5, 0), new(-5, -3, 0), new(3, -5, 0) };
     readonly IReadOnlyList<Piece> pieces;
+    readonly CollisionLayers layers;
+    /// What the crosshair meets, piece by piece.
+    readonly IReadOnlyList<IReadOnlyList<Vector3>> picked;
     readonly Space space, floors;
     /// Boards of a section: they stand in front of what it opens until it is bought.
     readonly IReadOnlySet<string> boards;
 
     /// <param name="bought">The same room, with everything bought. Null when that is what the pieces are.</param>
-    public ReachCheck(IReadOnlyList<Piece> pieces, IReadOnlyList<Piece> bought = null)
+    /// <param name="layers">The layers that the crosshair meets. Every one when left out.</param>
+    public ReachCheck(IReadOnlyList<Piece> pieces, IReadOnlyList<Piece> bought = null, CollisionLayers layers = null)
     {
         this.pieces = pieces;
+        this.layers = layers ??= CollisionLayers.Everything;
         boards = bought == null ? new HashSet<string>() : pieces.Select(p => p.Id).Except(bought.Select(p => p.Id)).ToHashSet();
-        space = new(pieces.Select((p, i) => (i, p.Collision)));
-        floors = new(pieces.Select((p, i) => (i, p.IsDoor ? Array.Empty<Vector3>() : p.Collision))); // Doors open.
+        picked = pieces.Select(p => p.Picked(layers)).ToList();
+        space = new(picked.Select((p, i) => (i, p)));
+        // Doors open, and the boxes of activators let the player through.
+        floors = new(pieces.Select((p, i) => (i, p.IsDoor || p.IsBox ? Array.Empty<Vector3>() : p.Collision)));
     }
 
     /// <param name="newGame">The room as a new game shows it.</param>
     /// <param name="bought">The same room, with everything bought.</param>
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
-    public static IEnumerable<string> Problems(IReadOnlyList<Piece> newGame, IReadOnlyList<Piece> bought, IReadOnlyList<Vector3> arrivals)
+    /// <param name="layers">The layers that the crosshair meets.</param>
+    public static IEnumerable<string> Problems(IReadOnlyList<Piece> newGame, IReadOnlyList<Piece> bought, IReadOnlyList<Vector3> arrivals, CollisionLayers layers = null)
     {
         // Behind the boards of a section that is not built yet, a piece waits for the purchase.
         var waiting = bought.Select(p => $"{p}: {Beyond}").ToHashSet();
-        return new ReachCheck(newGame, bought).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought).Problems(arrivals));
+        return new ReachCheck(newGame, bought, layers).Problems(arrivals).Where(p => !waiting.Contains(p)).Concat(new ReachCheck(bought, layers: layers).Problems(arrivals));
     }
+
+    /// <summary>Every place where the player can stand, walking from the doors of the room.</summary>
+    public IReadOnlyList<Vector3> Standing(IReadOnlyList<Vector3> arrivals) => Walk(arrivals);
 
     /// <param name="arrivals">Where the doors of the room drop the player.</param>
     public IEnumerable<string> Problems(IReadOnlyList<Vector3> arrivals)
@@ -49,7 +61,9 @@ sealed class ReachCheck
     {
         var piece = pieces[index];
         if (piece.Collision.Count == 0) return "cannot be used: the crosshair goes through it";
-        var (low, high) = Solid.Bounds(piece.Collision);
+        if (picked[index].Count == 0)
+            return $"cannot be used: the crosshair goes through it, its collision is on {string.Join(", ", piece.Mesh.UsedLayers.Order().Select(layers.Name))}";
+        var (low, high) = Solid.Bounds(picked[index]);
         var centre = (low + high) / 2;
         var targets = new[] { centre, new(centre.X, centre.Y, high.Z - (high.Z - low.Z) * 0.15f), new(centre.X, centre.Y, low.Z + (high.Z - low.Z) * 0.25f) };
         var near = walked.Select(p => p + Vector3.UnitZ * Eyes).Where(e => Vector3.Distance(e, Vector3.Clamp(e, low, high)) < Reach).ToList();

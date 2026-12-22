@@ -4,7 +4,7 @@ using CastleScenery;
 namespace CastleTests;
 
 /// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
-public class SceneryTests
+public partial class SceneryTests
 {
     const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";
     /// Inner size of the room, and distance from its middle to its walls.

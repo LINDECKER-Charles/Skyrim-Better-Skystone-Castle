@@ -27,13 +27,13 @@ sealed class PlacementCheck
         this.pieces = pieces;
         this.reviews = reviews;
         space = new(pieces.Select((p, i) => (i, p.Body)));
-        overlaps = new(pieces, p => reviews[p.Model] is not { Mount: Mount.Free });
+        overlaps = new(pieces, p => !p.IsBox && reviews[p.Model] is not { Mount: Mount.Free });
     }
 
-    /// <summary>Checks the pieces that our plugins placed, against everything in the room.</summary>
+    /// <summary>Checks the pieces that our plugins placed, against everything in the room. Boxes are left out: nothing shows, and they have no front.</summary>
     /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
     /// <param name="accepted">Places where a piece may be held by nothing.</param>
-    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null) => Enumerable.Range(0, pieces.Count).Where(i => pieces[i].IsOurs && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList()
+    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null) => Enumerable.Range(0, pieces.Count).Where(i => pieces[i].IsOurs && !pieces[i].IsBox && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList()
         .AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
 
     /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>

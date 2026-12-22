@@ -29,6 +29,7 @@ static class SceneryProgram
     {
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours)));
+        var layers = CollisionLayers.Read(mods);
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         int problems = 0;
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
@@ -36,12 +37,14 @@ static class SceneryProgram
             // As a new game shows it, then with everything bought, in each style.
             var known = new HashSet<string>();
             var found = new HashSet<string>();
-            var rooms = Enumerable.Range(0, reader.Styles).Select(s => (int?)s).Prepend(null).Select(s => reader.Read(cell, s)).ToList();
-            found.UnionWith(ReachCheck.Problems(rooms[0], rooms[1], reader.Arrivals(cell)));
+            var rooms = Enumerable.Range(0, reader.Styles).Select(s => (int?)s).Prepend(null).Select(s => reader.Read(cell, s, withBoxes: true)).ToList();
+            var arrivals = reader.Arrivals(cell);
+            found.UnionWith(ReachCheck.Problems(rooms[0], rooms[1], arrivals, layers));
+            found.UnionWith(new SealCheck(rooms[1], new ReachCheck(rooms[1], layers: layers).Standing(arrivals)).Problems());
             var accepted = new PlacementCheck(rooms[1], reviews).Accepted(rooms.Skip(2).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position));
             foreach (var pieces in rooms) found.UnionWith(new PlacementCheck(pieces, reviews).Problems(known, accepted));
             foreach (var problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
-            Console.WriteLine($"{cell}: {known.Count} pieces of ours, {found.Count} problem(s)");
+            Console.WriteLine($"{cell}: {known.Count} pieces of ours, {rooms[1].Count(p => p.IsOurs && p.IsBox)} boxes of ours, {found.Count} problem(s)");
             problems += found.Count;
         }
         Console.WriteLine($"scenery: {problems} problem(s)");
@@ -51,6 +54,7 @@ static class SceneryProgram
     /// sheet <text file with one model per line> <picture> <plugins>: one row per model, seen from its -Y, +X, +Y, -X, +Z and -Z sides, then its collision seen from -Y
     static int Sheet(string list, string picture, string[] plugins)
     {
+        var layers = CollisionLayers.Read(plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList());
         const int Size = 200;
         var views = new[] { ("-Y", new Vector3(0, 1, -0.3f)), ("+X", new(-1, 0, -0.3f)), ("+Y", new(0, -1, -0.3f)), ("-X", new(1, 0, -0.3f)), ("+Z", new(0, 0, -1)), ("-Z", new(0, 0, 1)) };
         var files = new GameFiles(plugins, Path.GetDirectoryName(Path.GetFullPath(plugins[^1])));
@@ -64,7 +68,8 @@ static class SceneryProgram
             for (int i = 0; i < views.Length; i++) sheet.Draw(mesh.Parts, textures, Matrix4x4.Identity, views[i].Item2, i * Size, row * Size, Size);
             if (mesh.Collision.Count > 0) sheet.Draw(new[] { Shape(mesh.Collision) }, textures, Matrix4x4.Identity, views[0].Item2, views.Length * Size, row * Size, Size);
             var (low, high) = Solid.Bounds(mesh.Body);
-            Console.WriteLine($"row {row + 1}: {models[row]}, {high.X - low.X:0} x {high.Y - low.Y:0} x {high.Z - low.Z:0}{(mesh.Collision.Count == 0 ? ", no collision" : "")}");
+            string collision = mesh.Collision.Count == 0 ? ", no collision" : $", collision on {string.Join(", ", mesh.UsedLayers.Order().Select(l => $"{layers.Name(l)}{(layers.IsPicked(l) ? "" : " (the crosshair goes through)")}"))}";
+            Console.WriteLine($"row {row + 1}: {models[row]}, {high.X - low.X:0} x {high.Y - low.Y:0} x {high.Z - low.Z:0}{collision}");
         }
         sheet.Save(picture);
         Console.WriteLine($"columns: seen from {string.Join(", ", views.Select(v => v.Item1))}, then the collision from {views[0].Item1}");
