@@ -61,7 +61,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_controller_that_its_script_would_not_find()
     {
-        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 1));
+        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFF));
         themes.Remove(themes.Controller);
         themes.Castle.Hall.Persistent.Add(moved);
         Finds("is not where BSC_DecorThemes.Get() looks for it");

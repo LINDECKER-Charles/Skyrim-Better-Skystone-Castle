@@ -17,6 +17,7 @@ static class Audit
         Check("glass", GlassChecks.Run);
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
+        Check("loading sign", ProgressChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("household", HouseholdChecks.Run);

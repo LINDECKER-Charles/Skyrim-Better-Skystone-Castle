@@ -74,6 +74,14 @@ Function Apply()
 	EndIf
 EndFunction
 
+; Being there and being hired are two things: an adventurer waits in the hall without a contract. Whoever follows the player stays as they are.
+Bool Function IsUpToDate()
+	If IsCompanion && Who.IsInFaction(Followers) != IsOwned()
+		Return False
+	EndIf
+	Return Shown.IsDisabled() != IsAround() || Who.IsPlayerTeammate()
+EndFunction
+
 ; The usual words to ask someone along need both.
 Function AcceptToFollow(Bool abAccept)
 	If !abAccept

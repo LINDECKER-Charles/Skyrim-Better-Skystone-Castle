@@ -41,6 +41,7 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     if (removed > 0) Console.WriteLine($"{removed} records of the previous works removed");
     var keys = new FormKeyStore(keyFile, mod.ModKey);
     WorksWriter.Write(mod, keys, masters, patches, new WorksWriter.Inputs(MeshExists: meshExists));
+    ProgressWriter.Write(mod, keys);
 
     UseNamesOf(masters, mod);
     mod.ModHeader.Description = "Better Skystone Castle: Collection Hall, Crafting Wing and construction of the castle. Requires Skystone Castle SE and SKSE64.";
