@@ -998,212 +998,212 @@ Temporary:
     Rotation: 0, 0, 0.7853982
 - MutagenObjectType: PlacedObject
   FormKey: 000985:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000986:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000987:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000988:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000989:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098A:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098B:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098C:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098D:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098E:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00098F:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000990:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000991:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000992:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000993:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000994:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000995:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000996:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000997:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000998:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000999:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00099A:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00099B:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00099C:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00099D:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9143.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 00099E:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9143.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 00099F:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9288.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0009A0:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9288.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0009A1:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9655.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0009A2:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9655.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0009A3:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9800.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0009A4:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 9800.5, 8232
