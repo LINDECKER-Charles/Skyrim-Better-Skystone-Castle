@@ -130,7 +130,11 @@ sealed class MiniCastle
         AddShards();
         AddPage();
         AddVendor();
+        Progress = ProgressWriter.Write(Main, keys);
     }
+
+    /// <summary>Loading sign of the works, by its real writer.</summary>
+    public Quest Progress { get; }
 
     /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default:
     /// <see cref="MiniThemeAudit"/> builds its own themes by hand on the same castle, one record at a time.</summary>
@@ -176,6 +180,10 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+        // What the loading sign looks up: the black screen of the game, and the location of the castle.
+        foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
+            game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
+        castle.Locations.Add(new Location(Id(castle, 0x3EEDE2), Release) { EditorID = "00SkystoneExtLocation" });
     }
 
     /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
