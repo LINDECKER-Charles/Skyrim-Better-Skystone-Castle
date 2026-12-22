@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "weapons/executioner/executioneraxe", "at": [0, 0, 0], "own": true}
+  ]
+}

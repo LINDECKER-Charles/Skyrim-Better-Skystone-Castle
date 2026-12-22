@@ -51,8 +51,7 @@ sealed class UniqueWriter
     {
         var (bays, desks, glass) = (shaft.Bays, shaft.Desks, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
         var items = catalogue.Enabled ? catalogue.Items : [];
-        var lots = LotsOf(items);
-        var shown = UniquePacker.Fill(bays, lots);
+        var shown = Plan(bays, items);
         if (shown.Left.Count > 0) throw new InvalidOperationException(Missing(shown.Left));
 
         Template(Plain, "BSC_UniquePlainRef", PlainId, origin + glass);
@@ -76,6 +75,9 @@ sealed class UniqueWriter
     }
 
     // ---- What takes a place
+
+    /// <summary>Which place each item takes, without writing anything.</summary>
+    public UniquePacker.Result Plan(IReadOnlyList<DeepArmoryWriter.Bay> bays, IReadOnlyList<Uniques.Item> items) => UniquePacker.Fill(bays, LotsOf(items));
 
     IReadOnlyList<UniquePacker.Lot> LotsOf(IReadOnlyList<Uniques.Item> items)
     {
@@ -106,7 +108,7 @@ sealed class UniqueWriter
         _ => null,
     } ?? throw new InvalidOperationException($"{item.Key}: {item.Shows} has no model");
 
-    static string Missing(IReadOnlyList<UniquePacker.Lot> left) => "the Deep Armory has no place left for:\n  " + string.Join("\n  ", left.GroupBy(l => l.Stratum).Select(g =>
+    public static string Missing(IReadOnlyList<UniquePacker.Lot> left) => "the Deep Armory has no place left for:\n  " + string.Join("\n  ", left.GroupBy(l => l.Stratum).Select(g =>
         $"{g.Key}: {string.Join(", ", g.Select(l => { var size = l.Pieces.Select(p => p.High).Aggregate(Vector3.Max) - l.Pieces.Select(p => p.Low).Aggregate(Vector3.Min); return $"{l.Key} ({string.Join(" or ", l.Prefers)}, {size.X:0} x {size.Y:0} x {size.Z:0})"; }))}"));
 
     // ---- One part of the collection
@@ -166,7 +168,7 @@ sealed class UniqueWriter
         var piece = Activator("unique:piece:" + item.Key, id, item.Name, readable ? "Read" : "Take", PieceModel(item, placed.Model), bounds);
         piece.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionPiece", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotOwnedMessage", Named("BSC_CollectionNotOwned")),
             Scripts.Of("Readable", readable));
-        var cast = Activator("unique:cast:" + item.Key, id + "Spot", item.Name, "Place", CastModel(item, placed.Model, out var opaque), bounds.DeepCopy());
+        var cast = Activator("unique:cast:" + item.Key, id + "Spot", item.Name, "Place", CastModel(item, catalogue.CastOf(placed.Model), out var opaque), bounds.DeepCopy());
         cast.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueSpot", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotCarriedMessage", NotCarried(item)),
             Scripts.Of("NeededMessage", Say("Needed", "A quest still needs this: it stays with me.")));
         hidden.AddRange(opaque.Select(shape => (cast.FormKey, shape)));

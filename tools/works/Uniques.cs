@@ -11,7 +11,8 @@ static class Uniques
     /// <param name="Strata">Parts of the collection, each with its chest and its register.</param>
     /// <param name="Families">How the items of a kind are shown.</param>
     /// <param name="Models">What differs for one model, by its path.</param>
-    public sealed record Catalogue(bool Enabled, Stratum[] Strata, Dictionary<string, Family> Families, Dictionary<string, Look> Models, Item[] Items)
+    /// <param name="Casts">The model that a cast is made of, by the one of the piece: what glows from end to end cannot be glass, and has a solid twin.</param>
+    public sealed record Catalogue(bool Enabled, Stratum[] Strata, Dictionary<string, Family> Families, Dictionary<string, Look> Models, Item[] Items, Dictionary<string, string> Casts = null)
     {
         /// <summary>Everything wrong with the file at once.</summary>
         public Catalogue Checked()
@@ -32,6 +33,8 @@ static class Uniques
             foreach (var suit in Suits(Items).Where(s => s.Select(i => i.Stratum).Distinct().Count() > 1)) wrong.Add($"the suit {suit.Key} is in several parts of the collection");
             return wrong.Count == 0 ? this : throw new InvalidOperationException("the unique items are refused:\n  " + string.Join("\n  ", wrong));
         }
+
+        public string CastOf(string model) => Casts?.GetValueOrDefault(model) ?? model;
 
         /// <summary>How an item is held up in a place of this kind. Null when it is not shown there.</summary>
         public Look LookOf(Item item, string model, Hold hold)

@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "armor/imperial/m/helmetlight", "at": [0, 0, 0], "own": true}
+  ]
+}

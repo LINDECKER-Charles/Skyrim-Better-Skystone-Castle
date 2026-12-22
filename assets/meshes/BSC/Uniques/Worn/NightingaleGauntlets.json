@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "armor/nightingale/m/gauntlets_1", "at": [0, 0, 0], "own": true, "without": ["Gauntlets_Hands_1stperson"]}
+  ]
+}
