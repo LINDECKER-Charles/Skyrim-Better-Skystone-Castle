@@ -1,0 +1,13 @@
+FormKey: 03801B:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialHallRunnersLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Crimson runners of the great hall
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

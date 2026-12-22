@@ -56,6 +56,40 @@ Other candidates from the research (Quartermaster 180327, Aetherial Link 180174,
 Crossroads Cellar 9367, shrines 10024, My Home Is Your Home SKSE NG 186323, Amazing Follower Tweaks 80675, ...) are listed
 in [`../research/features.md`](../research/features.md) with `?` permissions: add a row here when one is chosen.
 
+## Decoration themes (2026-12-22)
+
+The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, all reached through
+the plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle). No model, texture or plugin of another author is
+used, and nothing is shipped: the castle's own art is Lazz's, the other models are the game's. One static is made from a model path of the
+game (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn), which the player's game already holds.
+
+A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
+read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
+research of 2026-12-22, permissions not quoted here, re-check before any use), Rustic Dragon Corpse SE (SSE 17639, `?`), banner resources
+94919, 62655, 8724, 116289 and 10564 (`?`, not read).
+
+### Hall of the Dragon Hunters
+
+Vanilla, DLC and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp.
+
+| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
+|---|---|---|---|---|---|---|
+
+### Imperial Court
+
+Vanilla and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, SkystoneCastle.esp.
+
+| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
+|---|---|---|---|---|---|---|
+
+### Dwemer Arcanum
+
+Vanilla, DLC and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp,
+and the model of the Great Gear named above.
+
+| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
+|---|---|---|---|---|---|---|
+
 ## Nexus settings for a future page
 
 To fill in when the page exists: third-party content (yes, with permission), re-upload not

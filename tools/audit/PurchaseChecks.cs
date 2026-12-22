@@ -4,10 +4,12 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>Works of the castle: each purchase is listed once, starts unpaid, can be bought and changes something.</summary>
+/// <summary>Works of the castle: each purchase is listed once, starts unpaid, can be bought and changes something. The purchases are the sections
+/// and the merchants of the quest, the staff, and the elements of the decoration themes.</summary>
 static class PurchaseChecks
 {
     const int DisabledFlag = 0x800;
+    const string ElementScript = CastleScenery.ThemeStates.ElementScript;
 
     public static IScriptEntryGetter QuestScript(PluginSet plugins) =>
         plugins.Main.Quests.SingleOrDefault(q => q.EditorID == "BSC_WorksQuest")?.Script("BSC_Works") ?? throw new InvalidOperationException("no BSC_WorksQuest");
@@ -19,7 +21,8 @@ static class PurchaseChecks
         var quest = QuestScript(plugins);
         if (plugins.Main.Quests.Single(q => q.EditorID == "BSC_WorksQuest").FormKey.ID != plugins.Sources.LookedUp("BSC_Works")) report.Problem("the quest is not where BSC_Works looks for it");
 
-        var listed = new[] { "Sections", "Merchants", "Decors" }.SelectMany(quest.Many).Concat(HouseholdChecks.Staff(plugins)).ToList();
+        var elements = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.Script(ElementScript) != null).Select(r => r.FormKey);
+        var listed = new[] { "Sections", "Merchants" }.SelectMany(quest.Many).Concat(HouseholdChecks.Staff(plugins)).Concat(elements).ToList();
         var priced = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Price() > 0) == true).Select(r => r.FormKey).ToHashSet();
         if (listed.Distinct().Count() != listed.Count) report.Problem("a purchase is listed twice");
         if (!priced.SetEquals(listed)) report.Problem("the quest does not list every purchase");
@@ -29,7 +32,9 @@ static class PurchaseChecks
         {
             var script = plugins.OnlyScript(key);
             var offer = (IMessageGetter)plugins.Records[script.One("Offer")];
-            if (offer.MenuButtons.Count != 2 || Regex.Matches(offer.Description.String, "%.0f").Count != 1) report.Problem($"{offer} does not fit {script.Name}");
+            // An element of a theme can also be tried for a while.
+            int buttons = plugins.Sources.Extends(script.Name, ElementScript) ? 3 : 2;
+            if (offer.MenuButtons.Count != buttons || Regex.Matches(offer.Description.String, "%.0f").Count != 1) report.Problem($"{offer} does not fit {script.Name}");
             if (((IGlobalShortGetter)plugins.Records[script.One("Owned")]).Data != 0) report.Problem($"{script.Title()} starts paid for");
             if (new[] { "BSC_Section", "BSC_Merchant" }.Any(sold => plugins.Sources.Extends(script.Name, sold))) CheckBarrier(plugins, key, script, report);
         }

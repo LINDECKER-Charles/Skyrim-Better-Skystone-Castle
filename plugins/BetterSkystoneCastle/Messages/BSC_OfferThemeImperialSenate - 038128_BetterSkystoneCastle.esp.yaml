@@ -1,0 +1,25 @@
+FormKey: 038128:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialSenate
+Description:
+  TargetLanguage: English
+  Value: >-
+    Tall white banners of the Senate in the pillars of the VIP Quarters.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Senator's suite
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

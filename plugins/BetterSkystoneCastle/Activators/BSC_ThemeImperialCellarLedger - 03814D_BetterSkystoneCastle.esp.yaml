@@ -1,0 +1,13 @@
+FormKey: 03814D:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialCellarLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Wine cellar
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

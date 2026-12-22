@@ -1,0 +1,25 @@
+FormKey: 0380FB:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialBusts
+Description:
+  TargetLanguage: English
+  Value: >-
+    Great stone eagle heads of the Legion, high on the walls of the library.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Eagles of the Legion
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

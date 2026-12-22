@@ -1,0 +1,416 @@
+{
+  "key": "Imperial",
+  "number": 2,
+  "title": "Imperial Court",
+  "text": "Crimson, gold and marble: the castle as a palace of the Empire.",
+  "dressing": [
+    {"key": "banW", "base": "097ED9:Skyrim.esm", "at": [6429.0, 8320.0, 340.0], "turn": [0.0, 0.0, 180.0], "scale": 0.85},
+    {"key": "banE", "base": "097ED9:Skyrim.esm", "at": [9955.0, 8320.0, 340.0], "turn": [0.0, 0.0, 0.0], "scale": 0.85},
+    {"key": "plW0", "base": "070D88:Skyrim.esm", "at": [6501.0, 8640.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
+    {"key": "plE0", "base": "070D88:Skyrim.esm", "at": [9883.0, 8640.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
+    {"key": "plW1", "base": "070D88:Skyrim.esm", "at": [6501.0, 9092.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
+    {"key": "plE1", "base": "070D88:Skyrim.esm", "at": [9883.0, 9092.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
+    {"key": "candW", "base": "0CE026:Skyrim.esm", "at": [7962.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+    {"key": "candE", "base": "0CE026:Skyrim.esm", "at": [8422.0, 8049.0, 64.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+  ],
+  "elements": [
+    {
+      "key": "Court",
+      "title": "Court of the Divines",
+      "price": 15000,
+      "text": "Three great chandeliers, a canopy of Imperial banners under the vault, and two marble Dibellas at the throne.",
+      "castle": [],
+      "except": [],
+      "replaces": ["Fixture@ThroneNave"],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "imch0", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [2092.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "imch1", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [2604.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "imch2", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [3116.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "stS", "cell": "00Skystone", "base": "08F965:Skyrim.esm", "at": [3762.0, 1660.0, 22.2], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
+        {"key": "stN", "cell": "00Skystone", "base": "08F965:Skyrim.esm", "at": [3762.0, 1848.0, 22.2], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
+        {"key": "canopy0S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [1836.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy0N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [1836.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy1S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2348.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy1N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2348.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy2S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2860.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy2N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2860.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy3S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [3372.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy3N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [3372.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5}
+      ],
+      "sample": [
+        {"key": "dib", "base": "08F965:Skyrim.esm", "at": [90.0, -30.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.4},
+        {"key": "cand", "base": "05F222:Skyrim.esm", "at": [-90.0, -30.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.8}
+      ]
+    },
+    {
+      "key": "HallBanners",
+      "title": "Banners of Solitude",
+      "price": 3500,
+      "text": "The Imperial dragon in red and gold, on every wall and pier of the great hall.",
+      "castle": ["Heraldry.Posts@#Hall"],
+      "except": [],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Heraldry", "zones": "#Hall", "families": [["097ED9:Skyrim.esm"], null], "scale": 1.2}
+      ],
+      "relight": [],
+      "pieces": [
+        {"key": "sb0", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [3373.0, 2434.0, 284.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "sb1", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [2859.0, 1074.0, 284.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
+        {"key": "sb2", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [2350.0, 2434.0, 284.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "sb3", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [1837.0, 2434.0, 284.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "sb4", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [1835.0, 1074.0, 284.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
+        {"key": "sb5", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [2347.0, 1074.0, 284.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
+        {"key": "sb6", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [3885.0, 2434.0, 284.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "sb7", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [3883.0, 1074.0, 284.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
+        {"key": "sb8", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [3370.0, 1074.0, 284.0], "turn": [0.0, 0.0, 180.0], "scale": 0.8},
+        {"key": "sb9", "cell": "00Skystone", "base": "0C5699:Skyrim.esm", "at": [2861.0, 2434.0, 284.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8}
+      ],
+      "sample": [
+        {"key": "ban", "base": "097ED9:Skyrim.esm", "at": [0.0, 48.2, 330.0], "turn": [0.0, 0.0, 270.0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "HallRunners",
+      "title": "Crimson runners of the great hall",
+      "price": 2000,
+      "text": "Red runners down the great hall.",
+      "castle": ["Carpets.Red@#Hall"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "rug", "base": "821F68:SkystoneCastle.esp", "at": [0.0, -140.0, 0.3], "turn": [0.0, 0.0, 90.0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "HallLight",
+      "title": "Light of the Blue Palace",
+      "price": 3000,
+      "text": "Golden firelight and a white fill, as in the Blue Palace.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {
+          "base": "A5A6EF:SkystoneCastle.esp",
+          "zones": "#Hall",
+          "to": "08278A:Skyrim.esm"
+        },
+        {
+          "refs": ["37A3CE:SkystoneCastle.esp"],
+          "to": "0DA06D:Skyrim.esm",
+          "radius": 512
+        },
+        {
+          "refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"],
+          "to": "057A6B:Skyrim.esm"
+        }
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "cand", "base": "05F222:Skyrim.esm", "at": [90.0, -60.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "light", "base": "08278A:Skyrim.esm", "at": [90.0, -60.0, 150.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0, "radius": -256}
+      ]
+    },
+    {
+      "key": "Chandeliers",
+      "title": "Imperial chandeliers",
+      "price": 4000,
+      "text": "Iron-ring chandeliers of the Empire in every room but the nave and the Collection Hall.",
+      "castle": ["Chandeliers.Ring@*"],
+      "except": ["ThroneNave", "CollectionHall"],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "cand", "base": "0CE026:Skyrim.esm", "at": [90.0, -40.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "candle", "base": "0C56C4:Skyrim.esm", "at": [-30.0, -30.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "WingBanners",
+      "title": "Imperial standards",
+      "price": 3500,
+      "text": "The Imperial dragon on every other wall of the castle.",
+      "castle": ["Heraldry.Posts@#Wings"],
+      "except": [],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Heraldry", "zones": "#Wings", "families": [["097ED9:Skyrim.esm"], null], "scale": 1.1}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "ban", "base": "097ED9:Skyrim.esm", "at": [0.0, 47.8, 330.0], "turn": [0.0, 0.0, 270.0], "scale": 0.5},
+        {"key": "candle", "base": "0C56C4:Skyrim.esm", "at": [-30.0, -30.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "WingRunners",
+      "title": "Crimson runners of the wings",
+      "price": 2500,
+      "text": "Red runners in every other room.",
+      "castle": ["Carpets.Red@#Wings"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "rug", "base": "821F68:SkystoneCastle.esp", "at": [0.0, -140.0, 0.3], "turn": [0.0, 0.0, 0.0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "WingLight",
+      "title": "Lamps of the wings",
+      "price": 2000,
+      "text": "Golden light in every other room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {
+          "base": "A5A6EF:SkystoneCastle.esp",
+          "zones": "#Wings",
+          "to": "08278A:Skyrim.esm"
+        }
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "sconce", "base": "05D6EA:Skyrim.esm", "at": [0.0, 46.0, 220.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
+        {"key": "light", "base": "08278A:Skyrim.esm", "at": [0.0, 20.0, 220.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0, "radius": -256}
+      ]
+    },
+    {
+      "key": "Candelabra",
+      "title": "Imperial candelabra",
+      "price": 2000,
+      "text": "Tall gilded candelabra at the corners of the bays of the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "cd0", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [9300.0, 9480.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "cd1", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [7084.0, 9480.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "cd2", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [9300.0, 10560.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "cd3", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [7084.0, 10560.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "cd4", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [9300.0, 11500.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "cd5", "cell": "BSC_CollectionHall", "base": "0CE026:Skyrim.esm", "at": [7084.0, 11500.0, 8192.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "cand", "base": "0CE026:Skyrim.esm", "at": [90.0, -80.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Busts",
+      "title": "Eagles of the Legion",
+      "price": 2500,
+      "text": "Great stone eagle heads of the Legion, high on the walls of the library.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "bust0", "cell": "00SkystoneDining", "base": "0FFEF6:Skyrim.esm", "at": [-3500.0, -320.0, 305.0], "turn": [0.0, 0.0, 90.0], "scale": 0.4},
+        {"key": "bust1", "cell": "00SkystoneDining", "base": "105FC0:Skyrim.esm", "at": [-3330.0, -368.0, 305.0], "turn": [0.0, 0.0, 90.0], "scale": 0.4},
+        {"key": "bust2", "cell": "00SkystoneDining", "base": "105FC0:Skyrim.esm", "at": [-3500.0, -1728.0, 305.0], "turn": [0.0, 0.0, 270.0], "scale": 0.4},
+        {"key": "bust3", "cell": "00SkystoneDining", "base": "0FFEF6:Skyrim.esm", "at": [-3330.0, -1680.0, 305.0], "turn": [0.0, 0.0, 270.0], "scale": 0.4}
+      ],
+      "sample": [
+        {"key": "eagle", "base": "0FFEF6:Skyrim.esm", "at": [0.0, 26.0, 250.0], "turn": [0.0, 0.0, 90.0], "scale": 0.25}
+      ]
+    },
+    {
+      "key": "Gallery",
+      "title": "Gallery of Cyrodiil",
+      "price": 3000,
+      "text": "The castle's own paintings, back on its walls.",
+      "castle": ["Paintings.Built@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "painting", "base": "6B4DBC:SkystoneCastle.esp", "at": [0.0, 46.0, 260.0], "turn": [0.0, 180.0, 0.0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "Statuary",
+      "title": "Statuary of the Eight",
+      "price": 4500,
+      "text": "Marble statues of Dibella and Mara in the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "dibA", "cell": "BSC_CollectionHall", "base": "08F965:Skyrim.esm", "at": [9290.0, 9600.0, 8192.2], "turn": [0.0, 0.0, 90.0], "scale": 1.3},
+        {"key": "dibB", "cell": "BSC_CollectionHall", "base": "08F965:Skyrim.esm", "at": [9290.0, 9745.0, 8192.2], "turn": [0.0, 0.0, 90.0], "scale": 1.3},
+        {"key": "maraE", "cell": "BSC_CollectionHall", "base": "0E3FC7:Skyrim.esm", "at": [9260.0, 11660.0, 8193.6], "turn": [0.0, 0.0, 270.0], "scale": 1.15},
+        {"key": "maraW", "cell": "BSC_CollectionHall", "base": "0E3FC7:Skyrim.esm", "at": [7124.0, 11660.0, 8193.6], "turn": [0.0, 0.0, 90.0], "scale": 1.15}
+      ],
+      "sample": [
+        {"key": "mara", "base": "0E3FC7:Skyrim.esm", "at": [85.0, -80.0, 0.7], "turn": [0.0, 0.0, 180.0], "scale": 0.4}
+      ]
+    },
+    {
+      "key": "Planters",
+      "title": "Palace planters",
+      "price": 1500,
+      "text": "Great stone planters of Solitude in the VIP Quarters.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "pl0", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [7980.0, 8200.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "pl1", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [8390.0, 8205.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "pl2", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [6700.0, 8620.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "pl3", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [9600.0, 8620.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "planter", "base": "070D88:Skyrim.esm", "at": [85.0, -110.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "Sconces",
+      "title": "Gilded sconces",
+      "price": 1500,
+      "text": "Candle sconces of gilded iron at the doors of the three stairs behind the throne room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "sc0", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 600.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc1", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 856.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc2", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 1624.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc3", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 1880.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc4", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 2648.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0},
+        {"key": "sc5", "cell": "00Skystone", "base": "05D6EA:Skyrim.esm", "at": [4428.0, 2904.0, 160.0], "turn": [0.0, 0.0, 180.0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "sconceW", "base": "05D6EA:Skyrim.esm", "at": [-60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
+        {"key": "sconceE", "base": "05D6EA:Skyrim.esm", "at": [60.0, 46.0, 200.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Senate",
+      "title": "Senator's suite",
+      "price": 2500,
+      "text": "Tall white banners of the Senate in the pillars of the VIP Quarters.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "tbS6915", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [6911.0, 8017.0, 234.7], "turn": [0.0, 0.0, 180.0], "scale": 0.72},
+        {"key": "tbN6915", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [6911.0, 8879.0, 234.7], "turn": [0.0, 0.0, 0.0], "scale": 0.72},
+        {"key": "tbS7427", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [7423.0, 8017.0, 234.7], "turn": [0.0, 0.0, 180.0], "scale": 0.72},
+        {"key": "tbN7427", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [7423.0, 8879.0, 234.7], "turn": [0.0, 0.0, 0.0], "scale": 0.72},
+        {"key": "tbS8963", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [8959.0, 8017.0, 234.7], "turn": [0.0, 0.0, 180.0], "scale": 0.72},
+        {"key": "tbN8963", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [8959.0, 8879.0, 234.7], "turn": [0.0, 0.0, 0.0], "scale": 0.72},
+        {"key": "tbS9475", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [9471.0, 8017.0, 234.7], "turn": [0.0, 0.0, 180.0], "scale": 0.72},
+        {"key": "tbN9475", "cell": "BSC_VipQuarters", "base": "0C5698:Skyrim.esm", "at": [9471.0, 8879.0, 234.7], "turn": [0.0, 0.0, 0.0], "scale": 0.72}
+      ],
+      "sample": [
+        {"key": "banner", "base": "0C5698:Skyrim.esm", "at": [0.0, 46.0, 250.0], "turn": [0.0, 0.0, 0.0], "scale": 0.4}
+      ]
+    },
+    {
+      "key": "Service",
+      "title": "Gilded service",
+      "price": 3000,
+      "text": "Gold plates and goblets, bread and fruit on every table but those of the library.",
+      "castle": ["Tableware.Gold@*", "Tableware.Common@*"],
+      "except": ["Library"],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "plate", "base": "20B17D:SkystoneCastle.esp", "at": [-28.0, -20.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "goblet", "base": "20B181:SkystoneCastle.esp", "at": [30.0, -8.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Candles",
+      "title": "Candlelight",
+      "price": 1000,
+      "text": "Candles on every table and shelf.",
+      "castle": ["Candles@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "candleW", "base": "0C56C4:Skyrim.esm", "at": [-55.0, -20.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "candleE", "base": "0C56C4:Skyrim.esm", "at": [55.0, -20.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Library",
+      "title": "Imperial library",
+      "price": 1500,
+      "text": "Books and scrolls on every shelf, and the cups and plates the readers left among them.",
+      "castle": ["Books@*", "Tableware@Library"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [0.0, -2.0, 48.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Cellar",
+      "title": "Wine cellar",
+      "price": 1000,
+      "text": "Wine, brandy and potions in every cellar and cupboard.",
+      "castle": ["Bottles@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "wineA", "base": "271C2C:SkystoneCastle.esp", "at": [-36.0, -8.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "wineB", "base": "271C2E:SkystoneCastle.esp", "at": [-24.0, -22.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
+        {"key": "wineC", "base": "271C32:SkystoneCastle.esp", "at": [28.0, -10.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Gardens",
+      "title": "Palace gardens",
+      "price": 1500,
+      "text": "Plants, pots and ivy in every room.",
+      "castle": ["Plants@*", "Pottery@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "planter", "base": "AC4D5F:SkystoneCastle.esp", "at": [55.0, -20.0, 63.5], "turn": [0.0, 0.0, 0.0], "scale": 0.3}
+      ]
+    }
+  ]
+}

@@ -7,29 +7,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: AllFree
       Object: 020001:BetterSkystoneCastle.esp
-    - MutagenObjectType: ScriptObjectListProperty
-      Name: Decors
-      Objects:
-      - Name: ''
-        Object: 020346:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020350:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 02035A:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020363:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 02036A:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020370:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020376:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 02037C:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020382:BetterSkystoneCastle.esp
-      - Name: ''
-        Object: 020388:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: FormerSwitch
       Object: 938EE9:SkystoneCastle.esp

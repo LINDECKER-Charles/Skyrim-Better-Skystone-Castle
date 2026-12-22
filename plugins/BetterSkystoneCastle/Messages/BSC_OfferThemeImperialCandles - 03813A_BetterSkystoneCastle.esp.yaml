@@ -1,0 +1,25 @@
+FormKey: 03813A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialCandles
+Description:
+  TargetLanguage: English
+  Value: >-
+    Candles on every table and shelf.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Candlelight
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,32 @@
+FormKey: 021385:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeSelectorMenu
+Description:
+  TargetLanguage: English
+  Value: >-
+    Which theme should the castle follow?
+
+
+    Hall of the Dragon Hunters: %.0f of 20 elements
+
+    Imperial Court: %.0f of 20
+
+    Dwemer Arcanum: %.0f of 20
+Name:
+  TargetLanguage: English
+  Value: Decoration themes
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hall of the Dragon Hunters
+- Text:
+    TargetLanguage: English
+    Value: Imperial Court
+- Text:
+    TargetLanguage: English
+    Value: Dwemer Arcanum
+- Text:
+    TargetLanguage: English
+    Value: Leave

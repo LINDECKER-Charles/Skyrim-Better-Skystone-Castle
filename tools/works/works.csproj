@@ -10,6 +10,8 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="layouts\*.json" LogicalName="%(Filename)%(Extension)" />
+    <!-- One file per decoration theme, read together by Themes.ReadAll. -->
+    <EmbeddedResource Include="layouts\themes\*.json" LogicalName="themes/%(Filename)%(Extension)" />
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <InternalsVisibleTo Include="audit" />
     <InternalsVisibleTo Include="tests" />

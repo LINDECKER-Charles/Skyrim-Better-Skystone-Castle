@@ -1,0 +1,217 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+using static CastleWorks.CastleDecor;
+
+namespace CastleWorks;
+
+/// <summary>Lazz's decoration as the themes use it, and the player's own in <see cref="CastleDecor.HandDecor"/>. Every free piece that
+/// <see cref="CastleDecor"/> tags follows the layer of its group, with what it holds; the layer starts off, so the castle stays bare until
+/// something is bought; the chandeliers and the glows that hang with them follow the fixtures of their zone, which start on. Variant groups
+/// and the lights of a zone are only written when a theme asks for them, but their FormIDs are kept from the start: a theme that changes
+/// never changes the main FormID file.</summary>
+sealed class CastleDecorWriter
+{
+    /// <summary>Rooms of this mod whose navigation meshes may grow to several records.</summary>
+    static readonly string[] MeshedRooms = ["BSC_CollectionHall", "BSC_CraftingWing", "BSC_Showroom", "BSC_VipQuarters"];
+    const int MostMeshes = 4;
+
+    readonly PluginBuilder plugin;
+    readonly ILinkCache cache;
+    readonly ISkyrimModGetter castle;
+    readonly Zones zones;
+    readonly Func<string, string, bool, PlacedObject> marker;
+    readonly IReadOnlyList<Rooms.Hall> halls;
+    readonly IReadOnlyList<Layout.Room> rooms;
+    readonly FormKeyStore keys;
+    readonly Dictionary<string, Cell> cells = new(StringComparer.Ordinal);
+    readonly List<Placed> pieces = new();
+    readonly List<Lamp> lamps = new();
+    readonly Dictionary<Group, FormKey> layers = new();
+    readonly Dictionary<Fixture, FormKey> fixtures = new();
+
+    /// <summary>A classified piece and the cell of the plugin where its copies go.</summary>
+    /// <param name="Ours">A record of this plugin, whose enable parent is set rather than borrowed.</param>
+    public sealed record Placed(CastleDecor.Piece Piece, string Cell, bool Ours)
+    {
+        public FormKey FormKey => Piece.Placed.FormKey;
+        public IPlacedObjectGetter Reference => Piece.Placed;
+    }
+
+    /// <summary>One of Lazz's lights, free, that a theme may relight.</summary>
+    public sealed record Lamp(IPlacedObjectGetter Reference, string Cell, string Zone)
+    {
+        public FormKey FormKey => Reference.FormKey;
+    }
+
+    /// <param name="plugin">The main builder: layers, fixtures and variant copies take FormIDs of the main file.</param>
+    /// <param name="cache">Masters, the plugin and its patches.</param>
+    /// <param name="marker">Places a hidden marker: key, EditorID, starts disabled.</param>
+    /// <param name="halls">Rooms of this mod whose own pieces are classified too.</param>
+    /// <param name="rooms">The rooms of <c>rooms.json</c>, for <see cref="CastleDecor.RoomDecor"/>.</param>
+    public CastleDecorWriter(PluginBuilder plugin, FormKeyStore keys, ILinkCache cache, ISkyrimModGetter castle, Zones zones,
+        Func<string, string, bool, PlacedObject> marker, IReadOnlyList<Rooms.Hall> halls, IReadOnlyList<Layout.Room> rooms)
+    {
+        if (plugin.Theme != null) throw new InvalidOperationException("Lazz's decoration takes FormIDs of the main file");
+        (this.plugin, this.keys, this.cache, this.castle, this.zones, this.marker, this.halls, this.rooms) = (plugin, keys, cache, castle, zones, marker, halls, rooms);
+    }
+
+    /// <summary>Every piece classified, in the order of the classification.</summary>
+    public IReadOnlyList<Placed> Pieces => pieces;
+
+    /// <summary>Lazz's free lights in the cells of the castle.</summary>
+    public IReadOnlyList<Lamp> Lamps => lamps;
+
+    /// <summary>Layers written so far: every group of originals, and the variant groups that a theme carried.</summary>
+    public IReadOnlyDictionary<Group, FormKey> Layers => layers;
+
+    /// <summary>Fixtures written so far: the chandeliers of each zone, and the lights of a zone once a theme relit it.</summary>
+    public IReadOnlyDictionary<Fixture, FormKey> Fixtures => fixtures;
+
+    /// <summary>Groups that exist, originals and variants: a group of a variant exists where the family pieces of its kind stand.</summary>
+    public IReadOnlyList<Group> Groups { get; private set; } = [];
+
+    /// <summary>Pieces that a group holds. A variant group holds the family pieces it stands in for.</summary>
+    public IReadOnlyList<Placed> In(Group group) => pieces.Where(p => p.Piece.Kind.Key == group.Kind && p.Piece.Zone == group.Zone
+        && (group.IsOriginal ? !p.Piece.Kind.IsFixture && p.Piece.Style == group.Style : p.Piece.Family >= 0)).ToList();
+
+    /// <summary>Classifies the castle, then our rooms, and writes the layers of the originals and the fixtures.</summary>
+    public void Write()
+    {
+        var classifier = new Classifier(cache, zones.Of);
+        var glows = new List<Glow>();
+        // The castle's own order of records: a piece's turn picks the base of a variant, as the copies of the kinds for sale did.
+        foreach (var cell in castle.EnumerateMajorRecords<ICellGetter>().Where(c => Cells.Contains(c.EditorID)))
+        {
+            var target = plugin.CellOf(cell.FormKey);
+            cells[cell.EditorID] = target;
+            var own = cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().ToList();
+            var decor = classifier.Castle(cell.EditorID, own, plugin.IsTaken, RoomDecorIn(cell.EditorID, target));
+            pieces.AddRange(decor.Pieces.Select(p => new Placed(p, cell.EditorID, p.Placed.FormKey.ModKey == plugin.ModKey)));
+            glows.AddRange(decor.Glows);
+            foreach (var light in own.Where(p => IsFree(p) && !plugin.IsTaken(p.FormKey) && cache.TryResolve<ILightGetter>(p.Base.FormKey, out _)).OrderBy(p => p.FormKey.ID))
+                lamps.Add(new Lamp(light, cell.EditorID, zones.Of(cell.EditorID, light.Placement.Position)));
+        }
+        foreach (var hall in halls)
+        {
+            var cell = plugin.OwnCell(hall.Cell);
+            cells[hall.Cell] = cell;
+            // What the works placed stays neutral, and so does what something else already shows or hides.
+            var own = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ID < FormKeyStore.First && IsFree(p)).ToList();
+            pieces.AddRange(classifier.OurRoom(hall.Cell, own, hall.OriginIn(cell).Z).Pieces.Select(p => new Placed(p, hall.Cell, true)));
+        }
+        // Last, so that they shift the turn of no other piece.
+        foreach (var (name, ids) in HandDecor.Where(h => cells.ContainsKey(h.Key)))
+        {
+            var own = cells[name].Persistent.Concat(cells[name].Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ModKey == plugin.ModKey).ToDictionary(p => p.FormKey.ID);
+            foreach (uint id in ids.Where(i => !own.ContainsKey(i))) Console.WriteLine($"castle decoration: {id:X6}, named as decoration made by hand in {name}, is gone");
+            // One that something else already shows or hides stays as it is.
+            pieces.AddRange(classifier.Hand(name, own.Values.Where(IsFree).ToList()).Pieces.Select(p => new Placed(p, name, true)));
+        }
+
+        Groups = pieces.Where(p => p.Piece.Group is { }).Select(p => p.Piece.Group.Value)
+            .Concat(pieces.Where(p => p.Piece.Family >= 0).SelectMany(p => p.Piece.Kind.Variants.Select(v => new Group(p.Piece.Kind.Key, v.Key, p.Piece.Zone))))
+            .Distinct().OrderBy(g => g.Name, StringComparer.Ordinal).ToList();
+        Reserve();
+        foreach (var group in Groups.Where(g => g.IsOriginal))
+        {
+            var layer = marker(group.Key, group.EditorId, true).FormKey;
+            layers[group] = layer;
+            foreach (var piece in In(group)) FollowWithHeld(piece, layer);
+        }
+        foreach (var piece in pieces.Where(p => p.Piece.Kind.IsFixture).OrderBy(p => p.Piece.Fixture.Value.Name, StringComparer.Ordinal).ThenBy(p => p.FormKey.ID))
+            FollowWithHeld(piece, Fixture(piece.Piece.Fixture.Value, on: true));
+        foreach (var glow in glows) Follow(glow.Placed, Fixture(glow.Fixture, on: true), ours: false);
+        // A light that hangs with a chandelier, or that a layer holds, is no longer free.
+        var decorated = pieces.SelectMany(p => p.Piece.Held.Prepend(p.Reference)).Select(p => p.FormKey).ToHashSet();
+        lamps.RemoveAll(l => plugin.IsTaken(l.FormKey) || decorated.Contains(l.FormKey));
+
+        var byKind = All.Select(k => (k.Key, Count: pieces.Count(p => p.Piece.Kind == k))).Where(k => k.Count > 0);
+        Console.WriteLine($"castle decoration: {string.Join(", ", byKind.Select(k => $"{k.Key} {k.Count}"))}; {layers.Count} layers, {fixtures.Count} fixtures, {lamps.Count} lights that a theme may relight");
+    }
+
+    /// <summary>The variant group, written the first time a theme carries it: a copy of each family piece of its zone, at the same FormID
+    /// as the style copies of the kinds that were for sale.</summary>
+    public FormKey Variant(Group group)
+    {
+        if (group.IsOriginal) throw new InvalidOperationException($"{group.Name} is a group of originals");
+        if (layers.TryGetValue(group, out var known)) return known;
+        if (!Groups.Contains(group)) throw new InvalidOperationException($"there is no group {group.Name}");
+        var layer = marker(group.Key, group.EditorId, true).FormKey;
+        foreach (var piece in In(group))
+        {
+            var (now, scale) = piece.Piece.Variant(group.Style).Value;
+            plugin.Place(cells[piece.Cell], piece.Piece.VariantKey(group.Style), now, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, scale)
+                .EnableParent = PluginBuilder.Follow(layer);
+        }
+        return layers[group] = layer;
+    }
+
+    /// <summary>The lights of a zone, written the first time a theme relights them: Lazz's lights follow it from then on, and it hides them
+    /// while a relight shows.</summary>
+    /// <param name="lights">Every light of the zone that some theme relights: each of them takes the place of all of them.</param>
+    public FormKey Lights(string zone, IEnumerable<Lamp> lights)
+    {
+        var fixture = new Fixture(FixturePart.Lights, zone);
+        if (fixtures.TryGetValue(fixture, out var known)) return known;
+        var parent = Fixture(fixture, on: true);
+        foreach (var light in lights.OrderBy(l => l.FormKey.ID)) plugin.Borrow(light.FormKey, parent);
+        return parent;
+    }
+
+    /// <summary>The cell of the plugin that a cell of the castle stands for, or a cell of this mod.</summary>
+    public Cell CellOf(string cell)
+    {
+        if (cells.TryGetValue(cell, out var known)) return known;
+        var own = castle.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == cell);
+        return cells[cell] = own != null ? plugin.CellOf(own.FormKey) : plugin.OwnCell(cell);
+    }
+
+    /// <summary>FormIDs that a theme may ask for later: the layer of every group, its variant copies, every fixture of a themed zone, and the
+    /// extra navigation meshes of our rooms. Kept in a fixed order, so that two runs give the same numbers.</summary>
+    void Reserve()
+    {
+        foreach (var group in Groups) keys.Reserve(group.Key);
+        foreach (var piece in pieces.Where(p => p.Piece.Family >= 0).OrderBy(p => p.Piece.Kind.Key, StringComparer.Ordinal).ThenBy(p => p.FormKey.ID))
+            foreach (var variant in piece.Piece.Kind.Variants) keys.Reserve(piece.Piece.VariantKey(variant.Key));
+        foreach (var zone in zones.All.Where(z => z.Themed))
+            foreach (var part in Enum.GetValues<FixturePart>()) keys.Reserve(new Fixture(part, zone.Key).Key);
+        foreach (string room in MeshedRooms)
+            for (int i = 2; i <= MostMeshes; i++) keys.Reserve($"nav:{room}:{i}");
+    }
+
+    FormKey Fixture(Fixture fixture, bool on)
+    {
+        if (!fixtures.TryGetValue(fixture, out var key)) fixtures[fixture] = key = marker(fixture.Key, fixture.EditorId, !on).FormKey;
+        return key;
+    }
+
+    void FollowWithHeld(Placed piece, FormKey parent)
+    {
+        Follow(piece.Reference, parent, piece.Ours);
+        foreach (var held in piece.Piece.Held) Follow(held, parent, held.FormKey.ModKey == plugin.ModKey);
+    }
+
+    void Follow(IPlacedObjectGetter piece, FormKey parent, bool ours)
+    {
+        if (!ours) plugin.Borrow(piece.FormKey, parent);
+        else if (piece is PlacedObject own) own.EnableParent = PluginBuilder.Follow(parent);
+        else throw new InvalidOperationException($"{piece.FormKey} is ours but read only");
+    }
+
+    /// <summary>Pieces that the rooms placed in this cell and that are decoration all the same.</summary>
+    IReadOnlyList<IPlacedObjectGetter> RoomDecorIn(string cell, Cell target)
+    {
+        var placed = target.Persistent.Concat(target.Temporary).OfType<PlacedObject>().ToDictionary(p => p.FormKey);
+        var found = new List<IPlacedObjectGetter>();
+        foreach (var room in rooms.Where(r => r.Cell == cell && RoomDecor.ContainsKey(r.Key)))
+            foreach (var piece in (room.Pieces ?? []).Where(p => IsRoomDecor(room.Key, p.Key)))
+            {
+                var key = keys.Find($"{room.Key}:{piece.Key}") ?? throw new InvalidOperationException($"{room.Key}:{piece.Key} was not placed");
+                found.Add(placed.TryGetValue(key, out var reference) ? reference : throw new InvalidOperationException($"{room.Key}:{piece.Key} is not in {cell}"));
+            }
+        return found;
+    }
+}

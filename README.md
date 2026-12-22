@@ -28,6 +28,7 @@ If he objects, the project complies.
 - **Merchants and services**: general goods, blacksmith, alchemist, spell vendor, books, fence, trainers.
 - **Crafting**: every station in one [wing](docs/CRAFTING-WING.md), with its materials next to it.
 - **Progress**: a castle that starts small. The player pays for each section, hires the merchants and buys the [decorations](docs/CASTLE-WORKS.md).
+- **Decoration themes**: the castle starts bare and is [dressed](docs/CASTLE-WORKS.md#themes) as the Hall of the Dragon Hunters, the Imperial Court or the Dwemer Arcanum, twenty elements each, bought one by one; switch theme at will.
 - **A castle that works**: no room is only there to be looked at. A [household](docs/HOUSEHOLD.md) of 30 people to hire, guests in ten rooms, beds for twenty followers, meals served at
   the table, training, study, expeditions, harvests, a carriage and an envoy for the bounties.
 - **Storage**: one cart that sorts everything into the containers of each room. Each container shows what it holds.

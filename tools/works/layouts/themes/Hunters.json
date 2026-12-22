@@ -1,0 +1,414 @@
+{
+  "key": "Hunters",
+  "number": 1,
+  "title": "Hall of the Dragon Hunters",
+  "text": "Bones, trophies and firelight: the castle of those who hunt dragons.",
+  "dressing": [
+    {"key": "bannerW0", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 8320, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerW1", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 8704, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerW2", "base": "812C43:SkystoneCastle.esp", "at": [6430.3, 9088, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerE0", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 8320, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "bannerE1", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 8704, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "bannerE2", "base": "812C43:SkystoneCastle.esp", "at": [9953.7, 9088, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "shieldW0", "base": "817D55:SkystoneCastle.esp", "at": [6483.1, 8448, 260], "turn": [270, 90, 0], "scale": 1},
+    {"key": "shieldW1", "base": "817D55:SkystoneCastle.esp", "at": [6483.1, 8960, 260], "turn": [270, 90, 0], "scale": 1},
+    {"key": "shieldE0", "base": "817D55:SkystoneCastle.esp", "at": [9900.9, 8448, 260], "turn": [270, 270, 0], "scale": 1},
+    {"key": "shieldE1", "base": "817D55:SkystoneCastle.esp", "at": [9900.9, 8960, 260], "turn": [270, 270, 0], "scale": 1},
+    {"key": "brazierW", "base": "0BD064:Skyrim.esm", "at": [7962, 8049, 64.2], "turn": [0, 0, 0], "scale": 0.9},
+    {"key": "flameW", "base": "0CD823:Skyrim.esm", "at": [7962, 8049, 148.2], "turn": [0, 0, 0], "scale": 0.5},
+    {"key": "brazierE", "base": "0BD064:Skyrim.esm", "at": [8422, 8049, 64.2], "turn": [0, 0, 0], "scale": 0.9},
+    {"key": "flameE", "base": "0CD823:Skyrim.esm", "at": [8422, 8049, 148.2], "turn": [0, 0, 0], "scale": 0.5}
+  ],
+  "elements": [
+    {
+      "key": "Dragon",
+      "title": "The Hanging Dragon",
+      "price": 15000,
+      "text": "The bones of a dragon hang on chains under the vault of the throne room.",
+      "castle": [],
+      "except": [],
+      "replaces": ["Fixture@ThroneNave"],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "dragHead", "cell": "00Skystone", "base": "031D54:Dragonborn.esm", "at": [2369.1, 1749.3, 386.4], "turn": [0, 15, -90], "scale": 0.95},
+        {"key": "dragNeck", "cell": "00Skystone", "base": "031D51:Dragonborn.esm", "at": [2516.4, 1753.1, 423.9], "turn": [0, 15, -90], "scale": 0.95},
+        {"key": "dragTorso", "cell": "00Skystone", "base": "031D57:Dragonborn.esm", "at": [2700, 1755, 440], "turn": [0, 3, -90], "scale": 0.95},
+        {"key": "dragTail1", "cell": "00Skystone", "base": "031D4F:Dragonborn.esm", "at": [2923, 1755, 439.6], "turn": [0, -2, -90], "scale": 0.95},
+        {"key": "dragTail2", "cell": "00Skystone", "base": "031D4E:Dragonborn.esm", "at": [3148.8, 1747.4, 422.8], "turn": [0, -7, -90], "scale": 0.95},
+        {"key": "dragTail3", "cell": "00Skystone", "base": "031D58:Dragonborn.esm", "at": [3372.5, 1742.6, 415.5], "turn": [0, -12, -90], "scale": 0.95},
+        {"key": "dragLegL", "cell": "00Skystone", "base": "031D53:Dragonborn.esm", "at": [2936.8, 1679, 437.7], "turn": [0, 53, -102.6], "scale": 0.95},
+        {"key": "dragLegR", "cell": "00Skystone", "base": "031D52:Dragonborn.esm", "at": [2944.9, 1848.1, 446.9], "turn": [0, 53, -67.7], "scale": 0.95},
+        {"key": "dragWingL", "cell": "00Skystone", "base": "031D56:Dragonborn.esm", "at": [2389.3, 1528.1, 477.7], "turn": [6.01, 2.98, -51.69], "scale": 0.95},
+        {"key": "dragWingR", "cell": "00Skystone", "base": "031D55:Dragonborn.esm", "at": [2394.5, 1999.8, 458.9], "turn": [-6.01, 2.98, -128.31], "scale": 0.95},
+        {"key": "chain0", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2476.8, 1755, 650.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain1", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2714.2, 1755, 732.1], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain2", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3150.2, 1755, 657.1], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain3", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [3444, 1755, 622.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain4", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2272.7, 1546, 692.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain5", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2043.4, 1325.5, 665.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain6", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2272.6, 1981.7, 687.9], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain7", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2043.2, 2202.3, 660.8], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "chain8", "cell": "00Skystone", "base": "02BD92:Skyrim.esm", "at": [2878, 1794, 734.9], "turn": [0, 0, 0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "skull", "base": "0B2456:Skyrim.esm", "at": [0, 34.8, 250], "turn": [0, 0, 180], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "HallBanners",
+      "title": "Banners of House Skystone",
+      "price": 3000,
+      "text": "The red banners and shields of Skystone, and the banners of Jorrvaskr on the piers of the great hall.",
+      "castle": ["Heraldry@#Hall"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "bannerW", "base": "812C43:SkystoneCastle.esp", "at": [-55, 47, 250], "turn": [0, 0, 270], "scale": 0.6},
+        {"key": "bannerE", "base": "812C43:SkystoneCastle.esp", "at": [55, 47, 250], "turn": [0, 0, 270], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "HallRug",
+      "title": "Mead-hall runner",
+      "price": 2500,
+      "text": "The long rug of Dragonsreach down the throne room, and the rugs of the great hall.",
+      "castle": ["Carpets@#Hall"],
+      "except": ["ThroneNave"],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "rug0", "cell": "00Skystone", "base": "0DEDCE:Skyrim.esm", "at": [1738, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rug1", "cell": "00Skystone", "base": "0DEDCE:Skyrim.esm", "at": [1994, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rug2", "cell": "00Skystone", "base": "0DEDCE:Skyrim.esm", "at": [2250, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rug3", "cell": "00Skystone", "base": "0DEDCE:Skyrim.esm", "at": [2506, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rug4", "cell": "00Skystone", "base": "0DEDCE:Skyrim.esm", "at": [2762, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rugW", "cell": "00Skystone", "base": "0DEDCC:Skyrim.esm", "at": [1610, 1754, 1], "turn": [0, 0, 90], "scale": 1},
+        {"key": "rugE", "cell": "00Skystone", "base": "0DEDCD:Skyrim.esm", "at": [2890, 1754, 1], "turn": [0, 0, 90], "scale": 1}
+      ],
+      "sample": [
+        {"key": "rug", "base": "0DEDCE:Skyrim.esm", "at": [0, -130, 0.2], "turn": [0, 0, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "HallLight",
+      "title": "Hearth of Sovngarde",
+      "price": 3000,
+      "text": "Amber firelight in the great hall, as in the halls of Sovngarde.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "0D0E40:Skyrim.esm"},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0CC84E:Skyrim.esm", "radius": 512},
+        {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "0CC84E:Skyrim.esm"}
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.5},
+        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 46], "turn": [0, 0, 0], "scale": 0.3},
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, -130, 90], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Antlers",
+      "title": "Horn chandeliers",
+      "price": 3000,
+      "text": "Chandeliers of horn in every room but the nave.",
+      "castle": ["Chandeliers.Horn@#Hall", "Chandeliers.Horn@PrivateChambers", "Chandeliers.Horn@GuestsWest", "Chandeliers.Horn@GuestsEast", "Chandeliers.Horn@DiningPool", "Chandeliers.Horn@Library", "Chandeliers.Horn@Kitchen", "Chandeliers.Horn@DiningHall", "Chandeliers.Horn@MannequinGallery", "Chandeliers.Horn@Forge", "Chandeliers.Horn@DisplayHall", "Chandeliers.Horn@WarRoom", "Chandeliers.Horn@TalosTemple", "Chandeliers.Horn@GuardHouse", "Chandeliers.Horn@CraftingWing"],
+      "except": ["ThroneNave"],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["024F20:Skyrim.esm"]], "lift": 37}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "horn", "base": "01F249:Skyrim.esm", "at": [-80, -20, 0], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "WingBanners",
+      "title": "Banners of the wings",
+      "price": 3500,
+      "text": "Banners and shields of Skystone in every other hall of the castle.",
+      "castle": ["Heraldry@#Wings"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "shield", "base": "817D55:SkystoneCastle.esp", "at": [0, 40, 220], "turn": [90, 0, 180], "scale": 0.8}
+      ]
+    },
+    {
+      "key": "WingRugs",
+      "title": "Rugs of the wings",
+      "price": 2500,
+      "text": "Rugs of Jorrvaskr and Sovngarde in every room of the wings but the Collection Hall.",
+      "castle": ["Carpets@#Wings"],
+      "except": ["CollectionHall"],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "rug", "base": "0CE659:Skyrim.esm", "at": [0, -132, 0.2], "turn": [0, 0, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "WingLight",
+      "title": "Fires of the wings",
+      "price": 2000,
+      "text": "The same amber fire in every other room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "0D0E40:Skyrim.esm"}
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "lantern", "base": "02D847:Skyrim.esm", "at": [30, -8, 66.1], "turn": [0, 0, 0], "scale": 1.5},
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [30, -8, 125], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Braziers",
+      "title": "Sovngarde braziers",
+      "price": 2000,
+      "text": "Bronze braziers of Sovngarde in the fire pits before the throne and at the apse of the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "brazN", "cell": "00Skystone", "base": "0BD064:Skyrim.esm", "at": [3617, 2130, 15], "turn": [0, 0, 0], "scale": 0.78},
+        {"key": "brazS", "cell": "00Skystone", "base": "0BD064:Skyrim.esm", "at": [3617, 1374, 15], "turn": [0, 0, 0], "scale": 0.78},
+        {"key": "brazHallW", "cell": "BSC_CollectionHall", "base": "0BD064:Skyrim.esm", "at": [7700, 12200, 8192.5], "turn": [0, 0, 0], "scale": 1},
+        {"key": "flameHallW", "cell": "BSC_CollectionHall", "base": "0CD823:Skyrim.esm", "at": [7700, 12200, 8284.5], "turn": [0, 0, 0], "scale": 0.6},
+        {"key": "brazHallE", "cell": "BSC_CollectionHall", "base": "0BD064:Skyrim.esm", "at": [8680, 12200, 8192.5], "turn": [0, 0, 0], "scale": 1},
+        {"key": "flameHallE", "cell": "BSC_CollectionHall", "base": "0CD823:Skyrim.esm", "at": [8680, 12200, 8284.5], "turn": [0, 0, 0], "scale": 0.6}
+      ],
+      "sample": [
+        {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.6},
+        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 55], "turn": [0, 0, 0], "scale": 0.35}
+      ]
+    },
+    {
+      "key": "Shields",
+      "title": "Shields of the Companions",
+      "price": 1500,
+      "text": "Round shields of the Companions between the banners of the entrance corridor.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "shS0", "cell": "00Skystone", "base": "077FEC:Skyrim.esm", "at": [160, 1531, 210], "turn": [0, 0, 90], "scale": 0.8},
+        {"key": "shN0", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [160, 1977, 210], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "shS1", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [940, 1531, 210], "turn": [0, 0, 90], "scale": 0.8},
+        {"key": "shN1", "cell": "00Skystone", "base": "077FEC:Skyrim.esm", "at": [940, 1977, 210], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "shS2", "cell": "00Skystone", "base": "077FEC:Skyrim.esm", "at": [1180, 1531, 210], "turn": [0, 0, 90], "scale": 0.8},
+        {"key": "shN2", "cell": "00Skystone", "base": "077284:Skyrim.esm", "at": [1180, 1977, 210], "turn": [0, 0, 270], "scale": 0.8}
+      ],
+      "sample": [
+        {"key": "shield1", "base": "077FEC:Skyrim.esm", "at": [-50, 45.5, 210], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "shield3", "base": "077284:Skyrim.esm", "at": [50, 45.5, 210], "turn": [0, 0, 270], "scale": 0.8}
+      ]
+    },
+    {
+      "key": "Trophies",
+      "title": "Trophies and hunting scenes",
+      "price": 3000,
+      "text": "Skulls, maps, arms and armour on the walls, and paintings of the wild in their frames.",
+      "castle": ["Paintings.Common@*", "Paintings.Wilderness@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "painting", "base": "72E820:SkystoneCastle.esp", "at": [0, 45.8, 200], "turn": [0, 180, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "Altar",
+      "title": "Altar of the Dragon Priests",
+      "price": 4500,
+      "text": "The altar of the dragon priests, with its masks, in the apse of the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "altar", "cell": "BSC_CollectionHall", "base": "081D63:Skyrim.esm", "at": [8192, 12560, 8192.5], "turn": [0, 0, 180], "scale": 1}
+      ],
+      "sample": [
+        {"key": "altar", "base": "081D63:Skyrim.esm", "at": [0, -140, 0], "turn": [0, 0, 180], "scale": 0.3}
+      ]
+    },
+    {
+      "key": "Sentinels",
+      "title": "Dragon sentinels",
+      "price": 5000,
+      "text": "Two stone dragons guard the way to the altar of the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "sentW", "cell": "BSC_CollectionHall", "base": "039DF9:Skyrim.esm", "at": [7800, 11520, 8192.5], "turn": [0, 0, 270], "scale": 1},
+        {"key": "sentE", "cell": "BSC_CollectionHall", "base": "039DF9:Skyrim.esm", "at": [8576, 11520, 8192.5], "turn": [0, 0, 90], "scale": 1}
+      ],
+      "sample": [
+        {"key": "sentW", "base": "039DF9:Skyrim.esm", "at": [-55, -140, 0], "turn": [0, 0, 0], "scale": 0.3},
+        {"key": "sentE", "base": "039DF9:Skyrim.esm", "at": [55, -140, 0], "turn": [0, 0, 0], "scale": 0.3}
+      ]
+    },
+    {
+      "key": "Drapery",
+      "title": "Sovngarde draperies",
+      "price": 2500,
+      "text": "Swags of Sovngarde cloth in the arches of the throne room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "drS0", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [2092, 1120, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drN0", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [2092, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drS1", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [2604, 1120, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drN1", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [2604, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drS2", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3116, 1120, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drN2", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3116, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drS3", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3628, 1120, 352.4], "turn": [0, 0, 90], "scale": 0.44},
+        {"key": "drN3", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3628, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44}
+      ],
+      "sample": [
+        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 343.3], "turn": [0, 0, 90], "scale": 0.16}
+      ]
+    },
+    {
+      "key": "Lodge",
+      "title": "Hunting lodge walls",
+      "price": 2500,
+      "text": "Mounted heads of elk, bear, sabre cat, wolf and goat above the beds of the guests and of the followers.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "gw0", "cell": "00SkystoneDining", "base": "0DD9E0:Skyrim.esm", "at": [-2332, -2133, 215], "turn": [0, 0, 0], "scale": 1},
+        {"key": "gw1", "cell": "00SkystoneDining", "base": "0D9282:Skyrim.esm", "at": [-1820, -2133, 230], "turn": [0, 0, 0], "scale": 1},
+        {"key": "gw2", "cell": "00SkystoneDining", "base": "0D928D:Skyrim.esm", "at": [-3034.5, -2836, 230], "turn": [0, 0, 270], "scale": 1},
+        {"key": "gw3", "cell": "00SkystoneDining", "base": "0D9288:Skyrim.esm", "at": [-2332, -3538.5, 230], "turn": [0, 0, 180], "scale": 1},
+        {"key": "gw4", "cell": "00SkystoneDining", "base": "0D9276:Skyrim.esm", "at": [-1820, -3538.5, 230], "turn": [0, 0, 180], "scale": 1},
+        {"key": "ge0", "cell": "00SkystoneDining", "base": "0D9282:Skyrim.esm", "at": [2334, -2133, 230], "turn": [0, 0, 0], "scale": 1},
+        {"key": "ge1", "cell": "00SkystoneDining", "base": "0D9282:Skyrim.esm", "at": [1822, -2133, 230], "turn": [0, 0, 0], "scale": 1},
+        {"key": "ge2", "cell": "00SkystoneDining", "base": "0D928D:Skyrim.esm", "at": [3036.5, -2836, 230], "turn": [0, 0, 90], "scale": 1},
+        {"key": "ge3", "cell": "00SkystoneDining", "base": "0D9288:Skyrim.esm", "at": [2334, -3538.5, 230], "turn": [0, 0, 180], "scale": 1},
+        {"key": "ge4", "cell": "00SkystoneDining", "base": "0D9276:Skyrim.esm", "at": [1822, -3538.5, 230], "turn": [0, 0, 180], "scale": 1},
+        {"key": "vip0", "cell": "BSC_VipQuarters", "base": "0D9282:Skyrim.esm", "at": [6692, 8927, 250], "turn": [0, 0, 0], "scale": 1},
+        {"key": "vip1", "cell": "BSC_VipQuarters", "base": "0D9288:Skyrim.esm", "at": [9692, 8927, 250], "turn": [0, 0, 0], "scale": 1},
+        {"key": "vip2", "cell": "BSC_VipQuarters", "base": "0D928D:Skyrim.esm", "at": [6692, 7969, 250], "turn": [0, 0, 180], "scale": 1},
+        {"key": "vip3", "cell": "BSC_VipQuarters", "base": "0D9276:Skyrim.esm", "at": [9692, 7969, 250], "turn": [0, 0, 180], "scale": 1}
+      ],
+      "sample": [
+        {"key": "elk", "base": "0DD9E0:Skyrim.esm", "at": [0, 45.4, 230], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Feast",
+      "title": "Feast of the Companions",
+      "price": 2000,
+      "text": "Silver, tankards, bread and meat on every table.",
+      "castle": ["Tableware@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "plate", "base": "144DED:SkystoneCastle.esp", "at": [-25, -8, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "roll", "base": "83B5ED:SkystoneCastle.esp", "at": [-25, -8, 67.6], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Candles",
+      "title": "Horn candles",
+      "price": 1000,
+      "text": "Candles on every table and shelf.",
+      "castle": ["Candles@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "stickW", "base": "086015:Skyrim.esm", "at": [-30, -5, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "stickE", "base": "086015:Skyrim.esm", "at": [30, -5, 63.6], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Library",
+      "title": "Skald's library",
+      "price": 1500,
+      "text": "Books and scrolls on every shelf.",
+      "castle": ["Books@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [0, -2, 48.2], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Cellar",
+      "title": "Mead cellar",
+      "price": 1000,
+      "text": "Mead, wine and potions in every cellar and cupboard.",
+      "castle": ["Bottles@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "mead0", "base": "2E1923:SkystoneCastle.esp", "at": [-32, -6, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "mead1", "base": "2E1923:SkystoneCastle.esp", "at": [-24, 2, 63.6], "turn": [0, 0, 0], "scale": 1},
+        {"key": "mead2", "base": "2E1923:SkystoneCastle.esp", "at": [-36, 4, 63.6], "turn": [0, 0, 0], "scale": 1}
+      ]
+    },
+    {
+      "key": "Greenery",
+      "title": "Hearth greenery",
+      "price": 1500,
+      "text": "Plants, pots and ivy in every room.",
+      "castle": ["Plants@*", "Pottery@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "planter", "base": "A0416D:SkystoneCastle.esp", "at": [-28, -10, 63.6], "turn": [0, 0, 0], "scale": 0.35}
+      ]
+    }
+  ]
+}

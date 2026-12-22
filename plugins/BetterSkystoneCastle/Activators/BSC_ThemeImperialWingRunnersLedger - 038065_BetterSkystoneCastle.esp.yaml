@@ -1,0 +1,13 @@
+FormKey: 038065:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialWingRunnersLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Crimson runners of the wings
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

@@ -1,0 +1,25 @@
+FormKey: 038008:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialCourt
+Description:
+  TargetLanguage: English
+  Value: >-
+    Three great chandeliers, a canopy of Imperial banners under the vault, and two marble Dibellas at the throne.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Court of the Divines
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

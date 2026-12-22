@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The states of the decoration themes, compiled from the scenery's own file: the audit judges them as the scenery and the navigation
+       meshes do. A library of its own, visible to the audit only, so that the tests, which see the scenery's, never meet the type twice. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>CastleScenery</RootNamespace>
+    <AssemblyName>audit.states</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- NU1701, NU1903: packages pulled in by Mutagen. The tool only reads local plugins. -->
+    <NoWarn>NU1701;NU1903</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\scenery\ThemeStates.cs" Link="ThemeStates.cs" />
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
+    <InternalsVisibleTo Include="audit" />
+  </ItemGroup>
+</Project>

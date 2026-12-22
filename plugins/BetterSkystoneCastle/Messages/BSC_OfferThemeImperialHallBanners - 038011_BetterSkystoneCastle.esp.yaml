@@ -1,0 +1,25 @@
+FormKey: 038011:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialHallBanners
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Imperial dragon in red and gold, on every wall and pier of the great hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Banners of Solitude
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

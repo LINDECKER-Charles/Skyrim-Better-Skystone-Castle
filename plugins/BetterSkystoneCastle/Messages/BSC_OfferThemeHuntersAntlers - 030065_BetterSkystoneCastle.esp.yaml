@@ -1,0 +1,25 @@
+FormKey: 030065:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersAntlers
+Description:
+  TargetLanguage: English
+  Value: >-
+    Chandeliers of horn in every room but the nave.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Horn chandeliers
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -47,6 +47,9 @@ EndFunction
 Function SetToggleOptionValue(Int a_option, Bool a_checked, Bool a_noUpdate = False)
 EndFunction
 
+Function SetTextOptionValue(Int a_option, String a_value, Bool a_noUpdate = False)
+EndFunction
+
 Function SetCursorFillMode(Int a_fillMode)
 EndFunction
 

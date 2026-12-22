@@ -12,11 +12,13 @@ sealed class PluginSet : IDisposable
     const string MainName = "BetterSkystoneCastle";
     const string CastleName = "SkystoneCastle";
 
-    public PluginSet(IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> ours, ScriptSources sources)
+    /// <param name="keys">The FormIDs that the works handed out; null when the audit is not given them.</param>
+    public PluginSet(IReadOnlyList<ISkyrimModGetter> masters, IReadOnlyList<ISkyrimModGetter> ours, ScriptSources sources, KeyFiles keys = null)
     {
         Masters = masters;
         Ours = ours;
         Sources = sources;
+        Keys = keys;
         Main = ours.SingleOrDefault(m => m.ModKey.Name == MainName) ?? throw new InvalidOperationException($"{MainName}.esp is missing");
         Castle = masters.SingleOrDefault(m => m.ModKey.Name == CastleName) ?? throw new InvalidOperationException($"{CastleName}.esp is missing");
         Links = masters.Concat(ours).ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
@@ -29,6 +31,9 @@ sealed class PluginSet : IDisposable
     public ISkyrimModGetter Main { get; }
     public ISkyrimModGetter Castle { get; }
     public ScriptSources Sources { get; }
+
+    /// <summary>The FormIDs that the works handed out, or null.</summary>
+    public KeyFiles Keys { get; }
     public ILinkCache Links { get; }
 
     /// <summary>Records of the main plugin.</summary>
@@ -37,7 +42,8 @@ sealed class PluginSet : IDisposable
     /// <summary>References of the main plugin, by the reference that shows or hides them.</summary>
     public ILookup<FormKey, IPlacedObjectGetter> Followers { get; }
 
-    public static PluginSet Load(string folder, string scripts)
+    /// <param name="keys">Main file of the FormIDs of the works, or null.</param>
+    public static PluginSet Load(string folder, string scripts, string keys = null)
     {
         var mods = new Dictionary<ModKey, ISkyrimModGetter>();
         try
@@ -48,7 +54,7 @@ sealed class PluginSet : IDisposable
                 mods[key] = IsOurs(key) ? SkyrimMod.CreateFromBinary(file, SkyrimRelease.SkyrimSE) : SkyrimMod.CreateFromBinaryOverlay(file, SkyrimRelease.SkyrimSE);
             }
             var ordered = LoadOrder(mods);
-            return new(ordered.Where(m => !IsOurs(m.ModKey)).ToList(), ordered.Where(m => IsOurs(m.ModKey)).ToList(), new ScriptSources(scripts));
+            return new(ordered.Where(m => !IsOurs(m.ModKey)).ToList(), ordered.Where(m => IsOurs(m.ModKey)).ToList(), new ScriptSources(scripts), keys == null ? null : KeyFiles.Load(keys));
         }
         catch
         {

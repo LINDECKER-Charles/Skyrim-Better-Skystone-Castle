@@ -45,9 +45,9 @@ sealed class PluginBuilder
     readonly Dictionary<FormKey, Cell> cells;
     readonly FormKey allFree;
     readonly FormKey tooPoor;
-    readonly Dictionary<FormKey, int> hidden = new();
-    readonly Dictionary<string, FormKey> owned = new();
-    readonly Dictionary<string, FormKey> statics = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<FormKey, int> hidden;
+    readonly Dictionary<string, FormKey> owned;
+    readonly Dictionary<string, FormKey> statics;
     readonly HashSet<FormKey> taken;
 
     public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters)
@@ -57,11 +57,31 @@ sealed class PluginBuilder
         this.masters = masters;
         cells = mod.EnumerateMajorRecords<ICell>().ToDictionary(c => c.FormKey, c => (Cell)c);
         taken = cells.Values.SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(p => p.FormKey).Where(k => k.ModKey != mod.ModKey).ToHashSet();
+        hidden = new();
+        owned = new();
+        statics = new(StringComparer.OrdinalIgnoreCase);
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
+    /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
+    PluginBuilder(PluginBuilder main, FormKeyStore scope)
+    {
+        (mod, masters, cells, taken, hidden, owned, statics, allFree, tooPoor) =
+            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.allFree, main.tooPoor);
+        keys = scope;
+    }
+
+    /// <summary>The builder of a decoration theme: every record it makes gets its FormID in the block of the theme, under the prefix
+    /// <c>theme:&lt;Key&gt;:</c> (<see cref="FormKeyStore.For"/>). Everything else is shared with this builder.</summary>
+    public PluginBuilder For(string theme, int number) => new(this, keys.For(theme, number));
+
+    /// <summary>Theme of this builder's scope, or null for the main one.</summary>
+    public string Theme => keys.Theme;
+
     public FormKey AllFree => allFree;
+
+    public ModKey ModKey => mod.ModKey;
 
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
 
@@ -108,11 +128,21 @@ sealed class PluginBuilder
         return record;
     }
 
-    public FormKey Global(string name, string editorId)
+    public FormKey Global(string name, string editorId, short value = 0)
     {
-        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = 0 };
+        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
         mod.Globals.Add(global);
         return global.FormKey;
+    }
+
+    /// <summary>A list that a script reads: what may grow from one version to the next goes into one, never into an array property, which a
+    /// save keeps as it was.</summary>
+    public FormKey FormList(string name, string editorId, IEnumerable<FormKey> items)
+    {
+        var list = new FormList(keys["flst:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId };
+        foreach (var item in items) list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
+        mod.FormLists.Add(list);
+        return list.FormKey;
     }
 
     public FormKey Message(string editorId, string text, string title = null, params string[] buttons)
@@ -179,9 +209,14 @@ sealed class PluginBuilder
 
     /// <param name="persistent">Needed by what a script property or an enable parent points to, and by everything placed outside.</param>
     public PlacedObject Place(Cell cell, string name, FormKey piece, P3Float position, P3Float rotation, float scale = 1,
+        string editorId = null, bool persistent = false, bool disabled = false) =>
+        Place(cell, keys[name], piece, position, rotation, scale, editorId, persistent, disabled);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
+    public PlacedObject Place(Cell cell, FormKey key, FormKey piece, P3Float position, P3Float rotation, float scale = 1,
         string editorId = null, bool persistent = false, bool disabled = false)
     {
-        var placed = new PlacedObject(keys[name], SkyrimRelease.SkyrimSE)
+        var placed = new PlacedObject(key, SkyrimRelease.SkyrimSE)
         {
             EditorID = editorId, Placement = new Placement { Position = position, Rotation = rotation },
         };
@@ -202,14 +237,20 @@ sealed class PluginBuilder
         return placed;
     }
 
-    /// Object of the masters, or a mesh that none of them uses as mere scenery.
-    FormKey BaseOf(Layout.Piece piece)
+    /// <summary>Object of the masters, or a mesh that none of them uses as mere scenery. A mesh becomes one static per scope: a theme never
+    /// leans on a record of another one, so each can change alone.</summary>
+    public FormKey BaseOf(Layout.Piece piece)
     {
-        if (!piece.Base.EndsWith(".nif", StringComparison.OrdinalIgnoreCase)) return piece.Object;
-        if (statics.TryGetValue(piece.Base, out var known)) return known;
+        if (!IsMesh(piece.Base)) return piece.Object;
+        string scoped = keys.Prefix + piece.Base;
+        if (statics.TryGetValue(scoped, out var known)) return known;
         string name = Path.GetFileNameWithoutExtension(piece.Base);
-        return statics[piece.Base] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_" + name, Model = new Model { File = piece.Base } }).FormKey;
+        string editorId = "BSC_Static_" + (keys.Theme is { } theme ? theme + "_" : "") + name;
+        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base } }).FormKey;
     }
+
+    /// <summary>True for the path of a model rather than a FormKey.</summary>
+    public static bool IsMesh(string piece) => piece.EndsWith(".nif", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Two doors that lead to one another, each with the point where the player arrives in front of it.</summary>
     public static void Connect(PlacedObject one, (P3Float At, float Turn) inFrontOfOne, PlacedObject other, (P3Float At, float Turn) inFrontOfOther)
@@ -226,11 +267,16 @@ sealed class PluginBuilder
     }
 
     /// <summary>Invisible reference that only carries a script or an enable state. They stand in rows, west of the rooms.</summary>
-    public PlacedObject PlaceHidden(Cell cell, P3Float origin, string name, string editorId, bool disabled = false)
+    public PlacedObject PlaceHidden(Cell cell, P3Float origin, string name, string editorId, bool disabled = false) =>
+        PlaceHidden(cell, origin, keys[name], editorId, disabled);
+
+    /// <inheritdoc cref="PlaceHidden(Cell, P3Float, string, string, bool)"/>
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
+    public PlacedObject PlaceHidden(Cell cell, P3Float origin, FormKey key, string editorId, bool disabled = false)
     {
         int index = hidden[cell.FormKey] = hidden.GetValueOrDefault(cell.FormKey, -1) + 1;
         var at = origin + new P3Float(-2400 - 64 * (index % 8), 64 * (index / 8), 0);
-        return Place(cell, name, Marker, at, default, 1, editorId, true, disabled);
+        return Place(cell, key, Marker, at, default, 1, editorId, true, disabled);
     }
 
     /// <summary>Someone new, hidden until a script shows them.</summary>

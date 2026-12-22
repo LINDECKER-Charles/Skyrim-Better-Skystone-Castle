@@ -1,0 +1,25 @@
+FormKey: 03810D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialStatuary
+Description:
+  TargetLanguage: English
+  Value: >-
+    Marble statues of Dibella and Mara in the Collection Hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Statuary of the Eight
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,13 @@
+FormKey: 038009:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialCourtLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Court of the Divines
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

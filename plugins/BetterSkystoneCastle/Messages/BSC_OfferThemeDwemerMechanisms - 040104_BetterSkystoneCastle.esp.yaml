@@ -1,0 +1,25 @@
+FormKey: 040104:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerMechanisms
+Description:
+  TargetLanguage: English
+  Value: >-
+    Gear assemblies in place of the paintings of the throne room and the dining hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Wall mechanisms
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

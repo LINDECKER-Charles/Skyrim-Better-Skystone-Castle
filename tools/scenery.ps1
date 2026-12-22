@@ -15,9 +15,20 @@
 .PARAMETER Skip
     Leave this cell out, by EditorID.
 
+.PARAMETER ThemesOnly
+    Judges only the pieces that an element of the decoration themes shows: its own, and those of the layers it carries. The others are
+    read, as what holds them, but not judged; nor are the doors sealed. For a room whose own models do not all have a line yet.
+
+.PARAMETER Dump
+    Folder where to write, instead of checking, what -State shows in each cell: one JSON file per cell, for the renders.
+
+.PARAMETER State
+    The state of the decoration themes that -Dump writes: NewGame, Bare, AsBuilt, Theme1..Theme3, Alone:<n>:<Element> or
+    Owned:<n>:<Element1>,<Element2>...
+
 .PARAMETER Sheet
     Text file with one model per line (meshes\...). Draws them from their six sides instead of checking the rooms: this is how a model is looked at
-    before it gets its line in tools/scenery/models.json.
+    before it gets its line in tools/scenery/models.json, or in a file of tools/scenery/models/.
 
 .PARAMETER Picture
     Where to write that drawing, a PNG file.
@@ -34,6 +45,12 @@
     tools/scenery.ps1 -Cell BSC_CraftingWing
 
 .EXAMPLE
+    tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly
+
+.EXAMPLE
+    tools/scenery.ps1 -Cell 00Skystone -Dump work/dump/Theme2 -State Theme2
+
+.EXAMPLE
     tools/scenery.ps1 -Sheet work/models.txt -Picture work/models.png
 
 .EXAMPLE
@@ -42,8 +59,11 @@
 [CmdletBinding(DefaultParameterSetName = 'Check')]
 param(
     [string] $DataPath,
-    [Parameter(ParameterSetName = 'Check')] [string] $Cell = '*',
-    [Parameter(ParameterSetName = 'Check')] [string] $Skip = '-',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Cell = '*',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Skip = '-',
+    [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $State,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
@@ -69,5 +89,9 @@ $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object {
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
-else { & dotnet $program check $data $Cell $Skip @masters @ours '--versions' @versions }
+elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }
+else {
+    $options = @(if ($ThemesOnly) { '--themes-only' })
+    & dotnet $program check $data $Cell $Skip @options @masters @ours '--versions' @versions
+}
 exit $LASTEXITCODE

@@ -13,6 +13,7 @@ static class SceneryProgram
             return args[0] switch
             {
                 "check" => Check(args[1], args[2], args[3], args[4..]),
+                "dump" => DumpState(args[1], args[2], args[3], args[4], args[5], args[6..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
@@ -25,33 +26,54 @@ static class SceneryProgram
         }
     }
 
-    /// check <folder of our built files> <one cell, or * for all> <cell to leave out, or -> <plugins in load order, ours last>
+    /// check <folder of our built files> <one cell, or * for all> <cell to leave out, or -> [--themes-only] <plugins in load order, ours last>
     /// [--versions <other copies of the masters>]
     static int Check(string ours, string only, string skipped, string[] args)
     {
-        var (plugins, versions) = SplitVersions(args);
+        bool themesOnly = args.FirstOrDefault() == "--themes-only";
+        var (plugins, versions) = SplitVersions(themesOnly ? args[1..] : args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
         var layers = CollisionLayers.Read(mods);
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
-        int problems = 0;
+        var budget = new Budget();
+        var found = ThemeCoverage.Problems(reader, mods.Single(m => m.ModKey.Name == SceneReader.MainName)).ToList();
+        foreach (var problem in found) Console.WriteLine($"PROBLEM themes: {problem}");
+        int problems = found.Count;
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
-            // As a new game shows it, then with everything bought, in each style.
-            var known = new HashSet<string>();
-            var found = new HashSet<string>();
-            var rooms = Enumerable.Range(0, reader.Styles).Select(s => (int?)s).Prepend(null).Select(s => reader.Read(cell, s, withBoxes: true)).ToList();
-            var arrivals = reader.Arrivals(cell);
-            found.UnionWith(ReachCheck.Problems(rooms[0], rooms[1], arrivals, layers));
-            found.UnionWith(new SealCheck(rooms[1], new ReachCheck(rooms[1], layers: layers).Standing(arrivals)).Problems());
-            var accepted = new PlacementCheck(rooms[1], reviews).Accepted(rooms.Skip(2).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position));
-            foreach (var pieces in rooms) found.UnionWith(new PlacementCheck(pieces, reviews).Problems(known, accepted));
-            foreach (var problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
-            Console.WriteLine($"{cell}: {known.Count} pieces of ours, {rooms[1].Count(p => p.IsOurs && p.IsBox)} boxes of ours, {found.Count} problem(s)");
-            problems += found.Count;
+            var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null);
+            var cellProblems = judge.Problems();
+            foreach (var problem in cellProblems) Console.WriteLine($"PROBLEM {cell}: {problem}");
+            Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, {cellProblems.Count} problem(s)");
+            problems += cellProblems.Count;
+            if (!themesOnly) judge.Count(budget);
+        }
+        if (reader.Themes.HasThemes && !themesOnly)
+        {
+            foreach (var theme in reader.Themes.Themes) budget.Set(theme.Number, reader.Followers(theme.Showroom).Count, reader.Followers(theme.Showroom).Count(r => reader.BaseOf(r) is ILightGetter));
+            foreach (var line in budget.Lines) Console.WriteLine(line);
+            foreach (var problem in budget.Problems) Console.WriteLine($"PROBLEM {problem}");
+            problems += budget.Problems.Count;
         }
         Console.WriteLine($"scenery: {problems} problem(s)");
         return problems == 0 ? 0 : 1;
+    }
+
+    /// dump <folder of our built files> <one cell, or * for all> <cell to leave out, or -> <folder to write> <state> <plugins in load order, ours last>
+    /// [--versions <other copies of the masters>]: what the state shows, one file per cell
+    static int DumpState(string ours, string only, string skipped, string folder, string state, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var shown = ThemeState.Parse(state);
+        if (!reader.Themes.HasThemes && shown is not (ThemeState.NewGame or ThemeState.Bare or ThemeState.AsBuilt))
+            throw new InvalidOperationException($"the plugin has no decoration themes: {shown} cannot be shown");
+        _ = reader.Themes.Of(shown); // An unknown theme or element fails here, before anything is written.
+        foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
+            Console.WriteLine($"{cell}: {Dump.Write(reader, cell, shown, folder)}");
+        return 0;
     }
 
     /// textures <plugins in load order, ours last> [--versions <other copies of the masters>]: the alternate textures of our records name the

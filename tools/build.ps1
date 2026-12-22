@@ -121,7 +121,44 @@ function Build-Containers {
     Write-Host "Built the generated models and textures into $data"
 }
 
+# Spriggit keeps no next FormID, and Mutagen then gives the highest record + 1: past the controller, among the FormIDs that scripts look
+# up (0x0F0000 and up), where the Creation Kit would make its records. The plugin gets the works' value instead, as FormKeyStore.NextFormID
+# computes it: past the blocks of the themes, and past every key below the looked-up ones. The audit's rule 13 checks the result.
+function Set-NextFormId {
+    $plugin = Join-Path $data 'BetterSkystoneCastle.esp'
+    $works = Join-Path $layout.Root 'tools\works'
+    $files = @(@(Join-Path $works 'formkeys.json') + @(Get-ChildItem -LiteralPath (Join-Path $works 'formkeys') -Filter '*.json' -File -ErrorAction SilentlyContinue |
+                ForEach-Object { $_.FullName }) | Where-Object { Test-Path -LiteralPath $_ })
+    if (-not (Test-Path -LiteralPath $plugin) -or $files.Count -eq 0) { return }
+
+    $themesEnd = 0x048000
+    $lookedUp = 0x0F0000
+    $highest = 0
+    foreach ($file in $files) {
+        $keys = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($id in $keys.PSObject.Properties | ForEach-Object { $_.Value }) {
+            if ($id -lt $lookedUp -and $id -gt $highest) { $highest = $id }
+        }
+    }
+    $next = [Math]::Max($themesEnd, $highest + 1)
+
+    # The TES4 record header (24 bytes), then HEDR: its type and size (6), the version (4), the number of records (4), the next FormID (4).
+    $stream = [IO.File]::Open($plugin, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite)
+    try {
+        $head = New-Object byte[] 42
+        $read = $stream.Read($head, 0, $head.Length)
+        if ($read -ne $head.Length -or [Text.Encoding]::ASCII.GetString($head, 0, 4) -ne 'TES4' -or [Text.Encoding]::ASCII.GetString($head, 24, 4) -ne 'HEDR') {
+            throw "$plugin does not start with a TES4 header and its HEDR."
+        }
+        $stream.Position = 38
+        $stream.Write([BitConverter]::GetBytes([uint32]$next), 0, 4)
+    }
+    finally { $stream.Dispose() }
+    Write-Host ('{0}: next FormID {1:X6}' -f (Split-Path -Leaf $plugin), $next)
+}
+
 Build-Plugins
+Set-NextFormId
 Build-Scripts
 if (-not $WithoutContainers) { Build-Containers }
 Write-Host 'build: done.'

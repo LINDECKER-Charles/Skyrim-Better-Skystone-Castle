@@ -1,0 +1,414 @@
+{
+  "key": "Dwemer",
+  "number": 3,
+  "title": "Dwemer Arcanum",
+  "text": "Brass, steam and blue light: the castle as a workshop of the Deep Elves.",
+  "dressing": [
+    {"key": "bannerW0", "base": "01ED69:Skyrim.esm", "at": [6430.3, 8320, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerW1", "base": "01ED66:Skyrim.esm", "at": [6430.3, 8704, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerW2", "base": "01ED69:Skyrim.esm", "at": [6430.3, 9088, 350], "turn": [0, 0, 180], "scale": 0.75},
+    {"key": "bannerE0", "base": "01ED69:Skyrim.esm", "at": [9953.7, 8320, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "bannerE1", "base": "01ED66:Skyrim.esm", "at": [9953.7, 8704, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "bannerE2", "base": "01ED69:Skyrim.esm", "at": [9953.7, 9088, 350], "turn": [0, 0, 0], "scale": 0.75},
+    {"key": "brazierW", "base": "02652C:Dragonborn.esm", "at": [7962, 8049, 32.2], "turn": [0, 0, 180], "scale": 0.6},
+    {"key": "brazierE", "base": "02652C:Dragonborn.esm", "at": [8422, 8049, 32.2], "turn": [0, 0, 180], "scale": 0.6}
+  ],
+  "elements": [
+    {
+      "key": "Gear",
+      "title": "The Great Gear",
+      "price": 15000,
+      "text": "A brass gear as wide as the nave hangs under the vault, with Dwemer lamps around it.",
+      "castle": [],
+      "except": [],
+      "replaces": ["Fixture@ThroneNave"],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "gear", "cell": "00Skystone", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [2604, 1754, 548], "turn": [0, 0, 0], "scale": 0.85},
+        {"key": "rod0", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2787.8, 1937.8, 187], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "rod1", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2420.2, 1937.8, 187], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "rod2", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2420.2, 1570.2, 187], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "rod3", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2787.8, 1570.2, 187], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "dch0", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [2040, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "dch1", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3168, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "hub", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "rod4", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2604, 1754, 132], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "ring0", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2934, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring1", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 2084, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring2", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2274, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring3", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1424, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "dch2", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [1650, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "dch3", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3560, 1754, 372], "turn": [0, 0, 0], "scale": 0.7}
+      ],
+      "sample": [
+        {"key": "wheel", "base": "01F7D1:Skyrim.esm", "at": [0, 52.16, 160], "turn": [0, 0, 0], "scale": 0.8},
+        {"key": "lampW", "base": "0E72C8:Skyrim.esm", "at": [-85, -130, 0.4], "turn": [0, 0, 0], "scale": 0.6},
+        {"key": "lampE", "base": "0E72C8:Skyrim.esm", "at": [85, -130, 0.4], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "HallBanners",
+      "title": "Brass banners of the great hall",
+      "price": 3000,
+      "text": "Banners of the Deep Elves on the walls of the great hall.",
+      "castle": ["Heraldry.Posts@#Hall"],
+      "except": [],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Heraldry", "zones": "#Hall", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "bannerW", "base": "01ED69:Skyrim.esm", "at": [-55, 47, 220], "turn": [0, 0, 270], "scale": 0.6},
+        {"key": "bannerE", "base": "01ED69:Skyrim.esm", "at": [55, 47, 220], "turn": [0, 0, 270], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "HallRunner",
+      "title": "Brass runner of the great hall",
+      "price": 2000,
+      "text": "A runner of brass plates down the throne room, and blue rugs in the great hall.",
+      "castle": ["Carpets.Blue@#Hall"],
+      "except": ["ThroneNave"],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "dr0", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1530, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr1", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [1786, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr2", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2042, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr3", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2298, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr4", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2554, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr5", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [2810, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "dr6", "cell": "00Skystone", "base": "01ED36:Skyrim.esm", "at": [3066, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "drW", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [1274, 1754, 1], "turn": [0, 0, 90], "scale": 1.0},
+        {"key": "drE", "cell": "00Skystone", "base": "01ED39:Skyrim.esm", "at": [3322, 1754, 1], "turn": [0, 0, 270], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "runner", "base": "01ED36:Skyrim.esm", "at": [0, -130, 0.2], "turn": [0, 0, 90], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "HallLight",
+      "title": "Aetherial glow",
+      "price": 3000,
+      "text": "Steady brass-warm light, and cyan fire on the piers of the throne room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "077761:Skyrim.esm"},
+        {"refs": ["4EC280:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp"], "to": "0B9E2A:Skyrim.esm", "radius": 256},
+        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "075D7B:Skyrim.esm", "radius": 512},
+        {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "0CC850:Skyrim.esm"}
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "lantern", "base": "0E72C8:Skyrim.esm", "at": [0, -130, 0.6], "turn": [0, 0, 0], "scale": 0.8},
+        {"key": "light", "base": "0B9E2A:Skyrim.esm", "at": [0, -130, 100], "turn": [0, 0, 0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Lamps",
+      "title": "Dwemer lamps",
+      "price": 4500,
+      "text": "Brass lamps of the Dwemer in every room but the nave, the guardhouse and the Collection Hall.",
+      "castle": [],
+      "except": ["ThroneNave", "GuardHouse", "CollectionHall"],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Chandeliers", "zones": "*", "families": [["0E769A:Skyrim.esm"]], "heights": {"0E769A:Skyrim.esm": 386}}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "lanternW", "base": "0E72C8:Skyrim.esm", "at": [-55, -15, 63.8], "turn": [0, 0, 0], "scale": 0.3},
+        {"key": "lanternE", "base": "0E72C8:Skyrim.esm", "at": [55, -15, 63.8], "turn": [0, 0, 0], "scale": 0.3}
+      ]
+    },
+    {
+      "key": "WingBanners",
+      "title": "Brass banners of the wings",
+      "price": 3000,
+      "text": "Banners of the Deep Elves on every other wall.",
+      "castle": ["Heraldry.Posts@#Wings"],
+      "except": [],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Heraldry", "zones": "#Wings", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "bannerW", "base": "01ED66:Skyrim.esm", "at": [-55, 47, 220], "turn": [0, 0, 270], "scale": 0.6},
+        {"key": "bannerE", "base": "01ED66:Skyrim.esm", "at": [55, 47, 220], "turn": [0, 0, 270], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "WingCarpets",
+      "title": "Azure carpets",
+      "price": 2500,
+      "text": "Blue rugs in every other room.",
+      "castle": ["Carpets.Blue@#Wings"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "runner", "base": "01ED39:Skyrim.esm", "at": [0, -130, 0.2], "turn": [0, 0, 90], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "WingLight",
+      "title": "Aetherial lamps of the wings",
+      "price": 2000,
+      "text": "Steady brass-warm light in every other room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "077761:Skyrim.esm"}
+      ],
+      "pieces": [],
+      "sample": [
+        {"key": "sconce", "base": "0E72C9:Skyrim.esm", "at": [0, 45.56, 160], "turn": [0, 0, 90], "scale": 0.55},
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, -14, 160], "turn": [0, 0, 0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Centurions",
+      "title": "Centurion guards",
+      "price": 4000,
+      "text": "Two sphere centurions stand guard at the throne.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "cenS", "cell": "00Skystone", "base": "0EC19B:Skyrim.esm", "at": [3680, 1612, 22], "turn": [0, 0, 90], "scale": 0.9},
+        {"key": "cenN", "cell": "00Skystone", "base": "0EC19B:Skyrim.esm", "at": [3680, 1892, 22], "turn": [0, 0, 90], "scale": 0.9}
+      ],
+      "sample": [
+        {"key": "sphere", "base": "0EC19B:Skyrim.esm", "at": [0, -120, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Astrolabes",
+      "title": "Astrolabes",
+      "price": 2500,
+      "text": "Brass astrolabes on the tables of the throne room aisles.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "astro0", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [1609, 732, 65.5], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2092, 732, 65.5], "turn": [0, 0, 30], "scale": 0.55},
+        {"key": "astro2", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2597, 732, 65.5], "turn": [0, 0, 60], "scale": 0.55},
+        {"key": "astro3", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 731, 63.5], "turn": [0, 0, 45], "scale": 0.45},
+        {"key": "astro4", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 2777, 63.5], "turn": [0, 0, 315], "scale": 0.45}
+      ],
+      "sample": [
+        {"key": "astrolabe", "base": "0190D5:Dawnguard.esm", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Mechanisms",
+      "title": "Wall mechanisms",
+      "price": 2500,
+      "text": "Gear assemblies in place of the paintings of the throne room and the dining hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [
+        {"kind": "Paintings", "zones": "ThroneRoom", "families": [["020FEA:Dragonborn.esm"]], "scale": 0.6, "turn": [0, 180, 0]},
+        {"kind": "Paintings", "zones": "DiningHall", "families": [["020FEA:Dragonborn.esm"]], "scale": 0.6, "turn": [0, 180, 0]}
+      ],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "assembly", "base": "020FEA:Dragonborn.esm", "at": [0, 35.55, 160], "turn": [0, 0, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "Colossus",
+      "title": "Steam colossus",
+      "price": 3000,
+      "text": "A steam centurion towers over the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "colossus", "cell": "BSC_CollectionHall", "base": "0EC19C:Skyrim.esm", "at": [8560, 9500, 8192], "turn": [0, 0, 45], "scale": 1.3}
+      ],
+      "sample": [
+        {"key": "colossus", "base": "0EC19C:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.45}
+      ]
+    },
+    {
+      "key": "Columns",
+      "title": "Brass columns",
+      "price": 2000,
+      "text": "Great brass columns in the Collection Hall and the crafting wing.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "colW", "cell": "BSC_CollectionHall", "base": "020FE0:Dragonborn.esm", "at": [7800, 10510, 8192], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "colE", "cell": "BSC_CollectionHall", "base": "020FE0:Dragonborn.esm", "at": [8580, 10510, 8192], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "colHub", "cell": "BSC_CraftingWing", "base": "020FE0:Dragonborn.esm", "at": [9187, 8449, 0], "turn": [0, 0, 0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "columnW", "base": "020FE0:Dragonborn.esm", "at": [-70, -130, 0], "turn": [0, 0, 0], "scale": 0.3},
+        {"key": "columnE", "base": "020FE0:Dragonborn.esm", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.3}
+      ]
+    },
+    {
+      "key": "Firepots",
+      "title": "Brass fire pots",
+      "price": 2000,
+      "text": "Brass fire pots on the walls of the Company Hall, and braziers before them.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "potS", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 1330, 60], "turn": [0, 0, 90], "scale": 0.7},
+        {"key": "potN", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 2178, 60], "turn": [0, 0, 90], "scale": 0.7},
+        {"key": "brazS", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 1400, -300], "turn": [0, 0, 90], "scale": 0.9},
+        {"key": "brazN", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 2136, -300], "turn": [0, 0, 90], "scale": 0.9}
+      ],
+      "sample": [
+        {"key": "potW", "base": "02652D:Dragonborn.esm", "at": [-60, 46, 150], "turn": [0, 0, 0], "scale": 0.5},
+        {"key": "potE", "base": "02652D:Dragonborn.esm", "at": [60, 46, 150], "turn": [0, 0, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "key": "Console",
+      "title": "War console",
+      "price": 2000,
+      "text": "A Dwemer console of levers and lenses in the lounge of the Underkeep.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "console", "cell": "00SkystoneUnderkeep", "base": "02BF1C:Dragonborn.esm", "at": [1852, 9346, 11], "turn": [0, 0, 0], "scale": 0.8}
+      ],
+      "sample": [
+        {"key": "console", "base": "02BF1C:Dragonborn.esm", "at": [45, -15, 70.1], "turn": [0, 0, 0], "scale": 0.25}
+      ]
+    },
+    {
+      "key": "Crystals",
+      "title": "Blackreach crystals",
+      "price": 3000,
+      "text": "Glowing crystals of Blackreach in the cavern, the garden lounge and the Collection Hall.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "cav0", "cell": "00SkystoneUnderkeep", "base": "0CE0D6:Skyrim.esm", "at": [-1846, 8836, -362], "turn": [0, 0, 20], "scale": 0.6},
+        {"key": "cav1", "cell": "00SkystoneUnderkeep", "base": "0CE0CC:Skyrim.esm", "at": [-1910, 7924, -361], "turn": [0, 0, 140], "scale": 0.5},
+        {"key": "cav2", "cell": "00SkystoneUnderkeep", "base": "0CE0D3:Skyrim.esm", "at": [-1526, 8836, -361], "turn": [0, 0, 75], "scale": 0.5},
+        {"key": "cav3", "cell": "00SkystoneUnderkeep", "base": "0CE0D8:Skyrim.esm", "at": [-1558, 8084, -410], "turn": [0, 0, 200], "scale": 0.8},
+        {"key": "gar0", "cell": "00SkystoneGarden", "base": "0CE0D6:Skyrim.esm", "at": [-476, -96, 452], "turn": [0, 0, 300], "scale": 0.5},
+        {"key": "gar1", "cell": "00SkystoneGarden", "base": "0CE0D8:Skyrim.esm", "at": [-924, 128, 450], "turn": [0, 0, 30], "scale": 0.6},
+        {"key": "hallW", "cell": "BSC_CollectionHall", "base": "0CE0D3:Skyrim.esm", "at": [7820, 9500, 8212], "turn": [0, 0, 15], "scale": 0.7},
+        {"key": "hallR3W", "cell": "BSC_CollectionHall", "base": "0CE0CC:Skyrim.esm", "at": [7800, 11530, 8207], "turn": [0, 0, 60], "scale": 1.0},
+        {"key": "hallR3E", "cell": "BSC_CollectionHall", "base": "0CE0D8:Skyrim.esm", "at": [8580, 11530, 8197], "turn": [0, 0, 250], "scale": 1.2}
+      ],
+      "sample": [
+        {"key": "crystal", "base": "0CE0D8:Skyrim.esm", "at": [0, -130, 8.2], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Heads",
+      "title": "Centurion heads",
+      "price": 2500,
+      "text": "Heads of centurions on the piers of the throne room.",
+      "castle": [],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [
+        {"key": "headS0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1835, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
+        {"key": "headS1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2347, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
+        {"key": "headS2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2859, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
+        {"key": "headS3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3370, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
+        {"key": "headS4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3883, 1132, 360], "turn": [0, 0, 180], "scale": 1.0},
+        {"key": "headN0", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [1837, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "headN1", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2350, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "headN2", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [2861, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "headN3", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3373, 2376, 360], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "headN4", "cell": "00Skystone", "base": "0B879D:Skyrim.esm", "at": [3885, 2376, 360], "turn": [0, 0, 0], "scale": 1.0}
+      ],
+      "sample": [
+        {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [0, 1.4200000000000017, 165], "turn": [0, 0, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "key": "Archives",
+      "title": "Dwemer archives",
+      "price": 1500,
+      "text": "Books and scrolls on every shelf.",
+      "castle": ["Books@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [45, -2, 48.2], "turn": [0, 0, 0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Cellar",
+      "title": "Cellar",
+      "price": 1000,
+      "text": "Bottles, potions and soul gems in every cellar and cupboard.",
+      "castle": ["Bottles@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "potion", "base": "20B1F1:SkystoneCastle.esp", "at": [-32, -6, 63.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "poison", "base": "20B1F9:SkystoneCastle.esp", "at": [-22, 0, 63.6], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "gem", "base": "20B1EB:SkystoneCastle.esp", "at": [-40, -2, 72.7], "turn": [0, 0, 0], "scale": 1.0}
+      ]
+    },
+    {
+      "key": "Gardens",
+      "title": "Underground gardens",
+      "price": 1500,
+      "text": "Plants, mushrooms, pots and ivy in every room.",
+      "castle": ["Plants@*", "Pottery@*"],
+      "except": [],
+      "replaces": [],
+      "restyle": [],
+      "relight": [],
+      "pieces": [],
+      "sample": [
+        {"key": "planter", "base": "89BDD8:SkystoneCastle.esp", "at": [-45, -10, 63.6], "turn": [0, 0, 0], "scale": 0.5}
+      ]
+    }
+  ]
+}

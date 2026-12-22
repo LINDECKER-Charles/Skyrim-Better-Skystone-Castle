@@ -1,0 +1,13 @@
+FormKey: 04010E:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerColossusLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Steam colossus
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

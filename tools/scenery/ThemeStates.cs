@@ -1,0 +1,239 @@
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleScenery;
+
+/// <summary>A state of the decoration themes that the checks judge, or that a render shows.</summary>
+/// <remarks>Text forms, as <c>-State</c> takes them: <c>NewGame</c>, <c>Bare</c>, <c>AsBuilt</c>, <c>Theme1</c>..<c>Theme3</c>,
+/// <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>.</remarks>
+abstract record ThemeState
+{
+    /// <summary>As the plugin starts: theme 1, nothing owned, the other purchases as the plugin starts them.</summary>
+    public sealed record NewGame : ThemeState { public override string ToString() => nameof(NewGame); }
+
+    /// <summary>Every other purchase bought, no element: the fixtures and showroom set 1 only.</summary>
+    public sealed record Bare : ThemeState { public override string ToString() => nameof(Bare); }
+
+    /// <summary>Lazz's castle as he built it, for reference only: the fixtures and every layer of originals.</summary>
+    public sealed record AsBuilt : ThemeState { public override string ToString() => nameof(AsBuilt); }
+
+    /// <summary>Theme <paramref name="Number"/> active, its 20 elements owned.</summary>
+    public sealed record Theme(int Number) : ThemeState { public override string ToString() => $"Theme{Number}"; }
+
+    /// <summary>Theme <paramref name="Number"/> active, only <paramref name="Element"/> owned.</summary>
+    public sealed record Alone(int Number, string Element) : ThemeState { public override string ToString() => $"Alone:{Number}:{Element}"; }
+
+    /// <summary>Theme <paramref name="Number"/> active, those elements owned: the fill sequences of the renders.</summary>
+    public sealed record Owned(int Number, IReadOnlyList<string> Elements) : ThemeState
+    {
+        public override string ToString() => $"Owned:{Number}:{string.Join(",", Elements)}";
+
+        public bool Equals(Owned other) => other != null && Number == other.Number && Elements.SequenceEqual(other.Elements);
+
+        public override int GetHashCode() => HashCode.Combine(Number, Elements.Count);
+    }
+
+    /// <summary>The other purchases are all bought, rather than as the plugin starts them.</summary>
+    public bool OthersBought => this is not NewGame;
+
+    public static ThemeState Parse(string text)
+    {
+        var parts = (text ?? "").Split(':');
+        return parts switch
+        {
+            [nameof(NewGame)] => new NewGame(),
+            [nameof(Bare)] => new Bare(),
+            [nameof(AsBuilt)] => new AsBuilt(),
+            [var theme] when theme.StartsWith(nameof(Theme), StringComparison.Ordinal) && int.TryParse(theme[nameof(Theme).Length..], out int n) && n > 0 => new Theme(n),
+            [nameof(Alone), var n, var element] when int.TryParse(n, out int number) && number > 0 && element.Length > 0 => new Alone(number, element),
+            [nameof(Owned), var n, var elements] when int.TryParse(n, out int number) && number > 0 && elements.Length > 0 => new Owned(number, elements.Split(',')),
+            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..."),
+        };
+    }
+}
+
+/// <summary>Which marker of the decoration themes is on in each <see cref="ThemeState"/>. Worked out once, here, for the scenery, the
+/// navigation meshes and the audit: Mutagen and FormKeys only.</summary>
+/// <remarks>
+/// The themes are found by their scripts' names, <see cref="ControllerScript"/>, <see cref="ThemeScript"/> and <see cref="ElementScript"/>, never
+/// by guessing from a property: a renamed script fails loudly. A layer tells its kind, style and zone by its EditorID,
+/// <c>BSC_Layer_&lt;Kind&gt;_&lt;Style&gt;_&lt;Zone&gt;</c>; a fixture by <c>BSC_Fixture_Built_&lt;Zone&gt;</c>, <c>BSC_Fixture_Common_&lt;Zone&gt;</c> or
+/// <c>BSC_Lights_&lt;Zone&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and <c>Fixture</c>, which write them.
+/// The rule, with <c>t</c> the active theme: an element marker is on when its element is effective; a layer when an effective element of
+/// <c>t</c> carries it; a fixture unless an effective element of <c>t</c> replaces it, hiding winning; showroom set <c>k</c> when <c>k == t</c>.
+/// </remarks>
+sealed class ThemeStates
+{
+    public const string ControllerScript = "BSC_DecorThemes", ThemeScript = "BSC_Theme", ElementScript = "BSC_ThemeElement";
+
+    const string LayerStart = "BSC_Layer_", ThemeStart = "BSC_Theme", RefEnd = "Ref";
+    static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_"];
+    static readonly string[] Originals = ["Common", "Built", "Posts"];
+
+    /// <param name="Key">Element key, read from the EditorID <c>BSC_Theme&lt;T&gt;&lt;E&gt;Ref</c>; the EditorID itself when it does not fit.</param>
+    /// <param name="Theme">Its <c>Theme</c> property.</param>
+    public sealed record Element(FormKey Reference, string Key, int Theme, FormKey Marker, IReadOnlyList<FormKey> Carries, IReadOnlyList<FormKey> Replaces, IReadOnlyList<FormKey> Needs);
+
+    /// <param name="Key">Theme key, read from the EditorID <c>BSC_Theme&lt;T&gt;Ref</c>.</param>
+    /// <param name="Showroom">Marker of its showroom set.</param>
+    /// <param name="Elements">In the order of its <c>Elements</c> list.</param>
+    public sealed record Theme(FormKey Reference, int Number, string Key, string Title, FormKey Showroom, IReadOnlyList<Element> Elements);
+
+    public sealed record Layer(string Kind, string Style, string Zone)
+    {
+        public bool IsOriginal => Originals.Contains(Style);
+    }
+
+    /// <param name="Part"><c>Built</c>, <c>Common</c> or <c>Lights</c>.</param>
+    public sealed record Fixture(string Part, string Zone);
+
+    ThemeStates(FormKey? controller, IReadOnlyList<Theme> themes, IReadOnlyDictionary<FormKey, Layer> layers, IReadOnlyDictionary<FormKey, Fixture> fixtures)
+    {
+        Controller = controller;
+        Themes = themes;
+        Layers = layers;
+        Fixtures = fixtures;
+        Markers = themes.Select(t => t.Showroom).Concat(themes.SelectMany(t => t.Elements).SelectMany(e => e.Carries.Concat(e.Replaces).Append(e.Marker)))
+            .Concat(layers.Keys).Concat(fixtures.Keys).Where(k => !k.IsNull).ToHashSet();
+    }
+
+    /// <summary>The <see cref="ControllerScript"/> reference; null in a plugin without themes.</summary>
+    public FormKey? Controller { get; }
+
+    public bool HasThemes => Controller != null;
+
+    /// <summary>In the order of their numbers.</summary>
+    public IReadOnlyList<Theme> Themes { get; }
+
+    /// <summary>Layer markers, idle ones included, by their EditorID.</summary>
+    public IReadOnlyDictionary<FormKey, Layer> Layers { get; }
+
+    /// <summary>Fixture markers, by their EditorID.</summary>
+    public IReadOnlyDictionary<FormKey, Fixture> Fixtures { get; }
+
+    /// <summary>Every marker that a state decides: showroom sets, element markers, layers and fixtures.</summary>
+    public IReadOnlySet<FormKey> Markers { get; }
+
+    /// <summary>States that the scenery judges in every cell: <c>NewGame</c>, <c>Bare</c>, then each theme with all its elements.</summary>
+    public IEnumerable<ThemeState> Judged => new ThemeState[] { new ThemeState.NewGame(), new ThemeState.Bare() }.Concat(Themes.Select(t => new ThemeState.Theme(t.Number)));
+
+    /// <summary>Each element alone on the bare castle.</summary>
+    public IEnumerable<ThemeState.Alone> Alone => Themes.SelectMany(t => t.Elements.Select(e => new ThemeState.Alone(t.Number, e.Key)));
+
+    /// <summary>Reads the themes of the main plugin. A plugin without the controller has no themes, and every state decides nothing.</summary>
+    public static ThemeStates Read(ISkyrimModGetter main)
+    {
+        var placed = main.EnumerateMajorRecords<IPlacedObjectGetter>().ToList();
+        var lists = main.FormLists.ToDictionary(l => l.FormKey, l => (IReadOnlyList<FormKey>)l.Items.Select(i => i.FormKey).ToList());
+        var layers = new Dictionary<FormKey, Layer>();
+        var fixtures = new Dictionary<FormKey, Fixture>();
+        foreach (var marker in placed)
+            if (ParseLayer(marker.EditorID) is { } layer) layers[marker.FormKey] = layer;
+            else if (ParseFixture(marker.EditorID) is { } fixture) fixtures[marker.FormKey] = fixture;
+
+        var controllers = placed.Where(p => ScriptOf(p, ControllerScript) != null).ToList();
+        if (controllers.Count > 1) throw new InvalidOperationException($"{controllers.Count} references carry {ControllerScript}");
+        if (controllers.Count == 0) return new(null, [], layers, fixtures);
+
+        var elements = placed.Select(p => (Placed: p, Script: ScriptOf(p, ElementScript))).Where(p => p.Script != null).ToDictionary(p => p.Placed.FormKey);
+        var themes = new List<Theme>();
+        foreach (var reference in placed)
+        {
+            if (ScriptOf(reference, ThemeScript) is not { } script) continue;
+            string key = Between(reference.EditorID, ThemeStart, RefEnd) ?? reference.EditorID ?? reference.FormKey.ToString();
+            var members = List(lists, script, "Elements").Select(e => elements.TryGetValue(e, out var element) ? element
+                : throw new InvalidOperationException($"theme {key}: {e} is not a {ElementScript} reference")).Select(e => new Element(e.Placed.FormKey,
+                    Between(e.Placed.EditorID, ThemeStart + key, RefEnd) ?? e.Placed.EditorID ?? e.Placed.FormKey.ToString(), Int(e.Script, "Theme"), Object(e.Script, "Marker"),
+                    List(lists, e.Script, "Carries"), List(lists, e.Script, "Replaces"), List(lists, e.Script, "Needs"))).ToList();
+            themes.Add(new Theme(reference.FormKey, Int(script, "Number"), key, String(script, "Title"), Object(script, "Showroom"), members));
+        }
+        return new(controllers[0].FormKey, themes.OrderBy(t => t.Number).ToList(), layers, fixtures);
+    }
+
+    /// <summary>On or off, for every marker of <see cref="Markers"/>.</summary>
+    public IReadOnlyDictionary<FormKey, bool> Of(ThemeState state)
+    {
+        if (!HasThemes) return new Dictionary<FormKey, bool>();
+        return state switch
+        {
+            ThemeState.NewGame or ThemeState.Bare => Wanted(1, _ => false),
+            ThemeState.AsBuilt => AsBuilt(),
+            ThemeState.Theme { Number: var n } => Wanted(n, _ => true),
+            ThemeState.Alone { Number: var n, Element: var key } => Wanted(n, e => e.Key == Find(n, key).Key),
+            ThemeState.Owned { Number: var n, Elements: var keys } => Wanted(n, e => keys.Select(k => Find(n, k).Key).Contains(e.Key)),
+            _ => throw new InvalidOperationException($"no rule for {state}"),
+        };
+    }
+
+    /// <summary>The markers that a state shows.</summary>
+    public IReadOnlySet<FormKey> On(ThemeState state) => Of(state).Where(p => p.Value).Select(p => p.Key).ToHashSet();
+
+    public Theme ThemeNumbered(int number) => Themes.FirstOrDefault(t => t.Number == number) ?? throw new InvalidOperationException($"there is no theme {number}");
+
+    Element Find(int theme, string key) => ThemeNumbered(theme).Elements.FirstOrDefault(e => e.Key == key) ?? throw new InvalidOperationException($"theme {theme} has no element {key}");
+
+    Dictionary<FormKey, bool> Wanted(int number, Func<Element, bool> effective)
+    {
+        var theme = ThemeNumbered(number);
+        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m));
+        wanted[theme.Showroom] = true;
+        var shown = theme.Elements.Where(effective).ToList();
+        foreach (var element in shown)
+        {
+            wanted[element.Marker] = true;
+            foreach (var layer in element.Carries) wanted[layer] = true;
+        }
+        foreach (var hidden in shown.SelectMany(e => e.Replaces)) wanted[hidden] = false;
+        return wanted;
+    }
+
+    Dictionary<FormKey, bool> AsBuilt()
+    {
+        var wanted = Markers.ToDictionary(m => m, m => Fixtures.ContainsKey(m) || (Layers.TryGetValue(m, out var layer) && layer.IsOriginal));
+        if (Themes.Count > 0) wanted[ThemeNumbered(1).Showroom] = true;
+        return wanted;
+    }
+
+    static Layer ParseLayer(string editorId)
+    {
+        if (editorId?.StartsWith(LayerStart, StringComparison.Ordinal) != true) return null;
+        var parts = editorId[LayerStart.Length..].Split('_');
+        return parts.Length == 3 && parts.All(p => p.Length > 0) ? new Layer(parts[0], parts[1], parts[2]) : null;
+    }
+
+    static Fixture ParseFixture(string editorId)
+    {
+        foreach (string start in FixtureStarts)
+            if (editorId?.StartsWith(start, StringComparison.Ordinal) == true && editorId.Length > start.Length && !editorId[start.Length..].Contains('_'))
+                return new Fixture(start.Split('_')[^2], editorId[start.Length..]);
+        return null;
+    }
+
+    static string Between(string text, string start, string end) =>
+        text != null && text.Length > start.Length + end.Length && text.StartsWith(start, StringComparison.Ordinal) && text.EndsWith(end, StringComparison.Ordinal)
+            ? text[start.Length..^end.Length] : null;
+
+    static IScriptEntryGetter ScriptOf(IPlacedObjectGetter reference, string name) =>
+        reference.VirtualMachineAdapter?.Scripts.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+    static IScriptPropertyGetter Property(IScriptEntryGetter script, string name) =>
+        script.Properties.FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) ?? throw new InvalidOperationException($"{script.Name} has no property {name}");
+
+    static FormKey Object(IScriptEntryGetter script, string name) =>
+        Property(script, name) is IScriptObjectPropertyGetter o ? o.Object.FormKey : throw new InvalidOperationException($"{script.Name}.{name} is not an object");
+
+    static int Int(IScriptEntryGetter script, string name) =>
+        Property(script, name) is IScriptIntPropertyGetter i ? i.Data : throw new InvalidOperationException($"{script.Name}.{name} is not an Int");
+
+    static string String(IScriptEntryGetter script, string name) =>
+        Property(script, name) is IScriptStringPropertyGetter s ? s.Data : throw new InvalidOperationException($"{script.Name}.{name} is not a String");
+
+    /// <summary>Items of the FormList a property names; empty when the property names none.</summary>
+    static IReadOnlyList<FormKey> List(Dictionary<FormKey, IReadOnlyList<FormKey>> lists, IScriptEntryGetter script, string name)
+    {
+        var list = Object(script, name);
+        if (list.IsNull) return [];
+        return lists.TryGetValue(list, out var items) ? items : throw new InvalidOperationException($"{script.Name}.{name} names {list}, which is not a FormList of the plugin");
+    }
+}

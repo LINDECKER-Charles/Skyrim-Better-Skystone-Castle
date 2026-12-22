@@ -1,0 +1,25 @@
+FormKey: 0400F2:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerCenturions
+Description:
+  TargetLanguage: English
+  Value: >-
+    Two sphere centurions stand guard at the throne.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Centurion guards
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

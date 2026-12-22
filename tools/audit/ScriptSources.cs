@@ -13,6 +13,7 @@ sealed class ScriptSources
     readonly List<(string Script, FormKey Record)> lookups = new();
     readonly Dictionary<string, List<uint>> own = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, Dictionary<string, string>> literals = new(StringComparer.OrdinalIgnoreCase);
 
     public ScriptSources(string folder)
     {
@@ -24,6 +25,8 @@ sealed class ScriptSources
             properties[header.Groups[1].Value] = Regex.Matches(text, @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)([^\r\n]*)", Options)
                 .Where(m => !Regex.IsMatch(m.Groups[3].Value, "ReadOnly|Hidden", RegexOptions.IgnoreCase))
                 .ToDictionary(m => m.Groups[2].Value, m => m.Groups[1].Value, StringComparer.OrdinalIgnoreCase);
+            literals[header.Groups[1].Value] = Regex.Matches(text, @"^\s*String\s+Property\s+(\w+)\s*=\s*""([^""]*)""", Options)
+                .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value, StringComparer.OrdinalIgnoreCase);
             events[header.Groups[1].Value] = Regex.Matches(text, @"^\s*event\s+(\w+)", Options).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
             own[header.Groups[1].Value] = Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*BSC_Hall\.PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
@@ -33,6 +36,16 @@ sealed class ScriptSources
 
     /// <summary>FormID of the only record that a script looks up in the main plugin.</summary>
     public uint LookedUp(string script) => own[script].Single();
+
+    /// <summary>FormIDs that a script looks up in the main plugin; none for a script without source.</summary>
+    public IReadOnlyList<uint> LookedUpBy(string script) => own.TryGetValue(script, out var ids) ? ids : [];
+
+    /// <summary>FormIDs that some script looks up in the main plugin.</summary>
+    public IReadOnlySet<uint> AllLookedUp => own.Values.SelectMany(ids => ids).ToHashSet();
+
+    /// <summary>Value of a string property that the source gives, as <c>String Property Name = "value" AutoReadOnly</c>. Null when it gives none.</summary>
+    public string Literal(string script, string property) =>
+        literals.TryGetValue(script, out var values) && values.TryGetValue(property, out var value) ? value : null;
 
     /// <summary>Records that a script looks up by FormID in a plugin named in full: no compiler checks them.</summary>
     public IReadOnlyList<(string Script, FormKey Record)> Lookups => lookups;

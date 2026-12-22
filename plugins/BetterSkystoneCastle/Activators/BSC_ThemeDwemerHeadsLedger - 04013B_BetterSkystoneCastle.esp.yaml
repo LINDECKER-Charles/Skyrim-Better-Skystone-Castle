@@ -1,0 +1,13 @@
+FormKey: 04013B:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerHeadsLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Centurion heads
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

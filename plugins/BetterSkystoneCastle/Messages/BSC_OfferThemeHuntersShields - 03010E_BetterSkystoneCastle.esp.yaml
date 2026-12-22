@@ -1,0 +1,25 @@
+FormKey: 03010E:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersShields
+Description:
+  TargetLanguage: English
+  Value: >-
+    Round shields of the Companions between the banners of the entrance corridor.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Shields of the Companions
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

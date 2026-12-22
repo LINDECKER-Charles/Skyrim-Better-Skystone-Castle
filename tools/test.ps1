@@ -9,9 +9,11 @@
     - tools tests: the tools themselves, on made-up plugins (tools/tests);
     - audit: links, doors, script properties, collections, sorting rules, purchases, sections (tools/audit);
     - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
-    - scenery: pieces turned the right way, held by something, within reach (tools/scenery.ps1);
+    - scenery: pieces turned the right way, held by something, within reach, in every state of the decoration themes (tools/scenery.ps1);
+      in BSC_CollectionHall, only the pieces of the themes (-ThemesOnly);
     - textures: each alternate texture of our records gives the number of the shape it names (tools/scenery.ps1 -Textures);
-    - navmesh: people can walk in our rooms as they are now, and through their doors (tools/navmesh.ps1 -Check);
+    - navmesh: people can walk in our rooms as they are now, and through their doors, and the pieces of the themes keep out of their
+      way in the castle's cells (tools/navmesh.ps1 -Check);
     - xEdit: its own error check, on each plugin.
     Fails when one of them does. Logs are in work/test/logs.
 
@@ -87,13 +89,14 @@ $steps = @(
 if (-not $WithoutGame) {
     $plugins = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
     Update-CheckFolder -Path $checkDir -Plugins $plugins -Settings $settings
-    $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource) }
+    $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource, (Join-Path $PSScriptRoot 'works\formkeys.json')) }
     $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
 
     $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
+    $steps += New-ScriptStep 'scenery of the themes in BSC_CollectionHall' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', 'BSC_CollectionHall', '-ThemesOnly', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'navmesh' (Join-Path $PSScriptRoot 'navmesh.ps1') @('-Check', '-NoBuild', '-DataPath', $data)
-    $skipped += 'scenery of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet)'
+    $skipped += 'scenery of the own pieces of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet; the pieces of the themes are judged)'
 
     $xDump = Get-OptionalSetting $settings 'xDumpPath' ''
     if ($xDump) {

@@ -1,0 +1,13 @@
+FormKey: 040132:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerCrystalsLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Blackreach crystals
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

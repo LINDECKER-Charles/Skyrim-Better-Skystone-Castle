@@ -1,0 +1,13 @@
+FormKey: 04005C:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerWingBannersLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Brass banners of the wings
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

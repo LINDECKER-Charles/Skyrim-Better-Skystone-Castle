@@ -5,8 +5,10 @@ namespace CastleAudit;
 static class Audit
 {
     /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
-    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted)
+    /// <param name="themes">What the decoration themes must be; the game's, with nothing pending, when not given.</param>
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null)
     {
+        themes ??= ThemeRules.Game;
         var report = new Report();
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
         Check("records", RecordChecks.Run);
@@ -15,7 +17,8 @@ static class Audit
         Check("glass", GlassChecks.Run);
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
-        Check("decorations", KindChecks.Run);
+        Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
+        Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("household", HouseholdChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);

@@ -8,7 +8,8 @@ namespace CastleTests;
 public sealed class PluginSetTests : IDisposable
 {
     readonly string folder = Directory.CreateTempSubdirectory("bsc-plugins-").FullName;
-    readonly MiniCastle castle = new();
+    /// The audit refuses a castle without its decoration themes.
+    readonly MiniCastle castle = new MiniThemeAudit().Castle;
 
     public PluginSetTests()
     {
@@ -18,6 +19,8 @@ public sealed class PluginSetTests : IDisposable
                 MastersListOrdering = new MastersListOrderingByLoadOrder(castle.Plugins.Select(p => p.ModKey)),
                 // The game itself uses the low FormIDs.
                 LowerRangeDisallowedHandler = new NoCheckIfLowerRangeDisallowed(),
+                // As the works write it: past the blocks of the themes, below the FormIDs that scripts look up.
+                NextFormID = NextFormIDOption.NoCheck,
             });
     }
 
@@ -37,7 +40,7 @@ public sealed class PluginSetTests : IDisposable
     public void A_sound_castle_is_still_sound_once_written()
     {
         using var plugins = Load();
-        Assert.Empty(Audit.Run(plugins, MiniCastle.Sorted).Problems);
+        Assert.Empty(Audit.Run(plugins, MiniCastle.Sorted, MiniThemeAudit.Rules).Problems);
     }
 
     [Theory]

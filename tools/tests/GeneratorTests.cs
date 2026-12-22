@@ -1,4 +1,5 @@
-using System.Text.Json;
+using CastleAudit;
+using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -6,110 +7,6 @@ using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
 namespace CastleTests;
-
-/// <summary>FormIDs of the works: a save knows a record by its number, so a number never moves and is never given twice.</summary>
-public sealed class FormKeyStoreTests : IDisposable
-{
-    static readonly ModKey Mod = ModKey.FromFileName("BetterSkystoneCastle.esp");
-    readonly string file = Path.GetTempFileName();
-
-    public FormKeyStoreTests() => File.Delete(file);
-    public void Dispose() => File.Delete(file);
-
-    [Fact]
-    public void Numbers_follow_one_another_from_the_first()
-    {
-        var keys = new FormKeyStore(file, Mod);
-        Assert.Equal(FormKeyStore.First, keys["quest"].ID);
-        Assert.Equal(FormKeyStore.First + 1, keys["other"].ID);
-        Assert.Equal(FormKeyStore.First + 2, keys.Next);
-    }
-
-    [Fact]
-    public void A_name_keeps_its_number_whatever_the_order()
-    {
-        var first = new FormKeyStore(file, Mod);
-        var (a, b) = (first["a"], first["b"]);
-        first.Save();
-
-        var next = new FormKeyStore(file, Mod);
-        Assert.Equal(b, next["b"]);
-        Assert.Equal(a, next["a"]);
-    }
-
-    [Fact]
-    public void The_number_of_a_removed_record_is_not_given_again()
-    {
-        var first = new FormKeyStore(file, Mod);
-        var gone = first["gone"];
-        first.Save();
-
-        var next = new FormKeyStore(file, Mod);
-        Assert.NotEqual(gone, next["new"]);
-        Assert.Equal(new[] { "gone" }, next.Unused);
-        next.Save();
-        Assert.Equal(gone, new FormKeyStore(file, Mod)["gone"]);
-    }
-
-    [Fact]
-    public void Two_records_cannot_share_a_name()
-    {
-        var keys = new FormKeyStore(file, Mod);
-        _ = keys["a"];
-        Assert.Throws<InvalidOperationException>(() => keys["a"]);
-    }
-
-    [Fact]
-    public void A_number_that_scripts_look_up_does_not_move_the_others()
-    {
-        var keys = new FormKeyStore(file, Mod);
-        var first = keys["first"];
-        Assert.Equal(FormKeyStore.LookedUp, keys.Fixed("looked up", FormKeyStore.LookedUp).ID);
-        Assert.Equal(first.ID + 1, keys["next"].ID);
-        Assert.InRange(keys.Next, FormKeyStore.First, FormKeyStore.LookedUp - 1);
-    }
-
-    [Fact]
-    public void A_number_that_scripts_look_up_is_kept_from_one_run_to_the_next()
-    {
-        var first = new FormKeyStore(file, Mod);
-        _ = first.Fixed("looked up", FormKeyStore.LookedUp);
-        first.Save();
-
-        var next = new FormKeyStore(file, Mod);
-        Assert.Equal(FormKeyStore.LookedUp, next.Fixed("looked up", FormKeyStore.LookedUp).ID);
-        Assert.Equal(FormKeyStore.First, next["new"].ID);
-    }
-
-    [Fact]
-    public void A_number_that_scripts_look_up_is_never_below_their_range() =>
-        Assert.Throws<InvalidOperationException>(() => new FormKeyStore(file, Mod).Fixed("looked up", FormKeyStore.LookedUp - 1));
-
-    [Fact]
-    public void A_number_that_scripts_look_up_belongs_to_one_record()
-    {
-        var keys = new FormKeyStore(file, Mod);
-        _ = keys.Fixed("one", FormKeyStore.LookedUp);
-        Assert.Contains("belongs to one", Assert.Throws<InvalidOperationException>(() => keys.Fixed("other", FormKeyStore.LookedUp)).Message);
-    }
-
-    [Fact]
-    public void A_record_that_scripts_look_up_keeps_its_number()
-    {
-        var keys = new FormKeyStore(file, Mod);
-        _ = keys.Fixed("one", FormKeyStore.LookedUp);
-        Assert.Contains("already has", Assert.Throws<InvalidOperationException>(() => keys.Fixed("one", FormKeyStore.LookedUp + 1)).Message);
-    }
-
-    [Fact]
-    public void The_versioned_file_gives_each_number_once()
-    {
-        var ids = JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(Path.Combine(Repository.Tools, "works", "formkeys.json")));
-        Assert.Equal(FormKeyStore.First, ids["quest"]);
-        Assert.Equal(ids.Count, ids.Values.Distinct().Count());
-        Assert.All(ids.Values, id => Assert.InRange(id, FormKeyStore.First, 0xFFFFFFu));
-    }
-}
 
 /// <summary>Replaying the works starts by taking the previous ones out: nothing of them may stay, and nothing else may go.</summary>
 public class WorksRemoverTests
@@ -453,7 +350,7 @@ public class CatalogTests
     public void Everything_has_a_name_of_its_own_and_a_price()
     {
         var sold = Catalog.Sections.Select(s => (s.Key, s.Price)).Concat(People.All.Select(p => (p.Key, p.Price))).Concat(Catalog.Merchants.Select(m => (m.Key, m.Price)))
-            .Concat(Decorations.All.Select(k => (k.Key, k.Price))).ToList();
+            .ToList();
         Assert.Equal(sold.Count, sold.Select(s => s.Key).Distinct().Count());
         Assert.All(sold, s => Assert.True(s.Price > 0, s.Key));
     }
@@ -501,33 +398,342 @@ public class CatalogTests
         Assert.All(Services.Expeditions, e => Assert.InRange(e.Needed, 1, People.Adventurers.Length));
     }
 
-    /// As built, each style, none, and a button to leave.
+    /// The titles of the themes, and a button to leave.
     [Fact]
-    public void Every_style_fits_in_a_message_box() => Assert.All(Decorations.All, k => Assert.True(k.Styles.Length + 3 <= MostButtons, k.Key));
+    public void Every_theme_fits_in_the_selector() => Assert.InRange(Themes.ReadAll().Count + 1, 2, MostButtons);
+}
+
+/// <summary>The showroom of <c>showroom.json</c>: a stand for each element, the lectern by the door, and the spot of the last autosave free.</summary>
+public class ShowroomLayoutTests
+{
+    /// <summary>Where the player stood in Autosave3, made in the old showroom, from the origin of the room.</summary>
+    static readonly P3Float Autosave = new(0, -394.7f, 0);
+
+    const float SmallestWidth = 256, SmallestDepth = 192, SmallestHeight = 320, Aisle = 160, NearTheDoor = 300, Clear = 40;
+
+    readonly Showroom room = Showroom.Read();
 
     [Fact]
-    public void A_style_says_what_takes_the_place_of_each_family() =>
-        Assert.All(Decorations.All, kind => Assert.All(kind.Styles, style => Assert.Equal(kind.Families.Length, style.Pieces.Length)));
+    public void There_is_a_stand_for_each_element() => Assert.Equal(Themes.Elements, room.Stands.Length);
 
     [Fact]
-    public void A_piece_belongs_to_one_family()
+    public void A_stand_box_holds_a_sample_and_its_ledger()
     {
-        var pieces = Decorations.All.SelectMany(k => k.Families).SelectMany(f => f).ToList();
-        Assert.Equal(pieces.Count, pieces.Distinct().Count());
+        Assert.All(room.Stands, s =>
+        {
+            var box = s.BoxIn(default);
+            var (width, depth) = (Math.Max(box.Max.X - box.Min.X, box.Max.Y - box.Min.Y), Math.Min(box.Max.X - box.Min.X, box.Max.Y - box.Min.Y));
+            Assert.True(width >= SmallestWidth && depth >= SmallestDepth && box.Max.Z - box.Min.Z >= SmallestHeight, s.Key);
+            var (ledger, _) = s.LedgerAt(default);
+            Assert.True(Showroom.Inside(new(ledger, ledger), box), s.Key);
+        });
+    }
+
+    /// <summary>Two stands never share room. Stands that face the same way may stand side by side, and two desks may stand back to back;
+    /// any other two leave an aisle between them.</summary>
+    [Fact]
+    public void Stands_stand_apart()
+    {
+        foreach (var (one, other) in room.Stands.SelectMany((s, i) => room.Stands.Skip(i + 1).Select(o => (s, o))))
+        {
+            var (a, b) = (one.BoxIn(default), other.BoxIn(default));
+            Assert.False(a.Overlaps(b), $"{one.Key} and {other.Key}");
+            bool sideBySide = (one.Turn?[2] ?? 0) == (other.Turn?[2] ?? 0);
+            bool backToBack = Facing(one, other) < 0 && Facing(other, one) < 0;
+            if (!sideBySide && !backToBack) Assert.True(Gap(a, b) >= Aisle, $"{one.Key} and {other.Key}: {Gap(a, b)}");
+        }
+
+        // Positive when the other stand lies in front of this one.
+        static float Facing(Stand one, Stand other)
+        {
+            var front = Geometry.Rotated(new P3Float(0, -1, 0), one.Desk.Rotation);
+            var towards = other.Desk.Position - one.Desk.Position;
+            return front.X * towards.X + front.Y * towards.Y;
+        }
+
+        static float Gap(Geometry.Footprint a, Geometry.Footprint b) =>
+            Math.Max(Math.Max(b.Min.X - a.Max.X, a.Min.X - b.Max.X), Math.Max(b.Min.Y - a.Max.Y, a.Min.Y - b.Max.Y));
+    }
+
+    [Fact]
+    public void The_lectern_stands_by_the_door_and_the_last_save_on_free_floor()
+    {
+        var door = room.Pieces.Single(p => p.Key == "door:inside").Position;
+        Assert.InRange((room.Selector.Position - door).Magnitude, 0, NearTheDoor);
+        foreach (var spot in new[] { Autosave, ShowroomWriter.Arrival })
+        {
+            Assert.True((room.Selector.Position - spot).Magnitude > Clear * 2, $"{spot}");
+            Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(Geometry.Footprint.Around(spot, Clear, 1)));
+        }
+    }
+
+    [Fact]
+    public void Dressing_stays_out_of_the_stands_and_the_way_in()
+    {
+        var way = Geometry.Footprint.Around(ShowroomWriter.Arrival, Clear, 1);
+        foreach (var box in room.Dressing.Select(b => new Geometry.Footprint(new(b[0], b[1], b[2]), new(b[3], b[4], b[5]))))
+        {
+            Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(box));
+            Assert.False(box.Overlaps(way));
+        }
+    }
+
+    [Fact]
+    public void The_room_is_the_one_of_the_cell() => Assert.Equal(Showroom.Room, room.Origin);
+}
+
+/// <summary>The themes as the writers make them, over the keep of <see cref="MiniCastle"/>: see <see cref="MiniThemes"/>.</summary>
+public class ThemeWriterTests
+{
+    readonly MiniCastle castle = new();
+    readonly MiniThemes themes;
+
+    public ThemeWriterTests() => themes = castle.AddThemes();
+
+    ThemeStates States => ThemeStates.Read(castle.Main);
+
+    ThemeStates.Element Element(string key) => States.Themes.SelectMany(t => t.Elements).Single(e => e.Key == key);
+
+    IReadOnlyDictionary<FormKey, IPlacedObjectGetter> Placed => castle.Main.EnumerateMajorRecords<IPlacedObjectGetter>().ToDictionary(p => p.FormKey);
+
+    FormKey ParentOf(FormKey piece) => Placed[piece].EnableParent?.Reference.FormKey ?? FormKey.Null;
+
+    PlacedObject Named(string key) => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == castle.Keys.Find(key));
+
+    [Fact]
+    public void Each_theme_is_read_back_with_its_elements_in_order()
+    {
+        Assert.Equal(new[] { "Hunters", "Imperial" }, States.Themes.Select(t => t.Key));
+        Assert.Equal(new[] { "Banners", "Lights" }, States.Themes[0].Elements.Select(e => e.Key));
+        Assert.Equal(FormKey.Factory($"{Themes.ControllerId:X6}:BetterSkystoneCastle.esp"), States.Controller);
+    }
+
+    /// <summary>On a new game, every piece that a group holds is hidden, and the chandeliers and their lights hang as built.</summary>
+    [Fact]
+    public void A_new_game_shows_the_bare_castle()
+    {
+        var on = States.On(new ThemeState.NewGame());
+        Assert.NotEmpty(themes.Decor.Pieces);
+        foreach (var piece in themes.Decor.Pieces)
+        {
+            var parent = ParentOf(piece.FormKey);
+            Assert.True(States.Layers.ContainsKey(parent) || States.Fixtures.ContainsKey(parent), piece.FormKey.ToString());
+            Assert.Equal(piece.Piece.Kind.IsFixture, on.Contains(parent));
+        }
+    }
+
+    [Fact]
+    public void A_layer_carried_by_both_themes_is_one_marker()
+    {
+        var rugs = themes.Decor.Layers[new CastleDecor.Group("Carpets", "Common", "KeepWest")];
+        Assert.Contains(rugs, Element("Banners").Carries);
+        Assert.Contains(rugs, Element("Court").Carries);
+    }
+
+    /// <summary>Hiding the chandelier as built leaves its common part; relighting a zone hides its lights; a restyle of banners hides no chandelier.</summary>
+    [Fact]
+    public void Replaces_holds_what_the_file_names_and_what_the_writer_derives()
+    {
+        string Names(string element) => string.Join(" ", Element(element).Replaces.Select(r => States.Fixtures[r]).Select(f => $"{f.Part}@{f.Zone}"));
+        Assert.Equal("Built@KeepWest", Names("Banners"));
+        Assert.Equal("Lights@KeepEast", Names("Lights"));
+        Assert.Equal("", Names("Court"));
+    }
+
+    [Fact]
+    public void An_element_needs_the_one_section_that_holds_it()
+    {
+        Assert.Equal(new[] { castle.Section.FormKey }, Element("Cellar").Needs);
+        Assert.Empty(Element("Court").Needs);
+        Assert.Empty(Element("Lights").Needs);
+    }
+
+    /// <summary>Something that shows at once needs nothing; what lies behind several boards needs every one of them, or it could be bought
+    /// and shown nowhere the player can go.</summary>
+    [Fact]
+    public void An_element_spread_over_closed_sections_needs_them_all()
+    {
+        Assert.Equal(new[] { "CompanyHall", "PrivateChambers" }, ThemePlanner.NeedsOf(["PrivateChambers", "CompanyHall", "PrivateChambers"]));
+        Assert.Equal(new[] { "VipQuarters" }, ThemePlanner.NeedsOf(["VipQuarters"]));
+        Assert.Empty(ThemePlanner.NeedsOf(["PrivateChambers", null, "CompanyHall"]));
+        Assert.Empty(ThemePlanner.NeedsOf([null]));
+        Assert.Empty(ThemePlanner.NeedsOf([]));
+    }
+
+    [Fact]
+    public void A_restyle_copies_the_families_it_names_where_they_stand()
+    {
+        var shield = themes.Decor.Pieces.Single(p => p.Reference.Base.FormKey == MiniThemes.Shield);
+        var copy = Named($"theme:Imperial:restyle:Court:{shield.FormKey}");
+        Assert.Equal(MiniThemes.Standard, copy.Base.FormKey);
+        Assert.Equal(shield.Reference.Placement.Position, copy.Placement.Position);
+        Assert.Equal(1.1f, copy.Scale);
+        Assert.Equal(Element("Court").Marker, copy.EnableParent.Reference.FormKey);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords<PlacedObject>(), p => p.Base.FormKey == MiniThemes.Standard && p.Placement.Position.Z == 300 && p.Placement.Position.X < 1000);
+    }
+
+    /// <summary>Each light of the zone gets a copy at its place, with its own radius; Lazz's light hides behind the lights of the zone.</summary>
+    [Fact]
+    public void A_relight_copies_every_light_of_its_zone()
+    {
+        var lights = themes.Decor.Fixtures[new CastleDecor.Fixture(CastleDecor.FixturePart.Lights, "KeepEast")];
+        foreach (var lamp in themes.EastLamps)
+        {
+            var copy = Named($"theme:Hunters:relight:Lights:{lamp.FormKey}");
+            Assert.Equal(MiniThemes.Candle, copy.Base.FormKey);
+            Assert.Equal(lamp.Placement.Position, copy.Placement.Position);
+            Assert.Equal(lamp.Radius, copy.Radius);
+            Assert.Equal(lights, ParentOf(lamp.FormKey));
+        }
+        Assert.False(Placed.ContainsKey(themes.WestLamp.FormKey));
+    }
+
+    [Fact]
+    public void The_stands_show_a_ledger_and_the_sample_of_each_element()
+    {
+        var ledger = Named("theme:Hunters:showroom:Banners:ledger");
+        Assert.Equal("BSC_ThemeHuntersBannersLedgerRef", ledger.EditorID);
+        Assert.Equal(States.Themes[0].Showroom, ledger.EnableParent.Reference.FormKey);
+        Assert.Equal(themes.Showroom.Stands[0].LedgerAt(themes.Showroom.Origin).Position, ledger.Placement.Position);
+        var sample = Named("theme:Hunters:showroom:Banners:banner");
+        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 720, 100), sample.Placement.Position);
+    }
+
+    [Fact]
+    public void The_controller_lists_every_marker_and_starts_the_first_set_and_the_fixtures()
+    {
+        var states = States;
+        var lists = castle.Main.FormLists.ToDictionary(l => l.EditorID, l => l.Items.Select(i => i.FormKey).ToList());
+        Assert.Equal(states.Markers.Order(), lists["BSC_ThemeMarkers"].Concat(lists["BSC_ThemeIdleMarkers"]).Order());
+        Assert.Equal(lists["BSC_ThemeFixtures"].Prepend(states.Themes[0].Showroom).Order(), lists["BSC_ThemeStartsOn"].Order());
+        Assert.Equal(states.On(new ThemeState.NewGame()).Order(), lists["BSC_ThemeStartsOn"].Order());
+        var idle = themes.Decor.Layers[new CastleDecor.Group("Heraldry", "Built", "KeepEast")];
+        Assert.Contains(idle, lists["BSC_ThemeIdleMarkers"]);
+    }
+
+    /// <summary>The audit of the themes reads what these writers write, with the FormID files they fill: the two meet here. The menu's page
+    /// literals are the real titles, so the first theme bears the real one.</summary>
+    [Fact]
+    public void The_themes_as_written_pass_the_audit()
+    {
+        // As the works program does when it writes the plugin.
+        castle.Main.ModHeader.Stats.NextFormID = castle.Keys.NextFormID;
+        var plugins = castle.Plugins;
+        var set = new PluginSet(plugins.Take(2).ToList(), plugins.Skip(2).ToList(), new ScriptSources(Repository.Scripts),
+            new KeyFiles(castle.Keys.MainIds, castle.Keys.ThemeIds));
+        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules).Problems);
+    }
+
+    /// <summary>What a theme carries never moves a FormID of the main file: a variant carried later finds its FormIDs kept.</summary>
+    [Fact]
+    public void What_a_theme_carries_leaves_the_main_file_alone()
+    {
+        var other = new MiniCastle();
+        var more = MiniThemes.HuntersJson.Replace("\"Carpets@KeepWest\"]", "\"Carpets@KeepWest\", \"Chandeliers.Elven@KeepWest\"]");
+        var withVariant = other.AddThemes(more);
+        Assert.Contains(withVariant.Decor.Layers.Keys, g => g.Style == "Elven");
+        var before = Main(castle);
+        var after = Main(other);
+        Assert.All(before, r => Assert.Equal(r.Value, after[r.Key]));
+        Assert.Equal(before.Values.Order(), after.Values.Where(before.ContainsValue).Order());
+
+        static Dictionary<string, FormKey> Main(MiniCastle castle) => castle.Main.EnumerateMajorRecords()
+            .Where(r => r.EditorID != null && r.FormKey.ModKey == castle.Main.ModKey && r.FormKey.ID < FormKeyStore.ThemesFirst).ToDictionary(r => r.EditorID, r => r.FormKey);
+    }
+
+    [Fact]
+    public void The_works_go_with_their_themes()
+    {
+        WorksRemover.Remove(castle.Main);
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords(), r => WorksRemover.IsWork(r.FormKey, castle.Main.ModKey));
+        Assert.DoesNotContain(castle.Main.EnumerateMajorRecords<IPlacedObjectGetter>(), p => p.EnableParent is { } parent && WorksRemover.IsWork(parent.Reference.FormKey, castle.Main.ModKey));
     }
 
     [Theory]
-    [InlineData(@"Clutter\Books\Book01.nif", "Books")]
-    [InlineData(@"meshes\lazz\booksets\maps\map01.nif", "Paintings")]
-    [InlineData(@"clutter\silver\silvercandlestick01.nif", "Candles")]
-    [InlineData(@"furniture\noble\nobledesk01.nif", null)]
-    public void A_model_tells_the_kind(string model, string kind) => Assert.Equal(kind, Decorations.Of(model)?.Key);
+    [InlineData("\"price\": 1000, \"text\": \"Red", "\"price\": 1010, \"text\": \"Red", "costs 1010")]
+    [InlineData("\"Heraldry.Built@KeepWest\", ", "", "without banners on them")]
+    [InlineData("\"Heraldry.Posts@KeepWest\", ", "", "they would float")]
+    [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets.Red@Vault\"]", "matches nothing")]
+    [InlineData("\"zones\": \"KeepEast\"}", "\"zones\": \"Showroom\"}", "no theme decorates Showroom")]
+    [InlineData("\"at\": [0, 20, 100]", "\"at\": [0, 20, 1000]", "does not fit in the box of stand:01")]
+    [InlineData("[8192, 8922, 500]", "[8192, 8192, 0]", "outside the dressing boxes")]
+    [InlineData("\"to\": \"0C82C7:Skyrim.esm\"", "\"to\": \"0F4B4B:Skyrim.esm\"", "is not a light")]
+    [InlineData("\"Fixture.Built@KeepWest\"", "\"Carpets@KeepWest\"", "names fixtures only")]
+    [InlineData("\"relight\": [{\"to\"", "\"castle\": [\"Carpets@KeepWest\"], \"relight\": [{\"to\"", "carries Carpets.Common@KeepWest twice: Banners, Lights")]
+    [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"relight\": [{\"to\": \"same\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}],", ":SkystoneCastle.esp twice: Banners, Lights")]
+    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 20, 100]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 20, 100]", "something the player uses")]
+    [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"restyle\": [{\"kind\": \"Statues\", \"zones\": \"KeepEast\", \"families\": [null]}],", "not a kind of decoration")]
+    [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets@Nowhere\"]", "is neither a zone")]
+    [InlineData("[8192, 8922, 500]", "[7892, 8792, 100]", "stands in the box of stand:01")]
+    [InlineData("\"scale\": 0.5}]", "\"scale\": 0.5}, {\"key\": \"a\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 100]}, {\"key\": \"b\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 120]}]", "is a second light")]
+    [InlineData("\"scale\": 0.5}]", "\"scale\": 0.5}, {\"key\": \"a\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 100], \"radius\": 10}]", "lights 266 around")]
+    public void A_theme_that_breaks_a_rule_is_refused(string from, string to, string problem)
+    {
+        var hunters = MiniThemes.HuntersJson.Replace(from, to);
+        Assert.NotEqual(MiniThemes.HuntersJson, hunters);
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
+        Assert.Contains(problem, refused.Message);
+    }
 
     [Fact]
-    public void Every_kind_has_a_stand_with_a_ledger()
+    public void A_theme_of_the_wrong_size_is_refused()
     {
-        var pieces = Layout.Read<Layout.Piece[]>("showroom");
-        Assert.Equal(pieces.Length, pieces.Select(p => p.Key).Distinct().Count());
-        Assert.Equal(Decorations.All.Select(k => k.Key + ":ledger").Order(), pieces.Select(p => p.Key).Where(k => k.EndsWith(":ledger")).Order());
+        var planner = new ThemePlanner(themes.Decor, themes.Zones, themes.Cache, themes.Showroom, _ => true, MiniThemes.Elements + 1);
+        var refused = Assert.Throws<InvalidOperationException>(() => planner.Plan(themes.Themes));
+        Assert.Contains("Hunters: has 2 elements, not 3", refused.Message);
+    }
+
+    [Fact]
+    public void A_model_that_no_archive_holds_is_refused()
+    {
+        var planner = new ThemePlanner(themes.Decor, themes.Zones, themes.Cache, themes.Showroom, _ => false, MiniThemes.Elements);
+        var hunters = MiniThemes.HuntersJson.Replace("{\"key\": \"banner\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192", "{\"key\": \"banner\", \"base\": \"meshes\\\\nothing.nif\", \"at\": [8192");
+        Assert.NotEqual(MiniThemes.HuntersJson, hunters);
+        var refused = Assert.Throws<InvalidOperationException>(() => planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
+        Assert.Contains(@"meshes\nothing.nif is in none of the archives", refused.Message);
+    }
+
+    [Fact]
+    public void Too_much_dressing_is_refused()
+    {
+        var dressing = string.Join(", ", Enumerable.Range(0, Themes.MostDressing + 1).Select(i => $"{{\"key\": \"d{i}\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192, 8922, 500]}}"));
+        var hunters = MiniThemes.HuntersJson.Replace("\"dressing\": [{\"key\": \"banner\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192, 8922, 500]}]", $"\"dressing\": [{dressing}]");
+        Assert.NotEqual(MiniThemes.HuntersJson, hunters);
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
+        Assert.Contains($"with {Themes.MostDressing + 1} pieces, more than {Themes.MostDressing}", refused.Message);
+    }
+
+    [Fact]
+    public void The_selector_counts_the_elements_of_each_theme()
+    {
+        var menu = castle.Main.Messages.Single(m => m.EditorID == "BSC_ThemeSelectorMenu");
+        Assert.Equal("Which theme should the castle follow?\n\nHall of the Dragon Hunters: %.0f of 2 elements\nImperial Court: %.0f of 2", menu.Description.String);
+        Assert.Equal(new[] { "Hall of the Dragon Hunters", "Imperial Court", "Leave" }, menu.MenuButtons.Select(b => b.Text.String));
+    }
+
+    [Fact]
+    public void Two_family_styles_of_one_kind_and_zone_are_refused()
+    {
+        var court = MiniThemes.ImperialJson.Replace("\"castle\": [\"Carpets@KeepWest\"]", "\"castle\": [\"Carpets@KeepWest\", \"Heraldry.Built@KeepEast\"]");
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(MiniThemes.HuntersJson), Themes.Parse(court)]));
+        Assert.Contains("two family styles of Heraldry in KeepEast", refused.Message);
+    }
+
+    [Fact]
+    public void Lights_relit_by_one_theme_are_relit_whole_by_another()
+    {
+        string one = $"\"{themes.EastLamps[0].FormKey}\"";
+        var court = MiniThemes.ImperialJson.Replace("\"castle\": [\"Carpets@KeepWest\"],", $"\"castle\": [\"Carpets@KeepWest\"], \"relight\": [{{\"to\": \"same\", \"refs\": [{one}]}}],");
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(MiniThemes.HuntersJson), Themes.Parse(court)]));
+        Assert.Contains("relights part of the lights of KeepEast", refused.Message);
+    }
+
+    [Fact]
+    public void A_theme_of_the_wrong_size_or_price_is_refused()
+    {
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(MiniThemes.HuntersJson),
+            Themes.Parse(MiniThemes.ImperialJson.Replace("\"price\": 2000", "\"price\": 20000"))]));
+        Assert.Contains("more than 10% from the mean", refused.Message);
     }
 }
+

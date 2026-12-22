@@ -19,6 +19,8 @@ enum Mount
     Free,
     /// Is part of the walls and floors.
     Room,
+    /// Hangs from another piece of the same enable parent, which hangs from the ceiling in the end: a bone on its chain, a chain on its hook.
+    Hung,
 }
 
 /// <summary>What someone saw when looking at a model: which way it faces and what holds it.</summary>
@@ -42,12 +44,29 @@ sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float L
 /// <summary>Every model that someone has looked at. A model that is not here cannot be placed: that is what keeps pieces from being turned by guess.</summary>
 sealed class Reviews
 {
+    /// The folder next to models.json, one file per author: each theme its own, so that no two lanes write the same file.
+    public const string Folder = "models";
     static readonly JsonSerializerOptions Format = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
     readonly IReadOnlyDictionary<string, Review> byModel;
 
     public Reviews(IReadOnlyDictionary<string, Review> byModel) => this.byModel = byModel;
 
-    public static Reviews Load(string file) => new(JsonSerializer.Deserialize<Dictionary<string, Review>>(File.ReadAllText(file), Format));
+    /// <summary>Reads models.json, then every file of the <see cref="Folder"/> beside it, when there is one.</summary>
+    /// <exception cref="InvalidOperationException">Two files give one model different lines.</exception>
+    public static Reviews Load(string file)
+    {
+        string folder = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(file)), Folder);
+        var files = Directory.Exists(folder) ? Directory.GetFiles(folder, "*.json").Order(StringComparer.OrdinalIgnoreCase).Prepend(file) : [file];
+        var byModel = new Dictionary<string, (Review Review, string File)>(StringComparer.Ordinal);
+        foreach (string one in files)
+            foreach (var (model, review) in JsonSerializer.Deserialize<Dictionary<string, Review>>(File.ReadAllText(one), Format))
+                if (!byModel.TryAdd(model, (review, one)) && byModel[model].Review != review)
+                    throw new InvalidOperationException($"{model} has two different lines, in {Path.GetFileName(byModel[model].File)} and {Path.GetFileName(one)}");
+        return new(byModel.ToDictionary(m => m.Key, m => m.Value.Review));
+    }
+
+    /// <summary>The models that have a line.</summary>
+    public IEnumerable<string> Models => byModel.Keys;
 
     /// <returns>Null when nobody has looked at the model yet.</returns>
     public Review this[string model] => byModel.GetValueOrDefault(model);

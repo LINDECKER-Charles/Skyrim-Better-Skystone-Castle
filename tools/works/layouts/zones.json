@@ -1,0 +1,42 @@
+{
+  "zones": [
+    {"key": "CompanyHall", "cell": "00Skystone", "section": "CompanyHall", "boxes": [[-100000, -100000, -100000, 100000, 100000, -95], [4390, 1300, -100000, 5600, 2250, 100000]]},
+    {"key": "ThroneNave", "cell": "00Skystone", "boxes": [[1360, 1600, -100000, 3300, 1910, 100000]]},
+    {"key": "PrivateChambers", "cell": "00Skystone", "section": "PrivateChambers", "boxes": [[4390, -100000, -100000, 100000, 100000, 100000]]},
+    {"key": "Stairs", "cell": "00Skystone", "boxes": [[1200, 3020, -100000, 2000, 100000, 100000]]},
+    {"key": "Entrance", "cell": "00Skystone", "boxes": [[-100000, -100000, -100000, 1359, 100000, 100000]]},
+    {"key": "ThroneRoom", "cell": "00Skystone"},
+    {"key": "GuestsWest", "cell": "00SkystoneDining", "section": "GuestsWest", "boxes": [[-3300, -3800, -100000, -1540, -2000, 100000]]},
+    {"key": "GuestsEast", "cell": "00SkystoneDining", "section": "GuestsEast", "boxes": [[1540, -3800, -100000, 3300, -2000, 100000]]},
+    {"key": "DiningPool", "cell": "00SkystoneDining", "section": "DiningHall", "boxes": [[-1540, -100000, -100000, 1540, -1763, 100000]]},
+    {"key": "Library", "cell": "00SkystoneDining", "section": "DiningHall", "boxes": [[-100000, -1763, -100000, -741, 100000, 100000]]},
+    {"key": "Kitchen", "cell": "00SkystoneDining", "section": "DiningHall", "boxes": [[742, -1763, -100000, 100000, 100000, 100000]]},
+    {"key": "DiningHall", "cell": "00SkystoneDining", "section": "DiningHall"},
+    {"key": "ArmoryPool", "cell": "00SkystoneArmory", "themed": false, "boxes": [[1800, -100000, -100000, 100000, 100000, 100000]]},
+    {"key": "MannequinGallery", "cell": "00SkystoneArmory", "boxes": [[-100000, -100000, -100000, -742, 100000, 100000]]},
+    {"key": "Forge", "cell": "00SkystoneArmory"},
+    {"key": "DisplayHall", "cell": "00SkystoneDisplay"},
+    {"key": "Cavern", "cell": "00SkystoneUnderkeep", "section": "Underkeep", "boxes": [[-100000, -100000, -100000, -1320, 100000, 100000]]},
+    {"key": "SecretCabinet", "cell": "00SkystoneUnderkeep", "section": "Underkeep", "boxes": [[2210, -100000, -100000, 100000, 100000, 100000]]},
+    {"key": "Dormitory", "cell": "00SkystoneUnderkeep", "section": "Underkeep", "boxes": [[551, -100000, -100000, 2210, 7845, 100000]]},
+    {"key": "WarRoom", "cell": "00SkystoneUnderkeep", "section": "Underkeep", "boxes": [[551, 7845, -100000, 2210, 8851, 100000]]},
+    {"key": "UnderkeepLounge", "cell": "00SkystoneUnderkeep", "section": "Underkeep", "boxes": [[551, 8851, -100000, 2210, 100000, 100000]]},
+    {"key": "TalosTemple", "cell": "00SkystoneUnderkeep", "section": "Underkeep"},
+    {"key": "Greenhouse", "cell": "00SkystoneGarden", "section": "Garden", "boxes": [[-100000, -100000, -100000, 100000, -747, 100000]]},
+    {"key": "GardenLounge", "cell": "00SkystoneGarden", "section": "Garden"},
+    {"key": "GuardHouse", "cell": "00SkystoneGuard", "section": "GuardHouse"},
+    {"key": "Stables", "cell": "00SkystoneStables", "section": "Stables"},
+    {"key": "Gatehouse", "cell": "00SkystoneGatehouse", "section": "Gatehouse"},
+    {"key": "GateJail", "cell": "00SkystoneGateJail", "themed": false},
+    {"key": "ModelStore", "cell": "00SkystoneX", "themed": false},
+    {"key": "CollectionHall", "cell": "BSC_CollectionHall"},
+    {"key": "CraftingWing", "cell": "BSC_CraftingWing"},
+    {"key": "VipQuarters", "cell": "BSC_VipQuarters", "section": "VipQuarters"},
+    {"key": "Showroom", "cell": "BSC_Showroom", "themed": false},
+    {"key": "SkyshardRoom", "cell": "BSC_SkyshardRoom", "themed": false}
+  ],
+  "sets": {
+    "Hall": ["ThroneNave", "ThroneRoom", "Entrance", "Stairs"],
+    "Wings": ["CompanyHall", "PrivateChambers", "GuestsWest", "GuestsEast", "DiningPool", "Library", "Kitchen", "DiningHall", "MannequinGallery", "Forge", "DisplayHall", "Cavern", "SecretCabinet", "Dormitory", "WarRoom", "UnderkeepLounge", "TalosTemple", "Greenhouse", "GardenLounge", "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters"]
+  }
+}

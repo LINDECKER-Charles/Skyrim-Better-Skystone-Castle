@@ -1,0 +1,13 @@
+FormKey: 021386:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeLectern
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: Themes of the castle
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Choose

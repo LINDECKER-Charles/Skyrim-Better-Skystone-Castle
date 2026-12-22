@@ -1,0 +1,25 @@
+FormKey: 030024:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersHallBanners
+Description:
+  TargetLanguage: English
+  Value: >-
+    The red banners and shields of Skystone, and the banners of Jorrvaskr on the piers of the great hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Banners of House Skystone
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now
