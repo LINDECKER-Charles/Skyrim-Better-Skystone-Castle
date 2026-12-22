@@ -27,6 +27,7 @@
   "bsc\\dwemer\\mainbrass.nif": null,
   "bsc\\dwemer\\maincopper.nif": null,
   "bsc\\dwemer\\mainwall.nif": null,
+  "bsc\\dwemer\\pipebank.nif": null,
   "bsc\\dwemer\\pyloncyan.nif": [-60, -60, 0, 60, 60, 600],
   "bsc\\dwemer\\pylongreen.nif": [-60, -60, 0, 60, 60, 600],
   "bsc\\dwemer\\roofvent.nif": [-58, -58, 0, 58, 58, 290],

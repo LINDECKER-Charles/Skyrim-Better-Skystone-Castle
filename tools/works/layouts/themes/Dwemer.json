@@ -371,6 +371,38 @@
         "dfloor01": "BSC\\MarbleGreen.dds",
         "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
       }
+    },
+    "Outside": {
+      "*": {
+        "dstonewall01": "BSC\\PlatesVerdigris.dds",
+        "dlc2rrbulwark01": "BSC\\DwemerOnyx.dds",
+        "dlc2rrbulwark03": "BSC\\BrassPlates.dds",
+        "dlc2rrbulwarkfloor01": "BSC\\PavingDark.dds",
+        "dfloor01": "BSC\\PavingDark.dds",
+        "dfloor02": "BSC\\BrassPlates.dds",
+        "dceiling": "BSC\\CopperPlates.dds",
+        "dtrim02": "BSC\\BrassPlates.dds",
+        "seruinsmarble01": "BSC\\Brass.dds",
+        "mrkthirds01": "BSC\\PlatesVerdigris.dds",
+        "mrkstonehorz01": "BSC\\PlatesVerdigris.dds",
+        "mrkcolm01": "BSC\\PlatesVerdigris.dds",
+        "mrkrockdesigns01": "BSC\\BrassPlates.dds",
+        "mrkstoneborders03": "BSC\\BrassPlates.dds",
+        "skyhavenstones01": "BSC\\DwemerOnyx.dds",
+        "skyhavenfloorstones01": "BSC\\DwemerOnyx.dds",
+        "skyhavendetails01": "BSC\\BrassPlates.dds",
+        "skyhavenstonedetails": "BSC\\BrassPlates.dds",
+        "winterholdwall01": "BSC\\DwemerOnyx.dds",
+        "winterholdwall02": "BSC\\DwemerOnyx.dds",
+        "winterholdfloor02": "BSC\\DwemerOnyx.dds"
+      },
+      "dungeons\\dwemer\\clutter\\*": {
+        "dwestonewall01": "BSC\\PlatesVerdigris.dds",
+        "dwestonefloor02": "BSC\\DwemerOnyx.dds",
+        "dwestoneblocks03": "BSC\\BrassPlates.dds",
+        "dwestoneborders03": "BSC\\BrassPlates.dds",
+        "dwestonefloor04": "BSC\\PavingDark.dds"
+      }
     }
   },
   "dressing": [
@@ -756,9 +788,9 @@
         {"key": "potN", "cell": "00Skystone", "base": "02652D:Dragonborn.esm", "at": [5507, 2178, 60], "turn": [0, 0, 90], "scale": 0.7},
         {"key": "brazS", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 1400, -300], "turn": [0, 0, 90], "scale": 0.9},
         {"key": "brazN", "cell": "00Skystone", "base": "02652C:Dragonborn.esm", "at": [5428, 2136, -300], "turn": [0, 0, 90], "scale": 0.9},
-        {"key": "pipes0", "base": "BSC\\Dwemer\\PipeWall.nif", "at": [6514, 1420, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
-        {"key": "pipes1", "base": "BSC\\Dwemer\\PipeWall.nif", "at": [6514, 2036, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
-        {"key": "pipes2", "base": "BSC\\Dwemer\\PipeWall.nif", "at": [6514, 2776, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "pipes0", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 1420, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "pipes1", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 2036, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
+        {"key": "pipes2", "base": "BSC\\Dwemer\\PipeBank.nif", "at": [6514, 2776, -50], "turn": [0, 0, 90], "scale": 1, "cell": "00Skystone"},
         {"key": "glowS", "base": "0F0141:BetterSkystoneCastle.esp", "at": [6400, 1420, -90], "radius": 384, "cell": "00Skystone"},
         {"key": "glowN", "base": "0F0141:BetterSkystoneCastle.esp", "at": [6400, 2776, -90], "radius": 384, "cell": "00Skystone"}
       ],
@@ -1225,6 +1257,7 @@
       "title": "Domes of the Deep Elves",
       "price": 8000,
       "text": "Domes of verdigris on every tower, lit from inside, and beacons on the walls and along the road.",
+      "facade": {"palettes": ["Outside"], "note": "verdigris walls, brass pilasters, onyx edges"},
       "pieces": [
         {"key": "domeWest", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-14685, -24085, -4338], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},
         {"key": "domeEast", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-9559, -24085, -4338], "turn": [0, 0, 22.5], "scale": 1, "zone": "Skyline"},
