@@ -163,6 +163,19 @@ public class PileMakerTests
         Assert.Empty(unseen.Fill([Source(Unseen)], [Source(Lamp)]));
     }
 
+    /// <summary>The audit counts the panels of a ceiling, but the visitor sees a bare stage under them.</summary>
+    [Fact]
+    public void A_stage_with_nothing_but_a_ceiling_borrows_the_lamps()
+    {
+        PileMaker On(int stand) => new(Models, Room.Stands[stand - 1], Room.Origin, Around(Room.Stands[stand - 1]), []);
+        var stage = On(28);
+        Assert.Contains(stage.Fill([Source(Lamp, 9)], [Source(Statue)]), p => p.Source.Model == Statue);
+        Assert.True(stage.HasBorrowed);
+        var booth = On(5);
+        booth.Fill([Source(Lamp, 9)], [Source(Statue)]);
+        Assert.False(booth.HasBorrowed);
+    }
+
     /// <summary>Whatever way its model is made.</summary>
     [Fact]
     public void A_swag_spans_its_stand()

@@ -191,7 +191,8 @@ pillar and furniture. What is too large is shown as a model of itself. Two piece
 - A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),
   or for an element that only relights. Its place is relative to the stand, in the box below. A sample that would float, or stand in
   front of the ledger, is left out, and the run says so. One without a review stays, for the check of the scenery to report.
-- An element that brings only smoke, dust or glows has nothing that glass can show: its stand borrows the lamps of `HallLight`. Better, give it solid samples.
+- An element that brings only smoke, dust or glows has nothing that glass can show, and one whose pieces all hang from
+  the ceiling leaves its stage bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
 - The player takes nothing from a stand: a base that he could use is copied as a static.
 - Each piece of a pile has its twin in glass at the same place. The run prints how many there are per theme.
 
