@@ -93,6 +93,7 @@ The people of the castle cannot have one: they have a bed already.
 | Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
 | Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
+| War room of the Underkeep | [Call the adventurers](#war-council) to sit around the war table | Adventurers | Free |
 | Garden | A basket of one of six kinds of produce | Gardener | Free, once a day |
 | Stables | Travel to one of nine holds | Stable hand | 50 gold |
 | Gatehouse | Settle the bounty of any hold | Envoy | The bounty and 100 gold |
@@ -113,6 +114,13 @@ Expeditions:
 The chances of success are shown before they leave: more adventurers and more guards raise them. The spoils depend on the destination, not on how
 many went, and a failure brings back half as much. Everyone always comes home. Whoever follows the player stays out of it.
 
+### War council
+
+The red flag on the map of the war table calls every hired adventurer who is in the castle: away on an expedition or travelling with the player, they
+stay out of it. The ones who are in the war room walk to the table, the others arrive at once on the floor of the room, on the side of its doors. They sit in the nine
+chairs around the table for four hours of the game, then go back to their day. Activating the flag while they sit tells the hours left, and can send them
+back at once.
+
 ## How it works
 
 | Script | Role |
@@ -124,6 +132,7 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
 | [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
 | `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
+| [`BSC_Council`](../scripts/Source/BSC_Council.psc) | The flag of the war council. A global calls the adventurers: a package of theirs, before all the others, waits for it |
 
 - **No record of a person of Skystone Castle is changed.** Their placed references are ours to show or hide, and their day comes from
   packages on the aliases of `BSC_HouseholdQuest`. A mod that changes their looks does not conflict.
