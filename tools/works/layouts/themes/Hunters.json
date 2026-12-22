@@ -120,10 +120,12 @@
       "title": "Horn chandeliers",
       "price": 3000,
       "text": "Chandeliers of horn in every room but the nave.",
-      "castle": ["Chandeliers.Horn@*"],
-      "except": ["ThroneNave", "CollectionHall"],
+      "castle": ["Chandeliers.Horn@#Hall", "Chandeliers.Horn@PrivateChambers", "Chandeliers.Horn@GuestsWest", "Chandeliers.Horn@GuestsEast", "Chandeliers.Horn@DiningPool", "Chandeliers.Horn@Library", "Chandeliers.Horn@Kitchen", "Chandeliers.Horn@DiningHall", "Chandeliers.Horn@MannequinGallery", "Chandeliers.Horn@Forge", "Chandeliers.Horn@DisplayHall", "Chandeliers.Horn@WarRoom", "Chandeliers.Horn@TalosTemple", "Chandeliers.Horn@GuardHouse", "Chandeliers.Horn@CraftingWing"],
+      "except": ["ThroneNave"],
       "replaces": [],
-      "restyle": [],
+      "restyle": [
+        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["024F20:Skyrim.esm"]], "lift": 37}
+      ],
       "relight": [],
       "pieces": [],
       "sample": [
