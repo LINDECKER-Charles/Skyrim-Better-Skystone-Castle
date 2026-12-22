@@ -97,10 +97,10 @@ no longer line up.
 ## Limits
 
 - The chapels and the glass casts have not been tested in game yet.
-- What cannot turn to glass (soil of the jars, fireflies, glows) is hidden, and three carousel fish borrow the mesh of another one: see
-  [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah.
+- What cannot turn to glass (soil of the jars, fireflies, glows) is hidden, and seven casts (three carousel fish, the Argonian, the dragonfly, the
+  torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
-  the glass, never the blending of a shape. Every shape becomes double-sided. Not seen in game yet.
+  the glass, never the blending of a shape. Every shape becomes one-sided. Not seen in game yet.
 - The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the
   shapes: with Papyrus Extender every shape still turns to glass, but a leaf that should vanish may stay or another shape vanish; without
   it, the original textures of the replaced mesh show.
