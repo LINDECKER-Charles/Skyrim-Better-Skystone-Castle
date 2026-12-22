@@ -33,8 +33,8 @@
 - **Built against the ESL version of the plugin** from [Skyshards - Tweaks and ESLed](https://www.nexusmods.com/skyrimspecialedition/mods/115820) (WhereDeadAngelsLie). Its FormIDs differ from the original plugin: with the original one, this patch points to the wrong records. A second build is needed to support it.
 - **The crystal is the mod's, the rest is the game's.** The lit crystal is the model of the Skyshards mod itself: our records name its path, the
   game reads it from the player's own copy of the mod, which the patch requires, and nothing of it is shipped. The room and its furniture only use
-  models of the base game and its DLC, plus two meshes cut or assembled from game shapes at build time
-  ([`Entry.json`](../../assets/meshes/BSC/Arcanaeum/Entry.json), [`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)).
+  models of the base game and its DLC, plus three meshes cut from game shapes at build time
+  ([`Entry.json`](../../assets/meshes/BSC/Arcanaeum/Entry.json), [`Sill.json`](../../assets/meshes/BSC/Arcanaeum/Sill.json), [`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)).
 - The table, the map and the flags are in `BetterSkystoneCastle.esp`; the Skyshards, the marks of the holds and the lectern are in the patch.
   Without this patch the arcanaeum has its map and its journeys to the capitals, and no Skyshard.
 - **Places on the map.** The war map of the game is not to scale: each Skyshard is placed by a smooth deformation (thin-plate spline) fitted on 16
