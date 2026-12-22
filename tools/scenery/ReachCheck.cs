@@ -30,8 +30,8 @@ sealed class ReachCheck
         boards = bought == null ? new HashSet<string>() : pieces.Select(p => p.Id).Except(bought.Select(p => p.Id)).ToHashSet();
         picked = pieces.Select(p => p.Picked(layers)).ToList();
         space = new(picked.Select((p, i) => (i, p)));
-        // Doors open, and the boxes of activators let the player through.
-        floors = new(pieces.Select((p, i) => (i, p.IsDoor || p.IsBox ? Array.Empty<Vector3>() : p.Collision)));
+        // Doors open, and the boxes of activators without a model let the player through. An invisible model, such as a click trigger, stops them.
+        floors = new(pieces.Select((p, i) => (i, p.IsDoor || (p.IsBox && p.Model == "") ? Array.Empty<Vector3>() : p.Collision)));
     }
 
     /// <param name="newGame">The room as a new game shows it.</param>

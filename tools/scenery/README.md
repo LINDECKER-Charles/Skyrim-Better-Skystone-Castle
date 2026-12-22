@@ -54,7 +54,8 @@ of the player homes (`wrplaqueshieldtrigger01.nif`, L_STATIC), shows nothing eit
 keys of the guest rooms and the plates of the Dining Hall are clicked through such a trigger: the audit refuses a click box without a model, since
 the pages showed no prompt in game with one. The check reads both kinds as boxes: a box without a model on the collision layer of its reference
 (XTRI; without one, a trigger, that the crosshair goes through), an invisible model on the layers of its own collision. One of ours with a name
-must be reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no
+must be reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through the boxes without a
+model, not through an invisible model, whose collision is as solid as any other. They have no
 front: they are left out of the placement and overlap checks. Spheres and planes are left out. The navmesh tool does not read them.
 A box that only a script shows is never judged, as any piece that no purchase shows, except the plates: the room with everything bought also shows
 what a meal lays on the table (the `Laid` marker of the kitchen), not the dishes themselves. The boxes of the CollisionMarker statics, that cut the
