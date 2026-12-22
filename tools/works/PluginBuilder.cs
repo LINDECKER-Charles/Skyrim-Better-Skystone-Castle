@@ -92,6 +92,9 @@ sealed class PluginBuilder
 
     public ModKey ModKey => mod.ModKey;
 
+    /// <summary>Every record written so far.</summary>
+    public IEnumerable<IMajorRecordGetter> Records => mod.EnumerateMajorRecords();
+
     /// <summary>The plugin as written so far.</summary>
     public ISkyrimModGetter Written => mod;
 

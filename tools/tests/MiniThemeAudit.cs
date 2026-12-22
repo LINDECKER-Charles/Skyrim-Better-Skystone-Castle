@@ -265,6 +265,17 @@ sealed class MiniThemeAudit
         return new(original, twin, marker, copy, copyMarker);
     }
 
+    /// <summary>Something of the bare throne room that <see cref="HallRug"/> hides, and its marker.</summary>
+    /// <param name="piece">Its base: a fire by default.</param>
+    public (PlacedObject Thing, PlacedObject Marker) HideThing(FormKey? piece = null)
+    {
+        var key = new FormKey(lazz.ModKey, nextLazz);
+        var marker = FixtureMarker(CastleDecor.FixturePart.Hidden, "ThroneRoom", key);
+        Lazz(piece ?? GameStatic(0x000A14, "Effects\\FXFire.nif"), Throne + new P3Float(-900, 0, 0), marker);
+        foreach (var list in new[] { HallRug.Replaces, Markers, Fixtures, StartsOn }) list.Items.Add(marker.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        return (keepOverride.Temporary.OfType<PlacedObject>().Single(p => p.FormKey == key), marker);
+    }
+
     const uint ControllerId = CastleWorks.Themes.ControllerId;
 
     /// <summary>What the audit finds, with the rules of two themes of two elements.</summary>
@@ -372,8 +383,8 @@ sealed class MiniThemeAudit
     PlacedObject Layer(string kind, string style) => Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Group(kind, style, "ThroneRoom").Key,
         new CastleDecor.Group(kind, style, "ThroneRoom").EditorId, disabled: true);
 
-    PlacedObject FixtureMarker(CastleDecor.FixturePart part, string zone) =>
-        Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Fixture(part, zone).Key, new CastleDecor.Fixture(part, zone).EditorId);
+    PlacedObject FixtureMarker(CastleDecor.FixturePart part, string zone, FormKey piece = default) =>
+        Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Fixture(part, zone, piece).Key, new CastleDecor.Fixture(part, zone, piece).EditorId);
 
     FormList MainList(string editorId)
     {

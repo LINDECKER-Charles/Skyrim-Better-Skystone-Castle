@@ -290,6 +290,8 @@ courtyard and the horizon.
 - *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
   until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
   and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
+- *One marker per thing hidden*: an element may also hide a fire or an emblem of the bare castle. The marker belongs to the thing, not to the
+  theme: a reference has a single enable parent, and two themes may hide the same one.
 - *The fog belongs to a cell, not to a marker*: a script gives it (`BSC_Atmosphere`), each time the room is built around the player, and gives
   the room's own back when no theme wants another. A room that took its fog from its lighting template takes the same values as its own, or a
   script could not change them. The lighting template needs powerofthree's Papyrus Extender; without it only the fog changes.
