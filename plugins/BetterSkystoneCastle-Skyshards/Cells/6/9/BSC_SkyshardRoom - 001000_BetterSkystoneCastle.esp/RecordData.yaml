@@ -1166,16 +1166,6 @@ Persistent:
   Placement:
     Position: 7846.56, 14814.32, 8400
 - MutagenObjectType: PlacedObject
-  FormKey: 000BAF:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeHaafingar
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 7846.56, 14814.32, 8432
-- MutagenObjectType: PlacedObject
   FormKey: 000BA7:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
   EditorID: BSC_SKY_KnownHjaalmarch
@@ -1208,16 +1198,6 @@ Persistent:
   Placement:
     Position: 7971.81, 14633.78, 8400
 - MutagenObjectType: PlacedObject
-  FormKey: 000BB0:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeHjaalmarch
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 7971.81, 14633.78, 8432
-- MutagenObjectType: PlacedObject
   FormKey: 000BA8:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
   EditorID: BSC_SKY_KnownThePale
@@ -1248,16 +1228,6 @@ Persistent:
   Placement:
     Position: 8302.51, 14821.42, 8400
 - MutagenObjectType: PlacedObject
-  FormKey: 000BB1:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeThePale
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 8302.51, 14821.42, 8432
-- MutagenObjectType: PlacedObject
   FormKey: 000BA9:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
   EditorID: BSC_SKY_KnownWinterhold
@@ -1285,16 +1255,6 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 8675.85, 14805.83, 8400
-- MutagenObjectType: PlacedObject
-  FormKey: 000BB2:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeWinterhold
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 8675.85, 14805.83, 8432
 - MutagenObjectType: PlacedObject
   FormKey: 000BAA:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -1330,16 +1290,6 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 7327.12, 14341.02, 8400
-- MutagenObjectType: PlacedObject
-  FormKey: 000BB3:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeTheReach
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 7327.12, 14341.02, 8432
 - MutagenObjectType: PlacedObject
   FormKey: 000BAB:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -1379,16 +1329,6 @@ Persistent:
   Placement:
     Position: 8250.36, 14280.65, 8400
 - MutagenObjectType: PlacedObject
-  FormKey: 000BB4:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeWhiterun
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 8250.36, 14280.65, 8432
-- MutagenObjectType: PlacedObject
   FormKey: 000BAC:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
   EditorID: BSC_SKY_KnownEastmarch
@@ -1421,16 +1361,6 @@ Persistent:
   Placement:
     Position: 8798.79, 14485.51, 8400
 - MutagenObjectType: PlacedObject
-  FormKey: 000BB5:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeEastmarch
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 8798.79, 14485.51, 8432
-- MutagenObjectType: PlacedObject
   FormKey: 000BAD:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
   EditorID: BSC_SKY_KnownFalkreath
@@ -1460,16 +1390,6 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 8011.54, 13905.12, 8400
-- MutagenObjectType: PlacedObject
-  FormKey: 000BB6:BetterSkystoneCastle-Skyshards.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: BSC_SKY_WholeFalkreath
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 8011.54, 13905.12, 8432
 - MutagenObjectType: PlacedObject
   FormKey: 000BAE:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
@@ -1505,6 +1425,86 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 8981.6, 13856, 8400
+- MutagenObjectType: PlacedObject
+  FormKey: 000BAF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeHaafingar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7846.56, 14814.32, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB0:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeHjaalmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7971.81, 14633.78, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeThePale
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8302.51, 14821.42, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB2:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeWinterhold
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8675.85, 14805.83, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeTheReach
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7327.12, 14341.02, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB4:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeWhiterun
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8250.36, 14280.65, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeEastmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8798.79, 14485.51, 8432
+- MutagenObjectType: PlacedObject
+  FormKey: 000BB6:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeFalkreath
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8011.54, 13905.12, 8432
 - MutagenObjectType: PlacedObject
   FormKey: 000BB7:BetterSkystoneCastle-Skyshards.esp
   MajorRecordFlagsRaw: 3072
