@@ -55,7 +55,7 @@ sealed class NavmeshWriter
             problems.Add($"the door {door.Door} stands outside: this tool only links the ones of interiors");
         LinkBack();
         WriteMap();
-        mod.ModHeader.Stats.NextFormID = Math.Max(mod.ModHeader.Stats.NextFormID, keys.Next);
+        mod.ModHeader.Stats.NextFormID = Math.Max(mod.ModHeader.Stats.NextFormID, keys.NextFormID);
     }
 
     void WriteMeshes(Cell cell)
