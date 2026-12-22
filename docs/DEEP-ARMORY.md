@@ -69,7 +69,7 @@ the order of `BSC_ArmoryDemoRacks` (`0F001B`). `BSC_ArmoryDemo`, on the quest `0
 
 ## Limits
 
-- The room is large: about 1,800 references and 1,240,000 triangles with bare mannequins, under the ceiling of 1,450,000 set for this mod. Its frame rate has not been measured.
+- The room is large: about 1,800 references and 1,230,000 triangles with bare mannequins, under the ceiling of 1,450,000 set for this mod. Its frame rate has not been measured.
 - The hidden walls also stop arrows and spells across the void.
 - A mannequin runs its script on every arrival, one after the other: 36 of them take a moment, as in the Display Hall.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.
