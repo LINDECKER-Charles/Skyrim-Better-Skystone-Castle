@@ -113,7 +113,7 @@
     {"key": "nord:suit:1", "kind": "stand", "stratum": "nord", "at": [-1224.0, -1415.0, -350.8], "turn": [0, 0, 270], "size": [84, 56, 170], "holds": ["ahzidal"]},
     {"key": "nord:tomb:arms:1", "kind": "wall", "stratum": "nord", "at": [-1090.0, -1397.0, -360], "turn": [0, 0, 0], "size": [140, 16, 200], "from": 28, "holds": ["bow", "sword"]},
     {"key": "nord:claws:0", "kind": "case", "stratum": "nord", "at": [-1114.0, -1231.0, -290.5], "turn": [0, 0, 180], "size": [150, 52, 40], "holds": ["claw"]},
-    {"key": "nord:claws:arms:0", "kind": "wall", "stratum": "nord", "at": [-1114.0, -1235.0, -360], "turn": [0, 0, 180], "size": [150, 16, 200], "from": 112, "holds": ["sword", "axe"]},
+    {"key": "nord:claws:arms:0", "kind": "wall", "stratum": "nord", "at": [-1114.0, -1235.0, -360], "turn": [0, 0, 180], "size": [150, 16, 200], "from": 112, "holds": ["ghostblade", "eduj", "okin", "pale-blade", "red-eagle-sword"]},
     {"key": "nord:claws:1", "kind": "case", "stratum": "nord", "at": [-1114.0, -871.0, -290.5], "turn": [0, 0, 0], "size": [150, 52, 40], "holds": ["claw"]},
     {"key": "nord:claws:arms:1", "kind": "wall", "stratum": "nord", "at": [-1114.0, -867.0, -360], "turn": [0, 0, 0], "size": [150, 16, 200], "from": 112, "holds": ["gauldur-blackbow", "gauldur-blackblade", "bloodscythe", "soulrender"]},
     {"key": "nord:karstaag", "kind": "pedestal", "stratum": "nord", "at": [-1193.0, -1051.0, -306.4], "turn": [0, 0, 270], "size": [70, 66, 60], "holds": ["karstaags-skull"]},
