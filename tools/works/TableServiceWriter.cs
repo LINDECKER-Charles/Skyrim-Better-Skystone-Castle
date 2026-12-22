@@ -17,7 +17,8 @@ sealed class TableServiceWriter
 
     const string Hall = "DiningHall";
 
-    /// <summary>Who waits at the tables, in the order of their aliases. Lielle Caria was already there: she comes first when called.</summary>
+    /// <summary>Who waits at the tables, in the order of their aliases: saves know an alias by its number, so a new waitress comes after the diner.
+    /// The waitress comes over when called, and Lielle Caria, the server, when there is no waitress: the server is busy at the long table.</summary>
     public static readonly string[] Waitresses = { "Server", "Waitress" };
 
     static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
@@ -52,21 +53,23 @@ sealed class TableServiceWriter
     }
 
     /// <param name="kitchen">Order book of the chef.</param>
-    /// <param name="night">Where the new waitress sleeps: the people of the castle have a night of their own.</param>
+    /// <param name="night">Where the new waitress sleeps, in a bed that nobody else of the castle takes at those hours.</param>
     /// <param name="tooPoor">Receives the price.</param>
     public void Write(FormKey kitchen, FormKey night, FormKey tooPoor)
     {
         var middle = rooms.Marker(Hall, "feast");
         var open = plugin.WhenOwned("Section" + Hall);
         var service = Package("WaitTables", PackageArea.Near(middle, Tables), new(Eat: false, Sleep: false, Sit: false, SpecialFurniture: false, Wander: true, Energy: 90), open);
-        var come = Package("CallToTable", PackageArea.Near(Player, Beside), Standing, PackageCondition.GlobalIs(called, 1), open);
-        // The second one only comes when the first is not there to.
-        var instead = Package("CallToTableInstead", PackageArea.Near(Player, Beside), Standing, PackageCondition.GlobalIs(called, 1), open, plugin.WhenOwned("Person" + Waitresses[0], false));
+        // Only while the player is in the hall: leaving the seat without getting up, by travelling from the map, would leave the call on.
+        var here = PackageCondition.PlayerIn(rooms.CellOf(Hall).FormKey);
+        var come = Package("CallToTable", PackageArea.Near(Player, Beside), Standing, PackageCondition.GlobalIs(called, 1), open, here);
+        // The server only comes when there is no waitress to.
+        var instead = Package("CallToTableInstead", PackageArea.Near(Player, Beside), Standing, PackageCondition.GlobalIs(called, 1), open, here, plugin.WhenOwned("Person" + Waitresses[1], false));
 
         GiveSpots(Waitresses[1]);
         var properties = WaitressProperties(kitchen, tooPoor);
-        AddWaitress(Waitresses[0], properties, come, service);
-        AddWaitress(Waitresses[1], properties, instead, service, night);
+        AddWaitress(Waitresses[0], properties, instead, service);
+        AddWaitress(Waitresses[1], properties, come, service, night);
         var diner = AddAlias("Diner", Player);
         Scripts.AttachToAlias(quest, diner.ID, "BSC_Diner");
 
