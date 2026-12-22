@@ -235,6 +235,10 @@ these limits leave 51 lines: 40 flickers, 7 stretches, 3 files that the game its
 rubble and snow laid on the floors, has 28. Going by their measures, the flickers are real ones of the game: hay 0.00 units from its platform, rugs under the feet of the furniture.
 A line is a place to look at, not a proof: draw it before correcting it.
 
+`accepted.json` holds the defects that someone drew and left as they are. The check prints them as `ACCEPTED`, with their reason, and refuses all the others: it exits with 1
+as soon as one `DEFECT` line is left. A line there gives the rule, the EditorIDs of the pieces, all those of the defect, the measure not to go past (times, square units or
+square degrees, those of the `DEFECT` line) and the reason. A full run also names the lines that nothing needs any more.
+
 The check does not see what a script shows, a texture that the player replaced, nor a hard seam between two pieces.
 
 ## Alternate textures

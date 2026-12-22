@@ -13,7 +13,7 @@ static class SkinCheck
             var (worn, count) = (same.First(), same.Count());
             var (look, slots) = (worn.Shape.Look, worn.Shape.Slots);
             bool ours = same.Any(w => w.Piece.IsOurs) || GameFiles.IsOurs(worn.Piece.Model), made = GameFiles.IsOurs(worn.Piece.Model);
-            Defect Found(string text) => new("skin", $"{worn.Label}{(count > 1 ? $" and {count - 1} more" : "")}: {text}", ours, count);
+            Defect Found(string text) => new("skin", $"{worn.Label}{(count > 1 ? $" and {count - 1} more" : "")}: {text}", ours, count, count, worn);
 
             foreach (int slot in worn.Shape.Read.Append(LitShape.Mask).Where(s => worn.Shape.Uses(s)))
                 if (slots[slot] != "" && !exists(slots[slot])) yield return Found($"{slots[slot]} ({Names[slot]}) is in no archive nor folder{(slot == LitShape.Diffuse ? ", purple in the game" : "")}");

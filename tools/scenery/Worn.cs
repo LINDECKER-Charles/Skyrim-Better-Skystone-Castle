@@ -23,7 +23,9 @@ sealed record Worn(Piece Piece, LitShape Shape, string Set = null, bool IsCast =
 /// <param name="Text">Where, on what, and how much.</param>
 /// <param name="IsOurs">One of our pieces, or one of our models, has a part in it.</param>
 /// <param name="Size">To sort the worst first.</param>
-sealed record Defect(string Rule, string Text, bool IsOurs, float Size)
+/// <param name="Measure">How far it goes, in the unit of its rule.</param>
+/// <param name="On">The shapes that have a part in it.</param>
+sealed record Defect(string Rule, string Text, bool IsOurs, float Size, float Measure, params Worn[] On)
 {
     public override string ToString() => $"{Rule}: {Text}";
 }

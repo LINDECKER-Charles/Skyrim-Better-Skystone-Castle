@@ -63,7 +63,7 @@ static class FlickerCheck
             if (area < Least) continue;
             var at = seen[0].At;
             yield return new("flicker", $"{one.Label} and {(other.Piece.Id == one.Piece.Id ? $"its own #{other.Shape.Number} {other.Shape.Name}" : other.Label)} lie in one plane over {area:0} square units, {pair.Max(p => p.Gap):0.00} apart, at {Place(at)}: {File(one)} against {File(other)}",
-                one.Piece.IsOurs || other.Piece.IsOurs, area);
+                one.Piece.IsOurs || other.Piece.IsOurs, area, area, one, other);
         }
 
         IEnumerable<(int One, int Other, float Area, float Gap, Vector3 At)> Pairs((int X, int Y, int Z, int Side) box, List<int> held)

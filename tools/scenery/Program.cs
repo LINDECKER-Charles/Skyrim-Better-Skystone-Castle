@@ -129,6 +129,7 @@ static class SceneryProgram
         var known = reader.Cells.ToHashSet();
         var states = state == "*" ? reader.Judged : [ThemeState.Parse(state)];
         var check = new DefectCheck(reader, files, TextureScale.Read(files, cache));
+        var accepted = Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json"));
         int total = 0;
         foreach (string cell in cells == "*" ? known : cells.Split(',').AsEnumerable())
         {
@@ -143,10 +144,18 @@ static class SceneryProgram
                     if (found.TryGetValue(defect.ToString(), out var same)) same.States.Add(shown.ToString());
                     else found[defect.ToString()] = (defect, [shown.ToString()]);
             }
+            foreach (var (text, (defect, _)) in found.ToList())
+                if (accepted.For(cell, defect) is { } line)
+                {
+                    Console.WriteLine($"ACCEPTED {cell} {text} ({line.Why})");
+                    found.Remove(text);
+                }
             foreach (var (text, (defect, where)) in found) Console.WriteLine($"DEFECT {cell}{(foreign ? "" : $" [{string.Join(' ', where)}]")}{(defect.IsOurs || foreign ? "" : " castle")} {text}");
             Console.WriteLine($"{cell}: {found.Count} defect(s){(found.Count == 0 ? "" : ": " + string.Join(", ", found.Values.CountBy(f => f.Defect.Rule).Select(r => $"{r.Value} {r.Key}")))}");
             total += found.Count;
         }
+        if (cells == "*" && state == "*")
+            foreach (var line in accepted.Unused) Console.WriteLine($"NOT NEEDED any more in accepted.json: {line.Rule} of {string.Join(", ", line.Pieces)}");
         Console.WriteLine($"defects: {total}");
         return total == 0 ? 0 : 1;
     }
