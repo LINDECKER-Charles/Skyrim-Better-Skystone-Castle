@@ -50,20 +50,21 @@ The castle starts **bare**: in a new game none of Lazz's decoration shows. Only 
 so that every room keeps its light. Furniture, containers, racks, mannequins, crafting stations, books, critters and what the player can take
 are never decoration: they stay too, and so does whatever holds an item to take, a bowl of gems for one.
 
-The castle is dressed through one of three **themes**. Each is sold as twenty **elements**, bought one by one: the theme fills up a little at a
-time, and never comes whole. Each theme has its own banners, floors, light colour, statuary and a signature that fills the nave of the throne
+The castle is dressed through one of three **themes**. Each is sold as thirty **elements**, bought one by one: the theme fills up a little at a
+time, and never comes whole. The first twenty bring furniture, hangings, lights and statues. The last ten change what a room is made of: its walls,
+floor and ceiling, its fog and light, and, outside, the courtyard and the towers. Each theme has its own banners, floors, light colour, statuary and a signature that fills the nave of the throne
 room, so that the three cannot be mistaken for one another.
 
-| Theme | Signature in the nave | Its twenty elements |
+| Theme | Signature in the nave | Its thirty elements |
 |---|---|---|
-| Hall of the Dragon Hunters | The bones of a dragon hang on chains under the vault | 62,500 gold |
-| Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 61,000 gold |
-| Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 62,500 gold |
+| Hall of the Dragon Hunters | The bones of a dragon hang on chains under the vault | 123,500 gold |
+| Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 122,000 gold |
+| Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 123,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
 of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
 What is not bought yet stands there as see-through glass; what is bought, for real. The first twenty stands are booths around a desk, the
-last ten, built once the themes have thirty elements, are stages for what is larger: a corner of a room in its new walls, a model of the towers.
+last ten are stages for what is larger: a corner of a room in its new walls, a model of the towers.
 Lecterns tell which stands are where.
 
 1. Activate a ledger: *Buy* pays and shows the element at once in every room it covers. *Try it for two hours* shows it as if it were bought,
@@ -177,7 +178,7 @@ plugin whose rooms have changed.
 | `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
 | `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellZones`, `BSC_ShellsOutside`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, the zone of each, those under the sky, and the switch (0) that puts the change off until the player is away (1) |
 | `BSC_AtmosphereQuest` (`0F0003`), `BSC_AirRooms`, `BSC_Air_...`, `BSC_Airs_...` | Looked up by FormID: never renumber it. The rooms whose air a theme changes, and their airs: as built, then one per theme |
-| `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its twenty elements in stand order, its set in the showroom, and the message shown when it is chosen |
+| `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its thirty elements in stand order, its set in the showroom, and the message shown when it is chosen |
 | `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |
 | `BSC_OwnsTheme<Theme><Element>`, `BSC_OfferTheme<Theme><Element>` | Its global and its offer (*Buy*, *Try it for two hours*, *Not now*) |
 | `BSC_ThemeSelectorRef` | The lectern |
