@@ -52,6 +52,8 @@ An activator without a model is a box that only the Creation Kit draws: the page
 them as boxes on the collision layer of their reference (XTRI; without one, a trigger, that the crosshair goes through). One of ours with a name must be
 reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no front: they
 are left out of the placement and overlap checks and need no line in `models.json`. Spheres and planes are left out. The navmesh tool does not read them.
+A box that only a script shows is never judged, as any piece that no purchase shows: the plates of a meal hang on the meal marker, and are
+left out today. The boxes of the CollisionMarker statics, that cut the navigation mesh, are not activators and are not read.
 
 ### Doors
 
