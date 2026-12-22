@@ -1,0 +1,6 @@
+{
+  "imports": [
+    {"model": "wooden_candlestick/wooden_candlestick_2k.gltf", "skin": "Own", "height": 16, "triangles": 2500, "fallback": "clutter/silver/silvercandlestick01off"}
+  ],
+  "hulls": 1
+}

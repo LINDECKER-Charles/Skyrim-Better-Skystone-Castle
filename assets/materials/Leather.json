@@ -1,0 +1,7 @@
+{
+  "colour": "Leather033B/Leather033B_2K-JPG_Color.jpg",
+  "normal": "Leather033B/Leather033B_2K-JPG_NormalDX.jpg",
+  "roughness": "Leather033B/Leather033B_2K-JPG_Roughness.jpg",
+  "fallback": "clutter/common/leather01",
+  "tile": 96
+}

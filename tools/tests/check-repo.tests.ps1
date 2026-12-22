@@ -162,6 +162,9 @@ try {
         Assert-Equal 1 $result.ExitCode
         Assert-Match 'forbidden file type: Mod\.esp' $result.Text
     }
+    Test-That 'a picture of another author is refused' {
+        Assert-Match 'only recipes go into assets: assets/materials/oak\.jpg' (Invoke-CheckRepo 'picture' 'assets/materials/oak.jpg' 'x').Text
+    }
     Test-That 'tracked local settings are refused' {
         Assert-Match 'local\.settings\.json must not be tracked' (Invoke-CheckRepo 'settings' 'local.settings.json' '{}').Text
     }

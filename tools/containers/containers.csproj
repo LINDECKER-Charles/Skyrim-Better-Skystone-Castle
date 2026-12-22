@@ -1,15 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net9.0-windows</TargetFramework>
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>CastleContainers</RootNamespace>
+    <!-- For its picture decoder: PNG, JPEG and TIFF without one more package. -->
+    <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <!-- NU1701, NU1903: packages pulled in by Mutagen. The tool only reads local files. -->
     <NoWarn>NU1701;NU1903</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <Using Include="System.IO" />
     <ProjectReference Include="..\scenery\scenery.csproj" />
     <InternalsVisibleTo Include="tests" />
   </ItemGroup>
