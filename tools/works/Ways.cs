@@ -1,0 +1,116 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+
+namespace CastleWorks;
+
+/// <summary>The ways that people walk in the castle and outside, whose navigation meshes are the castle's: they stay as they are, and a box of
+/// layer L_NAVCUT under each piece of a theme makes people walk around it as long as it shows. In the rooms of this mod, <c>tools/navmesh</c>
+/// works the floor out around the pieces instead.</summary>
+sealed class Ways
+{
+    /// What one steps over, and how high over the floor a body reaches.
+    const float Step = 24, Reach = 140;
+
+    /// What a box adds around a piece, for the shoulders of those who walk by, and under it, down to the low side of a slope.
+    const float Beside = 16, UnderOutside = 96, UnderInside = 32;
+
+    readonly ILinkCache masters;
+    readonly Func<FormKey, IMajorRecordGetter> baseOf;
+    readonly Lazy<Solids> solids;
+    readonly List<Standing> placed = new();
+    readonly Dictionary<FormKey, IReadOnlyList<P3Float[]>> floors = new();
+
+    /// <param name="Home">Cell of the plugin that will hold the box.</param>
+    /// <param name="Floor">The cell whose navigation meshes count. Null for the outside.</param>
+    sealed record Standing(PluginBuilder Builder, string Name, Cell Home, FormKey? Floor, PlacedObject Piece);
+
+    /// <param name="baseOf">A record of the masters or of the plugin.</param>
+    public Ways(ILinkCache masters, Func<FormKey, IMajorRecordGetter> baseOf, Func<Solids> solids = null) =>
+        (this.masters, this.baseOf, this.solids) = (masters, baseOf, new(solids ?? Solids.Read));
+
+    /// <summary>Models that have no size anywhere, so that no box could be laid.</summary>
+    public IReadOnlyCollection<string> Unmeasured => solids.IsValueCreated ? solids.Value.Unknown : [];
+
+    /// <summary>Remembers a piece placed outside.</summary>
+    public void AddOutside(PluginBuilder builder, string name, PlacedObject piece) => placed.Add(new(builder, name, null, null, piece));
+
+    /// <summary>Remembers a piece placed in a room.</summary>
+    public void Add(PluginBuilder builder, string name, Cell room, PlacedObject piece) => placed.Add(new(builder, name, room, room.FormKey, piece));
+
+    /// <summary>Lays a box under each piece that stands in the way. It follows the marker of the piece: the way is open again when the piece goes.</summary>
+    /// <returns>Number of boxes, inside and outside.</returns>
+    public (int Inside, int Outside) Cut()
+    {
+        var count = (Inside: 0, Outside: 0);
+        foreach (var piece in placed.ToList()) // A box laid outside is placed like any piece.
+            if (Cut(piece))
+            {
+                if (piece.Home == null) count.Outside++;
+                else count.Inside++;
+            }
+        placed.Clear();
+        return count;
+    }
+
+    bool Cut(Standing standing)
+    {
+        var piece = standing.Piece;
+        var floor = FloorOf(standing.Floor);
+        if (floor.Count == 0 || baseOf(piece.Base.FormKey) is not { } record || solids.Value.Of(record) is not var (low, high)) return false;
+        var (at, turn, scale) = (piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1);
+        // Upright, the box turns with the piece; leaning, it holds the whole of it.
+        bool upright = turn.X == 0 && turn.Y == 0;
+        if (!upright)
+        {
+            var corners = Corners(low * scale, high * scale).Select(c => Geometry.Rotated(c, turn)).ToList();
+            low = new(corners.Min(c => c.X), corners.Min(c => c.Y), corners.Min(c => c.Z));
+            high = new(corners.Max(c => c.X), corners.Max(c => c.Y), corners.Max(c => c.Z));
+            (turn, scale) = (default, 1);
+        }
+        var foot = new[] { (low.X, low.Y), (high.X, low.Y), (high.X, high.Y), (low.X, high.Y) }.Select(c => at + Geometry.Rotated(new P3Float(c.Item1, c.Item2, 0) * scale, turn)).ToArray();
+        var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
+        // Higher than a step, and low enough to meet people. A cup on a table is neither.
+        if (top - bottom <= Step) return false;
+        var under = floor.Where(t => top > t.Min(p => p.Z) + Step && bottom < t.Max(p => p.Z) + Reach && Overlap(foot, t)).ToList();
+        if (under.Count == 0) return false;
+
+        // Down to the floor, for a piece that hangs over it.
+        bottom = Math.Min(bottom, under.Min(t => t.Min(p => p.Z))) - (standing.Home == null ? UnderOutside : UnderInside);
+        var middle = at + Geometry.Rotated(new P3Float(low.X + high.X, low.Y + high.Y, 0) * (scale / 2), turn);
+        var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), "way:" + standing.Name, new(middle.X, middle.Y, (bottom + top) / 2),
+            new((high.X - low.X) * scale + 2 * Beside, (high.Y - low.Y) * scale + 2 * Beside, top - bottom), turn.Z);
+        if (piece.EnableParent != null) cut.EnableParent = PluginBuilder.Follow(piece.EnableParent.Reference.FormKey);
+        return true;
+    }
+
+    static IEnumerable<P3Float> Corners(P3Float low, P3Float high) =>
+        from x in new[] { low.X, high.X } from y in new[] { low.Y, high.Y } from z in new[] { low.Z, high.Z } select new P3Float(x, y, z);
+
+    /// The triangles of the navigation meshes of a cell, or of the cells around the castle, as the last master that has each mesh gives it.
+    IReadOnlyList<P3Float[]> FloorOf(FormKey? cell)
+    {
+        var key = cell ?? Exterior.WorldKey;
+        if (floors.TryGetValue(key, out var known)) return known;
+        var cells = cell is { } room ? masters.ResolveAll<ICellGetter>(room) : Exterior.CellsAround(masters);
+        return floors[key] = cells.SelectMany(c => c.NavigationMeshes).DistinctBy(m => m.FormKey).Where(m => !m.IsDeleted && m.Data != null)
+            .SelectMany(m => m.Data.Triangles.Select(t => new[] { m.Data.Vertices[t.Vertices.X], m.Data.Vertices[t.Vertices.Y], m.Data.Vertices[t.Vertices.Z] })).ToList();
+    }
+
+    /// <summary>Whether two convex shapes share some ground, seen from above: no side of either parts them.</summary>
+    static bool Overlap(P3Float[] one, P3Float[] other)
+    {
+        return !Parts(one) && !Parts(other);
+
+        bool Parts(P3Float[] shape) => Enumerable.Range(0, shape.Length).Any(i =>
+        {
+            var (from, to) = (shape[i], shape[(i + 1) % shape.Length]);
+            var (x, y) = (to.Y - from.Y, from.X - to.X);
+            float Along(P3Float p) => p.X * x + p.Y * y;
+            return one.Max(Along) <= other.Min(Along) || other.Max(Along) <= one.Min(Along);
+        });
+    }
+}

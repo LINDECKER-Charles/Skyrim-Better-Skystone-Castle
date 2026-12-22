@@ -74,6 +74,27 @@ sealed class RoomReader
         return placed.Values.Where(r => !r.IsDeleted).Select(Read).Where(s => s != null).ToList();
     }
 
+    /// <summary>What people walk to in a cell of the castle, and stand at: beds, workbenches, the people themselves and the markers where they
+    /// are sent. Seats are left out: one sits down beside a column too.</summary>
+    public IReadOnlyList<WayMap.Place> Posts(FormKey cell)
+    {
+        var placed = new SortedDictionary<string, IPlacedGetter>(StringComparer.Ordinal);
+        foreach (var reference in mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.FormKey == cell).SelectMany(c => c.Persistent.Concat(c.Temporary)))
+            placed[reference.FormKey.ToString()] = reference;
+        return placed.Values.Where(r => !r.IsDeleted).Select(PostOf).Where(p => p != null).ToList();
+    }
+
+    WayMap.Place PostOf(IPlacedGetter reference)
+    {
+        if (reference is IPlacedObjectGetter { Placement: { } spot } piece && links.TryResolve<IFurnitureGetter>(piece.Base.FormKey, out var furniture))
+            return IsWorkbench(furniture) || IsBed(furniture) ? new($"{furniture.EditorID} [{piece.FormKey}]", new(spot.Position.X, spot.Position.Y, spot.Position.Z)) : null;
+        return Read(reference) is { } stander ? new(stander.Name, stander.Place) : null;
+
+        static bool IsWorkbench(IFurnitureGetter furniture) => furniture.WorkbenchData is { } bench && bench.BenchType != WorkbenchData.Type.None;
+        // Furniture to lie down on, as the Creation Kit ticks it.
+        static bool IsBed(IFurnitureGetter furniture) => ((uint)(furniture.Flags ?? 0) & 0x80000000) != 0;
+    }
+
     Stander Read(IPlacedGetter reference)
     {
         if (reference is IPlacedNpcGetter { Placement: { } place } person)
