@@ -89,7 +89,7 @@ The people of the castle cannot have one: they have a bed already.
 | Room | Service | Who | Price and limits |
 |---|---|---|---|
 | Kitchen and Dining Hall | Order one of eight dishes. It is on the table half an hour later, for three hours. Eating at the plate of the player gives a bonus for eight hours of the game. The guests pay for theirs | Chef, server | 40 to 150 gold, one order every eight hours |
-| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured | | Free, once a day |
+| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel, or just walk into the water ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready | | Free, once a day |
 | Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
 | Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |

@@ -4,6 +4,10 @@ The **Skystone Crafting Wing** is a new area behind a door on the west wall of t
 holds the sorting cart; six rooms around it each have their stations, their containers and a merchant. It replaces the
 [old workshop](#the-old-workshop) of the armory.
 
+The **door** is a `WinterholdLDoor01`, the family of the castle's exit door, set with its back flat against the smooth wall of the armory, its foot on the baseboard.
+The fireplace of the hub burns three log fires (`FXfireWithEmbersLogs01`), as the hall of Skystone Castle does; the braziers of the forge burn inside their bowl.
+The gold claws on Hearthfire pedestals are gone from the hub and the treasury. Not tested in game.
+
 **Drop everything into the sorting cart and close it: each item goes to the container that keeps its kind.**
 
 Requires [SKSE64](mods/skse64.md). Not tested in game yet.

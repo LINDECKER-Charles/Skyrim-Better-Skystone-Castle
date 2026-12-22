@@ -28,6 +28,7 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [x] Sorting cart with 40 containers, each one showing what it holds
 - [x] One merchant per room, with a register that hands over the materials
 - [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
+- [x] Door of the wing set against the wall, alcoves of the old workshop walled up, fires lit, merchants' stock matched to their room, checked by the audit
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Look at the models of the Collection Hall, so that `tools/scenery` checks it too
 - [ ] Navmesh of the wing and of the showroom (Creation Kit)
@@ -44,6 +45,8 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
 - [x] Tie the inhabitants of the castle to the sections they live in
+- [x] Pages, guest keys and meal plates clicked through an invisible activator; the audit refuses a click box without a model
+- [ ] Test in game: prompt over each page, key and plate; entering the bath
 
 ### Household
 
