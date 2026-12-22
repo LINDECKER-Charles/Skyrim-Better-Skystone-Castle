@@ -11,6 +11,14 @@ static class CollectionChecks
     const int HiddenAtStart = RecordChecks.PersistentFlag | 0x800;
     const int HeldInPlace = 0x20000000;
 
+    /// Casts with the mesh of a sibling, which has the same post and base: the fish of their own piece has no vertex normals, and stays opaque.
+    static readonly IReadOnlyDictionary<string, string> Siblings = new Dictionary<string, string>
+    {
+        ["BSC_MCC_RLGCarouselClownSpot"] = @"RLG\CarossellClown02.nif",
+        ["BSC_MCC_RLGCarouselFish01Spot"] = @"RLG\Carossellfish02.nif",
+        ["BSC_MCC_RLGCarouselTangSpot"] = @"RLG\Carossellfish08.nif",
+    };
+
     /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.
     const int MostShards = 128;
 
@@ -68,9 +76,9 @@ static class CollectionChecks
         if (!IsCastOf(plugins, cast, shown)) report.Problem($"{where}: {spot} is not a cast of its piece");
     }
 
-    /// Same mesh, and nothing but our textures on it.
+    /// Same mesh, or the one of the named sibling, and nothing but our textures on it.
     static bool IsCastOf(PluginSet plugins, IActivatorGetter cast, IActivatorGetter shown) =>
-        string.Equals(cast.Model?.File.GivenPath, shown.Model?.File.GivenPath, StringComparison.OrdinalIgnoreCase)
+        string.Equals(cast.Model?.File.GivenPath, Siblings.GetValueOrDefault(cast.EditorID ?? "") ?? shown.Model?.File.GivenPath, StringComparison.OrdinalIgnoreCase)
         && cast.Model?.AlternateTextures is { Count: > 0 } textures
         && textures.All(t => plugins.Links.TryResolve<ITextureSetGetter>(t.NewTexture.FormKey, out var skin) && skin.EditorID?.StartsWith("BSC_Cast") == true);
 
