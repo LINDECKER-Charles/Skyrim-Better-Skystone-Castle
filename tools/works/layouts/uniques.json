@@ -33,7 +33,7 @@
     "other": {"hangs": null, "lies": {"front": "+Y", "up": "+Z"}, "prefers": ["case", "shelf"]},
     "gem": {"hangs": null, "lies": {"front": "+Y", "up": "+Z"}, "prefers": ["case", "shelf"]},
     "book": {"hangs": null, "lies": {"front": "+Z", "up": "+Y", "lean": 90}, "prefers": ["case", "shelf"]},
-    "scroll": {"hangs": null, "lies": {"front": "+Z", "up": "+Y", "lean": 90}, "prefers": ["case", "shelf"]},
+    "scroll": {"hangs": {"front": "+Y", "up": "+X", "scale": 0.8}, "lies": {"front": "+Y", "up": "+Z", "scale": 0.7}, "prefers": ["case", "shelf"]},
     "amulet": {"hangs": null, "lies": {"front": "+Y", "up": "+Z", "lean": 0, "scale": 1.5}, "prefers": ["case", "shelf"]},
     "ring": {"hangs": null, "lies": {"front": "+Y", "up": "+Z", "lean": 0, "scale": 3}, "prefers": ["case", "shelf"]}
   },
@@ -45,7 +45,6 @@
     "meshes\\clutter\\daedric\\azurastarlite.nif": {"front": "+X", "up": "+Z"},
     "meshes\\clutter\\dining set\\basicfork01.nif": {"front": "+X", "up": "+Z"},
     "meshes\\clutter\\dragonmap\\dragontablet01.nif": {"front": "+Z", "up": "-Y"},
-    "meshes\\clutter\\elderscroll\\elderscrollfurled.nif": {"front": "+Y", "up": "+Z", "lean": 0, "scale": 0.7},
     "meshes\\clutter\\grayfox\\grayfox.nif": {"front": "+Y", "up": "+Z", "scale": 0.75},
     "meshes\\clutter\\modelship\\modelship01.nif": {"front": "+X", "up": "+Z"},
     "meshes\\clutter\\quest\\tgshippingmap.nif": {"front": "+Z", "up": "+Y"},

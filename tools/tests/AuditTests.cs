@@ -295,15 +295,18 @@ public class AuditTests
         Finds("BSC_GlassTemplateRef is not in the room of every empty place");
     }
 
-    [Fact]
-    public void A_cast_with_the_mesh_of_another_piece_unless_it_is_a_named_sibling()
+    [Theory]
+    [InlineData("BSC_MCC_RLGCarouselClownSpot", @"RLG\CarossellClown02.nif", @"RLG\CarossellClown03.nif")]
+    [InlineData("BSC_Unique_GhostbladeSpot", @"bsc\uniques\arms\draugrsword.nif", @"bsc\uniques\arms\draugrbattleaxe.nif")]
+    [InlineData("BSC_Unique_DrainspellBowSpot", @"weapons\draugr\draugrbowskinned.nif", @"weapons\draugr\draugrmagicbowskinned.nif")]
+    public void A_cast_with_the_mesh_of_another_piece_unless_it_is_a_named_sibling(string name, string sibling, string another)
     {
         var cast = castle.Base("BSC_DUCK_Spot");
-        cast.Model.File = @"RLG\CarossellClown02.nif";
+        cast.Model.File = sibling;
         Finds("is not a cast of its piece");
-        cast.EditorID = "BSC_MCC_RLGCarouselClownSpot";
+        cast.EditorID = name;
         Assert.Empty(themed.Problems());
-        cast.Model.File = @"RLG\CarossellClown03.nif";
+        cast.Model.File = another;
         Finds("is not a cast of its piece");
     }
 
