@@ -11,8 +11,7 @@ Message Property CannotTravelMessage Auto
 {The game refuses to travel in a fight, or with too heavy a load.}
 
 Bool Function Serve()
-	Actor Player = Game.GetPlayer()
-	If Player.IsInCombat() || Player.GetActorValue("InventoryWeight") > Player.GetActorValue("CarryWeight")
+	If !BSC_Travel.IsFree(Game.GetPlayer())
 		CannotTravelMessage.Show()
 		Return False
 	EndIf
@@ -26,11 +25,6 @@ Bool Function Serve()
 		Return False
 	EndIf
 
-	ObjectReference Destination = Destinations[Choice]
-	Game.FastTravel(Destination)
-	; Something else forbids to travel: the fare is paid, the player must arrive.
-	If Player.GetDistance(Destination) > 10000.0 || Player.IsInInterior()
-		Player.MoveTo(Destination)
-	EndIf
+	BSC_Travel.TakePlayerTo(Destinations[Choice])
 	Return True
 EndFunction
