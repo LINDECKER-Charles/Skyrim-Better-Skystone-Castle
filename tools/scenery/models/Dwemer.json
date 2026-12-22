@@ -2,6 +2,7 @@
   "meshes\\bsc\\dwemer\\arch.nif": { "mount": "Stands" },
   "meshes\\bsc\\dwemer\\armillary.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\dwemer\\colossusplinth.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\dwemer\\pipewall.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\dwemer\\dial.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\dwemer\\fountainring.nif": { "mount": "Stands" },
   "meshes\\bsc\\dwemer\\gearhung.nif": { "mount": "Ceiling" },
