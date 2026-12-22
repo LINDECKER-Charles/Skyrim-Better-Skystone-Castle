@@ -348,6 +348,19 @@ public class PluginBuilderTests
 
 public class GeometryTests
 {
+    /// The check of the rooms and the generator turn a leaning piece the same way, the one of the game.
+    [Theory]
+    [InlineData(-177.21, -28.48, 161.97)]
+    [InlineData(20, 0, 90)]
+    [InlineData(0, -35, 210)]
+    public void A_leaning_piece_turns_as_in_the_game(double x, double y, double z)
+    {
+        var turn = new P3Float((float)x, (float)y, (float)z) * Geometry.Degree;
+        var seen = System.Numerics.Vector3.Transform(new(12, -40, 300), CastleScenery.Piece.Rotation(turn.X, turn.Y, turn.Z));
+        var made = Geometry.Rotated(new P3Float(12, -40, 300), turn);
+        Assert.InRange(System.Numerics.Vector3.Distance(seen, new(made.X, made.Y, made.Z)), 0, 0.01f);
+    }
+
     static Geometry.Footprint Box(float x, float y, float size) => new(new(x, y, 0), new(x + size, y + size, size));
 
     [Fact]
