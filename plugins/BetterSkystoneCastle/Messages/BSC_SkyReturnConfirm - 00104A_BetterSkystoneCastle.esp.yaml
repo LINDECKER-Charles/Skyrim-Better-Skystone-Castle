@@ -1,8 +1,8 @@
 FormKey: 00104A:BetterSkystoneCastle.esp
-EditorID: BSC_SkyTravelConfirm
+EditorID: BSC_SkyReturnConfirm
 Description:
   TargetLanguage: English
-  Value: The stars can carry me there at once. Shall I go?
+  Value: This star can carry me back to the observatory at once. Shall I go?
 Name:
   TargetLanguage: English
   Value: Skyshard Observatory
