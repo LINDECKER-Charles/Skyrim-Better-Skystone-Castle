@@ -61,6 +61,7 @@ sealed class MiniCastle
     public MiniHousehold Household { get; private set; }
     public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
+    public MiniBath Bath { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
     public PlacedObject Boards { get; private set; }
@@ -125,6 +126,7 @@ sealed class MiniCastle
         works = new FormKey(Main.ModKey, WorksWriter.QuestId);
         Builder = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
         AddWorks();
+        Bath.AddWorks(Builder, Hall, Main);
         AddSorting();
         AddCollection();
         AddGlass();
@@ -193,7 +195,7 @@ sealed class MiniCastle
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags) => AddCell(mod, new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags });
 
     /// In the block and sub-block of its FormID, where Mutagen looks for it when a reference of the cell is overridden.
-    static Cell AddCell(SkyrimMod mod, Cell cell)
+    internal static Cell AddCell(SkyrimMod mod, Cell cell)
     {
         int id = (int)cell.FormKey.ID;
         var block = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == id % 10);
@@ -219,6 +221,7 @@ sealed class MiniCastle
         Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
         Habit = Id(castle, 0x000934);
         castle.Packages.Add(PackageFactory.Sandbox(Habit, "CellarHabit", PackageArea.NearEditorLocation(500), conditions: PackageCondition.NotFollowing()));
+        Bath = new MiniBath(castle, AddCell(castle, 0x000906, "Baths", Cell.Flag.IsInteriorCell), Here);
         AddWorld();
         AddSale(yard);
     }

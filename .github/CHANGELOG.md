@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - VIP Quarters, behind the armory: twenty free beds for the followers of the player, from any mod. A power sends them there from anywhere.
   - Eight dishes to order from the chef, served in the Dining Hall. Baths, study in the library, training in the yard, a daily basket from the garden,
     a carriage to nine holds, an envoy who settles bounties, and five expeditions for the adventurers.
+- The player undresses in the bath of the Dining Hall and gets the same clothes back on the way out, whatever the way. Can be turned off. Not tested in game yet.
+- `BetterSkystoneCastle-BathUndressing.esp`, a light patch for Diziet's Player Home Bath Undressing: nobody undresses in the drained pools any more. Not tested in game yet.
 - Every container of the wing shows what it holds: 41 models, put together from models of the base game by `containers.ps1`.
 - `scenery.ps1` checks how the pieces of our rooms are placed: floating, leaning, showing their back, out of reach, sunk into another. Part of `test.ps1`.
 - Configuration menu: buy the castle itself or put it back on sale, at its gate; take back all the sections, merchants, decorations or staff at once; see who has a bed in the VIP Quarters.
@@ -46,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Followers who left a bath by a door stayed undressed: they are looked for and dressed again, in the castle and on its grounds. Not tested in game yet.
 - The cells of the plugins were ignored by git: a clone rebuilt an empty hall. `check-repo.ps1` now refuses ignored plugin sources.
 - Collection chests stayed where an earlier save had seen them, one of them inside a planter: they now return to a marker.
 - The sorting chest of the wing could not be reached: the floor piece of the base game used around it is one solid block. Not confirmed in game yet.

@@ -15,6 +15,8 @@ public sealed class ScriptSourcesTests : IDisposable
     {
         File.WriteAllText(Path.Combine(folder, "Base.psc"), "ScriptName Base Extends ObjectReference\r\nInt Property Price Auto\r\nInt Property Kind = 3 AutoReadOnly Hidden\r\nint property chosen = 0 auto hidden\r\n");
         File.WriteAllText(Path.Combine(folder, "Shop.psc"), "scriptname Shop extends Base\n{Comment}\nObjectReference[] Property Doors Auto\n{Which doors.}\nInt Counter = 0\nForm A = Game.GetFormFromFile(0x7992C1, \"Castle.esp\")\nForm B = Game.GetFormFromFile(0x000800, PluginName())\n");
+        File.WriteAllText(Path.Combine(folder, "Other.psc"), "ScriptName Other Extends Quest\r\n; Optional.\r\nString Function Name() Global\r\n\tReturn \"Other.esp\"\r\nEndFunction\r\n"
+            + "Spell A = Game.GetFormFromFile(0x000801, Name()) as Spell\r\nForm B = Game.GetFormFromFile(0x000802, other.name())\r\nForm C = Game.GetFormFromFile(0x000803, Unknown())\r\n");
         sources = new ScriptSources(folder);
     }
 
@@ -42,6 +44,10 @@ public sealed class ScriptSourcesTests : IDisposable
         var (script, record) = Assert.Single(sources.Lookups);
         Assert.Equal(("Shop", "7992C1:Castle.esp"), (script, record.ToString()));
     }
+
+    [Fact]
+    public void Records_of_a_plugin_named_by_a_function_are_looked_up_with_their_type() =>
+        Assert.Equal(new[] { ("Other", "000801:Other.esp", "Spell"), ("Other", "000802:Other.esp", "Form") }, sources.OptionalLookups.Select(l => (l.Script, l.Record.ToString(), l.Type)));
 
     [Fact]
     public void A_script_without_a_file_is_unknown() => Assert.False(sources.Knows("ObjectReference"));
