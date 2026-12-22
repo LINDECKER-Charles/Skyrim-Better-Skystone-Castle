@@ -1,5 +1,0 @@
-{
-  "imports": [
-    {"model": "AntlerChandelier/scene.gltf", "skin": "OwnMatt", "scale": 1.52, "at": [0, 0, -317.8], "triangles": 14000, "without": ["wood"], "fallback": "clutter/candles/candlehornchandelier02"}
-  ]
-}

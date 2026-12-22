@@ -48,13 +48,13 @@
     {"key": "GiltSconce", "id": "0F0117", "like": "05D6EA:Skyrim.esm", "skins": [null, null, "ImperialGold"]}
   ],
   "lights": [
-    {"key": "ChandelierHunters", "id": "0F0120", "like": "03611F:Skyrim.esm", "color": [255, 182, 112], "fade": 2.55},
-    {"key": "SconceHunters", "id": "0F0121", "like": "035F62:Skyrim.esm", "color": [255, 155, 80], "fade": 1.7},
+    {"key": "ChandelierHunters", "id": "0F0120", "like": "03611F:Skyrim.esm", "color": [250, 197, 118], "fade": 2.2},
+    {"key": "SconceHunters", "id": "0F0121", "like": "035F62:Skyrim.esm", "color": [216, 170, 101], "fade": 1.7},
     {"key": "ChandelierImperial", "id": "0F0122", "like": "03611F:Skyrim.esm", "color": [255, 222, 172], "fade": 1.35},
     {"key": "SconceImperial", "id": "0F0123", "like": "035F62:Skyrim.esm", "color": [255, 228, 190], "fade": 0.8},
     {"key": "ChandelierDwemer", "id": "0F0124", "like": "03611F:Skyrim.esm", "color": [255, 205, 130], "fade": 2.55},
     {"key": "SconceDwemer", "id": "0F0125", "like": "035F62:Skyrim.esm", "color": [255, 190, 110], "fade": 1.5},
-    {"key": "BrazierHunters", "id": "0F0126", "like": "035F62:Skyrim.esm", "color": [255, 140, 60], "fade": 1.6},
+    {"key": "BrazierHunters", "id": "0F0126", "like": "035F62:Skyrim.esm", "color": [226, 140, 63], "fade": 1.6},
     {"key": "DomeDwemer", "id": "0F0127", "like": "035F62:Skyrim.esm", "color": [255, 214, 140], "fade": 1.5},
     {"key": "HeartDwemer", "id": "0F0140", "like": "0B9F27:Skyrim.esm", "color": [0, 236, 255], "fade": 3},
     {"key": "KettleDwemer", "id": "0F0141", "like": "0B9F27:Skyrim.esm", "color": [255, 120, 40], "fade": 3},

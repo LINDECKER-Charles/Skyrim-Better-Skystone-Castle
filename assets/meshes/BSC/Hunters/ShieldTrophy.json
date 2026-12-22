@@ -1,12 +1,8 @@
 {
-  "turned": [
-    {"profile": [[34, 0], [34, 2], [20, 6], [8, 7.5]], "skin": "WoodRiveted", "sides": 40, "at": [0, -12.6, 48], "turn": [90, 0, 0], "solid": false},
-    {"profile": [[9, 6], [9, 8], [6, 12], [0, 13.5]], "skin": "IronDark", "sides": 20, "at": [0, -12.6, 48], "turn": [90, 0, 0], "solid": false},
-    {"profile": [[32.2, -0.0], [32.73, -1.27], [34.0, -1.8], [35.27, -1.27], [35.8, -0.0], [35.27, 1.27], [34.0, 1.8], [32.73, 1.27], [32.2, 0.0]], "skin": "IronDark", "sides": 40, "at": [0, -14.1, 48], "turn": [90, 0, 0], "solid": false}
-  ],
   "parts": [
+    {"mesh": "architecture/whiterun/wrclutter/wrintshield01", "at": [0, -11, 48], "turn": [0, 0, 270], "scale": 0.7},
     {"mesh": "weapons/nordhero/nordherobattleaxe", "at": [8.81, -3.2, 0.12], "turn": [90, 38, 0], "scale": 1.3},
     {"mesh": "weapons/nordhero/nordherobattleaxe", "at": [-9.24, -9.4, -0.02], "turn": [90, -38, 0], "scale": 1.3}
   ],
-  "collision": [[-34, -26, 14, 34, 0, 82]]
+  "collision": [[-37, -26, 11, 37, 0, 85]]
 }
