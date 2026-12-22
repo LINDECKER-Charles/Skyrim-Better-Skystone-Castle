@@ -150,7 +150,7 @@
         "seruinsbronzeinlay01": "BSC\\HuntersBraid.dds",
         "seruinsfloor01": "BSC\\HuntersSlate.dds",
         "seruinsmarble01": "BSC\\HuntersSlate.dds",
-        "seruinswall01": "BSC\\PlanksDark.dds"
+        "seruinswall01": {"diffuse": "BSC\\PlanksDark.dds", "mask": "BSC\\HuntersSoot_m.dds"}
       }
     },
     "DisplayHall": {
