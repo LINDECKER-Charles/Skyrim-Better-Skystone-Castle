@@ -1,0 +1,24 @@
+FormKey: 0403C0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_planter04mushrooms
+ObjectBounds:
+  First: -47, -47, 0
+  Second: 47, 47, 114
+Model:
+  File: lazz\planters\planter04mushrooms.nif
+  AlternateTextures:
+  - Name: HHBigPlanter01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: HHBigPlanter01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: HHBigPlanter01:15
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: HHBigPlanter01:12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: HHBigPlanter01:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

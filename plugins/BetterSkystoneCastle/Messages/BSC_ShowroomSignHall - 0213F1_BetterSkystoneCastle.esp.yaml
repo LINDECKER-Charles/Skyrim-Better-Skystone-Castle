@@ -1,0 +1,10 @@
+FormKey: 0213F1:BetterSkystoneCastle.esp
+EditorID: BSC_ShowroomSignHall
+Description:
+  TargetLanguage: English
+  Value: 'Before you: the great pieces of the theme and what dresses the great hall. Everything shown as glass is still for sale.'
+Name:
+  TargetLanguage: English
+  Value: Stands 1 to 7
+INAM: 0x00000000
+DisplayTime: 2

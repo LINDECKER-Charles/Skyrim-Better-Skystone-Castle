@@ -1,0 +1,25 @@
+FormKey: 0382AA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialAtmosphere
+Description:
+  TargetLanguage: English
+  Value: >-
+    A clear golden light, dust in its beams, and the quiet of a palace.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Golden air
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

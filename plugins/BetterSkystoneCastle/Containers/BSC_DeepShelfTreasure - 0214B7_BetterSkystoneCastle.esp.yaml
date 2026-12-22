@@ -1,0 +1,12 @@
+FormKey: 0214B7:BetterSkystoneCastle.esp
+EditorID: BSC_DeepShelfTreasure
+ObjectBounds:
+  First: -126, -33, 0
+  Second: 126, 23, 446
+Name:
+  TargetLanguage: English
+  Value: Treasure Shelves
+Model:
+  File: BSC\Deep\ShelfTreasure.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

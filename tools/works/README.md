@@ -67,6 +67,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
 | `Ground.cs` | What may not go from a room: what people walk on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
+| `PatchCells` | Gives our patches the records of the rooms as the main plugin leaves them: a patch loads last, and an older copy would take back the fog of a theme. `works.ps1` runs it after each replay; run `tools/sync.ps1` for all the plugins next |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |

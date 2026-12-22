@@ -1,0 +1,27 @@
+FormKey: 03032C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_ruinsflowervase01
+ObjectBounds:
+  First: -14, -18, 0
+  Second: 17, 18, 46
+Model:
+  File: lazz\planters\ruinsflowervase01.nif
+  AlternateTextures:
+  - Name: 1stPersonEbonyBattleAxe:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: 1stPersonEbonyBattleAxe:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: 1stPersonEbonyBattleAxe:15
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: 1stPersonEbonyBattleAxe:20
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: 1stPersonEbonyBattleAxe:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: 1stPersonEbonyBattleAxe:30
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

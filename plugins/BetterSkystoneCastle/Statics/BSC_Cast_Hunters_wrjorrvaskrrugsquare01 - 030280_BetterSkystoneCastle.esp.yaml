@@ -1,0 +1,15 @@
+FormKey: 030280:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrjorrvaskrrugsquare01
+ObjectBounds:
+  First: -148, -148, 0
+  Second: 148, 148, 1
+Model:
+  File: architecture\whiterun\wrclutter\wrjorrvaskrrugsquare01.nif
+  AlternateTextures:
+  - Name: WRJorrvaskrRugSquare01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRJorrvaskrRugSquare01:58
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,13 @@
+FormKey: 0213FB:BetterSkystoneCastle.esp
+EditorID: BSC_ShowroomSignWallsLectern
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: Stands 21 to 30
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

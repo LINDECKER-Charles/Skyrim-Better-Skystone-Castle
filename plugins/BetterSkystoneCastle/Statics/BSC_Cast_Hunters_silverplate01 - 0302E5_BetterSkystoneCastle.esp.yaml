@@ -1,0 +1,12 @@
+FormKey: 0302E5:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_silverplate01
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 5
+Model:
+  File: clutter\silver\silverplate01.nif
+  AlternateTextures:
+  - Name: SilverPlate01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

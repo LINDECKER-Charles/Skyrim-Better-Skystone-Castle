@@ -1,0 +1,30 @@
+FormKey: 0402EA:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_mrkmillgearassembly01
+ObjectBounds:
+  First: -80, -114, -80
+  Second: 80, -7, 80
+Model:
+  File: dungeons\dwemer\clutter\mrkmillgearassembly01.nif
+  AlternateTextures:
+  - Name: MrkMillGear01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MrkMillGearAssembly01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkMillGearAssembly01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MrkMillGearAssembly01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: MrkMillGearAssembly01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: MrkMillGearAssembly01:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: MrkMillGearAssembly01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+MaxAngle: 90
+Unused: 0x000000

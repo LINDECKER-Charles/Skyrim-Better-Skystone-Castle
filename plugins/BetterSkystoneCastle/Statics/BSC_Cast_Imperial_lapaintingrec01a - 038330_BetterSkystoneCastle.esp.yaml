@@ -1,0 +1,15 @@
+FormKey: 038330:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_lapaintingrec01a
+ObjectBounds:
+  First: -98, -9, -61
+  Second: 98, 1, 61
+Model:
+  File: lazz\paintings\lapaintingrec01a.nif
+  AlternateTextures:
+  - Name: Canvas
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Frame
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

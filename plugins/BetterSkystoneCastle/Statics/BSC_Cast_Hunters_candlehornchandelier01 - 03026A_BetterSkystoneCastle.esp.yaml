@@ -1,0 +1,18 @@
+FormKey: 03026A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_candlehornchandelier01
+ObjectBounds:
+  First: -37, -33, -29
+  Second: 37, 33, 221
+Model:
+  File: clutter\candles\candlehornchandelier01.nif
+  AlternateTextures:
+  - Name: Rope
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Chains
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: CandleHornChandelier01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

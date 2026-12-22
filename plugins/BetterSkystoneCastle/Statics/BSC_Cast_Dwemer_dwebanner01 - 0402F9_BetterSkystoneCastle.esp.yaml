@@ -1,0 +1,12 @@
+FormKey: 0402F9:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwebanner01
+ObjectBounds:
+  First: -103, -46, -127
+  Second: -3, 45, 3
+Model:
+  File: clutter\dwemer\dwebanner01.nif
+  AlternateTextures:
+  - Name: Banner1_Banner
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

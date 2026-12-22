@@ -1,0 +1,25 @@
+FormKey: 0301EB:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersChambersShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    Timber and hides in the private chambers and in the hall of the company.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Lodge of the jarl
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now
