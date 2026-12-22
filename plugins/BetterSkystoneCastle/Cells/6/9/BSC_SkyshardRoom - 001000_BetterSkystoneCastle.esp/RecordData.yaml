@@ -170,15 +170,6 @@ Temporary:
   Placement:
     Position: 8192, 14336, 8260
 - MutagenObjectType: PlacedObject
-  FormKey: 001032:BetterSkystoneCastle.esp
-  Base: 0F7CBF:Skyrim.esm
-  Radius: 400
-  EnableParent:
-    Reference: 00100A:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 8192, 13300, 8450
-- MutagenObjectType: PlacedObject
   FormKey: 001013:BetterSkystoneCastle.esp
   Base: 004BB3:Dawnguard.esm
   Placement:
@@ -342,3 +333,12 @@ Temporary:
   Base: 005E64:Dawnguard.esm
   Placement:
     Position: 9216, 13500, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 001032:BetterSkystoneCastle.esp
+  Base: 0F7CBF:Skyrim.esm
+  Radius: 400
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 13300, 8450
