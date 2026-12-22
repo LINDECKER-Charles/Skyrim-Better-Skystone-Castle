@@ -10,7 +10,7 @@ using Mutagen.Bethesda.Skyrim;
 //   patches <game Data> <castle plugin> <plugin> <output folder> <patch>...
 //     Writes the patches there, with their rooms described as in the plugin.
 //   supports <folder of the text of the plugins>
-//     Called by tools/supports.ps1: the pedestals of the collection patches in the dress of each theme.
+//     Called by tools/supports.ps1: one pedestal under each piece of the collection patches, the same in every theme.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
