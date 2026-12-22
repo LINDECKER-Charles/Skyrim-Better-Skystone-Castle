@@ -30,10 +30,13 @@
 - Each crystal was placed by fitting the world position of its Skyshard on the towns printed on the map (thin-plate spline, leave-one-out error of
   3.1 units on average and 8 at most on the vanilla map, 36 and 94 on the observatory one). One crystal of Haafingar was moved 25 units inward to stay on the picture.
 - The sky, the maps, the beam and the dim gems come on at once. The bright crystals of the found Skyshards follow one by one, found ones
-  first, at about one per frame: about 2 seconds for all 108 at 60 fps. This is an estimate from the number of script calls, not measured.
+  first, at about one per frame: about 2 seconds for all 108 at 60 fps. The first visit on a save also reads both lists first, about 108
+  calls plus two per found Skyshard. Estimates from the number of script calls, not measured.
 - Every pass over the crystals sets each one from the state wanted at that moment, and stops when a newer one starts: walking in and out
   quickly, consulting the stand or switching the preview cannot leave a crystal lit in the dark room. Leaving the room hides them all.
 - `BSC_SkyshardMap` keeps its crystals in a Papyrus array: a map holds 128 Skyshards at most, and the audit refuses more.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
-- Not seen in game yet: the glow of the crystals, the porch light and the timing of the lighting are unchecked.
+- The room keeps what the player asked for in the save: a save made in the lit room, porch included, loads lit.
+- Not seen in game yet: the glow of the crystals, the porch light and the timing of the lighting are unchecked. Also to check: a map
+  refreshed right after the room lights up reads the state of its marker, which the game may not have switched yet.
 - The author asks not to extract the BSA of the mod: this patch does not need it.
