@@ -1,7 +1,0 @@
-{
-  "colour": "CellariusPtolemaicum/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg",
-  "roughness": 0.9,
-  "crop": [0.138, 0.073, 0.707, 0.851],
-  "fallback": "architecture/whiterun/wrcitybannerinside01",
-  "size": 1024
-}
