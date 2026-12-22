@@ -230,6 +230,8 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
 - Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
   that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
+- The player undressed in the bath is remembered by a quest, not by the water: a trigger is unloaded when they leave by a door, and tells nobody.
+  For people, a box over each bath inside starts a watch on the same quest, which goes on for a while after the last one was seen in the water.
 - Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
   (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
 - Saves remember the aliases of `BSC_HouseholdQuest` and `BSC_TableServiceQuest` by their number, and the value of every script property they already hold.
@@ -298,6 +300,29 @@ courtyard and the horizon.
 **Alternatives.** A style per kind for the whole castle, as before (one choice per kind, no theme that reads as one); the elements toggling
 their own markers (no shared layer without one element hiding another's pieces); copies of every piece per theme (thousands of records more,
 and Lazz's own art no longer shown as he placed it); the Creation Kit for the content (no replay, no check of three themes written in parallel).
+
+## 11. Loading sign: one quest that counts, and watches itself
+
+**Decision (2026-12-22).** What takes long says how far it is ([`CASTLE-WORKS.md`](CASTLE-WORKS.md#loading-sign)). One quest, `BSC_Progress` (FormID
+`0F0002`), holds the sign. Whoever works opens it with the number of changes to come, reports them, and closes it; nested calls share one sign.
+Messages come at each quarter; a large change around the player goes on behind the black screen of the game's own carriages.
+
+**Why.**
+- *Real counts*: a bar on a timer would lie on a slow machine. The callers count what differs, so a load that changes nothing says nothing.
+- *The quest watches itself*: a black screen that stays is worse than no sign. An update every second gives the picture back when the caller is
+  silent, when the player moves on or is attacked, or after about 45 seconds. Its time is counted in updates, which stop in a menu, not in seconds of the machine.
+- *Every wait checks its turn*: a script that waited may wake up after its sign was given up, or after a load. It then leaves the screen alone.
+- *Less work first*: each purchase says whether it is up to date (`IsUpToDate`), and only the others are applied. It reads the castle, and exactly what its
+  `Apply` decides from: an adventurer waits in the Company Hall without being hired, so the purchase alone tells neither. Nothing is remembered between two
+  passes, because boards and contracts also apply a purchase, without the quest. A load still applies everything: that is the repair.
+
+**Trade-offs.**
+- The screen takes two seconds to darken before the work starts, and the player can still move behind it: taking the controls away would add a state
+  that can be left behind.
+- Refreshing all the decorations is too long for a black screen: messages only.
+
+**Alternatives.** The loading screen of the game (moving the player to another cell and back: followers, horse and position to restore); a
+bar on the HUD (an interface file and its tools, for one line of text); a message box (it pauses the game, and the work with it).
 
 ## Known limitations
 
