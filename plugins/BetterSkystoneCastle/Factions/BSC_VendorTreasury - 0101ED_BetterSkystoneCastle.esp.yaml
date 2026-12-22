@@ -13,6 +13,7 @@ VendorBuySellList: 06CB48:Skyrim.esm
 MerchantContainer: 0101EC:BetterSkystoneCastle.esp
 VendorValues:
   EndHour: 24
+  NotSellBuy: True
 VendorLocation:
   Target:
     MutagenObjectType: LocationFallback

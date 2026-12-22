@@ -179,6 +179,15 @@ public class CastleReferenceTests
     }));
 
     [Fact]
+    public void The_case_of_a_plugin_name_is_no_change() => Assert.Empty(Compare(() =>
+    {
+        castle.Builder.Borrow(castle.Lamp, Marker);
+        var lamp = castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == castle.Lamp);
+        var model = lamp.Base.FormKey;
+        lamp.Base.SetTo(new FormKey(ModKey.FromFileName(model.ModKey.FileName.String.ToUpperInvariant()), model.ID));
+    }));
+
+    [Fact]
     public void They_are_given_back_with_their_cell()
     {
         castle.Builder.Borrow(castle.Guard, Marker);

@@ -153,6 +153,15 @@ public partial class SceneryTests
         Assert.Equal(problems, ReachCheck.Problems(before, stay ? before : before.Where(p => p != boards).ToList(), new[] { Door }).Distinct().Count());
     }
 
+    /// Two leaves with a seam between them, against the wall at the end of a passage: aiming at the middle of the door meets the wall.
+    [Fact]
+    public void A_double_door_against_a_wall_is_within_reach()
+    {
+        var leaves = Solid.Box(new(-57, -1, 3), new(-3, 1, 184)).Concat(Solid.Box(new(3, -1, 3), new(57, 1, 184))).ToArray();
+        var door = new Piece("000001", "door", @"meshes\door.nif", new(Array.Empty<MeshPart>(), leaves), new(0, Half - 4, 0), Matrix4x4.Identity, 1, true, true, true);
+        Assert.Empty(Reach(door, Fixed(new(-90, 200, 0), new(-70, Half, Ceiling)), Fixed(new(70, 200, 0), new(90, Half, Ceiling))));
+    }
+
     [Fact]
     public void A_shelf_on_a_step_too_high_to_climb_is_out_of_reach()
     {

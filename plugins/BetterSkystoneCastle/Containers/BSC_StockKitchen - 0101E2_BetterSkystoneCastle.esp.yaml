@@ -25,5 +25,20 @@ Items:
 - Item:
     Item: 072AEA:Skyrim.esm
     Count: 3
+- Item:
+    Item: 10D9D3:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 10BF6D:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 10BF6A:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 10BF6B:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 10D965:Skyrim.esm
+    Count: 2
 Flags:
 - Respawns

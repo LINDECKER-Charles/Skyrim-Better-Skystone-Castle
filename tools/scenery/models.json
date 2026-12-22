@@ -12,6 +12,7 @@
   "meshes\\architecture\\winterhold\\magestatue.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\architecture\\winterhold\\winterholdbannerpost01.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\architecture\\winterhold\\winterholdbookcase01.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\architecture\\winterhold\\winterholdldoor01.nif": { "mount": "Stands" },
   "meshes\\architecture\\winterhold\\winterholdldoor02.nif": { "mount": "Stands" },
   "meshes\\architecture\\winterhold\\winterholdsymbol01.nif": { "mount": "Room" },
   "meshes\\armor\\amuletsandrings\\goldamuletgemsgo.nif": { "mount": "Stands", "up": null },
