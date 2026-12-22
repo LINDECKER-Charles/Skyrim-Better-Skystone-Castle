@@ -8,7 +8,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records (see below) |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, and that glass pieces leave nothing opaque (see below) |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -180,3 +180,16 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### Glass
+
+The same command reads the models of the pieces that a script turns to glass: the empty places of the collections (`BSC_CollectionSpot`), and the
+references with `BSC_GlassPiece`. The script cannot change a shape without vertex normals, nor one with an effect shader, nor particles; it hides those
+it is given by name, and a name reaches the first object that has it, in the order above. The names that hide a shape that could be glass are
+listed, without failing.
+
+| Problem | Meaning |
+|---|---|
+| *shape* of *model* cannot turn to glass | It would show opaque: hide it by name, or take another model |
+| hides *name*, which *model* does not have | The name is wrong, or the mod changed its model |
+| *n* shapes named *shape* stay opaque, *m* were accepted | The list `Accepted` of `GlassCheck.cs` no longer describes the cast |
