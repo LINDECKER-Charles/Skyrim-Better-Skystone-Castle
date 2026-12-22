@@ -237,16 +237,23 @@ sealed class CastleDecorWriter
     }
 
     /// <summary>True when people walk on a thing or along it (<see cref="Ground.IsWalked"/>): by the meshes of the castle and those of this mod.</summary>
-    public bool IsWalked(Thing thing) =>
-        Ground.IsWalked(thing.Reference, castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == thing.Cell).SelectMany(c => c.NavigationMeshes).Concat(CellOf(thing.Cell).NavigationMeshes), cache);
+    public bool IsWalked(Thing thing) => Ground.IsWalked(thing.Reference, MeshesAround(thing), cache);
 
-    /// <summary>What the player uses or takes and that lies on a piece: it would be left in the air. Nothing lies on a flat piece, but on the floor under it.</summary>
+    /// <summary>True when people stand on a thing (<see cref="Ground.IsStoodOn"/>), by the same meshes.</summary>
+    public bool IsStoodOn(Thing thing) => Ground.IsStoodOn(thing.Reference, MeshesAround(thing), cache);
+
+    IEnumerable<INavigationMeshGetter> MeshesAround(Thing thing) =>
+        castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == thing.Cell).SelectMany(c => c.NavigationMeshes).Concat(CellOf(thing.Cell).NavigationMeshes);
+
+    /// <summary>What the player uses or takes and that lies on a piece: it would be left in the air. Nothing lies on a flat piece, but on the floor under it. Of a
+    /// MSTT, only the top counts: most are fires and mists, whose bounds hold half the room.</summary>
     public Thing HeldBy(Thing thing)
     {
         const float Flat = 16, Under = 4, Over = 8;
         if (Geometry.FootprintOf(thing.Reference, cache) is not { } box || box.Max.Z - box.Min.Z < Flat) return null;
+        float lowest = thing.Base is IStaticGetter ? box.Min.Z + Under : box.Max.Z - Over;
         return things.Values.FirstOrDefault(t => t.Cell == thing.Cell && t != thing && Ground.IsUsed(t.Base) && t.Reference.Placement.Position is var at
-            && at.X > box.Min.X && at.X < box.Max.X && at.Y > box.Min.Y && at.Y < box.Max.Y && at.Z > box.Min.Z + Under && at.Z < box.Max.Z + Over);
+            && at.X > box.Min.X && at.X < box.Max.X && at.Y > box.Min.Y && at.Y < box.Max.Y && at.Z > lowest && at.Z < box.Max.Z + Over);
     }
 
     Dictionary<FormKey, Thing> FindThings()

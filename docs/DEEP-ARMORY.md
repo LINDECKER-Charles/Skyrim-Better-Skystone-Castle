@@ -30,13 +30,14 @@ gallery, blind arches carry a ribbed vault, 3,000 units above the entrance.
 ## Seen full
 
 *Fill the Deep Armory*, on the Developer page of the configuration menu, shows the room as a finished collection: each group of racks holds the seven weapons
-of one kind, from elven to dragonbone, every shelf that opens is dressed, fourteen suits of armor stand in the vaults and the galleries, sixteen shields hang
+of one kind, from elven to dragonbone, the shelves of the vaults are dressed, fourteen suits of armor stand in the vaults and the galleries, sixteen shields hang
 on crossed blades, and gold is heaped on the lowest floor. It is off by default, greyed out until the Deep Armory is built, and applied when the menu closes.
 
 **It is only for show.** The pieces are scenery: nothing can be taken, sold or counted, and nothing of the player is moved, hidden or added to.
 
 - A shelf still opens through its front, and holds what the player put in it. The game never shows the content of a container, with the option on or off.
 - A rack still works. The weapon the player hangs there takes the place of the show piece within three seconds, and the show piece comes back when the rack is empty.
+- The mannequins, the plaques, the glass cases and the chests stay as the player left them: the option does not fill them.
 - The suits, the heaps and the stands stop nobody: one walks through them.
 - Switched off, the room is the one from before. Selling the section back, or *Start over*, switches it off as well.
 

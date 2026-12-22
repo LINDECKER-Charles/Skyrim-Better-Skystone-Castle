@@ -18,9 +18,10 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 2. Settle the other conflicts as usual.
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
-5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\supports.ps1`, `.\tools\build.ps1`, then
-   `.\tools\test.ps1`. `supports.ps1` changes something only when a theme dresses the walls of the Collection Hall for the first time, or when a
-   pedestal was moved: commit the patches with the rest.
+5. `.\tools\sync.ps1` (every plugin: the works also write the patches; `-Force` when the merge is not committed yet), `.\tools\supports.ps1`,
+   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `291 pedestals, 873 copies stand` for the six patches and three
+   themes of 2026-12-22. It changes something only when a theme starts or stops dressing the walls of the Collection Hall, or when a pedestal
+   was moved: commit the patches with the rest.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
@@ -69,7 +70,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
 | `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
 | `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
-| `Ground.cs` | What may not go from a room: what people walk on, use or take. Shared with the audit |
+| `Ground.cs` | What may not go from a room: what people walk or stand on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `PatchCells` | Gives our patches the records of the rooms as the main plugin leaves them: a patch loads last, and an older copy would take back the fog of a theme. `works.ps1` runs it after each replay; run `tools/sync.ps1` for all the plugins next |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
@@ -128,7 +129,9 @@ What a theme file must respect, and what the writer derives:
 - `hides` names, by FormKey, references of the bare castle that go while the element shows: the fire of a hearth, an emblem. Each has its own marker,
   `Hidden@Z`, that every theme shares, and is no longer among the walls of its zone. Refused: anything but a STAT, MSTT, SOUN or LIGH, what
   follows a marker already or was changed by hand, what a record names or the game keeps in mind (persistent), a light that a theme relights, a wall
-  that people walk on or along, and what holds something to use or take.
+  that people walk on or along, any other piece that they stand on (a navigation mesh within 12 units of its top: platform, pedestal, grate, rug too)
+  or that is a mere box of collision, and what holds something to use or take. Of a MSTT only what lies on its top counts: the bounds of a mist hold
+  half a room.
 - `facade`, for the element `Skyline` only, gives `palettes` to every wall of the castle outside, both zones at once: a part alone would show a seam
   on each tower. A `reshell` never reaches there: what names many zones leaves the outside out, what names only the outside is refused.
 - `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its

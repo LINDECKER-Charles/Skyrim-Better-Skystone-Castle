@@ -167,7 +167,7 @@ public class ShellWriterTests
     [InlineData("\"box\": [-10, 200, -10, 1000, 300, 10]")]
     [InlineData("\"box\": [-10, 256, -10, 257, 257, 10], \"above\": 0, \"below\": 1")]
     public void A_rule_with_limits_dresses_the_walls_it_holds_and_the_other_one_the_rest(string limits) =>
-        Assert.Equal(new[] { "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Gold_Wall", "BSC_Wall_Hunters_Gold_Wall" }.Take(3), SkinsOf(WithThemes(TwoRules(limits))).Take(3));
+        Assert.Equal(["BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Gold_Wall", "BSC_Wall_Hunters_Gold_Wall"], SkinsOf(WithThemes(TwoRules(limits))));
 
     [Fact]
     public void Heights_hold_from_above_to_below()
@@ -298,6 +298,39 @@ public class HiddenThingTests
         themes.Planner.Plan([Themes.Parse(Hiding(Floor)), themes.Themes[1]]);
     }
 
+    static readonly FormKey Platform = FormKey.Factory("900030:SkystoneCastle.esp");
+
+    /// <summary>Not the model of a wall: a platform of 400 by 400, with the mesh of those who stand on it, or of those who walk around it.</summary>
+    [Theory]
+    [InlineData(20, false, true)]
+    [InlineData(20, true, true)]
+    [InlineData(0, false, false)]
+    [InlineData(0, true, false)]
+    public void Any_piece_that_people_stand_on_is_refused(float height, bool isMoveable, bool isRefused)
+    {
+        var made = new MiniCastle();
+        var bounds = PluginBuilder.Bounds(-200, -200, 0, 200, 200, 20);
+        var model = new Model { File = @"Clutter\Platform.nif" };
+        if (isMoveable) made.Plugins[1].MoveableStatics.Add(new MoveableStatic(Platform, SkyrimRelease.SkyrimSE) { Model = model, ObjectBounds = bounds });
+        else made.Plugins[1].Statics.Add(new Static(Platform, SkyrimRelease.SkyrimSE) { Model = model, ObjectBounds = bounds });
+        var placed = Place(Platform, new(-1000, 0, 0), made);
+        made.Keep.NavigationMeshes.Add(Mesh(height, -1000));
+        var problem = Record.Exception(() => made.AddThemes(Hiding(placed)));
+        if (isRefused) Assert.Contains("people stand on it", Assert.IsType<InvalidOperationException>(problem).Message);
+        else Assert.Null(problem);
+    }
+
+    /// <summary>A box of collision has no model: it is there to carry somebody, or to stop them.</summary>
+    [Fact]
+    public void An_invisible_wall_is_refused()
+    {
+        var made = new MiniCastle();
+        made.Plugins[1].Statics.Add(new Static(Platform, SkyrimRelease.SkyrimSE));
+        var placed = Place(Platform, new(-1000, 0, 0), made);
+        placed.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(100, 100, 100) };
+        Assert.Contains("people stand on it", Assert.Throws<InvalidOperationException>(() => made.AddThemes(Hiding(placed))).Message);
+    }
+
     [Fact]
     public void What_holds_something_to_take_is_refused()
     {
@@ -314,18 +347,18 @@ public class HiddenThingTests
     public void A_thing_out_of_the_rooms_is_refused() =>
         Assert.Contains("stands in no room", Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(Hiding(castle.SectionMarker)), themes.Themes[1]])).Message);
 
-    PlacedObject Place(FormKey item, P3Float at)
+    PlacedObject Place(FormKey item, P3Float at, MiniCastle made = null)
     {
         var placed = new PlacedObject(FormKey.Factory("000BF0:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = at } };
         placed.Base.SetTo(item);
-        castle.Keep.Temporary.Add(placed);
+        (made ?? castle).Keep.Temporary.Add(placed);
         return placed;
     }
 
-    static NavigationMesh Mesh(float height)
+    static NavigationMesh Mesh(float height, float x = 0)
     {
         var data = new NavigationMeshData();
-        foreach (var corner in new P3Float[] { new(-50, -50, height), new(50, -50, height), new(0, 50, height) }) data.Vertices.Add(corner);
+        foreach (var corner in new P3Float[] { new(x - 50, -50, height), new(x + 50, -50, height), new(x, 50, height) }) data.Vertices.Add(corner);
         data.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 2) });
         return new(FormKey.Factory("000BF1:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Data = data };
     }

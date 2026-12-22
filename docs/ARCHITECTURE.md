@@ -289,7 +289,11 @@ courtyard and the horizon.
   theme (about 1,900 walls in all the zones), and as many overrides of the castle to give the originals an enable parent.
 - *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
   until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
-  and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
+  and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change. Around the player, the
+  first try asks for the black screen whatever the number of markers: few change, but the walls stand one in the other for 1 to 13 seconds. A later
+  try does not, or the screen would go dark every five seconds.
+- *A refresh leaves the walls around the player alone*, and does not come back to them: if a save made before the walls had a marker keeps a wrong
+  state for some of them, it stays until their next change, or until *Refresh the decorations* is asked from another room.
 - *One marker per thing hidden*: an element may also hide a fire or an emblem of the bare castle. The marker belongs to the thing, not to the
   theme: a reference has a single enable parent, and two themes may hide the same one.
 - *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, 186

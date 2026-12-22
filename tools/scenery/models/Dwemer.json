@@ -4,6 +4,7 @@
   "meshes\\bsc\\dwemer\\colossusplinth.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\dwemer\\pipebank.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\dwemer\\dial.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\dwemer\\engineaxle.nif": { "mount": "Stands" },
   "meshes\\bsc\\dwemer\\fountainring.nif": { "mount": "Stands" },
   "meshes\\bsc\\dwemer\\gearhung.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\dwemer\\gearwall.nif": { "mount": "Wall", "front": "-Y", "gap": 34 },

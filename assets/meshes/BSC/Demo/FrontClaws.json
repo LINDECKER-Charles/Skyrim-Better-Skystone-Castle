@@ -1,17 +1,17 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/ruins/ruinsdragonclawruby", "at": [-78.67, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.14},
-    {"mesh": "clutter/ruins/ruinsdragonclawdiamond", "at": [0.0, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.1},
-    {"mesh": "clutter/ruins/ruinsdragonclawsapphire", "at": [78.67, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.12},
-    {"mesh": "clutter/ruins/ruinsdragonclawemerald", "at": [-78.67, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.13},
-    {"mesh": "clutter/ruins/ruinsdragonclawebony", "at": [0.0, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.1},
-    {"mesh": "clutter/ruins/ruinsdragonclawglass", "at": [78.67, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.12},
-    {"mesh": "clutter/ruins/ruinsdragonclawivory", "at": [-78.67, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.12},
-    {"mesh": "clutter/ruins/ruinsdragonclawiron", "at": [0.0, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.11},
-    {"mesh": "clutter/ruins/ruinsdragonclawcoral01", "at": [78.67, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.12},
-    {"mesh": "clutter/ruins/ruinsdragonclaw01", "at": [-59.0, -45.0, 256.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.14},
-    {"mesh": "clutter/ruins/ruinsdragonclaw02", "at": [59.0, -45.0, 256.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.12}
+    {"mesh": "clutter/ruins/ruinsdragonclawruby", "at": [-78.67, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.2},
+    {"mesh": "clutter/ruins/ruinsdragonclawdiamond", "at": [0.0, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.15},
+    {"mesh": "clutter/ruins/ruinsdragonclawsapphire", "at": [78.67, -45.0, 22.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.18},
+    {"mesh": "clutter/ruins/ruinsdragonclawemerald", "at": [-78.67, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.2},
+    {"mesh": "clutter/ruins/ruinsdragonclawebony", "at": [0.0, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.15},
+    {"mesh": "clutter/ruins/ruinsdragonclawglass", "at": [78.67, -45.0, 100.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.18},
+    {"mesh": "clutter/ruins/ruinsdragonclawivory", "at": [-78.67, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.17},
+    {"mesh": "clutter/ruins/ruinsdragonclawiron", "at": [0.0, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.17},
+    {"mesh": "clutter/ruins/ruinsdragonclawcoral01", "at": [78.67, -45.0, 178.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.18},
+    {"mesh": "clutter/ruins/ruinsdragonclaw01", "at": [-59.0, -45.0, 256.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.2},
+    {"mesh": "clutter/ruins/ruinsdragonclaw02", "at": [59.0, -45.0, 256.0], "turn": [0, 0, 90], "scale": 1.7, "detail": 0.17}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 382], [-133, -66, 382]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

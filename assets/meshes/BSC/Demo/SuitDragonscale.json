@@ -3,7 +3,7 @@
   "parts": [
     {"mesh": "armor/dragonscale/dragonscalebootsm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.3},
     {"mesh": "armor/dragonscale/dragonscaleglovesm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.18},
-    {"mesh": "armor/dragonscale/dragonscalearmorm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.21},
+    {"mesh": "armor/dragonscale/dragonscalearmorm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.18},
     {"mesh": "armor/dragonscale/dragonscalehelmetm_1", "at": [0.0, 0.0, 22.0], "turn": [0, 0, 180], "own": true, "detail": 0.37}
   ],
   "flats": [

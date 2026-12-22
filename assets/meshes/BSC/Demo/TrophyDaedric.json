@@ -1,8 +1,8 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "weapons/daedric/daedricgreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 0, 45], "scale": 1.35, "detail": 0.11},
-    {"mesh": "weapons/daedric/daedricgreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 0, -45], "scale": 1.35, "detail": 0.11},
+    {"mesh": "weapons/daedric/daedricgreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.35, "detail": 0.11},
+    {"mesh": "weapons/daedric/daedricgreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.35, "detail": 0.11},
     {"mesh": "armor/daedric/daedricshield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.16}
   ],
   "flats": [

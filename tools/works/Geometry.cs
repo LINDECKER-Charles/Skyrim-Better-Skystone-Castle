@@ -54,6 +54,29 @@ static class Geometry
             new(new(at.X - radius, at.Y - radius, at.Z), new(at.X + radius, at.Y + radius, at.Z + height));
     }
 
+    /// <summary>The corners of the part of a triangle that lies over or under a footprint, whatever its height. Empty when they do not meet.</summary>
+    public static IReadOnlyList<P3Float> Above(IReadOnlyList<P3Float> triangle, Footprint box)
+    {
+        var part = Cut(triangle, p => p.X - box.Min.X);
+        part = Cut(part, p => box.Max.X - p.X);
+        part = Cut(part, p => p.Y - box.Min.Y);
+        return Cut(part, p => box.Max.Y - p.Y);
+    }
+
+    /// <param name="inside">Distance to the line of the cut, positive on the side that is kept.</param>
+    static List<P3Float> Cut(IReadOnlyList<P3Float> polygon, Func<P3Float, float> inside)
+    {
+        var kept = new List<P3Float>();
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            var (from, to) = (polygon[i], polygon[(i + 1) % polygon.Count]);
+            var (before, after) = (inside(from), inside(to));
+            if (before >= 0) kept.Add(from);
+            if (before * after < 0) kept.Add(from + (to - from) * (before / (before - after)));
+        }
+        return kept;
+    }
+
     /// <summary>Null when the base object has no bounds: lights, markers and most effects.</summary>
     public static Footprint? FootprintOf(IPlacedObjectGetter placed, ILinkCache cache)
     {
