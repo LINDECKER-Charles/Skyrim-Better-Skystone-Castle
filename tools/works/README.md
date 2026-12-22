@@ -18,7 +18,9 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 2. Settle the other conflicts as usual.
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
-5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\build.ps1`, then `.\tools\test.ps1`.
+5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\supports.ps1`, `.\tools\build.ps1`, then
+   `.\tools\test.ps1`. `supports.ps1` changes something only when a theme dresses the walls of the Collection Hall for the first time, or when a
+   pedestal was moved: commit the patches with the rest.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
@@ -46,6 +48,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
 | `Palettes.cs` | Which texture takes the place of which, on which model |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
+| `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game in other textures or colours: the pedestals of the collections in four dresses, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
+| `Supports.cs` | The pedestals of the collection patches in the dress of each theme, for `tools/supports.ps1`: it edits the text of the patches in place, after the works have numbered the markers of the walls |
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
 | `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
@@ -86,7 +90,8 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
+`BSC_ThemeShellsRef` `0F0013`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
 build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it

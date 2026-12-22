@@ -7,6 +7,9 @@ static class Repository
 
     public static string Tools { get; } = Path.Combine(Root(), "tools");
 
+    /// <summary>The text of the plugins, that Spriggit reads and writes.</summary>
+    public static string Plugins { get; } = Path.Combine(Root(), "plugins");
+
     static string Root()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);

@@ -1473,212 +1473,212 @@ Persistent:
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0009F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009F7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009F8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009F9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0009FF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A00:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A01:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A02:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A03:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A04:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A05:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A06:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7607.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A07:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7752.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A08:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A09:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A0A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A0B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A0C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7095.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A0D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 7240.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A0E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10167.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A0F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10167.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A10:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10312.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A11:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10312.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A12:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10679.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A13:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10679.5, 8232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A14:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10824.5, 8272
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000A15:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 6979.65, 10824.5, 8232
@@ -1696,241 +1696,241 @@ Temporary:
     Position: 7386, 10889, 8192
 - MutagenObjectType: PlacedObject
   FormKey: 000A18:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
   Placement:
     Position: 8960, 10496, 8254
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A19:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 8810.332, 10387.26, 8244
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 9017.168, 10320.055, 8244
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 9145, 10496, 8244
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 9017.168, 10671.945, 8244
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
   Placement:
     Position: 8810.332, 10604.74, 8244
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10344, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A1F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10240, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A20:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10136, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A21:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10856, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A22:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10752, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A23:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F0:HearthFires.esm
+  Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.85
   Placement:
     Position: 9407.175, 10648, 8250
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000A24:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A25:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A26:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A27:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A28:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A29:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10051.65, 8272
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10051.65, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A2F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10138.95, 8232
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000A30:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A31:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A32:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A33:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A34:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8631.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A35:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 8776.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A36:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A37:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A38:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10940.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A39:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10940.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A3A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9143.5, 10853.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A3B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  Base: 00A8F1:HearthFires.esm
+  Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
   Placement:
     Position: 9288.5, 10853.05, 8232
