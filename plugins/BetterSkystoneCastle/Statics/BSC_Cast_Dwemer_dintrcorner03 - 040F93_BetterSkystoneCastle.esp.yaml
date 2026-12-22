@@ -1,0 +1,24 @@
+FormKey: 040F93:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dintrcorner03
+ObjectBounds:
+  First: -257, -257, -1
+  Second: 257, 224, 609
+Model:
+  File: dlc01\architecture\dawnguard\dintrcorner03.nif
+  AlternateTextures:
+  - Name: DIntRCorner03:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DIntRCorner03:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRCorner03:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntRCorner03:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntRCorner03:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

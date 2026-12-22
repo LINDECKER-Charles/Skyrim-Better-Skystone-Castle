@@ -1,0 +1,23 @@
+FormKey: 0404C8:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_ThroneRoom_WinterholdPit01
+FormVersion: 39
+Version2: 1
+ObjectBounds:
+  First: -56, -56, -32
+  Second: 56, 56, 48
+Model:
+  File: Architecture\Winterhold\WinterholdPit01.nif
+  AlternateTextures:
+  - Name: WinterholdPit01:0
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+  - Name: WinterholdPit01:1
+    NewTexture: 04049D:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WinterholdPit01:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

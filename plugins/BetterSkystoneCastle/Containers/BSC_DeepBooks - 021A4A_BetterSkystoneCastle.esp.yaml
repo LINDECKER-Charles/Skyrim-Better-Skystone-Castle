@@ -1,0 +1,12 @@
+FormKey: 021A4A:BetterSkystoneCastle.esp
+EditorID: BSC_DeepBooks
+ObjectBounds:
+  First: -126, -33, 0
+  Second: 126, 23, 446
+Name:
+  TargetLanguage: English
+  Value: Bookshelf
+Model:
+  File: BSC\Deep\ShelfBooks.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

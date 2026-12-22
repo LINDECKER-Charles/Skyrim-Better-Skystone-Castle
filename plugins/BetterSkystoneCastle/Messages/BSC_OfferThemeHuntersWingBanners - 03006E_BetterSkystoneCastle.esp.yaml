@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersWingBanners
 Description:
   TargetLanguage: English
   Value: >-
-    Banners and shields of Skystone in every other hall of the castle.
+    Hanging hides in the halls and bedrooms of the wings, in place of their banners.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Banners of the wings
+  Value: Hides of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

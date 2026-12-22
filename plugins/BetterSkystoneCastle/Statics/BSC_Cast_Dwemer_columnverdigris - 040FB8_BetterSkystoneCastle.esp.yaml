@@ -1,0 +1,18 @@
+FormKey: 040FB8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_columnverdigris
+ObjectBounds:
+  First: -33, -33, 0
+  Second: 33, 33, 256
+Model:
+  File: bsc\dwemer\columnverdigris.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Own 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

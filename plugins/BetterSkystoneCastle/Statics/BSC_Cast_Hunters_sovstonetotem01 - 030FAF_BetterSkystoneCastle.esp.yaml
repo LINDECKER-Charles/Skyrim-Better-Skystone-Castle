@@ -1,0 +1,21 @@
+FormKey: 030FAF:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_sovstonetotem01
+ObjectBounds:
+  First: -101, -50, 0
+  Second: 101, 50, 576
+Model:
+  File: architecture\sovengarde\sovstonetotem01.nif
+  AlternateTextures:
+  - Name: SOVStoneTotem01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SOVStoneTotem01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SOVStoneTotem01:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SOVStoneTotem01:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

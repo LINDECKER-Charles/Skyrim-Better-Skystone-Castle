@@ -1,0 +1,15 @@
+FormKey: 0F0111:BetterSkystoneCastle.esp
+EditorID: BSC_GoldenSun
+ObjectBounds:
+  First: -49, -57, 0
+  Second: 49, 57, 242
+Model:
+  File: DLC01\Architecture\SnowElfRuins\SEAurielSunPedestal01.nif
+  AlternateTextures:
+  - Name: SEAurielSunPedestal01:5
+    NewTexture: 021A14:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SEAurielSunPedestal01:16
+    NewTexture: 021A14:BetterSkystoneCastle.esp
+    Index: 2
+Unused: 0x000000

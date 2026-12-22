@@ -1,0 +1,8 @@
+FormKey: 040825:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_dwekagrumezpanel01
+ObjectBounds:
+  First: -234, -234, -432
+  Second: 234, 234, 80
+Model:
+  File: dlc02\dungeons\dwemer\animated\dwekagrumezpanel01\dwekagrumezpanel01.nif
+Unused: 0x000000

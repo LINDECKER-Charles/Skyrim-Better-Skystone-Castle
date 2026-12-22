@@ -1,0 +1,26 @@
+FormKey: 040E28:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_Outside_DTowerDoorway01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -172, 0, 0
+  Second: 172, 368, 316
+Model:
+  File: DLC01\Architecture\Dawnguard\DTowerDoorway01.nif
+  AlternateTextures:
+  - Name: DTowerDoorway01:1
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+  - Name: DTowerDoorway01:2
+    NewTexture: 0405D5:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DTowerDoorway01:3
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DTowerDoorway01:4
+    NewTexture: 040E24:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

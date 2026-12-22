@@ -1,0 +1,17 @@
+FormKey: 038812:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Palace_DweRmSmWall01Shelf01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: 162, -183, 176
+  Second: 234, 183, 199
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmWall01Shelf01.nif
+  AlternateTextures:
+  - Name: DweRmSmWall01Shelf01:6
+    NewTexture: 038813:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

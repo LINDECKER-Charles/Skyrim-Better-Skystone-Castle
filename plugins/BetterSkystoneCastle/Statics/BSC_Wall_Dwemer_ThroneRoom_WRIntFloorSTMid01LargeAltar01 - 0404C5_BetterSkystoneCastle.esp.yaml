@@ -1,0 +1,17 @@
+FormKey: 0404C5:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_ThroneRoom_WRIntFloorSTMid01LargeAltar01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -512, -512, -1
+  Second: 512, 512, 22
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRIntFloorSTMid01LargeAltar01.nif
+  AlternateTextures:
+  - Name: WRIntFloorSTMid01LargeAltar01:8
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

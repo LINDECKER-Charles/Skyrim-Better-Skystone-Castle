@@ -1,0 +1,12 @@
+FormKey: 021A69:BetterSkystoneCastle.esp
+EditorID: BSC_DeepLightArmor
+ObjectBounds:
+  First: -65, -26, 0
+  Second: 65, 26, 126
+Name:
+  TargetLanguage: English
+  Value: Light Armor
+Model:
+  File: BSC\Containers\LightArmor.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

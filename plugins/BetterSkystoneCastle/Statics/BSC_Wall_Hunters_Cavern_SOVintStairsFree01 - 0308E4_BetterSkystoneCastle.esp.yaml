@@ -1,0 +1,18 @@
+FormKey: 0308E4:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Cavern_SOVintStairsFree01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -274, -126, 0
+  Second: 257, 171, 139
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintStairsFree01.nif
+  AlternateTextures:
+  - Name: SOVintStairsFree01:17
+    NewTexture: 030576:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

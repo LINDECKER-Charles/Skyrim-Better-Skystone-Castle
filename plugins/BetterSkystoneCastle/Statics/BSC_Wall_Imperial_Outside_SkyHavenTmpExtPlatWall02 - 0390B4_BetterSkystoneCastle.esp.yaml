@@ -1,0 +1,20 @@
+FormKey: 0390B4:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_SkyHavenTmpExtPlatWall02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -185, -1024
+  Second: 256, 512, 0
+Model:
+  File: Architecture\SkyHavenTemple\Clutter\SkyHavenTmpExtPlatWall02.nif
+  AlternateTextures:
+  - Name: SkyHavenTmpExtPlatWall02:2
+    NewTexture: 039073:BetterSkystoneCastle.esp
+  - Name: SkyHavenTmpExtPlatWall02:11
+    NewTexture: 0390B5:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

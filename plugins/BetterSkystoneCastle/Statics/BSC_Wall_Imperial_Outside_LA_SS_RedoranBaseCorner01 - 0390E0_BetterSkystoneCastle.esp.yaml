@@ -1,0 +1,21 @@
+FormKey: 0390E0:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_Outside_LA_SS_RedoranBaseCorner01
+ObjectBounds:
+  First: -459, -459, -220
+  Second: 474, 474, 821
+Model:
+  File: Lazz\Castle\LA_RedoranBaseCorner01.nif
+  AlternateTextures:
+  - Name: RedoranBaseCorner01:0
+    NewTexture: 039069:BetterSkystoneCastle.esp
+  - Name: RedoranBaseCorner01:2
+    NewTexture: 039067:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: RedoranBaseCorner01:3
+    NewTexture: 039069:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: RedoranBaseCorner01:4
+    NewTexture: 039068:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

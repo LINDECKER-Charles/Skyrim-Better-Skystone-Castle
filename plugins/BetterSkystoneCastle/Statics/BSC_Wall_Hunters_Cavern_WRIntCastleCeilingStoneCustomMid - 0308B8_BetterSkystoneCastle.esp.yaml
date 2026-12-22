@@ -1,0 +1,20 @@
+FormKey: 0308B8:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Cavern_WRIntCastleCeilingStoneCustomMid
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -384, -20, 501
+  Second: -128, 357, 512
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleCeilingStoneCustomMid.nif
+  AlternateTextures:
+  - Name: WRIntCastleCeilingStoneCustomMid:20
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: WRIntCastleCeilingStoneCustomMid:21
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

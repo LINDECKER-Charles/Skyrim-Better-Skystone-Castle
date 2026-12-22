@@ -1,0 +1,8 @@
+FormKey: 038CC3:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_Glory
+ObjectBounds:
+  First: -260, -22, -260
+  Second: 260, 0, 260
+Model:
+  File: BSC\Imperial\Glory.nif
+Unused: 0x000000

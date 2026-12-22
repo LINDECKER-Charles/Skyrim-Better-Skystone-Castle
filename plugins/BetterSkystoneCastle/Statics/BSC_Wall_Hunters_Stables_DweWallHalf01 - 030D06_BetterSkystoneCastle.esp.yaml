@@ -1,0 +1,29 @@
+FormKey: 030D06:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_Stables_DweWallHalf01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -48, -16, 0
+  Second: 48, 400, 512
+Model:
+  File: Dungeons\Dwemer\Walls\DweWallHalf01.nif
+  AlternateTextures:
+  - Name: DweWallHalf01:1
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+  - Name: DweWallHalf01:2
+    NewTexture: 030538:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweWallHalf01:11
+    NewTexture: 030537:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweWallHalf01:25
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweWallHalf01:27
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

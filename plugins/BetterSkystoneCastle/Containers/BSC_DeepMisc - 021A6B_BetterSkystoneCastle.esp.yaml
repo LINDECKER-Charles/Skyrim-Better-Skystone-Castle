@@ -1,0 +1,12 @@
+FormKey: 021A6B:BetterSkystoneCastle.esp
+EditorID: BSC_DeepMisc
+ObjectBounds:
+  First: -52, -36, 0
+  Second: 52, 36, 132
+Name:
+  TargetLanguage: English
+  Value: Miscellaneous
+Model:
+  File: BSC\Containers\Misc.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

@@ -1,0 +1,39 @@
+FormKey: 038D9F:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 32768
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_GuardHousePalace_DwePlatBgWall01
+FormVersion: 39
+Version2: 3
+SkyrimMajorRecordFlags:
+- VisibleWhenDistant
+ObjectBounds:
+  First: -512, -184, -1024
+  Second: 512, 512, 0
+Model:
+  File: Dungeons\Dwemer\Platforms\DwePlatBgWall01.nif
+  AlternateTextures:
+  - Name: DwePlatBgWall01:1
+    NewTexture: 038550:BetterSkystoneCastle.esp
+  - Name: DwePlatBgWall01:2
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DwePlatBgWall01:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DwePlatBgWall01:25
+    NewTexture: 038B11:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DwePlatBgWall01:27
+    NewTexture: 03860F:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: '[]'
+Lod:
+  Level0: LOD\Dwemer\DwePlatBgWall01_LOD.nif
+  Level1: LOD\Dwemer\DwePlatBgWall01_LOD.nif
+  Level2: LOD\Dwemer\DwePlatBgWall01_LOD.nif
+  Level3: ''
+DNAMDataTypeState:
+- Break0
+MajorFlags:
+- HasDistantLOD

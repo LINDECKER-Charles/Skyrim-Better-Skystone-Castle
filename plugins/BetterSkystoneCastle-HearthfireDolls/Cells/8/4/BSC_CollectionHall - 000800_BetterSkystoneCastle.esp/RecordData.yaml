@@ -22,13 +22,12 @@ Lighting:
     DirectionalZMinus: '#003A342E'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00595F66'
+  FogFarColor: '#00565845'
   FogMax: 1
   LightFadeBegin: 5000
   LightFadeEnd: 5600
   Inherits:
   - DirectionalColor
-  - FogColor
   - DirectionalRotation
   - DirectionalFade
 LightingTemplate: 06AB01:Skyrim.esm
@@ -597,6 +596,9 @@ Temporary:
   FormKey: 0008E0:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8960, 9472, 8254
     Rotation: 0, 0, 1.5707964
@@ -604,6 +606,9 @@ Temporary:
   FormKey: 0008E1:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -611,6 +616,9 @@ Temporary:
   FormKey: 0008E2:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -618,6 +626,9 @@ Temporary:
   FormKey: 0008E3:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -625,6 +636,9 @@ Temporary:
   FormKey: 0008E4:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -632,6 +646,9 @@ Temporary:
   FormKey: 0008E5:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -639,6 +656,9 @@ Temporary:
   FormKey: 0008E6:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -646,6 +666,9 @@ Temporary:
   FormKey: 0008E7:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -653,6 +676,9 @@ Temporary:
   FormKey: 0008E8:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -660,6 +686,9 @@ Temporary:
   FormKey: 0008E9:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9027.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -667,6 +696,9 @@ Temporary:
   FormKey: 0008EA:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9027.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -674,6 +706,9 @@ Temporary:
   FormKey: 0008EB:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -681,6 +716,9 @@ Temporary:
   FormKey: 0008EC:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9114.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -688,78 +726,117 @@ Temporary:
   FormKey: 0008ED:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008EE:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008EF:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F0:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F1:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8631.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F2:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 8776.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F3:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F4:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F5:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9916.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008F6:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9916.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F7:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9143.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F8:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9288.5, 9829.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008F9:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9288.5, 8272
     Rotation: 0, 0, 1.5707964
@@ -767,6 +844,9 @@ Temporary:
   FormKey: 0008FA:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9288.5, 8232
     Rotation: 0, 0, 1.5707964
@@ -774,6 +854,9 @@ Temporary:
   FormKey: 0008FB:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9143.5, 8272
     Rotation: 0, 0, 1.5707964
@@ -781,6 +864,9 @@ Temporary:
   FormKey: 0008FC:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9143.5, 8232
     Rotation: 0, 0, 1.5707964
@@ -788,6 +874,9 @@ Temporary:
   FormKey: 0008FD:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9800.5, 8272
     Rotation: 0, 0, 1.5707964
@@ -795,6 +884,9 @@ Temporary:
   FormKey: 0008FE:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9800.5, 8232
     Rotation: 0, 0, 1.5707964
@@ -802,6 +894,9 @@ Temporary:
   FormKey: 0008FF:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9655.5, 8272
     Rotation: 0, 0, 1.5707964
@@ -809,6 +904,9 @@ Temporary:
   FormKey: 000900:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 9404.35, 9655.5, 8232
     Rotation: 0, 0, 1.5707964
@@ -1432,3 +1530,957 @@ Temporary:
   Placement:
     Position: 9111.953, 9019.375, 8292.544
     Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000955:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0102:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9472, 8254
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000956:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000957:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000958:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000959:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095A:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095B:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095C:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095D:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095E:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095F:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000960:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000961:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000962:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000963:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000964:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000965:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000966:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000967:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000968:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000969:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00096A:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00096B:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00096C:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00096D:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00096E:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00096F:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000970:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000971:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000972:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000973:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000974:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000975:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000976:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0104:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9472, 8254
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000977:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000978:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000979:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097A:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097B:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097C:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097D:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097E:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00097F:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000980:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000981:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000982:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000983:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000984:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000985:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 000986:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000987:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000988:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 000989:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00098A:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00098C:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00098D:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00098E:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000992:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000994:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000996:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000997:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0106:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9472, 8254
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000998:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099A:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099C:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099D:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099E:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099F:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A0:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A1:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9027.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A2:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A3:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9114.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A4:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A5:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A6:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A7:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A8:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8631.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A9:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8776.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AA:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AB:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AC:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AD:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9916.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AE:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9143.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AF:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9288.5, 9829.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B0:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B1:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9288.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B2:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B3:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9143.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B4:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B5:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9800.5, 8232
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B6:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8272
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B7:BetterSkystoneCastle-HearthfireDolls.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9404.35, 9655.5, 8232
+    Rotation: 0, 0, 1.5707964

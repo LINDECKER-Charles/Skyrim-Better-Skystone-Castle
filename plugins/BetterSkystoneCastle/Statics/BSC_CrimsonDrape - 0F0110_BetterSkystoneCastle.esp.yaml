@@ -1,0 +1,12 @@
+FormKey: 0F0110:BetterSkystoneCastle.esp
+EditorID: BSC_CrimsonDrape
+ObjectBounds:
+  First: -93, 93, 48
+  Second: 91, 110, 512
+Model:
+  File: Architecture\WhiteRun\WRClutter\WRIntCastleWallStrWin01Drapery01.nif
+  AlternateTextures:
+  - Name: WRIntCastleWallStrWin01Drapery01:0
+    NewTexture: 021A0F:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

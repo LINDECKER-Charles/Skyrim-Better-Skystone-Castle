@@ -1,0 +1,12 @@
+FormKey: 039240:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_ruinsdragonstatuemetal03
+ObjectBounds:
+  First: -141, -223, 0
+  Second: 141, 173, 433
+Model:
+  File: dungeons\nordic\ruinsdragonstatuemetal03.nif
+  AlternateTextures:
+  - Name: RuinsDragonStatueMetal03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

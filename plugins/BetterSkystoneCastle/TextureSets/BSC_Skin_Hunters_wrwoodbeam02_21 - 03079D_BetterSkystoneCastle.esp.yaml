@@ -1,0 +1,7 @@
+FormKey: 03079D:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Hunters_wrwoodbeam02_21
+Diffuse: architecture\whiterun\wrwoodbeam02.dds
+NormalOrGloss: architecture\whiterun\wrwoodbeam02_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSoot_m.dds
+Environment: cubemaps\shinybright_e.dds
+Flags: []

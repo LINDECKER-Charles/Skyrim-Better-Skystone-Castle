@@ -1,0 +1,8 @@
+FormKey: 0384AB:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_Victory
+ObjectBounds:
+  First: -244, -138, 0
+  Second: 244, 84, 601
+Model:
+  File: BSC\Imperial\Victory.nif
+Unused: 0x000000

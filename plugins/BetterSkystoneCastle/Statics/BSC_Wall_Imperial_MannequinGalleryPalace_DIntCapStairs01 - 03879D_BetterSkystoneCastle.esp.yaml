@@ -1,0 +1,26 @@
+FormKey: 03879D:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Imperial_MannequinGalleryPalace_DIntCapStairs01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, -256
+  Second: 256, 256, 640
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntCapStairs01.nif
+  AlternateTextures:
+  - Name: DIntCapStairs01:1
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+  - Name: DIntCapStairs01:3
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntCapStairs01:4
+    NewTexture: 0384ED:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntCapStairs01:5
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

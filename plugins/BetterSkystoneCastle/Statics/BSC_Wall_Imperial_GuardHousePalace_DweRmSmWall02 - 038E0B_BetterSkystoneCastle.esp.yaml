@@ -1,0 +1,26 @@
+FormKey: 038E0B:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_GuardHousePalace_DweRmSmWall02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 234, 256, 412
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmWall02.nif
+  AlternateTextures:
+  - Name: DweRmSmWall02:2
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+  - Name: DweRmSmWall02:11
+    NewTexture: 03855B:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmSmWall02:25
+    NewTexture: 038B11:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweRmSmWall02:27
+    NewTexture: 03860F:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

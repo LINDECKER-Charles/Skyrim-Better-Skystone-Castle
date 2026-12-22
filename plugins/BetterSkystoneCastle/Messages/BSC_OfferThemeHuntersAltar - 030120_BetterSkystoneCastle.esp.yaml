@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersAltar
 Description:
   TargetLanguage: English
   Value: >-
-    The altar of the dragon priests, with its masks, in the apse of the Collection Hall.
+    The ribs of a dragon stand over the way to the apse of the Collection Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Altar of the Dragon Priests
+  Value: Ribs of the dragon
 INAM: 0x00000000
 Flags:
 - MessageBox

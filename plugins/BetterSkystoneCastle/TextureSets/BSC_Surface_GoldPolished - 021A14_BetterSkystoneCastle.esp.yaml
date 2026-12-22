@@ -1,0 +1,7 @@
+FormKey: 021A14:BetterSkystoneCastle.esp
+EditorID: BSC_Surface_GoldPolished
+Diffuse: BSC\GoldPolished.dds
+NormalOrGloss: BSC\GoldPolished_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\GoldPolished_m.dds
+Environment: cubemaps\bronze_e.dds
+Flags: []

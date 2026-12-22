@@ -1,0 +1,18 @@
+FormKey: 038689:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_DiningHallPalace_LA_SS_SLgGTraDor01
+ObjectBounds:
+  First: -16, -160, -128
+  Second: 304, 160, 319
+Model:
+  File: lazz\castle\LA_SlggTraDor01.nif
+  AlternateTextures:
+  - Name: SLgGTraDor01:5
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+  - Name: SLgGTraDor01:25
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SLgGTraDor01:26
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

@@ -13,7 +13,7 @@ Flags:
 Lighting:
   AmbientColor: '#00000000'
   DirectionalColor: '#00000000'
-  FogNearColor: '#00000000'
+  FogNearColor: '#00595F66'
   FogFar: 12000
   DirectionalRotationZ: 90
   FogClipDistance: 12000
@@ -27,14 +27,13 @@ Lighting:
     DirectionalZMinus: '#007B7258'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00000000'
+  FogFarColor: '#00565845'
   FogMax: 1
   LightFadeBegin: 12000
   LightFadeEnd: 13000
   Inherits:
   - AmbientColor
   - DirectionalColor
-  - FogColor
 LightingTemplate: 06AB01:Skyrim.esm
 WaterHeight: 0
 Location: 3EEDE1:SkystoneCastle.esp

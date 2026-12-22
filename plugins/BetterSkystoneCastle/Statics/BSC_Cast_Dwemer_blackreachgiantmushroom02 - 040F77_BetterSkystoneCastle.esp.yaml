@@ -1,0 +1,24 @@
+FormKey: 040F77:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_blackreachgiantmushroom02
+ObjectBounds:
+  First: -139, -146, 0
+  Second: 139, 146, 543
+Model:
+  File: clutter\blackreach\blackreachgiantmushroom02.nif
+  AlternateTextures:
+  - Name: BlackreachGiantMushroom02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BlackreachGiantMushroom02:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: BlackreachGiantMushroom02:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: BlackreachGiantMushroom02:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: BlackreachGiantMushroom02:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

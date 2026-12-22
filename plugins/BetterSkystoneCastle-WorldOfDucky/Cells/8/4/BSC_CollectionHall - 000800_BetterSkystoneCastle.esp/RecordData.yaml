@@ -22,13 +22,12 @@ Lighting:
     DirectionalZMinus: '#003A342E'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00595F66'
+  FogFarColor: '#00565845'
   FogMax: 1
   LightFadeBegin: 5000
   LightFadeEnd: 5600
   Inherits:
   - DirectionalColor
-  - FogColor
   - DirectionalRotation
   - DirectionalFade
 LightingTemplate: 06AB01:Skyrim.esm
@@ -693,6 +692,9 @@ Temporary:
   FormKey: 000906:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 1.5
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7424, 8448, 8254
     Rotation: 0, 0, 4.712389
@@ -700,6 +702,9 @@ Temporary:
   FormKey: 000907:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7511.5, 8599.555, 8236
     Rotation: 0, 0, 4.712389
@@ -707,6 +712,9 @@ Temporary:
   FormKey: 000908:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7249, 8448, 8236
     Rotation: 0, 0, 4.712389
@@ -714,6 +722,9 @@ Temporary:
   FormKey: 000909:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0100:BetterSkystoneCastle.esp
   Scale: 0.8
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7511.5, 8296.445, 8236
     Rotation: 0, 0, 4.712389
@@ -721,6 +732,9 @@ Temporary:
   FormKey: 00090A:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -728,6 +742,9 @@ Temporary:
   FormKey: 00090B:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -735,6 +752,9 @@ Temporary:
   FormKey: 00090C:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -742,6 +762,9 @@ Temporary:
   FormKey: 00090D:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -749,6 +772,9 @@ Temporary:
   FormKey: 00090E:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -756,6 +782,9 @@ Temporary:
   FormKey: 00090F:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -763,6 +792,9 @@ Temporary:
   FormKey: 000910:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -770,6 +802,9 @@ Temporary:
   FormKey: 000911:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -777,6 +812,9 @@ Temporary:
   FormKey: 000912:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8003.65, 8272
     Rotation: 0, 0, 3.1415927
@@ -784,6 +822,9 @@ Temporary:
   FormKey: 000913:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8003.65, 8232
     Rotation: 0, 0, 3.1415927
@@ -791,6 +832,9 @@ Temporary:
   FormKey: 000914:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -798,6 +842,9 @@ Temporary:
   FormKey: 000915:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8090.95, 8232
     Rotation: 0, 0, 3.1415927
@@ -805,78 +852,117 @@ Temporary:
   FormKey: 000916:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000917:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000918:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000919:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00091A:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7607.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00091B:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7752.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00091C:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00091D:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00091E:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8892.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00091F:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8892.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000920:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7095.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000921:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 7240.5, 8805.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000922:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8119.5, 8272
     Rotation: 0, 0, 4.712389
@@ -884,6 +970,9 @@ Temporary:
   FormKey: 000923:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8119.5, 8232
     Rotation: 0, 0, 4.712389
@@ -891,6 +980,9 @@ Temporary:
   FormKey: 000924:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8264.5, 8272
     Rotation: 0, 0, 4.712389
@@ -898,6 +990,9 @@ Temporary:
   FormKey: 000925:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8264.5, 8232
     Rotation: 0, 0, 4.712389
@@ -905,6 +1000,9 @@ Temporary:
   FormKey: 000926:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8631.5, 8272
     Rotation: 0, 0, 4.712389
@@ -912,6 +1010,9 @@ Temporary:
   FormKey: 000927:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8631.5, 8232
     Rotation: 0, 0, 4.712389
@@ -919,6 +1020,9 @@ Temporary:
   FormKey: 000928:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8776.5, 8272
     Rotation: 0, 0, 4.712389
@@ -926,6 +1030,9 @@ Temporary:
   FormKey: 000929:BetterSkystoneCastle-WorldOfDucky.esp
   Base: 0F0101:BetterSkystoneCastle.esp
   Scale: 0.9
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6979.65, 8776.5, 8232
     Rotation: 0, 0, 4.712389
@@ -1639,3 +1746,1047 @@ Temporary:
   Placement:
     Position: 6978.92, 8806.949, 8273.14
     Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0102:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7424, 8448, 8254
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00098C:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0102:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8599.555, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00098D:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0102:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7249, 8448, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00098E:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0102:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8296.445, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000992:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000994:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000996:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000997:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000998:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099A:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00099C:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00099D:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 00099E:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 00099F:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0103:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 030D68:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0104:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7424, 8448, 8254
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0104:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8599.555, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0104:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7249, 8448, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0104:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8296.445, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0105:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 038F80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0106:BetterSkystoneCastle.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7424, 8448, 8254
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0106:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8599.555, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0106:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7249, 8448, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0106:BetterSkystoneCastle.esp
+  Scale: 0.8
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7511.5, 8296.445, 8236
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DD:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8272
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8003.65, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8090.95, 8232
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E7:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7607.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E8:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E9:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EA:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EB:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8272
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EC:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8892.35, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009ED:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7095.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EE:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7240.5, 8805.05, 8232
+- MutagenObjectType: PlacedObject
+  FormKey: 0009EF:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F0:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8119.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F1:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F2:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8264.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F3:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F4:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8631.5, 8232
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F5:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8272
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009F6:BetterSkystoneCastle-WorldOfDucky.esp
+  Base: 0F0107:BetterSkystoneCastle.esp
+  Scale: 0.9
+  EnableParent:
+    Reference: 040D21:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6979.65, 8776.5, 8232
+    Rotation: 0, 0, 4.712389

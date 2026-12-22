@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersDiningShell
 Description:
   TargetLanguage: English
   Value: >-
-    The dining hall, the library, the kitchen, the pool and the guest rooms, built again as a Nordic longhouse.
+    Carved oak in the dining hall. Timber, slate and bone in the library, the kitchen, the baths and the guest wings.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Longhouse tables
+  Value: Carved oak and slate
 INAM: 0x00000000
 Flags:
 - MessageBox

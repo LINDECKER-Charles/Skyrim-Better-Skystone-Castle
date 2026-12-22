@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Lodge of the jarl
+  Value: Lodge of the chief
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

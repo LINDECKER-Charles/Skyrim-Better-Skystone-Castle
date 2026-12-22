@@ -1,0 +1,26 @@
+FormKey: 040C32:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_GuardHouse_DweRmSmWall02
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 234, 256, 412
+Model:
+  File: Dungeons\Dwemer\SmRooms\DweRmSmWall02.nif
+  AlternateTextures:
+  - Name: DweRmSmWall02:2
+    NewTexture: 040715:BetterSkystoneCastle.esp
+  - Name: DweRmSmWall02:11
+    NewTexture: 040B14:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmSmWall02:25
+    NewTexture: 040497:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweRmSmWall02:27
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

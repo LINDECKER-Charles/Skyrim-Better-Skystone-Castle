@@ -1,0 +1,32 @@
+FormKey: 030C47:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_GuardHouse_DweWall01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -48, -16, 0
+  Second: 48, 784, 512
+Model:
+  File: Dungeons\Dwemer\Walls\DweWall01.nif
+  AlternateTextures:
+  - Name: DweWall01:1
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+  - Name: DweWall01:2
+    NewTexture: 030609:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweWall01:11
+    NewTexture: 030551:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweWall01:13
+    NewTexture: 030B5E:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweWall01:25
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DweWall01:27
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

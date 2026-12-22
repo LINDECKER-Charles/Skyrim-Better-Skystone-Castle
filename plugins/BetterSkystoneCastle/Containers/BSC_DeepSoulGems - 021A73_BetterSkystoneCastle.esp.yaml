@@ -1,0 +1,12 @@
+FormKey: 021A73:BetterSkystoneCastle.esp
+EditorID: BSC_DeepSoulGems
+ObjectBounds:
+  First: -34, -26, 0
+  Second: 37, 27, 116
+Name:
+  TargetLanguage: English
+  Value: Soul Gems
+Model:
+  File: BSC\Containers\SoulGems.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

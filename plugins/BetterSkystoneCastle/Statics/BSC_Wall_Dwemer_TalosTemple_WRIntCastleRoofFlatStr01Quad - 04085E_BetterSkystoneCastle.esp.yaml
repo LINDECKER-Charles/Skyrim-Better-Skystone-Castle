@@ -1,0 +1,17 @@
+FormKey: 04085E:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_TalosTemple_WRIntCastleRoofFlatStr01Quad
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -512, -8
+  Second: 128, 512, 7
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleRoofFlatStr01Quad.nif
+  AlternateTextures:
+  - Name: WRIntCastleRoofFlatStr01Quad:17
+    NewTexture: 040702:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialWingBanners
 Description:
   TargetLanguage: English
   Value: >-
-    The Imperial dragon on every other wall of the castle.
+    Crimson drapes edged with gold in the wings, green ones in the dining hall, and the standards of the Legion in the halls of the company and of war.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Imperial standards
+  Value: Drapes and standards of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,29 @@
+FormKey: 0305EC:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_Kitchen_DIntR3Way01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 256, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntR3Way01.nif
+  AlternateTextures:
+  - Name: DIntR3Way01:1
+    NewTexture: 030571:BetterSkystoneCastle.esp
+  - Name: DIntR3Way01:2
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntR3Way01:3
+    NewTexture: 030551:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntR3Way01:4
+    NewTexture: 0304AC:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntR3Way01:5
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

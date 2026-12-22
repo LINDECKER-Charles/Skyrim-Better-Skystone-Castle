@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerCourtyard
 Description:
   TargetLanguage: English
   Value: >-
-    Machines, pipes and blue lamps in the courtyard and before the gate.
+    A great wheel over the gate, two colossi before it, a ring of light over the fountain, and green fires at the door of the keep.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Court of engines
+  Value: The Open Works
 INAM: 0x00000000
 Flags:
 - MessageBox

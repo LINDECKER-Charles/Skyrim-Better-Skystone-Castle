@@ -1,0 +1,12 @@
+FormKey: 040E31:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_Outside_LA_SS_ImpStoneBlock03
+ObjectBounds:
+  First: -46, -47, -32
+  Second: 49, 47, 63
+Model:
+  File: Dungeons\Imperial\ClutterKits\ImpStoneBlock03.nif
+  AlternateTextures:
+  - Name: ImpStoneBlock03:12
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

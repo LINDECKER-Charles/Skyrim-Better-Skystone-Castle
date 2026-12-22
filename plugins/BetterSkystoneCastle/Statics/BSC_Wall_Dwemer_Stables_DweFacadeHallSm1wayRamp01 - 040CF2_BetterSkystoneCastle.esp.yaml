@@ -1,0 +1,23 @@
+FormKey: 040CF2:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Stables_DweFacadeHallSm1wayRamp01
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -153, -255, -254
+  Second: 153, 256, 436
+Model:
+  File: Dungeons\Dwemer\Facades\DweFacadeHallSm1wayRamp01.nif
+  AlternateTextures:
+  - Name: DweFacadeHallSm1wayRamp01:2
+    NewTexture: 040497:BetterSkystoneCastle.esp
+  - Name: DweFacadeHallSm1wayRamp01:11
+    NewTexture: 040CA6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFacadeHallSm1wayRamp01:27
+    NewTexture: 0404E4:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

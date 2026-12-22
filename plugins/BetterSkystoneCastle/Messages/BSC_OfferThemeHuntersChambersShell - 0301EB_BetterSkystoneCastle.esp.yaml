@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersChambersShell
 Description:
   TargetLanguage: English
   Value: >-
-    Timber and hides in the private chambers and in the hall of the company.
+    Oak and bone in the private chambers and in the hall of the company. The great bed stands under six tusks.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Lodge of the jarl
+  Value: Lodge of the chief
 INAM: 0x00000000
 Flags:
 - MessageBox

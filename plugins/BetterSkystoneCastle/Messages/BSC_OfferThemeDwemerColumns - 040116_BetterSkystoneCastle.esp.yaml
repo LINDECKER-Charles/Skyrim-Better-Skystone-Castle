@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerColumns
 Description:
   TargetLanguage: English
   Value: >-
-    Great brass columns in the Collection Hall and the crafting wing.
+    A great arch in the temple, a brass column in the crafting wing, and copper mains to its workshops.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass columns
+  Value: Brass arch and mains
 INAM: 0x00000000
 Flags:
 - MessageBox

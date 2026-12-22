@@ -1,0 +1,23 @@
+FormKey: 04057B:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_DiningPool_SERuinsRmCeiling01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -255, -255, 47
+  Second: 255, 256, 282
+Model:
+  File: DLC01\Architecture\SnowElfRuins\Interior\SERuinsRmCeiling01.nif
+  AlternateTextures:
+  - Name: SERuinsRmCeiling01:1
+    NewTexture: 04057C:BetterSkystoneCastle.esp
+  - Name: SERuinsRmCeiling01:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SERuinsRmCeiling01:11
+    NewTexture: 04057D:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

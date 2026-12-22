@@ -1,0 +1,29 @@
+FormKey: 0306C2:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_PrivateChambers_DIntRWallHearth01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 352, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntRWallHearth01.nif
+  AlternateTextures:
+  - Name: DIntRWallHearth01:1
+    NewTexture: 030609:BetterSkystoneCastle.esp
+  - Name: DIntRWallHearth01:2
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRWallHearth01:3
+    NewTexture: 0304A6:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntRWallHearth01:4
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntRWallHearth01:5
+    NewTexture: 0304A7:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

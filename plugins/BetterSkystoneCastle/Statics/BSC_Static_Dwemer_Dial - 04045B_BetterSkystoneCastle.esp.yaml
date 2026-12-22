@@ -1,0 +1,8 @@
+FormKey: 04045B:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_Dial
+ObjectBounds:
+  First: -160, -22, -160
+  Second: 160, 0, 160
+Model:
+  File: BSC\Dwemer\Dial.nif
+Unused: 0x000000

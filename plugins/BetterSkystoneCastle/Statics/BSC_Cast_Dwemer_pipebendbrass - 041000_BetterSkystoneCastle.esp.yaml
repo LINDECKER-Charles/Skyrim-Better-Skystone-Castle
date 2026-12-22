@@ -1,0 +1,12 @@
+FormKey: 041000:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_pipebendbrass
+ObjectBounds:
+  First: -40, -14, 0
+  Second: 40, 14, 173
+Model:
+  File: bsc\dwemer\pipebendbrass.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

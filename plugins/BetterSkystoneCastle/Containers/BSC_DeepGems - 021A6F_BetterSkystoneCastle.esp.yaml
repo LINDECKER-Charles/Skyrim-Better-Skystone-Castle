@@ -1,0 +1,12 @@
+FormKey: 021A6F:BetterSkystoneCastle.esp
+EditorID: BSC_DeepGems
+ObjectBounds:
+  First: -25, -25, 0
+  Second: 25, 23, 96
+Name:
+  TargetLanguage: English
+  Value: Gems
+Model:
+  File: BSC\Containers\Gems.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

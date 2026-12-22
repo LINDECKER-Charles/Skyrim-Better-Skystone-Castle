@@ -1,0 +1,21 @@
+FormKey: 030FF2:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_panelarms
+ObjectBounds:
+  First: -70, -10, 0
+  Second: 70, 0, 116
+Model:
+  File: bsc\hunters\panelarms.nif
+  AlternateTextures:
+  - Name: Flat 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Own 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Own 3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,24 @@
+FormKey: 0387BA:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_MannequinGalleryPalace_LA_SS_DweClutterPlatformGiant01
+ObjectBounds:
+  First: -460, -460, -492
+  Second: 460, 460, 428
+Model:
+  File: Lazz\SnowElf\LA_DweFacadeTowerSpacer02.nif
+  AlternateTextures:
+  - Name: DLC2DweFacadeTowerSpacer01:8
+    NewTexture: 0387A9:BetterSkystoneCastle.esp
+  - Name: DLC2DweFacadeTowerSpacer01:13
+    NewTexture: 0387A9:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DLC2DweFacadeTowerSpacer01:39
+    NewTexture: 0387A9:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DLC2DweFacadeTowerSpacer01:42
+    NewTexture: 0387A5:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DLC2DweFacadeTowerSpacer01:43
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,18 @@
+FormKey: 04091E:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Cavern_WRUnderForgeCistern01Basin
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -70, 2, 42
+  Second: 51, 125, 76
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRSkyForgeUnderForge\WRUnderForgeCistern01Basin.nif
+  AlternateTextures:
+  - Name: WRUnderForgeCistern01Basin:16
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

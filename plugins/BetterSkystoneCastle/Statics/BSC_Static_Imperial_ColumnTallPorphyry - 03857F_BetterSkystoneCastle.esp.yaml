@@ -1,0 +1,8 @@
+FormKey: 03857F:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_ColumnTallPorphyry
+ObjectBounds:
+  First: -50, -50, 0
+  Second: 50, 50, 540
+Model:
+  File: BSC\Imperial\ColumnTallPorphyry.nif
+Unused: 0x000000

@@ -1,0 +1,29 @@
+FormKey: 0405BD:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_DiningPool_DIntR3WayDoor01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 0
+  Second: 256, 256, 608
+Model:
+  File: DLC01\Architecture\Dawnguard\DIntR3WayDoor01.nif
+  AlternateTextures:
+  - Name: DIntR3WayDoor01:1
+    NewTexture: 040575:BetterSkystoneCastle.esp
+  - Name: DIntR3WayDoor01:2
+    NewTexture: 040550:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntR3WayDoor01:3
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DIntR3WayDoor01:4
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DIntR3WayDoor01:5
+    NewTexture: 0404F8:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

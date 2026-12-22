@@ -1,0 +1,17 @@
+FormKey: 03057E:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Hunters_DiningPool_SOVintPlatformStr01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -256, -259, 0
+  Second: 256, 256, 144
+Model:
+  File: Architecture\Sovengarde\SovngardeInterior\SOVintPlatformStr01.nif
+  AlternateTextures:
+  - Name: SOVintPlatformStr01:17
+    NewTexture: 030576:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -1,0 +1,8 @@
+FormKey: 040F19:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_RoofVent
+ObjectBounds:
+  First: -78, -78, 0
+  Second: 78, 78, 300
+Model:
+  File: BSC\Dwemer\RoofVent.nif
+Unused: 0x000000

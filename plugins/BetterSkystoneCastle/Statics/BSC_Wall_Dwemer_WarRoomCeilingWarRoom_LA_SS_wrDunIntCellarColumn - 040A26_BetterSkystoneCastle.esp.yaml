@@ -1,0 +1,12 @@
+FormKey: 040A26:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_WarRoomCeilingWarRoom_LA_SS_wrDunIntCellarColumn
+ObjectBounds:
+  First: -151, -152, -39
+  Second: 152, 151, 263
+Model:
+  File: Lazz\SpinaDeMul_Expansion\wrDunIntCellarColumn.nif
+  AlternateTextures:
+  - Name: column
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

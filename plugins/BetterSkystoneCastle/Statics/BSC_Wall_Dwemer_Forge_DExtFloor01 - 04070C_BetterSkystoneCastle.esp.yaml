@@ -1,0 +1,20 @@
+FormKey: 04070C:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Dwemer_Forge_DExtFloor01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -256, -256, 960
+  Second: 255, 256, 960
+Model:
+  File: DLC01\Architecture\Dawnguard\DExtFloor01.nif
+  AlternateTextures:
+  - Name: DExtFloor01:2
+    NewTexture: 040703:BetterSkystoneCastle.esp
+  - Name: DExtFloor01:3
+    NewTexture: 0404F7:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

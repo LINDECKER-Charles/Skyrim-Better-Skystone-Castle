@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersSkyline
 Description:
   TargetLanguage: English
   Value: >-
-    Dragon bones and great fires on the towers and along the road, seen from afar.
+    A palisade of tarred timber for the walls, tusks and a pyre on each great tower, and an arch of ribs over the road to the gate.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Skulls on the towers
+  Value: Crowns of the towers
 INAM: 0x00000000
 Flags:
 - MessageBox

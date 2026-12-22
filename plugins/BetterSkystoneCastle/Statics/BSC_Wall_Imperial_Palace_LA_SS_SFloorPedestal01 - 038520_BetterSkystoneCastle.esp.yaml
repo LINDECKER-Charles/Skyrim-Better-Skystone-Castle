@@ -1,0 +1,21 @@
+FormKey: 038520:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_Palace_LA_SS_SFloorPedestal01
+ObjectBounds:
+  First: -304, -368, -183
+  Second: 304, 249, 509
+Model:
+  File: lazz\castle\LA_Sfloorpedestal01.nif
+  AlternateTextures:
+  - Name: SFloorPedestal01:5
+    NewTexture: 0384E6:BetterSkystoneCastle.esp
+  - Name: SFloorPedestal01:21
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SFloorPedestal01:25
+    NewTexture: 0384EC:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SFloorPedestal01:26
+    NewTexture: 0384E7:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

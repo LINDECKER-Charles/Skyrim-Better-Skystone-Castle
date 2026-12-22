@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Depths of Blackreach
+  Value: Walls of the Deep
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

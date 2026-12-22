@@ -1,0 +1,15 @@
+FormKey: 03918D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_valance
+ObjectBounds:
+  First: -200, -3, -95
+  Second: 200, 3, 0
+Model:
+  File: bsc\imperial\valance.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

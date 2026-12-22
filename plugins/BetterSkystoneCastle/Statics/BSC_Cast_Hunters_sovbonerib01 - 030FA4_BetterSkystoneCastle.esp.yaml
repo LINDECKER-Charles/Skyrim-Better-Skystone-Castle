@@ -1,0 +1,12 @@
+FormKey: 030FA4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_sovbonerib01
+ObjectBounds:
+  First: -127, -66, 0
+  Second: 127, 79, 774
+Model:
+  File: architecture\sovengarde\sovbonerib01.nif
+  AlternateTextures:
+  - Name: SOVBoneRib01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

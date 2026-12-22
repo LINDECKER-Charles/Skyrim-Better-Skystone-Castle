@@ -1,0 +1,23 @@
+FormKey: 0408BF:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_Cavern_WRIntCastleStairs03Ext
+FormVersion: 39
+Version2: 3
+ObjectBounds:
+  First: -127, -128, -341
+  Second: 139, 159, 208
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRCastle\WRIntCastleStairs03Ext.nif
+  AlternateTextures:
+  - Name: WRIntCastleStairs03Ext:17
+    NewTexture: 040702:BetterSkystoneCastle.esp
+  - Name: WRIntCastleStairs03Ext:20
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCastleStairs03Ext:21
+    NewTexture: 04049E:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

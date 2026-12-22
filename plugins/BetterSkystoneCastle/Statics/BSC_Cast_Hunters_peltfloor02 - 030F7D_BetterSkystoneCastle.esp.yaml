@@ -1,0 +1,12 @@
+FormKey: 030F7D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_peltfloor02
+ObjectBounds:
+  First: -96, -96, 0
+  Second: 96, 96, 0
+Model:
+  File: clutter\pelts\peltfloor02.nif
+  AlternateTextures:
+  - Name: PeltFloor02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

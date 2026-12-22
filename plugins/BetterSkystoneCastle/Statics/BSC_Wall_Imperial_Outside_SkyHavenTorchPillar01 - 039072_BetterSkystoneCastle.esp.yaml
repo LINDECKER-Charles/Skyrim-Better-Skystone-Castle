@@ -1,0 +1,23 @@
+FormKey: 039072:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Imperial_Outside_SkyHavenTorchPillar01
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -24, -24, 0
+  Second: 24, 24, 91
+Model:
+  File: Architecture\SkyHavenTemple\Clutter\SkyHavenTorchPillar01.nif
+  AlternateTextures:
+  - Name: SkyHavenTorchPillar01:2
+    NewTexture: 039073:BetterSkystoneCastle.esp
+  - Name: SkyHavenTorchPillar01:8
+    NewTexture: 039074:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SkyHavenTorchPillar01:9
+    NewTexture: 039075:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

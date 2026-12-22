@@ -1,0 +1,17 @@
+FormKey: 04068A:BetterSkystoneCastle.esp
+VersionControl: 943891
+EditorID: BSC_Wall_Dwemer_CompanyHall_WRIntFloorSTMid03
+FormVersion: 39
+Version2: 2
+ObjectBounds:
+  First: -128, -128, 0
+  Second: 128, 128, 0
+Model:
+  File: Architecture\WhiteRun\WRInteriors\WRIntFloorSTMid03.nif
+  AlternateTextures:
+  - Name: WRIntFloorSTMid03:8
+    NewTexture: 0404C6:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0
