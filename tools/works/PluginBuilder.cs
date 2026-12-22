@@ -85,6 +85,9 @@ sealed class PluginBuilder
 
     public Cell OwnCell(string editorId) => cells.Values.Single(c => c.EditorID == editorId);
 
+    /// <summary>True when the plugin holds a cell of that EditorID: its own, or its version of one of the castle.</summary>
+    public bool Holds(string editorId) => cells.Values.Any(c => c.EditorID == editorId);
+
     /// <summary>New room, lit and heard like another one of this mod.</summary>
     public Cell AddCell(string name, string editorId, string title, Cell like)
     {

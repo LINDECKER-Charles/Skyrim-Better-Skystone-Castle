@@ -42,7 +42,9 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
 | `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
-| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
+| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, dress again and place, and the air of the rooms |
+| `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
+| `Palettes.cs` | Which texture takes the place of which, on which model |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
@@ -54,7 +56,9 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
-| `MeshIndex.cs` | The models a theme may name by path: the archives and loose files of the game's Data |
+| `ShellWriter` | The walls that an element dresses again: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
+| `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
@@ -69,7 +73,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, `BSC_AtmosphereQuest` `0F0003` and
+`BSC_ThemeShellsRef` `0F0013`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
 build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it
@@ -93,11 +98,17 @@ What a theme file must respect, and what the writer derives:
 - `replaces` names chandeliers only (`Fixture@Z`, `Fixture.Built@Z`, `Fixture.Common@Z`). The writer adds `Fixture.Built@Z` where the
   element shows a chandelier variant or restyles the chandeliers, and `Lights@Z` where it relights.
 - An element that relights a zone relights every light of that zone that any theme relights: the lights of a zone go out together.
+- `reshell` dresses the walls, floors and ceilings of zones again with the `palettes` of the theme: by family of models (a path where `*` stands
+  for any text), then by the name of the texture that a shape wears. The first palette of the rule that says something of a texture decides;
+  `null` keeps the texture. A palette that matches nothing, or a file that no archive holds, is refused. A theme dresses a zone once. A wall that
+  follows a marker already, or that was changed by hand in the Creation Kit, keeps its look: the run says how many. The element hides `Shell@Z`.
+- `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its
+  cells. None where the sky shows. New values come on a new reference, since a save keeps those of a reference it knows.
 - `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
   ledger asks for them all; otherwise it is empty. Bought on a new game, such an element would show nowhere the player can go: the audit
   refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
-  box. A piece is a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+  box. A piece is a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
 
 ### Rules for every later version
 
