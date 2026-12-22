@@ -29,8 +29,8 @@ FormList Function SpareWitnesses() Global
 	Return Game.GetFormFromFile(0x0F0021, BSC_Hall.PluginName()) as FormList
 EndFunction
 
-; The door of the Deep Armory, inside, then where it leads.
-FormList Function WayOut() Global
+; For each room that was rebuilt, its door, inside, then where that door leads.
+FormList Function WaysOut() Global
 	Return Game.GetFormFromFile(0x0F0022, BSC_Hall.PluginName()) as FormList
 EndFunction
 
@@ -59,6 +59,10 @@ EndFunction
 
 ; One room at a time, when the player is in it: only what the game has built proves that the castle's walls came back. Nothing is urgent, both carry him.
 Event OnUpdate()
+	If !BSC_Hall.IsInCastle(Game.GetPlayer())
+		RegisterForSingleUpdate(Later)
+		Return
+	EndIf
 	FormList Extra = Spares()
 	FormList Told = SpareWitnesses()
 	Bool Left = False
@@ -110,14 +114,17 @@ Bool Function AllStand(FormList akPieces)
 	Return True
 EndFunction
 
-; For the first load of a version that rebuilt the Deep Armory: whoever stood in it may have no floor there any more.
-Function LeaveDeepArmory()
-	FormList Way = WayOut()
-	If Way && Way.GetSize() == 2
-		Cell Room = (Way.GetAt(0) as ObjectReference).GetParentCell()
-		ObjectReference Walker = Game.GetPlayer()
-		If Room && Walker.GetParentCell() == Room
-			Walker.MoveTo(Way.GetAt(1) as ObjectReference)
+; For the first load of a version that rebuilt rooms, before anything else: whoever stood in one may have no floor there any more, and goes to its door.
+Function LeaveRebuiltRooms()
+	FormList Ways = WaysOut()
+	ObjectReference Walker = Game.GetPlayer()
+	Cell Here = Walker.GetParentCell()
+	Int Index = Ways.GetSize() - 2
+	While Here && Index >= 0
+		If (Ways.GetAt(Index) as ObjectReference).GetParentCell() == Here
+			Walker.MoveTo(Ways.GetAt(Index + 1) as ObjectReference)
+			Return
 		EndIf
-	EndIf
+		Index -= 2
+	EndWhile
 EndFunction
