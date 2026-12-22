@@ -22,7 +22,8 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
-into the catalogue first, or edit by hand from then on. Edits to anything else are kept.
+into the catalogue first, or edit by hand from then on. Edits to anything else are kept, but not new records: the Creation Kit gives
+them FormIDs from `048000` up, which `-Replace` takes out with the works (see below).
 
 ## When it refuses
 
