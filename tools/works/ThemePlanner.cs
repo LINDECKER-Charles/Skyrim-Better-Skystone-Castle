@@ -61,8 +61,10 @@ sealed class ThemePlanner
     /// <param name="Airs">The cells whose fog and light it changes, once each.</param>
     /// <param name="Zones">Every zone it brings something into, or shows something of.</param>
     /// <param name="Needs">The sections to own before it can be bought: see <see cref="NeedsOf"/>.</param>
+    /// <param name="Hides">Things of the bare castle that go while it shows.</param>
     public sealed record ElementPlan(Themes.Element Element, IReadOnlyList<Group> Carries, IReadOnlyList<Fixture> Replaces, IReadOnlyList<Copy> Restyles,
-        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<Reshelled> Shells, IReadOnlyList<RoomAir> Airs, IReadOnlyList<string> Zones, IReadOnlyList<string> Needs);
+        IReadOnlyList<Relit> Relights, IReadOnlyList<NewPiece> Pieces, IReadOnlyList<Reshelled> Shells, IReadOnlyList<RoomAir> Airs, IReadOnlyList<string> Zones, IReadOnlyList<string> Needs,
+        IReadOnlyList<CastleDecorWriter.Thing> Hides);
 
     public sealed record ThemePlan(Themes.Theme Theme, IReadOnlyList<ElementPlan> Elements);
 
@@ -105,6 +107,7 @@ sealed class ThemePlanner
     }
 
     readonly Dictionary<(string Theme, string Palettes, FormKey Wall), IReadOnlyList<Themes.Skin>> dressed = new();
+    Dictionary<object, List<CastleDecorWriter.Thing>> hides;
 
     /// The texture of a shape in the game: the one of the record when it has its own, else the model's. None when the record names a set that no
     /// file holds: the one with which the game leaves a shape out (<see cref="NoTexture"/>), which must stay so.
@@ -122,6 +125,9 @@ sealed class ThemePlanner
         problems.Clear();
         dressed.Clear();
         CheckPrices(themes);
+        // Before the walls: one that an element hides alone is no longer a wall of its zone.
+        hides = themes.SelectMany(t => t.Elements.Select(e => (Element: e, Things: HidesOf($"{t.Key}.{e.Key}", e)))).ToDictionary(h => (object)h.Element, h => h.Things, ReferenceEqualityComparer.Instance);
+        decor.LeaveOut(hides.Values.SelectMany(h => h).Select(h => h.Reference.FormKey));
         var plans = themes.Select(t => new ThemePlan(t, t.Elements.Select(e => Plan(t, e)).ToList())).ToList();
         Lights = plans.SelectMany(t => t.Elements).SelectMany(e => e.Relights).Select(r => r.Light).DistinctBy(l => l.FormKey)
             .GroupBy(l => l.Zone).ToDictionary(g => g.Key, g => (IReadOnlyList<CastleDecorWriter.Lamp>)g.OrderBy(l => l.FormKey.ID).ToList());
@@ -195,6 +201,9 @@ sealed class ThemePlanner
         foreach (var clash in styles.GroupBy(s => (s.Kind, s.Zone)).Where(g => g.Select(s => (s.Style, s.Key)).Distinct().Count() > 1))
             Refuse(theme, $"shows two family styles of {clash.Key.Kind} in {clash.Key.Zone}: {string.Join(", ", clash.Select(s => $"{s.Style} ({s.Key})").Distinct())}");
 
+        foreach (var element in plan.Elements)
+            foreach (var thing in element.Hides.Where(h => Lights.TryGetValue(h.Zone, out var lights) && lights.Any(l => l.FormKey == h.Reference.FormKey)))
+                Refuse($"{theme}.{element.Element.Key}", $"hides {thing.Reference.FormKey}, a light that a theme relights: every theme that relights {thing.Zone} takes it out already");
         foreach (var twice in plan.Elements.SelectMany(e => e.Relights.Select(r => (r.Light, e.Element.Key))).GroupBy(r => r.Light.FormKey).Where(g => g.Count() > 1))
             Refuse(theme, $"relights {twice.Key} twice: {string.Join(", ", twice.Select(t => t.Key))}");
         foreach (var element in plan.Elements)
@@ -260,13 +269,38 @@ sealed class ThemePlanner
         replaces.AddRange(chandeliers.Select(z => new Fixture(FixturePart.Built, z)).Where(decor.Fixtures.ContainsKey));
         replaces.AddRange(relights.Select(r => new Fixture(FixturePart.Lights, r.Light.Zone)));
         replaces.AddRange(shells.Select(s => new Fixture(FixturePart.Shell, s.Zone)));
+        replaces.AddRange(hides[element].Select(h => h.Fixture));
         replaces = replaces.Distinct().OrderBy(f => f.Name, StringComparer.Ordinal).ToList();
 
         CheckPosts(at, carries, restyles);
         var inside = pieces.Select(p => p.Zone).Concat(carries.Select(g => g.Zone)).Concat(restyles.Select(c => c.Original.Piece.Zone)).Concat(relights.Select(r => r.Light.Zone)).Concat(shells.Select(s => s.Zone))
-            .Concat(airs.SelectMany(a => ThemedIn(a.Cell))).Distinct().OrderBy(z => z, StringComparer.Ordinal).ToList();
+            .Concat(airs.SelectMany(a => ThemedIn(a.Cell))).Concat(hides[element].Select(h => h.Zone)).Distinct().OrderBy(z => z, StringComparer.Ordinal).ToList();
         return new ElementPlan(element, carries.OrderBy(g => g.Name, StringComparer.Ordinal).ToList(), replaces, restyles, relights, pieces, shells, airs, inside,
-            NeedsOf(inside.Select(z => zones[z].Section)));
+            NeedsOf(inside.Select(z => zones[z].Section)), hides[element]);
+    }
+
+    /// <summary>The things of the bare castle that an element hides. Refused: what somebody uses or takes, ground and walls that keep people in, what holds
+    /// such a thing up, and what a script, a quest or another reference looks for.</summary>
+    List<CastleDecorWriter.Thing> HidesOf(string at, Themes.Element element)
+    {
+        var found = new List<CastleDecorWriter.Thing>();
+        foreach (string text in element.Hides)
+            if (!FormKey.TryFactory(text, out var key)) Refuse(at, $"hides \"{text}\", which is not a FormKey");
+            else if (found.Any(t => t.Reference.FormKey == key)) Refuse(at, $"hides {key} twice");
+            else if (decor.Find(key) is not { } thing) Refuse(at, $"hides {key}, which stands in no room that the themes decorate");
+            else if (WhyNotHidden(thing) is { } reason) Refuse(at, $"hides {key} ({thing.Base.EditorID}) of {thing.Zone}: {reason}");
+            else found.Add(thing);
+        return found;
+    }
+
+    string WhyNotHidden(CastleDecorWriter.Thing thing)
+    {
+        const int Persistent = 0x400;
+        if (!thing.IsFree) return "it already follows a marker, or the rooms decide it. A layer that no element carries stays away by itself, and \"replaces\" takes a chandelier";
+        if (!Ground.IsScenery(thing.Base)) return "only a STAT, MSTT, SOUN or LIGH may go: somebody uses the rest";
+        if ((thing.Reference.MajorRecordFlagsRaw & Persistent) != 0 || decor.IsLinked(thing.Reference.FormKey)) return "a script, a quest or another reference looks for it";
+        if (thing.Base is IStaticGetter wall && Shells.Of(wall.Model?.File.GivenPath) != null && decor.IsWalked(thing)) return "people walk on it, or along it";
+        return thing.Base is IStaticGetter && decor.HeldBy(thing) is { } held ? $"{held.Reference.FormKey} ({held.Base.EditorID}) stands on it" : null;
     }
 
     /// <summary>The zones of a reshell. What names many zones at once leaves out the outside, which only a facade dresses.</summary>

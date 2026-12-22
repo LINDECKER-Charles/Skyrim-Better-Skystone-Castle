@@ -100,7 +100,8 @@ Every piece of decoration has exactly one *enable parent*, a marker:
 
 - a **layer** holds Lazz's pieces of one kind, style and zone (`BSC_Layer_<Kind>_<Style>_<Zone>`), and starts off;
 - a **fixture** holds the chandeliers, their glows or the lights of a zone (`BSC_Fixture_Built_<Zone>`, `BSC_Fixture_Common_<Zone>`,
-  `BSC_Lights_<Zone>`), and starts on;
+  `BSC_Lights_<Zone>`), the walls that some theme dresses again (`BSC_Shell_<Zone>`), or one thing alone that some element hides
+  (`BSC_Hidden_<Zone>_<FormID>`), and starts on;
 - the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
   light at the very same place;
 - the **set of a theme** holds its ledgers, samples and the dressing of the showroom.
@@ -140,6 +141,7 @@ plugin whose rooms have changed.
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
+| `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
 | `BSC_Shell_<Zone>`, `BSC_ThemeShell_<Theme>_<Zone>` | Markers of the walls of a zone: those of the castle, and their copies in a theme |
 | `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
 | `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellZones`, `BSC_ShellsOutside`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, the zone of each, those under the sky, and the switch (0) that puts the change off until the player is away (1) |

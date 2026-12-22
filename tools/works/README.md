@@ -60,6 +60,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
 | `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `Ground.cs` | What may not go from a room: what people walk on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
@@ -105,6 +106,13 @@ What a theme file must respect, and what the writer derives:
   for any text), then by the name of the texture that a shape wears. The first palette of the rule that says something of a texture decides;
   `null` keeps the texture. A palette that matches nothing, or a file that no archive holds, is refused. A theme dresses a zone once. A wall that
   follows a marker already, or that was changed by hand in the Creation Kit, keeps its look: the run says how many. The element hides `Shell@Z`.
+  A rule may be limited to the walls whose origin lies `above` (included) or `below` (excluded) a height of the cell, or in a `box`
+  (`[x0, y0, z0, x1, y1, z1]`): a slab is the ceiling of one floor and the ground of the next. An element may have several rules for a zone; the first
+  one whose limits hold a wall dresses it, the one without limits takes the rest. A rule left without a wall is refused.
+- `hides` names, by FormKey, references of the bare castle that go while the element shows: the fire of a hearth, an emblem. Each has its own marker,
+  `Hidden@Z`, that every theme shares, and is no longer among the walls of its zone. Refused: anything but a STAT, MSTT, SOUN or LIGH, what
+  follows a marker already or was changed by hand, what a record names or the game keeps in mind (persistent), a light that a theme relights, a wall
+  that people walk on or along, and what holds something to use or take.
 - `facade`, for the element `Skyline` only, gives `palettes` to every wall of the castle outside, both zones at once: a part alone would show a seam
   on each tower. A `reshell` never reaches there: what names many zones leaves the outside out, what names only the outside is refused.
 - `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its

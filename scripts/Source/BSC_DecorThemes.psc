@@ -24,7 +24,7 @@ Int Property Version = 2 AutoReadOnly
 ; whose instance only exists from this version on.
 BSC_ThemeElement Trying
 Float TrialEnds
-Int Refreshed = 1
+Int Refreshed = 2 ; that of Version: a new instance finds the markers as the plugin starts them, and has nothing to repair
 Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
@@ -216,12 +216,12 @@ Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool
 EndFunction
 
 ; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it. Walls that stand
-; around the player are left alone: he would fall.
+; around the player are left alone, those of every theme: he would fall, or see the others flash.
 Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akOn)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
-		If aiWalls[Index] < 0 || !akOn[Index] || !akShells.IsNear(aiWalls[Index])
+		If aiWalls[Index] < 0 || !akShells.IsNear(aiWalls[Index])
 			Cycle(akAll[Index] as ObjectReference, akOn[Index])
 		EndIf
 	EndWhile

@@ -59,7 +59,7 @@ abstract record ThemeState
 /// The themes are found by their scripts' names, <see cref="ControllerScript"/>, <see cref="ThemeScript"/> and <see cref="ElementScript"/>, never
 /// by guessing from a property: a renamed script fails loudly. A layer tells its kind, style and zone by its EditorID,
 /// <c>BSC_Layer_&lt;Kind&gt;_&lt;Style&gt;_&lt;Zone&gt;</c>; a fixture by <c>BSC_Fixture_Built_&lt;Zone&gt;</c>, <c>BSC_Fixture_Common_&lt;Zone&gt;</c> or
-/// <c>BSC_Lights_&lt;Zone&gt;</c> or <c>BSC_Shell_&lt;Zone&gt;</c>; the copies of the walls by <c>BSC_ThemeShell_&lt;T&gt;_&lt;Zone&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and <c>Fixture</c>, which write them.
+/// <c>BSC_Lights_&lt;Zone&gt;</c>, <c>BSC_Shell_&lt;Zone&gt;</c> or <c>BSC_Hidden_&lt;Zone&gt;_&lt;FormID&gt;</c>; the copies of the walls by <c>BSC_ThemeShell_&lt;T&gt;_&lt;Zone&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and <c>Fixture</c>, which write them.
 /// The rule, with <c>t</c> the active theme: an element marker is on when its element is effective; a layer when an effective element of
 /// <c>t</c> carries it; a fixture unless an effective element of <c>t</c> replaces it, hiding winning; showroom set <c>k</c> when <c>k == t</c>.
 /// </remarks>
@@ -68,6 +68,7 @@ sealed class ThemeStates
     public const string ControllerScript = "BSC_DecorThemes", ThemeScript = "BSC_Theme", ElementScript = "BSC_ThemeElement", ShellScript = "BSC_ThemeShells";
 
     const string ShellStart = "BSC_ThemeShell_", LayerStart = "BSC_Layer_", ThemeStart = "BSC_Theme", RefEnd = "Ref";
+    const string HiddenPart = "Hidden", HiddenStart = "BSC_" + HiddenPart + "_";
     static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_", "BSC_Shell_"];
     static readonly string[] Originals = ["Common", "Built", "Posts"];
 
@@ -85,7 +86,7 @@ sealed class ThemeStates
         public bool IsOriginal => Originals.Contains(Style);
     }
 
-    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c> or <c>Shell</c>.</param>
+    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, <c>Shell</c>, or <c>Hidden</c> for one thing alone.</param>
     public sealed record Fixture(string Part, string Zone);
 
     /// <summary>The copies of the walls of a zone, dressed by a theme: an element carries them as it would a layer.</summary>
@@ -228,6 +229,8 @@ sealed class ThemeStates
 
     static Fixture ParseFixture(string editorId)
     {
+        if (editorId?.StartsWith(HiddenStart, StringComparison.Ordinal) == true)
+            return editorId[HiddenStart.Length..].Split('_') is [{ Length: > 0 } zone, { Length: > 0 }] ? new Fixture(HiddenPart, zone) : null;
         foreach (string start in FixtureStarts)
             if (editorId?.StartsWith(start, StringComparison.Ordinal) == true && editorId.Length > start.Length && !editorId[start.Length..].Contains('_'))
                 return new Fixture(start.Split('_')[^2], editorId[start.Length..]);
