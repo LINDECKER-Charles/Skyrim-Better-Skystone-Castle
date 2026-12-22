@@ -80,10 +80,14 @@ if (-not $WithoutGame -and @($built | Where-Object { $_.ExitCode -ne 0 }).Count 
 }
 Write-Results $built
 Exit-OnFailure $built
+foreach ($result in @($built | Where-Object { $_.Name -eq 'containers build' })) {
+    $skipped += @(Select-String -LiteralPath $result.Log -Pattern '^FALLBACK (.+)$' -Encoding UTF8 | ForEach-Object { "source missing, the base game stands in: $($_.Matches[0].Groups[1].Value)" })
+}
 
 $steps = @(
     New-ScriptStep 'check-repo' (Join-Path $PSScriptRoot 'check-repo.ps1')
     New-ScriptStep 'check-repo tests' (Join-Path $PSScriptRoot 'tests\check-repo.tests.ps1')
+    New-ScriptStep 'assets tests' (Join-Path $PSScriptRoot 'tests\assets.tests.ps1')
     @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
 )
 if (-not $WithoutGame) {
