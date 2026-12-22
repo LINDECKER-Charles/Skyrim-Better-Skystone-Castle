@@ -55,8 +55,8 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
   clearing the flag in the Creation Kit brings a station back, once the decor in its place is moved.
 - **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side.
 - **The three alcoves are walled up** (room `ArmoryWorkshop` of `tools/works/layouts/rooms.json`): closed wall tiles of the same
-  kit, the door of the wing in the middle, the blue and red banners, posts and shields of the Dining Hall's north wall, sconces, and the
-  mage and Talos statues in front. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
+  kit, the door of the wing in the middle, the one of the [Deep Armory](DEEP-ARMORY.md) in the west alcove, the red banners, posts
+  and shields of the Dining Hall's north wall in the east one, and the mage and Talos statues. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
   removed pieces, never deleted: the stations, three chests, a strong box, two satchels, soul gems and an iron helmet.
 - **Untouched**: the merchant Elyna. The sorting cart does not look into the castle's containers.
 
