@@ -546,7 +546,7 @@
         {"key": "drN3", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3628, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44}
       ],
       "sample": [
-        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 369], "turn": [0, 0, 90], "scale": 0.16}
+        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 343.3], "turn": [0, 0, 90], "scale": 0.16}
       ]
     },
     {
