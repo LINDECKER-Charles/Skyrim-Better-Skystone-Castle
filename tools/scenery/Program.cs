@@ -42,15 +42,17 @@ static class SceneryProgram
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
         var layers = CollisionLayers.Read(mods);
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
+        var accepted = Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json"));
         var budget = new Budget();
         var found = ThemeCoverage.Problems(reader, mods.Single(m => m.ModKey.Name == SceneReader.MainName)).ToList();
         foreach (var problem in found) Console.WriteLine($"PROBLEM themes: {problem}");
         int problems = found.Count;
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
-            var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null);
+            var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null, accepted);
             var cellProblems = judge.Problems();
             foreach (var problem in cellProblems) Console.WriteLine($"PROBLEM {cell}: {problem}");
+            foreach (string left in judge.AcceptedContacts) Console.WriteLine($"ACCEPTED {cell}: {left}");
             Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, {cellProblems.Count} problem(s)");
             problems += cellProblems.Count;
             if (!themesOnly) judge.Count(budget);
@@ -155,7 +157,7 @@ static class SceneryProgram
             total += found.Count;
         }
         if (cells == "*" && state == "*")
-            foreach (var line in accepted.Unused) Console.WriteLine($"NOT NEEDED any more in accepted.json: {line.Rule} of {string.Join(", ", line.Pieces)}");
+            foreach (var line in accepted.Unused.Where(l => l.Rule != ContactCheck.Rule)) Console.WriteLine($"NOT NEEDED any more in accepted.json: {line.Rule} of {string.Join(", ", line.Pieces)}");
         Console.WriteLine($"defects: {total}");
         return total == 0 ? 0 : 1;
     }

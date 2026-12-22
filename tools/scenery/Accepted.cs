@@ -10,7 +10,7 @@ namespace CastleScenery;
 sealed record Acceptance(string Rule, IReadOnlyList<string> Pieces, float UpTo, string Why, string Cell = null)
 {
     public bool Covers(string cell, Defect defect) => defect.Rule == Rule && (Cell ?? cell) == cell && defect.Measure <= UpTo
-        && defect.On.Length > 0 && defect.On.All(w => Pieces.Contains(w.Piece.Name));
+        && defect.On.Length > 0 && defect.On.All(p => Pieces.Contains(p.Name));
 }
 
 /// <summary>The defects left as they are, each with its reason: whatever is not there is refused.</summary>

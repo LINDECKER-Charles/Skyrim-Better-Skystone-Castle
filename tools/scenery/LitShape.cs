@@ -53,8 +53,7 @@ sealed record LitShape(int Number, string Name, Vector3[] Corners, Vector2[] Tex
         using var triangles = new vectorTriangle();
         shape.GetTriangles(triangles);
         var points = nif.GetVertsForShape(shape);
-        // Without a material, the game draws nothing.
-        if (points == null || points.Count == 0 || triangles.Count == 0 || !shape.HasShaderProperty()) return null;
+        if (points == null || points.Count == 0 || triangles.Count == 0) return null;
 
         var place = MeshReader.Place(nif, shape);
         var placed = points.Select(p => place.ApplyTransform(p)).Select(p => new Vector3(p.x, p.y, p.z)).ToArray();

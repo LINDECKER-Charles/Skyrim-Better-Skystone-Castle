@@ -36,17 +36,17 @@ static class StretchCheck
             if (scale[texture] is not { } usual)
             {
                 if (GameFiles.IsOwnTexture(texture) && sizeOf(texture) is { } size && drawn.Repeats * MathF.Sqrt((float)size.Width * size.Height) is var texels && texels < Coarse)
-                    yield return new("stretch", $"{on} has {texels:0.0} texels per unit, a wall of the game 4 to 8", ours, drawn.Area * Coarse / texels, Coarse / texels, worn);
+                    yield return new("stretch", $"{on} has {texels:0.0} texels per unit, a wall of the game 4 to 8", ours, drawn.Area * Coarse / texels, Coarse / texels, worn.Piece);
                 continue;
             }
             bool asMade = worn.Set == null && !GameFiles.IsOurs(worn.Piece.Model);
             if (asMade && worn.Piece.Scale is >= Smallest and <= Largest) continue;
             float larger = usual.Low / drawn.Repeats, smaller = drawn.Repeats / usual.High;
             string game = $"{(asMade ? $"at scale {worn.Piece.Scale:0.00}, " : "")}on {usual.Shapes} shape(s) of the game one repeat covers {1 / usual.High:0} to {1 / usual.Low:0} units";
-            if (larger > Beyond) yield return new("stretch", $"{on} is drawn {larger:0.0} times too large: one repeat covers {1 / drawn.Repeats:0} units, {game}", ours, drawn.Area * larger, larger, worn);
-            else if (smaller > (asMade ? Shrunk : Beyond)) yield return new("stretch", $"{on} is drawn {smaller:0.0} times too small: one repeat covers {1 / drawn.Repeats:0} units, {game}", ours, drawn.Area * smaller, smaller, worn);
+            if (larger > Beyond) yield return new("stretch", $"{on} is drawn {larger:0.0} times too large: one repeat covers {1 / drawn.Repeats:0} units, {game}", ours, drawn.Area * larger, larger, worn.Piece);
+            else if (smaller > (asMade ? Shrunk : Beyond)) yield return new("stretch", $"{on} is drawn {smaller:0.0} times too small: one repeat covers {1 / drawn.Repeats:0} units, {game}", ours, drawn.Area * smaller, smaller, worn.Piece);
             if (drawn.Skew > Skew && drawn.Skew > usual.Skew * Beyond)
-                yield return new("stretch", $"{on} is {drawn.Skew:0.0} times longer one way than the other, {usual.Skew:0.0} at most in the game", ours, drawn.Area * drawn.Skew, drawn.Skew, worn);
+                yield return new("stretch", $"{on} is {drawn.Skew:0.0} times longer one way than the other, {usual.Skew:0.0} at most in the game", ours, drawn.Area * drawn.Skew, drawn.Skew, worn.Piece);
         }
     }
 }

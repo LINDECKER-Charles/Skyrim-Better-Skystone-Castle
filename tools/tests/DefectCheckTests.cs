@@ -220,7 +220,7 @@ public class DefectCheckTests
     {
         var worn = Stands(Board(), Vector3.Zero);
         var other = worn with { Piece = worn.Piece with { Name = "Rug" } };
-        static Defect Of(float measure, params Worn[] on) => new("flicker", "", true, measure, measure, on);
+        static Defect Of(float measure, params Worn[] on) => new("flicker", "", true, measure, measure, [.. on.Select(w => w.Piece)]);
         var accepted = new Accepted([new("flicker", ["Board"], 200, "Behind the bed", "Room")]);
         Assert.NotNull(accepted.For("Room", Of(200, worn, worn)));
         Assert.Null(accepted.For("Room", Of(201, worn, worn)));

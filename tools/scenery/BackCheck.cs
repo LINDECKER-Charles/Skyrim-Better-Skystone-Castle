@@ -119,7 +119,7 @@ sealed class BackCheck
             else
             {
                 var worn = room[same.Key];
-                yield return new("back", $"{worn.Label} is seen from behind, where it has no face, {from}", worn.Piece.IsOurs || GameFiles.IsOurs(worn.Piece.Model), worst.Part, worst.Part, worn);
+                yield return new("back", $"{worn.Label} is seen from behind, where it has no face, {from}", worn.Piece.IsOurs || GameFiles.IsOurs(worn.Piece.Model), worst.Part, worst.Part, worn.Piece);
             }
         }
     }
