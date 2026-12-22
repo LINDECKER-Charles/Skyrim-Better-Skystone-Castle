@@ -23,7 +23,7 @@ sealed class UniquePacker
     {
         [Arms] = ["greatsword", "battleaxe", "warhammer", "staff", "bow", "sword", "axe", "mace", "dagger", "ammo"],
         [Small] = ["mask", "claw", "book", "scroll", "gem", "circlet", "amulet", "ring"],
-        [Relics] = ["trophy", "helmet", "cuirass", "robe", "gauntlets", "boots", "relic", "other"],
+        [Relics] = ["trophy", "map", "helmet", "cuirass", "robe", "gauntlets", "boots", "relic", "other"],
     };
 
     /// <summary>A place of the room, in its own axes: +Y goes into the wall, the visitor stands on the side of -Y.</summary>
@@ -121,7 +121,7 @@ sealed class UniquePacker
 
     /// Kinds that hang or lie beside one another.
     static readonly string[] Order = ["greatsword", "battleaxe", "warhammer", "staff", "bow", "sword", "axe", "mace", "dagger", "ammo", "shield", "mask", "helmet", "cuirass", "robe", "gauntlets", "boots",
-        "trophy", "claw", "book", "scroll", "relic", "other", "gem", "circlet", "amulet", "ring"];
+        "trophy", "claw", "map", "book", "scroll", "relic", "other", "gem", "circlet", "amulet", "ring"];
 
     static float Tallest(Lot lot) => lot.Pieces.Max(p => p.High.Z) - lot.Pieces.Min(p => p.Low.Z);
 
