@@ -62,6 +62,30 @@ public class TextureCheckTests
         Assert.Contains(result.Skipped, s => s.Contains(@"meshes\elsewhere.nif"));
     }
 
+    /// An ESL copy of a plugin installed apart is read only for what the mod of the chosen plugin lacks.
+    [Fact]
+    public void The_files_of_another_copy_of_a_plugin_come_last()
+    {
+        string root = Directory.CreateTempSubdirectory("bsc-copies-").FullName;
+        try
+        {
+            string Install(string mod, params string[] models)
+            {
+                Directory.CreateDirectory(Path.Combine(root, mod, "meshes"));
+                foreach (string model in models) File.WriteAllText(Path.Combine(root, mod, "meshes", model), mod);
+                return Path.Combine(root, mod, "Globes.esp");
+            }
+            var files = new GameFiles([Install("chosen", "globe.nif")], fallbacks: [Install("copy", "globe.nif", "stand.nif")]);
+            Assert.Equal("chosen", System.Text.Encoding.ASCII.GetString(files.Read(@"meshes\globe.nif")));
+            Assert.Equal("copy", System.Text.Encoding.ASCII.GetString(files.Read(@"meshes\stand.nif")));
+            Assert.False(files.Has(@"meshes\lamp.nif"));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
     static TextureCheck.Result Check(params (string Name, int Index)[] textures) => Check(Globe, textures);
 
     static TextureCheck.Result Check(string model, params (string Name, int Index)[] textures)

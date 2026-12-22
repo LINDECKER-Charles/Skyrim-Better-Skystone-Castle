@@ -52,12 +52,15 @@ static class SceneryProgram
         return problems == 0 ? 0 : 1;
     }
 
-    /// textures <plugins in load order, ours last>: the alternate textures of our records name the shapes their number stands for
-    static int Textures(string[] plugins)
+    /// textures <plugins in load order, ours last> [--versions <other copies of the masters>]: the alternate textures of our records name the
+    /// shapes their number stands for
+    static int Textures(string[] args)
     {
+        int split = Array.IndexOf(args, "--versions");
+        var (plugins, versions) = split < 0 ? (args, []) : (args[..split], args[(split + 1)..]);
         var ours = plugins.Where(p => Path.GetFileName(p).StartsWith("BetterSkystoneCastle", StringComparison.OrdinalIgnoreCase))
             .Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        var files = new GameFiles(plugins);
+        var files = new GameFiles(plugins, fallbacks: versions);
         var known = new Dictionary<string, IReadOnlyList<string>>();
         var result = TextureCheck.Run(ours, path => known.TryGetValue(path, out var order) ? order
             : known[path] = files.Read(path) is { } bytes ? ShapeOrder.Number(bytes) : null);

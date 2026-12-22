@@ -4,16 +4,19 @@ using Mutagen.Bethesda.Archives;
 namespace CastleScenery;
 
 /// <summary>Meshes and textures of the plugins, by path. Archives are read before loose files: a retexture installed by the player must
-/// not change what the checks see.</summary>
+/// not change what the checks see. Of two archives that have a file, the one of the later plugin wins, as in the game.</summary>
 sealed class GameFiles
 {
     readonly Dictionary<string, IArchiveFile> archived = new(StringComparer.OrdinalIgnoreCase);
     readonly List<string> folders = new();
+    readonly GameFiles fallback;
 
     /// <param name="plugins">Paths of the plugins. Their archives and loose files are the ones next to them.</param>
     /// <param name="ours">Folder of our own built files.</param>
-    public GameFiles(IEnumerable<string> plugins, string ours = null)
+    /// <param name="fallbacks">Other copies of the plugins, installed apart: their files are read only when none of the plugins has the file.</param>
+    public GameFiles(IEnumerable<string> plugins, string ours = null, IEnumerable<string> fallbacks = null)
     {
+        if (fallbacks?.Any() == true) fallback = new(fallbacks);
         foreach (var plugin in plugins)
         {
             string folder = Path.GetDirectoryName(Path.GetFullPath(plugin));
@@ -28,10 +31,10 @@ sealed class GameFiles
     {
         if (archived.TryGetValue(path, out var file)) return file.GetBytes();
         var loose = folders.Select(f => Path.Combine(f, path)).FirstOrDefault(File.Exists);
-        return loose == null ? null : File.ReadAllBytes(loose);
+        return loose != null ? File.ReadAllBytes(loose) : fallback?.Read(path);
     }
 
-    public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path)));
+    public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path))) || fallback?.Has(path) == true;
 
     /// <summary>Path of a model as records write it, completed and in lower case.</summary>
     public static string ModelPath(string model)

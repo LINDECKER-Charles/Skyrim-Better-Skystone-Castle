@@ -67,7 +67,7 @@ if ($Textures) {
     $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
     $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
                 Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
-    & dotnet $program textures @masters @versions @ours
+    & dotnet $program textures @masters @ours '--versions' @versions
 }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 else { & dotnet $program check $data $Cell $Skip @masters @ours }

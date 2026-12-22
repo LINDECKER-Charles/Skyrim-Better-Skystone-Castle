@@ -101,7 +101,7 @@ lists twice is counted once, where it is first met (`worldstone.nif` of Skyrim's
 not known.
 
 The model read is the one of the mod that ships the plugin our record needs: its archives, then its loose files, then those of any other
-mod with a plugin of the same name (an ESL version installed apart). A mesh replacer of the player is not read, so a number can be
+mod with a plugin of the same name (an ESL version installed apart), read only when the first mod has no such file. A mesh replacer of the player is not read, so a number can be
 right here and still land on another shape in game. A model found nowhere is listed as `SKIPPED`, never passed in silence.
 
 | Problem | Meaning |
