@@ -1,0 +1,6 @@
+{
+  "meshes\\clutter\\ruins\\ruinlargefloorsconce.nif": { "mount": "Stands" },
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\casexfreelg01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\casexfreelgdoorload01.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\effects\\fxfirewithembers02.nif": { "mount": "Free" }
+}
