@@ -192,14 +192,17 @@ sealed class MiniCastle
         foreach (var layer in layers.Values) game.CollisionLayers.Add(layer);
     }
 
-    static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
+    static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags) => AddCell(mod, new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags });
+
+    /// In the block and sub-block of its FormID, where Mutagen looks for it when a reference of the cell is overridden.
+    static Cell AddCell(SkyrimMod mod, Cell cell)
     {
-        var cell = new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags };
-        var sub = new CellSubBlock { BlockNumber = (int)id % 100 / 10, GroupType = GroupTypeEnum.InteriorCellSubBlock };
+        int id = (int)cell.FormKey.ID;
+        var block = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == id % 10);
+        if (block == null) mod.Cells.Records.Add(block = new CellBlock { BlockNumber = id % 10, GroupType = GroupTypeEnum.InteriorCellBlock });
+        var sub = block.SubBlocks.FirstOrDefault(b => b.BlockNumber == id % 100 / 10);
+        if (sub == null) block.SubBlocks.Add(sub = new CellSubBlock { BlockNumber = id % 100 / 10, GroupType = GroupTypeEnum.InteriorCellSubBlock });
         sub.Cells.Add(cell);
-        var block = new CellBlock { BlockNumber = (int)id % 10, GroupType = GroupTypeEnum.InteriorCellBlock };
-        block.SubBlocks.Add(sub);
-        mod.Cells.Records.Add(block);
         return cell;
     }
 
@@ -248,8 +251,7 @@ sealed class MiniCastle
 
     void AddHallDoors(Cell keep)
     {
-        var outside = new Cell(keep.FormKey, Release) { EditorID = keep.EditorID, Flags = keep.Flags };
-        Main.Cells.Records[0].SubBlocks[0].Cells.Add(outside);
+        var outside = AddCell(Main, new Cell(keep.FormKey, Release) { EditorID = keep.EditorID, Flags = keep.Flags });
         DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_HallDoorInside");
         Connect(AddDoor(Main, outside, 0x000810, "BSC_HallDoorOutside"), DoorInside);
     }
@@ -627,7 +629,7 @@ sealed class MiniThemes
         Zones = CastleWorks.Zones.Parse(ZonesJson);
         Showroom = CastleWorks.Showroom.Parse(ShowroomJson);
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
-        var cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var cache = Cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
         Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], []);
@@ -655,6 +657,7 @@ sealed class MiniThemes
     public const int Elements = 2;
 
     public Zones Zones { get; }
+    public ILinkCache Cache { get; }
     public Showroom Showroom { get; }
     public IReadOnlyList<Themes.Theme> Themes { get; }
     public CastleDecorWriter Decor { get; }

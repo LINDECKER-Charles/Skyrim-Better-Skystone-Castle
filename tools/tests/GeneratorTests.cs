@@ -633,12 +633,56 @@ public class ThemeWriterTests
     [InlineData("[8192, 8922, 500]", "[8192, 8192, 0]", "outside the dressing boxes")]
     [InlineData("\"to\": \"0C82C7:Skyrim.esm\"", "\"to\": \"0F4B4B:Skyrim.esm\"", "is not a light")]
     [InlineData("\"Fixture.Built@KeepWest\"", "\"Carpets@KeepWest\"", "names fixtures only")]
+    [InlineData("\"relight\": [{\"to\"", "\"castle\": [\"Carpets@KeepWest\"], \"relight\": [{\"to\"", "carries Carpets.Common@KeepWest twice: Banners, Lights")]
+    [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"relight\": [{\"to\": \"same\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}],", ":SkystoneCastle.esp twice: Banners, Lights")]
+    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 20, 100]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 20, 100]", "something the player uses")]
+    [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"restyle\": [{\"kind\": \"Statues\", \"zones\": \"KeepEast\", \"families\": [null]}],", "not a kind of decoration")]
+    [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets@Nowhere\"]", "is neither a zone")]
+    [InlineData("[8192, 8922, 500]", "[7892, 8792, 100]", "stands in the box of stand:01")]
+    [InlineData("\"scale\": 0.5}]", "\"scale\": 0.5}, {\"key\": \"a\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 100]}, {\"key\": \"b\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 120]}]", "is a second light")]
+    [InlineData("\"scale\": 0.5}]", "\"scale\": 0.5}, {\"key\": \"a\", \"base\": \"0C82C7:Skyrim.esm\", \"at\": [0, 0, 100], \"radius\": 10}]", "lights 266 around")]
     public void A_theme_that_breaks_a_rule_is_refused(string from, string to, string problem)
     {
         var hunters = MiniThemes.HuntersJson.Replace(from, to);
         Assert.NotEqual(MiniThemes.HuntersJson, hunters);
         var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
         Assert.Contains(problem, refused.Message);
+    }
+
+    [Fact]
+    public void A_theme_of_the_wrong_size_is_refused()
+    {
+        var planner = new ThemePlanner(themes.Decor, themes.Zones, themes.Cache, themes.Showroom, _ => true, MiniThemes.Elements + 1);
+        var refused = Assert.Throws<InvalidOperationException>(() => planner.Plan(themes.Themes));
+        Assert.Contains("Hunters: has 2 elements, not 3", refused.Message);
+    }
+
+    [Fact]
+    public void A_model_that_no_archive_holds_is_refused()
+    {
+        var planner = new ThemePlanner(themes.Decor, themes.Zones, themes.Cache, themes.Showroom, _ => false, MiniThemes.Elements);
+        var hunters = MiniThemes.HuntersJson.Replace("{\"key\": \"banner\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192", "{\"key\": \"banner\", \"base\": \"meshes\\\\nothing.nif\", \"at\": [8192");
+        Assert.NotEqual(MiniThemes.HuntersJson, hunters);
+        var refused = Assert.Throws<InvalidOperationException>(() => planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
+        Assert.Contains(@"meshes\nothing.nif is in none of the archives", refused.Message);
+    }
+
+    [Fact]
+    public void Too_much_dressing_is_refused()
+    {
+        var dressing = string.Join(", ", Enumerable.Range(0, Themes.MostDressing + 1).Select(i => $"{{\"key\": \"d{i}\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192, 8922, 500]}}"));
+        var hunters = MiniThemes.HuntersJson.Replace("\"dressing\": [{\"key\": \"banner\", \"base\": \"812C43:SkystoneCastle.esp\", \"at\": [8192, 8922, 500]}]", $"\"dressing\": [{dressing}]");
+        Assert.NotEqual(MiniThemes.HuntersJson, hunters);
+        var refused = Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), Themes.Parse(MiniThemes.ImperialJson)]));
+        Assert.Contains($"with {Themes.MostDressing + 1} pieces, more than {Themes.MostDressing}", refused.Message);
+    }
+
+    [Fact]
+    public void The_selector_counts_the_elements_of_each_theme()
+    {
+        var menu = castle.Main.Messages.Single(m => m.EditorID == "BSC_ThemeSelectorMenu");
+        Assert.Equal("Which theme should the castle follow?\n\nHall of the Hunters: %.0f of 2 elements\nImperial Court: %.0f of 2", menu.Description.String);
+        Assert.Equal(new[] { "Hall of the Hunters", "Imperial Court", "Leave" }, menu.MenuButtons.Select(b => b.Text.String));
     }
 
     [Fact]
