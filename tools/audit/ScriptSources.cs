@@ -13,6 +13,7 @@ sealed class ScriptSources
     readonly List<(string Script, FormKey Record)> lookups = new();
     readonly List<(string Script, FormKey Record, string Type)> optional = new();
     readonly Dictionary<string, List<uint>> own = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<(string Script, string Function), List<uint>> ownIn = new();
     readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> literals = new(StringComparer.OrdinalIgnoreCase);
 
@@ -34,7 +35,9 @@ sealed class ScriptSources
             literals[header.Groups[1].Value] = Regex.Matches(text, @"^\s*String\s+Property\s+(\w+)\s*=\s*""([^""]*)""", Options)
                 .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value, StringComparer.OrdinalIgnoreCase);
             events[header.Groups[1].Value] = Regex.Matches(text, @"^\s*event\s+(\w+)", Options).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            own[header.Groups[1].Value] = Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*BSC_Hall\.PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
+            own[header.Groups[1].Value] = InMain(text);
+            foreach (Match body in Regex.Matches(text, @"^[^;\r\n]*\bfunction\s+(\w+)\s*\([^\n]*\n(.*?)^\s*endfunction", Options | RegexOptions.Singleline))
+                ownIn[Named(header.Groups[1].Value, body.Groups[1].Value)] = InMain(body.Groups[2].Value);
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
                 .Select(m => (header.Groups[1].Value, new FormKey(ModKey.FromFileName(m.Groups[2].Value), Convert.ToUInt32(m.Groups[1].Value, 16)))));
             string script = header.Groups[1].Value;
@@ -45,6 +48,9 @@ sealed class ScriptSources
         }
         foreach (var (script, owner, function, id, type) in named)
             if (names.TryGetValue(Named(owner, function), out var plugin)) optional.Add((script, new FormKey(ModKey.FromFileName(plugin), id), type));
+
+        // BSC_Hall names the main plugin without naming itself.
+        static List<uint> InMain(string text) => Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*(?:BSC_Hall\.)?PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
 
         static (string, string) Named(string script, string function) => (script.ToLowerInvariant(), function.ToLowerInvariant());
     }
@@ -57,6 +63,9 @@ sealed class ScriptSources
 
     /// <summary>FormIDs that a script looks up in the main plugin; none for a script without source.</summary>
     public IReadOnlyList<uint> LookedUpBy(string script) => own.TryGetValue(script, out var ids) ? ids : [];
+
+    /// <summary>FormIDs that one function of a script looks up in the main plugin; none for a function that is not in its source.</summary>
+    public IReadOnlyList<uint> LookedUpIn(string script, string function) => ownIn.TryGetValue((script.ToLowerInvariant(), function.ToLowerInvariant()), out var ids) ? ids : [];
 
     /// <summary>FormIDs that some script looks up in the main plugin.</summary>
     public IReadOnlySet<uint> AllLookedUp => own.Values.SelectMany(ids => ids).ToHashSet();

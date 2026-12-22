@@ -13,7 +13,7 @@ namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit once decoration themes are added (<see cref="MiniThemeAudit"/>,
 /// <see cref="AddThemes"/>): a game with a few items, a castle with a cellar, our plugin with one section, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass,
-/// the observatory with its two maps, one light, and two shards whose crystals rest on both maps, a page to click and a merchant of weapons.
+/// the arcanaeum with its map, one light and one flag, the refuge that the observatory became, two shards whose crystals stand on the map, a page to click and a merchant of weapons.
 /// A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
@@ -78,32 +78,35 @@ sealed class MiniCastle
     public TextureSet Clear { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
-    public PlacedObject SkyBox { get; private set; }
-    public PlacedObject LitMarker { get; private set; }
+    /// The arcanaeum, in the hall.
+    public PlacedObject Entrance { get; private set; }
     public PlacedObject SkyMap { get; private set; }
-    public PlacedObject SkyCeiling { get; private set; }
-    public PlacedObject SkyLight { get; private set; }
+    public PlacedObject SkyDoor { get; private set; }
 
-    /// The copy of the observatory that the patch places its crystals in.
+    /// <summary>The flag of a capital on the map.</summary>
+    public PlacedObject SkyCapital { get; private set; }
+
+    /// <summary>What is left of the observatory, and the marker by which a script knows it.</summary>
+    public Cell Refuge { get; private set; }
+    public PlacedObject RefugeMarker { get; private set; }
+
+    /// The copy of the hall that the patch places its collection and its crystals in.
     public Cell ShardRoom { get; private set; }
 
-    /// First shard: the crystal its map lights, its twin on the ceiling, and the dim crystal under it with its own twin.
+    /// First shard: the crystal its map lights, and what stands for it until then.
     public PlacedObject ShardLight { get; private set; }
-    public PlacedObject ShardTwin { get; private set; }
-    public PlacedObject ShardDim { get; private set; }
-    public PlacedObject ShardDimTwin { get; private set; }
+    public PlacedObject ShardMissing { get; private set; }
 
     /// <summary>What lights up with the only hold of the yard: when one of its shards is found, and when both are.</summary>
     public PlacedObject ShardZone { get; private set; }
     public PlacedObject ShardWhole { get; private set; }
 
-    /// <summary>The light of <see cref="ShardZone"/> on the floor.</summary>
+    /// <summary>The candlestick of <see cref="ShardZone"/>.</summary>
     public PlacedObject ShardZoneLight { get; private set; }
 
     /// <summary>Where the first shard takes the player, and the star that brings them back.</summary>
     public PlacedObject ShardLanding { get; private set; }
     public PlacedObject SkyStar { get; private set; }
-    public PlacedObject SkyCapital { get; private set; }
 
     /// Invisible click trigger over a page.
     public PlacedObject Page { get; private set; }
@@ -144,7 +147,7 @@ sealed class MiniCastle
         AddSorting();
         AddCollection();
         AddGlass();
-        AddSkyRoom();
+        AddArcanaeum();
         AddShards();
         AddPage();
         AddVendor();
@@ -351,7 +354,7 @@ sealed class MiniCastle
 
     void AddCollection()
     {
-        var room = new Cell(Hall.FormKey, Release) { EditorID = Hall.EditorID, Flags = Hall.Flags };
+        var room = ShardRoom = new Cell(Hall.FormKey, Release) { EditorID = Hall.EditorID, Flags = Hall.Flags };
         var sub = new CellSubBlock { GroupType = GroupTypeEnum.InteriorCellSubBlock };
         sub.Cells.Add(room);
         var block = new CellBlock { GroupType = GroupTypeEnum.InteriorCellBlock };
@@ -417,18 +420,10 @@ sealed class MiniCastle
         return Place(Main, Hall, id + 1, name + "Ref", template.FormKey, true);
     }
 
-    /// Two shards out in the world. Each one has four crystals in the observatory: lit and dim, on the floor and on the ceiling.
+    /// Two shards out in the world. Each one has a crystal on the map, and another piece that stands for it while it is missing.
     void AddShards()
     {
         var yard = castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard");
-        var observatory = Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom");
-        ShardRoom = new Cell(observatory.FormKey, Release) { EditorID = observatory.EditorID, Flags = observatory.Flags };
-        var sub = new CellSubBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellSubBlock };
-        sub.Cells.Add(ShardRoom);
-        var block = new CellBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellBlock };
-        block.SubBlocks.Add(sub);
-        Patch.Cells.Records.Add(block);
-        var dim = Crystal(0x000813, "BSC_SKY_CrystalDark");
         var shards = new FormList(Id(Patch, 0x000810), Release) { EditorID = "BSC_SKY_Shards" };
         var lights = new FormList(Id(Patch, 0x000811), Release) { EditorID = "BSC_SKY_Lights" };
         var absorbed = new FormList(Id(castle, 0x000923), Release) { EditorID = "AbsorbedShards" };
@@ -447,23 +442,26 @@ sealed class MiniCastle
             var lit = Journey(new Activator(Id(Patch, 0x0008A0 + i), Release) { EditorID = $"BSC_SKY_TravelYard0{i}", Name = $"Skyshard {i}" }, Patch, "BSC_ShardTravel", landing.FormKey,
                 Scripts.Of("Shard", shard.FormKey), Scripts.Of("AbsorbedShards", absorbed.FormKey), Scripts.Of("NotFoundMessage", Confirm));
             if (i == 1) ShardLanding = landing;
-            var light = OnMaps(0x000820 + i, $"BSC_SKY_LitYard0{i}", lit, i * 30, 0, out var twin);
-            light.MajorRecordFlagsRaw |= Persistent | Disabled;
-            ShardRoom.Temporary.Remove(light);
-            ShardRoom.Persistent.Add(light);
-            twin.EnableParent = PluginBuilder.Follow(light.FormKey);
+            var light = OnMap(Patch, ShardRoom, 0x000820 + i, $"BSC_SKY_LitYard0{i}", lit.FormKey, i * 30, 0, true);
+            light.MajorRecordFlagsRaw |= Disabled;
+            var dull = new Activator(Id(Patch, 0x0008C0 + i), Release)
+            {
+                EditorID = $"BSC_SKY_MissingYard0{i}", Name = lit.Name.String, Model = new Model { File = "spot.nif" }, ObjectBounds = PluginBuilder.Bounds(-3, -3, 0, 3, 3, 13),
+                VirtualMachineAdapter = Scripts.Attach("BSC_MissingShard", Scripts.Of("NotFoundMessage", Confirm)),
+            };
+            Patch.Activators.Add(dull);
+            var missing = OnMap(Patch, ShardRoom, 0x000840 + i, $"BSC_SKY_MissingYard0{i}Ref", dull.FormKey, i * 30, 0, false);
+            missing.EnableParent = PluginBuilder.Follow(light.FormKey, opposite: true);
             lights.Items.Add(light.FormKey.ToLink<ISkyrimMajorRecordGetter>());
-            var shade = OnMaps(0x000840 + 2 * i, $"BSC_SKY_DimYard0{i}", dim, i * 30, 20, out var shadeTwin);
-            shade.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-            shadeTwin.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-            if (i == 1) (ShardLight, ShardTwin, ShardDim, ShardDimTwin) = (light, twin, shade, shadeTwin);
+            if (i == 1) (ShardLight, ShardMissing) = (light, missing);
         }
         Patch.FormLists.Add(shards);
         Patch.FormLists.Add(lights);
 
-        var outline = Crystal(0x000814, "BSC_SKY_Outline");
-        ShardWhole = ZoneMarker(0x000862, "BSC_SKY_WholeYard", outline, out _);
-        var known = ZoneMarker(0x000860, "BSC_SKY_KnownYard", outline, out var zoneLight);
+        var candle = new Static(Id(Patch, 0x000814), Release) { EditorID = "BSC_SKY_Candle", Model = new Model { File = "candle.nif" }, ObjectBounds = PluginBuilder.Bounds(-5, -5, 0, 5, 5, 30) };
+        Patch.Statics.Add(candle);
+        ShardWhole = ZoneMarker(0x000862, "BSC_SKY_WholeYard", candle, out _);
+        var known = ZoneMarker(0x000860, "BSC_SKY_KnownYard", candle, out var zoneLight);
         known.VirtualMachineAdapter = Scripts.Attach("BSC_SkyZone", Scripts.Of("Members", new[] { 0, 1 }), Scripts.Of("WholeMarker", ShardWhole.FormKey));
         (ShardZone, ShardZoneLight) = (known, zoneLight);
         var zones = new FormList(Id(Patch, 0x000815), Release) { EditorID = "BSC_SKY_Zones" };
@@ -471,15 +469,13 @@ sealed class MiniCastle
         Patch.FormLists.Add(zones);
     }
 
-    /// <summary>A hidden marker with a light that lies on each map.</summary>
-    PlacedObject ZoneMarker(uint id, string name, Static light, out PlacedObject onFloor)
+    /// <summary>A hidden marker with a piece that follows it.</summary>
+    PlacedObject ZoneMarker(uint id, string name, Static piece, out PlacedObject shown)
     {
         var marker = Place(Patch, ShardRoom, id, name, PluginBuilder.Marker, true);
         marker.MajorRecordFlagsRaw |= Disabled;
-        marker.Placement.Position = SkyMap.Placement.Position + new P3Float(10, 0, 100);
-        onFloor = OnMaps(id + 0x10, name + "Light", light, 0, 0, out var inSky);
-        onFloor.EnableParent = PluginBuilder.Follow(marker.FormKey);
-        inSky.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        shown = Place(Patch, ShardRoom, id + 0x10, name + "Light", piece.FormKey, false);
+        shown.EnableParent = PluginBuilder.Follow(marker.FormKey);
         return marker;
     }
 
@@ -548,21 +544,12 @@ sealed class MiniCastle
         return entry;
     }
 
-    Static Crystal(uint id, string name)
+    /// At x, y on the map, in units of the hall, on a hill of its relief.
+    PlacedObject OnMap(SkyrimMod mod, Cell room, uint id, string name, FormKey piece, float x, float y, bool persistent)
     {
-        var crystal = new Static(Id(Patch, id), Release) { EditorID = name, Model = new Model { File = "crystal.nif" }, ObjectBounds = new ObjectBounds { First = new(-5, -5, 0), Second = new(5, 5, 10) } };
-        Patch.Statics.Add(crystal);
-        return crystal;
-    }
-
-    /// A crystal at x, y on the floor map, and its twin at the same place of the picture on the ceiling map.
-    PlacedObject OnMaps(uint id, string name, IMajorRecordGetter crystal, float x, float y, out PlacedObject twin)
-    {
-        var floor = Place(Patch, ShardRoom, id, name, crystal.FormKey, false);
-        floor.Placement.Position = new(SkyMap.Placement.Position.X + x, SkyMap.Placement.Position.Y + y, SkyMap.Placement.Position.Z);
-        twin = Place(Patch, ShardRoom, id + 0x100, name + "Sky", crystal.FormKey, false);
-        twin.Placement = new Placement { Position = new(SkyCeiling.Placement.Position.X + x, SkyCeiling.Placement.Position.Y - y, SkyCeiling.Placement.Position.Z), Rotation = SkyCeiling.Placement.Rotation };
-        return floor;
+        var placed = Place(mod, room, id, name, piece, persistent);
+        placed.Placement.Position = SkyMap.Placement.Position + new P3Float(x, y, 3);
+        return placed;
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)
@@ -575,65 +562,55 @@ sealed class MiniCastle
         return activator;
     }
 
-    // ---- The Skyshard Observatory: a box to walk into, the marker it turns on, a map and a light that follow it
+    // ---- The Skyshard Arcanaeum, in the hall, and the refuge that the observatory became
 
-    void AddSkyRoom()
+    void AddArcanaeum()
     {
-        var room = AddCell(Main, 0x001000, "BSC_SkyshardRoom", Cell.Flag.IsInteriorCell);
-        var glow = new Light(Id(game, 0x000880), Release) { EditorID = "BlueGlow", Radius = 256 };
+        var chart = new Static(FormKey.Factory("070BB9:Skyrim.esm"), Release) { EditorID = "CivilWarMap01", Model = new Model { File = "map.nif" }, ObjectBounds = PluginBuilder.Bounds(-68, -50, 0, 68, 50, 5) };
+        game.Statics.Add(chart);
+        glow = new Light(Id(game, 0x000880), Release) { EditorID = "CandleGlow", Radius = 256 };
         game.Lights.Add(glow);
-        var map = new Static(Id(Main, 0x001001), Release)
-        {
-            EditorID = "BSC_SkyMapPlane", Model = new Model { File = "map.nif" }, ObjectBounds = new ObjectBounds { First = new(-100, -100, 0), Second = new(100, 100, 1) },
-        };
-        Main.Statics.Add(map);
-        var chart = new Static(Id(Main, 0x001002), Release) { EditorID = "BSC_SkyChart", Model = new Model { File = "map.nif" }, ObjectBounds = map.ObjectBounds.DeepCopy() };
-        Main.Statics.Add(chart);
-        var box = new Activator(Id(Main, 0x001003), Release) { EditorID = "BSC_SkyRoomTrigger" };
-        Main.Activators.Add(box);
-        var sound = new SoundMarker(Id(Main, 0x001004), Release) { EditorID = "BSC_SkyRoomLightUp" };
-        Main.SoundMarkers.Add(sound);
+        Entrance = Place(Main, Hall, 0x0F0040, "BSC_ArcanaeumEntrance", SkyTravelChecks.Heading, true);
+        SkyMap = Place(Main, Hall, 0x0F0041, "BSC_ArcanaeumMap", chart.FormKey, false);
+        SkyMap.Placement.Position = Here + new P3Float(0, 4000, 11);
+        SkyMap.Scale = 2.35f;
+        SkyDoor = Place(Main, Hall, 0x0F0042, "BSC_ArcanaeumDoor", Id(game, 0x000808), true);
+        AddMapLight(0x001011);
 
-        LitMarker = Place(Main, room, 0x00100A, "BSC_SkyRoomLitMarker", PluginBuilder.Marker, true);
-        LitMarker.MajorRecordFlagsRaw |= Disabled;
-        SkyBox = Place(Main, room, 0x00100B, "BSC_SkyRoomTriggerRef", box.FormKey, false);
-        // Whole size, as Mutagen gives it: the script knows half of it.
-        SkyBox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(1000, 800, 600) };
-        SkyBox.CollisionLayer = 12;
-        SkyBox.VirtualMachineAdapter = Scripts.Attach("BSC_SkyRoom", Scripts.Of("LitMarker", LitMarker.FormKey), Scripts.Of("LightUpSound", sound.FormKey),
-            Scripts.Of("HalfWidth", 500f), Scripts.Of("HalfLength", 400f), Scripts.Of("HalfHeight", 300f));
-        SkyMap = Place(Main, room, 0x00100C, "BSC_SkyMapFloor", map.FormKey, false);
-        SkyMap.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-        SkyCeiling = Place(Main, room, 0x00100F, "BSC_SkyChartRef", chart.FormKey, false);
-        SkyCeiling.Placement = new Placement { Position = new(Here.X, Here.Y, Here.Z + 1000), Rotation = new(3.1415927f, 0, 0) };
-        SkyCeiling.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-        SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
-        SkyLight.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-        AddJourneys(room);
-        // The player arrives on the floor of the room, at the height of the middle of the box.
-        Connect(AddDoor(Main, Hall, 0x001005, "BSC_SkyRoomDoor"), AddDoor(Main, room, 0x001007, "BSC_SkyRoomDoorInside"));
+        Refuge = AddCell(Main, 0x001000, "BSC_SkyshardRoom", Cell.Flag.IsInteriorCell);
+        RefugeMarker = Place(Main, Refuge, 0x001009, "BSC_SkyRoomEntrance", PluginBuilder.Marker, true);
+        Place(Main, Refuge, 0x001012, "BSC_SkyRoomLight", glow.FormKey, false);
+        AddJourneys();
+    }
+
+    Light glow;
+
+    /// <summary>A light over the map.</summary>
+    public PlacedObject AddMapLight(uint id)
+    {
+        var light = Place(Main, Hall, id, $"BSC_MapLight{id:X}", glow.FormKey, false);
+        light.Placement.Position = SkyMap.Placement.Position + new P3Float(0, 0, 200);
+        return light;
     }
 
     /// <summary>What a journey asks before it leaves.</summary>
     FormKey Confirm => Id(Main, 0x001030);
 
-    /// A landmark of the map, and the star that brings back those who left from it.
-    void AddJourneys(Cell room)
+    /// A flag of the map, and the star that brings back those who left from it: hidden, it starts in the refuge.
+    void AddJourneys()
     {
-        var entrance = Place(Main, room, 0x001009, "BSC_SkyRoomEntrance", PluginBuilder.Marker, true);
         Main.Messages.Add(new Message(Confirm, Release) { EditorID = "BSC_SkyTravelConfirm", Description = "To the Yard, to Skyshard 1 or to Skyshard 2?" });
         var star = new Activator(Id(Main, 0x001031), Release)
         {
-            EditorID = "BSC_SkyReturnStar", Name = "Observatory", Model = new Model { File = "star.nif" },
-            VirtualMachineAdapter = Scripts.Attach("BSC_SkyReturn", Scripts.Of("Entrance", entrance.FormKey), Scripts.Of("ConfirmMessage", Confirm), Scripts.Of("CannotTravelMessage", Confirm)),
+            EditorID = "BSC_SkyReturnStar", Name = "Arcanaeum", Model = new Model { File = "star.nif" },
+            VirtualMachineAdapter = Scripts.Attach("BSC_SkyReturn", Scripts.Of("ConfirmMessage", Confirm), Scripts.Of("CannotTravelMessage", Confirm)),
         };
         Main.Activators.Add(star);
-        SkyStar = Place(Main, room, 0x001032, "BSC_SkyReturnStarRef", star.FormKey, true);
+        SkyStar = Place(Main, Refuge, 0x001032, "BSC_SkyReturnStarRef", star.FormKey, true);
         SkyStar.MajorRecordFlagsRaw |= Disabled;
         var gate = Place(castle, castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard"), 0x000924, "Gate", FormKey.Factory("000034:Skyrim.esm"), true);
         var capital = Journey(new Activator(Id(Main, 0x001033), Release) { EditorID = "BSC_SkyCapitalYard", Name = "Yard" }, Main, "BSC_SkyTravel", gate.FormKey);
-        SkyCapital = Place(Main, room, 0x001034, "BSC_SkyCapitalYardRef", capital.FormKey, false);
-        SkyCapital.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        SkyCapital = OnMap(Main, Hall, 0x001034, "BSC_SkyCapitalYardRef", capital.FormKey, -60, 0, false);
     }
 
     Activator Journey(Activator activator, SkyrimMod mod, string script, FormKey destination, params ScriptProperty[] more)
@@ -646,14 +623,6 @@ sealed class MiniCastle
         }).ToArray());
         mod.Activators.Add(activator);
         return activator;
-    }
-
-    /// <summary>One more light like the first one, in the observatory.</summary>
-    public PlacedObject AddSkyLight(uint id)
-    {
-        var light = Place(Main, Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom"), id, $"BSC_SkyLight{id:X}", SkyLight.Base.FormKey, false);
-        light.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
-        return light;
     }
 }
 
