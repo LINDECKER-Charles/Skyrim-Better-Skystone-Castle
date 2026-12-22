@@ -18,9 +18,10 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 2. Settle the other conflicts as usual.
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
-5. `.\tools\sync.ps1 -Plugin BetterSkystoneCastle` (`-Force` when the merge is not committed yet), `.\tools\supports.ps1`, `.\tools\build.ps1`, then
-   `.\tools\test.ps1`. `supports.ps1` changes something only when a theme dresses the walls of the Collection Hall for the first time, or when a
-   pedestal was moved: commit the patches with the rest.
+5. `.\tools\sync.ps1` (every plugin: the works also write the patches; `-Force` when the merge is not committed yet), `.\tools\supports.ps1`,
+   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `291 pedestals, 873 copies stand` for the six patches and three
+   themes of 2026-12-22. It changes something only when a theme starts or stops dressing the walls of the Collection Hall, or when a pedestal
+   was moved: commit the patches with the rest.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change

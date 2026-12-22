@@ -45,15 +45,16 @@ static partial class SupportChecks
     static void Check(ISkyrimModGetter patch, List<Support> supports, IReadOnlyDictionary<string, FormKey> markers, Report report, Action<string> mend)
     {
         var bare = supports.Where(s => s.Dress == BareDress).ToList();
-        // Marble in every theme: a look that is not finished, but nothing is missing. So are the patches between a run of the works and tools/supports.ps1.
+        // Marble in every theme: nothing is missing, but the walls change around it. So are the patches between a run of the works and tools/supports.ps1.
         if (supports.All(s => s.Dress == BareDress && s.Reference.EnableParent == null))
         {
-            report.Note($"{patch.ModKey}: its {bare.Count} pedestals keep their marble in every theme");
+            if (markers.Keys.Any(d => d != BareDress)) mend($"{patch.ModKey}: its {bare.Count} pedestals keep their marble while the walls of the hall change: run tools/supports.ps1");
+            else report.Note($"{patch.ModKey}: its {bare.Count} pedestals keep their marble, no theme dresses the hall");
             return;
         }
 
         foreach (var support in supports)
-            if (!markers.TryGetValue(support.Dress, out var marker)) report.Problem($"{support.Reference} is dressed for {support.Dress}, whose walls the hall does not have");
+            if (!markers.TryGetValue(support.Dress, out var marker)) mend($"{support.Reference} is dressed for {support.Dress}, whose walls the hall does not have: run tools/supports.ps1");
             else if (support.Reference.EnableParent is not { } parent || parent.Reference.FormKey != marker || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) || ThemeContext.IsHidden(support.Reference))
                 mend($"{support.Reference} does not show with the walls of {support.Dress}: run tools/supports.ps1");
         foreach (string dress in markers.Keys.Where(d => d != BareDress))

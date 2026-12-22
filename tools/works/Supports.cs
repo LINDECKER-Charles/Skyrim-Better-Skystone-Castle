@@ -11,8 +11,8 @@ namespace CastleWorks;
 /// walls; run again, it changes nothing, or gives the copies of a pedestal that moved its new place.</remarks>
 static partial class Supports
 {
-    public const string Hall = "BSC_CollectionHall", MarkerKey = "marker:Shell:CollectionHall";
-    const string Bare = "Bare";
+    public const string Hall = "BSC_CollectionHall";
+    const string Bare = "Bare", Main = "BetterSkystoneCastle";
 
     /// <summary>A light plugin holds no FormID past this one.</summary>
     const uint First = 0x800, Last = 0xFFF;
@@ -23,14 +23,11 @@ static partial class Supports
     public sealed record Dress(string Name, IReadOnlyList<string> Statics, string Marker);
 
     /// <summary>The dresses whose walls stand in the plugin, the bare hall first.</summary>
-    /// <param name="main">FormIDs of the main file, by key.</param>
-    /// <param name="themes">FormIDs of each theme, by theme key then by key.</param>
-    public static IReadOnlyList<Dress> Dresses(OwnObjects.Data objects, IReadOnlyDictionary<string, uint> main, IReadOnlyDictionary<string, IReadOnlyDictionary<string, uint>> themes)
+    /// <param name="markers">FormKeys of the markers of the walls, by dress: what <see cref="Markers"/> finds.</param>
+    public static IReadOnlyList<Dress> Dresses(OwnObjects.Data objects, IReadOnlyDictionary<string, string> markers)
     {
-        if (!main.TryGetValue(MarkerKey, out uint bare)) throw new InvalidOperationException($"no {MarkerKey}: no theme dresses the walls of the hall yet. Write the works first");
-        return themes.OrderBy(t => t.Value.Values.Min()).Where(t => t.Value.ContainsKey($"theme:{t.Key}:{MarkerKey}"))
-            .Select(t => (t.Key, Marker: t.Value[$"theme:{t.Key}:{MarkerKey}"])).Prepend((Key: Bare, Marker: bare))
-            .Select(d => new Dress(d.Key, Statics(d.Key), Ours(d.Marker.ToString("X6", CultureInfo.InvariantCulture)))).ToList();
+        if (!markers.ContainsKey(Bare)) throw new InvalidOperationException($"no BSC_Shell_CollectionHall in the text of {Main}: write the works and synchronize every plugin first");
+        return markers.OrderBy(m => m.Key != Bare).ThenBy(m => m.Value, StringComparer.Ordinal).Select(m => new Dress(m.Key, Statics(m.Key), m.Value)).ToList();
 
         IReadOnlyList<string> Statics(string dress)
         {
@@ -39,17 +36,29 @@ static partial class Supports
         }
     }
 
-    static string Ours(string id) => $"{id}:BetterSkystoneCastle.esp";
+    static string Ours(string id) => $"{id}:{Main}.esp";
+
+    /// <summary>The markers of the walls of the hall in the text of the main plugin, by dress. The FormID files do not tell: they keep the number
+    /// of a marker that the works no longer write.</summary>
+    public static IReadOnlyDictionary<string, string> Markers(IEnumerable<string> texts) =>
+        texts.SelectMany(t => MarkerRecord().Matches(Unix(t))).ToDictionary(m => m.Groups[2].Success ? m.Groups[2].Value : Bare, m => m.Groups[1].Value, StringComparer.Ordinal);
+
+    /// <summary>Spriggit writes CRLF, a checkout gives LF.</summary>
+    static string Unix(string text) => text.Replace("\r\n", "\n");
 
     /// <summary>What <see cref="Dressed"/> did.</summary>
-    public sealed record Result(string Text, int Pedestals, int Added);
+    /// <param name="Text">With LF, whatever the text given had.</param>
+    /// <param name="Copies">Copies that stand now, those added included.</param>
+    public sealed record Result(string Text, int Pedestals, int Copies, int Added, int Removed);
 
+    /// <param name="objects">Every pedestal of ours, those of a theme that no longer dresses the hall included: their copies go.</param>
     /// <param name="text">The hall in a patch, as Spriggit writes it.</param>
     /// <param name="plugin">File name of the patch.</param>
     /// <param name="used">Every FormID of the patch, wherever it is.</param>
-    public static Result Dressed(string text, string plugin, IEnumerable<uint> used, IReadOnlyList<Dress> dresses)
+    public static Result Dressed(OwnObjects.Data objects, string text, string plugin, IEnumerable<uint> used, IReadOnlyList<Dress> dresses)
     {
         const string Start = "- MutagenObjectType:";
+        text = Unix(text);
         string[] lines = text.TrimEnd('\n').Split('\n');
         var records = new List<List<string>>();
         foreach (string line in lines)
@@ -58,7 +67,12 @@ static partial class Supports
 
         var bare = dresses[0];
         var pedestals = records.Where(r => bare.Statics.Contains(Field(r, "Base"))).ToList();
-        if (pedestals.Count == 0) return new(text, 0, 0);
+        int named = bare.Statics.Sum(s => text.Split(s).Length - 1);
+        if (named != pedestals.Count) throw new InvalidOperationException($"{plugin}: the text of the hall names {named} pedestals, {pedestals.Count} were understood");
+        if (pedestals.Count == 0) return new(text, 0, 0, 0, 0);
+        var worn = dresses.SelectMany(d => d.Statics).ToHashSet();
+        var gone = objects.Statics.Where(s => PedestalName().IsMatch(s.Key)).Select(s => Ours(s.Id)).Where(s => !worn.Contains(s)).ToHashSet();
+        int removed = records.RemoveAll(r => gone.Contains(Field(r, "Base")));
         int temporary = records.FindIndex(r => r[0] == "Temporary:");
         if (temporary < 0 || pedestals.Any(p => records.IndexOf(p) < temporary)) throw new InvalidOperationException($"{plugin}: a pedestal is persistent");
         int end = records.FindIndex(temporary + 1, r => !r[0].StartsWith(Start, StringComparison.Ordinal));
@@ -98,7 +112,8 @@ static partial class Supports
             if (free.Count > 0) throw new InvalidOperationException($"{plugin}: {free.Count} pedestals of {dress.Name} stand under no collection, from {Field(free[0], "FormKey")}: take them out in the Creation Kit");
         }
         records.InsertRange(end < 0 ? records.Count : end, added);
-        return new(string.Join('\n', records.SelectMany(r => r)) + (text.EndsWith('\n') ? "\n" : ""), pedestals.Count, added.Count);
+        return new(string.Join('\n', records.SelectMany(r => r)) + (text.EndsWith('\n') ? "\n" : ""), pedestals.Count,
+            pedestals.Count * (dresses.Count - 1), added.Count, removed);
 
         static int SizeOf(List<string> record, Dress dress) => ((IList<string>)dress.Statics).IndexOf(Field(record, "Base"));
 
@@ -132,12 +147,12 @@ static partial class Supports
     }
 
     /// <summary>Called by <c>tools/supports.ps1</c>.</summary>
-    /// <param name="keyFile">Main file of the FormIDs; those of the themes are in the folder next to it.</param>
     /// <param name="plugins">Folder of the text of the plugins.</param>
-    public static int Run(string keyFile, string plugins)
+    public static int Run(string plugins)
     {
-        string themes = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(keyFile)), "formkeys");
-        var dresses = Dresses(OwnObjects.Read(), Ids(keyFile), Directory.GetFiles(themes, "*.json").ToDictionary(Path.GetFileNameWithoutExtension, Ids));
+        var objects = OwnObjects.Read();
+        var dresses = Dresses(objects, Markers(Directory.GetFiles(Path.Combine(plugins, Main, "Cells"), "*.yaml", SearchOption.AllDirectories).Select(File.ReadAllText)));
+        int pedestals = 0, copies = 0;
         Console.WriteLine($"supports: {string.Join(", ", dresses.Select(d => $"{d.Name} follows {d.Marker}"))}");
         foreach (string folder in Directory.GetDirectories(plugins, "BetterSkystoneCastle-*").Order(StringComparer.Ordinal))
         {
@@ -147,16 +162,20 @@ static partial class Supports
             foreach (string file in files.Where(f => Path.GetFileName(Path.GetDirectoryName(f)).StartsWith(Hall + " ", StringComparison.Ordinal)))
             {
                 string before = File.ReadAllText(file);
-                var result = Dressed(before, plugin, used, dresses);
-                if (result.Text != before) File.WriteAllText(file, result.Text, new UTF8Encoding(false));
-                Console.WriteLine($"  {plugin}: {result.Pedestals} pedestals, {result.Added} copies added{(result.Text == before ? ", nothing to change" : "")}");
+                var result = Dressed(objects, before, plugin, used, dresses);
+                bool same = result.Text == Unix(before);
+                if (!same) File.WriteAllText(file, result.Text, new UTF8Encoding(false));
+                Console.WriteLine($"  {plugin}: {result.Pedestals} pedestals, {result.Added} copies added, {result.Removed} taken out{(same ? ", nothing to change" : "")}");
+                (pedestals, copies) = (pedestals + result.Pedestals, copies + result.Copies);
             }
         }
+        if (pedestals == 0) throw new InvalidOperationException($"no pedestal in the collection patches of {plugins}");
+        Console.WriteLine($"supports: {pedestals} pedestals, {copies} copies stand");
         return 0;
     }
 
-    static IReadOnlyDictionary<string, uint> Ids(string file) =>
-        System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(file)) ?? throw new InvalidOperationException($"{file} holds no FormID");
+    [GeneratedRegex(@"^  FormKey: ([0-9A-F]{6}:BetterSkystoneCastle\.esp)\n(?:  (?!FormKey: ).*\n)*?  EditorID: BSC_(?:Shell|ThemeShell_([A-Za-z]+))_CollectionHall$", RegexOptions.Multiline)]
+    private static partial Regex MarkerRecord();
 
     [GeneratedRegex(@"^Pedestal\d\d([A-Za-z]+)$")]
     private static partial Regex PedestalName();
