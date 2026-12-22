@@ -1,0 +1,25 @@
+FormKey: 03805B:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialWingBanners
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Imperial dragon on every other wall of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Imperial standards
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

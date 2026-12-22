@@ -1,0 +1,25 @@
+FormKey: 03002D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersHallRug
+Description:
+  TargetLanguage: English
+  Value: >-
+    The long rug of Dragonsreach down the throne room, and the rugs of the great hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Mead-hall runner
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

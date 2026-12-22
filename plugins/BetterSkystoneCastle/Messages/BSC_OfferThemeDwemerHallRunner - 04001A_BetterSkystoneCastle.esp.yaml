@@ -1,0 +1,25 @@
+FormKey: 04001A:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerHallRunner
+Description:
+  TargetLanguage: English
+  Value: >-
+    A runner of brass plates down the throne room, and blue rugs in the great hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Brass runner of the great hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

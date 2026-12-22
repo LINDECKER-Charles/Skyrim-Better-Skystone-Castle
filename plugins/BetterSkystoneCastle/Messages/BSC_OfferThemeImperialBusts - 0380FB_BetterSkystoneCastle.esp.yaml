@@ -1,0 +1,25 @@
+FormKey: 0380FB:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialBusts
+Description:
+  TargetLanguage: English
+  Value: >-
+    Marble busts in the library and the dining hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Busts of the Emperors
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

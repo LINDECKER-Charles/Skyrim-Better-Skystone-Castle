@@ -1,0 +1,13 @@
+FormKey: 030145:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeHuntersFeastLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Feast of the Companions
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

@@ -1,0 +1,25 @@
+FormKey: 0380F2:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialCandelabra
+Description:
+  TargetLanguage: English
+  Value: >-
+    Tall gilded candelabra along the aisles of the throne room.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Imperial candelabra
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

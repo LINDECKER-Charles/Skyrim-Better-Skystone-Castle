@@ -1,0 +1,25 @@
+FormKey: 03006E:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersWingBanners
+Description:
+  TargetLanguage: English
+  Value: >-
+    Banners and shields of Skystone in every other hall of the castle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Banners of the wings
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

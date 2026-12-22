@@ -1,0 +1,25 @@
+FormKey: 040064:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerWingCarpets
+Description:
+  TargetLanguage: English
+  Value: >-
+    Blue rugs in every other room.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Azure carpets
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

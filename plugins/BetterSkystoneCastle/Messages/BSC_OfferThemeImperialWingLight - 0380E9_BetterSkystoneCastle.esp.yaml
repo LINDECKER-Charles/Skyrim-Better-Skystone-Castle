@@ -1,0 +1,25 @@
+FormKey: 0380E9:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialWingLight
+Description:
+  TargetLanguage: English
+  Value: >-
+    Golden light in every other room.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Lamps of the wings
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

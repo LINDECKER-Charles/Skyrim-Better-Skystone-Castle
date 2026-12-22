@@ -1,0 +1,25 @@
+FormKey: 038104:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialGallery
+Description:
+  TargetLanguage: English
+  Value: >-
+    The castle's own paintings, back on its walls.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gallery of Cyrodiil
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

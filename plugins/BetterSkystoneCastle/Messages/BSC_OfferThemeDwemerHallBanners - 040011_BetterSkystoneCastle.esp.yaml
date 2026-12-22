@@ -1,0 +1,25 @@
+FormKey: 040011:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerHallBanners
+Description:
+  TargetLanguage: English
+  Value: >-
+    Banners of the Deep Elves on the walls of the great hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Brass banners of the great hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

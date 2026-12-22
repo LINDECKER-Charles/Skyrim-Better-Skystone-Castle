@@ -1,0 +1,25 @@
+FormKey: 03811F:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialSconces
+Description:
+  TargetLanguage: English
+  Value: >-
+    Candle sconces of gilded iron along the corridors.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gilded sconces
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

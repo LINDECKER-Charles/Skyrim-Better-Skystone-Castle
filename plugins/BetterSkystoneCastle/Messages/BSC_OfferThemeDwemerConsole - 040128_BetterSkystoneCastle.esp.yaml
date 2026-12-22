@@ -1,0 +1,25 @@
+FormKey: 040128:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerConsole
+Description:
+  TargetLanguage: English
+  Value: >-
+    A Dwemer console of levers and lenses beside the war table.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: War console
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

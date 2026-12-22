@@ -1,0 +1,25 @@
+FormKey: 030077:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersWingRugs
+Description:
+  TargetLanguage: English
+  Value: >-
+    Rugs of Jorrvaskr and Sovngarde in every other room.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Rugs of the wings
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,25 @@
+FormKey: 04010D:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerColossus
+Description:
+  TargetLanguage: English
+  Value: >-
+    A steam centurion towers over the Collection Hall.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Steam colossus
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

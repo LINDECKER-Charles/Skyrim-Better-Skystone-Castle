@@ -1,0 +1,13 @@
+FormKey: 0380F3:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialCandelabraLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Imperial candelabra
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

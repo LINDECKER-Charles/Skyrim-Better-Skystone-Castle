@@ -1,0 +1,25 @@
+FormKey: 038155:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialGardens
+Description:
+  TargetLanguage: English
+  Value: >-
+    Plants, pots and ivy in every room.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Palace gardens
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

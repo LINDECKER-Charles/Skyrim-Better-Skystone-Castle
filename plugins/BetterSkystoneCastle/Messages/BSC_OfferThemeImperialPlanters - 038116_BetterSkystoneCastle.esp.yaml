@@ -1,0 +1,25 @@
+FormKey: 038116:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialPlanters
+Description:
+  TargetLanguage: English
+  Value: >-
+    Great stone planters of Solitude in the VIP Quarters and the crafting wing.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Palace planters
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -129,374 +129,49 @@ Persistent:
   - InitiallyDisabled
 Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 020607:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
+  FormKey: 0300D2:BetterSkystoneCastle.esp
+  Base: 0C82C7:Skyrim.esm
+  Radius: -312
+  LightData:
+    FadeOffset: 0.75
+    ShadowDepthBias: 1
   EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
+    Reference: 03007A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 1158, 1890, 613
+    Position: 1184, 2257, 360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
-  FormKey: 020608:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
+  FormKey: 0380BF:BetterSkystoneCastle.esp
+  Base: 08278A:Skyrim.esm
+  Radius: -312
+  LightData:
+    FadeOffset: 0.75
+    ShadowDepthBias: 1
   EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
+    Reference: 038067:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 1158, 1890, 613
+    Position: 1184, 2257, 360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
-  FormKey: 020609:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
+  FormKey: 0400BF:BetterSkystoneCastle.esp
+  Base: 077761:Skyrim.esm
+  Radius: -312
+  LightData:
+    FadeOffset: 0.75
+    ShadowDepthBias: 1
   EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
+    Reference: 040067:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 1158, 1890, 613
+    Position: 1184, 2257, 360
     Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060A:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1158, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060B:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1540, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060C:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1540, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060D:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1540, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060E:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1540, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02060F:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 769, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020610:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 769, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020611:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 769, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020612:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 769, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020613:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 387, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020614:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 387, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020615:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 387, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020616:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 387, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020617:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 2, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020618:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 2, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020619:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 2, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02061A:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 2, 1890, 613
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 02061B:BetterSkystoneCastle.esp
-  Base: 817D55:SkystoneCastle.esp
-  Scale: 1.8
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 765, 2209, 572
-    Rotation: 1.5707964, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 02061C:BetterSkystoneCastle.esp
-  Base: 817D54:SkystoneCastle.esp
-  Scale: 1.8
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 765, 2209, 572
-    Rotation: 1.5707964, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 02061D:BetterSkystoneCastle.esp
-  Base: 817D55:SkystoneCastle.esp
-  Scale: 1.8
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 765, 2209, 572
-    Rotation: 1.5707964, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 02061E:BetterSkystoneCastle.esp
-  Base: 817D55:SkystoneCastle.esp
-  Scale: 1.8
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 765, 2209, 572
-    Rotation: 1.5707964, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 02061F:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1539, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020620:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1539, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020621:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1539, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020622:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1539, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020623:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1157, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020624:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1157, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020625:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1157, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020626:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1157, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020627:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 386, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020628:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 386, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 020629:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 386, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 02062A:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 386, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 02062B:BetterSkystoneCastle.esp
-  Base: 812C43:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034C:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 02062C:BetterSkystoneCastle.esp
-  Base: 817D53:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034D:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 02062D:BetterSkystoneCastle.esp
-  Base: 812C45:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034E:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1, 2281, 613
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
-  FormKey: 02062E:BetterSkystoneCastle.esp
-  Base: 812C44:SkystoneCastle.esp
-  EnableParent:
-    Reference: 02034F:BetterSkystoneCastle.esp
-    Unknown: 0x000000
-  Placement:
-    Position: 1, 2281, 613
-    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 8CE889:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1158, 1890, 613
@@ -505,7 +180,7 @@ Temporary:
   FormKey: 8CE88A:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1157, 1894, 613
@@ -513,7 +188,7 @@ Temporary:
   FormKey: 8CE88B:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1540, 1890, 613
@@ -522,7 +197,7 @@ Temporary:
   FormKey: 8CE88C:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1539, 1894, 613
@@ -530,7 +205,7 @@ Temporary:
   FormKey: 8CE88D:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 769, 1890, 613
@@ -539,7 +214,7 @@ Temporary:
   FormKey: 8CE88E:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 768, 1894, 613
@@ -547,7 +222,7 @@ Temporary:
   FormKey: 8CE88F:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 387, 1890, 613
@@ -556,7 +231,7 @@ Temporary:
   FormKey: 8CE890:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 386, 1894, 613
@@ -564,7 +239,7 @@ Temporary:
   FormKey: 8CE891:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 2, 1890, 613
@@ -573,7 +248,7 @@ Temporary:
   FormKey: 8CE892:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1, 1894, 613
@@ -605,7 +280,7 @@ Temporary:
   FormKey: 8CE89E:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 784.4248, 1915.7577, 254.9114
@@ -613,7 +288,7 @@ Temporary:
   FormKey: 8CE89F:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 765.2441, 1902.2744, 254.9114
@@ -621,7 +296,7 @@ Temporary:
   FormKey: 8CE8A0:SkystoneCastle.esp
   Base: 82C1CC:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 786, 1987, 255
@@ -630,7 +305,7 @@ Temporary:
   FormKey: 8CE8A1:SkystoneCastle.esp
   Base: 82C1CC:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 770, 1971, 255
@@ -639,7 +314,7 @@ Temporary:
   FormKey: 8CE8A2:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 754, 1910, 255
@@ -647,7 +322,7 @@ Temporary:
   FormKey: 8CE8A3:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 795, 1901, 255
@@ -656,7 +331,7 @@ Temporary:
   FormKey: 8D39FB:SkystoneCastle.esp
   Base: 0C49EE:Skyrim.esm
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1167, 2299, 321
@@ -673,7 +348,7 @@ Temporary:
   FormKey: 8D39FE:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1144, 2296, 334
@@ -682,7 +357,7 @@ Temporary:
   FormKey: 8D39FF:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1148, 2296, 334
@@ -691,7 +366,7 @@ Temporary:
   FormKey: 8D3A00:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1152, 2296, 334
@@ -700,7 +375,7 @@ Temporary:
   FormKey: 8D3A01:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1156, 2296, 334
@@ -709,7 +384,7 @@ Temporary:
   FormKey: 8D3A02:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1130, 2296, 324
@@ -718,7 +393,7 @@ Temporary:
   FormKey: 8D3A03:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1130, 2296, 328
@@ -727,7 +402,7 @@ Temporary:
   FormKey: 8D3A04:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1130, 2296, 332
@@ -736,7 +411,7 @@ Temporary:
   FormKey: 8D3A05:SkystoneCastle.esp
   Base: 0153F8:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1130, 2296, 336
@@ -745,7 +420,7 @@ Temporary:
   FormKey: 8D3A06:SkystoneCastle.esp
   Base: 015417:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1109, 2296, 334
@@ -754,7 +429,7 @@ Temporary:
   FormKey: 8D3A07:SkystoneCastle.esp
   Base: 015417:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1113, 2296, 334
@@ -763,7 +438,7 @@ Temporary:
   FormKey: 8D3A08:SkystoneCastle.esp
   Base: 015417:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1117, 2296, 334
@@ -773,7 +448,7 @@ Temporary:
   Base: 0B7E3D:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1211, 2270, 254
@@ -783,17 +458,30 @@ Temporary:
   Base: 0E894C:Skyrim.esm
   Scale: 1.2
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1206, 2298, 324
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
+  FormKey: 8D3A10:SkystoneCastle.esp
+  Base: A5A6EF:SkystoneCastle.esp
+  Radius: -312
+  LightData:
+    FadeOffset: 0.75
+    ShadowDepthBias: 1
+  EnableParent:
+    Reference: 021367:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1184, 2257, 360
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
   FormKey: 8D3A16:SkystoneCastle.esp
   Base: 817D55:SkystoneCastle.esp
   Scale: 1.8
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 765, 2209, 572
@@ -803,7 +491,7 @@ Temporary:
   Base: 016D6F:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 724, 2206, 613
@@ -813,7 +501,7 @@ Temporary:
   Base: 016D6F:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 806, 2206, 613
@@ -823,7 +511,7 @@ Temporary:
   Base: 20B291:SkystoneCastle.esp
   Scale: 0.8
   EnableParent:
-    Reference: 020374:BetterSkystoneCastle.esp
+    Reference: 0212CB:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1444.183, 2200.143, 270.00748
@@ -831,7 +519,7 @@ Temporary:
   FormKey: 8D3A21:SkystoneCastle.esp
   Base: 82C1C6:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1196, 2296, 251
@@ -839,7 +527,7 @@ Temporary:
   FormKey: 8D3A25:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1130.7479, 1920.733, 254.91139
@@ -847,7 +535,7 @@ Temporary:
   FormKey: 8D3A26:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1098, 1912, 255
@@ -856,7 +544,7 @@ Temporary:
   FormKey: 8D3A28:SkystoneCastle.esp
   Base: 271C2E:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1114, 1935, 255
@@ -864,7 +552,7 @@ Temporary:
   FormKey: 8D3A29:SkystoneCastle.esp
   Base: 82C1CC:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1105, 1989, 255
@@ -872,7 +560,7 @@ Temporary:
   FormKey: 8D3A2A:SkystoneCastle.esp
   Base: 82C1CC:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1142, 1917, 255
@@ -880,7 +568,7 @@ Temporary:
   FormKey: 8D3A2B:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1128.3435, 1938.5475, 254.9114
@@ -888,7 +576,7 @@ Temporary:
   FormKey: 8D3A2C:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1123.817, 1904.6859, 254.91139
@@ -896,7 +584,7 @@ Temporary:
   FormKey: 8D3A2D:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1108.4475, 1918.2113, 254.9114
@@ -904,7 +592,7 @@ Temporary:
   FormKey: 8D3A2E:SkystoneCastle.esp
   Base: 271C32:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1257, 1909, 208
@@ -912,7 +600,7 @@ Temporary:
   FormKey: 8D3A2F:SkystoneCastle.esp
   Base: 271C32:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1242, 1909, 208
@@ -920,7 +608,7 @@ Temporary:
   FormKey: 8D3A30:SkystoneCastle.esp
   Base: 271C30:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1223.9266, 1907.1051, 207.50826
@@ -928,7 +616,7 @@ Temporary:
   FormKey: 8D3A31:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1259.585, 1902.5802, 253.04037
@@ -936,7 +624,7 @@ Temporary:
   FormKey: 8D3A32:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1259.2279, 1912.3066, 253.04037
@@ -944,7 +632,7 @@ Temporary:
   FormKey: 8D3A33:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1249.643, 1912.7264, 253
@@ -952,7 +640,7 @@ Temporary:
   FormKey: 8D3A34:SkystoneCastle.esp
   Base: 2E1923:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1250, 1903, 253
@@ -960,7 +648,7 @@ Temporary:
   FormKey: 8D3A35:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1238, 1906, 253
@@ -968,7 +656,7 @@ Temporary:
   FormKey: 8D3A36:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1226, 1906, 253
@@ -976,7 +664,7 @@ Temporary:
   FormKey: 8D3A37:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1213, 1906, 253
@@ -984,7 +672,7 @@ Temporary:
   FormKey: 8D3A38:SkystoneCastle.esp
   Base: 83B5AB:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1251, 1910, 296
@@ -992,7 +680,7 @@ Temporary:
   FormKey: 8D3A39:SkystoneCastle.esp
   Base: 83B5AC:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1250.7858, 1912.8455, 311.7858
@@ -1000,7 +688,7 @@ Temporary:
   FormKey: 8D3A3A:SkystoneCastle.esp
   Base: 83B608:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1226, 1909, 296
@@ -1009,7 +697,7 @@ Temporary:
   FormKey: 8D3A3B:SkystoneCastle.esp
   Base: 83B608:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1209, 1909, 296
@@ -1018,7 +706,7 @@ Temporary:
   FormKey: 8D3A3C:SkystoneCastle.esp
   Base: 83B608:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1218, 1907, 301.04095
@@ -1027,7 +715,7 @@ Temporary:
   FormKey: 8D3A3D:SkystoneCastle.esp
   Base: 80DAF9:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1044, 1911, 192
@@ -1035,7 +723,7 @@ Temporary:
   FormKey: 8D3A3F:SkystoneCastle.esp
   Base: 82C1CD:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1085, 1958, 255
@@ -1044,7 +732,7 @@ Temporary:
   FormKey: 8D3A40:SkystoneCastle.esp
   Base: 82C1CD:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1144, 1962, 255
@@ -1053,7 +741,7 @@ Temporary:
   FormKey: 8D3A41:SkystoneCastle.esp
   Base: 82C1CE:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 807, 1949, 255
@@ -1062,7 +750,7 @@ Temporary:
   FormKey: 8D3A42:SkystoneCastle.esp
   Base: 82C1CF:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 744, 1951, 255
@@ -1072,7 +760,7 @@ Temporary:
   Base: 20B152:SkystoneCastle.esp
   RagdollData: 0x00FF38FA00D8D4400889864040521A40ECE5B43300000080DC0FC9BF
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1221, 1906, 352
@@ -1081,7 +769,7 @@ Temporary:
   FormKey: 8D3A45:SkystoneCastle.esp
   Base: 271C2E:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 777, 1940, 255
@@ -1089,7 +777,7 @@ Temporary:
   FormKey: 8D3A46:SkystoneCastle.esp
   Base: 84FAF1:SkystoneCastle.esp
   EnableParent:
-    Reference: 02036E:BetterSkystoneCastle.esp
+    Reference: 02114F:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1166, 2300, 253
@@ -1097,7 +785,7 @@ Temporary:
   FormKey: 8D3A47:SkystoneCastle.esp
   Base: 84FB0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 396, 1913, 255
@@ -1106,7 +794,7 @@ Temporary:
   FormKey: 8D3A48:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1539, 2281, 613
@@ -1115,7 +803,7 @@ Temporary:
   FormKey: 8D3A49:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1157, 2281, 613
@@ -1124,7 +812,7 @@ Temporary:
   FormKey: 8D3A4A:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 386, 2281, 613
@@ -1133,7 +821,7 @@ Temporary:
   FormKey: 8D3A4B:SkystoneCastle.esp
   Base: 812C43:SkystoneCastle.esp
   EnableParent:
-    Reference: 02034B:BetterSkystoneCastle.esp
+    Reference: 021246:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1, 2281, 613
@@ -1142,7 +830,7 @@ Temporary:
   FormKey: 8D3A4C:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 2, 2277, 613
@@ -1151,7 +839,7 @@ Temporary:
   FormKey: 8D3A4D:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 387, 2277, 613
@@ -1160,7 +848,7 @@ Temporary:
   FormKey: 8D3A4E:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1158, 2277, 613
@@ -1169,7 +857,7 @@ Temporary:
   FormKey: 8D3A4F:SkystoneCastle.esp
   Base: 10967C:Skyrim.esm
   EnableParent:
-    Reference: 02034A:BetterSkystoneCastle.esp
+    Reference: 021271:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1540, 2277, 613
@@ -1178,7 +866,7 @@ Temporary:
   FormKey: 8D3A50:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -60.21527, 2293.5115, 341.3441
@@ -1187,7 +875,7 @@ Temporary:
   FormKey: 8D3A51:SkystoneCastle.esp
   Base: 2E1922:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -47, 2295, 340
@@ -1195,7 +883,7 @@ Temporary:
   FormKey: 8D3A53:SkystoneCastle.esp
   Base: 015418:Skyrim.esm
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 8, 2297, 340
@@ -1205,7 +893,7 @@ Temporary:
   Base: 8D3A55:SkystoneCastle.esp
   RagdollData: 0x00EEFB00B4390541D5BD5B33BBD195BFDC0FC9BF00000080D576484000000000B4390541D5BD5B33BBD195BFDC0FC9BF00000080D576484000000000B4390541D5BD5B33BBD195BFDC0FC9BF00000080D576484000000000B4390541D5BD5B33BBD195BFDC0FC9BF00000080D5764840
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 47, 1904, 341
@@ -1214,7 +902,7 @@ Temporary:
   FormKey: 8D3A58:SkystoneCastle.esp
   Base: 8D3A57:SkystoneCastle.esp
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -2, 1908, 324
@@ -1223,7 +911,7 @@ Temporary:
   FormKey: 8D3A59:SkystoneCastle.esp
   Base: 84FAF1:SkystoneCastle.esp
   EnableParent:
-    Reference: 02036E:BetterSkystoneCastle.esp
+    Reference: 02114F:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -54.46541, 1905.4362, 339.01495
@@ -1231,7 +919,7 @@ Temporary:
   FormKey: 8D3A5A:SkystoneCastle.esp
   Base: 83B5ED:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -26, 2296, 339
@@ -1240,7 +928,7 @@ Temporary:
   FormKey: 8D3A5B:SkystoneCastle.esp
   Base: 271C2E:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 361, 1909, 255
@@ -1248,7 +936,7 @@ Temporary:
   FormKey: 8D3A5C:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 352, 1917, 255
@@ -1257,7 +945,7 @@ Temporary:
   FormKey: 8D3A5D:SkystoneCastle.esp
   Base: 2DC761:SkystoneCastle.esp
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 345, 2295, 341.56662
@@ -1266,7 +954,7 @@ Temporary:
   FormKey: 8D3A5E:SkystoneCastle.esp
   Base: 8458CF:SkystoneCastle.esp
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -114, 2193, 192
@@ -1275,7 +963,7 @@ Temporary:
   FormKey: 8D3A5F:SkystoneCastle.esp
   Base: 271C2E:SkystoneCastle.esp
   EnableParent:
-    Reference: 020386:BetterSkystoneCastle.esp
+    Reference: 02113C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 448, 2296, 339
@@ -1283,7 +971,7 @@ Temporary:
   FormKey: 8D3A60:SkystoneCastle.esp
   Base: 84FAF1:SkystoneCastle.esp
   EnableParent:
-    Reference: 02036E:BetterSkystoneCastle.esp
+    Reference: 02114F:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 379, 2297, 339
@@ -1291,7 +979,7 @@ Temporary:
   FormKey: 8D3A61:SkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 431, 2298, 339
@@ -1300,7 +988,7 @@ Temporary:
   FormKey: 8D3A62:SkystoneCastle.esp
   Base: 036BAD:Skyrim.esm
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 415, 2295, 340
@@ -1309,7 +997,7 @@ Temporary:
   FormKey: 8D3A63:SkystoneCastle.esp
   Base: 036BAD:Skyrim.esm
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 405, 2290, 340
@@ -1318,7 +1006,7 @@ Temporary:
   FormKey: 8D3A66:SkystoneCastle.esp
   Base: 8D3A65:SkystoneCastle.esp
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1250, 2275, 192
@@ -1327,7 +1015,7 @@ Temporary:
   FormKey: 8D3A67:SkystoneCastle.esp
   Base: 8458C9:SkystoneCastle.esp
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1254, 2239, 235
@@ -1336,7 +1024,7 @@ Temporary:
   FormKey: 8D3A68:SkystoneCastle.esp
   Base: 0C49EE:Skyrim.esm
   EnableParent:
-    Reference: 02035E:BetterSkystoneCastle.esp
+    Reference: 021296:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1257, 2297, 251
@@ -1345,7 +1033,7 @@ Temporary:
   FormKey: 8D3A69:SkystoneCastle.esp
   Base: 84FAF1:SkystoneCastle.esp
   EnableParent:
-    Reference: 02036E:BetterSkystoneCastle.esp
+    Reference: 02114F:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1258.9349, 2286.9458, 307.1245
@@ -1353,7 +1041,7 @@ Temporary:
   FormKey: 8D3A6A:SkystoneCastle.esp
   Base: 2C3085:SkystoneCastle.esp
   EnableParent:
-    Reference: 02037A:BetterSkystoneCastle.esp
+    Reference: 0212BC:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1047.6451, 2291.388, 307.12445
@@ -1361,7 +1049,7 @@ Temporary:
   FormKey: 8D3A6C:SkystoneCastle.esp
   Base: 8D3A6B:SkystoneCastle.esp
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1053, 2286, 189.70644
@@ -1370,7 +1058,7 @@ Temporary:
   FormKey: 8D3A6E:SkystoneCastle.esp
   Base: 8D3A6D:SkystoneCastle.esp
   EnableParent:
-    Reference: 020380:BetterSkystoneCastle.esp
+    Reference: 02112C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1050, 2273, 235
@@ -1379,7 +1067,7 @@ Temporary:
   FormKey: 8D3A70:SkystoneCastle.esp
   Base: 093D3B:Skyrim.esm
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1152, 2227, 192
@@ -1389,7 +1077,7 @@ Temporary:
   Base: 093D43:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 383, 2085, 192
@@ -1398,7 +1086,7 @@ Temporary:
   FormKey: 8D3A75:SkystoneCastle.esp
   Base: 093D45:Skyrim.esm
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 768, 2069, 192
@@ -1408,7 +1096,7 @@ Temporary:
   Base: 093D43:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -6, 2085, 192
@@ -1418,7 +1106,7 @@ Temporary:
   Base: 093D43:Skyrim.esm
   Scale: 1.3
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1548, 2036, 192
@@ -1427,7 +1115,7 @@ Temporary:
   FormKey: 8D3A7A:SkystoneCastle.esp
   Base: 093D45:Skyrim.esm
   EnableParent:
-    Reference: 020341:BetterSkystoneCastle.esp
+    Reference: 021190:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1155, 2069, 192
@@ -1436,7 +1124,7 @@ Temporary:
   FormKey: 8E7EAA:SkystoneCastle.esp
   Base: 83B5AB:SkystoneCastle.esp
   EnableParent:
-    Reference: 020367:BetterSkystoneCastle.esp
+    Reference: 0212ED:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 1626.2623, 2223.7354, 270.0075

@@ -1,0 +1,25 @@
+FormKey: 040052:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerLamps
+Description:
+  TargetLanguage: English
+  Value: >-
+    Brass lamps of the Dwemer in every room but the nave.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Dwemer lamps
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

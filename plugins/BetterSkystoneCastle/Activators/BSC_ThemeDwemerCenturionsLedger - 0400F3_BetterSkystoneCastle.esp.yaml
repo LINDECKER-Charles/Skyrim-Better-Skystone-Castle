@@ -1,0 +1,13 @@
+FormKey: 0400F3:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerCenturionsLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Centurion guards
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

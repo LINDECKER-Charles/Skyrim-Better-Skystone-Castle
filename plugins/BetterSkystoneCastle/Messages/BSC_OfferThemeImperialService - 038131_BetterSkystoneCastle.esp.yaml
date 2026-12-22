@@ -1,0 +1,25 @@
+FormKey: 038131:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialService
+Description:
+  TargetLanguage: English
+  Value: >-
+    Gold plates and goblets, bread and fruit on every table.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Gilded service
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

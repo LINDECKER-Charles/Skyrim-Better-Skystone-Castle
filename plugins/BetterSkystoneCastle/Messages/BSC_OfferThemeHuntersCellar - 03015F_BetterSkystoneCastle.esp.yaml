@@ -1,0 +1,25 @@
+FormKey: 03015F:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersCellar
+Description:
+  TargetLanguage: English
+  Value: >-
+    Mead, wine and potions in every cellar and cupboard.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Mead cellar
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now
