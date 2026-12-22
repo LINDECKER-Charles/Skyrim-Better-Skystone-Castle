@@ -1,0 +1,5 @@
+{
+  "glows": [
+    {"texture": "dungeons/imperial/battlemap02", "size": [136.67, 100.48], "uv": [0, 0, 1, 0.7334], "cutout": 248}
+  ]
+}
