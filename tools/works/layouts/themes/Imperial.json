@@ -880,7 +880,7 @@
       "key": "ArmsShell",
       "title": "Armories of the Legion",
       "price": 6000,
-      "text": "Black marble and porphyry in the forge, white marble and skylights in the galleries of arms.",
+      "text": "Black marble and porphyry in the forge, white marble in the galleries of arms, columns of Victory in the depths, and daylight over the mannequins.",
       "reshell": [
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery", "Palace"]},
         {"zones": ["Forge"], "palettes": ["Forge", "Palace"]},
@@ -891,7 +891,6 @@
         {"key": "mannequinGallerySkylight2", "cell": "00SkystoneArmory", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1540.0, 1536.0, 1074.0], "turn": [0.0, 0.0, 0.0], "scale": 1.2},
         {"key": "forgeWindowTall1", "cell": "00SkystoneArmory", "base": "BSC\\Imperial\\WindowTall.nif", "at": [-745.0, 512.0, 60.0], "turn": [0.0, 0.0, 270.0], "scale": 0.9},
         {"key": "forgeWindowTall2", "cell": "00SkystoneArmory", "base": "BSC\\Imperial\\WindowTall.nif", "at": [745.0, 512.0, 60.0], "turn": [0.0, 0.0, 90.0], "scale": 0.9},
-        {"key": "displayHallSkylight1", "cell": "00SkystoneDisplay", "base": "BSC\\Imperial\\Skylight.nif", "at": [-978.0, 2545.0, 1470.0], "turn": [0.0, 0.0, 0.0], "scale": 2.0},
         {"key": "deepColumn1", "cell": "BSC_DeepArmory", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [9392, 9137, -2928], "turn": [0, 0, 0], "scale": 1},
         {"key": "deepColumn2", "cell": "BSC_DeepArmory", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [6992, 9137, -2928], "turn": [0, 0, 0], "scale": 1},
         {"key": "deepColumn3", "cell": "BSC_DeepArmory", "base": "BSC\\Imperial\\VictoryColumn.nif", "at": [9392, 7247, -2928], "turn": [0, 0, 0], "scale": 1},
@@ -958,8 +957,6 @@
         {"key": "greenhouseWaterArch1", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\WaterArch.nif", "at": [-1990.0, -1160.0, 351.0], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
         {"key": "greenhouseFxwaterfallthinsheet1", "cell": "00SkystoneGarden", "base": "09211D:Skyrim.esm", "at": [-1966.0, -1160.0, 740.0], "turn": [0.0, 0.0, 270.0], "scale": 0.34},
         {"key": "gardenLoungeRotunda1", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\Rotunda.nif", "at": [-1242.0, -100.0, 446.0], "turn": [0.0, 0.0, 0.0], "scale": 0.9},
-        {"key": "gardenLoungeSkylight1", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1242.0, -560.0, 960.0], "turn": [0.0, 0.0, 0.0], "scale": 1.6},
-        {"key": "gardenLoungeSkylight2", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1242.0, 360.0, 934.0], "turn": [0.0, 0.0, 0.0], "scale": 1.3},
         {"key": "gardenLoungeIvy1", "cell": "00SkystoneGarden", "base": "107A1F:Skyrim.esm", "at": [-1051.0, -21.0, 746.0], "turn": [0.0, 0.0, 337.5], "scale": 0.5},
         {"key": "gardenLoungeIvy2", "cell": "00SkystoneGarden", "base": "107A1F:Skyrim.esm", "at": [-1163.0, 91.0, 746.0], "turn": [0.0, 0.0, 292.5], "scale": 0.5},
         {"key": "gardenLoungeIvy3", "cell": "00SkystoneGarden", "base": "107A1F:Skyrim.esm", "at": [-1321.0, 91.0, 746.0], "turn": [0.0, 0.0, 247.5], "scale": 0.5},
@@ -1018,7 +1015,7 @@
       "key": "Atmosphere",
       "title": "Golden air",
       "price": 4000,
-      "text": "Clear pale air in place of the smoke, and gold dust in the beams of light.",
+      "text": "Clear pale air in place of the smoke, skylights over the garden and the Display Hall, and gold dust in their light.",
       "atmosphere": [
         {"zones": ["00Skystone"], "fog": {"near": 1500, "far": 9000, "color": [214, 206, 190], "power": 0.7}},
         {"zones": ["00SkystoneDining"], "fog": {"near": 1500, "far": 8000, "color": [212, 214, 208], "power": 0.7}},
@@ -1037,10 +1034,15 @@
         {"key": "throneNaveFxambbeamxbdustbig1", "cell": "00Skystone", "base": "075DCB:Skyrim.esm", "at": [2092.0, 1754.0, 515.0], "turn": [0.0, 0.0, 0.0], "scale": 0.5},
         {"key": "throneNaveFxambbeamxbdustbig2", "cell": "00Skystone", "base": "075DCB:Skyrim.esm", "at": [3116.0, 1754.0, 515.0], "turn": [0.0, 0.0, 0.0], "scale": 0.5},
         {"key": "displayHallFxambbeamxbdustbig1", "cell": "00SkystoneDisplay", "base": "075DCB:Skyrim.esm", "at": [-978.0, 2545.0, 1300.0], "turn": [0.0, 0.0, 0.0], "scale": 0.6},
-        {"key": "talosTempleFxambbeamxbdustbig1", "cell": "00SkystoneUnderkeep", "base": "075DCB:Skyrim.esm", "at": [60.0, 8317.0, 560.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8}
+        {"key": "talosTempleFxambbeamxbdustbig1", "cell": "00SkystoneUnderkeep", "base": "075DCB:Skyrim.esm", "at": [60.0, 8317.0, 560.0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "airSkylightLounge1", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1242, -560, 960], "turn": [0, 0, 0], "scale": 1.6},
+        {"key": "airSkylightLounge2", "cell": "00SkystoneGarden", "base": "BSC\\Imperial\\Skylight.nif", "at": [-1242, 360, 934], "turn": [0, 0, 0], "scale": 1.3},
+        {"key": "airSkylightDisplay", "cell": "00SkystoneDisplay", "base": "BSC\\Imperial\\Skylight.nif", "at": [-978, 2545, 1470], "turn": [0, 0, 0], "scale": 2}
       ],
       "sample": [
-        {"key": "skylight", "base": "BSC\\Imperial\\Skylight.nif", "at": [0, -70, 385], "turn": [0, 0, 0], "scale": 0.24}
+        {"key": "skylightW", "base": "BSC\\Imperial\\Skylight.nif", "at": [-115, -70, 411], "turn": [0, 0, 0], "scale": 0.22},
+        {"key": "skylight", "base": "BSC\\Imperial\\Skylight.nif", "at": [0, -70, 411], "turn": [0, 0, 0], "scale": 0.22},
+        {"key": "skylightE", "base": "BSC\\Imperial\\Skylight.nif", "at": [115, -70, 411], "turn": [0, 0, 0], "scale": 0.22}
       ]
     },
     {
