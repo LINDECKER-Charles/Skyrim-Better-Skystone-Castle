@@ -138,6 +138,40 @@ public partial class SceneryTests
         Assert.Equal((new Vector3(90, 195, 285), new Vector3(110, 205, 315)), Solid.Bounds(box.Picked(Crosshair)));
     }
 
+    /// The pages, keys and plates of the castle are clicked through the invisible model of a click trigger: it is read as a box, and must be reached.
+    [Fact]
+    public void An_invisible_click_trigger_buried_behind_a_shelf_is_out_of_reach()
+    {
+        string folder = Directory.CreateTempSubdirectory("bsc-trigger-").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(folder, "meshes", "test"));
+            WriteBoxModel(Path.Combine(folder, "meshes", "test", "trigger.nif"), 1);
+            var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+            var page = mod.Activators.AddNew("BSC_Page");
+            page.Name = "Read";
+            page.Model = new Model { File = @"test\trigger.nif" };
+            var cell = new Cell(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+            cell.Temporary.Add(new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE)
+            {
+                Base = page.ToNullableLink<IPlaceableObjectGetter>(), Placement = new() { Position = new(0, 370, 60) }, Scale = 0.4f,
+            });
+            mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+            var reader = new SceneReader([mod], new MeshReader(new GameFiles([], folder)));
+
+            Assert.Empty(reader.Read("Room"));
+            var trigger = Assert.Single(reader.Read("Room", withBoxes: true));
+            Assert.True(trigger.IsBox && trigger.IsUsed && trigger.IsOurs);
+            Assert.Empty(Reach(Crosshair, trigger));
+            var shelf = Fixed(new(-Half, 300, 0), new(Half, 330, 150)) with { Name = "shelf" };
+            Assert.Contains("out of reach: shelf is in the way", Assert.Single(Reach(Crosshair, shelf, trigger)));
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
     static IReadOnlyList<string> Reach(CollisionLayers layers, params Piece[] pieces) => new ReachCheck(Room().Concat(pieces).ToList(), layers: layers).Problems(new[] { Door }).ToList();
 
     /// One of ours, with a name: the player clicks it.

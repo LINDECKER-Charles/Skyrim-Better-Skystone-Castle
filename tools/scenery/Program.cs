@@ -80,12 +80,15 @@ static class SceneryProgram
         for (int row = 0; row < models.Count; row++)
         {
             var mesh = meshes[models[row]];
-            if (mesh.Parts.Count == 0) throw new InvalidOperationException($"{models[row]} is missing or empty");
-            for (int i = 0; i < views.Length; i++) sheet.Draw(mesh.Parts, textures, Matrix4x4.Identity, views[i].Item2, i * Size, row * Size, Size);
+            if (mesh.Parts.Count == 0 && mesh.Collision.Count == 0) throw new InvalidOperationException($"{models[row]} is missing or empty");
+            // An invisible model, such as a click trigger, is drawn from its collision.
+            bool invisible = mesh.Parts.Count == 0;
+            var parts = invisible ? new[] { Shape(mesh.Collision) } : mesh.Parts;
+            for (int i = 0; i < views.Length; i++) sheet.Draw(parts, textures, Matrix4x4.Identity, views[i].Item2, i * Size, row * Size, Size);
             if (mesh.Collision.Count > 0) sheet.Draw(new[] { Shape(mesh.Collision) }, textures, Matrix4x4.Identity, views[0].Item2, views.Length * Size, row * Size, Size);
-            var (low, high) = Solid.Bounds(mesh.Body);
+            var (low, high) = Solid.Bounds(invisible ? mesh.Collision : mesh.Body);
             string collision = mesh.Collision.Count == 0 ? ", no collision" : $", collision on {string.Join(", ", mesh.UsedLayers.Order().Select(l => $"{layers.Name(l)}{(layers.IsPicked(l) ? "" : " (the crosshair goes through)")}"))}";
-            Console.WriteLine($"row {row + 1}: {models[row]}, {high.X - low.X:0} x {high.Y - low.Y:0} x {high.Z - low.Z:0}{collision}");
+            Console.WriteLine($"row {row + 1}: {models[row]}{(invisible ? " (invisible, its collision drawn)" : "")}, {high.X - low.X:0} x {high.Y - low.Y:0} x {high.Z - low.Z:0}, x {low.X:0.#}..{high.X:0.#} y {low.Y:0.#}..{high.Y:0.#} z {low.Z:0.#}..{high.Z:0.#}{collision}");
         }
         sheet.Save(picture);
         Console.WriteLine($"columns: seen from {string.Join(", ", views.Select(v => v.Item1))}, then the collision from {views[0].Item1}");

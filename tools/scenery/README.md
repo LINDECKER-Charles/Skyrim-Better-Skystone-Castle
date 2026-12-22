@@ -47,14 +47,20 @@ of that player changes with it. In the executable, the pick casts a ray of that 
 further than that length. The eyes stand 112 units above the feet, the first-person camera. The radius of 16 is not used here, nor the longer pick
 of the game when the player gives an order to a follower.
 
-### Activators without a model
+### Activators that nothing shows
 
-An activator without a model is a box that only the Creation Kit draws: the page, key and plate boxes in front of what the player clicks. The check reads
-them as boxes on the collision layer of their reference (XTRI; without one, a trigger, that the crosshair goes through). One of ours with a name must be
-reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no front: they
-are left out of the placement and overlap checks and need no line in `models.json`. Spheres and planes are left out. The navmesh tool does not read them.
-A box that only a script shows is never judged, as any piece that no purchase shows: the plates of a meal hang on the meal marker, and are
-left out today. The boxes of the CollisionMarker statics, that cut the navigation mesh, are not activators and are not read.
+An activator without a model is a box that only the Creation Kit draws. One with an invisible model, such as the click trigger of the weapon plaques
+of the player homes (`wrplaqueshieldtrigger01.nif`, L_STATIC), shows nothing either: only its collision counts. The pages of the Company Hall, the
+keys of the guest rooms and the plates of the Dining Hall are clicked through such a trigger: the audit refuses a click box without a model, since
+the pages showed no prompt in game with one. The check reads both kinds as boxes: a box without a model on the collision layer of its reference
+(XTRI; without one, a trigger, that the crosshair goes through), an invisible model on the layers of its own collision. One of ours with a name
+must be reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no
+front: they are left out of the placement and overlap checks. Spheres and planes are left out. The navmesh tool does not read them.
+A box that only a script shows is never judged, as any piece that no purchase shows, except the plates: the room with everything bought also shows
+what a meal lays on the table (the `Laid` marker of the kitchen), not the dishes themselves. The boxes of the CollisionMarker statics, that cut the
+navigation mesh, are not activators and are not read.
+
+`-Sheet` draws an invisible model from its collision and prints its bounds.
 
 ### Doors
 

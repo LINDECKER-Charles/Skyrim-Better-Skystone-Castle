@@ -10,7 +10,8 @@ namespace CastleScenery;
 /// <param name="Name">EditorID of its base object.</param>
 /// <param name="IsOurs">Placed by one of our plugins, not by the castle.</param>
 /// <param name="IsUsed">The player activates it: container, door, activator, crafting station or book.</param>
-/// <param name="IsBox">An activator without a model, that the Creation Kit draws as a box: nothing shows, it only has a collision. It has no front.</param>
+/// <param name="IsBox">An activator that nothing shows, only its collision: without a model, that the Creation Kit draws as a box, or with an
+/// invisible one, such as the click trigger of the weapon plaques. It has no front.</param>
 sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false)
 {
     IReadOnlyList<Vector3> body, collision;
@@ -46,6 +47,8 @@ sealed class SceneReader
     readonly IReadOnlySet<FormKey> stocks;
     /// Markers that a purchase shows, and the ones of its styles, of which a single one is shown.
     readonly IReadOnlySet<FormKey> bought;
+    /// Script properties that name what a purchase shows, or what a meal lays on the table: the plates that the player clicks.
+    static readonly string[] Showing = { "Shown", "Laid" };
     readonly IReadOnlyList<IReadOnlyList<FormKey>> styles;
 
     public SceneReader(IReadOnlyList<ISkyrimModGetter> mods, MeshReader meshes)
@@ -57,7 +60,7 @@ sealed class SceneReader
             .Select(r => r.TeleportDestination).Where(t => t != null).ToList();
         var scripts = mods.Where(m => m.ModKey.Name == MainName).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>())
             .SelectMany(r => r.VirtualMachineAdapter?.Scripts ?? []).SelectMany(s => s.Properties).ToList();
-        bought = scripts.OfType<IScriptObjectPropertyGetter>().Where(p => p.Name == "Shown").Select(p => p.Object.FormKey).ToHashSet();
+        bought = scripts.OfType<IScriptObjectPropertyGetter>().Where(p => Showing.Contains(p.Name)).Select(p => p.Object.FormKey).ToHashSet();
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
         stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).ToHashSet();
     }
@@ -77,7 +80,7 @@ sealed class SceneReader
     public int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 
     /// <param name="style">Everything is bought, and shown in this style if it has it, or as it was built. Null for a new game.</param>
-    /// <param name="withBoxes">Activators without a model are read too, as boxes.</param>
+    /// <param name="withBoxes">Activators that nothing shows are read too, as boxes.</param>
     public IReadOnlyList<Piece> Read(string cell, int? style = null, bool withBoxes = false)
     {
         var shown = style is { } number ? bought.Concat(styles.Select(s => s[number < s.Count ? number : 0])).ToHashSet() : null;
@@ -108,9 +111,13 @@ sealed class SceneReader
         if ((item.MajorRecordFlagsRaw & IsMarker) != 0) return null; // Only the Creation Kit shows them.
         string path = GameFiles.ModelPath(model.File.ToString());
         var mesh = meshes[path];
-        if (mesh.Parts.Count == 0) return null;
-
         var (at, turn) = (reference.Placement.Position, reference.Placement.Rotation);
+        if (mesh.Parts.Count == 0)
+            return withBoxes && item is IActivatorGetter invisible && mesh.Collision.Count > 0
+                ? new(reference.FormKey.ToString(), invisible.EditorID ?? invisible.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z),
+                    reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(invisible.Name?.String), false, true)
+                : null;
+
         bool isUsed = item is IContainerGetter or IDoorGetter or IActivatorGetter or IFurnitureGetter or IBookGetter;
         return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, isUsed, item is IDoorGetter);
     }
