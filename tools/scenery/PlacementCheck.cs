@@ -21,20 +21,42 @@ sealed class PlacementCheck
     readonly IReadOnlyList<Piece> pieces;
     readonly Space space;
     readonly OverlapCheck overlaps;
+    /// Pieces that a state made from another one hides.
+    readonly IReadOnlySet<int> hidden;
+    readonly Lazy<IReadOnlySet<int>> held;
 
     public PlacementCheck(IReadOnlyList<Piece> pieces, Reviews reviews)
+        : this(pieces, reviews, new(pieces.Select((p, i) => (i, p.Body))), new(pieces, p => !p.IsBox && reviews[p.Model] is not { Mount: Mount.Free }), new HashSet<int>()) { }
+
+    PlacementCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space space, OverlapCheck overlaps, IReadOnlySet<int> hidden)
     {
-        this.pieces = pieces;
-        this.reviews = reviews;
-        space = new(pieces.Select((p, i) => (i, p.Body)));
-        overlaps = new(pieces, p => !p.IsBox && reviews[p.Model] is not { Mount: Mount.Free });
+        (this.pieces, this.reviews, this.space, this.overlaps, this.hidden) = (pieces, reviews, space, overlaps, hidden);
+        held = new(() => new Hanging(this).Held());
+    }
+
+    /// <summary>The same room in another state: some of its pieces hidden, others added. The triangles of this one are not sorted again.</summary>
+    /// <param name="ids">The pieces of the other state.</param>
+    public PlacementCheck With(IReadOnlyList<Piece> others)
+    {
+        var ids = others.Select(p => p.Id).ToHashSet();
+        var mine = pieces.Select(p => p.Id).ToHashSet();
+        var added = others.Where(p => !mine.Contains(p.Id)).ToList();
+        var all = pieces.Concat(added).ToList();
+        var gone = Enumerable.Range(0, pieces.Count).Where(i => !ids.Contains(pieces[i].Id)).Concat(hidden).ToHashSet();
+        return new(all, reviews, space.With(added.Select((p, i) => (pieces.Count + i, p.Body)), gone), overlaps.With(all, gone), gone);
     }
 
     /// <summary>Checks the pieces that our plugins placed, against everything in the room. Boxes are left out: nothing shows, and they have no front.</summary>
     /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
     /// <param name="accepted">Places where a piece may be held by nothing.</param>
-    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null) => Enumerable.Range(0, pieces.Count).Where(i => pieces[i].IsOurs && !pieces[i].IsBox && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList()
-        .AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
+    /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
+    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null, Func<Piece, bool> judged = null)
+    {
+        var asked = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].IsOurs && !pieces[i].IsBox && judged?.Invoke(pieces[i]) != false
+            && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList();
+        if (asked.Any(i => reviews[pieces[i].Model] is { Mount: Mount.Hung })) _ = held.Value; // Worked out once, before the pieces are judged side by side.
+        return asked.AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
+    }
 
     /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
     public IReadOnlySet<Vector3> Accepted(IEnumerable<Vector3> places)
@@ -48,8 +70,12 @@ sealed class PlacementCheck
     {
         null => $"nobody has looked at {pieces[index].Model} yet",
         { Mount: Mount.Free or Mount.Room } => null,
+        { Mount: Mount.Hung } => held.Value.Contains(index) ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it",
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
+
+    /// <summary>Whether a piece that hangs from the ceiling is held by it.</summary>
+    bool IsHeldByCeiling(int index) => Gap(index, pieces[index], reviews[pieces[index].Model], null) == null;
 
     string Problem(int index, Piece piece, Review review)
     {
@@ -106,6 +132,56 @@ sealed class PlacementCheck
         {
             var hit = space.Cast(centre, way, float.PositiveInfinity, index);
             return (hit.Distance - piece.Body.Max(p => Vector3.Dot(p - centre, way)), hit.Owner);
+        }
+    }
+
+    /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
+    /// that is either reviewed <see cref="Mount.Ceiling"/> and held by the ceiling, or itself hung and held. Two pieces hold each other when they
+    /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
+    /// <see cref="Sunk"/>.</summary>
+    sealed class Hanging(PlacementCheck check)
+    {
+        const float Touch = 6;
+        static readonly Vector3[] Ways = { Vector3.UnitX, -Vector3.UnitX, Vector3.UnitY, -Vector3.UnitY, Vector3.UnitZ, -Vector3.UnitZ };
+        readonly IReadOnlyList<Piece> pieces = check.pieces;
+
+        public IReadOnlySet<int> Held()
+        {
+            var mounts = Enumerable.Range(0, pieces.Count).Select(i => check.hidden.Contains(i) ? null : check.reviews[pieces[i].Model]?.Mount).ToList();
+            var held = new HashSet<int>();
+            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling).GroupBy(i => pieces[i].Parent ?? ""))
+            {
+                var hung = family.Where(i => mounts[i] == Mount.Hung).ToList();
+                if (hung.Count == 0) continue;
+                var holding = family.Where(i => mounts[i] == Mount.Ceiling && check.IsHeldByCeiling(i)).ToList();
+                for (bool grew = true; grew;)
+                {
+                    var reached = hung.Where(h => holding.Any(g => Touches(h, g))).ToList();
+                    grew = reached.Count > 0;
+                    holding = reached;
+                    held.UnionWith(reached);
+                    hung.RemoveAll(reached.Contains);
+                }
+            }
+            return held;
+        }
+
+        bool Touches(int one, int other)
+        {
+            var (low, high) = Solid.Bounds(pieces[one].Body);
+            var (otherLow, otherHigh) = Solid.Bounds(pieces[other].Body);
+            var margin = new Vector3(Touch);
+            bool near = Vector3.Max(low - margin, otherLow) is var start && Vector3.Min(high + margin, otherHigh) is var end && start.X <= end.X && start.Y <= end.Y && start.Z <= end.Z;
+            return near && (Meets(one, other) || Meets(other, one));
+        }
+
+        /// Sample points of one piece reach the other.
+        bool Meets(int from, int to)
+        {
+            var shape = check.overlaps.Shape(pieces[to]);
+            // Cast from a little behind the point, so that a face right on it counts.
+            return Spread(Solid.Points(pieces[from].Body).ToList()).Any(p => Ways.Any(way => shape.Cast(p - way * Touch, way, 2 * Touch).Owner >= 0)
+                || (check.overlaps.IsInside(p, pieces[to]) && Ways.Min(way => shape.Cast(p, way).Distance) <= Sunk));
         }
     }
 

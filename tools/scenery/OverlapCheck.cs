@@ -15,25 +15,32 @@ sealed class OverlapCheck
 
     readonly IReadOnlyList<Piece> pieces;
     readonly IReadOnlyList<(Vector3 Low, Vector3 High)> bounds;
-    readonly ConcurrentDictionary<int, Space> shapes = new();
+    /// The body of each piece on its own, by the piece itself: shared by the checks made from one another.
+    readonly ConcurrentDictionary<Piece, Space> shapes;
     readonly Func<Piece, bool> isSolid;
+    /// Pieces left out: a state made from another one hides them.
+    readonly IReadOnlySet<int> hidden;
 
     /// <param name="isSolid">False for what may be anywhere: flames, glows...</param>
     public OverlapCheck(IReadOnlyList<Piece> pieces, Func<Piece, bool> isSolid)
-    {
-        this.pieces = pieces;
-        this.isSolid = isSolid;
-        bounds = pieces.AsParallel().AsOrdered().Select(p => Solid.Bounds(p.Body)).ToList();
-    }
+        : this(pieces, isSolid, pieces.AsParallel().AsOrdered().Select(p => Solid.Bounds(p.Body)).ToList(), new(ReferenceEqualityComparer.Instance), new HashSet<int>()) { }
+
+    OverlapCheck(IReadOnlyList<Piece> pieces, Func<Piece, bool> isSolid, IReadOnlyList<(Vector3, Vector3)> bounds, ConcurrentDictionary<Piece, Space> shapes, IReadOnlySet<int> hidden) =>
+        (this.pieces, this.isSolid, this.bounds, this.shapes, this.hidden) = (pieces, isSolid, bounds, shapes, hidden);
+
+    /// <summary>The same check on the same pieces, some hidden, others added after them.</summary>
+    /// <param name="pieces">These pieces, then the added ones.</param>
+    public OverlapCheck With(IReadOnlyList<Piece> pieces, IReadOnlySet<int> hidden) =>
+        new(pieces, isSolid, bounds.Concat(pieces.Skip(bounds.Count).Select(p => Solid.Bounds(p.Body))).ToList(), shapes, hidden);
 
     /// <summary>Tells what a piece is inside of, or what is inside it. Null when it has its place for itself.</summary>
     public string Problem(int index)
     {
         for (int other = 0; other < pieces.Count; other++)
         {
-            if (other == index || !Touch(bounds[index], bounds[other]) || !isSolid(pieces[other])) continue;
+            if (other == index || hidden.Contains(other) || !Touch(bounds[index], bounds[other]) || !isSolid(pieces[other])) continue;
             if (Share(index, other) is > Allowed and var sunk) return $"sunk: {sunk:0%} of it is inside {pieces[other]}";
-            if (!pieces[other].IsOurs && Share(other, index) is > Allowed and var hidden) return $"covers {pieces[other]}: {hidden:0%} of that piece is inside it";
+            if (!pieces[other].IsOurs && Share(other, index) is > Allowed and var covered) return $"covers {pieces[other]}: {covered:0%} of that piece is inside it";
         }
         return null;
     }
@@ -51,10 +58,15 @@ sealed class OverlapCheck
     bool IsInside(Vector3 point, int other)
     {
         var (low, high) = bounds[other];
-        if (Vector3.Clamp(point, low, high) != point) return false;
-        var shape = shapes.GetOrAdd(other, i => new Space([(i, pieces[i].Body)]));
-        return Ways.All(way => shape.Cast(point, way) is { Owner: >= 0, IsBehind: true, Distance: > Skin });
+        return Vector3.Clamp(point, low, high) == point && IsInside(point, pieces[other]);
     }
+
+    /// <summary>The body of a piece on its own.</summary>
+    public Space Shape(Piece piece) => shapes.GetOrAdd(piece, p => new Space([(0, p.Body)]));
+
+    /// <summary>Whether a point lies inside a piece, deeper than the skin of its surface.</summary>
+    public bool IsInside(Vector3 point, Piece piece) =>
+        Ways.All(way => Shape(piece).Cast(point, way) is { Owner: >= 0, IsBehind: true, Distance: > Skin });
 
     static bool Touch((Vector3 Low, Vector3 High) one, (Vector3 Low, Vector3 High) other) =>
         one.Low.X < other.High.X && other.Low.X < one.High.X && one.Low.Y < other.High.Y && other.Low.Y < one.High.Y && one.Low.Z < other.High.Z && other.Low.Z < one.High.Z;

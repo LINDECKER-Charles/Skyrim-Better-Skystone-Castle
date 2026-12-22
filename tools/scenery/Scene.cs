@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Numerics;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -12,7 +13,8 @@ namespace CastleScenery;
 /// <param name="IsUsed">The player activates it: container, door, activator, crafting station or book.</param>
 /// <param name="IsBox">An activator that nothing shows, only its collision: without a model, that the Creation Kit draws as a box, or with an
 /// invisible one, such as the click trigger of the weapon plaques. It has no front.</param>
-sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false)
+/// <param name="Parent">The reference that shows and hides it, its enable parent; null when nothing does.</param>
+sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false, string Parent = null)
 {
     IReadOnlyList<Vector3> body, collision;
 
@@ -34,22 +36,28 @@ sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Pos
     public override string ToString() => $"{Name} [{Id}] at ({Position.X:0}, {Position.Y:0}, {Position.Z:0})";
 }
 
-/// <summary>Reads the rooms as a new game shows them, or once everything is bought.</summary>
+/// <summary>Reads the rooms in a state of the decoration themes: as a new game shows them, or with every other purchase bought.</summary>
+/// <remarks>The markers of the themes are on or off as <see cref="ThemeStates"/> decides for the state; everything else as the plugin starts it,
+/// or, once bought, as the purchase shows it. A plugin made before the themes chose its decorations by styles: see <see cref="LegacyStyle"/>.</remarks>
 sealed class SceneReader
 {
     const int StartsDisabled = 0x800, IsMarker = 0x800000;
-    const string MainName = "BetterSkystoneCastle";
+    public const string MainName = "BetterSkystoneCastle";
     readonly IReadOnlyList<ISkyrimModGetter> mods;
     readonly ILinkCache links;
     readonly MeshReader meshes;
     readonly IReadOnlyList<ITeleportDestinationGetter> teleports;
     /// Chests that hold the goods of a merchant: out of sight on purpose.
     readonly IReadOnlySet<FormKey> stocks;
-    /// Markers that a purchase shows, and the ones of its styles, of which a single one is shown.
+    /// Markers that a purchase shows.
     readonly IReadOnlySet<FormKey> bought;
     /// Script properties that name what a purchase shows, or what a meal lays on the table: the plates that the player clicks.
     static readonly string[] Showing = { "Shown", "Laid" };
+    /// The markers of the styles of each decoration kind, in a plugin made before the themes. Empty in a plugin with themes.
     readonly IReadOnlyList<IReadOnlyList<FormKey>> styles;
+    readonly ConcurrentDictionary<ThemeState, IReadOnlyDictionary<FormKey, bool>> decided = new();
+    /// Each reference is read once, whatever the state: its body is turned into the room once.
+    readonly ConcurrentDictionary<(FormKey, bool), Piece> read = new();
 
     public SceneReader(IReadOnlyList<ISkyrimModGetter> mods, MeshReader meshes)
     {
@@ -58,16 +66,50 @@ sealed class SceneReader
         links = mods.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         teleports = mods.Where(m => m.ModKey.Name.Contains("SkystoneCastle")).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>())
             .Select(r => r.TeleportDestination).Where(t => t != null).ToList();
-        var scripts = mods.Where(m => m.ModKey.Name == MainName).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>())
-            .SelectMany(r => r.VirtualMachineAdapter?.Scripts ?? []).SelectMany(s => s.Properties).ToList();
+        var main = mods.Where(m => m.ModKey.Name == MainName).ToList();
+        var scripts = main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).SelectMany(r => r.VirtualMachineAdapter?.Scripts ?? []).SelectMany(s => s.Properties).ToList();
         bought = scripts.OfType<IScriptObjectPropertyGetter>().Where(p => Showing.Contains(p.Name)).Select(p => p.Object.FormKey).ToHashSet();
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
         stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).ToHashSet();
+        Themes = main.Count == 1 ? ThemeStates.Read(main[0]) : ThemeStates.Read(new SkyrimMod(ModKey.FromFileName(MainName + ".esp"), SkyrimRelease.SkyrimSE));
+        var elements = Themes.Themes.SelectMany(t => t.Elements).ToList();
+        ElementMarkers = elements.ToDictionary(e => e.Marker, e => e);
+        Carried = elements.SelectMany(e => e.Carries).ToHashSet();
+        themeParents = Parents(ElementMarkers.Keys.Concat(Carried));
+        followers = new(() => main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.EnableParent != null)
+            .ToLookup(r => r.EnableParent.Reference.FormKey));
     }
+
+    readonly Lazy<ILookup<FormKey, IPlacedObjectGetter>> followers;
+
+    readonly IReadOnlySet<string> themeParents;
+
+    /// <summary>The decoration themes of the main plugin; none in a plugin made before them.</summary>
+    public ThemeStates Themes { get; }
+
+    /// <summary>The marker of each element, and that element.</summary>
+    public IReadOnlyDictionary<FormKey, ThemeStates.Element> ElementMarkers { get; }
+
+    /// <summary>The layers that some element carries.</summary>
+    public IReadOnlySet<FormKey> Carried { get; }
+
+    /// <summary>A piece that an element shows: one of its own, or one of the castle through a layer it carries.</summary>
+    public bool IsThemePiece(Piece piece) => piece.Parent != null && themeParents.Contains(piece.Parent);
+
+    /// <summary>The markers, as <see cref="Piece.Parent"/> names them.</summary>
+    public static IReadOnlySet<string> Parents(IEnumerable<FormKey> markers) => markers.Select(m => m.ToString()).ToHashSet();
+
+    /// <summary>The states that every cell is judged in: a new game, everything bought with no element, then each theme with all its elements.
+    /// A plugin made before the themes is judged as a new game, then everything bought in each of its styles.</summary>
+    public IReadOnlyList<ThemeState> Judged => Themes.HasThemes ? Themes.Judged.ToList()
+        : new ThemeState[] { new ThemeState.NewGame(), new ThemeState.Bare() }.Concat(Enumerable.Range(1, Math.Max(0, Styles - 1)).Select(s => new LegacyStyle(s))).ToList();
 
     /// <summary>Interior cells that our main plugin adds or changes.</summary>
     public IEnumerable<string> Cells => mods.Single(m => m.ModKey.Name == MainName).Cells.Records
         .SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Select(c => c.EditorID);
+
+    /// <summary>Whether our main plugin adds the cell, rather than changing one of the castle.</summary>
+    public bool IsOurs(string cell) => Cell(cell).First().FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal);
 
     /// <summary>Where each door that leads to the cell drops the player.</summary>
     public IReadOnlyList<Vector3> Arrivals(string cell)
@@ -76,23 +118,26 @@ sealed class SceneReader
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
 
-    /// <summary>Most styles that something can be bought in, the one it was built with included.</summary>
-    public int Styles => styles.Max(s => (int?)s.Count) ?? 1;
+    /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
+    int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 
-    /// <param name="style">Everything is bought, and shown in this style if it has it, or as it was built. Null for a new game.</param>
-    /// <param name="withBoxes">Activators that nothing shows are read too, as boxes.</param>
-    public IReadOnlyList<Piece> Read(string cell, int? style = null, bool withBoxes = false)
+    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants left out.</summary>
+    /// <param name="state">A new game when left out.</param>
+    public IReadOnlyList<IPlacedObjectGetter> Shown(string cell, ThemeState state = null)
     {
-        var shown = style is { } number ? bought.Concat(styles.Select(s => s[number < s.Count ? number : 0])).ToHashSet() : null;
-        var hidden = style == null ? null : styles.SelectMany(s => s).Except(shown).ToHashSet();
-        var placed = new Dictionary<FormKey, (IPlacedObjectGetter Reference, bool IsOurs)>();
-        foreach (var reference in Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>())
-            placed[reference.FormKey] = (reference, reference.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal));
-        return placed.Values.Where(p => IsShown(p.Reference) && !stocks.Contains(p.Reference.FormKey)).Select(p => Read(p.Reference, p.IsOurs, withBoxes)).Where(p => p != null).ToList();
+        state ??= new ThemeState.NewGame();
+        var themes = decided.GetOrAdd(state, Themes.Of);
+        int style = state is LegacyStyle legacy ? legacy.Number : 0;
+        var shown = state.OthersBought ? bought.Concat(styles.Select(s => s[style < s.Count ? style : 0])).ToHashSet() : null;
+        var hidden = state.OthersBought ? styles.SelectMany(s => s).Except(shown).ToHashSet() : null;
+        var placed = new Dictionary<FormKey, IPlacedObjectGetter>();
+        foreach (var reference in Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>()) placed[reference.FormKey] = reference;
+        return placed.Values.Where(p => IsShown(p) && !stocks.Contains(p.FormKey)).ToList();
 
         // The marker is often in another cell.
         bool IsShown(IPlacedObjectGetter reference)
         {
+            if (themes.TryGetValue(reference.FormKey, out bool on)) return on;
             if (shown?.Contains(reference.FormKey) == true) return true;
             if (hidden?.Contains(reference.FormKey) == true || (reference.MajorRecordFlagsRaw & StartsDisabled) != 0) return false;
             if (reference.EnableParent is not { } parent || !links.TryResolve<IPlacedObjectGetter>(parent.Reference.FormKey, out var leader)) return true;
@@ -100,10 +145,24 @@ sealed class SceneReader
         }
     }
 
+    /// <param name="state">A new game when left out.</param>
+    /// <param name="withBoxes">Activators that nothing shows are read too, as boxes.</param>
+    public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false) =>
+        Shown(cell, state).Select(r => read.GetOrAdd((r.FormKey, withBoxes), _ => Read(r, r.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal), withBoxes))).Where(p => p != null).ToList();
+
+    /// <summary>The references of our main plugin that a marker shows and hides directly, in every cell.</summary>
+    public IReadOnlyList<IPlacedObjectGetter> Followers(FormKey marker) => followers.Value[marker].ToList();
+
+    /// <summary>The base object of a reference, null when it is not found.</summary>
+    public ISkyrimMajorRecordGetter BaseOf(IPlacedObjectGetter reference) => links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item) ? item : null;
+
     /// The cell in each plugin that has it, the last one winning.
     IEnumerable<ICellGetter> Cell(string name) => mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.EditorID == name);
 
-    Piece Read(IPlacedObjectGetter reference, bool isOurs, bool withBoxes)
+    Piece Read(IPlacedObjectGetter reference, bool isOurs, bool withBoxes) => ReadModel(reference, isOurs, withBoxes) is { } piece
+        ? piece with { Parent = reference.EnableParent?.Reference.FormKey.ToString() } : null;
+
+    Piece ReadModel(IPlacedObjectGetter reference, bool isOurs, bool withBoxes)
     {
         if (reference.Placement == null || !links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item)) return null;
         if (item is IActivatorGetter activator && string.IsNullOrEmpty(activator.Model?.File.ToString()))
@@ -148,4 +207,11 @@ sealed class SceneReader
         return new(reference.FormKey.ToString(), activator.EditorID ?? activator.FormKey.ToString(), "", mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z),
             reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(activator.Name?.String), false, true);
     }
+}
+
+/// <summary>Everything bought, in one of the styles of decoration of a plugin made before the themes, by its number: 0, the style it was built
+/// with, is <see cref="ThemeState.Bare"/>. Goes once no plugin has the <c>Styles</c> of <c>BSC_DecorKind</c>.</summary>
+sealed record LegacyStyle(int Number) : ThemeState
+{
+    public override string ToString() => $"Style{Number}";
 }

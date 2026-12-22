@@ -1,0 +1,96 @@
+namespace CastleScenery;
+
+/// <summary>Judges one cell in every state of the decoration themes.</summary>
+/// <remarks>
+/// Placement is judged as a new game, with everything bought and no element, then with each theme whole, a piece once: two themes may use one
+/// place, two elements of a theme may not. Then each element alone on the bare castle, with its own pieces judged again: a piece that rests on
+/// the piece of another element floats there. The bare castle is sorted once; each element only adds its pieces and hides the fixtures it
+/// replaces. Reach is judged as a new game against the bare castle, then in each theme.
+/// </remarks>
+sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null)
+{
+    readonly List<(IReadOnlySet<string> Ids, PlacementCheck Check)> checks = new();
+    Dictionary<ThemeState, IReadOnlyList<Piece>> rooms;
+    IReadOnlyList<Piece> asBuilt;
+
+    /// <summary>Our pieces that were judged.</summary>
+    public HashSet<string> Known { get; } = new();
+
+    /// <summary>Our boxes in the bare castle.</summary>
+    public int Boxes { get; private set; }
+
+    /// <summary>Our pieces judged that an element shows.</summary>
+    public int ThemePieces { get; private set; }
+
+    public IReadOnlyList<string> Problems()
+    {
+        var states = reader.Judged;
+        rooms = states.ToDictionary(s => s, s => reader.Read(cell, s, withBoxes: true));
+        var (newGame, bare) = (rooms[new ThemeState.NewGame()], rooms[new ThemeState.Bare()]);
+        Boxes = bare.Count(p => p.IsOurs && p.IsBox);
+        var found = new HashSet<string>();
+
+        var arrivals = reader.Arrivals(cell);
+        found.UnionWith(ReachCheck.Problems(newGame, bare, arrivals, layers, judged));
+        foreach (var room in Distinct(states.OfType<ThemeState.Theme>().Select(s => rooms[s]), bare))
+            found.UnionWith(new ReachCheck(room, layers: layers).Problems(arrivals, judged));
+        if (judged == null) found.UnionWith(new SealCheck(bare, new ReachCheck(bare, layers: layers).Standing(arrivals)).Problems());
+
+        var alone = reader.Themes.Alone.Select(s => (State: s, Element: reader.Themes.ThemeNumbered(s.Number).Elements.Single(e => e.Key == s.Element)))
+            .Select(a => (a.Element, Own: SceneReader.Parents(a.Element.Carries.Append(a.Element.Marker)), Room: reader.Read(cell, a.State, withBoxes: true)))
+            .Where(a => a.Room.Any(p => p.IsOurs && !p.IsBox && a.Own.Contains(p.Parent))).ToList();
+        asBuilt = reader.Read(cell, new ThemeState.AsBuilt(), withBoxes: true);
+        // What takes the place of a piece of the castle may hang where it hangs: the copies of the styles and of the restyles.
+        var copies = states.Skip(2).Select(s => rooms[s]).Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position);
+        var accepted = CheckOf(asBuilt).Accepted(copies);
+
+        foreach (var state in states) found.UnionWith(CheckOf(rooms[state]).Problems(Known, accepted, judged));
+        var onBare = CheckOf(bare);
+        foreach (var (element, own, room) in alone)
+            found.UnionWith(onBare.With(room).Problems(new HashSet<string>(), accepted, p => own.Contains(p.Parent) && judged?.Invoke(p) != false));
+
+        var known = Known;
+        ThemePieces = rooms.Values.Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => known.Contains(p.Id) && reader.IsThemePiece(p)).Select(p => p.Id).Distinct().Count();
+        return found.ToList();
+    }
+
+    /// <summary>Adds the budget of the cell, when it is one of the castle, for each theme. After <see cref="Problems"/>.</summary>
+    public void Count(Budget budget)
+    {
+        if (!reader.Themes.HasThemes || reader.IsOurs(cell)) return;
+        var built = Budget.Count.Of(asBuilt);
+        int bareLights = reader.Shown(cell, new ThemeState.Bare()).Count(r => reader.BaseOf(r) is Mutagen.Bethesda.Skyrim.ILightGetter);
+        foreach (var theme in reader.Themes.Themes)
+        {
+            var state = new ThemeState.Theme(theme.Number);
+            var marked = theme.Elements.Select(e => e.Marker).ToHashSet();
+            var lamps = reader.Shown(cell, state).Select(r => (Reference: r, Light: reader.BaseOf(r) as Mutagen.Bethesda.Skyrim.ILightGetter)).Where(r => r.Light != null)
+                .Select(r => Budget.Lamp.Of(r.Reference, r.Light, r.Reference.EnableParent is { } parent && marked.Contains(parent.Reference.FormKey))).ToList();
+            budget.Cell(cell, theme.Number, Budget.Count.Of(rooms[state]), built, lamps, bareLights);
+        }
+    }
+
+    /// <summary>One check per set of pieces: states that show the same pieces share it.</summary>
+    PlacementCheck CheckOf(IReadOnlyList<Piece> room)
+    {
+        var ids = room.Select(p => p.Id).ToHashSet();
+        foreach (var (known, check) in checks)
+            if (known.SetEquals(ids)) return check;
+        var made = new PlacementCheck(room, reviews);
+        checks.Add((ids, made));
+        return made;
+    }
+
+    /// <summary>The rooms that differ from one another and from the one given.</summary>
+    static IEnumerable<IReadOnlyList<Piece>> Distinct(IEnumerable<IReadOnlyList<Piece>> rooms, IReadOnlyList<Piece> but)
+    {
+        var seen = new List<HashSet<string>> { but.Select(p => p.Id).ToHashSet() };
+        foreach (var room in rooms)
+        {
+            var ids = room.Select(p => p.Id).ToHashSet();
+            if (seen.Any(s => s.SetEquals(ids))) continue;
+            seen.Add(ids);
+            yield return room;
+        }
+    }
+}
