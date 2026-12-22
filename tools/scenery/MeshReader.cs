@@ -27,7 +27,8 @@ sealed class MeshReader
     {
         using var nif = new NifFile(new vectoruchar(bytes));
         var parts = nif.GetShapes().Where(s => IsShown(nif, s)).Select(s => ReadPart(nif, s)).Where(p => p != null).ToList();
-        return new(parts, CollisionReader.Read(bytes, nif));
+        var (collision, layers) = CollisionReader.Read(bytes, nif);
+        return new(parts, collision, layers);
     }
 
     /// <summary>Place of an object in the frame of the model.</summary>

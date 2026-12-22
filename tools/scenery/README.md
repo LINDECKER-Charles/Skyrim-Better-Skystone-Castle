@@ -7,7 +7,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1` | Checks every interior cell that our main plugin touches |
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
-| `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front |
+| `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 
 Only the pieces that our plugins placed are judged, against everything in the room. Each room is looked at as a new game shows it, then with
 everything bought, once per style of decoration. What nothing in the plugin brings in and the hidden stocks of the merchants are left out.
@@ -24,13 +24,33 @@ A style that takes the place of a piece of the castle may hang where that piece 
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
-| cannot be used | The model has no collision: the crosshair goes through it |
+| cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
 What a new game keeps behind the boards of a section only has to be reached once everything is bought.
 
 "The player cannot come near it" without anything in the way means an invisible wall: draw the floor and the walls with `-Sheet`, the last column is their
 collision. `DIntRCenter01` of the base game is such a block.
+
+### The crosshair
+
+The crosshair is a ray on the collision layer `L_ITEMPICKER`: it only meets the layers that the COLL record of that layer lists in Skyrim.esm. The check
+reads that list from the plugins; it is not written here. The layer of a model is the one of its rigid bodies, in the model. Today `L_ITEMPICKER` goes
+through `L_TRIGGER`, `L_NAVCUT`, `L_WATER` and the other trigger and zone layers, and meets `L_NONCOLLIDABLE`, the layer of the click boxes of the game.
+`-Sheet` prints the layers of each model, and tells the ones that the crosshair goes through.
+
+Its reach is 180 units from the eyes, the setting `fActivatePickLength:Interface`. It is not a record of Skyrim.esm: its value is built into
+SkyrimSE.exe (the setting object next to its name holds 180.0, and `fActivatePickRadius` 16.0). No master sets it; an INI file may, and the reach
+of that player changes with it. In the executable, the pick casts a ray of that length from the camera along the crosshair, then refuses a hit
+further than that length. The eyes stand 112 units above the feet, the first-person camera. The radius of 16 is not used here, nor the longer pick
+of the game when the player gives an order to a follower.
+
+### Activators without a model
+
+An activator without a model is a box that only the Creation Kit draws: the page, key and plate boxes in front of what the player clicks. The check reads
+them as boxes on the collision layer of their reference (XTRI; without one, a trigger, that the crosshair goes through). One of ours with a name must be
+reached like any other piece. Any box that the crosshair meets hides what is behind it. The player walks through all of them. They have no front: they
+are left out of the placement and overlap checks and need no line in `models.json`. Spheres and planes are left out. The navmesh tool does not read them.
 
 ## Placing a model that is new here
 
