@@ -36,7 +36,9 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             found.UnionWith(new ReachCheck(room, layers: layers).Problems(arrivals, judged));
         if (judged == null) found.UnionWith(new SealCheck(bare, new ReachCheck(bare, layers: layers).Standing(arrivals)).Problems());
 
+        var placed = reader.Placed(cell);
         var alone = reader.Themes.Alone.Select(s => (State: s, Element: reader.Themes.ThemeNumbered(s.Number).Elements.Single(e => e.Key == s.Element)))
+            .Where(a => a.Element.Carries.Append(a.Element.Marker).SelectMany(reader.Followers).Any(f => placed.Contains(f.FormKey)))
             .Select(a => (a.Element, Own: SceneReader.Parents(a.Element.Carries.Append(a.Element.Marker)), Room: reader.Read(cell, a.State, withBoxes: true)))
             .Where(a => a.Room.Any(p => p.IsOurs && !p.IsBox && a.Own.Contains(p.Parent))).ToList();
         asBuilt = reader.Read(cell, new ThemeState.AsBuilt(), withBoxes: true);

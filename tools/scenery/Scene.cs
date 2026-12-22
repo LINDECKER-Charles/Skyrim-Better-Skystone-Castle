@@ -150,6 +150,9 @@ sealed class SceneReader
     public IReadOnlyList<Piece> Read(string cell, ThemeState state = null, bool withBoxes = false) =>
         Shown(cell, state).Select(r => read.GetOrAdd((r.FormKey, withBoxes), _ => Read(r, r.FormKey.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal), withBoxes))).Where(p => p != null).ToList();
 
+    /// <summary>Every reference of the cell, shown or not.</summary>
+    public IReadOnlySet<FormKey> Placed(string cell) => Cell(cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(r => r.FormKey).ToHashSet();
+
     /// <summary>The references of our main plugin that a marker shows and hides directly, in every cell.</summary>
     public IReadOnlyList<IPlacedObjectGetter> Followers(FormKey marker) => followers.Value[marker].ToList();
 
