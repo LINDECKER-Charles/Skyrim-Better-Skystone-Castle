@@ -74,7 +74,7 @@ sealed class PluginSet : IDisposable
         foreach (var file in mods.OfType<IDisposable>()) file.Dispose();
     }
 
-    static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);
+    public static bool IsOurs(ModKey mod) => mod.Name.StartsWith(MainName, StringComparison.OrdinalIgnoreCase);
 
     /// Each plugin after its masters.
     static List<ISkyrimModGetter> LoadOrder(Dictionary<ModKey, ISkyrimModGetter> mods)
