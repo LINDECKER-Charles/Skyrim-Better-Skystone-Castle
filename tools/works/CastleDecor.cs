@@ -98,7 +98,10 @@ static class CastleDecor
 
     static string[] Here(params string[] ids) => ids.Select(id => id.Contains(':') ? id : id + Castle).ToArray();
 
-    static readonly Kind CarpetKind = new("Carpets", @"\rug", @"\la_rug", @"\la_sovrug", @"\dwerunner", @"\wrcastlerug", @"\wrjorrvaskrrug", @"\sovrug")
+    /// <summary>The rugs that a theme lays in place of Lazz's are flat, at the height of the feet of what stands on them: this much higher, they no longer flicker with those.</summary>
+    public const float RugLift = .3f;
+
+    internal static readonly Kind CarpetKind = new("Carpets", @"\rug", @"\la_rug", @"\la_sovrug", @"\dwerunner", @"\wrcastlerug", @"\wrjorrvaskrrug", @"\sovrug")
     {
         InOurRooms = true,
         Families =
@@ -261,6 +264,7 @@ static class CastleDecor
         }
     }
 
+    /// <summary><see cref="Shell"/>, the castle's own walls, is no longer for a theme to hide: its markers stay for the saves that know them.</summary>
     /// <remarks>Their FormIDs are given in this order: a new part goes last.</remarks>
     public enum FixturePart { Built, Common, Lights, Shell, Hidden }
 

@@ -17,12 +17,14 @@ static class ThemeHideChecks
         if (markers.Count == 0) return;
         var report = themes.Report;
         var replaced = themes.Members.SelectMany(m => m.Element.Replaces).ToHashSet();
-        foreach (var idle in markers.Where(m => !replaced.Contains(m))) report.Problem($"{themes.Name(idle)} is replaced by no element: what follows it would never go");
+        // A thing that a delivered theme hid keeps its marker, though no theme hides it any more.
+        var delivered = themes.Rules.Delivered.Select(g => new FormKey(themes.Plugins.Main.ModKey, g.Id)).ToHashSet();
+        foreach (var idle in markers.Where(m => !replaced.Contains(m) && !delivered.Contains(m))) report.Problem($"{themes.Name(idle)} is replaced by no element: what follows it would never go");
         foreach (var marker in markers.Where(m => themes.Plugins.Followers[m].Count() != 1)) report.Problem($"{themes.Name(marker)} has {themes.Plugins.Followers[marker].Count()} followers, not the one thing it hides");
 
         var things = markers.SelectMany(m => themes.Plugins.Followers[m]).ToDictionary(t => t.FormKey);
         var links = new[] { themes.Plugins.Castle, themes.Plugins.Main }.SelectMany(m => m.EnumerateMajorRecords()).SelectMany(r => r.EnumerateFormLinks()).Select(l => l.FormKey).Where(things.ContainsKey).ToHashSet();
-        var shells = Shells.Read();
+        var walls = CastleDecorWriter.WallModels();
         foreach (var thing in things.Values)
         {
             if (!themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(thing.Base.FormKey, out var piece) || !Ground.IsScenery(piece))
@@ -30,7 +32,7 @@ static class ThemeHideChecks
             if ((thing.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) != 0 || links.Contains(thing.FormKey)) report.Problem($"{thing} goes with a theme, but something looks for it");
             if (piece is not (IStaticGetter or IMoveableStaticGetter)) continue;
             var meshes = MeshesAround(themes, thing.FormKey).ToList();
-            if (piece is IStaticGetter wall && shells.Of(wall.Model?.File.GivenPath) != null && Ground.IsWalked(thing, meshes, themes.Plugins.Links))
+            if (piece is IStaticGetter wall && CastleDecorWriter.IsWall(wall, walls) && Ground.IsWalked(thing, meshes, themes.Plugins.Links))
                 report.Problem($"{thing} goes with a theme, but people walk on it, or along it");
             else if (Ground.IsStoodOn(thing, meshes, themes.Plugins.Links)) report.Problem($"{thing} goes with a theme, but people stand on it");
         }

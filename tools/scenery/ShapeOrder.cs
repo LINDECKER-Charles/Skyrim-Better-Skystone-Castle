@@ -36,25 +36,8 @@ static class ShapeOrder
         return Number(Blocks(nif));
     }
 
-    /// <summary>The numbered shapes of a model with what each one wears: the diffuse, without folder nor extension, and the cube map that its shader reflects.</summary>
-    /// <returns>For each number: the name, the texture ("" for a particle system), the path of the cube map under textures or null, and whether it glows.</returns>
-    public static IReadOnlyList<(string Name, string Texture, string Reflects, bool Glows)> Skins(byte[] model)
-    {
-        const uint EnvironmentMap = 1, GlowMap = 2;
-        using var nif = new NifFile(new vectoruchar(model));
-        var header = nif.GetHeader();
-        var shapes = nif.GetShapes().ToDictionary(s => (int)header.GetBlockID(s));
-        var blocks = Blocks(nif);
-        return Order(blocks).Select(id =>
-        {
-            if (!shapes.TryGetValue(id, out var shape)) return (blocks[id].Name, "", null, false);
-            string texture = Path.GetFileNameWithoutExtension((nif.GetTexturePathByIndex(shape, 0) ?? "").Replace('/', '\\')).ToLowerInvariant();
-            // By block: the shader that the shape itself gives is not of its real type.
-            uint kind = shape.HasShaderProperty() && header.GetBlockById(shape.ShaderPropertyRef().index) is BSLightingShaderProperty shader ? shader.GetShaderType() : 0;
-            string cube = kind == EnvironmentMap ? (nif.GetTexturePathByIndex(shape, 4) ?? "").Replace('/', '\\').ToLowerInvariant() : "";
-            return (blocks[id].Name, texture, cube == "" ? null : cube.StartsWith(@"textures\") ? cube[@"textures\".Length..] : cube, kind == GlowMap);
-        }).ToList();
-    }
+    /// <summary>Places in the file of the numbered blocks of an open model, the first one at index 0.</summary>
+    public static IReadOnlyList<int> Places(NifFile nif) => Order(Blocks(nif));
 
     static List<Block> Blocks(NifFile nif)
     {

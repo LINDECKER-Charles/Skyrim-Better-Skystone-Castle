@@ -16,9 +16,10 @@ static class RecordChecks
     /// Made by the game itself, in no plugin.
     static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm");
 
-    public static void Run(PluginSet plugins, Report report)
+    /// <param name="draft">These plugins are a draft of the works, before <c>tools/supports.ps1</c>.</param>
+    public static void Run(PluginSet plugins, bool draft, Report report)
     {
-        CheckLinks(plugins, report);
+        CheckLinks(plugins, draft ? SupportChecks.Left(plugins) : new HashSet<FormKey>(), report);
         CheckNames(plugins, report);
         foreach (var cell in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()))
         {
@@ -29,14 +30,15 @@ static class RecordChecks
         CheckDistance(plugins, report);
     }
 
-    static void CheckLinks(PluginSet plugins, Report report)
+    /// <param name="left">What <c>tools/supports.ps1</c> is about to stop naming.</param>
+    static void CheckLinks(PluginSet plugins, IReadOnlySet<FormKey> left, Report report)
     {
         int links = 0;
         foreach (var record in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords()))
             foreach (var link in record.EnumerateFormLinks().Where(l => !l.IsNull && l.FormKey != PlayerRef && l.FormKey != ThemePlanner.NoTexture))
             {
                 links++;
-                if (!plugins.Links.TryResolve(link.FormKey, typeof(ISkyrimMajorRecordGetter), out _)) report.Problem($"{record} -> {link.FormKey} does not exist");
+                if (!left.Contains(link.FormKey) && !plugins.Links.TryResolve(link.FormKey, typeof(ISkyrimMajorRecordGetter), out _)) report.Problem($"{record} -> {link.FormKey} does not exist");
             }
         report.Note($"{links} links");
     }

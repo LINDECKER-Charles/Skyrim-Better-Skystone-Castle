@@ -19,8 +19,8 @@ static class SceneryProgram
                 "view" => DrawOutside(args[1], args[2], args[3], args[4..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
                 "textures" => Textures(args[1..]),
+                "defects" => Defects(args[1], args[2], args[3], args[4], args[5..]),
                 "solids" => Solids(args[1], args[2], args[3], args[4..]),
-                "shells" => Shells(args[1], args[2..]),
                 _ => throw new InvalidOperationException($"unknown command {args[0]}"),
             };
         }
@@ -112,7 +112,54 @@ static class SceneryProgram
         foreach (var skipped in result.Skipped) Console.WriteLine($"SKIPPED {skipped}");
         foreach (var problem in problems) Console.WriteLine($"PROBLEM {problem}");
         Console.WriteLine($"textures: {result.Checked} model(s) and {sets.Sum(s => s.Checked)} texture set(s) checked, {result.Skipped.Count} skipped, {problems.Count} problem(s)");
-        return Glass(ours, plugins, files) + problems.Count == 0 ? 0 : 1;
+        return Glass(ours, plugins, files) + problems.Count + Style(ours, plugins, files) == 0 ? 0 : 1;
+    }
+
+    /// <returns>Number of pieces of the themes, the Deep Armory and the showroom that do not look like Skyrim, or that should move.</returns>
+    static int Style(IReadOnlyList<ISkyrimModGetter> ours, string[] plugins, GameFiles files)
+    {
+        var sources = new GameFiles(plugins.Where(p => StyleCheck.Sources.Contains(Path.GetFileName(p), StringComparer.OrdinalIgnoreCase)));
+        var known = new Dictionary<string, StyleCheck.Look>();
+        var (count, findings) = StyleCheck.Run(ours.Single(m => m.ModKey.Name == "BetterSkystoneCastle"), sources.IsArchived,
+            path => known.TryGetValue(path, out var look) ? look : known[path] = files.Read(path) is { } bytes ? StyleCheck.Read(bytes) : null);
+        foreach (var finding in findings) Console.WriteLine($"PROBLEM {finding}");
+        Console.WriteLine($"style: {count} record(s) of ours placed by the themes, the Deep Armory and the showroom, {findings.Count} problem(s)");
+        return findings.Count;
+    }
+
+    /// defects <folder of our built files> <cells, by commas, or * for ours> <state, or * for each one that the rooms are judged in> <file that keeps the scale of
+    /// the textures of the game> [--all] <plugins in load order, ours last> [--versions <other copies of the masters>]: what a player sees wrong in
+    /// the textures. Of the cells of the castle, only what our pieces take part in; everything with --all, or in a cell of another plugin.
+    static int Defects(string ours, string cells, string state, string cache, string[] args)
+    {
+        bool everything = args.FirstOrDefault() == "--all";
+        var (plugins, versions) = SplitVersions(everything ? args[1..] : args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var files = new GameFiles(plugins, ours, versions);
+        var reader = new SceneReader(mods, new MeshReader(files));
+        var known = reader.Cells.ToHashSet();
+        var states = state == "*" ? reader.Judged : [ThemeState.Parse(state)];
+        var check = new DefectCheck(reader, files, TextureScale.Read(files, cache));
+        int total = 0;
+        foreach (string cell in cells == "*" ? known : cells.Split(',').AsEnumerable())
+        {
+            bool foreign = !known.Contains(cell);
+            var found = new Dictionary<string, (Defect Defect, List<string> States)>();
+            foreach (var shown in foreign ? states.Take(1) : states)
+            {
+                var result = check.Run(cell, shown);
+                if (result.Shapes == 0) throw new InvalidOperationException($"{cell} shows nothing in {shown}: is it the EditorID of a cell?");
+                Console.WriteLine($"{cell} in {(foreign ? "the game" : shown)}: {result.Pieces} pieces, {result.Shapes} shapes, seen from {result.Places} places{(result.LeftOut > 0 ? $", {result.LeftOut} of them outside the walls and left out" : "")}");
+                foreach (var defect in result.Defects.Where(d => d.IsOurs || everything || foreign))
+                    if (found.TryGetValue(defect.ToString(), out var same)) same.States.Add(shown.ToString());
+                    else found[defect.ToString()] = (defect, [shown.ToString()]);
+            }
+            foreach (var (text, (defect, where)) in found) Console.WriteLine($"DEFECT {cell}{(foreign ? "" : $" [{string.Join(' ', where)}]")}{(defect.IsOurs || foreign ? "" : " castle")} {text}");
+            Console.WriteLine($"{cell}: {found.Count} defect(s){(found.Count == 0 ? "" : ": " + string.Join(", ", found.Values.CountBy(f => f.Defect.Rule).Select(r => $"{r.Value} {r.Key}")))}");
+            total += found.Count;
+        }
+        Console.WriteLine($"defects: {total}");
+        return total == 0 ? 0 : 1;
     }
 
     /// <returns>Number of problems: shapes of the glass pieces that would stay opaque.</returns>
@@ -127,17 +174,6 @@ static class SceneryProgram
         foreach (var problem in result.Problems) Console.WriteLine($"PROBLEM {problem}");
         Console.WriteLine($"glass: {result.Pieces} piece(s) checked, {result.Hidden} shape(s) hidden, {result.Accepted} left opaque on purpose, {result.Problems.Count} problem(s)");
         return result.Problems.Count;
-    }
-
-    /// shells <layouts/shells.json> <plugins in load order, ours last> [--versions <other copies of the masters>]: writes again the shapes of every
-    /// model that the file names, then lists the walls, floors and the like of our cells and of the castle's that it does not name
-    static int Shells(string file, string[] args)
-    {
-        var (plugins, versions) = SplitVersions(args);
-        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        int missing = ShellFile.Update(file, new GameFiles(plugins, fallbacks: versions));
-        foreach (var (model, count) in ShellFile.Unnamed(file, mods)) Console.WriteLine($"not in the file: {model} ({count} times)");
-        return missing == 0 ? 0 : 1;
     }
 
     /// solids <layouts/solids.json> <folder of the theme files> <folder of our built files> <plugins in load order, ours last> [--versions <other copies
