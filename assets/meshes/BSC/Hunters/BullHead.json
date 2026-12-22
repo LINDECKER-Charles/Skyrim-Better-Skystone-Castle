@@ -1,6 +1,6 @@
 {
   "imports": [
-    {"model": "bull_head/bull_head_2k.gltf", "skin": "Own", "height": 56, "at": [0, -20.2, 10], "triangles": 7000, "fallback": "clutter/weaponrack/wrplaque01"}
+    {"model": "bull_head/bull_head_2k.gltf", "skin": "Own", "height": 56, "at": [0, -20.2, 10], "triangles": 4500, "fallback": "clutter/weaponrack/wrplaque01"}
   ],
   "turned": [
     {"profile": [[34, 0], [34, 2], [31, 4], [0, 4]], "skin": "PlanksDark", "sides": 32, "at": [0, 0, 38], "turn": [90, 0, 0], "solid": false},
