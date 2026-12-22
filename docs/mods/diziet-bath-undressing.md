@@ -47,7 +47,7 @@ people undressed in the Company Hall and in the training yard, on dry stone.
   loaded: the other homes have triggers and furniture of the mod that only it knows, so its spell is left alone there. Someone who followed the
   player further out undressed waits for the next visit. The doors of the gatehouse and of its jail open on ground that has no location at all: they count as further out.
 - **On the edge of the bath of the Dining Hall, people still undress**: the triggers of the castle and of this mod go up to -242, over the water (-260)
-  and a strip of the floor beside it (-256). We leave them so. Four seats stand on the edge (`SitLedgeMarker`, at -245), which a lower trigger would no longer reach, and a
+  and a strip of the floor beside it (-256). We leave them so. Four seats stand on the edge (`SitLedgeMarker`, at -245), which a lower trigger would no longer reach (computed from their places, not seen in game), and a
   change to the one of the castle (`6EC954`) in our main plugin, which loads later, would undo what this mod does to it: people would be undressed twice.
 - The mod is optional for the main plugin: `BSC_Bather` and `BSC_BathPeople` look its records up by FormID and do without them.
 - Its FormIDs are the ones of the ESL version installed on 2026-12-22. Another version may have others: `tools/audit` looks up the ones our scripts use, with their type, in the installed version.
