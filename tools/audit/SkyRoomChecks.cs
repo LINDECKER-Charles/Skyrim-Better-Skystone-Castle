@@ -138,9 +138,11 @@ sealed class SkyRoomChecks
         return Entries("_Lights").Concat(zones).Concat(zones.Select(z => plugins.Links.TryResolve<IPlacedObjectGetter>(z, out var zone) ? zone.Script("BSC_SkyZone")?.One("WholeMarker") : null).OfType<FormKey>());
     }
 
-    /// Something of ours that the player would see shine: our own models, those of the patches, and the effects.
+    /// Something of ours that the player would see shine: our own models, those of the patches, the landmarks and crystals that take the player
+    /// away, and the effects.
     bool Glows(IPlacedObjectGetter placed) =>
         plugins.Ours.Any(m => m.ModKey == placed.Base.FormKey.ModKey) && plugins.Links.TryResolve<IStaticGetter>(placed.Base.FormKey, out _)
+        || SkyTravelChecks.IsJourney(plugins, placed)
         || plugins.Links.TryResolve<IMoveableStaticGetter>(placed.Base.FormKey, out _);
 
     /// Above or below the box: the sky and the maps are over the room, not in it.

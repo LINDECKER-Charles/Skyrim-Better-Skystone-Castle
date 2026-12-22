@@ -3,6 +3,7 @@ using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
 
@@ -581,6 +582,143 @@ public class AuditTests
         castle.Hall.Persistent.Add(castle.ShardLight);
         Finds("BSC_SKY_LitYard01");
         Finds("is not on a Skyshard map");
+    }
+
+    // ---- Journeys of the observatory
+
+    Activator Crystal => castle.Base("BSC_SKY_TravelYard01");
+
+    [Fact]
+    public void A_landmark_shown_in_the_dark()
+    {
+        castle.SkyCapital.EnableParent = null;
+        Finds("BSC_SkyCapitalYardRef");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_journey_that_does_not_ask()
+    {
+        MiniCastle.Give(Crystal, "ConfirmMessage", FormKey.Null);
+        Finds("BSC_ShardTravel is not given its ConfirmMessage");
+    }
+
+    [Fact]
+    public void A_journey_without_a_name()
+    {
+        Crystal.Name = null;
+        Finds("nothing tells where it leads");
+    }
+
+    [Fact]
+    public void Two_shards_with_the_same_name()
+    {
+        Crystal.Name = "Skyshard 2";
+        Finds("another Skyshard is called \"Skyshard 2\" too");
+    }
+
+    [Fact]
+    public void A_crystal_that_leads_nowhere()
+    {
+        Crystal.VirtualMachineAdapter = null;
+        Finds("BSC_SKY_LitYard01");
+        Finds("leads nowhere");
+    }
+
+    [Fact]
+    public void A_crystal_that_asks_about_another_shard()
+    {
+        MiniCastle.Give(Crystal, "Shard", castle.Placed("ShardYard02").FormKey);
+        Finds("BSC_SKY_LitYard01");
+        Finds("asks whether");
+    }
+
+    [Fact]
+    public void A_crystal_with_a_list_of_its_own()
+    {
+        MiniCastle.Give(Crystal, "AbsorbedShards", castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Shards").FormKey);
+        Finds("looks for its Skyshard in another list than the map");
+    }
+
+    [Fact]
+    public void Two_shards_with_one_landing()
+    {
+        MiniCastle.Give(Crystal, "Destination", castle.Placed("BSC_SKY_LandingYard02").FormKey);
+        Finds("another Skyshard leads to");
+    }
+
+    [Fact]
+    public void The_audit_turns_pieces_like_the_scenery_check()
+    {
+        // North, turned a quarter around z then a quarter around x: east first, and east stays where it is around x.
+        var north = System.Numerics.Vector3.TransformNormal(System.Numerics.Vector3.UnitY, Placing.Turning(new(MathF.PI / 2, 0, MathF.PI / 2)));
+        Assert.True((north - System.Numerics.Vector3.UnitX).Length() < 0.001f, north.ToString());
+    }
+
+    [Fact]
+    public void A_journey_to_a_marker_of_the_map()
+    {
+        castle.Placed("Gate").Base.SetTo(PluginBuilder.Marker);
+        Finds("which is no arrival marker");
+    }
+
+    [Fact]
+    public void A_landing_far_from_its_shard()
+    {
+        castle.ShardLanding.Placement.Position = castle.ShardLanding.Placement.Position - new Noggog.P3Float(1000, 0, 0);
+        Finds("BSC_SKY_LandingYard01");
+        Finds("is 1200 away from");
+    }
+
+    [Fact]
+    public void A_landing_far_above_its_shard()
+    {
+        castle.ShardLanding.Placement.Position = castle.ShardLanding.Placement.Position + new Noggog.P3Float(0, 0, 900);
+        Finds("880 above it");
+    }
+
+    [Fact]
+    public void A_landing_that_turns_its_back()
+    {
+        castle.ShardLanding.Placement.Rotation = new(0, 0, 4.712389f);
+        Finds("BSC_SKY_LandingYard01");
+        Finds("does not face");
+    }
+
+    [Fact]
+    public void A_landing_that_starts_hidden()
+    {
+        castle.ShardLanding.MajorRecordFlagsRaw |= 0x800;
+        Finds("which starts hidden");
+    }
+
+    [Fact]
+    public void A_landing_that_is_not_out_in_the_world()
+    {
+        castle.Patch.Worldspaces.Clear();
+        castle.ShardRoom.Persistent.Add(castle.ShardLanding);
+        Finds("is not in the persistent cell of a world");
+    }
+
+    [Fact]
+    public void A_patch_that_changes_the_world()
+    {
+        castle.Patch.Worldspaces.Single().Name = "Elsewhere";
+        Finds("it would undo them");
+    }
+
+    [Fact]
+    public void A_star_that_shows_before_the_first_journey()
+    {
+        castle.SkyStar.MajorRecordFlagsRaw &= ~0x800;
+        Finds("it waits for the first journey");
+    }
+
+    [Fact]
+    public void A_star_that_leads_to_another_room()
+    {
+        MiniCastle.Give(castle.Main.Activators.Single(a => a.EditorID == "BSC_SkyReturnStar"), "Entrance", castle.DoorInside.FormKey);
+        Finds("does not bring the player back to the room it left");
     }
 
     // ---- Sorting
@@ -1386,13 +1524,5 @@ public class AuditTests
         castle.Bin.EditorID = "BSC_BinOneHanded";
         Finds("the check of the purchases stopped: no BSC_WorksQuest");
         Finds("2 records are named BSC_BinOneHanded");
-    }
-
-    [Fact]
-    public void The_audit_turns_pieces_like_the_scenery_check()
-    {
-        // North, turned a quarter around z then a quarter around x: east first, and east stays where it is around x.
-        var north = System.Numerics.Vector3.TransformNormal(System.Numerics.Vector3.UnitY, Placing.Turning(new(MathF.PI / 2, 0, MathF.PI / 2)));
-        Assert.True((north - System.Numerics.Vector3.UnitX).Length() < 0.001f, north.ToString());
     }
 }

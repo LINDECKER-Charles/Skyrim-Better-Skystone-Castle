@@ -28,6 +28,7 @@ static class Audit
         Check("vendors", VendorChecks.Run);
         Check("Skyshard Observatory", SkyRoomChecks.Run);
         Check("Skyshard maps", SkyMapChecks.Run);
+        Check("Journeys of the observatory", SkyTravelChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

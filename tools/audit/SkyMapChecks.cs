@@ -58,13 +58,13 @@ sealed class SkyMapChecks
         foreach (var cell in mod.EnumerateMajorRecords<ICellGetter>())
         {
             var maps = Maps(cell);
-            var statics = Placed(cell).Where(r => r.FormKey.ModKey == mod.ModKey && r.Base.FormKey != Marker && plugins.Links.TryResolve<IStaticGetter>(r.Base.FormKey, out _)).ToList();
-            placedLights.UnionWith(statics.Where(r => lights.Contains(r.FormKey) && maps.Count > 0).Select(r => r.FormKey));
+            var pictured = Placed(cell).Where(r => r.FormKey.ModKey == mod.ModKey && IsPictured(r)).ToList();
+            placedLights.UnionWith(pictured.Where(r => lights.Contains(r.FormKey) && maps.Count > 0).Select(r => r.FormKey));
             if (maps.Count == 0) continue;
             CheckSizes(maps);
 
             var crystals = new List<Crystal>();
-            foreach (var placed in statics)
+            foreach (var placed in pictured)
             {
                 if (maps.Any(m => LiesOn(placed, m))) continue;
                 if (Rest(placed, maps) is { } crystal) crystals.Add(crystal);
@@ -84,6 +84,10 @@ sealed class SkyMapChecks
                 report.Problem($"{light} must be persistent, start hidden and follow nothing: only its Skyshard lights it");
         }
     }
+
+    /// What belongs on the picture: everything that only shows, and the crystals that the player points at to travel. The stand is neither.
+    bool IsPictured(IPlacedObjectGetter placed) =>
+        placed.Base.FormKey != Marker && plugins.Links.TryResolve<IStaticGetter>(placed.Base.FormKey, out _) || SkyTravelChecks.IsJourney(plugins, placed);
 
     void CheckTwin(Crystal crystal, IPlacedObjectGetter map, IReadOnlyList<Crystal> crystals, IReadOnlySet<FormKey> lights)
     {

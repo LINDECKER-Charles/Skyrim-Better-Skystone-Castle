@@ -96,6 +96,11 @@ sealed class MiniCastle
     /// <summary>The light of <see cref="ShardZone"/> on the floor.</summary>
     public PlacedObject ShardZoneLight { get; private set; }
 
+    /// <summary>Where the first shard takes the player, and the star that brings them back.</summary>
+    public PlacedObject ShardLanding { get; private set; }
+    public PlacedObject SkyStar { get; private set; }
+    public PlacedObject SkyCapital { get; private set; }
+
     /// Invisible click trigger over a page.
     public PlacedObject Page { get; private set; }
 
@@ -394,13 +399,25 @@ sealed class MiniCastle
         var block = new CellBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellBlock };
         block.SubBlocks.Add(sub);
         Patch.Cells.Records.Add(block);
-        var lit = Crystal(0x000812, "BSC_SKY_CrystalLit");
         var dim = Crystal(0x000813, "BSC_SKY_CrystalDark");
         var shards = new FormList(Id(Patch, 0x000810), Release) { EditorID = "BSC_SKY_Shards" };
         var lights = new FormList(Id(Patch, 0x000811), Release) { EditorID = "BSC_SKY_Lights" };
+        var absorbed = new FormList(Id(castle, 0x000923), Release) { EditorID = "AbsorbedShards" };
+        castle.FormLists.Add(absorbed);
+        Place(Patch, ShardRoom, 0x000817, "BSC_SKY_MapStand", PluginBuilder.Marker, true).VirtualMachineAdapter =
+            Scripts.Attach("BSC_SkyshardMap", Scripts.Of("Shards", shards.FormKey), Scripts.Of("Lights", lights.FormKey), Scripts.Of("AbsorbedShards", absorbed.FormKey));
+        var outside = new Cell(Id(castle, 0x000905), Release);
+        Patch.Worldspaces.Add(new Worldspace(Id(castle, 0x000903), Release) { EditorID = "World", TopCell = outside });
         for (uint i = 1; i <= 2; i++)
         {
-            shards.Items.Add(Place(castle, yard, 0x000920 + i, $"ShardYard0{i}", PluginBuilder.Marker, true).FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            var shard = Place(castle, yard, 0x000920 + i, $"ShardYard0{i}", PluginBuilder.Marker, true);
+            shards.Items.Add(shard.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            var landing = Place(Patch, outside, 0x0008B0 + i, $"BSC_SKY_LandingYard0{i}", FormKey.Factory("000034:Skyrim.esm"), true);
+            // To the west of the shard, looking east.
+            landing.Placement = new Placement { Position = shard.Placement.Position - new P3Float(200, 0, 20), Rotation = new(0, 0, 1.5707964f) };
+            var lit = Journey(new Activator(Id(Patch, 0x0008A0 + i), Release) { EditorID = $"BSC_SKY_TravelYard0{i}", Name = $"Skyshard {i}" }, Patch, "BSC_ShardTravel", landing.FormKey,
+                Scripts.Of("Shard", shard.FormKey), Scripts.Of("AbsorbedShards", absorbed.FormKey), Scripts.Of("NotFoundMessage", Confirm));
+            if (i == 1) ShardLanding = landing;
             var light = OnMaps(0x000820 + i, $"BSC_SKY_LitYard0{i}", lit, i * 30, 0, out var twin);
             light.MajorRecordFlagsRaw |= Persistent | Disabled;
             ShardRoom.Temporary.Remove(light);
@@ -510,7 +527,7 @@ sealed class MiniCastle
     }
 
     /// A crystal at x, y on the floor map, and its twin at the same place of the picture on the ceiling map.
-    PlacedObject OnMaps(uint id, string name, Static crystal, float x, float y, out PlacedObject twin)
+    PlacedObject OnMaps(uint id, string name, IMajorRecordGetter crystal, float x, float y, out PlacedObject twin)
     {
         var floor = Place(Patch, ShardRoom, id, name, crystal.FormKey, false);
         floor.Placement.Position = new(SkyMap.Placement.Position.X + x, SkyMap.Placement.Position.Y + y, SkyMap.Placement.Position.Z);
@@ -563,8 +580,43 @@ sealed class MiniCastle
         SkyCeiling.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
         SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
         SkyLight.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        AddJourneys(room);
         // The player arrives on the floor of the room, at the height of the middle of the box.
         Connect(AddDoor(Main, Hall, 0x001005, "BSC_SkyRoomDoor"), AddDoor(Main, room, 0x001007, "BSC_SkyRoomDoorInside"));
+    }
+
+    /// <summary>What a journey asks before it leaves.</summary>
+    FormKey Confirm => Id(Main, 0x001030);
+
+    /// A landmark of the map, and the star that brings back those who left from it.
+    void AddJourneys(Cell room)
+    {
+        var entrance = Place(Main, room, 0x001009, "BSC_SkyRoomEntrance", PluginBuilder.Marker, true);
+        Main.Messages.Add(new Message(Confirm, Release) { EditorID = "BSC_SkyTravelConfirm" });
+        var star = new Activator(Id(Main, 0x001031), Release)
+        {
+            EditorID = "BSC_SkyReturnStar", Name = "Observatory", Model = new Model { File = "star.nif" },
+            VirtualMachineAdapter = Scripts.Attach("BSC_SkyReturn", Scripts.Of("Entrance", entrance.FormKey), Scripts.Of("ConfirmMessage", Confirm), Scripts.Of("CannotTravelMessage", Confirm)),
+        };
+        Main.Activators.Add(star);
+        SkyStar = Place(Main, room, 0x001032, "BSC_SkyReturnStarRef", star.FormKey, true);
+        SkyStar.MajorRecordFlagsRaw |= Disabled;
+        var gate = Place(castle, castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard"), 0x000924, "Gate", FormKey.Factory("000034:Skyrim.esm"), true);
+        var capital = Journey(new Activator(Id(Main, 0x001033), Release) { EditorID = "BSC_SkyCapitalYard", Name = "Yard" }, Main, "BSC_SkyTravel", gate.FormKey);
+        SkyCapital = Place(Main, room, 0x001034, "BSC_SkyCapitalYardRef", capital.FormKey, false);
+        SkyCapital.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+    }
+
+    Activator Journey(Activator activator, SkyrimMod mod, string script, FormKey destination, params ScriptProperty[] more)
+    {
+        activator.Model = new Model { File = "crystal.nif" };
+        activator.ObjectBounds = new ObjectBounds { First = new(-5, -5, 0), Second = new(5, 5, 10) };
+        activator.VirtualMachineAdapter = Scripts.Attach(script, more.Concat(new[]
+        {
+            Scripts.Of("Destination", destination), Scripts.Of("WayBack", SkyStar.FormKey), Scripts.Of("ConfirmMessage", Confirm), Scripts.Of("CannotTravelMessage", Confirm),
+        }).ToArray());
+        mod.Activators.Add(activator);
+        return activator;
     }
 
     /// <summary>One more light like the first one, in the observatory.</summary>
