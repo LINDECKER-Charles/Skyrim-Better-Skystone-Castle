@@ -80,6 +80,35 @@ public sealed class ProgressTests
     public void The_screen_only_stays_black_for_a_sign_that_still_stands() =>
         Assert.Matches(new Regex(@"Utility\.Wait\([^\n]*\n(?:\s*Silent = 0\n)?\s*If Mine == Turn && Dark == Black\n\s*ToBlack\(\)\.PopTo\(Hold\(\)\)"), Body("BSC_Progress", "Darken"));
 
+    /// <summary>A pass skips what is up to date. Each purchase says it for itself: being bought and being there are two things for an adventurer.</summary>
+    [Fact]
+    public void A_pass_asks_each_purchase_whether_it_is_up_to_date()
+    {
+        Assert.Contains("!abFull && akPurchase.IsUpToDate()", Body("BSC_Works", "Add"));
+        Assert.DoesNotContain("IsOwned", Body("BSC_Works", "Add"));
+    }
+
+    /// <summary>What Apply decides from, IsUpToDate reads: otherwise a purchase that has something to change is skipped until a game is loaded.</summary>
+    [Theory]
+    [InlineData("BSC_Purchase", "IsOwned()", "Shown.IsDisabled()")]
+    [InlineData("BSC_Section", "Parent.IsUpToDate()", "Doors[Index].IsActivationBlocked()")]
+    [InlineData("BSC_Person", "IsAround()", "Who.IsInFaction(Followers)")]
+    public void A_purchase_reads_what_it_applies(string script, params string[] read)
+    {
+        foreach (var part in read) Assert.Contains(part, Body(script, "IsUpToDate"));
+    }
+
+    /// <summary>A purchase with an Apply of its own changes something that the one it extends does not look at. The two that only add what follows the marker, in
+    /// the same call, need nothing more; the elements of the themes belong to their controller, not to the works.</summary>
+    [Fact]
+    public void A_purchase_that_applies_something_else_says_when_it_is_up_to_date()
+    {
+        string[] followMarker = ["BSC_Merchant", "BSC_VipSection"], notInWorks = ["BSC_ThemeElement"];
+        var silent = Directory.GetFiles(Repository.Scripts, "*.psc").Select(Path.GetFileNameWithoutExtension).Where(s => Sources.Extends(s, "BSC_Purchase"))
+            .Where(s => Body(s, "Apply") != "" && Body(s, "IsUpToDate") == "").Except(followMarker).Except(notInWorks);
+        Assert.Empty(silent);
+    }
+
     /// <summary>Instances that a save already holds start every new variable at 0, False or None, whatever the source says.</summary>
     [Theory]
     [InlineData("BSC_Progress", "")]

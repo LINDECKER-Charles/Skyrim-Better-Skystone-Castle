@@ -77,7 +77,7 @@ Function Apply()
 	Busy = False
 EndFunction
 
-; abFull also repairs what cannot be seen from here: blocked doors, factions, packages.
+; abFull also repairs what no purchase looks at, such as the packages of the people.
 Function Pass(Bool abFull, Bool abSigned)
 	BSC_Purchase[] Waiting = new BSC_Purchase[128]
 	Int Count = CollectAll(Waiting, abFull)
@@ -153,19 +153,16 @@ Int Function Collect(BSC_Purchase[] akPurchases, BSC_Purchase[] akWaiting, Int a
 	Return aiCount
 EndFunction
 
+; Whether it is up to date is read from the castle itself, never remembered: a purchase is also applied from its boards or its contract, without
+; going through here.
 Int Function Add(BSC_Purchase akPurchase, BSC_Purchase[] akWaiting, Int aiCount, Bool abFull)
 	If !akPurchase || aiCount >= akWaiting.Length || akWaiting.Find(akPurchase) >= 0
 		Return aiCount
-	ElseIf !abFull && !Differs(akPurchase)
+	ElseIf !abFull && akPurchase.IsUpToDate()
 		Return aiCount
 	EndIf
 	akWaiting[aiCount] = akPurchase
 	Return aiCount + 1
-EndFunction
-
-; Read from the castle itself, never remembered: a purchase is also applied from its boards or its contract, without going through here.
-Bool Function Differs(BSC_Purchase akPurchase)
-	Return !akPurchase.Shown || akPurchase.Shown.IsDisabled() == akPurchase.IsOwned()
 EndFunction
 
 ; The key of a room hangs while nobody lives there. A guest chosen at the board is already there: only a room emptied from elsewhere waits.
