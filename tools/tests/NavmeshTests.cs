@@ -198,6 +198,19 @@ public class NavmeshFloorTests
         Assert.Contains(Verifier.Problems(mod), p => p.Contains(problem));
     }
 
+    /// Only the mannequin of the game: anyone else at the same place is refused.
+    [Theory]
+    [InlineData("089A85:Skyrim.esm", 0)]
+    [InlineData("089A86:Skyrim.esm", 1)]
+    public void Only_a_mannequin_may_stand_away_from_the_mesh(string who, int problems)
+    {
+        var mod = Plugin(Assert.Single(Meshes([])));
+        var person = mod.Cells.Records[0].SubBlocks[0].Cells[0].Persistent.OfType<PlacedNpc>().Single();
+        person.Base.SetTo(FormKey.Factory(who));
+        person.Placement.Position = new(2000, 0, 0);
+        Assert.Equal(problems, Verifier.Problems(mod).Count(p => p.Contains("placed away from the navigation mesh")));
+    }
+
     /// Its FormID is not in the file of ours: someone drew it in the Creation Kit.
     [Fact]
     public void A_mesh_made_by_hand_is_left_alone()
@@ -450,5 +463,17 @@ public class ClearanceTests
             [ThemedRoom.Path("table")] = ThemedRoom.Mesh(Solid.Box(new(-60, -60, 0), new(60, 60, 100)).ToArray()),
         })).Read(ThemedRoom.Cell, room.CellKey);
         Assert.Equal(12 * 3, read.Things.Count);
+    }
+
+    /// Others walk around a mannequin, and nobody is sent to it nor to the marker that it comes back to.
+    [Theory]
+    [InlineData("089A85:Skyrim.esm", 12 * 3, 0)]
+    [InlineData("089A86:Skyrim.esm", 0, 1)]
+    public void Only_a_mannequin_is_a_solid(string who, int corners, int standers)
+    {
+        var room = new ThemedRoom();
+        room.Stand(FormKey.Factory(who), new(100, 100, 0));
+        var read = new RoomReader([room.Mod], new MeshReader(new Dictionary<string, Mesh>())).Read(ThemedRoom.Cell, room.CellKey);
+        Assert.Equal((corners, standers), (read.Things.Count, read.Standers.Count(s => s.IsPerson)));
     }
 }

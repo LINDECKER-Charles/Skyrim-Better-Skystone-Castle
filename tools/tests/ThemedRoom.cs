@@ -86,6 +86,14 @@ sealed class ThemedRoom
         return placed.FormKey;
     }
 
+    /// <summary>Someone who stands in the room.</summary>
+    public void Stand(FormKey who, Vector3 at)
+    {
+        var person = new PlacedNpc(new FormKey(Mod.ModKey, next++), Release) { Placement = new Placement { Position = new(at.X, at.Y, at.Z) } };
+        person.Base.SetTo(who);
+        cell.Persistent.Add(person);
+    }
+
     /// <summary>An XMarker that shows and hides what follows it.</summary>
     public FormKey Marker(string editorId, bool startsOn) => Place(PluginBuilder.Marker, Vector3.Zero, editorId: editorId, disabled: !startsOn);
 

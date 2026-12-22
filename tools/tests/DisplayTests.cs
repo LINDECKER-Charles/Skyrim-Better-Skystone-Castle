@@ -108,6 +108,44 @@ public class DisplayTests
         Finds("is not persistent");
     }
 
+    // ---- What opens, in the room where it is furniture
+
+    PlacedObject Chest()
+    {
+        castle.Hall.EditorID = DisplayChecks.Furnished;
+        return castle.Builder.Place(castle.Hall, "test", new("chest", "BSC_Unused", [0, 300, 0]), MiniCastle.Here, castle.Bin.FormKey, persistent: true);
+    }
+
+    [Fact]
+    public void Chests_and_cases_that_stand_by_themselves()
+    {
+        Chest();
+        Assert.Empty(Problems());
+    }
+
+    [Fact]
+    public void A_chest_that_follows_a_marker()
+    {
+        Chest().EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey);
+        Finds("container");
+        Finds("what the player left there would stay behind");
+    }
+
+    [Fact]
+    public void A_chest_that_is_not_persistent()
+    {
+        Chest().MajorRecordFlagsRaw = 0;
+        Finds("is not persistent");
+    }
+
+    [Fact]
+    public void A_glass_case_that_follows_a_marker()
+    {
+        castle.Hall.EditorID = DisplayChecks.Furnished;
+        castle.Hall.Temporary.OfType<PlacedObject>().Single(p => p.Base.FormKey == FormKey.Factory("0C5892:Skyrim.esm")).EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey);
+        Finds("glass case");
+    }
+
     // ---- Mannequins
 
     [Fact]
