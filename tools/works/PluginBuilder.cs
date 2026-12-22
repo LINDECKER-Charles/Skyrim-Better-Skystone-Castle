@@ -89,6 +89,9 @@ sealed class PluginBuilder
     /// <summary>A cell that the plugin holds, or the persistent cell of the world under the name of <see cref="Exterior.World"/>.</summary>
     public Cell OwnCell(string editorId) => editorId == Exterior.World ? CellOf(Exterior.PersistentCell) : cells.Values.Single(c => c.EditorID == editorId);
 
+    /// <summary>True when the plugin holds a cell of that EditorID: its own, or its version of one of the castle.</summary>
+    public bool Holds(string editorId) => cells.Values.Any(c => c.EditorID == editorId);
+
     /// <summary>New room, lit and heard like another one of this mod.</summary>
     public Cell AddCell(string name, string editorId, string title, Cell like)
     {

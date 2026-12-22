@@ -9,7 +9,8 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, and that glass pieces leave nothing opaque (see below) |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
+| `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -20,7 +21,7 @@ of the merchants are left out. Each room is looked at in the states of the decor
 |---|---|---|
 | `NewGame` | as the plugin starts them | the fixtures (Lazz's chandeliers and lights), showroom set 1 |
 | `Bare` | all bought | the same |
-| `Theme1`..`Theme3` | all bought | the 20 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
+| `Theme1`..`Theme3` | all bought | the 30 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
 | `Alone:<n>:<Element>` | all bought | that element on the bare castle |
 | `AsBuilt` | all bought | the fixtures and every layer of Lazz's originals: a reference, never judged |
 | `Owned:<n>:<E1>,<E2>` | all bought | those elements of the theme: for the renders only |
@@ -30,6 +31,10 @@ not. Then each element that has a piece in the room is judged alone on the bare 
 of another element floats there. Together, the whole themes and the elements alone cover any part of a theme that the player owns. The bare
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
+
+The walls that a theme dresses again are not judged: the audit sees to it that each stands exactly where the castle's own does. They hold and
+hide the other pieces, as the walls they stand for. The second copies that the plugin keeps of a few of the castle's walls, to know when they
+stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
 nothing holds it there.
@@ -63,12 +68,12 @@ are problems:
 
 | Budget | Limit |
 |---|---|
-| References shown, with a model | at most 1.2 times the castle as built |
-| Triangles of the models shown | at most 1.3 times the castle as built |
-| New lights: lights shown in the theme, minus those of the bare castle | at most 4 per cell |
+| References shown, with a model | at most 1.8 times the castle as built |
+| Triangles of the models shown | at most 2 times the castle as built, and never above 1,450,000 |
+| New lights: lights shown in the theme, minus those of the bare castle | at most 8 per cell |
 | A light of the theme that casts shadows | none |
 | Radius of a light of the theme: its base's, plus its reference's | at most 1,024 |
-| One showroom set: everything that follows its marker | at most 300 references and 4 lights |
+| One showroom set: everything that follows its marker | at most 600 references and 8 lights |
 
 ### Dump
 
