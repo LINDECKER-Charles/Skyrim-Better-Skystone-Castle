@@ -1,0 +1,18 @@
+FormKey: 001063:BetterSkystoneCastle.esp
+EditorID: BSC_SkyConfirmTheReach
+Description:
+  TargetLanguage: English
+  Value: The stars can carry me to Markarth at once. Shall I go?
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Travel
+- Text:
+    TargetLanguage: English
+    Value: Stay

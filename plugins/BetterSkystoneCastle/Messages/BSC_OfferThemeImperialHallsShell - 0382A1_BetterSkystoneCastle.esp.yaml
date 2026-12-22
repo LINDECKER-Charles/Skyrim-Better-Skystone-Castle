@@ -1,0 +1,25 @@
+FormKey: 0382A1:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialHallsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Collection Hall, the crafting wing and the VIP Quarters in white marble and gold.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Halls of the Divines
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

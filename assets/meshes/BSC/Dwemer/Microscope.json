@@ -1,6 +1,6 @@
 {
   "imports": [
-    {"model": "vintage_microscope/vintage_microscope_2k.gltf", "skin": "OwnMetal", "height": 28, "triangles": 6000, "without": ["vintage_microscope_glass"], "fallback": "clutter/silver/silvercandlestick01off"}
+    {"model": "vintage_microscope/vintage_microscope_2k.gltf", "skin": "OwnMetal", "height": 28, "triangles": 3000, "without": ["vintage_microscope_glass"], "fallback": "clutter/silver/silvercandlestick01off"}
   ],
   "hulls": 1,
   "material": "Metal"

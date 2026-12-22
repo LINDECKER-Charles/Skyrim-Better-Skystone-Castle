@@ -271,7 +271,7 @@
   {
     "key": "ArmoryPool",
     "cell": "00SkystoneArmory",
-    "gone": ["B3F0F1:SkystoneCastle.esp"],
+    "gone": ["B3F0F1:SkystoneCastle.esp", "B2534E:SkystoneCastle.esp", "B3F1FE:SkystoneCastle.esp"],
     "pieces": [
       {"key": "wall", "base": "005E64:Dawnguard.esm", "at": [1846, 1024, 640], "turn": [0, 0, 90], "scale": 1.02}
     ],

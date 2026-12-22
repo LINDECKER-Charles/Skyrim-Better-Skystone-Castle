@@ -1,0 +1,15 @@
+FormKey: 03023B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_dlc2dragonboneleg_l
+ObjectBounds:
+  First: -73, -84, -148
+  Second: 73, 84, 148
+Model:
+  File: dlc02\clutter\dragonbones\dlc2dragonboneleg_l.nif
+  AlternateTextures:
+  - Name: DLC2DragonBoneLeg_L_C
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: L1_DLC2DragonBoneLeg_L
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

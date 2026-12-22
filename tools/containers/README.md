@@ -1,7 +1,7 @@
 # containers
 
 Builds the models and textures that the base game does not have: the storage containers of the Crafting Wing and of the castle, the floor of the
-hub, the seals of the Collection Hall, the map of the sky room and plain textures. A container shows what it holds: swords in a basket, keys on a board,
+hub, the seals of the Collection Hall, the map and the sky of the Skyshard Observatory, and plain textures. A container shows what it holds: swords in a basket, keys on a board,
 red potions on a shelf. It also turns works of other authors, free of rights, into the materials and models of the decoration themes. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
 
 | Recipe | Becomes |
@@ -10,6 +10,7 @@ red potions on a shelf. It also turns works of other authors, free of rights, in
 | `assets/meshes/<Folder>/<Name>.json` | `meshes\<Folder>\<Name>.nif`, e.g. `meshes\BSC\Seals\EndcapSeal.nif` |
 | `assets/textures/<Folder>/<Name>.json` | `textures\<Folder>\<Name>.dds`, e.g. `textures\BSC\Clear.dds` |
 | `assets/materials/<Name>.json` | `textures\BSC\<Name>.dds`, with `_n` (relief), `_m` (reflection), `_g` (glow) and `_i` (inner layer) as the material needs them |
+| `assets/charts/Skyrim.json` | All of `meshes\BSC\Sky` but `MapPlane`, and `textures\BSC\Sky` (see [Charts](#charts)) |
 
 Models and textures come from the base game and its three expansions, read from the archives next to `Skyrim.esm`, and from the works listed in
 [`assets/sources.json`](../../assets/sources.json) ([below](#works-of-other-authors)). Nothing of another mod is copied, and what is built is never versioned.
@@ -115,10 +116,26 @@ A picture is `"<source>/<file>"` of `assets/sources.json`: PNG, JPEG or TIFF. `"
 | `crop` | Part of the pictures that is taken: x, y, width and height, as shares of them |
 | `size` | Width and height of the textures in pixels, a power of two up to 4096. 1024 when left out |
 | `tint` | Multiplies the colour: red, green, blue |
+| `contrast` | How far the colours are from their mean: less than 1 evens out veins that would betray the repeat. 1 when left out |
+| `repeat` | Times the pictures repeat within the texture, 1 when left out: finer boards, stones or cloth on a wall of the game, where `tile` does nothing |
+| `upright` | `true` turns the pictures by a quarter: boards that lie in them stand |
+| `pattern` | A drawing of ours carved or laid into the material, see below |
 | `tile` | Units covered by one repeat, on a piece of ours without its own places on the texture. 128 when left out |
 | `cubemap`, `reflection` | What is reflected, a texture of the base game, and how much. `cubemaps/shinycontrastflames_e` at 0.4 for polished stone, `cubemaps/bronze_e` at 1 for brass and gold |
 | `shine`, `specular` | Sharpness of the highlight, worked out from the roughness when left out, and its strength |
 | `inner` | A second layer seen through the first, for crystal or ice: `picture`, `depth`, `refraction`, `repeat`, `cover` (share of the surface that hides it), `tint` |
+
+A `pattern` covers the texture once, whatever `repeat` says:
+
+| Field | Meaning |
+|---|---|
+| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place. `assets/pictures/patterns.py` draws ours |
+| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldWorn` in marble. Left out: the drawing is only carved |
+| `relief` | Pixels of the texture between the lowest and the highest place, 0 when left out |
+| `repeat` | Times the material that is laid in repeats |
+| `glow` | Light of the part that is laid in: red, green, blue. It needs a shape that already glows, or a piece of ours |
+
+One repeat of a texture covers 256 units on almost every wall, floor and pillar of the game (384 on the Raven Rock bulwark): draw a pattern, and judge a `repeat`, at that size.
 
 **What a texture set can do.** On a wall of the game, a material gives its colour and its relief. It never changes the shader: the wall reflects, glows or
 has holes only if its own model already does. Brass and polished marble need such a model, or a piece of ours.
@@ -214,14 +231,37 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 `EndcapSeal` closes the back of the plinth of `SERuinsRmPartition01Endcap01`: the end of a column of the Collection Hall is made for the plinth of
 `SERuinsRmPartition01/02`, and the walls it ends there have none, which left a hole on each side of each column foot. It is placed at the exact place
 of each end: a face a tenth of a unit inside the plinth, and a return along the end of each wall, hidden in it, that closes the gap between the two.
-`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
-the Creation Kit scales a reference 10 times at most. `Clear` is
+`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `Clear` is
 see-through everywhere. `GlassTemplate` is never looked at: `BSC_Glass` copies its material onto other models (see
 [Papyrus Extender](../../docs/mods/papyrus-extender.md#the-glass-template)).
 
 The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes. All are statics: the doors do not open, nobody sits on the chairs.
 A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
 Their materials without `colour` are `Own` (a little shine) and `OwnMetal`: the pictures of the model itself, with the reflection of the material.
+
+## Charts
+
+`assets/charts/Skyrim.json` describes the map of the Skyshard Observatory; `Charts/` turns it into its models and pictures. Nothing in it comes from
+another map: the borders were drawn over the relief of the game, and the land is read from `Skyrim.esm` when building.
+
+| Field | Meaning |
+|---|---|
+| `centre`, `scale` | Place of the world in the middle of the map, and units of the world for one of the map |
+| `floor` | Width and depth of the map, in its units |
+| `sea`, `heights` | Height of the sea in the world, and how much the relief is flattened |
+| `sky` | Where the sky chart stands from the map (`at`), its `tilt` in degrees from flat to upright, and its `scale` |
+| `lines` | Pieces of border in units of the world, each written once: two holds that share one cannot disagree. They are rounded when drawn |
+| `holds` | `name` as in the EditorIDs, `title`, `colour`, `outline` (its lines in turn, whichever way each was drawn: they must close), `titleAt`, `capital`, `shards` |
+| `capital` | `name`, `at`, height of its name (`nameAt`), and its `model`: distant models of the base game, turned to face the south |
+
+Its lights use the effect shader of the game with the flags of its own glows (`Sky\SovngardeSky.nif`): added to what is behind (4109), vertex colours, never
+written in the depths of the room. The relief, the crystals and the capitals hide what is behind them.
+
+Two kinds of boxes meet the crosshair. A capital stops people like any furniture (layer 1). A crystal and `WayBack`, the star that brings the player back, are on layer 15
+(`L_NONCOLLIDABLE`), that of the flowers of the game: the player points at them and walks through. A crystal that would stand inside a landmark floats above its roof.
+
+The pose of the sky chart, the places of the crystals and stars and the size of each model are copied into the records: after a change of the chart, they must be
+worked out again. `tools/audit` compares both maps and refuses a star that is not at the place of its crystal.
 
 ## What the tool does to the models
 

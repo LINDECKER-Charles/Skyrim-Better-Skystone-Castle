@@ -94,6 +94,8 @@ Function Pass(Bool abFull, Bool abSigned)
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.Apply()
+		; The menu gives and takes back elements too: the glass of the stands follows.
+		BSC_Showroom.Changed()
 	EndIf
 	StartQuests()
 	Int Index = 0
@@ -121,6 +123,8 @@ Function StartQuests()
 	If Service && !Service.IsRunning()
 		Service.Start()
 	EndIf
+	; Undresses the player in the bath, and frees whoever left one without their clothes.
+	BSC_Bather.Wake()
 EndFunction
 
 ; Every purchase but the elements of the themes. Returns how many there are to apply.

@@ -1,0 +1,15 @@
+FormKey: 0302D9:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedsabrecat01
+ObjectBounds:
+  First: -29, -55, -38
+  Second: 29, 1, 38
+Model:
+  File: clutter\deadanimals\wallmountedsabrecat01.nif
+  AlternateTextures:
+  - Name: SabreCat01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WallMountedSabreCat01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

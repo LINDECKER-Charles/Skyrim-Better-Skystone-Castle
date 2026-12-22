@@ -12,7 +12,7 @@ public class ZonesTests
     static readonly string[] Interiors =
     {
         "00Skystone", "00SkystoneArmory", "00SkystoneDining", "00SkystoneDisplay", "00SkystoneGarden", "00SkystoneGatehouse", "00SkystoneGateJail", "00SkystoneGuard",
-        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_VipQuarters",
+        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_VipQuarters",
     };
 
     [Fact]
@@ -26,12 +26,12 @@ public class ZonesTests
         Assert.All(Castle.Cells, cell => Assert.Single(Castle.All, z => z.Cell == cell && z.Boxes == null));
 
     [Fact]
-    public void Thirty_one_zones_are_themed_four_in_the_hall_two_outside_and_the_rest_in_the_wings()
+    public void Thirty_two_zones_are_themed_four_in_the_hall_two_outside_and_the_rest_in_the_wings()
     {
         var themed = Castle.Expand(Zones.Everywhere);
-        Assert.Equal(31, themed.Count);
+        Assert.Equal(32, themed.Count);
         Assert.Equal(new[] { "ThroneNave", "ThroneRoom", "Entrance", "Stairs" }.Order(), Castle.Expand("#Hall").Order());
-        Assert.Equal(25, Castle.Expand("#Wings").Count);
+        Assert.Equal(26, Castle.Expand("#Wings").Count);
         Assert.Empty(Castle.Expand("#Hall").Intersect(Castle.Expand("#Wings")));
         Assert.Equal(new[] { "Courtyard", "Skyline" }, Castle.Expand("#Outside").Order());
         Assert.Equal(themed.Order(), Castle.Expand("#Hall").Concat(Castle.Expand("#Wings")).Concat(Castle.Expand("#Outside")).Order());
@@ -45,7 +45,7 @@ public class ZonesTests
         {
             "ThroneNave", "ThroneRoom", "Entrance", "Stairs", "PrivateChambers", "CompanyHall", "DiningHall", "Library", "Kitchen", "DiningPool", "GuestsWest", "GuestsEast",
             "MannequinGallery", "Forge", "DisplayHall", "WarRoom", "UnderkeepLounge", "Dormitory", "SecretCabinet", "TalosTemple", "Cavern", "Greenhouse", "GardenLounge",
-            "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters", "Courtyard", "Skyline",
+            "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters", "DeepArmory", "Courtyard", "Skyline",
         };
         Assert.Equal(catalogue.Order(), Castle.Expand(Zones.Everywhere).Order());
     }

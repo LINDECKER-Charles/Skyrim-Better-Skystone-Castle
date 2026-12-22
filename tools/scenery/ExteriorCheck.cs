@@ -15,24 +15,20 @@ sealed class ExteriorCheck
     /// <summary>Drawn at any distance.</summary>
     public const int FullLod = 0x10000;
 
-    /// <summary>L_NAVCUT, the layer of a box that people walk around.</summary>
-    const uint NavCut = 49;
-
     /// Share of a piece that may be underground: its foot, on a slope.
     const float Buried = 0.35f;
     /// The band above the ground where a body walks, what it steps over left out, and the distance between the points looked at.
     const float Low = 24, High = 140, Step = 16;
-    /// Grid of the ways, half width of someone who walks, and the highest step from one point to the next.
-    const float Grid = 32, HalfWidth = 16, Climb = 40;
     /// Room that may show under the low side of a foot on a slope, the share of the foot that must have less, and how deep a foot may start.
     const float Hanging = 24, Held = 0.8f, Sunk = 24;
     /// Room kept around where a door drops the player.
     const float Arrival = 72, Standing = 140;
 
     /// <summary>A place that the world needs empty: a cylinder around a reference.</summary>
-    sealed record Kept(string Name, FormKey Reference, float Radius, float Below, float Above);
+    /// <param name="Below">How far under the reference it starts; over it when negative.</param>
+    public sealed record Kept(string Name, FormKey Reference, float Radius, float Below, float Above);
 
-    static readonly Kept[] Places =
+    public static readonly IReadOnlyList<Kept> Places =
     [
         new("the perch of a dragon on the keep", FormKey.Factory("AC9E77:SkystoneCastle.esp"), 300, 20, 600),
         new("the perch of a dragon on the wall", FormKey.Factory("AC9E74:SkystoneCastle.esp"), 300, 20, 600),
@@ -41,23 +37,33 @@ sealed class ExteriorCheck
         new("where a fast travel ends", FormKey.Factory("1B99F0:SkystoneCastle.esp"), 100, 20, 160),
         new("the button of the gate", FormKey.Factory("943110:SkystoneCastle.esp"), 60, 160, 60),
         new("the button of the gate", FormKey.Factory("943111:SkystoneCastle.esp"), 60, 160, 60),
+        new("the post of a guard in the courtyard", FormKey.Factory("6B9ECE:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard in the courtyard", FormKey.Factory("6B9ECF:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard on the wall", FormKey.Factory("8C976E:SkystoneCastle.esp"), 64, -Low, Standing),
+        new("the post of a guard on the wall", FormKey.Factory("8C9773:SkystoneCastle.esp"), 64, -Low, Standing),
     ];
+
+    /// <summary>Where people come from and go to, besides the doors, which all lie inside the walls.</summary>
+    public static readonly IReadOnlyList<WayMap.Place> Ends =
+    [
+        new("the junction of the road", new(-13827, -19625, -6392)),
+        new("the ground before the gate", new(-12110, -22700, -5510)),
+        new("the passage of the gate", new(-12110, -24500, -5536)),
+        new("the west wall walk", new(-13838, -24071, -4504)),
+        new("the east wall walk", new(-10382, -24071, -4504)),
+    ];
+
+    /// Above this, the walk on top of the walls: what stands there is seen from the plain.
+    const float WallWalk = -4504;
+    /// Smaller than this, a piece is not worth drawing from afar.
+    const float FarSize = 128;
 
     /// The camp of Lord's Mail, a mod that many have: its ground, seen from above.
     static readonly (Vector2 Low, Vector2 High) Camp = (new(-9741, -22094), new(-9224, -21219));
 
-    /// <summary>A box that cuts the ways, and the marker it follows.</summary>
-    sealed record Cut(string Parent, Matrix4x4 Turn, Vector3 At, Vector3 Half)
-    {
-        public bool Holds(Vector3 point, float margin = 0)
-        {
-            var local = Vector3.Abs(Vector3.TransformNormal(point - At, Matrix4x4.Transpose(Turn)));
-            return local.X <= Half.X + margin && local.Y <= Half.Y + margin && local.Z <= Half.Z + margin;
-        }
-    }
-
     readonly SceneReader reader;
     readonly IReadOnlyList<Vector3> arrivals;
+    readonly WayMap ways;
     readonly IReadOnlyList<(Kept Place, Vector3 At)> kept;
 
     readonly Reviews reviews;
@@ -66,6 +72,7 @@ sealed class ExteriorCheck
     {
         (this.reader, this.reviews) = (reader, reviews);
         arrivals = reader.Arrivals(Outside.World);
+        ways = new(reader.Outside.Ways, arrivals.Select(a => new WayMap.Place("the door", a)).Concat(Ends).ToList());
         var at = reader.Outside.References.ToDictionary(r => r.FormKey, r => new Vector3(r.Placement.Position.X, r.Placement.Position.Y, r.Placement.Position.Z));
         kept = Places.Where(p => at.ContainsKey(p.Reference)).Select(p => (p, at[p.Reference])).ToList();
     }
@@ -74,9 +81,15 @@ sealed class ExteriorCheck
     /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
     public IEnumerable<string> Problems(ThemeState state, List<Piece> room, Func<Piece, bool> judged = null)
     {
+        // Once is enough: they are the same in every state.
+        if (state is ThemeState.Bare)
+        {
+            foreach (var place in Places.Where(p => !kept.Any(k => k.Place == p))) yield return $"{place.Name} [{place.Reference}] is not found, so nothing keeps it clear: correct ExteriorCheck.Places";
+            foreach (var end in Ends.Where(e => !ways.Holds(e))) yield return $"{end} is on no way, so nothing tells whether people still get there: correct ExteriorCheck.Ends";
+        }
         var ours = room.Where(p => p.IsOurs && !p.IsBox && reader.IsThemePiece(p) && judged?.Invoke(p) != false).ToList();
         var shown = reader.Shown(Outside.World, state);
-        var cuts = shown.Where(r => r.CollisionLayer == NavCut && r.Primitive != null).Select(CutOf).ToList();
+        var cuts = Cut.Among(shown);
         var space = new Lazy<Space>(() => new(room.Select((p, i) => (i, p.IsBox ? [] : p.Body))));
         foreach (var piece in ours)
         {
@@ -86,9 +99,9 @@ sealed class ExteriorCheck
             if (piece.Collision.Count == 0) continue;
             foreach (var place in InTheWayOf(piece)) yield return $"{piece}: stands in {place}";
             if (Walked(piece).FirstOrDefault(p => !cuts.Any(c => c.Parent == piece.Parent && c.Holds(p)), new(float.NaN)) is { X: not float.NaN } walked)
-                yield return $"{piece}: people walk through it at ({walked.X:0}, {walked.Y:0}, {walked.Z:0}): nothing cuts their way there. A piece named by its model rather than by its record gets no box";
+                yield return $"{piece}: people walk through it at ({walked.X:0}, {walked.Y:0}, {walked.Z:0}): nothing cuts their way there. Give it a size (tools/scenery.ps1 -Solids, then the works)";
         }
-        foreach (string closed in Closed(cuts)) yield return $"{state}: {closed}";
+        foreach (string closed in ways.Closed(cuts)) yield return $"{state}: {closed}";
         if (state is ThemeState.Theme theme)
             foreach (string over in Budget(theme, shown, room)) yield return over;
     }
@@ -100,6 +113,18 @@ sealed class ExteriorCheck
         var (near, far, triangles, _) = Added(theme, shown, room);
         return $"budget outside theme {theme.Number}: references {near.Count} (at most {MostNear}), triangles {triangles} (at most {MostNearTriangles}), "
             + $"drawn from afar {far.Count} (at most {MostFar}, of {MostFarTriangles} triangles each), new lights {NewLights(shown)} (at most {MostLights})";
+    }
+
+    /// <summary>The large pieces of a theme that rise over the walls and yet vanish with the cells of the castle: from the plain, nobody sees them.
+    /// Right for what is worth it from near only; a mistake on a tower.</summary>
+    public IEnumerable<string> OnlyNear(ThemeState.Theme theme, IReadOnlyList<Piece> room)
+    {
+        foreach (var piece in Added(theme, reader.Shown(Outside.World, theme), room).Near.Where(p => p.Body.Count > 0))
+        {
+            var (low, high) = Solid.Bounds(piece.Body);
+            var size = high - low;
+            if (high.Z > WallWalk + Low && MathF.Max(size.X, MathF.Max(size.Y, size.Z)) >= FarSize) yield return $"theme {theme.Number} outside: {piece} rises to {high.Z:0}, over the walls, but is not drawn from afar";
+        }
     }
 
     IEnumerable<string> Budget(ThemeState.Theme theme, IReadOnlyList<IPlacedObjectGetter> shown, IReadOnlyList<Piece> room)
@@ -192,94 +217,8 @@ sealed class ExteriorCheck
         {
             var (from, to) = Solid.Bounds(way);
             if (from.X > high.X || to.X < low.X || from.Y > high.Y || to.Y < low.Y || from.Z + High < low.Z || to.Z + Low > high.Z) continue;
-            foreach (var point in PointsOf(way, Step, Vector3.Max(low, from), Vector3.Min(high, to)))
+            foreach (var point in WayMap.PointsOf(way, Step, Vector3.Max(low, from), Vector3.Min(high, to)))
                 if (Fills(body.Value, point + Vector3.UnitZ * Low, High - Low)) yield return point + Vector3.UnitZ * Low;
         }
-    }
-
-    /// Doors that people could walk between, and no longer can once the ways are cut.
-    IEnumerable<string> Closed(IReadOnlyList<Cut> cuts)
-    {
-        if (cuts.Count == 0 || arrivals.Count < 2) yield break;
-        var open = Islands([]);
-        var cut = Islands(cuts);
-        for (int i = 0; i < arrivals.Count; i++)
-        {
-            if (open[i] < 0) continue;
-            if (cut[i] < 0) yield return $"people can no longer stand at the door at {Text(arrivals[i])}";
-            else if (Enumerable.Range(0, i).FirstOrDefault(j => open[j] == open[i] && cut[j] >= 0 && cut[j] != cut[i], -1) is >= 0 and var other)
-                yield return $"people can no longer walk from the door at {Text(arrivals[other])} to the one at {Text(arrivals[i])}";
-        }
-
-        static string Text(Vector3 at) => $"({at.X:0}, {at.Y:0}, {at.Z:0})";
-    }
-
-    /// The part of the ways that each arrival lies on, -1 beside them.
-    IReadOnlyList<int> Islands(IReadOnlyList<Cut> cuts)
-    {
-        var points = new Dictionary<(int X, int Y), List<(float Z, int Island)>>();
-        foreach (var way in reader.Outside.Ways)
-        {
-            var (from, to) = Solid.Bounds(way);
-            foreach (var point in PointsOf(way, Grid, from, to).Where(p => !cuts.Any(c => c.Holds(p + Vector3.UnitZ * Low, HalfWidth))))
-            {
-                var key = Key(point);
-                if (!points.TryGetValue(key, out var there)) points[key] = there = new();
-                if (!there.Any(t => MathF.Abs(t.Z - point.Z) < 1)) there.Add((point.Z, -1));
-            }
-        }
-        int islands = 0;
-        foreach (var (start, there) in points)
-            for (int i = 0; i < there.Count; i++)
-            {
-                if (there[i].Island >= 0) continue;
-                there[i] = (there[i].Z, islands);
-                var waiting = new Stack<((int X, int Y) At, float Z)>([(start, there[i].Z)]);
-                while (waiting.TryPop(out var place))
-                    foreach (var (x, y) in new[] { (0, 0), (1, 0), (-1, 0), (0, 1), (0, -1) })
-                    {
-                        var key = (place.At.X + x, place.At.Y + y);
-                        if (!points.TryGetValue(key, out var next)) continue;
-                        for (int n = 0; n < next.Count; n++)
-                            if (next[n].Island < 0 && MathF.Abs(next[n].Z - place.Z) <= Climb)
-                            {
-                                next[n] = (next[n].Z, islands);
-                                waiting.Push((key, next[n].Z));
-                            }
-                    }
-                islands++;
-            }
-        return arrivals.Select(IslandAt).ToList();
-
-        static (int X, int Y) Key(Vector3 p) => ((int)MathF.Round(p.X / Grid), (int)MathF.Round(p.Y / Grid));
-
-        // A door often drops the player a little beside the ways.
-        int IslandAt(Vector3 at)
-        {
-            var (x, y) = Key(at);
-            return Enumerable.Range(-2, 5).SelectMany(i => Enumerable.Range(-2, 5).Select(j => (I: i, J: j))).OrderBy(o => o.I * o.I + o.J * o.J)
-                .SelectMany(o => points.GetValueOrDefault((x + o.I, y + o.J)) ?? []).Where(p => MathF.Abs(p.Z - at.Z) < 2 * Climb).Select(p => (int?)p.Island).FirstOrDefault() ?? -1;
-        }
-    }
-
-    /// The points of a grid that lie on a triangle, between two corners seen from above.
-    static IEnumerable<Vector3> PointsOf(Vector3[] triangle, float step, Vector3 low, Vector3 high)
-    {
-        var (a, b, c) = (triangle[0], triangle[1], triangle[2]);
-        float area = (b.X - a.X) * (c.Y - a.Y) - (c.X - a.X) * (b.Y - a.Y);
-        if (MathF.Abs(area) < 1e-3f) yield break;
-        const float Rim = 0.001f;
-        for (float x = MathF.Ceiling(low.X / step) * step; x <= high.X; x += step)
-            for (float y = MathF.Ceiling(low.Y / step) * step; y <= high.Y; y += step)
-            {
-                float v = ((x - a.X) * (c.Y - a.Y) - (c.X - a.X) * (y - a.Y)) / area, w = ((b.X - a.X) * (y - a.Y) - (x - a.X) * (b.Y - a.Y)) / area;
-                if (v >= -Rim && w >= -Rim && v + w <= 1 + Rim) yield return new(x, y, a.Z + v * (b.Z - a.Z) + w * (c.Z - a.Z));
-            }
-    }
-
-    static Cut CutOf(IPlacedObjectGetter box)
-    {
-        var (at, turn, size) = (box.Placement.Position, box.Placement.Rotation, box.Primitive.Bounds);
-        return new(box.EnableParent?.Reference.FormKey.ToString(), Piece.Rotation(turn.X, turn.Y, turn.Z), new(at.X, at.Y, at.Z), new Vector3(size.X, size.Y, size.Z) / 2);
     }
 }

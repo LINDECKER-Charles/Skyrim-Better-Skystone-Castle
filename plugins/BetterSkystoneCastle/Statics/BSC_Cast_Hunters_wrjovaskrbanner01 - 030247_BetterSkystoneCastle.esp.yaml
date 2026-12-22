@@ -1,0 +1,18 @@
+FormKey: 030247:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrjovaskrbanner01
+ObjectBounds:
+  First: -26, -29, -180
+  Second: 24, -18, 20
+Model:
+  File: architecture\whiterun\wrclutter\wrjovaskrbanner01.nif
+  AlternateTextures:
+  - Name: WRJovaskrBanner01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRJovaskrBanner01:57
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRJovaskrBanner01:58
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

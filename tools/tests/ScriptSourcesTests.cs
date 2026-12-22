@@ -118,6 +118,24 @@ public sealed class ThemeScriptTests
             Directory.GetFiles(Repository.Scripts, "*.psc").Where(f => File.ReadAllText(f).Contains(literal, StringComparison.OrdinalIgnoreCase)).Select(Path.GetFileName));
     }
 
+    /// <summary>The only place that takes walls away comes after the wait for those that replace them, and only when they stand: otherwise the player
+    /// falls through the floor.</summary>
+    [Fact]
+    public void Walls_go_only_once_the_new_ones_stand()
+    {
+        var controller = Text(ThemeStates.ControllerScript);
+        var gone = Assert.Single(Regex.Matches(controller, @"Toggle\(All, Walls, Was, Wanted, False, True\b"));
+        Assert.Matches(new Regex(@"Toggle\(All, Walls, Was, Wanted, True, True\b[\s\S]+Bool Ready = Shells\.WaitFor\([^\r\n]*\s+If Run != \w+\s+Return[^\r\n]*\s+ElseIf Ready\s+$"), controller[..gone.Index]);
+    }
+
+    /// <summary>A new instance has nothing to repair: it would cycle hundreds of markers in a new game.</summary>
+    [Fact]
+    public void A_new_controller_starts_at_the_version_of_the_script()
+    {
+        var controller = Text(ThemeStates.ControllerScript);
+        Assert.Equal(Regex.Match(controller, @"^Int Property Version = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
+    }
+
     /// <summary>The pages of the configuration menu are literals that must equal the titles of the theme files, in order.</summary>
     [Fact]
     public void The_menu_pages_are_the_theme_titles()

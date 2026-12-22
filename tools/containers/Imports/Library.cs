@@ -1,3 +1,4 @@
+using System.Text.Json;
 using CastleScenery;
 
 namespace CastleContainers;
@@ -36,9 +37,16 @@ sealed class Library(string assets, string data, Sources sources, GameFiles file
         return recipe;
     });
 
-    public bool Has(string skin) => Recipe(skin).Pictures.All(sources.Has);
+    /// <summary>The material that the pattern of another one lays in, or null.</summary>
+    SkinRecipe LaidIn(string skin) => Recipe(skin).Pattern?.Skin is not { } laid ? null :
+        Recipe(laid) is { IsOwn: false, Pattern: null } plain ? plain : throw new InvalidOperationException($"{skin}: its pattern lays in {laid}, which needs a colour picture and no pattern of its own");
 
-    public SkinMaps Maps(string skin) => Of(maps, skin, () => new(Recipe(skin), sources.Read));
+    /// <summary>Pictures of the material, and of the one that its pattern lays in.</summary>
+    IEnumerable<string> Pictures(string skin) => Recipe(skin).Pictures.Concat(LaidIn(skin)?.Pictures ?? []);
+
+    public bool Has(string skin) => Pictures(skin).All(sources.Has);
+
+    public SkinMaps Maps(string skin) => Of(maps, skin, () => new(Recipe(skin), sources.Read, null, LaidIn(skin) == null ? null : Maps(Recipe(skin).Pattern.Skin)));
 
     /// <summary>A material that repeats, or the texture of the base game in its place.</summary>
     public GameSkin Tiled(string skin) => Of(tiled, skin, () =>
@@ -49,7 +57,7 @@ sealed class Library(string assets, string data, Sources sources, GameFiles file
         if (Has(skin))
         {
             GameSkin Make(string folder) => GameSkin.Tiled(PathOf(skin), Maps(skin), folder);
-            return store == null ? Make(data) : store.Get(PathOf(skin), recipe, recipe.Pictures.Select(sources.HashOf), Make, data);
+            return store == null ? Make(data) : store.Get(PathOf(skin), recipe, Pictures(skin).Select(sources.HashOf).Append(JsonSerializer.Serialize(LaidIn(skin))), Make, data);
         }
         Fallbacks.Add($"material {skin}: {recipe.Fallback}");
         return GameSkin.InPlaceOf(PathOf(skin), recipe, files, data);

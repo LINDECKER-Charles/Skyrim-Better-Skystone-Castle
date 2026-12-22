@@ -1,6 +1,6 @@
 {
   "imports": [
-    {"model": "gothic_statue/gothic_statue_2k.gltf", "skin": "OwnMetal", "height": 150, "at": [0, 0, 40], "triangles": 9000, "fallback": "clutter/statues/statuedibella"}
+    {"model": "gothic_statue/gothic_statue_2k.gltf", "skin": "GoldWorn", "height": 150, "at": [0, 0, 40], "triangles": 9000, "bake": {"size": 2048}, "fallback": "clutter/statues/statuedibella"}
   ],
   "turned": [
     {"profile": [[0, 0], [66.0, 0], [66.0, 8], [0, 8]], "skin": "MarbleBlack", "sides": 4, "flat": true},

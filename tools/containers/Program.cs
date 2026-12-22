@@ -1,3 +1,4 @@
+using CastleContainers.Charts;
 using CastleScenery;
 
 namespace CastleContainers;
@@ -10,14 +11,15 @@ static class ContainersProgram
 {
     static int Main(string[] args) => args switch
     {
-        ["build", var assets, var data, var sources, var game, .. var extensions] => Build(assets, data, sources, new([game], null, extensions)),
+        ["build", var assets, var data, var sources, var game, .. var extensions] => Build(assets, data, sources, game, extensions),
         ["credits", var assets, var file] => Credits(assets, file),
         ["list", var model] => List(model),
         _ => Fail("usage: containers build <assets> <Data> <sources> <Skyrim.esm> [<DLC plugins>] | credits <assets> <file> | list <model>"),
     };
 
-    static int Build(string assets, string data, string sources, GameFiles files)
+    static int Build(string assets, string data, string sources, string game, string[] extensions)
     {
+        var files = new GameFiles([game], null, extensions);
         var store = new SkinStore(Path.Combine(sources, "..", "materials"));
         var library = new Library(assets, data, Sources.Load(assets, sources), files, store);
         var (meshes, writer) = (new MeshReader(files), new MeshWriter(files));
@@ -53,6 +55,8 @@ static class ContainersProgram
                 }
                 Console.WriteLine($"built {built}");
             });
+        foreach (var chart in Outputs.Charts(assets))
+            Try(chart, () => ChartFiles.Write(Chart.Load(chart), Land.Read(game), meshes, writer, data, built => Console.WriteLine($"built {built}")));
         foreach (string fallback in library.Fallbacks) Console.WriteLine($"FALLBACK {fallback}");
         store.Clean();
         return failures == 0 ? 0 : 1;
@@ -99,6 +103,8 @@ static class Outputs
 
     /// <summary>materials/X.json gives textures\BSC\X.dds, and _n, _m, _g, _i as the material needs them.</summary>
     public static IEnumerable<string> Materials(string assets) => Recipes(Path.Combine(assets, "materials"), SearchOption.TopDirectoryOnly);
+    /// <summary>Charts: each one becomes the many files that <see cref="ChartFiles.Of"/> lists.</summary>
+    public static IEnumerable<string> Charts(string assets) => Recipes(Path.Combine(assets, "charts"), SearchOption.TopDirectoryOnly);
 
     public static bool IsTexture(string built) => built.EndsWith(".dds", StringComparison.OrdinalIgnoreCase);
 

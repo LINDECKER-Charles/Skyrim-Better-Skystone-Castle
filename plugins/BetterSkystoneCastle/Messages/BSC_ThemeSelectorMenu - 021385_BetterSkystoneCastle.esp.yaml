@@ -6,11 +6,11 @@ Description:
     Which theme should the castle follow?
 
 
-    Hall of the Dragon Hunters: %.0f of 20 elements
+    Hall of the Dragon Hunters: %.0f of 30 elements
 
-    Imperial Court: %.0f of 20
+    Imperial Court: %.0f of 30
 
-    Dwemer Arcanum: %.0f of 20
+    Dwemer Arcanum: %.0f of 30
 Name:
   TargetLanguage: English
   Value: Decoration themes

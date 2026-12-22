@@ -165,6 +165,13 @@ try {
     Test-That 'a picture of another author is refused' {
         Assert-Match 'only recipes go into assets: assets/materials/oak\.jpg' (Invoke-CheckRepo 'picture' 'assets/materials/oak.jpg' 'x').Text
     }
+    Test-That 'a picture of ours needs the script that draws it' {
+        Assert-Match 'no script beside this picture.*assets/pictures/bone\.png' (Invoke-CheckRepo 'drawn' 'assets/pictures/bone.png' 'x').Text
+    }
+    Test-That 'only pictures and their script go with our pictures' {
+        Assert-Match 'only PNG pictures.*assets/pictures/bone\.jpg' (Invoke-CheckRepo 'drawn-jpg' 'assets/pictures/bone.jpg' 'x').Text
+        Assert-Equal 0 (Invoke-CheckRepo 'drawn-script' 'assets/pictures/draw.py' 'x').ExitCode
+    }
     Test-That 'tracked local settings are refused' {
         Assert-Match 'local\.settings\.json must not be tracked' (Invoke-CheckRepo 'settings' 'local.settings.json' '{}').Text
     }

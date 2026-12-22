@@ -1,0 +1,21 @@
+FormKey: 0382F4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_impcandelabracandle02
+ObjectBounds:
+  First: -31, -31, 0
+  Second: 31, 31, 168
+Model:
+  File: clutter\imperial\impcandelabracandle02.nif
+  AlternateTextures:
+  - Name: ImpCandelabraCandle02:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ImpCandelabraCandle02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ImpCandelabraCandle02:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: ImpCandelabraCandle02:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000
