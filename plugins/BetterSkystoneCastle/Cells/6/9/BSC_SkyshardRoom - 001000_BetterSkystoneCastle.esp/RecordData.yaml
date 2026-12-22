@@ -107,17 +107,15 @@ Temporary:
   FormKey: 00100C:BetterSkystoneCastle.esp
   EditorID: BSC_SkyMapFloor
   Base: 001001:BetterSkystoneCastle.esp
-  Scale: 6
   EnableParent:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8192, 14336, 8193
+    Position: 8192, 14336, 8194
 - MutagenObjectType: PlacedObject
   FormKey: 00100D:BetterSkystoneCastle.esp
   EditorID: BSC_SkyMapCeiling
   Base: 001001:BetterSkystoneCastle.esp
-  Scale: 6
   EnableParent:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
@@ -138,12 +136,12 @@ Temporary:
   FormKey: 00100F:BetterSkystoneCastle.esp
   EditorID: BSC_SkyBeam
   Base: 0CE2BE:Skyrim.esm
-  Scale: 0.3453
+  Scale: 0.3452
   EnableParent:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8192, 14336, 8493.9
+    Position: 8192, 14336, 8494.2
 - MutagenObjectType: PlacedObject
   FormKey: 001010:BetterSkystoneCastle.esp
   Base: 0F7CBF:Skyrim.esm
