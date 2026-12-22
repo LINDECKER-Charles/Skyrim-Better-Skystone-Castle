@@ -1,0 +1,15 @@
+FormKey: 0383A1:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_winebottle03
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 6, 39
+Model:
+  File: _byoh\clutter\wine\winebottle03.nif
+  AlternateTextures:
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WineBottle03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

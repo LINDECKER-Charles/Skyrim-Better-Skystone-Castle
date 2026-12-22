@@ -1,0 +1,25 @@
+FormKey: 0382BC:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialSkyline
+Description:
+  TargetLanguage: English
+  Value: >-
+    Great banners and beacons on the towers and along the road, seen from afar.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Standards of the Empire
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

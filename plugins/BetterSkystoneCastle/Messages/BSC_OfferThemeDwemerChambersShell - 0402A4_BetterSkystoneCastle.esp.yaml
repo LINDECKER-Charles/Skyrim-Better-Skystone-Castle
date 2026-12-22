@@ -1,0 +1,25 @@
+FormKey: 0402A4:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerChambersShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    Brass and carved stone in the private chambers and in the hall of the company.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Quarters of the tonal architect
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

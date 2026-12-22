@@ -1,0 +1,15 @@
+FormKey: 0302DD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedwolf01
+ObjectBounds:
+  First: -22, -51, -29
+  Second: 22, 1, 29
+Model:
+  File: clutter\deadanimals\wallmountedwolf01.nif
+  AlternateTextures:
+  - Name: Wolf
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WallMountedWolf01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

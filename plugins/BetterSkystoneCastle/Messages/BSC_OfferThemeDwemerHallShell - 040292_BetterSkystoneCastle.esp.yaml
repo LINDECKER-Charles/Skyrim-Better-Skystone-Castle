@@ -1,0 +1,25 @@
+FormKey: 040292:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerHallShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    Walls of Dwemer stone, plated floors and piers of brass in the throne room, the nave, the entrance and the stairs.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Brass of the great hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

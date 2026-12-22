@@ -1,0 +1,12 @@
+FormKey: 04035E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_steamcenturionstatic
+ObjectBounds:
+  First: -88, -91, 0
+  Second: 88, 91, 296
+Model:
+  File: clutter\steamcenturionstatic.nif
+  AlternateTextures:
+  - Name: SteamCenturionStatic:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

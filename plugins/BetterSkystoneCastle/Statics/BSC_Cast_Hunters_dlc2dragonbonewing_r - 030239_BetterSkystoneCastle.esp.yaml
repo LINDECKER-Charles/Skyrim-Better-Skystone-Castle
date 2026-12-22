@@ -1,0 +1,15 @@
+FormKey: 030239:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_dlc2dragonbonewing_r
+ObjectBounds:
+  First: -338, -193, -235
+  Second: 457, 217, 44
+Model:
+  File: dlc02\clutter\dragonbones\dlc2dragonbonewing_r.nif
+  AlternateTextures:
+  - Name: L1_DLC2DragonBoneWing_R
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DLC2DragonBoneWing_R_C
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

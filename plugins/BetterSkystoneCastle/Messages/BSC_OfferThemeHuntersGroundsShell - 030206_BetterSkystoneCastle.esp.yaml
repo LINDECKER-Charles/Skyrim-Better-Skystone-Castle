@@ -1,0 +1,25 @@
+FormKey: 030206:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersGroundsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The garden, the guardhouse, the stables and the gatehouse in weathered timber.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Hunting grounds
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

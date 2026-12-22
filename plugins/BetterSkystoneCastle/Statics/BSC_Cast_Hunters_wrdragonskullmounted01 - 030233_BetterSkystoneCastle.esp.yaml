@@ -1,0 +1,27 @@
+FormKey: 030233:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrdragonskullmounted01
+ObjectBounds:
+  First: -92, -21, -246
+  Second: 92, 90, 119
+Model:
+  File: architecture\whiterun\wrclutter\wrdragonskullmounted01.nif
+  AlternateTextures:
+  - Name: Object01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRDragonSkullMounted01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRDragonSkullMounted01:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDragonSkullMounted01:17
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: WRDragonSkullMounted01:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: WRDragonSkullMounted01:22
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

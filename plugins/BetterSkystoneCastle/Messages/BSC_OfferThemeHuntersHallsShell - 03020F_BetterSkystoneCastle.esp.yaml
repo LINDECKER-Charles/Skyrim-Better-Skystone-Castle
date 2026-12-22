@@ -1,0 +1,25 @@
+FormKey: 03020F:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeHuntersHallsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Collection Hall, the crafting wing and the VIP Quarters in timber and carved stone.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Great lodges
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

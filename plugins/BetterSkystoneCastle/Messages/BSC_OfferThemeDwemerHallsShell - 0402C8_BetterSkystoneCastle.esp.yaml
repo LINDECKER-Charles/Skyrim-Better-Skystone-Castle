@@ -1,0 +1,25 @@
+FormKey: 0402C8:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerHallsShell
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Collection Hall, the crafting wing and the VIP Quarters plated in stone and brass.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Great works
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now
