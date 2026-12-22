@@ -1,0 +1,18 @@
+FormKey: 0302AF:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_armorsteelset01
+ObjectBounds:
+  First: -26, -20, -1
+  Second: 28, 15, 35
+Model:
+  File: lazz\loliceptresource\armor\armorsteelset01.nif
+  AlternateTextures:
+  - Name: CuirassSteelGO01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Glove01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Helmet01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

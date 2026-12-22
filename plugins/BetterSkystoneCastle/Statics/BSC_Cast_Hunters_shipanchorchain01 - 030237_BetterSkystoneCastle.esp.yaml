@@ -1,0 +1,12 @@
+FormKey: 030237:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_shipanchorchain01
+ObjectBounds:
+  First: -3, -4, -203
+  Second: 3, 4, 5
+Model:
+  File: dungeons\ship\questitems\shipanchorchain01.nif
+  AlternateTextures:
+  - Name: ShipAnchorChain01:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

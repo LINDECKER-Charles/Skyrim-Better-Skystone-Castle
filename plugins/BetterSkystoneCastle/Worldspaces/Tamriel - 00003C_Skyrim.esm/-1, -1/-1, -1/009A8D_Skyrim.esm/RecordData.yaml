@@ -1,0 +1,291 @@
+FormKey: 009A8D:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+Version2: 12
+SkyrimMajorRecordFlags:
+- Compressed
+Flags:
+- HasWater
+Grid:
+  Point: -4, -7
+  Flags: -1557622272
+OcclusionData: 0x03000000000000000000000000000000000000000000000000000000000000000000000000000000000080010000000000000001000900000000000000000000040000C1023F0020AEFFAF01D81B0000FCBF8219FC040000000000000000000000000000000000000000000000000000000000000000000000000000000000000E3238FFBC1F0000ACBFFEFFFEE30100BCEB6F00001000002CFF7F0000100C00FE27D70024F05DD02E3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000008001280000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+MaxHeightData:
+  Offset: -5504
+  HeightMap:
+  - [9, 8, 8, 9, 11, 11, 12, 12, 12, 12, 10, 10, 8, 6, 5, 5, 5, 5, 5, 4, 4, 4, 3, 8, 2, 2, 2, 2, 1, 1, 1, 0]
+  - [12, 10, 9, 10, 10, 12, 12, 12, 12, 12, 11, 10, 7, 7, 7, 7, 6, 6, 6, 5, 4, 4, 4, 3, 2, 2, 2, 11, 6, 6, 1, 1]
+  - [14, 13, 11, 11, 12, 12, 12, 13, 13, 14, 13, 12, 10, 9, 8, 7, 8, 8, 8, 7, 6, 6, 4, 3, 2, 2, 2, 11, 6, 6, 1, 1]
+  - [16, 14, 12, 12, 12, 13, 13, 14, 14, 15, 15, 15, 14, 9, 8, 8, 9, 10, 10, 9, 7, 7, 5, 4, 4, 4, 4, 5, 6, 6, 5, 4]
+  - [18, 17, 13, 12, 13, 14, 15, 15, 15, 15, 16, 17, 17, 11, 10, 9, 10, 11, 11, 10, 9, 8, 6, 6, 5, 6, 6, 6, 7, 8, 8, 7]
+  - [18, 18, 14, 12, 13, 14, 15, 15, 15, 15, 16, 17, 17, 17, 12, 11, 11, 11, 11, 10, 9, 8, 7, 7, 7, 6, 6, 9, 10, 10, 10, 10]
+  - [17, 17, 15, 13, 13, 13, 14, 15, 15, 15, 16, 16, 17, 17, 12, 12, 11, 11, 11, 10, 9, 8, 8, 9, 10, 10, 10, 11, 13, 14, 14, 14]
+  - [16, 16, 16, 14, 14, 14, 14, 15, 15, 15, 15, 16, 17, 17, 13, 13, 13, 13, 12, 12, 11, 11, 11, 11, 11, 12, 12, 13, 14, 14, 14, 14]
+  - [15, 16, 16, 15, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 14, 14, 15, 16, 16, 14, 14, 13, 12, 12, 12, 12, 13, 13, 13, 13, 12, 11]
+  - [15, 15, 15, 15, 14, 14, 14, 14, 14, 13, 13, 13, 13, 13, 14, 15, 16, 16, 16, 15, 14, 13, 12, 12, 12, 11, 11, 11, 11, 10, 10, 11]
+  - [15, 15, 16, 16, 15, 15, 14, 14, 14, 13, 13, 14, 14, 14, 14, 15, 15, 16, 16, 14, 13, 12, 12, 11, 10, 10, 10, 10, 10, 10, 9, 8]
+  - [17, 17, 17, 17, 18, 17, 17, 15, 14, 14, 13, 14, 14, 14, 14, 15, 15, 15, 15, 14, 12, 11, 11, 10, 10, 9, 9, 9, 9, 7, 6, 5]
+  - [19, 18, 18, 19, 19, 19, 18, 18, 16, 14, 14, 13, 13, 14, 14, 14, 14, 14, 13, 13, 11, 10, 10, 9, 8, 8, 8, 7, 7, 5, 4, 4]
+  - [22, 20, 19, 19, 19, 19, 18, 17, 15, 14, 13, 13, 13, 13, 13, 13, 13, 13, 12, 12, 10, 9, 8, 7, 7, 7, 6, 5, 5, 4, 4, 4]
+  - [25, 23, 20, 19, 19, 19, 18, 16, 15, 13, 13, 13, 12, 12, 12, 12, 12, 11, 11, 11, 9, 8, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3]
+  - [26, 24, 20, 19, 18, 18, 17, 15, 14, 13, 12, 12, 12, 11, 12, 12, 12, 10, 10, 10, 9, 7, 6, 5, 4, 4, 4, 4, 3, 3, 3, 2]
+  - [25, 23, 20, 18, 18, 16, 16, 14, 14, 13, 12, 11, 11, 11, 11, 11, 10, 9, 9, 8, 7, 7, 5, 4, 4, 4, 4, 3, 3, 3, 2, 2]
+  - [24, 20, 17, 17, 16, 15, 15, 14, 13, 12, 11, 11, 10, 10, 10, 10, 9, 8, 8, 7, 6, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2]
+  - [20, 17, 16, 15, 14, 14, 14, 12, 12, 11, 10, 10, 10, 10, 10, 8, 8, 7, 7, 6, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1]
+  - [19, 15, 15, 14, 13, 12, 12, 11, 11, 10, 9, 9, 9, 9, 9, 7, 6, 6, 5, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2]
+  - [17, 15, 14, 13, 12, 11, 11, 11, 11, 10, 9, 8, 8, 8, 7, 7, 6, 12, 4, 4, 3, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 1]
+  - [15, 14, 14, 13, 12, 11, 11, 11, 11, 10, 9, 7, 7, 7, 7, 6, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 3, 2, 1, 1, 1]
+  - [14, 14, 14, 13, 12, 11, 11, 11, 11, 9, 9, 7, 7, 7, 7, 6, 5, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0]
+  - [14, 14, 13, 13, 12, 11, 11, 11, 11, 10, 8, 7, 7, 7, 7, 6, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0]
+  - [14, 14, 13, 12, 11, 11, 11, 11, 10, 10, 7, 6, 7, 7, 7, 6, 4, 3, 3, 3, 3, 4, 4, 4, 4, 2, 2, 1, 0, 0, 0, 0]
+  - [14, 14, 13, 13, 11, 11, 11, 10, 10, 10, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 3, 3, 4, 4, 4, 2, 2, 1, 0, 0, 0, 0]
+  - [14, 14, 14, 13, 11, 11, 11, 11, 11, 9, 8, 6, 5, 5, 4, 4, 3, 3, 10, 3, 3, 3, 3, 4, 4, 2, 1, 1, 0, 0, 0, 0]
+  - [14, 14, 14, 13, 11, 11, 11, 11, 11, 9, 8, 7, 5, 11, 4, 3, 3, 3, 3, 3, 2, 2, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0]
+  - [14, 13, 13, 10, 10, 11, 11, 11, 11, 10, 8, 6, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0]
+  - [14, 13, 11, 10, 10, 10, 10, 10, 10, 10, 8, 6, 5, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+  - [13, 13, 11, 10, 9, 9, 9, 10, 10, 8, 7, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+  - [14, 13, 11, 9, 9, 9, 9, 8, 8, 8, 6, 6, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0, 0]
+WaterHeight: 3.4028235E+38
+Regions:
+- 0C5859:Skyrim.esm
+- 0CAD0A:Skyrim.esm
+- 0C5858:Skyrim.esm
+- 02E2CC:Skyrim.esm
+- 08EED7:Skyrim.esm
+- 046DAF:Skyrim.esm
+Location: 3EEDE2:SkystoneCastle.esp
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 02141A:BetterSkystoneCastle.esp
+  Base: 20B17F:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140D:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14108, -25501, -4766
+- MutagenObjectType: PlacedObject
+  FormKey: 02141B:BetterSkystoneCastle.esp
+  Base: 20B183:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140D:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14132.373, -25497.781, -4765.7554
+- MutagenObjectType: PlacedObject
+  FormKey: 02141C:BetterSkystoneCastle.esp
+  Base: 20B17D:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140D:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14119, -25944, -4766
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E3:SkystoneCastle.esp
+  Base: 07614B:Skyrim.esm
+  Scale: 0.31
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12815, -27063, -3996
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E4:SkystoneCastle.esp
+  Base: 0B8A62:Skyrim.esm
+  Scale: 0.4
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12823, -27038, -3996
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E5:SkystoneCastle.esp
+  Base: 0B8A62:Skyrim.esm
+  Scale: 0.4
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12820, -27095, -3996
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E6:SkystoneCastle.esp
+  Base: 0BB94B:Skyrim.esm
+  Scale: 0.6
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12807, -27098, -3989
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E7:SkystoneCastle.esp
+  Base: 0B8A66:Skyrim.esm
+  Scale: 0.48
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12804, -27047, -3996
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 1B99E8:SkystoneCastle.esp
+  Base: 0C8CFF:Skyrim.esm
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12815, -27045, -4083
+- MutagenObjectType: PlacedObject
+  FormKey: 25D46A:SkystoneCastle.esp
+  Base: 0BB94B:Skyrim.esm
+  Scale: 0.6
+  EnableParent:
+    Reference: 021408:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12807, -27002, -3989
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE0B:SkystoneCastle.esp
+  Base: 149F6A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14108, -25501, -4766
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE0D:SkystoneCastle.esp
+  Base: 149F6C:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14132.373, -25497.781, -4765.7554
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE0E:SkystoneCastle.esp
+  Base: 2E1922:SkystoneCastle.esp
+  EnableParent:
+    Reference: 0213FE:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14301, -25723, -4745
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE0F:SkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140C:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14300.679, -25744.174, -4745.0884
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE10:SkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140C:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14331, -25729, -4745
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE11:SkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 0213FE:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14351, -25721, -4745
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE12:SkystoneCastle.esp
+  Base: 144DED:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02140A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14119, -25944, -4766
+- MutagenObjectType: PlacedObject
+  FormKey: 43AE13:SkystoneCastle.esp
+  Base: 02FBB5:Skyrim.esm
+  EnableParent:
+    Reference: 0213FD:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14324, -25701, -4743
+    Rotation: 0, 0, 5.4977875
+- MutagenObjectType: PlacedObject
+  FormKey: 700E71:SkystoneCastle.esp
+  Base: 08F965:Skyrim.esm
+  EnableParent:
+    Reference: 021409:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13179, -27464, -4826
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 700E76:SkystoneCastle.esp
+  Base: 107A1D:Skyrim.esm
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13090, -27547, -4678
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 700E77:SkystoneCastle.esp
+  Base: 107A1E:Skyrim.esm
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13200, -27537, -4645
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 896CD3:SkystoneCastle.esp
+  Base: 896CD2:SkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -12443, -26471, -5189
+    Rotation: 0, 0, 5.4977875
+- MutagenObjectType: PlacedObject
+  FormKey: 89BDDA:SkystoneCastle.esp
+  Base: 89BDD5:SkystoneCastle.esp
+  Scale: 0.7
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13051, -26423, -4823
+- MutagenObjectType: PlacedObject
+  FormKey: 89BDDB:SkystoneCastle.esp
+  Base: 89BDD9:SkystoneCastle.esp
+  Scale: 0.6
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13104, -26468, -4820
+    Rotation: 0, 0, 6.021386
+- MutagenObjectType: PlacedObject
+  FormKey: 8C9776:SkystoneCastle.esp
+  Base: 89BDD5:SkystoneCastle.esp
+  Scale: 0.7
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14328, -24829, -5075
+- MutagenObjectType: PlacedObject
+  FormKey: 8C9777:SkystoneCastle.esp
+  Base: 89BDD8:SkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -14268, -24807, -5075
+MajorFlags:
+- 0x40000

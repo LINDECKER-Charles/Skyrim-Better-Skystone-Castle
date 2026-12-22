@@ -1,0 +1,9 @@
+FormKey: 000B91:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GroundWholeEastmarch
+ObjectBounds:
+  First: 324, -253, -2
+  Second: 861, 465, 969
+Model:
+  File: BSC\Sky\GroundWholeEastmarch.nif
+MaxAngle: 90
+Unused: 0x000000

@@ -61,10 +61,14 @@ room, so that the three cannot be mistaken for one another.
 | Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 62,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
-of the theme the castle follows: twenty stands, each with a sample of its element and a ledger.
+of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
+What is not bought yet stands there as see-through glass; what is bought, for real. The first twenty stands are booths around a desk, the
+last ten, built once the themes have thirty elements, are stages for what is larger: a corner of a room in its new walls, a model of the towers.
+Lecterns tell which stands are where.
 
 1. Activate a ledger: *Buy* pays and shows the element at once in every room it covers. *Try it for two hours* shows it as if it were bought,
-   for two hours of game time (about six minutes); a new trial replaces the old one, buying or switching ends it.
+   for two hours of game time (about six minutes); a new trial replaces the old one, buying or switching ends it. On trial, the pile of the
+   stand turns real too, and a lectern *On trial* stands in front of it.
 2. Activate the **lectern** near the door to switch theme: free, always allowed, even toward a theme with nothing bought. The castle then shows
    what is owned of that theme, and the showroom its catalogue.
 
@@ -82,8 +86,8 @@ Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not mean
   which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
   castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and
   *Take all merchants back* for one list.
-- **Castle Progress**, *Undress in the baths*: on by default; cleared, everyone keeps their clothes in the water, the player included. It is a
-  preference: *Start over* leaves it as it is.
+- **Castle Progress**, *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall. The
+  other people do not depend on it. It is a preference: *Start over* leaves it as it is.
 - **Castle Progress**, *Skystone Castle*: the purchase of the castle itself. Ticking it gives the key and the deed and removes the sign; clearing it takes
   both back from the player and puts the castle on sale again. Only at the gate, where the sign stands: it is greyed out elsewhere.
 - **Staff**: one box per person for hire. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels.
@@ -115,15 +119,21 @@ Every piece of decoration has exactly one *enable parent*, a marker:
 
 - a **layer** holds Lazz's pieces of one kind, style and zone (`BSC_Layer_<Kind>_<Style>_<Zone>`), and starts off;
 - a **fixture** holds the chandeliers, their glows or the lights of a zone (`BSC_Fixture_Built_<Zone>`, `BSC_Fixture_Common_<Zone>`,
-  `BSC_Lights_<Zone>`), and starts on;
+  `BSC_Lights_<Zone>`), the walls that some theme dresses again (`BSC_Shell_<Zone>`), or one thing alone that some element hides
+  (`BSC_Hidden_<Zone>_<FormID>`), and starts on;
 - the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
   light at the very same place;
-- the **set of a theme** holds its ledgers, samples and the dressing of the showroom.
+- the **set of a theme** holds its ledgers and the dressing of the showroom. The pile of an element follows the marker of that element, and
+  its glass a **glass marker** of its own (`BSC_Theme<Theme><Element>GlassMarker`), which starts off.
 
 The controller, `BSC_DecorThemesRef`, alone turns these markers on and off. It shows the set of the theme followed, the marker of each element
 of that theme that is owned or on trial, and the layers those elements carry; it hides the fixtures they replace and shows the others.
 Several elements, or several themes, share a layer without owning it: the controller works out each marker from scratch, turns off before it
 turns on, and keeps in the save what it applied last, so that it only touches what changes.
+
+The glass markers are the only ones it leaves alone. The marker of an element is also off while the castle follows another theme, so the
+opposite of it would show the glass of the three themes at once: `BSC_ShowroomRef` turns on the glass of what the theme followed still sells,
+when the player comes in, after each ledger, lectern and change made in the menu, and by looking every five seconds while he is there (a trial ends by itself).
 
 | Script | Role |
 |---|---|
@@ -135,6 +145,7 @@ turns on, and keeps in the save what it applied last, so that it only touches wh
 | [`BSC_ThemeShells`](../scripts/Source/BSC_ThemeShells.psc) | Tells the controller whether the walls that a theme dresses again stand, before the former ones go |
 | [`BSC_Atmosphere`](../scripts/Source/BSC_Atmosphere.psc), [`BSC_RoomAir`](../scripts/Source/BSC_RoomAir.psc), [`BSC_Air`](../scripts/Source/BSC_Air.psc), [`BSC_CellLight`](../scripts/Source/BSC_CellLight.psc) | Fog and light of the rooms: the quest that changes them around the player, what wakes with each room, one set of values, and the call to the Papyrus Extender |
 | [`BSC_ThemeStand`](../scripts/Source/BSC_ThemeStand.psc), [`BSC_ThemeSelector`](../scripts/Source/BSC_ThemeSelector.psc) | The ledger of an element in the showroom, and the lectern that switches theme |
+| [`BSC_Showroom`](../scripts/Source/BSC_Showroom.psc), [`BSC_ShowroomSign`](../scripts/Source/BSC_ShowroomSign.psc) | What the stands show as glass, where the sign of the trial stands, and the lecterns that are only read |
 | [`BSC_DecorKind`](../scripts/Source/BSC_DecorKind.psc), [`BSC_DecorStand`](../scripts/Source/BSC_DecorStand.psc) | Retired: empty, kept for the saves that still hold their instances |
 | [`BSC_WorksOffer`](../scripts/Source/BSC_WorksOffer.psc) | What the player activates: boards and contracts of the wing |
 | [`BSC_Works`](../scripts/Source/BSC_Works.psc), [`BSC_WorksLoader`](../scripts/Source/BSC_WorksLoader.psc) | The quest that lists every purchase. A loaded game applies them all; afterwards, only the ones that do not look as they should, the themes first |
@@ -155,11 +166,13 @@ plugin whose rooms have changed.
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves: a save keeps the list of `BSC_WorksQuest` as it was |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
+| `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
 | `BSC_LaterPurchases` (`0F000B`) | Sections added after the first saves, such as the Deep Armory (`0F0005`): a save keeps the lists of `BSC_Works` as they were. Looked up by FormID: never renumber them |
-| `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory` | Cells of the twenty stands, of the beds of the followers and of the Deep Armory |
+| `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory` | Cells of the stands, of the beds of the followers and of the Deep Armory |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
+| `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
 | `BSC_Shell_<Zone>`, `BSC_ThemeShell_<Theme>_<Zone>` | Markers of the walls of a zone: those of the castle, and their copies in a theme |
 | `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
 | `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellZones`, `BSC_ShellsOutside`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, the zone of each, those under the sky, and the switch (0) that puts the change off until the player is away (1) |
@@ -191,6 +204,10 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a
   piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations* in the configuration menu
   repairs a castle whose pieces disagree with their markers.
+- **Showroom, unverified in the engine**: about 100 pieces of glass load with the room before anything is bought (200 at most, the audit
+  counts them), each with one script and four native calls, as in the Collection Hall. How long the glass takes to come was not measured.
+  Without powerofthree's Papyrus Extender the piles stay in pale stone. A theme chosen in the configuration menu shows on the stands up to
+  five seconds after the menu closes.
 - A theme switch turns 100 to 300 markers on or off. If each call waits for a frame, it takes a few seconds, behind the loading sign.
 - **Loading sign, unverified in the engine**: how long a call takes, and so every duration above; whether a message shows over the black screen;
   whether the pieces are all there when the picture comes back (it waits half a second, plus a hundredth per change, three seconds at most);
@@ -206,6 +223,9 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   soul gems and an iron helmet) before updating: they are closed for good.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still
   need the key of the house, which comes with the castle.
+- The plugin also overrides the four cells that the castle stands on (`009A6B`, `009A6C`, `009A8C`, `009A8D`) as soon as something of ours stands there, with the
+  castle's own version of their music, region and location. A mod that changes one of these records and loads between the castle and this mod loses that
+  change; one that loads after this mod keeps it. What such a mod places, its ground and its navigation meshes are not touched in either case.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
 - The navigation meshes of the five rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory) are written by

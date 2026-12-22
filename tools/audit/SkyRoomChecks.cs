@@ -82,7 +82,7 @@ sealed class SkyRoomChecks
         foreach (var light in lights.Where(l => (plugins.Links.Resolve<ILightGetter>(l.Base.FormKey).Flags & Shadows) != 0))
             report.Problem($"{light} casts shadows: a room lit all at once cannot afford it");
 
-        // The Skyshard map of a patch lights its own crystals, and only once the room is lit: they start hidden, and their twins follow them.
+        // The Skyshard map of a patch lights its own crystals and holds, and only once the room is lit: they start hidden, and the rest follows them.
         var lighted = ShardLights().Select(k => room.FirstOrDefault(r => r.FormKey == k)).Where(r => r != null && StartsHidden(r)).ToList();
         var shown = lit.Concat(lighted).Concat(room.Where(r => lighted.Any(l => Follows(r, l.FormKey)))).ToHashSet();
         foreach (var piece in room.Where(r => Glows(r) && Over(box, r.Placement.Position)).Except(shown))
@@ -130,13 +130,19 @@ sealed class SkyRoomChecks
     static bool StartsHidden(IPlacedObjectGetter placed) =>
         (placed.MajorRecordFlagsRaw & (RecordChecks.PersistentFlag | Disabled)) == (RecordChecks.PersistentFlag | Disabled) && placed.EnableParent == null;
 
-    /// Entries of the BSC_<TAG>_Lights lists: what a Skyshard map lights by script.
-    IEnumerable<FormKey> ShardLights() =>
-        plugins.Ours.SelectMany(m => m.FormLists).Where(l => l.EditorID?.EndsWith("_Lights") == true).SelectMany(l => l.Items.Select(i => i.FormKey));
+    /// What a Skyshard map lights by script: the entries of the BSC_<TAG>_Lights lists, and both markers of those of the BSC_<TAG>_Zones lists.
+    IEnumerable<FormKey> ShardLights()
+    {
+        IEnumerable<FormKey> Entries(string end) => plugins.Ours.SelectMany(m => m.FormLists).Where(l => l.EditorID?.EndsWith(end) == true).SelectMany(l => l.Items.Select(i => i.FormKey));
+        var zones = Entries("_Zones").ToList();
+        return Entries("_Lights").Concat(zones).Concat(zones.Select(z => plugins.Links.TryResolve<IPlacedObjectGetter>(z, out var zone) ? zone.Script("BSC_SkyZone")?.One("WholeMarker") : null).OfType<FormKey>());
+    }
 
-    /// Something of ours that the player would see shine: our own models, those of the patches, and the effects.
+    /// Something of ours that the player would see shine: our own models, those of the patches, the landmarks and crystals that take the player
+    /// away, and the effects.
     bool Glows(IPlacedObjectGetter placed) =>
         plugins.Ours.Any(m => m.ModKey == placed.Base.FormKey.ModKey) && plugins.Links.TryResolve<IStaticGetter>(placed.Base.FormKey, out _)
+        || SkyTravelChecks.IsJourney(plugins, placed)
         || plugins.Links.TryResolve<IMoveableStaticGetter>(placed.Base.FormKey, out _);
 
     /// Above or below the box: the sky and the maps are over the room, not in it.

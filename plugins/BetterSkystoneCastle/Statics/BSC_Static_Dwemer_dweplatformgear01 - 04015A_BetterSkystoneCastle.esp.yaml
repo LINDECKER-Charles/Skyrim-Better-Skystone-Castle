@@ -1,5 +1,8 @@
 FormKey: 04015A:BetterSkystoneCastle.esp
 EditorID: BSC_Static_Dwemer_dweplatformgear01
+ObjectBounds:
+  First: -512, -512, -29
+  Second: 512, 512, 29
 Model:
   File: dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif
 Unused: 0x000000

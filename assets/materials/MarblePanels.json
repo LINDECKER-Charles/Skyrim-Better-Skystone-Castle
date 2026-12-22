@@ -1,0 +1,12 @@
+{
+  "colour": "Marble021/Marble021_2K-JPG_Color.jpg",
+  "normal": "Marble021/Marble021_2K-JPG_NormalDX.jpg",
+  "roughness": "Marble021/Marble021_2K-JPG_Roughness.jpg",
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "tint": [0.68, 0.65, 0.6],
+  "contrast": 1.8,
+  "tile": 256,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.4,
+  "pattern": {"map": "pictures/PatternPanels.png", "skin": "GoldWorn", "relief": 8, "repeat": 2}
+}

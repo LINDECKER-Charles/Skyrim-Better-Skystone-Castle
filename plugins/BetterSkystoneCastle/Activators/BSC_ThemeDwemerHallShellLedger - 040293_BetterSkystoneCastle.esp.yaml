@@ -1,0 +1,13 @@
+FormKey: 040293:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerHallShellLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Brass of the great hall
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

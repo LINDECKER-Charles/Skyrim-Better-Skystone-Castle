@@ -1,0 +1,12 @@
+FormKey: 0382C8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_sbannerlmid01
+ObjectBounds:
+  First: -26, -7, -87
+  Second: 77, 8, 113
+Model:
+  File: architecture\solitude\clutter\sbannerlmid01.nif
+  AlternateTextures:
+  - Name: SBannerlMid01:33
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -290,6 +290,8 @@ courtyard and the horizon.
 - *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
   until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
   and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
+- *One marker per thing hidden*: an element may also hide a fire or an emblem of the bare castle. The marker belongs to the thing, not to the
+  theme: a reference has a single enable parent, and two themes may hide the same one.
 - *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, about 135
   walls per theme. Copies stay persistent and drawn from afar where the originals are. The parent cell of a persistent piece of the world tells
   nothing of what is loaded, so the controller compares: a new wall is missed only where the former one, on the same spot, has its model. A player

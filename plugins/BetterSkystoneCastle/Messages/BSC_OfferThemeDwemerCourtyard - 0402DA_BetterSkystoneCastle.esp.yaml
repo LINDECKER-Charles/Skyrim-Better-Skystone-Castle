@@ -1,0 +1,25 @@
+FormKey: 0402DA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerCourtyard
+Description:
+  TargetLanguage: English
+  Value: >-
+    Machines, pipes and blue lamps in the courtyard and before the gate.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Court of engines
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

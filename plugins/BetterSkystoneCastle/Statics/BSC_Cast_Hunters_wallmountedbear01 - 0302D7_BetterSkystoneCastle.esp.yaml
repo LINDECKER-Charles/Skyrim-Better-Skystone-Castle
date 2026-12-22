@@ -1,0 +1,15 @@
+FormKey: 0302D7:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallmountedbear01
+ObjectBounds:
+  First: -33, -60, -43
+  Second: 33, 1, 43
+Model:
+  File: clutter\deadanimals\wallmountedbear01.nif
+  AlternateTextures:
+  - Name: Bear
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WallMountedBear01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

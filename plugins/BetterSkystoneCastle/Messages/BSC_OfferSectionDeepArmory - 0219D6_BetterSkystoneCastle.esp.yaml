@@ -1,0 +1,22 @@
+FormKey: 0219D6:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionDeepArmory
+Description:
+  TargetLanguage: English
+  Value: >-
+    Behind the armory a shaft goes down into the rock, three floors deep. The masons would line it with galleries, bridges and stairs, under a vault as high as a temple, with room for every weapon and every treasure I bring home.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Deep Armory
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

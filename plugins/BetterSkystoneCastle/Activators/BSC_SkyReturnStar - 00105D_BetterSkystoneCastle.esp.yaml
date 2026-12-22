@@ -1,0 +1,26 @@
+FormKey: 00105D:BetterSkystoneCastle.esp
+EditorID: BSC_SkyReturnStar
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyReturn
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Entrance
+      Object: 001009:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -62, -62, -90
+  Second: 62, 62, 1400
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+Model:
+  File: BSC\Sky\WayBack.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Return to

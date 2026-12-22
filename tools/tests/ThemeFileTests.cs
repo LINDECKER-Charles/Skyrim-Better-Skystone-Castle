@@ -146,6 +146,7 @@ public class ThemeFileTests
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"relight\": [{\"to\": \"same\", \"refs\": [\"1:A.esp\"], \"zones\": \"*\"}]}", "either")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"restyle\": [{\"kind\": \"Paintings\", \"zones\": \"*\"}]}", "restyle")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pending\": \" \"}", "empty pending")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"hides\": [\" \"]}", "an empty selector")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"zone\": \"Y\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": []}]}", "a reshell needs zones and palettes")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"]}]}", "there is no palette Brass")]

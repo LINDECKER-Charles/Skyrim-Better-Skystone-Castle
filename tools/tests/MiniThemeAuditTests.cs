@@ -660,8 +660,132 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_sample_that_follows_something_else()
     {
-        Follow(themes.Dragon.Sample, themes.Dragon.Marker);
-        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeHuntersDragonMarker rather than its showroom set");
+        Follow(themes.Dragon.Sample, themes.Court.Marker);
+        Finds($"{themes.Dragon.Sample}, of theme Hunters in the showroom, follows BSC_ThemeImperialCourtMarker rather than its showroom set or an element of the theme");
+    }
+
+    [Fact]
+    public void A_showroom_without_its_controller()
+    {
+        themes.Glazier.VirtualMachineAdapter = null;
+        Finds("0 references carry BSC_Showroom, not one");
+    }
+
+    [Fact]
+    public void A_controller_of_the_showroom_that_can_be_hidden()
+    {
+        Follow(themes.Glazier, themes.Hunters.Set);
+        Finds($"{themes.Glazier} must be persistent, always enabled and in the showroom");
+    }
+
+    [Fact]
+    public void A_stand_without_a_spot_for_the_sign_of_a_trial()
+    {
+        themes.Spots.Items.RemoveAt(1);
+        Finds("the sign of a trial has 1 spots in the showroom for 2 stands");
+    }
+
+    [Fact]
+    public void A_sign_of_a_trial_that_is_always_there()
+    {
+        themes.TrialSign.MajorRecordFlagsRaw = 0x400;
+        Finds("the sign of a trial must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_theme_without_a_list_of_its_glass()
+    {
+        themes.Casts.Items.RemoveAt(1);
+        Finds("the controller of the showroom lists the glass of 1 themes, not of 2");
+    }
+
+    [Fact]
+    public void An_element_without_its_glass_marker()
+    {
+        themes.List(themes.Casts.Items[0].FormKey).Items.RemoveAt(1);
+        Finds("theme Hunters has 1 glass markers for 2 elements");
+    }
+
+    [Fact]
+    public void Two_elements_with_one_glass_marker()
+    {
+        var list = themes.List(themes.Casts.Items[0].FormKey);
+        Fill(list, themes.Dragon.GlassMarker.FormKey, themes.Dragon.GlassMarker.FormKey);
+        Finds("two elements of theme Hunters share the glass marker BSC_ThemeHuntersDragonGlassMarker");
+    }
+
+    /// <summary>The glass of the three themes stands on the same stands: all of it starts off.</summary>
+    [Fact]
+    public void A_glass_marker_that_starts_on()
+    {
+        themes.Dragon.GlassMarker.MajorRecordFlagsRaw = 0x400;
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference of the showroom that starts disabled");
+    }
+
+    [Fact]
+    public void A_glass_marker_that_the_controller_of_the_themes_applies()
+    {
+        Add(themes.Markers, themes.Dragon.GlassMarker.FormKey);
+        Finds("the glass marker BSC_ThemeHuntersDragonGlassMarker of theme Hunters must be a persistent reference");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_that_stays_stone()
+    {
+        themes.Dragon.Glass[1].VirtualMachineAdapter = null;
+        Finds($"{themes.Dragon.Glass[1]} would stay stone");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_in_its_own_colours()
+    {
+        themes.Dragon.Glass[1].Base.SetTo(themes.Bones);
+        Finds($"{themes.Dragon.Glass[1]} does not wear BSC_CastStone from end to end");
+    }
+
+    [Fact]
+    public void A_piece_of_glass_without_its_real_piece()
+    {
+        themes.Dragon.Glass[1].Placement.Position += new P3Float(0, 5, 0);
+        Finds($"{themes.Dragon.Glass[1]} is glass of nothing");
+    }
+
+    [Fact]
+    public void A_poor_stand()
+    {
+        foreach (var piece in themes.Dragon.Glass.Skip(1)) themes.Remove(piece);
+        Finds("the stand of Hunters.Dragon looks empty: 4 pieces and 1 of glass");
+    }
+
+    [Fact]
+    public void A_piece_on_a_stand_that_the_player_could_use()
+    {
+        themes.Dragon.Pile[2].Base.SetTo(themes.Chair);
+        Finds($"{themes.Dragon.Pile[2]} is on the stand of Hunters.Dragon but its base is no static, light or tree");
+    }
+
+    [Fact]
+    public void Too_much_glass()
+    {
+        for (int i = 0; i <= StandChecks.MostGlass; i++) More(themes.Dragon.Glass[0], $"showroom:Dragon:more:{i}");
+        Finds($"theme Hunters has {StandChecks.MostGlass + 9} pieces of glass in the showroom, more than {StandChecks.MostGlass}");
+    }
+
+    [Fact]
+    public void Too_many_references_and_lights_in_the_showroom()
+    {
+        for (int i = 0; i <= StandChecks.MostLights; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:light:{i}").Base.SetTo(themes.WarmLight);
+        Finds($"theme Hunters has {StandChecks.MostLights + 1} lights in the showroom, more than {StandChecks.MostLights}");
+        for (int i = 0; i < StandChecks.MostReferences; i++) More(themes.Dragon.Pile[0], $"showroom:Dragon:more:{i}");
+        Finds("references in the showroom, more than 600");
+    }
+
+    PlacedObject More(PlacedObject piece, string key)
+    {
+        var more = themes.Place(themes.Showroom, themes.ThemeId("Hunters", key), piece.Base.FormKey, piece.Placement.Position);
+        more.EnableParent = piece.EnableParent.DeepCopy();
+        more.VirtualMachineAdapter = piece.VirtualMachineAdapter?.DeepCopy();
+        return more;
     }
 
     // ---- 12. Selector
@@ -987,6 +1111,72 @@ public class MiniThemeAuditTests
         Finds("0 references carry BSC_ThemeShells");
     }
 
+    // ---- What an element hides of the bare castle
+
+    [Fact]
+    public void A_thing_hidden_alone_has_no_problem()
+    {
+        themes.HideThing();
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_somebody_uses()
+    {
+        themes.HideThing(themes.Chair);
+        Finds("its base is no static, light or sound: somebody uses it");
+    }
+
+    /// <summary>A model that also makes walls may go only where nobody walks.</summary>
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(-400, false)]
+    public void A_hidden_floor_that_people_walk_on(float height, bool isWalked)
+    {
+        var floor = new Static(new FormKey(themes.Game.ModKey, 0x000A15), SkyrimRelease.SkyrimSE)
+        {
+            Model = new Model { File = @"Lazz\Castle\LA_Ceiling01SS.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, -10, 100, 100, 0),
+        };
+        themes.Game.Statics.Add(floor);
+        var thing = themes.HideThing(floor.FormKey).Thing;
+        var data = new NavigationMeshData();
+        foreach (var corner in new P3Float[] { new(-50, -50, height), new(50, -50, height), new(0, 50, height) }) data.Vertices.Add(thing.Placement.Position + corner);
+        data.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 2) });
+        themes.KeepOverride.NavigationMeshes.Add(new NavigationMesh(new FormKey(themes.Main.ModKey, 0x02F800), SkyrimRelease.SkyrimSE) { Data = data });
+        Assert.Equal(isWalked, themes.Problems().Any(p => p.Contains("goes with a theme, but people walk on it")));
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_nothing_hides()
+    {
+        var hidden = themes.HideThing();
+        themes.HallRug.Replaces.Items.RemoveAt(themes.HallRug.Replaces.Items.Count - 1);
+        Finds($"{hidden.Marker.EditorID} is replaced by no element");
+    }
+
+    [Fact]
+    public void Two_things_that_go_with_the_marker_of_one()
+    {
+        var hidden = themes.HideThing();
+        themes.Lazz(hidden.Thing.Base.FormKey, MiniThemeAudit.Throne + new P3Float(-900, 100, 0), hidden.Marker);
+        Finds($"{hidden.Marker.EditorID} has 2 followers, not the one thing it hides");
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_a_reference_names()
+    {
+        var hidden = themes.HideThing();
+        themes.WorksRug.LinkedReferences.Add(new LinkedReferences { Reference = hidden.Thing.FormKey.ToLink<IPlacedGetter>() });
+        Finds("goes with a theme, but something looks for it");
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_the_game_keeps_in_mind()
+    {
+        themes.HideThing().Thing.MajorRecordFlagsRaw |= 0x400;
+        Finds("goes with a theme, but something looks for it");
+    }
+
     [Fact]
     public void A_zone_that_the_script_would_not_pair()
     {
@@ -1001,7 +1191,7 @@ public class MiniThemeAuditTests
     public void Walls_outside_dressed_again_have_no_problem()
     {
         themes.DressOutside();
-        Assert.Empty(themes.Problems());
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
     }
 
     [Fact]
@@ -1015,6 +1205,23 @@ public class MiniThemeAuditTests
     public void A_copy_drawn_from_afar_whose_original_is_not()
     {
         themes.DressOutside().Court.Copy.MajorRecordFlagsRaw |= Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    /// <summary>As the castle has some: two walls on one spot, of which one is drawn from afar.</summary>
+    [Fact]
+    public void A_wall_that_stands_twice_needs_a_copy_seen_like_each()
+    {
+        var tower = themes.DressOutside().Tower;
+        var world = themes.Main.Worldspaces.Single().TopCell;
+        var near = tower.Wall.Duplicate(new FormKey(tower.Wall.FormKey.ModKey, 0x0FFF00));
+        var nearCopy = tower.Copy.Duplicate(new FormKey(themes.Main.ModKey, 0x030F02));
+        near.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        nearCopy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        world.Persistent.Add(near);
+        world.Persistent.Add(nearCopy);
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("is not seen from as far as"));
+        nearCopy.MajorRecordFlagsRaw |= Exterior.FullLod;
         Finds("is not seen from as far as");
     }
 
