@@ -22,6 +22,7 @@
   "meshes\\bsc\\imperial\\divinestendarr.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\imperial\\divinezenithar.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\imperial\\drapenarrow.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\imperial\\drapenarrowgreen.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\imperial\\drapetall.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\imperial\\drapewide.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\imperial\\glassroof.nif": { "mount": "Room" },
