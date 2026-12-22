@@ -267,7 +267,7 @@
         "wrcitywall01plaster": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
         "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
         "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dwestonefloor02": "BSC\\PavingDark.dds",
+        "dwestonefloor02": "BSC\\PlatesDark.dds",
         "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
         "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
         "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
@@ -316,12 +316,12 @@
     },
     "GuardHouse": {
       "*": {
-        "dwestonefloor04": "BSC\\PavingDark.dds",
+        "dwestonefloor04": "BSC\\PlatesDark.dds",
         "dwestonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
         "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
         "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dwestonefloor02": "BSC\\PavingDark.dds",
-        "dwestonestairs01": "BSC\\PavingDark.dds"
+        "dwestonefloor02": "BSC\\PlatesDark.dds",
+        "dwestonestairs01": "BSC\\PlatesDark.dds"
       }
     },
     "Stables": {
@@ -354,10 +354,10 @@
     },
     "CraftingWing": {
       "*": {
-        "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
+        "dfloor02": "BSC\\DwemerOnyx.dds",
         "dceiling": "BSC\\BrassPlates.dds",
         "dstonewall01": "BSC\\PlatesVerdigris.dds",
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
+        "dfloor01": "BSC\\PavingDark.dds",
         "dtrim02": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
         "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
         "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
@@ -401,7 +401,7 @@
         "dwestonefloor02": "BSC\\DwemerOnyx.dds",
         "dwestoneblocks03": "BSC\\BrassPlates.dds",
         "dwestoneborders03": "BSC\\BrassPlates.dds",
-        "dwestonefloor04": "BSC\\PavingDark.dds"
+        "dwestonefloor04": "BSC\\PlatesDark.dds"
       }
     }
   },
@@ -839,10 +839,9 @@
         {"key": "reach3", "base": "0CACD9:Skyrim.esm", "at": [-1779, 8898, -399], "turn": [0, 0, 130], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
         {"key": "reach4", "base": "0CACDD:Skyrim.esm", "at": [-2990, 8300, -545], "turn": [0, 0, 30], "scale": 1.1, "cell": "00SkystoneUnderkeep"},
         {"key": "reach5", "base": "0CACD9:Skyrim.esm", "at": [-1880, 7626, -399], "turn": [0, 0, 300], "scale": 1, "cell": "00SkystoneUnderkeep"},
-        {"key": "reach6", "base": "0CACE8:Skyrim.esm", "at": [-2644, 8537, -313], "turn": [0, 0, 140], "scale": 0.7, "cell": "00SkystoneUnderkeep"},
-        {"key": "reach7", "base": "0CE0CD:Skyrim.esm", "at": [-1697, 8233, -372], "turn": [0, 0, 40], "scale": 1.1, "cell": "00SkystoneUnderkeep"},
-        {"key": "reach8", "base": "0CE0D7:Skyrim.esm", "at": [-2072, 8714, -341], "turn": [0, 0, 120], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
-        {"key": "reach9", "base": "0CE0C0:Skyrim.esm", "at": [-1627, 8474, -385], "turn": [0, 0, 0], "scale": 0.8, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach6", "base": "0CE0CD:Skyrim.esm", "at": [-1697, 8233, -372], "turn": [0, 0, 40], "scale": 1.1, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach7", "base": "0CE0D7:Skyrim.esm", "at": [-2072, 8714, -341], "turn": [0, 0, 120], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
+        {"key": "reach8", "base": "0CE0C0:Skyrim.esm", "at": [-1627, 8474, -385], "turn": [0, 0, 0], "scale": 0.8, "cell": "00SkystoneUnderkeep"},
         {"key": "fern0", "base": "landscape\\plants\\blackreachfern02.nif", "at": [-1671, 8704, -363], "turn": [0, 0, 60], "scale": 1, "cell": "00SkystoneUnderkeep"},
         {"key": "fern1", "base": "landscape\\plants\\blackreachfern02.nif", "at": [-1949, 8334, -378], "turn": [0, 0, 200], "scale": 1, "cell": "00SkystoneUnderkeep"},
         {"key": "reachShards", "base": "055F7A:Skyrim.esm", "at": [-3080, 8430, -548], "turn": [0, 0, 0], "scale": 0.9, "cell": "00SkystoneUnderkeep"},
@@ -988,7 +987,7 @@
       "key": "ChambersShell",
       "title": "Hull of the Chambers",
       "price": 5000,
-      "text": "Private chambers lined like the hull of a vessel, and a boiler room for the company.",
+      "text": "Private chambers lined like the hull of a vessel, and hot mains along the hall of the company.",
       "reshell": [
         {"zones": ["PrivateChambers"], "palettes": ["PrivateChambers"]},
         {"zones": ["CompanyHall"], "palettes": ["CompanyHall"]}
@@ -1092,14 +1091,6 @@
         {"zones": ["VipQuarters"], "palettes": ["VipQuarters"]}
       ],
       "pieces": [
-        {"key": "portN0", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [7168, 8924, 300], "turn": [0, 0, 0], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portS0", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [7168, 7972, 300], "turn": [0, 0, 180], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portN1", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [7680, 8924, 300], "turn": [0, 0, 0], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portS1", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [7680, 7972, 300], "turn": [0, 0, 180], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portN2", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [8704, 8924, 300], "turn": [0, 0, 0], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portS2", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [8704, 7972, 300], "turn": [0, 0, 180], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portN3", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [9216, 8924, 300], "turn": [0, 0, 0], "scale": 1.4, "cell": "BSC_VipQuarters"},
-        {"key": "portS3", "base": "BSC\\Dwemer\\LensLamp.nif", "at": [9216, 7972, 300], "turn": [0, 0, 180], "scale": 1.4, "cell": "BSC_VipQuarters"},
         {"key": "glowPortsW", "base": "0B9F27:Skyrim.esm", "at": [7160, 8448, 330], "radius": 364, "cell": "BSC_VipQuarters"},
         {"key": "glowPortsE", "base": "0B9F27:Skyrim.esm", "at": [9220, 8448, 330], "radius": 364, "cell": "BSC_VipQuarters"},
         {"key": "hallDlc2dweclutterbrazierped010", "cell": "BSC_CollectionHall", "base": "020FDD:Dragonborn.esm", "at": [7048, 8448, 8192], "turn": [0, 0, 0], "scale": 0.9},
