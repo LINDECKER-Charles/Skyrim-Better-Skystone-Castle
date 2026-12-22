@@ -300,6 +300,22 @@ public class AuditTests
     }
 
     [Fact]
+    public void More_shapes_to_hide_than_a_script_array_holds()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", Enumerable.Repeat(castle.Base("BSC_DUCK_Spot").FormKey, 129)),
+            Scripts.Of("Shapes", Enumerable.Range(0, 129).Select(i => $"Glow:{i}")));
+        Finds("has 129 entries: a Papyrus array holds 128");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_a_name()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "" }));
+        Finds("hides a shape without a name");
+    }
+
+    [Fact]
     public void Shapes_to_hide_of_something_that_is_not_an_empty_place()
     {
         castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
