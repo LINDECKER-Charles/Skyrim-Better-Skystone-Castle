@@ -44,12 +44,12 @@ sealed class UniquePacker
 
         public bool Names(Lot lot) => given.Holds?.Contains(lot.Pieces[0].Item.Key) == true;
 
-        /// <summary>0 for what was made for this lot, 1 for what asks for nothing, 2 for what waits for something else.</summary>
+        /// <summary>The lowest is the best: what was made for this lot, then what asks for nothing, then what waits for something else. Each time, the things of a guild go to its
+        /// own places first, and the others elsewhere.</summary>
         public int Rank(Lot lot)
         {
-            bool guild = given.Key.StartsWith(Guild + ":", StringComparison.Ordinal);
-            if (given.Holds is not { Length: > 0 }) return guild ? lot.Is(Guild) ? 0 : 2 : 1;
-            return !given.Holds.Any(lot.Is) ? 2 : guild && !lot.Is(Guild) ? 1 : 0;
+            int wanted = given.Holds is not { Length: > 0 } ? 1 : given.Holds.Any(lot.Is) ? 0 : 2;
+            return 2 * wanted + (given.Key.StartsWith(Guild + ":", StringComparison.Ordinal) == lot.Is(Guild) ? 0 : 1);
         }
     }
 
@@ -76,8 +76,8 @@ sealed class UniquePacker
     /// <param name="Left">What no bay has room for.</param>
     public sealed record Result(IReadOnlyList<Placed> Placed, IReadOnlyList<Lot> Left);
 
-    /// <summary>Share of a row that things may take: as little as is enough, so that no bay is crammed while the next one is empty.</summary>
-    static readonly float[] Loads = [.3f, .4f, .5f, .6f, .7f, .8f, .9f, 1];
+    /// <summary>Share of a row, and of a bay, that things may take: as little as is enough, so that no bay is crammed while the next one is empty.</summary>
+    static readonly float[] Loads = [.2f, .25f, .3f, .35f, .4f, .45f, .5f, .55f, .6f, .65f, .7f, .75f, .8f, .85f, .9f, 1];
 
     readonly List<Placed> placed = [];
     readonly List<Lot> left = [];
@@ -170,7 +170,8 @@ sealed class UniquePacker
         public Bay Bay { get; } = bay;
         bool Hangs => Bay.Kind == Wall;
         float Start => Hangs ? Bay.From : 0;
-        float Room => (Hangs ? Bay.High : Bay.Deep) - rows.Sum(r => r.Across + RowGap);
+        float Whole => Hangs ? Bay.High : Bay.Deep;
+        float Used => rows.Sum(r => r.Across + RowGap);
 
         Vector3 SizeOf(Lot lot) => BoxOf(lot.In(Hangs ? Hold.Hangs : Hold.Lies)) is var (low, high) ? high - low : default;
 
@@ -184,7 +185,8 @@ sealed class UniquePacker
             var row = rows.FirstOrDefault(r => across <= r.Across && across >= r.Across * 0.6f && r.Along + Gap + along <= Bay.Wide * load);
             if (row == null)
             {
-                if (across > Room || Bay.Kind == Shelf && rows.Count > 0) return false;
+                // The first row takes what it needs.
+                if (across + Used > Whole * (rows.Count == 0 ? 1 : load) || Bay.Kind == Shelf && rows.Count > 0) return false;
                 rows.Add(row = new() { Across = across, Along = -Gap });
             }
             row.Along += Gap + along;
@@ -196,7 +198,7 @@ sealed class UniquePacker
         {
             if (rows.Count == 0) yield break;
             // What is left goes evenly between the rows, above and below.
-            float free = (Room + RowGap * rows.Count) / (rows.Count + 1), at = Start + free;
+            float free = (Whole - rows.Sum(r => r.Across)) / (rows.Count + 1), at = Start + free;
             // On a table, the tall ones stand behind.
             foreach (var row in Hangs ? rows : rows.OrderByDescending(r => r.Lots.Max(l => SizeOf(l).Z)).ToList())
             {
