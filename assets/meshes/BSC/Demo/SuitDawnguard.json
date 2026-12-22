@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "dlc01/armor/dawnguard/dawnguardboots1m_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.3},
-    {"mesh": "dlc01/armor/dawnguard/dawnguardgloves1m_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.09},
-    {"mesh": "dlc01/armor/dawnguard/dawnguardbody1m_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.1},
-    {"mesh": "dlc01/armor/dawnguard/dawnguardhelmetfull_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.24}
-  ]
-}

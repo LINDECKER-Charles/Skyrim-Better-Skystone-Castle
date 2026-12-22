@@ -68,7 +68,7 @@ EndFunction
 
 Bool Function IsBuilt()
 	BSC_DeepArmory Armory = BSC_DeepArmory.Get()
-	Return Armory && Armory.IsOwned()
+	Return Armory && Armory.IsOwned() && Vaults().GetSize() > 0
 EndFunction
 
 Bool Function IsWaiting()
