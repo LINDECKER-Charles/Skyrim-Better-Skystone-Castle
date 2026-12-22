@@ -8,6 +8,7 @@
     "Gold": {"diffuse": "clutter\\gold01.dds", "normal": "clutter\\gold01_n.dds"},
     "GoldPolished": {"diffuse": "BSC\\GoldPolished.dds", "normal": "BSC\\GoldPolished_n.dds", "environment": "cubemaps\\bronze_e.dds", "mask": "BSC\\GoldPolished_m.dds"},
     "GoldenTrim": {"diffuse": "dungeons\\ships\\shipgoldenmetal01.dds", "normal": "dungeons\\ships\\shipgoldenmetal01_n.dds"},
+    "ImperialGold": {"diffuse": "BSC\\ImperialGold.dds", "normal": "BSC\\ImperialGold_n.dds"},
     "Ivory": {"diffuse": "clutter\\ivory01.dds", "normal": "clutter\\ivory01_n.dds"},
     "Knotwork": {"diffuse": "clutter\\scrollworktrim02.dds", "normal": "clutter\\scrollworktrim02_n.dds"},
     "Leather": {"diffuse": "clutter\\common\\leatherstrips01.dds", "normal": "clutter\\common\\leatherstrips01_n.dds"},
@@ -24,7 +25,9 @@
     "00C86B:Dawnguard.esm": ["SEAurielSunPedestal01:1", "SEAurielSunPedestal01:5", "SEAurielSunPedestal01:16"],
     "0169DB:Dawnguard.esm": ["StaueOfAuriel:0"],
     "012DBF:Dawnguard.esm": ["Object01:7", "Object01:8", "SERuinsChandelier01:5", "SERuinsChandelier01:6", "SERuinsChandelier01:7", "SERuinsChandelier01:16"],
-    "052B4F:Skyrim.esm": ["DwePlatMid01:11"]
+    "052B4F:Skyrim.esm": ["DwePlatMid01:11"],
+    "0CE026:Skyrim.esm": ["ImpCandelabraCandle02:7", "ImpCandelabraCandle02:8", "ImpCandelabraCandle02:10", "ImpCandelabraCandle02:11"],
+    "05D6EA:Skyrim.esm": ["WallSconce02CandleOn01:7", "WallSconce02CandleOn01:8", "WallSconce02CandleOn01:11"]
   },
   "statics": [
     {"key": "Pedestal01Bare", "id": "0F0100", "like": "00A8F0:HearthFires.esm", "skins": ["GoldenTrim", "Ivory", "Marble", "Onyx", "Ivory"]},
@@ -40,7 +43,9 @@
     {"key": "GoldenAuriel", "id": "0F0112", "like": "0169DB:Dawnguard.esm", "skins": ["Gold"]},
     {"key": "GoldenChandelier", "id": "0F0113", "like": "012DBF:Dawnguard.esm", "skins": [null, null, "GoldPolished", "GoldPolished", null, "GoldPolished"]},
     {"key": "BrassPlate", "id": "0F0114", "like": "052B4F:Skyrim.esm", "skins": ["BrassSheet"]},
-    {"key": "DockingArch", "id": "0F0115", "like": "023635:Skyrim.esm"}
+    {"key": "DockingArch", "id": "0F0115", "like": "023635:Skyrim.esm"},
+    {"key": "GiltCandelabra", "id": "0F0116", "like": "0CE026:Skyrim.esm", "skins": [null, null, null, "ImperialGold"]},
+    {"key": "GiltSconce", "id": "0F0117", "like": "05D6EA:Skyrim.esm", "skins": [null, null, "ImperialGold"]}
   ],
   "lights": [
     {"key": "ChandelierHunters", "id": "0F0120", "like": "03611F:Skyrim.esm", "color": [255, 182, 112], "fade": 2.55},
@@ -59,6 +64,7 @@
     {"key": "SunDwemer", "id": "0F0145", "like": "0B9F27:Skyrim.esm", "color": [255, 170, 80], "fade": 5},
     {"key": "TorchDwemer", "id": "0F0146", "like": "0B9F27:Skyrim.esm", "color": [255, 176, 92], "fade": 1.4},
     {"key": "TorchCyanDwemer", "id": "0F0147", "like": "0B9F27:Skyrim.esm", "color": [70, 225, 235], "fade": 1.4},
-    {"key": "TorchEmberDwemer", "id": "0F0148", "like": "0B9F27:Skyrim.esm", "color": [255, 145, 65], "fade": 1.5}
+    {"key": "TorchEmberDwemer", "id": "0F0148", "like": "0B9F27:Skyrim.esm", "color": [255, 145, 65], "fade": 1.5},
+    {"key": "CourtImperial", "id": "0F0149", "like": "0B9F27:Skyrim.esm", "color": [255, 206, 138], "fade": 2.6}
   ]
 }
