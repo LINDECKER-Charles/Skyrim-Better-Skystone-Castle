@@ -127,6 +127,15 @@ public class PileMakerTests
         Assert.Empty(new PlacementCheck([.. Around(stand), PieceOf(lamp)], Models.Reviews).Problems());
     }
 
+    /// <summary>The ribs of a dragon, reviewed as a piece of a room: a booth has no corner to build with them.</summary>
+    [Fact]
+    public void Architecture_stands_in_a_booth_too()
+    {
+        var made = Fill(12, Source(Pillar, 4));
+        Assert.True(made.Count >= PileMaker.Poor);
+        Assert.Empty(new PlacementCheck([.. Around(Room.Stands[11]), .. made.Select(PieceOf)], Models.Reviews).Problems());
+    }
+
     /// <summary>It stays, for the check of the scenery to ask for its line: leaving it out would hide what is missing.</summary>
     [Fact]
     public void A_sample_that_nobody_has_looked_at_stays()
@@ -146,6 +155,8 @@ public class PileMakerTests
         var smoke = On(28);
         Assert.True(smoke.Fill([Source(Tower, 9)], [Source(Lamp), Source(Statue)]).Count >= PileMaker.Poor);
         Assert.True(smoke.HasBorrowed);
+        // A theme may have a single lamp to lend: glass needs three pieces all the same.
+        Assert.True(On(28).Fill([Source(Tower, 9)], [Source(Lamp)]).Count(p => p.Source.Model == Lamp) >= 3);
         var solid = On(28);
         Assert.DoesNotContain(solid.Fill([Source(Tower, 9), Source(Statue, 4)], [Source(Lamp)]), p => p.Source.Model == Lamp);
         var unseen = On(28);
