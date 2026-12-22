@@ -31,6 +31,9 @@ Event OnActivate(ObjectReference akActionRef)
 EndEvent
 
 Function Refresh()
+	If BSC_SkyRoom.IsDark(Self)
+		Return
+	EndIf
 	Bool Preview = BSC_Hall.IsPreviewing()
 	If Preview != Previewing
 		Previewing = Preview
@@ -66,5 +69,27 @@ Function RelightAll()
 		Else
 			Crystal.DisableNoWait(True)
 		EndIf
+	EndWhile
+EndFunction
+
+; Called by the Skyshard Observatory when the player walks in, and when the room goes dark again.
+Function Light(Bool abLit)
+	If abLit
+		Previewing = BSC_Hall.IsPreviewing()
+		RelightAll()
+		Handled = AbsorbedShards.GetSize()
+	Else
+		; The next Refresh relights everything: the preview may change while the room is dark.
+		Previewing = False
+		Handled = 0
+		DarkenAll()
+	EndIf
+EndFunction
+
+Function DarkenAll()
+	Int Index = Lights.GetSize()
+	While Index > 0
+		Index -= 1
+		(Lights.GetAt(Index) as ObjectReference).DisableNoWait(True)
 	EndWhile
 EndFunction
