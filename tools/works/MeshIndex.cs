@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Installs;
 
 namespace CastleWorks;
 
-/// <summary>The models that a theme may name by path: those of the archives and loose files of some folders.</summary>
+/// <summary>The models and textures that a theme may name by path: those of the archives and loose files of some folders.</summary>
 sealed class MeshIndex
 {
     readonly HashSet<string> archived = new(StringComparer.OrdinalIgnoreCase);
@@ -17,7 +17,7 @@ sealed class MeshIndex
             foreach (var file in Archive.CreateReader(GameRelease.SkyrimSE, archive).Files)
             {
                 string path = file.Path.Replace('/', '\\');
-                if (path.StartsWith(@"meshes\", StringComparison.OrdinalIgnoreCase)) archived.Add(path);
+                if (IsRooted(path)) archived.Add(path);
             }
     }
 
@@ -38,11 +38,13 @@ sealed class MeshIndex
         return model => index.Value(model);
     }
 
-    /// <param name="model">Under meshes, with or without that folder in front.</param>
+    static bool IsRooted(string path) => path.StartsWith(@"meshes\", StringComparison.OrdinalIgnoreCase) || path.StartsWith(@"textures\", StringComparison.OrdinalIgnoreCase);
+
+    /// <param name="model">Under meshes, with or without that folder in front. Under textures, always with it.</param>
     public bool Has(string model)
     {
         string path = model.Replace('/', '\\');
-        if (!path.StartsWith(@"meshes\", StringComparison.OrdinalIgnoreCase)) path = @"meshes\" + path;
+        if (!IsRooted(path)) path = @"meshes\" + path;
         return archived.Contains(path) || folders.Any(f => File.Exists(Path.Combine(f, path)));
     }
 }
