@@ -61,6 +61,8 @@
   "meshes\\bsc\\containers\\tomesrestoration.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\containers\\tools.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\containers\\twohanded.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\seals\\endcapseal.nif": { "mount": "Room" },
+  "meshes\\bsc\\sky\\mapplane.nif": { "mount": "Free" },
   "meshes\\clutter\\barset\\barleft01.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\barset\\barright01.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\barset\\barstraight01.nif": { "mount": "Stands", "front": "-X" },

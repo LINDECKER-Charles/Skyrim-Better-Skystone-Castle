@@ -31,6 +31,8 @@ sealed class GameFiles
         return loose == null ? null : File.ReadAllBytes(loose);
     }
 
+    public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path)));
+
     /// <summary>Path of a model as records write it, completed and in lower case.</summary>
     public static string ModelPath(string model)
     {
