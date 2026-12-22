@@ -37,7 +37,7 @@ in advance and disabled until its item is in the chest.
 The cast ([`BSC_CollectionSpot`](../../scripts/Source/BSC_CollectionSpot.psc)) has the piece as its enable parent, with the
 opposite state: the game itself shows one or the other, and no script has to keep them in step. It uses the mesh of the item with
 other textures (`BSC_CastStone`, `BSC_CastDark`: base game textures; `BSC_CastClear`: `textures\BSC\Clear.dds`, fully transparent,
-generated at build time): no file of the original mod is copied. Glass stays glass, leaves and glows are hidden. Each texture names a
+generated at build time): no file of the original mod is copied. Glass stays glass, leaves and glows are hidden; with Papyrus Extender the glows turn to glass with the rest. Each texture names a
 shape of the model and gives its number in the order of the Creation Kit, which `tools/scenery.ps1 -Textures` checks.
 
 A texture cannot make a mesh see-through: [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc) copies the material of a glass template,

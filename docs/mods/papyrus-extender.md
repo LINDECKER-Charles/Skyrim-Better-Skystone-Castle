@@ -34,8 +34,8 @@ Read in its source (`src/Papyrus/Util/Graphics/ActorGraphics.cpp`, `SetShaderTyp
   have no alpha property at all, some are alpha-tested with a threshold above 42 % (every golden egg), a few are blended. Whether material
   alpha alone makes a shape without alpha property see-through is not known: to check in game.
 - The shader flags of the template replace those of the shape: a double-sided shape becomes single-sided, depth writing is turned on,
-  model-space normals are dropped. Among the shapes that the former stone filter turned to glass (2026-12-22): 370 double-sided in 222
-  casts, 29 with model-space normals; the empty filter adds more.
+  model-space normals are dropped. Among the shapes that the former stone filter turned to glass, a diagnosis counted 370 double-sided in
+  222 casts and 29 with model-space normals (2026-12-22, not recounted); the empty filter adds more.
   A template of our own (double-sided, no depth writing) would fix it; it waits for an in-game look.
 - `Clutter\Ingredients\IceWraithTeeth.nif` (one shape, no animation, 60 %), the replacement template if the wayshrine water does not
   work, would only change the material alpha, not the blending.
@@ -55,18 +55,19 @@ retexture of the soul gem can leave an original texture showing. Trade-offs:
 - shapes that the casts meant to keep as they were (glass globes, beards, blended gem tops) turn to glass as well; so do the additive
   glows that `BSC_CastDark` puts out, with their additive blending kept;
 - shapes with an effect shader (embers, glows of some daggers and pipes) stay as they are;
-- 28 shapes without vertex normals, all in More Colorful Collectibles (soil of the jars, fish of the carousels), keep the texture of
+- 28 shapes without vertex normals (count of the same diagnosis), all in More Colorful Collectibles (soil of the jars, fish of the carousels), keep the texture of
   `BSC_CastStone`.
 
 ### Texture replacers and mesh replacers
 
 - `BSC_CastStone` wears a base game texture, `clutter\soulgem\soulgemcommon.dds`. A soul gem retexture replaces it: with
-  MultiLayer Parallax Soul Gems SSE it is brown with see-through patches (its file measured on 2026-12-22: DXT5 with an alpha channel).
+  MultiLayer Parallax Soul Gems SSE it is brown with see-through patches (its file read by a diagnosis on 2026-12-22: DXT5 with an
+  alpha channel; ?: not rechecked).
   This is what shows without the extender, and on the shapes without normals.
 - The alternate textures of a cast name the shapes of the model that the collection mod ships, numbered as the Creation Kit numbers them
   (`tools/scenery.ps1 -Textures` checks it, see [scenery](../../tools/scenery/README.md#alternate-textures)). A mesh replacer in the
   load order has other shapes, or the same ones in another order: the entries then miss their shape, and a `BSC_CastClear` entry can hide
-  the wrong one. Seen in the files of these mods on 2026-12-22: Immersive Jewelry SSE (loose gems), TMD Jars of Skyrim (five jars of
+  the wrong one. Found in the files of these mods by a diagnosis on 2026-12-22 (?: not rechecked): Immersive Jewelry SSE (loose gems), TMD Jars of Skyrim (five jars of
   Skyrim's Unique Treasures), Legacy of the Dragonborn (gem meshes in its archive). With the extender only the cleared shapes are
   concerned; without it, the original textures of the replaced meshes show.
 
