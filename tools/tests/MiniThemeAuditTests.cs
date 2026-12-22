@@ -1241,6 +1241,20 @@ public class MiniThemeAuditTests
         Finds("is no mere wall");
     }
 
+    /// <summary>In the castle's own plugin or in ours: a button that opens a wall, a list that a script reads.</summary>
+    [Fact]
+    public void A_wall_outside_that_something_looks_for()
+    {
+        var (tower, court) = themes.DressOutside();
+        var link = new LinkedReferences();
+        link.Reference.SetTo(tower.Wall.FormKey);
+        court.Copy.LinkedReferences.Add(link);
+        Finds($"names the wall {tower.Wall.FormKey}");
+        court.Copy.LinkedReferences.Clear();
+        Fill(themes.HallRug.Carries, court.Wall.FormKey);
+        Finds($"names the wall {court.Wall.FormKey}");
+    }
+
     [Fact]
     public void A_tower_that_the_controller_does_not_know()
     {
