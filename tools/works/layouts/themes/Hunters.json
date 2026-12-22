@@ -321,6 +321,25 @@
         "dstonewall01": "architecture\\whiterun\\wrwoodbranchwall01.dds",
         "dtrim02": "BSC\\HuntersTimber.dds"
       }
+    },
+    "Outside": {
+      "*": {
+        "dstonewall01": "BSC\\PlanksDark.dds",
+        "dlc2rrbulwark01": "BSC\\WoodRiveted.dds",
+        "dlc2rrbulwark03": "BSC\\HuntersTimber.dds",
+        "dlc2rrbulwarkfloor01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
+        "dfloor01": "BSC\\HuntersSlate.dds",
+        "dfloor02": "BSC\\WoodRiveted.dds",
+        "dceiling": "BSC\\RoofSlate.dds",
+        "dtrim02": "BSC\\HuntersTimber.dds"
+      },
+      "dungeons\\dwemer\\clutter\\*": {
+        "dwestonewall01": "BSC\\PlanksDark.dds",
+        "dwestonefloor02": "BSC\\WoodRiveted.dds",
+        "dwestoneblocks03": "BSC\\HuntersSlate.dds",
+        "dwestoneborders03": "BSC\\HuntersTimber.dds",
+        "dwestonefloor04": "BSC\\RoofSlate.dds"
+      }
     }
   },
   "dressing": [
@@ -1400,7 +1419,8 @@
       ],
       "sample": [
         {"key": "crown", "base": "BSC\\Hunters\\TowerCrown.nif", "at": [0, -130, 0], "scale": 0.12}
-      ]
+      ],
+      "facade": {"palettes": ["Outside"], "note": "palisade for the rampart, tarred planks for the towers, slate on the roofs"}
     }
   ]
 }
