@@ -303,8 +303,9 @@ sealed class CastleDecorWriter
         Console.WriteLine($"castle walls: {found.Count} that a theme may dress again; {changedByHand} already follow a marker or were changed by hand, and keep their look");
         return found;
 
+        // By the plugin, not by the cache: it was made before the rooms of this mod wrote the statics of their own models.
         IStaticGetter StaticOf(IPlacedObjectGetter piece) =>
-            cache.TryResolve<IStaticGetter>(piece.Base.FormKey, out var model) && shells.Of(model.Model?.File.GivenPath) != null ? model : null;
+            plugin.RecordOf(piece.Base.FormKey) is IStaticGetter model && shells.Of(model.Model?.File.GivenPath) != null ? model : null;
 
         void Add(IPlacedObjectGetter piece, IStaticGetter model, string cell, bool ours)
         {

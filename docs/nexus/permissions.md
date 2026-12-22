@@ -61,10 +61,28 @@ in [`../research/features.md`](../research/features.md) with `?` permissions: ad
 
 ## Decoration themes (2026-12-22)
 
-The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, all reached through
-the plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle). No model, texture or plugin of another author is
-used, and nothing is shipped: the castle's own art is Lazz's, the other models are the game's. One static is made from a model path of the
-game (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn), which the player's game already holds.
+The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, reached through the
+plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle): nothing of those is shipped.
+
+The mod also **ships models and textures of its own** for them, under `meshes/BSC` and `textures/BSC`. Two kinds of matter go in them:
+
+- works of other authors, all under CC0 or CC BY 4.0, each with its source and licence in [`assets/sources.json`](../../assets/sources.json)
+  and its line in the [credits](../CREDITS.md);
+- shapes of the base game and its expansions, combined again or scaled by a recipe of [`assets/meshes`](../../assets/meshes). They are read from
+  the game when the models are built, and are not in this repository; the built models carry a copy of them.
+
+**Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
+any release. If it may not, the shapes named under each theme are to be drawn again, or placed by the path of the game's model. The recipes of
+the containers that name a `mesh` of the game raise the same question.
+
+No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz's, and stays in his mod.
+
+`tools/package.ps1` ships only the models that a record or a script names, with their textures. A recipe that no theme uses stays in the
+repository, and its work in the credits, without going to the players.
+
+The **CC BY 4.0** licence asks for the credit wherever the mod is shared: the lines of the credits go on the mod page as they are. Of the works
+that the themes use, one is under CC BY 4.0, in the Hall of the Dragon Hunters. The others are under CC0 and ask for nothing; they are
+credited all the same.
 
 A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
 read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
@@ -73,25 +91,54 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 
 ### Hall of the Dragon Hunters
 
-Vanilla, DLC and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp.
+Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Hunters` that the theme places (the antler
+chandelier, the giant's hand, the shield trophy, the bone crowns of the keep and of the towers, the showroom panels) and the textures of its walls.
 
-| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
-|---|---|---|---|---|---|---|
+| Work | Author | Licence | Used for |
+|---|---|---|---|
+| [Large_Antler_Chandelier_FBX](https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb) | GetDeadEntertainment | **CC BY 4.0**, credit required | the antler chandelier of the company hall, with its textures; converted and reduced |
+| Leather 033 B, Metal 046 B, Planks 025 A, Roofing Tiles 013 A | ambientCG | CC0 1.0 | leather, iron, planks, roof slates |
+| Dark Paneled Wood | Dimitrios Savva | CC0 1.0 | wood panels |
+| Medieval Wood | Rob Tuytel | CC0 1.0 | sooted and riveted wood |
+| Wooden Gate | Amal Kumar | CC0 1.0 | gate wood |
+
+The bone, braid, slate and timber textures are drawn by [`assets/pictures/hunters.py`](../../assets/pictures/hunters.py), from formulas alone.
+Shapes of the base game copied in the shipped models (`?`, see above): `sovbonehand01` (the hand), `sovbonerib01` (the crowns), `nordherobattleaxe` (the trophy).
 
 ### Imperial Court
 
-Vanilla and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, SkystoneCastle.esp.
+Records used: Skyrim.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Imperial` that the theme places (columns, painted ceilings, drapes,
+tapestries, statues, windows...) and the textures of its walls and floors. All the works are under CC0 1.0.
 
-| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
-|---|---|---|---|---|---|---|
+| Work | Author | Used for |
+|---|---|---|
+| Carpet 016, Fabric 026, Marble 009, 012, 016 and 021, Metal 048 C, Paving Stones 062 and 063, Tiles 074, 078, 081 and 131, Travertine 009 | ambientCG | carpets, cloth, marbles, gold, floors |
+| Seven tapestries of Dido and Aeneas (Cleveland Museum of Art, 1915.79.1 to 1915.79.7) | Giovanni Francesco Romanelli and Michael Wauters | the tapestries |
+| Five Muses (Cleveland Museum of Art, 2003.6.1 to 2003.6.5) | Charles Meynier | painted ceilings and paintings |
+| Fancy Picture Frame 02 | Rico Cilliers and Rob Tuytel | frames of the paintings |
+| Horse Statue 01 | Rico Cilliers | the horse |
+| Lion Head | Tina | the lion |
+| Marble Mosaic Tiles | Amal Kumar | a floor |
+| Marble Tiles | Charlotte Baglioni | a floor |
+
+Shapes of the base game copied in the shipped models (`?`, see above): the shrines of the Divines, `statueofmeridia01`, and plants (ivy, ferns, juniper, mountain
+flowers).
 
 ### Dwemer Arcanum
 
-Vanilla, DLC and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp,
-and the model of the Great Gear named above.
+Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Dwemer` that the theme places (gears,
+pipes, columns, lamps, domes...) and the textures of its walls and floors. All the works are under CC0 1.0.
 
-| Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
-|---|---|---|---|---|---|---|
+| Work | Author | Used for |
+|---|---|---|
+| Lava 002, Marble 006, 009, 012 and 016, Metal 035, 042 B, 046 B, 048 C and 058 C, Metal Plates 002 and 010, Paving Stones 079, Travertine 009 | ambientCG | basalt, onyx, brass, copper, iron, embers, floors |
+| Crystal | iPoly3D | the crystal clusters |
+| Metal Plate 02 | Rob Tuytel | dark plates |
+| Modular Industrial Pipes 01 | Jorge Camacho | the pipes |
+| Rusty Metal Grid | Amal Kumar | green plates |
+
+**Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
+`assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. See the question above.
 
 ## Nexus settings for a future page
 
