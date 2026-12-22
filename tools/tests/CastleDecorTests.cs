@@ -13,24 +13,6 @@ public class CastleDecorTests
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
-    /// <summary>Until <c>Decorations.cs</c> goes with the kinds for sale, the two must classify alike. Delete this test with it.</summary>
-    [Fact]
-    public void The_kinds_are_those_that_were_for_sale()
-    {
-        Assert.Equal(Decorations.All.Select(k => k.Key), CastleDecor.All.Select(k => k.Key));
-        foreach (var (old, now) in Decorations.All.Zip(CastleDecor.All))
-        {
-            Assert.Equal(old.Models, now.Models);
-            Assert.Equal(old.Except, now.Except);
-            Assert.Equal(old.Families, now.Families);
-            Assert.Equal(old.Heights, now.Heights);
-            Assert.Equal(old.InOurRooms, now.InOurRooms);
-            Assert.Equal(old.Styles.Select(s => (s.Key, s.Pieces)), now.Variants.Select(v => (v.Key, v.Pieces)));
-            Assert.Equal(old.BuiltIn, now.IsFixture);
-        }
-        Assert.Equal(Decorations.Pots, CastleDecor.Pots);
-    }
-
     [Theory]
     [InlineData(@"Clutter\Books\Book01.nif", "Books")]
     [InlineData(@"meshes\lazz\booksets\maps\map01.nif", "Paintings")]
