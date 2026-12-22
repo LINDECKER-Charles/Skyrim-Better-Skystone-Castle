@@ -20,6 +20,7 @@ sealed class ThemePlanner
     readonly Showroom showroom;
     readonly Func<string, bool> meshExists;
     readonly int elements;
+    readonly bool dressesOutside;
 
     /// <summary>Elements of each theme.</summary>
     public int Elements => elements;
@@ -69,9 +70,11 @@ sealed class ThemePlanner
 
     /// <param name="meshExists">True for a model under meshes that the game's or the castle's archives hold.</param>
     /// <param name="elements">Elements of each theme: <see cref="Themes.Elements"/>, fewer in tests.</param>
-    public ThemePlanner(CastleDecorWriter decor, Zones zones, ILinkCache cache, Showroom showroom, Func<string, bool> meshExists, int elements = Themes.Elements)
+    /// <param name="dressesOutside">Whether a facade is written: <see cref="Exterior.DressesWalls"/> by default.</param>
+    public ThemePlanner(CastleDecorWriter decor, Zones zones, ILinkCache cache, Showroom showroom, Func<string, bool> meshExists, int elements = Themes.Elements, bool? dressesOutside = null)
     {
         (this.decor, this.zones, this.cache, this.showroom, this.meshExists, this.elements) = (decor, zones, cache, showroom, meshExists, elements);
+        this.dressesOutside = dressesOutside ?? Exterior.DressesWalls;
     }
 
     /// <summary>The records that the themes borrow from.</summary>
@@ -106,10 +109,15 @@ sealed class ThemePlanner
     readonly Dictionary<(string Theme, string Palettes, FormKey Wall), IReadOnlyList<Themes.Skin>> dressed = new();
     Dictionary<object, List<CastleDecorWriter.Thing>> hides;
 
-    /// The texture of a shape in the game: the one of the record when it has its own, else the model's.
+    /// The texture of a shape in the game: the one of the record when it has its own, else the model's. None when the record names a set that no
+    /// file holds: the one with which the game leaves a shape out (<see cref="NoTexture"/>), which must stay so.
     string TextureOf(IStaticGetter wall, Shells.Shape shape, int index) =>
-        wall.Model.AlternateTextures?.FirstOrDefault(t => t.Index == index) is { } own && cache.TryResolve<ITextureSetGetter>(own.NewTexture.FormKey, out var skin)
-            ? Path.GetFileNameWithoutExtension(skin.Diffuse?.GivenPath) ?? shape.Texture : shape.Texture;
+        wall.Model.AlternateTextures?.FirstOrDefault(t => t.Index == index) is not { } own ? shape.Texture
+            : cache.TryResolve<ITextureSetGetter>(own.NewTexture.FormKey, out var skin) ? Path.GetFileNameWithoutExtension(skin.Diffuse?.GivenPath) ?? shape.Texture : "";
+
+    /// <summary><c>NullTextureSet</c>, which the program of the game makes itself: Skyrim.esm has no record of it. The castle's gate block leaves out a door
+    /// of its model with it.</summary>
+    public static readonly FormKey NoTexture = FormKey.Factory("000028:Skyrim.esm");
 
     /// <exception cref="InvalidOperationException">Lists every refusal.</exception>
     public IReadOnlyList<ThemePlan> Plan(IReadOnlyList<Themes.Theme> themes)
@@ -236,8 +244,8 @@ sealed class ThemePlanner
         var relights = Relight(at, element.Relight, except);
         var pieces = element.Pieces.Select(p => Place(at, p)).Where(p => p != null).ToList();
 
-        var shells = element.Reshell.SelectMany(rule => rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Expand(at, z, except) ?? []).Distinct().Select(z => new Reshelled(z, rule.Palettes, rule))).ToList();
-        shells = Gathered(at, shells);
+        var shells = Gathered(at, element.Reshell.SelectMany(rule => rule.Zones.Where(z => !IsAwaited(z)).SelectMany(z => Inside(at, z, except)).Distinct().Select(z => new Reshelled(z, rule.Palettes, rule))))
+            .Concat(Outside(element.Facade)).ToList();
         foreach (var bare in shells.Where(s => decor.WallsIn(s.Zone).Count == 0)) Refuse(at, $"dresses the walls of {bare.Zone}, which has none");
 
         var airs = element.Atmosphere.SelectMany(rule => AirsOf(at, rule, except)).ToList();
@@ -293,6 +301,27 @@ sealed class ThemePlanner
         if ((thing.Reference.MajorRecordFlagsRaw & Persistent) != 0 || decor.IsLinked(thing.Reference.FormKey)) return "a script, a quest or another reference looks for it";
         if (thing.Base is IStaticGetter wall && Shells.Of(wall.Model?.File.GivenPath) != null && decor.IsWalked(thing)) return "people walk on it, or along it";
         return thing.Base is IStaticGetter && decor.HeldBy(thing) is { } held ? $"{held.Reference.FormKey} ({held.Base.EditorID}) stands on it" : null;
+    }
+
+    /// <summary>The zones of a reshell. What names many zones at once leaves out the outside, which only a facade dresses.</summary>
+    IEnumerable<string> Inside(string at, string expression, ISet<string> except)
+    {
+        var found = Expand(at, expression, except) ?? [];
+        var inside = found.Where(z => zones[z].Cell != Exterior.World).ToList();
+        if (inside.Count == 0 && found.Count > 0) Refuse(at, $"dresses {expression}, which lies outside: only the \"facade\" of {Themes.FacadeElement} does, all at once");
+        return inside;
+    }
+
+    /// <summary>Every zone outside: one purchase changes them all.</summary>
+    IEnumerable<Reshelled> Outside(Themes.FacadeRule facade)
+    {
+        if (facade == null) return [];
+        if (!dressesOutside)
+        {
+            Tell("the facades of the themes are left out: Exterior.DressesWalls is off");
+            return [];
+        }
+        return ThemedIn(Exterior.World).Select(z => new Reshelled(z, facade.Palettes));
     }
 
     /// <summary>One shell per zone, with the coats of all the rules that name it: the limited ones in the order of the file, then the one that takes the

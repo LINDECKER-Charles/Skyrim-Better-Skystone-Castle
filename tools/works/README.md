@@ -49,6 +49,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
 | `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
+| `Sizes.cs`, `layouts/sizes.json` | Bounds of the models named by their path. Written by the same command |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
@@ -62,7 +63,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
 | `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
-| `ShellWriter` | The walls that an element dresses again: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `ShellWriter` | The walls that an element dresses again, inside and outside: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
 | `Ground.cs` | What may not go from a room: what people walk on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
 | `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
@@ -119,6 +120,8 @@ What a theme file must respect, and what the writer derives:
   `Hidden@Z`, that every theme shares, and is no longer among the walls of its zone. Refused: anything but a STAT, MSTT, SOUN or LIGH, what
   follows a marker already or was changed by hand, what a record names or the game keeps in mind (persistent), a light that a theme relights, a wall
   that people walk on or along, and what holds something to use or take.
+- `facade`, for the element `Skyline` only, gives `palettes` to every wall of the castle outside, both zones at once: a part alone would show a seam
+  on each tower. A `reshell` never reaches there: what names many zones leaves the outside out, what names only the outside is refused.
 - `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its
   cells. None where the sky shows. New values come on a new reference, since a save keeps those of a reference it knows.
 - `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
@@ -150,8 +153,16 @@ no piece. What it becomes follows from its place:
 | Elsewhere | Persistent, in the persistent cell of the world |
 | `Skyline`, 128 units or more in some direction | Persistent and `Is Full LOD`, so that it is drawn at any distance. Never a light |
 
+- A piece is seen from afar when its middle lies in `Skyline`, wherever its origin is: that of a roof can be 768 under its foot.
+- A model named by its path gets its bounds from `layouts/sizes.json`, which `tools/scenery.ps1 -Solids` writes too. The audit refuses one without
+  bounds outside: nothing would tell how far it is seen.
+- An arch or a gate gets one solid box, its opening included: the player walks under it, the others go around. Never put one over a way.
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
+- A `facade` copies the statics that the castle itself placed there and whose model `layouts/shells.json` names. A copy keeps the cell, the persistence
+  and the far drawing of its original. Doors, the gate, its buttons and what a script or a marker holds stay as they are.
+- `Exterior.DressesWalls` is the switch of every facade. At `false`, the rules are read and left out with a note, no wall outside enters the plugin,
+  and nothing else changes: the pieces, domes and hangings of the themes stand on the grey walls.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Piles of the showroom

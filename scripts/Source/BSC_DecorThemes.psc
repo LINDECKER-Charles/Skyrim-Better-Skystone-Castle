@@ -121,7 +121,7 @@ Function Switch(Int aiMine, Form[] All, BSC_ThemeShells Shells, Int[] Walls, Boo
 	Applied = All
 	AppliedOn = Either(Was, Wanted, Walls)
 	If HasWallsToHide(Walls, Was, Wanted)
-		Bool Ready = Shells.WaitFor(Walls, Wanted, akSign)
+		Bool Ready = Shells.WaitFor(Walls, Was, Wanted, akSign)
 		If Run != aiMine
 			Return ; another Update has read the globals since, and what this one wanted may be old
 		ElseIf Ready

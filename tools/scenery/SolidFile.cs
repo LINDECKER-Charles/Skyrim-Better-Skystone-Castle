@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Text.Json;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -7,7 +8,8 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleScenery;
 
 /// <summary>Writes <c>tools/works/layouts/solids.json</c>: how much room each piece of the themes takes, from the collision of its model. The works
-/// read this file instead of the models, and lay a box that people walk around.</summary>
+/// read this file instead of the models, and lay a box that people walk around. Beside it, <c>sizes.json</c> has the bounds of what is seen of
+/// each model that a theme names by its path: no record of the game gives them.</summary>
 static class SolidFile
 {
     /// <summary>Measures the model of every piece that the theme files place, and writes the file again, one model per line.</summary>
@@ -17,7 +19,7 @@ static class SolidFile
     {
         var cache = mods.ToImmutableLinkCache();
         var lost = new List<string>();
-        var measured = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
+        SortedDictionary<string, int[]> measured = new(StringComparer.Ordinal), sizes = new(StringComparer.Ordinal);
         foreach (string piece in themes.SelectMany(PiecesOf).Distinct(StringComparer.OrdinalIgnoreCase))
         {
             string written = piece.EndsWith(".nif", StringComparison.OrdinalIgnoreCase) ? piece
@@ -26,18 +28,26 @@ static class SolidFile
             string path = GameFiles.ModelPath(written);
             var mesh = meshes(path);
             if (mesh.Parts.Count == 0 && mesh.Collision.Count == 0) lost.Add(path);
-            else measured[path[@"meshes\".Length..]] = BoundsOf(mesh);
+            else
+            {
+                measured[path[@"meshes\".Length..]] = BoundsOf(mesh.Collision);
+                if (written == piece) sizes[path[@"meshes\".Length..]] = BoundsOf(mesh.Parts.Count > 0 ? mesh.Parts.SelectMany(p => p.Corners).ToList() : mesh.Collision);
+            }
         }
-        File.WriteAllText(file, measured.Count == 0 ? "{}\n" : "{\n" + string.Join(",\n", measured.Select(m => $"  {JsonSerializer.Serialize(m.Key)}: {(m.Value == null ? "null" : $"[{string.Join(", ", m.Value)}]")}")) + "\n}\n");
-        Console.WriteLine($"solids: {measured.Count} models, {measured.Values.Count(b => b == null)} that one walks through");
+        Write(file, measured);
+        Write(Path.Combine(Path.GetDirectoryName(file), "sizes.json"), sizes);
+        Console.WriteLine($"solids: {measured.Count} models, {measured.Values.Count(b => b == null)} that one walks through; {sizes.Count} named by their path");
         return lost;
     }
 
-    /// Rounded outwards. Null without collision.
-    static int[] BoundsOf(Mesh mesh)
+    static void Write(string file, SortedDictionary<string, int[]> models) =>
+        File.WriteAllText(file, models.Count == 0 ? "{}\n" : "{\n" + string.Join(",\n", models.Select(m => $"  {JsonSerializer.Serialize(m.Key)}: {(m.Value == null ? "null" : $"[{string.Join(", ", m.Value)}]")}")) + "\n}\n");
+
+    /// Rounded outwards. Null without a corner.
+    static int[] BoundsOf(IReadOnlyList<Vector3> corners)
     {
-        if (mesh.Collision.Count == 0) return null;
-        var (low, high) = Solid.Bounds(mesh.Collision);
+        if (corners.Count == 0) return null;
+        var (low, high) = Solid.Bounds(corners);
         return [Down(low.X), Down(low.Y), Down(low.Z), -Down(-high.X), -Down(-high.Y), -Down(-high.Z)];
 
         static int Down(float value) => (int)MathF.Floor(value + 0.01f);

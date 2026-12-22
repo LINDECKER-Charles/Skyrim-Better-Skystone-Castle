@@ -175,7 +175,7 @@ plugin whose rooms have changed.
 | `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
 | `BSC_Shell_<Zone>`, `BSC_ThemeShell_<Theme>_<Zone>` | Markers of the walls of a zone: those of the castle, and their copies in a theme |
 | `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
-| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, and the switch (0) that puts the change off until the player is away (1) |
+| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellZones`, `BSC_ShellsOutside`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, the zone of each, those under the sky, and the switch (0) that puts the change off until the player is away (1) |
 | `BSC_AtmosphereQuest` (`0F0003`), `BSC_AirRooms`, `BSC_Air_...`, `BSC_Airs_...` | Looked up by FormID: never renumber it. The rooms whose air a theme changes, and their airs: as built, then one per theme |
 | `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its twenty elements in stand order, its set in the showroom, and the message shown when it is chosen |
 | `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |
@@ -223,6 +223,9 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   soul gems and an iron helmet) before updating: they are closed for good.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still
   need the key of the house, which comes with the castle.
+- The plugin also overrides the four cells that the castle stands on (`009A6B`, `009A6C`, `009A8C`, `009A8D`) as soon as something of ours stands there, with the
+  castle's own version of their music, region and location. A mod that changes one of these records and loads between the castle and this mod loses that
+  change; one that loads after this mod keeps it. What such a mod places, its ground and its navigation meshes are not touched in either case.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
 - The navigation meshes of the five rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory) are written by

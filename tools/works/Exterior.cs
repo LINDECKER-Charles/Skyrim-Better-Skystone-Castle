@@ -1,6 +1,7 @@
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
@@ -12,6 +13,10 @@ sealed class Exterior
 {
     /// <summary>Name of the world in the layouts and in <c>zones.json</c>. No cell bears it.</summary>
     public const string World = "Tamriel";
+
+    /// <summary>The one switch of the walls outside: false leaves out every <c>facade</c> of the themes, and the castle keeps its grey walls. The rest of
+    /// the themes does not change.</summary>
+    public static readonly bool DressesWalls = true;
 
     public static readonly FormKey WorldKey = FormKey.Factory("00003C:Skyrim.esm");
 
@@ -33,6 +38,9 @@ sealed class Exterior
     /// <summary>Drawn whole at any distance. The game only heeds it on a persistent reference.</summary>
     public const int FullLod = 0x10000;
 
+    /// <summary>Has a far model of its own.</summary>
+    public const int VisibleWhenDistant = 0x8000;
+
     /// <summary>What is smaller than this in every direction is not worth drawing from afar.</summary>
     public const int FarSize = 128;
 
@@ -41,9 +49,10 @@ sealed class Exterior
     public enum Keeping { Temporary, Persistent, Far }
 
     readonly Zones zones;
-    readonly ILinkCache masters;
+    readonly Func<FormKey, IMajorRecordGetter> baseOf;
 
-    public Exterior(Zones zones, ILinkCache masters) => (this.zones, this.masters) = (zones, masters);
+    /// <param name="baseOf">A record of the masters or of the plugin.</param>
+    public Exterior(Zones zones, Func<FormKey, IMajorRecordGetter> baseOf) => (this.zones, this.baseOf) = (zones, baseOf);
 
     public static P2Int GridOf(P3Float at) => new((int)MathF.Floor(at.X / CellSize), (int)MathF.Floor(at.Y / CellSize));
 
@@ -58,16 +67,22 @@ sealed class Exterior
 
     /// <summary>Temporary on the ground of the castle, where the cells load together; persistent elsewhere, so that no other cell of the world
     /// enters the plugin; drawn from afar in the zones that are seen from afar, for what is large enough to be seen.</summary>
-    public Keeping KeepingOf(FormKey piece, P3Float at, float scale)
+    public Keeping KeepingOf(FormKey piece, P3Float at, P3Float turn, float scale)
     {
-        if (zones[zones.Of(World, at)].Far && IsSeenFromAfar(piece, scale)) return Keeping.Far;
+        var item = baseOf(piece);
+        if (zones[zones.Of(World, MiddleOf(item, at, turn, scale))].Far && IsSeenFromAfar(item, scale)) return Keeping.Far;
         return CastleCells.ContainsKey(GridOf(at)) ? Keeping.Temporary : Keeping.Persistent;
     }
 
-    /// A model without bounds, one that a layout names by its path, counts as large.
-    bool IsSeenFromAfar(FormKey piece, float scale)
+    /// <summary>Middle of a placed piece, which tells whether it is seen from afar: the origin of many models lies far below their foot, or above
+    /// them. The origin when the piece has no bounds.</summary>
+    public static P3Float MiddleOf(IMajorRecordGetter piece, P3Float at, P3Float turn, float scale) =>
+        piece is IObjectBoundedGetter bounded && Geometry.BoxOf(bounded, at, turn, scale) is { } box ? (box.Min + box.Max) / 2 : at;
+
+    /// A model without bounds counts as large.
+    static bool IsSeenFromAfar(IMajorRecordGetter item, float scale)
     {
-        if (masters.TryResolve<ISkyrimMajorRecordGetter>(piece, out var item) && (item is ILightGetter || (item.MajorRecordFlagsRaw & IsMarker) != 0)) return false;
+        if (item is ILightGetter || (item != null && (item.MajorRecordFlagsRaw & IsMarker) != 0)) return false;
         if (item is not IObjectBoundedGetter { ObjectBounds: { } bounds } || (bounds.First == P3Int16.Origin && bounds.Second == P3Int16.Origin)) return true;
         return Math.Max(bounds.Second.X - bounds.First.X, Math.Max(bounds.Second.Y - bounds.First.Y, bounds.Second.Z - bounds.First.Z)) * scale >= FarSize;
     }
