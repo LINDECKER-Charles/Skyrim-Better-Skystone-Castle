@@ -8,7 +8,7 @@ namespace CastleScenery;
 sealed class GameFiles
 {
     readonly Dictionary<string, IArchiveFile> archived = new(StringComparer.OrdinalIgnoreCase);
-    readonly List<string> folders = new();
+    readonly List<string> folders = new(), archives = new();
     readonly GameFiles fallback;
 
     /// <param name="plugins">Paths of the plugins. Their archives and loose files are the ones next to them.</param>
@@ -36,6 +36,16 @@ sealed class GameFiles
 
     public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path))) || fallback?.Has(path) == true;
 
+    /// <summary>Paths of the files that the archives hold: those of the game and of the mods, none of ours.</summary>
+    public IEnumerable<string> Archived => archived.Keys;
+
+    /// <summary>Tells one set of archives from another, by their names and sizes.</summary>
+    public string ArchiveKey => string.Join('|', archives.Order(StringComparer.Ordinal));
+
+    /// <summary>A texture that our own build makes.</summary>
+    /// <param name="path">As <see cref="TextureCheck.TexturePath"/> gives it.</param>
+    public static bool IsOwnTexture(string path) => path.StartsWith(@"textures\bsc\");
+
     /// <summary>Path of a model as records write it, completed and in lower case.</summary>
     public static string ModelPath(string model)
     {
@@ -51,6 +61,7 @@ sealed class GameFiles
 
     void Index(string archive)
     {
+        archives.Add($"{Path.GetFileName(archive)}:{new FileInfo(archive).Length}");
         foreach (var file in Archive.CreateReader(GameRelease.SkyrimSE, archive).Files) archived[file.Path.ToString().Replace('/', '\\')] = file;
     }
 }
