@@ -171,7 +171,8 @@ no piece. What it becomes follows from its place:
 - A `facade` copies the statics that the castle itself placed there and whose model `layouts/shells.json` names. A copy keeps the cell, the persistence
   and the far drawing of its original. Doors, the gate, its buttons and what a script or a marker holds stay as they are.
 - `Exterior.DressesWalls` is the switch of every facade. At `false`, the rules are read and left out with a note, no wall outside enters the plugin,
-  and nothing else changes: the pieces, domes and hangings of the themes stand on the grey walls.
+  and nothing else changes: the pieces, domes and hangings of the themes stand on the grey walls. Before such a build is installed over one with
+  facades, the grey walls must stand in the save (*Take all back*, wait outside, save): their markers go with the switch.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Piles of the showroom
