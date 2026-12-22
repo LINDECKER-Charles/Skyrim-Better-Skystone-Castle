@@ -85,10 +85,11 @@ sealed class MiniHousehold
         TableService = plugin.Add(new Quest(new FormKey(Quest.FormKey.ModKey, TableServiceWriter.QuestId), Release) { EditorID = "BSC_TableServiceQuest", VirtualMachineAdapter = new QuestAdapter() });
         TableService.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_TableService", Scripts.Of("Staff", new[] { CookHired.FormKey }),
             Scripts.Of("Called", plugin.Global("glob:Called", "BSC_Called")), Scripts.Of("Tables", Table.FormKey)));
-        Waitress = new QuestAlias { ID = 0, Name = "Waitress", Flags = QuestAlias.Flag.Optional };
+        // The number that saves know her by.
+        Waitress = new QuestAlias { ID = 1, Name = "Waitress", Flags = QuestAlias.Flag.Optional };
         Waitress.ForcedReference.SetTo(Cook);
         TableService.Aliases.Add(Waitress);
-        Scripts.AttachToAlias(TableService, 0, "BSC_Waitress", Scripts.Of("Kitchen", Kitchen.FormKey),
+        Scripts.AttachToAlias(TableService, Waitress.ID, "BSC_Waitress", Scripts.Of("Kitchen", Kitchen.FormKey),
             Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What?", "Waitress", "Order", "Plate", "Drink", "Leave")),
             Scripts.Of("DrinkMenu", plugin.Message("BSC_MenuDrinks", "What?", "Waitress", "Soup", "Leave")),
             Scripts.Of("Drinks", new[] { meal.FormKey }), Scripts.Of("DrinkPrices", new[] { 10 }), Scripts.Of("TooPoorMessage", wait), Scripts.Of("NothingServedMessage", wait));

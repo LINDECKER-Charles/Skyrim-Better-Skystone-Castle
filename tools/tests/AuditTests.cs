@@ -606,6 +606,31 @@ public class AuditTests
     }
 
     [Fact]
+    public void Two_aliases_of_the_household_with_one_number()
+    {
+        var twin = new QuestAlias { ID = 50, Name = "Twin", Flags = QuestAlias.Flag.Optional };
+        twin.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        castle.Household.Quest.Aliases.Add(twin);
+        Finds("two aliases of BSC_HouseholdQuest are number 50");
+    }
+
+    [Fact]
+    public void A_waitress_under_another_number_than_saves_know()
+    {
+        castle.Household.Waitress.ID = 2;
+        Finds("alias Waitress is number 2, saves know it as number 1");
+    }
+
+    [Fact]
+    public void An_alias_of_the_table_service_put_before_the_ones_saves_know()
+    {
+        var extra = new QuestAlias { ID = 0, Name = "Extra", Flags = QuestAlias.Flag.Optional };
+        extra.ForcedReference.SetTo(castle.Household.Cook.FormKey);
+        castle.Household.TableService.Aliases.Add(extra);
+        Finds("alias Extra takes number 0, which saves know as Server");
+    }
+
+    [Fact]
     public void A_waitress_who_is_nobody_for_hire()
     {
         castle.Household.Waitress.ForcedReference.SetTo(castle.Household.Guest.FormKey);

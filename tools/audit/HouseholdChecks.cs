@@ -7,13 +7,17 @@ namespace CastleAudit;
 /// <summary>People of the castle and what the rooms do: everyone can be hired or invited, has somewhere to go, and every menu has a button for each of its choices.</summary>
 sealed class HouseholdChecks
 {
-    /// <summary>Aliases of the household as saves know them: by their number, from 0. A save keeps who stands in each one, so new aliases come after
-    /// these, and none of these ever changes its number. Append only.</summary>
-    static readonly string[] SavedAliases = new[]
+    /// <summary>Aliases of each quest of people as saves know them: by their number, from 0. A save keeps who stands in each one, so new aliases come
+    /// after these, and none of these ever changes its number. Append only.</summary>
+    static readonly Dictionary<string, string[]> SavedAliases = new()
     {
-        "ThroneGuardSouth", "StairGuard", "ThroneGuardNorth", "YardGuard", "Captain", "Envoy", "Chef", "Server", "Bard", "Gardener", "StableHand", "Barmaid",
-        "Synette", "Frelene", "Allena", "Helviane", "Sosia", "Outcast", "Durgash", "Rime",
-    }.Concat(Enumerable.Range(1, 30).Select(n => "Guest" + n)).ToArray();
+        ["BSC_HouseholdQuest"] = new[]
+        {
+            "ThroneGuardSouth", "StairGuard", "ThroneGuardNorth", "YardGuard", "Captain", "Envoy", "Chef", "Server", "Bard", "Gardener", "StableHand", "Barmaid",
+            "Synette", "Frelene", "Allena", "Helviane", "Sosia", "Outcast", "Durgash", "Rime",
+        }.Concat(Enumerable.Range(1, 30).Select(n => "Guest" + n)).ToArray(),
+        ["BSC_TableServiceQuest"] = new[] { "Server", "Waitress", "Diner" },
+    };
 
     readonly PluginSet plugins;
     readonly Report report;
@@ -44,7 +48,7 @@ sealed class HouseholdChecks
         foreach (var twice in people.GroupBy(p => p).Where(g => g.Count() > 1)) report.Problem($"{plugins.Records[twice.Key]} is hired or invited in two ways");
         checks.CheckAliases(people);
         checks.CheckRegister(checks.household.Many("Rooms"));
-        checks.CheckAliasNumbers();
+        foreach (var saved in plugins.Main.Quests.Where(q => q.EditorID != null && SavedAliases.ContainsKey(q.EditorID))) checks.CheckAliasNumbers(saved);
         checks.CheckWaitresses(staff);
         BedChecks.Run(plugins, report, staff.Select(s => plugins.OnlyScript(s).One("Who")).ToHashSet());
         if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
@@ -125,15 +129,16 @@ sealed class HouseholdChecks
         foreach (var guest in guests) report.Problem($"{plugins.Records[guest]} has no day of their own");
     }
 
-    void CheckAliasNumbers()
+    void CheckAliasNumbers(IQuestGetter people)
     {
-        foreach (var alias in quest.Aliases)
+        var known = SavedAliases[people.EditorID];
+        foreach (var alias in people.Aliases)
         {
-            int saved = Array.IndexOf(SavedAliases, alias.Name);
+            int saved = Array.IndexOf(known, alias.Name);
             if (saved >= 0 && alias.ID != saved) report.Problem($"alias {alias.Name} is number {alias.ID}, saves know it as number {saved}");
-            else if (saved < 0 && alias.ID < SavedAliases.Length) report.Problem($"alias {alias.Name} takes number {alias.ID}, which saves know as {SavedAliases[alias.ID]}");
+            else if (saved < 0 && alias.ID < known.Length) report.Problem($"alias {alias.Name} takes number {alias.ID}, which saves know as {known[alias.ID]}");
         }
-        foreach (var twice in quest.Aliases.GroupBy(a => a.ID).Where(g => g.Count() > 1)) report.Problem($"two aliases of the household are number {twice.Key}");
+        foreach (var twice in people.Aliases.GroupBy(a => a.ID).Where(g => g.Count() > 1)) report.Problem($"two aliases of {people.EditorID} are number {twice.Key}");
     }
 
     /// Whoever waits at the tables is someone for hire, and the quest is where its script looks for it.
