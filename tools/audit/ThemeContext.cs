@@ -112,7 +112,9 @@ sealed class ThemeContext
             float floor = pieces.FirstOrDefault(p => p.FormKey.ID == hall.Anchor)?.Placement is { } anchor ? anchor.Position.Z - hall.AnchorAt.Z : float.MinValue;
             found.Add(classifier.OurRoom(hall.Cell, pieces.Where(p => p.FormKey.ID < FormKeyStore.First).ToList(), floor));
         }
-        return found.SelectMany(c => c.Pieces.SelectMany(p => p.Plants.Select(plant => new Decorated(plant, p.Kind.Key, p.Zone, -1)).Prepend(new Decorated(p.Placed, p.Kind.Key, p.Zone, p.Family)))
+        foreach (var cell in Plugins.Castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID != null && CastleDecor.HandDecor.ContainsKey(c.EditorID)))
+            found.Add(classifier.Hand(cell.EditorID, ownCells[cell.FormKey].SelectMany(Placed).Where(p => p.FormKey.ModKey == Plugins.Main.ModKey).ToList()));
+        return found.SelectMany(c => c.Pieces.SelectMany(p => p.Held.Select(held => new Decorated(held, p.Kind.Key, p.Zone, -1)).Prepend(new Decorated(p.Placed, p.Kind.Key, p.Zone, p.Family)))
             .Concat(c.Glows.Select(g => new Decorated(g.Placed, "Glow", g.Fixture.Zone, -1)))).ToList();
     }
 

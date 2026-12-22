@@ -40,7 +40,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | File | Role |
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
-| `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture |
+| `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
@@ -74,7 +74,11 @@ in `formkeys/<Theme>.json`.
 ## Decoration themes
 
 The castle starts bare: no piece of Lazz's decoration shows until an element of the theme the castle follows is bought, except the
-chandeliers, which hang as built until an element hides them. The run prints, per theme, its elements, its price, its pieces, copies and
+chandeliers, which hang as built until an element hides them. What a piece holds goes with it: the plants, flora and soil of a pot, the gems
+and other loose items lying in a bowl. Everything with a use stays shown: what a script, a rack, a mannequin, a plaque, a display or a container
+manages, loose items lying on furniture or on a holder, books, flora growing in the ground or in the greenhouse beds, critters, lights,
+crafting stations. A record made by hand in the Creation Kit in a castle cell stays as it is, unless `CastleDecor.HandDecor` names it: a new
+one that is decoration gets its FormID added there. The run prints, per theme, its elements, its price, its pieces, copies and
 relit lights, the sections its elements need and what each element still lacks, then the layers that no element carries.
 
 What a theme file must respect, and what the writer derives:

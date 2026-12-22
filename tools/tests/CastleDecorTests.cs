@@ -133,9 +133,9 @@ public class CastleDecorTests
         return key;
     }
 
-    PlacedObject Place(FormKey piece, P3Float at, SkyrimMod mod = null)
+    PlacedObject Place(FormKey piece, P3Float at, SkyrimMod mod = null, uint? id = null)
     {
-        var placed = new PlacedObject(new FormKey((mod ?? castle).ModKey, next++), Release) { Placement = new Placement { Position = at } };
+        var placed = new PlacedObject(new FormKey((mod ?? castle).ModKey, id ?? next++), Release) { Placement = new Placement { Position = at } };
         placed.Base.SetTo(piece);
         if (mod == null) cell.Add(placed);
         return placed;
@@ -242,9 +242,126 @@ public class CastleDecorTests
         var outside = Place(fern, new(300, 0, 10));
 
         var decor = Classifier().Castle("Keep", cell, _ => false);
-        Assert.Equal(new[] { inside }, decor.Pieces.Single(p => p.Placed == pot).Plants);
+        Assert.Equal(new[] { inside }, decor.Pieces.Single(p => p.Placed == pot).Held);
         Assert.Single(decor.Pieces);
-        Assert.DoesNotContain(decor.Pieces, p => p.Plants.Contains(outside));
+        Assert.DoesNotContain(decor.Pieces, p => p.Held.Contains(outside));
+    }
+
+    /// A harvested plant in a pot would hang in the air without it as much as one that is not.
+    [Fact]
+    public void Flora_follows_its_pot()
+    {
+        var pot = Place(Base(castle, 0x900004, @"clutter\glazedpot01.nif"), new(0, 0, 0));
+        var flour = new FormKey(game.ModKey, 0x900005);
+        game.Florae.Add(new Flora(flour, Release));
+        var inside = Place(flour, new(0, 0, 10));
+        var onTheFloor = Place(flour, new(300, 0, 0));
+
+        var decor = Classifier().Castle("Keep", cell, _ => false);
+        Assert.Equal(new[] { inside }, Assert.Single(decor.Pieces).Held);
+        Assert.DoesNotContain(decor.Pieces, p => p.Placed == onTheFloor || p.Held.Contains(onTheFloor));
+    }
+
+    FormKey Item<T>(Func<FormKey, T> make, Action<SkyrimMod, T> add, uint id)
+    {
+        var key = new FormKey(game.ModKey, id);
+        add(game, make(key));
+        return key;
+    }
+
+    /// Gems lying in a bowl go with the bowl. What lies on a rug, on a holder or on furniture stays: the player takes it. Weapons and books are
+    /// never loose: racks, mannequins and shelves show them, and a book may be read or cast.
+    [Fact]
+    public void Loose_items_follow_the_piece_they_lie_in()
+    {
+        var bowl = Place(Base(castle, 0x900008, @"clutter\silver\silverbowl01.nif"), new(0, 0, 100));
+        var rug = Place(Base(castle, 0x900001, @"lazz\rugs\la_rugbig.nif"), new(2000, 0, 0));
+        var holder = Place(Base(game, 0x900009, @"clutter\soulgem\soulgemholder.nif"), new(4000, 0, 100));
+        var gem = Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A);
+        var soulGem = Item(k => new SoulGem(k, Release), (m, r) => m.SoulGems.Add(r), 0x90000B);
+        var potion = Item(k => new Ingestible(k, Release), (m, r) => m.Ingestibles.Add(r), 0x90000C);
+        var sword = Item(k => new Weapon(k, Release), (m, r) => m.Weapons.Add(r), 0x90000D);
+        var tome = Item(k => new Book(k, Release), (m, r) => m.Books.Add(r), 0x90000E);
+        var inBowl = new[] { Place(gem, new(1, 0, 105)), Place(soulGem, new(-1, 2, 104)), Place(potion, new(0, -3, 110)) };
+        var swordInBowl = Place(sword, new(2, 2, 106));
+        var tomeInBowl = Place(tome, new(-2, -2, 106));
+        var onRug = Place(gem, new(2000, 0, 1));
+        var onHolder = Place(soulGem, new(4000, 0, 115));
+        var hidden = Place(gem, new(0, 1, 105));
+        hidden.MajorRecordFlagsRaw |= 0x800;
+
+        var decor = Classifier().Castle("Keep", cell, _ => false);
+        Assert.Equal(inBowl, decor.Pieces.Single(p => p.Placed == bowl).Held);
+        Assert.Empty(decor.Pieces.Single(p => p.Placed == rug).Held);
+        Assert.DoesNotContain(decor.Pieces, p => p.Placed == holder);
+        var held = decor.Pieces.SelectMany(p => p.Held.Prepend(p.Placed)).ToList();
+        Assert.All(new[] { swordInBowl, tomeInBowl, onRug, onHolder, hidden }, stays => Assert.DoesNotContain(stays, held));
+    }
+
+    /// An item lies in the innermost of the pieces around it.
+    [Fact]
+    public void An_item_lies_in_the_innermost_piece()
+    {
+        var tray = Place(Base(castle, 0x900008, @"clutter\silver\silvertray01.nif"), new(0, 0, 100));
+        var bowl = Place(Base(castle, 0x900009, @"clutter\silver\silverbowl01.nif"), new(0, 0, 105));
+        var gem = Place(Item(k => new MiscItem(k, Release), (m, r) => m.MiscItems.Add(r), 0x90000A), new(0, 0, 110));
+
+        var decor = Classifier().Castle("Keep", cell, _ => false);
+        Assert.Equal(new[] { gem }, decor.Pieces.Single(p => p.Placed == bowl).Held);
+        Assert.Empty(decor.Pieces.Single(p => p.Placed == tray).Held);
+    }
+
+    // ---- Decoration made by hand
+
+    /// The player's own records in the castle's cells stay as they are, but for those named one by one.
+    [Fact]
+    public void Only_the_named_hand_records_are_decoration()
+    {
+        Assert.Equal(new[] { 0x0102B4u, 0x0102BCu, 0x0102BDu }, CastleDecor.HandDecor["00SkystoneArmory"]);
+        Assert.True(CastleDecor.IsHandDecor("00SkystoneArmory", FormKey.Factory("0102B4:BetterSkystoneCastle.esp")));
+        // A display weapon of the fencing room is what the room is for.
+        Assert.False(CastleDecor.IsHandDecor("00SkystoneArmory", FormKey.Factory("0102AA:BetterSkystoneCastle.esp")));
+        Assert.False(CastleDecor.IsHandDecor("00SkystoneDining", FormKey.Factory("0102B4:BetterSkystoneCastle.esp")));
+        Assert.False(CastleDecor.IsHandDecor("00SkystoneArmory", FormKey.Factory("0102B4:SkystoneCastle.esp")));
+    }
+
+    /// Each record named still stands in its cell, as the player made it.
+    [Fact]
+    public void The_named_hand_records_are_in_the_plugin()
+    {
+        foreach (var (name, ids) in CastleDecor.HandDecor)
+        {
+            var folder = Directory.GetDirectories(Path.Combine(Repository.Tools, "..", "plugins", "BetterSkystoneCastle", "Cells"), $"{name} - *", SearchOption.AllDirectories);
+            string yaml = File.ReadAllText(Path.Combine(Assert.Single(folder), "RecordData.yaml"));
+            Assert.All(ids, id => Assert.Contains($"FormKey: {id:X6}:BetterSkystoneCastle.esp", yaml));
+        }
+    }
+
+    [Fact]
+    public void Hand_decoration_falls_into_its_group_and_shifts_no_turn()
+    {
+        var lazz = Place(Base(castle, 0x72E820, @"lazz\paintings\a.nif"), new(0, 0, 200));
+        var mural = Place(Base(game, 0x05277E, @"dungeons\nordic\clutter\norhosmuralbear01.nif"), new(2000, 0, 66), ours, 0x0102BC);
+        var weapon = Place(Base(game, 0x0A0B0C, @"weapons\ebony\ebonygreatsword.nif"), new(0, 300, 144), ours, 0x0102AA);
+        var shield = Place(Base(castle, 0x817D54, @"lazz\castle\la_shieldskystoneblue.nif"), new(0, 438, 192), ours, 0x0102B4);
+        var named = new IPlacedObjectGetter[] { mural, weapon, shield };
+
+        var classifier = Classifier();
+        var first = classifier.Castle("00SkystoneArmory", cell, _ => false);
+        var hand = classifier.Hand("00SkystoneArmory", named);
+        Assert.Equal(0, first.Pieces.Single(p => p.Placed == lazz).Turn);
+        Assert.Equal(new IPlacedObjectGetter[] { shield, mural }, hand.Pieces.Select(p => p.Placed));
+        Assert.Equal(("Heraldry.Built@00SkystoneArmoryWest", 1), (hand.Pieces[0].Group?.Name, hand.Pieces[0].Family));
+        // The mural comes after the castle's painting.
+        Assert.Equal(("Paintings.Common@00SkystoneArmoryEast", 1), (hand.Pieces[1].Group?.Name, hand.Pieces[1].Turn));
+        Assert.Empty(classifier.Hand("00SkystoneDining", named).Pieces);
+    }
+
+    [Fact]
+    public void A_hand_record_that_no_kind_tags_is_refused()
+    {
+        var desk = Place(Base(game, 0x0D70ED, @"furniture\noble\nobledesk01.nif"), new(0, 0, 0), ours, 0x0102BD);
+        Assert.Throws<InvalidOperationException>(() => Classifier().Hand("00SkystoneArmory", [desk]));
     }
 
     [Fact]
