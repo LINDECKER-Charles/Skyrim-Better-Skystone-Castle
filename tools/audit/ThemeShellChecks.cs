@@ -24,7 +24,8 @@ static class ThemeShellChecks
         CheckReference(themes);
     }
 
-    static IEnumerable<FormKey> Hidden(ThemeContext themes, ThemeContext.Member member) =>
+    /// <summary>The shell fixtures that an element hides.</summary>
+    public static IEnumerable<FormKey> Hidden(ThemeContext themes, ThemeContext.Member member) =>
         member.Element.Replaces.Where(r => themes.States.Fixtures.TryGetValue(r, out var fixture) && fixture.Part == Shell);
 
     static void CheckMember(ThemeContext themes, ThemeContext.Member member)
@@ -47,18 +48,26 @@ static class ThemeShellChecks
         }
     }
 
+    /// <summary>The marker of the castle's own walls in the zone of a shell marker.</summary>
+    public static FormKey BareOf(ThemeContext themes, FormKey marker)
+    {
+        if (!themes.States.Shells.TryGetValue(marker, out var shell)) return marker;
+        return themes.States.Fixtures.FirstOrDefault(f => f.Value.Part == Shell && f.Value.Zone == shell.Zone).Key;
+    }
+
     /// It shows with its marker, neither hidden for good nor the other way round.
     static bool Solid(IPlacedObjectGetter copy) => !ThemeContext.IsHidden(copy) && !copy.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
 
     /// <summary>What two walls that may replace one another have in common: the model, whatever its textures, and about the same place.</summary>
-    static (string Model, int X, int Y, int Z) Spot(ThemeContext themes, IPlacedObjectGetter wall)
+    public static (string Model, int X, int Y, int Z) Spot(ThemeContext themes, IPlacedObjectGetter wall)
     {
         string model = themes.Plugins.Links.TryResolve<IStaticGetter>(wall.Base.FormKey, out var still) ? still.Model?.File.GivenPath : null;
         var at = wall.Placement?.Position ?? default;
         return (model == null ? wall.Base.FormKey.ToString() : Shells.PathOf(model), (int)MathF.Round(at.X), (int)MathF.Round(at.Y), (int)MathF.Round(at.Z));
     }
 
-    static bool IsSameAs(IPlacedObjectGetter copy, IPlacedObjectGetter wall) =>
+    /// <summary>Same place, turn and scale.</summary>
+    public static bool IsSameAs(IPlacedObjectGetter copy, IPlacedObjectGetter wall) =>
         (copy.Placement.Position - wall.Placement.Position).Magnitude <= SameSpot && (copy.Placement.Rotation - wall.Placement.Rotation).Magnitude <= SameTurn
         && MathF.Abs((copy.Scale ?? 1) - (wall.Scale ?? 1)) <= SameTurn;
 
@@ -86,6 +95,8 @@ static class ThemeShellChecks
             report.Problem($"{ShellWriter.Script} has {markers.Count} markers and {witnesses.Count} lists of witnesses");
             return;
         }
+        var zones = themes.List(script.One("Zones")) ?? [];
+        if (!zones.SequenceEqual(markers.Select(m => BareOf(themes, m)))) report.Problem($"{ShellWriter.Script}.Zones does not give the castle's own walls of the zone of each marker");
         for (int i = 0; i < markers.Count; i++)
         {
             var pieces = themes.List(witnesses[i]) ?? [];

@@ -1,3 +1,4 @@
+using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -76,6 +77,8 @@ static class ExteriorChecks
         if ((placed.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0) report.Problem($"{placed} is drawn from afar but not persistent: the game would not know it from afar");
         if (placed is not IPlacedObjectGetter piece) return;
         if (plugins.Links.TryResolve<ILightGetter>(piece.Base.FormKey, out _)) report.Problem($"{placed} is a light drawn from afar");
+        // A wall is seen from as far as its author wanted, and its copies too (FacadeChecks).
+        if (piece.FormKey.ModKey == plugins.Castle.ModKey || (piece.EnableParent is { } parent && plugins.Records.TryGetValue(parent.Reference.FormKey, out var marker) && ThemeStates.IsShell(marker.EditorID))) return;
         if (placed.Placement is { } at && !zones[zones.Of(Exterior.World, at.Position)].Far) report.Problem($"{placed} is drawn from afar in {zones.Of(Exterior.World, at.Position)}, which nobody sees from there");
     }
 

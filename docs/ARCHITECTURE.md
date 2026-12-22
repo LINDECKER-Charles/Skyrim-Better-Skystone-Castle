@@ -276,8 +276,8 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
 - Swapping a theme changes 100 to 300 markers. The controller keeps in the save what it applied last and only touches what changes, but
   the speed of those calls in the engine is not measured.
 - Lights only swap the castle's own for others at the same place, and the imagespace of a cell stays.
-- An element's pieces may only stand where the people of the castle do not walk on its own navigation meshes, which the themes do not cut:
-  large statuary goes to the rooms of this mod, whose meshes are written again around every theme.
+- The themes do not rewrite the navigation meshes of the castle: a piece that stands in the way brings a box of layer `L_NAVCUT` that people walk
+  around, and keeps 160 units from doors, beds, workbenches and posts. In the rooms of this mod, the meshes are written again around every theme.
 - What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
   renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Version` so that every save cycles its markers once.
 
@@ -290,6 +290,11 @@ courtyard and the horizon.
 - *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
   until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
   and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
+- *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, about 135
+  walls per theme. Copies stay persistent and drawn from afar where the originals are. The parent cell of a persistent piece of the world tells
+  nothing of what is loaded, so the controller compares: a new wall is missed only where the former one, on the same spot, has its model. A player
+  farther than 32,000 units, or in a room, has no wall under his feet: the change is made at once. `Exterior.DressesWalls` in the generator leaves the
+  whole of it out.
 - *The fog belongs to a cell, not to a marker*: a script gives it (`BSC_Atmosphere`), each time the room is built around the player, and gives
   the room's own back when no theme wants another. A room that took its fog from its lighting template takes the same values as its own, or a
   script could not change them. The lighting template needs powerofthree's Papyrus Extender; without it only the fog changes.

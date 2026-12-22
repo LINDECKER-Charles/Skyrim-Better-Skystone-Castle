@@ -93,7 +93,7 @@ Function Update()
 	Applied = All
 	AppliedOn = Either(Was, Wanted, Walls)
 	If HasWallsToHide(Walls, Was, Wanted)
-		Bool Ready = Shells.WaitFor(Walls, Wanted)
+		Bool Ready = Shells.WaitFor(Walls, Was, Wanted)
 		If Run != Mine
 			Return ; another Update has read the globals since, and what this one wanted may be old
 		ElseIf Ready

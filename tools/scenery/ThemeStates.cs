@@ -220,6 +220,9 @@ sealed class ThemeStates
         return parts.Length == 3 && parts.All(p => p.Length > 0) ? new Layer(parts[0], parts[1], parts[2]) : null;
     }
 
+    /// <summary>True for the EditorID of a marker of walls, the castle's own or the copies of a theme.</summary>
+    public static bool IsShell(string editorId) => ParseShell(editorId) != null || ParseFixture(editorId)?.Part == "Shell";
+
     static Shell ParseShell(string editorId) =>
         editorId?.StartsWith(ShellStart, StringComparison.Ordinal) == true && editorId[ShellStart.Length..].Split('_') is [{ Length: > 0 } theme, { Length: > 0 } zone] ? new(theme, zone) : null;
 
