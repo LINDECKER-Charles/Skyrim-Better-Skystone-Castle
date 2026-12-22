@@ -127,6 +127,9 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 
 - **No record of a person of Skystone Castle is changed.** Their placed references are ours to show or hide, and their day comes from
   packages on the aliases of `BSC_HouseholdQuest`. A mod that changes their looks does not conflict.
+- The pages, the keys of the guest rooms and the plates of a meal show nothing the crosshair can catch: an invisible activator stands over each one,
+  with the model of the click trigger of the weapon plaques of the player homes (`WeaponRackCOAMidACTIVATORPlayerHouse`) and its fixed collision.
+  Boxes without a model, as the base game uses, gave no prompt over the pages in game, so the audit refuses them for anything to click.
 - **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes.
   Followers use the words of the base game.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
