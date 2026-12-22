@@ -760,6 +760,9 @@
     {"key": "light:vault:0:700", "base": "A5A6EF:SkystoneCastle.esp", "at": [0, 700, 1700], "radius": 512},
     {"key": "light:vault:1280:-700", "base": "A5A6EF:SkystoneCastle.esp", "at": [1280, -700, 1700], "radius": 512},
     {"key": "light:vault:1280:700", "base": "A5A6EF:SkystoneCastle.esp", "at": [1280, 700, 1700], "radius": 512},
+    {"key": "great:0:n:-512", "base": "BSC\\Deep\\GreatArms.nif", "at": [-512, 1746, 0]},
+    {"key": "great:0:n:0", "base": "BSC\\Deep\\GreatArms.nif", "at": [0, 1746, 0]},
+    {"key": "great:0:n:512", "base": "BSC\\Deep\\GreatArms.nif", "at": [512, 1746, 0]},
     {"key": "board:1:n:-1536", "base": "BSC\\Deep\\BoardWeapons.nif", "at": [-1536, 1746, -976]},
     {"key": "board:1:n:1024", "base": "BSC\\Deep\\BoardWeapons.nif", "at": [1024, 1746, -976]},
     {"key": "board:1:n:1536", "base": "BSC\\Deep\\BoardWeapons.nif", "at": [1536, 1746, -976]},
@@ -941,7 +944,6 @@
   ],
   "chests": [
     {"key": "books:0:n:-1536", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [-1536.0, 1723.0, 0], "turn": [0, 0, 0]},
-    {"key": "books:0:n:0", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [0.0, 1723.0, 0], "turn": [0, 0, 0]},
     {"key": "books:0:n:1536", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [1536.0, 1723.0, 0], "turn": [0, 0, 0]},
     {"key": "books:0:e:-1024", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [2235.0, -1024.0, 0], "turn": [0, 0, 90]},
     {"key": "books:0:e:512", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [2235.0, 512.0, 0], "turn": [0, 0, 90]},
