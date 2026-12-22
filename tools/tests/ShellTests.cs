@@ -148,6 +148,44 @@ public class ShellWriterTests
     public void Two_elements_of_a_theme_cannot_dress_one_zone() =>
         Refuses(Hunters().Replace("\"relight\": [{\"to\"", "\"reshell\": [{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}], \"relight\": [{\"to\""), "dresses the walls of KeepWest twice");
 
+    /// The west holds two floors, then two walls 256 further.
+    const string Coats = "{\"Wood\": {\"*\": {\"*\": \"keep\\\\boards.dds\"}}, \"Gold\": {\"*\": {\"*\": \"keep\\\\gold.dds\"}}}";
+
+    static string TwoRules(string limits, string rest = "{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}") =>
+        Hunters(Coats, From + $" \"reshell\": [{rest}, {{\"zones\": [\"KeepWest\"], \"palettes\": [\"Gold\"], {limits}}}],");
+
+    static List<string> SkinsOf(MiniCastle made)
+    {
+        var marker = ThemeStates.Read(made.Main).Shells.Single().Key;
+        return made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == marker).OrderBy(p => p.Placement.Position.Y).ThenBy(p => p.Placement.Position.X)
+            .Select(p => made.Main.Statics.FirstOrDefault(s => s.FormKey == p.Base.FormKey)?.EditorID ?? "as it was").ToList();
+    }
+
+    /// <summary>One marker and one copy of each wall, whatever the number of rules; the rule without limits takes the rest, even written first.</summary>
+    [Theory]
+    [InlineData("\"box\": [-10, 200, -10, 1000, 300, 10]")]
+    [InlineData("\"box\": [-10, 256, -10, 257, 257, 10], \"above\": 0, \"below\": 1")]
+    public void A_rule_with_limits_dresses_the_walls_it_holds_and_the_other_one_the_rest(string limits) =>
+        Assert.Equal(new[] { "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Wood_Floor", "BSC_Wall_Hunters_Gold_Wall", "BSC_Wall_Hunters_Gold_Wall" }.Take(3), SkinsOf(WithThemes(TwoRules(limits))).Take(3));
+
+    [Fact]
+    public void Heights_hold_from_above_to_below()
+    {
+        var rule = new Themes.ReshellRule(["Forge"], ["Wood"], Above: 150, Below: 400);
+        Assert.Equal(new[] { false, true, true, false }, new[] { 149.9f, 150, 399.9f, 400 }.Select(z => rule.Holds(new(0, 0, z))));
+        Assert.True(new Themes.ReshellRule(["Forge"], ["Wood"]).Holds(default));
+    }
+
+    /// <summary>No theme changes the other walls: they stay where they are, without a marker nor a copy.</summary>
+    [Fact]
+    public void What_no_rule_holds_is_left_alone() =>
+        Assert.Equal(["BSC_Wall_Hunters_Wood_Floor"], SkinsOf(WithThemes(Hunters(Coats, Reshell.Replace("[\"Wood\"]}", "[\"Wood\"], \"box\": [200, -10, -10, 300, 10, 10]}")))));
+
+    [Theory]
+    [InlineData("\"above\": 5000", "Gold: its limits leave it no wall of KeepWest")]
+    [InlineData("\"note\": \"no limit\"", "only one of its rules may be without limits")]
+    public void Rules_that_cannot_both_hold_are_refused(string limits, string problem) => Refuses(TwoRules(limits), problem);
+
     [Fact]
     public void A_zone_without_walls_is_refused() =>
         Refuses(Hunters(reshell: Reshell.Replace("[\"KeepWest\"]", "[\"Vault\"]")), "dresses the walls of Vault, which has none");
