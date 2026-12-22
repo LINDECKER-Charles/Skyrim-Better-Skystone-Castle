@@ -537,7 +537,7 @@ public class DeepArmoryLayoutTests
     [Fact]
     public void A_bay_belongs_to_a_stratum_and_has_a_size()
     {
-        string[] kinds = ["wall", "case", "niche", "stand", "pedestal", "shelf"], strata = ["men", "guilds", "nords", "elders", "vampires", "dragon", "daedra"];
+        string[] kinds = ["wall", "case", "niche", "stand", "pedestal", "shelf"], strata = ["men", "nord", "elves", "night", "dragon", "daedra"];
         Assert.All(shaft.Bays, b => Assert.True(kinds.Contains(b.Kind) && strata.Contains(b.Stratum) && b.Size.Length == 3 && b.Size.All(s => s > 0), b.Key));
         Assert.Equal(shaft.Bays.Select(b => b.Stratum).Distinct().Order(StringComparer.Ordinal), shaft.Desks.Select(d => d.Stratum).Order(StringComparer.Ordinal));
     }

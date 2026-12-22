@@ -45,7 +45,7 @@ sealed class DeepArmoryWriter
 
     /// <summary>A finished piece of furniture, or a stretch of wall, with free room for things on show. Its own +Y goes into the wall, whoever looks stands at -Y.</summary>
     /// <param name="Kind">wall, case, niche, stand, pedestal or shelf.</param>
-    /// <param name="Stratum">People that the things on show come from: men, guilds, nords, elders, vampires, dragon or daedra.</param>
+    /// <param name="Stratum">People that the things on show come from: men, nord, elves, night, dragon or daedra.</param>
     /// <param name="At">Middle of the back edge: at floor level for a wall, a niche or a stand, on the surface for the others.</param>
     /// <param name="Size">Width, depth, height.</param>
     /// <param name="From">Walls only: height above the floor where the usable area starts.</param>
