@@ -1,0 +1,10 @@
+{
+  "colour": "Marble006/Marble006_2K-JPG_Color.jpg",
+  "normal": "Marble006/Marble006_2K-JPG_NormalDX.jpg",
+  "roughness": "Marble006/Marble006_2K-JPG_Roughness.jpg",
+  "fallback": "dlc02/dungeons/dwemer/dlc2dweonyxflatsquare01",
+  "tint": [0.62, 0.78, 0.82],
+  "tile": 512,
+  "cubemap": "cubemaps/shinycontrastflames_e",
+  "reflection": 0.4
+}
