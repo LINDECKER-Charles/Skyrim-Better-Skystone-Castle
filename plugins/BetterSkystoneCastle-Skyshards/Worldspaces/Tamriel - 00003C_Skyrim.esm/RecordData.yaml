@@ -53,8 +53,7 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 75084.414, -33512.145, 952.99506
-      Rotation: 0, 0, 0.006743911
+      Position: 75085.8, -33592.1, 976.9768
   - MutagenObjectType: PlacedObject
     FormKey: 000C4E:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -103,8 +102,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -35213.01, -72865.99, 1468.4373
-      Rotation: 0, 0, 2.948981
+      Position: -35224.12, -72868.92, 1469.0422
+      Rotation: 0, 0, 2.888713
   - MutagenObjectType: PlacedObject
     FormKey: 000C53:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -113,8 +112,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -16766.766, -100761.1, 11979.595
-      Rotation: 0, 0, 1.047197
+      Position: -16624.9, -100746.1, 12020.786
+      Rotation: 0, 0, 0.4182243
   - MutagenObjectType: PlacedObject
     FormKey: 000C54:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -142,8 +141,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -141316.28, 52332.703, -3925.003
-      Rotation: 0, 0, 0.9839102
+      Position: -141218.06, 52287.62, -3925.003
+      Rotation: 0, 0, 0.3871357
   - MutagenObjectType: PlacedObject
     FormKey: 000C57:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -172,8 +171,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 74987.38, 108347.8, -11822.048
-      Rotation: 0, 0, 4.188786
+      Position: 75089.5, 108199.8, -11836.006
+      Rotation: 0, 0, 4.933519
   - MutagenObjectType: PlacedObject
     FormKey: 000C5A:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -202,8 +201,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -54848, 43616, -8547.417
-      Rotation: 0, 0, 5.97281
+      Position: -54888, 43584, -8566.071
+      Rotation: 0, 0, 6.218988
   - MutagenObjectType: PlacedObject
     FormKey: 000C5D:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -242,8 +241,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 112800, -81072, 12058.031
-      Rotation: 0, 0, 5.216142
+      Position: 112718.9, -81103.2, 12107.389
+      Rotation: 0, 0, 5.695183
   - MutagenObjectType: PlacedObject
     FormKey: 000C61:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -322,8 +321,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -72827.03, -67868.62, 3588.2947
-      Rotation: 0, 0, 2.848403
+      Position: -72801.12, -68135.7, 3588.9473
+      Rotation: 0, 0, 0.2964387
   - MutagenObjectType: PlacedObject
     FormKey: 000C69:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -342,8 +341,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -181913.9, -20454.9, 8627.435
-      Rotation: 0, 0, 0.1702411
+      Position: -181914.7, -20309.6, 8719.826
+      Rotation: 0, 0, 6.206413
   - MutagenObjectType: PlacedObject
     FormKey: 000C6B:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -352,8 +351,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -110741.46, 40313.234, -5043.5845
-      Rotation: 0, 0, 0.1745389
+      Position: -110640.2, 40370.5, -5043.111
+      Rotation: 0, 0, 5.755111
   - MutagenObjectType: PlacedObject
     FormKey: 000C6C:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -412,8 +411,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 62467.027, 8806.421, -899.71234
-      Rotation: 0, 0, 6.055994
+      Position: 62304.1, 9142.1, -884.59296
+      Rotation: 0, 0, 2.047973
   - MutagenObjectType: PlacedObject
     FormKey: 000C72:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -432,8 +431,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -54096, 94152, -13829.392
-      Rotation: 0, 0, 1.439593
+      Position: -53858.8, 94436.7, -13848
+      Rotation: 0, 0, 3.331581
   - MutagenObjectType: PlacedObject
     FormKey: 000C74:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -452,8 +451,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 97074.016, -100149.33, 19128.926
-      Rotation: 0, 0, 4.537846
+      Position: 96909.75, -100427.08, 19096.379
+      Rotation: 0, 0, 6.108629
   - MutagenObjectType: PlacedObject
     FormKey: 000C76:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -462,8 +461,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 96792, -56480, 10730.5
-      Rotation: 0, 0, 5.76485
+      Position: 96664.2, -56151, 10725.956
+      Rotation: 0, 0, 2.999696
   - MutagenObjectType: PlacedObject
     FormKey: 000C77:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -482,8 +481,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 30536, 5728, -1495.1648
-      Rotation: 0, 0, 5.642274
+      Position: 30500.6, 5832.7, -1496.0055
+      Rotation: 0, 0, 5.270988
   - MutagenObjectType: PlacedObject
     FormKey: 000C79:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -502,8 +501,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 54270.8, -52497.1, 39215.633
-      Rotation: 0, 0, 3.141593
+      Position: 54410.8, -52477.1, 39093.1
+      Rotation: 0, 0, 4.685551
   - MutagenObjectType: PlacedObject
     FormKey: 000C7B:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -552,8 +551,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -54673.387, -53555.145, 2410.5474
-      Rotation: 0, 0, 6.108661
+      Position: -54670.3, -53282.5, 2446.424
+      Rotation: 0, 0, 3.386571
   - MutagenObjectType: PlacedObject
     FormKey: 000C80:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -582,8 +581,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 73088.5, -82751.5, 12237.764
-      Rotation: 0, 0, 4.712389
+      Position: 72998.5, -82501.5, 12276.672
+      Rotation: 0, 0, 3.798552
   - MutagenObjectType: PlacedObject
     FormKey: 000C83:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -692,8 +691,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -168809.92, 43289.047, -2893.583
-      Rotation: 0, 0, 0.1396415
+      Position: -168446.81, 43321.832, -2838.9668
+      Rotation: 0, 0, 5.061468
   - MutagenObjectType: PlacedObject
     FormKey: 000C8E:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -742,8 +741,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 157843.22, 2094.134, -4801.69
-      Rotation: 0, 0, 4.88692
+      Position: 157866.4, 2150.6, -4782.6113
+      Rotation: 0, 0, 4.625651
   - MutagenObjectType: PlacedObject
     FormKey: 000C93:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -792,8 +791,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -35656, 55696, -11184.038
-      Rotation: 0, 0, 5.50479
+      Position: -35744, 55648, -11188.011
+      Rotation: 0, 0, 6.035785
   - MutagenObjectType: PlacedObject
     FormKey: 000C98:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -842,8 +841,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -161630.88, -2388.553, -1959.418
-      Rotation: 0, 0, 0.1745261
+      Position: -161617.97, -2438.753, -1988.327
+      Rotation: 0, 0, 0.04322708
   - MutagenObjectType: PlacedObject
     FormKey: 000C9D:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -892,8 +891,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -105599.2, 13248.782, 710.7605
-      Rotation: 0, 0, 3.665191
+      Position: -105689.2, 13309.5, 672.49567
+      Rotation: 0, 0, 2.983858
   - MutagenObjectType: PlacedObject
     FormKey: 000CA2:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -912,8 +911,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -92816, 18224, -3339.687
-      Rotation: 0, 0, 5.429686
+      Position: -93050.1, 18409.7, -3328.1846
+      Rotation: 0, 0, 1.949359
   - MutagenObjectType: PlacedObject
     FormKey: 000CA4:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -992,8 +991,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -74015.67, 76536.11, -12232.734
-      Rotation: 0, 0, 2.410259
+      Position: -74109.5, 76405.5, -12246.327
+      Rotation: 0, 0, 1.61622
   - MutagenObjectType: PlacedObject
     FormKey: 000CAC:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -1032,8 +1031,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 10798.379, 26419.104, -704.36206
-      Rotation: 0, 0, 0.6981306
+      Position: 10872.3, 26792.2, -648.75574
+      Rotation: 0, 0, 2.932153
   - MutagenObjectType: PlacedObject
     FormKey: 000CB0:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
@@ -1062,8 +1061,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: -130490.8, 8265.2, -8039.5527
-      Rotation: 0, 0, 2.094392
+      Position: -130628.66, 8212.013, -8065.6035
+      Rotation: 0, 0, 1.588957
   - MutagenObjectType: PlacedObject
     FormKey: 000CB3:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024

@@ -128,14 +128,18 @@ Function Mark(Bool[] akFound, Form akShard)
 	EndIf
 EndFunction
 
-; BSC_SKY_Guide and BSC_SKY_Zones of the Skyshards patch: looked up, since a map already stored in a save would receive neither a new
-; property nor the new value of an old one.
+String Function PatchName() Global
+	Return "BetterSkystoneCastle-Skyshards.esp"
+EndFunction
+
+; BSC_SKY_Guide and BSC_SKY_Zones of the patch: looked up, since a map already stored in a save would receive neither a new property nor the
+; new value of an old one.
 Message Function Guide() Global
-	Return Game.GetFormFromFile(0x000BDF, "BetterSkystoneCastle-Skyshards.esp") as Message
+	Return Game.GetFormFromFile(0x000BDF, PatchName()) as Message
 EndFunction
 
 FormList Function Zones() Global
-	Return Game.GetFormFromFile(0x000BDC, "BetterSkystoneCastle-Skyshards.esp") as FormList
+	Return Game.GetFormFromFile(0x000BDC, PatchName()) as FormList
 EndFunction
 
 ; The holds first: nine zones, two calls each. Then the crystals to show, so that the map fills up as fast as the game enables them; then
