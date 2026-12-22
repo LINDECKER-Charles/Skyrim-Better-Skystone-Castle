@@ -29,9 +29,23 @@ sealed class ScriptChecks
                 foreach (var script in scripted.VirtualMachineAdapter.Scripts) checks.CheckScript(script, NativeOf(record), record.ToString(),
                     plugins.Masters.Any(m => m.ModKey == record.FormKey.ModKey));
         }
-        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
+        // A patch of ours is optional: a script that looks into one finds nothing when it is not there, and copes with it.
+        bool IsLeftOut(ModKey mod) => mod.Name.StartsWith("BetterSkystoneCastle-") && plugins.Ours.All(m => m.ModKey != mod);
+        foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !IsLeftOut(l.Record.ModKey) && !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
+        checks.CheckOptional();
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
+    }
+
+    /// The mods that our scripts can do without, when they are here to be read.
+    void CheckOptional()
+    {
+        var absent = new SortedSet<string>();
+        foreach (var (script, record, type) in plugins.Sources.OptionalLookups.Where(l => l.Record.ModKey != plugins.Main.ModKey))
+            if (plugins.Masters.All(m => m.ModKey != record.ModKey)) absent.Add(record.ModKey.ToString());
+            else if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(record, out var target)) report.Problem($"{script} looks up {record}, which does not exist");
+            else if (!Fits(target, type)) report.Problem($"{script} looks up {record} as {type}, but it is {target}");
+        if (absent.Count > 0) report.Note($"records that scripts look up in {string.Join(", ", absent)}: not checked, the plugin is not here");
     }
 
     static string NativeOf(IMajorRecordGetter record) => record switch
@@ -117,8 +131,11 @@ sealed class ScriptChecks
         "faction" => target is IFactionGetter,
         "keyword" => target is IKeywordGetter,
         "package" => target is IPackageGetter,
+        "location" => target is ILocationGetter,
         "spell" => target is ISpellGetter,
+        "magiceffect" => target is IMagicEffectGetter,
         "cell" => target is ICellGetter,
+        "worldspace" => target is IWorldspaceGetter,
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "sound" => target is ISoundMarkerGetter,

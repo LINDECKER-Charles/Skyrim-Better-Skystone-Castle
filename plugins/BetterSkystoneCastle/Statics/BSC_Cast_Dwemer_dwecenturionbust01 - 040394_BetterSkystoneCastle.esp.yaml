@@ -1,0 +1,12 @@
+FormKey: 040394:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwecenturionbust01
+ObjectBounds:
+  First: -55, -86, -63
+  Second: 55, 75, 88
+Model:
+  File: dungeons\dwemer\clutter\dwecenturionbust01.nif
+  AlternateTextures:
+  - Name: DweCenturionBust01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

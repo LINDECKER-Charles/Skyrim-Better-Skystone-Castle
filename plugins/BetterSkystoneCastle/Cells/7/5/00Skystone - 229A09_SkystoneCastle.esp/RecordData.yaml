@@ -11282,6 +11282,20 @@ Temporary:
     Position: 3628, 2388, 352.4
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
+  FormKey: 03033B:BetterSkystoneCastle.esp
+  Base: 000021:Skyrim.esm
+  Primitive:
+    Bounds: 137.29999, 137.29999, 132.73688
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 49
+  EnableParent:
+    Reference: 0300FF:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 3617.39, 1374.39, 34.431553
+- MutagenObjectType: PlacedObject
   FormKey: 03801E:BetterSkystoneCastle.esp
   Base: 08278A:Skyrim.esm
   Radius: -162

@@ -15,7 +15,7 @@ namespace CastleWorks;
 sealed class CastleDecorWriter
 {
     /// <summary>Rooms of this mod whose navigation meshes may grow to several records.</summary>
-    static readonly string[] MeshedRooms = ["BSC_CollectionHall", "BSC_CraftingWing", "BSC_Showroom", "BSC_VipQuarters"];
+    static readonly string[] MeshedRooms = ["BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_VipQuarters"];
     const int MostMeshes = 4;
 
     readonly PluginBuilder plugin;
@@ -31,6 +31,11 @@ sealed class CastleDecorWriter
     readonly List<Lamp> lamps = new();
     readonly Dictionary<Group, FormKey> layers = new();
     readonly Dictionary<Fixture, FormKey> fixtures = new();
+    readonly Shells shells;
+    ILookup<string, Wall> walls;
+    IReadOnlyDictionary<FormKey, Thing> things;
+    HashSet<FormKey> linked;
+    IReadOnlySet<FormKey> hidden = new HashSet<FormKey>();
 
     /// <summary>A classified piece and the cell of the plugin where its copies go.</summary>
     /// <param name="Ours">A record of this plugin, whose enable parent is set rather than borrowed.</param>
@@ -46,17 +51,38 @@ sealed class CastleDecorWriter
         public FormKey FormKey => Reference.FormKey;
     }
 
+    /// <summary>A piece of the architecture that nothing shows or hides yet, and that a theme may dress again.</summary>
+    /// <param name="Ours">A record of this plugin, whose enable parent is set rather than borrowed.</param>
+    public sealed record Wall(IPlacedObjectGetter Reference, IStaticGetter Base, string Cell, string Zone, bool Ours)
+    {
+        public bool IsOutside => Cell == Exterior.World;
+        public bool IsPersistent => (Reference.MajorRecordFlagsRaw & (int)PluginBuilder.PersistentFlag) != 0;
+        public FormKey FormKey => Reference.FormKey;
+    }
+
+    /// <summary>Anything that stands in a room that the themes decorate.</summary>
+    /// <param name="IsFree">Nothing shows or hides it yet, and nobody changed it.</param>
+    /// <param name="Ours">A record of this plugin, whose enable parent is set rather than borrowed.</param>
+    public sealed record Thing(IPlacedObjectGetter Reference, ISkyrimMajorRecordGetter Base, string Cell, string Zone, bool IsFree, bool Ours)
+    {
+        public Fixture Fixture => new(FixturePart.Hidden, Zone, Reference.FormKey);
+    }
+
     /// <param name="plugin">The main builder: layers, fixtures and variant copies take FormIDs of the main file.</param>
     /// <param name="cache">Masters, the plugin and its patches.</param>
     /// <param name="marker">Places a hidden marker: key, EditorID, starts disabled.</param>
     /// <param name="halls">Rooms of this mod whose own pieces are classified too.</param>
     /// <param name="rooms">The rooms of <c>rooms.json</c>, for <see cref="CastleDecor.RoomDecor"/>.</param>
     public CastleDecorWriter(PluginBuilder plugin, FormKeyStore keys, ILinkCache cache, ISkyrimModGetter castle, Zones zones,
-        Func<string, string, bool, PlacedObject> marker, IReadOnlyList<Rooms.Hall> halls, IReadOnlyList<Layout.Room> rooms)
+        Func<string, string, bool, PlacedObject> marker, IReadOnlyList<Rooms.Hall> halls, IReadOnlyList<Layout.Room> rooms, Shells shells = null)
     {
         if (plugin.Theme != null) throw new InvalidOperationException("Lazz's decoration takes FormIDs of the main file");
+        this.shells = shells ?? Shells.Read();
         (this.plugin, this.keys, this.cache, this.castle, this.zones, this.marker, this.halls, this.rooms) = (plugin, keys, cache, castle, zones, marker, halls, rooms);
     }
+
+    /// <summary>The models that make the walls, and their shapes.</summary>
+    public Shells Shells => shells;
 
     /// <summary>Every piece classified, in the order of the classification.</summary>
     public IReadOnlyList<Placed> Pieces => pieces;
@@ -110,6 +136,15 @@ sealed class CastleDecorWriter
             // One that something else already shows or hides stays as it is.
             pieces.AddRange(classifier.Hand(name, own.Values.Where(IsFree).ToList()).Pieces.Select(p => new Placed(p, name, true)));
         }
+        // The outside too: a kind keeps the turns of the pieces inside.
+        var outside = Exterior.OwnReferences(castle).Where(p => p.Placement != null && zones[zones.Of(Exterior.World, p.Placement.Position)].Themed).ToList();
+        if (outside.Count > 0)
+        {
+            cells[Exterior.World] = plugin.OwnCell(Exterior.World);
+            pieces.AddRange(classifier.Castle(Exterior.World, outside, plugin.IsTaken).Pieces.Select(p => new Placed(p, Exterior.World, false)));
+            foreach (var light in outside.Where(p => IsFree(p) && !plugin.IsTaken(p.FormKey) && cache.TryResolve<ILightGetter>(p.Base.FormKey, out _)).OrderBy(p => p.FormKey.ID))
+                lamps.Add(new Lamp(light, Exterior.World, zones.Of(Exterior.World, light.Placement.Position)));
+        }
 
         Groups = pieces.Where(p => p.Piece.Group is { }).Select(p => p.Piece.Group.Value)
             .Concat(pieces.Where(p => p.Piece.Family >= 0).SelectMany(p => p.Piece.Kind.Variants.Select(v => new Group(p.Piece.Kind.Key, v.Key, p.Piece.Zone))))
@@ -161,6 +196,114 @@ sealed class CastleDecorWriter
         return parent;
     }
 
+    /// <summary>The architecture of a zone: the statics whose model <see cref="Shells"/> names, of the castle and of this mod, that nothing shows
+    /// or hides. Read once, when a theme first asks: every room of the works must stand by then.</summary>
+    public IReadOnlyList<Wall> WallsIn(string zone) => (walls ??= FindWalls().ToLookup(w => w.Zone))[zone].Where(w => !hidden.Contains(w.FormKey)).OrderBy(w => w.FormKey.ToString(), StringComparer.Ordinal).ToList();
+
+    /// <summary>The shell of a zone, written the first time a theme dresses it again: the castle's walls follow it from then on, and it hides
+    /// them while their copies show.</summary>
+    /// <param name="changed">Every wall of the zone that some theme changes: each theme that dresses the zone has a copy of all of them.</param>
+    public FormKey Shell(string zone, IEnumerable<Wall> changed)
+    {
+        var fixture = new Fixture(FixturePart.Shell, zone);
+        if (fixtures.TryGetValue(fixture, out var known)) return known;
+        var parent = Fixture(fixture, on: true);
+        foreach (var wall in changed) Follow(wall.Reference, parent, wall.Ours);
+        return parent;
+    }
+
+    /// <summary>The walls that an element hides one by one are no longer among those of their zone: a reference follows one marker.</summary>
+    public void LeaveOut(IEnumerable<FormKey> references) => hidden = references.ToHashSet();
+
+    /// <summary>What a reference is, in a room that the themes decorate; null anywhere else.</summary>
+    public Thing Find(FormKey reference) => (things ??= FindThings()).GetValueOrDefault(reference);
+
+    /// <summary>Hides one thing of the castle while an element shows: its marker, that it follows from then on.</summary>
+    public FormKey Hide(Thing thing)
+    {
+        if (fixtures.TryGetValue(thing.Fixture, out var known)) return known;
+        var parent = Fixture(thing.Fixture, on: true);
+        Follow(thing.Reference, parent, thing.Ours);
+        return parent;
+    }
+
+    /// <summary>True when a record of the castle or of this mod names the reference: something would miss it.</summary>
+    public bool IsLinked(FormKey reference)
+    {
+        linked ??= castle.EnumerateMajorRecords().Concat(plugin.Records).SelectMany(r => r.EnumerateFormLinks()).Select(l => l.FormKey).Where(things.ContainsKey).ToHashSet();
+        return linked.Contains(reference);
+    }
+
+    /// <summary>True when people walk on a thing or along it (<see cref="Ground.IsWalked"/>): by the meshes of the castle and those of this mod.</summary>
+    public bool IsWalked(Thing thing) =>
+        Ground.IsWalked(thing.Reference, castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == thing.Cell).SelectMany(c => c.NavigationMeshes).Concat(CellOf(thing.Cell).NavigationMeshes), cache);
+
+    /// <summary>What the player uses or takes and that lies on a piece: it would be left in the air. Nothing lies on a flat piece, but on the floor under it.</summary>
+    public Thing HeldBy(Thing thing)
+    {
+        const float Flat = 16, Under = 4, Over = 8;
+        if (Geometry.FootprintOf(thing.Reference, cache) is not { } box || box.Max.Z - box.Min.Z < Flat) return null;
+        return things.Values.FirstOrDefault(t => t.Cell == thing.Cell && t != thing && Ground.IsUsed(t.Base) && t.Reference.Placement.Position is var at
+            && at.X > box.Min.X && at.X < box.Max.X && at.Y > box.Min.Y && at.Y < box.Max.Y && at.Z > box.Min.Z + Under && at.Z < box.Max.Z + Over);
+    }
+
+    Dictionary<FormKey, Thing> FindThings()
+    {
+        var found = new Dictionary<FormKey, Thing>();
+        foreach (string name in zones.All.Where(z => z.Themed).Select(z => z.Cell).Distinct())
+        {
+            var original = castle.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == name);
+            foreach (var piece in original == null ? [] : original.Persistent.Concat(original.Temporary).OfType<IPlacedObjectGetter>()) Add(piece, name, ours: false);
+            if (plugin.Holds(name))
+                foreach (var piece in CellOf(name).Persistent.Concat(CellOf(name).Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ModKey == plugin.ModKey)) Add(piece, name, ours: true);
+        }
+        return found;
+
+        void Add(IPlacedObjectGetter piece, string cell, bool ours)
+        {
+            if (piece.Placement == null || !cache.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var model)) return;
+            string zone = zones.Of(cell, piece.Placement.Position);
+            if (zones[zone].Themed) found[piece.FormKey] = new(piece, model, cell, zone, IsFree(piece) && (ours || !plugin.IsTaken(piece.FormKey)), ours);
+        }
+    }
+
+    /// <summary>FormID key of a second copy of a wall of a zone, which tells when the originals are back.</summary>
+    public static string WitnessKey(string zone, int number) => $"witness:{zone}:{number}";
+
+    /// <inheritdoc cref="FormKeyStore.Fixed"/>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
+
+    List<Wall> FindWalls()
+    {
+        var found = new List<Wall>();
+        int changedByHand = 0;
+        foreach (string name in zones.All.Where(z => z.Themed).Select(z => z.Cell).Distinct())
+        {
+            var original = castle.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == name);
+            // Outside, the rocks and the trees of the game that the castle moved are not its walls.
+            foreach (var piece in name == Exterior.World ? Exterior.OwnReferences(castle) : original == null ? [] : original.Persistent.Concat(original.Temporary).OfType<IPlacedObjectGetter>())
+            {
+                if (!IsFree(piece) || StaticOf(piece) is not { } model) continue;
+                if (plugin.IsTaken(piece.FormKey)) changedByHand++;
+                else Add(piece, model, name, ours: false);
+            }
+            if (plugin.Holds(name))
+                foreach (var piece in CellOf(name).Persistent.Concat(CellOf(name).Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ModKey == plugin.ModKey && IsFree(p)).ToList())
+                    if (StaticOf(piece) is { } model) Add(piece, model, name, ours: true);
+        }
+        Console.WriteLine($"castle walls: {found.Count} that a theme may dress again; {changedByHand} already follow a marker or were changed by hand, and keep their look");
+        return found;
+
+        IStaticGetter StaticOf(IPlacedObjectGetter piece) =>
+            cache.TryResolve<IStaticGetter>(piece.Base.FormKey, out var model) && shells.Of(model.Model?.File.GivenPath) != null ? model : null;
+
+        void Add(IPlacedObjectGetter piece, IStaticGetter model, string cell, bool ours)
+        {
+            string zone = zones.Of(cell, piece.Placement.Position);
+            if (zones[zone].Themed) found.Add(new Wall(piece, model, cell, zone, ours));
+        }
+    }
+
     /// <summary>The cell of the plugin that a cell of the castle stands for, or a cell of this mod.</summary>
     public Cell CellOf(string cell)
     {
@@ -177,9 +320,13 @@ sealed class CastleDecorWriter
         foreach (var piece in pieces.Where(p => p.Piece.Family >= 0).OrderBy(p => p.Piece.Kind.Key, StringComparer.Ordinal).ThenBy(p => p.FormKey.ID))
             foreach (var variant in piece.Piece.Kind.Variants) keys.Reserve(piece.Piece.VariantKey(variant.Key));
         foreach (var zone in zones.All.Where(z => z.Themed))
-            foreach (var part in Enum.GetValues<FixturePart>()) keys.Reserve(new Fixture(part, zone.Key).Key);
+            foreach (var part in CastleWorks.CastleDecor.Fixture.ZoneParts) keys.Reserve(new Fixture(part, zone.Key).Key);
         foreach (string room in MeshedRooms)
             for (int i = 2; i <= MostMeshes; i++) keys.Reserve($"nav:{room}:{i}");
+        foreach (var zone in zones.All.Where(z => z.Themed))
+            for (int i = 1; i <= ShellWriter.Witnesses; i++) keys.Reserve(WitnessKey(zone.Key, i));
+        foreach (var zone in zones.All.Where(z => z.Themed && z.Cell == Exterior.World))
+            for (int i = ShellWriter.Witnesses + 1; i <= ShellWriter.CellWitnesses * Exterior.CastleCells.Count; i++) keys.Reserve(WitnessKey(zone.Key, i));
     }
 
     FormKey Fixture(Fixture fixture, bool on)

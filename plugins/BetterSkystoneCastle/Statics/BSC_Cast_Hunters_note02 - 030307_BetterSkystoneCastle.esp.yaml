@@ -1,0 +1,12 @@
+FormKey: 030307:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_note02
+ObjectBounds:
+  First: -9, -12, 0
+  Second: 9, 12, 1
+Model:
+  File: lazz\booksets\note02.nif
+  AlternateTextures:
+  - Name: 31111111
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

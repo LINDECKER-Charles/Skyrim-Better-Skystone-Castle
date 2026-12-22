@@ -32,6 +32,7 @@
     {"key": "CollectionHall", "cell": "BSC_CollectionHall"},
     {"key": "CraftingWing", "cell": "BSC_CraftingWing"},
     {"key": "VipQuarters", "cell": "BSC_VipQuarters", "section": "VipQuarters"},
+    {"key": "DeepArmory", "cell": "BSC_DeepArmory", "section": "DeepArmory"},
     {"key": "Showroom", "cell": "BSC_Showroom", "themed": false},
     {"key": "SkyshardRoom", "cell": "BSC_SkyshardRoom", "themed": false},
     {"key": "Skyline", "cell": "Tamriel", "far": true, "boxes": [
@@ -44,6 +45,6 @@
   "sets": {
     "Outside": ["Courtyard", "Skyline"],
     "Hall": ["ThroneNave", "ThroneRoom", "Entrance", "Stairs"],
-    "Wings": ["CompanyHall", "PrivateChambers", "GuestsWest", "GuestsEast", "DiningPool", "Library", "Kitchen", "DiningHall", "MannequinGallery", "Forge", "DisplayHall", "Cavern", "SecretCabinet", "Dormitory", "WarRoom", "UnderkeepLounge", "TalosTemple", "Greenhouse", "GardenLounge", "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters"]
+    "Wings": ["CompanyHall", "PrivateChambers", "GuestsWest", "GuestsEast", "DiningPool", "Library", "Kitchen", "DiningHall", "MannequinGallery", "Forge", "DisplayHall", "Cavern", "SecretCabinet", "Dormitory", "WarRoom", "UnderkeepLounge", "TalosTemple", "Greenhouse", "GardenLounge", "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters", "DeepArmory"]
   }
 }

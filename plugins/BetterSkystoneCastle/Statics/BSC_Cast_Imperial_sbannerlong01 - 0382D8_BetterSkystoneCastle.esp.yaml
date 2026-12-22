@@ -1,0 +1,12 @@
+FormKey: 0382D8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_sbannerlong01
+ObjectBounds:
+  First: -76, -13, -145
+  Second: 74, 6, 115
+Model:
+  File: architecture\solitude\clutter\sbannerlong01.nif
+  AlternateTextures:
+  - Name: SBannerlong01:33
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

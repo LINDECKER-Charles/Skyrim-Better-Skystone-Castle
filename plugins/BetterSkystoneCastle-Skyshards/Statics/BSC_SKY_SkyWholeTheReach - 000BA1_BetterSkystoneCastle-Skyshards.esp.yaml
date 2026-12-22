@@ -1,0 +1,9 @@
+FormKey: 000BA1:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_SkyWholeTheReach
+ObjectBounds:
+  First: -963, -259, 1
+  Second: -333, 406, 3
+Model:
+  File: BSC\Sky\SkyWholeTheReach.nif
+MaxAngle: 90
+Unused: 0x000000

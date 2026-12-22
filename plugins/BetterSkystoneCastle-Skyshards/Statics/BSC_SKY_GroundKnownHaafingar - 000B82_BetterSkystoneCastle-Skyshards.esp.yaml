@@ -1,0 +1,9 @@
+FormKey: 000B82:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GroundKnownHaafingar
+ObjectBounds:
+  First: -829, 312, 2
+  Second: -272, 669, 1271
+Model:
+  File: BSC\Sky\GroundKnownHaafingar.nif
+MaxAngle: 90
+Unused: 0x000000

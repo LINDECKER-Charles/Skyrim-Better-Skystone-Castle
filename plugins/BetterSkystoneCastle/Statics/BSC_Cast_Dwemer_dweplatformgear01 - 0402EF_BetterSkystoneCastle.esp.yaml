@@ -1,0 +1,15 @@
+FormKey: 0402EF:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dweplatformgear01
+ObjectBounds:
+  First: -512, -512, -29
+  Second: 512, 513, 29
+Model:
+  File: dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif
+  AlternateTextures:
+  - Name: Gear01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Gear01:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

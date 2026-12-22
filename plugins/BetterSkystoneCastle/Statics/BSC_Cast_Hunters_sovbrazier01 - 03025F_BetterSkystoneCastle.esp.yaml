@@ -1,0 +1,12 @@
+FormKey: 03025F:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_sovbrazier01
+ObjectBounds:
+  First: -72, -72, 0
+  Second: 72, 72, 110
+Model:
+  File: architecture\sovengarde\sovbrazier01.nif
+  AlternateTextures:
+  - Name: SOVBrazier01:12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

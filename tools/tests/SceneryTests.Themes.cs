@@ -122,6 +122,20 @@ public class SceneryThemeTests
         Assert.Throws<InvalidOperationException>(() => reader.Themes.Of(ThemeState.Parse("Owned:1:Nothing")));
     }
 
+    /// <summary>A picture of the dump shows what the shapes wear, not only the model.</summary>
+    [Fact]
+    public void The_dump_tells_the_textures_that_a_piece_wears()
+    {
+        var set = new TextureSet(new FormKey(room.Mod.ModKey, 0x020F00), SkyrimRelease.SkyrimSE) { Diffuse = @"keep\boards.dds", NormalOrGloss = @"keep\boards_n.dds" };
+        room.Mod.TextureSets.Add(set);
+        var worn = room.Block("worn", new(-10, -10, 0), new(10, 10, 20));
+        room.Mod.Statics.Single(s => s.FormKey == worn).Model.AlternateTextures = [new AlternateTexture { Name = "Slabs", Index = 1, NewTexture = set.FormKey.ToLink<ITextureSetGetter>() }];
+        var (dressed, plain) = (room.Place(worn, new(0, 0, 0)), room.Place(table, new(100, 0, 0)));
+        var entries = Dump.Of(room.Reader(), ThemedRoom.Cell, new ThemeState.Bare());
+        Assert.Equal(new Dump.SkinEntry(1, "Slabs", @"keep\boards.dds", @"keep\boards_n.dds", null, null, null), Assert.Single(entries.Single(e => e.Id == dressed.ToString()).Skins));
+        Assert.Null(entries.Single(e => e.Id == plain.ToString()).Skins);
+    }
+
     [Fact]
     public void A_plugin_with_elements_but_no_controller_is_refused()
     {
@@ -225,6 +239,14 @@ public partial class SceneryTests
     [Fact]
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
+
+    /// Taken off its chain, as on a stand of the showroom.
+    [Fact]
+    public void A_bone_may_lie_on_the_floor()
+    {
+        Assert.Empty(Hanging(Hung("000011", 40)));
+        Assert.Contains("hangs in the air", Assert.Single(Hanging(Hung("000011", 70))));
+    }
 
     /// Two long bones made of many small blocks, as real models have many triangles, that touch only end to end. In both, the end that
     /// touches comes last: no even spread of the whole body would sample it.

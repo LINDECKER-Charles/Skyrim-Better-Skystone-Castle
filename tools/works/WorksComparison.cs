@@ -16,6 +16,7 @@ sealed class WorksComparison
     readonly SkyrimMod after;
     readonly Dictionary<FormKey, IMajorRecordGetter> records;
     readonly List<string> problems = new();
+    readonly Dictionary<FormKey, ILightingTemplateGetter> templates = new();
 
     WorksComparison(IReadOnlyList<ISkyrimModGetter> masters, SkyrimMod before, SkyrimMod after)
     {
@@ -23,6 +24,7 @@ sealed class WorksComparison
         this.after = after;
         records = after.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
 
+        foreach (var template in masters.SelectMany(m => m.LightingTemplates)) templates[template.FormKey] = template;
         // The last master has the last word. Each one is read once: they hold hundreds of thousands of records.
         var borrowed = records.Keys.Where(k => k.ModKey != after.ModKey).ToHashSet();
         foreach (var record in masters.SelectMany(m => m.EnumerateMajorRecords()).Where(r => borrowed.Contains(r.FormKey))) origins[record.FormKey] = record;
@@ -116,6 +118,13 @@ sealed class WorksComparison
     void CheckCopy(IMajorRecordGetter record)
     {
         var master = OfMaster(record);
+        // A room whose fog a theme changes takes the one of its template as its own, to the same values.
+        if (master is ICellGetter castle && record is ICellGetter ours && AirWriter.HasOwnFog(castle, ours))
+        {
+            var room = castle.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
+            AirWriter.GiveOwnFog(room, templates.GetValueOrDefault(castle.LightingTemplate.FormKey));
+            master = room;
+        }
         if (Difference(Bare(master), Bare(record)) is { } difference) Problem($"{record} is not a copy of its master: {difference}");
         else Console.WriteLine($"  unchanged copy: {record.EditorID ?? record.FormKey.ToString()}");
     }

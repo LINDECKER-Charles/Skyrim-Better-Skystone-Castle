@@ -1,0 +1,12 @@
+FormKey: 0383B3:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_basket05
+ObjectBounds:
+  First: -26, -25, 0
+  Second: 26, 25, 37
+Model:
+  File: clutter\basket05.nif
+  AlternateTextures:
+  - Name: Basket05:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

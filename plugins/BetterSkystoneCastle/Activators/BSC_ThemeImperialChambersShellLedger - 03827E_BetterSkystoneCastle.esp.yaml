@@ -1,0 +1,13 @@
+FormKey: 03827E:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialChambersShellLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Apartments of the Emperor
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

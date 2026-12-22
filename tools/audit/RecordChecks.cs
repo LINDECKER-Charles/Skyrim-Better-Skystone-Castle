@@ -1,3 +1,4 @@
+using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -32,7 +33,7 @@ static class RecordChecks
     {
         int links = 0;
         foreach (var record in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords()))
-            foreach (var link in record.EnumerateFormLinks().Where(l => !l.IsNull && l.FormKey != PlayerRef))
+            foreach (var link in record.EnumerateFormLinks().Where(l => !l.IsNull && l.FormKey != PlayerRef && l.FormKey != ThemePlanner.NoTexture))
             {
                 links++;
                 if (!plugins.Links.TryResolve(link.FormKey, typeof(ISkyrimMajorRecordGetter), out _)) report.Problem($"{record} -> {link.FormKey} does not exist");

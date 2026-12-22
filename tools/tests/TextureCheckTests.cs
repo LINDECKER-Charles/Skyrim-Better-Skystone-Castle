@@ -94,6 +94,16 @@ public class TextureCheckTests
         }
     }
 
+    /// The game says nothing of a texture that is not there.
+    [Fact]
+    public void A_texture_set_that_names_a_missing_file()
+    {
+        var main = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        main.TextureSets.Add(new TextureSet(FormKey.Factory("000802:BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Skin", Diffuse = @"BSC\Oak.dds", NormalOrGloss = @"BSC\Oak_n.dds" });
+        Assert.Empty(TextureCheck.Files(main, _ => true).Problems);
+        Assert.Contains(@"textures\bsc\oak_n.dds is in no archive", Assert.Single(TextureCheck.Files(main, path => path == @"textures\bsc\oak.dds").Problems));
+    }
+
     static TextureCheck.Result Check(params (string Name, int Index)[] textures) => Check(Globe, textures);
 
     static TextureCheck.Result Check(string model, params (string Name, int Index)[] textures)

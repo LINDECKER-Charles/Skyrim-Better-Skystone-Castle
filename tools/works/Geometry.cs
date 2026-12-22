@@ -28,8 +28,13 @@ static class Geometry
     /// <summary>The box, in the axes of the cell, that holds the bounds of a base placed there. Null when it has none.</summary>
     public static Footprint? BoxOf(FormKey piece, P3Float position, P3Float rotation, float scale, ILinkCache cache)
     {
-        if (!cache.TryResolve<IObjectBoundedGetter>(piece, out var bounded) || bounded.ObjectBounds is not { } bounds
-            || (bounds.First == P3Int16.Origin && bounds.Second == P3Int16.Origin)) return null;
+        return cache.TryResolve<IObjectBoundedGetter>(piece, out var bounded) ? BoxOf(bounded, position, rotation, scale) : null;
+    }
+
+    /// <inheritdoc cref="BoxOf(FormKey, P3Float, P3Float, float, ILinkCache)"/>
+    public static Footprint? BoxOf(IObjectBoundedGetter piece, P3Float position, P3Float rotation, float scale)
+    {
+        if (piece.ObjectBounds is not { } bounds || (bounds.First == P3Int16.Origin && bounds.Second == P3Int16.Origin)) return null;
         var corners = (from x in new[] { bounds.First.X, bounds.Second.X }
                        from y in new[] { bounds.First.Y, bounds.Second.Y }
                        from z in new[] { bounds.First.Z, bounds.Second.Z }
