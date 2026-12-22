@@ -67,12 +67,11 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Service at the tables: server and a waitress (500 gold) who come over when the player sits down
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
 - [x] [Deep Armory](DEEP-ARMORY.md): two storeys under the armory, built from the pieces of Castle Volkihar, with a place for every unique item of the game
-- [x] Deep Armory seen full: an option of the menu, with show pieces that cannot be taken
+- [x] [Unique items](UNIQUE-ITEMS.md): a place in the Deep Armory for each of the 335 of the base game and its three expansions; *Fill the Deep Armory* previews them all
 - [x] Navigation meshes of the five rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Deep Armory, coming from the earlier room (the chest by the stair holds what was left there), its frame rate, its stairs, a jump over the balustrade, its light on every wall, its followers
-- [x] *Fill the Deep Armory* also fills the plaques and the glass cases, and dresses the mannequins that are empty
-- [ ] Test in game: *Fill the Deep Armory* on and off, a weapon hung on a rack and a mannequin dressed meanwhile, no bare mannequin seen through a suit, a shelf opened through its front, the frame rate
+- [ ] Test in game: unique items, each kind placed and taken back, a tempered one, one of several levels, one that a quest still needs, a suit at once, the count, the preview, the time the glass takes on entering
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters
