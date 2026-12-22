@@ -620,12 +620,16 @@ public sealed class ObservatoryRescueTests
 
         public int? MovedTo { get; private set; }
 
+        /// Where the followers are looked for, and where they are taken.
+        public (object From, int To)? Fetched { get; private set; }
+
         public object Call(object target, string function, object[] arguments) => (target, function) switch
         {
             (Papyrus.Library { Name: "Game" }, "GetFormFromFile") => records.Contains((int)arguments[0]) ? new Marker((int)arguments[0]) : null,
             (Papyrus.Library { Name: "Game" }, "GetPlayer") => "the player",
-            (Papyrus.Library { Name: "BSC_Travel" }, "MovePartyTo") => MovedTo = ((Marker)arguments[0]).Id,
+            (Papyrus.Library { Name: "BSC_Travel" }, "FetchFollowers") => Fetched = (arguments[0], ((Marker)arguments[1]).Id),
             ("the player", "GetParentCell") => cell,
+            ("the player", "MoveTo") => MovedTo = ((Marker)arguments[0]).Id,
             (Marker { Id: 0x001009 }, "GetParentCell") => "the refuge",
             _ => throw new NotSupportedException(function),
         };
@@ -641,7 +645,55 @@ public sealed class ObservatoryRescueTests
         var game = new Game(cell, records);
         new Papyrus.Instance(Source("BSC_Hall"), game).Call("LeaveObservatory");
         Assert.Equal(moved, game.MovedTo);
+        // The one who waits there is fetched from anywhere, as soon as there is somewhere to go.
+        Assert.Equal(records.Length == 2 ? ("the refuge", 0x0F0040) : null, game.Fetched);
     }
+
+    /// The game: who is in the refuge while it is loaded, and who DialogueFollower knows, by name, with the cell where they are.
+    sealed class Followers((string Name, string Cell, bool Teammate)[] around, params (string Name, string Cell, bool Teammate)?[] known) : Papyrus.IHost
+    {
+        public List<string> Moved { get; } = [];
+
+        public object Call(object target, string function, object[] arguments) => (target, function) switch
+        {
+            (Papyrus.Library { Name: "Game" }, "GetPlayer") => ("the player", "the refuge", true),
+            (Papyrus.Library { Name: "Game" }, "GetFormFromFile") => "DialogueFollower",
+            ("the refuge", "GetNumRefs") => around.Length,
+            ("the refuge", "GetNthRef") => around[(int)arguments[0]],
+            ("DialogueFollower", "GetNumAliases") => known.Length,
+            ("DialogueFollower", "GetNthAlias") => new[] { (int)arguments[0] },
+            (int[] slot, "GetReference") => known[slot[0]],
+            (ValueTuple<string, string, bool> who, "IsPlayerTeammate") => who.Item3,
+            (ValueTuple<string, string, bool> who, "GetParentCell") => who.Item2,
+            (ValueTuple<string, string, bool> who, "MoveTo") => Move(who.Item1, arguments[0]),
+            _ => throw new NotSupportedException(function),
+        };
+
+        object Move(string who, object where)
+        {
+            Assert.Equal("the arcanaeum", where);
+            Moved.Add(who);
+            return null;
+        }
+    }
+
+    static List<string> Fetch(object from, Followers game)
+    {
+        new Papyrus.Instance(Source("BSC_Travel"), game).Call("FetchFollowers", from, "the arcanaeum");
+        return game.Moved;
+    }
+
+    [Fact]
+    public void Every_follower_beside_the_player_leaves_the_refuge() =>
+        Assert.Equal(["Lydia", "Jenassa"], Fetch("the refuge", new([("Jenassa", "the refuge", true), ("the player", "the refuge", true), ("a rat", "the refuge", false), ("Lydia", "the refuge", true)])));
+
+    [Fact]
+    public void From_afar_only_the_followers_left_in_the_refuge_are_fetched() =>
+        Assert.Equal(["Lydia"], Fetch("the refuge", new([], ("Lydia", "the refuge", true), null, ("Meeko", "Whiterun", true), ("Jenassa", null, true))));
+
+    /// Someone out in the world may be in no cell: they would be taken for those of a room that is not loaded.
+    [Fact]
+    public void Nobody_is_fetched_from_nowhere() => Assert.Empty(Fetch(null, new([], ("Jenassa", null, true))));
 
     /// <summary>The update that a loaded game asks for, and the one of a save that meets the mod.</summary>
     [Fact]

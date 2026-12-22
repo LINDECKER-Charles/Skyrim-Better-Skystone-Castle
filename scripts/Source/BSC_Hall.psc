@@ -29,12 +29,17 @@ ObjectReference Function Arcanaeum() Global
 EndFunction
 
 ; BSC_SkyRoomEntrance, in what is left of the Skyshard Observatory
-; A save made in that room leaves the player there, with no door: the Skyshard Arcanaeum took its place.
+; A save made in that room leaves the player there, with no door: the Skyshard Arcanaeum took its place. The followers left there leave it
+; too, wherever the player is: nobody could go back for the one who was told to wait.
 Function LeaveObservatory() Global
 	ObjectReference Former = Game.GetFormFromFile(0x001009, PluginName()) as ObjectReference
 	ObjectReference Entrance = Arcanaeum()
-	If Former && Entrance && Game.GetPlayer().GetParentCell() == Former.GetParentCell()
-		BSC_Travel.MovePartyTo(Entrance)
+	If !Former || !Entrance
+		Return
+	EndIf
+	BSC_Travel.FetchFollowers(Former.GetParentCell(), Entrance)
+	If Game.GetPlayer().GetParentCell() == Former.GetParentCell()
+		Game.GetPlayer().MoveTo(Entrance)
 	EndIf
 EndFunction
 
