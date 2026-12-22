@@ -3,8 +3,6 @@ ScriptName BSC_Works Extends Quest
 
 BSC_Purchase[] Property Sections Auto
 BSC_Purchase[] Property Merchants Auto
-BSC_Purchase[] Property Decors Auto
-{Kinds of decoration, in the order of their stands.}
 BSC_Household Property Household Auto
 {Everyone who can be hired or invited.}
 BSC_VipQuarters Property Vips Auto
@@ -32,10 +30,23 @@ Function ApplySoon(Float afDelay = 0.1)
 	RegisterForSingleUpdate(afDelay)
 EndFunction
 
+; Asked when a game is loaded.
+Function Loaded()
+	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
+	If Themes
+		Themes.Loaded()
+	EndIf
+	ApplySoon(1.0)
+EndFunction
+
 Function Apply()
 	ApplyAll(Sections)
 	ApplyAll(Merchants)
-	ApplyAll(Decors)
+	; The decoration themes have their own controller: a save made before it existed finds it by FormID.
+	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
+	If Themes
+		Themes.Apply()
+	EndIf
 
 	; A quest that starts with the game does not always start in a save made before it existed.
 	If !Household.IsRunning()
@@ -82,6 +93,10 @@ EndFunction
 ; Reset is already a function of every quest.
 Function StartOver()
 	SetAllOwned(False)
+	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
+	If Themes
+		Themes.StartOver()
+	EndIf
 	Household.StartOver()
 	ApplySoon()
 EndFunction
@@ -89,7 +104,10 @@ EndFunction
 Function SetAllOwned(Bool abOwned)
 	SetOwned(Sections, abOwned)
 	SetOwned(Merchants, abOwned)
-	SetOwned(Decors, abOwned)
+	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
+	If Themes
+		Themes.SetAllOwned(abOwned)
+	EndIf
 	SetOwned(Household.Staff, abOwned)
 	BSC_TableService Service = BSC_TableService.Get()
 	If Service
