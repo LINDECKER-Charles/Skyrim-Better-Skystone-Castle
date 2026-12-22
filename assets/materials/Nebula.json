@@ -1,8 +1,0 @@
-{
-  "colour": "WebbCosmicCliffs/cosmic-cliffs-2000.png",
-  "roughness": 0.9,
-  "glow": "WebbCosmicCliffs/cosmic-cliffs-2000.png",
-  "fallback": "architecture/whiterun/wrcitybannerinside01",
-  "size": 2048,
-  "glowStrength": 1.2
-}

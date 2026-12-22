@@ -262,6 +262,24 @@ public sealed class ImportTests : IDisposable
         Assert.Empty(Blocks(nif).OfType<bhkRigidBody>());
     }
 
+    /// The skull of the dragons of Solstheim has a shape without a material, that the game does not draw.
+    [Fact]
+    public void A_stand_in_may_have_a_shape_without_a_material()
+    {
+        string file = Path.Combine(mini.Folder, "game", "meshes", "table.nif");
+        using (var table = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            var bare = table.CloneShape(table.GetShapes().Single(), "bare");
+            table.DeleteShader(bare);
+            Assert.Equal(0, table.Save(file));
+        }
+        mini.Know("Away/a.gltf");
+        var library = mini.Library();
+        using var nif = Built("""{ "imports": [{ "model": "Away/a.gltf", "skin": "Stone", "fallback": "table" }] }""", library);
+        Assert.Equal(@"textures\oak.dds", nif.GetTexturePathByIndex(Assert.Single(nif.GetShapes()), 0));
+        Assert.Single(library.Fallbacks);
+    }
+
     [Fact]
     public void A_piece_of_the_game_wears_our_material_where_the_recipe_says_so()
     {

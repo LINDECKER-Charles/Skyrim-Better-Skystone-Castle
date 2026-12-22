@@ -18,7 +18,7 @@
     Fetches nothing.
 
 .EXAMPLE
-    tools/assets.ps1 -Name Lantern
+    tools/assets.ps1 -Name bull_head
 #>
 [CmdletBinding()]
 param([string[]] $Name, [switch] $Offline)

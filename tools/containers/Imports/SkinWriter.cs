@@ -22,6 +22,8 @@ sealed partial class MeshWriter
     const uint WrapNone = 0;
     /// Above this, a corner of a triangle gives light.
     const float Lit = 0.1f;
+    /// An import with more than this many times the triangles that it asks for is reported.
+    const float TooMany = 1.25f;
 
     void AddOwn(NifFile nif, OwnPieces own, Assembly assembly)
     {
@@ -70,16 +72,18 @@ sealed partial class MeshWriter
         // The parts are placed together: each one alone would lose its place next to the others.
         var whole = import.Place(Model.Join(parts.Select(p => p.Model).ToList()));
         var solid = new List<Vector3>();
-        int start = 0;
+        int start = 0, kept = 0;
         foreach (var (material, model) in parts)
         {
             var full = whole.Only(whole.Faces.Skip(start).Take(model.Faces.Length));
             start += model.Faces.Length;
             var reduced = Decimator.Reduce(full, (int)Math.Max(12, import.Triangles * (long)full.Triangles / whole.Triangles));
             solid.AddRange(reduced.Solid());
+            kept += reduced.Triangles;
             Console.WriteLine($"  {import.Model} {material.Name}: {full.Triangles} -> {reduced.Triangles} triangles");
             AddDressed(nif, own.Library, import, material, full, reduced, $"{own.Textures}{(parts.Count > 1 || own.Imports.Count > 1 ? "_" + ++madeHere : "")}");
         }
+        if (kept > TooMany * import.Triangles) Console.WriteLine($"HEAVY {own.Textures}: {import.Model} keeps {kept} triangles, for {import.Triangles} asked: its seams and small parts hold");
         return solid;
     }
 
