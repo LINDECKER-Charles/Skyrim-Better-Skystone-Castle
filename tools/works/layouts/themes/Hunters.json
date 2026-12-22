@@ -409,6 +409,104 @@
       "sample": [
         {"key": "planter", "base": "A0416D:SkystoneCastle.esp", "at": [-28, -10, 63.6], "turn": [0, 0, 0], "scale": 0.35}
       ]
+    },
+    {
+      "key": "HallShell",
+      "title": "Timber of the great hall",
+      "price": 8000,
+      "text": "Walls of timber, floors of broad boards and piers of old stone in the throne room, the nave, the entrance and the stairs.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "DiningShell",
+      "title": "Longhouse tables",
+      "price": 6000,
+      "text": "The dining hall, the library, the kitchen, the pool and the guest rooms, built again as a Nordic longhouse.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ChambersShell",
+      "title": "Lodge of the jarl",
+      "price": 5000,
+      "text": "Timber and hides in the private chambers and in the hall of the company.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "ArmsShell",
+      "title": "Halls of the hunt",
+      "price": 6000,
+      "text": "The forge, the galleries of arms and the deep armory in the stone and timber of the Companions.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "UnderShell",
+      "title": "Barrow halls",
+      "price": 5000,
+      "text": "The Underkeep takes the look of the barrows where the dragon priests sleep.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "GroundsShell",
+      "title": "Hunting grounds",
+      "price": 5000,
+      "text": "The garden, the guardhouse, the stables and the gatehouse in weathered timber.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "HallsShell",
+      "title": "Great lodges",
+      "price": 8000,
+      "text": "The Collection Hall, the crafting wing and the VIP Quarters in timber and carved stone.",
+      "reshell": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Atmosphere",
+      "title": "Smoke and embers",
+      "price": 4000,
+      "text": "Smoke under the vaults, embers over the hearths, and the sounds of a mead hall.",
+      "atmosphere": [],
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Courtyard",
+      "title": "Dragon court",
+      "price": 6000,
+      "text": "Bones, trophies and fires in the courtyard and before the gate.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
+    },
+    {
+      "key": "Skyline",
+      "title": "Skulls on the towers",
+      "price": 8000,
+      "text": "Dragon bones and great fires on the towers and along the road, seen from afar.",
+      "pieces": [],
+      "sample": [],
+      "pending": "to be furnished"
     }
   ]
 }
