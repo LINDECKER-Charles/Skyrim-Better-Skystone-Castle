@@ -1,3 +1,8 @@
 {
+  "bsc\\hunters\\antlerchandelier.nif": [-91, -91, -318, 91, 91, -1],
+  "bsc\\hunters\\gianthand.nif": [-423, -540, 0, 423, 540, 465],
+  "bsc\\hunters\\keepcrown.nif": [-728, -811, -133, 728, 811, 1474],
+  "bsc\\hunters\\shieldtrophy.nif": [-57, -27, -1, 56, 0, 112],
+  "bsc\\hunters\\towercrown.nif": [-629, -562, -110, 629, 562, 907],
   "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif": [-512, -512, -29, 512, 512, 29]
 }
