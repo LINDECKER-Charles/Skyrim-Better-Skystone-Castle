@@ -1,0 +1,12 @@
+{
+  "meshes\\architecture\\solitude\\clutter\\sbannerlmid01.nif": { "mount": "Ceiling" },
+  "meshes\\architecture\\solitude\\clutter\\sbannerlong01.nif": { "mount": "Ceiling" },
+  "meshes\\architecture\\solitude\\clutter\\sbannerltall01.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\architecture\\solitude\\clutter\\sbigplanter01.nif": { "mount": "Stands" },
+  "meshes\\architecture\\windhelm\\whheadbust1.nif": { "mount": "Wall", "front": "+X" },
+  "meshes\\clutter\\civilwar\\civilwarbannerimp01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
+  "meshes\\clutter\\imperial\\impchandelliercandle03.nif": { "mount": "Ceiling" },
+  "meshes\\clutter\\imperial\\impwallsconce02candleon01.nif": { "mount": "Wall", "front": "-X" },
+  "meshes\\clutter\\statues\\statuedibella.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" }
+}
