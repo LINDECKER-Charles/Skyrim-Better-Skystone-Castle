@@ -1,6 +1,7 @@
 ScriptName BSC_DecorThemes Extends ObjectReference
 {Decides every marker of the decoration themes from the globals: the active theme, the elements owned, the trial. Nothing else enables or
-disables them. Safe to run at any time, as often as wanted: it only touches the markers whose state differs, the ones to turn off first.}
+disables them. Safe to run at any time, as often as wanted: it only touches the markers whose state differs, the ones to turn off first. The walls
+that the themes dress again (BSC_ThemeShells) go the other way round: the new ones first, and the former ones only once the new ones stand.}
 
 GlobalVariable Property Theme Auto
 {Number of the theme the castle follows, from 1.}
@@ -16,7 +17,7 @@ FormList Property StartsOn Auto
 {The markers of Markers that the plugin starts on. A marker this script has never applied is still in that state.}
 Message Property TryingMessage Auto
 Float Property TrialHours = 2.0 AutoReadOnly
-Int Property Version = 1 AutoReadOnly
+Int Property Version = 2 AutoReadOnly
 {Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once.}
 
 ; Variables of an instance that a save already holds keep their saved values: none of them may rely on its initial value but Refreshed,
@@ -28,6 +29,7 @@ Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
 Bool[] AppliedOn ; their states as last applied
+Int Run          ; grows with each Update: one that has waited knows whether another one has started meanwhile
 
 ; BSC_DecorThemesRef: the literal is checked against the plugin by the audit and check-repo.
 BSC_DecorThemes Function Get() Global
@@ -53,6 +55,7 @@ EndFunction
 Function Loaded()
 	Busy = False
 	Again = False
+	Run += 1
 EndFunction
 
 Function Update()
@@ -60,10 +63,13 @@ Function Update()
 		Return
 	EndIf
 	BSC_Theme Current = Themes.GetAt(ActiveTheme() - 1) as BSC_Theme
-	If !Current
+	BSC_ThemeShells Shells = BSC_ThemeShells.Get()
+	If !Current || !Shells
 		Return ; a reference added to an older save may not have its script yet: the next call does the work
 	EndIf
 
+	Run += 1
+	Int Mine = Run
 	Form[] All = Markers.ToArray()
 	Bool[] Wanted = Utility.CreateBoolArray(All.Length)
 	Float Now = Utility.GetCurrentGameTime()
@@ -77,14 +83,91 @@ Function Update()
 	MarkElements(All, Elements, Wanted, False) ; then what they hide: hiding wins
 
 	Bool[] Was = States(All)
-	Toggle(All, Was, Wanted, False) ; off first: two themes never stand in one place
-	Toggle(All, Was, Wanted, True)
+	Int[] Walls = Shells.Numbers(All)
+	If PutOff(Shells, Walls, Was, Wanted)
+		RegisterForSingleUpdate(Shells.Later)
+	EndIf
+	Toggle(All, Walls, Was, Wanted, False, False) ; off first: two themes never stand in one place
+	Toggle(All, Walls, Was, Wanted, True, False)
+	Toggle(All, Walls, Was, Wanted, True, True) ; the walls are the exception: there is always a floor
 	Applied = All
-	AppliedOn = Wanted
+	AppliedOn = Either(Was, Wanted, Walls)
+	If HasWallsToHide(Walls, Was, Wanted)
+		Bool Ready = Shells.WaitFor(Walls, Wanted)
+		If Run != Mine
+			Return ; another Update has read the globals since, and what this one wanted may be old
+		ElseIf Ready
+			Toggle(All, Walls, Was, Wanted, False, True)
+			AppliedOn = Wanted
+		Else
+			RegisterForSingleUpdate(Shells.Later) ; both stand meanwhile, one in the other
+		EndIf
+	EndIf
 	If Refreshed < Version
-		Refresh(All, Wanted)
+		Refresh(All, Shells, Walls, AppliedOn)
 		Refreshed = Version
 	EndIf
+	BSC_Atmosphere Atmosphere = BSC_Atmosphere.Get()
+	If Atmosphere
+		Atmosphere.Apply()
+	EndIf
+EndFunction
+
+; Whether the castle shows this element now.
+Bool Function IsShown(BSC_ThemeElement akElement)
+	Return akElement.Theme == ActiveTheme() && IsEffective(akElement)
+EndFunction
+
+; With BSC_ShellWhenAway, no wall changes while one of the rooms that change is around the player: all of them keep their state, so that a zone
+; never has half of its change. True when something waits.
+Bool Function PutOff(BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akWas, Bool[] akWanted)
+	If !akShells.WhenAway || akShells.WhenAway.GetValueInt() != 1
+		Return False
+	EndIf
+	Bool Near = False
+	Int Index = aiWalls.Length
+	While Index > 0 && !Near
+		Index -= 1
+		Near = aiWalls[Index] >= 0 && akWas[Index] != akWanted[Index] && akShells.IsNear(aiWalls[Index])
+	EndWhile
+	If !Near
+		Return False
+	EndIf
+	Index = aiWalls.Length
+	While Index > 0
+		Index -= 1
+		If aiWalls[Index] >= 0
+			akWanted[Index] = akWas[Index]
+		EndIf
+	EndWhile
+	Return True
+EndFunction
+
+; A change of the walls that had to wait.
+Event OnUpdate()
+	Apply()
+EndEvent
+
+Bool Function HasWallsToHide(Int[] aiWalls, Bool[] akWas, Bool[] akWanted)
+	Int Index = aiWalls.Length
+	While Index > 0
+		Index -= 1
+		If aiWalls[Index] >= 0 && akWas[Index] && !akWanted[Index]
+			Return True
+		EndIf
+	EndWhile
+	Return False
+EndFunction
+
+; What stands while the former walls are still there: what is wanted, and every wall that was.
+Bool[] Function Either(Bool[] akWas, Bool[] akWanted, Int[] aiWalls)
+	Bool[] Result = Utility.CreateBoolArray(akWanted.Length)
+	Int Index = akWanted.Length
+	While Index > 0
+		Index -= 1
+		Result[Index] = akWanted[Index] || (aiWalls[Index] >= 0 && akWas[Index])
+	EndWhile
+	Return Result
 EndFunction
 
 ; The state of each marker: as last applied, or as the plugin starts it when this script has never applied it. No native call per marker.
@@ -116,11 +199,11 @@ Bool[] Function States(Form[] akAll)
 	Return Result
 EndFunction
 
-Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn)
+Function Toggle(Form[] akAll, Int[] aiWalls, Bool[] akWas, Bool[] akWanted, Bool abOn, Bool abWalls)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
-		If akWanted[Index] == abOn && akWas[Index] != abOn
+		If akWanted[Index] == abOn && akWas[Index] != abOn && (aiWalls[Index] >= 0) == abWalls
 			ObjectReference Marker = akAll[Index] as ObjectReference
 			If !Marker
 			ElseIf abOn
@@ -132,12 +215,15 @@ Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn)
 	EndWhile
 EndFunction
 
-; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it.
-Function Refresh(Form[] akAll, Bool[] akWanted)
+; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it. Walls that stand
+; around the player are left alone: he would fall.
+Function Refresh(Form[] akAll, BSC_ThemeShells akShells, Int[] aiWalls, Bool[] akOn)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
-		Cycle(akAll[Index] as ObjectReference, akWanted[Index])
+		If aiWalls[Index] < 0 || !akOn[Index] || !akShells.IsNear(aiWalls[Index])
+			Cycle(akAll[Index] as ObjectReference, akOn[Index])
+		EndIf
 	EndWhile
 	Form[] Unused = ToArray(IdleLayers)
 	Index = Unused.Length

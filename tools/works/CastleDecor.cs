@@ -255,18 +255,19 @@ static class CastleDecor
         }
     }
 
-    public enum FixturePart { Built, Common, Lights }
+    /// <remarks>Their FormIDs are given in this order: a new part goes last.</remarks>
+    public enum FixturePart { Built, Common, Lights, Shell }
 
     /// <summary>A marker that the bare castle shows and that an element may hide.</summary>
     public readonly record struct Fixture(FixturePart Part, string Zone)
     {
-        /// <summary><c>Fixture.Built@ThroneNave</c>, <c>Lights@ThroneRoom</c>.</summary>
-        public string Name => Part == FixturePart.Lights ? $"Lights@{Zone}" : $"Fixture.{Part}@{Zone}";
+        /// <summary><c>Fixture.Built@ThroneNave</c>, <c>Lights@ThroneRoom</c>, <c>Shell@ThroneRoom</c>.</summary>
+        public string Name => Part >= FixturePart.Lights ? $"{Part}@{Zone}" : $"Fixture.{Part}@{Zone}";
 
         /// <summary>FormID key of its marker, in the main file.</summary>
-        public string Key => Part == FixturePart.Lights ? $"marker:Lights:{Zone}" : $"marker:Fixture:{Part}:{Zone}";
+        public string Key => Part >= FixturePart.Lights ? $"marker:{Part}:{Zone}" : $"marker:Fixture:{Part}:{Zone}";
 
-        public string EditorId => Part == FixturePart.Lights ? $"BSC_Lights_{Zone}" : $"BSC_Fixture_{Part}_{Zone}";
+        public string EditorId => Part >= FixturePart.Lights ? $"BSC_{Part}_{Zone}" : $"BSC_Fixture_{Part}_{Zone}";
 
         public static bool TryParseEditorId(string editorId, out Fixture fixture)
         {
