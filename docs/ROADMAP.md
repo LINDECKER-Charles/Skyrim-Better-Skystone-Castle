@@ -40,7 +40,9 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 
 - [x] Ten sections to build, six merchants to hire
 - [x] Showroom: ten kinds of decoration for the whole castle, bought in one place (replaced by the themes below)
-- [x] Three decoration themes of twenty elements, on a bare castle, bought one by one, switched at will; not tested in game
+- [x] Three decoration themes, on a bare castle, bought one by one, switched at will; not tested in game
+- [x] Ten more elements per theme, thirty in all: walls, floors, light and fog of every room, courtyard and towers
+- [ ] Test in game: a wall or a floor that changes around the player, the frame rate of a complete theme, the towers seen from Whiterun plain and the road
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
 - [x] Loading sign: messages at each quarter, black screen for the large changes around the player; the works only touch what changes
 - [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
