@@ -44,6 +44,13 @@
     Also checks that every shape of the pieces that turn to glass can do so, or is hidden, and that what the themes, the Deep Armory and the showroom
     place wears textures of the game, its add-ons or Skystone Castle.
 
+.PARAMETER Defects
+    Looks for the defects of texture that a player notices: faces that flicker, stretched textures, missing maps, backs and voids, facets. In
+    -Cell (several by commas, any cell of the game too), in -State, or in every state that the rooms are judged in. See the README.
+
+.PARAMETER All
+    With -Defects: those of the castle itself too, where none of our pieces has a part.
+
 .PARAMETER Solids
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
     lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
@@ -67,20 +74,25 @@
     tools/scenery.ps1 -Sheet work/models.txt -Picture work/models.png
 
 .EXAMPLE
+    tools/scenery.ps1 -Defects -Cell BSC_CraftingWing -State Theme2
+
+.EXAMPLE
     tools/scenery.ps1 -Textures
 #>
 [CmdletBinding(DefaultParameterSetName = 'Check')]
 param(
     [string] $DataPath,
-    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Cell = '*',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Defects')] [string] $Cell = '*',
     [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
     [Parameter(ParameterSetName = 'View', Mandatory)] [string] $View,
-    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [string] $State,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [Parameter(ParameterSetName = 'Defects')] [string] $State,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
+    [Parameter(ParameterSetName = 'Defects', Mandatory)] [switch] $Defects,
+    [Parameter(ParameterSetName = 'Defects')] [switch] $All,
     [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
     [switch] $NoBuild
 )
@@ -103,6 +115,10 @@ $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
+elseif ($Defects) {
+    $options = @(if ($All) { '--all' })
+    & dotnet $program defects $data $Cell $(if ($State) { $State } else { '*' }) (Join-Path $layout.Root 'work\texture-scale.json') @options @masters @ours '--versions' @versions
+}
 elseif ($Solids) {
     $layouts = Join-Path $PSScriptRoot 'works\layouts'
     & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions

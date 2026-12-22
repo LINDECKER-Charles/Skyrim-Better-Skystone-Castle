@@ -13,14 +13,17 @@ static class ShapeOrder
     public sealed record Block(string Name, bool Counts, IReadOnlyList<int> Children);
 
     /// <returns>Names of the numbered blocks, the first one at index 0.</returns>
-    public static IReadOnlyList<string> Number(IReadOnlyList<Block> blocks)
+    public static IReadOnlyList<string> Number(IReadOnlyList<Block> blocks) => Order(blocks).Select(id => blocks[id].Name).ToList();
+
+    /// <returns>Places in the file of the numbered blocks, the first one at index 0.</returns>
+    static IReadOnlyList<int> Order(IReadOnlyList<Block> blocks)
     {
-        var order = new List<string>();
+        var order = new List<int>();
         var met = new HashSet<int>();
         void Visit(int id)
         {
             if (id < 0 || id >= blocks.Count || !met.Add(id)) return;
-            if (blocks[id].Counts) order.Add(blocks[id].Name);
+            if (blocks[id].Counts) order.Add(id);
             foreach (int child in blocks[id].Children) Visit(child);
         }
         if (blocks.Count > 0) Visit(0);
@@ -32,6 +35,9 @@ static class ShapeOrder
         using var nif = new NifFile(new vectoruchar(model));
         return Number(Blocks(nif));
     }
+
+    /// <summary>Places in the file of the numbered blocks of an open model, the first one at index 0.</summary>
+    public static IReadOnlyList<int> Places(NifFile nif) => Order(Blocks(nif));
 
     static List<Block> Blocks(NifFile nif)
     {

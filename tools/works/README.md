@@ -19,9 +19,8 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
 5. `.\tools\sync.ps1` (every plugin: the works also write the patches; `-Force` when the merge is not committed yet), `.\tools\supports.ps1`,
-   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `291 pedestals, 873 copies stand` for the six patches and three
-   themes of 2026-12-22. It changes something only when the walls of the Collection Hall get or lose a marker, or when a pedestal
-   was moved: commit the patches with the rest.
+   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `291 pedestals, 0 copies stand` for the six
+   patches of 2026-12-22: commit the patches with the rest.
 6. Commit `plugins/` and `tools/works/formkeys.json` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
@@ -49,8 +48,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Delivered.cs`, `layouts/delivered.json` | What the version of 2026-12-22 let a theme hide of the bare castle: its walls, by zone, lights and things. A save may hold any of it as hidden. The list never changes |
 | `layouts/walls.json` | The models that make walls, floors and ceilings: an element hides none of them where people walk |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
-| `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game in other textures or colours: the pedestals of the collections in four dresses, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
-| `Supports.cs` | The pedestals of the collection patches in the dress of each theme, for `tools/supports.ps1`: it edits the text of the patches in place, after the works have numbered the markers of the walls |
+| `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game, some in other textures or colours: the pedestals of the collections, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
+| `Supports.cs` | One pedestal under each piece of the collections, the same in every theme, for `tools/supports.ps1`: it edits the text of the patches in place |
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
 | `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
