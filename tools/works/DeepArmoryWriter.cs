@@ -30,8 +30,22 @@ sealed class DeepArmoryWriter
     /// <param name="Pieces">The door that leads out is <c>door:inside</c>.</param>
     /// <param name="Walls">Boxes that nobody sees, along the edges: a railing alone can be jumped over, and the fall kills.</param>
     /// <param name="Storage">Shelves the player opens, each kind under its own name.</param>
+    /// <param name="Chests">Containers sorted by what they hold, and the tall shelves of the galleries.</param>
     /// <param name="Racks">Racks the player fills with weapons.</param>
-    public record Shaft(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Storage, Layout.Piece[] Racks, Layout.Box[] Walls);
+    /// <param name="Plaques">Plaques for a shield and two weapons.</param>
+    /// <param name="Cases">Glass cases: for a weapon, a dagger, or what is laid in them.</param>
+    /// <param name="Mannequins">Mannequins the player dresses, by the place of their base.</param>
+    public record Shaft(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Storage, Chest[] Chests, Layout.Piece[] Racks, Layout.Piece[] Plaques,
+        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls);
+
+    /// <param name="Kind">Name of its record. Chests of a kind share it, each with its own content.</param>
+    /// <param name="Model">Built by tools/containers.</param>
+    /// <param name="Bounds">Of the model: two opposite corners.</param>
+    public record Chest(string Key, string Kind, string Name, string Model, short[] Bounds, float[] At, float[] Turn = null, float Scale = 1)
+    {
+        public ObjectBounds Box => PluginBuilder.Bounds(Bounds[0], Bounds[1], Bounds[2], Bounds[3], Bounds[4], Bounds[5]);
+        public Layout.Piece Piece => new(Key, Model, At, Turn, Scale);
+    }
 
     /// <summary>Shelves that are containers, by the model built for them.</summary>
     static readonly Dictionary<string, string> ShelfNames = new()
@@ -68,7 +82,16 @@ sealed class DeepArmoryWriter
             if (piece.Key == "door:inside") inside = placed;
         }
         foreach (var shelf in shaft.Storage) plugin.Place(cell, "deep", shelf, Origin, shelves[shelf.Base], persistent: true);
+        foreach (var kind in shaft.Chests.GroupBy(c => (c.Kind, c.Name, c.Model)))
+        {
+            var chest = goods.Chest("Deep" + kind.Key.Kind, kind.Key.Name, kind.Key.Model, kind.First().Box);
+            foreach (var one in kind) plugin.Place(cell, "deep", one.Piece, Origin, chest, persistent: true);
+        }
         foreach (var rack in shaft.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
+        var displays = new DisplayWriter(plugin, rooms, cell, "deep", Origin);
+        foreach (var plaque in shaft.Plaques) displays.Plaque(plaque);
+        foreach (var glass in shaft.Cases) displays.Case(glass);
+        foreach (var mannequin in shaft.Mannequins) displays.Stand(mannequin);
         foreach (var wall in shaft.Walls) plugin.Wall(cell, "deep:wall:" + wall.Key, Origin + wall.Middle, wall.Extent);
 
         inside.EditorID = "BSC_DeepArmoryDoorInside";
@@ -82,23 +105,24 @@ sealed class DeepArmoryWriter
         keys.Pin("ref:Section" + section.Key, SectionId);
         var control = sections.Write(section, outside, rooms.CellOf(Workshop), before.Position, "BSC_DeepArmory");
         plugin.FormList(keys.Fixed("flst:Later", LaterId), LaterName, [control]);
-        Console.WriteLine($"{shaft.Pieces.Length} pieces, {shaft.Storage.Length} shelves to fill, {shaft.Racks.Length} racks and {shaft.Walls.Length} hidden walls in the Deep Armory");
+        Console.WriteLine($"{shaft.Pieces.Length} pieces, {shaft.Storage.Length + shaft.Chests.Length} shelves and chests to fill, {shaft.Racks.Length} racks, {shaft.Plaques.Length} plaques, "
+            + $"{shaft.Cases.Length} glass cases, {shaft.Mannequins.Length} mannequins and {shaft.Walls.Length} hidden walls in the Deep Armory");
         return control;
     }
 
-    /// <summary>A cool dusk that leaves the warm light to the lamps, and a dark haze over the far side: the stairs lose themselves in it, but
+    /// <summary>A cool dusk that leaves the warm light to the lamps but shows what the shelves hold, and a dark haze over the far side: the stairs lose themselves in it, but
     /// the player still sees where the next one starts. Nothing comes from the template: its amber haze is as bright as the lamps.</summary>
     static CellLighting Light(ICellLightingGetter like)
     {
         var light = like.DeepCopy();
         light.Inherits = 0;
-        light.AmbientColor = Color.FromArgb(0, 80, 96, 106);
+        light.AmbientColor = Color.FromArgb(0, 112, 124, 130);
         light.DirectionalColor = Color.FromArgb(0, 0, 0, 0);
         var colors = light.AmbientColors;
-        colors.DirectionalXPlus = colors.DirectionalYPlus = Color.FromArgb(0, 84, 100, 110);
-        colors.DirectionalXMinus = colors.DirectionalYMinus = Color.FromArgb(0, 76, 92, 102);
-        colors.DirectionalZPlus = Color.FromArgb(0, 58, 70, 78);
-        colors.DirectionalZMinus = Color.FromArgb(0, 104, 118, 124);
+        colors.DirectionalXPlus = colors.DirectionalYPlus = Color.FromArgb(0, 117, 128, 134);
+        colors.DirectionalXMinus = colors.DirectionalYMinus = Color.FromArgb(0, 107, 119, 126);
+        colors.DirectionalZPlus = Color.FromArgb(0, 84, 94, 100);
+        colors.DirectionalZMinus = Color.FromArgb(0, 134, 144, 148);
         (light.FogNear, light.FogFar, light.FogPower, light.FogMax, light.FogClipDistance) = (1500, 9000, .8f, .8f, 0);
         (light.FogNearColor, light.FogFarColor) = (Color.FromArgb(0, 8, 11, 14), Color.FromArgb(0, 18, 25, 31));
         // Past the far corner of the shaft: a lamp never goes out as one walks away from it.
