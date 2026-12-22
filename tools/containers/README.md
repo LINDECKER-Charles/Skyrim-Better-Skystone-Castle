@@ -105,6 +105,9 @@ another map: the borders were drawn over the relief of the game, and the land is
 Its lights use the effect shader of the game with the flags of its own glows (`Sky\SovngardeSky.nif`): added to what is behind (4109), vertex colours, never
 written in the depths of the room. The relief, the crystals and the capitals hide what is behind them.
 
+Two kinds of boxes meet the crosshair. A capital stops people like any furniture (layer 1). A crystal and `WayBack`, the star that brings the player back, are on layer 15
+(`L_NONCOLLIDABLE`), that of the flowers of the game: the player points at them and walks through. A crystal that would stand inside a landmark floats above its roof.
+
 The pose of the sky chart, the places of the crystals and stars and the size of each model are copied into the records: after a change of the chart, they must be
 worked out again. `tools/audit` compares both maps and refuses a star that is not at the place of its crystal.
 

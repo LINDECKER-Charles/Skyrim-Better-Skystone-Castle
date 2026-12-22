@@ -11,7 +11,7 @@ static class ChartFiles
     const int MapWidth = 4096, SkyWidth = 2048, NebulaSize = 2048;
 
     static readonly string[] Pictures = ["SkyMap", "SkyChart", "SkyZones", "Nebula", "Names", "Lights"];
-    static readonly string[] OfAll = ["SkyMap", "SkyChart", "StarDome", "MissingShards", "MissingStars"];
+    static readonly string[] OfAll = ["SkyMap", "SkyChart", "StarDome", "MissingShards", "MissingStars", "WayBack"];
     static readonly string[] OfEachHold = ["Capital", "Shard", "Star", "GroundKnown", "GroundWhole", "SkyKnown", "SkyWhole"];
 
     /// <summary>Path under Data of everything that the chart becomes, pictures first.</summary>
@@ -47,6 +47,7 @@ static class ChartFiles
         Model("StarDome", models.Dome());
         Model("MissingShards", models.MissingOnGround());
         Model("MissingStars", models.MissingInSky());
+        Model("WayBack", models.WayBack());
         foreach (var hold in chart.Holds)
         {
             Model("Capital" + hold.Name, models.Capital(hold, meshes));

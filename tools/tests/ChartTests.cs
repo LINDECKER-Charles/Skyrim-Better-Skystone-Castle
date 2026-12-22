@@ -116,7 +116,7 @@ public sealed class ChartTests : IDisposable
     [Fact]
     public void A_shard_floats_above_the_ground_apart_from_its_neighbour()
     {
-        var chart = Read(Small.Replace("[4000, 0], [8000, 2000]", "[4000, 0], [4500, 0]"));
+        var chart = Read(Small.Replace("[4000, 0], [8000, 2000]", "[4000, 0], [4500, 0]").Replace("[8000, -4000]", "[12000, -4000]"));
         var survey = Over(chart, (_, _) => 4000);
         var places = new Models(survey, "x").ShardPlaces;
         for (int hold = 0; hold < 2; hold++)
@@ -126,6 +126,31 @@ public sealed class ChartTests : IDisposable
                 Assert.True(s.Second.Z > survey.Ground(chart.OnMap(s.First)) + 20);
             });
         Assert.True(MathF.Abs(places[1][0].Z - places[1][1].Z) > 20);
+    }
+
+    [Fact]
+    public void A_shard_in_the_middle_of_a_capital_floats_above_its_roof()
+    {
+        var chart = Read(Small.Replace("[4000, 0], [8000, 2000]", "[8000, 6000], [8000, -4000]"));
+        var models = new Models(Over(chart, (_, _) => 4000), "x");
+        Assert.True(models.ShardPlaces[1][1].Z > models.CapitalPlace(chart.Holds[1]).Z + 115);
+        Assert.True(models.ShardPlaces[1][0].Z < models.CapitalPlace(chart.Holds[1]).Z + 110);
+    }
+
+    [Fact]
+    public void Every_crystal_can_be_pointed_at()
+    {
+        var models = new Models(Over(Skyrim, (_, _) => 4000), "x");
+        var (low, high) = Assert.Single(models.Shard(Skyrim.Holds[0]).Boxes);
+        var boxes = models.ShardPlaces.SelectMany(s => s).Select(p => (Low: p + low, High: p + high)).ToList();
+        // The room that a landmark takes at most.
+        boxes.AddRange(Skyrim.Holds.Select(models.CapitalPlace).Select(c => (c + new Vector3(-48, -48, -50), c + new Vector3(48, 48, 100))));
+        for (int a = 0; a < boxes.Count; a++)
+            for (int b = a + 1; b < boxes.Count; b++)
+                if (a < 108) Assert.False(Overlap(boxes[a], boxes[b]), $"crystal {a} is inside {(b < 108 ? "crystal" : "landmark")} {b % 108}");
+
+        static bool Overlap((Vector3 Low, Vector3 High) a, (Vector3 Low, Vector3 High) b) =>
+            a.Low.X < b.High.X && b.Low.X < a.High.X && a.Low.Y < b.High.Y && b.Low.Y < a.High.Y && a.Low.Z < b.High.Z && b.Low.Z < a.High.Z;
     }
 
     // ---- Constellations
@@ -202,15 +227,17 @@ public sealed class ChartTests : IDisposable
     }
 
     [Fact]
-    public void A_capital_stops_the_crosshair_and_a_crystal_does_not()
+    public void The_player_bumps_into_a_capital_and_only_points_at_a_crystal()
     {
         ContainersTests.WriteModel(folder, "table", ("top", new(-50, -20, 0), new(50, 20, 40)));
         var chart = Read(Small);
         var models = new Models(Over(chart, (_, _) => 4000), "x");
         var files = new GameFiles([], folder);
         var capital = models.Capital(chart.Holds[0], new MeshReader(files));
-        Assert.NotEmpty(Back(capital).Collision);
-        Assert.Empty(Back(models.Shard(chart.Holds[0])).Collision);
+        Assert.Equal([1], Back(capital).UsedLayers);
+        // L_NONCOLLIDABLE, the layer of the flowers that the player picks and walks through.
+        Assert.Equal([15], Back(models.Shard(chart.Holds[0])).UsedLayers);
+        Assert.Equal([15], Back(models.WayBack()).UsedLayers);
         Assert.Throws<InvalidOperationException>(() => models.Capital(chart.Holds[0] with { Capital = chart.Holds[0].Capital with { Model = [new("nothing")] } }, new MeshReader(files)));
     }
 

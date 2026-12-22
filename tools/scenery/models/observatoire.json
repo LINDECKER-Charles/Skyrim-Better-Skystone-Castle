@@ -65,5 +65,6 @@
   "meshes\\bsc\\sky\\starthereach.nif": { "mount": "Free" },
   "meshes\\bsc\\sky\\startherift.nif": { "mount": "Free" },
   "meshes\\bsc\\sky\\starwhiterun.nif": { "mount": "Free" },
-  "meshes\\bsc\\sky\\starwinterhold.nif": { "mount": "Free" }
+  "meshes\\bsc\\sky\\starwinterhold.nif": { "mount": "Free" },
+  "meshes\\bsc\\sky\\wayback.nif": { "mount": "Free" }
 }

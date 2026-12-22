@@ -16,6 +16,8 @@ sealed class MeshWriter
     /// Room in a shape for corners, and for faces: both are numbered on 16 bits.
     const int MostOfEach = 65000;
     const string CollisionName = "Collision";
+    /// Collision layers: what stops everything, and what only the crosshair meets, like the flowers of the game.
+    const byte Static = 1, NonCollidable = 15;
     /// Flags of the shaders, as the game names them.
     const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
     const uint ZBufferWrite = 1, DoubleSided = 1 << 4, VertexColours = 1 << 5, EnvMapLightFade = 1 << 15;
@@ -51,12 +53,12 @@ sealed class MeshWriter
     /// <summary>Writes a model made of light. Its textures are those of the base game, or built along with it.</summary>
     public void Write(string name, LightModel model, string file)
     {
-        using var nif = Started(name, model.Boxes ?? [], Material.Stone);
+        using var nif = Started(name, model.Boxes ?? [], Material.Stone, model.StopsPeople ? Static : NonCollidable);
         foreach (var light in model.Shapes) AddLight(nif, light);
         Save(nif, file);
     }
 
-    static NifFile Started(string name, IReadOnlyList<(Vector3 Low, Vector3 High)> boxes, Material material)
+    static NifFile Started(string name, IReadOnlyList<(Vector3 Low, Vector3 High)> boxes, Material material, byte layer = Static)
     {
         var nif = new NifFile();
         nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
@@ -65,7 +67,7 @@ sealed class MeshWriter
             using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
             nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
         }
-        foreach (var (low, high) in boxes) AddCollision(nif, low, high, material);
+        foreach (var (low, high) in boxes) AddCollision(nif, low, high, material, layer);
         return nif;
     }
 
@@ -244,7 +246,7 @@ sealed class MeshWriter
     }
 
     /// A fixed box, on a node of its own: a node holds one collision.
-    static void AddCollision(NifFile nif, Vector3 low, Vector3 high, Material material)
+    static void AddCollision(NifFile nif, Vector3 low, Vector3 high, Material material, byte layer)
     {
         var header = nif.GetHeader();
         var (centre, half) = ((low + high) / 2, (high - low) / 2 / Scale);
@@ -256,7 +258,7 @@ sealed class MeshWriter
         using var body = new bhkRigidBody
         {
             shapeRef = new NiBlockRefbhkShape(Add(header, shape)),
-            collisionFilter = Fixed(), collisionFilterCopy = Fixed(),
+            collisionFilter = On(layer), collisionFilterCopy = On(layer),
             collisionResponse = hkResponseType.RESPONSE_SIMPLE_CONTACT, processContactCallbackDelay = 0xFFFF,
             linearDamping = 0.099609375f, angularDamping = 0.049804688f, timeFactor = 1, gravityFactor = 1, friction = 0.5f, restitution = 0.4f,
             maxLinearVelocity = 104.4f, maxAngularVelocity = 31.57f, penetrationDepth = 0.15f,
@@ -272,5 +274,5 @@ sealed class MeshWriter
     /// The model frees its blocks, and so does the garbage collector with the ones created here: the model gets a copy.
     static uint Add(NiHeader header, NiObject block) => header.AddBlock(block.Clone());
 
-    static HavokFilter Fixed() => new() { layer = 1 };
+    static HavokFilter On(byte layer) => new() { layer = layer };
 }

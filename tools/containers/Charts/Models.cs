@@ -4,8 +4,9 @@ using CastleScenery;
 namespace CastleContainers.Charts;
 
 /// <summary>A model made of light.</summary>
-/// <param name="Boxes">What stops the player and the crosshair, as two opposite corners each.</param>
-sealed record LightModel(IReadOnlyList<LightShape> Shapes, IReadOnlyList<(Vector3 Low, Vector3 High)> Boxes = null);
+/// <param name="Boxes">What the crosshair meets, as two opposite corners each.</param>
+/// <param name="StopsPeople">The boxes stop the player too. Otherwise people walk through them, as through the flowers of the game.</param>
+sealed record LightModel(IReadOnlyList<LightShape> Shapes, IReadOnlyList<(Vector3 Low, Vector3 High)> Boxes = null, bool StopsPeople = true);
 
 /// <summary>Models of the observatory. Those of the floor are in the frame of the map, those of the sky in the frame of the sky chart, seen
 /// from its +Z side with the north on top: each is placed exactly where its chart is.</summary>
@@ -19,6 +20,12 @@ sealed class Models
 
     /// Two Skyshards closer than this do not stand at the same level.
     const float Crowded = 75;
+
+    /// Half of the box of a crystal that the crosshair meets.
+    static readonly Vector3 Pick = new(13, 13, 18);
+
+    /// Height above a landmark of the crystals that would stand inside it: between its roof and its name.
+    const float OverLandmark = PlinthTop + Tall + 22;
 
     static readonly Vector3 Ice = new(0.42f, 0.66f, 1), Gold = new(1, 0.80f, 0.46f);
 
@@ -78,7 +85,8 @@ sealed class Models
             // The level that is the furthest from the crystals already there.
             int level = Enumerable.Range(0, Levels.Length).MaxBy(l => placed.Where(p => p.Level == l).Select(p => MathF.Min(Crowded, Vector2.Distance(p.At, at))).DefaultIfEmpty(Crowded).Min());
             placed.Add((at, level));
-            return OnGround(at, Levels[level]);
+            var landmark = chart.Holds.Select(CapitalPlace).Cast<Vector3?>().FirstOrDefault(c => MathF.Max(MathF.Abs(c.Value.X - at.X), MathF.Abs(c.Value.Y - at.Y)) < Wide / 2 + Pick.X);
+            return landmark is { } under ? new(at, under.Z + OverLandmark) : OnGround(at, Levels[level]);
         }).ToArray()).ToArray();
     }
 
@@ -95,7 +103,8 @@ sealed class Models
         return new([gems, threads]);
     }
 
-    /// <summary>A Skyshard that is found, in the colour of its hold. Its middle is at the origin; its thread of light goes down through the map.</summary>
+    /// <summary>A Skyshard that is found, in the colour of its hold. Its middle is at the origin; its thread of light goes down through the map. The player
+    /// points at it and walks through it.</summary>
     public LightModel Shard(Hold hold)
     {
         var gem = new LightShape("Gem", Picture("Lights"), false, false, 1.4f);
@@ -108,7 +117,26 @@ sealed class Models
         }
         glow.AddSprite(Vector3.Zero, Vector3.UnitX * 24, Vector3.UnitY * 24, Painter.Halo, hold.Light * 0.45f);
         AddThread(glow, Vector3.Zero, Levels[^1] + 10, 4, hold.Light * 0.85f);
-        return new([gem, glow]);
+        return new([gem, glow], [(-Pick, Pick)], false);
+    }
+
+    /// <summary>The star that waits where the player lands, to bring them back: a larger crystal under a beam that shows it from afar. Its middle is at the origin.</summary>
+    public LightModel WayBack()
+    {
+        const float Foot = 90, Beam = 1400;
+        var light = Vector3.Lerp(Ice, Vector3.One, 0.25f);
+        var gem = new LightShape("Gem", Picture("Lights"), false, false, 1.6f);
+        AddGem(gem, Vector3.Zero, 9, 24, light);
+        var glow = Lights("Glow", 1.2f);
+        foreach (var side in new[] { Vector3.UnitX, Vector3.UnitY })
+        {
+            glow.AddSprite(Vector3.Zero, side * 46, Vector3.UnitZ * 46, Painter.Halo, Ice * 0.55f);
+            glow.AddSprite(Vector3.Zero, side * 62, Vector3.UnitZ * 62, Painter.Star, light * 0.8f);
+            glow.AddBand([new(0, 0, Beam), new(0, 0, Beam / 2), Vector3.Zero], _ => side * 14, Painter.Beam, i => Ice * (0.22f * i));
+        }
+        AddThread(glow, Vector3.Zero, Foot, 6, Ice * 0.8f);
+        glow.AddSprite(new(0, 0, 2 - Foot), Vector3.UnitX * 44, Vector3.UnitY * 44, Painter.Ring, Ice * 0.8f);
+        return new([gem, glow], [(new(-16, -16, -30), new(16, 16, 30))], false);
     }
 
     /// Six sides, two points, each face its own shade.
