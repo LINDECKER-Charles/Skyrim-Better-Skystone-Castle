@@ -16,6 +16,12 @@ static class DisplayChecks
     static readonly FormKey ToHandle = Vanilla("06D95F"), ToSupport = Vanilla("06D95E");
     static readonly FormKey Mannequin = Vanilla("089A85"), Trigger = Vanilla("0D750D"), Heading = Vanilla("000034");
 
+    /// <summary>The room where everything that opens is furniture, there for good: nothing in it is bought piece by piece.</summary>
+    public const string Furnished = "BSC_DeepArmory";
+
+    /// The glass cases of the game: a weapon, whatever is laid in it, a dagger.
+    static readonly HashSet<FormKey> Cases = new[] { "0C5891", "0C5892", "0C5893" }.Select(Vanilla).ToHashSet();
+
     /// Support and handle: single rack, middle, left and right of a plaque, large case, dagger case.
     static readonly Dictionary<FormKey, FormKey> Handles = new[]
     {
@@ -44,6 +50,10 @@ static class DisplayChecks
                 var bodies = ours.OfType<IPlacedNpcGetter>().Where(p => p.Base.FormKey == Mannequin).ToList();
                 foreach (var support in supports) here.CheckRack(support);
                 foreach (var body in bodies) here.CheckMannequin(body);
+                if (cell.EditorID == Furnished)
+                    foreach (var piece in ours.OfType<IPlacedObjectGetter>())
+                        if (plugins.Links.TryResolve<IContainerGetter>(piece.Base.FormKey, out _)) here.CheckChest(piece);
+                        else if (Cases.Contains(piece.Base.FormKey)) here.CheckCase(piece);
                 here.CheckLeft(supports, bodies);
                 if (supports.Count > MostRacks) report.Problem($"{cell.EditorID}: {supports.Count} rack slots, more than {MostRacks}");
                 if (bodies.Count > MostMannequins) report.Problem($"{cell.EditorID}: {bodies.Count} mannequins, more than {MostMannequins}");
@@ -104,6 +114,11 @@ static class DisplayChecks
             else if (!Holds(box, body)) report.Problem($"{name}: its box {box.FormKey} is not around it");
         }
 
+        public void CheckChest(IPlacedObjectGetter chest) => CheckKept($"{cell.EditorID}: container {chest.FormKey}", chest);
+
+        /// Nothing refers to it: it needs not be persistent.
+        public void CheckCase(IPlacedObjectGetter glass) => CheckFree($"{cell.EditorID}: glass case {glass.FormKey}", glass);
+
         /// <summary>What belongs to none of them.</summary>
         public void CheckLeft(IReadOnlyCollection<IPlacedObjectGetter> supports, IReadOnlyCollection<IPlacedNpcGetter> bodies)
         {
@@ -118,6 +133,11 @@ static class DisplayChecks
         void CheckKept(string name, IPlacedGetter piece)
         {
             if (!Has(piece, Persistent)) report.Problem($"{name}: {piece.FormKey} is not persistent");
+            CheckFree(name, piece);
+        }
+
+        void CheckFree(string name, IPlacedGetter piece)
+        {
             if (piece.EnableParent != null) report.Problem($"{name}: {piece.FormKey} follows a marker: what the player left there would stay behind");
         }
 
