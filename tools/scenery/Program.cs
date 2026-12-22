@@ -68,6 +68,8 @@ static class SceneryProgram
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
         var shown = ThemeState.Parse(state);
+        if (!reader.Themes.HasThemes && shown is not (ThemeState.NewGame or ThemeState.Bare or ThemeState.AsBuilt))
+            throw new InvalidOperationException($"the plugin has no decoration themes: {shown} cannot be shown");
         _ = reader.Themes.Of(shown); // An unknown theme or element fails here, before anything is written.
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
             Console.WriteLine($"{cell}: {Dump.Write(reader, cell, shown, folder)}");
