@@ -10,12 +10,14 @@ function Get-NamedFiles {
 }
 
 # The generated files that the plugins and the scripts name, and the textures that these models name: paths under Data, in lower case.
+# The built plugins count besides their text: after a replay of the works, one is ahead of the other until tools/sync.ps1.
 function Get-ReachedFiles {
     param([Parameter(Mandatory)] [string] $DataPath, [Parameter(Mandatory)] [string[]] $SourceDirs)
     $latin = [Text.Encoding]::GetEncoding(28591)
+    $built = @([IO.Directory]::GetFiles($DataPath, 'BetterSkystoneCastle*.esp'))
     $reached = New-Object 'System.Collections.Generic.HashSet[string]'
-    foreach ($file in @($SourceDirs | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { [IO.Directory]::GetFiles($_, '*', 'AllDirectories') } | Where-Object { $_ -match '\.(yaml|psc)$' })) {
-        $text = [IO.File]::ReadAllText($file)
+    foreach ($file in $built + @($SourceDirs | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { [IO.Directory]::GetFiles($_, '*', 'AllDirectories') } | Where-Object { $_ -match '\.(yaml|psc)$' })) {
+        $text = if ($file -like '*.esp') { $latin.GetString([IO.File]::ReadAllBytes($file)) } else { [IO.File]::ReadAllText($file) }
         if ($text.IndexOf('BSC\', [StringComparison]::OrdinalIgnoreCase) -lt 0) { continue }
         foreach ($name in @(Get-NamedFiles $text)) { [void]$reached.Add($name) }
     }

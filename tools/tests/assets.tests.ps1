@@ -125,8 +125,9 @@ try {
         New-Download 'ship/plugins/Mod/TextureSets/B.yaml' 'Diffuse: BSC\Oak.dds' | Out-Null
         New-Download 'ship/scripts/C.psc' 'String Shown = "meshes\\BSC\\Glass.nif"' | Out-Null
         New-Download 'ship/data/meshes/BSC/Hall/Chair.nif' "`0`0textures\BSC\Hall\Chair_n.dds`0x`0textures\clutter\bed.dds`0" | Out-Null
+        New-Download 'ship/data/BetterSkystoneCastle.esp' "TES4`0MODL`0BSC\Replayed.nif`0" | Out-Null
         New-Download 'ship/data/meshes/BSC/Unused.nif' 'textures\BSC\Unused.dds' | Out-Null
-        Assert-Equal 'meshes\bsc\glass.nif meshes\bsc\hall\chair.nif textures\bsc\hall\chair_n.dds textures\bsc\oak.dds' `
+        Assert-Equal 'meshes\bsc\glass.nif meshes\bsc\hall\chair.nif meshes\bsc\replayed.nif textures\bsc\hall\chair_n.dds textures\bsc\oak.dds' `
             @(Get-ReachedFiles -DataPath (Join-Path $sandbox 'ship/data') -SourceDirs (Join-Path $sandbox 'ship/plugins'), (Join-Path $sandbox 'ship/scripts'))
     }
 }
