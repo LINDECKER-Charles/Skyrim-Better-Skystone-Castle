@@ -885,6 +885,14 @@ public class AuditTests
         Assert.Equal("BSC_Fixture", castle.Page.VirtualMachineAdapter.Scripts.Last().Name);
     }
 
+    /// The keys of the guest rooms carry BSC_Fixture next to BSC_GuestRoom.
+    [Fact]
+    public void A_guest_room_brought_back_to_its_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Household.GuestRoom, "room:spot");
+        Assert.Empty(castle.Problems());
+    }
+
     [Fact]
     public void A_fixture_away_from_its_place()
     {

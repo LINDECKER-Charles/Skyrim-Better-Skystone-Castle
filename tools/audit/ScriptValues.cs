@@ -9,8 +9,9 @@ static class ScriptValues
     public static IScriptEntryGetter Script(this IHaveVirtualMachineAdapterGetter record, string name) =>
         record.VirtualMachineAdapter?.Scripts.FirstOrDefault(s => s.Name == name);
 
+    /// <summary>The one script of a reference. BSC_Fixture, which only brings it back to its place, is left aside.</summary>
     public static IScriptEntryGetter OnlyScript(this PluginSet plugins, FormKey placed) =>
-        ((IPlacedObjectGetter)plugins.Records[placed]).VirtualMachineAdapter.Scripts.Single();
+        ((IPlacedObjectGetter)plugins.Records[placed]).VirtualMachineAdapter.Scripts.Single(s => s.Name != "BSC_Fixture");
 
     public static FormKey One(this IScriptEntryGetter script, string property) =>
         Property<IScriptObjectPropertyGetter>(script, property)?.Object.FormKey ?? FormKey.Null;
