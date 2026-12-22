@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "clothes/yarlclothes02/glovesm_1", "at": [0, 0, 0], "own": true, "without": ["HandMale_Big1stperson:0"]}
+  ]
+}

@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/volendrung/volendrung", "at": [-17.22, -6.93, 61.69], "turn": [176.9, -10.04, -107.27], "own": true, "detail": 0.24}
-  ]
-}

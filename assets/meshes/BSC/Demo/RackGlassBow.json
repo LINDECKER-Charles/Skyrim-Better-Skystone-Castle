@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/glass/glassbowskinned", "at": [0.1, 5.5, 97.52], "turn": [90, 0, 0], "own": true, "detail": 0.13}
-  ]
-}

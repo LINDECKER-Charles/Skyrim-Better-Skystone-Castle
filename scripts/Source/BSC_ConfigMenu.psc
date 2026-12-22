@@ -92,7 +92,7 @@ Event OnPageReset(String a_page)
 		AddHeaderOption("Developer")
 		AddStatus()
 		PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
-		ShowArmoryDemo()
+		ShowArmoryPreview()
 		FreeOption = AddToggleOption("Everything is free", BSC_Works.Get().AllFree.GetValueInt() == 1)
 		RefreshOption = AddAction("Refresh the decorations")
 	EndIf
@@ -142,7 +142,7 @@ Event OnOptionSelect(Int a_option)
 	ElseIf a_option == PreviewOption
 		SetPreview(!IsPreviewing())
 	ElseIf a_option == ArmoryOption
-		SetArmoryDemo(!BSC_ArmoryDemo.Get().IsOn())
+		SetArmoryPreview(!BSC_Uniques.Get().IsOn())
 	ElseIf a_option == FreeOption
 		SetFree(BSC_Works.Get().AllFree.GetValueInt() != 1)
 	ElseIf a_option == BuildAllOption
@@ -184,7 +184,7 @@ Event OnOptionDefault(Int a_option)
 	If a_option == PreviewOption
 		SetPreview(False)
 	ElseIf a_option == ArmoryOption
-		SetArmoryDemo(False)
+		SetArmoryPreview(False)
 	ElseIf a_option == FreeOption
 		SetFree(False)
 	EndIf
@@ -265,8 +265,8 @@ String Function StatusText()
 EndFunction
 
 Bool Function IsWaiting()
-	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
-	Return PreviewAsked || BSC_Works.Get().IsWaiting() || (Demo && Demo.IsWaiting())
+	BSC_Uniques Uniques = BSC_Uniques.Get()
+	Return PreviewAsked || BSC_Works.Get().IsWaiting() || (Uniques && Uniques.IsWaiting())
 EndFunction
 
 ; An option that starts something long: its value says that it waits for the menu to close, once clicked.
@@ -322,6 +322,9 @@ Function ShowProgress(BSC_Works akWorks)
 	AddHeaderOption("Everything at once")
 	BuildAllOption = AddAction("Own everything")
 	StartOverOption = AddAction("Start over")
+	AddEmptyOption()
+	AddHeaderOption("Deep Armory")
+	ShowUniques()
 	AddEmptyOption()
 	AddHeaderOption("Customs of the castle")
 	ShowBath()
@@ -609,20 +612,30 @@ Function SetPreview(Bool abPreview)
 	TellWaiting()
 EndFunction
 
+; How far the collection of the Deep Armory is.
+Function ShowUniques()
+	BSC_Uniques Uniques = BSC_Uniques.Get()
+	If Uniques && Uniques.IsBuilt()
+		AddTextOption("Unique items on display", Uniques.CountHeld() + " of " + Uniques.CountTotal())
+	Else
+		AddTextOption("Unique items on display", "Build it first", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
 ; Greyed out while there is no room to fill. It can always be switched off.
-Function ShowArmoryDemo()
-	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
-	If !Demo
+Function ShowArmoryPreview()
+	BSC_Uniques Uniques = BSC_Uniques.Get()
+	If !Uniques
 		AddTextOption("Fill the Deep Armory", "Not ready yet", OPTION_FLAG_DISABLED)
-	ElseIf Demo.IsOn() || Demo.IsBuilt()
-		ArmoryOption = AddToggleOption("Fill the Deep Armory", Demo.IsOn())
+	ElseIf Uniques.IsOn() || Uniques.IsBuilt()
+		ArmoryOption = AddToggleOption("Fill the Deep Armory", Uniques.IsOn())
 	Else
 		AddTextOption("Fill the Deep Armory", "Build it first", OPTION_FLAG_DISABLED)
 	EndIf
 EndFunction
 
-Function SetArmoryDemo(Bool abShown)
-	BSC_ArmoryDemo.Get().Ask(abShown)
+Function SetArmoryPreview(Bool abShown)
+	BSC_Uniques.Get().Ask(abShown)
 	SetToggleOptionValue(ArmoryOption, abShown)
 	TellWaiting()
 EndFunction

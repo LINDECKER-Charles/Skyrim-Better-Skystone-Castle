@@ -7,9 +7,9 @@ Event OnPlayerLoadGame()
 	If Sign
 		Sign.Loaded()
 	EndIf
-	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
-	If Demo
-		Demo.Loaded()
+	BSC_Uniques Uniques = BSC_Uniques.Get()
+	If Uniques
+		Uniques.Loaded()
 	EndIf
 	BSC_ArmoryMove Armory = BSC_ArmoryMove.Get()
 	If Armory

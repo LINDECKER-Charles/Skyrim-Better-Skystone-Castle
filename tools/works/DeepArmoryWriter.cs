@@ -100,6 +100,14 @@ sealed class DeepArmoryWriter
         cell.ImageSpace.SetTo(hall.ImageSpace.FormKey);
     }
 
+    /// <summary>Shows the unique items in the bays of the room.</summary>
+    public void Collect(IReadOnlyList<ISkyrimModGetter> masters, Uniques.Catalogue catalogue, StandModels models)
+    {
+        var known = catalogue.Items.ToLookup(i => i.QuestItem, i => i.Forms).SelectMany(g => g.SelectMany(f => f).Select(f => (Form: f, Marked: g.Key))).ToDictionary(f => f.Form, f => f.Marked);
+        var marks = new QuestMarks(masters, known.Keys.ToHashSet());
+        new UniqueWriter(plugin, cell, Origin, catalogue, models, form => marks.Of(form, known[form])).Write(shaft);
+    }
+
     /// <summary>Writes the room and puts it up for sale.</summary>
     /// <returns>Purchase of the section.</returns>
     public FormKey Write(RoomWriter rooms, SectionWriter sections)
@@ -127,7 +135,6 @@ sealed class DeepArmoryWriter
         });
         new ArmoryMoveWriter(plugin, keys, cell).Write(retired, kept, Origin, shaft.Arrival, shaft.MoveChest);
         foreach (var wall in shaft.Walls) plugin.Wall(cell, "deep:wall:" + wall.Key, Origin + wall.Middle, wall.Extent);
-        new ArmoryDemoWriter(plugin, keys, cell).Write(shaft, Origin);
 
         inside.EditorID = "BSC_DeepArmoryDoorInside";
         var outside = rooms.PlaceUse(Workshop, rooms.Use(Workshop, Door), persistent: true);

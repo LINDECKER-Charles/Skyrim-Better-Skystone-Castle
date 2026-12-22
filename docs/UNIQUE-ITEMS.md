@@ -1,0 +1,50 @@
+# Unique items
+
+The [Deep Armory](DEEP-ARMORY.md) has a place of its own for each unique item of Skyrim and its three expansions: 335 places in six parts, 26 suits among them.
+Built from the records and the models of the player's own game: no mod is needed, and none of its files are shipped. The items of other mods stay in the
+[Collection Hall](mods/collections.md).
+
+Not tested in game yet.
+
+## In game
+
+- **An empty place** shows a glass cast of what is missing. Activate it while carrying the item: *Place Dawnbreaker*. Activate the piece to take it back; a book opens instead.
+- **What was placed is what comes back**, tempered and enchanted as it was. An item that exists in several levels has one place, and any level fills it.
+- **Register** of each part: place every piece I carry, take everything back, show the missing pieces, and how many are there. *Place every piece* leaves what is worn,
+  marked as a favorite or needed by a quest.
+- **Suits** stand whole. Each piece can be placed by itself; the foot of the suit places or takes back all of them.
+- **Total**: Mod Configuration, *Castle Progress*. *Fill the Deep Armory*, under *Developer*, previews every place and gives nothing.
+
+## What counts
+
+| Case | Place | Total |
+|---|---|---|
+| Item | One | One |
+| A choice that a quest gives, such as the Ring of the Beast or that of the Erudite | One each | One for the choice, once either side is complete |
+| Kept only by leaving a quest unfinished | One | Not counted: the empty place says so |
+
+The total is 307. The Oghma Infinium and Jarrin Root are destroyed by using them: their empty places warn the player.
+
+## What a quest still needs
+
+`RemoveItem` takes a quest item without a word, so the scripts ask first. With [Papyrus Extender](mods/papyrus-extender.md), they read the mark that the inventory of
+the game goes by. Without it, an item is needed while one of the quests that can mark it runs: `tools/works` reads those quests from the masters (`QuestMarks`).
+By hand, the item of a completed quest may go: some quests, as the one of the Attunement Sphere, never take their mark off. The register always leaves it.
+
+## How it is made
+
+| What | Where |
+|---|---|
+| The items: records, part, suit, choice, how each one is held up | `tools/works/layouts/uniques.json` |
+| Places | The bays of the [room](DEEP-ARMORY.md#how-it-is-made). `UniquePacker` shares them out, and the replay stops with a list when something has none |
+| Records | `UniqueWriter` |
+| Models without blood, scabbard or skin, and the suits as they are worn | `assets/meshes/BSC/Uniques`: recipes that copy the models of the game at build time |
+| Scripts | `BSC_UniqueVault` (a chest, the only source of truth), `BSC_UniqueSpot`, `BSC_UniqueLedger`, `BSC_UniqueSuit`, `BSC_Uniques`, `BSC_QuestItems` |
+
+`"enabled": false` in `uniques.json` leaves the whole collection out of a replay. **Empty every chest before**: they go with it.
+
+Looked up by FormID, never renumber: `0F0050` quest, `0F0051` chests, `0F0052` preview, `0F0053` quests that need an item, `0F0054` and `0F0055` templates of the glass.
+The audit rule `unique items` holds the lists together, and `tools/scenery.ps1` checks that each cast can be glass.
+
+To look at the collection without a replay: `works poses` (every item as it is held) and `works bays` (what each bay holds), described in
+[`Program.cs`](../tools/works/Program.cs).

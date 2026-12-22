@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "dlc02/armor/chitinlight/m/helmet_1", "at": [0, 0, 0], "own": true}
+  ]
+}

@@ -27,6 +27,11 @@ static class CollectionChecks
     /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.
     const int MostShards = 128;
 
+    /// <summary>The script of an empty place: the one of the collections, or the one of the unique items, which extends it.</summary>
+    public static readonly IReadOnlyList<string> SpotScripts = ["BSC_CollectionSpot", "BSC_UniqueSpot"];
+
+    public static IScriptEntryGetter SpotScript(this IHaveVirtualMachineAdapterGetter record) => SpotScripts.Select(s => record.Script(s)).FirstOrDefault(s => s != null);
+
     public static void Run(PluginSet plugins, Report report)
     {
         foreach (var mod in plugins.Ours)
@@ -69,7 +74,7 @@ static class CollectionChecks
     static void CheckSpot(PluginSet plugins, string where, IPlacedObjectGetter piece, IActivatorGetter shown, IPlacedObjectGetter spot, Report report)
     {
         var cast = plugins.Links.Resolve<IActivatorGetter>(spot.Base.FormKey);
-        var given = cast.Script("BSC_CollectionSpot");
+        var given = cast.SpotScript();
         var wanted = shown.Script("BSC_CollectionPiece");
         if (given == null || given.One("Item") != wanted?.One("Item") || given.One("Vault") != wanted?.One("Vault")) report.Problem($"{where}: {spot} takes another item, or fills another chest");
         if (cast.Name?.String != shown.Name?.String) report.Problem($"{where}: {spot} has another name than its piece");

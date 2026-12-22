@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "armor/blades/bladeshelmet", "at": [0, 0, 0], "own": true}
+  ]
+}

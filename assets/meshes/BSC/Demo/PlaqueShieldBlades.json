@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/blades/bladesshield", "at": [-0.0, 4.27, -0.0], "turn": [90.0, -0.0, -0.0], "own": true, "detail": 0.13}
-  ]
-}

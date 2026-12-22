@@ -476,8 +476,8 @@ public class DeepArmoryLayoutTests
     {
         var holders = new DeepArmoryWriter.Holders([.. shaft.Storage, .. shaft.Retired.Storage], [.. shaft.Chests, .. shaft.Retired.Chests], [.. shaft.Racks, .. shaft.Retired.Racks],
             [.. shaft.Plaques, .. shaft.Retired.Plaques], [.. shaft.Cases, .. shaft.Retired.Cases], [.. shaft.Mannequins, .. shaft.Retired.Mannequins]);
-        var written = holders.Racks.Select(r => "deep:handle:" + r.Key).Concat(holders.Plaques.SelectMany(p => ArmoryDemoWriter.PlaqueParts.Select(part => $"deep:handle:{p.Key}:{part}")))
-            .Concat(holders.Cases.Where(c => c.Base != ArmoryDemoWriter.FlatCase).Select(c => $"deep:handle:{c.Key}:rack")).Concat(holders.Mannequins.Select(m => "deep:marker:" + m.Key))
+        var written = holders.Racks.Select(r => "deep:handle:" + r.Key).Concat(holders.Plaques.SelectMany(p => DisplayWriter.PlaqueParts.Select(part => $"deep:handle:{p.Key}:{part.Part}")))
+            .Concat(holders.Cases.Where(c => c.Base != DisplayWriter.FlatCase).Select(c => $"deep:handle:{c.Key}:rack")).Concat(holders.Mannequins.Select(m => "deep:marker:" + m.Key))
             .Concat(holders.Storage.Select(s => "deep:" + s.Key)).Concat(holders.Chests.Select(c => "deep:" + c.Key)).ToHashSet();
         using var file = File.OpenRead(Path.Combine(Repository.Tools, "works", "formkeys.json"));
         var given = System.Text.Json.JsonDocument.Parse(file).RootElement.EnumerateObject().Select(p => p.Name)
@@ -490,7 +490,7 @@ public class DeepArmoryLayoutTests
     public void The_displays_are_no_more_than_the_game_bears()
     {
         Assert.InRange(shaft.Mannequins.Length, 1, CastleAudit.DisplayChecks.MostMannequins);
-        Assert.InRange(shaft.Racks.Length + 3 * shaft.Plaques.Length + shaft.Cases.Count(c => c.Base != ArmoryDemoWriter.FlatCase), 1, CastleAudit.DisplayChecks.MostRacks);
+        Assert.InRange(shaft.Racks.Length + 3 * shaft.Plaques.Length + shaft.Cases.Count(c => c.Base != DisplayWriter.FlatCase), 1, CastleAudit.DisplayChecks.MostRacks);
         Assert.All(shaft.Mannequins, m => Assert.Equal("089A85:Skyrim.esm", m.Base));
     }
 

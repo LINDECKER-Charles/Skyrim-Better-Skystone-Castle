@@ -1,8 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_ebony_go", "at": [-36.0, -3.0, 3.0], "turn": [-90, 0, 180], "scale": 0.75, "detail": 0.17},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_steel_go", "at": [0.0, -3.0, 3.0], "turn": [-90, 0, 180], "scale": 0.75, "detail": 0.17},
-    {"mesh": "armor/dragonpriesthelms/dragonhelm_greenstone_go", "at": [36.0, -3.0, 3.0], "turn": [-90, 0, 180], "scale": 0.75, "detail": 0.17}
-  ]
-}

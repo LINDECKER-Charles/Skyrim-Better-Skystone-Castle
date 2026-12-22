@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "clothes/forswornarmor/1stpersonforsworngauntlets_1", "at": [0, 0, 0], "own": true, "without": ["HandMaleBig3rd"]}
+  ]
+}
