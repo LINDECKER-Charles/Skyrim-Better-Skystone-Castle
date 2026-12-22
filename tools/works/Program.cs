@@ -7,6 +7,8 @@ using Mutagen.Bethesda.Skyrim;
 // Called by tools/works.ps1.
 //   apply <game Data> <castle plugin> <plugin> <output> <FormKeys file> [--replace]
 //     The FormKeys of the themes are read from and written to the folder formkeys next to that file.
+//   patches <game Data> <castle plugin> <plugin> <output folder> <patch>...
+//     Writes the patches there, with their rooms described as in the plugin.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
@@ -18,6 +20,7 @@ try
     {
         "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily(args[1], Path.GetDirectoryName(Path.GetFullPath(args[2]))),
             StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), Path.GetDirectoryName(Path.GetFullPath(args[3])))),
+        "patches" => Patches(masters, args[3], args[4], args[5..]),
         "compare" => Compare(masters, args[3], args[4]),
         _ => throw new ArgumentException($"unknown command {args[0]}"),
     };
@@ -55,6 +58,12 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     });
     keys.Save();
     Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.NextFormID:X6}");
+    return 0;
+}
+
+static int Patches(List<ISkyrimModGetter> masters, string plugin, string folder, string[] patches)
+{
+    PatchCells.Write(patches, masters[^1], Open(plugin), masters.Select(m => m.ModKey).ToList(), folder);
     return 0;
 }
 
