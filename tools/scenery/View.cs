@@ -32,7 +32,7 @@ static class View
     {
         const int Across = 2;
         var shown = reader.Shown(Outside.World, state).ToDictionary(r => r.FormKey.ToString());
-        var parts = reader.Read(Outside.World, state, everywhere: true).ToLookup(p => !shown.TryGetValue(p.Id, out var r) || (r.MajorRecordFlagsRaw & ExteriorCheck.FullLod) != 0,
+        var parts = reader.Read(Outside.World, state, everywhere: true).Where(p => !IsCloud(p)).ToLookup(p => !shown.TryGetValue(p.Id, out var r) || (r.MajorRecordFlagsRaw & ExteriorCheck.FullLod) != 0,
             p => shown.TryGetValue(p.Id, out var r) ? PartsOf(p, reader.SkinOf(r)) : PartsOf(p, null));
         var (far, all) = (parts[true].SelectMany(p => p).ToList(), parts.SelectMany(g => g).SelectMany(p => p).ToList());
         var picture = new Picture(Across * Wide, (Stands.Length + Across - 1) / Across * Tall);
@@ -45,6 +45,14 @@ static class View
         }
         picture.Save(file);
         return Stands.Select(s => s.Name).ToList();
+    }
+
+    /// The clouds that hang on the mountains: without their transparency, a white dome behind the castle.
+    static bool IsCloud(Piece piece)
+    {
+        if (piece.Body.Count == 0 || !(piece.Model.Contains(@"\effects\") || piece.Model.Contains(@"\sky\"))) return false;
+        var (low, high) = Solid.Bounds(piece.Body);
+        return (high - low).Length() > 1500;
     }
 
     /// The shapes of a piece where it stands, with the textures of its record. The ground has none: it is painted as grass.
