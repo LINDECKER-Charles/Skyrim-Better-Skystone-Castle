@@ -1,0 +1,27 @@
+FormKey: 04034B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dweastrolabemodel01
+ObjectBounds:
+  First: -90, -57, 0
+  Second: 88, 57, 184
+Model:
+  File: dlc01\dungeons\dwemer\clutter\dweastrolabemodel01.nif
+  AlternateTextures:
+  - Name: Ring04:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Ring03:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Arrow02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Arrow02:47
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Base01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Base01:47
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

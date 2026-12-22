@@ -1,0 +1,12 @@
+FormKey: 030326:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_ivy03
+ObjectBounds:
+  First: -101, -19, -76
+  Second: 106, 22, 76
+Model:
+  File: architecture\farmhouse\ivy03.nif
+  AlternateTextures:
+  - Name: Ivy03:12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

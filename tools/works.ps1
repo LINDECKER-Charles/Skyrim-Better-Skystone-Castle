@@ -5,8 +5,8 @@
 .DESCRIPTION
     1. Takes work/Data/BetterSkystoneCastle.esp, as built by tools/build.ps1.
     2. Adds the works to a copy of it, from the catalogue in tools/works (see docs/CASTLE-WORKS.md and docs/HOUSEHOLD.md).
-    3. Compares the copy with the original, then audits it with the collection patches (tools/audit).
-    4. Only when nothing is wrong, puts the copy in place of the original.
+    3. Compares the copy with the original, gives the patches the records of its rooms, then audits all of them (tools/audit).
+    4. Only when nothing is wrong, puts the copies in place of the originals.
     5. Writes the navigation meshes of our rooms again (tools/navmesh.ps1): they go with the furniture and the doors. Run tools/sync.ps1 next.
     It never touches the castle plugin, which it only reads. Writes under work/, tools/works/formkeys.json and tools/works/formkeys/ (the
     FormIDs of each decoration theme, one file per theme).
@@ -86,8 +86,13 @@ if ($Replace) { $apply += '--replace' }
 Invoke-Tool $works $apply
 Invoke-Tool $works @('compare', $gameData, $settings.castlePluginPath, $plugin, $draft)
 
+# A patch carries the record of the rooms it adds to, and loads last: the ones that no longer say what the plugin says are written again.
 $checkDir = Join-Path $draftDir 'check'
+$patchDir = Join-Path $draftDir 'patches'
+New-Item -ItemType Directory -Force -Path $patchDir | Out-Null
 $patches = @(Get-ChildItem -LiteralPath $data -File -Filter 'BetterSkystoneCastle-*.esp' | ForEach-Object { $_.FullName })
+if ($patches.Count -gt 0) { Invoke-Tool $works (@('patches', $gameData, $settings.castlePluginPath, $draft, $patchDir) + $patches) }
+$patches = @($patches | ForEach-Object { Join-Path $patchDir (Split-Path -Leaf $_) })
 Update-CheckFolder -Path $checkDir -Plugins (@($draft) + $patches) -Settings $settings
 # With the FormIDs of this draft: the copies of the themes, the room pieces that are decoration and the blocks are checked by key.
 Invoke-Tool $audit @($checkDir, $layout.PapyrusSource, $draftKeys)
@@ -97,6 +102,7 @@ if ($Check) {
     return
 }
 Copy-Item -LiteralPath $draft -Destination $plugin -Force
+$patches | Copy-Item -Destination $data -Force
 Copy-Item -LiteralPath $draftKeys -Destination $keys -Force
 Copy-ThemeKeys -From $draftThemeKeys -To $themeKeys
 Write-Host "works: written into $plugin."

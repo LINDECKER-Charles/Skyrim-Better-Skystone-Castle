@@ -1,0 +1,12 @@
+FormKey: 0302EB:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_silverjug01
+ObjectBounds:
+  First: -14, -14, 0
+  Second: 17, 14, 42
+Model:
+  File: clutter\silver\silverjug01.nif
+  AlternateTextures:
+  - Name: SilverJug01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -262,24 +262,28 @@ static class CastleDecor
     }
 
     /// <remarks>Their FormIDs are given in this order: a new part goes last.</remarks>
-    public enum FixturePart { Built, Common, Lights, Shell }
+    public enum FixturePart { Built, Common, Lights, Shell, Hidden }
 
     /// <summary>A marker that the bare castle shows and that an element may hide.</summary>
-    public readonly record struct Fixture(FixturePart Part, string Zone)
+    /// <param name="Piece"><see cref="FixturePart.Hidden"/> only: the one reference that follows it. Themes hide different things of a room.</param>
+    public readonly record struct Fixture(FixturePart Part, string Zone, FormKey Piece = default)
     {
-        /// <summary><c>Fixture.Built@ThroneNave</c>, <c>Lights@ThroneRoom</c>, <c>Shell@ThroneRoom</c>.</summary>
-        public string Name => Part >= FixturePart.Lights ? $"{Part}@{Zone}" : $"Fixture.{Part}@{Zone}";
+        /// <summary><c>Fixture.Built@ThroneNave</c>, <c>Lights@ThroneRoom</c>, <c>Shell@ThroneRoom</c>, <c>Hidden@DiningHall:2EBB77:SkystoneCastle.esp</c>.</summary>
+        public string Name => Part == FixturePart.Hidden ? $"{Part}@{Zone}:{Piece}" : Part >= FixturePart.Lights ? $"{Part}@{Zone}" : $"Fixture.{Part}@{Zone}";
 
         /// <summary>FormID key of its marker, in the main file.</summary>
-        public string Key => Part >= FixturePart.Lights ? $"marker:{Part}:{Zone}" : $"marker:Fixture:{Part}:{Zone}";
+        public string Key => Part == FixturePart.Hidden ? $"marker:{Part}:{Piece}" : Part >= FixturePart.Lights ? $"marker:{Part}:{Zone}" : $"marker:Fixture:{Part}:{Zone}";
 
-        public string EditorId => Part >= FixturePart.Lights ? $"BSC_{Part}_{Zone}" : $"BSC_Fixture_{Part}_{Zone}";
+        public string EditorId => Part == FixturePart.Hidden ? $"BSC_{Part}_{Zone}_{Piece.ID:X6}{(Piece.ModKey == Main ? "Own" : "")}" : Part >= FixturePart.Lights ? $"BSC_{Part}_{Zone}" : $"BSC_Fixture_{Part}_{Zone}";
+
+        /// <summary>The parts that a zone has once, whose FormIDs are kept from the start.</summary>
+        public static IEnumerable<FixturePart> ZoneParts => Enum.GetValues<FixturePart>().Where(p => p != FixturePart.Hidden);
 
         public static bool TryParseEditorId(string editorId, out Fixture fixture)
         {
             fixture = default;
             if (editorId == null) return false;
-            foreach (var part in Enum.GetValues<FixturePart>())
+            foreach (var part in ZoneParts)
             {
                 string start = new Fixture(part, "").EditorId;
                 if (editorId.StartsWith(start, StringComparison.Ordinal) && editorId.Length > start.Length && !editorId[start.Length..].Contains('_'))

@@ -1,0 +1,13 @@
+FormKey: 038275:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeImperialDiningShellLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Banquet halls of Solitude
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

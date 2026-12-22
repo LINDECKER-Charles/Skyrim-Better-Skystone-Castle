@@ -1,0 +1,12 @@
+FormKey: 040342:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_spherecenturionstatic
+ObjectBounds:
+  First: -45, -75, 0
+  Second: 49, 33, 144
+Model:
+  File: clutter\spherecenturionstatic.nif
+  AlternateTextures:
+  - Name: SphereCenturionStatic:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -7,7 +7,7 @@ FormList Function LaterPurchases() Global
 	Return Game.GetFormFromFile(0x0F000B, BSC_Hall.PluginName()) as FormList
 EndFunction
 
-; BSC_BathUndress: 1 while people, the player included, undress in the baths.
+; BSC_BathUndress: 1 when the player wants to undress in the bath of the Dining Hall. The other people do not depend on it.
 GlobalVariable Function BathUndress() Global
 	Return Game.GetFormFromFile(0x0F000A, BSC_Hall.PluginName()) as GlobalVariable
 EndFunction

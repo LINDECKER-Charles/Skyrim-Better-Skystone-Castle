@@ -1,0 +1,14 @@
+{
+  "colour": "Onyx006/Onyx006_2K-JPG_Color.jpg",
+  "normal": "Onyx006/Onyx006_2K-JPG_NormalDX.jpg",
+  "roughness": 0.15,
+  "glow": "pictures/PatternLeadsLight.png",
+  "glowStrength": 1.6,
+  "fallback": "dungeons/dwemerruins/dwemetaltiles03",
+  "tint": [0.16, 0.6, 0.66],
+  "contrast": 0.4,
+  "tile": 256,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.8,
+  "pattern": {"map": "pictures/PatternLeads.png", "skin": "Brass", "relief": 8, "repeat": 2}
+}

@@ -1,0 +1,51 @@
+FormKey: 0F0004:BetterSkystoneCastle.esp
+EditorID: BSC_BatherQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Bather
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BathCell
+      Object: 000DB1:SkystoneCastle.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Brim
+      Data: -264
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Surface
+      Data: -270
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 0F0004:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: BSC_BathPeople
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Castle
+        Object: 3EEDE2:SkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CastleEffect
+        Object: 6EC94F:SkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CastleSpell
+        Object: 6EC950:SkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Pools
+        Object: 02139D:BetterSkystoneCastle.esp
+Name:
+  TargetLanguage: English
+  Value: Baths of Skystone Castle
+Flags:
+- StartGameEnabled
+- 0x10
+QuestFormVersion: 0
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags:
+  - Optional
+  - AllowReserved
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

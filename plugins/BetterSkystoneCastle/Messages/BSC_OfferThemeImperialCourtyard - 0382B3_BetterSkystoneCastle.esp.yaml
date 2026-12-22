@@ -1,0 +1,25 @@
+FormKey: 0382B3:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeImperialCourtyard
+Description:
+  TargetLanguage: English
+  Value: >-
+    Statues, hedges and crimson banners in the courtyard and before the gate.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Court of honour
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

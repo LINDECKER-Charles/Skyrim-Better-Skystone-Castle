@@ -1,0 +1,13 @@
+FormKey: 04029C:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerDiningShellLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Refectories of the Deep Elves
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

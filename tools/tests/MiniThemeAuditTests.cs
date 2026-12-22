@@ -1111,6 +1111,170 @@ public class MiniThemeAuditTests
         Finds("0 references carry BSC_ThemeShells");
     }
 
+    // ---- What an element hides of the bare castle
+
+    [Fact]
+    public void A_thing_hidden_alone_has_no_problem()
+    {
+        themes.HideThing();
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_somebody_uses()
+    {
+        themes.HideThing(themes.Chair);
+        Finds("its base is no static, light or sound: somebody uses it");
+    }
+
+    /// <summary>A model that also makes walls may go only where nobody walks.</summary>
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(-400, false)]
+    public void A_hidden_floor_that_people_walk_on(float height, bool isWalked)
+    {
+        var floor = new Static(new FormKey(themes.Game.ModKey, 0x000A15), SkyrimRelease.SkyrimSE)
+        {
+            Model = new Model { File = @"Lazz\Castle\LA_Ceiling01SS.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, -10, 100, 100, 0),
+        };
+        themes.Game.Statics.Add(floor);
+        var thing = themes.HideThing(floor.FormKey).Thing;
+        var data = new NavigationMeshData();
+        foreach (var corner in new P3Float[] { new(-50, -50, height), new(50, -50, height), new(0, 50, height) }) data.Vertices.Add(thing.Placement.Position + corner);
+        data.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 2) });
+        themes.KeepOverride.NavigationMeshes.Add(new NavigationMesh(new FormKey(themes.Main.ModKey, 0x02F800), SkyrimRelease.SkyrimSE) { Data = data });
+        Assert.Equal(isWalked, themes.Problems().Any(p => p.Contains("goes with a theme, but people walk on it")));
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_nothing_hides()
+    {
+        var hidden = themes.HideThing();
+        themes.HallRug.Replaces.Items.RemoveAt(themes.HallRug.Replaces.Items.Count - 1);
+        Finds($"{hidden.Marker.EditorID} is replaced by no element");
+    }
+
+    [Fact]
+    public void Two_things_that_go_with_the_marker_of_one()
+    {
+        var hidden = themes.HideThing();
+        themes.Lazz(hidden.Thing.Base.FormKey, MiniThemeAudit.Throne + new P3Float(-900, 100, 0), hidden.Marker);
+        Finds($"{hidden.Marker.EditorID} has 2 followers, not the one thing it hides");
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_a_reference_names()
+    {
+        var hidden = themes.HideThing();
+        themes.WorksRug.LinkedReferences.Add(new LinkedReferences { Reference = hidden.Thing.FormKey.ToLink<IPlacedGetter>() });
+        Finds("goes with a theme, but something looks for it");
+    }
+
+    [Fact]
+    public void A_hidden_thing_that_the_game_keeps_in_mind()
+    {
+        themes.HideThing().Thing.MajorRecordFlagsRaw |= 0x400;
+        Finds("goes with a theme, but something looks for it");
+    }
+
+    [Fact]
+    public void A_zone_that_the_script_would_not_pair()
+    {
+        themes.DressFloor();
+        themes.ShellZones.Items.RemoveAt(1);
+        Finds("BSC_ThemeShells.Zones does not give the castle's own walls");
+    }
+
+    // ---- The walls outside
+
+    [Fact]
+    public void Walls_outside_dressed_again_have_no_problem()
+    {
+        themes.DressOutside();
+        Assert.True(themes.Problems().Count == 0, string.Join("\n", themes.Problems()));
+    }
+
+    [Fact]
+    public void A_copy_of_a_tower_that_nobody_sees_from_the_road()
+    {
+        themes.DressOutside().Tower.Copy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    [Fact]
+    public void A_copy_drawn_from_afar_whose_original_is_not()
+    {
+        themes.DressOutside().Court.Copy.MajorRecordFlagsRaw |= Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    /// <summary>As the castle has some: two walls on one spot, of which one is drawn from afar.</summary>
+    [Fact]
+    public void A_wall_that_stands_twice_needs_a_copy_seen_like_each()
+    {
+        var tower = themes.DressOutside().Tower;
+        var world = themes.Main.Worldspaces.Single().TopCell;
+        var near = tower.Wall.Duplicate(new FormKey(tower.Wall.FormKey.ModKey, 0x0FFF00));
+        var nearCopy = tower.Copy.Duplicate(new FormKey(themes.Main.ModKey, 0x030F02));
+        near.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        nearCopy.MajorRecordFlagsRaw &= ~Exterior.FullLod;
+        world.Persistent.Add(near);
+        world.Persistent.Add(nearCopy);
+        Assert.DoesNotContain(themes.Problems(), p => p.Contains("is not seen from as far as"));
+        nearCopy.MajorRecordFlagsRaw |= Exterior.FullLod;
+        Finds("is not seen from as far as");
+    }
+
+    [Fact]
+    public void Half_of_the_outside_dressed_again()
+    {
+        var court = themes.DressOutside().Court;
+        themes.HallRug.Carries.Items.RemoveAll(i => i.FormKey == court.CopyMarker.FormKey);
+        themes.HallRug.Replaces.Items.RemoveAll(i => i.FormKey == court.Marker.FormKey);
+        Finds("Hunters.HallRug dresses the walls of Skyline and not of Courtyard");
+    }
+
+    [Fact]
+    public void A_door_that_would_go_with_the_walls()
+    {
+        themes.DressOutside().Tower.Wall.TeleportDestination = new TeleportDestination();
+        Finds("is no mere wall");
+    }
+
+    [Fact]
+    public void A_tower_that_the_controller_does_not_know()
+    {
+        var tower = themes.DressOutside().Tower;
+        Fill(tower.Told, tower.Marker.FormKey);
+        Finds("every wall of Skyline that is drawn from afar");
+    }
+
+    [Fact]
+    public void A_cell_of_the_courtyard_without_a_witness()
+    {
+        var (tower, court) = themes.DressOutside();
+        Fill(court.Told, tower.Wall.FormKey);
+        Finds("0 witnesses for the 1 walls of Courtyard in the cell");
+    }
+
+    [Fact]
+    public void Witnesses_that_do_not_go_one_by_one()
+    {
+        var (tower, court) = themes.DressOutside();
+        Fill(tower.CopyTold, court.Copy.FormKey);
+        Finds("the witnesses of BSC_ThemeShell_Hunters_Skyline do not go one by one with those of BSC_Shell_Skyline");
+    }
+
+    [Fact]
+    public void Walls_outside_that_the_script_takes_for_a_room()
+    {
+        themes.DressOutside();
+        themes.ShellsOutside.Items.RemoveAt(0);
+        Finds("BSC_ThemeShells.Outside does not name the walls outside");
+        MiniThemeAudit.Give(themes.Shells, "World", Exterior.PersistentCell);
+        Finds("BSC_ThemeShells.World is not the world of the castle");
+    }
+
     // ---- The air of the rooms
 
     [Fact]

@@ -1,0 +1,10 @@
+FormKey: 021A00:BetterSkystoneCastle.esp
+EditorID: BSC_ShowroomTrial
+Description:
+  TargetLanguage: English
+  Value: 'On trial: for two hours from the moment you asked, the castle shows this element as if it were yours. Its ledger still sells it.'
+Name:
+  TargetLanguage: English
+  Value: On trial
+INAM: 0x00000000
+DisplayTime: 2

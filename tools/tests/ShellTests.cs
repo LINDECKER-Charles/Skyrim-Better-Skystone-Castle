@@ -2,6 +2,7 @@ using CastleScenery;
 using CastleWorks;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleTests;
 
@@ -204,6 +205,133 @@ public class ShellWriterTests
         Assert.NotEqual(Hunters(), hunters);
         Assert.Contains(problem, Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(hunters), themes.Themes[1]])).Message);
     }
+}
+
+/// <summary>The things of the bare castle that an element hides one at a time.</summary>
+public class HiddenThingTests
+{
+    const string Banners = "\"replaces\": [\"Fixture.Built@KeepWest\"],", Lights = "\"key\": \"Lights\", \"title\": \"Lights\",";
+
+    readonly MiniCastle castle = new();
+    readonly MiniThemes themes;
+
+    public HiddenThingTests() => themes = castle.AddThemes();
+
+    PlacedObject Floor => themes.Floors[0];
+
+    static string Hiding(params IPlacedObjectGetter[] things) => MiniThemes.HuntersJson.Replace(Banners, $"{Banners} \"hides\": [{string.Join(", ", things.Select(t => $"\"{t.FormKey}\""))}],");
+
+    /// <summary>A thing follows its own marker, which the element replaces; the bare castle shows it, and no other thing goes with it.</summary>
+    [Fact]
+    public void A_thing_goes_with_its_own_marker()
+    {
+        var made = new MiniCastle();
+        made.AddThemes(Hiding(Floor, themes.WestLamp));
+        var states = ThemeStates.Read(made.Main);
+        var hidden = states.Fixtures.Where(f => f.Value.Part == "Hidden").ToList();
+        Assert.Equal(2, hidden.Count);
+        Assert.All(hidden, h => Assert.Equal("KeepWest", h.Value.Zone));
+        var (bare, dressed) = (states.On(new ThemeState.NewGame()), states.On(ThemeState.Parse("Alone:1:Banners")));
+        foreach (var thing in new[] { Floor, themes.WestLamp })
+        {
+            var marker = made.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == thing.FormKey).EnableParent.Reference.FormKey;
+            Assert.Contains(marker, hidden.Select(h => h.Key));
+            Assert.Single(made.Main.EnumerateMajorRecords<PlacedObject>(), p => p.EnableParent?.Reference.FormKey == marker);
+            Assert.Contains(marker, states.Themes[0].Elements[0].Replaces);
+            Assert.Contains(marker, bare);
+            Assert.DoesNotContain(marker, dressed);
+        }
+    }
+
+    /// <summary>A reference follows one marker: what an element hides alone is no wall of its zone any more, for no theme.</summary>
+    [Fact]
+    public void A_hidden_wall_is_no_longer_dressed()
+    {
+        const string Wood = "\"palettes\": {\"Wood\": {\"*\": {\"*\": \"keep\\\\boards.dds\"}}}, \"elements\": [";
+        var made = new MiniCastle();
+        made.AddThemes(Hiding(Floor).Replace("\"elements\": [", Wood).Replace("\"hides\"", "\"reshell\": [{\"zones\": [\"KeepWest\"], \"palettes\": [\"Wood\"]}], \"hides\""));
+        var shell = ThemeStates.Read(made.Main).Shells.Single().Key;
+        var copies = made.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EnableParent?.Reference.FormKey == shell).ToList();
+        Assert.Equal(3, copies.Count);
+        Assert.DoesNotContain(copies, c => c.Placement.Position == Floor.Placement.Position);
+    }
+
+    [Fact]
+    public void Two_elements_may_hide_the_same_thing()
+    {
+        var made = new MiniCastle();
+        made.AddThemes(Hiding(Floor).Replace(Lights, $"{Lights} \"hides\": [\"{Floor.FormKey}\"],"));
+        var states = ThemeStates.Read(made.Main);
+        var marker = Assert.Single(states.Fixtures, f => f.Value.Part == "Hidden").Key;
+        Assert.All(states.Themes[0].Elements, e => Assert.Contains(marker, e.Replaces));
+    }
+
+    [Fact]
+    public void What_follows_a_marker_already_is_refused() => Refuses("it already follows a marker", castle.Main.EnumerateMajorRecords<PlacedObject>().First(p => p.Base.FormKey == MiniThemes.Banner && p.FormKey.ModKey != castle.Main.ModKey));
+
+    [Fact]
+    public void A_thing_that_the_game_keeps_in_mind_is_refused()
+    {
+        Floor.MajorRecordFlagsRaw |= 0x400;
+        Refuses("another reference looks for it", Floor);
+    }
+
+    [Fact]
+    public void A_thing_that_another_reference_names_is_refused()
+    {
+        themes.Floors[1].LinkedReferences.Add(new LinkedReferences { Reference = Floor.FormKey.ToLink<IPlacedGetter>() });
+        Refuses("another reference looks for it", Floor);
+    }
+
+    [Fact]
+    public void Ground_that_people_walk_on_is_refused()
+    {
+        castle.Keep.NavigationMeshes.Add(Mesh(100));
+        Refuses("people walk on it", Floor);
+    }
+
+    /// <summary>An emblem high on a wall, of a model that also makes walls: nobody walks near it.</summary>
+    [Fact]
+    public void What_hangs_out_of_reach_may_go()
+    {
+        castle.Keep.NavigationMeshes.Add(Mesh(-400));
+        themes.Planner.Plan([Themes.Parse(Hiding(Floor)), themes.Themes[1]]);
+    }
+
+    [Fact]
+    public void What_holds_something_to_take_is_refused()
+    {
+        var rock = Place(castle.Plugins[0].MiscItems.Single(m => m.EditorID == "Rock").FormKey, new(0, 0, 20));
+        Refuses($"{rock.FormKey} (Rock) stands on it", Floor);
+        Refuses("only a STAT, MSTT, SOUN or LIGH may go", rock);
+    }
+
+    [Fact]
+    public void A_light_that_a_theme_relights_is_refused() =>
+        Assert.Contains("a light that a theme relights", Assert.Throws<InvalidOperationException>(() => new MiniCastle().AddThemes(Hiding(themes.EastLamps[0]))).Message);
+
+    [Fact]
+    public void A_thing_out_of_the_rooms_is_refused() =>
+        Assert.Contains("stands in no room", Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(Hiding(castle.SectionMarker)), themes.Themes[1]])).Message);
+
+    PlacedObject Place(FormKey item, P3Float at)
+    {
+        var placed = new PlacedObject(FormKey.Factory("000BF0:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = at } };
+        placed.Base.SetTo(item);
+        castle.Keep.Temporary.Add(placed);
+        return placed;
+    }
+
+    static NavigationMesh Mesh(float height)
+    {
+        var data = new NavigationMeshData();
+        foreach (var corner in new P3Float[] { new(-50, -50, height), new(50, -50, height), new(0, 50, height) }) data.Vertices.Add(corner);
+        data.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 2) });
+        return new(FormKey.Factory("000BF1:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { Data = data };
+    }
+
+    void Refuses(string problem, IPlacedObjectGetter thing) =>
+        Assert.Contains(problem, Assert.Throws<InvalidOperationException>(() => themes.Planner.Plan([Themes.Parse(Hiding(thing)), themes.Themes[1]])).Message);
 }
 
 /// <summary>Fog and light of the rooms, as the writers make them.</summary>

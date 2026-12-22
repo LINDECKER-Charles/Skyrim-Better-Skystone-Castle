@@ -1,0 +1,13 @@
+FormKey: 0402E4:BetterSkystoneCastle.esp
+EditorID: BSC_ThemeDwemerSkylineLedger
+ObjectBounds:
+  First: -20, -14, 0
+  Second: 20, 14, 6
+Name:
+  TargetLanguage: English
+  Value: Beacons of the Deep Elves
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult
