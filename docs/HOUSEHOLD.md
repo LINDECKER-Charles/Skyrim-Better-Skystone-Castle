@@ -109,7 +109,7 @@ The people of the castle cannot have one: they have a bed already.
 | Room | Service | Who | Price and limits |
 |---|---|---|---|
 | Kitchen and Dining Hall | Order one of eight dishes. It is on the table half an hour later, for three hours. Eating at the plate of the player gives a bonus for eight hours of the game. The guests pay for theirs | Chef, server | 40 to 150 gold, one order every eight hours |
-| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel, or just walk into the water ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready | | Free, once a day |
+| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel, or just walk into the water ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready. [The player undresses in the water](#undressing-in-the-bath) | | Free, once a day |
 | Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
 | Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
@@ -133,6 +133,21 @@ Expeditions:
 
 The chances of success are shown before they leave: more adventurers and more guards raise them. The spoils depend on the destination, not on how
 many went, and a failure brings back half as much. Everyone always comes home. Whoever follows the player stays out of it.
+
+### Undressing in the bath
+
+Stepping into the bath of the Dining Hall takes the clothes of the player off, and leaving it puts the same ones back on. The menu can turn it off (`BSC_BathUndress`).
+
+- Off: head, hair, body, hands, forearms, feet, calves, shield, cloak, backpack. Rings, amulets, circlets, weapons, spells and quivers stay on. Nothing leaves the inventory.
+- Every way out counts: the steps, a door, the map, a spell. [`BSC_Bather`](../scripts/Source/BSC_Bather.psc) does not wait for the water to see the
+  player leave: once a second, only while they are in the bath, it asks where they are. It does nothing the rest of the time.
+- The same piece comes back, not one of its kind: a tempered or enchanted copy is told from another by the number SKSE64 gives it.
+- What the player put on in the meantime stays on, and what they sold is left out.
+- Not in a fight, not as a werewolf or a vampire lord, and not when their health is only what their clothes give.
+- The other baths of the castle (garden, blood bath, outside) undress people, as Lazz made them, not the player.
+
+People undress in the real baths only. Those who left one without their clothes are dressed again, see [the page of Diziet's mod](mods/diziet-bath-undressing.md#notes).
+Not tested in game.
 
 ### War council
 
