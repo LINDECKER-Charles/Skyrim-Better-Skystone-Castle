@@ -49,6 +49,11 @@ Four calls, in this order, because a shape that already has the shader type of t
 3. glass template, filter `BSC_CastClear`'s diffuse, keep the diffuse: the cleared shapes become glass and stay see-through;
 4. glass template, empty filter: everything else becomes glass, whatever it wears.
 
+The order holds only if two glazings never overlap on one place: `SetShaderType` waits for the next frame, and a second run whose step 2
+comes after the first run's step 3 turns a cleared shape back to plain, which then ends as visible glass. `OnLoad` and `OnCellAttach` both
+ask for it, so `BSC_CollectionSpot` runs one pass at a time: a request during a pass is taken by that pass, which glazes again only for a 3D
+it has not glazed yet.
+
 The empty filter makes the glass independent of the alternate textures: neither a mesh replacer, nor another order of the shapes, nor a
 retexture of the soul gem can leave an original texture showing. Trade-offs:
 

@@ -8,7 +8,13 @@ BSC_CollectionVault Property Vault Auto
 {Storage chest of the collection.}
 Message Property NotCarriedMessage Auto
 
+; Number of times the 3D was loaded, and whether a pass of Prepare runs, and has been asked for again.
+Int Loads
+Bool Preparing
+Bool Asked
+
 Event OnLoad()
+	Loads += 1
 	Prepare()
 EndEvent
 
@@ -17,9 +23,24 @@ Event OnCellAttach()
 	Prepare()
 EndEvent
 
+; One pass at a time: two overlapping glazings can leave a cleared shape as glass. A request that comes during a pass is taken by
+; that pass, which glazes again only for a 3D that it has not glazed yet: OnCellAttach can come before the 3D is there.
 Function Prepare()
-	BSC_Hall.Freeze(Self)
-	BSC_Glass.Glaze(Self)
+	Asked = True
+	If Preparing
+		Return
+	EndIf
+	Preparing = True
+	Int Glazed = -1
+	While Asked
+		Asked = False
+		BSC_Hall.Freeze(Self)
+		Int Load = Loads
+		If Glazed != Load && BSC_Glass.Glaze(Self)
+			Glazed = Load
+		EndIf
+	EndWhile
+	Preparing = False
 EndFunction
 
 Event OnActivate(ObjectReference akActionRef)
