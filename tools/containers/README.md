@@ -95,7 +95,8 @@ set of the plugin can name its files.
 }
 ```
 
-A picture is `"<source>/<file>"` of `assets/sources.json`: PNG, JPEG or TIFF.
+A picture is `"<source>/<file>"` of `assets/sources.json`: PNG, JPEG or TIFF. `"pictures/<file>"` is one that our own scripts drew: it lies in
+`assets/pictures`, in git, next to its script, 2 MB at most.
 
 | Field | Meaning |
 |---|---|
