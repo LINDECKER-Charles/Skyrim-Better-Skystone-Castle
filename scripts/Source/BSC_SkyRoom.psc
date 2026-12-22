@@ -1,6 +1,7 @@
 ScriptName BSC_SkyRoom Extends ObjectReference
 {Walk-in box of the Skyshard Observatory. The room stays dark until the player walks in: then the sky, the beam, both maps and
-their lights come on, and the Skyshard map of a patch lights its crystals. All of it goes dark again once the player has left.}
+their lights come on, and the Skyshard map of a patch lights its crystals. All of it stays lit until the player leaves the room, and is dark
+again on the next visit.}
 
 ObjectReference Property LitMarker Auto
 {Enable parent of everything that lights up. Persistent and initially disabled: its state is the only record of the room being lit.}
@@ -12,8 +13,8 @@ Float Property HalfLength Auto
 Float Property HalfHeight Auto
 {Along z.}
 
-; Long enough for a step back and forth over the edge of the box not to make the room blink.
-Float Property LeaveDelay = 1.5 AutoReadOnly
+; Radius of the player's capsule: the box counts the capsule, Holds() only the position.
+Float Property Reach = 64.0 AutoReadOnly
 
 ; BSC_SkyRoomLitMarker. True while an exhibit stands in the observatory and the player has not lit it.
 Bool Function IsDark(ObjectReference akExhibit) Global
@@ -27,20 +28,8 @@ Event OnTriggerEnter(ObjectReference akActionRef)
 	EndIf
 EndEvent
 
-Event OnTriggerLeave(ObjectReference akActionRef)
-	If akActionRef == Game.GetPlayer()
-		RegisterForSingleUpdate(LeaveDelay)
-	EndIf
-EndEvent
-
-Event OnUpdate()
-	If GetTriggerObjectCount() == 0 || !Holds(Game.GetPlayer())
-		Darken()
-	EndIf
-EndEvent
-
-; A save loaded inside the room fires no OnTriggerEnter. One made while the room was lit must not leave it lit for a player who
-; arrives through the door.
+; Stepping out of the box keeps the room lit: only leaving the cell darkens it. A save loaded inside the box fires no OnTriggerEnter; one made
+; while the room was lit must not leave it lit for a player who arrives through the door.
 Event OnCellAttach()
 	If Holds(Game.GetPlayer())
 		LightUp(False)
@@ -57,8 +46,8 @@ Bool Function Holds(ObjectReference akRef)
 	If akRef.GetParentCell() != GetParentCell()
 		Return False
 	EndIf
-	Return Math.Abs(akRef.GetPositionX() - GetPositionX()) <= HalfWidth && Math.Abs(akRef.GetPositionY() - GetPositionY()) <= HalfLength \
-		&& Math.Abs(akRef.GetPositionZ() - GetPositionZ()) <= HalfHeight
+	Return Math.Abs(akRef.GetPositionX() - GetPositionX()) <= HalfWidth + Reach && Math.Abs(akRef.GetPositionY() - GetPositionY()) <= HalfLength + Reach \
+		&& Math.Abs(akRef.GetPositionZ() - GetPositionZ()) <= HalfHeight + Reach
 EndFunction
 
 Function LightUp(Bool abWithSound)
@@ -72,11 +61,11 @@ Function LightUp(Bool abWithSound)
 	ShowShards(True)
 EndFunction
 
+; The crystals are hidden even when the room already is dark: none may outlive a visit.
 Function Darken()
-	If LitMarker.IsDisabled()
-		Return
+	If LitMarker.IsEnabled()
+		LitMarker.DisableNoWait()
 	EndIf
-	LitMarker.DisableNoWait()
 	ShowShards(False)
 EndFunction
 
