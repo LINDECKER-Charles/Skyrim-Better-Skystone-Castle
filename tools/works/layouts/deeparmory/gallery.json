@@ -144,10 +144,10 @@
     {"key": "guild:thieves:relic:1", "kind": "pedestal", "stratum": "men", "at": [1198.0, -1169.0, 42], "turn": [0, 0, 90], "size": [84, 60, 120], "holds": ["guild", "relic"]},
     {"key": "men:w:rail:0", "kind": "case", "stratum": "men", "at": [-518.0, -1563.0, 62], "turn": [0, 0, 90], "size": [246, 45, 45], "holds": ["small"]},
     {"key": "men:w:rail:1", "kind": "case", "stratum": "men", "at": [-518.0, -1051.0, 62], "turn": [0, 0, 90], "size": [246, 45, 45], "holds": ["small"]},
-    {"key": "men:w:rail:2", "kind": "case", "stratum": "men", "at": [-518.0, -539.0, 62], "turn": [0, 0, 90], "size": [246, 45, 45], "holds": ["small"]},
+    {"key": "men:w:rail:2", "kind": "case", "stratum": "men", "at": [-518.0, -539.0, 62], "turn": [0, 0, 90], "size": [246, 45, 80], "holds": ["small"]},
     {"key": "men:e:rail:0", "kind": "case", "stratum": "men", "at": [518.0, -1563.0, 62], "turn": [0, 0, 270], "size": [246, 45, 45], "holds": ["small"]},
     {"key": "men:e:rail:1", "kind": "case", "stratum": "men", "at": [518.0, -1051.0, 62], "turn": [0, 0, 270], "size": [246, 45, 45], "holds": ["small"]},
-    {"key": "men:e:rail:2", "kind": "case", "stratum": "men", "at": [518.0, -539.0, 62], "turn": [0, 0, 270], "size": [246, 45, 45], "holds": ["small"]}
+    {"key": "men:e:rail:2", "kind": "case", "stratum": "men", "at": [518.0, -539.0, 62], "turn": [0, 0, 270], "size": [246, 45, 80], "holds": ["small"]}
   ],
   "desks": [
     {"stratum": "men", "register": {"at": [330.0, -2257.0, 0], "turn": [0, 0, 180]}, "chest": {"at": [-330.0, -2265.0, 0], "turn": [0, 0, 180]}}

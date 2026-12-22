@@ -120,7 +120,7 @@
     {"key": "nord:wuuthrad", "kind": "niche", "stratum": "nord", "at": [-403.0, -1307.0, -320], "turn": [0, 0, 270], "size": [56, 26, 150], "holds": ["wuuthrad"]},
     {"key": "nord:relic:0", "kind": "pedestal", "stratum": "nord", "at": [-540.0, -1563.0, -297.7], "turn": [0, 0, 90], "size": [60, 56, 60], "holds": ["horn-of-jurgen-windcaller"]},
     {"key": "nord:relic:1", "kind": "pedestal", "stratum": "nord", "at": [-484.0, -1563.0, -297.7], "turn": [0, 0, 270], "size": [60, 56, 60], "holds": ["jagged-crown"]},
-    {"key": "nord:table", "kind": "case", "stratum": "nord", "at": [-512.0, -1003.0, -302.2], "turn": [0, 0, 0], "size": [276, 96, 62], "holds": ["relic", "small"]},
+    {"key": "nord:table", "kind": "case", "stratum": "nord", "at": [-512.0, -999.0, -302.2], "turn": [0, 0, 0], "size": [276, 104, 62], "holds": ["ysgramor-spoon", "saarthal-amulet", "relic", "small"]},
     {"key": "nord:relic:2", "kind": "pedestal", "stratum": "nord", "at": [-586.0, -1270.0, -297.7], "turn": [0, 0, 90], "size": [60, 56, 60], "holds": ["the-gauldur-amulet"]},
     {"key": "nord:relic:3", "kind": "pedestal", "stratum": "nord", "at": [-586.0, -1344.0, -297.7], "turn": [0, 0, 90], "size": [60, 56, 60], "holds": ["white-phial"]},
     {"key": "elves:auriel:bow", "kind": "niche", "stratum": "elves", "at": [1165.0, -1051.0, -330], "turn": [0, 0, 90], "size": [40, 20, 122], "holds": ["auriels-bow"]},
