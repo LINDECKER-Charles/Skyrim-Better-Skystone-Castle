@@ -33,9 +33,15 @@
     {"key": "CraftingWing", "cell": "BSC_CraftingWing"},
     {"key": "VipQuarters", "cell": "BSC_VipQuarters", "section": "VipQuarters"},
     {"key": "Showroom", "cell": "BSC_Showroom", "themed": false},
-    {"key": "SkyshardRoom", "cell": "BSC_SkyshardRoom", "themed": false}
+    {"key": "SkyshardRoom", "cell": "BSC_SkyshardRoom", "themed": false},
+    {"key": "Skyline", "cell": "Tamriel", "far": true, "boxes": [
+      [-15400, -24640, -4530, -8000, -23300, -1000], [-14000, -29000, -4200, -10200, -26500, -1000], [-9700, -29000, -4300, -7600, -24640, -1000], [-16600, -29000, -4500, -14600, -24640, -1000],
+      [-17500, -22300, -7500, -9000, -18500, -1000], [-17500, -23500, -7500, -16000, -22300, -1000]]},
+    {"key": "Courtyard", "cell": "Tamriel", "boxes": [[-16000, -29000, -7500, -8000, -22300, -1000]]},
+    {"key": "Wilds", "cell": "Tamriel", "themed": false}
   ],
   "sets": {
+    "Outside": ["Courtyard", "Skyline"],
     "Hall": ["ThroneNave", "ThroneRoom", "Entrance", "Stairs"],
     "Wings": ["CompanyHall", "PrivateChambers", "GuestsWest", "GuestsEast", "DiningPool", "Library", "Kitchen", "DiningHall", "MannequinGallery", "Forge", "DisplayHall", "Cavern", "SecretCabinet", "Dormitory", "WarRoom", "UnderkeepLounge", "TalosTemple", "Greenhouse", "GardenLounge", "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters"]
   }

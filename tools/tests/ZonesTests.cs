@@ -8,7 +8,7 @@ public class ZonesTests
 {
     static readonly Zones Castle = Layout.Zones();
 
-    /// Every interior cell of the castle and of our plugins, the observatory and the showroom included.
+    /// Every interior cell of the castle and of our plugins, the observatory and the showroom included. The outside is one more.
     static readonly string[] Interiors =
     {
         "00Skystone", "00SkystoneArmory", "00SkystoneDining", "00SkystoneDisplay", "00SkystoneGarden", "00SkystoneGatehouse", "00SkystoneGateJail", "00SkystoneGuard",
@@ -16,7 +16,7 @@ public class ZonesTests
     };
 
     [Fact]
-    public void Every_interior_cell_has_its_zones() => Assert.Equal(Interiors.Order(), Castle.Cells.Order());
+    public void Every_interior_cell_and_the_outside_have_their_zones() => Assert.Equal(Interiors.Append(Exterior.World).Order(), Castle.Cells.Order());
 
     [Fact]
     public void The_cells_of_the_castle_that_hold_decoration_have_zones() => Assert.All(CastleDecor.Cells, c => Assert.Contains(c, Castle.Cells));
@@ -26,15 +26,16 @@ public class ZonesTests
         Assert.All(Castle.Cells, cell => Assert.Single(Castle.All, z => z.Cell == cell && z.Boxes == null));
 
     [Fact]
-    public void Twenty_nine_zones_are_themed_four_in_the_hall_and_the_rest_in_the_wings()
+    public void Thirty_one_zones_are_themed_four_in_the_hall_two_outside_and_the_rest_in_the_wings()
     {
         var themed = Castle.Expand(Zones.Everywhere);
-        Assert.Equal(29, themed.Count);
+        Assert.Equal(31, themed.Count);
         Assert.Equal(new[] { "ThroneNave", "ThroneRoom", "Entrance", "Stairs" }.Order(), Castle.Expand("#Hall").Order());
         Assert.Equal(25, Castle.Expand("#Wings").Count);
         Assert.Empty(Castle.Expand("#Hall").Intersect(Castle.Expand("#Wings")));
-        Assert.Equal(themed.Order(), Castle.Expand("#Hall").Concat(Castle.Expand("#Wings")).Order());
-        Assert.Equal(new[] { "ArmoryPool", "GateJail", "ModelStore", "Showroom", "SkyshardRoom" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
+        Assert.Equal(new[] { "Courtyard", "Skyline" }, Castle.Expand("#Outside").Order());
+        Assert.Equal(themed.Order(), Castle.Expand("#Hall").Concat(Castle.Expand("#Wings")).Concat(Castle.Expand("#Outside")).Order());
+        Assert.Equal(new[] { "ArmoryPool", "GateJail", "ModelStore", "Showroom", "SkyshardRoom", "Wilds" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
     }
 
     [Fact]
@@ -44,7 +45,7 @@ public class ZonesTests
         {
             "ThroneNave", "ThroneRoom", "Entrance", "Stairs", "PrivateChambers", "CompanyHall", "DiningHall", "Library", "Kitchen", "DiningPool", "GuestsWest", "GuestsEast",
             "MannequinGallery", "Forge", "DisplayHall", "WarRoom", "UnderkeepLounge", "Dormitory", "SecretCabinet", "TalosTemple", "Cavern", "Greenhouse", "GardenLounge",
-            "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters",
+            "GuardHouse", "Stables", "Gatehouse", "CollectionHall", "CraftingWing", "VipQuarters", "Courtyard", "Skyline",
         };
         Assert.Equal(catalogue.Order(), Castle.Expand(Zones.Everywhere).Order());
     }
@@ -62,6 +63,26 @@ public class ZonesTests
 
     [Fact]
     public void Zone_keys_are_never_cell_names() => Assert.All(Castle.All, z => Assert.DoesNotContain(z.Key, Castle.Cells));
+
+    /// Places outside, and what is seen from afar.
+    [Theory]
+    [InlineData(-12110, -25934, -5172, "Courtyard")] // the fountain
+    [InlineData(-12110, -23380, -4650, "Courtyard")] // over the gate
+    [InlineData(-12110, -26715, -4228, "Courtyard")] // the front of the keep
+    [InlineData(-13628, -27031, -4832, "Courtyard")] // the hot spring
+    [InlineData(-15500, -23500, -5516, "Courtyard")] // the foot of the north west tower
+    [InlineData(-14685, -24085, -4338, "Skyline")] // the roof of that tower
+    [InlineData(-12110, -23560, -4504, "Skyline")] // the roof of the gate
+    [InlineData(-12519, -27543, -3469, "Skyline")] // a rear tower
+    [InlineData(-8800, -25900, -3400, "Skyline")] // the east cliff
+    [InlineData(-15400, -25900, -4264, "Skyline")] // the west ridge
+    [InlineData(-11200, -21500, -5617, "Skyline")] // the knoll
+    [InlineData(-16600, -22900, -6178, "Skyline")] // the main road
+    [InlineData(-20000, -25000, -5000, "Wilds")]
+    public void A_place_outside_lies_in_its_zone(float x, float y, float z, string zone) => Assert.Equal(zone, Castle.Of(Exterior.World, new P3Float(x, y, z)));
+
+    [Fact]
+    public void The_skyline_alone_is_seen_from_afar() => Assert.Equal("Skyline", Assert.Single(Castle.All, z => z.Far).Key);
 
     /// Places that the specification of the themes names.
     [Theory]
