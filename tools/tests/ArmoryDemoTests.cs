@@ -76,7 +76,7 @@ public sealed class ArmoryDemoTests
             var box = plugin.Add(new Container(plugin.Key("cont:Shelf"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Shelf" });
             foreach (var rack in new[] { rack0, rack1 }) plugin.Place(Cell, "deep:handle:" + rack.Key, RackHandle, rack.Position, rack.Rotation, persistent: true, disabled: true);
             plugin.Place(Cell, "deep", shelf, default, box.FormKey, persistent: true);
-            var shaft = new DeepArmoryWriter.Shaft(null, [new("floor", "00003B:Skyrim.esm", [0, 500, 0], [0, 0, 180])], [shelf], [rack0, rack1], []);
+            var shaft = new DeepArmoryWriter.Shaft(null, [new("floor", "00003B:Skyrim.esm", [0, 500, 0], [0, 0, 180])], [shelf], [], [rack0, rack1], [], [], [], []);
             var entries = new ArmoryDemoWriter.Entries(["Iron"], ["Sword", "Axe"], new() { [shelf.Base] = ["Front"] }, [new("heap", "floor", "Heap", [0, 100, 5])]);
             new ArmoryDemoWriter(plugin, castle.Keys, Cell).Write(ArmoryDemoWriter.Resolve(shaft, entries), default);
         }

@@ -5,405 +5,72 @@
   "text": "Onyx, brass and cyan light: the castle as a machine of the Deep Elves, still running.",
   "palettes": {
     "ThroneNave": {
-      "*": {
-        "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds",
-        "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      },
-      "lazz\\castle\\la_dintrcenter01.nif": {
-        "dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds", "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "ThroneRoom": {
-      "*": {
-        "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdwall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      },
-      "lazz\\castle\\la_dintrcenter01.nif": {
-        "dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dstonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare02.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
-    "Entrance": {
-      "*": {
-        "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
+    "Entrance": {"*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "Stairs": {
-      "*": {
-        "dstonewall01": "BSC\\BrassPlates.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dstonewall01": "BSC\\BrassPlates.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "DiningHall": {
-      "*": {
-        "dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dfloor01": "BSC\\MarbleGreen.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "winterholdwall02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      },
-      "lazz\\castle\\la_dintrcenter01.nif": {
-        "dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetalbars01.dds", "winterholdwall02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"},
+      "lazz\\castle\\la_dintrcenter01.nif": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "Library": {
-      "*": {
-        "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
-    "Kitchen": {
-      "*": {
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dstonewall01": "architecture\\markarth\\mrkmetala01.dds",
-        "dceiling": "architecture\\markarth\\mrkmetala01.dds",
-        "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
-    "DiningPool": {
-      "*": {
-        "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      }
-    },
+    "Kitchen": {"*": {"dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "architecture\\markarth\\mrkmetala01.dds", "dceiling": "architecture\\markarth\\mrkmetala01.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "DiningPool": {"*": {"sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
     "GuestsWest": {
-      "*": {
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dceiling": "BSC\\BrassPlates.dds",
-        "dfloor01": "BSC\\PavingDark.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "BSC\\PavingDark.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "GuestsEast": {
-      "*": {
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dceiling": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "PrivateChambers": {
-      "*": {
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "dceiling": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dfloor01": "BSC\\MarbleGreen.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdwall02": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
     },
-    "CompanyHall": {
-      "*": {
-        "wrcitywall02": "BSC\\PlatesRusty.dds",
-        "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "wrcitywall01": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
+    "CompanyHall": {"*": {"wrcitywall02": "BSC\\PlatesRusty.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "Forge": {
-      "*": {
-        "dfloor02": "BSC\\PlatesDark.dds",
-        "dstonewall01": "BSC\\CopperPlates.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "seruinsmarble01": "BSC\\PlatesDark.dds",
-        "dfloor01": "BSC\\PlatesRusty.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "dtrim02": "BSC\\BrassPlates.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "seruinsfloor01": "BSC\\PlatesRusty.dds"
-      }
+      "*": {"dfloor02": "BSC\\PlatesDark.dds", "dstonewall01": "BSC\\CopperPlates.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "seruinsmarble01": "BSC\\PlatesDark.dds", "dfloor01": "BSC\\PlatesRusty.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dtrim02": "BSC\\BrassPlates.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsfloor01": "BSC\\PlatesRusty.dds"}
     },
     "MannequinGallery": {
-      "*": {
-        "seruinsmarble01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "seruinsfloor01": "BSC\\PavingDark.dds",
-        "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dfloor01": "BSC\\PavingDark.dds",
-        "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds"
-      }
+      "*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsfloor01": "BSC\\PavingDark.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\PavingDark.dds", "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds"}
     },
     "DisplayHall": {
-      "*": {
-        "seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "seruinsfloor01": "BSC\\MarbleGreen.dds",
-        "seruinswall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "sovcarpets01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds"
-      }
+      "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "BSC\\MarbleGreen.dds", "seruinswall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "sovcarpets01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds"}
     },
     "TalosTemple": {
-      "*": {
-        "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "sovfloor02": "BSC\\PavingDark.dds",
-        "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "wrstoneblocks01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrcitywall01plaster": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
+      "*": {"wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "sovfloor02": "BSC\\PavingDark.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrstoneblocks01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywall01plaster": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
     },
-    "Cavern": {
-      "*": {
-        "wrcitywall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "sovfloor02": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
-    "SecretCabinet": {
-      "*": {
-        "wrcitywall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "wrslatefloor01": "BSC\\PlatesDark.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrroofint01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
-    "Dormitory": {
-      "*": {
-        "wrslatefloor01": "BSC\\PavingDark.dds",
-        "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "wrroofint01": "BSC\\BrassPlates.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
+    "Cavern": {"*": {"wrcitywall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "sovfloor02": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "SecretCabinet": {"*": {"wrcitywall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrslatefloor01": "BSC\\PlatesDark.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrroofint01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Dormitory": {"*": {"wrslatefloor01": "BSC\\PavingDark.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "wrroofint01": "BSC\\BrassPlates.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "WarRoom": {
-      "*": {
-        "wrslatefloor01": "BSC\\PavingDark.dds",
-        "dwestonefloor04": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "wrroofint01": "BSC\\BrassPlates.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "wrcitywall01plaster": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
-        "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dwestonefloor02": "BSC\\PlatesDark.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
+      "*": {"wrslatefloor01": "BSC\\PavingDark.dds", "dwestonefloor04": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrroofint01": "BSC\\BrassPlates.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
     },
-    "UnderkeepLounge": {
-      "*": {
-        "wrslatefloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "wrcitywall01": "BSC\\BrassPlates.dds",
-        "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "wrroofint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrcitywall01plaster": "architecture\\markarth\\mrkmetala01.dds",
-        "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"
-      }
-    },
-    "Greenhouse": {
-      "*": {
-        "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
-        "dceiling": "BSC\\BrassPlates.dds",
-        "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      }
-    },
-    "GardenLounge": {
-      "*": {
-        "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds",
-        "dceiling": "BSC\\BrassPlates.dds",
-        "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      }
-    },
+    "UnderkeepLounge": {"*": {"wrslatefloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrcitywall01": "BSC\\BrassPlates.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrroofint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01plaster": "architecture\\markarth\\mrkmetala01.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
+    "Greenhouse": {"*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
+    "GardenLounge": {"*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": "BSC\\BrassPlates.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwerockdesigns01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
     "GuardHouse": {
-      "*": {
-        "dwestonefloor04": "BSC\\PlatesDark.dds",
-        "dwestonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dwestonefloor02": "BSC\\PlatesDark.dds",
-        "dwestonestairs01": "BSC\\PlatesDark.dds"
-      }
+      "*": {"dwestonefloor04": "BSC\\PlatesDark.dds", "dwestonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "dwestonestairs01": "BSC\\PlatesDark.dds"}
     },
     "Stables": {
-      "*": {
-        "dwestonefloor04": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dwestonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"},
-        "dwestoneborders03": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dwerockdesigns01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "dwestonefloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds",
-        "dwestonestairs01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      }
+      "*": {"dwestonefloor04": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dwestoneborders03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dwestonefloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonestairs01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}
     },
-    "Gatehouse": {
-      "*": {
-        "dlc2rrbulwark01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dlc2rrbulwark02": "dungeons\\dwemerruins\\dwemetalbars01.dds",
-        "dlc2rrbulwark03": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dlc2rrbulwarkfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dfloor01": "BSC\\PavingDark.dds"
-      }
-    },
+    "Gatehouse": {"*": {"dlc2rrbulwark01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwark02": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dlc2rrbulwark03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwarkfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\PavingDark.dds"}},
     "CollectionHall": {
-      "*": {
-        "seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "seruinsfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds",
-        "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
-    "CraftingWing": {
-      "*": {
-        "dfloor02": "BSC\\DwemerOnyx.dds",
-        "dceiling": "BSC\\BrassPlates.dds",
-        "dstonewall01": "BSC\\PlatesVerdigris.dds",
-        "dfloor01": "BSC\\PavingDark.dds",
-        "dtrim02": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds",
-        "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"
-      }
-    },
+    "CraftingWing": {"*": {"dfloor02": "BSC\\DwemerOnyx.dds", "dceiling": "BSC\\BrassPlates.dds", "dstonewall01": "BSC\\PlatesVerdigris.dds", "dfloor01": "BSC\\PavingDark.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"}},
     "VipQuarters": {
-      "*": {
-        "dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds",
-        "dceiling": "BSC\\Verdigris.dds",
-        "dstonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds",
-        "dfloor01": "BSC\\MarbleGreen.dds",
-        "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}
-      }
+      "*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "BSC\\Verdigris.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
-    "Outside": {
-      "*": {
-        "dstonewall01": "BSC\\PlatesVerdigris.dds",
-        "dlc2rrbulwark01": "BSC\\DwemerOnyx.dds",
-        "dlc2rrbulwark03": "BSC\\BrassPlates.dds",
-        "dlc2rrbulwarkfloor01": "BSC\\PavingDark.dds",
-        "dfloor01": "BSC\\PavingDark.dds",
-        "dfloor02": "BSC\\BrassPlates.dds",
-        "dceiling": "BSC\\CopperPlates.dds",
-        "dtrim02": "BSC\\BrassPlates.dds",
-        "seruinsmarble01": "BSC\\Brass.dds",
-        "mrkthirds01": "BSC\\PlatesVerdigris.dds",
-        "mrkstonehorz01": "BSC\\PlatesVerdigris.dds",
-        "mrkcolm01": "BSC\\PlatesVerdigris.dds",
-        "mrkrockdesigns01": "BSC\\BrassPlates.dds",
-        "mrkstoneborders03": "BSC\\BrassPlates.dds",
-        "skyhavenstones01": "BSC\\DwemerOnyx.dds",
-        "skyhavenfloorstones01": "BSC\\DwemerOnyx.dds",
-        "skyhavendetails01": "BSC\\BrassPlates.dds",
-        "skyhavenstonedetails": "BSC\\BrassPlates.dds",
-        "winterholdwall01": "BSC\\DwemerOnyx.dds",
-        "winterholdwall02": "BSC\\DwemerOnyx.dds",
-        "winterholdfloor02": "BSC\\DwemerOnyx.dds"
-      },
-      "dungeons\\dwemer\\clutter\\*": {
-        "dwestonewall01": "BSC\\PlatesVerdigris.dds",
-        "dwestonefloor02": "BSC\\DwemerOnyx.dds",
-        "dwestoneblocks03": "BSC\\BrassPlates.dds",
-        "dwestoneborders03": "BSC\\BrassPlates.dds",
-        "dwestonefloor04": "BSC\\PlatesDark.dds"
-      }
-    }
+    "Outside": {"*": {"dstonewall01": "BSC\\PlatesVerdigris.dds", "dlc2rrbulwark01": "BSC\\DwemerOnyx.dds", "dlc2rrbulwark03": "BSC\\BrassPlates.dds", "dlc2rrbulwarkfloor01": "BSC\\PavingDark.dds", "dfloor01": "BSC\\PavingDark.dds", "dfloor02": "BSC\\BrassPlates.dds", "dceiling": "BSC\\CopperPlates.dds", "dtrim02": "BSC\\BrassPlates.dds", "seruinsmarble01": "BSC\\Brass.dds", "mrkthirds01": "BSC\\PlatesVerdigris.dds", "mrkstonehorz01": "BSC\\PlatesVerdigris.dds", "mrkcolm01": "BSC\\PlatesVerdigris.dds", "mrkrockdesigns01": "BSC\\BrassPlates.dds", "mrkstoneborders03": "BSC\\BrassPlates.dds", "skyhavenstones01": "BSC\\DwemerOnyx.dds", "skyhavenfloorstones01": "BSC\\DwemerOnyx.dds", "skyhavendetails01": "BSC\\BrassPlates.dds", "skyhavenstonedetails": "BSC\\BrassPlates.dds", "winterholdwall01": "BSC\\DwemerOnyx.dds", "winterholdwall02": "BSC\\DwemerOnyx.dds", "winterholdfloor02": "BSC\\DwemerOnyx.dds"}, "dungeons\\dwemer\\clutter\\*": {"dwestonewall01": "BSC\\PlatesVerdigris.dds", "dwestonefloor02": "BSC\\DwemerOnyx.dds", "dwestoneblocks03": "BSC\\BrassPlates.dds", "dwestoneborders03": "BSC\\BrassPlates.dds", "dwestonefloor04": "BSC\\PlatesDark.dds"}}
   },
   "dressing": [
     {"key": "bannerW0", "base": "01ED69:Skyrim.esm", "at": [6430.3, 8320, 350], "turn": [0, 0, 180], "scale": 0.75},
@@ -641,7 +308,9 @@
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "Dormitory", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 104},
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "UnderkeepLounge", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 84},
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "WarRoom", "to": "0F0146:BetterSkystoneCastle.esp", "radius": 64},
-        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "SecretCabinet", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 44}
+        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "SecretCabinet", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 44},
+        {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "0F0124:BetterSkystoneCastle.esp"},
+        {"base": "035F62:Skyrim.esm", "zones": "CollectionHall", "to": "0F0125:BetterSkystoneCastle.esp"}
       ],
       "sample": [
         {"key": "sconce", "base": "0E72C9:Skyrim.esm", "at": [0, 45.56, 160], "turn": [0, 0, 90], "scale": 0.55},
