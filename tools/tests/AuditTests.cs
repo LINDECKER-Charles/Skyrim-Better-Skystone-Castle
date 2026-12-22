@@ -848,7 +848,7 @@ public class AuditTests
         {
             foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
             File.WriteAllText(Path.Combine(folder, "BSC_TestWater.psc"), "ScriptName BSC_TestWater Extends ObjectReference\r\nEvent OnTriggerEnter(ObjectReference akActionRef)\r\nEndEvent\r\n");
-            var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.Activator("water", "BSC_Water", null, null, null), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Trigger);
+            var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.BoxActivator("water", "BSC_Water", null, null, new(100, 100, 50)), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Enter);
             water.CollisionLayer = null;
             water.VirtualMachineAdapter = Scripts.Attach("BSC_TestWater");
             change(water);

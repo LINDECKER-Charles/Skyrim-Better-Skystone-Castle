@@ -379,8 +379,8 @@ sealed class MiniCastle
 
     void AddPage()
     {
-        var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", null);
-        Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Trigger);
+        var page = Builder.BoxActivator("page", "BSC_PageCook", "Cook", "Read", new P3Float(10, 6, 14));
+        Page = Builder.PlaceBox(Hall, "box:page", page, Here, new P3Float(10, 6, 14), 0, BoxLayer.Click);
     }
 
     /// A merchant of weapons: the sword passes its list, the gold is its money.
