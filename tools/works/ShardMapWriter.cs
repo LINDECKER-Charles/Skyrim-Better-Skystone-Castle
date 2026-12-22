@@ -21,7 +21,7 @@ static class ShardMapWriter
     const uint StandId = First, KnownId = First + 1, WholeId = First + 10, LargeId = First + 19, LitId = 0xD50, SpotId = 0xDC0, MissingId = 0xE30, CandleId = 0xEA0, StandingId = 0xEB8, Next = 0xEC8;
 
     /// <summary>As many as fit in the blocks above; BSC_SkyshardMap takes 128.</summary>
-    const int Most = (int)(SpotId - LitId);
+    const int Most = (int)(SpotId - LitId), MostHolds = (int)(WholeId - KnownId), MostCandles = (int)(StandingId - CandleId);
 
     const string Prefix = "BSC_SKY_", Lit = Prefix + "Lit", Title = "Skyshard Arcanaeum";
 
@@ -103,10 +103,17 @@ static class ShardMapWriter
 
         static void Check(Map map, IReadOnlyList<string> names, IReadOnlyDictionary<string, int[]> holds)
         {
-            if (names.Count > Most) throw new InvalidOperationException($"skyshards: {names.Count} Skyshards, {Most} at most");
+            Fits("Skyshards", names.Count, Most);
+            Fits("holds", map.Whole.Length, MostHolds);
+            Fits("candlesticks", map.Known.Length, MostCandles);
             Same("crystals", map.Crystals.Select(c => c.Key), names);
             Same("holds that are known", map.Known.Select(k => k.Key.Split(':')[0]).Distinct(), holds.Keys);
             Same("holds that are whole", map.Whole.Select(w => w.Key), holds.Keys);
+
+            static void Fits(string what, int count, int most)
+            {
+                if (count > most) throw new InvalidOperationException($"skyshards: {count} {what}, {most} at most: the next ones would take the FormIDs of others");
+            }
 
             static void Same(string what, IEnumerable<string> drawn, IEnumerable<string> known)
             {

@@ -130,6 +130,10 @@ public class ArcanaeumWriterTests
     }
 
     [Fact]
+    public void More_candlesticks_than_their_block_holds_are_refused() =>
+        Assert.Contains("25 candlesticks, 24 at most", Assert.Throws<InvalidOperationException>(() => ShardMapWriter.Furnish(patch, main, TwoShards with { Known = Enumerable.Repeat(TwoShards.Known[0], 25).ToArray() })).Message);
+
+    [Fact]
     public void A_layout_that_forgets_a_Skyshard_is_refused() =>
         Assert.Contains("Yard02", Assert.Throws<InvalidOperationException>(() => ShardMapWriter.Furnish(patch, main, TwoShards with { Crystals = TwoShards.Crystals[..1] })).Message);
 
