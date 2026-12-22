@@ -68,7 +68,7 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Navigation meshes of the five rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Deep Armory, its frame rate, its stairs, its hidden walls (a jump over each parapet), its light, its racks and shelves
-- [ ] Deep Armory: mannequins in the armor vaults
+- [x] Deep Armory furnished: 36 mannequins, plaques, glass cases, chests by kind. In game: dress a mannequin, leave and come back; fill a plaque and a glass case
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters
