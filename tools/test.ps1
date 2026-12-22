@@ -109,6 +109,10 @@ else { $skipped += 'audit, works and xEdit (-WithoutGame)' }
 $results = @(Invoke-Parallel -Steps $steps -LogDir $logs -Throttle 6)
 foreach ($result in @($results | Where-Object { $_.Name -like 'xEdit *' -and $_.ExitCode -eq 0 })) { $result.ExitCode = Get-XEditExitCode $result.Log }
 Write-Results $results
+# A model that no installed mod ships is not checked: say so even when everything passed.
+foreach ($result in @($results | Where-Object { $_.Name -eq 'textures' -and (Test-Path -LiteralPath $_.Log) })) {
+    $skipped += @(Get-Content -LiteralPath $result.Log -Encoding UTF8 | Where-Object { $_ -like 'SKIPPED *' } | ForEach-Object { 'textures of ' + $_.Substring(8) })
+}
 $skipped | ForEach-Object { Write-Host "  SKIPPED $_" }
 Exit-OnFailure ($built + $results)
 
