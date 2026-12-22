@@ -10,6 +10,7 @@
   "meshes\\bsc\\imperial\\ceiling4.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\ceiling5.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\ciborium.nif": { "mount": "Stands" },
+  "meshes\\bsc\\imperial\\columncore.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\columntall.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\columntallporphyry.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\corbel.nif": { "mount": "Wall", "front": "-Y" },
