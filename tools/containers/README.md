@@ -236,6 +236,9 @@ They are never in git. `assets/sources.json` lists them:
 `tools/assets.ps1`, called by `tools/containers.ps1`, gathers the sources that the recipes use into `work/sources`: from `local/assets-online` wherever they lie there, also in a zip (in a worktree, from the main
 checkout too), then from their links, under a client name that says nothing of who asks. A file whose hash is wrong is never used. A source that is still
 missing is reported on a `MISSING` line with its page, and the build goes on with the `fallback`, on a `FALLBACK` line. **Do not publish a build with a `FALLBACK` line**: it holds copies of files of the base game.
+`BSC-DO-NOT-PUBLISH.txt`, in the folder of the build, lists them; the next build that has every source takes it away. `tools/containers.ps1 -WithoutSources` tries all the stand-ins at once.
+
+Every entry of the manifest is in use: take it out with its last recipe, a test compares them.
 
 After a change in what the recipes use, run `tools/containers.ps1 -Credits`: it writes [`docs/CREDITS.md`](../../docs/CREDITS.md) again, and a test compares them.
 
@@ -289,6 +292,9 @@ worked out again. `tools/audit` compares both maps and refuses a star that is no
 - Blood on weapons is left out.
 
 A recipe that cannot be built is reported with the others, and the command fails: also when it names a texture the base game does not have.
+A `HEAVY` line names an import that keeps more than 1.25 times the triangles its recipe asks for: many small parts, or many seams of the texture, that cannot be simplified further.
+
+The build never removes what earlier recipes made, and makes what no plugin uses yet. `tools/package.ps1` copies only what the mod ships, and refuses a build with stand-ins.
 
 After a change, look at the result: `tools/scenery.ps1 -Sheet` draws a model from its six sides. A new model also needs its line in
 `tools/scenery/models.json`, or in one of the files of `tools/scenery/models/`.
