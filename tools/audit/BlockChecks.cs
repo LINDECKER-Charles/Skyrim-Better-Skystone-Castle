@@ -88,7 +88,7 @@ static class BlockChecks
                 report.Problem($"{reference} lies in the block of theme {number}, which the plugin does not have");
                 continue;
             }
-            var markers = theme.Elements.Select(e => e.Marker).Append(theme.Showroom).ToHashSet();
+            var markers = theme.Elements.Select(e => e.Marker).Append(theme.Showroom).Concat(states.Shells.Where(s => s.Value.Theme == theme.Key).Select(s => s.Key)).ToHashSet();
             bool belongs = reference.FormKey == theme.Reference || markers.Contains(reference.FormKey) || theme.Elements.Any(e => e.Reference == reference.FormKey)
                 || (reference.EnableParent is { } parent && markers.Contains(parent.Reference.FormKey));
             if (!belongs) report.Problem($"{reference} lies in the block of theme {theme.Key} but is neither its reference, an element, one of its markers, nor a piece that follows them");

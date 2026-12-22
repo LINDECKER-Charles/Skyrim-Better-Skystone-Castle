@@ -572,7 +572,15 @@ sealed class MiniThemes
     public static readonly FormKey Banner = FormKey.Factory("812C43:SkystoneCastle.esp"), Shield = FormKey.Factory("817D55:SkystoneCastle.esp"),
         Post = FormKey.Factory("10967C:Skyrim.esm"), Rug = FormKey.Factory("900001:SkystoneCastle.esp"), Horn = FormKey.Factory("024F20:Skyrim.esm"),
         Lamp = FormKey.Factory("900010:SkystoneCastle.esp"), Candle = FormKey.Factory("0C82C7:Skyrim.esm"), Standard = FormKey.Factory("097ED9:Skyrim.esm"),
-        Lectern = FormKey.Factory("0F4B4B:Skyrim.esm"), Desk = FormKey.Factory("0D70EC:Skyrim.esm");
+        Lectern = FormKey.Factory("0F4B4B:Skyrim.esm"), Desk = FormKey.Factory("0D70EC:Skyrim.esm"), Floor = FormKey.Factory("900020:SkystoneCastle.esp"),
+        Wall = FormKey.Factory("900021:SkystoneCastle.esp");
+
+    /// <summary>The architecture of the keep: a floor of two shapes, and a wall whose stone shines.</summary>
+    public static readonly Shells Walls = new(new Dictionary<string, Shells.Shape[]>
+    {
+        [@"keep\floor.nif"] = [new("Slabs", "dfloor01"), new("Joints", "dtrim01")],
+        [@"keep\wall.nif"] = [new("Stone", "dstonewall01", @"cubemaps\stone_e.dds")],
+    });
 
     public const string ZonesJson = """
         {"zones": [
@@ -619,6 +627,9 @@ sealed class MiniThemes
         WestLamp = Place(keep, Lamp, new(200, 0, 200));
         EastLamps = [Place(keep, Lamp, new(2000, 100, 200)), Place(keep, Lamp, new(2200, 100, 200))];
         EastLamps[0].Radius = 64;
+        Floors = [Place(keep, Floor, new(0, 0, 0)), Place(keep, Floor, new(256, 0, 0)), Place(keep, Wall, new(0, 256, 0)), Place(keep, Wall, new(256, 256, 0)), Place(keep, Floor, new(2000, 0, 0))];
+        Floors[1].Scale = 1.5f;
+        Floors[1].Placement.Rotation = new(0, 0, 1);
 
         Zones = CastleWorks.Zones.Parse(ZonesJson);
         Showroom = CastleWorks.Showroom.Parse(ShowroomJson);
@@ -626,7 +637,7 @@ sealed class MiniThemes
         var cache = Cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
-        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], []);
+        Decor = new CastleDecorWriter(builder, keys, cache, castle, Zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), [], [], shells: Walls);
         Decor.Write();
         Planner = new ThemePlanner(Decor, Zones, cache, Showroom, _ => true, Elements);
         Writer = new ThemeWriter(builder, Decor, showroom, Planner, s => s == "Cellar" ? cellar : throw new InvalidOperationException($"no section {s}"));
@@ -644,6 +655,8 @@ sealed class MiniThemes
         Static(game, Standard, @"clutter\banners\civilwarbannerimp01.nif");
         Static(game, Lectern, @"furniture\noble\noblelectern01.nif");
         Static(game, Desk, @"furniture\noble\nobledesk01.nif");
+        Static(castle, Floor, @"Keep\Floor.nif");
+        Static(castle, Wall, @"Keep\Wall.nif");
         castle.Lights.Add(new Light(Lamp, Release) { EditorID = "Lamp", Radius = 300 });
         game.Lights.Add(new Light(Candle, Release) { EditorID = "Candle", Radius = 256 });
     }
@@ -659,6 +672,9 @@ sealed class MiniThemes
     public ThemeWriter Writer { get; }
     public PlacedObject WestLamp { get; }
     public PlacedObject[] EastLamps { get; }
+
+    /// <summary>Two floors and two walls of the west, then the floor of the east.</summary>
+    public PlacedObject[] Floors { get; }
 
     static void Static(SkyrimMod mod, FormKey key, string model) =>
         mod.Statics.Add(new Static(key, Release) { EditorID = Path.GetFileNameWithoutExtension(model), Model = new Model { File = model }, ObjectBounds = PluginBuilder.Bounds(-10, -10, 0, 10, 10, 20) });
