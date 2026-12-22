@@ -31,6 +31,12 @@ public partial class SceneryTests
     [Fact]
     public void Doors_of_the_castle_are_not_judged() => Assert.Empty(Seal(DoorAt(Half - 4 - 25) with { IsOurs = false }));
 
+    /// A glass case of the game is a door to the plugin, because its lid opens. Only its model tells it from a real door.
+    [Theory]
+    [InlineData(@"meshes\clutter\displaycases\displaycaselgflat01.nif", 0)]
+    [InlineData(@"meshes\clutter\display\door.nif", 1)]
+    public void Only_a_glass_case_is_no_door(string model, int problems) => Assert.Equal(problems, Seal(DoorAt(Half - 4 - 25) with { Model = model }).Count);
+
     static Piece DoorAt(float y) => new("000004", "door", @"meshes\door.nif", Leaf, new(0, y, 0), Matrix4x4.Identity, 1, true, true, true);
 
     static IReadOnlyList<string> Seal(params Piece[] pieces)
