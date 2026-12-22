@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "weapons/dwarven/dwarvenwarhammer", "at": [0.0, 5.41, 77.56], "turn": [85.5, 0, 0], "own": true, "detail": 0.22}
+  ]
+}
