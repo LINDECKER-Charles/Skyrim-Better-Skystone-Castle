@@ -1,0 +1,9 @@
+FormKey: 001001:BetterSkystoneCastle.esp
+EditorID: BSC_SkyMapPlane
+ObjectBounds:
+  First: -69, -51, 0
+  Second: 69, 51, 6
+Model:
+  File: Clutter\CivilWar\CivilWarMap02.nif
+MaxAngle: 90
+Unused: 0x000000

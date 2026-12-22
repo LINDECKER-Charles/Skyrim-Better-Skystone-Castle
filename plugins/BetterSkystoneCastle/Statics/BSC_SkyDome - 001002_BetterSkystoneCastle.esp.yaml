@@ -1,0 +1,9 @@
+FormKey: 001002:BetterSkystoneCastle.esp
+EditorID: BSC_SkyDome
+ObjectBounds:
+  First: -6955, -6955, 0
+  Second: 6955, 6955, 6955
+Model:
+  File: Interface\INTStatMenuStars.nif
+MaxAngle: 90
+Unused: 0x000000

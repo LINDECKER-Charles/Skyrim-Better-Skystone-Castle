@@ -7356,6 +7356,19 @@ Persistent:
   Placement:
     Position: 5792, 7744, 8192
 - MutagenObjectType: PlacedObject
+  FormKey: 001005:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SkyRoomDoorHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 013FF8:Dawnguard.esm
+  TeleportDestination:
+    Door: 001007:BetterSkystoneCastle.esp
+    Position: 8192, 13230, 8194
+  Placement:
+    Position: 8192, 13052, 8192
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
   FormKey: 020003:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_SectionDiningHallRef
@@ -9844,7 +9857,7 @@ Temporary:
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0008C5:BetterSkystoneCastle.esp
-  Base: 004BB4:Dawnguard.esm
+  Base: 004BB2:Dawnguard.esm
   Placement:
     Position: 8192, 12800, 8192
     Rotation: 0, 0, 1.5707964
@@ -11013,6 +11026,12 @@ Temporary:
   Radius: 194
   Placement:
     Position: 8448, 12913, 8407
+- MutagenObjectType: PlacedObject
+  FormKey: 001006:BetterSkystoneCastle.esp
+  Base: 004BAC:Dawnguard.esm
+  Placement:
+    Position: 8192, 13052, 8192
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020AEA:BetterSkystoneCastle.esp
   Base: 82C1AF:SkystoneCastle.esp
