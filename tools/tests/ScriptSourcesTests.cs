@@ -118,54 +118,24 @@ public sealed class ThemeScriptTests
             Directory.GetFiles(Repository.Scripts, "*.psc").Where(f => File.ReadAllText(f).Contains(literal, StringComparison.OrdinalIgnoreCase)).Select(Path.GetFileName));
     }
 
-    /// <summary>The only place that takes walls away comes after the wait for those that replace them, and only when they stand: otherwise the player
-    /// falls through the floor.</summary>
+    /// <summary>Nothing turns the castle's own walls off, but the repair of those that did not come, while the spare ones stand; and the controller has no word
+    /// for them.</summary>
     [Fact]
-    public void Walls_go_only_once_the_new_ones_stand()
+    public void Nothing_takes_the_walls_of_the_castle_away()
     {
-        var controller = Text(ThemeStates.ControllerScript);
-        var gone = Assert.Single(Regex.Matches(controller, @"Toggle\(All, Walls, Was, Wanted, False, True\b"));
-        Assert.Matches(new Regex(@"Toggle\(All, Walls, Was, Wanted, True, True\b[\s\S]+Bool Ready = Shells\.WaitFor\([^\r\n]*\s+If Run != \w+\s+Return[^\r\n]*\s+ElseIf Ready\s+$"), controller[..gone.Index]);
+        var shells = Text(ThemeStates.ShellScript);
+        Assert.Equal(["DisableNoWait", "DisableNoWait", "Disable"], Regex.Matches(Regex.Replace(shells, ";[^\r\n]*", ""), @"\.(Disable\w*)\(").Select(m => m.Groups[1].Value));
+        Assert.Matches(new Regex(@"Extra\.GetAt\(Index\) as ObjectReference\)\.DisableNoWait\(\)[\s\S]+akSpare\.DisableNoWait\(\)[\s\S]+Marker\.Disable\(\)\s+Marker\.Enable\(\)\s"), shells);
+        Assert.Equal(["Get", "Stand"], Regex.Matches(Text(ThemeStates.ControllerScript), @"\bBSC_ThemeShells\.(\w+)\(|\bShells\.(\w+)\(").Select(m => m.Groups[1].Value + m.Groups[2].Value).Distinct().Order());
     }
+
+    /// <summary>Before anything else is done with a loaded game.</summary>
+    [Fact]
+    public void The_walls_stand_again_first() =>
+        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsBehind\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
 
     static string Body(string function) =>
         Regex.Match(Text(ThemeStates.ControllerScript), $@"^[^;\r\n]*\bFunction {function}\([^\n]*\n(.*?)^EndFunction", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;
-
-    /// <summary>A change of walls around the player is few markers and hundreds of pieces, one in the other for some seconds: it goes on behind a black screen
-    /// whatever the count. Not when it is tried again, or the screen would go dark every five seconds.</summary>
-    [Fact]
-    public void Walls_that_change_around_the_player_darken_the_screen()
-    {
-        Assert.Matches(new Regex(@"If PutOff\([\s\S]+If Sign && ChangesAround\(Shells, Walls, Was, Wanted\)\s+Steps \+= Sign\.FadesFrom\b[\s\S]+Sign\.Begin\(""[^""]+"", Steps, !Cycling\)"), Body("Update"));
-        Assert.Contains("If aiWalls[Index] >= 0 && akWanted[Index] && !akWas[Index] && akShells.IsNear(aiWalls[Index])", Body("ChangesAround"));
-    }
-
-    /// <summary>The fallback for the change of walls: with BSC_ShellWhenAway, all the walls keep their state while one of those that change is near.</summary>
-    [Fact]
-    public void Walls_that_wait_for_the_player_to_leave_all_keep_their_state()
-    {
-        var body = Body("PutOff");
-        Assert.Matches(new Regex(@"^\s*If !akShells\.WhenAway \|\| akShells\.WhenAway\.GetValueInt\(\) != 1\s+Return False\s"), body);
-        Assert.Contains("Near = aiWalls[Index] >= 0 && akWas[Index] != akWanted[Index] && akShells.IsNear(aiWalls[Index])", body);
-        Assert.Matches(new Regex(@"If !Near\s+Return False\s+EndIf[\s\S]+If aiWalls\[Index\] >= 0\s+akWanted\[Index\] = akWas\[Index\]\s[\s\S]+Return True\s+$"), body);
-        Assert.Matches(new Regex(@"If PutOff\([^\n]+\s+RegisterForSingleUpdate\("), Body("Update"));
-    }
-
-    /// <summary>What a game saved during the wait is loaded with: both walls stand, and the next call takes the former ones away.</summary>
-    [Fact]
-    public void Both_walls_are_remembered_until_the_former_ones_go()
-    {
-        Assert.Contains("Result[Index] = akWanted[Index] || (aiWalls[Index] >= 0 && akWas[Index])", Body("Either"));
-        Assert.Matches(new Regex(@"AppliedOn = Either\(Was, Wanted, Walls\)[\s\S]+Shells\.WaitFor\("), Body("Switch"));
-    }
-
-    [Fact]
-    public void A_refresh_leaves_the_walls_around_the_player_alone()
-    {
-        var body = Body("Refresh");
-        Assert.Matches(new Regex(@"If aiWalls\[Index\] < 0 \|\| !akShells\.IsNear\(aiWalls\[Index\]\)\s+Cycle\(akAll\[Index\]"), body);
-        Assert.Single(Regex.Matches(body, @"Cycle\(akAll\["));
-    }
 
     /// <summary>In a save made before the quest of the air existed, nothing else starts it.</summary>
     [Fact]
@@ -177,7 +147,7 @@ public sealed class ThemeScriptTests
     public void A_new_controller_starts_at_the_version_of_the_script()
     {
         var controller = Text(ThemeStates.ControllerScript);
-        Assert.Equal(Regex.Match(controller, @"^Int Property Version = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
+        Assert.Equal(Regex.Match(controller, @"^Int Property Release = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
     }
 
     /// <summary>The pages of the configuration menu are literals that must equal the titles of the theme files, in order.</summary>
