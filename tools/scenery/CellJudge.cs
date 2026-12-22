@@ -76,7 +76,12 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     {
         if (cell == Outside.World)
         {
-            foreach (var theme in rooms.Keys.OfType<ThemeState.Theme>()) Console.WriteLine(new ExteriorCheck(reader, reviews).Line(theme, rooms[theme]));
+            var outside = new ExteriorCheck(reader, reviews);
+            foreach (var theme in rooms.Keys.OfType<ThemeState.Theme>())
+            {
+                Console.WriteLine(outside.Line(theme, rooms[theme]));
+                foreach (string only in outside.OnlyNear(theme, rooms[theme])) Console.WriteLine("NOTE " + only);
+            }
             return;
         }
         if (!reader.Themes.HasThemes || reader.IsOurs(cell)) return;
