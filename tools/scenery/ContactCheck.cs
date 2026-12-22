@@ -17,6 +17,8 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
     const int Most = 30_000;
     /// The part of a chain that is one of its ends.
     const float End = 0.06f, LeastEnd = 4;
+    /// A rib that stands on its foot, steeper than this, may rise free. A chain cannot stand.
+    const float Upright = 0.5f;
     /// How far the nearest thing is looked for.
     const float Far = 400;
 
@@ -31,9 +33,13 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
         var group = Group(index);
         if (group == null)
         {
-            if (reviews[piece.Model] is { Ends: true })
-                foreach (var (way, points) in Ends(piece))
-                    if (Nearest(index, points) is var (gap, name) && gap > Near) yield return Of($"its end towards {way} touches nothing: {Told(gap, name)}", gap);
+            if (reviews[piece.Model] is { Ends: true } review)
+            {
+                var ends = Ends(piece).Select(e => (e.Way, Free: Nearest(index, e.Points))).ToList();
+                bool isPlanted = review.Mount != Mount.Ceiling && ends.Any(e => e.Way.Z < -Upright && e.Free.Gap <= Near);
+                foreach (var (way, (gap, name)) in ends)
+                    if (gap > Near && !(isPlanted && way.Z > Upright)) yield return Of($"its end towards {PlacementCheck.Name(way)} touches nothing: {Told(gap, name)}", gap);
+            }
         }
         else if (group.Count > 1) yield return Of($"touches only {group.Count - 1} piece(s) that nothing holds either", group.Count);
         else
@@ -82,7 +88,7 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
     }
 
     /// The two ends of a long piece, along the longest side of its model, and where each points.
-    static IEnumerable<(string Way, IReadOnlyList<Vector3> Points)> Ends(Piece piece)
+    static IEnumerable<(Vector3 Way, IReadOnlyList<Vector3> Points)> Ends(Piece piece)
     {
         var (low, high) = Solid.Bounds(piece.Mesh.Body);
         var size = high - low;
@@ -91,7 +97,7 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
         foreach (var side in new[] { way, -way })
         {
             float edge = points.Max(p => Vector3.Dot(p, side)), length = edge - points.Min(p => Vector3.Dot(p, side));
-            yield return (PlacementCheck.Name(side), points.Where(p => Vector3.Dot(p, side) >= edge - MathF.Max(LeastEnd, End * length)).ToList());
+            yield return (side, points.Where(p => Vector3.Dot(p, side) >= edge - MathF.Max(LeastEnd, End * length)).ToList());
         }
     }
 

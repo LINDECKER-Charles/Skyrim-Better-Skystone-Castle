@@ -10,9 +10,9 @@ namespace CastleTests;
 /// <summary>Every piece touches the castle, or a piece that does; a chain and a rib do at both ends.</summary>
 public partial class SceneryTests
 {
-    const string Chain = @"meshes\chain.nif", Wall = @"meshes\hoarding.nif";
+    const string Chain = @"meshes\chain.nif", Wall = @"meshes\hoarding.nif", Rib = @"meshes\rib.nif";
 
-    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room) });
+    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room), [Rib] = new(Mount.Room, Ends: true) });
 
     static Piece Block(string model, string id, Vector3 low, Vector3 high, string parent = null) =>
         new(id, Path.GetFileNameWithoutExtension(model), model, Block(low, high), Vector3.Zero, Matrix4x4.Identity, 1, true, false, false, Parent: parent);
@@ -69,6 +69,15 @@ public partial class SceneryTests
         else Assert.Contains(problem, Assert.Single(found));
         // Any other piece may hang by one end.
         Assert.Empty(Contacts(Block(Shelf, "1", new(0, 0, low), new(6, 6, Ceiling))));
+    }
+
+    [Fact]
+    public void A_rib_may_rise_free_from_its_foot_but_not_a_chain()
+    {
+        Assert.Empty(Contacts(Block(Rib, "1", new(0, 0, 0), new(6, 6, 200))));
+        Assert.Contains("its end towards the floor touches nothing", Assert.Single(Contacts(Block(Rib, "1", new(0, 0, 100), new(6, 6, Ceiling)))));
+        Assert.Contains("its end towards the east touches nothing", Assert.Single(Contacts(Block(Rib, "1", new(-Half, 0, 100), new(0, 6, 106)))));
+        Assert.Contains("its end towards the ceiling touches nothing", Assert.Single(Contacts(Block(Chain, "1", new(0, 0, 0), new(6, 6, 200)))));
     }
 
     [Fact]

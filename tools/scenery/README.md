@@ -127,7 +127,7 @@ night or glow, and trees as the game's models have them.
 | floats | Less than a fifth of its foot rests on something |
 | touches nothing | More than 5 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. Told with the distance and the name of that thing |
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
-| its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone |
+| its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
