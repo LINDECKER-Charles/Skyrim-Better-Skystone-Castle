@@ -525,7 +525,8 @@ sealed class MiniCastle
         LitMarker = Place(Main, room, 0x00100A, "BSC_SkyRoomLitMarker", PluginBuilder.Marker, true);
         LitMarker.MajorRecordFlagsRaw |= Disabled;
         SkyBox = Place(Main, room, 0x00100B, "BSC_SkyRoomTriggerRef", box.FormKey, false);
-        SkyBox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(500, 400, 300) };
+        // Whole size, as Mutagen gives it: the script knows half of it.
+        SkyBox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(1000, 800, 600) };
         SkyBox.CollisionLayer = 12;
         SkyBox.VirtualMachineAdapter = Scripts.Attach("BSC_SkyRoom", Scripts.Of("LitMarker", LitMarker.FormKey), Scripts.Of("LightUpSound", sound.FormKey),
             Scripts.Of("HalfWidth", 500f), Scripts.Of("HalfLength", 400f), Scripts.Of("HalfHeight", 300f));
@@ -536,6 +537,8 @@ sealed class MiniCastle
         SkyCeiling.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
         SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
         SkyLight.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        // The player arrives on the floor of the room, at the height of the middle of the box.
+        Connect(AddDoor(Main, Hall, 0x001005, "BSC_SkyRoomDoor"), AddDoor(Main, room, 0x001007, "BSC_SkyRoomDoorInside"));
     }
 
     /// <summary>One more light like the first one, in the observatory.</summary>

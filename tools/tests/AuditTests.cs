@@ -307,6 +307,22 @@ public class AuditTests
     }
 
     [Fact]
+    public void A_box_whose_script_takes_its_bounds_for_half_of_it()
+    {
+        var size = castle.SkyBox.Primitive.Bounds;
+        castle.SkyBox.Primitive.Bounds = new(size.X / 2, size.Y / 2, size.Z / 2);
+        Finds("does not know the size of its box");
+    }
+
+    [Fact]
+    public void A_box_above_the_heads_of_those_who_walk_in()
+    {
+        var at = castle.SkyBox.Placement.Position;
+        castle.SkyBox.Placement.Position = new(at.X, at.Y, at.Z + 400);
+        Finds("above the floor where the player arrives");
+    }
+
+    [Fact]
     public void A_turned_box()
     {
         castle.SkyBox.Placement.Rotation = new(0, 0, 1.5707964f);

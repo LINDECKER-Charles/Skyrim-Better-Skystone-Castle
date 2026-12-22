@@ -723,9 +723,9 @@ Temporary:
         Object: 00100A:BetterSkystoneCastle.esp
   Base: 001003:BetterSkystoneCastle.esp
   Primitive:
-    Bounds: 1280, 832, 424
+    Bounds: 2560, 1664, 848
     Color: '#00CC4C33'
-    Unknown: 0.25
+    Unknown: 0.15
     Type: Box
   CollisionLayer: 12
   Placement:

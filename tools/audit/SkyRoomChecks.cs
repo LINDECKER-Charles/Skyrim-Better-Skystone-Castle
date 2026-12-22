@@ -20,6 +20,9 @@ sealed class SkyRoomChecks
     /// What a shape still shows of the lights around it: the game drops the others.
     const int MostLights = 4;
 
+    /// Radius of the player's capsule, as BSC_SkyRoom counts it: a box whose bottom is higher above the feet never meets a player who walks in.
+    const float Reach = 64;
+
     const Light.Flag Shadows = Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional;
 
     readonly PluginSet plugins;
@@ -62,7 +65,7 @@ sealed class SkyRoomChecks
     void CheckRoom(IReadOnlyList<IPlacedObjectGetter> room, IPlacedObjectGetter box)
     {
         var script = box.Script(Script);
-        CheckBox(box, script);
+        CheckBox(room, box, script);
         if (!plugins.Records.TryGetValue(script.One("LitMarker"), out var found) || found is not IPlacedObjectGetter marker)
         {
             report.Problem($"{box} has no lit marker: the room would never light up");
@@ -93,7 +96,7 @@ sealed class SkyRoomChecks
         }
     }
 
-    void CheckBox(IPlacedObjectGetter box, IScriptEntryGetter script)
+    void CheckBox(IReadOnlyList<IPlacedObjectGetter> room, IPlacedObjectGetter box, IScriptEntryGetter script)
     {
         if (box.Primitive is not { Type: PlacedPrimitive.TypeEnum.Box } primitive)
         {
@@ -103,10 +106,23 @@ sealed class SkyRoomChecks
         if (box.CollisionLayer is { } layer && layer != WalkInLayer)
             report.Problem($"{box} is on collision layer {layer}, not {WalkInLayer}: walking in would never light the room{(layer == 15 ? " (15 is the layer of the boxes that the player points at)" : "")}");
         if (box.Placement.Rotation.Magnitude > 0.001f) report.Problem($"{box} is turned: {Script} only knows an upright box");
-        var size = primitive.Bounds;
-        if (Math.Abs(script.Number("HalfWidth") - size.X) > 0.5f || Math.Abs(script.Number("HalfLength") - size.Y) > 0.5f || Math.Abs(script.Number("HalfHeight") - size.Z) > 0.5f)
-            report.Problem($"{box}: {Script} does not know the size of its box, a save loaded inside would stay dark");
+        var half = Half(primitive);
+        if (Math.Abs(script.Number("HalfWidth") - half.X) > 0.5f || Math.Abs(script.Number("HalfLength") - half.Y) > 0.5f || Math.Abs(script.Number("HalfHeight") - half.Z) > 0.5f)
+            report.Problem($"{box}: {Script} does not know the size of its box (half of its bounds, {half.X}, {half.Y}, {half.Z}), a save loaded inside would stay dark");
+        CheckFloor(room, box, box.Placement.Position.Z - half.Z);
     }
+
+    /// The player arrives through a door of the room, on its floor: the box must come down to their feet, or walking in never lights the room.
+    void CheckFloor(IReadOnlyList<IPlacedObjectGetter> room, IPlacedObjectGetter box, float bottom)
+    {
+        foreach (var door in room.Where(r => r.TeleportDestination != null))
+            if (plugins.Links.TryResolve<IPlacedObjectGetter>(door.TeleportDestination.Door.FormKey, out var other) && other.TeleportDestination is { } arrival
+                && bottom > arrival.Position.Z + Reach)
+                report.Problem($"{box}: its bottom is {bottom - arrival.Position.Z:0} above the floor where the player arrives through {door}: walking in would never light the room");
+    }
+
+    /// Mutagen gives the whole size of a primitive: the file keeps half of it, and the game reads that half on each side of the middle.
+    static Vector3 Half(IPlacedPrimitiveGetter primitive) => new Vector3(primitive.Bounds.X, primitive.Bounds.Y, primitive.Bounds.Z) / 2;
 
     static bool Follows(IPlacedObjectGetter placed, FormKey parent) =>
         placed.EnableParent?.Reference.FormKey == parent && !placed.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
@@ -125,7 +141,7 @@ sealed class SkyRoomChecks
 
     /// Above or below the box: the sky and the maps are over the room, not in it.
     static bool Over(IPlacedObjectGetter box, P3Float at) =>
-        Math.Abs(at.X - box.Placement.Position.X) <= box.Primitive.Bounds.X && Math.Abs(at.Y - box.Placement.Position.Y) <= box.Primitive.Bounds.Y;
+        Math.Abs(at.X - box.Placement.Position.X) <= Half(box.Primitive).X && Math.Abs(at.Y - box.Placement.Position.Y) <= Half(box.Primitive).Y;
 
     bool Reaches(IPlacedObjectGetter light, Vector3 low, Vector3 high)
     {

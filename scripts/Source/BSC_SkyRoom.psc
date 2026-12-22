@@ -7,7 +7,7 @@ ObjectReference Property LitMarker Auto
 {Enable parent of everything that lights up. Persistent and initially disabled: its state is the only record of the room being lit.}
 Sound Property LightUpSound Auto
 Float Property HalfWidth Auto
-{Half the size of the box along x, as in its primitive: Papyrus cannot read the primitive itself.}
+{Half the size of the box along x, as the file stores it: half of the Bounds that Mutagen and the YAML give. Papyrus cannot read the primitive itself.}
 Float Property HalfLength Auto
 {Along y.}
 Float Property HalfHeight Auto
