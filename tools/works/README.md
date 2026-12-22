@@ -60,7 +60,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
-| `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |
+| `layouts/showroom.json` | The showroom: one open room, its 30 stands (what bears the ledger, its spot, the box of the pile, the wall or the rack that holds what hangs), the lecterns that tell where they are, the one that chooses the theme, and, by theme, what dresses the room (`touches`). A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/deeparmory-demo.json` | What the option *Fill the Deep Armory* shows on each rack, plaque, mannequin, glass case and shelf of `deeparmory.json`, and beside some of its pieces |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills, and the hidden walls along the drops |
@@ -181,32 +181,42 @@ no piece. What it becomes follows from its place:
 ### Piles of the showroom
 
 A stand shows its element without any work in the theme file. `PileMaker` takes the models that the element shows in the castle, the largest
-and the most frequent first, and gives each the place it suits: what hangs on a wall goes on the panel, what hangs from a ceiling under the
-roof, rugs on the floor, small things on the desk. A stage starts with a bit of room in its new skin, a corner if the element has one, then a
-pillar and furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
+and the most frequent first, and composes a small scene that is the same on both sides: large things behind, lower ones before them, small ones on
+the furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
+
+The room is open, so the place of a stand decides what it can show:
+
+- **What hangs needs a wall of the room.** The smooth part of the wall between two piers bears banners, trophies and paintings. A stand in
+  the middle has none: keep the elements that hang on the numbers of the walls.
+- **Lamps hang from one rack** of posts and beam, over stands 5 and 8. Elsewhere, what hangs from a ceiling is not shown.
+- **Nothing in the middle is taller than about 130**, the rack apart: one sees the whole room from its door.
+- **Nothing small lies on the floor**: a cup, a book or a candlestick goes on the furniture or is not shown.
+- What leans, a tusk or a rib, goes by two, tops together, as an arch.
+
+And for every stand:
 
 - Each piece is judged by the check of `tools/scenery` before it is kept. A model without a line in `tools/scenery/models*` is therefore never
   piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
 - A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
   the game has one.
-- A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),
-  or for an element that only relights. Its place is relative to the stand, in the box below. A sample that would float, or stand in
-  front of the ledger, is left out, and the run says so. One without a review stays, for the check of the scenery to report.
-- The section `samples` of `layouts/showroom.json` does the same from the side of the showroom, theme by theme: what it gives for an element
-  replaces the samples of the theme file on that stand. It holds what makes the same stand differ from one theme to the next.
-- What the other themes already show on a stand comes last there, and in a booth what an element brings less than once in fifty pieces is left out.
-- Nothing stands between the ledger and the visitor, a rug apart. A flame or a light goes with the lamp that is left out.
-- An element of rugs alone shows some of them upright on the panel.
-- The panel behind a stand comes from `BSC\Showroom\Booth<Theme>.nif` and `Stage<Theme>.nif`; it follows the set of the theme.
+- A `sample` of the theme file names what stands best for the element: it counts double, and `PileMaker` finds its place. Its own position
+  only tells which flame or light (one per stand) burns over which sample: they follow each piece that looks like it.
+- The `dressing` of the theme files was written for a room of another shape and is not placed any more: `touches` of `layouts/showroom.json` takes its place.
+- What the other themes already show on a stand comes last there, and beside a desk what an element brings less than once in fifty pieces is left out.
+- Nothing stands between the ledger and the visitor, a rug apart.
+- An element of rugs alone shows some of them upright, on a stand that has a wall.
 - An element that brings only smoke, dust or glows has nothing that glass can show, and one whose pieces all hang from
-  the ceiling leaves its stage bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
+  the ceiling leaves its platform bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
 - The player takes nothing from a stand: a base that he could use is copied as a static.
 - Each piece of a pile has its twin in glass at the same place. The run prints how many there are per theme.
 
-| Stand | x | y (the visitor stands on the negative side) | z |
-|---|---|---|---|
-| 1 to 20, booth | -174 to 174 | -222 to 69, the panel from 54 | 0 to 392; the desk top is at 63.5 |
-| 21 to 30, stage | -234 to 234 | -346 to 69, the panel from 54 | 10 to 412 |
+| Stand | Shown on | x | y (the visitor stands on the negative side) | z |
+|---|---|---|---|---|
+| 2, 6, 10, 11, 14, 15, 17 | a wall, over a wide desk | -174 to 174 | -222 to 69, the wall at 69 | 0 to 340, what hangs from 84 to 236 |
+| 1, 21 to 25, 27 | a platform against a wall | -172 to 172 | -302 to 69, the wall at 69 | 10 to 340, what hangs from 96 to 236 |
+| 3, 7, 26, 28, 29, 30 | a low platform in the middle | -152 to 152 | -262 to 41 | 10 to 142 |
+| 4, 5, 8, 9, 12, 13 | the floor around a desk | -174 to 174 | -222 to 69 | 0 to 132; 5 and 8 up to the rack, 254 |
+| 16, 18, 19, 20 | a table and two end tables | -174 to 174 | -222 to 69 | 0 to 132; the tops are at 64 |
 
 ### Rules for every later version
 
