@@ -1279,7 +1279,6 @@
       ],
       "pieces": [
         {"key": "greenhouseLight1", "cell": "00SkystoneGarden", "base": "0CC84E:Skyrim.esm", "at": [-1267, -1080, 760]},
-        {"key": "gardenLoungeTotem1", "cell": "00SkystoneGarden", "base": "02A8E0:Dragonborn.esm", "at": [-1382, -100, 521], "turn": [0, 0, 270], "scale": 0.7},
         {"key": "gardenLoungeLight1", "cell": "00SkystoneGarden", "base": "0C82C7:Skyrim.esm", "at": [-1267, -100, 640]},
         {"key": "guardHouseBear1", "cell": "00SkystoneGuard", "base": "0D9281:Skyrim.esm", "at": [560, 2515.9, 520], "scale": 1.5},
         {"key": "guardHouseCat1", "cell": "00SkystoneGuard", "base": "0D928D:Skyrim.esm", "at": [968, 2516.1, 520], "scale": 1.5},
