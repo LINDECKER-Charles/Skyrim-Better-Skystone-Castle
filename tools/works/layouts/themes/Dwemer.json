@@ -14,7 +14,7 @@
     },
     "Entrance": {"*": {"dfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dceiling": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "Stairs": {
-      "*": {"dstonewall01": "BSC\\BrassPanels.dds", "dfloor02": "BSC\\BasaltColumns.dds", "dceiling": "BSC\\PlatesBraced.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
+      "*": {"dstonewall01": "BSC\\BrassPanels.dds", "dfloor01": "BSC\\PavingDark.dds", "dfloor02": "BSC\\BasaltColumns.dds", "dceiling": "BSC\\PlatesBraced.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "DiningHall": {
       "*": {"dfloor02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetalbars01.dds", "winterholdwall02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds"},
@@ -32,17 +32,20 @@
       "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dceiling": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
     "PrivateChambers": {
-      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+      "*": {"dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\MarbleGreen.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestonefloor02.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
     },
     "CompanyHall": {"*": {"wrcitywall02": "BSC\\BrassPanels.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsmarble01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrstoneblocks01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dfloor01": "dungeons\\dwemerruins\\dwestonefloor03.dds", "wrcitywall01": "BSC\\BasaltColumns.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrfloorboards01alt": "dungeons\\dwemerruins\\dwemetalbars01.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "BSC\\BrassPanels.dds", "dceiling": "BSC\\PlatesBraced.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}, "architecture\\whiterun\\wrinteriors\\wrcastle\\wrintcastleceiling*": {"wrcitywall02": "BSC\\PlatesBraced.dds"}},
     "Forge": {
-      "*": {"dfloor02": "BSC\\BasaltColumns.dds", "dstonewall01": "BSC\\CopperPatina.dds", "dceiling": "BSC\\PlatesBraced.dds", "seruinsmarble01": "BSC\\PlatesDark.dds", "dfloor01": "BSC\\BasaltGears.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dtrim02": "BSC\\BrassAged.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsfloor01": "BSC\\PlatesRusty.dds"}
+      "*": {"dfloor02": "BSC\\BasaltColumns.dds", "dstonewall01": "BSC\\BasaltKey.dds", "dceiling": "BSC\\PlatesBraced.dds", "seruinsmarble01": "BSC\\PlatesDark.dds", "dfloor01": "BSC\\BasaltGears.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dtrim02": "BSC\\BrassAged.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsfloor01": "BSC\\PlatesRusty.dds"}
     },
     "MannequinGallery": {
       "*": {"seruinsmarble01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dungeons\\dwemerruins\\dwemetalbars01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsfloor01": "BSC\\PavingDark.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dceiling": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dfloor01": "BSC\\PavingDark.dds", "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds"}
     },
     "DisplayHall": {
       "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "BSC\\MarbleGreen.dds", "seruinswall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "drmaterialred": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "sovcarpets01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinsrubble01": "dungeons\\dwemerruins\\dwestonefloor02.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\MarbleGreen.dds", "dfloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dtrim02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+    },
+    "DeepArmory": {
+      "*": {"castlewallstone01": {"diffuse": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "environment": "cubemaps\\bronze_e.dds"}, "castlewallstone02": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "environment": "cubemaps\\bronze_e.dds"}, "castlewallstone03": {"diffuse": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "environment": "cubemaps\\bronze_e.dds"}, "castlestairstone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "castlefloorstone03": "BSC\\MarbleGreen.dds", "castlefloorstone01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "castlefloorwood01": "BSC\\PavingDark.dds"}
     },
     "TalosTemple": {
       "*": {"wrfloorboards01alt": "BSC\\CopperPatina.dds", "sovfloor02": "BSC\\PlatesDark.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrstoneblocks01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovstone02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "stonewall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrcitywall01plaster": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "sovbasestone01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "sovstone01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
@@ -51,7 +54,7 @@
     "SecretCabinet": {"*": {"wrcitywall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrslatefloor01": "BSC\\PlatesDark.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrroofint01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywalltrims01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "sovfloor02": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "sovtrim01": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "Dormitory": {"*": {"wrslatefloor01": "BSC\\PavingDark.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "wrroofint01": "BSC\\BrassPanels.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}},
     "WarRoom": {
-      "*": {"wrslatefloor01": "BSC\\PavingDark.dds", "dwestonefloor04": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrroofint01": "BSC\\PlatesBraced.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "BSC\\CopperPatina.dds", "wrfloorboards01alt": "BSC\\BrassPanels.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
+      "*": {"wrslatefloor01": "BSC\\PavingDark.dds", "dwestonefloor04": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "wrcitywall01": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "wrroofint01": "BSC\\PlatesBraced.dds", "wrwoodfloorint01": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrcitywall01plaster": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "wrfloorboards01alt": "BSC\\BrassPanels.dds", "winterholdwall02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonefloor02": "BSC\\PlatesDark.dds", "wrwoodbeamint01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdwall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "winterholdfloor02": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwestoneborders03": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "wrslate02": "dungeons\\dwemerruins\\dwemetaltiles03.dds"}
     },
     "DormitoryCeiling": {"*": {"wrslatefloor01": "BSC\\BrassPanels.dds"}},
     "WarRoomCeiling": {"*": {"wrslatefloor01": "BSC\\PlatesBraced.dds"}},
@@ -67,11 +70,11 @@
     },
     "Stables": {
       "*": {"dwestonefloor04": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonewall01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}, "dwestoneborders03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dwerockdesigns01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "dwestonefloor02": "dungeons\\dwemerruins\\dwestoneblocks03.dds", "dwestonestairs01": "dungeons\\dwemerruins\\dwestoneblocks03.dds"},
-      "dungeons\\dwemer\\walls\\*": {"dwestonefloor04": "BSC\\CopperPatina.dds"},
+      "dungeons\\dwemer\\walls\\*": {"dwestonefloor04": "dungeons\\dwemerruins\\dwemetalsheet01.dds"},
       "dungeons\\dwemer\\facades\\*": {"dwestonefloor04": "BSC\\PlatesVerdigris.dds"},
-      "dungeons\\dwemer\\smrooms\\dwermsmwall*": {"dwestonefloor04": "BSC\\CopperPatina.dds"}
+      "dungeons\\dwemer\\smrooms\\dwermsmwall*": {"dwestonefloor04": "dungeons\\dwemerruins\\dwemetalsheet01.dds"}
     },
-    "Gatehouse": {"*": {"dlc2rrbulwark01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwark02": "BSC\\CopperPatina.dds", "dlc2rrbulwark03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwarkfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\PavingDark.dds"}},
+    "Gatehouse": {"*": {"dlc2rrbulwark01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwark02": "dungeons\\dwemerruins\\dwemetalsheet01.dds", "dlc2rrbulwark03": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "dstonewall01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dlc2rrbulwarkfloor01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "dfloor01": "BSC\\PavingDark.dds"}},
     "CollectionHall": {
       "*": {"seruinsmarble01": "dlc02\\dungeons\\dwemer\\dlc2dweonyxflatsquare01.dds", "seruinsfloor01": "dlc02\\dungeons\\dwemer\\dlc2dwebronzedesign01.dds", "seruinswall01": "dungeons\\dwemerruins\\dwemetaltiles03.dds", "seruinsbronzeinlay01": {"diffuse": "dungeons\\dwemerruins\\dwemetaltiles01alt.dds", "normal": "dungeons\\dwemerruins\\dwemetaltiles01_n.dds"}}
     },
@@ -357,13 +360,13 @@
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "astro0", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [1609, 732, 65.5], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2092, 732, 65.5], "turn": [0, 0, 30], "scale": 0.55},
+        {"key": "astro0", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [1604, 729.5, 65.5], "turn": [0, 0, 322], "scale": 0.4},
+        {"key": "astro1", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2090, 710, 65.5], "turn": [0, 0, 0], "scale": 0.5},
         {"key": "astro2", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [2597, 732, 65.5], "turn": [0, 0, 60], "scale": 0.55},
         {"key": "astro3", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 731, 63.5], "turn": [0, 0, 45], "scale": 0.45},
         {"key": "astro4", "cell": "00Skystone", "base": "0190D5:Dawnguard.esm", "at": [3481, 2777, 63.5], "turn": [0, 0, 315], "scale": 0.45},
         {"key": "armillaryChambers", "base": "BSC\\Dwemer\\Armillary.nif", "at": [6984, 2279, 900], "turn": [0, 0, 0], "scale": 0.9, "cell": "00Skystone"},
-        {"key": "astroLibrary", "base": "0190D5:Dawnguard.esm", "at": [-3330, -1024, 63], "turn": [0, 0, 20], "scale": 0.45, "cell": "00SkystoneDining"},
+        {"key": "astroLibrary", "base": "0190D5:Dawnguard.esm", "at": [-3338, -1063, 63], "turn": [0, 0, 0], "scale": 0.35, "cell": "00SkystoneDining"},
         {"key": "armillaryArms", "base": "BSC\\Dwemer\\Armillary.nif", "at": [-970, 2550, 1475], "turn": [0, 0, 30], "scale": 1.3, "cell": "00SkystoneDisplay"}
       ],
       "sample": [
@@ -428,14 +431,13 @@
       "key": "Columns",
       "title": "Brass arch and mains",
       "price": 2000,
-      "text": "A great arch in the temple, a brass column in the crafting wing, and copper mains to its workshops.",
+      "text": "A great arch in the temple, and copper mains to the workshops of the crafting wing.",
       "castle": [],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
       "pieces": [
-        {"key": "colHub", "cell": "BSC_CraftingWing", "base": "020FE0:Dragonborn.esm", "at": [9187, 8449, 0], "turn": [0, 0, 0], "scale": 1},
         {"key": "archTemple", "base": "BSC\\Dwemer\\Arch.nif", "at": [-1318, 8350, -377], "turn": [0, 0, 90], "scale": 2.3, "cell": "00SkystoneUnderkeep"},
         {"key": "branch0", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 8460, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
         {"key": "branch1", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [7600, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"},
@@ -443,8 +445,7 @@
         {"key": "branch3", "base": "BSC\\Dwemer\\MainCopper.nif", "at": [8780, 9470, 608], "turn": [0, 0, 0], "scale": 0.7, "cell": "BSC_CraftingWing"}
       ],
       "sample": [
-        {"key": "columnW", "base": "020FE0:Dragonborn.esm", "at": [-70, -130, 0], "turn": [0, 0, 0], "scale": 0.3},
-        {"key": "columnE", "base": "020FE0:Dragonborn.esm", "at": [70, -130, 0], "turn": [0, 0, 0], "scale": 0.3}
+        {"key": "arch", "base": "BSC\\Dwemer\\Arch.nif", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.36}
       ]
     },
     {
@@ -610,7 +611,7 @@
       "key": "HallShell",
       "title": "Walls of the Machine",
       "price": 8000,
-      "text": "Black onyx floors, brass ribs under the vault and plated walls in the entrance, the nave, the throne room and the stairs.",
+      "text": "Black onyx under a brass vault from the entrance to the throne room, and stairs in panels of brass.",
       "reshell": [
         {"zones": ["ThroneNave"], "palettes": ["ThroneNave"]},
         {"zones": ["ThroneRoom"], "palettes": ["ThroneRoom"]},
@@ -633,7 +634,7 @@
       "key": "DiningShell",
       "title": "Walls of the Kettle",
       "price": 6000,
-      "text": "Plated walls and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.",
+      "text": "Onyx, basalt and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.",
       "reshell": [
         {"zones": ["DiningHall"], "palettes": ["DiningHall"]},
         {"zones": ["Library"], "palettes": ["Library"]},
@@ -683,7 +684,8 @@
       "reshell": [
         {"zones": ["Forge"], "palettes": ["Forge"]},
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery"]},
-        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]}
+        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]},
+        {"zones": ["DeepArmory"], "palettes": ["DeepArmory"]}
       ],
       "pieces": [
         {"key": "crucible", "base": "dlc02\\dungeons\\dwemer\\animated\\dwekagrumezpanel01\\dwekagrumezpanel01.nif", "at": [0, 860, 556], "turn": [0, 0, 0], "scale": 0.65, "cell": "00SkystoneArmory"},
@@ -924,7 +926,7 @@
       "key": "Skyline",
       "title": "Domes of the Deep Elves",
       "price": 8000,
-      "text": "Domes of verdigris on every tower, lit from inside, and beacons on the walls and along the road.",
+      "text": "Domes and spires of verdigris on the towers, and beacons on the walls and along the road.",
       "facade": {"palettes": ["Outside"], "note": "verdigris walls, brass pilasters, onyx edges"},
       "pieces": [
         {"key": "domeWest", "base": "BSC\\Dwemer\\TowerDome.nif", "at": [-14685, -24085, -4338], "turn": [0, 0, 0], "scale": 1, "zone": "Skyline"},

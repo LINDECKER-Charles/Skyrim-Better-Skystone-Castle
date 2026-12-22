@@ -1,16 +1,16 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "armor/orcish/bootsgo", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.28},
-    {"mesh": "armor/orcish/glovesgo", "at": [-30.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.2, "detail": 0.12},
-    {"mesh": "armor/orcish/cuirassgo", "at": [-60.0, -43.0, 92.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.58},
-    {"mesh": "armor/orcish/helmetgo", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.42},
-    {"mesh": "armor/orcish/orcishshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.28},
-    {"mesh": "armor/ebony/m/bootsgnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.36},
-    {"mesh": "armor/ebony/m/gauntletsgnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.32},
-    {"mesh": "armor/ebony/m/cuirassgnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.42},
-    {"mesh": "armor/ebony/m/helmetgnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.71},
-    {"mesh": "weapons/ebony/ebonyshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.15}
+    {"mesh": "armor/orcish/bootsgo", "at": [-88.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.19},
+    {"mesh": "armor/orcish/glovesgo", "at": [-30.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.2, "detail": 0.17},
+    {"mesh": "armor/orcish/cuirassgo", "at": [-60.0, -43.0, 92.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.17},
+    {"mesh": "armor/orcish/helmetgo", "at": [-60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.35},
+    {"mesh": "armor/orcish/orcishshield", "at": [-60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.08},
+    {"mesh": "armor/ebony/m/bootsgnd", "at": [32.0, -45.0, 22.0], "turn": [0, 0, 180], "scale": 1.15, "detail": 0.21},
+    {"mesh": "armor/ebony/m/gauntletsgnd", "at": [90.0, -45.0, 22.0], "turn": [90, 0, 0], "scale": 1.2, "detail": 0.15},
+    {"mesh": "armor/ebony/m/cuirassgnd", "at": [60.0, -43.0, 92.0], "turn": [-90, 0, 180], "scale": 1.35, "detail": 0.12},
+    {"mesh": "armor/ebony/m/helmetgnd", "at": [60.0, -45.0, 206.0], "turn": [0, 0, 180], "scale": 1.45, "detail": 0.24},
+    {"mesh": "weapons/ebony/ebonyshield", "at": [60.0, -42.0, 278.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.08}
   ],
   "flats": [
     {"corners": [[-133, -66, 0], [-123, -66, 0], [-123, -66, 448], [-133, -66, 448]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

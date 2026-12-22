@@ -1,6 +1,6 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "weapons/orcish/orcishsword", "at": [0.0, 4.64, 112.0], "turn": [-90, 0, 0], "without": ["Scb"], "own": true, "detail": 0.37}
+    {"mesh": "weapons/orcish/orcishsword", "at": [0.0, 4.64, 112.0], "turn": [-90, 0, 0], "without": ["Scb"], "own": true, "detail": 0.4}
   ]
 }

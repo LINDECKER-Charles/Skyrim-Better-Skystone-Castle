@@ -1,0 +1,6 @@
+FormKey: 04123A:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_dwestoneblocks03_33
+Diffuse: dungeons\dwemerruins\dwestoneblocks03.dds
+NormalOrGloss: dungeons\dwemerruins\dwestoneblocks03_n.dds
+Environment: cubemaps\ore_iron_e.dds
+Flags: []

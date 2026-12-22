@@ -1,0 +1,15 @@
+FormKey: 03939D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_runnerupright
+ObjectBounds:
+  First: -96, -1, -512
+  Second: 96, 0, 0
+Model:
+  File: bsc\showroom\runnerupright.nif
+  AlternateTextures:
+  - Name: Own 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Own 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

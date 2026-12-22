@@ -1,0 +1,7 @@
+FormKey: 04104C:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_MarbleGreen_32
+Diffuse: BSC\MarbleGreen.dds
+NormalOrGloss: BSC\MarbleGreen_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\MarbleGreen_m.dds
+Environment: cubemaps\ore_iron_e.dds
+Flags: []

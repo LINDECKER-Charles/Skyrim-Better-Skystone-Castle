@@ -1,0 +1,13 @@
+FormKey: 0F0116:BetterSkystoneCastle.esp
+EditorID: BSC_GiltCandelabra
+ObjectBounds:
+  First: -30, -30, 0
+  Second: 30, 30, 167
+Model:
+  File: Clutter\Imperial\ImpCandelabraCandle02.nif
+  AlternateTextures:
+  - Name: ImpCandelabraCandle02:11
+    NewTexture: 021E1E:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

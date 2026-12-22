@@ -1,0 +1,15 @@
+FormKey: 04130B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_winebottle04
+ObjectBounds:
+  First: -6, -6, -1
+  Second: 6, 6, 32
+Model:
+  File: _byoh\clutter\wine\winebottle04.nif
+  AlternateTextures:
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WineBottle04:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

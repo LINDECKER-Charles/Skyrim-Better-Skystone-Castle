@@ -1,0 +1,7 @@
+FormKey: 040887:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_PlatesDark_35
+Diffuse: BSC\PlatesDark.dds
+NormalOrGloss: BSC\PlatesDark_n.dds
+EnvironmentMaskOrSubsurfaceTint: BSC\PlatesDark_m.dds
+Environment: cubemaps\ore_quicksilver_e.dds
+Flags: []

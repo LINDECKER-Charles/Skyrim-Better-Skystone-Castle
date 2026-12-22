@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "dlc02/weapons/hrothmundsaxe/hrothmundsaxe", "at": [17.27, -8.1, 58.76], "turn": [176.81, 10.01, 107.78], "own": true, "detail": 0.15}
+  ]
+}

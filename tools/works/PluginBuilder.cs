@@ -70,14 +70,14 @@ sealed class PluginBuilder
         owned = new();
         statics = new(StringComparer.OrdinalIgnoreCase);
         this.sizes = new(() => sizes ?? Sizes.Read());
-        outside = new(() => new Exterior(zones ?? Layout.Zones(), BaseOf));
-        ways = new(masters, BaseOf, solids == null ? null : () => solids);
+        outside = new(() => new Exterior(zones ?? Layout.Zones(), RecordOf));
+        ways = new(masters, RecordOf, solids == null ? null : () => solids);
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
-    /// A record of the masters, or a static of this plugin.
-    IMajorRecordGetter BaseOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
+    /// <summary>A record of the masters, or a static of this plugin, even one written after the link caches were made.</summary>
+    public IMajorRecordGetter RecordOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
 
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)

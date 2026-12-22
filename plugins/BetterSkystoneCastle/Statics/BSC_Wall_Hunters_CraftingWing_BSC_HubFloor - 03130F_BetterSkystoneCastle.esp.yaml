@@ -1,0 +1,18 @@
+FormKey: 03130F:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_CraftingWing_BSC_HubFloor
+ObjectBounds:
+  First: -256, -256, -16
+  Second: 256, 256, 624
+Model:
+  File: BSC\Containers\HubFloor.nif
+  AlternateTextures:
+  - Name: DIntRCenter01:2 0
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+  - Name: DIntRCenter01:3 1
+    NewTexture: 030539:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DIntRCenter01:5 2
+    NewTexture: 030551:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

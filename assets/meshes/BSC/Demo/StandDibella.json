@@ -1,7 +1,7 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "clutter/statues/statuedibellagold01", "at": [0.0, 0.0, 84.0], "turn": [0, 0, 0], "scale": 1.5, "detail": 0.92}
+    {"mesh": "clutter/statues/statuedibellagold01", "at": [0.0, 0.0, 84.0], "turn": [0, 0, 0], "scale": 1.5, "detail": 0.3}
   ],
   "flats": [
     {"corners": [[30, 30, 0], [-30, 30, 0], [-30, 30, 10], [30, 30, 10]], "skin": "MarbleBlack"},

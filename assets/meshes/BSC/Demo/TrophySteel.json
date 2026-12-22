@@ -1,9 +1,9 @@
 {
   "collision": [],
   "parts": [
-    {"mesh": "weapons/nordhero/nordherogreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.35, "detail": 0.12},
-    {"mesh": "weapons/nordhero/nordherogreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.35, "detail": 0.12},
-    {"mesh": "armor/steel/shield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.2}
+    {"mesh": "weapons/nordhero/nordherogreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, 45, 0], "scale": 1.35, "detail": 0.13},
+    {"mesh": "weapons/nordhero/nordherogreatsword", "at": [0.0, -15.0, 112.0], "turn": [90, -45, 0], "scale": 1.35, "detail": 0.13},
+    {"mesh": "armor/steel/shield", "at": [0.0, -22.0, 150.0], "turn": [90, 0, 180], "scale": 1.45, "detail": 0.21}
   ],
   "flats": [
     {"corners": [[-62, -10, 95], [62, -10, 95], [62, -10, 270], [-62, -10, 270]], "texture": "dlc01/dungeons/castle/castlefloorwood01", "tile": 256},

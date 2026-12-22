@@ -1,0 +1,12 @@
+FormKey: 0393BF:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_cheesewheel01a
+ObjectBounds:
+  First: -16, -16, 0
+  Second: 16, 16, 16
+Model:
+  File: clutter\food\cheesewheel01a.nif
+  AlternateTextures:
+  - Name: CheeseWheel01A:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

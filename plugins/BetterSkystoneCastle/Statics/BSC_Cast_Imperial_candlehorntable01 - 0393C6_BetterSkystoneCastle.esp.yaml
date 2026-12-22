@@ -1,0 +1,12 @@
+FormKey: 0393C6:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_candlehorntable01
+ObjectBounds:
+  First: -9, -19, 0
+  Second: 9, 19, 20
+Model:
+  File: clutter\candles\candlehorntable01.nif
+  AlternateTextures:
+  - Name: CandleHornTable01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

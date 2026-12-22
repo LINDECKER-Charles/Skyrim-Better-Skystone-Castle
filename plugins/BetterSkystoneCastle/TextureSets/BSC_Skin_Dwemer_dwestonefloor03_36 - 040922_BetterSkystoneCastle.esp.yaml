@@ -1,0 +1,6 @@
+FormKey: 040922:BetterSkystoneCastle.esp
+EditorID: BSC_Skin_Dwemer_dwestonefloor03_36
+Diffuse: dungeons\dwemerruins\dwestonefloor03.dds
+NormalOrGloss: dungeons\dwemerruins\dwestonefloor03_n.dds
+Environment: cubemaps\ore_quicksilver_e.dds
+Flags: []

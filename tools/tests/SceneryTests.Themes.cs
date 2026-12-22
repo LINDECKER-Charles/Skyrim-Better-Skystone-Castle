@@ -275,6 +275,19 @@ public partial class SceneryTests
         Assert.Contains("hangs in the air", Assert.Single(Hanging(Hung("000011", 70))));
     }
 
+    /// A skull that stands on the end of its snout touches the floor, but nothing keeps it there. The same one lies well on its side.
+    [Fact]
+    public void A_bone_balanced_on_its_tip_does_not_lie()
+    {
+        var skull = ThemedRoom.Mesh([.. Solid.Box(new(-40, -30, 40), new(40, 30, 120)), .. Solid.Box(new(-6, -6, 0), new(6, 6, 40))]);
+        Piece Laid(Mesh mesh, float height, float turn) => Hung("000011", height) with { Mesh = mesh, Turn = CastleScenery.Piece.Rotation(turn, 0, 0) };
+        Assert.Contains("does not lie on what is below it", Assert.Single(Hanging(Laid(skull, 0, 0))));
+        Assert.Empty(Hanging(Laid(skull, 30, MathF.PI / 2)));
+        // One end alone on the floor: the middle of the bone is over nothing.
+        var hook = ThemedRoom.Mesh([.. Solid.Box(new(0, -10, 60), new(200, 10, 80)), .. Solid.Box(new(0, -10, 0), new(70, 10, 60))]);
+        Assert.Contains("does not lie on what is below it", Assert.Single(Hanging(Laid(hook, 0, 0))));
+    }
+
     /// Two long bones made of many small blocks, as real models have many triangles, that touch only end to end. In both, the end that
     /// touches comes last: no even spread of the whole body would sample it.
     [Fact]

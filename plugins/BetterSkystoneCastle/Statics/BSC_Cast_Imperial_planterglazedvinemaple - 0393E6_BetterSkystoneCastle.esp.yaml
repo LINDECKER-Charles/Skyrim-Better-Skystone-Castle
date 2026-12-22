@@ -1,0 +1,18 @@
+FormKey: 0393E6:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_planterglazedvinemaple
+ObjectBounds:
+  First: -84, -73, -1
+  Second: 90, 109, 173
+Model:
+  File: lazz\planters\planterglazedvinemaple.nif
+  AlternateTextures:
+  - Name: Glazed02PotteryBase01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Glazed02PotteryBase01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Glazed02PotteryBase01:16
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

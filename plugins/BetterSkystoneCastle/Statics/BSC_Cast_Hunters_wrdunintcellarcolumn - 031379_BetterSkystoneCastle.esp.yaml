@@ -1,0 +1,12 @@
+FormKey: 031379:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrdunintcellarcolumn
+ObjectBounds:
+  First: -44, -43, -32
+  Second: 45, 42, 256
+Model:
+  File: lazz\spinademul_expansion\wrdunintcellarcolumn.nif
+  AlternateTextures:
+  - Name: column
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

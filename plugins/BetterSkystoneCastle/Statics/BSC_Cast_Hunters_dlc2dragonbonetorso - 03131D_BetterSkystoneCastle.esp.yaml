@@ -1,0 +1,15 @@
+FormKey: 03131D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_dlc2dragonbonetorso
+ObjectBounds:
+  First: -61, -105, -97
+  Second: 61, 105, 97
+Model:
+  File: dlc02\clutter\dragonbones\dlc2dragonbonetorso.nif
+  AlternateTextures:
+  - Name: DLC2DragonBoneTorso_C
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: L1_DLC2DragonBoneTorso
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

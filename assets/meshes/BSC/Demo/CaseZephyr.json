@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "dlc02/weapons/dwarven/dwarvenbowkarztev01", "at": [-1.97, -1.98, 59.88], "turn": [0.0, -17.0, -90.0], "own": true, "detail": 0.08}
+  ]
+}

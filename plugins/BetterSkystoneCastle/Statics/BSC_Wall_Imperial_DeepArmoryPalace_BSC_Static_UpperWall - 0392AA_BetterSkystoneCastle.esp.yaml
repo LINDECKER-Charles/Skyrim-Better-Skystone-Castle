@@ -1,0 +1,11 @@
+FormKey: 0392AA:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Imperial_DeepArmoryPalace_BSC_Static_UpperWall
+Model:
+  File: BSC\Deep\UpperWall.nif
+  AlternateTextures:
+  - Name: Flat 0
+    NewTexture: 0392A7:BetterSkystoneCastle.esp
+  - Name: Flat 1
+    NewTexture: 0392A8:BetterSkystoneCastle.esp
+    Index: 1
+Unused: 0x000000

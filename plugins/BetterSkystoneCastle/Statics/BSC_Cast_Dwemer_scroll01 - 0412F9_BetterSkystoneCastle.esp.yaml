@@ -1,0 +1,12 @@
+FormKey: 0412F9:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_scroll01
+ObjectBounds:
+  First: -17, -5, -5
+  Second: 17, 5, 5
+Model:
+  File: clutter\common\scroll01.nif
+  AlternateTextures:
+  - Name: Scroll01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

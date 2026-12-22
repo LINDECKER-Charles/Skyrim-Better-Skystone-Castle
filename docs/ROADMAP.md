@@ -72,8 +72,8 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Deep Armory, its frame rate, its stairs, its hidden walls (a jump over each parapet), its light, its racks and shelves
 - [x] Deep Armory furnished: 36 mannequins, plaques, glass cases, chests by kind. In game: dress a mannequin, leave and come back; fill a plaque and a glass case
-- [ ] *Fill the Deep Armory* also fills the plaques and the glass cases, and dresses the mannequins that are empty
-- [ ] Test in game: *Fill the Deep Armory* on and off, a weapon hung on a rack meanwhile, a shelf opened through its front, the frame rate
+- [x] *Fill the Deep Armory* also fills the plaques and the glass cases, and dresses the mannequins that are empty
+- [ ] Test in game: *Fill the Deep Armory* on and off, a weapon hung on a rack and a mannequin dressed meanwhile, no bare mannequin seen through a suit, a shelf opened through its front, the frame rate
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters

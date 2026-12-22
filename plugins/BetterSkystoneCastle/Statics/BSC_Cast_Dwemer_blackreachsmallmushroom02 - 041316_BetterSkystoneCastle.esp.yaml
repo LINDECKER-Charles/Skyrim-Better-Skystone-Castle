@@ -1,0 +1,15 @@
+FormKey: 041316:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_blackreachsmallmushroom02
+ObjectBounds:
+  First: -66, -70, -1
+  Second: 57, 58, 290
+Model:
+  File: clutter\blackreach\blackreachsmallmushroom02.nif
+  AlternateTextures:
+  - Name: BlackreachSmallMushroom02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BlackreachSmallMushroom02:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

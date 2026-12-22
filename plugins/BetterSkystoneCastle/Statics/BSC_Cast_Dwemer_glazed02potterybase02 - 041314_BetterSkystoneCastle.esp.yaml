@@ -1,0 +1,12 @@
+FormKey: 041314:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_glazed02potterybase02
+ObjectBounds:
+  First: -24, -24, -1
+  Second: 24, 24, 90
+Model:
+  File: clutter\glazed02potterybase02.nif
+  AlternateTextures:
+  - Name: Glazed02PotteryBase02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

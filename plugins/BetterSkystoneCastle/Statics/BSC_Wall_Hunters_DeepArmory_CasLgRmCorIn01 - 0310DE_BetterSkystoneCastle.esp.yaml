@@ -1,0 +1,26 @@
+FormKey: 0310DE:BetterSkystoneCastle.esp
+VersionControl: 946203
+EditorID: BSC_Wall_Hunters_DeepArmory_CasLgRmCorIn01
+FormVersion: 43
+Version2: 2
+ObjectBounds:
+  First: -212, -256, 0
+  Second: 256, 212, 782
+Model:
+  File: DLC01\Dungeons\Castle\LgRooms\CasLgRmCorIn01.nif
+  AlternateTextures:
+  - Name: CasLgRmCorIn01:1
+    NewTexture: 031072:BetterSkystoneCastle.esp
+  - Name: CasLgRmCorIn01:2
+    NewTexture: 031073:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: CasLgRmCorIn01:6
+    NewTexture: 031074:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: CasLgRmCorIn01:9
+    NewTexture: 031074:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

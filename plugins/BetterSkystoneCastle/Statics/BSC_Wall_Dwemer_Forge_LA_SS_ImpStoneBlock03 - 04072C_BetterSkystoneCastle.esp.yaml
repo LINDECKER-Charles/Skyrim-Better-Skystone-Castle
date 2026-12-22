@@ -7,6 +7,6 @@ Model:
   File: Dungeons\Imperial\ClutterKits\ImpStoneBlock03.nif
   AlternateTextures:
   - Name: ImpStoneBlock03:12
-    NewTexture: 040702:BetterSkystoneCastle.esp
+    NewTexture: 040575:BetterSkystoneCastle.esp
 MaxAngle: 90
 Unused: 0x000000

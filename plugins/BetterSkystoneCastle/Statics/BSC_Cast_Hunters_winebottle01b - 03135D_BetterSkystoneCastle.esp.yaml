@@ -1,0 +1,18 @@
+FormKey: 03135D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_winebottle01b
+ObjectBounds:
+  First: -9, -9, -1
+  Second: 9, 9, 28
+Model:
+  File: clutter\wine\winebottle01b.nif
+  AlternateTextures:
+  - Name: WineBottle01B:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WineBottle01B:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WineBottle01B:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

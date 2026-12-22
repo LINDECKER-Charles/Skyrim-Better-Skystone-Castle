@@ -1,0 +1,6 @@
+{
+  "collision": [],
+  "parts": [
+    {"mesh": "dlc02/armor/bonemold/bonemoldshield", "at": [-0.0, 4.27, -0.0], "turn": [-108.43, -89.98, 161.57], "own": true, "detail": 0.09}
+  ]
+}

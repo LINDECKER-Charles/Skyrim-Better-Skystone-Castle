@@ -1,0 +1,8 @@
+FormKey: 04125E:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Dwemer_DeepArmory_BSC_Static_VaultBay
+Model:
+  File: BSC\Deep\VaultBay.nif
+  AlternateTextures:
+  - Name: Flat 0
+    NewTexture: 040715:BetterSkystoneCastle.esp
+Unused: 0x000000

@@ -70,6 +70,7 @@ sealed class PileWriter
         var fixedPieces = here.Where(p => p.EnableParent == null).Select(p => PieceOf(p)).Where(p => p != null).ToList();
 
         var casts = new List<FormKey>();
+        var shownOn = Stands.Select(_ => new HashSet<string>(StringComparer.Ordinal)).ToList();
         foreach (var theme in states.Themes)
         {
             var scope = plugin.For(theme.Key, theme.Number);
@@ -82,9 +83,10 @@ sealed class PileWriter
                 var element = theme.Elements[i];
                 var marker = scope.PlaceHidden(Cell, showroom.Origin, "marker:Glass:" + element.Key, $"BSC_Theme{theme.Key}{element.Key}GlassMarker", disabled: true).FormKey;
                 markers.Add(marker);
-                var samples = SamplesOf(theme, i);
+                var samples = LayByHand(scope, theme, element, Stands[i], SamplesOf(theme, i));
                 var pieces = PiecesOf(element);
-                var (real, cast) = Write(scope, element, Stands[i], fixedPieces, samples, SourcesOf(pieces), lamps, marker, plain, glass);
+                var backed = Back(scope, theme, Stands[i]) is { } back ? [.. fixedPieces, back] : fixedPieces;
+                var (real, cast) = Write(scope, element, Stands[i], backed, samples, SourcesOf(pieces), lamps, shownOn[i], marker, plain, glass);
                 piled.Add($"{element.Key} {real}");
                 lit += cast;
             }
@@ -120,14 +122,15 @@ sealed class PileWriter
 
     /// <returns>Pieces of the pile and pieces of glass.</returns>
     (int Real, int Glass) Write(PluginBuilder scope, ThemeStates.Element element, Stand stand, IReadOnlyList<Piece> fixedPieces, IReadOnlyList<PlacedObject> samples,
-        IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> lamps, FormKey glassMarker, FormKey plain, FormKey glass)
+        IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> lamps, HashSet<string> elsewhere, FormKey glassMarker, FormKey plain, FormKey glass)
     {
         var given = samples.Select(p => (Reference: p, Piece: PieceOf(p, element.Marker.ToString()))).ToList();
         var (from, to) = (PileMaker.From(stand.BoxIn(showroom.Origin).Min) - new System.Numerics.Vector3(40), PileMaker.From(stand.BoxIn(showroom.Origin).Max) + new System.Numerics.Vector3(40));
         var around = fixedPieces.Where(p => Solid.Bounds(p.Body) is var (low, high) && low.X < to.X && high.X > from.X && low.Y < to.Y && high.Y > from.Y).Append(Ledger(stand));
         var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
         var shown = sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList();
-        var made = maker.Fill(shown, shown.Count > 0 ? lamps : null);
+        var made = maker.Fill(shown, shown.Count > 0 ? lamps : null, elsewhere);
+        elsewhere.UnionWith(made.Select(p => p.Source.Skin));
         if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show at the height of the eyes, its stand borrows the lamps of {Lamps}");
         foreach (var (left, problem) in maker.LeftOut)
         {
@@ -137,6 +140,12 @@ sealed class PileWriter
             Cell.Persistent.Remove(sample);
         }
         given.RemoveAll(g => maker.LeftOut.Any(l => l.Sample == g.Piece));
+        // A light has no shape: it goes with the lamp that it lit.
+        foreach (var (light, _) in given.Where(g => g.Piece == null && maker.LeftOut.Any(l => PileMaker.IsOver(l.Sample.Position, PileMaker.From(g.Reference.Placement.Position)))).ToList())
+        {
+            Cell.Temporary.Remove(light);
+            given.RemoveAll(g => g.Reference == light);
+        }
         foreach (var (sample, _) in given) sample.EnableParent = PluginBuilder.Follow(element.Marker);
 
         if (shown.Count > 0 && given.Count + made.Count < PileMaker.Poor)
@@ -170,6 +179,35 @@ sealed class PileWriter
             casts++;
         }
         return (given.Count + made.Count, casts);
+    }
+
+    /// <summary>What <c>showroom.json</c> lays on a stand takes the place of the samples of the theme file.</summary>
+    IReadOnlyList<PlacedObject> LayByHand(PluginBuilder scope, ThemeStates.Theme theme, ThemeStates.Element element, Stand stand, List<PlacedObject> samples)
+    {
+        if (showroom.Layout.SamplesOf(theme.Key, element.Key) is not { } own) return samples;
+        foreach (var sample in samples)
+        {
+            Cell.Temporary.Remove(sample);
+            Cell.Persistent.Remove(sample);
+        }
+        return own.Select(sample =>
+        {
+            var (position, rotation) = stand.Place(sample, showroom.Origin);
+            var placed = scope.Place(Cell, $"showroom:{element.Key}:own:{sample.Key}", scope.BaseOf(sample.ToLayout()), position, rotation, sample.Scale);
+            placed.Radius = sample.Radius;
+            return placed;
+        }).ToList();
+    }
+
+    /// <summary>The panel of a stand in the materials of the theme, on while the castle follows it.</summary>
+    /// <returns>Null for a theme that has none.</returns>
+    Piece Back(PluginBuilder scope, ThemeStates.Theme theme, Stand stand)
+    {
+        string model = $@"BSC\Showroom\{(stand.IsStage ? "Stage" : "Booth")}{theme.Key}.nif";
+        if (models.Meshes[GameFiles.ModelPath(model)].Parts.Count == 0) return null;
+        var back = scope.Place(Cell, "showroom:back:" + stand.Key, scope.BaseOf(new Layout.Piece("back", model, [0, 0, 0])), showroom.Origin + stand.Desk.Position, stand.Desk.Rotation);
+        back.EnableParent = PluginBuilder.Follow(theme.Showroom);
+        return PieceOf(back);
     }
 
     /// <summary>The controller of the glass, the sign that goes to the stand of the element on trial, and the place of that sign at each stand.</summary>
@@ -216,7 +254,7 @@ sealed class PileWriter
 
     IModelGetter ModelOf(FormKey key) => Record(key) is IModeledGetter { Model: { } model } record && record is not ILightGetter && !string.IsNullOrEmpty(model.File.GivenPath) ? model : null;
 
-    IMajorRecordGetter Record(FormKey key) => own.TryGetValue(key, out var record) ? record : plugin.OfMasters(key);
+    IMajorRecordGetter Record(FormKey key) => own.TryGetValue(key, out var record) ? record : plugin.Written.Statics.TryGetValue(key) ?? plugin.OfMasters(key);
 
     /// <summary>What the player neither takes, uses nor searches.</summary>
     static bool CanStand(IMajorRecordGetter record) => record is IStaticGetter or IMoveableStaticGetter or ITreeGetter;

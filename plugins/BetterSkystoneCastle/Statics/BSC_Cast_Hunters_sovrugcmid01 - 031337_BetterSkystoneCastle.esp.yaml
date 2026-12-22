@@ -1,0 +1,15 @@
+FormKey: 031337:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_sovrugcmid01
+ObjectBounds:
+  First: -120, -128, 0
+  Second: 120, 128, 2
+Model:
+  File: architecture\sovengarde\sovngardeinterior\sovrugcmid01.nif
+  AlternateTextures:
+  - Name: SOVRugCMid01:20
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SOVRugCMid01:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

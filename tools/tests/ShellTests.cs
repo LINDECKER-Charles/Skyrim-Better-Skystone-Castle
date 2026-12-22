@@ -91,6 +91,18 @@ public class ShellWriterTests
         Assert.All(copies, c => Assert.Equal(1, FormKeyStore.ThemeOf(c.FormKey.ID)));
     }
 
+    /// <summary>A room of this mod is made of statics that the works have just written: the link cache does not know them.</summary>
+    [Fact]
+    public void A_wall_whose_model_is_ours_is_a_wall_too()
+    {
+        var made = new MiniCastle();
+        var mini = made.AddThemes();
+        var floor = made.Builder.Place(made.Keep, "room:logs", made.Builder.Add(new Static(made.Builder.Key("stat:Logs"), SkyrimRelease.SkyrimSE) { Model = new Model { File = @"Keep\Wall.nif" } }).FormKey, mini.Floors[2].Placement.Position, default);
+        Assert.False(mini.Cache.TryResolve<IStaticGetter>(floor.Base.FormKey, out _));
+        var decor = new CastleDecorWriter(made.Builder, made.Keys, mini.Cache, (ISkyrimModGetter)made.Plugins[1], mini.Zones, (_, _, _) => null, [], [], shells: MiniThemes.Walls);
+        Assert.Contains(decor.WallsIn("KeepWest"), w => w.FormKey == floor.FormKey);
+    }
+
     /// <summary>The number of a shape is its place among the shapes of its model, and a shape without a rule keeps its texture.</summary>
     [Fact]
     public void A_copy_wears_the_textures_of_the_palette_on_the_shapes_that_wore_the_old_ones()

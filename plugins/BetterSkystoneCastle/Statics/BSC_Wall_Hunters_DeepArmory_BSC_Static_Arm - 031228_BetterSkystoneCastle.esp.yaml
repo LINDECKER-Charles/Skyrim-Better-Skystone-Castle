@@ -1,0 +1,17 @@
+FormKey: 031228:BetterSkystoneCastle.esp
+EditorID: BSC_Wall_Hunters_DeepArmory_BSC_Static_Arm
+Model:
+  File: BSC\Deep\Arm.nif
+  AlternateTextures:
+  - Name: Flat 0
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+  - Name: Flat 1
+    NewTexture: 0304A5:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Flat 2
+    NewTexture: 030571:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Flat 3
+    NewTexture: 030609:BetterSkystoneCastle.esp
+    Index: 3
+Unused: 0x000000
