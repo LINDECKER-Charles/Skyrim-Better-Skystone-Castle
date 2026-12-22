@@ -1,0 +1,6 @@
+{
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 0.9,
+  "flames": { "above": 0.62 },
+  "glowStrength": 1.1
+}
