@@ -16,6 +16,9 @@ enum BoxLayer : uint
 
     /// <summary>L_NAVCUT: the way of the people of the castle, not the player.</summary>
     Path = 49,
+
+    /// <summary>L_INVISIBLE_WALL: people, the player and what they throw. The camera and the light go through it.</summary>
+    Wall = 27,
 }
 
 /// <summary>Creates the records of the works in the main plugin. Knows nothing of what is for sale.</summary>
@@ -121,6 +124,9 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <inheritdoc cref="FormKeyStore.Fixed"/>
+    public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
+
     /// <summary>Record of the masters.</summary>
     public T Find<T>(FormKey key) where T : class, IMajorRecordQueryableGetter => masters.Resolve<T>(key);
 
@@ -135,18 +141,25 @@ sealed class PluginBuilder
         return record;
     }
 
-    public FormKey Global(string name, string editorId, short value = 0)
+    public FormKey Global(string name, string editorId, short value = 0) => Global(keys[name], editorId, value);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey Global(FormKey key, string editorId, short value = 0)
     {
-        var global = new GlobalShort(keys[name], SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
+        var global = new GlobalShort(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Data = value };
         mod.Globals.Add(global);
         return global.FormKey;
     }
 
     /// <summary>A list that a script reads: what may grow from one version to the next goes into one, never into an array property, which a
     /// save keeps as it was.</summary>
-    public FormKey FormList(string name, string editorId, IEnumerable<FormKey> items)
+    public FormKey FormList(string name, string editorId, IEnumerable<FormKey> items) => FormList(keys["flst:" + name], editorId, items);
+
+    /// <inheritdoc cref="FormList(string, string, IEnumerable{FormKey})"/>
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
+    public FormKey FormList(FormKey key, string editorId, IEnumerable<FormKey> items)
     {
-        var list = new FormList(keys["flst:" + name], SkyrimRelease.SkyrimSE) { EditorID = editorId };
+        var list = new FormList(key, SkyrimRelease.SkyrimSE) { EditorID = editorId };
         foreach (var item in items) list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
         mod.FormLists.Add(list);
         return list.FormKey;
@@ -318,6 +331,11 @@ sealed class PluginBuilder
     /// <param name="at">Middle of the box.</param>
     public PlacedObject Block(Cell cell, string name, P3Float at, P3Float size, float turn = 0) =>
         PlaceBox(cell, name, CollisionMarker, at, size, turn, BoxLayer.Path);
+
+    /// <summary>Stops people and the player where nothing shows it: along a drop. The base game has such boxes.</summary>
+    /// <param name="at">Middle of the box.</param>
+    public PlacedObject Wall(Cell cell, string name, P3Float at, P3Float size) =>
+        PlaceBox(cell, name, CollisionMarker, at, size, 0, BoxLayer.Wall);
 
     /// <summary>Box without a model: what the player walks into, or what stops someone.</summary>
     /// <param name="at">Middle of the box.</param>

@@ -61,7 +61,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_controller_that_its_script_would_not_find()
     {
-        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 1));
+        var moved = (PlacedObject)themes.Controller.Duplicate(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFF));
         themes.Remove(themes.Controller);
         themes.Castle.Hall.Persistent.Add(moved);
         Finds("is not where BSC_DecorThemes.Get() looks for it");
@@ -706,7 +706,7 @@ public class MiniThemeAuditTests
     [Fact]
     public void A_record_among_the_looked_up_that_no_script_looks_up()
     {
-        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 4), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
+        var stray = new GlobalShort(new FormKey(themes.Main.ModKey, Themes.ControllerId + 0xFFF), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Stray" };
         themes.Main.Globals.Add(stray);
         Finds($"{stray} lies among the FormIDs that scripts look up, from 0F0000, but no script looks it up");
     }

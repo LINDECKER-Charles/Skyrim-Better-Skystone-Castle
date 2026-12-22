@@ -61,6 +61,7 @@ sealed class MiniCastle
     public MiniHousehold Household { get; private set; }
     public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
+    public MiniBath Bath { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
     public PlacedObject Boards { get; private set; }
@@ -125,6 +126,7 @@ sealed class MiniCastle
         works = new FormKey(Main.ModKey, WorksWriter.QuestId);
         Builder = new PluginBuilder(Main, keys, new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
         AddWorks();
+        Bath.AddWorks(Builder, Hall, Main);
         AddSorting();
         AddCollection();
         AddGlass();
@@ -132,7 +134,11 @@ sealed class MiniCastle
         AddShards();
         AddPage();
         AddVendor();
+        Progress = ProgressWriter.Write(Main, keys);
     }
+
+    /// <summary>Loading sign of the works, by its real writer.</summary>
+    public Quest Progress { get; }
 
     /// <summary>Writes two small themes with the real writers, over decoration of the keep. Not part of the castle by default:
     /// <see cref="MiniThemeAudit"/> builds its own themes by hand on the same castle, one record at a time.</summary>
@@ -178,6 +184,10 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+        // What the loading sign looks up: the black screen of the game, and the location of the castle.
+        foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
+            game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
+        castle.Locations.Add(new Location(Id(castle, 0x3EEDE2), Release) { EditorID = "00SkystoneExtLocation" });
     }
 
     /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
@@ -193,7 +203,7 @@ sealed class MiniCastle
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags) => AddCell(mod, new Cell(Id(mod, id), Release) { EditorID = name, Flags = flags });
 
     /// In the block and sub-block of its FormID, where Mutagen looks for it when a reference of the cell is overridden.
-    static Cell AddCell(SkyrimMod mod, Cell cell)
+    internal static Cell AddCell(SkyrimMod mod, Cell cell)
     {
         int id = (int)cell.FormKey.ID;
         var block = mod.Cells.Records.FirstOrDefault(b => b.BlockNumber == id % 10);
@@ -219,6 +229,7 @@ sealed class MiniCastle
         Bed = Place(castle, cellar, 0x000932, "CellarBed", PluginBuilder.Marker, false).FormKey;
         Habit = Id(castle, 0x000934);
         castle.Packages.Add(PackageFactory.Sandbox(Habit, "CellarHabit", PackageArea.NearEditorLocation(500), conditions: PackageCondition.NotFollowing()));
+        Bath = new MiniBath(castle, AddCell(castle, 0x000906, "Baths", Cell.Flag.IsInteriorCell), Here);
         AddWorld();
         AddSale(yard);
     }
