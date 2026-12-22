@@ -82,7 +82,6 @@
     {"key": "case:East:l", "base": "109D86:Skyrim.esm", "at": [475.78, -664.08, 0.0], "turn": [0, 0, 150]},
     {"key": "case:East:m", "base": "109D86:Skyrim.esm", "at": [406.5, -704.08, 0.0], "turn": [0, 0, 150]},
     {"key": "case:East:r", "base": "109D86:Skyrim.esm", "at": [337.22, -744.08, 0.0], "turn": [0, 0, 150]},
-    {"key": "read:MGRitual02Book2:1", "base": "0B3237:Skyrim.esm", "at": [-456.12, -244.6, 63.46], "turn": [0.0, 0.0, 75.2]},
     {"key": "read:Book2CommonLegendofRedEagle:1", "base": "0C1771:Skyrim.esm", "at": [-431.79, -274.73, 63.48], "turn": [-79.1, -6.9, 15.4]},
     {"key": "read:PeltFloor01:1", "base": "05C015:Skyrim.esm", "at": [568.0, -108.38, 0.5], "turn": [0.0, 0.0, 179.5], "scale": 1.15},
     {"key": "read:PeltFloor03:1", "base": "05C017:Skyrim.esm", "at": [435.13, -369.69, 0.5], "turn": [0.0, 0.0, 18.6], "scale": 1.1},
