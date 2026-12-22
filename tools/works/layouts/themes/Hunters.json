@@ -331,6 +331,17 @@
         "dtrim02": "BSC\\HuntersTimber.dds"
       }
     },
+    "DeepArmory": {
+      "*": {
+        "castlefloorstone01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
+        "castlefloorstone03": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
+        "castlestairstone01": "dlc01\\dungeons\\castle\\castlefloorwood01.dds",
+        "castlewallstone01": "BSC\\HuntersSlate.dds",
+        "castlewallstone02": "architecture\\windhelm\\whwoodbase01.dds",
+        "castlewallstone03": "BSC\\HuntersSlate.dds",
+        "seruinsbronzeinlay01": "BSC\\HuntersBraid.dds"
+      }
+    },
     "Outside": {
       "*": {
         "dstonewall01": "BSC\\PlanksDark.dds",
@@ -995,13 +1006,20 @@
       "key": "Candles",
       "title": "Horn candles",
       "price": 1000,
-      "text": "Candles on every table and shelf.",
+      "text": "Candles on every table and shelf, and tall horn candlesticks beside the throne and at the door of the library.",
       "castle": ["Candles@*"],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "hallHorn1", "cell": "00Skystone", "base": "01F249:Skyrim.esm", "at": [3886, 1194, 0]},
+        {"key": "hallHorn2", "cell": "00Skystone", "base": "01F249:Skyrim.esm", "at": [3886, 2314, 0]},
+        {"key": "hallHorn3", "cell": "00Skystone", "base": "01F249:Skyrim.esm", "at": [4196, 1492, 0]},
+        {"key": "hallHorn4", "cell": "00Skystone", "base": "01F249:Skyrim.esm", "at": [4196, 2012, 0]},
+        {"key": "libraryHorn1", "cell": "00SkystoneDining", "base": "01F249:Skyrim.esm", "at": [-1160, -1174, 0]},
+        {"key": "libraryHorn2", "cell": "00SkystoneDining", "base": "01F249:Skyrim.esm", "at": [-1160, -874, 0]}
+      ],
       "sample": [
         {"key": "stickW", "base": "086015:Skyrim.esm", "at": [-30, -5, 63.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "stickE", "base": "086015:Skyrim.esm", "at": [30, -5, 63.6], "turn": [0, 0, 0], "scale": 1}
@@ -1011,13 +1029,18 @@
       "key": "Library",
       "title": "Skald's library",
       "price": 1500,
-      "text": "Books and scrolls on every shelf.",
+      "text": "Books and scrolls on every shelf, with goats and wolves on the walls above them.",
       "castle": ["Books@*"],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "libraryGoat1", "cell": "00SkystoneDining", "base": "0D9276:Skyrim.esm", "at": [-1650, -289.5, 310]},
+        {"key": "libraryGoat2", "cell": "00SkystoneDining", "base": "0D9276:Skyrim.esm", "at": [-1650, -1758.5, 310], "turn": [0, 0, 180]},
+        {"key": "libraryWolf1", "cell": "00SkystoneDining", "base": "0D9288:Skyrim.esm", "at": [-2050, -289, 310]},
+        {"key": "libraryWolf2", "cell": "00SkystoneDining", "base": "0D9288:Skyrim.esm", "at": [-2050, -1759, 310], "turn": [0, 0, 180]}
+      ],
       "sample": [
         {"key": "books", "base": "8458C7:SkystoneCastle.esp", "at": [0, -2, 48.2], "turn": [0, 0, 0], "scale": 1}
       ]
@@ -1026,13 +1049,18 @@
       "key": "Cellar",
       "title": "Mead cellar",
       "price": 1000,
-      "text": "Mead, wine and potions in every cellar and cupboard.",
+      "text": "Mead, wine and potions in every cellar and cupboard, and barrels of mead in the kitchen.",
       "castle": ["Bottles@*"],
       "except": [],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "kitchenBarrel1", "cell": "00SkystoneDining", "base": "01E3A3:Skyrim.esm", "at": [896, -1174, 0], "turn": [0, 0, 180]},
+        {"key": "kitchenBarrel2", "cell": "00SkystoneDining", "base": "01E3A3:Skyrim.esm", "at": [896, -874, 0]},
+        {"key": "kitchenBarrel3", "cell": "00SkystoneDining", "base": "01E3A3:Skyrim.esm", "at": [1160, -1174, 0], "turn": [0, 0, 180]},
+        {"key": "kitchenBarrel4", "cell": "00SkystoneDining", "base": "01E3A3:Skyrim.esm", "at": [2072, -430, 0]}
+      ],
       "sample": [
         {"key": "mead0", "base": "2E1923:SkystoneCastle.esp", "at": [-32, -6, 63.6], "turn": [0, 0, 0], "scale": 1},
         {"key": "mead1", "base": "2E1923:SkystoneCastle.esp", "at": [-24, 2, 63.6], "turn": [0, 0, 0], "scale": 1},
@@ -1043,13 +1071,22 @@
       "key": "Greenery",
       "title": "Hearth greenery",
       "price": 1500,
-      "text": "Plants, pots and ivy in every room but the Collection Hall.",
+      "text": "Plants, pots and ivy in every room but the Collection Hall, and more ferns in the crafting wing and the VIP Quarters.",
       "castle": ["Plants@*", "Pottery@*"],
       "except": ["CollectionHall"],
       "replaces": [],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "vipFern1", "cell": "BSC_VipQuarters", "base": "AC4D5F:SkystoneCastle.esp", "at": [6508, 8046, 0]},
+        {"key": "vipFern2", "cell": "BSC_VipQuarters", "base": "AC4D5F:SkystoneCastle.esp", "at": [6508, 8850, 0]},
+        {"key": "vipFern3", "cell": "BSC_VipQuarters", "base": "AC4D5F:SkystoneCastle.esp", "at": [9592, 8070, 0]},
+        {"key": "vipFern4", "cell": "BSC_VipQuarters", "base": "AC4D5F:SkystoneCastle.esp", "at": [9592, 8790, 0]},
+        {"key": "craftingFern1", "cell": "BSC_CraftingWing", "base": "AC4D5F:SkystoneCastle.esp", "at": [6544, 8046, 0]},
+        {"key": "craftingFern2", "cell": "BSC_CraftingWing", "base": "AC4D5F:SkystoneCastle.esp", "at": [7144, 8850, 0]},
+        {"key": "craftingFern3", "cell": "BSC_CraftingWing", "base": "AC4D5F:SkystoneCastle.esp", "at": [9304, 8046, 0]},
+        {"key": "craftingFern4", "cell": "BSC_CraftingWing", "base": "AC4D5F:SkystoneCastle.esp", "at": [9688, 8850, 0]}
+      ],
       "sample": [
         {"key": "planter", "base": "A0416D:SkystoneCastle.esp", "at": [-28, -10, 63.6], "turn": [0, 0, 0], "scale": 0.35}
       ]
@@ -1187,11 +1224,12 @@
       "key": "ArmsShell",
       "title": "Halls of the hunt",
       "price": 6000,
-      "text": "Black planks and slate in the forge, ivory and dark beams in the galleries of arms. A dragon skull watches over the forge.",
+      "text": "Black planks and slate in the forge, ivory and dark beams in the galleries of arms, slate and timber in the depths. A dragon skull watches over the forge. In the Deep Armory the bridges run through the ribs of a dragon, and its skull waits at the far end.",
       "reshell": [
         {"zones": ["MannequinGallery"], "palettes": ["MannequinGallery"]},
         {"zones": ["Forge"], "palettes": ["Forge"]},
-        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]}
+        {"zones": ["DisplayHall"], "palettes": ["DisplayHall"]},
+        {"zones": ["DeepArmory"], "palettes": ["DeepArmory"]}
       ],
       "pieces": [
         {"key": "mannequinGalleryRib1", "cell": "00SkystoneArmory", "base": "0BBB1A:Skyrim.esm", "at": [-1401.4, 1071.2, 648.3], "turn": [19.9, -34.46, 133.7], "scale": 0.462},
@@ -1210,7 +1248,36 @@
         {"key": "displayHallSkeleton1", "cell": "00SkystoneDisplay", "base": "0BBB08:Skyrim.esm", "at": [-1100, 2545, 1394], "turn": [0, 0, 90], "scale": 0.2},
         {"key": "displayHallLight1", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-980, 2545, 1150], "radius": 188},
         {"key": "displayHallLight2", "cell": "00SkystoneDisplay", "base": "0C82C7:Skyrim.esm", "at": [286, 2546, 1000]},
-        {"key": "displayHallLight3", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-2000, 2545, 1100], "radius": 88}
+        {"key": "displayHallLight3", "cell": "00SkystoneDisplay", "base": "0CC84E:Skyrim.esm", "at": [-2000, 2545, 1100], "radius": 88},
+        {"key": "deepRib1", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 7146.4, -24], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib2", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 7157.6, -24], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib3", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 7626.4, -24], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib4", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 7637.6, -24], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib5", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 8146.4, -24], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib6", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 8157.6, -24], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib7", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 8666.4, -24], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib8", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 8677.6, -24], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib9", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 9146.4, -24], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib10", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 9157.6, -24], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib11", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 7146.4, -1976], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib12", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 7157.6, -1976], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib13", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 7626.4, -1976], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib14", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 7637.6, -1976], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib15", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 8666.4, -1976], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib16", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 8677.6, -1976], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepRib17", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [7982.1, 9146.4, -1976], "turn": [-2.15, -8.92, -21.89], "scale": 0.975},
+        {"key": "deepRib18", "cell": "BSC_DeepArmory", "base": "0BBB1A:Skyrim.esm", "at": [8401.9, 9157.6, -1976], "turn": [2.15, 8.92, 158.11], "scale": 0.975},
+        {"key": "deepSpine1", "cell": "BSC_DeepArmory", "base": "031D50:Dragonborn.esm", "at": [8192, 7422, 682], "scale": 1.1},
+        {"key": "deepSpine2", "cell": "BSC_DeepArmory", "base": "031D50:Dragonborn.esm", "at": [8192, 8192, 682], "scale": 1.1},
+        {"key": "deepSpine3", "cell": "BSC_DeepArmory", "base": "031D50:Dragonborn.esm", "at": [8192, 8962, 682], "scale": 1.1},
+        {"key": "deepSkull1", "cell": "BSC_DeepArmory", "base": "031D54:Dragonborn.esm", "at": [8192, 9337, 530], "turn": [0, 0, 180], "scale": 4.4},
+        {"key": "deepSkullChain", "cell": "BSC_DeepArmory", "base": "02BD92:Skyrim.esm", "at": [8192, 9510, 881]},
+        {"key": "deepLight1", "cell": "BSC_DeepArmory", "base": "0CC84E:Skyrim.esm", "at": [8192, 8972, 420], "radius": 188},
+        {"key": "deepLight2", "cell": "BSC_DeepArmory", "base": "0BBAE5:Skyrim.esm", "at": [8192, 8192, -2650], "radius": 232},
+        {"key": "deepLight3", "cell": "BSC_DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [8192, 7372, 230]},
+        {"key": "deepLight4", "cell": "BSC_DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [8192, 8492, 230]},
+        {"key": "deepLight5", "cell": "BSC_DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [8192, 7372, -1722]},
+        {"key": "deepLight6", "cell": "BSC_DeepArmory", "base": "0AF8BA:Skyrim.esm", "at": [8192, 9012, -1722]}
       ],
       "sample": [
         {"key": "panel", "base": "BSC\\Hunters\\PanelArms.nif", "at": [0, 46, 150]}
@@ -1393,7 +1460,8 @@
         {"zones": ["00SkystoneStables"], "fog": {"near": 500, "far": 6500, "color": [132, 96, 54], "power": 1.2}, "note": "hay dust"},
         {"zones": ["BSC_CollectionHall"], "fog": {"near": 1200, "far": 7000, "color": [150, 106, 48], "power": 1.2, "farColor": [190, 136, 58]}, "note": "golden mist that fills the end of the nave"},
         {"zones": ["BSC_CraftingWing"], "fog": {"near": 500, "far": 8250, "color": [146, 88, 40], "power": 1.2}, "note": "work smoke"},
-        {"zones": ["BSC_VipQuarters"], "fog": {"near": 700, "far": 11700, "color": [168, 112, 62], "power": 1.3}, "note": "clean, warm"}
+        {"zones": ["BSC_VipQuarters"], "fog": {"near": 700, "far": 11700, "color": [168, 112, 62], "power": 1.3}, "note": "clean, warm"},
+        {"zones": ["BSC_DeepArmory"], "fog": {"near": 900, "far": 6300, "color": [190, 96, 32], "power": 1.2}, "note": "amber smoke in the shaft; the far gallery stays readable"}
       ],
       "pieces": [
         {"key": "companyHallSmoke1", "cell": "00Skystone", "base": "01643A:Skyrim.esm", "at": [6109, 1765, -100], "scale": 0.8},
@@ -1438,7 +1506,10 @@
         {"key": "vipQuartersSound1", "cell": "BSC_VipQuarters", "base": "0DDE3C:Skyrim.esm", "at": [8192, 8700, 20]},
         {"key": "hallSound", "cell": "BSC_CollectionHall", "base": "100F8E:Skyrim.esm", "at": [8192, 10240, 8500]},
         {"key": "hallWind", "cell": "BSC_CollectionHall", "base": "012EA2:Skyrim.esm", "at": [8192, 10752, 8950]},
-        {"key": "hallDust1", "cell": "BSC_CollectionHall", "base": "06ED5F:Skyrim.esm", "at": [8192, 12420, 8192], "scale": 0.6}
+        {"key": "hallDust1", "cell": "BSC_CollectionHall", "base": "06ED5F:Skyrim.esm", "at": [8192, 12420, 8192], "scale": 0.6},
+        {"key": "deepSmoke1", "cell": "BSC_DeepArmory", "base": "01643A:Skyrim.esm", "at": [8192, 8192, -2500], "scale": 1.6},
+        {"key": "deepDust1", "cell": "BSC_DeepArmory", "base": "06ED5F:Skyrim.esm", "at": [8192, 8192, -400]},
+        {"key": "deepWind", "cell": "BSC_DeepArmory", "base": "012EA2:Skyrim.esm", "at": [8192, 8192, 900]}
       ],
       "sample": [
         {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 10], "scale": 0.5},
