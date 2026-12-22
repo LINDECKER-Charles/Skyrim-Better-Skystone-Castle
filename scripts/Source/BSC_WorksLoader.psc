@@ -11,5 +11,9 @@ Event OnPlayerLoadGame()
 	If Demo
 		Demo.Loaded()
 	EndIf
+	BSC_ArmoryMove Armory = BSC_ArmoryMove.Get()
+	If Armory
+		Armory.Loaded()
+	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
 EndEvent
