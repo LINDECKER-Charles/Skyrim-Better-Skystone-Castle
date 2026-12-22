@@ -26,7 +26,7 @@
 - **Built against the ESL version of the plugin** from [Skyshards - Tweaks and ESLed](https://www.nexusmods.com/skyrimspecialedition/mods/115820) (WhereDeadAngelsLie). Its FormIDs differ from the original plugin: with the original one, this patch points to the wrong records. A second build is needed to support it.
 - The map only reads the list in which Skyshards records the absorbed ones. It uses vanilla crystals and the picture of the vanilla Civil War map, none of the meshes of Skyshards.
 - The observatory itself is in `BetterSkystoneCastle.esp`: without this patch it lights up with its maps and sky, and no crystal.
-- Each crystal was placed by fitting the world position of its Skyshard on the towns printed on the map (thin-plate spline, about 3 map units of
-  error on the vanilla map, 35 units on the observatory one). One crystal of Haafingar was moved 25 units inward to stay on the picture.
+- Each crystal was placed by fitting the world position of its Skyshard on the towns printed on the map (thin-plate spline, leave-one-out error of
+  3.1 units on average and 8 at most on the vanilla map, 36 and 94 on the observatory one). One crystal of Haafingar was moved 25 units inward to stay on the picture.
 - Not seen in game yet: the glow of the crystals and the timing of the lighting are unchecked.
 - The author asks not to extract the BSA of the mod: this patch does not need it.
