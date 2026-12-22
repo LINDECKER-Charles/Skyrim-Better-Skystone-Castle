@@ -44,11 +44,11 @@ public class SupportsTests
 
     [Fact]
     public void Without_the_walls_of_the_hall_nothing_is_dressed() =>
-        Assert.Contains("write the works", Assert.Throws<InvalidOperationException>(() => Supports.Dresses(Objects, Supports.Markers(Main[1..]))).Message);
+        Assert.Contains("write the works and synchronize every plugin first", Assert.Throws<InvalidOperationException>(() => Supports.Dresses(Objects, Supports.Markers(Main[1..]))).Message);
 
     [Fact]
     public void The_markers_are_read_as_Spriggit_writes_them() =>
-        Assert.Equal(Supports.Markers(Main).OrderBy(m => m.Key), Supports.Markers(Main.Select(Windows)).OrderBy(m => m.Key));
+        Assert.Equal(Supports.Markers(Main).OrderBy(m => m.Key, StringComparer.Ordinal), Supports.Markers(Main.Select(Windows)).OrderBy(m => m.Key, StringComparer.Ordinal));
 
     [Fact]
     public void The_text_that_Spriggit_writes_is_dressed_as_that_of_a_checkout()
