@@ -44,6 +44,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
+| `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game in other textures or colours: the pedestals of the collections in four dresses, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
@@ -70,7 +71,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
 build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it
