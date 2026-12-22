@@ -42,7 +42,7 @@
   "meshes\\bsc\\imperial\\urn.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\urnpedestal.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\urnpedestalgold.nif": { "mount": "Stands" },
-  "meshes\\bsc\\imperial\\valance.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\bsc\\imperial\\valance.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\imperial\\victory.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\imperial\\victorycolumn.nif": { "mount": "Stands" },
   "meshes\\bsc\\imperial\\victorygold.nif": { "mount": "Stands", "front": "-Y" },
@@ -53,5 +53,7 @@
   "meshes\\clutter\\imperial\\impwallsconce02candleon01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\clutter\\statues\\statuedibella.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" },
-  "meshes\\effects\\ambient\\fxambbeamxbdustbig02.nif": { "mount": "Free" }
+  "meshes\\effects\\ambient\\fxambbeamxbdustbig02.nif": { "mount": "Free" },
+  "meshes\\effects\\fxwaterfallthinsheet.nif": { "mount": "Free" },
+  "meshes\\landscape\\trees\\wrtempletreesapling01.nif": { "mount": "Stands" }
 }
