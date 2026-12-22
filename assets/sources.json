@@ -1,0 +1,1765 @@
+{
+  "brass_candleholders": {
+    "title": "Brass Candleholders",
+    "author": "Tina",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/brass_candleholders",
+    "credit": "\"Brass Candleholders\" by Tina, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "Its flames are see-through: leave brass_candleholders_flame out.",
+    "files": [
+      { "path": "brass_candleholders.bin", "sha256": "a2f406ea19e6e606ba6b618958cb496b2c18a41fa580409512afd6e644878d51", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/brass_candleholders/brass_candleholders.bin" },
+      { "path": "brass_candleholders_2k.gltf", "sha256": "86b7fa1b3f7075c7646fcda17f622d302ff3d885d6ff18e1b1d3cf2bc9242133", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/brass_candleholders/brass_candleholders_2k.gltf" },
+      { "path": "textures/brass_candleholders_01_arm_2k.jpg", "sha256": "505fe318fe91e328d7a1549bcfd81fc2f1a205a49508e75bba40d5818f813983", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_01_arm_2k.jpg" },
+      { "path": "textures/brass_candleholders_01_diff_2k.jpg", "sha256": "db0c838558db0bc0191043fd3e27c62065d70fc278549a9acb4e5e75f470938c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_01_diff_2k.jpg" },
+      { "path": "textures/brass_candleholders_01_nor_gl_2k.jpg", "sha256": "17a8ab08db17b8fc4a270d52aacc26efecc4546f3f7815ffa31d86d592d9c041", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_01_nor_gl_2k.jpg" },
+      { "path": "textures/brass_candleholders_02_arm_2k.jpg", "sha256": "a83aea6bbd8058358e3e118f22939dc432265abdccad6d5e28ad265cfcb4ceef", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_02_arm_2k.jpg" },
+      { "path": "textures/brass_candleholders_02_diff_2k.jpg", "sha256": "e3379942c5bd39b73c2434a1fbe1e78cb164894dcf18ea72099215ba5e4871ea", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_02_diff_2k.jpg" },
+      { "path": "textures/brass_candleholders_02_nor_gl_2k.jpg", "sha256": "451d0a61815ddf224d05ca54020fb84044965e9fe37e6369704d9c06646e4dbb", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_02_nor_gl_2k.jpg" },
+      { "path": "textures/brass_candleholders_03_arm_2k.jpg", "sha256": "4c9c8833d85a912753167914039f2ffe95039e469058e6b92a97ed17fd73e3a8", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_03_arm_2k.jpg" },
+      { "path": "textures/brass_candleholders_03_diff_2k.jpg", "sha256": "c173c49d40df2c09654aa910bc66f8511ee26607eabaf069b49a80e6dd71c626", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_03_diff_2k.jpg" },
+      { "path": "textures/brass_candleholders_03_nor_gl_2k.jpg", "sha256": "b9bf98695e9d6f90d2425ed3c374dc3e16630ce14a0927f854a0c91bd05a9494", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_03_nor_gl_2k.jpg" },
+      { "path": "textures/brass_candleholders_candles_arm_2k.jpg", "sha256": "68b1e75fab09f2a7e90eb91113d45f850de0ba74e29ea9092076b02ed8a4b2f8", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_candles_arm_2k.jpg" },
+      { "path": "textures/brass_candleholders_candles_diff_2k.jpg", "sha256": "34c02390e4a811eac3b6f00b53ae020e97fbe2a2e7abec910579834195e91022", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_candles_diff_2k.jpg" },
+      { "path": "textures/brass_candleholders_candles_nor_gl_2k.jpg", "sha256": "62ee01bcd05f992200cde7ac2880e0746fd52886360be2cccf22f045daacb0fb", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_candles_nor_gl_2k.jpg" },
+      { "path": "textures/brass_candleholders_flame_diff_2k.jpg", "sha256": "03093bd57d2bc993df88b657e3b94fcbf6ace3fe497ce6adfe6696995222d0ad", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_candleholders/brass_candleholders_flame_diff_2k.jpg" }
+    ]
+  },
+  "brass_goblets": {
+    "title": "Brass Goblets",
+    "author": "Tina",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/brass_goblets",
+    "credit": "\"Brass Goblets\" by Tina, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "brass_goblets.bin", "sha256": "a9f5a889632e96a78cf2491b28a9947eff05a7d0507329d20a757dfab1a3c7cd" },
+      { "path": "brass_goblets_2k.gltf", "sha256": "ef54f5f61cb7cd37a28e2d3f9b19b20c8e4cd7347bfbf6cc0cf69cdb97758952" },
+      { "path": "textures/brass_goblet_01_arm_2k.jpg", "sha256": "c2a1105f90e82f9981b9359cb2fbdb0a4fefb12fc227f86b5133d8fc03e17e02" },
+      { "path": "textures/brass_goblet_01_diff_2k.jpg", "sha256": "5008da85965d8b837bad7107f81369e7dca026b40cacaae63a22f3ec86d883ac" },
+      { "path": "textures/brass_goblet_01_nor_gl_2k.jpg", "sha256": "11bff944d55c1a4ea68ecc8190604cb26503df6d0f46212a42510a45428e3dc4" },
+      { "path": "textures/brass_goblet_02_arm_2k.jpg", "sha256": "e420c19baed40df7e2a74c686573793f16298b698a29cb17c1cda8adc1d669e8" },
+      { "path": "textures/brass_goblet_02_diff_2k.jpg", "sha256": "d29c51cc829b4b01a9583fe8e895fd4c6baf5c8af6a224dc440747ffcb84af1a" },
+      { "path": "textures/brass_goblet_02_nor_gl_2k.jpg", "sha256": "72aeb180e8df8fdffb07e82264b06b531f8172ac2d33de257dbc4f8fa330ab56" },
+      { "path": "textures/brass_goblet_03_arm_2k.jpg", "sha256": "8e7f162d0d18e8c06b6afa16bfec22ed3c4c4220e07a02f83e23af6141722a32" },
+      { "path": "textures/brass_goblet_03_diff_2k.jpg", "sha256": "5053e6f223e10ff739893fe46433a77ebb883cc2c29b72226d0e86e4e4eb4d2f" },
+      { "path": "textures/brass_goblet_03_nor_gl_2k.jpg", "sha256": "c83b3c34a8808a07f67e1b9a89f10b23c003008b6c0c63a6fb6591c627092b2e" }
+    ]
+  },
+  "brass_pot_01": {
+    "title": "Brass Pot 01",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/brass_pot_01",
+    "credit": "\"Brass Pot 01\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "brass_pot_01.bin", "sha256": "ffa78e52e5138d37b3184ceb5b2f95459f7a7a251bb645b12f935715fa58c654" },
+      { "path": "brass_pot_01_2k.gltf", "sha256": "59e288cb190d672e7d6915754c425fcc3f332a21681b3b9c925103f78ca7de20" },
+      { "path": "textures/brass_pot_01_arm_2k.jpg", "sha256": "4458d2dd4ea49b016f2b415765c1888b17483d67321d2b393889bec3872a588a" },
+      { "path": "textures/brass_pot_01_diff_2k.jpg", "sha256": "44ea3f700e4f37613f3e7b1fdce99a8922b7ebbcff8a67a0b5575d60610fbb87" },
+      { "path": "textures/brass_pot_01_nor_gl_2k.jpg", "sha256": "c58d38b0db367479b3ab2e81023f83970fa5b07f4a6734d3bfc518ce54cddbe5" }
+    ]
+  },
+  "brass_vase_01": {
+    "title": "Brass Vase 01",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/brass_vase_01",
+    "credit": "\"Brass Vase 01\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "brass_vase_01.bin", "sha256": "acc32719ee7c42c5b5fd07507a3dd7779e95445754759876bdbc133cebefa8ff" },
+      { "path": "brass_vase_01_2k.gltf", "sha256": "e06292d066d3440a57a043149a9ee27f636f41b20318f63fca7db7d38ccc7eae" },
+      { "path": "textures/brass_vase_01_arm_2k.jpg", "sha256": "4c57b8076885c117205ea125a57b13ff2caf90ebb55bbbe5efd55c93562587d4" },
+      { "path": "textures/brass_vase_01_diff_2k.jpg", "sha256": "3d1455113398211ca010ec836c67faf418100175e99da875002334364fb81b40" },
+      { "path": "textures/brass_vase_01_nor_gl_2k.jpg", "sha256": "b8fb1da280897b51a576b615bcba608692d00f5cbb148f8917ea431002dce098" }
+    ]
+  },
+  "bull_head": {
+    "title": "Bull Head",
+    "author": "Tina",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/bull_head",
+    "credit": "\"Bull Head\" by Tina, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "bull_head.bin", "sha256": "935f767641f7f0ac80aba121746db7d1f51fce475817e208ce6a51f5768e5ec3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/bull_head/bull_head.bin" },
+      { "path": "bull_head_2k.gltf", "sha256": "cbd517226ba8914034444a40e0366720210cb66cc89b9c3d9dc5601cdf09e71b", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/bull_head/bull_head_2k.gltf" },
+      { "path": "textures/bull_head_arm_2k.jpg", "sha256": "6efc8f8401f316fe671a204dd2cbfd48c055a3b994e6e99ba92c5fa68c94c68d", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bull_head/bull_head_arm_2k.jpg" },
+      { "path": "textures/bull_head_diff_2k.jpg", "sha256": "d56d91b81c67ffba05196421fb5967105000e290d2f92f530c75fe8a67e7d541", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bull_head/bull_head_diff_2k.jpg" },
+      { "path": "textures/bull_head_nor_gl_2k.jpg", "sha256": "ab125de76f14c2885e26d02002940568b9be1748196046045b9163afbcd2e25b", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bull_head/bull_head_nor_gl_2k.jpg" }
+    ]
+  },
+  "Carpet016": {
+    "title": "Carpet 016",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Carpet016",
+    "credit": "Created using Carpet 016 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Carpet016_2K-JPG.zip",
+    "files": [
+      { "path": "Carpet016_2K-JPG_Color.jpg", "sha256": "3b22ad51cc1d4a081959e71f50b53f1a353a48252cbd6e3a7461b7a30fec001e" },
+      { "path": "Carpet016_2K-JPG_NormalDX.jpg", "sha256": "6456658b90634d6feffcb620a8142bf7bab39e8fd1536c945a8757998f626ba5" },
+      { "path": "Carpet016_2K-JPG_Roughness.jpg", "sha256": "90e161ca5512cff21caea08e891f242feb926ec82a0e38f3f176aa49d63ed31a" },
+      { "path": "Carpet016_2K-JPG_AmbientOcclusion.jpg", "sha256": "cefb82c369d7abca801b2836bf0d4be1965606b21d916d24dd1efd20e7bf36a0" },
+      { "path": "Carpet016_2K-JPG_Displacement.jpg", "sha256": "0977dece0f4e837749a980be378cdc2ff8878f1710acd35db399cf4aea99921c" }
+    ]
+  },
+  "CellariusArateum": {
+    "title": "Planisphaerium Arateum, Harmonia Macrocosmica",
+    "author": "Andreas Cellarius",
+    "licence": "CC-PDM-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg",
+    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg", "sha256": "81a7d6ac16fb51554027ce8e4e3dfed61cba8bad1a41108e1c4924630ff182ae" }
+    ]
+  },
+  "CellariusBraheum": {
+    "title": "Planisphaerium Braheum, Harmonia Macrocosmica",
+    "author": "Andreas Cellarius",
+    "licence": "CC-PDM-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg",
+    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg", "sha256": "de13fc9c6df4260adf3aeca5a52bf361003efed9e7a370bda7fb64d94c1788e8" }
+    ]
+  },
+  "CellariusChristian": {
+    "title": "Celestial chart with the constellations of Christian symbolism, Harmonia Macrocosmica",
+    "author": "Andreas Cellarius",
+    "licence": "CC-PDM-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1660_celestial_chart_representing_the_constellations_according_to_Christian_symbolism.jpg",
+    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1660, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "cellarius-1660.jpg", "sha256": "32a4be488a6da2e32846b40c03e153c9a23fd46d2bcf5e17bf4fdb1b153df298" }
+    ]
+  },
+  "CellariusCopernicanum": {
+    "title": "Planisphaerium Copernicanum, Harmonia Macrocosmica",
+    "author": "Andreas Cellarius",
+    "licence": "CC-PDM-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg",
+    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg", "sha256": "dd3d44e093f78b0c5aa15045a3379977ef04f19da1b51870bacf1ec3092f7abc" }
+    ]
+  },
+  "CellariusPtolemaicum": {
+    "title": "Planisphaerium Ptolemaicum, Harmonia Macrocosmica",
+    "author": "Andreas Cellarius",
+    "licence": "CC-PDM-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg",
+    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg", "sha256": "15c32d31f116e16ec860761c34a99e493e677d1e04b9e54c6faf244cc40bee8e" }
+    ]
+  },
+  "Chainmail004": {
+    "title": "Chainmail 004",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Chainmail004",
+    "credit": "Created using Chainmail 004 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Chainmail004_2K-JPG.zip",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Chainmail004_2K-JPG_Color.jpg", "sha256": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d" },
+      { "path": "Chainmail004_2K-JPG_NormalDX.jpg", "sha256": "67a6e416ad64ff907ed05cfcd6f8132337d13ca7828be1cfec7053c45d7bd74e" },
+      { "path": "Chainmail004_2K-JPG_Roughness.jpg", "sha256": "2f59f788bd32adb0a2be991e38e7b74674777aefa86707bb13f1f44e42f8deab" },
+      { "path": "Chainmail004_2K-JPG_Metalness.jpg", "sha256": "f19fcd89234a0b5a09bf39c12b034fd1031ce4a6acbc65efc3e8316583fba435" },
+      { "path": "Chainmail004_2K-JPG_Opacity.jpg", "sha256": "faa74cca295ee7983bfc55e0e96673d41c5b8cd8bfdd2f9b546003fc16f48e9f" },
+      { "path": "Chainmail004_2K-JPG_Displacement.jpg", "sha256": "7ef49858eb00af3df160950ce2b9ae34d6524b5b1f7bd95d06e1333c642ecc33" }
+    ]
+  },
+  "Chandelier_01": {
+    "title": "Chandelier 01",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/Chandelier_01",
+    "credit": "\"Chandelier 01\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Chandelier_01.bin", "sha256": "f476cc0c0eed8ccc31c49fc797e00ac6a0c8666c345aa933a9accd5762c06cd1", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Chandelier_01/Chandelier_01.bin" },
+      { "path": "Chandelier_01_2k.gltf", "sha256": "af5bb8c5edb9ba5596d8da7d22df0fc66008e12ba66871dda6a66f367c7a7569", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/Chandelier_01/Chandelier_01_2k.gltf" },
+      { "path": "textures/Chandelier_01_arm_2k.jpg", "sha256": "b83f156f94c0783654914857e3a8412085507004994ea54fbacb15057828996f", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_01/Chandelier_01_arm_2k.jpg" },
+      { "path": "textures/Chandelier_01_diff_2k.jpg", "sha256": "1b8ba5cc706bfe1408eca00dde40ad9b7212df3c74e29234984d5fad46333059", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_01/Chandelier_01_diff_2k.jpg" },
+      { "path": "textures/Chandelier_01_nor_gl_2k.jpg", "sha256": "307ecd4bc27d4581a35914d5c9a3e5c0cb68469b41c68a3a9495a99ee78cfa7e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_01/Chandelier_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "Chandelier_02": {
+    "title": "Chandelier 02",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/Chandelier_02",
+    "credit": "\"Chandelier 02\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Chandelier_02.bin", "sha256": "54190a815836aa2c9883c607372b37400ba8a6ef8449634973eeb370a511e4d9", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Chandelier_02/Chandelier_02.bin" },
+      { "path": "Chandelier_02_2k.gltf", "sha256": "bd636b34901e4936e17cbf946d8976561871f5f83f5a8e0682f57b023030518e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/Chandelier_02/Chandelier_02_2k.gltf" },
+      { "path": "textures/Chandelier_02_arm_2k.jpg", "sha256": "13898d606dc43d7b6703cd593ba1088da2364cd1d1e1f78e6bb4db8aa3298254", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_02/Chandelier_02_arm_2k.jpg" },
+      { "path": "textures/Chandelier_02_diff_2k.jpg", "sha256": "7a83854c9e24f35bc1af82d060978588fb297c52ed4d945f1653762e669fa427", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_02/Chandelier_02_diff_2k.jpg" },
+      { "path": "textures/Chandelier_02_nor_gl_2k.jpg", "sha256": "f95faad96fcf61de22a25393eda51294948897121ab1ee358774fef04be6c88a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_02/Chandelier_02_nor_gl_2k.jpg" }
+    ]
+  },
+  "Chandelier_03": {
+    "title": "Chandelier 03",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/Chandelier_03",
+    "credit": "\"Chandelier 03\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "Its glass is see-through: leave Chandelier_03_glass out.",
+    "files": [
+      { "path": "Chandelier_03.bin", "sha256": "b7085e20c530331e71a6934604f77ba90acef175e78b75a28ded775a28d1a26e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Chandelier_03/Chandelier_03.bin" },
+      { "path": "Chandelier_03_2k.gltf", "sha256": "e7ecba239abb263b016d2f8a297db905f903804de4a41801ec1cf6e49c07b823", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/Chandelier_03/Chandelier_03_2k.gltf" },
+      { "path": "textures/Chandelier_03_arm_2k.jpg", "sha256": "e5ee65cbcbee470d010a9c502f00dbcd04fddbf5c34cd4e47fc85a4f1f98505a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_03/Chandelier_03_arm_2k.jpg" },
+      { "path": "textures/Chandelier_03_diff_2k.jpg", "sha256": "694f9a7e2752a6586c1731e542eb3816702dd688cb8697814ed39cbee88ee1c2", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_03/Chandelier_03_diff_2k.jpg" },
+      { "path": "textures/Chandelier_03_nor_gl_2k.jpg", "sha256": "d3387a05afb75c61e18a415f0965d929ddbef89fd06553fa4ee268089c952161", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_03/Chandelier_03_nor_gl_2k.jpg" },
+      { "path": "textures/Chandelier_03_opacity_2k.jpg", "sha256": "4c523ff7ade337930b320e85ed15fa412332edba2eb836bba5c434dd9628a581", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Chandelier_03/Chandelier_03_opacity_2k.jpg" }
+    ]
+  },
+  "ClassicConsole_01": {
+    "title": "Classic Console 01",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/ClassicConsole_01",
+    "credit": "\"Classic Console 01\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "ClassicConsole_01.bin", "sha256": "f1781fbd65be7ea34a653ed1eaf06a47a4ee3e98dcc5a5627f5479019d87b025", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ClassicConsole_01/ClassicConsole_01.bin" },
+      { "path": "ClassicConsole_01_2k.gltf", "sha256": "194005edf7180769f4396f2554e368ae55e03c2dc78112ef0096b0b10cdbc820", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/ClassicConsole_01/ClassicConsole_01_2k.gltf" },
+      { "path": "textures/ClassicConsole_01_arm_2k.jpg", "sha256": "5ad3f740a2bf95899eec12bfcfe9cd8f739144c9482683fc814891c9bbe9e232", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ClassicConsole_01/ClassicConsole_01_arm_2k.jpg" },
+      { "path": "textures/ClassicConsole_01_diff_2k.jpg", "sha256": "548b90db93f916dcabfe68af6297ca61208e34d476008541ec42a0db1fdcaa0c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ClassicConsole_01/ClassicConsole_01_diff_2k.jpg" },
+      { "path": "textures/ClassicConsole_01_nor_gl_2k.jpg", "sha256": "663d0f8009f4f2ca29e62f0f561525945677bcd1e430780a6f11460824ea8fcf", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ClassicConsole_01/ClassicConsole_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "cma_1915.79.1": {
+    "title": "Venus tells Aeneas and his friend Achates to go to Carthage",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.1",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Venus tells Aeneas and his friend Achates to go to Carthage, 1679. The Cleveland Museum of Art, 1915.79.1. https://clevelandart.org/art/1915.79.1",
+    "files": [
+      { "path": "1915.79.1.jpg", "sha256": "6f0b9aeed614564afdd39a745a25f280531913e40ffc6ea45817614d310710a6", "url": "https://openaccess-cdn.clevelandart.org/1915.79.1/1915.79.1_print.jpg" }
+    ]
+  },
+  "cma_1915.79.2": {
+    "title": "Cupid disguised as Aeneas's son, presents gifts to Dido",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.2",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Cupid disguised as Aeneas's son, presents gifts to Dido, 1679. The Cleveland Museum of Art, 1915.79.2. https://clevelandart.org/art/1915.79.2",
+    "files": [
+      { "path": "1915.79.2.jpg", "sha256": "7302a96a43d62b4bc5a7e64b7a6d8ced95a15fd8a0533aa05bc5b03c555570a2", "url": "https://openaccess-cdn.clevelandart.org/1915.79.2/1915.79.2_print.jpg" }
+    ]
+  },
+  "cma_1915.79.3": {
+    "title": "Dido Sacrifices to Juno, the Goddess of Marriage",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.3",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Dido Sacrifices to Juno, the Goddess of Marriage, 1679. The Cleveland Museum of Art, 1915.79.3. https://clevelandart.org/art/1915.79.3",
+    "files": [
+      { "path": "1915.79.3.jpg", "sha256": "1f0f736b282803b047039b62f972f8b0e8a4c1830c0e0a8489e9511662924f0c", "url": "https://openaccess-cdn.clevelandart.org/1915.79.3/1915.79.3_print.jpg" }
+    ]
+  },
+  "cma_1915.79.4": {
+    "title": "Dido shows Aeneas the plans for the fortifications of Carthage",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.4",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Dido shows Aeneas the plans for the fortifications of Carthage, 1679. The Cleveland Museum of Art, 1915.79.4. https://clevelandart.org/art/1915.79.4",
+    "files": [
+      { "path": "1915.79.4.jpg", "sha256": "6b1f9aa2974889c585b2d0285eebaaa3ef3db59b9f3b2ebcb187403adfe79d66", "url": "https://openaccess-cdn.clevelandart.org/1915.79.4/1915.79.4_print.jpg" }
+    ]
+  },
+  "cma_1915.79.5": {
+    "title": "Dido and Aeneas seek shelter from a storm",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.5",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Dido and Aeneas seek shelter from a storm, 1679. The Cleveland Museum of Art, 1915.79.5. https://clevelandart.org/art/1915.79.5",
+    "files": [
+      { "path": "1915.79.5.jpg", "sha256": "a019dafb4180495e6a9e37a6d7cb8d8ff3acaf717b4a2e6220930c2bd0a879d3", "url": "https://openaccess-cdn.clevelandart.org/1915.79.5/1915.79.5_print.jpg" }
+    ]
+  },
+  "cma_1915.79.6": {
+    "title": "Mercury tells Aeneas to Leave Carthage",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.6",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Mercury tells Aeneas to Leave Carthage, 1679. The Cleveland Museum of Art, 1915.79.6. https://clevelandart.org/art/1915.79.6",
+    "files": [
+      { "path": "1915.79.6.jpg", "sha256": "6d6e8e37f0bfa9e1b9a48b19a357e94b66ba49428b62b51062154537f1d7930d", "url": "https://openaccess-cdn.clevelandart.org/1915.79.6/1915.79.6_print.jpg" }
+    ]
+  },
+  "cma_1915.79.7": {
+    "title": "Aeneas says Farewell to Dido",
+    "author": "Giovanni Francesco Romanelli and Michael Wauters",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1915.79.7",
+    "credit": "Giovanni Francesco Romanelli and Michael Wauters. Aeneas says Farewell to Dido, 1679. The Cleveland Museum of Art, 1915.79.7. https://clevelandart.org/art/1915.79.7",
+    "files": [
+      { "path": "1915.79.7.jpg", "sha256": "b8665ad2f24f1bc768f4f0b10de24bdc177f893bbd1dd75859f819eaa40aaa63", "url": "https://openaccess-cdn.clevelandart.org/1915.79.7/1915.79.7_print.jpg" }
+    ]
+  },
+  "cma_1919.1": {
+    "title": "Pair of Stained Glass Panels with Male and Female Donor",
+    "author": "Unknown maker, France",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1919.1",
+    "credit": "Unknown maker, France. Pair of Stained Glass Panels with Male and Female Donor, c. 1480. The Cleveland Museum of Art, 1919.1. https://clevelandart.org/art/1919.1",
+    "files": [
+      { "path": "1919.1.jpg", "sha256": "311a74cce68a7cad853d251f87027524c6806b56c77ee756a03b7c3e25594228", "url": "https://openaccess-cdn.clevelandart.org/1919.1/1919.1_print.jpg" }
+    ]
+  },
+  "cma_1919.1.1": {
+    "title": "Stained Glass Panel with Male Donor",
+    "author": "Unknown maker, France",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1919.1.1",
+    "credit": "Unknown maker, France. Stained Glass Panel with Male Donor, c. 1480. The Cleveland Museum of Art, 1919.1.1. https://clevelandart.org/art/1919.1.1",
+    "files": [
+      { "path": "1919.1.1.jpg", "sha256": "7c3d63d4a1801fe1a8f00be63688be44997623b3e9d4f9458be4345da679dce4", "url": "https://openaccess-cdn.clevelandart.org/1919.1.1/1919.1.1_print.jpg" }
+    ]
+  },
+  "cma_1919.1.2": {
+    "title": "Stained Glass Panel with Female Donor",
+    "author": "Unknown maker, France",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1919.1.2",
+    "credit": "Unknown maker, France. Stained Glass Panel with Female Donor, c. 1480. The Cleveland Museum of Art, 1919.1.2. https://clevelandart.org/art/1919.1.2",
+    "files": [
+      { "path": "1919.1.2.jpg", "sha256": "b843db99a06439aa567b1e0c4853787610b7625ecab3ab15ca0758d95ad801b1", "url": "https://openaccess-cdn.clevelandart.org/1919.1.2/1919.1.2_print.jpg" }
+    ]
+  },
+  "cma_1960.176.1": {
+    "title": "The Triumph of Eternity (from Chateau de Chaumont set)",
+    "author": "Unknown maker, France",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1960.176.1",
+    "credit": "Unknown maker, France. The Triumph of Eternity (from Chateau de Chaumont set), 1512-15. The Cleveland Museum of Art, 1960.176.1. https://clevelandart.org/art/1960.176.1",
+    "files": [
+      { "path": "1960.176.1.jpg", "sha256": "82721a9fba88082a86c9635be7a2448450ca89ed46eb2478e785e0efacac0466", "url": "https://openaccess-cdn.clevelandart.org/1960.176.1/1960.176.1_print.jpg" }
+    ]
+  },
+  "cma_1960.176.2": {
+    "title": "Youth (from Chateau de Chaumont set)",
+    "author": "Unknown maker, France",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1960.176.2",
+    "credit": "Unknown maker, France. Youth (from Chateau de Chaumont set), 1512-15. The Cleveland Museum of Art, 1960.176.2. https://clevelandart.org/art/1960.176.2",
+    "files": [
+      { "path": "1960.176.2.jpg", "sha256": "1ed03674c4776263352c695277d95de087a4b911b3d0e72ec6b8587675b02732", "url": "https://openaccess-cdn.clevelandart.org/1960.176.2/1960.176.2_print.jpg" }
+    ]
+  },
+  "cma_1968.188.1": {
+    "title": "The Judgment of Solomon",
+    "author": "Dirk Vellert",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1968.188.1",
+    "credit": "Dirk Vellert. The Judgment of Solomon, c. 1530. The Cleveland Museum of Art, 1968.188.1. https://clevelandart.org/art/1968.188.1",
+    "files": [
+      { "path": "1968.188.1.jpg", "sha256": "6243686a2a38bb4268703e1dbdabfc5906a95c7d92ae5599d428a11fc254a54d", "url": "https://openaccess-cdn.clevelandart.org/1968.188.1/1968.188.1_print.jpg" }
+    ]
+  },
+  "cma_1968.188.2": {
+    "title": "Esther before Ahasuerus",
+    "author": "Dirk Vellert",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1968.188.2",
+    "credit": "Dirk Vellert. Esther before Ahasuerus, c. 1530. The Cleveland Museum of Art, 1968.188.2. https://clevelandart.org/art/1968.188.2",
+    "files": [
+      { "path": "1968.188.2.jpg", "sha256": "2fc0dd0af8f0a2407b40114bd747074a74fbe31e3db11d95b42352be087ec2fa", "url": "https://openaccess-cdn.clevelandart.org/1968.188.2/1968.188.2_print.jpg" }
+    ]
+  },
+  "cma_1974.39": {
+    "title": "Interior of the Pantheon, Rome",
+    "author": "Giovanni Paolo Panini",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1974.39",
+    "credit": "Giovanni Paolo Panini. Interior of the Pantheon, Rome, 1747. The Cleveland Museum of Art, 1974.39. https://clevelandart.org/art/1974.39",
+    "files": [
+      { "path": "1974.39.jpg", "sha256": "3569aec917b11b49a054614e7976dc758698e32ffc97606a1b9824008cfc6e3c", "url": "https://openaccess-cdn.clevelandart.org/1974.39/1974.39_print.jpg" }
+    ]
+  },
+  "cma_1977.89": {
+    "title": "Stained Glass Panel with Aconite Leaves",
+    "author": "Unknown maker",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1977.89",
+    "credit": "Unknown maker. Stained Glass Panel with Aconite Leaves, c. 1275-1300. The Cleveland Museum of Art, 1977.89. https://clevelandart.org/art/1977.89",
+    "files": [
+      { "path": "1977.89.jpg", "sha256": "b0d32790ce716f3e216de7055a5123305a03637207e94dede03aeca04c82d4d3", "url": "https://openaccess-cdn.clevelandart.org/1977.89/1977.89_print.jpg" }
+    ]
+  },
+  "cma_1979.55": {
+    "title": "The Fountain of Venus",
+    "author": "François Boucher",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1979.55",
+    "credit": "François Boucher. The Fountain of Venus, 1756. The Cleveland Museum of Art, 1979.55. https://clevelandart.org/art/1979.55",
+    "files": [
+      { "path": "1979.55.jpg", "sha256": "86576335f4f3ab4ed9dfd26f198c969e4883c96119e361220313ded721913329", "url": "https://openaccess-cdn.clevelandart.org/1979.55/1979.55_print.jpg" }
+    ]
+  },
+  "cma_1981.13": {
+    "title": "Ruins of an Ancient City",
+    "author": "John Martin",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1981.13",
+    "credit": "John Martin. Ruins of an Ancient City, c. 1810-20. The Cleveland Museum of Art, 1981.13. https://clevelandart.org/art/1981.13",
+    "files": [
+      { "path": "1981.13.jpg", "sha256": "235c3a5a455435f80bca2ba143d9eee275176030c9b729d21730360f175e7b5c", "url": "https://openaccess-cdn.clevelandart.org/1981.13/1981.13_print.jpg" }
+    ]
+  },
+  "cma_1987.65": {
+    "title": "Mosaic of Tigress and Cubs",
+    "author": "Unknown maker, Eastern Roman Empire",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/1987.65",
+    "credit": "Unknown maker, Eastern Roman Empire. Mosaic of Tigress and Cubs, 300s. The Cleveland Museum of Art, 1987.65. https://clevelandart.org/art/1987.65",
+    "files": [
+      { "path": "1987.65.jpg", "sha256": "ae1e9aaefed9a7754e179d6eb9544a13cb92ed477b7b8cf8515580deebbe115c", "url": "https://openaccess-cdn.clevelandart.org/1987.65/1987.65_print.jpg" }
+    ]
+  },
+  "cma_2003.6.1": {
+    "title": "Polyhymnia, Muse of Eloquence",
+    "author": "Charles Meynier",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2003.6.1",
+    "credit": "Charles Meynier. Polyhymnia, Muse of Eloquence, 1798-1800. The Cleveland Museum of Art, 2003.6.1. https://clevelandart.org/art/2003.6.1",
+    "files": [
+      { "path": "2003.6.1.jpg", "sha256": "4f3a410c1342d1db5f35fc357890146da12bc7d78fb5f0b81ce3741a652bc128", "url": "https://openaccess-cdn.clevelandart.org/2003.6.1/2003.6.1_print.jpg" }
+    ]
+  },
+  "cma_2003.6.2": {
+    "title": "Erato, Muse of Lyrical Poetry",
+    "author": "Charles Meynier",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2003.6.2",
+    "credit": "Charles Meynier. Erato, Muse of Lyrical Poetry, 1798-1800. The Cleveland Museum of Art, 2003.6.2. https://clevelandart.org/art/2003.6.2",
+    "files": [
+      { "path": "2003.6.2.jpg", "sha256": "3affa2935cdb3a1e237a4c5be89e1e6c03e4a5fc17c9786c952abf5a0b9ea577", "url": "https://openaccess-cdn.clevelandart.org/2003.6.2/2003.6.2_print.jpg" }
+    ]
+  },
+  "cma_2003.6.3": {
+    "title": "Apollo, God of Light, Eloquence, Poetry, and the Fine Arts with Urania, Muse of Astronomy",
+    "author": "Charles Meynier",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2003.6.3",
+    "credit": "Charles Meynier. Apollo, God of Light, Eloquence, Poetry, and the Fine Arts with Urania, Muse of Astronomy, 1798-1800. The Cleveland Museum of Art, 2003.6.3. https://clevelandart.org/art/2003.6.3",
+    "files": [
+      { "path": "2003.6.3.jpg", "sha256": "a48cc7d574c0c811b04bad329c5009ba6024c4e60480257b57e2882890afa690", "url": "https://openaccess-cdn.clevelandart.org/2003.6.3/2003.6.3_print.jpg" }
+    ]
+  },
+  "cma_2003.6.4": {
+    "title": "Calliope, Muse of Epic Poetry",
+    "author": "Charles Meynier",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2003.6.4",
+    "credit": "Charles Meynier. Calliope, Muse of Epic Poetry, 1798-1800. The Cleveland Museum of Art, 2003.6.4. https://clevelandart.org/art/2003.6.4",
+    "files": [
+      { "path": "2003.6.4.jpg", "sha256": "7cccfec9f03d6559b4f0422afcbac9f80b35252ec36a203ebc1381f7935d9957", "url": "https://openaccess-cdn.clevelandart.org/2003.6.4/2003.6.4_print.jpg" }
+    ]
+  },
+  "cma_2003.6.5": {
+    "title": "Clio, Muse of History",
+    "author": "Charles Meynier",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2003.6.5",
+    "credit": "Charles Meynier. Clio, Muse of History, 1798-1800. The Cleveland Museum of Art, 2003.6.5. https://clevelandart.org/art/2003.6.5",
+    "files": [
+      { "path": "2003.6.5.jpg", "sha256": "36ce8e364355d32a5f89b4f90570443d4cf0584998846f47eeeca352116274db", "url": "https://openaccess-cdn.clevelandart.org/2003.6.5/2003.6.5_print.jpg" }
+    ]
+  },
+  "cma_2024.171": {
+    "title": "Two Windows Depicting the Annunciation and Adoration of the Magi",
+    "author": "Unknown maker, Austria",
+    "licence": "CC0-1.0",
+    "page": "https://clevelandart.org/art/2024.171",
+    "credit": "Unknown maker, Austria. Two Windows Depicting the Annunciation and Adoration of the Magi, c. 1410-20. The Cleveland Museum of Art, 2024.171. https://clevelandart.org/art/2024.171",
+    "files": [
+      { "path": "2024.171.jpg", "sha256": "a1364bacf6d3ee21ace42c3da58738923e5e2b995cfbf6c6e1fc8d1fbc7958eb", "url": "https://openaccess-cdn.clevelandart.org/2024.171/2024.171_print.jpg" }
+    ]
+  },
+  "dark_paneled_wood": {
+    "title": "Dark Paneled Wood",
+    "author": "Dimitrios Savva",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/dark_paneled_wood",
+    "credit": "\"Dark Paneled Wood\" by Dimitrios Savva, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "dark_paneled_wood_ao_2k.jpg", "sha256": "6375c16da309a63943c2f7203c59addd8ebf7b3cea81c651a0e4adb2ff040582", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_ao_2k.jpg" },
+      { "path": "dark_paneled_wood_diff_2k.jpg", "sha256": "02279c4207c9534caa2b9112b90f33670df5adf8807ca437fca7ddfe3ab9c1d0", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_diff_2k.jpg" },
+      { "path": "dark_paneled_wood_disp_2k.jpg", "sha256": "1d4e2a60cede69ccd12e1a042cc9342693053d3a5191fee1f9ea8171af8fbba1", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_disp_2k.jpg" },
+      { "path": "dark_paneled_wood_nor_dx_2k.jpg", "sha256": "c0bae317afa81754f8d405d4124f9bbd74e9c3925218db8313c9f2324bce0210", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_nor_dx_2k.jpg" },
+      { "path": "dark_paneled_wood_rough_2k.jpg", "sha256": "f94c9b62f0272114f74895d12b8c3000e64f6121944c08c219a83a4940f27e5e", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_rough_2k.jpg" }
+    ]
+  },
+  "DurerNorthern": {
+    "title": "The Northern Celestial Hemisphere",
+    "author": "Albrecht Dürer",
+    "licence": "CC0-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Northern_Celestial_Hemisphere,_1515,_NGA_43181.jpg",
+    "credit": "Albrecht Dürer, 1515, National Gallery of Art, Washington, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "durer-north.jpg", "sha256": "47a8c4fd134ee3ba4b6a543c47cf3c86eb3ab6549e60531412f4906f8a1fa7c6" }
+    ]
+  },
+  "DurerSouthern": {
+    "title": "The Southern Celestial Hemisphere",
+    "author": "Albrecht Dürer",
+    "licence": "CC0-1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Southern_Celestial_Hemisphere,_1515,_NGA_43182.jpg",
+    "credit": "Albrecht Dürer, 1515, National Gallery of Art, Washington, via Wikimedia Commons",
+    "manual": "the site turns away programs that do not say who runs them",
+    "files": [
+      { "path": "durer-south.jpg", "sha256": "9817a1b60d7b622245c064a3dc2c7f896db44292aa6f5f49cc16117032707fdd" }
+    ]
+  },
+  "EsoMilkyWay": {
+    "title": "The Milky Way panorama",
+    "author": "ESO/S. Brunier",
+    "licence": "CC-BY-4.0",
+    "page": "https://www.eso.org/public/images/eso0932a/",
+    "credit": "ESO/S. Brunier",
+    "note": "The credit is an obligation, visible to all users and unaltered: also on the page of the mod.",
+    "files": [
+      { "path": "eso0932a.jpg", "sha256": "60400c92c54b7c1bd12299c69e83b16e5b6256e7dabacc478c021758ecd28179", "url": "https://cdn.eso.org/images/large/eso0932a.jpg" }
+    ]
+  },
+  "Fabric026": {
+    "title": "Fabric 026",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Fabric026",
+    "credit": "Created using Fabric 026 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Fabric026_2K-JPG.zip",
+    "files": [
+      { "path": "Fabric026_2K-JPG_Color.jpg", "sha256": "009ce652bd2c438ebb1431de3f442bf6633cec66516687371a3ef6f692a67e82" },
+      { "path": "Fabric026_2K-JPG_NormalDX.jpg", "sha256": "0c5f6eda49f198b5f33880ea8ed2ed35b0a9f7980729adcd48bc2d8b9b876fe8" },
+      { "path": "Fabric026_2K-JPG_Roughness.jpg", "sha256": "a1194870a117f6c719ffdbb5745bbd1bc8afd3ff96700e121a893d63782aa378" },
+      { "path": "Fabric026_2K-JPG_Displacement.jpg", "sha256": "33566c650f8c0784dbcf38c676eb47a6d86bfb7b108607ec12e2da563651070c" }
+    ]
+  },
+  "fancy_picture_frame_02": {
+    "title": "Fancy Picture Frame 02",
+    "author": "Rico Cilliers and Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/fancy_picture_frame_02",
+    "credit": "\"Fancy Picture Frame 02\" by Rico Cilliers and Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The frame only: the rights on the painting of its canvas cannot be checked. Leave fancy_picture_frame_02_canvas out.",
+    "files": [
+      { "path": "fancy_picture_frame_02.bin", "sha256": "cc94201d75e5934dce90f3adfe7ab19e63f163bd22e22bf8e594ca8f29ef459e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fancy_picture_frame_02/fancy_picture_frame_02.bin" },
+      { "path": "fancy_picture_frame_02_2k.gltf", "sha256": "2e365c648d78755442ed0673cd4dc648a03ebb0584da882214ecbced09c8d9f2", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/fancy_picture_frame_02/fancy_picture_frame_02_2k.gltf" },
+      { "path": "textures/fancy_picture_frame_02_diff_2k.jpg", "sha256": "baf519889eecd41336174a9a656d15bd65db6e5c4418ad46a8a7496a04cbb3bf", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fancy_picture_frame_02/fancy_picture_frame_02_diff_2k.jpg" },
+      { "path": "textures/fancy_picture_frame_02_nor_gl_2k.jpg", "sha256": "df5f0ca03df47437eb6cb9efefe9228326c507613bcdf005862ce09c6471f0e6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fancy_picture_frame_02/fancy_picture_frame_02_nor_gl_2k.jpg" },
+      { "path": "textures/fancy_picture_frame_02_rough_2k.jpg", "sha256": "b7a2bb39756e45c969ba06148fcede64dd7be76b7a0fde64a312b2f2963fe8c2", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fancy_picture_frame_02/fancy_picture_frame_02_rough_2k.jpg" }
+    ]
+  },
+  "gothic_statue": {
+    "title": "Gothic Statue",
+    "author": "Benny Weimer",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/gothic_statue",
+    "credit": "\"Gothic Statue\" by Benny Weimer, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "gothic_statue.bin", "sha256": "8608701ecff6b56e9fd9cddd130541f831ff8131a7758d54e7964af3d0152b9c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/gothic_statue/gothic_statue.bin" },
+      { "path": "gothic_statue_2k.gltf", "sha256": "589beb2aea6ab11eb3016f95f273acfabe1fdf436d3c6c5a7ad08662c937db75", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/gothic_statue/gothic_statue_2k.gltf" },
+      { "path": "textures/gothic_statue_arm_2k.jpg", "sha256": "82e9c16943259aef27bef8f59a5bf296d645ba5e5c95248cc445c95e69845c4e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_statue/gothic_statue_arm_2k.jpg" },
+      { "path": "textures/gothic_statue_diff_2k.jpg", "sha256": "afdc45a14314f4f51e690e974d7ac5918f8509e50da3df2b8aef2b7020b3b959", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_statue/gothic_statue_diff_2k.jpg" },
+      { "path": "textures/gothic_statue_nor_gl_2k.jpg", "sha256": "e9f75e0ad1c472b439a4cd66f64b3a1d917c01c718fe1ac8ccb24bf839bac41a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_statue/gothic_statue_nor_gl_2k.jpg" }
+    ]
+  },
+  "GothicLikeStructures": {
+    "title": "Gothic-Like Structures",
+    "author": "loafbrr",
+    "licence": "CC0-1.0",
+    "page": "https://loafbrr.itch.io/gothic-like-structures",
+    "credit": "Gothic-Like Structures by loafbrr (CC0)",
+    "manual": "the site gives no direct link",
+    "files": [
+      { "path": "GothicLikeStructures.glb", "sha256": "e0a6cfd7ac660c2398c09c47918ed737aa8cdc8e80d8d6cb0f46b0ad16a92822" }
+    ]
+  },
+  "horse_statue_01": {
+    "title": "Horse Statue 01",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/horse_statue_01",
+    "credit": "\"Horse Statue 01\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "horse_statue_01.bin", "sha256": "5099dc5709aa5935031c1e9121e590ba3b0c09f58eef64bcbe390bb46c1aa8f4", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/horse_statue_01/horse_statue_01.bin" },
+      { "path": "horse_statue_01_2k.gltf", "sha256": "15e7bc37722474df74ef0a442134332e626739b444fdaede134d4bbbf3a004d8", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/horse_statue_01/horse_statue_01_2k.gltf" },
+      { "path": "textures/horse_statue_01_arm_2k.jpg", "sha256": "7687d1ac37b703538c5803e1190e8d145f44938779a537f5edba0c4de2cdc920", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_statue_01/horse_statue_01_arm_2k.jpg" },
+      { "path": "textures/horse_statue_01_diff_2k.jpg", "sha256": "efbc5a1994f3bcf5774c1674f12c33c6b8c9e41dc0770484bf4a3a9f6976ea37", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_statue_01/horse_statue_01_diff_2k.jpg" },
+      { "path": "textures/horse_statue_01_nor_gl_2k.jpg", "sha256": "bc0c960fb7ea27e8fae35823e02a222c4849c8c9730fc7fef812971d9e6e6d55", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_statue_01/horse_statue_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "kite_shield": {
+    "title": "Kite Shield",
+    "author": "Ulan Cabanilla",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/kite_shield",
+    "credit": "\"Kite Shield\" by Ulan Cabanilla, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "kite_shield.bin", "sha256": "5f936bc82f628fe243b062f2a240ea11549995fbf24d1c1055bdc29292cf96a9" },
+      { "path": "kite_shield_2k.gltf", "sha256": "4cc294048d3298980b7fa304e1b077ab98e1cdf43d63a3d108f43c08cb667f5d" },
+      { "path": "textures/kite_shield_body_arm_2k.jpg", "sha256": "94b45a686f39cca31fa6c2e00b3900a6d9773038709f5f838c65f81662b2bb24" },
+      { "path": "textures/kite_shield_body_diff_2k.jpg", "sha256": "44698b744d9c322f97c97d76c2870e26ad916d54fe7651226567957df86dbe06" },
+      { "path": "textures/kite_shield_body_nor_gl_2k.jpg", "sha256": "bf1d855ae78e93249dd9a985ad1b542e908f91ccec7fcde23f292c17a7c193ce" },
+      { "path": "textures/kite_shield_clamps_trim_arm_2k.jpg", "sha256": "ef7267a8eda652f58f8549981d1b1f1bcfc38e83fac062a679d48a7120be7f16" },
+      { "path": "textures/kite_shield_clamps_trim_diff_2k.jpg", "sha256": "b5ddcb4d88cfc52cfba99eb35aa16f8e9bae98207646b38163f701ca4c2e0bc2" },
+      { "path": "textures/kite_shield_clamps_trim_nor_gl_2k.jpg", "sha256": "8a67f02d7470744edf40ca864a78b282c2d53b2f582b97e7086c40e190986e6e" }
+    ]
+  },
+  "Lantern": {
+    "title": "Lantern",
+    "author": "Microsoft",
+    "licence": "CC0-1.0",
+    "page": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern",
+    "credit": "Lantern by Microsoft, Khronos glTF Sample Assets (CC0)",
+    "files": [
+      { "path": "Lantern.glb", "sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1", "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb" }
+    ]
+  },
+  "lantern_chandelier_01": {
+    "title": "Lantern Chandelier 01",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/lantern_chandelier_01",
+    "credit": "\"Lantern Chandelier 01\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "Its glass is see-through: leave lantern_chandelier_01_glass out. Not looked at for lettering.",
+    "files": [
+      { "path": "lantern_chandelier_01.bin", "sha256": "2431ab40b0c336600ba58c3144b6cb257370245a5096938363aa4b796aaa5cee" },
+      { "path": "lantern_chandelier_01_2k.gltf", "sha256": "d83a359f4182b83b37e93511b3c147576f4e78452e9cc7081a98f9542d81ba21" },
+      { "path": "textures/lantern_chandelier_01_arm_2k.jpg", "sha256": "52a2acce1fe57028ad872e0971178fd1ccce752ca42f6c096ceadd07b8f3f329" },
+      { "path": "textures/lantern_chandelier_01_diff_2k.jpg", "sha256": "536ba05a51ba5f2ba8aecdfd7ff91b72089e4ca7a1b098a0a769d2e8d5340fb3" },
+      { "path": "textures/lantern_chandelier_01_glass_alpha_2k.jpg", "sha256": "3565ff818483f8d828db2db49fb90c8cfe8614f6f059299fbfbaa4b13d5e27b1" },
+      { "path": "textures/lantern_chandelier_01_glass_arm_2k.jpg", "sha256": "36b8d312e806490b4e5bdbba250bfc675bfdf0e508771b19d3b278e93b6d93c9" },
+      { "path": "textures/lantern_chandelier_01_glass_diff_2k.jpg", "sha256": "bd78a4e30768391ab5d21d11496e4db291db71ca37b221b1b19631b6e30d736e" },
+      { "path": "textures/lantern_chandelier_01_glass_nor_gl_2k.jpg", "sha256": "518b3c954ec13f1fdd6b675774277a917f84de3c2e1d798864f9c8fba61e674b" },
+      { "path": "textures/lantern_chandelier_01_nor_gl_2k.jpg", "sha256": "b9fa279cdc42f74b30d6f17463f3d1aad7edfda54d4be9a1a4019f6e86d8c243" }
+    ]
+  },
+  "large_castle_door": {
+    "title": "Large Castle Door",
+    "author": "Tina",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/large_castle_door",
+    "credit": "\"Large Castle Door\" by Tina, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "large_castle_door.bin", "sha256": "7db2eb9d2b81207a30c849ba5de0f2c25085add88e437bc69764ce792758ff76", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/large_castle_door/large_castle_door.bin" },
+      { "path": "large_castle_door_2k.gltf", "sha256": "c9622dd67a5f58c821eee2817c719c04c0eb595d01b121da503a3afdf9b5b4d9", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/large_castle_door/large_castle_door_2k.gltf" },
+      { "path": "textures/large_castle_door_arm_2k.jpg", "sha256": "038a66752c095bf4bf5f4b24849cf4bd1ae58ac4718edda37b7ee1fbfd1a33bc", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_castle_door/large_castle_door_arm_2k.jpg" },
+      { "path": "textures/large_castle_door_diff_2k.jpg", "sha256": "ca2d7cc8071fd7c57ddbd4b71892bbfa775e0d6cc9b65e70f7eda0398f707302", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_castle_door/large_castle_door_diff_2k.jpg" },
+      { "path": "textures/large_castle_door_nor_gl_2k.jpg", "sha256": "333e55f9fccdf8778c8aa94d1d8d296ce8bce50c8055e6f385545dac1e622fbd", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_castle_door/large_castle_door_nor_gl_2k.jpg" }
+    ]
+  },
+  "large_iron_gate": {
+    "title": "Large Iron Gate",
+    "author": "Josh Dean",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/large_iron_gate",
+    "credit": "\"Large Iron Gate\" by Josh Dean, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "large_iron_gate.bin", "sha256": "973f9f7b7e968a5b22bcf07aac03312af5b74bac125750c887934ee30d986c8f", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/large_iron_gate/large_iron_gate.bin" },
+      { "path": "large_iron_gate_2k.gltf", "sha256": "a9058e591152941fab38f9951964526e2e263b0c7a1ab992462ab0c56e5bbe8c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/large_iron_gate/large_iron_gate_2k.gltf" },
+      { "path": "textures/large_iron_gate_arm_2k.jpg", "sha256": "bcb48c54914ec87e0d3358d758e9c4ad7cb7e10f6851910de4b39b508fbb894b", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_iron_gate/large_iron_gate_arm_2k.jpg" },
+      { "path": "textures/large_iron_gate_diff_2k.jpg", "sha256": "0847dc0f2c7dd84bb4fed6b546cd34790899a59c4cb1e59102c0f174eef5e6a6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_iron_gate/large_iron_gate_diff_2k.jpg" },
+      { "path": "textures/large_iron_gate_nor_gl_2k.jpg", "sha256": "6c033e1c6e42d60dc8754b85d9ecd8cccda70b412fa1112fc8a2cbf79c36bd21", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_iron_gate/large_iron_gate_nor_gl_2k.jpg" }
+    ]
+  },
+  "Lava002": {
+    "title": "Lava 002",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Lava002",
+    "credit": "Created using Lava 002 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Lava002_2K-JPG.zip",
+    "files": [
+      { "path": "Lava002_2K-JPG_Color.jpg", "sha256": "e641cc983c77301972931efee28aca4a1345b83046cde91c04476ab416999ae5" },
+      { "path": "Lava002_2K-JPG_NormalDX.jpg", "sha256": "5a5e5956cd33526eeae92eac0d30f00666f5e5816edde629e387538d7bac193f" },
+      { "path": "Lava002_2K-JPG_Roughness.jpg", "sha256": "2ed8ddc86f23aa2c4b65e54f086104bfc092d5768d98adb7270b9fb527413373" },
+      { "path": "Lava002_2K-JPG_Emission.jpg", "sha256": "d062c7531e3dea758f821825bc83aec3890841727f0540e36b8bf917047ffd63" },
+      { "path": "Lava002_2K-JPG_Displacement.jpg", "sha256": "af1a7f6fb252a2c2d07eda440a30dd0e33f79807f8c1485b9cbbf014563f44e3" }
+    ]
+  },
+  "LeafSet029": {
+    "title": "Leaf Set 029",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/LeafSet029",
+    "credit": "Created using Leaf Set 029 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=LeafSet029_2K-JPG.zip",
+    "files": [
+      { "path": "LeafSet029_2K-JPG_Color.jpg", "sha256": "82c395cbc804913017cb6793d9020e42d27f065ce15498c1bb559a83b890d3e4" },
+      { "path": "LeafSet029_2K-JPG_NormalDX.jpg", "sha256": "6d5de140c688f953d1b894a94eb6340b2c98874db1640f312ad06c6395259cc4" },
+      { "path": "LeafSet029_2K-JPG_Roughness.jpg", "sha256": "80b8d3385e2d09635386deece94d4bfbdccec7c5790b3fd39949f7a417a29343" },
+      { "path": "LeafSet029_2K-JPG_Opacity.jpg", "sha256": "87dad1e68b0e05773304814e90ae18e3412087abd70e381c9d0428da6ae7b775" },
+      { "path": "LeafSet029_2K-JPG_Displacement.jpg", "sha256": "9c2f83ff8c9445fd9b111871b2d383ed09e70921112b5d962961dfe865f62d03" }
+    ]
+  },
+  "Leather033B": {
+    "title": "Leather 033 B",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Leather033B",
+    "credit": "Created using Leather 033 B from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Leather033B_2K-JPG.zip",
+    "files": [
+      { "path": "Leather033B_2K-JPG_Color.jpg", "sha256": "197388a385119e7f2b23b2fe4a4a47a10be549d81d1ed91dc251e0ab2460b60b" },
+      { "path": "Leather033B_2K-JPG_NormalDX.jpg", "sha256": "ff9a9634652cb6bfbb1dab76dfba5f9b9e90ee77c50412b7599b576726d4608e" },
+      { "path": "Leather033B_2K-JPG_Roughness.jpg", "sha256": "0f533c072aef1632e8a988e401a6d4c0c061294f65697d80ae784220163480a6" },
+      { "path": "Leather033B_2K-JPG_Displacement.jpg", "sha256": "1a16364709963099c121558bc0aa9ed6a3e439f904660aecc3be1038e0543261" }
+    ]
+  },
+  "lion_head": {
+    "title": "Lion Head",
+    "author": "Tina",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/lion_head",
+    "credit": "\"Lion Head\" by Tina, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "lion_head.bin", "sha256": "5ed0d6324198711ad30e506789f25e570ee82babbd74f1f09abe459e3c0f9ca3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/lion_head/lion_head.bin" },
+      { "path": "lion_head_2k.gltf", "sha256": "7f52d4dc54bef3cda05bb28a1cde94de83251c843427eb7fae951e6d1de39344", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/lion_head/lion_head_2k.gltf" },
+      { "path": "textures/lion_head_arm_2k.jpg", "sha256": "c3a393db6e5de10da0d0e3d62273bfe0cc0d8548e838dfdfa4b5542091de2a77", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lion_head/lion_head_arm_2k.jpg" },
+      { "path": "textures/lion_head_diff_2k.jpg", "sha256": "82ef83c57f1fec398a335041420de47d194ab6ac572c5e7b085ff0ebf2421903", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lion_head/lion_head_diff_2k.jpg" },
+      { "path": "textures/lion_head_nor_gl_2k.jpg", "sha256": "1f4b9dbff129564ee81223559b727c1e95abc2526f692e7fca523fa58eebd367", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lion_head/lion_head_nor_gl_2k.jpg" }
+    ]
+  },
+  "ManholeCover011": {
+    "title": "Manhole Cover 011",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/ManholeCover011",
+    "credit": "Created using Manhole Cover 011 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=ManholeCover011_2K-JPG.zip",
+    "note": "Not looked at for lettering.",
+    "files": [
+      { "path": "ManholeCover011_2K-JPG_Color.jpg", "sha256": "954fb6d306cdf69ed1802709ee307b38f3bfb30f4ef0bb3dffe7043d87e7184e" },
+      { "path": "ManholeCover011_2K-JPG_NormalDX.jpg", "sha256": "3b43eff2d58f2d848f3d4129b577936c63f2929193c4ea777a3aef832fecfa8b" },
+      { "path": "ManholeCover011_2K-JPG_Roughness.jpg", "sha256": "f5a1867963059abd407bb9b4bac11a5edf3553f35d1341fa713f8af7626bc36e" },
+      { "path": "ManholeCover011_2K-JPG_Metalness.jpg", "sha256": "36f039023512c5752445935edaab646a444cecdf7716af2c527204a8d960775b" },
+      { "path": "ManholeCover011_2K-JPG_AmbientOcclusion.jpg", "sha256": "afa480192b5ecc9ce9abcb96c318c30ed6706545c9436ba0af221a257b8d5ed2" },
+      { "path": "ManholeCover011_2K-JPG_Opacity.jpg", "sha256": "6e358735a7a4e9cfeb9530c3dd0a2199e84a3c7db4905aa2264fe23ee7c7a01c" },
+      { "path": "ManholeCover011_2K-JPG_Displacement.jpg", "sha256": "b8f22c434c1a265ceb8c28117f0a8e121eaec3edc51795080d5faf7bcc7116f3" }
+    ]
+  },
+  "mantel_clock_01": {
+    "title": "Mantel Clock 01",
+    "author": "Yann Kervran, Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/mantel_clock_01",
+    "credit": "\"Mantel Clock 01\" by Yann Kervran, Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "mantel_clock_01.bin", "sha256": "95e2b4820daaea592aa3e354bb06aa78c2e747fb89939b54eaf51140294d40c7", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mantel_clock_01/mantel_clock_01.bin" },
+      { "path": "mantel_clock_01_2k.gltf", "sha256": "e817cf5e3c9e0c8bb161431c1be7f0e66a7ec364b04a9647143fa96091a8f228", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/mantel_clock_01/mantel_clock_01_2k.gltf" },
+      { "path": "textures/mantel_clock_01_arm_2k.jpg", "sha256": "8dc8b4ac0af1f2005255638782c759035f4e21853e59682ae039e2d00a6b95d9", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mantel_clock_01/mantel_clock_01_arm_2k.jpg" },
+      { "path": "textures/mantel_clock_01_diff_2k.jpg", "sha256": "2004f57093b768e4c2868b5ab697c41456b46a5d640100f17d81f6afccca7e49", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mantel_clock_01/mantel_clock_01_diff_2k.jpg" },
+      { "path": "textures/mantel_clock_01_nor_gl_2k.jpg", "sha256": "4934cfc7ae8d65270336b542a7129c9e98a4f8e3f3969dbbea13065cdcfd299a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mantel_clock_01/mantel_clock_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "Marble006": {
+    "title": "Marble 006",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Marble006",
+    "credit": "Created using Marble 006 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Marble006_2K-JPG.zip",
+    "files": [
+      { "path": "Marble006_2K-JPG_Color.jpg", "sha256": "cdb95bab77e422c604bd73c2a723c13b617d406bb9dcd971015b839d9c4b4077" },
+      { "path": "Marble006_2K-JPG_NormalDX.jpg", "sha256": "721dce1bdc9756499ce8a2bb2d5fe953d126477d4a51000c3712cf1c27861e36" },
+      { "path": "Marble006_2K-JPG_Roughness.jpg", "sha256": "7bc9c2f2067026d045542f1ce4b1b0c75cc0dbd63e6fbfa1b5e2c6ca54c65b5d" },
+      { "path": "Marble006_2K-JPG_Displacement.jpg", "sha256": "76949595cf88a9b95fef80fe086bb526fa08c09500f4296486ef7d15261ac563" }
+    ]
+  },
+  "Marble009": {
+    "title": "Marble 009",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Marble009",
+    "credit": "Created using Marble 009 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Marble009_2K-JPG.zip",
+    "files": [
+      { "path": "Marble009_2K-JPG_Color.jpg", "sha256": "bf14b2a8ebff0221682a0d81ac62b5a5b221f572e928b1c46e0505529ac480b2" },
+      { "path": "Marble009_2K-JPG_NormalDX.jpg", "sha256": "4784ef426eeb966189af83c911f8da68525b94b0ea77cc3092336cb39d736fcd" },
+      { "path": "Marble009_2K-JPG_Roughness.jpg", "sha256": "612a01d5ae74e696aee68c2d0fb9b2a1153eb167cf958211e6e6a2cb836d55f2" },
+      { "path": "Marble009_2K-JPG_Displacement.jpg", "sha256": "76431489bbee7565670c93e21a65b3a5a613aeb83ea69033b5aef0384dee0fa0" }
+    ]
+  },
+  "Marble012": {
+    "title": "Marble 012",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Marble012",
+    "credit": "Created using Marble 012 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+    "files": [
+      { "path": "Marble012_2K-JPG_Color.jpg", "sha256": "1e1ef2d556dcda237181590b4a7543a66ea49223ccf2d455000e05f37e8a8ec5" },
+      { "path": "Marble012_2K-JPG_NormalDX.jpg", "sha256": "71971918a1c8b3d1e8bdd9d81af09d61880a47ec894b14cb3f9adef470d05b95" },
+      { "path": "Marble012_2K-JPG_Roughness.jpg", "sha256": "d4a906a9739f30f386914a8b8393e64100f340851dc50328e5b91e24fa95ce7a" },
+      { "path": "Marble012_2K-JPG_Displacement.jpg", "sha256": "677a47612b1d6f61fbff7951a966150b1787c963b6a7d8d6450b6e471937fad7" }
+    ]
+  },
+  "Marble016": {
+    "title": "Marble 016",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Marble016",
+    "credit": "Created using Marble 016 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Marble016_2K-JPG.zip",
+    "files": [
+      { "path": "Marble016_2K-JPG_Color.jpg", "sha256": "a594356a7ea9af7a6e1045432a081cd2ff311fc09805f82ed68251a64e678612" },
+      { "path": "Marble016_2K-JPG_NormalDX.jpg", "sha256": "e7ec6c1e3aa727fcec27b6b9d9e06530d338afd593035150316332297d54447a" },
+      { "path": "Marble016_2K-JPG_Roughness.jpg", "sha256": "0842c83481e0c30978b7e4d21638193eb53dc572ebc54d5dcba7f69f0bc1b7cc" },
+      { "path": "Marble016_2K-JPG_Displacement.jpg", "sha256": "2b631096aa34cdfd4c0cd8383190018add6a272e2e6af7616e0a40d850d7ee6d" }
+    ]
+  },
+  "Marble021": {
+    "title": "Marble 021",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Marble021",
+    "credit": "Created using Marble 021 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Marble021_2K-JPG.zip",
+    "files": [
+      { "path": "Marble021_2K-JPG_Color.jpg", "sha256": "8eae10b9fa829a88458a076cff1235da48aa2aaf3ab043535cce59ec5bce1fbf" },
+      { "path": "Marble021_2K-JPG_NormalDX.jpg", "sha256": "efb9069ea8a1e0f0513eeac77796c4480d5a31bcf0c56f0bd7e00f11e6fb3aa9" },
+      { "path": "Marble021_2K-JPG_Roughness.jpg", "sha256": "26287d257dd85cbab6b3828b609ea9df955ce84691d2898514f208cab3492489" },
+      { "path": "Marble021_2K-JPG_Displacement.jpg", "sha256": "630116292917654edd5eab5909ee34bd0393e15dc453b5bc65fe598c7f1c1f90" }
+    ]
+  },
+  "marble_01": {
+    "title": "Marble 01",
+    "author": "Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/marble_01",
+    "credit": "\"Marble 01\" by Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "marble_01_diff_2k.jpg", "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg" },
+      { "path": "marble_01_nor_dx_2k.jpg", "sha256": "d4a48b1e08207295b1b34f89ee38fd137d4cccf10b9e8c9073654bfb2532370a", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_dx_2k.jpg" },
+      { "path": "marble_01_rough_2k.jpg", "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg" }
+    ]
+  },
+  "marble_bust_01": {
+    "title": "Marble Bust 01",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/marble_bust_01",
+    "credit": "\"Marble Bust 01\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "marble_bust_01.bin", "sha256": "0bb757c1bd00bfe42005c84e7f76df98ce04a532e595a2ddda8a0335cd959e33", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/marble_bust_01/marble_bust_01.bin" },
+      { "path": "marble_bust_01_2k.gltf", "sha256": "40ca513e2ef617b0aaecc08653abc0a0fe18db30e04608d061ce96be7d78e7c6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/marble_bust_01/marble_bust_01_2k.gltf" },
+      { "path": "textures/marble_bust_01_diff_2k.jpg", "sha256": "06b3a65f41942399f78a38a69dc4448c1c84b59f97390ace1fa4711baaef62df", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/marble_bust_01/marble_bust_01_diff_2k.jpg" },
+      { "path": "textures/marble_bust_01_nor_gl_2k.jpg", "sha256": "ab9b989193741d8c2c4de66db3a148c8e88325dedc0158c9ecf3e39a9d636aa9", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/marble_bust_01/marble_bust_01_nor_gl_2k.jpg" },
+      { "path": "textures/marble_bust_01_rough_2k.jpg", "sha256": "c9280a999c340b82baf06ab3064e3b71786bb328515106595433c63f02703780", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/marble_bust_01/marble_bust_01_rough_2k.jpg" }
+    ]
+  },
+  "marble_mosaic_tiles": {
+    "title": "Marble Mosaic Tiles",
+    "author": "Amal Kumar",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/marble_mosaic_tiles",
+    "credit": "\"Marble Mosaic Tiles\" by Amal Kumar, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "marble_mosaic_tiles_ao_2k.jpg", "sha256": "570fba3595cc3953f71b6d695ab12ad33feb3b593cad276fc0825f723ba44d25", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_mosaic_tiles/marble_mosaic_tiles_ao_2k.jpg" },
+      { "path": "marble_mosaic_tiles_diff_2k.jpg", "sha256": "d853a543e869e38c257f270acb2ad7f181e6fd05bcd25b1ae57f9ca5f2840dac", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_mosaic_tiles/marble_mosaic_tiles_diff_2k.jpg" },
+      { "path": "marble_mosaic_tiles_disp_2k.jpg", "sha256": "b3a029ac8279c066b4c7a3a69dba166af40855ff11ddf5b0ef651f794c6e663b", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_mosaic_tiles/marble_mosaic_tiles_disp_2k.jpg" },
+      { "path": "marble_mosaic_tiles_nor_dx_2k.jpg", "sha256": "c8b0d533983f06c5461eec1d9e9cb8832bb8a8e93416ff7a4382eca99dd052ce", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_mosaic_tiles/marble_mosaic_tiles_nor_dx_2k.jpg" },
+      { "path": "marble_mosaic_tiles_rough_2k.jpg", "sha256": "fd7aaa733a510cadf27c0c0b347a50970a88f30d4aa4999c7df67cf766590798", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_mosaic_tiles/marble_mosaic_tiles_rough_2k.jpg" }
+    ]
+  },
+  "marble_tiles": {
+    "title": "Marble Tiles",
+    "author": "Charlotte Baglioni",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/marble_tiles",
+    "credit": "\"Marble Tiles\" by Charlotte Baglioni, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "marble_tiles_diff_2k.jpg", "sha256": "9a73fe867cf0c4a14b903542106dee4e33a1de8abf942b1725ff679c00492668", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_diff_2k.jpg" },
+      { "path": "marble_tiles_nor_dx_2k.jpg", "sha256": "9d353d60a6f4ad9422d9a0f99a5652e59e9923d78ec5c0a2357257a89317bde3", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_nor_dx_2k.jpg" },
+      { "path": "marble_tiles_rough_2k.jpg", "sha256": "2692b2228443814fb762c39e5f829c3c4be07826264c7f6e19934e0f9b7c52b4", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_rough_2k.jpg" }
+    ]
+  },
+  "medieval_wood": {
+    "title": "Medieval Wood",
+    "author": "Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/medieval_wood",
+    "credit": "\"Medieval Wood\" by Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "medieval_wood_ao_2k.jpg", "sha256": "77cab1f170ff7d5b06259f9c80bc70495a7a40508bddf2be4c85ad076d1e007b", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_ao_2k.jpg" },
+      { "path": "medieval_wood_diff_2k.jpg", "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_diff_2k.jpg" },
+      { "path": "medieval_wood_disp_2k.jpg", "sha256": "114c48bf434cbc9220af02cc79e9c4e4bdd82eabfad9c70960b0137329033493", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_disp_2k.jpg" },
+      { "path": "medieval_wood_nor_dx_2k.jpg", "sha256": "9e212a3b44afb11ef67d045fce38e1b79fd7d3ccdf332b2b1ba5ef512ef70272", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_nor_dx_2k.jpg" },
+      { "path": "medieval_wood_rough_2k.jpg", "sha256": "1354a7af595ce39464523fa3fe3d99222ebcbb29a9bcfd5e091d72190f2e3da0", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_rough_2k.jpg" }
+    ]
+  },
+  "Metal008": {
+    "title": "Metal 008",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal008",
+    "credit": "Created using Metal 008 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal008_2K-JPG.zip",
+    "files": [
+      { "path": "Metal008_2K-JPG_Color.jpg", "sha256": "8ee42fef3c489daf56b720ab9d94308faf38243eaf1e998238ee740be9906414" },
+      { "path": "Metal008_2K-JPG_NormalDX.jpg", "sha256": "1a3c3cb33bbc46c5ad83692576f88ef2c2cb935751854b746979ba645258e84e" },
+      { "path": "Metal008_2K-JPG_Roughness.jpg", "sha256": "46960685265bdd477251927fc41cbc7da3973544e529b9be739d9aaedc8de0f3" },
+      { "path": "Metal008_2K-JPG_Metalness.jpg", "sha256": "9ce3e6c712f1f6be236430d5427b5ad50126b9e8ae424b579c7345644b183425" },
+      { "path": "Metal008_2K-JPG_Displacement.jpg", "sha256": "613c18c81a505bd0d5fa65058ed4289465c5e1984406b0619819e67d947a676a" }
+    ]
+  },
+  "Metal035": {
+    "title": "Metal 035",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal035",
+    "credit": "Created using Metal 035 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal035_2K-JPG.zip",
+    "files": [
+      { "path": "Metal035_2K-JPG_Color.jpg", "sha256": "459579bb59730fbbff9e37345378a8ece2f2ff445adcf5dfcba41d0d5ef17b8d" },
+      { "path": "Metal035_2K-JPG_NormalDX.jpg", "sha256": "b7fccdb77e776a4bff4429fc6800e571ea1f028b790002f754ef2c9e6880faf3" },
+      { "path": "Metal035_2K-JPG_Roughness.jpg", "sha256": "303d5b855056f9ec9d051cfc57e66bd3cb792d882b664157922fc51ba7fc7ded" },
+      { "path": "Metal035_2K-JPG_Metalness.jpg", "sha256": "b65d6b9091747bd81ee58adedcb6209d8ee21b2bde9298d7216989ada85ef622" },
+      { "path": "Metal035_2K-JPG_Displacement.jpg", "sha256": "00e09e8cd37dbc266bba86dd8e7df3cd75d979daa749451d787bb497012a990c" }
+    ]
+  },
+  "Metal042B": {
+    "title": "Metal 042 B",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal042B",
+    "credit": "Created using Metal 042 B from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal042B_2K-JPG.zip",
+    "files": [
+      { "path": "Metal042B_2K-JPG_Color.jpg", "sha256": "d682367f84f5121c3bc57583cf2f4df554b8a0b89f5c80e1ea70c2f1baab4b1e" },
+      { "path": "Metal042B_2K-JPG_NormalDX.jpg", "sha256": "53055b426865a765ec5637a6c989dd8f8f0540a493d6f7611468eb0ce8a65ce2" },
+      { "path": "Metal042B_2K-JPG_Roughness.jpg", "sha256": "91717f3305f0ee126156f3172fdc0c9b728814fc9b3766d7d6a409c4447285e2" },
+      { "path": "Metal042B_2K-JPG_Metalness.jpg", "sha256": "8d8c6120426d44c2761c4cfe88946a384e1d810d1c823f622eb9b59d0b33d428" },
+      { "path": "Metal042B_2K-JPG_Displacement.jpg", "sha256": "8876ba4eaae01397f41de439956424bb1579e10de0056e5817ea144c5a3cf254" }
+    ]
+  },
+  "Metal046B": {
+    "title": "Metal 046 B",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal046B",
+    "credit": "Created using Metal 046 B from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal046B_2K-JPG.zip",
+    "files": [
+      { "path": "Metal046B_2K-JPG_Color.jpg", "sha256": "8263145285430210a6867010abeb09402aad5b9195366e18817a07ab5badc6fe" },
+      { "path": "Metal046B_2K-JPG_NormalDX.jpg", "sha256": "bfe337547ff792f4171df327f7835df284947f45c03c5c19f2d9bf145ec33adf" },
+      { "path": "Metal046B_2K-JPG_Roughness.jpg", "sha256": "82cf613070e28568613b8ed71093c04664015da4f925f13e91928c692edd958a" },
+      { "path": "Metal046B_2K-JPG_Metalness.jpg", "sha256": "99516799d99d6071787461bb58c2ae7b9fedb5dee70ba818ad3cb06757f01a36" },
+      { "path": "Metal046B_2K-JPG_Displacement.jpg", "sha256": "4f3ec47de077cc98f6d73b46c9d73d68f6cd5093f4b854626d21d877017f1e93" }
+    ]
+  },
+  "Metal047B": {
+    "title": "Metal 047 B",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal047B",
+    "credit": "Created using Metal 047 B from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal047B_2K-JPG.zip",
+    "files": [
+      { "path": "Metal047B_2K-JPG_Color.jpg", "sha256": "1ea54bcbaae9bed8443ce1fbe7d7ddc59b71018ea1a22eaf3e8add6411650694" },
+      { "path": "Metal047B_2K-JPG_NormalDX.jpg", "sha256": "964c637580b98143f8ae318baa6d61ac8c9f5abb95849bc7f8317784fd5611cc" },
+      { "path": "Metal047B_2K-JPG_Roughness.jpg", "sha256": "b31ec5a2b42a1321a0e77852197e0652194e7478fa62c0b9de1d16c94bc3a581" },
+      { "path": "Metal047B_2K-JPG_Metalness.jpg", "sha256": "bc3039b034bf883b608303c18609f3aa1596506bd0085d4b36ff5494e4de29c0" },
+      { "path": "Metal047B_2K-JPG_Displacement.jpg", "sha256": "892342859477660374b5e520c49595a87e1fd0cf536b157a3fa92efd9d9e1c4f" }
+    ]
+  },
+  "Metal048A": {
+    "title": "Metal 048 A",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal048A",
+    "credit": "Created using Metal 048 A from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal048A_2K-JPG.zip",
+    "files": [
+      { "path": "Metal048A_2K-JPG_Color.jpg", "sha256": "04091139f43a4d59ecfbf8606b748f35b61493c0b3c6172fa73e9db8f1d1c490" },
+      { "path": "Metal048A_2K-JPG_NormalDX.jpg", "sha256": "051d2d14d39492b4335f5d01ecf24dc6732be65cf7751cc1c70ec4b6ec3a14d3" },
+      { "path": "Metal048A_2K-JPG_Roughness.jpg", "sha256": "db1f3aba87724dc4de89dea1072c250f4b4c4637e9cc33627b5555bca931c2ec" },
+      { "path": "Metal048A_2K-JPG_Metalness.jpg", "sha256": "86928dad393b8084db75fa77356ae91c8fd23889c33763789f9dec900266a4f5" },
+      { "path": "Metal048A_2K-JPG_Displacement.jpg", "sha256": "cc6af63f697e9f678fca78b354b6fcd13afd5650aa3e030deeefc42c8b83152b" }
+    ]
+  },
+  "Metal048C": {
+    "title": "Metal 048 C",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal048C",
+    "credit": "Created using Metal 048 C from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal048C_2K-JPG.zip",
+    "files": [
+      { "path": "Metal048C_2K-JPG_Color.jpg", "sha256": "f971774f116ecc682ea33bce8240674294ebcfc4444671b4266b69eeabc15e6d" },
+      { "path": "Metal048C_2K-JPG_NormalDX.jpg", "sha256": "57ccd74c3c09991022c17ad05a00b36fb1e3f561b0ab979567dd842e831e6190" },
+      { "path": "Metal048C_2K-JPG_Roughness.jpg", "sha256": "2836dd4d22ef4ed2a502c1b8736231f324200ea6f540c93aa716da6d24e8d623" },
+      { "path": "Metal048C_2K-JPG_Metalness.jpg", "sha256": "0920a450753d274453c290d61e346d6f48682a10dafaa7355eb4ab4cf8692a48" },
+      { "path": "Metal048C_2K-JPG_Displacement.jpg", "sha256": "11f598b1cfc7c229dfbf848c85f7051c72154a1094fa1abc2ff1af9ee6ab4be1" }
+    ]
+  },
+  "Metal058C": {
+    "title": "Metal 058 C",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Metal058C",
+    "credit": "Created using Metal 058 C from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Metal058C_2K-JPG.zip",
+    "files": [
+      { "path": "Metal058C_2K-JPG_Color.jpg", "sha256": "be0e8af48979ca04207f1503c6e9292851157229deadb2ad6dfc0df9cbd2a30e" },
+      { "path": "Metal058C_2K-JPG_NormalDX.jpg", "sha256": "fa28c44ad18f6698289b421b09d86eaa5ecb3ba47d738fda7901b09a671ec71c" },
+      { "path": "Metal058C_2K-JPG_Roughness.jpg", "sha256": "651592a12ce69ad4e6842d8f0871de11edc43573f4ccfaa23652c053e86bd01d" },
+      { "path": "Metal058C_2K-JPG_Metalness.jpg", "sha256": "5690b1d9f7764c256ef5bb9f9986037438554649b95146d6141d359c08a3de8f" },
+      { "path": "Metal058C_2K-JPG_Displacement.jpg", "sha256": "4cc5c567229939794d658c49ab74d2bc89c2dc6e683aa3db1294e4ae42b2d751" }
+    ]
+  },
+  "metal_plate_02": {
+    "title": "Metal Plate 02",
+    "author": "Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/metal_plate_02",
+    "credit": "\"Metal Plate 02\" by Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "metal_plate_02_ao_2k.jpg", "sha256": "b7e47e7110c97c6d4bb31a4088321bed512686825c3fc7cc0d5753b50bc7deea", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_ao_2k.jpg" },
+      { "path": "metal_plate_02_diff_2k.jpg", "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg" },
+      { "path": "metal_plate_02_disp_2k.jpg", "sha256": "c821cbddb7c8d030f34a25202610b860cce00fae40ab96e4d56c7b27da52f160", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_disp_2k.jpg" },
+      { "path": "metal_plate_02_metal_2k.jpg", "sha256": "baa5ae89329b75727030fe69835c53c67cca0cc23b1505b38961d06f149556df", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_metal_2k.jpg" },
+      { "path": "metal_plate_02_nor_dx_2k.jpg", "sha256": "b0b96f77e9f396fffd97bc2ba6882f0e06bf12732e7a0e3d6c2dec9d66c4e637", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_nor_dx_2k.jpg" },
+      { "path": "metal_plate_02_rough_2k.jpg", "sha256": "7abccc92dfebe4c6fd21b57b4de659a3b8be7747434af39306fcff2059927734", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_rough_2k.jpg" }
+    ]
+  },
+  "MetalPlates002": {
+    "title": "Metal Plates 002",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/MetalPlates002",
+    "credit": "Created using Metal Plates 002 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=MetalPlates002_2K-JPG.zip",
+    "files": [
+      { "path": "MetalPlates002_2K-JPG_Color.jpg", "sha256": "5a72ee2d4e5e6c3d4154e9244ad57f7c6b644b40b356db162c9f2b01e80547eb" },
+      { "path": "MetalPlates002_2K-JPG_NormalDX.jpg", "sha256": "bf34fadd02afc546ebb3a4bf2db26e8d8d105b35169e7250885c5bb49657eeb9" },
+      { "path": "MetalPlates002_2K-JPG_Roughness.jpg", "sha256": "d48b683b55fd5e89c91a0c4bfde3a539fc892abc958387045e7d0786fe5c1fbd" },
+      { "path": "MetalPlates002_2K-JPG_Metalness.jpg", "sha256": "212258a43acddd1cb67203b3b263721022ae5f22bbf2213842a608fb09dc2b2f" },
+      { "path": "MetalPlates002_2K-JPG_Displacement.jpg", "sha256": "969ea0a8817130711a74abe87cbe2befc1dc66d6b8eb9685f0ccaef8f037c772" }
+    ]
+  },
+  "MetalPlates010": {
+    "title": "Metal Plates 010",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/MetalPlates010",
+    "credit": "Created using Metal Plates 010 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=MetalPlates010_2K-JPG.zip",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "MetalPlates010_2K-JPG_Color.jpg", "sha256": "aba855f8db5788d79ac97e5016a395d671623903617b2f4118a5f5863cbe5065" },
+      { "path": "MetalPlates010_2K-JPG_NormalDX.jpg", "sha256": "e1597d02c80688fba5e442d501588076a249e28659b3addaf19c7b75877816b9" },
+      { "path": "MetalPlates010_2K-JPG_Roughness.jpg", "sha256": "f8f87369cf08596085e2d7c55fa3377d25c84b60bc1ab6bc227a87a5ee34c431" },
+      { "path": "MetalPlates010_2K-JPG_Metalness.jpg", "sha256": "2e60041bdef80cf9f61e9e95b8e3085dd731b331ebbb487a4a5deb1e1fceaaec" },
+      { "path": "MetalPlates010_2K-JPG_AmbientOcclusion.jpg", "sha256": "349dc425210e6c4405aa64ddab7d306ff2462a37dd86dba80cc5b4fef2528ba1" },
+      { "path": "MetalPlates010_2K-JPG_Displacement.jpg", "sha256": "018717093ecf1c3dc0ea4d8f7488a212d726919db071edfc13fbefa033813332" }
+    ]
+  },
+  "MetalWalkway014": {
+    "title": "Metal Walkway 014",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/MetalWalkway014",
+    "credit": "Created using Metal Walkway 014 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=MetalWalkway014_2K-JPG.zip",
+    "files": [
+      { "path": "MetalWalkway014_2K-JPG_Color.jpg", "sha256": "b86f9694262836a17f0b88ce010f8804b444890cdad2f002fea79bc8864487a1" },
+      { "path": "MetalWalkway014_2K-JPG_NormalDX.jpg", "sha256": "36fc0431315e65c8e143aa0f141dcb4966a9d22d497c58a521180141f925a666" },
+      { "path": "MetalWalkway014_2K-JPG_Roughness.jpg", "sha256": "c1d0fcaa9ec7fab9298ea62716b812a8d0d93326c256b68ddbd909699673fa14" },
+      { "path": "MetalWalkway014_2K-JPG_Metalness.jpg", "sha256": "2db23fde08e0594bc14a01bac41810c97bf4703bc531acd528a39f4c03138f4c" },
+      { "path": "MetalWalkway014_2K-JPG_AmbientOcclusion.jpg", "sha256": "f587213f852c9f29bb1b4e73fa658fd8e82884216be6a4dac73cf2f927ad85b5" },
+      { "path": "MetalWalkway014_2K-JPG_Opacity.jpg", "sha256": "bb92962a8efc767d92e847f4e49ba7aa7b8c7014483ad3b641f7cf8850357b80" },
+      { "path": "MetalWalkway014_2K-JPG_Displacement.jpg", "sha256": "cd4efa85187d57b1f66d3390336c71ea4d77e527c6fa35b934864d62568a1701" }
+    ]
+  },
+  "modular_fort_01": {
+    "title": "Modular Fort 01",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/modular_fort_01",
+    "credit": "\"Modular Fort 01\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "modular_fort_01.bin", "sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_fort_01/modular_fort_01.bin" },
+      { "path": "modular_fort_01_2k.gltf", "sha256": "7278a56aaa624ce71974ad2374bb7b1a5ac83c9296ebc5acc5893862a69cf59d", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_fort_01/modular_fort_01_2k.gltf" },
+      { "path": "textures/modular_fort_01_plaster_arm_2k.jpg", "sha256": "5f5b44b6e5122e9430378f07ef9369ddc1186e45a7709992e431e256741ca7ca", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_plaster_arm_2k.jpg" },
+      { "path": "textures/modular_fort_01_plaster_diff_2k.jpg", "sha256": "39546b3b0e4a8a32141e2559afab1c5d61ac1b378ab2e3c94887eaa8fb7f1e7e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_plaster_diff_2k.jpg" },
+      { "path": "textures/modular_fort_01_plaster_nor_gl_2k.jpg", "sha256": "3b79bcbd0e294284ab933e1c2da7519443bdfb9db4441cf3c231b9c6a8265104", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_plaster_nor_gl_2k.jpg" },
+      { "path": "textures/modular_fort_01_trim_arm_2k.jpg", "sha256": "eca67b74bfc9ff3402380e8e88d21ce574b6aa28fdc245689175fe13f3920878", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_trim_arm_2k.jpg" },
+      { "path": "textures/modular_fort_01_trim_diff_2k.jpg", "sha256": "e582ffdad510dd23d5b8b7a5639286b81e149ad7f10502224eba0cf1391ca8ec", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_trim_diff_2k.jpg" },
+      { "path": "textures/modular_fort_01_trim_nor_gl_2k.jpg", "sha256": "61feff041ca671f9dfe9a38c0cf803847f0353521bd97a66b057a029959f604c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_trim_nor_gl_2k.jpg" },
+      { "path": "textures/modular_fort_01_wall_arm_2k.jpg", "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg" },
+      { "path": "textures/modular_fort_01_wall_diff_2k.jpg", "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg" },
+      { "path": "textures/modular_fort_01_wall_nor_gl_2k.jpg", "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg" }
+    ]
+  },
+  "modular_industrial_pipes_01": {
+    "title": "Modular Industrial Pipes 01",
+    "author": "Jorge Camacho",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/modular_industrial_pipes_01",
+    "credit": "\"Modular Industrial Pipes 01\" by Jorge Camacho, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "modular_industrial_pipes_01.bin", "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin" },
+      { "path": "modular_industrial_pipes_01_2k.gltf", "sha256": "cfa5b78079a89be885bfffadd9e3d82980c455c1a41a72aea6a01f9b3ace75b1", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_2k.gltf" },
+      { "path": "textures/modular_industrial_pipes_01_group01_arm_2k.jpg", "sha256": "13474d35bd64ccbffaee7cf15b6c889294a45c924a8da37b24dbb13924b5f9ee", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_2k.jpg" },
+      { "path": "textures/modular_industrial_pipes_01_group01_diff_2k.jpg", "sha256": "310a12247dfbbcaacafa1106e6b7cfc4b68c4d2674b6464b2e8199a21c3f5ed7", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_2k.jpg" },
+      { "path": "textures/modular_industrial_pipes_01_group01_nor_gl_2k.jpg", "sha256": "6ef90f868c2224d9f7de8d9639601c4dd915dc8c51144db0526e9ab940f2b9c4", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_2k.jpg" },
+      { "path": "textures/modular_industrial_pipes_01_group02_arm_2k.jpg", "sha256": "b114cf8d9ef958cbabd9f1cf5f4a0b33b8301d2aa7b4600a4e3f346c5d7b5be3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_2k.jpg" },
+      { "path": "textures/modular_industrial_pipes_01_group02_diff_2k.jpg", "sha256": "89c4de4912204e62bb238cb626a3ddad3ba128799ecb834edf1086d7afc62966", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_2k.jpg" },
+      { "path": "textures/modular_industrial_pipes_01_group02_nor_gl_2k.jpg", "sha256": "c9ec4ba0df837c7684f2c42adb9722c4ecb9284db7a5dd3190af90da3d89c5e0", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_2k.jpg" }
+    ]
+  },
+  "modular_pipes": {
+    "title": "Modular Pipes",
+    "author": "Kuutti Siitonen",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/modular_pipes",
+    "credit": "\"Modular Pipes\" by Kuutti Siitonen, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "modular_pipes.bin", "sha256": "7ebd9cd06e30f55ec78cc5cf2b89a45907ef919c36817e26f1d0544c6c7d54eb", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_pipes/modular_pipes.bin" },
+      { "path": "modular_pipes_2k.gltf", "sha256": "8209e7c2e8f07f77d5b417769af536c94a4562c972cfc8c7baaf788a5a54bf82", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_pipes/modular_pipes_2k.gltf" },
+      { "path": "textures/modular_pipes_metal_arm_2k.jpg", "sha256": "86f932c63810afc4d1e38ceecfb1cf08d2b8ec327a7fe8361a42151ef4710b13", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_arm_2k.jpg" },
+      { "path": "textures/modular_pipes_metal_diff_2k.jpg", "sha256": "0ce1f55e57b2b3fe4788803e6e0a85bab2edf5c5d99bdbfba8ddda162af21dc6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_diff_2k.jpg" },
+      { "path": "textures/modular_pipes_metal_nor_gl_2k.jpg", "sha256": "ba68b12fb886d99580adaee364db93db91a2de5a35046d26d2c07a7710b3ca73", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_nor_gl_2k.jpg" },
+      { "path": "textures/modular_pipes_pvc_arm_2k.jpg", "sha256": "7c1091dd1d1fc88e4f499635f27dd8dcdf58684bb7d7b98efc8369d916520e9a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_arm_2k.jpg" },
+      { "path": "textures/modular_pipes_pvc_diff_2k.jpg", "sha256": "9c271b97d7f840b2789423147e74df27c362c4e7c7da7b81c4d21bff2450a9d3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_diff_2k.jpg" },
+      { "path": "textures/modular_pipes_pvc_nor_gl_2k.jpg", "sha256": "9242f374bbd72b237c1705414b7da2ec2f54494771e9ba3d1df1153df14820be", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_nor_gl_2k.jpg" }
+    ]
+  },
+  "old_mosaic_floor": {
+    "title": "Old Mosaic Floor",
+    "author": "Amal Kumar",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/old_mosaic_floor",
+    "credit": "\"Old Mosaic Floor\" by Amal Kumar, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "old_mosaic_floor_diff_2k.jpg", "sha256": "902e128679cb1fa2edcc33683e128350f668abca7d950970ae474c03b451edbf", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_mosaic_floor/old_mosaic_floor_diff_2k.jpg" },
+      { "path": "old_mosaic_floor_nor_dx_2k.jpg", "sha256": "758f521aae41c4a97b5abc67404ecc26a26ccdff05629a655ec3145e2c50c860", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_mosaic_floor/old_mosaic_floor_nor_dx_2k.jpg" },
+      { "path": "old_mosaic_floor_rough_2k.jpg", "sha256": "a240254c43c29694ea49546b94257cb09cf0f1da6ac3c2d6a406c137715b0d83", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_mosaic_floor/old_mosaic_floor_rough_2k.jpg" }
+    ]
+  },
+  "Onyx006": {
+    "title": "Onyx 006",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Onyx006",
+    "credit": "Created using Onyx 006 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Onyx006_2K-JPG.zip",
+    "files": [
+      { "path": "Onyx006_2K-JPG_Color.jpg", "sha256": "548913cae9f9383891d3f33f5cf79ea5ef8fd0b665e5effd9df692bf7b05757c" },
+      { "path": "Onyx006_2K-JPG_NormalDX.jpg", "sha256": "4c0a9e879936992f15837392b990b3db64e5125d50182f7fdefaf776d0cb76cd" },
+      { "path": "Onyx006_2K-JPG_Roughness.jpg", "sha256": "0e794129bb7d3b30d7333a534188ff173eef9ecdb9e334493d34bcecb754bbef" },
+      { "path": "Onyx006_2K-JPG_Displacement.jpg", "sha256": "e8a0bf246c9654fc592c2bc692e181a6f2cc4ff5143269e45e71b7528114eb0a" }
+    ]
+  },
+  "Onyx010": {
+    "title": "Onyx 010",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Onyx010",
+    "credit": "Created using Onyx 010 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Onyx010_2K-JPG.zip",
+    "files": [
+      { "path": "Onyx010_2K-JPG_Color.jpg", "sha256": "5ab11359330e44e108b3e945848e55c198ee2dab0d98a8d2241507b9bccde494" },
+      { "path": "Onyx010_2K-JPG_NormalDX.jpg", "sha256": "a33e66cc84f250879f3ecabb8c24d7493e545be72bf768b530bc29c9e564abc1" },
+      { "path": "Onyx010_2K-JPG_Roughness.jpg", "sha256": "a8c39ebd099cb6b7253e305aedd99bc854fb64f6498bae3ac5b85f09b7896e05" },
+      { "path": "Onyx010_2K-JPG_Displacement.jpg", "sha256": "7f3a19e9a82a3ea3fdd780fa2e7cb704298bc195af2a2c7ddba3ad42c2330a33" }
+    ]
+  },
+  "Onyx015": {
+    "title": "Onyx 015",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Onyx015",
+    "credit": "Created using Onyx 015 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Onyx015_2K-JPG.zip",
+    "files": [
+      { "path": "Onyx015_2K-JPG_Color.jpg", "sha256": "96c5bd2cb856842d3c69eecfe2b8f898916fc26b625f6cfdcaec70caadfb7884" },
+      { "path": "Onyx015_2K-JPG_NormalDX.jpg", "sha256": "f851466e0391ba5ccea6c9afb46c8f8a056e466a4addd38ce25b1ed246c1a79f" },
+      { "path": "Onyx015_2K-JPG_Roughness.jpg", "sha256": "68c75fa8ec27b11c91f4b5e42d67c24dfb955565b9f63c2b7f1ff5bdf97edecd" },
+      { "path": "Onyx015_2K-JPG_Displacement.jpg", "sha256": "c149b89be036348ca722036cfdb51f14ea31b76dca88b5cd9ce8cc8acfb727d9" }
+    ]
+  },
+  "ornate_mirror_01": {
+    "title": "Ornate Mirror 01",
+    "author": "James Ray Cock",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/ornate_mirror_01",
+    "credit": "\"Ornate Mirror 01\" by James Ray Cock, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "ornate_mirror_01.bin", "sha256": "31ce7eadeb57ffa0d302ea36e4d5de64db91f9a823f1ede8158b45d9ec863a4a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ornate_mirror_01/ornate_mirror_01.bin" },
+      { "path": "ornate_mirror_01_2k.gltf", "sha256": "3f8ba6b8b02fd2df140c5f191ab4fe287fe27560bceeeee9c49bad6170ac1f9d", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/ornate_mirror_01/ornate_mirror_01_2k.gltf" },
+      { "path": "textures/ornate_mirror_01_arm_2k.jpg", "sha256": "b31fd8f34a6727e52e7e7cbd3a4c224d0e5608661bc5313b6045c84ef0604a09", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_arm_2k.jpg" },
+      { "path": "textures/ornate_mirror_01_diff_2k.jpg", "sha256": "941ce78d41bb678101c9b510bbb4eeb8ad57fffb1402eed9b56284bab9d7a950", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_diff_2k.jpg" },
+      { "path": "textures/ornate_mirror_01_nor_gl_2k.jpg", "sha256": "2379fbc3a500cb788999d2e5b54f3ec8b1ca46cc5061f8409413a5807216e5b8", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "overhead_crane": {
+    "title": "Overhead Crane",
+    "author": "Timothy3D",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/overhead_crane",
+    "credit": "\"Overhead Crane\" by Timothy3D, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The shapes only, in a material of ours: its texture carries the plate of a brand.",
+    "files": [
+      { "path": "overhead_crane.bin", "sha256": "6fcbc59c9b2e563c08206d0d3ff2560872e7697991c33997eecf882315ef9b47" },
+      { "path": "overhead_crane_2k.gltf", "sha256": "d5d963f2cf54006a9931e9d68274c1135c0528e2f5f832009b188f7d0d617c71" }
+    ]
+  },
+  "patterned_brick_wall_03": {
+    "title": "Patterned Brick Wall 03",
+    "author": "Charlotte Baglioni",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/patterned_brick_wall_03",
+    "credit": "\"Patterned Brick Wall 03\" by Charlotte Baglioni, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "patterned_brick_wall_03_ao_2k.jpg", "sha256": "7c19128ed8058097a81ea2d1405095fb06e9754a247422896ac39a6153c56b87", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_brick_wall_03/patterned_brick_wall_03_ao_2k.jpg" },
+      { "path": "patterned_brick_wall_03_diff_2k.jpg", "sha256": "0879067ca7ff48c7e0adc92727d44882d05b5ca5206c3fff02828cd1f844111e", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_brick_wall_03/patterned_brick_wall_03_diff_2k.jpg" },
+      { "path": "patterned_brick_wall_03_disp_2k.jpg", "sha256": "6bf14735938f5a18c21013be39c63fb5049500105d21262124f40160dcf492b7", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_brick_wall_03/patterned_brick_wall_03_disp_2k.jpg" },
+      { "path": "patterned_brick_wall_03_nor_dx_2k.jpg", "sha256": "b28da94873d0a92b46a196ffa31a9e3ccbf48ad2437fa6025cbb85c899c86eff", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_brick_wall_03/patterned_brick_wall_03_nor_dx_2k.jpg" },
+      { "path": "patterned_brick_wall_03_rough_2k.jpg", "sha256": "59c79dfb75732d2dba56b54232ee86924fa72b4a9aedb4de998d42a91c9ae0aa", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_brick_wall_03/patterned_brick_wall_03_rough_2k.jpg" }
+    ]
+  },
+  "PavingStones062": {
+    "title": "Paving Stones 062",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/PavingStones062",
+    "credit": "Created using Paving Stones 062 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=PavingStones062_2K-JPG.zip",
+    "files": [
+      { "path": "PavingStones062_2K-JPG_Color.jpg", "sha256": "2b3923fbbd7fa99f7fae63e6c719f2d497828bd7abb4a789f06fff6a2fef927b" },
+      { "path": "PavingStones062_2K-JPG_NormalDX.jpg", "sha256": "36bc6a1891d78e11e96eb2d8febee3e789c638d428e2903e80a6154fe5106a13" },
+      { "path": "PavingStones062_2K-JPG_Roughness.jpg", "sha256": "77d600b95cb21e8377f6a0320f3bf2fdf7af46d6ac0198c5ea617696e909779f" },
+      { "path": "PavingStones062_2K-JPG_AmbientOcclusion.jpg", "sha256": "27f26da1b39df75068e59de3b8b0ceb3d3cb244d7105dcb384c6b8ab31077ebb" },
+      { "path": "PavingStones062_2K-JPG_Displacement.jpg", "sha256": "1d7391c665bc1b3f2893f5a8de0ee376a63ee4b9dfd989a251f511cd73610964" }
+    ]
+  },
+  "PavingStones063": {
+    "title": "Paving Stones 063",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/PavingStones063",
+    "credit": "Created using Paving Stones 063 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=PavingStones063_2K-JPG.zip",
+    "files": [
+      { "path": "PavingStones063_2K-JPG_Color.jpg", "sha256": "ca1f3f48f2028cf2ed66a5de108618566a3103712386782887bd451d8b5a95b4" },
+      { "path": "PavingStones063_2K-JPG_NormalDX.jpg", "sha256": "24a97528d76ac3a7db78a3125c9754c6963db8fc26bb0fa34a3f8a8025358c00" },
+      { "path": "PavingStones063_2K-JPG_Roughness.jpg", "sha256": "f18ed4ffbbb23b2bb7b018343ca20ce3bf28345a0cdfb72e5389efa4b1a39d29" },
+      { "path": "PavingStones063_2K-JPG_AmbientOcclusion.jpg", "sha256": "9b86ae6804f6c697411152ba61a1160d380a7f656379c06a45bf202d63cae265" },
+      { "path": "PavingStones063_2K-JPG_Displacement.jpg", "sha256": "92b99e6906c2b47ef34d99558b582f82600c42c6e06df32c30bfd8d13ec0bc91" }
+    ]
+  },
+  "PavingStones079": {
+    "title": "Paving Stones 079",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/PavingStones079",
+    "credit": "Created using Paving Stones 079 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=PavingStones079_2K-JPG.zip",
+    "files": [
+      { "path": "PavingStones079_2K-JPG_Color.jpg", "sha256": "519314f65eedc60c67b2468454b429fb77fad3541c8044434288cb5ccd728464" },
+      { "path": "PavingStones079_2K-JPG_NormalDX.jpg", "sha256": "12bf766b5e37fabe2adbe87d7aa9eba52edd891f628a4a67526da3f5a752bf99" },
+      { "path": "PavingStones079_2K-JPG_Roughness.jpg", "sha256": "1204554a86cf0e66b285799c65be50fb6c378f8effeb879a70d0c2d9191edaa9" },
+      { "path": "PavingStones079_2K-JPG_AmbientOcclusion.jpg", "sha256": "b7f0dfab278db151b9519c260196523071e98946653f882917c89b795731c570" },
+      { "path": "PavingStones079_2K-JPG_Displacement.jpg", "sha256": "b0b74a18e0a5470ae48387ea55ee9488bf7591b1356803cf5b9f21fb31091426" }
+    ]
+  },
+  "Planks025A": {
+    "title": "Planks 025 A",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Planks025A",
+    "credit": "Created using Planks 025 A from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Planks025A_2K-JPG.zip",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Planks025A_2K-JPG_Color.jpg", "sha256": "f1f984e7f3a486db84c3df329d9ce2569c24684e543a3b5f84aa1bbdbf2e1740" },
+      { "path": "Planks025A_2K-JPG_NormalDX.jpg", "sha256": "0582bb799d902e5237620439355e42ad9fce18da7b5b602711f6cbfecfcdf18e" },
+      { "path": "Planks025A_2K-JPG_Roughness.jpg", "sha256": "ecd09d8c70cf8930457bf0270b81a3bd039788deb0c3a82709d31fa8b0e5b8f7" },
+      { "path": "Planks025A_2K-JPG_Metalness.jpg", "sha256": "ef3a094b25a12476ff451aa0c1fec482d53375c897af83ac9644fe4b1aa02dae" },
+      { "path": "Planks025A_2K-JPG_AmbientOcclusion.jpg", "sha256": "6116a70de31f83fa670d748efeb885cf1b3b136d2ac40592fd38fcc19afc804f" },
+      { "path": "Planks025A_2K-JPG_Displacement.jpg", "sha256": "e75fdcdf96b3aad64c7fd2620ccbd1ba3fe4ed6595d81ed94cd743cafaed5e99" }
+    ]
+  },
+  "PolyPizzaCrystal": {
+    "title": "Crystal",
+    "author": "iPoly3D",
+    "licence": "CC0-1.0",
+    "page": "https://poly.pizza/m/WzWPKHFMkL",
+    "credit": "\"Crystal\" by iPoly3D, Poly Pizza (CC0)",
+    "manual": "its page gives no lasting link",
+    "files": [
+      { "path": "polypizza-crystal.glb", "sha256": "1229e8e24ed4e3cc011bdf2e1750765ec282743b09f12a10f170e175eb04ed74" }
+    ]
+  },
+  "PolyPizzaMineral": {
+    "title": "Mineral",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "page": "https://poly.pizza/m/STixpWYaTd",
+    "credit": "\"Mineral\" by Quaternius, Poly Pizza (CC0)",
+    "manual": "its page gives no lasting link",
+    "files": [
+      { "path": "polypizza-mineral.glb", "sha256": "2765cb07df13fad9d8a8e2194dd8446bc7afe098ae18097e58ae1059a855f715" }
+    ]
+  },
+  "quatrefoil_jacquard_fabric": {
+    "title": "Quatrefoil Jacquard Fabric",
+    "author": "colormass and Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+    "credit": "\"Quatrefoil Jacquard Fabric\" by colormass and Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "quatrefoil_jacquard_fabric_diff_2k.jpg", "sha256": "7ecc9e2c7f0e8640d229fefc7f97f0cb5615a73687c258d42072facc31f743cd", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_2k.jpg" },
+      { "path": "quatrefoil_jacquard_fabric_nor_dx_2k.jpg", "sha256": "0ce475b45a87ec10eaea0d956df2434bf786cb7c4b0e1643cbdb00a7f43cdf44", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_nor_dx_2k.jpg" },
+      { "path": "quatrefoil_jacquard_fabric_rough_2k.jpg", "sha256": "ba6f500f048291368eba303a78b8fcfca80236f1b0ef625cb73761ee87b6851d", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_rough_2k.jpg" }
+    ]
+  },
+  "red_slate_roof_tiles_01": {
+    "title": "Red Slate Roof Tiles 01",
+    "author": "Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/red_slate_roof_tiles_01",
+    "credit": "\"Red Slate Roof Tiles 01\" by Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "red_slate_roof_tiles_01_diff_2k.jpg", "sha256": "8f968e124beaeb04059ffe74f2049c7d9ac4b84702b65822cbfe4997c6f7ea57", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_slate_roof_tiles_01/red_slate_roof_tiles_01_diff_2k.jpg" },
+      { "path": "red_slate_roof_tiles_01_nor_dx_2k.jpg", "sha256": "db1a8876c6126230c4a3e95c4d46d9c63b08e9fa02ab08a3ecfed06ec2e1c780", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_slate_roof_tiles_01/red_slate_roof_tiles_01_nor_dx_2k.jpg" },
+      { "path": "red_slate_roof_tiles_01_rough_2k.jpg", "sha256": "ed2e08573aed6c72fae688bf01f119002c7877a7f59963bfa253791f70b1594b", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_slate_roof_tiles_01/red_slate_roof_tiles_01_rough_2k.jpg" }
+    ]
+  },
+  "RoofingTiles012A": {
+    "title": "Roofing Tiles 012 A",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/RoofingTiles012A",
+    "credit": "Created using Roofing Tiles 012 A from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=RoofingTiles012A_2K-JPG.zip",
+    "files": [
+      { "path": "RoofingTiles012A_2K-JPG_Color.jpg", "sha256": "c04b7be02b6c8be45e9b8843fd375cdf8cf14b65a708d8f166b2131a7afee893" },
+      { "path": "RoofingTiles012A_2K-JPG_NormalDX.jpg", "sha256": "a4f324aa6d33d54dc04ab71bf4cbc91d9082eb20e5b41cf4c95082839e795b13" },
+      { "path": "RoofingTiles012A_2K-JPG_Roughness.jpg", "sha256": "460f116a3857f83514b3c27bd17bb8acb27df37e188a11bed0b799c125b881d1" },
+      { "path": "RoofingTiles012A_2K-JPG_AmbientOcclusion.jpg", "sha256": "487ca9f5264578e9f57425a3451a51d6a6c69034364b9aa8234ff04b30d93cbd" },
+      { "path": "RoofingTiles012A_2K-JPG_Opacity.jpg", "sha256": "2d3b41ac420be7e1351df1e683cc48cdd289915aa7ada8a525c13f36b70381a5" },
+      { "path": "RoofingTiles012A_2K-JPG_Displacement.jpg", "sha256": "e3619de7c481532a3baec2845f37ce76814bea62832e2594f08fabc0db2fd5ff" }
+    ]
+  },
+  "RoofingTiles013A": {
+    "title": "Roofing Tiles 013 A",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/RoofingTiles013A",
+    "credit": "Created using Roofing Tiles 013 A from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=RoofingTiles013A_2K-JPG.zip",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "RoofingTiles013A_2K-JPG_Color.jpg", "sha256": "bcf5575b8ec1417f61e39d974b41d7f4c32b8e6ae642613b93620c0235ab23bb" },
+      { "path": "RoofingTiles013A_2K-JPG_NormalDX.jpg", "sha256": "f065d6596c0db9832d9a9d4ccc3fd57036c2b1768131c0013a3c2e50b919f75d" },
+      { "path": "RoofingTiles013A_2K-JPG_Roughness.jpg", "sha256": "fdd427d846ae62d1ac3a6ebcfbd4f0ec52ca5ac4e4556611331da7b1e5524d84" },
+      { "path": "RoofingTiles013A_2K-JPG_AmbientOcclusion.jpg", "sha256": "9cea5ae2c80998fb8897ec1f25019b77976a62f730fd3440fc84e4078957eaf1" },
+      { "path": "RoofingTiles013A_2K-JPG_Opacity.jpg", "sha256": "010faf36fc7c54651ac7c6f74604bdd6d3b75156ab2e014ed604879e594494be" },
+      { "path": "RoofingTiles013A_2K-JPG_Displacement.jpg", "sha256": "c7d5fcfd46fb028e8b32f826316e6948f4660ba3e05da0be6eb81e4664bf5b5f" }
+    ]
+  },
+  "rusty_metal_grid": {
+    "title": "Rusty Metal Grid",
+    "author": "Amal Kumar",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/rusty_metal_grid",
+    "credit": "\"Rusty Metal Grid\" by Amal Kumar, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "rusty_metal_grid_ao_2k.jpg", "sha256": "ea6333d85d74b1eb1e1cf3df3830e30cbbbc7541e67ff275a1a5598c914d934b", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_grid/rusty_metal_grid_ao_2k.jpg" },
+      { "path": "rusty_metal_grid_diff_2k.jpg", "sha256": "ad7209285fd7b1dde37d6aa7e12572f50c3086478a16d9453153c924ee22f8e2", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_grid/rusty_metal_grid_diff_2k.jpg" },
+      { "path": "rusty_metal_grid_disp_2k.jpg", "sha256": "967a3d0e6a6f526ea5c520f9cc8e658aa843d8774bdf9c836a4d4cd9aea4c335", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_grid/rusty_metal_grid_disp_2k.jpg" },
+      { "path": "rusty_metal_grid_nor_dx_2k.jpg", "sha256": "5c619d5919128ca99992da00d31e0c6c9a0323d82599595009f8f17ff7a31523", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_grid/rusty_metal_grid_nor_dx_2k.jpg" },
+      { "path": "rusty_metal_grid_rough_2k.jpg", "sha256": "d7be61f5375db49f3d7608ba763f30bbfe94b437553d841d8d9c6fb9db342b78", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_grid/rusty_metal_grid_rough_2k.jpg" }
+    ]
+  },
+  "ScatteringSkull": {
+    "title": "Scattering Skull",
+    "author": "Vladimir Petkovic",
+    "licence": "CC0-1.0",
+    "page": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatteringSkull",
+    "credit": "Scattering Skull by Vladimir Petkovic, Khronos glTF Sample Assets (CC0)",
+    "files": [
+      { "path": "ScatteringSkull.glb", "sha256": "88a385136eb874ca1b598965e0d673c055e2860e135408a8cd40b586e46f0c3a", "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ScatteringSkull/glTF-Binary/ScatteringSkull.glb" }
+    ]
+  },
+  "Sofa_01": {
+    "title": "Sofa 01",
+    "author": "Kirill Sannikov",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/Sofa_01",
+    "credit": "\"Sofa 01\" by Kirill Sannikov, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Sofa_01.bin", "sha256": "c8af86de6db09a6d49703e0e51cf8acafa23fb2ee945e66a48225dced3a154e1", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Sofa_01/Sofa_01.bin" },
+      { "path": "Sofa_01_2k.gltf", "sha256": "39e6636301434142bc29b9ca78fdc810e5b38435e9afd3fedb73fe95654dbb7f", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/Sofa_01/Sofa_01_2k.gltf" },
+      { "path": "textures/Sofa_01_arm_2k.jpg", "sha256": "b852654ed4b8dea85b37505023d9187ec115edd14b0f2dcc00230a4698b300b1", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Sofa_01/Sofa_01_arm_2k.jpg" },
+      { "path": "textures/Sofa_01_diff_2k.jpg", "sha256": "e830521f68141feddb828d95d16c6e860992c3c8373247c23f1f046c86abaecd", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Sofa_01/Sofa_01_diff_2k.jpg" },
+      { "path": "textures/Sofa_01_nor_gl_2k.jpg", "sha256": "b839996bf4acc6dde60a0773d28060c5c7a247ae51aa3072dafebf07050e4768", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/Sofa_01/Sofa_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "StatueWithLamp": {
+    "title": "Statue holding Lightpost",
+    "author": "Colorado Stark",
+    "licence": "CC0-1.0",
+    "page": "https://opengameart.org/content/statue-holding-lightpost",
+    "credit": "Statue holding Lightpost by Colorado Stark, OpenGameArt.org (CC0)",
+    "archive": "https://opengameart.org/sites/default/files/Statue.zip",
+    "note": "The shapes only: its pictures are TGA, which are not read, and its screenshots are not free.",
+    "files": [
+      { "path": "Statue_With_Lamp_LP.obj", "sha256": "dbef4df8011c2b8d2558e165cc9758bc19e91017649defb22ee62822d3e7a902" }
+    ]
+  },
+  "stone_fire_pit": {
+    "title": "Stone Fire Pit",
+    "author": "Sebastian Platen",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/stone_fire_pit",
+    "credit": "\"Stone Fire Pit\" by Sebastian Platen, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "stone_fire_pit.bin", "sha256": "83528a314ac1ff67a583a59640612e7f8dca803dbb581188b8226d9b661ef0d6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/stone_fire_pit/stone_fire_pit.bin" },
+      { "path": "stone_fire_pit_2k.gltf", "sha256": "ec9fbcbde245600ee8ea7c53de99599c1877e1fe10760cf90faac6988048c56c", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/stone_fire_pit/stone_fire_pit_2k.gltf" },
+      { "path": "textures/stone_fire_pit_arm_2k.jpg", "sha256": "e710477110468a6f154ca8a106ce3a8dc33007be418c45565cdcae092de58400", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_arm_2k.jpg" },
+      { "path": "textures/stone_fire_pit_diff_2k.jpg", "sha256": "79a4a9a09d1654077fd07b354b95ed6996a0670171bfad8aa320f348d3c73c7e", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_diff_2k.jpg" },
+      { "path": "textures/stone_fire_pit_nor_gl_2k.jpg", "sha256": "abb35b4c48a221f5ca5a4ca4f3ae63cfa12a3cf5002021a90e9b96bb780f8134", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_nor_gl_2k.jpg" }
+    ]
+  },
+  "SummoningCircles": {
+    "title": "4 summoning circles",
+    "author": "Luke.RUSTLTD",
+    "licence": "CC0-1.0",
+    "page": "https://opengameart.org/node/4365",
+    "credit": "4 summoning circles by Luke.RUSTLTD, OpenGameArt.org (CC0)",
+    "archive": "https://opengameart.org/sites/default/files/summoning_circles.zip",
+    "files": [
+      { "path": "circle4.png", "sha256": "368729d4ee4ac17de8758cb41154e02b916671c92768e96313c86dcf4cf4e4b0" },
+      { "path": "circle5.png", "sha256": "de83d9eb5a78cfde41c440c5e70ddf3fa63e311db1fdf2b2ca5b7542835d75ba" },
+      { "path": "circle6.png", "sha256": "d2d829fd75e8efcc134a1432cb9ea0bf96289da669a068b476c094183c33c2bb" },
+      { "path": "circle7.png", "sha256": "d2b2fc4fa51e9f58e9b67f3f2b7acf727360b5942ff067b1e9f6bd0934ae6cf6" }
+    ]
+  },
+  "TeleportCircle": {
+    "title": "Teleport circle sprite sheet",
+    "author": "gfroad",
+    "licence": "CC0-1.0",
+    "page": "https://opengameart.org/content/teleport-circle-sprite-sheet",
+    "credit": "Teleport circle by gfroad, OpenGameArt.org (CC0)",
+    "files": [
+      { "path": "teleportCircle.png", "sha256": "c2cbe70ace8a2a2d4859ec421ebc8f5ac22c4380da4e9d26af9c99cadbebfd87", "url": "https://opengameart.org/sites/default/files/teleportCircle.png" }
+    ]
+  },
+  "thatch_roof_angled": {
+    "title": "Thatch Roof Angled",
+    "author": "Dimitrios Savva and Rob Tuytel",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/thatch_roof_angled",
+    "credit": "\"Thatch Roof Angled\" by Dimitrios Savva and Rob Tuytel, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "thatch_roof_angled_ao_2k.jpg", "sha256": "b2c2694a10403a9f1508d28cf44f4e65c11da2430e48cb76bee4c99e7ba1ea42", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_ao_2k.jpg" },
+      { "path": "thatch_roof_angled_diff_2k.jpg", "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_diff_2k.jpg" },
+      { "path": "thatch_roof_angled_disp_2k.jpg", "sha256": "c1c3faa0c8d87c0aa88b96e223a12f17fe2e76eebcc9d2724aa17246d26b85f5", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_disp_2k.jpg" },
+      { "path": "thatch_roof_angled_nor_dx_2k.jpg", "sha256": "179a2c55d72b989f8bdfd73cb3516821d698589f6d4aa0c09f95770ba1841b1c", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_nor_dx_2k.jpg" },
+      { "path": "thatch_roof_angled_rough_2k.jpg", "sha256": "511d4d0369fe1676bc31587390a3d5823664ef516efd5bef7d9a4f809bd55382", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_rough_2k.jpg" }
+    ]
+  },
+  "Tiles074": {
+    "title": "Tiles 074",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Tiles074",
+    "credit": "Created using Tiles 074 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Tiles074_2K-JPG.zip",
+    "files": [
+      { "path": "Tiles074_2K-JPG_Color.jpg", "sha256": "1a1eede8b71f254f0ff4f4fa49aca0ac436d3732e1fdc0dbf12a90748487e522" },
+      { "path": "Tiles074_2K-JPG_NormalDX.jpg", "sha256": "a19a1fe172656289404391190adf9cd085326658559a725e62676845924fa071" },
+      { "path": "Tiles074_2K-JPG_Roughness.jpg", "sha256": "72d8aef814c1e93abcaa98c680ad6672b31e7f629b4dc83d79acde3dd9e07d77" },
+      { "path": "Tiles074_2K-JPG_Displacement.jpg", "sha256": "1e21687351f50a66d80396a31d6ff77b28175fef605c97b064cdb110a5987c93" }
+    ]
+  },
+  "Tiles078": {
+    "title": "Tiles 078",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Tiles078",
+    "credit": "Created using Tiles 078 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Tiles078_2K-JPG.zip",
+    "files": [
+      { "path": "Tiles078_2K-JPG_Color.jpg", "sha256": "1b4f6b471bab1f7b4316a17a3713528daff47ede392bf4f937b05df25275700d" },
+      { "path": "Tiles078_2K-JPG_NormalDX.jpg", "sha256": "73ff6e3727c24291a0aaf30bf2467cc1d6f1603a60619c85e0442fc3e808a842" },
+      { "path": "Tiles078_2K-JPG_Roughness.jpg", "sha256": "25544926d79289a3c0c1b197c6b5d20b9054516d4bc41856acdc3c862151686a" },
+      { "path": "Tiles078_2K-JPG_Displacement.jpg", "sha256": "ffee2ca2addc41ab10075523c9339d5550600d00eaecf927c16a9611c1f55cf9" }
+    ]
+  },
+  "Tiles081": {
+    "title": "Tiles 081",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Tiles081",
+    "credit": "Created using Tiles 081 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Tiles081_2K-JPG.zip",
+    "files": [
+      { "path": "Tiles081_2K-JPG_Color.jpg", "sha256": "1a8a80a29f8946f3568c8fd294464b32025d202152116c7be1491f43a2f54438" },
+      { "path": "Tiles081_2K-JPG_NormalDX.jpg", "sha256": "210ec1a5c5bc556c8ed5ff0f3f109a39bd6261884f6603938a330bff684ef1b0" },
+      { "path": "Tiles081_2K-JPG_Roughness.jpg", "sha256": "1b2352d6c97aebfd07584bcc78fa4bbae73f141ed527e18396956d8698f34f5f" },
+      { "path": "Tiles081_2K-JPG_Displacement.jpg", "sha256": "1f83904a1cc9af6967745febc05c302c8a723ad43201e107ddb3c65d5e15385e" }
+    ]
+  },
+  "Tiles131": {
+    "title": "Tiles 131",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Tiles131",
+    "credit": "Created using Tiles 131 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Tiles131_2K-JPG.zip",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "Tiles131_2K-JPG_Color.jpg", "sha256": "3420b4625ec902630f9064308cfb5b498c90b89a0ad6bac4539ad5b266502ba3" },
+      { "path": "Tiles131_2K-JPG_NormalDX.jpg", "sha256": "a885e034e6b23f70438a1c6c70549bda5cfb6d577d619a6fad6f4a012e32fbd8" },
+      { "path": "Tiles131_2K-JPG_Roughness.jpg", "sha256": "d87aa8978b486589717982a1c6d9554006aa1181809700f357a91e4f199bc8f8" },
+      { "path": "Tiles131_2K-JPG_AmbientOcclusion.jpg", "sha256": "4f4db4ef4bf5e7215ea855ef584d88adc0b1f8f11d01276af236c9bad7b09e94" },
+      { "path": "Tiles131_2K-JPG_Displacement.jpg", "sha256": "5cdde40ea1961e1f85f7e757dad0a57e0472d0aa50fb837864f65eaabcd6dcae" }
+    ]
+  },
+  "Travertine009": {
+    "title": "Travertine 009",
+    "author": "ambientCG",
+    "licence": "CC0-1.0",
+    "page": "https://ambientcg.com/a/Travertine009",
+    "credit": "Created using Travertine 009 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.",
+    "archive": "https://ambientcg.com/get?file=Travertine009_2K-JPG.zip",
+    "files": [
+      { "path": "Travertine009_2K-JPG_Color.jpg", "sha256": "d01dafb9087c7ab105307167748d922221c1de117864f2a03cb5f86243b82ecc" },
+      { "path": "Travertine009_2K-JPG_NormalDX.jpg", "sha256": "c0939b337643b9646d8b29f21b9c8b5da088fd9a1bf91ab605d929b519e172b8" },
+      { "path": "Travertine009_2K-JPG_Roughness.jpg", "sha256": "c29534ccc277c598e17efa3f3abc9d6bda82f421f90b5abd340136fd3d82bebc" },
+      { "path": "Travertine009_2K-JPG_AmbientOcclusion.jpg", "sha256": "628fcabb7eac5e94578a3b096335509174b01d39fa58be60ef6a4408a646c6e0" },
+      { "path": "Travertine009_2K-JPG_Displacement.jpg", "sha256": "c356d901b6981b28daddcb2023dd0119dfa97b62feb5fd52c5a055f785dec0d4" }
+    ]
+  },
+  "treasure_chest": {
+    "title": "Treasure Chest",
+    "author": "Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/treasure_chest",
+    "credit": "\"Treasure Chest\" by Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "treasure_chest.bin", "sha256": "6e8fd5b5c641c3535bf26767fc7b0e7295c314d43613726da9679ee8cffecb03" },
+      { "path": "treasure_chest_2k.gltf", "sha256": "2c59e873b188815a3d822ea5548b8b0fa6a7fb3a8f5398c7daaee73b032e0e35" },
+      { "path": "textures/treasure_chest_arm_2k.jpg", "sha256": "f232d968ee8a57a3fecf253c32e5bb8f69ef20b804df11432b74c4603d160066" },
+      { "path": "textures/treasure_chest_diff_2k.jpg", "sha256": "d3e30f10911677b72e4aa1975cae984dee80bdad30c7b6fe29cb9c1f7e3be222" },
+      { "path": "textures/treasure_chest_nor_gl_2k.jpg", "sha256": "21fc97fd8ce65f07db325eb69d9503c4eec0f85760a623bb0d3ff46fcb6800df" }
+    ]
+  },
+  "velour_velvet": {
+    "title": "Velour Velvet",
+    "author": "colormass and Rico Cilliers",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/velour_velvet",
+    "credit": "\"Velour Velvet\" by colormass and Rico Cilliers, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "velour_velvet_ao_2k.jpg", "sha256": "e39cabdddd4987c2e39188950f10e03c5950d36905be323effd1f34895c24300", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_ao_2k.jpg" },
+      { "path": "velour_velvet_diff_2k.jpg", "sha256": "7c81a1577f50a023825d8d5e26ec7f8596e47534d8ff601aa0b074980833e875", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_diff_2k.jpg" },
+      { "path": "velour_velvet_disp_2k.jpg", "sha256": "1fd8509540b61efc31d8ede08e7b61d85388810c646c25663cc0a37699160406", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_disp_2k.jpg" },
+      { "path": "velour_velvet_metal_2k.jpg", "sha256": "ad97e67075b5679c79cfc32d08c91931af521061141ba75a533c195c8e022e9c", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_metal_2k.jpg" },
+      { "path": "velour_velvet_nor_dx_2k.jpg", "sha256": "8096e87f88075d629eb1b171ab83484602fb57ee64c576ceff346fcef3273d90", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_nor_dx_2k.jpg" },
+      { "path": "velour_velvet_rough_2k.jpg", "sha256": "23f0b2bfdf7f88bff072878bb763c6e825ab154da50b51040b607911b74154c3", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_rough_2k.jpg" }
+    ]
+  },
+  "vintage_grandfather_clock_01": {
+    "title": "Vintage Grandfather Clock 01",
+    "author": "James Ray Cock and Yann Kervran",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+    "credit": "\"Vintage Grandfather Clock 01\" by James Ray Cock and Yann Kervran, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "Its glass is see-through: leave vintage_grandfather_clock_01_glass out.",
+    "files": [
+      { "path": "vintage_grandfather_clock_01.bin", "sha256": "a6369fa664dd13d281e87c63f0ba31a0350291c93322fd10ec63f2ba4d252fd3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_grandfather_clock_01/vintage_grandfather_clock_01.bin" },
+      { "path": "vintage_grandfather_clock_01_2k.gltf", "sha256": "2b25571b438ca9f225f9f611e422e071ef76bea0c3f38a269042dd07c681d734", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_2k.gltf" },
+      { "path": "textures/vintage_grandfather_clock_01_arm_2k.jpg", "sha256": "a1e8a24a439cc98fde64549ff4b70ac4ac99ca7c2d827a353914fb350d57ad11", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_arm_2k.jpg" },
+      { "path": "textures/vintage_grandfather_clock_01_diff_2k.jpg", "sha256": "568aa20873f72f7a3fd57e90cdf756e6ddd32f1e7e2d2e91656600d7070d34ba", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_diff_2k.jpg" },
+      { "path": "textures/vintage_grandfather_clock_01_nor_gl_2k.jpg", "sha256": "1562948ddb6dd0cc505d0e04aa0798a97e481c92595c85073739e0269f3ac162", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_nor_gl_2k.jpg" }
+    ]
+  },
+  "vintage_microscope": {
+    "title": "Vintage Microscope",
+    "author": "Luis José Fernández Rodríguez",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/vintage_microscope",
+    "credit": "\"Vintage Microscope\" by Luis José Fernández Rodríguez, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "Its glass is see-through: leave vintage_microscope_glass out.",
+    "files": [
+      { "path": "vintage_microscope.bin", "sha256": "b4f906ab5fe5ba71f12dc174064ab54a7417ea89740a1c1d2247d220e7c265db" },
+      { "path": "vintage_microscope_2k.gltf", "sha256": "e18ed013ab9b50e3879cfe9c0001c05f580eba40ac5255facd241f114c717163" },
+      { "path": "textures/vintage_microscope_arm_2k.jpg", "sha256": "53d28f1c3b48c9ecf0f7eca257ee6c2757cc9e4d2b182b97487a13f9677ec89d" },
+      { "path": "textures/vintage_microscope_diff_2k.jpg", "sha256": "ff5440bdeb88c7002924bda265e6df71b3c8db4d331251e5ca5e77b526747de0" },
+      { "path": "textures/vintage_microscope_nor_gl_2k.jpg", "sha256": "412dedf6fc596d75eb50d9601c6e3018499f793ca8bc43147a64c5af8d0962ae" }
+    ]
+  },
+  "WebbCosmicCliffs": {
+    "title": "Cosmic Cliffs in the Carina Nebula",
+    "author": "NASA, ESA, CSA, STScI",
+    "licence": "CC-PDM-1.0",
+    "page": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+    "credit": "NASA, ESA, CSA, STScI",
+    "manual": "its page gives several sizes and no lasting link",
+    "files": [
+      { "path": "cosmic-cliffs-2000.png", "sha256": "9e691dbd7ba25c0eb9c62ce7ebfadbbd8b008a97ff58576608290eab51adbf24" }
+    ]
+  },
+  "wine_barrel_01": {
+    "title": "Wine Barrel 01",
+    "author": "James Ray Cock",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wine_barrel_01",
+    "credit": "\"Wine Barrel 01\" by James Ray Cock, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "wine_barrel_01.bin", "sha256": "d827c31afed824b923ea9168462c93ab3ad3a88c4a68b155bd35efb1a02cbf00" },
+      { "path": "wine_barrel_01_2k.gltf", "sha256": "cfff0c36ffde5ba24adf1ea499a7219a9369b870b7214d0bd1b554d758c279c9" },
+      { "path": "textures/wine_barrel_01_arm_2k.jpg", "sha256": "a8902e757c8fe2a80a851bf419906da641fd3829f5f21e5c6cd13016ee13180b" },
+      { "path": "textures/wine_barrel_01_diff_2k.jpg", "sha256": "6a76da96d9bbe957fcab8021fc2710bf153eb98d22ff1439fa5093c7c90a7fdb" },
+      { "path": "textures/wine_barrel_01_nor_gl_2k.jpg", "sha256": "a241d134de243f3f52e12e883eeeda881a4604d17486a94b7b994b33de08eacb" }
+    ]
+  },
+  "wood_inlaid_stone_wall": {
+    "title": "Wood Inlaid Stone Wall",
+    "author": "Amal Kumar",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wood_inlaid_stone_wall",
+    "credit": "\"Wood Inlaid Stone Wall\" by Amal Kumar, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "files": [
+      { "path": "wood_inlaid_stone_wall_ao_2k.jpg", "sha256": "7c5910dcc839f98ce63dc49222f7f874986674e57a1fc2f0a9b25a0bd24c4951", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_inlaid_stone_wall/wood_inlaid_stone_wall_ao_2k.jpg" },
+      { "path": "wood_inlaid_stone_wall_diff_2k.jpg", "sha256": "237cd4dbe2621c8487cbfbf3c2e8183040d7a6f83296a90d9979a6a89b0634a3", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_inlaid_stone_wall/wood_inlaid_stone_wall_diff_2k.jpg" },
+      { "path": "wood_inlaid_stone_wall_disp_2k.jpg", "sha256": "568bc943279bb8723c3614a4dc550b4cf6b5c2d6f7f953a4cce91e7e9ecfbeed", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_inlaid_stone_wall/wood_inlaid_stone_wall_disp_2k.jpg" },
+      { "path": "wood_inlaid_stone_wall_nor_dx_2k.jpg", "sha256": "c41e207f15ff0abe338596079642c8b5880faee11f8781b5d3fb28a62518d164", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_inlaid_stone_wall/wood_inlaid_stone_wall_nor_dx_2k.jpg" },
+      { "path": "wood_inlaid_stone_wall_rough_2k.jpg", "sha256": "b0522025a001b7e43209af891d47e3d139f9fa362b97883656d306a469ccae1e", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_inlaid_stone_wall/wood_inlaid_stone_wall_rough_2k.jpg" }
+    ]
+  },
+  "wooden_axe_03": {
+    "title": "Wooden Axe 03",
+    "author": "Ulan Cabanilla",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wooden_axe_03",
+    "credit": "\"Wooden Axe 03\" by Ulan Cabanilla, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "wooden_axe_03.bin", "sha256": "99ced67c826fc2f649ab3401f6f6d1d18c0525dc844216e9ae781a194f951a83" },
+      { "path": "wooden_axe_03_2k.gltf", "sha256": "bc9a9d955e1f4b07345efb813b18c4306c2bccf3c367761d758c4cf6f5761e47" },
+      { "path": "textures/wooden_axe_03_arm_2k.jpg", "sha256": "4bfab06e60ad94073c589ffadd4b9578e004aeb208c6fffa95f8f159ada29e13" },
+      { "path": "textures/wooden_axe_03_diff_2k.jpg", "sha256": "e542c4be6016c6d9573ea23a9a14de7f4cd2814dd3cd034782810394fef85a7d" },
+      { "path": "textures/wooden_axe_03_nor_gl_2k.jpg", "sha256": "50e6092810088cc308ef7fef6e0ca8d3f416db9b4d4a32f5a56e0c9f2cd141d0" }
+    ]
+  },
+  "wooden_candlestick": {
+    "title": "Wooden Candlestick",
+    "author": "Josh Dean",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wooden_candlestick",
+    "credit": "\"Wooden Candlestick\" by Josh Dean, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "wooden_candlestick.bin", "sha256": "2b772374c98f7f812b8cdf8852017410ca4c3cbb6567f29893516f32e2897894" },
+      { "path": "wooden_candlestick_2k.gltf", "sha256": "388cb73176d78543eeeaf17020d3a954171133687b75dda9ab3f7ad96b0c26f9" },
+      { "path": "textures/wooden_candlestick_arm_2k.jpg", "sha256": "72419cd63f64baba8d4446614c6e6142b46ad5ca6dee6504c7cfa32d60e633f8" },
+      { "path": "textures/wooden_candlestick_diff_2k.jpg", "sha256": "2fd32b41e2271e0426460c955cce1a6d448f3d20d70236c1cef8e64b4b457b87" },
+      { "path": "textures/wooden_candlestick_nor_gl_2k.jpg", "sha256": "3c791890b1a616465dbbc16281cf26a68a23067373a94c71089dbfd4e86e138a" }
+    ]
+  },
+  "wooden_gate": {
+    "title": "Wooden Gate",
+    "author": "Amal Kumar",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wooden_gate",
+    "credit": "\"Wooden Gate\" by Amal Kumar, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "wooden_gate_ao_2k.jpg", "sha256": "e59630b688cf7171c9a0c7e959da060ce5131dc81c9458369a05eafa1f883266", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_gate/wooden_gate_ao_2k.jpg" },
+      { "path": "wooden_gate_diff_2k.jpg", "sha256": "3b2bb3e5fc23ea1343c849efeab7411fc2b5d7771365ecdf14c4a159d28ce855", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_gate/wooden_gate_diff_2k.jpg" },
+      { "path": "wooden_gate_disp_2k.jpg", "sha256": "83f8887c0e7236e3f1540734dfd6796cca4b2dcf668d9c29590bed8360beece6", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_gate/wooden_gate_disp_2k.jpg" },
+      { "path": "wooden_gate_nor_dx_2k.jpg", "sha256": "3bbd1ab0ccb271701d6d6a9775e7822a3a8031bb341b4c2a69fe81e7771b43f8", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_gate/wooden_gate_nor_dx_2k.jpg" },
+      { "path": "wooden_gate_rough_2k.jpg", "sha256": "24f85f9e8b229d5cc95e9baf4907add048da7d4e41a910be6672a2165e18788f", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_gate/wooden_gate_rough_2k.jpg" }
+    ]
+  },
+  "WoodenChair_01": {
+    "title": "Wooden Chair 01",
+    "author": "Jake Mobley",
+    "licence": "CC0-1.0",
+    "page": "https://polyhaven.com/a/WoodenChair_01",
+    "credit": "\"Wooden Chair 01\" by Jake Mobley, Poly Haven (CC0)",
+    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
+    "note": "The licence covers the whole site; nobody has looked at this one for lettering or brands yet.",
+    "files": [
+      { "path": "WoodenChair_01.bin", "sha256": "d36a4fb77139769e17301904dd9fe45a19e29f01273e587bf4e7478d687a016e" },
+      { "path": "WoodenChair_01_2k.gltf", "sha256": "636e78bedb0d7ff7dbcf2174c1dcda2e312b9c18d1a525b2911dcf9ca26203b7" },
+      { "path": "textures/WoodenChair_01_arm_2k.jpg", "sha256": "82cc24a3859aedb7e898aa935c9e106994af94302f2182d04e0c37534687e572" },
+      { "path": "textures/WoodenChair_01_diff_2k.jpg", "sha256": "0a542d26b33bc66bb25c5c03d358aef102a7c59daf1d66b87b326706575f0b77" },
+      { "path": "textures/WoodenChair_01_nor_gl_2k.jpg", "sha256": "6485d80a91e96ce4ac402469e97a5093c8494f4c482538562dc5f395947b3ebf" }
+    ]
+  }
+}

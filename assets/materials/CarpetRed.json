@@ -1,0 +1,9 @@
+{
+  "colour": "Carpet016/Carpet016_2K-JPG_Color.jpg",
+  "normal": "Carpet016/Carpet016_2K-JPG_NormalDX.jpg",
+  "roughness": "Carpet016/Carpet016_2K-JPG_Roughness.jpg",
+  "occlusion": "Carpet016/Carpet016_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "architecture/whiterun/wrcarpet01",
+  "tint": [0.62, 0.13, 0.13],
+  "tile": 64
+}

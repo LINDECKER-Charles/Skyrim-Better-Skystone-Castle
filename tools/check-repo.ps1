@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Fails when a forbidden binary or third-party file is tracked, when local settings are tracked, when the form lists of
+    Fails when a forbidden binary or third-party file is tracked, when assets/ holds anything else than recipes, when local settings are tracked, when the form lists of
     a collection no longer line up, when a light plugin holds a FormID outside its range, when a script looks up a record
     that does not exist, when git ignores part of the plugin sources, or when a JSON file does not parse.
 
@@ -34,6 +34,8 @@ $violations = @()
 foreach ($path in $tracked) {
     $extension = [IO.Path]::GetExtension($path).ToLowerInvariant()
     if ($forbidden -contains $extension -and $allowed -notcontains $path) { $violations += "forbidden file type: $path" }
+    # A work of another author would go there: only recipes and the manifest are ours.
+    if ($path -like 'assets/*' -and $extension -ne '.json' -and $path -ne 'assets/.gitkeep') { $violations += "only recipes go into assets: $path" }
     if ($path -eq 'local.settings.json') { $violations += 'local.settings.json must not be tracked' }
     if ($extension -eq '.json') {
         try { Get-Content -LiteralPath (Join-Path $root $path) -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null }

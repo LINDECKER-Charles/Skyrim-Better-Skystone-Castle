@@ -25,6 +25,8 @@ public class WorksRemoverTests
     public void The_rest_of_the_plugin_stays()
     {
         var others = Others();
+        // The copy of this cell of the castle only holds a box of the works.
+        Assert.True(others.Remove(castle.Bath.Cell));
         WorksRemover.Remove(castle.Main);
         Assert.Equal(others, Others());
         Assert.NotEmpty(others);
@@ -401,6 +403,50 @@ public class CatalogTests
     /// The titles of the themes, and a button to leave.
     [Fact]
     public void Every_theme_fits_in_the_selector() => Assert.InRange(Themes.ReadAll().Count + 1, 2, MostButtons);
+}
+
+/// <summary>The shaft of <c>deeparmory.json</c>. The walk itself is checked on the navigation mesh.</summary>
+public class DeepArmoryLayoutTests
+{
+    /// Half of the void, how far a deck reaches on each side of its middle, and how far from the edge its hidden wall may stand.
+    const float HalfX = 1792, HalfY = 1280, HalfDeck = 128, Reach = 48;
+    const float Storey = 976, HeadHeight = 128;
+
+    readonly DeepArmoryWriter.Shaft shaft = Layout.Read<DeepArmoryWriter.Shaft>("deeparmory");
+
+    [Fact]
+    public void Everything_has_a_name_of_its_own()
+    {
+        var names = shaft.Pieces.Concat(shaft.Storage).Concat(shaft.Racks).Select(p => p.Key).Concat(shaft.Walls.Select(w => "wall:" + w.Key)).ToList();
+        Assert.Empty(names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key));
+        Assert.Single(shaft.Pieces, p => p.Key == "door:inside");
+    }
+
+    /// <summary>Every step along the galleries is either in front of a stair or a bridge, or behind a wall higher than a jump.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Nobody_falls_off_a_gallery(int level)
+    {
+        float floor = -level * Storey;
+        var ways = shaft.Pieces.Where(p => p.Key.StartsWith($"bridge:{level}:") || p.Key.StartsWith($"arm:{level}:") || p.Key.StartsWith($"arm:{level - 1}:")).ToList();
+        var open = Edge().Where(at => !shaft.Walls.Any(w => Stands(w, at, floor))).ToList();
+        Assert.NotEmpty(open);
+        Assert.All(open, at => Assert.True(ways.Any(w => MathF.Min(MathF.Abs(w.At[0] - at.X), MathF.Abs(w.At[1] - at.Y)) <= HalfDeck), $"nothing stops a fall at {at.X}, {at.Y}"));
+        // Three stairs or bridges at most on a side: the rest is closed.
+        Assert.InRange(open.Count, 1, Edge().Count() / 3);
+    }
+
+    static bool Stands(Layout.Box wall, P2Float at, float floor) =>
+        MathF.Abs(wall.At[0] - at.X) <= MathF.Max(wall.Size[0] / 2, Reach) && MathF.Abs(wall.At[1] - at.Y) <= MathF.Max(wall.Size[1] / 2, Reach)
+        && wall.At[2] - wall.Size[2] / 2 <= floor && wall.At[2] + wall.Size[2] / 2 >= floor + 2 * HeadHeight;
+
+    static IEnumerable<P2Float> Edge()
+    {
+        for (float x = -HalfX + 16; x < HalfX; x += 32) foreach (float y in new[] { -HalfY, HalfY }) yield return new(x, y);
+        for (float y = -HalfY + 16; y < HalfY; y += 32) foreach (float x in new[] { -HalfX, HalfX }) yield return new(x, y);
+    }
 }
 
 /// <summary>The showroom of <c>showroom.json</c>: a stand for each element, the lectern by the door, and the spot of the last autosave free.</summary>

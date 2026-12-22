@@ -129,7 +129,7 @@ function Get-CollectionListProblems {
 
 # Some scripts look records up by a literal FormID (Game.GetFormFromFile), which no compiler checks: returns one message
 # per literal without a matching record in the main plugin. The ones of another plugin are left to the audit when it is named in full. A function
-# other than PluginName names an optional plugin, which none of our tools reads.
+# other than PluginName names an optional plugin: left to the audit too, which reads it when one of our patches needs it.
 function Get-ScriptFormIdProblems {
     param([Parameter(Mandatory)] [string] $ScriptsDir, [Parameter(Mandatory)] [string] $PluginDir)
 
@@ -273,7 +273,9 @@ function Get-Tool {
         & dotnet build $project -c Release --nologo -v quiet | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "tools/$Name does not compile." }
     }
-    $program = Join-Path $project "bin\Release\net9.0\$Name.dll"
+    # The folder has the name of the framework, which is not the same for all the tools.
+    $framework = Select-String -LiteralPath (Join-Path $project "$Name.csproj") -Pattern '<TargetFramework>(.+)</TargetFramework>' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+    $program = Join-Path $project "bin\Release\$framework\$Name.dll"
     Assert-File $program "Program of tools/$Name"
     $program
 }

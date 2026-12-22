@@ -6,7 +6,7 @@
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
     2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts.
     3. Builds the models and textures of assets/ (tools/containers.ps1): the containers into work/Data/meshes/BSC/Containers, the others
-       under work/Data/meshes and work/Data/textures.
+       under work/Data/meshes and work/Data/textures. What they take from other authors is gathered by tools/assets.ps1.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
     The vanilla Papyrus sources are extracted once from <gamePath>\Data\Scripts.zip into work/vanilla-scripts.
     The SKSE sources are read from <gamePath>\Data\Scripts\Source, where the SKSE64 archive installs them.
@@ -118,6 +118,7 @@ function Build-Containers {
         Get-Content -LiteralPath $result.Log -Encoding UTF8 -Tail 20 | Write-Host
         throw 'The generated models and textures cannot be built.'
     }
+    Select-String -LiteralPath $result.Log -Pattern '^(MISSING|FALLBACK) ' -Encoding UTF8 | ForEach-Object { Write-Host $_.Line }
     Write-Host "Built the generated models and textures into $data"
 }
 

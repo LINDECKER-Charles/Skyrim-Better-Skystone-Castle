@@ -62,6 +62,14 @@ public class TextureCheckTests
         Assert.Contains(result.Skipped, s => s.Contains(@"meshes\elsewhere.nif"));
     }
 
+    [Fact]
+    public void A_model_of_ours_that_was_not_built()
+    {
+        var result = Check(@"meshes\bsc\glass\glasstemplate.nif", ("Flat 0", 0));
+        Assert.Empty(result.Skipped);
+        Assert.Contains(result.Problems, p => p.Contains(@"meshes\bsc\glass\glasstemplate.nif is not built"));
+    }
+
     /// An ESL copy of a plugin installed apart is read only for what the mod of the chosen plugin lacks.
     [Fact]
     public void The_files_of_another_copy_of_a_plugin_come_last()
@@ -84,6 +92,16 @@ public class TextureCheckTests
         {
             Directory.Delete(root, true);
         }
+    }
+
+    /// The game says nothing of a texture that is not there.
+    [Fact]
+    public void A_texture_set_that_names_a_missing_file()
+    {
+        var main = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        main.TextureSets.Add(new TextureSet(FormKey.Factory("000802:BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Skin", Diffuse = @"BSC\Oak.dds", NormalOrGloss = @"BSC\Oak_n.dds" });
+        Assert.Empty(TextureCheck.Files(main, _ => true).Problems);
+        Assert.Contains(@"textures\bsc\oak_n.dds is in no archive", Assert.Single(TextureCheck.Files(main, path => path == @"textures\bsc\oak.dds").Problems));
     }
 
     static TextureCheck.Result Check(params (string Name, int Index)[] textures) => Check(Globe, textures);

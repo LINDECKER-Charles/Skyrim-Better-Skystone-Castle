@@ -1,0 +1,8 @@
+{
+  "colour": "RoofingTiles013A/RoofingTiles013A_2K-JPG_Color.jpg",
+  "normal": "RoofingTiles013A/RoofingTiles013A_2K-JPG_NormalDX.jpg",
+  "roughness": "RoofingTiles013A/RoofingTiles013A_2K-JPG_Roughness.jpg",
+  "occlusion": "RoofingTiles013A/RoofingTiles013A_2K-JPG_AmbientOcclusion.jpg",
+  "fallback": "architecture/solitude/sroofslate01",
+  "tile": 192
+}

@@ -1,0 +1,7 @@
+{
+  "colour": "CellariusBraheum/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg",
+  "roughness": 0.9,
+  "crop": [0.162, 0.083, 0.672, 0.824],
+  "fallback": "architecture/whiterun/wrcitybannerinside01",
+  "size": 1024
+}

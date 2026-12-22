@@ -92,8 +92,17 @@ Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them 
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures are not committed either: `assets/` holds their recipes (JSON), and
 [`tools/containers`](../tools/containers/README.md) builds them into `work/Data/meshes` and `work/Data/textures` at build time: models of the
-base game put together, flat faces and glows that name textures of the base game by path, plain textures. `tools/check-repo.ps1` refuses any
-`.nif` or `.dds` in git.
+base game put together, flat faces and glows that name textures of the base game by path, plain textures, and textures and models converted
+from works of other authors under CC0, CC BY or in the public domain. `tools/check-repo.ps1` refuses any `.nif` or `.dds` in git, and anything
+but recipes in `assets/`.
+
+**Works of other authors** are not in git either. [`assets/sources.json`](../assets/sources.json) gives the page, the direct link, the SHA-256, the licence, the
+author and the credit of each one; `tools/assets.ps1` finds or fetches them and checks the hashes, and [`CREDITS.md`](CREDITS.md) is generated from
+the same file for those that a recipe uses. A source that is missing does not stop the build: the recipe names a texture or a model of
+the base game that stands in.
+
+**Trade-off.** A build with a stand-in holds a copy of a file of the base game. It is meant for work on something else, and is not to be published:
+the build names each one on a `FALLBACK` line, and `tools/test.ps1` reports it as skipped.
 
 **Trade-off.** The Bethesda compiler is not deterministic, so `.pex` are not reproducible; they are therefore not
 versioned and will be built locally at packaging time. Caprica is installed as an alternative
@@ -221,6 +230,8 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
 - Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
   that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
+- The player undressed in the bath is remembered by a quest, not by the water: a trigger is unloaded when they leave by a door, and tells nobody.
+  For people, a box over each bath inside starts a watch on the same quest, which goes on for a while after the last one was seen in the water.
 - Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
   (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
 - Saves remember the aliases of `BSC_HouseholdQuest` and `BSC_TableServiceQuest` by their number, and the value of every script property they already hold.
@@ -241,7 +252,7 @@ repaired after a missed day); an existing framework for followers or for taxes (
 
 ## 10. Decoration themes: markers that a controller alone applies
 
-**Decision (2026-12-22).** The castle starts bare and is dressed through three themes of twenty elements each, bought one by one; the
+**Decision (2026-12-22).** The castle starts bare and is dressed through three themes of thirty elements each, bought one by one; the
 player switches theme at will ([`CASTLE-WORKS.md`](CASTLE-WORKS.md#themes)). Every piece of decoration has one enable parent, a marker: a
 **layer** for Lazz's pieces of one kind, style and zone, a **fixture** for the chandeliers and lights a room needs, the **marker of an element**
 for what it adds, the **set** of a theme for its showroom. A controller (`BSC_DecorThemes`, FormID `0F0001`) works out the wanted state of
@@ -261,18 +272,57 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
   the Creation Kit inside a block is caught by the audit.
 
 **Trade-offs.**
-- About 3,400 references of the castle and of our rooms are overridden only to get an enable parent. A mod that moves them conflicts with ours.
+- About 3,400 references of the castle and of our rooms, and every wall that a theme dresses again, are overridden only to get an enable parent. A mod that moves them conflicts with ours.
 - Swapping a theme changes 100 to 300 markers. The controller keeps in the save what it applied last and only touches what changes, but
   the speed of those calls in the engine is not measured.
-- Lighting only swaps the castle's own lights for others at the same place: the lighting template and imagespace of a cell stay.
+- Lights only swap the castle's own for others at the same place, and the imagespace of a cell stays.
 - An element's pieces may only stand where the people of the castle do not walk on its own navigation meshes, which the themes do not cut:
   large statuary goes to the rooms of this mod, whose meshes are written again around every theme.
 - What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
   renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Version` so that every save cycles its markers once.
 
+**The walls (2026-12-22).** Ten of the thirty elements change what the first twenty could not: walls, floors and ceilings, fog and light, the
+courtyard and the horizon.
+- *Copies rather than texture swaps by script*: nothing in the game or in SKSE changes the texture of a placed wall for good, and a save would
+  forget it. A theme shows copies of the castle's own models, at the same places, with alternate textures; the originals of a zone follow a
+  fixture, `Shell`. The navigation meshes, the collisions and the hiding by rooms stay those of the castle. Price: a reference per wall and per
+  theme (about 1,900 walls in all the zones), and as many overrides of the castle to give the originals an enable parent.
+- *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
+  until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
+  and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
+- *The fog belongs to a cell, not to a marker*: a script gives it (`BSC_Atmosphere`), each time the room is built around the player, and gives
+  the room's own back when no theme wants another. A room that took its fog from its lighting template takes the same values as its own, or a
+  script could not change them. The lighting template needs powerofthree's Papyrus Extender; without it only the fog changes.
+- *Budgets*: 1.8 times the references of the castle as built, 2 times its triangles and never above 1,450,000 in a cell, 8 new lights a cell,
+  600 references and 8 lights a showroom set. They were 1.2, 1.3, 4, 300 and 4. The castle's heaviest cell, `00SkystoneDining`, already draws
+  1,318,000 triangles: the ceiling keeps the others below what the game is known to draw there. Nothing of this was measured in game.
+
 **Alternatives.** A style per kind for the whole castle, as before (one choice per kind, no theme that reads as one); the elements toggling
 their own markers (no shared layer without one element hiding another's pieces); copies of every piece per theme (thousands of records more,
 and Lazz's own art no longer shown as he placed it); the Creation Kit for the content (no replay, no check of three themes written in parallel).
+
+## 11. Loading sign: one quest that counts, and watches itself
+
+**Decision (2026-12-22).** What takes long says how far it is ([`CASTLE-WORKS.md`](CASTLE-WORKS.md#loading-sign)). One quest, `BSC_Progress` (FormID
+`0F0002`), holds the sign. Whoever works opens it with the number of changes to come, reports them, and closes it; nested calls share one sign.
+Messages come at each quarter; a large change around the player goes on behind the black screen of the game's own carriages.
+
+**Why.**
+- *Real counts*: a bar on a timer would lie on a slow machine. The callers count what differs, so a load that changes nothing says nothing.
+- *The quest watches itself*: a black screen that stays is worse than no sign. An update every second gives the picture back when the caller is
+  silent, when the player moves on or is attacked, or after about 45 seconds. Its time is counted in updates, which stop in a menu, not in seconds of the machine.
+- *Every wait checks its turn*: a script that waited may wake up after its sign was given up, or after a load. It then leaves the screen alone.
+- *Less work first*: each purchase says whether it is up to date (`IsUpToDate`), and only the others are applied. It reads the castle, and exactly what its
+  `Apply` decides from: an adventurer waits in the Company Hall without being hired, so the purchase alone tells neither. Nothing is remembered between two
+  passes, because boards and contracts also apply a purchase, without the quest. A load still applies everything: that is the repair.
+
+**Trade-offs.**
+- The screen takes two seconds to darken before the work starts, and the player can still move behind it: taking the controls away would add a state
+  that can be left behind.
+- Refreshing all the decorations is too long for a black screen: messages only.
+
+**Alternatives.** The loading screen of the game (moving the player to another cell and back: followers, horse and position to restore); a
+bar on the HUD (an interface file and its tools, for one line of text); a message box (it pauses the game, and the work with it).
 
 ## Known limitations
 

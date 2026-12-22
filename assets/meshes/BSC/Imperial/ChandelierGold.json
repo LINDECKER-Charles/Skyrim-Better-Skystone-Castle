@@ -1,0 +1,5 @@
+{
+  "imports": [
+    {"model": "Chandelier_03/Chandelier_03_2k.gltf", "skin": "OwnMetal", "height": 150, "at": [0, 0, -150], "triangles": 9000, "without": ["Chandelier_03_glass"], "fallback": "clutter/candles/candlehornchandelier01"}
+  ]
+}

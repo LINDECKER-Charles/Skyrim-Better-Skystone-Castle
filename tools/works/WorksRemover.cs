@@ -47,7 +47,13 @@ static class WorksRemover
             cell.Persistent.RemoveAll(r => gone.Contains(r.FormKey));
             cell.Temporary.RemoveAll(r => gone.Contains(r.FormKey));
         }
-        foreach (var world in mod.Worldspaces.Where(w => w.TopCell != null && borrowed.Contains(w.TopCell.FormKey))) world.TopCell = null;
+        foreach (var world in mod.Worldspaces)
+        {
+            if (world.TopCell != null && borrowed.Contains(world.TopCell.FormKey)) world.TopCell = null;
+            foreach (var subBlock in world.SubCells.SelectMany(b => b.Items)) subBlock.Items.RemoveAll(c => borrowed.Contains(c.FormKey));
+            foreach (var block in world.SubCells) block.Items.RemoveAll(s => s.Items.Count == 0);
+            world.SubCells.RemoveAll(b => b.Items.Count == 0);
+        }
         mod.Remove(gone);
         foreach (var block in mod.Cells.Records) block.SubBlocks.RemoveAll(s => s.Cells.Count == 0);
         mod.Cells.Records.RemoveAll(b => b.SubBlocks.Count == 0);

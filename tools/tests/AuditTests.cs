@@ -300,6 +300,22 @@ public class AuditTests
     }
 
     [Fact]
+    public void More_shapes_to_hide_than_a_script_array_holds()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", Enumerable.Repeat(castle.Base("BSC_DUCK_Spot").FormKey, 129)),
+            Scripts.Of("Shapes", Enumerable.Range(0, 129).Select(i => $"Glow:{i}")));
+        Finds("has 129 entries: a Papyrus array holds 128");
+    }
+
+    [Fact]
+    public void A_shape_to_hide_without_a_name()
+    {
+        castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
+            Scripts.Of("Casts", new[] { castle.Base("BSC_DUCK_Spot").FormKey }), Scripts.Of("Shapes", new[] { "" }));
+        Finds("hides a shape without a name");
+    }
+
+    [Fact]
     public void Shapes_to_hide_of_something_that_is_not_an_empty_place()
     {
         castle.HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes",
@@ -660,6 +676,28 @@ public class AuditTests
         castle.Works.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "Sections");
         Finds("the quest does not list every purchase");
     }
+
+    [Fact]
+    public void A_section_added_later_is_listed_apart()
+    {
+        SellLater(castle.Section.FormKey);
+        Finds("a purchase is listed twice");
+        MiniCastle.Property<ScriptObjectListProperty>(castle.Works, "Sections").Objects.RemoveAll(o => o.Object.FormKey == castle.Section.FormKey);
+        // The list itself is looked up by a script of its own.
+        Assert.All(themed.Problems(), p => Assert.Contains("no script looks it up", p));
+    }
+
+    [Fact]
+    public void Something_sold_later_that_is_not_a_purchase()
+    {
+        SellLater(castle.SortChest.FormKey);
+        Finds("the quest does not list every purchase");
+    }
+
+    void SellLater(FormKey purchase) => castle.Main.FormLists.Add(new FormList(new FormKey(castle.Main.ModKey, DeepArmoryWriter.LaterId), SkyrimRelease.SkyrimSE)
+    {
+        EditorID = DeepArmoryWriter.LaterName, Items = new() { purchase.ToLink<ISkyrimMajorRecordGetter>() },
+    });
 
     [Fact]
     public void A_section_built_from_the_start()

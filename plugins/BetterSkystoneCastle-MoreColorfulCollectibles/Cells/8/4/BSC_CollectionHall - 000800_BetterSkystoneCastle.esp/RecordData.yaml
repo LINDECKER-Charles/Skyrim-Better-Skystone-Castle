@@ -1262,12 +1262,6 @@ Persistent:
         - Name: ''
           Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
         - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
           Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
         - Name: ''
           Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1374,6 +1368,8 @@ Persistent:
         - Name: ''
           Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
         - Name: ''
+          Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
           Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
         - Name: ''
           Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1400,14 +1396,11 @@ Persistent:
       - MutagenObjectType: ScriptStringListProperty
         Name: Shapes
         Data:
-        - soil
-        - arg04
-        - arg05
-        - arg06
-        - arg07
-        - arg08
-        - arg10
-        - arg11
+        - Plane03
+        - :88
+        - :113
+        - :138
+        - :163
         - soil
         - :53
         - :73
@@ -1436,7 +1429,7 @@ Persistent:
         - :85
         - :110
         - soil
-        - Wings03
+        - Bee:2
         - soil
         - soil
         - Plane03
@@ -1460,7 +1453,8 @@ Persistent:
         - crystal0101
         - crystal0103
         - Bee01:4
-        - Bee01
+        - soil
+        - Bee:2
         - soil
         - BoneMealBowl01:63
         - :88

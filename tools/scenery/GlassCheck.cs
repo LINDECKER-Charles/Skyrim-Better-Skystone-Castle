@@ -7,7 +7,7 @@ namespace CastleScenery;
 
 /// <summary>Pieces that a script turns to glass: every shape that shows and that BSC_Glass cannot change must be hidden by its name, or be
 /// one that we accept. The names come from BSC_HiddenShapes for the empty places of the collections, from the reference itself for a
-/// BSC_GlassPiece. Models are read as the mod that ships them has them; a mesh replacer of the player is not looked at.</summary>
+/// BSC_GlassPiece. The two templates of the script must hold what it copies. Models are read as the mod that ships them has them; a mesh replacer of the player is not looked at.</summary>
 static class GlassCheck
 {
     /// <summary>What an engine lookup by name leaves of a model: opaque shapes still showing, names that reach nothing, shapes that were glass and go with the others.</summary>
@@ -17,11 +17,14 @@ static class GlassCheck
     /// <param name="Accepted">Opaque shapes that stay, on purpose.</param>
     public sealed record Result(int Pieces, int Hidden, int Accepted, IReadOnlyList<string> Notes, IReadOnlyList<string> Skipped, IReadOnlyList<string> Problems);
 
-    /// <summary>Small lights that no name reaches: the engine finds the first object of a name, and these share theirs with a shape before them.</summary>
+    /// Bases of the templates, with the shader type that BSC_Glass asks of each: the default one, then the one with a reflection.
+    static readonly IReadOnlyDictionary<string, int> Templates = new Dictionary<string, int> { ["BSC_PlainTemplate"] = 0, ["BSC_GlassTemplate"] = 1 };
+
+    /// <summary>Small lights that no name reaches alone: the engine finds the first object of a name, and these share theirs with a shape before them.</summary>
     public static readonly IReadOnlyDictionary<string, (string Shape, int Count, string Why)> Accepted = new Dictionary<string, (string, int, string)>
     {
         ["BSC_MCC_RLGBonsai01Spot"] = ("Glow1:0", 2, "pale blue glows, the first of the three is hidden"),
-        ["BSC_MCC_RLGGiantJarQ01Spot"] = ("deathbell|bug", 5, "glows of the fireflies"),
+        ["BSC_MCC_RLGGiantJarQ01Spot"] = ("deathbell|bug", 5, "glows of the fireflies; 'bug' would reach the fifth, but take its firefly along"),
         ["BSC_SUT_aaahookapipeSpot"] = ("GlazedJugSmall01:5", 1, "embers in the bowl, of the name of the pipe itself"),
     };
 
@@ -34,12 +37,14 @@ static class GlassCheck
         accepted ??= Accepted;
         int pieces = 0, hidden = 0, kept = 0;
         var (notes, skipped, problems) = (new List<string>(), new List<string>(), new List<string>());
+        CheckTemplates(ours, shapes, problems);
         foreach (var (label, model, names) in Pieces(ours, find))
         {
             string path = GameFiles.ModelPath(model);
             if (shapes(path) is not { } nodes)
             {
-                skipped.Add($"glass of {label}: {path} is in no plugin it needs, the mod that ships it is not installed");
+                if (GameFiles.IsOurs(path)) problems.Add($"glass of {label}: {path} is not built, tools/build.ps1 makes it");
+                else skipped.Add($"glass of {label}: {path} is in no plugin it needs, the mod that ships it is not installed");
                 continue;
             }
             pieces++;
@@ -59,6 +64,19 @@ static class GlassCheck
             foreach (var shape in opaque) problems.Add($"{label}: '{shape.Name}' of {path} cannot turn to glass ({shape.Opaque}): hide it by name, or take another model");
         }
         return new(pieces, hidden, kept, notes, skipped, problems);
+    }
+
+    /// SetShaderType copies the first shape of the template that has the type it is asked: without it, nothing turns to glass.
+    static void CheckTemplates(IReadOnlyList<ISkyrimModGetter> ours, Func<string, IReadOnlyList<GlassShapes.Node>> shapes, List<string> problems)
+    {
+        foreach (var template in ours.SelectMany(m => m.EnumerateMajorRecords<IStaticGetter>()).Where(s => s.EditorID != null && Templates.ContainsKey(s.EditorID)))
+        {
+            int type = Templates[template.EditorID];
+            string path = GameFiles.ModelPath(template.Model?.File.GivenPath ?? "");
+            if (shapes(path) is not { } nodes) problems.Add($"{template.EditorID}: {path} is missing, no piece would turn to glass");
+            else if (GlassShapes.Copied(nodes, type) is not { } copied) problems.Add($"{template.EditorID}: {path} has no lit shape of type {type}, no piece would turn to glass");
+            else if (type != 0 && copied.Opacity is not (> 0 and < 1)) problems.Add($"{template.EditorID}: '{copied.Name}' of {path} has an opacity of {copied.Opacity}, the glass would not be see-through");
+        }
     }
 
     /// Bases of the empty places, with the names of the lists; then the references that glaze themselves.

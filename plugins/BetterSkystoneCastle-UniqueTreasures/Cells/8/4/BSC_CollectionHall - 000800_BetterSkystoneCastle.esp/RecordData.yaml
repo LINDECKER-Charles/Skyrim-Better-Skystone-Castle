@@ -1983,8 +1983,8 @@ Persistent:
         - Plane05
         - Plane01
         - Bee:2
-        - Plane03
-        - Wings03
+        - Plane02
+        - Bee01:4
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 7466, 11918, 8192

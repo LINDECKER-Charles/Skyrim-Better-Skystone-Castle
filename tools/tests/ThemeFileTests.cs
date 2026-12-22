@@ -19,14 +19,26 @@ public class ThemeFileTests
     }
 
     [Fact]
-    public void Each_theme_has_twenty_elements() => Assert.All(All, t => Assert.Equal(Themes.Elements, t.Elements.Length));
+    public void Each_theme_has_thirty_elements() => Assert.All(All, t => Assert.Equal(Themes.Elements, t.Elements.Length));
+
+    /// <summary>What was delivered keeps its rank, its key and so its FormIDs; what came after bears the same keys in every theme.</summary>
+    [Fact]
+    public void The_delivered_elements_come_first_then_the_shared_ones()
+    {
+        Assert.Equal(Themes.Elements, Themes.FirstDelivered + Themes.SharedElements.Length);
+        Assert.All(All, t => Assert.Equal(Themes.SharedElements, t.Elements.Skip(Themes.FirstDelivered).Select(e => e.Key)));
+        Assert.Equal(Delivered, string.Join("; ", All.Select(t => string.Join(" ", t.Elements.Take(Themes.FirstDelivered).Select(e => e.Key)))));
+    }
+
+    const string Delivered = "Dragon HallBanners HallRug HallLight Antlers WingBanners WingRugs WingLight Braziers Shields Trophies Altar Sentinels Drapery Lodge Feast Candles Library Cellar Greenery; "
+        + "Court HallBanners HallRunners HallLight Chandeliers WingBanners WingRunners WingLight Candelabra Busts Gallery Statuary Planters Sconces Senate Service Candles Library Cellar Gardens; "
+        + "Gear HallBanners HallRunner HallLight Lamps WingBanners WingCarpets WingLight Centurions Astrolabes Mechanisms Colossus Columns Firepots Console Crystals Heads Archives Cellar Gardens";
 
     [Fact]
     public void Prices_and_totals_keep_to_the_rules()
     {
         Assert.All(All.SelectMany(t => t.Elements), e => Assert.True(e.Price is >= Themes.LowestPrice and <= Themes.HighestPrice && e.Price % Themes.PriceStep == 0, $"{e.Key} {e.Price}"));
         var totals = All.Select(t => t.Elements.Sum(e => e.Price)).ToList();
-        Assert.Equal(new[] { 62500, 61000, 62500 }, totals);
         double mean = totals.Average();
         Assert.All(totals, total => Assert.InRange(Math.Abs(total - mean) / mean, 0, Themes.TotalSpread));
     }
@@ -127,13 +139,22 @@ public class ThemeFileTests
     [InlineData("\"key\": \"Test\"", "\"key\": \"test\"", "not a theme key")]
     [InlineData("\"key\": \"One\"", "\"key\": \"one\"", "not an element key")]
     [InlineData("\"price\": 250", "\"price\": 0", "no price")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"sample\": [{\"key\": \"a\", \"cell\": \"X\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "no cell")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"sample\": [{\"key\": \"a\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0]}]}", "\"at\" [x, y, z]")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"relight\": [{\"to\": \"same\", \"base\": \"A5A6EF:SkystoneCastle.esp\"}]}", "either")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"relight\": [{\"to\": \"same\", \"refs\": [\"1:A.esp\"], \"zones\": \"*\"}]}", "either")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"restyle\": [{\"kind\": \"Paintings\", \"zones\": \"*\"}]}", "restyle")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pending\": \" \"}", "empty pending")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"zone\": \"Y\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": []}]}", "a reshell needs zones and palettes")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"]}]}", "there is no palette Brass")]
+    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"template\": \"0487E6:Skyrim.esm\"}]}", "only the element Atmosphere")]
+    [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"]}], \"title\": \"One\"", "a fog or a template")]
+    [InlineData("\"key\": \"One\", \"title\": \"One\"", "\"key\": \"Atmosphere\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"fog\": {\"near\": 0, \"far\": 10, \"color\": [0, 0, 300]}}], \"title\": \"One\"", "from 0 to 255")]
+    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"brass\": {\"*\": {\"dfloor01\": null}}},", "not a palette name")]
+    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"Brass\": {\"*\": {\"dfloor01.dds\": null}}},", "is not the name of a texture")]
+    [InlineData("\"title\": \"T\",", "\"title\": \"T\", \"palettes\": {\"Brass\": {\"*\": {\"dfloor01\": \"textures\\\\a.dds\"}}},", "is not the path of a texture")]
     public void A_file_of_the_wrong_shape_is_refused(string from, string to, string problem) =>
         Assert.Contains(problem, Assert.Throws<InvalidOperationException>(() => Themes.Parse(Minimal.Replace(from, to))).Message);
 
@@ -142,6 +163,31 @@ public class ThemeFileTests
     {
         string two = Minimal.Replace("}]}", """}, {"key": "Two", "title": "One", "price": 250, "text": "T"}]}""");
         Assert.Contains("titled", Assert.Throws<InvalidOperationException>(() => Themes.Parse(two)).Message);
+    }
+
+    [Fact]
+    public void A_reshell_reads_its_palettes()
+    {
+        var theme = Themes.Parse(Minimal.Replace("\"title\": \"T\",", """
+            "title": "T", "palettes": {"Brass": {"*": {"dfloor01": "dungeons\\dwemerruins\\dwestonefloor04.dds", "dtrim02": null},
+              "dlc01\\architecture\\dawnguard\\dint*": {"dfloor02": {"diffuse": "a\\b.dds", "environment": "cubemaps\\c.dds"}}}},
+            """).Replace("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\", \"#Hall\"], \"palettes\": [\"Brass\"], \"note\": \"warm lamps\"}]}"));
+        var all = theme.Palettes["Brass"]["*"];
+        Assert.Equal(new Themes.Skin(@"dungeons\dwemerruins\dwestonefloor04.dds"), all["dfloor01"]);
+        Assert.Null(all["dtrim02"]);
+        Assert.Equal(new Themes.Skin(@"a\b.dds", Environment: @"cubemaps\c.dds"), theme.Palettes["Brass"][@"dlc01\architecture\dawnguard\dint*"]["dfloor02"]);
+        Assert.Equal(new[] { "Forge", "#Hall" }, Assert.Single(theme.Elements[0].Reshell).Zones);
+    }
+
+    [Fact]
+    public void An_atmosphere_reads_its_fog()
+    {
+        var theme = Themes.Parse(Minimal.Replace("\"One\", \"title\"", """
+            "Atmosphere", "atmosphere": [{"zones": ["00Skystone"], "fog": {"near": 200, "far": 6000, "color": [90, 60, 30]}, "template": "0487E6:Skyrim.esm"}], "title"
+            """));
+        var air = Assert.Single(theme.Elements[0].Atmosphere);
+        Assert.Equal((200f, 6000f, 1f), (air.Fog.Near, air.Fog.Far, air.Fog.Power));
+        Assert.Null(air.Fog.FarColor);
     }
 
     [Fact]

@@ -15,15 +15,18 @@ static class GlassShapes
     public sealed record Node(string Name, bool Shows, Shape Shape, IReadOnlyList<int> Children);
 
     /// <param name="Opaque">Why it cannot turn to glass, or null when it can.</param>
-    public sealed record Shape(string Name, string Opaque);
+    /// <param name="Type">Shader type of a lit shape, -1 for the others.</param>
+    /// <param name="Opacity">Opacity of its material.</param>
+    public sealed record Shape(string Name, string Opaque, int Type = -1, float Opacity = 1);
+
+    /// <returns>The shape whose material SetShaderType copies when the model is its template, or null: the first one lit with that shader type.</returns>
+    public static Shape Copied(IReadOnlyList<Node> nodes, int type) => Walk(nodes).Order.Select(i => nodes[i].Shape).FirstOrDefault(s => s?.Type == type);
 
     /// <param name="nodes">The root first.</param>
     /// <param name="names">Names to hide, as ToggleChildNode is called.</param>
     public static GlassCheck.Leftover After(IReadOnlyList<Node> nodes, IReadOnlyList<string> names)
     {
-        var order = new List<int>();
-        var under = new Dictionary<int, List<int>>();
-        Visit(0, []);
+        var (order, under) = Walk(nodes);
         var (hidden, unknown) = (new HashSet<int>(), new List<string>());
         foreach (string name in names)
         {
@@ -36,6 +39,15 @@ static class GlassShapes
         var showing = order.Where(i => nodes[i].Shape != null && !gone.Contains(i)).ToList();
         return new(showing.Where(i => !hidden.Contains(i) && nodes[i].Shape.Opaque != null).Select(i => nodes[i].Shape).ToList(), unknown,
             showing.Where(i => hidden.Contains(i) && nodes[i].Shape.Opaque == null).Select(i => nodes[i].Name).ToList());
+    }
+
+    /// <returns>Nodes and shapes in the order the engine meets them, and what each one holds, itself included.</returns>
+    static (List<int> Order, Dictionary<int, List<int>> Under) Walk(IReadOnlyList<Node> nodes)
+    {
+        var order = new List<int>();
+        var under = new Dictionary<int, List<int>>();
+        Visit(0, []);
+        return (order, under);
 
         void Visit(int id, IReadOnlyList<int> parents)
         {
@@ -66,16 +78,17 @@ static class GlassShapes
                 children.AddRange(listed.Where(c => c != uint.MaxValue).Select(c => (int)c));
             }
             bool shows = item == null || ((item.flags & Hidden) == 0 && !name.StartsWith("EditorMarker", StringComparison.OrdinalIgnoreCase));
-            nodes.Add(new(name, shows, shapes.TryGetValue(id, out var shape) ? new(name, WhyOpaque(nif, shape))
+            nodes.Add(new(name, shows, shapes.TryGetValue(id, out var shape) ? Describe(nif, shape, name)
                 : block?.GetBlockName().Contains("ParticleSystem") == true ? new(name, "particles") : null, children));
         }
         return nodes;
     }
 
-    static string WhyOpaque(NifFile nif, NiShape shape)
+    static Shape Describe(NifFile nif, NiShape shape, string name)
     {
         var header = nif.GetHeader();
-        if (!shape.HasNormals()) return "no vertex normals";
-        return header.GetBlockById(header.GetBlockID(nif.GetShader(shape))) is BSLightingShaderProperty ? null : "effect shader";
+        var lit = header.GetBlockById(header.GetBlockID(nif.GetShader(shape))) as BSLightingShaderProperty;
+        string opaque = !shape.HasNormals() ? "no vertex normals" : lit == null ? "effect shader" : null;
+        return lit == null ? new(name, opaque) : new(name, opaque, (int)lit.GetShaderType(), lit.alpha);
     }
 }

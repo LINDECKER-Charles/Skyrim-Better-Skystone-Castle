@@ -1,0 +1,6 @@
+{
+  "imports": [
+    {"model": "WoodenChair_01/WoodenChair_01_2k.gltf", "skin": "Own", "height": 160, "triangles": 8000, "fallback": "furniture/common/commonchair01"}
+  ],
+  "hulls": 2
+}

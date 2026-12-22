@@ -42,23 +42,31 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
 | `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
-| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 20 elements each, with their price, what they show, copy, relight and place |
+| `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, dress again and place, and the air of the rooms |
+| `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
+| `Palettes.cs` | Which texture takes the place of which, on which model |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
+| `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
+| `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
+| `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves and racks that the player fills, and the hidden walls along the drops |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
 | `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
-| `MeshIndex.cs` | The models a theme may name by path: the archives and loose files of the game's Data |
+| `ShellWriter` | The walls that an element dresses again: a copy of each at its place, with the textures of the palettes, and what tells the controller that they stand |
+| `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
+| `MeshIndex.cs` | The models and textures a theme may name by path: the archives and loose files of the game's Data |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
+| `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
@@ -67,11 +75,13 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 
 **Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
 
+**Pools**: draining a pool of the castle leaves the trigger that undresses people in it. Take both out: the audit refuses the trigger without its water, and a mod that lays its own needs a line in a patch.
+
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
-(`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`,
-`BSC_ShowroomRef` is `0F0007`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
+(`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
+`BSC_ThemeShellsRef` `0F0013`. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
 build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it
@@ -95,11 +105,34 @@ What a theme file must respect, and what the writer derives:
 - `replaces` names chandeliers only (`Fixture@Z`, `Fixture.Built@Z`, `Fixture.Common@Z`). The writer adds `Fixture.Built@Z` where the
   element shows a chandelier variant or restyles the chandeliers, and `Lights@Z` where it relights.
 - An element that relights a zone relights every light of that zone that any theme relights: the lights of a zone go out together.
+- `reshell` dresses the walls, floors and ceilings of zones again with the `palettes` of the theme: by family of models (a path where `*` stands
+  for any text), then by the name of the texture that a shape wears. The first palette of the rule that says something of a texture decides;
+  `null` keeps the texture. A palette that matches nothing, or a file that no archive holds, is refused. A theme dresses a zone once. A wall that
+  follows a marker already, or that was changed by hand in the Creation Kit, keeps its look: the run says how many. The element hides `Shell@Z`.
+- `atmosphere`, for the element `Atmosphere` only, gives a fog and a lighting template to whole cells: a rule names every themed zone of its
+  cells. None where the sky shows. New values come on a new reference, since a save keeps those of a reference it knows.
 - `needs` is derived. When nothing the element shows lies in a zone open from the start, it lists every section its zones lie in, and the
   ledger asks for them all; otherwise it is empty. Bought on a new game, such an element would show nowhere the player can go: the audit
   refuses one that needs nothing.
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
-  box. A piece is a STAT, MSTT, LIGH or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+  box. A piece is a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
+
+### Outside
+
+A piece whose `cell` is `Tamriel` stands outside, in the coordinates of the world. Its zone is `Courtyard` or `Skyline`; `Wilds`, all the rest, takes
+no piece. What it becomes follows from its place:
+
+| Place | Reference |
+|---|---|
+| The four cells of the castle | Temporary, in that cell |
+| Elsewhere | Persistent, in the persistent cell of the world |
+| `Skyline`, 128 units or more in some direction | Persistent and `Is Full LOD`, so that it is drawn at any distance. Never a light |
+
+- The game keeps the navigation meshes as they are: a piece in the way gets a box that cuts it (collision layer `L_NAVCUT`), with the same
+  enable parent. Its size comes from the bounds of the record, so a piece named by its model path gets none. On a way, name the record.
+- The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
+- The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
+- `tools/scenery.ps1 -Cell Tamriel` judges the result.
 
 ### Piles of the showroom
 

@@ -11,12 +11,17 @@ static class CollectionChecks
     const int HiddenAtStart = RecordChecks.PersistentFlag | 0x800;
     const int HeldInPlace = 0x20000000;
 
-    /// Casts with the mesh of a sibling, which has the same post and base: the fish of their own piece has no vertex normals, and stays opaque.
+    /// Casts with the mesh of a sibling, in the same jar, globe or stand: the figure of their own piece has no vertex normals or an effect shader,
+    /// and would stay opaque, or be missing once hidden.
     static readonly IReadOnlyDictionary<string, string> Siblings = new Dictionary<string, string>
     {
+        ["BSC_MCC_RLGArgJarQ01Spot"] = @"RLG\DraugrinJarClutter.nif",
         ["BSC_MCC_RLGCarouselClownSpot"] = @"RLG\CarossellClown02.nif",
         ["BSC_MCC_RLGCarouselFish01Spot"] = @"RLG\Carossellfish02.nif",
         ["BSC_MCC_RLGCarouselTangSpot"] = @"RLG\Carossellfish08.nif",
+        ["BSC_MCC_RLGdragonflySnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
+        ["BSC_MCC_RLGTorchSnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
+        ["BSC_SUT_aaauniqueLoveBugInJarSpot"] = @"UniqueTreasures\jar\pinkgloflyinjar.nif",
     };
 
     /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.

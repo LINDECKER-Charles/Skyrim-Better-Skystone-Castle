@@ -19,12 +19,13 @@ sealed class Zones
     static readonly Regex Name = new("^[A-Z][A-Za-z0-9]*$", RegexOptions.CultureInvariant);
 
     /// <param name="Key">PascalCase, never the EditorID of a cell. It goes into EditorIDs and FormID keys: it never changes once delivered.</param>
-    /// <param name="Cell">EditorID of the cell.</param>
+    /// <param name="Cell">EditorID of the cell, or <see cref="Exterior.World"/> for the outside.</param>
     /// <param name="Section">Section that must be bought before anything there can be reached; none when it is open from the start.</param>
     /// <param name="Boxes"><c>[x0, y0, z0, x1, y1, z1]</c> in cell coordinates, from inclusive to exclusive. None for the zone that takes the
     /// rest of its cell.</param>
     /// <param name="Themed">False for the zones that no theme ever decorates: they are in no set and outside <see cref="Everywhere"/>.</param>
-    public record Zone(string Key, string Cell, string Section = null, float[][] Boxes = null, bool Themed = true)
+    /// <param name="Far">Outside, seen from beyond the cells that the game loads around the player: its large pieces are drawn at any distance.</param>
+    public record Zone(string Key, string Cell, string Section = null, float[][] Boxes = null, bool Themed = true, bool Far = false)
     {
         public bool Holds(P3Float at) => Boxes?.Any(b => at.X >= b[0] && at.X < b[3] && at.Y >= b[1] && at.Y < b[4] && at.Z >= b[2] && at.Z < b[5]) == true;
     }
@@ -48,6 +49,7 @@ sealed class Zones
             if (!Name.IsMatch(zone.Key ?? "")) throw new InvalidOperationException($"zones: \"{zone.Key}\" is not PascalCase");
             if (string.IsNullOrEmpty(zone.Cell)) throw new InvalidOperationException($"zones: {zone.Key} has no cell");
             if (!byKey.TryAdd(zone.Key, zone)) throw new InvalidOperationException($"zones: two zones are named {zone.Key}");
+            if (zone.Far && zone.Cell != Exterior.World) throw new InvalidOperationException($"zones: {zone.Key} is seen from afar, but lies inside");
             if (zone.Boxes?.FirstOrDefault(b => b.Length != 6 || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5]) is { } wrong)
                 throw new InvalidOperationException($"zones: {zone.Key} has a box that is not [x0, y0, z0, x1, y1, z1] with each start below its end: [{string.Join(", ", wrong)}]");
         }

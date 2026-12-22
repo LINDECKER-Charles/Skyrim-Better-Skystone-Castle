@@ -1,0 +1,13 @@
+{
+  "meshes\\clutter\\civilwar\\civilwarbanner01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\civilwar\\civilwarbanner02.nif": { "mount": "Stands" },
+  "meshes\\clutter\\giant\\giantobelisk01.nif": { "mount": "Stands" },
+  "meshes\\dlc01\\clutter\\aurielstatue\\statueofauriel.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\dlc02\\architecture\\ravenrock\\dlc2rrdoorload01.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\dungeons\\dwemer\\animated\\observatory\\dweobservatoryexteriordome01.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\facades\\dwefacadecolumnxlgfree01.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\facades\\dwefacadetowerroof02.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\pipes\\dwepipe1wayx4.nif": { "mount": "Hung", "up": null },
+  "meshes\\dungeons\\dwemer\\rubble\\dwerubblecolumn02.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\imperial\\jail\\impjaildoor01.nif": { "mount": "Room" }
+}
