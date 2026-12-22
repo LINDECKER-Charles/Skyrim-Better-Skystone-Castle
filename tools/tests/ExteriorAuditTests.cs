@@ -43,6 +43,15 @@ public class ExteriorAuditTests
         Breaks("only add to the world of Skyrim");
     }
 
+    /// <summary>The arrivals of the observatory stand in the mini world of the patch from the start; a piece of the castle may not join them.</summary>
+    [Fact]
+    public void A_patch_only_adds_arrivals_to_another_world()
+    {
+        Assert.Empty(Problems());
+        castle.Patch.Worldspaces.Single().TopCell.Persistent.Add(Placed(Own(), MiniWorld.Court));
+        Breaks("a patch its arrivals to the others");
+    }
+
     [Fact]
     public void The_ground_and_the_ways_stay_out_of_the_plugin()
     {

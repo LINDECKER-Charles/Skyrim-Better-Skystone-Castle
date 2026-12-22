@@ -1,0 +1,9 @@
+FormKey: 000BA0:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_SkyWholeWinterhold
+ObjectBounds:
+  First: 116, 100, 1
+  Second: 740, 597, 3
+Model:
+  File: BSC\Sky\SkyWholeWinterhold.nif
+MaxAngle: 90
+Unused: 0x000000
