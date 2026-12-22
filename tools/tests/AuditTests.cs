@@ -591,6 +591,43 @@ public class AuditTests
     }
 
     [Fact]
+    public void An_alias_that_takes_the_number_saves_know_for_someone_else()
+    {
+        castle.Household.Quest.Aliases[0].ID = 7;
+        Finds("alias Guest takes number 7, which saves know as Server");
+    }
+
+    [Fact]
+    public void An_alias_that_saves_know_under_another_number()
+    {
+        castle.Household.Quest.Aliases[0].Name = "Server";
+        Finds("alias Server is number 50, saves know it as number 7");
+    }
+
+    [Fact]
+    public void A_waitress_who_is_nobody_for_hire()
+    {
+        castle.Household.Waitress.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        Finds("alias Waitress waits at the tables, and is nobody for hire");
+    }
+
+    [Fact]
+    public void Drinks_that_do_not_line_up_with_their_prices()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Aliases[0].Scripts[0].Properties.OfType<ScriptIntListProperty>().Single().Data.Add(5);
+        Finds("the lists of BSC_Waitress do not line up");
+    }
+
+    [Fact]
+    public void A_table_service_where_its_script_does_not_look()
+    {
+        var other = castle.Builder.Add(new Quest(castle.Builder.Key("quest:Elsewhere"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Elsewhere", VirtualMachineAdapter = new QuestAdapter() });
+        other.VirtualMachineAdapter.Scripts.Add(castle.Household.TableService.VirtualMachineAdapter.Scripts[0].DeepCopy());
+        Finds("BSC_Elsewhere");
+        Finds("is not where BSC_TableService looks for it");
+    }
+
+    [Fact]
     public void Someone_the_household_could_not_start_without()
     {
         castle.Household.Quest.Aliases[0].Flags = 0;

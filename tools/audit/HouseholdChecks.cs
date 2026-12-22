@@ -7,6 +7,14 @@ namespace CastleAudit;
 /// <summary>People of the castle and what the rooms do: everyone can be hired or invited, has somewhere to go, and every menu has a button for each of its choices.</summary>
 sealed class HouseholdChecks
 {
+    /// <summary>Aliases of the household as saves know them: by their number, from 0. A save keeps who stands in each one, so new aliases come after
+    /// these, and none of these ever changes its number. Append only.</summary>
+    static readonly string[] SavedAliases = new[]
+    {
+        "ThroneGuardSouth", "StairGuard", "ThroneGuardNorth", "YardGuard", "Captain", "Envoy", "Chef", "Server", "Bard", "Gardener", "StableHand", "Barmaid",
+        "Synette", "Frelene", "Allena", "Helviane", "Sosia", "Outcast", "Durgash", "Rime",
+    }.Concat(Enumerable.Range(1, 30).Select(n => "Guest" + n)).ToArray();
+
     readonly PluginSet plugins;
     readonly Report report;
     readonly IQuestGetter quest;
@@ -36,6 +44,8 @@ sealed class HouseholdChecks
         foreach (var twice in people.GroupBy(p => p).Where(g => g.Count() > 1)) report.Problem($"{plugins.Records[twice.Key]} is hired or invited in two ways");
         checks.CheckAliases(people);
         checks.CheckRegister(checks.household.Many("Rooms"));
+        checks.CheckAliasNumbers();
+        checks.CheckWaitresses(staff);
         if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
         checks.CheckServices(staff);
         checks.CheckMenus();
@@ -114,6 +124,40 @@ sealed class HouseholdChecks
         foreach (var guest in guests) report.Problem($"{plugins.Records[guest]} has no day of their own");
     }
 
+    void CheckAliasNumbers()
+    {
+        foreach (var alias in quest.Aliases)
+        {
+            int saved = Array.IndexOf(SavedAliases, alias.Name);
+            if (saved >= 0 && alias.ID != saved) report.Problem($"alias {alias.Name} is number {alias.ID}, saves know it as number {saved}");
+            else if (saved < 0 && alias.ID < SavedAliases.Length) report.Problem($"alias {alias.Name} takes number {alias.ID}, which saves know as {SavedAliases[alias.ID]}");
+        }
+        foreach (var twice in quest.Aliases.GroupBy(a => a.ID).Where(g => g.Count() > 1)) report.Problem($"two aliases of the household are number {twice.Key}");
+    }
+
+    /// Whoever waits at the tables is someone for hire, and the quest is where its script looks for it.
+    void CheckWaitresses(IReadOnlyCollection<FormKey> staff)
+    {
+        var hired = staff.Select(s => plugins.OnlyScript(s).One("Who")).ToHashSet();
+        foreach (var service in plugins.Main.Quests.Where(q => q.VirtualMachineAdapter != null))
+        {
+            if (service.VirtualMachineAdapter.Scripts.Any(s => s.Name == "BSC_TableService"))
+            {
+                if (service.FormKey.ID != plugins.Sources.LookedUp("BSC_TableService")) report.Problem($"{service} is not where BSC_TableService looks for it");
+                if (service.Script("BSC_TableService").Many("Staff").Except(staff).Any()) report.Problem($"{service} lists someone who cannot be hired");
+            }
+            foreach (var scripted in service.VirtualMachineAdapter.Aliases)
+                foreach (var script in scripted.Scripts.Where(s => s.Name == "BSC_Waitress"))
+                {
+                    var alias = service.Aliases.FirstOrDefault(a => a.ID == scripted.Property.Alias);
+                    string name = $"{service}: alias {alias?.Name}";
+                    if (alias == null || !hired.Contains(alias.ForcedReference.FormKey)) report.Problem($"{name} waits at the tables, and is nobody for hire");
+                    CheckMenu(name, script, "Menu", 4);
+                    CheckChoices(name, script, "DrinkMenu", script.Many("Drinks").Count, script.Numbers("DrinkPrices").Count);
+                }
+        }
+    }
+
     /// <summary>References that a package leads to.</summary>
     public static IEnumerable<FormKey> Places(IPackageGetter package) =>
         package.Data.Values.OfType<IPackageDataLocationGetter>().Select(d => d.Location.Target).OfType<ILocationTargetGetter>().Select(t => t.Link.FormKey);
@@ -157,10 +201,12 @@ sealed class HouseholdChecks
         if (menus.Count > 1) CheckMenu(placed, script, "SchoolMenu", menus.Count + 1);
     }
 
-    void CheckChoices(IPlacedObjectGetter placed, IScriptEntryGetter script, params int[] choices)
+    void CheckChoices(object owner, IScriptEntryGetter script, params int[] choices) => CheckChoices(owner, script, "Menu", choices);
+
+    void CheckChoices(object owner, IScriptEntryGetter script, string menu, params int[] choices)
     {
-        if (choices.Distinct().Count() != 1) report.Problem($"{placed}: the lists of {script.Name} do not line up");
-        else CheckMenu(placed, script, "Menu", choices[0] + 1);
+        if (choices.Distinct().Count() != 1) report.Problem($"{owner}: the lists of {script.Name} do not line up");
+        else CheckMenu(owner, script, menu, choices[0] + 1);
     }
 
     void CheckMenu(object owner, IScriptEntryGetter script, string property, int buttons) => CheckButtons(owner, script.One(property), buttons);

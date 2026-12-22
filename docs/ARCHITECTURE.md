@@ -219,6 +219,12 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
   that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
 - Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
   (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
+- Saves remember the aliases of `BSC_HouseholdQuest` by their number, and the value of every script property they already hold. So the aliases are
+  append only (the audit keeps the list), and what a new version adds to a list goes into a new quest or a new reference instead of a changed property:
+  `BSC_Household.Staff` of an older save does not list the waitress, `BSC_TableService` does, and `BSC_Works` applies both.
+- Service at the tables: a quest of its own (priority 35, over the household), because its aliases carry scripts. `BSC_Works` finds it by a FormID chosen in
+  the code, from `0F0000` up, a range that `tools/works` keeps for the records that scripts look up. The waitresses block their activation, as some
+  people of the base game do: talking to them opens a menu, and ordering goes through the order book, so the kitchen keeps one set of rules.
 
 **Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).

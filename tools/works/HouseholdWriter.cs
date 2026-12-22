@@ -65,6 +65,9 @@ sealed class HouseholdWriter
 
     public FormKey Key => quest.FormKey;
 
+    /// <summary>Night of the people of the Dining Hall, in the dormitory of the Underkeep.</summary>
+    public FormKey Night { get; private set; }
+
     public void Write()
     {
         foreach (var (package, section) in Restricted)
@@ -118,7 +121,7 @@ sealed class HouseholdWriter
 
     void AddHousehold()
     {
-        var night = Sleep("Underkeep", "dormitory", 23, 6);
+        var night = Night = Sleep("Underkeep", "dormitory", 23, 6);
         AddPerson("Chef", night);
         AddPerson("Server", night);
         AddPerson("Bard", night, Stay(Dining));

@@ -34,7 +34,7 @@ static class WorksWriter
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
         rooms.Write(plugin.PlaceHidden(hall, Rooms.Collections.OriginIn(hall), "marker:Gone", "BSC_GoneMarker", true).FormKey);
-        var household = WriteHousehold(plugin, rooms, hall, Rooms.Collections.OriginIn(hall), sections);
+        var household = WriteHousehold(plugin, keys, rooms, hall, Rooms.Collections.OriginIn(hall), sections);
         var showroom = new ShowroomWriter(plugin, wing);
         var kinds = new KindWriter(plugin, cache, castle, showroom);
         showroom.Write(kinds.Controllers);
@@ -53,7 +53,7 @@ static class WorksWriter
 
     /// <summary>The rooms that do something, and everyone who lives there.</summary>
     /// <returns>Quest of the household.</returns>
-    static FormKey WriteHousehold(PluginBuilder plugin, RoomWriter rooms, Cell office, P3Float officeOrigin, IReadOnlyDictionary<string, FormKey> sections)
+    static FormKey WriteHousehold(PluginBuilder plugin, FormKeyStore keys, RoomWriter rooms, Cell office, P3Float officeOrigin, IReadOnlyDictionary<string, FormKey> sections)
     {
         var npcs = new NpcFactory(plugin);
         var people = new PeopleWriter(plugin, rooms, npcs, office, officeOrigin, sections);
@@ -65,7 +65,9 @@ static class WorksWriter
         var household = new HouseholdWriter(plugin, rooms, people, guests, served, council);
         household.Write();
         guests.WriteRegister(household.Key);
-        new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin).Write();
+        var services = new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin);
+        services.Write();
+        new TableServiceWriter(plugin, rooms, people, keys.Fixed("tableservice", TableServiceWriter.QuestId)).Write(services.Kitchen, household.Night, services.TooPoor);
         CouncilWriter.Write(plugin, rooms, people, council);
         return household.Key;
     }
