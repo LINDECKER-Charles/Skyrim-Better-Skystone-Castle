@@ -33,7 +33,13 @@
         {"key": "dch0", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [2040, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
         {"key": "dch1", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3168, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
         {"key": "hub", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
-        {"key": "rod4", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2604, 1754, 132], "turn": [0, 0, 0], "scale": 1.0}
+        {"key": "rod4", "cell": "00Skystone", "base": "08D28C:Skyrim.esm", "at": [2604, 1754, 132], "turn": [0, 0, 0], "scale": 1.0},
+        {"key": "ring0", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2934, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring1", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 2084, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring2", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2274, 1754, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "ring3", "cell": "00Skystone", "base": "0E769B:Skyrim.esm", "at": [2604, 1424, 306], "turn": [0, 0, 0], "scale": 0.55},
+        {"key": "dch2", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [1650, 1754, 372], "turn": [0, 0, 0], "scale": 0.7},
+        {"key": "dch3", "cell": "00Skystone", "base": "0E769A:Skyrim.esm", "at": [3560, 1754, 372], "turn": [0, 0, 0], "scale": 0.7}
       ],
       "sample": [
         {"key": "wheel", "base": "01F7D1:Skyrim.esm", "at": [0, 52.16, 160], "turn": [0, 0, 0], "scale": 0.8},
