@@ -59,6 +59,7 @@ A model may also have flat faces and glows, that nothing collides with:
 | `tile` | Units covered by one repeat of the texture, 256 when left out. The texture stands upright: its top towards +z, or +y on a face that lies flat |
 | `offset` | u and v added to the place on the texture, to carry on the texture of a neighbouring face |
 | `doubleSided` | Also drawn from behind |
+| `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game; `repeat` (1 when left out) is how many times the material repeats its textures |
 
 A flat is lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.
 
@@ -211,7 +212,8 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 of each end: a face a tenth of a unit inside the plinth, and a return along the end of each wall, hidden in it, that closes the gap between the two.
 `MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `SkyMap` is the same map 1600 units wide for the Skyshard Observatory:
 the Creation Kit scales a reference 10 times at most. `Clear` is
-see-through everywhere.
+see-through everywhere. `GlassTemplate` is never looked at: `BSC_Glass` copies its material onto other models (see
+[Papyrus Extender](../../docs/mods/papyrus-extender.md#the-glass-template)).
 
 The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes. All are statics: the doors do not open, nobody sits on the chairs.
 A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
