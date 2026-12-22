@@ -8,12 +8,16 @@ Spell Property CastleSpell Auto
 {What the castle undresses people with.}
 MagicEffect Property CastleEffect Auto
 Location Property Castle Auto
-{Its rooms. Elsewhere, the other mod undresses people in baths that only it knows.}
+{Its grounds, with its rooms. Elsewhere, the other mod undresses people in baths that only it knows.}
 
-; Seconds between two looks, only while someone is undressed.
+; Seconds between two looks.
 Float Property Interval = 5.0 AutoReadOnly
+; Looks after the last sign of someone in a bath: a follower comes through a door after the player, and is not there at the first one.
+Int Property Looks = 6 AutoReadOnly
 ; Around the middle of a pool: up to the far corners of the widest trigger, the one of the Dining Hall (721).
 Float Property PoolReach = 750.0 AutoReadOnly
+
+Int Left
 
 ; Diziet's Player Home Bath Undressing: optional.
 String Function OtherName() Global
@@ -21,12 +25,12 @@ String Function OtherName() Global
 EndFunction
 
 Event OnInit()
-	RegisterForSingleUpdate(2.0)
+	WatchIn(2.0)
 EndEvent
 
 Event OnPlayerLoadGame()
 	(GetOwningQuest() as BSC_Bather).Loaded()
-	RegisterForSingleUpdate(2.0)
+	WatchIn(2.0)
 EndEvent
 
 Event OnLocationChange(Location akOldLoc, Location akNewLoc)
@@ -34,12 +38,21 @@ Event OnLocationChange(Location akOldLoc, Location akNewLoc)
 EndEvent
 
 Function Watch()
-	RegisterForSingleUpdate(Interval)
+	WatchIn(Interval)
+EndFunction
+
+Function WatchIn(Float afSeconds)
+	Left = Looks
+	RegisterForSingleUpdate(afSeconds)
 EndFunction
 
 Event OnUpdate()
 	If FreeAll()
-		Watch()
+		Left = Looks
+	EndIf
+	Left -= 1
+	If Left > 0
+		RegisterForSingleUpdate(Interval)
 	EndIf
 EndEvent
 
@@ -89,7 +102,7 @@ Bool Function FreeCell(Cell akCell, Int aiType, Spell akOtherSpell, MagicEffect 
 EndFunction
 
 ; Both spells dress their target again when they end. True when this one is rightly undressed.
-; Whoever is not loaded waits: the game would not dress them.
+; Whoever is not loaded waits for another look: the game would not dress them.
 Bool Function Free(Actor akWho, Spell akOtherSpell, MagicEffect akOtherEffect)
 	If !akWho
 		Return False
