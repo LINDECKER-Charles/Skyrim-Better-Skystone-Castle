@@ -8,16 +8,17 @@ namespace CastleNavmesh;
 /// <remarks>
 /// A piece enters the way when its collision lies in the column above a walkable triangle, between <see cref="Low"/> and <see cref="High"/>
 /// above it. Pieces without collision pass, and so does what stays lower, a rug. Lazz's own pieces, shown through the layers, are not judged.
-/// <para>Some of Lazz's pieces already stand in that band, the castle as he built it. A copy at the very place of one of them, a restyle,
-/// passes; so does a piece whose origin lies within <see cref="Anchor"/> units of the origin of one of them and whose collision stays inside
-/// its column: a banner on Lazz's banner post, a head in a niche of a pier. Each such piece is told, with the piece of Lazz that lets it be.</para>
+/// <para>Some of Lazz's pieces already stand in that band, the castle as he built it. A restyle copy of one of them passes, whatever its
+/// model; so does a piece whose origin lies within <see cref="Anchor"/> units of the origin of one of them and whose collision stays inside
+/// its column: a banner on Lazz's banner post, a head in a niche of a pier. A new piece at the very place of one of Lazz's is no restyle: it
+/// keeps to the column too. Each piece let through is told, with the piece of Lazz that lets it be.</para>
 /// </remarks>
 static class ClearanceCheck
 {
     /// <summary>The band above a walkable triangle that the pieces of the themes keep out of, and how near an anchor stands.</summary>
     public const float Low = 22, High = 250, Anchor = 16;
-    /// Distance between the points looked at on a triangle, and what counts as the very place of a piece.
-    const float Step = 8, Same = 0.5f, Edge = 1;
+    /// Distance between the points looked at on a triangle, and the margin of a column.
+    const float Step = 8, Edge = 1;
 
     /// <param name="Exempted">The pieces that enter the band at the place of one of Lazz's, and that piece.</param>
     public sealed record Result(IReadOnlyList<string> Problems, IReadOnlyList<string> Exempted);
@@ -25,24 +26,26 @@ static class ClearanceCheck
     /// <param name="floors">The navigation meshes of the cell: ours where we override one, the castle's otherwise.</param>
     /// <param name="judged">The pieces that the elements bring into the cell: their own and the restyle copies.</param>
     /// <param name="castle">The cell as Lazz built it: its pieces that already enter the band are anchors.</param>
-    public static Result Run(IReadOnlyList<Shape> floors, IReadOnlyList<Piece> judged, IReadOnlyList<Piece> castle)
+    /// <param name="restyled">The piece of Lazz that each restyle copy stands for, by their <see cref="Piece.Id"/>.</param>
+    public static Result Run(IReadOnlyList<Shape> floors, IReadOnlyList<Piece> judged, IReadOnlyList<Piece> castle, IReadOnlyDictionary<string, string> restyled = null)
     {
+        restyled ??= new Dictionary<string, string>();
         var anchors = castle.Where(p => !p.IsOurs && p.Collision.Count > 0 && judged.Any(j => Vector3.Distance(j.Position, p.Position) <= Anchor) && Enters(p, floors)).ToList();
         var (problems, exempted) = (new List<string>(), new List<string>());
         foreach (var piece in judged.Where(p => p.Collision.Count > 0 && Enters(p, floors)))
         {
-            if (anchors.FirstOrDefault(a => Holds(a, piece)) is { } anchor) exempted.Add($"{piece} stands at the place of {anchor}, which already stands there");
+            if (anchors.FirstOrDefault(a => Holds(a, piece, restyled.GetValueOrDefault(piece.Id))) is { } anchor) exempted.Add($"{piece} stands at the place of {anchor}, which already stands there");
             else problems.Add($"{piece} stands where the people of the castle walk: hang it {High:0} above the floor, put it against a wall, or stand it over a hole of the castle's mesh");
         }
         return new(problems, exempted);
     }
 
-    /// <summary>Whether a piece of Lazz lets another one stand in the band: a copy at its place, or a piece near its origin inside its column.</summary>
-    static bool Holds(Piece anchor, Piece piece)
+    /// <summary>Whether a piece of Lazz lets another one stand in the band: its restyle copy, or a piece near its origin inside its column.</summary>
+    /// <param name="original">The piece of Lazz that <paramref name="piece"/> restyles, or null.</param>
+    static bool Holds(Piece anchor, Piece piece, string original)
     {
-        float distance = Vector3.Distance(anchor.Position, piece.Position);
-        if (distance <= Same) return true;
-        if (distance > Anchor) return false;
+        if (original == anchor.Id) return true;
+        if (Vector3.Distance(anchor.Position, piece.Position) > Anchor) return false;
         var (low, high) = Solid.Bounds(anchor.Collision);
         var (pieceLow, pieceHigh) = Solid.Bounds(piece.Collision);
         return pieceLow.X >= low.X - Edge && pieceLow.Y >= low.Y - Edge && pieceHigh.X <= high.X + Edge && pieceHigh.Y <= high.Y + Edge;

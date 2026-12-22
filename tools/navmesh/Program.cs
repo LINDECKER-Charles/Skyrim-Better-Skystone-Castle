@@ -1,3 +1,4 @@
+using CastleWorks;
 using CastleScenery;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -54,7 +55,7 @@ static class NavmeshProgram
     {
         var (mod, writer, _) = Generate(gameData, castleFile, ours, plugin, keyFile, others);
         var problems = writer.Problems.ToList();
-        problems.AddRange(Clearance(mod, writer.Castle, writer.Rooms));
+        problems.AddRange(Clearance(mod, writer.Castle, writer.Rooms, writer.Keys));
         var (was, now) = (Records(SkyrimMod.CreateFromBinary(plugin, Release)), Records(mod));
         problems.AddRange(now.Keys.Except(was.Keys).Select(k => $"{k} is missing"));
         problems.AddRange(was.Keys.Except(now.Keys).Select(k => $"{k} should no longer be there"));
@@ -123,10 +124,13 @@ static class NavmeshProgram
     }
 
     /// <summary>The pieces that the elements of the themes bring into the cells of the castle, against the castle's own meshes.</summary>
-    static IEnumerable<string> Clearance(ISkyrimModGetter mod, ISkyrimModGetter castle, RoomReader rooms)
+    static IEnumerable<string> Clearance(ISkyrimModGetter mod, ISkyrimModGetter castle, RoomReader rooms, FormKeyStore keys)
     {
         var scenes = rooms.Scenes;
         if (!scenes.Themes.HasThemes) return [];
+        // theme:<T>:restyle:<E>:<FormKey of the original>: the copy stands for that piece of Lazz.
+        var restyled = keys.ThemeIds.Values.SelectMany(ids => ids).Where(k => k.Key.Split(':', 5) is [_, _, "restyle", _, _])
+            .ToDictionary(k => new FormKey(mod.ModKey, k.Value).ToString(), k => k.Key.Split(':', 5)[4]);
         var problems = new List<string>();
         var markers = SceneReader.Parents(scenes.ElementMarkers.Keys);
         var castleCells = castle.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).ToDictionary(c => c.FormKey);
@@ -137,7 +141,7 @@ static class NavmeshProgram
                 .Select(m => Shape.Of(m.Data)).ToList();
             var judged = scenes.Judged.SelectMany(s => scenes.Read(cell.EditorID, s)).Where(p => p.IsOurs && p.Parent != null && markers.Contains(p.Parent)).DistinctBy(p => p.Id).ToList();
             if (judged.Count == 0) continue;
-            var result = ClearanceCheck.Run(floors, judged, scenes.Read(cell.EditorID, new ThemeState.AsBuilt()));
+            var result = ClearanceCheck.Run(floors, judged, scenes.Read(cell.EditorID, new ThemeState.AsBuilt()), restyled);
             foreach (var line in result.Exempted) Console.WriteLine($"{cell.EditorID}: {line}");
             problems.AddRange(result.Problems.Select(p => $"{cell.EditorID}: {p}"));
             Console.WriteLine($"{cell.EditorID}: {judged.Count} piece(s) of the themes kept clear of the castle's floor, {result.Exempted.Count} at the place of the castle's own");

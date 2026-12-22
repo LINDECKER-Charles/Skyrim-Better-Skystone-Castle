@@ -337,17 +337,30 @@ public class ClearanceTests
     public void A_piece_without_collision_passes() =>
         Assert.Empty(Run(Block("000010", new(200, 200, 100), 40) with { Mesh = new(Array.Empty<MeshPart>(), Array.Empty<Vector3>()) }).Problems);
 
-    /// Lazz's post stands in the band: a copy of it at its place, a restyle, passes; the same copy 40 units away does not.
+    /// Lazz's post stands in the band: its restyle copy passes, even wider than it; a piece 40 units away does not.
     [Theory]
-    [InlineData(0, true)]
-    [InlineData(40, false)]
-    public void A_copy_at_a_piece_of_the_castle_that_stands_in_the_way_passes(float away, bool passes)
+    [InlineData(0, 20, true)]
+    [InlineData(0, 120, true)]
+    [InlineData(40, 20, false)]
+    public void A_restyle_of_a_piece_of_the_castle_that_stands_in_the_way_passes(float away, float half, bool passes)
     {
         var post = Block("000001", new(100, 100, 0), 200, isOurs: false);
-        var result = Run(Block("000010", new(100 + away, 100, 0), 180), post);
+        var copy = Block("000010", new(100 + away, 100, 0), 180) with { Mesh = new(Array.Empty<MeshPart>(), Solid.Box(new(-half, -half, 0), new(half, half, 180)).ToArray()) };
+        var result = ClearanceCheck.Run([Floor], [copy], [post], new Dictionary<string, string> { ["000010"] = "000001" });
         Assert.Equal(passes, result.Problems.Count == 0);
         Assert.Equal(passes ? 1 : 0, result.Exempted.Count);
         if (passes) Assert.Contains("000001", Assert.Single(result.Exempted));
+    }
+
+    /// At the very origin of Lazz's post, a new piece is no restyle: wider than the post, it stands in the way.
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(120, false)]
+    public void A_new_piece_at_the_origin_of_a_piece_of_the_castle_keeps_to_its_column(float half, bool passes)
+    {
+        var post = Block("000001", new(100, 100, 0), 200, isOurs: false);
+        var piece = Block("000010", new(100, 100, 0), 180) with { Mesh = new(Array.Empty<MeshPart>(), Solid.Box(new(-half, -half, 0), new(half, half, 180)).ToArray()) };
+        Assert.Equal(passes, Run(piece, post).Problems.Count == 0);
     }
 
     [Theory]
