@@ -10,6 +10,11 @@ ObjectReference Property Tables Auto
 {Middle of the tables.}
 Float Property Reach = 1000.0 Auto
 {How far from it a seat is at the tables.}
+Float Property CallHours = 1.0 AutoReadOnly
+{After that long, a call is over even if the player never got up: leaving the seat by travelling from the map does not get up.}
+
+; The player sits at the tables: a meal laid then is brought over.
+Bool Seated
 
 ; BSC_TableServiceQuest
 BSC_TableService Function Get() Global
@@ -18,13 +23,34 @@ EndFunction
 
 ; Asked by the player alias.
 Function SitDown(ObjectReference akSeat)
-	If akSeat && akSeat.GetParentCell() == Tables.GetParentCell() && akSeat.GetDistance(Tables) <= Reach
+	Seated = akSeat && akSeat.GetParentCell() == Tables.GetParentCell() && akSeat.GetDistance(Tables) <= Reach
+	If Seated
 		Call(True)
 	EndIf
 EndFunction
 
+Function GetUp()
+	Seated = False
+	Call(False)
+EndFunction
+
+; Asked by the kitchen: a meal ordered at the table is brought to the player who still sits there.
+; Seated alone is not enough: leaving the seat by travelling from the map does not get up.
+Function MealLaid()
+	If Seated && Game.GetPlayer().GetSitState() == 2
+		Call(True)
+	EndIf
+EndFunction
+
+Event OnUpdateGameTime()
+	Call(False)
+EndEvent
+
 ; Sent away once the player has been served, or has got up.
 Function Call(Bool abCalled)
+	If abCalled
+		RegisterForSingleUpdateGameTime(CallHours)
+	EndIf
 	If Called.GetValueInt() == abCalled as Int
 		Return
 	EndIf

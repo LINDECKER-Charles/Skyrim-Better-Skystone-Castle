@@ -6,5 +6,5 @@ Event OnSit(ObjectReference akFurniture)
 EndEvent
 
 Event OnGetUp(ObjectReference akFurniture)
-	(GetOwningQuest() as BSC_TableService).Call(False)
+	(GetOwningQuest() as BSC_TableService).GetUp()
 EndEvent

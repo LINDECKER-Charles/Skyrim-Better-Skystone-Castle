@@ -95,6 +95,10 @@ Function LayTable()
 	ServedMessage.Show()
 	Household.SellMeal()
 	Household.Reconsider()
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		Service.MealLaid()
+	EndIf
 EndFunction
 
 Function ClearTable()
