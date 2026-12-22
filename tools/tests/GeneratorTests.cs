@@ -257,6 +257,23 @@ public class WorksComparisonTests
     [Fact]
     public void The_works_alone_are_no_problem() => Assert.Empty(Compare(_ => { }));
 
+    /// <summary>What <see cref="AirWriter"/> does to a room whose air changes with the theme, and no more than that.</summary>
+    [Fact]
+    public void A_room_may_hold_the_fog_of_its_template_as_its_own()
+    {
+        var dim = new LightingTemplate(FormKey.Factory("900030:SkystoneCastle.esp"), SkyrimRelease.SkyrimSE) { FogFar = 9000 };
+        var masters = castle.Plugins[1];
+        masters.LightingTemplates.Add(dim);
+        var ours = castle.Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "00Skystone");
+        foreach (var room in masters.EnumerateMajorRecords<Cell>().Where(c => c.FormKey == ours.FormKey).Append(ours).ToList())
+        {
+            room.LightingTemplate.SetTo(dim);
+            room.Lighting = new CellLighting { FogFar = 5, Inherits = CellLighting.Inherit.FogFar };
+        }
+        Assert.Empty(Compare(_ => AirWriter.GiveOwnFog(ours, dim)));
+        Assert.Contains(Compare(_ => ours.Lighting.FogFar = 8000), p => p.Contains("is not a copy of its master"));
+    }
+
     [Fact]
     public void Furniture_may_follow_a_marker() => Assert.Empty(Compare(_ => castle.SortChest.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey)));
 
