@@ -23,9 +23,7 @@
     {"mesh": "clutter\\books\\note01", "at": [-14, -2, 68.8], "turn": [0, 0, -6], "scale": 1.05},
     {"mesh": "clutter\\books\\note03", "at": [12, -1, 68.8], "turn": [0, 0, 10], "scale": 1.05},
     {"mesh": "clutter\\books\\note03", "at": [-14, -2, 70.4], "scale": 1.05},
-    {"mesh": "clutter\\books\\note04", "at": [12, -1, 70.4], "turn": [0, 0, 3], "scale": 1.05},
-    {"mesh": "clutter\\common\\inkwell01", "at": [29, 8, 107], "scale": 1.2},
-    {"mesh": "clutter\\common\\quill01", "at": [29, 8, 110], "turn": [0, 25, 0], "scale": 1.1}
+    {"mesh": "clutter\\books\\note04", "at": [12, -1, 70.4], "turn": [0, 0, 3], "scale": 1.05}
   ],
   "collision": [
     [-37, -21, 0, 37, 14, 109]

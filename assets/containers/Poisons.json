@@ -21,7 +21,7 @@
     {"mesh": "clutter\\potions\\poisonfrenzy03", "at": [0, -4, 62.4], "scale": 1.5},
     {"mesh": "clutter\\potions\\poisonfear02", "at": [13, -4, 62.4], "scale": 1.5},
     {"mesh": "clutter\\potions\\poisonparalyze01", "at": [26, -4, 62.4], "scale": 1.5},
-    {"mesh": "clutter\\bones\\humanskull", "at": [0, 3], "scale": 1.7},
+    {"mesh": "clutter\\bones\\humanskull", "at": [0, 3], "scale": 1.5},
     {"mesh": "clutter\\potions\\poisondamagehealth05", "at": [-27, 3], "scale": 1.6},
     {"mesh": "clutter\\potions\\poisonfrenzy05", "at": [27, 3], "turn": [0, 0, 40], "scale": 1.6}
   ],

@@ -1,13 +1,13 @@
 {
   "parts": [
     {"mesh": "furniture\\noble\\noblenighttable01", "at": [0, 0, 0], "scale": 1.1},
-    {"mesh": "clutter\\quest\\barenziahsjewelrybox", "at": [-9, 6], "scale": 2},
-    {"mesh": "armor\\circlets\\circlet2_go", "at": [18, 8], "turn": [0, 0, 20], "scale": 1.5},
-    {"mesh": "armor\\amuletsandrings\\goldamuletrubygo", "at": [14, -12], "turn": [0, 0, 30], "scale": 1.7},
-    {"mesh": "armor\\amuletsandrings\\silveramuletsapphirego", "at": [22, -6], "turn": [0, 0, -20], "scale": 1.7},
-    {"mesh": "armor\\amuletsandrings\\goldamuletdiamondgo", "at": [-20, -15], "turn": [0, 0, 80], "scale": 1.7},
-    {"mesh": "armor\\amuletsandrings\\goldringsapphirego", "at": [-4, -15], "scale": 3},
-    {"mesh": "armor\\amuletsandrings\\goldringemeraldgo", "at": [3, -14], "turn": [0, 0, 40], "scale": 3}
+    {"mesh": "clutter\\quest\\barenziahsjewelrybox", "at": [-9, 6, 69.6], "scale": 1.5},
+    {"mesh": "armor\\circlets\\circlet2_go", "at": [18, 8, 69.6], "turn": [0, 0, 20], "scale": 1.5},
+    {"mesh": "armor\\amuletsandrings\\goldamuletrubygo", "at": [14, -12, 71.1], "turn": [0, 0, 30], "scale": 1.5},
+    {"mesh": "armor\\amuletsandrings\\silveramuletsapphirego", "at": [22, -6, 71.4], "turn": [0, 0, -20], "scale": 1.5},
+    {"mesh": "armor\\amuletsandrings\\goldamuletdiamondgo", "at": [-20, -15, 69.6], "turn": [0, 0, 80], "scale": 1.5},
+    {"mesh": "armor\\amuletsandrings\\goldringsapphirego", "at": [-4, -15, 69.6], "scale": 1.5},
+    {"mesh": "armor\\amuletsandrings\\goldringemeraldgo", "at": [3, -14, 69.6], "turn": [0, 0, 40], "scale": 1.5}
   ],
   "collision": [
     [-28, -21, 0, 28, 21, 98]
