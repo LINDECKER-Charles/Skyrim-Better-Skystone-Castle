@@ -13,6 +13,30 @@ static class Geometry
     public static P3Float Turned(float x, float y, float angle) =>
         new(x * MathF.Cos(angle) + y * MathF.Sin(angle), -x * MathF.Sin(angle) + y * MathF.Cos(angle), 0);
 
+    /// <summary>A vector given in the local axes of an object, in the axes of its cell. The game turns about x, then y, then z, each one
+    /// clockwise seen from its positive end: <c>Rz(-z) * Ry(-y) * Rx(-x)</c>.</summary>
+    public static P3Float Rotated(P3Float local, P3Float rotation)
+    {
+        var (x, y, z) = (local.X, local.Y, local.Z);
+        float cx = MathF.Cos(rotation.X), sx = MathF.Sin(rotation.X), cy = MathF.Cos(rotation.Y), sy = MathF.Sin(rotation.Y), cz = MathF.Cos(rotation.Z), sz = MathF.Sin(rotation.Z);
+        (y, z) = (y * cx + z * sx, -y * sx + z * cx);
+        (x, z) = (x * cy - z * sy, x * sy + z * cy);
+        (x, y) = (x * cz + y * sz, -x * sz + y * cz);
+        return new(x, y, z);
+    }
+
+    /// <summary>The box, in the axes of the cell, that holds the bounds of a base placed there. Null when it has none.</summary>
+    public static Footprint? BoxOf(FormKey piece, P3Float position, P3Float rotation, float scale, ILinkCache cache)
+    {
+        if (!cache.TryResolve<IObjectBoundedGetter>(piece, out var bounded) || bounded.ObjectBounds is not { } bounds
+            || (bounds.First == P3Int16.Origin && bounds.Second == P3Int16.Origin)) return null;
+        var corners = (from x in new[] { bounds.First.X, bounds.Second.X }
+                       from y in new[] { bounds.First.Y, bounds.Second.Y }
+                       from z in new[] { bounds.First.Z, bounds.Second.Z }
+                       select position + Rotated(new P3Float(x, y, z) * scale, rotation)).ToList();
+        return new(new(corners.Min(c => c.X), corners.Min(c => c.Y), corners.Min(c => c.Z)), new(corners.Max(c => c.X), corners.Max(c => c.Y), corners.Max(c => c.Z)));
+    }
+
     public static float Wrapped(float angle) => ((angle % (2 * MathF.PI)) + 2 * MathF.PI) % (2 * MathF.PI);
 
     /// <summary>What a placed object covers, seen from above, from the bounds of its base object.</summary>
