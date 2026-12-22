@@ -132,6 +132,25 @@ public sealed class ArcanaeumAuditTests : IDisposable
     }
 
     [Fact]
+    public void Too_many_lights_on_another_piece_of_the_room()
+    {
+        var wall = castle.AddRoomPiece(0x001028, new P3Float(700, 0, 0));
+        for (uint id = 0x001020; id < 0x001025; id++) castle.AddMapLight(id).Placement.Position = wall.Placement.Position + new P3Float(0, 0, 100);
+        Finds($"{wall} is reached by 5 lights, more than 4");
+        wall.Placement.Position += new P3Float(0, 0, 2000);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Fact]
+    public void Something_to_take_that_a_quest_counts()
+    {
+        var book = castle.AddRoomBook(0x001028);
+        Assert.Empty(themed.Problems());
+        castle.CountInQuest(book.Base.FormKey);
+        Finds("can be taken, and a quest counts how many the player holds");
+    }
+
+    [Fact]
     public void An_arcanaeum_without_its_door()
     {
         castle.Hall.Persistent.Remove(castle.SkyDoor);

@@ -29,6 +29,9 @@ sealed class ArcanaeumChecks
     /// The size of the map: SkyMapChecks knows how high its hills are at this one.
     const float Scale = 2.35f;
 
+    /// How far from the middle of its map the room goes: the hall starts beyond.
+    const float Around = 1000;
+
     /// How far from flat the map may lie, in radians.
     const float Flat = 0.001f;
 
@@ -48,6 +51,7 @@ sealed class ArcanaeumChecks
         var checks = new ArcanaeumChecks(plugins, report);
         checks.CheckEntrance();
         checks.CheckMap();
+        checks.CheckPieces();
         checks.CheckDoor();
         checks.CheckRefuge();
     }
@@ -83,10 +87,33 @@ sealed class ArcanaeumChecks
         if (map.Base.FormKey != WarMap) report.Problem($"{map} does not show the war map of the game, {WarMap}");
         if (Math.Abs((map.Scale ?? 1) - Scale) > 0.001f) report.Problem(FormattableString.Invariant($"{map} is shown at scale {map.Scale ?? 1}, not {Scale}"));
         if (Math.Abs(map.Placement.Rotation.X) > Flat || Math.Abs(map.Placement.Rotation.Y) > Flat) report.Problem($"{map} does not lie flat: what stands on it would lean");
-        if (Placing.Bounds(plugins.Links, map) is not var (low, high)) return;
-        int reaching = hall.OfType<IPlacedObjectGetter>().Count(l => Reaches(l, low, high));
-        if (reaching > MostLights) report.Problem($"{map} is reached by {reaching} lights, more than {MostLights}: the game drops the others");
     }
+
+    /// Every piece of the room, the map first of all: lit by all the lights that should, and nothing to take that a quest is waiting for.
+    void CheckPieces()
+    {
+        if (Map(plugins) is not { } map) return;
+        var middle = Placing.ToVector(map.Placement.Position);
+        var lights = hall.OfType<IPlacedObjectGetter>().Where(l => plugins.Links.TryResolve<ILightGetter>(l.Base.FormKey, out _)).ToList();
+        var counted = new Lazy<HashSet<FormKey>>(CountedByQuests);
+        foreach (var piece in hall.OfType<IPlacedObjectGetter>().Except(lights))
+        {
+            var away = Placing.ToVector(piece.Placement.Position) - middle;
+            if (MathF.Abs(away.X) > Around || MathF.Abs(away.Y) > Around || !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var shown)) continue;
+            if (shown is IModeledGetter { Model: not null } && Placing.Bounds(plugins.Links, piece) is var (low, high) && lights.Count(l => Reaches(l, low, high)) is var reaching and > MostLights)
+                report.Problem($"{piece} is reached by {reaching} lights, more than {MostLights}: the game drops the others");
+            if (shown is IItemGetter && counted.Value.Contains(shown.FormKey)) report.Problem($"{piece} can be taken, and a quest counts how many the player holds: {shown}");
+        }
+    }
+
+    /// What the quests of the game and their dialogues look for on someone: one more of it can close the way to the reward.
+    HashSet<FormKey> CountedByQuests() =>
+        plugins.Masters.SelectMany(m => m.EnumerateMajorRecords<IQuestGetter>().SelectMany(ConditionsOf).Concat(m.EnumerateMajorRecords<IDialogResponsesGetter>().SelectMany(r => r.Conditions)))
+            .Select(c => c.Data).OfType<IGetItemCountConditionDataGetter>().Select(c => c.ItemOrList.Link.FormKey).ToHashSet();
+
+    static IEnumerable<IConditionGetter> ConditionsOf(IQuestGetter quest) =>
+        quest.DialogConditions.Concat(quest.EventConditions).Concat(quest.Stages.SelectMany(s => s.LogEntries).SelectMany(l => l.Conditions))
+            .Concat(quest.Objectives.SelectMany(o => o.Targets).SelectMany(t => t.Conditions)).Concat(quest.Aliases.SelectMany(a => a.Conditions));
 
     void CheckDoor()
     {

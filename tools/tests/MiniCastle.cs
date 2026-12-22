@@ -593,6 +593,38 @@ sealed class MiniCastle
         return light;
     }
 
+    /// <summary>A wall of the arcanaeum, from the middle of its map.</summary>
+    public PlacedObject AddRoomPiece(uint id, P3Float away)
+    {
+        var wall = Place(Main, Hall, id, $"BSC_RoomPiece{id:X}", SkyMap.Base.FormKey, false);
+        wall.Placement.Position = SkyMap.Placement.Position + away;
+        return wall;
+    }
+
+    /// <summary>A book of the game that lies on the map.</summary>
+    public PlacedObject AddRoomBook(uint id)
+    {
+        var book = new Book(Id(game, 0x000881), Release) { EditorID = "RitualBook", Model = new Model { File = "book.nif" }, ObjectBounds = PluginBuilder.Bounds(-5, -5, 0, 5, 5, 2) };
+        game.Books.Add(book);
+        var placed = Place(Main, Hall, id, $"BSC_RoomBook{id:X}", book.FormKey, false);
+        placed.Placement.Position = SkyMap.Placement.Position + new P3Float(0, 0, 20);
+        return placed;
+    }
+
+    /// <summary>A quest of the game whose objective waits for one of these.</summary>
+    public void CountInQuest(FormKey item)
+    {
+        var data = new GetItemCountConditionData();
+        data.ItemOrList.Link.SetTo(item);
+        var target = new QuestObjectiveTarget();
+        target.Conditions.Add(new ConditionFloat { ComparisonValue = 1, Data = data });
+        var objective = new QuestObjective { Index = 10 };
+        objective.Targets.Add(target);
+        var quest = new Quest(Id(game, 0x000882), Release) { EditorID = "Ritual" };
+        quest.Objectives.Add(objective);
+        game.Quests.Add(quest);
+    }
+
     /// <summary>What a journey asks before it leaves.</summary>
     FormKey Confirm => Id(Main, 0x001030);
 
