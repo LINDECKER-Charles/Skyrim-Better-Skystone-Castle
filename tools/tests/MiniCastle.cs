@@ -198,6 +198,8 @@ sealed class MiniCastle
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+        // What the journeys look up, to bring the followers back.
+        game.Quests.Add(new Quest(Id(game, 0x0750BA), Release) { EditorID = "DialogueFollower" });
         // What the loading sign looks up: the black screen of the game, and the location of the castle.
         foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
             game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
@@ -619,7 +621,7 @@ sealed class MiniCastle
     void AddJourneys(Cell room)
     {
         var entrance = Place(Main, room, 0x001009, "BSC_SkyRoomEntrance", PluginBuilder.Marker, true);
-        Main.Messages.Add(new Message(Confirm, Release) { EditorID = "BSC_SkyTravelConfirm" });
+        Main.Messages.Add(new Message(Confirm, Release) { EditorID = "BSC_SkyTravelConfirm", Description = "To the Yard, to Skyshard 1 or to Skyshard 2?" });
         var star = new Activator(Id(Main, 0x001031), Release)
         {
             EditorID = "BSC_SkyReturnStar", Name = "Observatory", Model = new Model { File = "star.nif" },
@@ -636,7 +638,7 @@ sealed class MiniCastle
 
     Activator Journey(Activator activator, SkyrimMod mod, string script, FormKey destination, params ScriptProperty[] more)
     {
-        activator.Model = new Model { File = "crystal.nif" };
+        activator.Model = new Model { File = "crystalYard.nif" };
         activator.ObjectBounds = new ObjectBounds { First = new(-5, -5, 0), Second = new(5, 5, 10) };
         activator.VirtualMachineAdapter = Scripts.Attach(script, more.Concat(new[]
         {

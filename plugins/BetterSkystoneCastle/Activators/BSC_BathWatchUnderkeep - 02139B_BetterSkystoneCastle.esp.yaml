@@ -1,0 +1,7 @@
+FormKey: 02139B:BetterSkystoneCastle.esp
+EditorID: BSC_BathWatchUnderkeep
+ObjectBounds:
+  First: -149, -329, -30
+  Second: 149, 329, 30
+MarkerColor: '#00CC4C33'
+Flags: []

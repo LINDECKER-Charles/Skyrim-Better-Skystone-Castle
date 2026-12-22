@@ -68,6 +68,8 @@ static class ExteriorChecks
         if (placed.Placement is not { } at) return;
         if (Castle.TryGetValue(cell.FormKey, out var grid) && GridOf(at.Position) != grid) report.Problem($"{placed} stands in the cell {GridOf(at.Position)}, not in {cell} that holds it");
         if (FormKeyStore.ThemeOf(placed.FormKey.ID) == 0) return;
+        if (placed is IPlacedObjectGetter { Base.FormKey: var piece } && plugins.Main.Statics.TryGetValue(piece) is { ObjectBounds: null or { First: { X: 0, Y: 0, Z: 0 }, Second: { X: 0, Y: 0, Z: 0 } } } made)
+            report.Problem($"{made} has no bounds, so nothing tells whether it is seen from afar: run tools/scenery.ps1 -Solids, then the works");
         if (zones[zones.Of(Exterior.World, at.Position)] is { Themed: false } zone) report.Problem($"{placed} is a piece of a theme in {zone.Key}, which no theme decorates");
         if (placed is IPlacedObjectGetter { CollisionLayer: NavCut, EnableParent: null }) report.Problem($"{placed} cuts the way even when its theme does not show");
     }
@@ -79,7 +81,10 @@ static class ExteriorChecks
         if (plugins.Links.TryResolve<ILightGetter>(piece.Base.FormKey, out _)) report.Problem($"{placed} is a light drawn from afar");
         // A wall is seen from as far as its author wanted, and its copies too (FacadeChecks).
         if (piece.FormKey.ModKey == plugins.Castle.ModKey || (piece.EnableParent is { } parent && plugins.Records.TryGetValue(parent.Reference.FormKey, out var marker) && ThemeStates.IsShell(marker.EditorID))) return;
-        if (placed.Placement is { } at && !zones[zones.Of(Exterior.World, at.Position)].Far) report.Problem($"{placed} is drawn from afar in {zones.Of(Exterior.World, at.Position)}, which nobody sees from there");
+        if (placed.Placement is not { } at) return;
+        plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var item);
+        string zone = zones.Of(Exterior.World, Exterior.MiddleOf(item, at.Position, at.Rotation, piece.Scale ?? 1));
+        if (!zones[zone].Far) report.Problem($"{placed} is drawn from afar in {zone}, which nobody sees from there");
     }
 
     static P2Int GridOf(P3Float at) => new((int)MathF.Floor(at.X / CellSize), (int)MathF.Floor(at.Y / CellSize));

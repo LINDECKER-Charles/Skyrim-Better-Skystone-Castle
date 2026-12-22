@@ -1,0 +1,48 @@
+FormKey: 0402EC:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwefloorlanternon
+ObjectBounds:
+  First: -53, -63, -1
+  Second: 53, 64, 154
+Model:
+  File: dungeons\dwemer\dwefloorlanternon.nif
+  AlternateTextures:
+  - Name: DweFloorLantern02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweFloorLantern02:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFloorLantern02:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweFloorLantern02:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: testfogcircle191:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: a:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: L2_warp27:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: flickerDwLighttest_interior59:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: DwLighttest219:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: DwLighttest220:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: ColumnFacingGlow110
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: testfogcircle239:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: testfogcircle238:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+MaxAngle: 90
+Unused: 0x000000

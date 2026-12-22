@@ -71,6 +71,15 @@ public class CastleDecorTests
         Assert.Equal(fixture, back);
     }
 
+    /// <summary>One marker for one thing: two things of a zone have two.</summary>
+    [Fact]
+    public void A_hidden_thing_names_its_marker()
+    {
+        var fixture = new CastleDecor.Fixture(CastleDecor.FixturePart.Hidden, "DiningHall", FormKey.Factory("2EBB77:SkystoneCastle.esp"));
+        Assert.Equal(("Hidden@DiningHall:2EBB77:SkystoneCastle.esp", "marker:Hidden:2EBB77:SkystoneCastle.esp", "BSC_Hidden_DiningHall_2EBB77"), (fixture.Name, fixture.Key, fixture.EditorId));
+        Assert.DoesNotContain(CastleDecor.FixturePart.Hidden, CastleDecor.Fixture.ZoneParts);
+    }
+
     [Theory]
     [InlineData("BSC_Fixture")] // The script of the click triggers, not a marker.
     [InlineData("BSC_FixtureRef")]

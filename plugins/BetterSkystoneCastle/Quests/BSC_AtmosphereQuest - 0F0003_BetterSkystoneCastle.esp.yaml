@@ -1,0 +1,18 @@
+FormKey: 0F0003:BetterSkystoneCastle.esp
+EditorID: BSC_AtmosphereQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Atmosphere
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rooms
+      Object: 0219DF:BetterSkystoneCastle.esp
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Air of Skystone Castle
+Flags:
+- StartGameEnabled
+- 0x10
+QuestFormVersion: 0
+NextAliasID: 0

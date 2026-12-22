@@ -1,0 +1,13 @@
+{
+  "colour": "Metal048C/Metal048C_2K-JPG_Color.jpg",
+  "normal": "Metal048C/Metal048C_2K-JPG_NormalDX.jpg",
+  "roughness": "Metal048C/Metal048C_2K-JPG_Roughness.jpg",
+  "metalness": "Metal048C/Metal048C_2K-JPG_Metalness.jpg",
+  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
+  "tint": [0.68, 0.65, 0.58],
+  "repeat": 2,
+  "tile": 256,
+  "cubemap": "cubemaps/bronze_e",
+  "reflection": 1,
+  "pattern": {"map": "pictures/PatternPlating.png", "skin": "Verdigris", "relief": 17, "repeat": 2}
+}

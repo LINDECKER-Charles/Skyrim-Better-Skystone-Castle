@@ -94,6 +94,8 @@ Function Pass(Bool abFull, Bool abSigned)
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.Apply()
+		; The menu gives and takes back elements too: the glass of the stands follows.
+		BSC_Showroom.Changed()
 	EndIf
 	StartQuests()
 	Int Index = 0

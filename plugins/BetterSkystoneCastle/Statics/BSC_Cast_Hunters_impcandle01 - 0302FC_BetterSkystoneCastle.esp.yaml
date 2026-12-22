@@ -1,0 +1,15 @@
+FormKey: 0302FC:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_impcandle01
+ObjectBounds:
+  First: -6, -6, -1
+  Second: 6, 6, 20
+Model:
+  File: clutter\imperial\impcandle01.nif
+  AlternateTextures:
+  - Name: Scandle01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Scandle01:13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

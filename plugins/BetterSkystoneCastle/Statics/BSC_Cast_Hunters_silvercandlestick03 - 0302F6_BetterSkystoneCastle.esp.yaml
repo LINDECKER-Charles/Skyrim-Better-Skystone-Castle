@@ -1,0 +1,15 @@
+FormKey: 0302F6:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_silvercandlestick03
+ObjectBounds:
+  First: -11, -10, 0
+  Second: 11, 10, 38
+Model:
+  File: clutter\silver\silvercandlestick03.nif
+  AlternateTextures:
+  - Name: SilverCandleStick03:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SilverCandleStick03:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

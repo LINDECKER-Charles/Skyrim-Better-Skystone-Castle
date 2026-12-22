@@ -10,17 +10,20 @@ sealed class SkinMaps
 {
     readonly Raster colour, normal, rough, metal, metalRough, occlusion, glow, opacity;
     readonly OwnMaterial own;
+    readonly DrawnPattern pattern;
+    readonly Vector3 mean;
     readonly bool normalUp, masked;
     readonly Vector3 tint;
 
     /// <param name="read">Bytes of a picture that the recipe names.</param>
     /// <param name="own">Material of the model, used where the recipe names no picture.</param>
-    public SkinMaps(SkinRecipe recipe, Func<string, byte[]> read, OwnMaterial own = null)
+    /// <param name="laid">Pictures of the material that the pattern of the recipe lays in.</param>
+    public SkinMaps(SkinRecipe recipe, Func<string, byte[]> read, OwnMaterial own = null, SkinMaps laid = null)
     {
         (Recipe, this.own) = (recipe, own ?? OwnMaterial.None);
         Raster Named(string picture) => picture == null ? null : Sized(Raster.Read(read(picture), picture));
         Raster Owned(string map) => own?.Picture(map) is { } bytes ? Sized(Raster.Read(bytes, $"{map} of {own.Name}")) : null;
-        Raster Sized(Raster picture) => (recipe.Crop == null ? picture : picture.Cropped(recipe.Crop)).Towards(recipe.Size);
+        Raster Sized(Raster picture) => (recipe.Crop == null ? picture : picture.Cropped(recipe.Crop)).Towards(Math.Max(4, recipe.Size / recipe.Repeat));
 
         (colour, occlusion, glow, opacity) = (Named(recipe.Colour) ?? Owned("colour"), Named(recipe.Occlusion) ?? Owned("occlusion"), Named(recipe.Glow) ?? Owned("glow"), Named(recipe.Opacity));
         (normal, normalUp) = recipe.Normal != null ? (Named(recipe.Normal), recipe.NormalUp) : (Owned("normal"), true);
@@ -29,7 +32,9 @@ sealed class SkinMaps
         masked = opacity == null && this.own.Cutout != null;
         tint = (recipe.Tint is { } t ? new Vector3(t[0], t[1], t[2]) : Vector3.One) * (recipe.Colour == null ? this.own.Colour : Vector3.One);
         InnerLayer = Named(recipe.Inner?.Picture)?.Map(c => c * (recipe.Inner.Tint is { } i ? new Vector4(i[0], i[1], i[2], 1) : Vector4.One));
-        Glows = glow != null || this.own.Glow != Vector3.Zero && recipe.IsOwn;
+        if (recipe.Contrast != 1 && colour != null) mean = Rgb(colour.Mean());
+        if (recipe.Pattern is { } drawn) pattern = new(drawn, Raster.Read(read(drawn.Map), drawn.Map).Towards(recipe.Size), laid);
+        Glows = pattern?.Glows == true || glow != null || this.own.Glow != Vector3.Zero && recipe.IsOwn;
         MeanRough = rough?.Mean().X ?? recipe.Roughness?.Number ?? (metalRough?.Mean().Y ?? 1) * this.own.Rough;
     }
 
@@ -43,11 +48,20 @@ sealed class SkinMaps
 
     /// <summary>Width of the textures: a power of two that holds the largest picture, within what the recipe asks.</summary>
     public int Size => Math.Min(Recipe.Size, (int)BitOperations.RoundUpToPowerOf2((uint)new[] { colour, normal, metalRough, rough, metal, glow, opacity }.Where(r => r != null)
-        .Select(r => Math.Max(r.Width, r.Height)).DefaultIfEmpty(4).Max()));
+        .Select(r => Math.Max(r.Width, r.Height) * Recipe.Repeat).Append(pattern?.Width ?? 4).Max()));
 
     public Texel At(Vector2 uv)
     {
+        var at = uv * Recipe.Repeat;
+        var plain = Repeated(Recipe.Upright ? new(at.Y, at.X) : at);
+        if (Recipe.Upright) plain = plain with { Normal = new(plain.Normal.Y, plain.Normal.X, plain.Normal.Z) };
+        return pattern == null ? plain : pattern.Over(plain, uv, 1f / Size);
+    }
+
+    Texel Repeated(Vector2 uv)
+    {
         var c = colour?.At(uv) ?? Vector4.One;
+        if (Recipe.Contrast != 1) c = new(mean + (Rgb(c) - mean) * Recipe.Contrast, c.W);
         var mr = metalRough?.At(uv) ?? Vector4.One; // glTF: green is the roughness and blue the metalness.
         var n = normal == null ? Vector3.UnitZ : Rgb(normal.At(uv)) * 2 - Vector3.One;
         if (normalUp) n.Y = -n.Y;
@@ -56,11 +70,11 @@ sealed class SkinMaps
     }
 
     /// <summary>The light that a point gives, from 0 to 1.</summary>
-    public float BrightnessAt(Vector2 uv) => GlowAt(uv) is var g ? MathF.Max(g.X, MathF.Max(g.Y, g.Z)) : 0;
+    public float BrightnessAt(Vector2 uv) => At(uv).Glow is var g ? MathF.Max(g.X, MathF.Max(g.Y, g.Z)) : 0;
 
     Vector3 GlowAt(Vector2 uv)
     {
-        if (!Glows) return Vector3.Zero;
+        if (glow == null && !(own.Glow != Vector3.Zero && Recipe.IsOwn)) return Vector3.Zero;
         var given = glow == null ? Vector3.One : Rgb(glow.At(uv));
         return Vector3.Clamp(Recipe.Glow == null ? given * own.Glow : given, Vector3.Zero, Vector3.One);
     }

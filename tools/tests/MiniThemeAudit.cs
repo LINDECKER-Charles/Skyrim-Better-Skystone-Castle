@@ -270,6 +270,17 @@ sealed class MiniThemeAudit
         return new(original, twin, marker, copy, copyMarker);
     }
 
+    /// <summary>Something of the bare throne room that <see cref="HallRug"/> hides, and its marker.</summary>
+    /// <param name="piece">Its base: a fire by default.</param>
+    public (PlacedObject Thing, PlacedObject Marker) HideThing(FormKey? piece = null)
+    {
+        var key = new FormKey(lazz.ModKey, nextLazz);
+        var marker = FixtureMarker(CastleDecor.FixturePart.Hidden, "ThroneRoom", key);
+        Lazz(piece ?? GameStatic(0x000A14, "Effects\\FXFire.nif"), Throne + new P3Float(-900, 0, 0), marker);
+        foreach (var list in new[] { HallRug.Replaces, Markers, Fixtures, StartsOn }) list.Items.Add(marker.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        return (keepOverride.Temporary.OfType<PlacedObject>().Single(p => p.FormKey == key), marker);
+    }
+
     /// <summary>The walls of a zone outside, that <see cref="HallRug"/> dresses again: a tower that is drawn from afar or a wall of the courtyard.</summary>
     /// <param name="Told">The witnesses of the castle's own walls, then those of the copies.</param>
     public sealed record Outside(PlacedObject Wall, PlacedObject Marker, PlacedObject Copy, PlacedObject CopyMarker, FormList Told, FormList CopyTold);
@@ -287,7 +298,7 @@ sealed class MiniThemeAudit
         world.SubCells.Add(block);
         Main.Worldspaces.Add(world);
         var stone = LazzStatic(0x000A54, "Architecture\\Tower01.nif");
-        var slate = new Static(ThemeId("Hunters", "stat:shell:Slate:000A54"), Release) { EditorID = "BSC_Wall_Hunters_Slate_Tower01", Model = new Model { File = "architecture\\tower01.nif" } };
+        var slate = new Static(ThemeId("Hunters", "stat:shell:Slate:000A54"), Release) { EditorID = "BSC_Wall_Hunters_Slate_Tower01", Model = new Model { File = "architecture\\tower01.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, 0, 100, 100, 400) };
         Main.Statics.Add(slate);
         return (Dress("Skyline", MiniWorld.Roof, Persistent | Exterior.FullLod), Dress("Courtyard", MiniWorld.Court, 0));
 
@@ -428,8 +439,8 @@ sealed class MiniThemeAudit
     PlacedObject Layer(string kind, string style) => Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Group(kind, style, "ThroneRoom").Key,
         new CastleDecor.Group(kind, style, "ThroneRoom").EditorId, disabled: true);
 
-    PlacedObject FixtureMarker(CastleDecor.FixturePart part, string zone) =>
-        Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Fixture(part, zone).Key, new CastleDecor.Fixture(part, zone).EditorId);
+    PlacedObject FixtureMarker(CastleDecor.FixturePart part, string zone, FormKey piece = default) =>
+        Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Fixture(part, zone, piece).Key, new CastleDecor.Fixture(part, zone, piece).EditorId);
 
     FormList MainList(string editorId)
     {

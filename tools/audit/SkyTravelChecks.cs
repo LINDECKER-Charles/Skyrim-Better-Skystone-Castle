@@ -59,7 +59,11 @@ sealed class SkyTravelChecks
     void CheckJourney(IActivatorGetter activator, IScriptEntryGetter script)
     {
         foreach (string property in plugins.Sources.PropertiesOf(script.Name).Keys.Where(p => script.One(p).IsNull)) report.Problem($"{activator}: {script.Name} is not given its {property}");
-        if (string.IsNullOrWhiteSpace(activator.Name?.String)) report.Problem($"{activator} has no name: nothing tells where it leads");
+        string name = activator.Name?.String;
+        if (string.IsNullOrWhiteSpace(name)) report.Problem($"{activator} has no name: nothing tells where it leads");
+        // Crystals stand close together: the question is the last chance to see that it is the wrong one.
+        else if (plugins.Links.TryResolve<IMessageGetter>(script.One("ConfirmMessage"), out var question) && question.Description?.String?.Contains(name) != true)
+            report.Problem($"{activator}: {question} does not say that the journey leads to {name}");
         if (Reference(script.One("Destination")) is { } destination)
         {
             if ((destination.MajorRecordFlagsRaw & Disabled) != 0) report.Problem($"{activator} leads to {destination}, which starts hidden");

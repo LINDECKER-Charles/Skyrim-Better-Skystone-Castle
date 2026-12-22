@@ -1,0 +1,25 @@
+FormKey: 0402D1:BetterSkystoneCastle.esp
+EditorID: BSC_OfferThemeDwemerAtmosphere
+Description:
+  TargetLanguage: English
+  Value: >-
+    Steam from the walls, a cold blue haze, and the beat of the machines.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Steam and machinery
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy
+- Text:
+    TargetLanguage: English
+    Value: Try it for two hours
+- Text:
+    TargetLanguage: English
+    Value: Not now

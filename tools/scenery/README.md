@@ -8,8 +8,9 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell BSC_CraftingWing` | Checks one cell |
 | `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
+| `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
-| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model |
+| `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
 | `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
@@ -81,7 +82,8 @@ are problems:
 `-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
 and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
 from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
-also its base's colour, radius and flags, and the radius that its reference adds. `-Cell` and `-Skip` choose the cells. The renders are made
+also its base's colour, radius and flags, and the radius that its reference adds. `skins` lists the shapes that wear another texture than the
+model's, with the files they take: without it, a wall dressed again would be drawn as before. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
 
 ## The outside
@@ -94,9 +96,9 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 |---|---|
 | its foot hangs over | On a slope, a fifth of the foot of a `Stands` piece has more than 24 units of air under it. Sink it or take a smaller one |
 | buried | More than 35 % of it is underground |
-| stands in | It fills a place that must stay empty: the perch of a dragon, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
+| stands in | It fills a place that must stay empty: the perch of a dragon, the post of a guard, where a door or a fast travel drops the player, the buttons of the gate, the sale sign, the camp of Lord's Mail |
 | people walk through it | Its collision covers a navigation mesh, and no box of the same marker cuts the way there. The works add these boxes: run `tools/scenery.ps1 -Solids`, which gives them its size, then the works |
-| people can no longer stand at the door, or walk from one door to another | The boxes of a theme close the way |
+| people can no longer stand at the door, or walk from one place to another | The boxes of a theme close the way between two doors, the junction of the road, the ground before the gate, its passage or the wall walks |
 
 | Budget of a theme outside | Limit |
 |---|---|
@@ -106,6 +108,12 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 
 The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
 pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+
+The places to keep clear and the ends of the ways are named in the code (`Places`, `Ends`): one that the plugins no longer have is a problem too. A `NOTE` lists
+the large pieces that rise over the walls without being drawn from afar: right for what is only worth it from near, a mistake on a tower.
+
+`-View` draws what these rules cannot judge: whether the theme is worth seeing. The first frame shows only what is drawn from afar, as from the plain. No sky, fog,
+night or glow, and trees as the game's models have them.
 
 ## What it refuses
 

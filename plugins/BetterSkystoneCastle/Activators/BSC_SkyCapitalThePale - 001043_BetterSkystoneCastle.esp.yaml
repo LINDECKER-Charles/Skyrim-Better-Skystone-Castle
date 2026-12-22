@@ -9,7 +9,7 @@ VirtualMachineAdapter:
       Object: 020EC6:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: ConfirmMessage
-      Object: 00104A:BetterSkystoneCastle.esp
+      Object: 001061:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Destination
       Object: 09F270:Skyrim.esm
@@ -18,7 +18,7 @@ VirtualMachineAdapter:
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -71, -53, -50
-  Second: 71, 53, 300
+  Second: 71, 53, 330
 Name:
   TargetLanguage: English
   Value: Dawnstar
