@@ -931,7 +931,7 @@ Persistent:
   Base: 000803:BetterSkystoneCastle-Skyshards.esp
   Scale: 0.25
   Placement:
-    Position: 7938.086, 14911.011, 8195.25
+    Position: 7941.865, 14902.433, 8195.25
     Rotation: 0, 0, -1.2915436
 - MutagenObjectType: PlacedObject
   FormKey: 000AE0:BetterSkystoneCastle-Skyshards.esp
@@ -3738,7 +3738,7 @@ Temporary:
     Reference: 000ADC:BetterSkystoneCastle-Skyshards.esp
     Unknown: 0x000000
   Placement:
-    Position: 7937.811, 13760.859, 9298.05
+    Position: 7941.591, 13769.437, 9298.05
     Rotation: 3.1415927, 0, 1.2915436
 - MutagenObjectType: PlacedObject
   FormKey: 000ADE:BetterSkystoneCastle-Skyshards.esp
@@ -3749,7 +3749,7 @@ Temporary:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7938.5654, 14909.963, 8196.5
+    Position: 7942.345, 14901.385, 8196.5
     Rotation: 0, 0, -1.2915436
 - MutagenObjectType: PlacedObject
   FormKey: 000ADF:BetterSkystoneCastle-Skyshards.esp
@@ -3760,7 +3760,7 @@ Temporary:
     Reference: 00100A:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7938.469, 13762.374, 9296.1
+    Position: 7942.2485, 13770.951, 9296.1
     Rotation: 3.1415927, 0, 1.2915436
 - MutagenObjectType: PlacedObject
   FormKey: 000AE1:BetterSkystoneCastle-Skyshards.esp
