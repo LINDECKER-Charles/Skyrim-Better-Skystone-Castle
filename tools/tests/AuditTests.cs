@@ -406,6 +406,19 @@ public class AuditTests
     }
 
     [Fact]
+    public void More_shards_than_a_Papyrus_array_holds()
+    {
+        var shards = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Shards");
+        var lights = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights");
+        while (shards.Items.Count <= 128)
+        {
+            shards.Items.Add(shards.Items[0]);
+            lights.Items.Add(lights.Items[0]);
+        }
+        Finds("BSC_SKY_Shards has 129 entries: BSC_SkyshardMap lights 128 at most");
+    }
+
+    [Fact]
     public void A_crystal_off_the_map()
     {
         castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(200, 0, 0);

@@ -11,6 +11,9 @@ static class CollectionChecks
     const int HiddenAtStart = RecordChecks.PersistentFlag | 0x800;
     const int HeldInPlace = 0x20000000;
 
+    /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.
+    const int MostShards = 128;
+
     public static void Run(PluginSet plugins, Report report)
     {
         foreach (var mod in plugins.Ours)
@@ -75,6 +78,7 @@ static class CollectionChecks
     static void CheckShards(PluginSet plugins, string name, IFormListGetter shards, IFormListGetter lights, Report report)
     {
         const string Lit = "_Lit";
+        if (shards.Items.Count > MostShards) report.Problem($"{name} has {shards.Items.Count} entries: BSC_SkyshardMap lights {MostShards} at most");
         for (int i = 0; i < shards.Items.Count; i++)
         {
             string shard = NameOf(shards.Items[i].FormKey), light = NameOf(lights.Items[i].FormKey);
