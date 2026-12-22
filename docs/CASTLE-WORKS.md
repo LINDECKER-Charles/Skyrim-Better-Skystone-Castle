@@ -60,10 +60,14 @@ room, so that the three cannot be mistaken for one another.
 | Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 62,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
-of the theme the castle follows: twenty stands, each with a sample of its element and a ledger.
+of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
+What is not bought yet stands there as see-through glass; what is bought, for real. The first twenty stands are booths around a desk, the
+last ten, built once the themes have thirty elements, are stages for what is larger: a corner of a room in its new walls, a model of the towers.
+Lecterns tell which stands are where.
 
 1. Activate a ledger: *Buy* pays and shows the element at once in every room it covers. *Try it for two hours* shows it as if it were bought,
-   for two hours of game time (about six minutes); a new trial replaces the old one, buying or switching ends it.
+   for two hours of game time (about six minutes); a new trial replaces the old one, buying or switching ends it. On trial, the pile of the
+   stand turns real too, and a lectern *On trial* stands in front of it.
 2. Activate the **lectern** near the door to switch theme: free, always allowed, even toward a theme with nothing bought. The castle then shows
    what is owned of that theme, and the showroom its catalogue.
 
@@ -103,12 +107,17 @@ Every piece of decoration has exactly one *enable parent*, a marker:
   `BSC_Lights_<Zone>`), and starts on;
 - the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
   light at the very same place;
-- the **set of a theme** holds its ledgers, samples and the dressing of the showroom.
+- the **set of a theme** holds its ledgers and the dressing of the showroom. The pile of an element follows the marker of that element, and
+  its glass a **glass marker** of its own (`BSC_Theme<Theme><Element>GlassMarker`), which starts off.
 
 The controller, `BSC_DecorThemesRef`, alone turns these markers on and off. It shows the set of the theme followed, the marker of each element
 of that theme that is owned or on trial, and the layers those elements carry; it hides the fixtures they replace and shows the others.
 Several elements, or several themes, share a layer without owning it: the controller works out each marker from scratch, turns off before it
 turns on, and keeps in the save what it applied last, so that it only touches what changes.
+
+The glass markers are the only ones it leaves alone. The marker of an element is also off while the castle follows another theme, so the
+opposite of it would show the glass of the three themes at once: `BSC_ShowroomRef` turns on the glass of what the theme followed still sells,
+when the player comes in, after each ledger and lectern, and by looking every five seconds while he is there (a trial ends by itself).
 
 | Script | Role |
 |---|---|
@@ -118,6 +127,7 @@ turns on, and keeps in the save what it applied last, so that it only touches wh
 | [`BSC_DecorThemes`](../scripts/Source/BSC_DecorThemes.psc) | The controller of the themes: which theme the castle follows, the trial, and every marker of the decoration |
 | [`BSC_Theme`](../scripts/Source/BSC_Theme.psc), [`BSC_ThemeElement`](../scripts/Source/BSC_ThemeElement.psc) | A theme and its twenty elements. An element is a purchase that never places anything itself: the controller shows its marker |
 | [`BSC_ThemeStand`](../scripts/Source/BSC_ThemeStand.psc), [`BSC_ThemeSelector`](../scripts/Source/BSC_ThemeSelector.psc) | The ledger of an element in the showroom, and the lectern that switches theme |
+| [`BSC_Showroom`](../scripts/Source/BSC_Showroom.psc), [`BSC_ShowroomSign`](../scripts/Source/BSC_ShowroomSign.psc) | What the stands show as glass, where the sign of the trial stands, and the lecterns that are only read |
 | [`BSC_DecorKind`](../scripts/Source/BSC_DecorKind.psc), [`BSC_DecorStand`](../scripts/Source/BSC_DecorStand.psc) | Retired: empty, kept for the saves that still hold their instances |
 | [`BSC_WorksOffer`](../scripts/Source/BSC_WorksOffer.psc) | What the player activates: boards and contracts of the wing |
 | [`BSC_Works`](../scripts/Source/BSC_Works.psc), [`BSC_WorksLoader`](../scripts/Source/BSC_WorksLoader.psc) | The quest that lists every purchase, and applies them when a game is loaded |
@@ -134,7 +144,8 @@ plugin whose rooms have changed.
 |---|---|
 | `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
-| `BSC_Showroom`, `BSC_VipQuarters` | Cells of the twenty stands and of the beds of the followers |
+| `BSC_Showroom`, `BSC_VipQuarters` | Cells of the stands and of the beds of the followers |
+| `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
@@ -165,6 +176,10 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a
   piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations* in the configuration menu
   repairs a castle whose pieces disagree with their markers.
+- **Showroom, unverified in the engine**: about 100 pieces of glass load with the room before anything is bought (200 at most, the audit
+  counts them), each with one script and four native calls, as in the Collection Hall. How long the glass takes to come was not measured.
+  Without powerofthree's Papyrus Extender the piles stay in pale stone. A theme chosen in the configuration menu shows on the stands up to
+  five seconds after the menu closes.
 - A theme switch turns 100 to 300 markers on or off. If each call waits for a frame, it takes a few seconds, in the background. The
   lectern is in the showroom, away from the castle's loaded rooms, and the menu applies once it is closed.
 - Light comes from swapping the castle's own lights for others at the same place, never from new ones: the lighting template and the
