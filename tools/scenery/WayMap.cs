@@ -44,7 +44,7 @@ sealed class WayMap(IReadOnlyList<Vector3[]> ways, IReadOnlyList<WayMap.Place> p
         foreach (var way in ways)
         {
             var (from, to) = Solid.Bounds(way);
-            foreach (var point in PointsOf(way, Grid, from, to).Where(p => !cuts.Any(c => c.Holds(p + Vector3.UnitZ * Low, margin))))
+            foreach (var point in PointsOf(way, Grid, from, to))
             {
                 var key = Key(point);
                 if (!points.TryGetValue(key, out var there)) points[key] = there = new();
@@ -59,6 +59,10 @@ sealed class WayMap(IReadOnlyList<Vector3[]> ways, IReadOnlyList<WayMap.Place> p
                 && next.Any(n => MathF.Abs(n.Z - t.Z) <= Climb * rim))).ToList())).Where(p => p.There.Count > 0).ToDictionary(p => p.Key, p => p.There);
             points = inner;
         }
+        // Only now the boxes, which keep the margin themselves: cut before, they would count as an edge too and take it twice.
+        if (cuts.Count > 0)
+            foreach (var (at, there) in points)
+                there.RemoveAll(t => cuts.Any(c => c.Holds(new(at.X * Grid, at.Y * Grid, t.Z + Low), margin)));
         int islands = 0;
         foreach (var (start, there) in points)
             for (int i = 0; i < there.Count; i++)
