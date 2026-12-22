@@ -21,7 +21,7 @@ try
         .Select(name => Path.Combine(args[1], name)).Append(args[2]).Select(Open).ToList();
     return args[0] switch
     {
-        "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily(args[1], Path.GetDirectoryName(Path.GetFullPath(args[2]))),
+        "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily([args[1], .. new[] { args[2], args[3] }.Select(p => Path.GetDirectoryName(Path.GetFullPath(p)))]),
             StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), Path.GetDirectoryName(Path.GetFullPath(args[3])))),
         "patches" => Patches(masters, args[3], args[4], args[5..]),
         "compare" => Compare(masters, args[3], args[4]),
@@ -36,7 +36,7 @@ catch (InvalidOperationException problem)
 
 static ISkyrimModGetter Open(string file) => SkyrimMod.CreateFromBinaryOverlay(file, Release);
 
-/// <param name="meshExists">The models a theme may name by path: those of the game's Data and of the castle's folder.</param>
+/// <param name="meshExists">The models a theme may name by path: those of the game's Data, of the castle's folder, and ours, built next to the plugin.</param>
 /// <param name="models">The same models, with ours: they fill the stands of the showroom.</param>
 static int Apply(List<ISkyrimModGetter> masters, string input, string output, string keyFile, bool replace, Func<string, bool> meshExists, StandModels models)
 {
