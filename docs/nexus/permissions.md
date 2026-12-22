@@ -90,11 +90,6 @@ Vanilla and Skystone Castle assets only, nothing shipped. Records used: Skyrim.e
 Vanilla, DLC and Skystone Castle assets only, nothing shipped. Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp,
 and the model of the Great Gear named above.
 
-**Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
-`assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. Whether a copy of game geometry may be
-shipped is not sourced: the owner settles it before any release. If it may not, build the wheel from shapes of our own, or place the game's model by its path.
-The recipes of other themes and of the containers that name a `mesh` of the game raise the same question.
-
 | Mod | Author | Nexus | URL | Permissions quoted | Checked | Status |
 |---|---|---|---|---|---|---|
 
