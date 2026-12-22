@@ -38,6 +38,10 @@
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
 
+.PARAMETER Shells
+    Writes again tools/works/layouts/shells.json: the shapes and textures of each model it names, which the themes dress again. Then lists the
+    models of the rooms that it does not name. To add one, add its line with an empty list, and run this again.
+
 .PARAMETER NoBuild
     The tool is already compiled.
 
@@ -67,6 +71,7 @@ param(
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
+    [Parameter(ParameterSetName = 'Shells', Mandatory)] [switch] $Shells,
     [switch] $NoBuild
 )
 
@@ -88,6 +93,7 @@ $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
+elseif ($Shells) { & dotnet $program shells (Join-Path $PSScriptRoot 'works\layouts\shells.json') @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }
 else {
