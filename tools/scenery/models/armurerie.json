@@ -125,5 +125,6 @@
   "meshes\\architecture\\windhelm\\interiorkits\\gray quarter\\whintwoodwallkitwallshortgq01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\clutter\\dbhood\\dbstainglassframe01.nif": { "mount": "Room" },
   "meshes\\clutter\\dbhood\\dbstainglass01.nif": { "mount": "Wall", "front": "+X" },
-  "meshes\\dlc01\\dungeons\\castle\\lgrooms\\caslgrmfreepillar01.nif": { "mount": "Room" }
+  "meshes\\dlc01\\dungeons\\castle\\lgrooms\\caslgrmfreepillar01.nif": { "mount": "Room" },
+  "meshes\\dungeons\\dwemer\\dwewallsconcesmall01on.nif": { "mount": "Wall", "front": "-X", "up": null }
 }
