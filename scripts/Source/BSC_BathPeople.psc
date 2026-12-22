@@ -33,9 +33,19 @@ Event OnPlayerLoadGame()
 	WatchIn(2.0)
 EndEvent
 
+; One look is enough on the road: nobody comes out of a bath there.
 Event OnLocationChange(Location akOldLoc, Location akNewLoc)
-	Watch()
+	If IsCastle(akOldLoc) || IsCastle(akNewLoc)
+		Watch()
+	ElseIf Left < 1
+		Left = 1
+		RegisterForSingleUpdate(Interval)
+	EndIf
 EndEvent
+
+Bool Function IsCastle(Location akWhere)
+	Return akWhere && (akWhere == Castle || Castle.IsChild(akWhere))
+EndFunction
 
 Function Watch()
 	WatchIn(Interval)
