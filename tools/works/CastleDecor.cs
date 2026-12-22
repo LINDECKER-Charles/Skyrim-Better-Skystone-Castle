@@ -7,12 +7,15 @@ namespace CastleWorks;
 
 /// <summary>Lazz's decoration, as the themes see it. Each free piece of the castle that a kind tags falls into one group,
 /// <c>&lt;Kind&gt;.&lt;Style&gt;@&lt;Zone&gt;</c>, whose layer starts off; the chandeliers, and the glows hanging with them, fall into the fixtures of their
-/// zone, which start on. Nothing that has a use belongs to a kind: furniture, containers, racks, lights and crafting stations stay as they are.</summary>
+/// zone, which start on. What a piece holds goes with it: the plants and soil of a pot, the loose items lying in a bowl. Nothing that has a use
+/// belongs to a kind: furniture, containers, racks, displays, lights, crafting stations, and the items, flora and books the player takes or reads,
+/// stay as they are.</summary>
 /// <remarks>Mutagen, Noggog and <see cref="Geometry"/> only, so that the audit can compile this file as it is.</remarks>
 static class CastleDecor
 {
     const string Castle = ":SkystoneCastle.esp";
     const string Skyrim = ":Skyrim.esm";
+    static readonly ModKey Main = ModKey.FromFileName("BetterSkystoneCastle.esp");
 
     /// <summary>Styles of the originals: outside any family, in a family, and the banner posts that hold a family banner.</summary>
     public const string Common = "Common", Built = "Built", Posts = "Posts";
@@ -78,6 +81,17 @@ static class CastleDecor
     };
 
     public static bool IsRoomDecor(string room, string piece) => RoomDecor.TryGetValue(room, out var starts) && starts.Any(s => piece.StartsWith(s, StringComparison.Ordinal));
+
+    /// <summary>References that the player made by hand in the Creation Kit, in the main plugin, in a cell of the castle, and that are decoration all
+    /// the same: by cell, their FormIDs. Every other hand-made reference stays as it is: nothing tells a mural from a tool but the eye.</summary>
+    public static readonly IReadOnlyDictionary<string, uint[]> HandDecor = new Dictionary<string, uint[]>
+    {
+        // The fencing room: the Skystone shield, the bear mural and the map of Solstheim. The display weapons, the war table with its map,
+        // quill and candle, the trophy and the statues are what the room is for: they stay.
+        ["00SkystoneArmory"] = [0x0102B4, 0x0102BC, 0x0102BD],
+    };
+
+    public static bool IsHandDecor(string cell, FormKey piece) => piece.ModKey == Main && HandDecor.TryGetValue(cell, out var ids) && ids.Contains(piece.ID);
 
     static string[] Here(params string[] ids) => ids.Select(id => id.Contains(':') ? id : id + Castle).ToArray();
 
@@ -306,8 +320,8 @@ static class CastleDecor
     /// <summary>A piece of the castle that a kind tags, and where it goes.</summary>
     /// <param name="Family">Index of its family in the kind, or -1.</param>
     /// <param name="Turn">Number of the piece in its kind, over the whole run: the bases of a variant or a restyle take turns by it.</param>
-    /// <param name="Plants">Plants and soil of a pot, which follow it.</param>
-    public sealed record Piece(IPlacedObjectGetter Placed, Kind Kind, string Style, string Zone, int Family, int Turn, IReadOnlyList<IPlacedObjectGetter> Plants)
+    /// <param name="Held">What would hang in the air without it, and follows it: the plants and soil of a pot, the loose items lying in it.</param>
+    public sealed record Piece(IPlacedObjectGetter Placed, Kind Kind, string Style, string Zone, int Family, int Turn, IReadOnlyList<IPlacedObjectGetter> Held)
     {
         /// <summary>The layer the piece follows. None for a chandelier.</summary>
         public Group? Group => Kind.IsFixture ? null : new Group(Kind.Key, Style, Zone);
@@ -358,15 +372,27 @@ static class CastleDecor
         {
             var ordered = pieces.OrderBy(p => p.FormKey.ID).ToList();
             var found = new List<(IPlacedObjectGetter Placed, Kind Kind)>();
-            var plants = new HashSet<FormKey>();
             foreach (var piece in ordered.Where(p => IsFree(p) && !taken(p.FormKey)).Concat((roomDecor ?? []).OrderBy(p => p.FormKey.ID)))
                 if (ModelOf(piece, cache) is { } model && Of(model) is { } kind) found.Add((piece, kind));
-            var result = found.Select(f =>
-            {
-                var growing = GrowingIn(f.Placed, ordered, taken).Where(p => plants.Add(p.FormKey)).ToList();
-                return Classify(cell, f.Placed, f.Kind, growing);
-            }).ToList();
+            var held = new HashSet<FormKey>();
+            var result = found.Select(f => Classify(cell, f.Placed, f.Kind, GrowingIn(f.Placed, ordered, taken).Where(p => held.Add(p.FormKey)).ToList())).ToList();
+            result = WithContents(result, ordered.Where(p => IsLoose(p) && !taken(p.FormKey) && !held.Contains(p.FormKey)));
             return new(cell, WithPosts(result), GlowsOf(cell, ordered.Where(p => IsFree(p) && !taken(p.FormKey)), result));
+        }
+
+        /// <summary>The references of <see cref="HandDecor"/> in a cell of the castle. Call it once every other piece of the run is classified: a
+        /// piece found by hand then never shifts the <see cref="Piece.Turn"/> of one found before, which picks the base of its copies.</summary>
+        /// <param name="pieces">References of the main plugin in the cell; those that <see cref="HandDecor"/> does not name stay out.</param>
+        public CellDecor Hand(string cell, IReadOnlyList<IPlacedObjectGetter> pieces)
+        {
+            var result = new List<Piece>();
+            foreach (var piece in pieces.Where(p => IsHandDecor(cell, p.FormKey)).OrderBy(p => p.FormKey.ID))
+            {
+                var kind = ModelOf(piece, cache) is { } model ? Of(model) : null;
+                if (kind == null || kind.IsFixture) throw new InvalidOperationException($"{piece.FormKey} of {cell} is named as decoration made by hand, but no kind of decoration tags it");
+                result.Add(Classify(cell, piece, kind, []));
+            }
+            return new(cell, WithPosts(result), []);
         }
 
         /// <summary>A room of this mod: the pieces of the kinds found there too, the plants only on the floor.</summary>
@@ -406,19 +432,45 @@ static class CastleDecor
             return glows;
         }
 
+        /// <summary>Loose items that lie in a piece go with it: they would hang in the air without it. A rug holds nothing up, nor does a chandelier;
+        /// an item that lies in nothing that a kind tags, such as a soul gem on its holder, stays where the player takes it.</summary>
+        List<Piece> WithContents(List<Piece> pieces, IEnumerable<IPlacedObjectGetter> loose)
+        {
+            var holders = pieces.Where(p => !p.Kind.IsFixture && p.Kind.Key != CarpetKind.Key).Select(p => (Piece: p, Box: Geometry.FootprintOf(p.Placed, cache)))
+                .Where(h => h.Box != null).ToList();
+            var contents = new Dictionary<Piece, List<IPlacedObjectGetter>>();
+            foreach (var item in loose)
+            {
+                var at = item.Placement.Position;
+                // The innermost holder: a bowl on a tray holds what lies in the bowl.
+                var holder = holders.Where(h => Holds(h.Box.Value, at)).OrderByDescending(h => h.Box.Value.Min.Z).FirstOrDefault().Piece;
+                if (holder != null) (contents.TryGetValue(holder, out var list) ? list : contents[holder] = new()).Add(item);
+            }
+            return pieces.Select(p => contents.TryGetValue(p, out var items) ? p with { Held = p.Held.Concat(items).ToList() } : p).ToList();
+        }
+
         /// <summary>Plants and soil of a pot: they would hang in the air without it.</summary>
         IEnumerable<IPlacedObjectGetter> GrowingIn(IPlacedObjectGetter pot, List<IPlacedObjectGetter> pieces, Func<FormKey, bool> taken)
         {
             if (!IsPot(pot) || Geometry.FootprintOf(pot, cache) is not { } inside) return [];
-            return pieces.Where(p => Grows(p) && !taken(p.FormKey) && p.Placement.Position is var at && at.X > inside.Min.X && at.X < inside.Max.X
-                && at.Y > inside.Min.Y && at.Y < inside.Max.Y && at.Z > inside.Min.Z - UnderPot && at.Z < inside.Max.Z + OverPot).ToList();
+            return pieces.Where(p => Grows(p) && !taken(p.FormKey) && Holds(inside, p.Placement.Position)).ToList();
         }
+
+        static bool Holds(Geometry.Footprint box, P3Float at) => at.X > box.Min.X && at.X < box.Max.X && at.Y > box.Min.Y && at.Y < box.Max.Y
+            && at.Z > box.Min.Z - UnderPot && at.Z < box.Max.Z + OverPot;
 
         bool IsPot(IPlacedObjectGetter piece) => cache.TryResolve<IStaticGetter>(piece.Base.FormKey, out var still) && still.Model?.File.GivenPath is { } model
             && Pots.Any(part => model.Contains(part, StringComparison.OrdinalIgnoreCase));
 
+        /// A plant, harvested or not, or the soil of a tower floor.
         bool Grows(IPlacedObjectGetter piece) => IsFree(piece)
-            && (cache.TryResolve<ITreeGetter>(piece.Base.FormKey, out _) || (piece.Base.FormKey == Soil && (piece.Scale ?? 1) <= LargestSoil));
+            && (cache.TryResolve<ITreeGetter>(piece.Base.FormKey, out _) || cache.TryResolve<IFloraGetter>(piece.Base.FormKey, out _)
+                || (piece.Base.FormKey == Soil && (piece.Scale ?? 1) <= LargestSoil));
+
+        /// A free item that the player can take and that nothing displays: a gem, a soul gem, a potion, food, an ingredient. Weapons, armour and books
+        /// are left out: racks, mannequins and shelves show them, and a book may be read or cast.
+        bool IsLoose(IPlacedObjectGetter piece) => IsFree(piece) && cache.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var item)
+            && item is IMiscItemGetter or ISoulGemGetter or IIngestibleGetter or IIngredientGetter;
 
         static float Distance(P3Float a, P3Float b) => (a - b).Magnitude;
     }

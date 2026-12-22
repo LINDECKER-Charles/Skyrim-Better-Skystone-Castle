@@ -7,10 +7,11 @@ using static CastleWorks.CastleDecor;
 
 namespace CastleWorks;
 
-/// <summary>Lazz's decoration as the themes use it. Every free piece that <see cref="CastleDecor"/> tags follows the layer of its group, which
-/// starts off, so the castle stays bare until something is bought; the chandeliers and the glows that hang with them follow the fixtures of
-/// their zone, which start on. Variant groups and the lights of a zone are only written when a theme asks for them, but their FormIDs are
-/// kept from the start: a theme that changes never changes the main FormID file.</summary>
+/// <summary>Lazz's decoration as the themes use it, and the player's own in <see cref="CastleDecor.HandDecor"/>. Every free piece that
+/// <see cref="CastleDecor"/> tags follows the layer of its group, with what it holds; the layer starts off, so the castle stays bare until
+/// something is bought; the chandeliers and the glows that hang with them follow the fixtures of their zone, which start on. Variant groups
+/// and the lights of a zone are only written when a theme asks for them, but their FormIDs are kept from the start: a theme that changes
+/// never changes the main FormID file.</summary>
 sealed class CastleDecorWriter
 {
     /// <summary>Rooms of this mod whose navigation meshes may grow to several records.</summary>
@@ -101,6 +102,14 @@ sealed class CastleDecorWriter
             var own = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ID < FormKeyStore.First && IsFree(p)).ToList();
             pieces.AddRange(classifier.OurRoom(hall.Cell, own, hall.OriginIn(cell).Z).Pieces.Select(p => new Placed(p, hall.Cell, true)));
         }
+        // Last, so that they shift the turn of no other piece.
+        foreach (var (name, ids) in HandDecor.Where(h => cells.ContainsKey(h.Key)))
+        {
+            var own = cells[name].Persistent.Concat(cells[name].Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ModKey == plugin.ModKey).ToDictionary(p => p.FormKey.ID);
+            foreach (uint id in ids.Where(i => !own.ContainsKey(i))) Console.WriteLine($"castle decoration: {id:X6}, named as decoration made by hand in {name}, is gone");
+            // One that something else already shows or hides stays as it is.
+            pieces.AddRange(classifier.Hand(name, own.Values.Where(IsFree).ToList()).Pieces.Select(p => new Placed(p, name, true)));
+        }
 
         Groups = pieces.Where(p => p.Piece.Group is { }).Select(p => p.Piece.Group.Value)
             .Concat(pieces.Where(p => p.Piece.Family >= 0).SelectMany(p => p.Piece.Kind.Variants.Select(v => new Group(p.Piece.Kind.Key, v.Key, p.Piece.Zone))))
@@ -110,13 +119,13 @@ sealed class CastleDecorWriter
         {
             var layer = marker(group.Key, group.EditorId, true).FormKey;
             layers[group] = layer;
-            foreach (var piece in In(group)) FollowWithPlants(piece, layer);
+            foreach (var piece in In(group)) FollowWithHeld(piece, layer);
         }
         foreach (var piece in pieces.Where(p => p.Piece.Kind.IsFixture).OrderBy(p => p.Piece.Fixture.Value.Name, StringComparer.Ordinal).ThenBy(p => p.FormKey.ID))
-            FollowWithPlants(piece, Fixture(piece.Piece.Fixture.Value, on: true));
+            FollowWithHeld(piece, Fixture(piece.Piece.Fixture.Value, on: true));
         foreach (var glow in glows) Follow(glow.Placed, Fixture(glow.Fixture, on: true), ours: false);
         // A light that hangs with a chandelier, or that a layer holds, is no longer free.
-        var decorated = pieces.SelectMany(p => p.Piece.Plants.Prepend(p.Reference)).Select(p => p.FormKey).ToHashSet();
+        var decorated = pieces.SelectMany(p => p.Piece.Held.Prepend(p.Reference)).Select(p => p.FormKey).ToHashSet();
         lamps.RemoveAll(l => plugin.IsTaken(l.FormKey) || decorated.Contains(l.FormKey));
 
         var byKind = All.Select(k => (k.Key, Count: pieces.Count(p => p.Piece.Kind == k))).Where(k => k.Count > 0);
@@ -179,10 +188,10 @@ sealed class CastleDecorWriter
         return key;
     }
 
-    void FollowWithPlants(Placed piece, FormKey parent)
+    void FollowWithHeld(Placed piece, FormKey parent)
     {
         Follow(piece.Reference, parent, piece.Ours);
-        foreach (var plant in piece.Piece.Plants) Follow(plant, parent, plant.FormKey.ModKey == plugin.ModKey);
+        foreach (var held in piece.Piece.Held) Follow(held, parent, held.FormKey.ModKey == plugin.ModKey);
     }
 
     void Follow(IPlacedObjectGetter piece, FormKey parent, bool ours)
