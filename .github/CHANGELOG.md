@@ -48,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Followers who left a bath by a door stayed undressed: they are dressed again in the castle, at the latest on the next load or visit. Not tested in game yet.
+- Followers who left a bath by a door stayed undressed: they are looked for and dressed again, in the castle and on its grounds. Not tested in game yet.
 - The cells of the plugins were ignored by git: a clone rebuilt an empty hall. `check-repo.ps1` now refuses ignored plugin sources.
 - Collection chests stayed where an earlier save had seen them, one of them inside a planter: they now return to a marker.
 - The sorting chest of the wing could not be reached: the floor piece of the base game used around it is one solid block. Not confirmed in game yet.

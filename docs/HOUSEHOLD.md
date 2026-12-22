@@ -146,7 +146,7 @@ Stepping into the bath of the Dining Hall takes the clothes of the player off, a
 - Not in a fight, not as a werewolf or a vampire lord, and not when their health is only what their clothes give.
 - The other baths of the castle (garden, blood bath, outside) undress people, as Lazz made them, not the player.
 
-People undress in the real baths only. Those who left one without their clothes are dressed again in the castle, on the next load or visit at the latest, see [the page of Diziet's mod](mods/diziet-bath-undressing.md#notes).
+People undress in the real baths only. Those who leave one by a door without their clothes are looked for and dressed again, in the castle and on its grounds, see [the page of Diziet's mod](mods/diziet-bath-undressing.md#notes).
 Not tested in game.
 
 ### War council

@@ -222,6 +222,7 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 - Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
   that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
 - The player undressed in the bath is remembered by a quest, not by the water: a trigger is unloaded when they leave by a door, and tells nobody.
+  For people, a box over each bath inside starts a watch on the same quest, which goes on for a while after the last one was seen in the water.
 - Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
   (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
 - Saves remember the aliases of `BSC_HouseholdQuest` and `BSC_TableServiceQuest` by their number, and the value of every script property they already hold.
