@@ -1082,8 +1082,8 @@ TopCell:
     - 0x400
     Base: 000034:Skyrim.esm
     Placement:
-      Position: 191327.12, -108758.23, 10584.692
-      Rotation: 0, 0, 5.585078
+      Position: 191064.7, -108733.7, 10602.82
+      Rotation: 0, 0, 1.04622
   - MutagenObjectType: PlacedObject
     FormKey: 000CB5:BetterSkystoneCastle-Skyshards.esp
     MajorRecordFlagsRaw: 1024
