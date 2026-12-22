@@ -51,6 +51,10 @@ stay invisible. Without Papyrus Extender the textures of the cast are what the p
 The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
 
+A chest remembers what it last told each piece, until a game is loaded: only the pieces that change are touched, and a refresh reads the chest
+item by item instead of asking for every collectible. The switch, and *Show the missing pieces*, run under the [loading sign](../CASTLE-WORKS.md#loading-sign);
+entering the hall does not.
+
 Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 
 | Record | Role |
