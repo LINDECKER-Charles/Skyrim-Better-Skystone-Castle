@@ -30,7 +30,7 @@ only move in once hired. Six of them already lived in Skystone Castle; Durgash g
 ## Service at the tables
 
 Besides the order book of the kitchen, the player can order at the table. From 7 to 23, the server (Lielle Caria) and the waitress walk between the tables of
-the Dining Hall once they are hired. When the player sits down there, one of them comes over: the server, or the waitress when there is no server.
+the Dining Hall once they are hired: the server at the long table, where the castle gave her serving spots, the waitress at the round tables. When the player sits down there, one of them comes over: the server, or the waitress when there is no server.
 Talking to either of them opens a menu instead of a conversation:
 
 - **Order a meal**: the order book of the chef opens, with its dishes, prices and limits. A meal still takes a chef and a server.
