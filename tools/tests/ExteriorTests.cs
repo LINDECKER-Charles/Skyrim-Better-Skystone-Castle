@@ -69,6 +69,7 @@ public class ExteriorTests
         world.Place("above", MiniWorld.Statue, MiniWorld.Court + new P3Float(0, 0, 200));
         world.Place("pebble", MiniWorld.Pebble, MiniWorld.Court);
         world.Place("light", MiniWorld.Flame, MiniWorld.Court);
+        world.Place("on a table", MiniWorld.Pebble, MiniWorld.Court + new P3Float(0, 0, 60));
         Assert.Equal(0, world.Builder.CutWaysOutside());
     }
 

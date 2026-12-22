@@ -58,6 +58,12 @@ sealed class Exterior
     /// <summary>True for a cell of the world that the works may copy into the plugin.</summary>
     public static bool MayHold(FormKey cell) => cell == PersistentCell || CastleCells.Values.Contains(cell);
 
+    /// <summary>What the castle itself placed on its ground, in the order of its records. The rocks and trees of the game that it changed are
+    /// not its own.</summary>
+    public static IReadOnlyList<IPlacedObjectGetter> OwnReferences(ISkyrimModGetter castle) => castle.Worldspaces.Where(w => w.FormKey == WorldKey)
+        .SelectMany(w => w.EnumerateMajorRecords<ICellGetter>()).Where(c => MayHold(c.FormKey)).SelectMany(c => c.Persistent.Concat(c.Temporary))
+        .OfType<IPlacedObjectGetter>().Where(p => p.FormKey.ModKey == castle.ModKey).ToList();
+
     /// <summary>Temporary on the ground of the castle, where the cells load together; persistent elsewhere, so that no other cell of the world
     /// enters the plugin; drawn from afar in the zones that are seen from afar, for what is large enough to be seen.</summary>
     public Keeping KeepingOf(FormKey piece, P3Float at, float scale)
@@ -108,9 +114,11 @@ sealed class Exterior
         return boxes;
     }
 
-    /// <summary>A solid volume over the ground that people walk on: higher than a step, and low enough to meet them.</summary>
+    /// <summary>A solid volume over the ground that people walk on: higher than a step, and low enough to meet them. A cup on a table is
+    /// neither.</summary>
     bool IsInTheWay(Geometry.Footprint box)
     {
+        if (box.Max.Z - box.Min.Z <= Step) return false;
         ways ??= ReadWays();
         return ways.Any(t => t.Min(p => p.X) < box.Max.X && t.Max(p => p.X) > box.Min.X && t.Min(p => p.Y) < box.Max.Y && t.Max(p => p.Y) > box.Min.Y
             && box.Max.Z > t.Min(p => p.Z) + Step && box.Min.Z < t.Max(p => p.Z) + Reach);
