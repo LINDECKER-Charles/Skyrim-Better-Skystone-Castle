@@ -8,6 +8,7 @@
   "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovspit01.nif": { "mount": "Stands" },
   "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovtapestry01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\architecture\\sovengarde\\sovstonetotem01.nif": { "mount": "Stands" },
+  "meshes\\architecture\\sovengarde\\sovwhalebridgebody01.nif": { "mount": "Ceiling", "up": null },
   "meshes\\architecture\\whiterun\\wrclutter\\wrburialpyre01.nif": { "mount": "Stands" },
   "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugaendl.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugaendr.nif": { "mount": "Wall", "front": "+Z", "up": null },
