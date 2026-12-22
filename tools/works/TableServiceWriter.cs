@@ -22,6 +22,10 @@ sealed class TableServiceWriter
 
     static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
 
+    /// <summary>Serving idle markers of the layout at the round tables. Like the ones that Lazz gave the server at the long table, they belong to
+    /// one person: the guests who stroll around would carry the pot too.</summary>
+    static readonly string[] Spots = { "serve:RoundEast", "serve:RoundNorth" };
+
     /// Hours of the service, and how far from the middle of the tables they walk.
     const int Opens = 7, Closes = 23;
     const uint Tables = 820, Beside = 150;
@@ -59,6 +63,7 @@ sealed class TableServiceWriter
         // The second one only comes when the first is not there to.
         var instead = Package("CallToTableInstead", PackageArea.Near(Player, Beside), Standing, PackageCondition.GlobalIs(called, 1), open, plugin.WhenOwned("Person" + Waitresses[0], false));
 
+        GiveSpots(Waitresses[1]);
         var properties = WaitressProperties(kitchen, tooPoor);
         AddWaitress(Waitresses[0], properties, come, service);
         AddWaitress(Waitresses[1], properties, instead, service, night);
@@ -68,6 +73,13 @@ sealed class TableServiceWriter
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_TableService", Scripts.Of("Staff", Waitresses.Select(w => people.Controllers[w])), Scripts.Of("Called", called),
             Scripts.Of("Tables", middle), Scripts.Of("Reach", 1000f)));
         Console.WriteLine($"{Waitresses.Length} waitresses, {Services.Drinks.Length} drinks");
+    }
+
+    void GiveSpots(string key)
+    {
+        var cell = rooms.CellOf(Hall);
+        var person = (IPlacedNpcGetter)cell.Persistent.Single(p => p.FormKey == people.Persons[key]);
+        foreach (var spot in Spots) ((PlacedObject)cell.Persistent.Single(p => p.FormKey == rooms.Marker(Hall, spot))).Owner.SetTo(person.Base.FormKey);
     }
 
     static readonly PackageFactory.Habits Standing = new(Eat: false, Sleep: false, IdleMarkers: false, Sit: false, SpecialFurniture: false);
