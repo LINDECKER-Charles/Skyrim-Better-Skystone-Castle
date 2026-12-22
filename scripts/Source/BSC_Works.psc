@@ -121,6 +121,8 @@ Function StartQuests()
 	If Service && !Service.IsRunning()
 		Service.Start()
 	EndIf
+	; Undresses the player in the bath, and frees whoever left one without their clothes.
+	BSC_Bather.Wake()
 EndFunction
 
 ; Every purchase but the elements of the themes. Returns how many there are to apply.
