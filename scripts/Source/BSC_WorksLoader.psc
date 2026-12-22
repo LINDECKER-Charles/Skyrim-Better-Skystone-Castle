@@ -7,5 +7,9 @@ Event OnPlayerLoadGame()
 	If Sign
 		Sign.Loaded()
 	EndIf
+	BSC_ArmoryDemo Demo = BSC_ArmoryDemo.Get()
+	If Demo
+		Demo.Loaded()
+	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
 EndEvent
