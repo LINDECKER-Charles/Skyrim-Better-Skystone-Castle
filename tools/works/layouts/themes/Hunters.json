@@ -720,7 +720,8 @@
       "sample": [
         {"key": "brazier", "base": "0BD064:Skyrim.esm", "at": [0, -130, 0], "turn": [0, 0, 0], "scale": 0.6},
         {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 55], "turn": [0, 0, 0], "scale": 0.35}
-      ]
+      ],
+      "hides": ["229A4C:SkystoneCastle.esp", "229A4F:SkystoneCastle.esp"]
     },
     {
       "key": "Shields",
