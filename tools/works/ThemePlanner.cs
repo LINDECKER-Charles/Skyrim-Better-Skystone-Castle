@@ -462,7 +462,7 @@ sealed class ThemePlanner
     {
         if (PluginBuilder.IsMesh(text))
         {
-            if (!meshExists(text)) Refuse(at, $"{text} is in none of the archives of the game or of the castle");
+            if (!meshExists(text)) Refuse(at, $"{text} is in none of the archives of the game or of the castle, nor built from assets/meshes next to the plugin");
             return FormKey.Null;
         }
         if (!FormKey.TryFactory(text, out var key))
