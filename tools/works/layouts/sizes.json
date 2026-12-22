@@ -29,7 +29,6 @@
   "bsc\\dwemer\\towerspire.nif": [-281, -281, 0, 281, 281, 1049],
   "bsc\\hunters\\keepcrown.nif": [-728, -811, -133, 728, 811, 1474],
   "bsc\\hunters\\shieldtrophy.nif": [-57, -17, -1, 56, 0, 121],
-  "bsc\\hunters\\towercrown.nif": [-629, -562, -110, 629, 562, 907],
   "bsc\\imperial\\ceiling1.nif": [-220, -220, -14, 220, 220, 0],
   "bsc\\imperial\\ceiling2.nif": [-220, -220, -14, 220, 220, 0],
   "bsc\\imperial\\ceiling3.nif": [-220, -220, -14, 220, 220, 0],
@@ -83,11 +82,11 @@
   "bsc\\imperial\\victorygold.nif": [-244, -138, 0, 244, 84, 601],
   "bsc\\imperial\\waterarch.nif": [-166, -166, 0, 166, 0, 436],
   "bsc\\imperial\\windowtall.nif": [-122, -26, -6, 122, 0, 442],
-  "clutter\\common\\tanningrack01.nif": [-57, -26, -1, 57, 39, 121],
   "clutter\\deadanimals\\hangingpheasant01.nif": [-27, -17, -58, -11, 0, 7],
   "clutter\\deadanimals\\hangingpheasant02.nif": [-26, -17, -52, -11, -2, 5],
   "clutter\\deadanimals\\hangingrabbit01.nif": [-21, -22, -51, -9, -5, 12],
   "dlc02\\dungeons\\dwemer\\animated\\dwekagrumezpanel01\\dwekagrumezpanel01.nif": [-234, -234, -432, 234, 234, 80],
   "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif": [-512, -512, -29, 512, 512, 29],
+  "furniture\\tanningrackmarker.nif": [-57, 46, -1, 57, 111, 121],
   "landscape\\plants\\blackreachfern02.nif": [-135, -160, -23, 154, 175, 51]
 }
