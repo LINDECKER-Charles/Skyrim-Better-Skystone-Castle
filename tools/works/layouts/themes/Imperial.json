@@ -70,6 +70,7 @@
       },
       "*\\dweplatbgmid01.nif": {"dwestonefloor04": "BSC\\ImperialFloorPorphyry.dds"},
       "*\\dweplatmid01.nif": {"dwestonefloor04": "BSC\\ImperialFloorPorphyry.dds"},
+      "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialFloorPorphyry.dds", "dfloor02": "BSC\\ImperialMarble.dds"},
       "*\\la_slggtrador01.nif": {"dstonewall01": "BSC\\ImperialMarble.dds"},
       "*\\seruinsrmceiling01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
       "*\\seruinsrmcorin01.nif": {"seruinswall01": "BSC\\ImperialPorphyry.dds"},
@@ -82,20 +83,25 @@
       "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorPorphyry.dds"}
     },
     "CompanyHall": {"*": {"wrcitywall01": "BSC\\ImperialCrimson.dds", "wrcitywall01plaster": "BSC\\ImperialCrimson.dds"}},
-    "Azure": {"*": {"dfloor01": "BSC\\FloorSquares.dds", "dstonewall01": "BSC\\ImperialAzure.dds", "seruinsfloor01": "BSC\\FloorSquares.dds"}, "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\FloorSquares.dds"}},
+    "Azure": {
+      "*": {"dfloor01": "BSC\\FloorSquares.dds", "dstonewall01": "BSC\\ImperialAzure.dds", "seruinsfloor01": "BSC\\FloorSquares.dds"},
+      "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"},
+      "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\FloorSquares.dds"}
+    },
     "Damask": {"*": {"dstonewall01": "BSC\\ImperialDamask.dds"}},
     "Entrance": {"*": {"dstonewall01": "BSC\\ImperialPorphyry.dds"}},
-    "GuestsWest": {"*": {"dfloor01": "BSC\\FloorTesserae.dds", "dstonewall01": "BSC\\ImperialAzure.dds", "seruinsfloor01": "BSC\\FloorTesserae.dds"}},
-    "GuestsEast": {"*": {"dfloor01": "BSC\\FloorMarbleMosaic.dds", "dstonewall01": "BSC\\ImperialDamask.dds", "seruinsfloor01": "BSC\\FloorMarbleMosaic.dds"}},
-    "DiningPool": {"*": {"dceiling": "BSC\\ImperialHeaven.dds", "dstonewall01": "BSC\\ImperialMarble.dds"}, "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorGreen.dds"}},
-    "Library": {"*": {"dceiling": "BSC\\ImperialNight.dds", "dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialPorphyry.dds"}},
-    "Kitchen": {"*": {"dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialIvory.dds"}},
+    "GuestsWest": {"*": {"dfloor01": "BSC\\FloorTesserae.dds", "dstonewall01": "BSC\\ImperialAzure.dds", "seruinsfloor01": "BSC\\FloorTesserae.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "GuestsEast": {"*": {"dfloor01": "BSC\\FloorMarbleMosaic.dds", "dstonewall01": "BSC\\ImperialDamask.dds", "seruinsfloor01": "BSC\\FloorMarbleMosaic.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "DiningPool": {"*": {"dceiling": "BSC\\ImperialHeaven.dds", "dstonewall01": "BSC\\ImperialMarble.dds"}, "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds"}, "*\\sovintfloormid01.nif": {"sovfloor02": "BSC\\ImperialFloorGreen.dds"}},
+    "Library": {"*": {"dceiling": "BSC\\ImperialNight.dds", "dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialPorphyry.dds"}, "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialBlack.dds"}},
+    "Kitchen": {"*": {"dfloor01": "BSC\\ImperialBlack.dds", "dstonewall01": "BSC\\ImperialIvory.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialBlack.dds"}},
     "DiningHall": {
       "*": {"dceiling": "BSC\\ImperialHeaven.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds", "dstonewall01": "BSC\\ImperialGreen.dds", "stonewall02": "BSC\\ImperialMarble.dds", "winterholdwall02": "BSC\\ImperialHeaven.dds"},
+      "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds"},
       "*\\la_slggtrador01.nif": {"dstonewall01": "BSC\\ImperialMarble.dds"}
     },
-    "MannequinGallery": {"*": {"dfloor01": "BSC\\FloorOchre.dds", "seruinsfloor01": "BSC\\FloorOchre.dds"}},
-    "Forge": {"*": {"dfloor01": "BSC\\ImperialPorphyry.dds", "dstonewall01": "BSC\\ImperialBlack.dds"}},
+    "MannequinGallery": {"*": {"dfloor01": "BSC\\FloorOchre.dds", "seruinsfloor01": "BSC\\FloorOchre.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "Forge": {"*": {"dfloor01": "BSC\\ImperialPorphyry.dds", "dstonewall01": "BSC\\ImperialBlack.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialPorphyry.dds"}},
     "SecretCabinet": {
       "*": {
         "wrcitywall01": "BSC\\ImperialBlack.dds",
@@ -124,6 +130,7 @@
     },
     "Garden": {
       "*": {"dceiling": "BSC\\ImperialHeaven.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds", "dstonewall01": "BSC\\ImperialMarble.dds", "seruinsfloor01": "BSC\\ImperialFloorGreen.dds"},
+      "*\\la_dintrcenter01.nif": {"dceiling": "BSC\\ImperialMarble.dds", "dfloor01": "BSC\\ImperialFloorGreen.dds"},
       "*\\seruinsrmceiling01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
       "*\\seruinsrmcorin01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
       "*\\seruinsrmcorout01.nif": {"seruinswall01": "BSC\\ImperialGreen.dds"},
@@ -135,10 +142,10 @@
     },
     "GuardHouse": {"*": {"dwestonewall01": "BSC\\ImperialCrimson.dds"}},
     "Stables": {"*\\dweplatbgmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}, "*\\dweplatmid01.nif": {"dwestonefloor04": "BSC\\ImperialMarble.dds"}},
-    "Gatehouse": {"*": {"dfloor01": "BSC\\FloorRings.dds", "seruinsfloor01": "BSC\\FloorRings.dds"}},
+    "Gatehouse": {"*": {"dfloor01": "BSC\\FloorRings.dds", "seruinsfloor01": "BSC\\FloorRings.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "CollectionHall": {"*": {"seruinsfloor01": "BSC\\FloorChecker.dds"}},
-    "Ivory": {"*": {"dfloor01": "BSC\\Travertine.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\Travertine.dds"}},
-    "VipQuarters": {"*": {"dfloor01": "BSC\\MarbleRose.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\MarbleRose.dds"}},
+    "Ivory": {"*": {"dfloor01": "BSC\\Travertine.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\Travertine.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
+    "VipQuarters": {"*": {"dfloor01": "BSC\\MarbleRose.dds", "dstonewall01": "BSC\\ImperialIvory.dds", "seruinsfloor01": "BSC\\MarbleRose.dds"}, "*\\la_dintrcenter01.nif": {"dfloor01": "BSC\\ImperialFloorPorphyry.dds"}},
     "DormitoryCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialIvory.dds"}},
     "WarRoomCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialMarble.dds"}},
     "UnderkeepLoungeCeiling": {"*": {"wrslatefloor01": "BSC\\ImperialHeaven.dds"}},
@@ -805,7 +812,7 @@
       "key": "DiningShell",
       "title": "Banquet halls of Solitude",
       "price": 6000,
-      "text": "Green marble and a painted sky over the banquet, a gilded pergola with ivy, a wall of water, and marble in the library, the kitchen, the pool and the guest rooms.",
+      "text": "Green marble and a painted sky over the banquet, a tree in the old hearth under a gilded pergola, a wall of water, and marble in the library, the kitchen, the pool and the guest rooms.",
       "reshell": [
         {"zones": ["GuestsWest"], "palettes": ["GuestsWest", "Palace"]},
         {"zones": ["GuestsEast"], "palettes": ["GuestsEast", "Palace"]},
@@ -847,11 +854,14 @@
         {"key": "diningHallIvy15", "cell": "00SkystoneDining", "base": "107A1F:Skyrim.esm", "at": [591.0, -1269.0, 452.0], "turn": [0.0, 0.0, 22.5], "scale": 0.7},
         {"key": "diningHallIvy16", "cell": "00SkystoneDining", "base": "107A1F:Skyrim.esm", "at": [490.0, -1227.0, 478.0], "turn": [0.0, 0.0, 22.5], "scale": 0.7},
         {"key": "diningHallWater", "cell": "00SkystoneDining", "base": "1097C8:Skyrim.esm", "at": [0, -1700, 120], "turn": [0, 0, 0], "scale": 1},
-        {"key": "libraryPainting", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\PaintingHistory.nif", "at": [-2849, -1024, 250], "turn": [0, 0, 90], "scale": 1}
+        {"key": "libraryPainting", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\PaintingHistory.nif", "at": [-2849, -1024, 250], "turn": [0, 0, 90], "scale": 1},
+        {"key": "diningHallHearthGarden", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\HearthGarden.nif", "at": [0, -1042, 0], "turn": [0, 0, 0], "scale": 0.95},
+        {"key": "diningHallHearthTree", "cell": "00SkystoneDining", "base": "0461D7:Skyrim.esm", "at": [0, -1042, 38], "turn": [0, 0, 0], "scale": 0.66}
       ],
       "sample": [
         {"key": "window", "base": "BSC\\Imperial\\WindowTall.nif", "at": [0, 46, 160], "turn": [0, 0, 0], "scale": 0.45}
-      ]
+      ],
+      "hides": ["2EBB76:SkystoneCastle.esp", "2EBB77:SkystoneCastle.esp", "2EBB78:SkystoneCastle.esp", "1961C5:SkystoneCastle.esp", "10CF16:SkystoneCastle.esp"]
     },
     {
       "key": "ChambersShell",
