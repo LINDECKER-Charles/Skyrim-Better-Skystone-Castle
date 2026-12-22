@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {"mesh": "dlc02/dungeons/dwemer/clutter/dweplatformgear01", "at": [0, 0, 700], "turn": [0, 0, 0], "scale": 0.5, "skins": {"dwemetalsheet01": "Brass", "dwemetaltiles02": "BrassPlates"}},
+    {"mesh": "dlc02/dungeons/dwemer/clutter/dweplatformgear01", "at": [0, 0, 1676], "turn": [0, 0, 9], "scale": 0.5, "skins": {"dwemetalsheet01": "Brass", "dwemetaltiles02": "BrassPlates"}},
+    {"mesh": "dlc02/dungeons/dwemer/clutter/dweplatformgear01", "at": [0, 0, 2652], "turn": [0, 0, 18], "scale": 0.5, "skins": {"dwemetalsheet01": "Brass", "dwemetaltiles02": "BrassPlates"}}
+  ],
+  "turned": [
+    {"profile": [[0, 0], [150, 0], [150, 24], [0, 24]], "skin": "PlatesDark", "sides": 8, "flat": true},
+    {"profile": [[0, 24], [128, 24], [118, 170], [0, 170]], "skin": "DwemerOnyx", "sides": 8, "flat": true},
+    {"profile": [[0, 150], [126, 150], [126, 178], [0, 178]], "skin": "BrassPlates", "sides": 8, "flat": true, "solid": false},
+    {"profile": [[0, 178], [96, 178], [84, 214], [60, 226], [60, 3300]], "skin": "BrassAged", "sides": 20, "solid": false},
+    {"profile": [[60, 626], [104, 636], [104, 764], [60, 774]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[60, 996], [92, 1006], [92, 1028], [74, 1036]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[74, 1036], [74, 1166]], "skin": "DwemerGlassCyan", "sides": 16, "solid": false},
+    {"profile": [[74, 1166], [92, 1174], [92, 1196], [60, 1208]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[0, 1028], [6, 1028], [6, 1174], [0, 1174]], "skin": "IronDark", "sides": 6, "at": [57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 1028], [6, 1028], [6, 1174], [0, 1174]], "skin": "IronDark", "sides": 6, "at": [-57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 1028], [6, 1028], [6, 1174], [0, 1174]], "skin": "IronDark", "sides": 6, "at": [-57.98, -57.98, 0], "solid": false},
+    {"profile": [[0, 1028], [6, 1028], [6, 1174], [0, 1174]], "skin": "IronDark", "sides": 6, "at": [57.98, -57.98, 0], "solid": false},
+    {"profile": [[60, 1602], [104, 1612], [104, 1740], [60, 1750]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[60, 1972], [92, 1982], [92, 2004], [74, 2012]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[74, 2012], [74, 2142]], "skin": "DwemerGlassCyan", "sides": 16, "solid": false},
+    {"profile": [[74, 2142], [92, 2150], [92, 2172], [60, 2184]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[0, 2004], [6, 2004], [6, 2150], [0, 2150]], "skin": "IronDark", "sides": 6, "at": [57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 2004], [6, 2004], [6, 2150], [0, 2150]], "skin": "IronDark", "sides": 6, "at": [-57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 2004], [6, 2004], [6, 2150], [0, 2150]], "skin": "IronDark", "sides": 6, "at": [-57.98, -57.98, 0], "solid": false},
+    {"profile": [[0, 2004], [6, 2004], [6, 2150], [0, 2150]], "skin": "IronDark", "sides": 6, "at": [57.98, -57.98, 0], "solid": false},
+    {"profile": [[60, 2578], [104, 2588], [104, 2716], [60, 2726]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[60, 2948], [92, 2958], [92, 2980], [74, 2988]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[74, 2988], [74, 3118]], "skin": "DwemerGlassCyan", "sides": 16, "solid": false},
+    {"profile": [[74, 3118], [92, 3126], [92, 3148], [60, 3160]], "skin": "Brass", "sides": 20, "solid": false},
+    {"profile": [[0, 2980], [6, 2980], [6, 3126], [0, 3126]], "skin": "IronDark", "sides": 6, "at": [57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 2980], [6, 2980], [6, 3126], [0, 3126]], "skin": "IronDark", "sides": 6, "at": [-57.98, 57.98, 0], "solid": false},
+    {"profile": [[0, 2980], [6, 2980], [6, 3126], [0, 3126]], "skin": "IronDark", "sides": 6, "at": [-57.98, -57.98, 0], "solid": false},
+    {"profile": [[0, 2980], [6, 2980], [6, 3126], [0, 3126]], "skin": "IronDark", "sides": 6, "at": [57.98, -57.98, 0], "solid": false},
+    {"profile": [[60, 3290], [96, 3300], [96, 3324], [70, 3360], [24, 3392], [12, 3440], [0, 3470]], "skin": "BrassPlates", "sides": 20, "solid": false}
+  ],
+  "collision": [[-120, -120, 0, 120, 120, 178]],
+  "material": "Metal"
+}
