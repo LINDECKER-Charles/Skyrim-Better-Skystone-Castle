@@ -16,8 +16,11 @@ sealed class ScriptSources
     readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> literals = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <param name="folder">scripts/Source of the repository, which has the sources of the plugins too.</param>
     public ScriptSources(string folder)
     {
+        string plugins = Path.Combine(folder, "..", "..", "plugins");
+        Patches = Directory.Exists(plugins) ? Directory.GetDirectories(plugins).Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
         var names = new Dictionary<(string, string), string>();
         var named = new List<(string Script, string Owner, string Function, uint Id, string Type)>();
         foreach (var file in Directory.GetFiles(folder, "*.psc"))
@@ -45,6 +48,9 @@ sealed class ScriptSources
 
         static (string, string) Named(string script, string function) => (script.ToLowerInvariant(), function.ToLowerInvariant());
     }
+
+    /// <summary>Names of the plugins that the repository makes, whether the audit reads them or not. Null for scripts that are in no repository.</summary>
+    public IReadOnlySet<string> Patches { get; }
 
     /// <summary>FormID of the only record that a script looks up in the main plugin.</summary>
     public uint LookedUp(string script) => own[script].Single();
