@@ -37,7 +37,11 @@ EndEvent
 
 Event OnActivate(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()
-		ProgressMessage.Show(AbsorbedShards.GetSize(), Shards.GetSize())
+		Message Text = Guide()
+		If !Text
+			Text = ProgressMessage
+		EndIf
+		Text.Show(AbsorbedShards.GetSize(), Shards.GetSize())
 		Update(True)
 	EndIf
 EndEvent
@@ -124,7 +128,12 @@ Function Mark(Bool[] akFound, Form akShard)
 	EndIf
 EndFunction
 
-; BSC_SKY_Zones of the Skyshards patch: looked up, since a map already stored in a save would not receive a new property.
+; BSC_SKY_Guide and BSC_SKY_Zones of the Skyshards patch: looked up, since a map already stored in a save would receive neither a new
+; property nor the new value of an old one.
+Message Function Guide() Global
+	Return Game.GetFormFromFile(0x000BDF, "BetterSkystoneCastle-Skyshards.esp") as Message
+EndFunction
+
 FormList Function Zones() Global
 	Return Game.GetFormFromFile(0x000BDC, "BetterSkystoneCastle-Skyshards.esp") as FormList
 EndFunction
