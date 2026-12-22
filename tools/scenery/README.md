@@ -12,7 +12,6 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
-| `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -34,9 +33,8 @@ of another element floats there. Together, the whole themes and the elements alo
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
 
-The walls that a theme dresses again are not judged: the audit sees to it that each stands exactly where the castle's own does. They hold and
-hide the other pieces, as the walls they stand for. The second copies that the plugin keeps of a few of the castle's walls, to know when they
-stand, are left out.
+The [spare walls](../works/README.md#walls-of-older-saves) that carry the player while an older save loads show in no state. The second ones that the plugin keeps of a
+few of the castle's walls, to know when they stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
 nothing holds it there.
@@ -83,7 +81,7 @@ are problems:
 and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
 from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
 also its base's colour, radius and flags, and the radius that its reference adds. `skins` lists the shapes that wear another texture than the
-model's, with the files they take: without it, a wall dressed again would be drawn as before. `-Cell` and `-Skip` choose the cells. The renders are made
+model's, with the files they take: without it, a piece in another dress would be drawn as its model is. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
 
 ## The outside
@@ -106,8 +104,7 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 | Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
 | New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
 
-The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
-pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 The places to keep clear and the ends of the ways are named in the code (`Places`, `Ends`): one that the plugins no longer have is a problem too. A `NOTE` lists
 the large pieces that rise over the walls without being drawn from afar: right for what is only worth it from near, a mistake on a tower.

@@ -51,8 +51,9 @@ so that every room keeps its light. Furniture, containers, racks, mannequins, cr
 are never decoration: they stay too, and so does whatever holds an item to take, a bowl of gems for one.
 
 The castle is dressed through one of three **themes**. Each is sold as thirty **elements**, bought one by one: the theme fills up a little at a
-time, and never comes whole. The first twenty bring furniture, hangings, lights and statues. The last ten change what a room is made of: its walls,
-floor and ceiling, its fog and light, and, outside, the courtyard and the towers. Each theme has its own banners, floors, light colour, statuary and a signature that fills the nave of the throne
+time, and never comes whole. The first twenty bring furniture, hangings, lights and statues. The last ten go further: pieces along the walls,
+on the floors and under the ceilings, fog and light, and, outside, the courtyard and the towers. The castle keeps the walls, floors and ceilings that Lazz gave it, in
+every theme. Each theme has its own banners, carpets, light colour, statuary and a signature that fills the nave of the throne
 room, so that the three cannot be mistaken for one another.
 
 | Theme | Signature in the nave | Its thirty elements |
@@ -121,8 +122,8 @@ Every piece of decoration has exactly one *enable parent*, a marker:
 
 - a **layer** holds Lazz's pieces of one kind, style and zone (`BSC_Layer_<Kind>_<Style>_<Zone>`), and starts off;
 - a **fixture** holds the chandeliers, their glows or the lights of a zone (`BSC_Fixture_Built_<Zone>`, `BSC_Fixture_Common_<Zone>`,
-  `BSC_Lights_<Zone>`), the walls that some theme dresses again (`BSC_Shell_<Zone>`), or one thing alone that some element hides
-  (`BSC_Hidden_<Zone>_<FormID>`), and starts on;
+  `BSC_Lights_<Zone>`), one thing alone that some element hides (`BSC_Hidden_<Zone>_<FormID>`), or what an earlier version could hide and no theme does
+  any more (`BSC_Kept_<Zone>`), and starts on;
 - the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
   light at the very same place;
 - the **set of a theme** holds its ledgers and the dressing of the showroom. The pile of an element follows the marker of that element, and
@@ -133,7 +134,10 @@ of that theme that is owned or on trial, and the layers those elements carry; it
 Several elements, or several themes, share a layer without owning it: the controller works out each marker from scratch, turns off before it
 turns on, and keeps in the save what it applied last, so that it only touches what changes.
 
-The glass markers are the only ones it leaves alone. The marker of an element is also off while the castle follows another theme, so the
+The castle's own walls follow markers too (`BSC_Shell_<Zone>`), but the controller does not know them: an earlier version let a theme hide them, and a save may
+still hold them so. [They come back by themselves](../tools/works/README.md#walls-of-older-saves), and spare ones carry the player meanwhile.
+
+The glass markers are the only ones of the themes that it leaves alone. The marker of an element is also off while the castle follows another theme, so the
 opposite of it would show the glass of the three themes at once: `BSC_ShowroomRef` turns on the glass of what the theme followed still sells,
 when the player comes in, after each ledger, lectern and change made in the menu, and by looking every five seconds while he is there (a trial ends by itself).
 
@@ -144,7 +148,7 @@ when the player comes in, after each ledger, lectern and change made in the menu
 | [`BSC_Merchant`](../scripts/Source/BSC_Merchant.psc) | A purchase that also brings in a merchant |
 | [`BSC_DecorThemes`](../scripts/Source/BSC_DecorThemes.psc) | The controller of the themes: which theme the castle follows, the trial, and every marker of the decoration |
 | [`BSC_Theme`](../scripts/Source/BSC_Theme.psc), [`BSC_ThemeElement`](../scripts/Source/BSC_ThemeElement.psc) | A theme and its thirty elements. An element is a purchase that never places anything itself: the controller shows its marker |
-| [`BSC_ThemeShells`](../scripts/Source/BSC_ThemeShells.psc) | Tells the controller whether the walls that a theme dresses again stand, before the former ones go |
+| [`BSC_ThemeShells`](../scripts/Source/BSC_ThemeShells.psc) | Turns the castle's own walls on when a game is loaded, and takes the spare ones of a room away once both stand |
 | [`BSC_Atmosphere`](../scripts/Source/BSC_Atmosphere.psc), [`BSC_RoomAir`](../scripts/Source/BSC_RoomAir.psc), [`BSC_Air`](../scripts/Source/BSC_Air.psc), [`BSC_CellLight`](../scripts/Source/BSC_CellLight.psc) | Fog and light of the rooms: the quest that changes them around the player, what wakes with each room, one set of values, and the call to the Papyrus Extender |
 | [`BSC_ThemeStand`](../scripts/Source/BSC_ThemeStand.psc), [`BSC_ThemeSelector`](../scripts/Source/BSC_ThemeSelector.psc) | The ledger of an element in the showroom, and the lectern that switches theme |
 | [`BSC_Showroom`](../scripts/Source/BSC_Showroom.psc), [`BSC_ShowroomSign`](../scripts/Source/BSC_ShowroomSign.psc) | What the stands show as glass, where the sign of the trial stands, and the lecterns that are only read |
@@ -175,9 +179,9 @@ plugin whose rooms have changed.
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
 | `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
-| `BSC_Shell_<Zone>`, `BSC_ThemeShell_<Theme>_<Zone>` | Markers of the walls of a zone: those of the castle, and their copies in a theme |
-| `BSC_Wall_<Theme>_...`, `BSC_Skin_<Theme>_...` | Statics of the copies, and their texture sets |
-| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_ShellZones`, `BSC_ShellsOutside`, `BSC_ShellWhenAway` | Looked up by FormID: never renumber it. The markers of walls, the pieces that tell when they stand, the zone of each, those under the sky, and the switch (0) that puts the change off until the player is away (1) |
+| `BSC_Kept_<Zone>` | Marker of the lights and things that an earlier version could hide, and that no theme does any more |
+| `BSC_Shell_<Zone>`, `BSC_Spare_<Zone>` | Markers of the castle's own walls in a zone, and of the spare ones on the same spots |
+| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_Spares` (`0F0020`), `BSC_SpareWitnesses` (`0F0021`), `BSC_DeepArmoryWay` (`0F0022`) | Looked up by FormID: never renumber them. The markers of the walls and of the spare ones, the pieces that tell when each set stands, and the way out of the Deep Armory |
 | `BSC_AtmosphereQuest` (`0F0003`), `BSC_AirRooms`, `BSC_Air_...`, `BSC_Airs_...` | Looked up by FormID: never renumber it. The rooms whose air a theme changes, and their airs: as built, then one per theme |
 | `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its thirty elements in stand order, its set in the showroom, and the message shown when it is chosen |
 | `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |

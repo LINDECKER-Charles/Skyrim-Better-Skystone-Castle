@@ -272,7 +272,7 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
   the Creation Kit inside a block is caught by the audit.
 
 **Trade-offs.**
-- About 3,400 references of the castle and of our rooms, and every wall that a theme dresses again, are overridden only to get an enable parent. A mod that moves them conflicts with ours.
+- About 3,400 references of the castle and of our rooms, and about 2,000 walls that an earlier version let a theme hide, are overridden only to get an enable parent. A mod that moves them conflicts with ours.
 - Swapping a theme changes 100 to 300 markers. The controller keeps in the save what it applied last and only touches what changes, but
   the speed of those calls in the engine is not measured.
 - Lights only swap the castle's own for others at the same place, and the imagespace of a cell stays.
@@ -281,29 +281,16 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
 - What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
   renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Version` so that every save cycles its markers once.
 
-**The walls (2026-12-22).** Ten of the thirty elements change what the first twenty could not: walls, floors and ceilings, fog and light, the
-courtyard and the horizon.
-- *Copies rather than texture swaps by script*: nothing in the game or in SKSE changes the texture of a placed wall for good, and a save would
-  forget it. A theme shows copies of the castle's own models, at the same places, with alternate textures; the originals of a zone follow a
-  fixture, `Shell`. The navigation meshes, the collisions and the hiding by rooms stay those of the castle. Price: a reference per wall and per
-  theme (about 1,900 walls in all the zones), and as many overrides of the castle to give the originals an enable parent.
-- *The walls change the other way round*: everything else goes off first, then on. A floor cannot: the controller shows the new walls, waits
-  until a few persistent pieces of each room have their model (`BSC_ThemeShells`), then hides the former ones. If they do not come, both stand
-  and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change. Around the player, the
-  first try asks for the black screen whatever the number of markers: few change, but the walls stand one in the other for 1 to 13 seconds. A later
-  try does not, or the screen would go dark every five seconds.
-- *A refresh leaves the walls around the player alone*, and does not come back to them: if a save made before the walls had a marker keeps a wrong
-  state for some of them, it stays until their next change, or until *Refresh the decorations* is asked from another room.
+**The walls stay Lazz's (2026-12-22, second decision).** The first version of the last ten elements put copies of the walls, floors and ceilings in other
+textures over the castle's own, inside and outside. Played, it no longer looked like Skystone Castle: the copies are gone, and a theme only adds pieces.
+- *The markers of the walls stay*: a save made with that version holds the castle's own walls as hidden, floor included. Without their markers, nothing would
+  ever show them again. They keep their FormIDs, start on, and no theme names them.
+- *Spare walls rather than a faster script*: a save may be loaded on such a floor, and no script runs before the player falls. The plugin holds one more
+  reference of each wall, on a marker that no save knows and that starts on: the floor comes with the room. Price: about 2,000 references, two of each wall in one spot until the script has
+  seen both stand, and in the rooms that the player has not visited since. Keeping the theme's copies as the floor of the transition was the alternative: four times the weight, and one set per theme.
+- *What follows is a rule*: what a delivered version could hide is listed (`tools/works/layouts/delivered.json`), and the audit refuses a plugin that does not show it again.
 - *One marker per thing hidden*: an element may also hide a fire or an emblem of the bare castle. The marker belongs to the thing, not to the
   theme: a reference has a single enable parent, and two themes may hide the same one.
-- *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, 186
-  walls per theme. Copies stay persistent and drawn from afar where the originals are. The parent cell of a persistent piece of the world tells
-  nothing of what is loaded, so the controller compares: a new wall is missed only where the former one, on the same spot, has its model. A player
-  farther than 32,000 units, or in a room, has no wall under his feet: the change is made at once. After a change that timed out, more than one look
-  stands: the comparison is with every one that goes, since only some of them carry the player.
-- *A switch that takes everything out*: `Exterior.DressesWalls` at `false` leaves neither copies, nor markers, nor changes to the castle's walls. Keeping the
-  markers would keep the doubt it is there for, a wall drawn from afar that follows a marker. Price: a save in which a theme has hidden the grey walls
-  may keep them hidden, with nothing left to show them. Take the themes back and save before such a build, or load a save from before the change.
 - *The fog belongs to a cell, not to a marker*: a script gives it (`BSC_Atmosphere`), each time the room is built around the player, and gives
   the room's own back when no theme wants another. A room that took its fog from its lighting template takes the same values as its own, or a
   script could not change them. The lighting template needs powerofthree's Papyrus Extender; without it only the fog changes.
