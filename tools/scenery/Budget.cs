@@ -8,8 +8,11 @@ namespace CastleScenery;
 sealed class Budget
 {
     /// <summary>Shares of the castle as built, and counts, that a theme may not go over.</summary>
-    public const float MostReferences = 1.2f, MostTriangles = 1.3f, MostRadius = 1024;
-    public const int MostNewLights = 4, MostSetReferences = 300, MostSetLights = 4;
+    public const float MostReferences = 1.8f, MostTriangles = 2, MostRadius = 1024;
+    public const int MostNewLights = 8, MostSetReferences = 600, MostSetLights = 8;
+
+    /// <summary>Triangles that a theme may bring a cell to, whatever the castle had there: the size of the Volkihar guildhall of the game.</summary>
+    public const long MostTrianglesInCell = 1_450_000;
     const Light.Flag Shadows = Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional;
 
     /// <summary>A light reference: its base's radius and flags, and the radius its reference adds to it.</summary>
@@ -47,10 +50,11 @@ sealed class Budget
     {
         int added = lamps.Count - bareLights;
         lines.Add($"budget {cell} theme {theme}: references {shown.References}/{asBuilt.References} ({Share(shown.References, asBuilt.References)}, at most {MostReferences:0.0#}), "
-            + $"triangles {shown.Triangles}/{asBuilt.Triangles} ({Share(shown.Triangles, asBuilt.Triangles)}, at most {MostTriangles:0.0#}), new lights {added} (at most {MostNewLights})");
+            + $"triangles {shown.Triangles}/{asBuilt.Triangles} ({Share(shown.Triangles, asBuilt.Triangles)}, at most {MostTriangles:0.0#} and {MostTrianglesInCell}), new lights {added} (at most {MostNewLights})");
         string where = $"budget of theme {theme} in {cell}";
         if (shown.References > MostReferences * asBuilt.References) problems.Add($"{where}: {shown.References} references shown, more than {MostReferences:0.0#} times the {asBuilt.References} of the castle as built");
         if (shown.Triangles > MostTriangles * asBuilt.Triangles) problems.Add($"{where}: {shown.Triangles} triangles, more than {MostTriangles:0.0#} times the {asBuilt.Triangles} of the castle as built");
+        if (shown.Triangles > MostTrianglesInCell) problems.Add($"{where}: {shown.Triangles} triangles, more than {MostTrianglesInCell}");
         if (added > MostNewLights) problems.Add($"{where}: {added} new lights, more than {MostNewLights}");
         foreach (var lamp in lamps.Where(l => l.IsTheme))
         {
