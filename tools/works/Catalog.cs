@@ -2,7 +2,7 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>Sections and merchants, with their price and their text. The decorations are in <see cref="Decorations"/>.</summary>
+/// <summary>Sections and merchants, with their price and their text. The decoration themes are in <c>layouts/themes</c>.</summary>
 static class Catalog
 {
     const string Castle = ":SkystoneCastle.esp";
