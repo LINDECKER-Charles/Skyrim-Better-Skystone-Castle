@@ -1,0 +1,8 @@
+{
+  "colour": "pictures/gauge-dial.png",
+  "opacity": "pictures/gauge-round.png",
+  "roughness": 0.4,
+  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
+  "size": 512,
+  "tile": 64
+}

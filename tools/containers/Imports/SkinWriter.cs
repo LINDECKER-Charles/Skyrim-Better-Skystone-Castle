@@ -16,7 +16,7 @@ sealed record OwnPieces(IReadOnlyList<Import> Imports, IReadOnlyList<Turned> Tur
 sealed partial class MeshWriter
 {
     /// Flags of the lighting shader, by the names of nif.xml.
-    const uint VertexColours = 1 << 5, GlowMap = 1 << 6, Layered = 1 << 24;
+    const uint GlowMap = 1 << 6, Layered = 1 << 24;
     const uint GlowShader = 2, LayeredShader = 11;
     /// The texture stops at its edges.
     const uint WrapNone = 0;
@@ -172,13 +172,7 @@ sealed partial class MeshWriter
             nif.SetTextureSlot(shape, skin.CubemapPath, 4);
             nif.SetTextureSlot(shape, skin.Mask, 5);
         }
-        if (skin.Cutout is { } cutout) CutOut(header, shape, (byte)Math.Clamp(cutout * 255, 1, 254));
-    }
-
-    static void CutOut(NiHeader header, NiShape shape, byte threshold)
-    {
-        using var alpha = new NiAlphaProperty { flags = AlphaTestGreater, threshold = threshold };
-        shape.SetAlphaPropertyRef(Add(header, alpha));
+        if (skin.Cutout is { } cutout) SetAlpha(nif, shape, AlphaTestGreater, (byte)Math.Clamp(cutout * 255, 1, 254));
     }
 
     /// A fixed body made of hulls, one or a list of them. Same body as the boxes.

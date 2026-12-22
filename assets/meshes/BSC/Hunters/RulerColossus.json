@@ -1,0 +1,7 @@
+{
+  "imports": [
+    {"model": "gothic_statue/gothic_statue_2k.gltf", "skin": "Own", "height": 320, "triangles": 10000, "fallback": "architecture/windhelm/whstatuetalos02"}
+  ],
+  "hulls": 6,
+  "material": "Stone"
+}

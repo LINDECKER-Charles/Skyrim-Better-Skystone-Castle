@@ -92,6 +92,12 @@ sealed class PluginBuilder
 
     public ModKey ModKey => mod.ModKey;
 
+    /// <summary>The plugin as written so far.</summary>
+    public ISkyrimModGetter Written => mod;
+
+    /// <summary>A record of the masters, null when there is none.</summary>
+    public IMajorRecordGetter OfMasters(FormKey key) => masters.TryResolve<IMajorRecordGetter>(key, out var record) ? record : null;
+
     /// <summary>A cell that the plugin holds, or the persistent cell of the world under the name of <see cref="Exterior.World"/>.</summary>
     public Cell OwnCell(string editorId) => editorId == Exterior.World ? CellOf(Exterior.PersistentCell) : cells.Values.Single(c => c.EditorID == editorId);
 

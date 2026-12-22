@@ -1,0 +1,38 @@
+FormKey: 000C39:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_TravelWinterhold07
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_ShardTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbsorbedShards
+      Object: 00080A:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 000CA5:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotFoundMessage
+      Object: 000BE0:BetterSkystoneCastle-Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shard
+      Object: 00093C:Skyshards.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WayBack
+      Object: 00105E:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -30, -114
+  Second: 30, 30, 30
+Name:
+  TargetLanguage: English
+  Value: Skyshard near Alftand
+Model:
+  File: BSC\Sky\ShardWinterhold.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

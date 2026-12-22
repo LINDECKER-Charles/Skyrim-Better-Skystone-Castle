@@ -1,0 +1,18 @@
+FormKey: 000BDF:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_Guide
+Description:
+  TargetLanguage: English
+  Value: >-
+    %.0f of %.0f Skyshards found.
+
+
+    Each hold is a constellation, and its stars are its Skyshards. A hold lights up with the first one you find there, and shines whole with the last.
+
+
+    The stars also carry travelers, for free, unless they are in a fight or carry too much. On the map, choose a capital, or the crystal of a Skyshard you have found. A star then waits where you land, to bring you back here.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+INAM: 0x00000000
+Flags:
+- MessageBox

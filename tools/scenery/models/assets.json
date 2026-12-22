@@ -26,6 +26,7 @@
   "meshes\\bsc\\hunters\\firepit.nif": { "mount": "Stands" },
   "meshes\\bsc\\hunters\\gateiron.nif": { "mount": "Stands" },
   "meshes\\bsc\\hunters\\lampgiant.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\hunters\\rulercolossus.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\hunters\\shieldkite.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\hunters\\shieldround.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\bsc\\hunters\\shieldroundleather.nif": { "mount": "Wall", "front": "-Y" },
