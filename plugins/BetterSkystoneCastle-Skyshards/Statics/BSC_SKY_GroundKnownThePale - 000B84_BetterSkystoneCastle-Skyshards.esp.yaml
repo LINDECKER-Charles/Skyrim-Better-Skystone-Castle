@@ -1,0 +1,9 @@
+FormKey: 000B84:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GroundKnownThePale
+ObjectBounds:
+  First: -133, -29, 2
+  Second: 538, 586, 1278
+Model:
+  File: BSC\Sky\GroundKnownThePale.nif
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,26 @@
+FormKey: 001042:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalHjaalmarch
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0177B0:Skyrim.esm
+ObjectBounds:
+  First: -62, -53, -50
+  Second: 62, 53, 260
+Name:
+  TargetLanguage: English
+  Value: Morthal
+Model:
+  File: BSC\Sky\CapitalHjaalmarch.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

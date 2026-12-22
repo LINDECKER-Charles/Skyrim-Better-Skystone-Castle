@@ -1,0 +1,26 @@
+FormKey: 001049:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalTheRift
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0B0A00:Skyrim.esm
+ObjectBounds:
+  First: -53, -53, -50
+  Second: 53, 53, 138
+Name:
+  TargetLanguage: English
+  Value: Riften
+Model:
+  File: BSC\Sky\CapitalTheRift.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

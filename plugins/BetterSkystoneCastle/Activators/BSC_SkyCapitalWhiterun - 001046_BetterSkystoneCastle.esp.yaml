@@ -1,0 +1,26 @@
+FormKey: 001046:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalWhiterun
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 108D8D:Skyrim.esm
+ObjectBounds:
+  First: -66, -53, -50
+  Second: 66, 53, 202
+Name:
+  TargetLanguage: English
+  Value: Whiterun
+Model:
+  File: BSC\Sky\CapitalWhiterun.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to

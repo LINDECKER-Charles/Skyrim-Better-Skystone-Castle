@@ -1,0 +1,26 @@
+FormKey: 001047:BetterSkystoneCastle.esp
+EditorID: BSC_SkyCapitalEastmarch
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_SkyTravel
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CannotTravelMessage
+      Object: 020EC6:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ConfirmMessage
+      Object: 00104A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destination
+      Object: 0B0EF6:Skyrim.esm
+ObjectBounds:
+  First: -66, -53, -50
+  Second: 66, 53, 219
+Name:
+  TargetLanguage: English
+  Value: Windhelm
+Model:
+  File: BSC\Sky\CapitalEastmarch.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Travel to
