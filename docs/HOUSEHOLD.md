@@ -40,6 +40,12 @@ Staying is not free. The guests are the ones who bring gold in, and each of them
 - **A tip**, on some days more than on others: anything from nothing to the amount below. Some never leave one.
 - **A gift**, every day, on the **sideboard of gifts** of the Company Hall, on the other side of the stairs from the accounts.
 
+The **guest register**, on the small table at the west end of the hiring boards, lists the rooms of one wing at a time: the guest who
+stays in each room, their trade, rent, food and drink, largest tip and gift, or the three people who ask for a room that is free, with their
+terms. The amounts are the ones of today: the bard raises the rents, and food and drink only count the sellers who are hired. A room amount
+that the household rounds is marked *about*. The last lines give the totals of all the rooms per day, as the accounts count them. A long
+wing goes on in a second box. The register only reads: the accounts on the desk are still the ones that settle the days gone by.
+
 In gold per day: rent, food and drink, largest tip.
 
 | Room | First | Second | Third |
@@ -120,6 +126,7 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 | [`BSC_Household`](../scripts/Source/BSC_Household.psc) | The quest that holds everyone, and settles rents, tips, sales and gifts |
 | [`BSC_Person`](../scripts/Source/BSC_Person.psc), [`BSC_Adventurer`](../scripts/Source/BSC_Adventurer.psc) | A [purchase](CASTLE-WORKS.md#how-it-works) that brings someone in |
 | [`BSC_GuestRoom`](../scripts/Source/BSC_GuestRoom.psc) | Who stays in a room. The choice is a global variable |
+| [`BSC_GuestRegister`](../scripts/Source/BSC_GuestRegister.psc) | Guest register: reads the rooms of the household, writes nothing. Its names, trades and gifts come from `layouts/guests.json` |
 | [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts, strongbox and sideboard of gifts |
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
 | [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
@@ -139,6 +146,8 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 ## Limits
 
 - Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
+- Guest register: how much text a message box shows before it is cut is not known. A page holds 24 lines at most, enough for a wing whose five rooms are let, counting two for each
+  line of terms; `MostLines` on the register changes it.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
