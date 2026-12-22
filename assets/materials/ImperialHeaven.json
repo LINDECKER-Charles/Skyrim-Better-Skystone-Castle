@@ -1,0 +1,6 @@
+{
+  "colour": "pictures/ImperialHeaven.png",
+  "roughness": 0.9,
+  "fallback": "architecture/solitude/swoodplaster01",
+  "tile": 512
+}
