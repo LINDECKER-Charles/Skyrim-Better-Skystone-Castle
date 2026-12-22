@@ -15,9 +15,23 @@
       "replaces": ["Fixture@ThroneNave"],
       "restyle": [],
       "relight": [],
-      "pieces": [],
+      "pieces": [
+        {"key": "imch0", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [2092.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "imch1", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [2604.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "imch2", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [3116.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
+        {"key": "stS", "cell": "00Skystone", "base": "08F965:Skyrim.esm", "at": [3762.0, 1660.0, 22.2], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
+        {"key": "stN", "cell": "00Skystone", "base": "08F965:Skyrim.esm", "at": [3762.0, 1848.0, 22.2], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
+        {"key": "canopy0S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [1836.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy0N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [1836.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy1S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2348.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy1N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2348.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy2S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2860.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy2N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [2860.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy3S", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [3372.0, 1572.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5},
+        {"key": "canopy3N", "cell": "00Skystone", "base": "0C65BF:Skyrim.esm", "at": [3372.0, 2012.0, 441.6], "turn": [0.0, 0.0, 90.0], "scale": 1.5}
+      ],
       "sample": [],
-      "pending": "pieces, sample"
+      "pending": "sample"
     },
     {
       "key": "HallBanners",
@@ -57,9 +71,20 @@
       "replaces": [],
       "restyle": [],
       "relight": [
-        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Hall", "to": "08278A:Skyrim.esm"},
-        {"refs": ["37A3CE:SkystoneCastle.esp"], "to": "0DA06D:Skyrim.esm", "radius": 512},
-        {"refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"], "to": "057A6B:Skyrim.esm"}
+        {
+          "base": "A5A6EF:SkystoneCastle.esp",
+          "zones": "#Hall",
+          "to": "08278A:Skyrim.esm"
+        },
+        {
+          "refs": ["37A3CE:SkystoneCastle.esp"],
+          "to": "0DA06D:Skyrim.esm",
+          "radius": 512
+        },
+        {
+          "refs": ["38E7F7:SkystoneCastle.esp", "38E7F8:SkystoneCastle.esp"],
+          "to": "057A6B:Skyrim.esm"
+        }
       ],
       "pieces": [],
       "sample": [],
@@ -117,7 +142,11 @@
       "replaces": [],
       "restyle": [],
       "relight": [
-        {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "08278A:Skyrim.esm"}
+        {
+          "base": "A5A6EF:SkystoneCastle.esp",
+          "zones": "#Wings",
+          "to": "08278A:Skyrim.esm"
+        }
       ],
       "pieces": [],
       "sample": [],
