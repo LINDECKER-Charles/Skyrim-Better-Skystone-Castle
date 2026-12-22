@@ -88,9 +88,7 @@
         {"key": "imch2", "cell": "00Skystone", "base": "0C4BC1:Skyrim.esm", "at": [3116.0, 1754.0, 420.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25},
         {"key": "throneRoomCiborium1", "cell": "00Skystone", "base": "BSC\\Imperial\\Ciborium.nif", "at": [3610, 1754, -2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "throneRoomCore1", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1557, -2], "turn": [0, 0, 0], "scale": 1},
-        {"key": "throneRoomCore2", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1951, -2], "turn": [0, 0, 0], "scale": 1},
-        {"key": "throneRoomCore3", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3807, 1557, -2], "turn": [0, 0, 0], "scale": 1},
-        {"key": "throneRoomCore4", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3807, 1951, -2], "turn": [0, 0, 0], "scale": 1}
+        {"key": "throneRoomCore2", "cell": "00Skystone", "base": "BSC\\Imperial\\ColumnCore.nif", "at": [3413, 1951, -2], "turn": [0, 0, 0], "scale": 1}
       ],
       "sample": [
         {"key": "ciborium", "base": "BSC\\Imperial\\Ciborium.nif", "at": [66, -100, 0.2], "turn": [0, 0, 0], "scale": 0.19}
@@ -202,7 +200,7 @@
         {"key": "companyHallStandard4", "cell": "00Skystone", "base": "BSC\\Imperial\\Standard.nif", "at": [5562, 2150, -300], "turn": [0.0, 0.0, 270.0], "scale": 1.0},
         {"key": "companyHallStandard6", "cell": "00Skystone", "base": "BSC\\Imperial\\Standard.nif", "at": [6400.0, 1200.0, -300.0], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
         {"key": "companyHallStandard7", "cell": "00Skystone", "base": "BSC\\Imperial\\Standard.nif", "at": [6400.0, 2250.0, -300.0], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
-        {"key": "companyHallStandard9", "cell": "00Skystone", "base": "BSC\\Imperial\\Standard.nif", "at": [6400.0, 2750.0, -238.0], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
+        {"key": "companyHallStandard9", "cell": "00Skystone", "base": "BSC\\Imperial\\Standard.nif", "at": [6400, 2690, -238], "turn": [0.0, 0.0, 90.0], "scale": 1.0},
         {"key": "guestsWestDrape1L", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-1940, -2134, 318], "turn": [0, 0, 0], "scale": 0.66},
         {"key": "guestsWestDrape1R", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-1704, -2134, 318], "turn": [0, 0, 0], "scale": 0.66},
         {"key": "guestsWestDrape2L", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\DrapeNarrow.nif", "at": [-2451, -2134, 318], "turn": [0, 0, 0], "scale": 0.62},
@@ -502,8 +500,8 @@
         {"key": "pl1", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [8390.0, 8205.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "pl2", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [6700.0, 8620.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "pl3", "cell": "BSC_VipQuarters", "base": "070D88:Skyrim.esm", "at": [9600.0, 8620.0, 0.2], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
-        {"key": "diningHallOliveTub1", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\OliveTub.nif", "at": [-262, -1565, 0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
-        {"key": "diningHallOliveTub2", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\OliveTub.nif", "at": [262, -1565, 0], "turn": [0, 0, 180], "scale": 0.8},
+        {"key": "diningHallOliveTub1", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\OliveTub.nif", "at": [-288, -1565, 0], "turn": [0.0, 0.0, 0.0], "scale": 0.8},
+        {"key": "diningHallOliveTub2", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\OliveTub.nif", "at": [288, -1565, 0], "turn": [0, 0, 180], "scale": 0.8},
         {"key": "underkeepLoungeOliveTubLow1", "cell": "00SkystoneUnderkeep", "base": "BSC\\Imperial\\OliveTubLow.nif", "at": [816, 9656, -10], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "underkeepLoungeOliveTubLow2", "cell": "00SkystoneUnderkeep", "base": "BSC\\Imperial\\OliveTubLow.nif", "at": [1228, 9548, -10], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "underkeepLoungeOliveTubLow3", "cell": "00SkystoneUnderkeep", "base": "BSC\\Imperial\\OliveTubLow.nif", "at": [1712, 9656, -10], "turn": [0.0, 0.0, 0.0], "scale": 1.0}
@@ -728,8 +726,8 @@
         {"key": "diningHallPergola1", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\Pergola.nif", "at": [0.0, -1024.0, 0.0], "turn": [0.0, 0.0, 0.0], "scale": 1.0},
         {"key": "diningHallOculus1", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\Oculus.nif", "at": [0.0, -1021.0, 604.0], "turn": [0.0, 0.0, 0.0], "scale": 0.78},
         {"key": "libraryPainting", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\PaintingHistory.nif", "at": [-2849, -1024, 250], "turn": [0, 0, 90], "scale": 1},
-        {"key": "diningHallHearthGarden", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\HearthGarden.nif", "at": [0, -1042, 0], "turn": [0, 0, 0], "scale": 0.95},
-        {"key": "diningHallHearthTree", "cell": "00SkystoneDining", "base": "0461D7:Skyrim.esm", "at": [0, -1042, 38], "turn": [0, 0, 0], "scale": 0.6}
+        {"key": "diningHallHearthGarden", "cell": "00SkystoneDining", "base": "BSC\\Imperial\\HearthGarden.nif", "at": [0, -1060, 0], "turn": [0, 0, 0], "scale": 0.95},
+        {"key": "diningHallHearthTree", "cell": "00SkystoneDining", "base": "0461D7:Skyrim.esm", "at": [0, -1060, 38], "turn": [0, 0, 0], "scale": 0.6}
       ],
       "sample": [
         {"key": "window", "base": "BSC\\Imperial\\WindowTall.nif", "at": [0, 46, 160], "turn": [0, 0, 0], "scale": 0.45}

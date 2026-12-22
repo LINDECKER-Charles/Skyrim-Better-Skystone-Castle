@@ -121,6 +121,10 @@
       {"key": "hayBale", "at": [6148.0, 2085.0, -385.0], "size": [148, 86, 90]},
       {"key": "gifts", "at": [5533, 2030, -268], "size": [62, 110, 64]}
     ],
+    "moved": [
+      {"key": "NaveNorth", "base": "4176DB:SkystoneCastle.esp", "at": [1620, 1905, 0], "turn": [0, 0, 225]},
+      {"key": "NaveSouth", "base": "4176DC:SkystoneCastle.esp", "at": [1620, 1676, 3], "turn": [0, 0, 315]}
+    ],
     "markers": [
       {"key": "throne", "base": "00003B:Skyrim.esm", "at": [2400, 1757, 1]},
       {"key": "meeting", "base": "00003B:Skyrim.esm", "at": [6100, 1290, -300], "turn": [0, 0, 180]},

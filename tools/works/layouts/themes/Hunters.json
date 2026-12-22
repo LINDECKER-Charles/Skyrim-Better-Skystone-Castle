@@ -502,7 +502,7 @@
         {"key": "throneArmPelt14", "cell": "00Skystone", "base": "05C015:Skyrim.esm", "at": [3131.9, 2808, 2], "turn": [0, 0, 195.2], "scale": 1.12},
         {"key": "aislePelt1", "cell": "00Skystone", "base": "05C016:Skyrim.esm", "at": [1609, 732, 2], "turn": [0, 0, 81.0], "scale": 1.19},
         {"key": "aislePelt2", "cell": "00Skystone", "base": "05C015:Skyrim.esm", "at": [2092, 732, 2.7], "turn": [0, 0, 288.5], "scale": 1.03},
-        {"key": "aislePelt3", "cell": "00Skystone", "base": "05C017:Skyrim.esm", "at": [2597, 732, 3.4], "turn": [0, 0, 211.1], "scale": 1.17},
+        {"key": "aislePelt3", "cell": "00Skystone", "base": "05C017:Skyrim.esm", "at": [2597, 732, 2], "turn": [0, 0, 211.1], "scale": 1.17},
         {"key": "aislePelt4", "cell": "00Skystone", "base": "05C015:Skyrim.esm", "at": [2030, 2777, 2], "turn": [0, 0, 199.4], "scale": 1.11},
         {"key": "aislePelt5", "cell": "00Skystone", "base": "05C017:Skyrim.esm", "at": [2170, 2777, 2.7], "turn": [0, 0, 27.9], "scale": 1.1}
       ],
