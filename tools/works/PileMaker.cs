@@ -117,7 +117,7 @@ sealed class PileMaker
     readonly Dictionary<string, int> used = new();
     readonly (Vector3 Low, Vector3 High) free;
 
-    /// <summary>What is wrong with the samples of the theme file: not for the pile to put right.</summary>
+    /// <summary>What is wrong with the stand itself: not for the pile to put right.</summary>
     readonly IReadOnlyList<string> known;
     Space space;
 
@@ -133,15 +133,31 @@ sealed class PileMaker
         this.around = around.ToList();
         var ledger = Local(From(stand.LedgerAt(room).Position));
         free = (new(ledger.X - Reach, -400, ledger.Z - 6), new(ledger.X + Reach, ledger.Y + 16, ledger.Z + OverLedger));
-        foreach (var (source, piece) in samples)
+        known = new PlacementCheck(this.around, models.Reviews).Problems().ToList();
+        LeftOut = Keep(samples.ToList()).Select(p => (p, Problems(p).First())).ToList();
+    }
+
+    /// <summary>Samples of the theme file that would float here, or hide the ledger: the pile shows the same things in their place.</summary>
+    public IReadOnlyList<(Piece Sample, string Problem)> LeftOut { get; }
+
+    /// <summary>Keeps the samples that are well placed, whatever their order: one may stand on the next.</summary>
+    /// <returns>The others.</returns>
+    List<Piece> Keep(List<(PileSource Source, Piece Piece)> samples)
+    {
+        while (samples.FindIndex(s => !Problems(s.Piece).Any()) is >= 0 and var next)
         {
+            var (source, piece) = samples[next];
+            samples.RemoveAt(next);
             pieces.Add(piece);
             used[source.Skin] = used.GetValueOrDefault(source.Skin) + 1;
             var (low, high) = Bounds(piece);
             taken.Add((low, high, high.Z < 14 ? Hold.Rug : Hold.Floor));
         }
-        known = new PlacementCheck([.. this.around, .. pieces], models.Reviews).Problems().ToList();
+        return samples.Select(s => s.Piece).ToList();
     }
+
+    /// <summary>What a piece would make wrong here, the ledger that it hides included.</summary>
+    IEnumerable<string> Problems(Piece piece) => new PlacementCheck([.. around, .. pieces, piece], models.Reviews).Problems().Except(known);
 
     public static Vector3 From(P3Float p) => new(p.X, p.Y, p.Z);
 
@@ -251,8 +267,7 @@ sealed class PileMaker
 
         var position = Vector3.Transform(at, turn) + origin;
         var piece = new Piece($"pile {made.Count + 1}", Path.GetFileNameWithoutExtension(source.Model), source.Model, mesh, position, way, scale, true, false, false, Parent: "pile");
-        var problems = new PlacementCheck([.. around, .. pieces, piece], models.Reviews).Problems().ToList();
-        if (problems.Except(known).Any()) return false;
+        if (Problems(piece).Any()) return false;
         pieces.Add(piece);
         space = null;
         taken.Add((from, to, slot.Hold));

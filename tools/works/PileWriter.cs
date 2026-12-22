@@ -105,11 +105,19 @@ sealed class PileWriter
         IReadOnlyList<PileSource> sources, FormKey glassMarker, FormKey plain, FormKey glass)
     {
         var given = samples.Select(p => (Reference: p, Piece: PieceOf(p, element.Marker.ToString()))).ToList();
-        foreach (var sample in samples) sample.EnableParent = PluginBuilder.Follow(element.Marker);
         var (from, to) = (PileMaker.From(stand.BoxIn(showroom.Origin).Min) - new System.Numerics.Vector3(40), PileMaker.From(stand.BoxIn(showroom.Origin).Max) + new System.Numerics.Vector3(40));
         var around = fixedPieces.Where(p => Solid.Bounds(p.Body) is var (low, high) && low.X < to.X && high.X > from.X && low.Y < to.Y && high.Y > from.Y).Append(Ledger(stand));
-        var made = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)))
-            .Fill(sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList());
+        var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
+        var made = maker.Fill(sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList());
+        foreach (var (left, problem) in maker.LeftOut)
+        {
+            var sample = given.First(g => g.Piece == left).Reference;
+            Console.WriteLine($"showroom of {scope.Theme}: a sample of {element.Key} is left out of {stand.Key}: {problem}");
+            Cell.Temporary.Remove(sample);
+            Cell.Persistent.Remove(sample);
+        }
+        given.RemoveAll(g => maker.LeftOut.Any(l => l.Sample == g.Piece));
+        foreach (var (sample, _) in given) sample.EnableParent = PluginBuilder.Follow(element.Marker);
 
         var counts = new Dictionary<string, int>();
         string Name(string kind, string model)
@@ -135,7 +143,7 @@ sealed class PileWriter
             piece.VirtualMachineAdapter = Scripts.Attach(GlassScript, properties.ToArray());
             casts++;
         }
-        return (samples.Count + made.Count, casts);
+        return (given.Count + made.Count, casts);
     }
 
     /// <summary>The controller of the glass, the sign that goes to the stand of the element on trial, and the place of that sign at each stand.</summary>
@@ -202,7 +210,7 @@ sealed class PileWriter
     {
         var (position, rotation) = stand.LedgerAt(showroom.Origin);
         string path = GameFiles.ModelPath(ledgerModel.Value);
-        return new("ledger", "Ledger", path, models.Meshes[path], PileMaker.From(position), Piece.Rotation(0, 0, rotation.Z), Stand.LedgerScale, false, true, false);
+        return new("ledger", "Ledger", path, models.Meshes[path], PileMaker.From(position), Piece.Rotation(0, 0, rotation.Z), Stand.LedgerScale, true, true, false);
     }
 
     // ---- Bases

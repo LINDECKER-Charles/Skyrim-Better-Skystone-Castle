@@ -41,7 +41,8 @@ sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Sca
 /// <summary>A lectern that tells which stands are where.</summary>
 /// <param name="Title">What the player reads by pointing at it.</param>
 /// <param name="Text">What it says once read.</param>
-sealed record ShowroomSign(string Key, string Title, string Text, float[] At, float[] Turn = null)
+/// <param name="First">Number of the first stand it speaks of.</param>
+sealed record ShowroomSign(string Key, string Title, string Text, float[] At, float[] Turn = null, int First = 1)
 {
     public Layout.Piece Placed => new(Key, null, At, Turn);
 }
@@ -77,6 +78,17 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
     {
         using var file = typeof(Layout).Assembly.GetManifestResourceStream("showroom.json") ?? throw new InvalidOperationException("no layout named showroom");
         return Checked(JsonSerializer.Deserialize<Showroom>(file, Options));
+    }
+
+    /// <summary>The room with the stands of the first elements only: a stand that no theme fills is not built, nor its booth and its light
+    /// (pieces keyed <c>...:stand:NN</c>), nor the sign that leads to it.</summary>
+    public Showroom For(int elements)
+    {
+        var empty = Stands.Skip(elements).Select(s => ":" + s.Key).ToList();
+        return this with
+        {
+            Pieces = Pieces.Where(p => !empty.Any(p.Key.EndsWith)).ToArray(), Stands = Stands.Take(elements).ToArray(), Signs = Signs.Where(s => s.First <= elements).ToArray(),
+        };
     }
 
     public static Showroom Parse(string json) => Checked(JsonSerializer.Deserialize<Showroom>(json, Options));

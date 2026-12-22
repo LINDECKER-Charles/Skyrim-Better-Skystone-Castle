@@ -424,6 +424,37 @@ public class ShowroomLayoutTests
     [Fact]
     public void The_largest_elements_have_the_stages() => Assert.Equal(Enumerable.Range(21, 10).Select(i => $"stand:{i:00}"), room.Stands.Where(s => s.IsStage).Select(s => s.Key));
 
+    /// <summary>What fills a booth stands in front of it: the check of the scenery cannot judge its front. A booth is turned like its desk, and
+    /// the ledger lies on the side of the aisle.</summary>
+    [Fact]
+    public void A_booth_opens_on_the_side_of_its_ledger()
+    {
+        foreach (var stand in room.Stands)
+        {
+            if (!stand.IsStage)
+            {
+                var booth = Assert.Single(room.Pieces, p => p.Key == "booth:" + stand.Key);
+                Assert.Equal((stand.At[0], stand.At[1], stand.Desk.Rotation.Z), (booth.At[0], booth.At[1], booth.Rotation.Z));
+            }
+            var towards = Geometry.Rotated(new P3Float(0, -1, 0), stand.Desk.Rotation);
+            var ledger = stand.LedgerAt(default).Position - stand.Desk.Position;
+            Assert.True(ledger.X * towards.X + ledger.Y * towards.Y > 20, stand.Key);
+            Assert.Equal(stand.Desk.Rotation.Z, stand.LedgerAt(default).Rotation.Z, 0.001f);
+        }
+    }
+
+    /// <summary>With themes of twenty elements, no empty stage, and no sign that sends the player to one.</summary>
+    [Fact]
+    public void A_stand_without_an_element_is_not_built()
+    {
+        var part = room.For(20);
+        Assert.Equal((20, 0), (part.Stands.Length, part.Stands.Count(s => s.IsStage)));
+        Assert.DoesNotContain(part.Pieces, p => p.Key.EndsWith(":stand:21"));
+        Assert.Equal(room.Pieces.Count(p => p.Key.StartsWith("shell:")), part.Pieces.Count(p => p.Key.StartsWith("shell:")));
+        Assert.Equal(room.Signs.Length - 1, part.Signs.Length);
+        Assert.Equal(room.Pieces.Length, room.For(30).Pieces.Length);
+    }
+
     [Fact]
     public void Signs_stand_out_of_the_way()
     {
@@ -616,7 +647,7 @@ public class ThemeWriterTests
         Assert.Equal(States.Themes[0].Showroom, ledger.EnableParent.Reference.FormKey);
         Assert.Equal(themes.Showroom.Stands[0].LedgerAt(themes.Showroom.Origin).Position, ledger.Placement.Position);
         var sample = Named("theme:Hunters:showroom:Banners:banner");
-        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 720, 100), sample.Placement.Position);
+        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 753, 300), sample.Placement.Position);
         Assert.Equal(Element("Banners").Marker, sample.EnableParent.Reference.FormKey);
     }
 
@@ -727,13 +758,13 @@ public class ThemeWriterTests
     [InlineData("\"Heraldry.Posts@KeepWest\", ", "", "they would float")]
     [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets.Red@Vault\"]", "matches nothing")]
     [InlineData("\"zones\": \"KeepEast\"}", "\"zones\": \"Showroom\"}", "no theme decorates Showroom")]
-    [InlineData("\"at\": [0, 20, 100]", "\"at\": [0, 20, 1000]", "does not fit in the box of stand:01")]
+    [InlineData("\"at\": [0, 53, 300]", "\"at\": [0, 53, 1000]", "does not fit in the box of stand:01")]
     [InlineData("[8192, 8922, 500]", "[8192, 8192, 0]", "outside the dressing boxes")]
     [InlineData("\"to\": \"0C82C7:Skyrim.esm\"", "\"to\": \"0F4B4B:Skyrim.esm\"", "is not a light")]
     [InlineData("\"Fixture.Built@KeepWest\"", "\"Carpets@KeepWest\"", "names fixtures only")]
     [InlineData("\"relight\": [{\"to\"", "\"castle\": [\"Carpets@KeepWest\"], \"relight\": [{\"to\"", "carries Carpets.Common@KeepWest twice: Banners, Lights")]
     [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"relight\": [{\"to\": \"same\", \"base\": \"900010:SkystoneCastle.esp\", \"zones\": \"KeepEast\"}],", ":SkystoneCastle.esp twice: Banners, Lights")]
-    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 20, 100]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 20, 100]", "something the player uses")]
+    [InlineData("\"base\": \"812C43:SkystoneCastle.esp\", \"at\": [0, 53, 300]", "\"base\": \"000808:Skyrim.esm\", \"at\": [0, 53, 300]", "something the player uses")]
     [InlineData("\"replaces\": [\"Fixture.Built@KeepWest\"],", "\"replaces\": [\"Fixture.Built@KeepWest\"], \"restyle\": [{\"kind\": \"Statues\", \"zones\": \"KeepEast\", \"families\": [null]}],", "not a kind of decoration")]
     [InlineData("Carpets@KeepWest\"]", "Carpets@KeepWest\", \"Carpets@Nowhere\"]", "is neither a zone")]
     [InlineData("[8192, 8922, 500]", "[7892, 8792, 100]", "stands in the box of stand:01")]

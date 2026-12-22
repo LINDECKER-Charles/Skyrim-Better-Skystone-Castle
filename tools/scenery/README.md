@@ -140,7 +140,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
    collision.
 2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
 3. Add its line to `models.json`, one line per model, in alphabetical order. The pieces of a theme get theirs in `models/<Theme>.json`
-   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json`: each author writes its own file. Every file of
+   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json` and `models/showroom.json`: each author writes its own file. Every file of
    `models/` is read after `models.json`; one model may have a line in two files only when they are the same.
 
 ```json
@@ -160,7 +160,8 @@ Never guess a line: the check is only worth what was looked at.
 `Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
 piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
-than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes; a `Hung` piece left over is reported. Nothing else is
+than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
+below it, taken down. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
 ## Alternate textures

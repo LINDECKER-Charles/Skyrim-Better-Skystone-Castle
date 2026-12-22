@@ -111,6 +111,21 @@ public class PileMakerTests
         Assert.NotEmpty(made);
     }
 
+    /// <summary>The samples come from the theme files, written for other stands: one that floats is left out, and the pile shows the same model
+    /// where it holds. Their order does not matter: a cup may come before the one it stands on.</summary>
+    [Fact]
+    public void A_sample_that_floats_is_left_out()
+    {
+        var stand = Room.Stands[2];
+        var at = Room.Origin + stand.Desk.Position;
+        Piece Sample(string id, string model, P3Float from) => Put(model, at + from) with { Id = id };
+        var maker = new PileMaker(Models, stand, Room.Origin, Around(stand),
+            [(Source(Cup), Sample("upper", Cup, new(50, 0, 78)) with { Scale = 0.6f }), (Source(Cup), Sample("lower", Cup, new(50, 0, 63.5f))), (Source(Lamp), Sample("lamp", Lamp, new(0, -20, 300)))]);
+        Assert.Equal("lamp", Assert.Single(maker.LeftOut).Sample.Id);
+        var lamp = maker.Fill([Source(Lamp)])[0];
+        Assert.Empty(new PlacementCheck([.. Around(stand), PieceOf(lamp)], Models.Reviews).Problems());
+    }
+
     [Fact]
     public void What_is_too_large_stands_there_as_a_model()
     {
