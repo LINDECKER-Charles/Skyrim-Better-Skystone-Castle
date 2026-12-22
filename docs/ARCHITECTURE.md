@@ -283,7 +283,7 @@ Messages come at each quarter; a large change around the player goes on behind t
 **Why.**
 - *Real counts*: a bar on a timer would lie on a slow machine. The callers count what differs, so a load that changes nothing says nothing.
 - *The quest watches itself*: a black screen that stays is worse than no sign. An update every second gives the picture back when the caller is
-  silent, when the player moves on or is attacked, or after 45 seconds. Its time is counted in updates, which stop in a menu, not in seconds of the machine.
+  silent, when the player moves on or is attacked, or after about 45 seconds. Its time is counted in updates, which stop in a menu, not in seconds of the machine.
 - *Every wait checks its turn*: a script that waited may wake up after its sign was given up, or after a load. It then leaves the screen alone.
 - *Less work first*: the works read from the castle which purchases do not look as they should, and apply only those. Nothing is remembered between two
   passes, because boards and contracts also apply a purchase, without the quest. A load still applies everything: that is the repair.
