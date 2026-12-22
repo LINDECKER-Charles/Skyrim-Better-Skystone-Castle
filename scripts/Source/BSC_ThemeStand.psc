@@ -1,0 +1,16 @@
+ScriptName BSC_ThemeStand Extends BSC_Usable
+{Ledger of a stand of the showroom: sells one element of the theme on show.}
+
+BSC_ThemeElement Property Element Auto
+Message Property AlreadyOwned Auto
+Message Property ChangedMessage Auto
+{The castle changes far from the stand: something has to say so.}
+
+Function Use()
+	If !Element
+	ElseIf Element.IsOwned()
+		AlreadyOwned.Show()
+	ElseIf Element.Propose()
+		ChangedMessage.Show()
+	EndIf
+EndFunction
