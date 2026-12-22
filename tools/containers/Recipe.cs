@@ -10,16 +10,17 @@ namespace CastleContainers;
 /// <param name="Collision">Boxes that stop the player and the crosshair: x, y, z of two opposite corners. Left out: one box around the parts.</param>
 /// <param name="Material">What steps and blows sound like.</param>
 /// <param name="Flats">Flat faces, that nothing collides with.</param>
+/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
 /// <param name="Glows">Pictures that give their own light, that nothing collides with.</param>
 sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Collision = null, Material Material = Material.Wood,
-    IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null)
+    IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null, IReadOnlyList<Ramp> Ramps = null)
 {
     internal static readonly JsonSerializerOptions Format = new() { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, Converters = { new JsonStringEnumConverter(allowIntegerValues: false) } };
 
     public static Recipe Load(string file)
     {
         var recipe = JsonSerializer.Deserialize<Recipe>(File.ReadAllText(file), Format);
-        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [] };
+        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Ramps = recipe.Ramps ?? [] };
         if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count == 0) throw new InvalidOperationException($"{file} has no parts, flats nor glows");
         if (recipe.Parts.FirstOrDefault(p => p.Mesh == null || p.At is not { Length: 2 or 3 } || p.Turn is { Length: not 3 }) is { } bad)
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
@@ -27,12 +28,46 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
         foreach (var glow in recipe.Glows) glow.Check(file);
+        foreach (var ramp in recipe.Ramps) ramp.Check(file);
         return recipe;
     }
 }
 
 /// <summary>Materials of the game: the value is the hash of their name, in lower case.</summary>
 enum Material : uint { Wood = 500811281, Stone = 3741512247 }
+
+/// <summary>A box that goes up or down, that the player walks on: stairs climb as smoothly as a slope.</summary>
+/// <param name="From">x, y, z of the middle of one end of its upper face.</param>
+/// <param name="To">x, y, z of the middle of the other end.</param>
+/// <param name="Width">Across, level.</param>
+/// <param name="Depth">Under the upper face, square to it.</param>
+sealed record Ramp(float[] From, float[] To, float Width, float Depth)
+{
+    static Vector3 At(float[] point) => new(point[0], point[1], point[2]);
+
+    public float Length => Vector3.Distance(At(From), At(To));
+
+    public Vector3 Size => new(Width, Length, Depth);
+
+    /// <summary>Level, along the ramp, and out of its upper face: what the axes of the box become.</summary>
+    public (Vector3 Across, Vector3 Along, Vector3 Up) Axes
+    {
+        get
+        {
+            var along = Vector3.Normalize(At(To) - At(From));
+            var across = Vector3.Normalize(Vector3.Cross(along, Vector3.UnitZ));
+            return (across, along, Vector3.Cross(across, along));
+        }
+    }
+
+    public Vector3 Centre => (At(From) + At(To)) / 2 - Axes.Up * Depth / 2;
+
+    public void Check(string file)
+    {
+        if (From is not { Length: 3 } || To is not { Length: 3 } || Width <= 0 || Depth <= 0) throw new InvalidOperationException($"{file}: a ramp needs two points of three numbers, a width and a depth above zero");
+        if (From[0] == To[0] && From[1] == To[1]) throw new InvalidOperationException($"{file}: a ramp goes somewhere");
+    }
+}
 
 /// <summary>A model of the base game and where it goes.</summary>
 /// <param name="Mesh">Path under meshes, without the extension.</param>
