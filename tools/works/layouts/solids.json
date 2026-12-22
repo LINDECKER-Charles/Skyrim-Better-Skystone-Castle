@@ -1,4 +1,5 @@
 {
+  "architecture\\solitude\\clutter\\sbannerlong01.nif": null,
   "architecture\\solitude\\clutter\\sbannerltall01.nif": null,
   "architecture\\solitude\\clutter\\sbigplanter01.nif": [-63, -63, 0, 63, 63, 103],
   "architecture\\sovengarde\\sovbonerib01.nif": [-126, -73, 0, 134, 79, 774],
@@ -76,7 +77,6 @@
   "bsc\\imperial\\paintinghistory.nif": null,
   "bsc\\imperial\\paintingpoetry.nif": null,
   "bsc\\imperial\\pergola.nif": null,
-  "bsc\\imperial\\rotunda.nif": [-233, -232, 22, 233, 232, 296],
   "bsc\\imperial\\runner.nif": null,
   "bsc\\imperial\\skylight.nif": null,
   "bsc\\imperial\\standard.nif": [-16, -16, 0, 16, 16, 330],
