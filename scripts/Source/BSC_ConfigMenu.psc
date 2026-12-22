@@ -636,9 +636,9 @@ Int Function CountChanges(Form akExhibit)
 	Return CountCrystals(akExhibit as BSC_SkyshardMap)
 EndFunction
 
-; The preview only shows or hides the crystals not absorbed yet, and none of them while the observatory is dark.
+; The preview only shows or hides the crystals not absorbed yet.
 Int Function CountCrystals(BSC_SkyshardMap akMap)
-	If !akMap || BSC_SkyRoom.IsDark(akMap)
+	If !akMap
 		Return 0
 	EndIf
 	Int Missing = akMap.Lights.GetSize() - akMap.AbsorbedShards.GetSize()

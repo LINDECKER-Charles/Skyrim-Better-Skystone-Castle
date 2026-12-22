@@ -31,7 +31,9 @@ Event OnInit()
 	RegisterForSingleUpdate(1.0)
 EndEvent
 
+; The first one comes a second after a game is loaded, or after the mod is added to a save: the followers around the player are there to come along.
 Event OnUpdate()
+	BSC_Hall.LeaveObservatory()
 	Apply()
 EndEvent
 

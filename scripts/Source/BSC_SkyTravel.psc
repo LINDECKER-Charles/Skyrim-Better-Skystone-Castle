@@ -1,5 +1,5 @@
 ScriptName BSC_SkyTravel Extends BSC_Usable
-{Capital on the map of the Skyshard Observatory: the stars take the player there, for free.}
+{Flag of a capital on the map of the Skyshard Arcanaeum: the stars take the player there, for free.}
 
 ObjectReference Property Destination Auto
 Message Property ConfirmMessage Auto
@@ -9,7 +9,7 @@ Message Property CannotTravelMessage Auto
 BSC_SkyReturn Property WayBack Auto
 {The star that brings the player back, waiting at the other end.}
 
-; The star goes first: the room darkens and hides this map as soon as the player leaves it.
+; The star goes first: it already waits when the player lands.
 Function Use()
 	If !BSC_Travel.IsFree(Game.GetPlayer())
 		CannotTravelMessage.Show()
