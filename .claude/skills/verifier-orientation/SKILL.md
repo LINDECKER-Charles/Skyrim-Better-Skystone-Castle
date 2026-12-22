@@ -37,6 +37,7 @@ Une position « logique » ne prouve rien : l'avant d'un modèle, son origine et
 - **Rotation du jeu** : z tourne dans le sens horaire vu du dessus. Matrice : `Rz(-z) * Ry(-y) * Rx(-x)`.
 - **Origine décalée** : la porte `ImpDoorExtSingleSmallLoad01` est à 75 unités devant son origine et descend 36 unités dessous.
 - **Collision pleine** : `DIntRCenter01` remplit toute sa case ; employer `BSC_HubFloor`.
+- **Porte contre un mur du kit `DInt...`** : dos sur la partie lisse, pied sur le dessus de la plinthe (z 32). `ImpDoorExtSingleSmallLoad01` ne va que dans une `ImpExtDoorhole01`, jamais seule. Les poteaux de bannière de Lazz sont enfoncés de 19 unités dans le mur : poser le nôtre dos au mur.
 - **Murs du kit `DIntR...`** : la partie lisse, de z 40 à 228, est en retrait de 32 unités sur la plinthe ; au-dessus, les arcs dépassent.
 - **Sauvegardes** : une référence persistante garde son ancienne place. Lui lier un `XMarkerHeading` et le script `BSC_Fixture`, et déplacer les deux ensemble.
 

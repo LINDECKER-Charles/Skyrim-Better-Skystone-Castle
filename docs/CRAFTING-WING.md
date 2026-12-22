@@ -29,7 +29,10 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
-- **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists.
+- **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
+  smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
+  kitchen; gems, jewelry and household goods at the treasury. Each list passes its merchant's buy list. The treasurer buys
+  everything but keys and what is not for sale.
 
 ## The old workshop
 
@@ -38,10 +41,12 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
 - **Switched off**: forge, anvil, grindstone, smelter, tanning rack, wood chopping block, armor workbench, arcane enchanter,
   alchemy lab, their two lights, and the ingots, crate and sword around them. They are initially disabled, never deleted:
   clearing the flag in the Creation Kit brings a station back, once the decor in its place is moved.
-- **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side;
-  a statue in each alcove (mage, Nocturnal, Talos).
-- **Untouched**: every chest, strong box and satchel, with what the player stored in them, and the merchant Elyna. The sorting
-  cart does not look into those containers.
+- **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side.
+- **The three alcoves are walled up** (room `ArmoryWorkshop` of `tools/works/layouts/rooms.json`): closed wall tiles of the same
+  kit, a fireplace in the middle, the blue and red banners, posts and shields of the Dining Hall's north wall, sconces, and the
+  mage and Talos statues in front. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
+  removed pieces, never deleted: the stations, three chests, a strong box, two satchels, soul gems and an iron helmet.
+- **Untouched**: the merchant Elyna. The sorting cart does not look into the castle's containers.
 
 In a save where the armory was already visited, the game may keep the old stations visible. Not tested.
 
