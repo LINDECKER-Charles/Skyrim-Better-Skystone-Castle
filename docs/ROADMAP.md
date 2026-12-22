@@ -86,6 +86,8 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 First delivery, brought forward at the owner's request: the **Collection Hall** ([`mods/collections.md`](mods/collections.md)).
 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
+- [x] Skyshard Observatory behind the treasury: dark room, maps on floor and ceiling, lit while the player is inside
+- [ ] Test the observatory in game: lighting on entry and after a load inside, porch light, timing of the crystals
 - [x] Developer switch in the configuration menu: fill the whole hall
 - [x] One spot per collectible, placed by hand
 - [x] One chapel per collection, glass casts in place of the missing pieces

@@ -1,13 +1,13 @@
 FormKey: 0008DE:BetterSkystoneCastle-Skyshards.esp
 EditorID: BSC_SKY_Map
 ObjectBounds:
-  First: -69, -51, 0
-  Second: 69, 51, 6
+  First: -14, -15, 0
+  Second: 14, 10, 94
 Name:
   TargetLanguage: English
   Value: Map of the Skyshards
 Model:
-  File: Clutter\CivilWar\CivilWarMap02.nif
+  File: Dungeons\Dwemer\Animated\Astrolabe\LexiconStand\DweLexiconStandBlank01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Consult

@@ -12,7 +12,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
 | `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
 | `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
-| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 crystals on a map |
+| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the two maps of the Skyshard Observatory |
 
 ## In game
 
@@ -25,7 +25,8 @@ register and a chest: **a player who has the mod enables the patch, and that par
 - The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
 - **Take everything back before removing a patch**: its chest disappears with it.
 - **Fill the whole hall at once** to judge the layout: Mod Configuration → Better Skystone Castle → *Fill the Collection
-  Hall*. It previews every collection and lights the whole Skyshard map. Needs [SkyUI](skyui.md).
+  Hall*. It previews every collection and lights every Skyshard of the observatory: at once if the room is lit, else the next time the player
+  walks in. Needs [SkyUI](skyui.md).
 
 ## How it works
 
@@ -73,7 +74,11 @@ on a pedestal in the middle, the others on two-step marble plinths along the wal
 | Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
 | Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
 
-The Skyshard map hangs at the end of the treasury, facing the door. Small pieces are shown larger than life, but only as far as
+A door at the end of the treasury leads to the Skyshard Observatory, a dark room of its own with the Skyshard maps on its floor and ceiling: a
+porch, then the map room. Walking past the porch lights the sky, the maps and the crystals; the room stays lit until the player leaves it,
+and is dark again on the next visit. See [Skyshards](skyshards.md).
+
+Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
 Modules are 512 units wide: the nave is one module, a chapel two by two, the treasury three by two.
 
@@ -106,3 +111,6 @@ no longer line up.
   not, type `coc BSC_CollectionHall` in the console.
 - The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.
 - Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.
+- The Skyshard Observatory has not been tested in game: lighting on entry, staying lit, the porch light and the crystals appearing one by
+  one (about 2 s for 108, estimated, not measured). Its navigation mesh is written by `tools/navmesh` like the hall's.
+- A Skyshard map holds 128 crystals at most (a Papyrus array).

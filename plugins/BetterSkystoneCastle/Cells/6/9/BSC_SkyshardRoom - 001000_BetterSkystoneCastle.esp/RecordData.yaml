@@ -1,0 +1,344 @@
+FormKey: 001000:BetterSkystoneCastle.esp
+EditorID: BSC_SkyshardRoom
+Name:
+  TargetLanguage: English
+  Value: Skyshard Observatory
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#000A0A0E'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogFar: 12000
+  DirectionalFade: 1
+  FogClipDistance: 12000
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#000A0A0E'
+    DirectionalXMinus: '#000A0A0E'
+    DirectionalYPlus: '#000A0A0E'
+    DirectionalYMinus: '#000A0A0E'
+    DirectionalZPlus: '#000A0A0E'
+    DirectionalZMinus: '#000A0A0E'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 001007:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SkyRoomDoorInside
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 013FF8:Dawnguard.esm
+  TeleportDestination:
+    Door: 001005:BetterSkystoneCastle.esp
+    Position: 8192, 12736, 8194
+    Rotation: 0, 0, 3.1415927
+  Placement:
+    Position: 8192, 13060, 8192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 001009:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SkyRoomEntrance
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000032:Skyrim.esm
+  Placement:
+    Position: 8192, 13230, 8194
+- MutagenObjectType: PlacedObject
+  FormKey: 00100A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SkyRoomLitMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8192, 14336, 8224
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 001008:BetterSkystoneCastle.esp
+  Base: 004BAC:Dawnguard.esm
+  Placement:
+    Position: 8192, 13060, 8192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00100B:BetterSkystoneCastle.esp
+  EditorID: BSC_SkyRoomTriggerRef
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyRoom
+      Properties:
+      - MutagenObjectType: ScriptFloatProperty
+        Name: HalfHeight
+        Data: 424
+      - MutagenObjectType: ScriptFloatProperty
+        Name: HalfLength
+        Data: 832
+      - MutagenObjectType: ScriptFloatProperty
+        Name: HalfWidth
+        Data: 1280
+      - MutagenObjectType: ScriptObjectProperty
+        Name: LightUpSound
+        Object: 001004:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: LitMarker
+        Object: 00100A:BetterSkystoneCastle.esp
+  Base: 001003:BetterSkystoneCastle.esp
+  Primitive:
+    Bounds: 1280, 832, 424
+    Color: '#00CC4C33'
+    Unknown: 0.25
+    Type: Box
+  CollisionLayer: 12
+  Placement:
+    Position: 8192, 14272, 8600
+- MutagenObjectType: PlacedObject
+  FormKey: 00100C:BetterSkystoneCastle.esp
+  EditorID: BSC_SkyMapFloor
+  Base: 001001:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 14336, 8194
+- MutagenObjectType: PlacedObject
+  FormKey: 00100D:BetterSkystoneCastle.esp
+  EditorID: BSC_SkyMapCeiling
+  Base: 001001:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 14336, 9300
+    Rotation: 3.1415927, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00100E:BetterSkystoneCastle.esp
+  EditorID: BSC_SkyDomeRef
+  Base: 001002:BetterSkystoneCastle.esp
+  Scale: 3.1
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 14336, 9040
+- MutagenObjectType: PlacedObject
+  FormKey: 00100F:BetterSkystoneCastle.esp
+  EditorID: BSC_SkyBeam
+  Base: 0CE2BE:Skyrim.esm
+  Scale: 0.3452
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 14336, 8494.2
+- MutagenObjectType: PlacedObject
+  FormKey: 001010:BetterSkystoneCastle.esp
+  Base: 0F7CBF:Skyrim.esm
+  Radius: 1100
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7552, 14336, 8800
+- MutagenObjectType: PlacedObject
+  FormKey: 001011:BetterSkystoneCastle.esp
+  Base: 0F7CBF:Skyrim.esm
+  Radius: 1100
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8832, 14336, 8800
+- MutagenObjectType: PlacedObject
+  FormKey: 001012:BetterSkystoneCastle.esp
+  Base: 0C6595:Skyrim.esm
+  Radius: 320
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 14336, 8260
+- MutagenObjectType: PlacedObject
+  FormKey: 001013:BetterSkystoneCastle.esp
+  Base: 004BB3:Dawnguard.esm
+  Placement:
+    Position: 7680, 13312, 8192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 001014:BetterSkystoneCastle.esp
+  Base: 004BB2:Dawnguard.esm
+  Placement:
+    Position: 8192, 13312, 8192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 001015:BetterSkystoneCastle.esp
+  Base: 004BB3:Dawnguard.esm
+  Placement:
+    Position: 8704, 13312, 8192
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 001016:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7168, 13824, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001017:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7680, 13824, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001018:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8192, 13824, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001019:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8704, 13824, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101A:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 9216, 13824, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101B:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7168, 14336, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101C:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7680, 14336, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101D:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8192, 14336, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101E:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8704, 14336, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00101F:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 9216, 14336, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001020:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7168, 14848, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001021:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 7680, 14848, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001022:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8192, 14848, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001023:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 8704, 14848, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001024:BetterSkystoneCastle.esp
+  Base: 0056EB:Dawnguard.esm
+  Placement:
+    Position: 9216, 14848, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 001025:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 6844, 13824, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 001026:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 9540, 13824, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 001027:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 6844, 14336, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 001028:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 9540, 14336, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 001029:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 6844, 14848, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00102A:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 9540, 14848, 8576
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00102B:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 7168, 15172, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 00102C:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 7680, 15172, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 00102D:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 8192, 15172, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 00102E:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 8704, 15172, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 00102F:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 9216, 15172, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 001030:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 7168, 13500, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 001031:BetterSkystoneCastle.esp
+  Base: 005E64:Dawnguard.esm
+  Placement:
+    Position: 9216, 13500, 8576
+- MutagenObjectType: PlacedObject
+  FormKey: 001032:BetterSkystoneCastle.esp
+  Base: 0F7CBF:Skyrim.esm
+  Radius: 400
+  EnableParent:
+    Reference: 00100A:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 13300, 8450

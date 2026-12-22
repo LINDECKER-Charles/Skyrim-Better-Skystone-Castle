@@ -1,0 +1,9 @@
+FormKey: 001001:BetterSkystoneCastle.esp
+EditorID: BSC_SkyMapPlane
+ObjectBounds:
+  First: -800, -589, 0
+  Second: 800, 589, 1
+Model:
+  File: BSC\Sky\SkyMap.nif
+MaxAngle: 90
+Unused: 0x000000
