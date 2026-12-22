@@ -459,6 +459,24 @@ public class DeepArmoryLayoutTests
         Assert.All(shaft.Mannequins, m => Assert.Equal("089A85:Skyrim.esm", m.Base));
     }
 
+    /// <summary>What the player uses stands within reach of a lamp, at the height where one looks at it: the ambient light alone shows no shelf.</summary>
+    [Fact]
+    public void Everything_that_the_player_uses_is_lit()
+    {
+        // The radius of the lamp of the castle that lights this room: the reference adds its own.
+        const string Lamp = "A5A6EF:SkystoneCastle.esp";
+        const float LampRadius = 512;
+        var lamps = shaft.Pieces.Where(p => p.Key.StartsWith("light:")).ToList();
+        Assert.All(lamps, l => Assert.Equal(Lamp, l.Base));
+        var used = new[]
+        {
+            (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80),
+        };
+        var dark = used.SelectMany(u => u.Pieces.Select(p => (p.Key, At: p.Position + new P3Float(0, 0, u.Height))))
+            .Where(p => !lamps.Any(l => (l.Position - p.At).Magnitude < LampRadius + (l.Radius ?? 0))).Select(p => p.Key);
+        Assert.Empty(dark);
+    }
+
     /// <summary>One kind of chest is one record: its name and its model go together.</summary>
     [Fact]
     public void A_kind_of_chest_has_one_name_and_one_model() =>
