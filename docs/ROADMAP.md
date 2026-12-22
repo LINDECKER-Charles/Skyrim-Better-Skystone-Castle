@@ -42,6 +42,8 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [x] Showroom: ten kinds of decoration for the whole castle, bought in one place (replaced by the themes below)
 - [x] Three decoration themes of twenty elements, on a bare castle, bought one by one, switched at will; not tested in game
 - [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
+- [x] Loading sign: messages at each quarter, black screen for the large changes around the player; the works only touch what changes
+- [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
 - [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
