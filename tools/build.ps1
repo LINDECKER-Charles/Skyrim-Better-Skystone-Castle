@@ -1,11 +1,12 @@
 <#
 .SYNOPSIS
-    Builds the plugins (Spriggit), the Papyrus scripts and the models of the containers from the repository sources, into work/Data unless told otherwise.
+    Builds the plugins (Spriggit), the Papyrus scripts and the generated models and textures from the repository sources, into work/Data unless told otherwise.
 
 .DESCRIPTION
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
     2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts.
-    3. Puts the models of the containers together (tools/containers.ps1) into work/Data/meshes/BSC/Containers.
+    3. Builds the models and textures of assets/ (tools/containers.ps1): the containers into work/Data/meshes/BSC/Containers, the others
+       under work/Data/meshes and work/Data/textures.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
     The vanilla Papyrus sources are extracted once from <gamePath>\Data\Scripts.zip into work/vanilla-scripts.
     The SKSE sources are read from <gamePath>\Data\Scripts\Source, where the SKSE64 archive installs them.
@@ -14,7 +15,7 @@
     Folder under work/ to build into. The default, work/Data, is the installed mod: tools/test.ps1 builds elsewhere.
 
 .PARAMETER WithoutContainers
-    Leaves the models of the containers as they are: only a change of recipe needs them built again.
+    Leaves the generated models and textures as they are: only a change of recipe needs them built again.
 #>
 [CmdletBinding()]
 param([string] $OutputPath, [switch] $WithoutContainers)
@@ -108,16 +109,16 @@ function Build-Scripts {
 }
 
 function Build-Containers {
-    if (-not (Test-Path -LiteralPath (Join-Path $layout.Root 'assets\containers'))) {
-        Write-Host 'assets/containers: no recipe yet, skipped.'
+    if (-not (Test-Path -LiteralPath (Join-Path $layout.Root 'assets'))) {
+        Write-Host 'assets: no recipe yet, skipped.'
         return
     }
     $result = @(Invoke-Parallel -Steps (New-ScriptStep 'containers' (Join-Path $PSScriptRoot 'containers.ps1') @('-DataPath', $data)) -LogDir (Join-Path $layout.Root 'work\logs'))[0]
     if ($result.ExitCode -ne 0) {
         Get-Content -LiteralPath $result.Log -Encoding UTF8 -Tail 20 | Write-Host
-        throw 'The models of the containers cannot be built.'
+        throw 'The generated models and textures cannot be built.'
     }
-    Write-Host "Built the models of the containers into $(Join-Path $data 'meshes\BSC\Containers')"
+    Write-Host "Built the generated models and textures into $data"
 }
 
 Build-Plugins
