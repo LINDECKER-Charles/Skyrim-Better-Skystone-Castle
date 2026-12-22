@@ -21,7 +21,7 @@ sealed class MiniCastle
     /// Far enough from the origin of the cell.
     public static readonly P3Float Here = new(8192, 8192, 0);
 
-    public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "Weapons"), ("MagicSword", "Magic"), ("Rock", "Misc") };
+    public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "OneHanded"), ("MagicSword", "EnchantedWeapons"), ("Rock", "Misc") };
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
     readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
@@ -285,9 +285,9 @@ sealed class MiniCastle
 
     void AddSorting()
     {
-        Bin = new Container(Id(Main, 0x010010), Release) { EditorID = "BSC_BinMagic" };
+        Bin = new Container(Id(Main, 0x010010), Release) { EditorID = "BSC_BinEnchantedWeapons" };
         Main.Containers.Add(Bin);
-        Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinWeapons" });
+        Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinOneHanded" });
         Main.Containers.Add(new Container(Id(Main, 0x010012), Release) { EditorID = "BSC_BinMisc" });
         var bins = Main.Containers.Select((bin, i) => Place(Main, Hall, 0x010020 + (uint)i, bin.EditorID + "Ref", bin.FormKey, true).FormKey).ToList();
 

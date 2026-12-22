@@ -31,8 +31,10 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
 - **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
   smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
-  kitchen; gems, jewelry and household goods at the treasury. Each list passes its merchant's buy list. The treasurer buys
-  everything but keys and what is not for sale.
+  kitchen; gems, jewelry and household goods at the treasury. The treasurer buys everything but keys and what is not for sale.
+  The audit checks each list against its merchant's buy list and trade (`tools/audit/VendorChecks.cs`): an entry with nothing of either is
+  refused. Almost everything passes; a few items of the vanilla lists do not and never show (spell tomes of the blacksmith's special loot,
+  scrolls without the scroll keyword, some ingredients of the apothecary list).
 
 ## The old workshop
 

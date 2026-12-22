@@ -32,8 +32,8 @@ public class AuditTests
     [Fact]
     public void Two_records_with_one_name()
     {
-        castle.Bin.EditorID = "BSC_BinWeapons";
-        Finds("2 records are named BSC_BinWeapons");
+        castle.Bin.EditorID = "BSC_BinOneHanded";
+        Finds("2 records are named BSC_BinOneHanded");
     }
 
     [Fact]
@@ -305,7 +305,7 @@ public class AuditTests
     {
         var bins = MiniCastle.Property<ScriptObjectListProperty>(castle.SortChest, "RuleBins").Objects;
         (bins[0], bins[1]) = (bins[1], bins[0]);
-        Finds("Sword goes to BSC_BinMagicRef, not to BSC_BinWeaponsRef");
+        Finds("Sword goes to BSC_BinEnchantedWeaponsRef, not to BSC_BinOneHandedRef");
     }
 
     [Fact]
@@ -944,6 +944,7 @@ public class AuditTests
         var report = Audit.Run(castle.Set(), MiniCastle.Sorted);
         Assert.Empty(report.Problems);
         Assert.Contains(report.Notes, n => n.Contains("never shown") && n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) fail VendorItemsWeapons: Rock"));
+        Assert.Contains(report.Notes, n => n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) out of the trade of the Armory: Rock (Misc)"));
     }
 
     [Fact]
@@ -955,12 +956,29 @@ public class AuditTests
         Finds("LItemSwords in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsMisc (everything not in it): Sword");
     }
 
+    /// Mirabeth buys everything but keys: her list lets anything through, and only her trade tells that weapons are not hers to sell.
+    [Fact]
+    public void Goods_of_another_trade_at_a_merchant_who_buys_everything()
+    {
+        castle.Vendor.EditorID = "BSC_VendorTreasury";
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        Finds("BSC_VendorTreasury 010042:BetterSkystoneCastle.esp: LItemSwords in BSC_StockArmory, 1 of 1 item(s) out of the trade of the Treasury: Sword (OneHanded)");
+    }
+
+    [Fact]
+    public void A_merchant_of_no_room()
+    {
+        castle.Vendor.EditorID = "BSC_VendorStable";
+        Finds("a vendor of no room of the wing");
+    }
+
     [Fact]
     public void A_broken_check_does_not_hide_the_others()
     {
         castle.Main.Quests.Clear();
-        castle.Bin.EditorID = "BSC_BinWeapons";
+        castle.Bin.EditorID = "BSC_BinOneHanded";
         Finds("the check of the purchases stopped: no BSC_WorksQuest");
-        Finds("2 records are named BSC_BinWeapons");
+        Finds("2 records are named BSC_BinOneHanded");
     }
 }
