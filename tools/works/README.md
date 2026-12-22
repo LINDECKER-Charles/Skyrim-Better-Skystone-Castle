@@ -41,13 +41,15 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | File | Role |
 |---|---|
 | `Catalog.cs` | Sections and merchants of the wing: names, prices, texts, doors |
-| `CastleDecor.cs` | Lazz's decoration: the ten kinds, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
+| `CastleDecor.cs` | Lazz's decoration, inside and outside: the ten kinds, and the statues of the outside, their families and variants, and how each piece falls into a group or a fixture, with what it holds. `HandDecor` names, by FormID, the records made by hand in the Creation Kit in a castle cell that are decoration too |
 | `Themes.cs`, `layouts/themes/*.json` | The decoration themes: 30 elements each, with their price, what they show, copy, relight, dress again and place, and the air of the rooms |
 | `Shells.cs`, `layouts/shells.json` | The models that make walls, floors and ceilings, with the name, number and texture of each of their shapes. Written by `tools/scenery.ps1 -Shells` |
 | `Palettes.cs` | Which texture takes the place of which, on which model |
 | `Zones.cs`, `layouts/zones.json` | Zones of the castle and their sets, which the themes name |
 | `OwnObjects.cs`, `layouts/objects.json` | Statics and lights of this mod that look like an object of the game in other textures or colours: the pedestals of the collections in four dresses, the gilded and brass pieces of the hall. The collection patches and the theme files name them by FormID |
 | `Exterior.cs` | The outside of the castle: the cells that may enter the plugin, and what kind of reference a piece becomes (see below) |
+| `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
+| `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
@@ -113,6 +115,18 @@ What a theme file must respect, and what the writer derives:
 - Samples are relative to their stand and stay in its box; dressing stays in the dressing boxes of `layouts/showroom.json`, never in a stand
   box. A piece is a STAT, MSTT, LIGH, SOUN or TREE without an ingredient, or a model that the game's archives hold: never something the player uses.
 
+### In the way of people
+
+The navigation meshes of the castle and of the world stay as they are. A solid piece of a theme that stands on one gets a box of layer
+`L_NAVCUT` with the same enable parent: people walk around it while it shows, and the way is open again when it goes. Inside as outside,
+nothing to write in the theme file. In the rooms of this mod, `tools/navmesh` works the floor out around the pieces instead.
+
+- Its size is the collision of the model, from `layouts/solids.json`: run `tools/scenery.ps1 -Solids` after a theme file changed, before the
+  works. A model that the file does not name takes the bounds of its record; one that has none is told by a `NOTE`, and gets no box.
+- What people step over (24), what hangs 140 above their floor, and what has no collision cuts nothing.
+- `tools/navmesh.ps1 -Check` (inside) and `tools/scenery.ps1 -Cell Tamriel` (outside) refuse a piece that people would walk through, and boxes
+  that close a way or stand too near a door, a bed, a workbench or someone's post.
+
 ### Outside
 
 A piece whose `cell` is `Tamriel` stands outside, in the coordinates of the world. Its zone is `Courtyard` or `Skyline`; `Wilds`, all the rest, takes
@@ -124,8 +138,6 @@ no piece. What it becomes follows from its place:
 | Elsewhere | Persistent, in the persistent cell of the world |
 | `Skyline`, 128 units or more in some direction | Persistent and `Is Full LOD`, so that it is drawn at any distance. Never a light |
 
-- The game keeps the navigation meshes as they are: a piece in the way gets a box that cuts it (collision layer `L_NAVCUT`), with the same
-  enable parent. Its size comes from the bounds of the record, so a piece named by its model path gets none. On a way, name the record.
 - The plugin copies only the records of these cells, without their ground or navigation meshes. The audit (`ExteriorChecks`) refuses anything else.
 - The ground, its textures, the grass and the weather cannot follow a marker: no element can change them.
 - `tools/scenery.ps1 -Cell Tamriel` judges the result.

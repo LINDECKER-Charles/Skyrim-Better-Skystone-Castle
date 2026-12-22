@@ -50,9 +50,11 @@ sealed class PluginBuilder
     readonly Dictionary<string, FormKey> statics;
     readonly HashSet<FormKey> taken;
     readonly Lazy<Exterior> outside;
+    readonly Ways ways;
 
     /// <param name="zones">Tell what stands outside from what is seen from afar. The ones of <c>zones.json</c> by default.</param>
-    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null)
+    /// <param name="solids">The room that the pieces of the themes take. The ones of <c>solids.json</c> by default.</param>
+    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null)
     {
         this.mod = mod;
         this.keys = keys;
@@ -63,6 +65,7 @@ sealed class PluginBuilder
         owned = new();
         statics = new(StringComparer.OrdinalIgnoreCase);
         outside = new(() => new Exterior(zones ?? Layout.Zones(), masters));
+        ways = new(masters, key => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key), solids == null ? null : () => solids);
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
@@ -70,8 +73,8 @@ sealed class PluginBuilder
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
     {
-        (mod, masters, cells, taken, hidden, owned, statics, outside, allFree, tooPoor) =
-            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.allFree, main.tooPoor);
+        (mod, masters, cells, taken, hidden, owned, statics, outside, ways, allFree, tooPoor) =
+            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.ways, main.allFree, main.tooPoor);
         keys = scope;
     }
 
@@ -227,12 +230,22 @@ sealed class PluginBuilder
         var home = CellOf(keeping == Exterior.Keeping.Temporary ? Exterior.CastleCells[Exterior.GridOf(position)] : Exterior.PersistentCell);
         var placed = Place(home, keys[name], piece, position, rotation, scale, editorId, keeping != Exterior.Keeping.Temporary, disabled);
         if (keeping == Exterior.Keeping.Far) placed.MajorRecordFlagsRaw |= Exterior.FullLod;
-        outside.Value.Add(this, name, placed);
+        ways.AddOutside(this, name, placed);
         return placed;
     }
 
-    /// <summary>To call once everything outside is placed and follows its marker (<see cref="Exterior.CutWays"/>).</summary>
-    public int CutWaysOutside() => outside.Value.CutWays();
+    /// <summary>A piece of a theme that people walk around while it shows, when it stands on a floor of the castle (<see cref="Ways"/>). Those
+    /// placed outside are known already.</summary>
+    public void Bypass(Cell room, string name, PlacedObject piece)
+    {
+        if (room.FormKey != Exterior.PersistentCell && room.FormKey.ModKey != mod.ModKey) ways.Add(this, name, room, piece);
+    }
+
+    /// <summary>To call once everything is placed and follows its marker (<see cref="Ways.Cut"/>).</summary>
+    public (int Inside, int Outside) CutWays() => ways.Cut();
+
+    /// <inheritdoc cref="Ways.Unmeasured"/>
+    public IReadOnlyCollection<string> Unmeasured => ways.Unmeasured;
 
     /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="FormKeyStore.Fixed"/>).</param>
     public PlacedObject Place(Cell cell, FormKey key, FormKey piece, P3Float position, P3Float rotation, float scale = 1,

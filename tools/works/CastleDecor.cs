@@ -50,6 +50,9 @@ static class CastleDecor
         /// <summary>Also found in the rooms of this mod.</summary>
         public bool InOurRooms { get; init; }
 
+        /// <summary>Decoration outside only (<see cref="Exterior.World"/>).</summary>
+        public bool OutsideOnly { get; init; }
+
         public bool IsFixture => Key == Chandeliers;
 
         /// <param name="model">Lower case, under meshes.</param>
@@ -188,8 +191,11 @@ static class CastleDecor
         Except = ["soulgemholder"],
     };
 
-    /// <summary>The ten kinds, in the order of the former stands.</summary>
-    public static readonly Kind[] All = [CarpetKind, HeraldryKind, ChandelierKind, PaintingKind, TablewareKind, CandleKind, PotteryKind, PlantKind, BookKind, BottleKind];
+    /// The goddess of the fountain and the one of the hot spring. Inside, a statue is what its room is for.
+    static readonly Kind StatueKind = new("Statuary", @"clutter\statues\statuedibella") { OutsideOnly = true };
+
+    /// <summary>The kinds, in the order of the former stands, then the one that only the outside has.</summary>
+    public static readonly Kind[] All = [CarpetKind, HeraldryKind, ChandelierKind, PaintingKind, TablewareKind, CandleKind, PotteryKind, PlantKind, BookKind, BottleKind, StatueKind];
 
     public static Kind ByKey(string key) => All.FirstOrDefault(k => k.Key == key) ?? throw new InvalidOperationException($"there is no kind of decoration {key}");
 
@@ -374,7 +380,7 @@ static class CastleDecor
             var ordered = pieces.OrderBy(p => p.FormKey.ID).ToList();
             var found = new List<(IPlacedObjectGetter Placed, Kind Kind)>();
             foreach (var piece in ordered.Where(p => IsFree(p) && !taken(p.FormKey)).Concat((roomDecor ?? []).OrderBy(p => p.FormKey.ID)))
-                if (ModelOf(piece, cache) is { } model && Of(model) is { } kind) found.Add((piece, kind));
+                if (ModelOf(piece, cache) is { } model && Of(model) is { } kind && (!kind.OutsideOnly || cell == Exterior.World)) found.Add((piece, kind));
             var held = new HashSet<FormKey>();
             var result = found.Select(f => Classify(cell, f.Placed, f.Kind, GrowingIn(f.Placed, ordered, taken).Where(p => held.Add(p.FormKey)).ToList())).ToList();
             // After Classify: a piece left out still counts in the turns of its kind, so the copies of the others keep their bases.

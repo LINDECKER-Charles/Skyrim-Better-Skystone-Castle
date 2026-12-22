@@ -123,6 +123,15 @@ sealed class CastleDecorWriter
             // One that something else already shows or hides stays as it is.
             pieces.AddRange(classifier.Hand(name, own.Values.Where(IsFree).ToList()).Pieces.Select(p => new Placed(p, name, true)));
         }
+        // The outside too: a kind keeps the turns of the pieces inside.
+        var outside = Exterior.OwnReferences(castle).Where(p => p.Placement != null && zones[zones.Of(Exterior.World, p.Placement.Position)].Themed).ToList();
+        if (outside.Count > 0)
+        {
+            cells[Exterior.World] = plugin.OwnCell(Exterior.World);
+            pieces.AddRange(classifier.Castle(Exterior.World, outside, plugin.IsTaken).Pieces.Select(p => new Placed(p, Exterior.World, false)));
+            foreach (var light in outside.Where(p => IsFree(p) && !plugin.IsTaken(p.FormKey) && cache.TryResolve<ILightGetter>(p.Base.FormKey, out _)).OrderBy(p => p.FormKey.ID))
+                lamps.Add(new Lamp(light, Exterior.World, zones.Of(Exterior.World, light.Placement.Position)));
+        }
 
         Groups = pieces.Where(p => p.Piece.Group is { }).Select(p => p.Piece.Group.Value)
             .Concat(pieces.Where(p => p.Piece.Family >= 0).SelectMany(p => p.Piece.Kind.Variants.Select(v => new Group(p.Piece.Kind.Key, v.Key, p.Piece.Zone))))
