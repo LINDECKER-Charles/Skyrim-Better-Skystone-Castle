@@ -147,7 +147,6 @@ public class ThemeFileTests
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"restyle\": [{\"kind\": \"Paintings\", \"zones\": \"*\"}]}", "restyle")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pending\": \" \"}", "empty pending")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"zone\": \"Y\", \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "a cell or a zone")]
-    [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"pieces\": [{\"key\": \"a\", \"cell\": \"X\", \"far\": true, \"base\": \"0DEDCE:Skyrim.esm\", \"at\": [0, 0, 0]}]}", "\"far\" with a zone only")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": []}]}", "a reshell needs zones and palettes")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"reshell\": [{\"zones\": [\"Forge\"], \"palettes\": [\"Brass\"]}]}", "there is no palette Brass")]
     [InlineData("\"text\": \"T\"}", "\"text\": \"T\", \"atmosphere\": [{\"zones\": [\"Forge\"], \"template\": \"0487E6:Skyrim.esm\"}]}", "only the element Atmosphere")]

@@ -84,6 +84,9 @@ sealed class MiniThemeAudit
     public FormList Idle { get; }
     public FormList StartsOn { get; }
     public PlacedObject Selector { get; }
+    public PlacedObject Shells { get; }
+    public FormList ShellMarkers { get; }
+    public FormList ShellWitnesses { get; }
 
     public Theme Hunters { get; }
     public Theme Imperial { get; }
@@ -188,7 +191,48 @@ sealed class MiniThemeAudit
         Selector.EditorID = "BSC_ThemeSelectorRef";
         Selector.VirtualMachineAdapter = Scripts.Attach(ShowroomChecks.SelectorScript, Scripts.Of("Menu", menu));
 
+        Shells = Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new FormKey(Main.ModKey, ShellWriter.ReferenceId), "BSC_ThemeShellsRef");
+        ShellMarkers = MainList("BSC_ShellMarkers");
+        ShellWitnesses = MainList("BSC_ShellWitnesses");
+        Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey),
+            Scripts.Of("WhenAway", Castle.Builder.Global("glob:ShellWhenAway", "BSC_ShellWhenAway")));
+        // By its real writer, with a room that a theme fills with fog.
+        new AirWriter(Castle.Builder, _ => keepOverride, new ISkyrimModGetter[] { Castle.Plugins[0], Castle.Plugins[1] }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (Castle.Hall, MiniCastle.Here))
+            .Write([new("00Skystone", "Imperial", Court.Reference.FormKey, new(100, 5000, [90, 80, 70]), null)], new FormKey(Main.ModKey, AirWriter.QuestId));
         FillLists();
+    }
+
+    /// <summary>The air of the keep: the reference that wakes with it, its fog as built and the one of <see cref="Court"/>.</summary>
+    public PlacedObject KeepAir => Castle.Placed("BSC_Air_00Skystone");
+    public PlacedObject BuiltAir => Castle.Placed("BSC_Air_00Skystone_Bare");
+    public PlacedObject CourtAir => Castle.Placed("BSC_Air_00Skystone_Imperial");
+    public FormList KeepAirs => Main.FormLists.Single(l => l.EditorID == "BSC_Airs_00Skystone");
+
+    /// <summary>The floor of the throne room, that <see cref="HallRug"/> dresses again once <see cref="DressFloor"/> is called.</summary>
+    public sealed record Floor(PlacedObject Original, PlacedObject Twin, PlacedObject Marker, PlacedObject Copy, PlacedObject CopyMarker);
+
+    /// <summary>Adds the walls of a zone: two floors of Lazz's, their marker, and what an element shows instead.</summary>
+    public Floor DressFloor()
+    {
+        var stone = LazzStatic(0x000A53, "Architecture\\Floor01.nif");
+        var wood = new Static(ThemeId("Hunters", "stat:shell:Wood:000A53"), Release) { EditorID = "BSC_Wall_Hunters_Wood_Floor01", Model = new Model { File = "architecture\\floor01.nif" } };
+        Main.Statics.Add(wood);
+        var marker = FixtureMarker(CastleDecor.FixturePart.Shell, "ThroneRoom");
+        var original = Lazz(stone, Throne, marker);
+        var twin = Put(keepOverride, new FormKey(Main.ModKey, nextMain++), stone, Throne, persistent: true);
+        twin.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        var copyMarker = Put(Castle.Hall, ThemeId("Hunters", "marker:Shell:ThroneRoom"), PluginBuilder.Marker, MiniCastle.Here, "BSC_ThemeShell_Hunters_ThroneRoom", persistent: true, disabled: true);
+        var copy = Put(keepOverride, ThemeId("Hunters", $"reshell:HallRug:{original.FormKey}"), wood.FormKey, Throne, persistent: true);
+        copy.EnableParent = PluginBuilder.Follow(copyMarker.FormKey);
+        foreach (var (list, item) in new[] { (HallRug.Carries, copyMarker), (HallRug.Replaces, marker), (Markers, marker), (Markers, copyMarker), (Fixtures, marker), (StartsOn, marker), (ShellMarkers, marker), (ShellMarkers, copyMarker) })
+            list.Items.Add(item.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        foreach (var (name, witness) in new[] { ("Bare", twin), ("Hunters", copy) })
+        {
+            var one = MainList("BSC_ShellWitnesses_" + name);
+            Fill(one, witness.FormKey);
+            ShellWitnesses.Items.Add(one.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        }
+        return new(original, twin, marker, copy, copyMarker);
     }
 
     const uint ControllerId = CastleWorks.Themes.ControllerId;
