@@ -81,7 +81,7 @@ Copy-Item local.settings.example.json local.settings.json   # renseigner vos che
 - **Additional Hearthfire Dolls** ([Nexus 46930](https://www.nexusmods.com/skyrimspecialedition/mods/46930)): Kelretu (avec Ic0nic0de, sirjesto).
 - **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin et SirJesto (avec Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
 - **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
-- **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet.
+- **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet (?: d'après le nom du mod).
 - Chaque mod intégré par la suite est crédité ici et dans [`docs/mods/`](docs/mods/README.md).
 
 Signaler une faille en privé : voir [SECURITY.md](SECURITY.md).
