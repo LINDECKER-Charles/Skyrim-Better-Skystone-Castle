@@ -52,9 +52,11 @@ public class UniquePackerTests
         var result = UniquePacker.Fill([shields, guild, plain], [Arm("sword", 20, 80), Arm("shield", 50, 50, family: "shield"), Arm("thief", 20, 80, origin: "guild")]);
         Assert.Equal([("shield", "shields"), ("sword", "plain"), ("thief", "guild:w")], result.Placed.Select(p => (p.Item.Key, p.Bay)).Order());
         Assert.Empty(UniquePacker.Fill([shields], [Arm("sword", 20, 80)]).Left);
+        // Both ask for arms: those of the guild still go to the wall of the guild.
+        var arms = UniquePacker.Fill([plain with { Holds = ["arms"] }, guild with { Holds = ["arms"] }], [Arm("sword", 20, 80), Arm("thief", 20, 80, origin: "guild")]);
+        Assert.Equal([("sword", "plain"), ("thief", "guild:w")], arms.Placed.Select(p => (p.Item.Key, p.Bay)).Order());
     }
 
-    /// <summary>A few things spread over the walls: none is crammed while the next one is empty.</summary>
     /// <summary>A place that names an item is for it alone, even when something else could stand there.</summary>
     [Fact]
     public void A_place_keeps_what_it_names()
@@ -64,12 +66,23 @@ public class UniquePackerTests
         Assert.Equal([("first", "n"), ("second", "m")], result.Placed.Select(p => (p.Item.Key, p.Bay)).Order());
     }
 
+    /// <summary>A few things spread over the walls: none is crammed while the next one is empty.</summary>
     [Fact]
     public void Two_walls_share_what_there_is()
     {
         var result = UniquePacker.Fill([new("a", "wall", "men", [0, 0, 0], [256, 24, 140]), new("b", "wall", "men", [500, 0, 0], [256, 24, 140])], Enumerable.Range(0, 10).Select(i => Arm($"s{i}", 20, 80)).ToList());
         Assert.All(result.Placed.GroupBy(p => p.Bay), g => Assert.InRange(g.Count(), 4, 6));
         Assert.Equal(2, result.Placed.Select(p => p.Bay).Distinct().Count());
+    }
+
+    /// <summary>Small things fill the front of a case before its back, and the next case before that.</summary>
+    [Fact]
+    public void Cases_share_the_small_things()
+    {
+        var cases = Enumerable.Range(0, 4).Select(i => new Bay($"c{i}", "case", "men", [500 * i, 0, 80], [240, 45, 45])).ToList();
+        var result = UniquePacker.Fill(cases, Enumerable.Range(0, 24).Select(i => Small($"r{i}", 12)).ToList());
+        Assert.All(result.Placed.GroupBy(p => p.Bay), g => Assert.InRange(g.Count(), 3, 9));
+        Assert.Equal(4, result.Placed.Select(p => p.Bay).Distinct().Count());
     }
 
     [Fact]
