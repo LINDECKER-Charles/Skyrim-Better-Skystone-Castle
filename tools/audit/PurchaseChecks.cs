@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using CastleWorks;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -14,6 +15,12 @@ static class PurchaseChecks
     public static IScriptEntryGetter QuestScript(PluginSet plugins) =>
         plugins.Main.Quests.SingleOrDefault(q => q.EditorID == "BSC_WorksQuest")?.Script("BSC_Works") ?? throw new InvalidOperationException("no BSC_WorksQuest");
 
+    /// <summary>Every section for sale: the ones of the quest, and the ones added after the first saves, that BSC_LaterPurchases holds.</summary>
+    public static IReadOnlyList<FormKey> Sections(PluginSet plugins) => QuestScript(plugins).Many("Sections").Concat(Later(plugins)).ToList();
+
+    static IEnumerable<FormKey> Later(PluginSet plugins) =>
+        plugins.Main.FormLists.SingleOrDefault(l => l.EditorID == DeepArmoryWriter.LaterName)?.Items.Select(i => i.FormKey) ?? [];
+
     public static bool StartsDisabled(PluginSet plugins, FormKey key) => (plugins.Records[key].MajorRecordFlagsRaw & DisabledFlag) != 0;
 
     public static void Run(PluginSet plugins, Report report)
@@ -22,7 +29,7 @@ static class PurchaseChecks
         if (plugins.Main.Quests.Single(q => q.EditorID == "BSC_WorksQuest").FormKey.ID != plugins.Sources.LookedUp("BSC_Works")) report.Problem("the quest is not where BSC_Works looks for it");
 
         var elements = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.Script(ElementScript) != null).Select(r => r.FormKey);
-        var listed = new[] { "Sections", "Merchants" }.SelectMany(quest.Many).Concat(HouseholdChecks.Staff(plugins)).Concat(elements).ToList();
+        var listed = Sections(plugins).Concat(quest.Many("Merchants")).Concat(HouseholdChecks.Staff(plugins)).Concat(elements).ToList();
         var priced = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Price() > 0) == true).Select(r => r.FormKey).ToHashSet();
         if (listed.Distinct().Count() != listed.Count) report.Problem("a purchase is listed twice");
         if (!priced.SetEquals(listed)) report.Problem("the quest does not list every purchase");
