@@ -23,7 +23,7 @@ Model:
   File: RLG\globes\fishSnowGlobeClutter.nif
   AlternateTextures:
   - Name: bubbles
-    NewTexture: 000899:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
   - Name: plant04
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 1

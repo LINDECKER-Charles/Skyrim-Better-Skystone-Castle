@@ -28,6 +28,7 @@ The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 - [x] Sorting cart with 40 containers, each one showing what it holds
 - [x] One merchant per room, with a register that hands over the materials
 - [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
+- [x] Door of the wing set against the wall, alcoves of the old workshop walled up, fires lit, merchants' stock matched to their room, checked by the audit
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Look at the models of the Collection Hall, so that `tools/scenery` checks it too
 - [ ] Navmesh of the wing and of the showroom (Creation Kit)
@@ -44,6 +45,8 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [x] Rework the sections one by one: every room does something, the others are closed
 - [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
 - [x] Tie the inhabitants of the castle to the sections they live in
+- [x] Pages, guest keys and meal plates clicked through an invisible activator; the audit refuses a click box without a model
+- [ ] Test in game: prompt over each page, key and plate; entering the bath
 
 ### Household
 
@@ -52,10 +55,14 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Company Hall: 30 people for hire at a fixed price, strongbox and accounts
 - [x] Ten guest rooms: 30 guests who pay rent, buy food and drink, tip, leave gifts and walk around the castle
 - [x] Meals ordered from the chef and served at the table; baths, study, training, harvest, carriage, bounties, expeditions
+- [x] War council: the red flag at the war table sits the eight adventurers for four hours
+- [x] Guest register: current guest, terms and the three candidates of each room
+- [x] Service at the tables: server and a waitress (500 gold) who come over when the player sits down
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
 - [x] Navigation meshes of the four rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
+- [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters
 - [ ] Balance: prices, rents, sales, tips, chances of the expeditions
 
@@ -83,6 +90,8 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 First delivery, brought forward at the owner's request: the **Collection Hall** ([`mods/collections.md`](mods/collections.md)).
 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
+- [x] Skyshard Observatory behind the treasury: dark room, maps on floor and ceiling, lit while the player is inside
+- [ ] Test the observatory in game: lighting on entry and after a load inside, porch light, timing of the crystals
 - [x] Developer switch in the configuration menu: fill the whole hall
 - [x] One spot per collectible, placed by hand
 - [x] One chapel per collection, glass casts in place of the missing pieces

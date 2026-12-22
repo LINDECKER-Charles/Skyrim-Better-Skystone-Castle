@@ -1,0 +1,18 @@
+FormKey: 0210E7:BetterSkystoneCastle.esp
+EditorID: BSC_MenuCouncil
+Description:
+  TargetLanguage: English
+  Value: 'The adventurers sit around the war table. Hours left: %.0f.'
+Name:
+  TargetLanguage: English
+  Value: War Council
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Send them back
+- Text:
+    TargetLanguage: English
+    Value: Let them stay

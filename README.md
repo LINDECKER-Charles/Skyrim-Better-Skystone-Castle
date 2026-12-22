@@ -63,7 +63,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 |---|---|
 | `plugins/` | Our plugins as Spriggit text (source of truth) |
 | `scripts/Source/` | Papyrus sources |
-| `assets/` | Our own meshes and textures (later) |
+| `assets/` | Recipes of our own meshes and textures, built by `tools/containers` (never the built files) |
 | `tools/` | PowerShell: `setup-dev`, `build`, `sync`, `works`, `navmesh`, `scenery`, `test`, `check-repo`. .NET: `works` (generator), `navmesh`, `audit`, `scenery`, `tests` |
 | `docs/` | Architecture, SDK, workflow, roadmap, research, mods, permissions |
 | `work/` | Git-ignored workspace (MO2 junction target) |

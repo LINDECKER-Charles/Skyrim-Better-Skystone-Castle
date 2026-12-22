@@ -42,11 +42,14 @@ sealed class WorksComparison
     /// Reading and writing a plugin may turn -0 into 0.
     static readonly Regex MinusZero = new(@"-0(?![.,]\d)", RegexOptions.Compiled);
 
+    /// The game reads the name of a plugin in any case: a master list may spell it Hearthfires.esm where ours says HearthFires.esm.
+    static readonly Regex PluginName = new(@"(?<=\b[0-9A-F]{6}:)[\w .'-]+?\.es[mpl]\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
     static string Text(object record)
     {
         var builder = new StructuredStringBuilder();
         ((IPrintable)record).Print(builder, "");
-        return MinusZero.Replace(builder.ToString(), "0");
+        return PluginName.Replace(MinusZero.Replace(builder.ToString(), "0"), m => m.Value.ToLowerInvariant());
     }
 
     void CheckWhatExisted()

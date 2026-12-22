@@ -19,12 +19,32 @@ Function Use()
 	EndIf
 EndFunction
 
+; The player walked into it, a bath for one. Not a word when it cannot be done: they may step in and out many times.
+Function Enter()
+	If GetState() != "Ready"
+		Return
+	EndIf
+	GoToState("Busy")
+	If HasStaff() && ReadyAt <= Utility.GetCurrentGameTime() && Serve()
+		ReadyAt = Utility.GetCurrentGameTime() + RestHours / 24.0
+	EndIf
+	GoToState("Ready")
+EndFunction
+
 ; To be written by each service. False when nothing was done: the player can ask again at once.
 Bool Function Serve()
 	Return False
 EndFunction
 
 Bool Function IsStaffed()
+	If HasStaff()
+		Return True
+	EndIf
+	NobodyMessage.Show()
+	Return False
+EndFunction
+
+Bool Function HasStaff()
 	If !Workers
 		Return True
 	EndIf
@@ -32,7 +52,6 @@ Bool Function IsStaffed()
 	While Index > 0
 		Index -= 1
 		If !Workers[Index].IsOwned()
-			NobodyMessage.Show()
 			Return False
 		EndIf
 	EndWhile

@@ -17,8 +17,14 @@ static class Audit
         Check("purchases", PurchaseChecks.Run);
         Check("decorations", KindChecks.Run);
         Check("household", HouseholdChecks.Run);
+        Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);
         Check("locks", LockChecks.Run);
+        Check("boxes", BoxChecks.Run);
+        Check("fixtures", FixtureChecks.Run);
+        Check("vendors", VendorChecks.Run);
+        Check("Skyshard Observatory", SkyRoomChecks.Run);
+        Check("Skyshard maps", SkyMapChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

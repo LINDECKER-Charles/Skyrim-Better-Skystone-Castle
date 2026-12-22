@@ -1,5 +1,6 @@
 using CastleAudit;
 using CastleWorks;
+using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
@@ -9,6 +10,7 @@ namespace CastleTests;
 public class AuditTests
 {
     static readonly FormKey Nothing = FormKey.Factory("0ABCDE:BetterSkystoneCastle.esp");
+    static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
     readonly MiniCastle castle = new();
 
@@ -30,8 +32,8 @@ public class AuditTests
     [Fact]
     public void Two_records_with_one_name()
     {
-        castle.Bin.EditorID = "BSC_BinWeapons";
-        Finds("2 records are named BSC_BinWeapons");
+        castle.Bin.EditorID = "BSC_BinOneHanded";
+        Finds("2 records are named BSC_BinOneHanded");
     }
 
     [Fact]
@@ -223,10 +225,17 @@ public class AuditTests
     }
 
     [Fact]
-    public void A_plain_template_that_is_not_made_of_stone()
+    public void A_template_that_passes_for_a_cleared_shape()
     {
-        castle.Main.Statics.Single(s => s.EditorID == "BSC_PlainTemplate").Model.AlternateTextures[0].NewTexture.SetTo(castle.Glass.FormKey);
-        Finds("does not wear BSC_CastStone");
+        castle.Main.Statics.Single(s => s.EditorID == "BSC_PlainTemplate").Model.AlternateTextures[0].NewTexture.SetTo(castle.Clear.FormKey);
+        Finds("BSC_PlainTemplateRef wears the diffuse of BSC_CastClear");
+    }
+
+    [Fact]
+    public void Clear_without_a_diffuse()
+    {
+        castle.Clear.Diffuse = null;
+        Finds("BSC_CastClear has no diffuse");
     }
 
     [Fact]
@@ -234,13 +243,6 @@ public class AuditTests
     {
         castle.Main.Statics.Single(s => s.EditorID == "BSC_GlassTemplate").Model.AlternateTextures = null;
         Finds("wears no texture of ours");
-    }
-
-    [Fact]
-    public void Glass_that_would_be_taken_for_stone()
-    {
-        castle.Glass.Diffuse = "Stone.dds";
-        Finds("the glass would be made plain again");
     }
 
     [Fact]
@@ -274,6 +276,237 @@ public class AuditTests
         Finds("BSC_SKY_Shards, entry 0: ShardYard01 lights BSC_SKY_LitYard02");
     }
 
+    // ---- Skyshard Observatory
+
+    [Fact]
+    public void A_sky_room_box_that_the_player_points_at()
+    {
+        castle.SkyBox.CollisionLayer = 15;
+        Finds("is on collision layer 15, not 12: walking in would never light the room");
+    }
+
+    [Fact]
+    public void A_sky_room_box_without_a_layer_is_walked_into()
+    {
+        castle.SkyBox.CollisionLayer = null;
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void A_sky_room_without_a_box()
+    {
+        castle.SkyBox.Primitive = null;
+        Finds("has no box: nobody can walk into it");
+    }
+
+    [Fact]
+    public void A_box_that_its_script_does_not_know()
+    {
+        MiniCastle.Property<ScriptFloatProperty>(castle.SkyBox, "HalfWidth").Data = 400;
+        Finds("does not know the size of its box");
+    }
+
+    [Fact]
+    public void A_box_whose_script_takes_its_bounds_for_half_of_it()
+    {
+        var size = castle.SkyBox.Primitive.Bounds;
+        castle.SkyBox.Primitive.Bounds = new(size.X / 2, size.Y / 2, size.Z / 2);
+        Finds("does not know the size of its box");
+    }
+
+    [Fact]
+    public void A_box_above_the_heads_of_those_who_walk_in()
+    {
+        var at = castle.SkyBox.Placement.Position;
+        castle.SkyBox.Placement.Position = new(at.X, at.Y, at.Z + 400);
+        Finds("above the floor where the player arrives");
+    }
+
+    [Fact]
+    public void A_turned_box()
+    {
+        castle.SkyBox.Placement.Rotation = new(0, 0, 1.5707964f);
+        Finds("only knows an upright box");
+    }
+
+    [Fact]
+    public void A_sky_room_that_starts_lit()
+    {
+        castle.LitMarker.MajorRecordFlagsRaw &= ~0x800;
+        Finds("must be persistent and start disabled");
+    }
+
+    [Fact]
+    public void A_lit_marker_that_follows_something()
+    {
+        castle.LitMarker.EnableParent = PluginBuilder.Follow(castle.SkyMap.FormKey);
+        Finds("must be persistent and start disabled");
+    }
+
+    [Fact]
+    public void A_lit_marker_that_the_script_does_not_look_for()
+    {
+        var other = castle.AddSkyLight(0x00100E);
+        other.Base.SetTo(PluginBuilder.Marker);
+        other.EnableParent = null;
+        other.MajorRecordFlagsRaw = 0xC00;
+        MiniCastle.Give(castle.SkyBox, "LitMarker", other.FormKey);
+        Finds("BSC_SkyRoom.IsDark looks for another marker");
+    }
+
+    [Fact]
+    public void A_light_on_in_the_dark()
+    {
+        castle.SkyLight.EnableParent = null;
+        Finds("shines in the dark");
+    }
+
+    [Fact]
+    public void A_light_that_follows_the_marker_the_other_way()
+    {
+        castle.SkyLight.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey, opposite: true);
+        Finds("shines in the dark");
+    }
+
+    [Fact]
+    public void A_map_on_in_the_dark()
+    {
+        castle.SkyMap.EnableParent = null;
+        Finds("BSC_SkyMapFloor");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_light_with_shadows()
+    {
+        castle.Plugins[0].Lights.Single(l => l.EditorID == "BlueGlow").Flags |= Light.Flag.ShadowOmnidirectional;
+        Finds("casts shadows");
+    }
+
+    [Fact]
+    public void Too_many_lights_on_the_map()
+    {
+        for (uint id = 0x001020; id < 0x001024; id++) castle.AddSkyLight(id);
+        Finds("is reached by 5 lights, more than 4");
+    }
+
+    [Fact]
+    public void A_patch_that_lights_the_observatory_otherwise()
+    {
+        castle.ShardRoom.Lighting = new CellLighting { AmbientColor = System.Drawing.Color.White };
+        Finds("a patch lights");
+        Finds("otherwise than BetterSkystoneCastle.esp: the room would not start dark");
+    }
+
+    [Fact]
+    public void A_dim_crystal_shown_in_the_dark()
+    {
+        castle.ShardDim.EnableParent = null;
+        Finds("BSC_SKY_DimYard01");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_crystal_twin_that_follows_nothing()
+    {
+        castle.ShardTwin.EnableParent = null;
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("shows in the dark");
+    }
+
+    // ---- Skyshard maps
+
+    [Fact]
+    public void Lights_and_shards_of_different_lengths()
+    {
+        castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights").Items.RemoveAt(1);
+        Finds("BSC_SKY_Shards has 2 entries, BSC_SKY_Lights has 1");
+    }
+
+    [Fact]
+    public void More_shards_than_a_Papyrus_array_holds()
+    {
+        var shards = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Shards");
+        var lights = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights");
+        while (shards.Items.Count <= 128)
+        {
+            shards.Items.Add(shards.Items[0]);
+            lights.Items.Add(lights.Items[0]);
+        }
+        Finds("BSC_SKY_Shards has 129 entries: BSC_SkyshardMap lights 128 at most");
+    }
+
+    [Fact]
+    public void A_crystal_off_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(200, 0, 0);
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_over_the_edge_of_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 77, 0);
+        Finds("BSC_SKY_DimYard01");
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_floating_over_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 20);
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_without_its_twin()
+    {
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 10, 0);
+        Finds("BSC_SKY_DimYard01");
+        Finds("has no twin at its place on");
+        Finds("BSC_SkyMapCeiling");
+    }
+
+    [Fact]
+    public void A_twin_on_the_ceiling_in_the_place_of_the_floor()
+    {
+        // Straight above its crystal, not mirrored like the picture of the ceiling.
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 40, 0);
+        Finds("has no twin at its place on");
+        Finds("BSC_SkyMapCeiling");
+    }
+
+    [Fact]
+    public void A_twin_turned_otherwise()
+    {
+        castle.ShardTwin.Placement.Rotation = new(3.1415927f, 0, 0.5f);
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("is turned otherwise than its twin");
+    }
+
+    [Fact]
+    public void A_twin_that_does_not_follow_its_light()
+    {
+        castle.ShardTwin.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey);
+        Finds("it would not light up with its Skyshard");
+    }
+
+    [Fact]
+    public void A_shard_light_that_starts_shown()
+    {
+        castle.ShardLight.MajorRecordFlagsRaw &= ~0x800;
+        Finds("must be persistent, start hidden and follow nothing");
+    }
+
+    [Fact]
+    public void A_shard_light_away_from_the_maps()
+    {
+        castle.ShardRoom.Persistent.Remove(castle.ShardLight);
+        castle.Hall.Persistent.Add(castle.ShardLight);
+        Finds("BSC_SKY_LitYard01");
+        Finds("is not on a Skyshard map");
+    }
+
     // ---- Sorting
 
     [Fact]
@@ -303,7 +536,7 @@ public class AuditTests
     {
         var bins = MiniCastle.Property<ScriptObjectListProperty>(castle.SortChest, "RuleBins").Objects;
         (bins[0], bins[1]) = (bins[1], bins[0]);
-        Finds("Sword goes to BSC_BinMagicRef, not to BSC_BinWeaponsRef");
+        Finds("Sword goes to BSC_BinEnchantedWeaponsRef, not to BSC_BinOneHandedRef");
     }
 
     [Fact]
@@ -591,6 +824,76 @@ public class AuditTests
     }
 
     [Fact]
+    public void An_alias_that_takes_the_number_saves_know_for_someone_else()
+    {
+        castle.Household.Quest.Aliases[0].ID = 7;
+        Finds("alias Guest takes number 7, which saves know as Server");
+    }
+
+    [Fact]
+    public void An_alias_that_saves_know_under_another_number()
+    {
+        castle.Household.Quest.Aliases[0].Name = "Server";
+        Finds("alias Server is number 50, saves know it as number 7");
+    }
+
+    [Fact]
+    public void Two_aliases_of_the_household_with_one_number()
+    {
+        var twin = new QuestAlias { ID = 50, Name = "Twin", Flags = QuestAlias.Flag.Optional };
+        twin.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        castle.Household.Quest.Aliases.Add(twin);
+        Finds("two aliases of BSC_HouseholdQuest are number 50");
+    }
+
+    [Fact]
+    public void A_waitress_under_another_number_than_saves_know()
+    {
+        castle.Household.Waitress.ID = 2;
+        Finds("alias Waitress is number 2, saves know it as number 1");
+    }
+
+    [Fact]
+    public void An_alias_of_the_table_service_put_before_the_ones_saves_know()
+    {
+        var extra = new QuestAlias { ID = 0, Name = "Extra", Flags = QuestAlias.Flag.Optional };
+        extra.ForcedReference.SetTo(castle.Household.Cook.FormKey);
+        castle.Household.TableService.Aliases.Add(extra);
+        Finds("alias Extra takes number 0, which saves know as Server");
+    }
+
+    [Fact]
+    public void A_table_service_with_someone_who_cannot_be_hired()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Scripts.Single().Properties.OfType<ScriptObjectListProperty>().Single(p => p.Name == "Staff").Objects[0].Object
+            .SetTo(castle.Household.Kitchen.FormKey);
+        Finds("lists someone who cannot be hired");
+    }
+
+    [Fact]
+    public void A_waitress_who_is_nobody_for_hire()
+    {
+        castle.Household.Waitress.ForcedReference.SetTo(castle.Household.Guest.FormKey);
+        Finds("alias Waitress waits at the tables, and is nobody for hire");
+    }
+
+    [Fact]
+    public void Drinks_that_do_not_line_up_with_their_prices()
+    {
+        castle.Household.TableService.VirtualMachineAdapter.Aliases[0].Scripts[0].Properties.OfType<ScriptIntListProperty>().Single().Data.Add(5);
+        Finds("the lists of BSC_Waitress do not line up");
+    }
+
+    [Fact]
+    public void A_table_service_where_its_script_does_not_look()
+    {
+        var other = castle.Builder.Add(new Quest(castle.Builder.Key("quest:Elsewhere"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Elsewhere", VirtualMachineAdapter = new QuestAdapter() });
+        other.VirtualMachineAdapter.Scripts.Add(castle.Household.TableService.VirtualMachineAdapter.Scripts[0].DeepCopy());
+        Finds("BSC_Elsewhere");
+        Finds("is not where BSC_TableService looks for it");
+    }
+
+    [Fact]
     public void Someone_the_household_could_not_start_without()
     {
         castle.Household.Quest.Aliases[0].Flags = 0;
@@ -624,10 +927,52 @@ public class AuditTests
     [InlineData("BSC_MenuCook", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuRoom", "has 2 buttons, not 3")]
     [InlineData("BSC_MenuKitchen", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuRegister", "has 1 buttons, not 2")]
+    [InlineData("BSC_MenuWaitress", "has 3 buttons, not 4")]
+    [InlineData("BSC_MenuDrinks", "has 1 buttons, not 2")]
     public void A_menu_with_a_button_missing(string menu, string problem)
     {
         castle.Main.Messages.Single(m => m.EditorID == menu).MenuButtons.RemoveAt(0);
         Finds(problem);
+    }
+
+    [Theory]
+    [InlineData("RoomTitles")]
+    [InlineData("Names")]
+    [InlineData("Trades")]
+    [InlineData("GiftNames")]
+    public void A_guest_register_that_does_not_line_up_with_the_rooms(string list)
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, list).Data.Add("one too many");
+        Finds("the lists of the guest register do not line up with the guest rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_that_gives_a_guest_another_name()
+    {
+        MiniCastle.Property<ScriptStringListProperty>(castle.Household.Register, "Names").Data[0] = "Someone";
+        Finds("gives the name Someone to");
+    }
+
+    [Fact]
+    public void A_guest_register_whose_wings_leave_rooms_out()
+    {
+        MiniCastle.Property<ScriptIntListProperty>(castle.Household.Register, "WingStarts").Data[0] = 1;
+        Finds("the wings of the guest register do not split the rooms");
+    }
+
+    [Fact]
+    public void A_guest_register_of_another_household()
+    {
+        MiniCastle.Give(castle.Household.Register, "Household", castle.Household.Kitchen.FormKey);
+        Finds("reads the rooms of another household");
+    }
+
+    [Fact]
+    public void Two_guest_registers()
+    {
+        castle.Household.Kitchen.VirtualMachineAdapter = castle.Household.Register.VirtualMachineAdapter.DeepCopy();
+        Finds("2 guest registers, not one");
     }
 
     [Fact]
@@ -649,6 +994,50 @@ public class AuditTests
     {
         castle.Household.Plate.EnableParent = null;
         Finds("some plates are missing");
+    }
+
+    // ---- Beds
+
+    /// The waitress sleeps near the table of the household, where the cook may own beds.
+    void SleepNearTheTable()
+    {
+        var night = castle.Builder.Add(PackageFactory.Sleep(castle.Builder.Key("pack:Night"), "BSC_PackNight", PackageArea.Near(castle.Household.Table.FormKey, 300),
+            Schedule.Between(22, 6)));
+        castle.Household.Waitress.PackageData.Add(night.ToLink<IPackageGetter>());
+    }
+
+    void AddBed(string name, int places, float away = 0)
+    {
+        var bed = castle.Builder.Add(new Furniture(castle.Builder.Key("furn:" + name), SkyrimRelease.SkyrimSE) { EditorID = "BSC_" + name, Flags = (Furniture.Flag)0x80000000 });
+        bed.Markers = new(Enumerable.Range(0, places).Select(_ => new FurnitureMarker { Enabled = true }));
+        var at = castle.Household.Table.Placement!.Position;
+        castle.Builder.Place(castle.Hall, "bed:" + name, bed.FormKey, new(at.X + away, at.Y, at.Z), default).Owner.SetTo(castle.Household.Cook.Base.FormKey);
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_has_a_bed_of_their_own()
+    {
+        SleepNearTheTable();
+        AddBed("Bed", 1);
+        Assert.DoesNotContain(castle.Problems(), p => p.Contains("places of theirs to lie down"));
+    }
+
+    [Fact]
+    public void Someone_for_hire_who_sleeps_where_there_is_no_bed_of_theirs()
+    {
+        SleepNearTheTable();
+        AddBed("FarBed", 1, away: 400);
+        Finds("1 people for hire sleep near BSC_Table");
+        Finds("with 0 places of theirs to lie down");
+    }
+
+    [Fact]
+    public void Someone_for_hire_whose_only_furniture_is_a_seat()
+    {
+        SleepNearTheTable();
+        AddBed("Chair", 1);
+        castle.Main.Furniture.Single(f => f.EditorID == "BSC_Chair").Flags = (Furniture.Flag)0x40000000;
+        Finds("with 0 places of theirs to lie down");
     }
 
     // ---- VIP Quarters
@@ -781,12 +1170,210 @@ public class AuditTests
         Finds("VIP Quarters starts built");
     }
 
+    // ---- Boxes without a model
+
+    [Fact]
+    public void A_click_box_without_a_model()
+    {
+        castle.AddClickBox();
+        Finds("a click box without a model");
+    }
+
+    [Fact]
+    public void A_click_box_on_a_layer_the_crosshair_goes_through()
+    {
+        castle.AddClickBox().CollisionLayer = 12;
+        Finds("a click box on layer 12 (L_TRIGGER) cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_click_box_without_a_layer()
+    {
+        castle.AddClickBox().CollisionLayer = null;
+        Finds("a click box without a collision layer");
+    }
+
+    [Fact]
+    public void A_click_box_that_is_not_a_box()
+    {
+        castle.AddClickBox().Primitive.Type = PlacedPrimitive.TypeEnum.Sphere;
+        Finds("a click box of type Sphere");
+    }
+
+    [Fact]
+    public void A_named_activator_without_a_model_nor_a_box()
+    {
+        castle.AddClickBox().Primitive = null;
+        Finds("BSC_ClickCook has a name but neither a model nor a box");
+    }
+
+    [Fact]
+    public void A_box_clicked_through_its_script_alone()
+    {
+        var box = castle.AddClickBox();
+        castle.Main.Activators.Single(a => a.EditorID == "BSC_ClickCook").Name = null;
+        box.VirtualMachineAdapter = Scripts.Attach("BSC_Usable");
+        box.CollisionLayer = 12;
+        Finds("cannot be pointed at");
+    }
+
+    [Fact]
+    public void A_box_on_a_layer_that_is_not_in_the_masters()
+    {
+        castle.AddClickBox().CollisionLayer = 77;
+        Finds("layer 77 (no such layer)");
+    }
+
+    [Fact]
+    public void An_enter_trigger_without_a_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => { }));
+
+    [Fact]
+    public void An_enter_trigger_on_the_trigger_layer_is_sound() => Assert.Empty(ProblemsWithWater(water => water.CollisionLayer = 12));
+
+    [Fact]
+    public void An_enter_trigger_on_the_layer_of_click_boxes()
+    {
+        var problems = ProblemsWithWater(water => water.CollisionLayer = 15);
+        Assert.Contains(problems, p => p.Contains("an enter trigger on layer 15 (L_NONCOLLIDABLE): the player never enters it"));
+        Assert.Contains(problems, p => p.Contains("the crosshair stops on it"));
+    }
+
+    [Fact]
+    public void An_enter_trigger_with_a_name() =>
+        Assert.Contains(ProblemsWithWater(water => castle.Main.Activators.Single(a => a.EditorID == "BSC_Water").Name = "Water"), p => p.Contains("an enter trigger whose base has a name"));
+
+    /// No script of ours handles OnTriggerEnter yet: the real sources, and one more.
+    IReadOnlyList<string> ProblemsWithWater(Action<PlacedObject> change)
+    {
+        var folder = Directory.CreateTempSubdirectory("bsc-scripts-").FullName;
+        try
+        {
+            foreach (var file in Directory.GetFiles(Repository.Scripts, "*.psc")) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+            File.WriteAllText(Path.Combine(folder, "BSC_TestWater.psc"), "ScriptName BSC_TestWater Extends ObjectReference\r\nEvent OnTriggerEnter(ObjectReference akActionRef)\r\nEndEvent\r\n");
+            var water = castle.Builder.PlaceBox(castle.Hall, "box:water", castle.Builder.BoxActivator("water", "BSC_Water", null, null, new(100, 100, 50)), MiniCastle.Here, new(100, 100, 50), 0, BoxLayer.Enter);
+            water.CollisionLayer = null;
+            water.VirtualMachineAdapter = Scripts.Attach("BSC_TestWater");
+            change(water);
+            return castle.Problems(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    // ---- Fixtures
+
+    [Fact]
+    public void A_fixture_stands_on_its_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        Assert.Empty(castle.Problems());
+        Assert.Equal("BSC_Fixture", castle.Page.VirtualMachineAdapter.Scripts.Last().Name);
+    }
+
+    /// The keys of the guest rooms carry BSC_Fixture next to BSC_GuestRoom.
+    [Fact]
+    public void A_guest_room_brought_back_to_its_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Household.GuestRoom, "room:spot");
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void A_fixture_away_from_its_place()
+    {
+        var spot = castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        spot.Placement.Rotation = new(0, 0, MathF.PI / 2);
+        Finds("but BSC_Fixture moves it to");
+    }
+
+    [Fact]
+    public void A_fixture_without_a_place()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
+        castle.Page.LinkedReferences.Clear();
+        Finds("BSC_Fixture without a linked reference");
+    }
+
+    // ---- Vendors
+
+    [Fact]
+    public void A_list_of_exclusions_without_its_flag()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        Finds("its buy/sell list VendorItemsMisc only excludes");
+    }
+
+    [Fact]
+    public void A_list_of_exclusions_with_its_flag_trades_everything_else()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        Assert.Empty(castle.Problems());
+    }
+
+    [Fact]
+    public void An_item_of_the_stock_that_the_list_refuses()
+    {
+        castle.Stock.Items.Add(MiniCastle.Stocked(Rock, 2));
+        Finds("BSC_VendorArmory 010042:BetterSkystoneCastle.esp: Rock in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_leveled_list_of_another_trade()
+    {
+        var rocks = new LeveledItem(FormKey.Factory("000843:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemRocks", Entries = new() { MiniCastle.Entry(Rock) } };
+        var heaps = new LeveledItem(FormKey.Factory("000844:Skyrim.esm"), SkyrimRelease.SkyrimSE) { EditorID = "LItemHeaps", Entries = new() { MiniCastle.Entry(rocks.FormKey) } };
+        castle.Plugins[0].LeveledItems.Add(rocks);
+        castle.Plugins[0].LeveledItems.Add(heaps);
+        castle.Stock.Items.Add(MiniCastle.Stocked(heaps.FormKey, 1));
+        Finds("LItemHeaps in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsWeapons: Rock");
+    }
+
+    [Fact]
+    public void A_list_of_the_trade_with_a_stray_item_is_only_noted()
+    {
+        castle.Wares.Entries.Add(MiniCastle.Entry(Rock));
+        var report = Audit.Run(castle.Set(), MiniCastle.Sorted);
+        Assert.Empty(report.Problems);
+        Assert.Contains(report.Notes, n => n.Contains("never shown") && n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) fail VendorItemsWeapons: Rock"));
+        Assert.Contains(report.Notes, n => n.Contains("LItemSwords in BSC_StockArmory, 1 of 2 item(s) out of the trade of the Armory: Rock (Misc)"));
+    }
+
+    [Fact]
+    public void An_item_that_a_list_of_exclusions_names()
+    {
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        castle.Plugins[0].Weapons.Single(w => w.EditorID == "Sword").Keywords.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<IKeywordGetter>());
+        Finds("LItemSwords in BSC_StockArmory, 1 of 1 item(s) fail VendorItemsMisc (everything not in it): Sword");
+    }
+
+    /// Mirabeth buys everything but keys: her list lets anything through, and only her trade tells that weapons are not hers to sell.
+    [Fact]
+    public void Goods_of_another_trade_at_a_merchant_who_buys_everything()
+    {
+        castle.Vendor.EditorID = "BSC_VendorTreasury";
+        castle.Vendor.VendorBuySellList.SetTo(castle.ExclusionsList);
+        castle.Vendor.VendorValues.NotSellBuy = true;
+        Finds("BSC_VendorTreasury 010042:BetterSkystoneCastle.esp: LItemSwords in BSC_StockArmory, 1 of 1 item(s) out of the trade of the Treasury: Sword (OneHanded)");
+    }
+
+    [Fact]
+    public void A_merchant_of_no_room()
+    {
+        castle.Vendor.EditorID = "BSC_VendorStable";
+        Finds("a vendor of no room of the wing");
+    }
+
     [Fact]
     public void A_broken_check_does_not_hide_the_others()
     {
         castle.Main.Quests.Clear();
-        castle.Bin.EditorID = "BSC_BinWeapons";
+        castle.Bin.EditorID = "BSC_BinOneHanded";
         Finds("the check of the purchases stopped: no BSC_WorksQuest");
-        Finds("2 records are named BSC_BinWeapons");
+        Finds("2 records are named BSC_BinOneHanded");
     }
 }

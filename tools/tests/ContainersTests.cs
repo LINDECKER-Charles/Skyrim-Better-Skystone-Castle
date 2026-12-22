@@ -2,11 +2,12 @@ using System.Numerics;
 using CastleContainers;
 using CastleScenery;
 using nifly;
+using Vector2 = System.Numerics.Vector2;
 using Vector3 = System.Numerics.Vector3;
 
 namespace CastleTests;
 
-/// <summary>Builds containers from made-up models, and reads them back as the game would.</summary>
+/// <summary>Builds containers, flat faces, glows and textures from made-up models, and reads them back as the game would.</summary>
 public sealed class ContainersTests : IDisposable
 {
     readonly string folder = Directory.CreateTempSubdirectory("containers").FullName;
@@ -19,6 +20,7 @@ public sealed class ContainersTests : IDisposable
         meshes = new(files);
         WriteModel("table", ("top", new(-50, -20, 0), new(50, 20, 40)));
         WriteModel("rod", ("rod", new(-1, -30, -1), new(1, 10, 1)), ("BloodRod", new(-9, -9, -9), new(9, 9, 9)));
+        WriteTexture(@"textures\stone.dds", @"textures\stone_n.dds", @"textures\map.dds");
     }
 
     public void Dispose() => Directory.Delete(folder, true);
@@ -114,23 +116,253 @@ public sealed class ContainersTests : IDisposable
     public void Every_recipe_reads_well_and_someone_has_looked_at_its_model()
     {
         var reviews = Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"));
-        var recipes = Directory.GetFiles(Path.Combine(Repository.Tools, "..", "assets", "containers"), "*.json");
-        Assert.NotEmpty(recipes);
-        Assert.All(recipes, file =>
+        var recipes = Outputs.Of(Assets).ToList();
+        Assert.Contains(recipes, r => r.Built.StartsWith(@"meshes\BSC\Containers\"));
+        Assert.All(recipes.Where(r => Outputs.IsTexture(r.Built)), r => TextureRecipe.Load(r.Recipe));
+        Assert.All(recipes.Where(r => !Outputs.IsTexture(r.Built)), r =>
         {
-            Recipe.Load(file);
-            string model = GameFiles.ModelPath($@"bsc\containers\{Path.GetFileNameWithoutExtension(file)}.nif");
-            Assert.True(reviews[model] is { Mount: Mount.Stands, Front: "-Y" } or { Mount: Mount.Room }, $"{model} needs its line in models.json");
+            Recipe.Load(r.Recipe);
+            string model = r.Built.ToLowerInvariant();
+            var review = reviews[model];
+            Assert.True(review != null, $"{model} needs its line in models.json");
+            if (model.StartsWith(@"meshes\bsc\containers\")) Assert.True(review is { Mount: Mount.Stands, Front: "-Y" } or { Mount: Mount.Room }, $"{model}: a container stands with its front to -Y");
         });
     }
+
+    [Fact]
+    public void Each_folder_of_assets_is_built_at_its_place_in_Data()
+    {
+        foreach (var file in new[] { "containers/Box.json", "meshes/BSC/Seals/Seal.json", "textures/BSC/Clear.json", "meshes/Loose.json" })
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(folder, "assets", file)));
+            File.WriteAllText(Path.Combine(folder, "assets", file), "{}");
+        }
+        Assert.Equal(new[] { @"meshes\BSC\Containers\Box.nif", @"meshes\BSC\Seals\Seal.nif", @"meshes\Loose.nif", @"textures\BSC\Clear.dds" },
+            Outputs.Of(Path.Combine(folder, "assets")).Select(r => r.Built).OrderBy(b => b, StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void A_flat_faces_the_way_its_corners_turn_even_when_it_has_a_notch()
+    {
+        // Seen from -Y: a square with a notch cut into its top.
+        var flat = new Flat(new[] { P(0, 5, 0), P(40, 5, 0), P(40, 5, 40), P(25, 5, 40), P(20, 5, 20), P(15, 5, 40), P(0, 5, 40) }, "stone", DoubleSided: true);
+        using var nif = Read(Written(new(Flats: new[] { flat })));
+        var shape = Assert.Single(nif.GetShapes());
+        var corners = Corners(nif, shape);
+        Assert.Equal(5 * 3, corners.Count);
+        for (int i = 0; i < corners.Count; i += 3)
+            AssertNear(-Vector3.UnitY, Vector3.Normalize(Vector3.Cross(corners[i + 1] - corners[i], corners[i + 2] - corners[i])));
+        float area = 0;
+        for (int i = 0; i < corners.Count; i += 3) area += Vector3.Cross(corners[i + 1] - corners[i], corners[i + 2] - corners[i]).Length() / 2;
+        Assert.Equal(40 * 40 - 10 * 20 / 2f, area, 2);
+
+        var shader = Lighting(nif, shape);
+        Assert.True(shader.IsDoubleSided());
+        Assert.False(shader.HasVertexColors());
+        Assert.False(shape.HasVertexColors());
+        Assert.Equal(@"textures\stone.dds", nif.GetTexturePathByIndex(shape, 0));
+        Assert.Equal(@"textures\stone_n.dds", nif.GetTexturePathByIndex(shape, 1));
+        Assert.True(shape.HasTangents());
+    }
+
+    [Fact]
+    public void Nothing_collides_with_flats_and_glows()
+    {
+        var mesh = Written(new(Flats: new[] { new Flat(new[] { P(0, 0, 0), P(10, 0, 0), P(10, 0, 10) }, "stone") }, Glows: new[] { new Glow("map", new float[] { 20, 10 }) }));
+        Assert.Empty(mesh.Collision);
+        using var nif = Read(mesh);
+        var header = nif.GetHeader();
+        Assert.Empty(Enumerable.Range(0, (int)header.GetNumBlocks()).Select(i => header.GetBlockById((uint)i)).OfType<BSXFlags>());
+    }
+
+    [Fact]
+    public void The_texture_is_laid_upright_from_the_offset()
+    {
+        var flat = new Flat(new[] { P(0, 0, 0), P(128, 0, 0), P(128, 0, 64), P(0, 0, 64) }, "stone", Tile: 128, Offset: new[] { 0.25f, 0.5f });
+        using var nif = Read(Written(new(Flats: new[] { flat })));
+        var shape = nif.GetShapes()[0];
+        var (points, uvs) = (nif.GetVertsForShape(shape), nif.GetUvsForShape(shape));
+        for (int i = 0; i < points.Count; i++)
+        {
+            Assert.Equal(points[i].x / 128 + 0.25f, uvs[i].u, 3);
+            Assert.Equal(-points[i].z / 128 + 0.5f, uvs[i].v, 3);
+        }
+    }
+
+    [Theory]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0]], "texture": "stone" }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]] }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10], [0, 5, 10]], "texture": "stone" }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 10], [10, 0, 0], [0, 0, 10]], "texture": "stone" }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [20, 0, 0]], "texture": "stone" }] }""")]
+    [InlineData("""{ "glows": [{ "texture": "map", "size": [10] }] }""")]
+    [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "uv": [0, 0, 1] }] }""")]
+    [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "cutout": 300 }] }""")]
+    public void A_faulty_flat_or_glow_is_refused(string text)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, text);
+        Assert.ThrowsAny<Exception>(() => Recipe.Load(file));
+    }
+
+    [Fact]
+    public void A_texture_that_the_game_does_not_have_is_refused() =>
+        Assert.Throws<InvalidOperationException>(() => Written(new(Flats: new[] { new Flat(new[] { P(0, 0, 0), P(10, 0, 0), P(10, 0, 10) }, "nothing") })));
+
+    [Fact]
+    public void A_glow_shows_its_part_of_the_picture_unlit_and_from_both_sides()
+    {
+        using var nif = Read(Written(new(Glows: new[] { new Glow("map", new float[] { 100, 50 }, new[] { 0.1f, 0.2f, 0.9f, 0.7f }, 200, 1.5f) })));
+        var shape = Assert.Single(nif.GetShapes());
+        var header = nif.GetHeader();
+        var shader = Assert.IsType<BSEffectShaderProperty>(header.GetBlockById(header.GetBlockID(nif.GetShader(shape))));
+        Assert.True(shader.IsDoubleSided());
+        Assert.Equal(1u, shader.shaderFlags2 & 1); // it hides what is behind it
+        Assert.Equal(@"textures\map.dds", shader.sourceTexture.get());
+        Assert.Equal((1f, 1f, 1f, 1f), (shader.baseColor.r, shader.baseColor.g, shader.baseColor.b, shader.baseColor.a));
+        Assert.Equal(1.5f, shader.baseColorScale);
+        var alpha = nif.GetAlphaProperty(shape);
+        Assert.Equal(200, alpha.threshold);
+        Assert.Equal(0x200, alpha.flags & 0x201); // tested, not blended
+
+        var (points, uvs) = (nif.GetVertsForShape(shape), nif.GetUvsForShape(shape));
+        for (int i = 0; i < points.Count; i++)
+        {
+            Assert.Equal(0, points[i].z);
+            Assert.Equal(points[i].x < 0 ? 0.1f : 0.9f, uvs[i].u, 3); // kept on 16 bits
+            Assert.Equal(points[i].y > 0 ? 0.2f : 0.7f, uvs[i].v, 3);
+        }
+        AssertNear(new(-50, -25, 0), Solid.Bounds(Corners(nif, shape)).Low);
+        AssertNear(new(50, 25, 0), Solid.Bounds(Corners(nif, shape)).High);
+    }
+
+    [Fact]
+    public void A_texture_of_one_colour_reads_back_as_that_colour()
+    {
+        string file = Path.Combine(folder, "plain.dds");
+        new TextureRecipe(new[] { 8, 4 }, new[] { 255, 128, 0, 0 }).Write(file);
+        using var image = Pfim.Pfimage.FromFile(file);
+        Assert.Equal((8, 4), (image.Width, image.Height));
+        Assert.Equal(Pfim.ImageFormat.Rgba32, image.Format);
+        for (int y = 0; y < image.Height; y++)
+            for (int x = 0; x < image.Width; x++)
+            {
+                int at = y * image.Stride + x * 4;
+                Assert.Equal((0, 130, 255, 0), (image.Data[at], image.Data[at + 1], image.Data[at + 2], image.Data[at + 3])); // blue, green, red, alpha; green on six bits
+            }
+    }
+
+    [Fact]
+    public void The_clear_texture_hides_everything_it_is_laid_on()
+    {
+        var (recipe, built) = Outputs.Of(Assets).Single(r => r.Built == @"textures\BSC\Clear.dds");
+        string file = Path.Combine(folder, built);
+        TextureRecipe.Load(recipe).Write(file);
+        using var image = Pfim.Pfimage.FromFile(file);
+        Assert.Equal((4, 4), (image.Width, image.Height));
+        Assert.All(Enumerable.Range(0, 16), i => Assert.Equal(0, image.Data[i / 4 * image.Stride + i % 4 * 4 + 3]));
+    }
+
+    [Theory]
+    [InlineData("{ \"size\": [6, 4], \"colour\": [0, 0, 0, 0] }")]
+    [InlineData("{ \"size\": [4, 4], \"colour\": [0, 0, 0] }")]
+    [InlineData("{ \"size\": [4, 4], \"colour\": [0, 0, 0, 256] }")]
+    public void A_faulty_texture_recipe_is_refused(string text)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, text);
+        Assert.ThrowsAny<Exception>(() => TextureRecipe.Load(file));
+    }
+
+    /// The end of a column of the Collection Hall (SERuinsRmPartition01Endcap01) has a plinth that the walls it ends (SERuinsRmWall01,
+    /// SERuinsRmCorIn01) do not have: from |x| = 92 to the outline of the plinth, its back at y = 0 is open, and the room shows through.
+    [Fact]
+    public void The_endcap_seal_closes_the_back_of_the_plinth_without_showing_beyond_it()
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Seals", "EndcapSeal.json"));
+        foreach (var flat in recipe.Flats) WriteTexture(flat.ColourPath, flat.NormalsPath);
+        var mesh = Written(recipe);
+        Assert.Empty(mesh.Collision);
+        using var nif = Read(mesh);
+        var (back, returns) = (new List<Vector3>(), new List<Vector3>());
+        foreach (var triangle in nif.GetShapes().SelectMany(s => Corners(nif, s)).Chunk(3))
+        {
+            var facing = Vector3.Normalize(Vector3.Cross(triangle[1] - triangle[0], triangle[2] - triangle[0]));
+            if (Vector3.Distance(facing, -Vector3.UnitY) < 1e-3f) back.AddRange(triangle);
+            else if (triangle.All(p => MathF.Abs(p.X) is > 91 and < 92 && Vector3.Distance(facing, Vector3.UnitX * MathF.Sign(p.X)) < 1e-3f)) returns.AddRange(triangle);
+            else Assert.Fail($"a triangle of the seal faces {facing}, neither the chapels nor away from the wall");
+        }
+        Assert.All(back, p => Assert.InRange(p.Y, 0.01f, 0.25f)); // just inside the cap
+        Assert.All(back, p => Assert.True(MathF.Abs(p.X) <= Plinth(p.Z) + 0.01f, $"{p} sticks out of the plinth"));
+        Assert.All(returns, p => Assert.InRange(p.Y, -2.5f, 0.25f)); // inside the wall, but for the gap up to the seal
+        float seal = back.Max(p => p.Y);
+
+        for (float z = 0.5f; z < 72; z += 1)
+            foreach (float side in new[] { -1f, 1f })
+            {
+                for (float x = 92.25f; x < Plinth(z); x += 0.5f)
+                    Assert.True(Covered(back, side * x, z, p => p.X), $"the back of the plinth is open at x {side * x}, z {z}");
+                // Between the end of the wall at y = 0 and the seal, a glance along the wall would pass.
+                for (float y = 0.005f; y < seal; y += 0.01f)
+                    Assert.True(Covered(returns.Where(p => MathF.Sign(p.X) == side).ToList(), y, z, p => p.Y), $"the end of the wall is open at side {side}, y {y}, z {z}");
+            }
+    }
+
+    /// Half-width of the plinth at its back, measured on the model of the game; 92 above it, as the wall.
+    static float Plinth(float z) => z <= 60 ? 124 : z <= 64 ? 124 - (z - 60) : z <= 68 ? 108 : z <= 72 ? 108 - (z - 68) : 92;
+
+    /// Whether a triangle holds the point, seen along the axis that is left out.
+    static bool Covered(IReadOnlyList<Vector3> triangles, float across, float z, Func<Vector3, float> axis)
+    {
+        var p = new Vector2(across, z);
+        for (int i = 0; i < triangles.Count; i += 3)
+        {
+            var (a, b, c) = (new Vector2(axis(triangles[i]), triangles[i].Z), new Vector2(axis(triangles[i + 1]), triangles[i + 1].Z), new Vector2(axis(triangles[i + 2]), triangles[i + 2].Z));
+            float Side(Vector2 from, Vector2 to) => (to.X - from.X) * (p.Y - from.Y) - (to.Y - from.Y) * (p.X - from.X);
+            var (ab, bc, ca) = (Side(a, b), Side(b, c), Side(c, a));
+            if ((ab >= 0 && bc >= 0 && ca >= 0) || (ab <= 0 && bc <= 0 && ca <= 0)) return true;
+        }
+        return false;
+    }
+
+    static string Assets => Path.Combine(Repository.Tools, "..", "assets");
 
     (Vector3 Low, Vector3 High) Built(params Part[] parts) => Assembly.Build(new(parts), meshes).Boxes.Single();
 
     Mesh Written(Recipe recipe)
     {
-        string file = Path.Combine(folder, "built.nif");
-        new MeshWriter(files).Write("built", Assembly.Build(recipe, meshes), file);
-        return MeshReader.Read(File.ReadAllBytes(file));
+        new MeshWriter(files).Write("built", Assembly.Build(recipe, meshes), BuiltFile);
+        return MeshReader.Read(File.ReadAllBytes(BuiltFile));
+    }
+
+    string BuiltFile => Path.Combine(folder, "built.nif");
+
+    /// The model that was just written, as nifly reads it.
+    NifFile Read(Mesh _) => new(new vectoruchar(File.ReadAllBytes(BuiltFile)));
+
+    static float[] P(float x, float y, float z) => new[] { x, y, z };
+
+    /// Three corners per triangle, in their order.
+    static List<Vector3> Corners(NifFile nif, NiShape shape)
+    {
+        var (points, faces) = (nif.GetVertsForShape(shape), new vectorTriangle());
+        shape.GetTriangles(faces);
+        return faces.SelectMany(f => new[] { f.p1, f.p2, f.p3 }).Select(i => new Vector3(points[i].x, points[i].y, points[i].z)).ToList();
+    }
+
+    static BSLightingShaderProperty Lighting(NifFile nif, NiShape shape)
+    {
+        var header = nif.GetHeader();
+        return Assert.IsType<BSLightingShaderProperty>(header.GetBlockById(header.GetBlockID(nif.GetShader(shape))));
+    }
+
+    void WriteTexture(params string[] paths)
+    {
+        foreach (var path in paths)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(folder, path)));
+            File.WriteAllBytes(Path.Combine(folder, path), Array.Empty<byte>());
+        }
     }
 
     void WriteModel(string name, params (string Name, Vector3 Low, Vector3 High)[] shapes)

@@ -11,7 +11,9 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleTests;
 
 /// <summary>The smallest set of plugins that passes every check of the audit: a game with a few items, a castle with a cellar, our plugin with
-/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass, and two shards with their lights. A test breaks one thing and expects to see it reported.</summary>
+/// one section, one kind of decoration, a small household, two beds for followers, one sorting chest, a collection of one piece with the templates of its glass,
+/// the observatory with its two maps, one light, and two shards whose crystals rest on both maps, a page to click and a merchant of weapons.
+/// A test breaks one thing and expects to see it reported.</summary>
 sealed class MiniCastle
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
@@ -20,7 +22,7 @@ sealed class MiniCastle
     /// Far enough from the origin of the cell.
     public static readonly P3Float Here = new(8192, 8192, 0);
 
-    public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "Weapons"), ("MagicSword", "Magic"), ("Rock", "Misc") };
+    public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "OneHanded"), ("MagicSword", "EnchantedWeapons"), ("Rock", "Misc") };
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
     readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
@@ -50,6 +52,7 @@ sealed class MiniCastle
 
     public Quest Works { get; private set; }
     public MiniHousehold Household { get; private set; }
+    public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -65,14 +68,44 @@ sealed class MiniCastle
     public PlacedObject Piece { get; private set; }
     public PlacedObject Spot { get; private set; }
     public TextureSet Glass { get; private set; }
+    public TextureSet Clear { get; private set; }
     public PlacedObject PlainTemplate { get; private set; }
     public PlacedObject GlassTemplate { get; private set; }
+    public PlacedObject SkyBox { get; private set; }
+    public PlacedObject LitMarker { get; private set; }
+    public PlacedObject SkyMap { get; private set; }
+    public PlacedObject SkyCeiling { get; private set; }
+    public PlacedObject SkyLight { get; private set; }
+
+    /// The copy of the observatory that the patch places its crystals in.
+    public Cell ShardRoom { get; private set; }
+
+    /// First shard: the crystal its map lights, its twin on the ceiling, and the dim crystal under it with its own twin.
+    public PlacedObject ShardLight { get; private set; }
+    public PlacedObject ShardTwin { get; private set; }
+    public PlacedObject ShardDim { get; private set; }
+    public PlacedObject ShardDimTwin { get; private set; }
+
+    /// Invisible click trigger over a page.
+    public PlacedObject Page { get; private set; }
+
+    public Faction Vendor { get; private set; }
+    public Container Stock { get; private set; }
+
+    /// Leveled list of the stock, beside its gold: a sword.
+    public LeveledItem Wares { get; private set; }
+
+    /// What the merchant of weapons buys and sells, and what a general store does not.
+    public FormList WeaponsList { get; private set; }
+    public FormList ExclusionsList { get; private set; }
 
     public MiniCastle()
     {
         AddItems();
+        AddLayers();
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
+        game.Statics.Add(new Static(FormKey.Factory("000034:Skyrim.esm"), Release) { EditorID = "XMarkerHeading" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
         game.Packages.Add(new Package(PackageFactory.SleepTemplate, Release) { EditorID = "Sleep" });
         var keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
@@ -88,11 +121,15 @@ sealed class MiniCastle
         AddSorting();
         AddCollection();
         AddGlass();
+        AddSkyRoom();
         AddShards();
+        AddPage();
+        AddVendor();
     }
 
     /// <summary>What the audit finds in the plugins as they are now.</summary>
-    public IReadOnlyList<string> Problems() => Audit.Run(Set(), Sorted).Problems;
+    /// <param name="scripts">Papyrus sources, the real ones by default.</param>
+    public IReadOnlyList<string> Problems(string scripts = null) => Audit.Run(Set(scripts), Sorted).Problems;
 
     /// <summary>All the plugins, masters first.</summary>
     public IReadOnlyList<SkyrimMod> Plugins => new[] { game, castle, Main, Patch };
@@ -101,7 +138,8 @@ sealed class MiniCastle
 
     public Activator Base(string name) => Patch.Activators.Single(a => a.EditorID == name);
 
-    public PluginSet Set() => new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(Repository.Scripts));
+    public PluginSet Set(string scripts = null) =>
+        new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(scripts ?? Repository.Scripts));
 
     public static T Property<T>(IHaveVirtualMachineAdapter record, string name) where T : ScriptProperty =>
         record.VirtualMachineAdapter.Scripts.Single().Properties.OfType<T>().Single(p => p.Name == name);
@@ -126,8 +164,18 @@ sealed class MiniCastle
         game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });
         game.Keywords.Add(new Keyword(Id(game, 0x000807), Release) { EditorID = "Restores" });
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
-        game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord" });
+        game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });
         game.LeveledItems.Add(new LeveledItem(Id(game, 0x00080A), Release) { EditorID = "Trinkets" });
+    }
+
+    /// The layers of Skyrim.esm that boxes are checked against, with their index and FormID, and only the pairs that matter here.
+    void AddLayers()
+    {
+        var layers = new[] { (0x08876D, 12u, "L_TRIGGER"), (0x088770, 15u, "L_NONCOLLIDABLE"), (0x08877F, 30u, "L_CHARCONTROLLER"), (0x088789, 40u, "L_ITEMPICKER") }
+            .ToDictionary(l => l.Item3, l => new CollisionLayer(Id(game, (uint)l.Item1), Release) { EditorID = l.Item3, Name = l.Item3, Index = l.Item2, CollidesWith = new() });
+        foreach (var (layer, other) in new[] { ("L_TRIGGER", "L_CHARCONTROLLER"), ("L_NONCOLLIDABLE", "L_ITEMPICKER"), ("L_CHARCONTROLLER", "L_TRIGGER"), ("L_ITEMPICKER", "L_NONCOLLIDABLE") })
+            layers[layer].CollidesWith.Add(layers[other].ToLink<ICollisionLayerGetter>());
+        foreach (var layer in layers.Values) game.CollisionLayers.Add(layer);
     }
 
     static Cell AddCell(SkyrimMod mod, uint id, string name, Cell.Flag flags)
@@ -240,6 +288,7 @@ sealed class MiniCastle
         Stand.VirtualMachineAdapter = Scripts.Attach("BSC_DecorStand", Scripts.Of("Kind", Rugs.FormKey), Scripts.Of("ChangedMessage", Builder.Message("BSC_DecorChanged", "Done.")));
 
         Household = new MiniHousehold(Builder, Hall, Here, Id(game, 0x000809), Id(game, 0x00080A), Id(game, 0x000804), Section.FormKey);
+        Council = new MiniCouncil(Builder, Hall, Here, Household);
         Vips = new MiniVips(Builder, Hall, Here, Household.Quest.FormKey);
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
         Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }), Scripts.Of("Decors", new[] { Rugs.FormKey }),
@@ -254,9 +303,9 @@ sealed class MiniCastle
 
     void AddSorting()
     {
-        Bin = new Container(Id(Main, 0x010010), Release) { EditorID = "BSC_BinMagic" };
+        Bin = new Container(Id(Main, 0x010010), Release) { EditorID = "BSC_BinEnchantedWeapons" };
         Main.Containers.Add(Bin);
-        Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinWeapons" });
+        Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinOneHanded" });
         Main.Containers.Add(new Container(Id(Main, 0x010012), Release) { EditorID = "BSC_BinMisc" });
         var bins = Main.Containers.Select((bin, i) => Place(Main, Hall, 0x010020 + (uint)i, bin.EditorID + "Ref", bin.FormKey, true).FormKey).ToList();
 
@@ -316,6 +365,8 @@ sealed class MiniCastle
     {
         Glass = new TextureSet(Id(Main, 0x000821), Release) { EditorID = "BSC_Glass", Diffuse = "glass.dds" };
         Main.TextureSets.Add(Glass);
+        Clear = new TextureSet(Id(Main, 0x000826), Release) { EditorID = "BSC_CastClear", Diffuse = @"BSC\Clear.dds" };
+        Main.TextureSets.Add(Clear);
         PlainTemplate = Template(0x000822, "BSC_PlainTemplate", Main.TextureSets.Single(t => t.EditorID == "BSC_CastStone"));
         GlassTemplate = Template(0x000824, "BSC_GlassTemplate", Glass);
     }
@@ -329,20 +380,119 @@ sealed class MiniCastle
         return Place(Main, Hall, id + 1, name + "Ref", template.FormKey, true);
     }
 
-    /// Two shards out in the world, and the crystal that each one lights up on the map.
+    /// Two shards out in the world. Each one has four crystals in the observatory: lit and dim, on the floor and on the ceiling.
     void AddShards()
     {
         var yard = castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard");
-        var room = Patch.EnumerateMajorRecords<Cell>().Single();
+        var observatory = Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom");
+        ShardRoom = new Cell(observatory.FormKey, Release) { EditorID = observatory.EditorID, Flags = observatory.Flags };
+        var sub = new CellSubBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellSubBlock };
+        sub.Cells.Add(ShardRoom);
+        var block = new CellBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellBlock };
+        block.SubBlocks.Add(sub);
+        Patch.Cells.Records.Add(block);
+        var lit = Crystal(0x000812, "BSC_SKY_CrystalLit");
+        var dim = Crystal(0x000813, "BSC_SKY_CrystalDark");
         var shards = new FormList(Id(Patch, 0x000810), Release) { EditorID = "BSC_SKY_Shards" };
         var lights = new FormList(Id(Patch, 0x000811), Release) { EditorID = "BSC_SKY_Lights" };
         for (uint i = 1; i <= 2; i++)
         {
             shards.Items.Add(Place(castle, yard, 0x000920 + i, $"ShardYard0{i}", PluginBuilder.Marker, true).FormKey.ToLink<ISkyrimMajorRecordGetter>());
-            lights.Items.Add(Place(Patch, room, 0x000820 + i, $"BSC_SKY_LitYard0{i}", PluginBuilder.Marker, true).FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            var light = OnMaps(0x000820 + i, $"BSC_SKY_LitYard0{i}", lit, i * 30, 0, out var twin);
+            light.MajorRecordFlagsRaw |= Persistent | Disabled;
+            ShardRoom.Temporary.Remove(light);
+            ShardRoom.Persistent.Add(light);
+            twin.EnableParent = PluginBuilder.Follow(light.FormKey);
+            lights.Items.Add(light.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            var shade = OnMaps(0x000840 + 2 * i, $"BSC_SKY_DimYard0{i}", dim, i * 30, 20, out var shadeTwin);
+            shade.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+            shadeTwin.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+            if (i == 1) (ShardLight, ShardTwin, ShardDim, ShardDimTwin) = (light, twin, shade, shadeTwin);
         }
         Patch.FormLists.Add(shards);
         Patch.FormLists.Add(lights);
+    }
+
+    void AddPage()
+    {
+        game.Activators.Add(new Activator(PluginBuilder.ClickTrigger, Release)
+        {
+            EditorID = "WeaponRackCOAMidACTIVATORPlayerHouse", Model = new Model { File = @"Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif" }, ObjectBounds = PluginBuilder.Bounds(-15, 0, -20, 15, 16, 20),
+        });
+        var page = Builder.Activator("page", "BSC_PageCook", "Cook", "Read", PluginBuilder.ClickTrigger);
+        Page = Builder.Place(Hall, "box:page", page, Here, default, 0.68f);
+    }
+
+    /// <summary>Places a box without a model that the player would click, on the layer of the click boxes of the base game.</summary>
+    public PlacedObject AddClickBox()
+    {
+        var box = Builder.PlaceBox(Hall, "box:click", Builder.BoxActivator("click", "BSC_ClickCook", "Cook", "Read", new P3Float(10, 6, 14)), Here, new P3Float(10, 6, 14), 0, BoxLayer.Enter);
+        box.CollisionLayer = 15;
+        return box;
+    }
+
+    /// A merchant of weapons: the sword passes its list, the gold is its money.
+    void AddVendor()
+    {
+        var weapon = new Keyword(Id(game, 0x000840), Release) { EditorID = "VendorItemWeapon" };
+        game.Keywords.Add(weapon);
+        game.Keywords.Add(new Keyword(FormKey.Factory("0FF9FB:Skyrim.esm"), Release) { EditorID = "VendorNoSale" });
+        game.Keywords.Add(new Keyword(FormKey.Factory("0914EF:Skyrim.esm"), Release) { EditorID = "VendorItemKey" });
+        game.Weapons.Single(w => w.EditorID == "Sword").Keywords = new() { weapon.ToLink<IKeywordGetter>() };
+        WeaponsList = new FormList(Id(game, 0x000841), Release) { EditorID = "VendorItemsWeapons" };
+        WeaponsList.Items.Add(weapon.ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList = new FormList(FormKey.Factory("06CB48:Skyrim.esm"), Release) { EditorID = "VendorItemsMisc" };
+        ExclusionsList.Items.Add(FormKey.Factory("0FF9FB:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        ExclusionsList.Items.Add(FormKey.Factory("0914EF:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        game.FormLists.Add(WeaponsList);
+        game.FormLists.Add(ExclusionsList);
+        Wares = new LeveledItem(Id(game, 0x000842), Release) { EditorID = "LItemSwords", Entries = new() };
+        Wares.Entries.Add(Entry(Id(game, 0x000801)));
+        game.LeveledItems.Add(Wares);
+
+        Stock = new Container(Id(Main, 0x010040), Release) { EditorID = "BSC_StockArmory", Items = new() };
+        Stock.Items.Add(Stocked(Wares.FormKey, 1));
+        Stock.Items.Add(Stocked(Id(game, 0x00000F), 100));
+        Main.Containers.Add(Stock);
+        var chest = Place(Main, Hall, 0x010041, "BSC_StockArmoryRef", Stock.FormKey, true);
+        Vendor = new Faction(Id(Main, 0x010042), Release)
+        {
+            EditorID = "BSC_VendorArmory", Flags = Faction.FactionFlag.Vendor | Faction.FactionFlag.CanBeOwner, VendorValues = new VendorValues { EndHour = 24 },
+        };
+        Vendor.VendorBuySellList.SetTo(WeaponsList);
+        Vendor.MerchantContainer.SetTo(chest);
+        Main.Factions.Add(Vendor);
+    }
+
+    public static LeveledItemEntry Entry(FormKey item)
+    {
+        var entry = new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = 1 } };
+        entry.Data.Reference.SetTo(item);
+        return entry;
+    }
+
+    public static ContainerEntry Stocked(FormKey item, int count)
+    {
+        var entry = new ContainerEntry { Item = new ContainerItem { Count = count } };
+        entry.Item.Item.SetTo(item);
+        return entry;
+    }
+
+    Static Crystal(uint id, string name)
+    {
+        var crystal = new Static(Id(Patch, id), Release) { EditorID = name, Model = new Model { File = "crystal.nif" }, ObjectBounds = new ObjectBounds { First = new(-5, -5, 0), Second = new(5, 5, 10) } };
+        Patch.Statics.Add(crystal);
+        return crystal;
+    }
+
+    /// A crystal at x, y on the floor map, and its twin at the same place of the picture on the ceiling map.
+    PlacedObject OnMaps(uint id, string name, Static crystal, float x, float y, out PlacedObject twin)
+    {
+        var floor = Place(Patch, ShardRoom, id, name, crystal.FormKey, false);
+        floor.Placement.Position = new(SkyMap.Placement.Position.X + x, SkyMap.Placement.Position.Y + y, SkyMap.Placement.Position.Z);
+        twin = Place(Patch, ShardRoom, id + 0x100, name + "Sky", crystal.FormKey, false);
+        twin.Placement = new Placement { Position = new(SkyCeiling.Placement.Position.X + x, SkyCeiling.Placement.Position.Y - y, SkyCeiling.Placement.Position.Z), Rotation = SkyCeiling.Placement.Rotation };
+        return floor;
     }
 
     Activator Duck(uint id, string name, string script, FormKey item, FormKey vault)
@@ -353,5 +503,49 @@ sealed class MiniCastle
         };
         Patch.Activators.Add(activator);
         return activator;
+    }
+
+    // ---- The Skyshard Observatory: a box to walk into, the marker it turns on, a map and a light that follow it
+
+    void AddSkyRoom()
+    {
+        var room = AddCell(Main, 0x001000, "BSC_SkyshardRoom", Cell.Flag.IsInteriorCell);
+        var glow = new Light(Id(game, 0x000880), Release) { EditorID = "BlueGlow", Radius = 256 };
+        game.Lights.Add(glow);
+        var map = new Static(Id(Main, 0x001001), Release)
+        {
+            EditorID = "BSC_SkyMapPlane", Model = new Model { File = "map.nif" }, ObjectBounds = new ObjectBounds { First = new(-100, -100, 0), Second = new(100, 100, 1) },
+        };
+        Main.Statics.Add(map);
+        var box = new Activator(Id(Main, 0x001003), Release) { EditorID = "BSC_SkyRoomTrigger" };
+        Main.Activators.Add(box);
+        var sound = new SoundMarker(Id(Main, 0x001004), Release) { EditorID = "BSC_SkyRoomLightUp" };
+        Main.SoundMarkers.Add(sound);
+
+        LitMarker = Place(Main, room, 0x00100A, "BSC_SkyRoomLitMarker", PluginBuilder.Marker, true);
+        LitMarker.MajorRecordFlagsRaw |= Disabled;
+        SkyBox = Place(Main, room, 0x00100B, "BSC_SkyRoomTriggerRef", box.FormKey, false);
+        // Whole size, as Mutagen gives it: the script knows half of it.
+        SkyBox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(1000, 800, 600) };
+        SkyBox.CollisionLayer = 12;
+        SkyBox.VirtualMachineAdapter = Scripts.Attach("BSC_SkyRoom", Scripts.Of("LitMarker", LitMarker.FormKey), Scripts.Of("LightUpSound", sound.FormKey),
+            Scripts.Of("HalfWidth", 500f), Scripts.Of("HalfLength", 400f), Scripts.Of("HalfHeight", 300f));
+        SkyMap = Place(Main, room, 0x00100C, "BSC_SkyMapFloor", map.FormKey, false);
+        SkyMap.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        SkyCeiling = Place(Main, room, 0x00100F, "BSC_SkyMapCeiling", map.FormKey, false);
+        SkyCeiling.Placement = new Placement { Position = new(Here.X, Here.Y, Here.Z + 1000), Rotation = new(3.1415927f, 0, 0) };
+        SkyCeiling.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        SkyLight = Place(Main, room, 0x00100D, "BSC_SkyLight", glow.FormKey, false);
+        SkyLight.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        // The player arrives on the floor of the room, at the height of the middle of the box.
+        Connect(AddDoor(Main, Hall, 0x001005, "BSC_SkyRoomDoor"), AddDoor(Main, room, 0x001007, "BSC_SkyRoomDoorInside"));
+    }
+
+    /// <summary>One more light like the first one, in the observatory.</summary>
+    public PlacedObject AddSkyLight(uint id)
+    {
+        var light = Place(Main, Main.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "BSC_SkyshardRoom"), id, $"BSC_SkyLight{id:X}", SkyLight.Base.FormKey, false);
+        light.EnableParent = PluginBuilder.Follow(LitMarker.FormKey);
+        return light;
     }
 }

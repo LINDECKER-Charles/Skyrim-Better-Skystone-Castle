@@ -43,16 +43,21 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
-| `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift |
+| `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json`, `layouts/vip.json` | Pieces of the showroom and of the VIP Quarters |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `KindWriter`, `RoomWriter` | Records of the castle works |
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
+| `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
+| `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
 | `WorksComparison.cs` | Compares the plugin before and after: nothing but the works may change. The checks of the result are in `tools/audit` |
 | `formkeys.json` | FormID of every record, by name. Saves rely on it: never edit it, never delete it |
 
+**Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
+
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
-never given to another record.
+never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
+(`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.

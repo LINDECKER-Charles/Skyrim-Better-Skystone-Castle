@@ -30,9 +30,13 @@ Function Freeze(ObjectReference akExhibit) Global
 EndFunction
 
 ; BSC_Exhibits
+FormList Function Exhibits() Global
+	Return Game.GetFormFromFile(0x000863, PluginName()) as FormList
+EndFunction
+
 Function SignUp(ObjectReference akExhibit) Global
-	FormList Exhibits = Game.GetFormFromFile(0x000863, PluginName()) as FormList
-	If Exhibits && !Exhibits.HasForm(akExhibit)
-		Exhibits.AddForm(akExhibit)
+	FormList List = Exhibits()
+	If List && !List.HasForm(akExhibit)
+		List.AddForm(akExhibit)
 	EndIf
 EndFunction

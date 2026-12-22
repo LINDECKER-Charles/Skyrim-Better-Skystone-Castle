@@ -4,6 +4,10 @@ The **Skystone Crafting Wing** is a new area behind a door on the west wall of t
 holds the sorting cart; six rooms around it each have their stations, their containers and a merchant. It replaces the
 [old workshop](#the-old-workshop) of the armory.
 
+The **door** is a `WinterholdLDoor01`, the family of the castle's exit door, set with its back flat against the smooth wall of the armory, its foot on the baseboard.
+The fireplace of the hub burns three log fires (`FXfireWithEmbersLogs01`), as the hall of Skystone Castle does; the braziers of the forge burn inside their bowl.
+The gold claws on Hearthfire pedestals are gone from the hub and the treasury. Not tested in game.
+
 **Drop everything into the sorting cart and close it: each item goes to the container that keeps its kind.**
 
 Requires [SKSE64](mods/skse64.md). Not tested in game yet.
@@ -29,7 +33,15 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
-- **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists.
+- **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
+  smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
+  kitchen; gems, jewelry and household goods at the treasury. The treasurer buys everything but keys and what is not for sale.
+  The audit checks each list against its merchant's buy list and trade (`tools/audit/VendorChecks.cs`): an entry with nothing of either is
+  refused. Almost everything passes; a few items of the vanilla lists do not and never show (spell tomes of the blacksmith's special loot,
+  scrolls without the scroll keyword, some ingredients of the apothecary list).
+  On a save where a merchant was already hired, the stock chest keeps what it held until it restocks (`iDaysToRespawnVendor`, 2 days in
+  Skyrim.esm; load-order overrides not checked): judge the goods after that, or from the console `prid` on its `BSC_Stock<Room>Ref`, then
+  `resetinventory`. Not tested.
 
 ## The old workshop
 
@@ -38,10 +50,12 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
 - **Switched off**: forge, anvil, grindstone, smelter, tanning rack, wood chopping block, armor workbench, arcane enchanter,
   alchemy lab, their two lights, and the ingots, crate and sword around them. They are initially disabled, never deleted:
   clearing the flag in the Creation Kit brings a station back, once the decor in its place is moved.
-- **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side;
-  a statue in each alcove (mage, Nocturnal, Talos).
-- **Untouched**: every chest, strong box and satchel, with what the player stored in them, and the merchant Elyna. The sorting
-  cart does not look into those containers.
+- **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side.
+- **The three alcoves are walled up** (room `ArmoryWorkshop` of `tools/works/layouts/rooms.json`): closed wall tiles of the same
+  kit, a fireplace in the middle, the blue and red banners, posts and shields of the Dining Hall's north wall, sconces, and the
+  mage and Talos statues in front. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
+  removed pieces, never deleted: the stations, three chests, a strong box, two satchels, soul gems and an iron helmet.
+- **Untouched**: the merchant Elyna. The sorting cart does not look into the castle's containers.
 
 In a save where the armory was already visited, the game may keep the old stations visible. Not tested.
 

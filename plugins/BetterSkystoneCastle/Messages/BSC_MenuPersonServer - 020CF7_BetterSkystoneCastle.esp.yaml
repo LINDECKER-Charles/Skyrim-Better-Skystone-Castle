@@ -2,7 +2,7 @@ FormKey: 020CF7:BetterSkystoneCastle.esp
 EditorID: BSC_MenuPersonServer
 Description:
   TargetLanguage: English
-  Value: Lays the table of the Dining Hall and brings in what the chef cooked.
+  Value: Lays the table of the Dining Hall, brings in what the chef cooked, and takes my orders at the tables.
 Name:
   TargetLanguage: English
   Value: Server (Lielle Caria)

@@ -1,0 +1,9 @@
+FormKey: 001002:BetterSkystoneCastle.esp
+EditorID: BSC_SkyDome
+ObjectBounds:
+  First: -555, -602, -11
+  Second: 500, 612, 660
+Model:
+  File: Sky\SovngardeSky.nif
+MaxAngle: 90
+Unused: 0x000000

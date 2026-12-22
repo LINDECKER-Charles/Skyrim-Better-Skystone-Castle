@@ -1,8 +1,13 @@
 FormKey: 020D70:BetterSkystoneCastle.esp
 EditorID: BSC_PageDurgash
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
 Name:
   TargetLanguage: English
   Value: Berserker (Durgash gro-Khar)
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Read

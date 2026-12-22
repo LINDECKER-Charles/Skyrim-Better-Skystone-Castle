@@ -1,10 +1,10 @@
 FormKey: 000898:BetterSkystoneCastle.esp
 EditorID: BSC_CastClear
-Diffuse: dlc02\weapons\rieklingspears\transparent.dds
+Diffuse: BSC\Clear.dds
 NormalOrGloss: clutter\ivory01_n.dds
 EnvironmentMaskOrSubsurfaceTint: black.dds
 GlowOrDetailMap: black.dds
 Environment: cubemaps\shinydull_e.dds
-Multilayer: dlc02\weapons\rieklingspears\transparent.dds
+Multilayer: BSC\Clear.dds
 BacklightMaskOrSpecular: black.dds
 Flags: []

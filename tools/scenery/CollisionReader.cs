@@ -38,10 +38,12 @@ sealed class CollisionReader
         for (int i = 0, at = (int)header.BaseStream.Position; i < kinds.Length; at += sizes[i++]) starts[i] = at;
     }
 
-    public static IReadOnlyList<Vector3> Read(byte[] bytes, NifFile nif)
+    /// <returns>Corners, three per triangle, and the collision layer of each triangle.</returns>
+    public static (IReadOnlyList<Vector3> Corners, IReadOnlyList<int> Layers) Read(byte[] bytes, NifFile nif)
     {
         var reader = new CollisionReader(bytes);
         var found = new List<Vector3>();
+        var layers = new List<int>();
         for (uint i = 0; i < reader.kinds.Length; i++)
         {
             if (reader.kinds[i] != "bhkCollisionObject") continue;
@@ -51,7 +53,9 @@ sealed class CollisionReader
             int body = block.ReadInt32();
             if (body < 0 || owner < 0 || !reader.kinds[body].StartsWith("bhkRigidBody")) continue;
             var place = nif.GetHeader().GetBlockById((uint)owner) is NiAVObject item && nif.GetParentNode(item) != null ? MeshReader.Place(nif, item) : null;
-            foreach (var corner in reader.Body(body))
+            var corners = reader.Body(body).ToList();
+            layers.AddRange(Enumerable.Repeat(reader.Layer(body), corners.Count / 3));
+            foreach (var corner in corners)
             {
                 var p = corner * Scale;
                 if (place != null)
@@ -62,7 +66,15 @@ sealed class CollisionReader
                 found.Add(p);
             }
         }
-        return found;
+        return (found, layers);
+    }
+
+    /// Collision layer of a rigid body: the first byte of its filter, right after its shape.
+    int Layer(int id)
+    {
+        using var block = At(starts[id]);
+        block.ReadInt32(); // shape
+        return block.ReadByte();
     }
 
     /// Triangles of a rigid body, in Havok units. Only the kind that ends with a T has a place of its own.

@@ -15,6 +15,13 @@ sealed class MeshWriter
     /// Room in a shape for corners, and for faces: both are numbered on 16 bits.
     const int MostOfEach = 65000;
     const string CollisionName = "Collision";
+    /// Flags of the shaders, as the game names them.
+    const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
+    const uint ZBufferWrite = 1, DoubleSided = 1 << 4, EnvMapLightFade = 1 << 15;
+    /// The texture repeats both ways.
+    const uint WrapBoth = 3;
+    /// No blending; drawn where the alpha of the texture is above the threshold.
+    const ushort AlphaTestGreater = 4844;
     readonly GameFiles files;
 
     public MeshWriter(GameFiles files) => this.files = files;
@@ -23,8 +30,11 @@ sealed class MeshWriter
     {
         using var nif = new NifFile();
         nif.CreateNamedBSFadeNode(NiVersion.getSSE(), name);
-        using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
-        nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
+        if (assembly.Boxes.Count > 0)
+        {
+            using var flags = new BSXFlags { name = new NiStringRef("BSX"), integerData = FixedWithCollision };
+            nif.AssignExtraData(nif.GetRootNode(), (NiExtraData)flags.Clone());
+        }
         foreach (var (low, high) in assembly.Boxes) AddCollision(nif, low, high, assembly.Material);
         foreach (var sameModel in assembly.Placed.GroupBy(p => p.Part.File))
         {
@@ -36,6 +46,8 @@ sealed class MeshWriter
                 if (places.Count > 0) AddShapes(nif, source, shape, places);
             }
         }
+        foreach (var flat in assembly.Flats) AddFlat(nif, flat);
+        foreach (var glow in assembly.Glows) AddGlow(nif, glow);
         RemoveLeftovers(nif);
         Directory.CreateDirectory(Path.GetDirectoryName(file));
         if (nif.Save(file) != 0) throw new InvalidOperationException($"cannot write {file}");
@@ -106,6 +118,66 @@ sealed class MeshWriter
         nif.CalcTangentsForShape(copy);
         copy.UpdateBounds();
         nif.SetParentNode(copy, nif.GetRootNode());
+    }
+
+    /// <summary>A face lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.</summary>
+    void AddFlat(NifFile nif, Flat flat)
+    {
+        var shape = AddSurface(nif, "Flat", flat.Shape());
+        var header = nif.GetHeader();
+        var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
+        shader.SetShaderType(0);
+        shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
+        shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);
+        shader.emissiveColor = new nifly.Vector3(0, 0, 0);
+        shader.emissiveMultiple = 1;
+        shader.alpha = 1;
+        shader.glossiness = 80;
+        shader.specularColor = new nifly.Vector3(1, 1, 1);
+        shader.specularStrength = 1;
+        nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
+        nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
+        nif.CalcTangentsForShape(shape);
+    }
+
+    /// <summary>A picture drawn as it is, without light, from both sides: the effect shader of glows and spells.</summary>
+    void AddGlow(NifFile nif, Glow glow)
+    {
+        var shape = AddSurface(nif, "Glow", glow.Shape());
+        var header = nif.GetHeader();
+        using var shader = new BSEffectShaderProperty
+        {
+            shaderFlags1 = ZBufferTest, shaderFlags2 = ZBufferWrite | DoubleSided,
+            sourceTexture = new NiString(Texture(glow.PicturePath)), textureClampMode = WrapBoth,
+            baseColor = new Color4(1, 1, 1, 1), baseColorScale = glow.Brightness,
+            falloffStartAngle = 1, falloffStopAngle = 1, falloffStartOpacity = 1, falloffStopOpacity = 1,
+            uvOffset = new nifly.Vector2(0, 0), uvScale = new nifly.Vector2(1, 1),
+        };
+        header.ReplaceBlock(header.GetBlockID(nif.GetShader(shape)), shader.Clone());
+        if (glow.Cutout is { } cutout)
+        {
+            using var alpha = new NiAlphaProperty { flags = AlphaTestGreater, threshold = (byte)cutout };
+            shape.SetAlphaPropertyRef(Add(header, alpha));
+        }
+    }
+
+    string Texture(string path) => files.Has(path) ? path : throw new InvalidOperationException($"{path} is not a texture of the base game");
+
+    static NiShape AddSurface(NifFile nif, string kind, Surface surface)
+    {
+        var (corners, faces, uvs, normals) = (new vectorVector3(), new vectorTriangle(), new vectorVector2(), new vectorVector3());
+        foreach (var (c, uv) in surface.Corners.Zip(surface.TextureAt))
+        {
+            corners.Add(new nifly.Vector3(c.X, c.Y, c.Z));
+            normals.Add(new nifly.Vector3(surface.Normal.X, surface.Normal.Y, surface.Normal.Z));
+            uvs.Add(new nifly.Vector2(uv.X, uv.Y));
+        }
+        for (int i = 0; i < surface.Triangles.Length; i += 3)
+            faces.Add(new Triangle((ushort)surface.Triangles[i], (ushort)surface.Triangles[i + 1], (ushort)surface.Triangles[i + 2]));
+        var shape = nif.CreateShapeFromData($"{kind} {nif.GetShapes().Count}", corners, faces, uvs, normals);
+        if (nif.GetParentNode(shape) == null) nif.SetParentNode(shape, nif.GetRootNode());
+        shape.UpdateBounds();
+        return shape;
     }
 
     static nifly.Vector3 Moved(nifly.Vector3 p, Matrix4x4 place)

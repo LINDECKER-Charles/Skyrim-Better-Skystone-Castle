@@ -1,0 +1,28 @@
+FormKey: 0210E0:BetterSkystoneCastle.esp
+EditorID: BSC_MenuWaitress
+Description:
+  TargetLanguage: English
+  Value: >-
+    What can I bring you?
+
+
+    A meal is ordered from the chef, and served at the table half an hour later.
+Name:
+  TargetLanguage: English
+  Value: Waitress
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Order a meal
+- Text:
+    TargetLanguage: English
+    Value: Bring my plate
+- Text:
+    TargetLanguage: English
+    Value: Something to drink
+- Text:
+    TargetLanguage: English
+    Value: Leave

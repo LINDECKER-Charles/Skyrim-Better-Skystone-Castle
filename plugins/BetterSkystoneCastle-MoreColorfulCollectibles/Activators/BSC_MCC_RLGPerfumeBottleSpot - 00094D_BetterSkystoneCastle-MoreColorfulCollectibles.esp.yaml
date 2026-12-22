@@ -23,9 +23,9 @@ Model:
   File: RLG\alchemyjars\101PerfumeJar.nif
   AlternateTextures:
   - Name: Line002
-    NewTexture: 000899:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
   - Name: bubbles
-    NewTexture: 000899:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 2
   - Name: deathbell
     NewTexture: 000897:BetterSkystoneCastle.esp
@@ -40,7 +40,7 @@ Model:
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 6
   - Name: Line002
-    NewTexture: 000899:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 8
 ActivateTextOverride:
   TargetLanguage: English

@@ -9,8 +9,9 @@ sealed class GuestWriter
 {
     const string Hall = "CompanyHall";
 
-    /// Box over a plaque and its key, and its middle from the origin of the plaque.
-    static readonly P3Float PlaqueBox = new(12, 33, 30), PlaqueMiddle = new(7, 0, 0);
+    /// Click trigger over a plaque and its key, from the origin of the plaque: 12 x 21.8 x 30.2, its back against the plaque, turned to face the room (+X).
+    internal static readonly P3Float PlaqueTrigger = new(1, 0, 0), PlaqueTurn = new(0, 0, MathF.PI / 2);
+    internal const float PlaqueScale = 0.75f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
@@ -18,6 +19,7 @@ sealed class GuestWriter
     readonly PeopleWriter people;
     readonly IReadOnlyDictionary<string, FormKey> sections;
     readonly FormKey welcome;
+    readonly Layout.GuestRoom[] all = Layout.Read<Layout.GuestRoom[]>("guests");
 
     public GuestWriter(PluginBuilder plugin, RoomWriter rooms, NpcFactory npcs, PeopleWriter people, IReadOnlyDictionary<string, FormKey> sections)
     {
@@ -37,7 +39,6 @@ sealed class GuestWriter
 
     public void Write()
     {
-        var all = Layout.Read<Layout.GuestRoom[]>("guests");
         for (int i = 0; i < all.Length; i++) Write(all[i], i + 1);
         Console.WriteLine($"{Rooms.Count} guest rooms, {Guests.Count} guests");
     }
@@ -61,14 +62,33 @@ sealed class GuestWriter
         var plaque = rooms.Use(Hall, $"room:{number}");
         rooms.PlaceUse(Hall, plaque);
         var key = rooms.PlaceUse(Hall, rooms.Use(Hall, $"key:{number}"), persistent: true);
-        var activator = plugin.Activator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", null);
-        var control = plugin.PlaceBox(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueMiddle, PlaqueBox, 0, BoxLayer.Trigger, persistent: true);
+        var activator = plugin.Activator("room:" + room.Key, "BSC_GuestKey" + room.Key, $"Key: {room.Title}", "Read", PluginBuilder.ClickTrigger);
+        var control = plugin.Place(rooms.CellOf(Hall), "guestRoom:" + room.Key, activator, plaque.Position + PlaqueTrigger, PlaqueTurn, PlaqueScale, persistent: true);
         control.VirtualMachineAdapter = Scripts.Attach("BSC_GuestRoom",
             Scripts.Of("Quarters", sections[room.Section]), Scripts.Of("NoQuartersMessage", people.NoQuarters(room.Section)), Scripts.Of("Guests", guests),
             Scripts.Of("Rents", room.Guests.Select(g => g.Rent)), Scripts.Of("Spendings", room.Guests.Select(g => g.Spending)), Scripts.Of("Tips", room.Guests.Select(g => g.Tip)), Scripts.Of("Gifts", room.Guests.Select(g => FormKey.Factory(g.Gift))),
             Scripts.Of("GiftCounts", room.Guests.Select(g => g.GiftCount)), Scripts.Of("Menu", menu), Scripts.Of("LivingMessages", living), Scripts.Of("WelcomeMessage", welcome),
             Scripts.Of("HangingKey", key.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Guest" + room.Key, "BSC_Occupant" + room.Key)));
+        // Saves made before the click trigger keep the box where it stood, unturned.
+        plugin.Fix(rooms.CellOf(Hall), control, $"guestRoom:{room.Key}:spot");
         Rooms.Add(control.FormKey);
+    }
+
+    /// <summary>Register beside the boards: who stays in each room and what they bring in, or who asks for a free one. Its lists follow the rooms
+    /// in their order, then the guests of each room, as <see cref="Rooms"/> and the Guests of each room do.</summary>
+    /// <param name="household">Quest whose rooms it reads.</param>
+    public void WriteRegister(FormKey household)
+    {
+        var wings = all.Select((room, rank) => (room.Section, rank)).GroupBy(w => w.Section).Select(g => (Title: Catalog.Sections.Single(s => s.Key == g.Key).Title, Start: g.First().rank)).ToList();
+        var guests = all.SelectMany(r => r.Guests).ToList();
+        var menu = plugin.Message("BSC_MenuGuestRegister", "Which rooms?", "Guest Register", wings.Select(w => w.Title).Append("Leave").ToArray());
+
+        var book = rooms.Use(Hall, "register");
+        var activator = plugin.Activator("register", "BSC_GuestBook", "Guest Register", "Read", book.Object);
+        plugin.Place(rooms.CellOf(Hall), Hall, book, default, activator).VirtualMachineAdapter = Scripts.Attach("BSC_GuestRegister",
+            Scripts.Of("Household", household), Scripts.Of("Menu", menu), Scripts.Of("Wings", wings.Select(w => w.Title)), Scripts.Of("WingStarts", wings.Select(w => w.Start)),
+            Scripts.Of("RoomTitles", all.Select(r => r.Title)), Scripts.Of("Names", guests.Select(g => g.Name)), Scripts.Of("Trades", guests.Select(g => g.Trade)),
+            Scripts.Of("GiftNames", guests.Select(g => g.GiftName)));
     }
 
     static string Terms(Layout.Guest guest) =>

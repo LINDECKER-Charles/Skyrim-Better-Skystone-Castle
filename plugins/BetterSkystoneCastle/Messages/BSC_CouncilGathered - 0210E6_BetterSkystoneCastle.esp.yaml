@@ -1,0 +1,7 @@
+FormKey: 0210E6:BetterSkystoneCastle.esp
+EditorID: BSC_CouncilGathered
+Description:
+  TargetLanguage: English
+  Value: 'Adventurers called to the war table: %.0f. They sit around it for %.0f hours, or until I send them back with this flag.'
+INAM: 0x00000000
+DisplayTime: 2

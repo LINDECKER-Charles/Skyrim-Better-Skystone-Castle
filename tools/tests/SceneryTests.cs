@@ -4,7 +4,7 @@ using CastleScenery;
 namespace CastleTests;
 
 /// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
-public class SceneryTests
+public partial class SceneryTests
 {
     const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";
     /// Inner size of the room, and distance from its middle to its walls.
@@ -151,6 +151,15 @@ public class SceneryTests
         var boards = Fixed(new(-60, 330, 0), new(60, 340, Ceiling)) with { Id = "000002" };
         var before = room.Append(boards).Append(Fixed(new(-70, 330, 0), new(-60, Half, Ceiling))).Append(Fixed(new(60, 330, 0), new(70, Half, Ceiling))).ToList();
         Assert.Equal(problems, ReachCheck.Problems(before, stay ? before : before.Where(p => p != boards).ToList(), new[] { Door }).Distinct().Count());
+    }
+
+    /// Two leaves with a seam between them, against the wall at the end of a passage: aiming at the middle of the door meets the wall.
+    [Fact]
+    public void A_double_door_against_a_wall_is_within_reach()
+    {
+        var leaves = Solid.Box(new(-57, -1, 3), new(-3, 1, 184)).Concat(Solid.Box(new(3, -1, 3), new(57, 1, 184))).ToArray();
+        var door = new Piece("000001", "door", @"meshes\door.nif", new(Array.Empty<MeshPart>(), leaves), new(0, Half - 4, 0), Matrix4x4.Identity, 1, true, true, true);
+        Assert.Empty(Reach(door, Fixed(new(-90, 200, 0), new(-70, Half, Ceiling)), Fixed(new(70, 200, 0), new(90, Half, Ceiling))));
     }
 
     [Fact]

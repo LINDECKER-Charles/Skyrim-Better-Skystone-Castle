@@ -175,6 +175,73 @@ Persistent:
   Placement:
     Position: 1792.5, 8294, 70.8
     Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0210BA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_Underkeep_council
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 1700, 8353, 17
+- MutagenObjectType: PlacedObject
+  FormKey: 0210BB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_Underkeep_councilArrival
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 1290, 8353, -8
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0210E4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Council
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Arrival
+        Object: 0210BB:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Called
+        Object: 0210CF:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CalledMessage
+        Object: 0210E6:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Company
+        Objects:
+        - Name: ''
+          Object: 020D42:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D49:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D50:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D57:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D5E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D65:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D6E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020D77:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0210E7:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NobodyMessage
+        Object: 0210E5:BetterSkystoneCastle.esp
+  Base: 0210E3:BetterSkystoneCastle.esp
+  Scale: 3
+  Placement:
+    Position: 1830, 8410, 68
+    Rotation: 0, 0, 0.7853982
 - MutagenObjectType: PlacedNpc
   FormKey: 6D8528:SkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -1139,7 +1206,7 @@ Temporary:
   Primitive:
     Bounds: 90, 70, 60
     Color: '#00CC4C33'
-    Unknown: 0.25
+    Unknown: 0.15
     Type: Box
   CollisionLayer: 49
   Placement:

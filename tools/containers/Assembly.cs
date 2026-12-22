@@ -3,16 +3,17 @@ using CastleScenery;
 
 namespace CastleContainers;
 
-/// <summary>The pieces of a recipe, each at its place.</summary>
+/// <summary>The pieces of a recipe, each at its place, with its flat faces and glows.</summary>
 /// <param name="Placed">Part, and what takes its model to its place.</param>
 /// <param name="Boxes">Collision, as two opposite corners.</param>
-sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IReadOnlyList<(Vector3 Low, Vector3 High)> Boxes, Material Material)
+sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IReadOnlyList<(Vector3 Low, Vector3 High)> Boxes, Material Material,
+    IReadOnlyList<Flat> Flats, IReadOnlyList<Glow> Glows)
 {
     public static Assembly Build(Recipe recipe, MeshReader meshes)
     {
         var placed = new List<(Part, Matrix4x4)>();
         var below = new List<IReadOnlyList<Vector3>>();
-        foreach (var part in recipe.Parts)
+        foreach (var part in recipe.Parts ?? [])
         {
             var body = Body(part, meshes);
             var turn = part.Pose * Matrix4x4.CreateScale(part.Scale);
@@ -23,8 +24,9 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
             placed.Add((part, turn * Matrix4x4.CreateTranslation(move)));
             below.Add(turned.Select(p => p + move).ToList());
         }
-        var boxes = recipe.Collision?.Select(b => (new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]))).ToList();
-        return new(placed, boxes ?? new() { Solid.Bounds(below.SelectMany(p => p)) }, recipe.Material);
+        var boxes = recipe.Collision?.Select(b => (new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]))).ToList()
+            ?? (below.Count == 0 ? [] : [Solid.Bounds(below.SelectMany(p => p))]);
+        return new(placed, boxes, recipe.Material, recipe.Flats ?? [], recipe.Glows ?? []);
     }
 
     static IReadOnlyList<Vector3> Body(Part part, MeshReader meshes)

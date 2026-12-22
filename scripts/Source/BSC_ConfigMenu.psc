@@ -51,7 +51,7 @@ Event OnPageReset(String a_page)
 		ShowProgress(BSC_Works.Get())
 	ElseIf a_page == StaffPage
 		SetCursorFillMode(TOP_TO_BOTTOM)
-		StaffBackOption = List("People for hire", BSC_Works.Get().Household.Staff)
+		StaffBackOption = ListStaff()
 	ElseIf a_page == VipPage
 		SetCursorFillMode(TOP_TO_BOTTOM)
 		ShowBeds(BSC_Works.Get().Vips)
@@ -107,7 +107,7 @@ Event OnOptionSelect(Int a_option)
 	ElseIf a_option == DecorsBackOption
 		TakeBack("decoration", BSC_Works.Get().Decors)
 	ElseIf a_option == StaffBackOption
-		TakeBack("contract", BSC_Works.Get().Household.Staff)
+		TakeBackStaff()
 	ElseIf BedOptions.Find(a_option) >= 0
 		EndStay(BedOptions.Find(a_option))
 	Else
@@ -178,14 +178,32 @@ EndFunction
 ; Returns the option that takes the whole list back.
 Int Function List(String asHeader, BSC_Purchase[] akPurchases)
 	AddHeaderOption(asHeader)
+	AddPurchases(akPurchases)
+	Return AddTextOption("Take all back", "")
+EndFunction
+
+; A save made before the service at the tables keeps the staff it had then: the waitress is only known to the service.
+Int Function ListStaff()
+	AddHeaderOption("People for hire")
+	AddPurchases(BSC_Works.Get().Household.Staff)
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		AddPurchases(Service.Staff)
+	EndIf
+	Return AddTextOption("Take all back", "")
+EndFunction
+
+; Each purchase once: the server is in both lists.
+Function AddPurchases(BSC_Purchase[] akPurchases)
 	Int Index = 0
 	While Index < akPurchases.Length
-		Listed[ListedCount] = akPurchases[Index]
-		ListedOptions[ListedCount] = AddToggleOption(akPurchases[Index].Title, akPurchases[Index].IsOwned())
-		ListedCount += 1
+		If Listed.Find(akPurchases[Index]) < 0
+			Listed[ListedCount] = akPurchases[Index]
+			ListedOptions[ListedCount] = AddToggleOption(akPurchases[Index].Title, akPurchases[Index].IsOwned())
+			ListedCount += 1
+		EndIf
 		Index += 1
 	EndWhile
-	Return AddTextOption("Take all back", "")
 EndFunction
 
 Function ShowBeds(BSC_VipQuarters akVips)
@@ -235,6 +253,20 @@ Function TakeBack(String asKind, BSC_Purchase[] akPurchases)
 	If ShowMessage("Take back every " + asKind + "? The gold spent is not refunded.")
 		BSC_Works Works = BSC_Works.Get()
 		Works.SetOwned(akPurchases, False)
+		Works.ApplySoon()
+		ForcePageReset()
+	EndIf
+EndFunction
+
+; Same as the page: the people of the household, and those only the service at the tables knows.
+Function TakeBackStaff()
+	If ShowMessage("Take back every contract? The gold spent is not refunded.")
+		BSC_Works Works = BSC_Works.Get()
+		Works.SetOwned(Works.Household.Staff, False)
+		BSC_TableService Service = BSC_TableService.Get()
+		If Service
+			Works.SetOwned(Service.Staff, False)
+		EndIf
 		Works.ApplySoon()
 		ForcePageReset()
 	EndIf

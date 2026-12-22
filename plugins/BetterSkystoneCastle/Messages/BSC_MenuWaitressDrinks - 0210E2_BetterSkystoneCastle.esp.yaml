@@ -1,0 +1,30 @@
+FormKey: 0210E2:BetterSkystoneCastle.esp
+EditorID: BSC_MenuWaitressDrinks
+Description:
+  TargetLanguage: English
+  Value: What will it be?
+Name:
+  TargetLanguage: English
+  Value: Waitress
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Ale (10 gold)
+- Text:
+    TargetLanguage: English
+    Value: Nord Mead (10 gold)
+- Text:
+    TargetLanguage: English
+    Value: Wine (14 gold)
+- Text:
+    TargetLanguage: English
+    Value: Alto Wine (24 gold)
+- Text:
+    TargetLanguage: English
+    Value: Sweet Roll (4 gold)
+- Text:
+    TargetLanguage: English
+    Value: Leave

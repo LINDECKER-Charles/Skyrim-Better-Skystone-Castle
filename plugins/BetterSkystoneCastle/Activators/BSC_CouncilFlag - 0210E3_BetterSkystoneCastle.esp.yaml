@@ -1,0 +1,13 @@
+FormKey: 0210E3:BetterSkystoneCastle.esp
+EditorID: BSC_CouncilFlag
+ObjectBounds:
+  First: -1, -1, 0
+  Second: 5, 1, 7
+Name:
+  TargetLanguage: English
+  Value: War Council
+Model:
+  File: Clutter\CivilWar\CWMapFlagFortRed01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Call

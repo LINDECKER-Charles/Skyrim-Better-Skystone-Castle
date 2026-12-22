@@ -34,5 +34,8 @@ Items:
 - Item:
     Item: 0A297A:Skyrim.esm
     Count: 1
+- Item:
+    Item: 105242:Skyrim.esm
+    Count: 2
 Flags:
 - Respawns

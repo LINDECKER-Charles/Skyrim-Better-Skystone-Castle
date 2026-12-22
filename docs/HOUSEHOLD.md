@@ -15,6 +15,7 @@ to hire. **The price is paid once: nobody asks for wages.** Activate the page ag
 | Captain of the Guard | 1,500 | Trains the player in the yard of the Guard House |
 | Envoy | 800 | Settles bounties at the Gatehouse |
 | Chef, server | 1,000, 500 | Cook what the player orders, and serve it in the Dining Hall. Both are needed |
+| Waitress | 500 | Waits at the tables of the Dining Hall with the server: [service at the tables](#service-at-the-tables) |
 | Bard | 750 | Plays in the Dining Hall. Rents are 25 percent higher |
 | Librarian, court wizard | 800, 1,000 | Sell books and magic. The librarian also helps to study |
 | Blacksmith, canteen keeper | 1,000, 500 | Sell their goods |
@@ -24,7 +25,20 @@ to hire. **The price is paid once: nobody asks for wages.** Activate the page ag
 | 8 adventurers | 1,000 to 2,500 | Follow the player when asked, or go on expeditions |
 
 Someone who works in a section can only be hired once it is built. The Stair Guard needs the Private Chambers: the stairs lead there. The adventurers sit in the Company Hall as soon as it is built, and
-only move in once hired. Six of them already lived in Skystone Castle; Durgash gro-Khar and Stands-In-Rime are new.
+only move in once hired. Six of them already lived in Skystone Castle; Durgash gro-Khar and Stands-In-Rime are new, and so is the waitress, Elise Duvant.
+
+## Service at the tables
+
+Besides the order book of the kitchen, the player can order at the table. From 7 to 23, the server (Lielle Caria) and the waitress walk between the tables of
+the Dining Hall once they are hired: the server at the long table, where the castle gave her serving spots, the waitress at the round tables. When the player sits down there, one of them comes over: the waitress, or the server when there is no waitress.
+Talking to either of them opens a menu instead of a conversation:
+
+- **Order a meal**: the order book of the chef opens, with its dishes, prices and limits. A meal still takes a chef and a server.
+- **Bring my plate**: while a meal is on the table, eat it wherever the player sits.
+- **Something to drink**: ale, Nord mead, wine, Alto wine or a sweet roll, at twice what the game says they are worth.
+
+Any choice sends her back to the tables, and so does getting up or leaving the hall; an hour later she stops waiting anyway. When a meal is laid while the
+player still sits there, she comes back to bring the plate. The waitress sleeps in the Gatehouse once it is built: the six beds of the Underkeep are taken.
 
 ## Guests
 
@@ -39,6 +53,12 @@ Staying is not free. The guests are the ones who bring gold in, and each of them
   When the chef has a [meal](#what-each-room-does) served, each guest also pays for their plate the full amount.
 - **A tip**, on some days more than on others: anything from nothing to the amount below. Some never leave one.
 - **A gift**, every day, on the **sideboard of gifts** of the Company Hall, on the other side of the stairs from the accounts.
+
+The **guest register**, on the small table at the west end of the hiring boards, lists the rooms of one wing at a time: the guest who
+stays in each room, their trade, rent, food and drink, largest tip and gift, or the three people who ask for a room that is free, with their
+terms. The amounts are the ones of today: the bard raises the rents, and food and drink only count the sellers who are hired. A room amount
+that the household rounds is marked *about*. The last lines give the totals of all the rooms per day, as the accounts count them. A long
+wing goes on in a second box. The register only reads: the accounts on the desk are still the ones that settle the days gone by.
 
 In gold per day: rent, food and drink, largest tip.
 
@@ -89,10 +109,11 @@ The people of the castle cannot have one: they have a bed already.
 | Room | Service | Who | Price and limits |
 |---|---|---|---|
 | Kitchen and Dining Hall | Order one of eight dishes. It is on the table half an hour later, for three hours. Eating at the plate of the player gives a bonus for eight hours of the game. The guests pay for theirs | Chef, server | 40 to 150 gold, one order every eight hours |
-| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured | | Free, once a day |
+| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel, or just walk into the water ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready | | Free, once a day |
 | Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
 | Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
+| War room of the Underkeep | [Call the adventurers](#war-council) to sit around the war table | Adventurers | Free |
 | Garden | A basket of one of six kinds of produce | Gardener | Free, once a day |
 | Stables | Travel to one of nine holds | Stable hand | 50 gold |
 | Gatehouse | Settle the bounty of any hold | Envoy | The bounty and 100 gold |
@@ -113,6 +134,13 @@ Expeditions:
 The chances of success are shown before they leave: more adventurers and more guards raise them. The spoils depend on the destination, not on how
 many went, and a failure brings back half as much. Everyone always comes home. Whoever follows the player stays out of it.
 
+### War council
+
+The red flag on the map of the war table calls every hired adventurer who is in the castle: away on an expedition or travelling with the player, they
+stay out of it. The ones who are in the war room walk to the table, the others arrive at once on the floor of the room, on the side of its doors. They sit in the nine
+chairs around the table for four hours of the game, then go back to their day. Activating the flag while they sit tells the hours left, and can send them
+back at once.
+
 ## How it works
 
 | Script | Role |
@@ -120,14 +148,23 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 | [`BSC_Household`](../scripts/Source/BSC_Household.psc) | The quest that holds everyone, and settles rents, tips, sales and gifts |
 | [`BSC_Person`](../scripts/Source/BSC_Person.psc), [`BSC_Adventurer`](../scripts/Source/BSC_Adventurer.psc) | A [purchase](CASTLE-WORKS.md#how-it-works) that brings someone in |
 | [`BSC_GuestRoom`](../scripts/Source/BSC_GuestRoom.psc) | Who stays in a room. The choice is a global variable |
+| [`BSC_GuestRegister`](../scripts/Source/BSC_GuestRegister.psc) | Guest register: reads the rooms of the household, writes nothing. Its names, trades and gifts come from `layouts/guests.json` |
 | [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts, strongbox and sideboard of gifts |
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
 | [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
 | `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
+| [`BSC_Council`](../scripts/Source/BSC_Council.psc) | The flag of the war council. A global calls the adventurers: a package of theirs, before all the others, waits for it |
+| [`BSC_TableService`](../scripts/Source/BSC_TableService.psc), [`BSC_Waitress`](../scripts/Source/BSC_Waitress.psc), [`BSC_Diner`](../scripts/Source/BSC_Diner.psc) | The quest of the service at the tables, whose aliases are the two waitresses and the player |
 
 - **No record of a person of Skystone Castle is changed.** Their placed references are ours to show or hide, and their day comes from
   packages on the aliases of `BSC_HouseholdQuest`. A mod that changes their looks does not conflict.
-- **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes.
+- The pages, the keys of the guest rooms and the plates of a meal show nothing the crosshair can catch: an invisible activator stands over each one,
+  with the model of the click trigger of the weapon plaques of the player homes (`WeaponRackCOAMidACTIVATORPlayerHouse`) and its fixed collision.
+  Boxes without a model, as the base game uses, gave no prompt over the pages in game, so the audit refuses them for anything to click.
+  The keys were boxes before, unturned and a little further in the room; a save keeps a persistent reference where it first met it, so each key's
+  trigger links to an `XMarkerHeading` at its place, and `BSC_Fixture` moves it there when it loads (as for the door of the crafting wing).
+- **No new line of dialogue**: a silent line would be worse than none. Everything goes through objects to activate and message boxes. The waitresses are the
+  one exception to objects: talking to them opens a message box.
   Followers use the words of the base game.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
 - **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
@@ -139,8 +176,15 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 ## Limits
 
 - Not tested in game. Checked outside the game: links, conditions, packages, script properties, orientation and overlaps of every piece.
+- Guest register: how much text a message box shows before it is cut is not known. A page holds 24 lines at most, enough for a wing whose five rooms are let, counting two for each
+  line of terms; `MostLines` on the register changes it.
 - The people of the castle do not come back by themselves on an existing save: they have to be hired, like in a new game.
+- To check on a save made before the click triggers: aim at each key of the guest rooms. From the console, `prid` on a key's trigger
+  (references 020D88, 020D95, 020DA1, 020DAD, 020DB9, 020DC5, 020DD2, 020DDE, 020DEA, 020DF6, behind the load order index of the plugin),
+  then `getpos x` and `getangle z`, give the placement of the plugin (x 5516.5, angle 90), not the old one (5522.5, 0).
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
+- Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress
+  comes last on the page Staff of the configuration menu, after the people the household already knew.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The

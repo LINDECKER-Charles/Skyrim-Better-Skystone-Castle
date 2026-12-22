@@ -23,7 +23,7 @@ Model:
   File: RLG\fishjarNewClutter.nif
   AlternateTextures:
   - Name: bubbles
-    NewTexture: 000899:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 1
   - Name: soil
     NewTexture: 000897:BetterSkystoneCastle.esp

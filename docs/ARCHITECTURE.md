@@ -90,7 +90,10 @@ conditions, still two copies); saving into the real Data folder (pollutes the ga
 Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them with the Creation Kit's
 `PapyrusCompiler.exe`, flags file `TESV_Papyrus_Flags.flg`, imports = the repository sources, our declarations of other mods' scripts (`scripts/Stubs`, never compiled), the SKSE sources (`<game>\Data\Scripts\Source`) and the vanilla sources
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
-are never committed. Our own meshes and textures will go under `assets/`; none exist yet.
+are never committed. Our own meshes and textures are not committed either: `assets/` holds their recipes (JSON), and
+[`tools/containers`](../tools/containers/README.md) builds them into `work/Data/meshes` and `work/Data/textures` at build time: models of the
+base game put together, flat faces and glows that name textures of the base game by path, plain textures. `tools/check-repo.ps1` refuses any
+`.nif` or `.dds` in git.
 
 **Trade-off.** The Bethesda compiler is not deterministic, so `.pex` are not reproducible; they are therefore not
 versioned and will be built locally at packaging time. Caprica is installed as an alternative
@@ -206,12 +209,31 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
 **Trade-offs.**
 - 58 placed references of people and guests are persistent, on or off.
 - A message box holds ten buttons: no list is longer than nine choices.
+- A message record only takes numbers. Where names have to be shown, as in the guest register, the text is put together in Papyrus and
+  shown with `Debug.MessageBox`, which has a single button: a long list goes on in a second box. Its names come from the layouts,
+  written as string properties on a new reference, so that a new list never depends on a property already saved with the game.
 - New people only live in the rooms of Skystone Castle. Ours have navigation meshes too, written by [`tools/navmesh`](../tools/navmesh/README.md) so that they follow
   the furniture: only the merchants and the followers of the player use them. Three meshes of the castle are overridden, to know the doors to our rooms.
 - Vanilla followers: the housecarl and the adventurers use the faction and the words of the base game. The mod never disables someone who follows the player.
 - VIP Quarters: one alias per bed on a quest of their own (priority 55), because an alias is the only way to give a home to a follower of any mod without a change to
   their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss.
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
+- Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
+  that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
+- Saves keep the properties of a script instance as they were, and the aliases of a running quest by their number. What is new goes on a new reference
+  (the flag of the war council), a new package at the head of an alias, or a new alias at the end of the list, never in between.
+- Saves remember the aliases of `BSC_HouseholdQuest` and `BSC_TableServiceQuest` by their number, and the value of every script property they already hold.
+  So the aliases are append only (the audit keeps the list of each quest), and what a new version adds to a list goes into a new quest or a new reference
+  instead of a changed property: `BSC_Household.Staff` of an older save does not list the waitress, `BSC_TableService` does, and `BSC_Works` and the
+  configuration menu read both.
+- Beds: people for hire who sleep near one marker at the same hour never outnumber the places to lie down there that they or their factions own (the audit
+  counts them hour by hour, a double bed for two). A new sleeper goes where a reserved bed is free, or comes with a new bed.
+- No check covers the spot where the war council makes the adventurers arrive: the scenery check leaves markers out, and the audit only knows the
+  bounds of a record, an axis-aligned box that the floors, walls and rugs of every room also fill. The spot was drawn by hand on the navigation mesh, and
+  a check of its own, which would have to tell those apart as `tools/works/FreeSpace` does, is left for later.
+- Service at the tables: a quest of its own (priority 35, over the household), because its aliases carry scripts. `BSC_Works` finds it by a FormID chosen in
+  the code, from `0F0000` up, a range that `tools/works` keeps for the records that scripts look up. The waitresses block their activation, as some
+  people of the base game do: talking to them opens a menu, and ordering goes through the order book, so the kitchen keeps one set of rules.
 
 **Alternatives.** A quest per person (thirty quests to keep in step); a daily update that collects the rents (runs forever, drifts, and has to be
 repaired after a missed day); an existing framework for followers or for taxes (one more requirement, and rooms that would still do nothing without it).

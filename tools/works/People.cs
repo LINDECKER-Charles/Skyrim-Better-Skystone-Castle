@@ -27,6 +27,7 @@ static class People
     }
 
     /// <param name="Face">NPC of the game whose face, voice and race they borrow.</param>
+    /// <param name="Class">Adventurers only, like <paramref name="Style"/>, <paramref name="Items"/> and <paramref name="Spells"/>.</param>
     public sealed record Newcomer(string Key, string Face, string Class, string Style, string Outfit, string[] Items, string[] Spells);
 
     const string Guard = "Skystone Guard";
@@ -48,7 +49,7 @@ static class People
     public static readonly Hire[] Household =
     {
         new("Chef", "Aren Scerius", "Chef", 1000, "Cooks the dishes I order in the kitchen. They take a server to reach the table.", "6C4101", "DiningHall"),
-        new("Server", "Lielle Caria", "Server", 500, "Lays the table of the Dining Hall and brings in what the chef cooked.", "6C4102", "DiningHall"),
+        new("Server", "Lielle Caria", "Server", 500, "Lays the table of the Dining Hall, brings in what the chef cooked, and takes my orders at the tables.", "6C4102", "DiningHall"),
         new("Baker", "Arielle Dralor", "Baker", 500, "Sells food and drink in the Dining Hall, to me and to the guests of the castle.", "6C4103", "DiningHall"),
         new("Canteen", "Virene Desele", "Canteen Keeper", 500, "Sells food and drink in the Guard House.", "6C4104", "GuardHouse"),
         new("Bard", "Cinia Adruin", "Bard", 750, "Plays on request in the Dining Hall. The guests of the castle pay a quarter more rent.", "6C4100", "DiningHall"),
@@ -59,6 +60,8 @@ static class People
         new("StableHand", "Larrius Rane", "Stable Hand", 500, "Keeps the carriage ready to take me to any hold.", "6D3418", "Stables"),
         new("Housecarl", "Mabrelle Jeline", "Housecarl", 1500, "Sworn to protect me and all I own, in the castle or on the road.", "6C4109"),
         new("Barmaid", "Kyan", "Barmaid", 500, "Sells food and drink at the bar of the Company Hall, to me and to the guests of the castle.", "B2AB36", "CompanyHall", ("CompanyHall", "bar")),
+        new("Waitress", "Elise Duvant", "Waitress", 500, "Walks between the tables of the Dining Hall and comes to mine when I sit down: she passes my orders to the chef, brings my plate, and sells drinks. A meal still takes a chef and a server.",
+            null, "DiningHall", ("DiningHall", "post:Waitress")),
     };
 
     public static readonly Adventurer[] Adventurers =
@@ -77,6 +80,8 @@ static class People
     {
         new("Durgash", "109A80", "01CE15", "03DECF", "0579A3", ["0571A4", "065A45"], []),
         new("Rime", "106118", "013276", "03BE1C", "0D3E00", ["0571A7", "065A45"], ["0C969C", "0BB96A", "07231C", "0F95EB", "07231A", "101066"]),
+        // A Breton commoner, in the clothes of a tavern.
+        new("Waitress", "0457FF", null, null, "0F966E", [], []),
     };
 
     public static IEnumerable<Hire> All => Guards.Concat(Household).Concat(Adventurers);

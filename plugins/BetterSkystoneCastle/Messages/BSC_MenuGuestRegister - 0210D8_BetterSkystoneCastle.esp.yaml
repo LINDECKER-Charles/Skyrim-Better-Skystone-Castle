@@ -1,0 +1,21 @@
+FormKey: 0210D8:BetterSkystoneCastle.esp
+EditorID: BSC_MenuGuestRegister
+Description:
+  TargetLanguage: English
+  Value: Which rooms?
+Name:
+  TargetLanguage: English
+  Value: Guest Register
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: West Guest Rooms
+- Text:
+    TargetLanguage: English
+    Value: East Guest Rooms
+- Text:
+    TargetLanguage: English
+    Value: Leave

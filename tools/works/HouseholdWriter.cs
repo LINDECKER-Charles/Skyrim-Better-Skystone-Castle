@@ -20,6 +20,9 @@ sealed class HouseholdWriter
     static readonly Place Dining = new("DiningHall", "table", 700), Table = new("DiningHall", "feast", 480), Library = new("DiningHall", "library", 500),
         Baths = new("DiningHall", "baths", 450), Throne = new("CompanyHall", "throne", 900), Company = new("CompanyHall", "hall", 500), Garden = new("Garden", "garden", 1200);
 
+    /// The nine chairs around the war table are 190 to 360 away from its marker, the next seat 610.
+    static readonly Place WarTable = new("Underkeep", "council", 400);
+
     /// What the guests do with their day, one line per kind of guest. Whatever is not built is left out: they stay in the dining hall.
     static readonly (int From, int To, Place Where)[][] Strolls =
     {
@@ -40,17 +43,20 @@ sealed class HouseholdWriter
     readonly PeopleWriter people;
     readonly GuestWriter guests;
     readonly FormKey served;
+    readonly FormKey council;
     readonly Quest quest;
     readonly Dictionary<string, FormKey> packages = new();
 
     /// <param name="served">Global that is 1 while a meal is on the table.</param>
-    public HouseholdWriter(PluginBuilder plugin, RoomWriter rooms, PeopleWriter people, GuestWriter guests, FormKey served)
+    /// <param name="council">Global that is 1 while the adventurers are called to the war table.</param>
+    public HouseholdWriter(PluginBuilder plugin, RoomWriter rooms, PeopleWriter people, GuestWriter guests, FormKey served, FormKey council)
     {
         this.plugin = plugin;
         this.rooms = rooms;
         this.people = people;
         this.guests = guests;
         this.served = served;
+        this.council = council;
         quest = plugin.Add(new Quest(plugin.Key("household"), SkyrimRelease.SkyrimSE)
         {
             EditorID = "BSC_HouseholdQuest", Name = "Household of Skystone Castle", Flags = Running, Priority = Priority, QuestFormVersion = 0, NextAliasID = 0,
@@ -123,7 +129,7 @@ sealed class HouseholdWriter
         AddPerson("Barmaid", Stay(new("CompanyHall", "bar", 130)));
     }
 
-    /// In the Company Hall until they are hired and have a bed, then there every evening.
+    /// In the Company Hall until they are hired and have a bed, then there every evening. Called to the war table, they sit there first.
     void AddAdventurer(People.Adventurer adventurer)
     {
         string key = "Person" + adventurer.Key, home = "Section" + adventurer.Home;
@@ -132,7 +138,10 @@ sealed class HouseholdWriter
         var evening = Once("EveningCompany", (form, name) => PackageFactory.Sandbox(form, name, Around(Company), Schedule.Between(18, 22), conditions: PackageCondition.NotFollowing()));
         var wait = Once("Wait" + adventurer.Key, (form, name) => PackageFactory.Sandbox(form, name, Around(Company), habits: new(Sleep: false),
             conditions: PackageCondition.Either(plugin.WhenOwned(key, false), plugin.WhenOwned(home, false)).Append(PackageCondition.NotFollowing()).ToArray()));
-        AddPerson(adventurer.Key, sleep, evening, wait);
+        var called = Once("Council" + adventurer.Key, (form, name) => PackageFactory.Sandbox(form, name, Around(WarTable),
+            habits: new(Eat: false, Sleep: false, IdleMarkers: false, SpecialFurniture: false, Energy: 10),
+            conditions: [PackageCondition.GlobalIs(council, 1), PackageCondition.NotFollowing(), plugin.WhenOwned(key), plugin.WhenOwned("Section" + WarTable.Room)]));
+        AddPerson(adventurer.Key, called, sleep, evening, wait);
     }
 
     /// Their bed is next to where they arrive. A meal on the table comes before any stroll.
@@ -150,7 +159,8 @@ sealed class HouseholdWriter
 
     // ---- Packages, each one written once
 
-    FormKey Sleep(string section, string marker, int from, int to, uint radius = 500) => Once($"Sleep{section}{marker}{from}", (form, name) =>
+    /// <summary>Night in the beds kept near a marker, once its section is built. The beds there must outnumber whoever sleeps at the same hours.</summary>
+    public FormKey Sleep(string section, string marker, int from, int to, uint radius = 500) => Once($"Sleep{section}{marker}{from}", (form, name) =>
         PackageFactory.Sleep(form, name, PackageArea.Near(rooms.Marker(section, marker), radius), Schedule.Between(from, to), plugin.WhenOwned("Section" + section)));
 
     FormKey Stay(Place place) => Once("Stay" + place.Room + place.Marker, (form, name) => PackageFactory.Sandbox(form, name, Around(place), habits: new(Sleep: false)));

@@ -1,0 +1,156 @@
+FormKey: 0F0000:BetterSkystoneCastle.esp
+EditorID: BSC_TableServiceQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_TableService
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Called
+      Object: 0210DB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Reach
+      Data: 1000
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Staff
+      Objects:
+      - Name: ''
+        Object: 020CF4:BetterSkystoneCastle.esp
+      - Name: ''
+        Object: 0210C0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tables
+      Object: 020EDF:BetterSkystoneCastle.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 0F0000:BetterSkystoneCastle.esp
+      Alias: 0
+    Scripts:
+    - Name: BSC_Waitress
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: DrinkMenu
+        Object: 0210E2:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntListProperty
+        Name: DrinkPrices
+        Data:
+        - 10
+        - 10
+        - 14
+        - 24
+        - 4
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Drinks
+        Objects:
+        - Name: ''
+          Object: 034C5E:Skyrim.esm
+        - Name: ''
+          Object: 034C5D:Skyrim.esm
+        - Name: ''
+          Object: 03133C:Skyrim.esm
+        - Name: ''
+          Object: 03133B:Skyrim.esm
+        - Name: ''
+          Object: 064B3D:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kitchen
+        Object: 020E3F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0210E0:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingServedMessage
+        Object: 0210E1:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020E27:BetterSkystoneCastle.esp
+  - Property:
+      Name: ''
+      Object: 0F0000:BetterSkystoneCastle.esp
+      Alias: 1
+    Scripts:
+    - Name: BSC_Waitress
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: DrinkMenu
+        Object: 0210E2:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntListProperty
+        Name: DrinkPrices
+        Data:
+        - 10
+        - 10
+        - 14
+        - 24
+        - 4
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Drinks
+        Objects:
+        - Name: ''
+          Object: 034C5E:Skyrim.esm
+        - Name: ''
+          Object: 034C5D:Skyrim.esm
+        - Name: ''
+          Object: 03133C:Skyrim.esm
+        - Name: ''
+          Object: 03133B:Skyrim.esm
+        - Name: ''
+          Object: 064B3D:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kitchen
+        Object: 020E3F:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0210E0:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingServedMessage
+        Object: 0210E1:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: TooPoorMessage
+        Object: 020E27:BetterSkystoneCastle.esp
+  - Property:
+      Name: ''
+      Object: 0F0000:BetterSkystoneCastle.esp
+      Alias: 2
+    Scripts:
+    - Name: BSC_Diner
+Name:
+  TargetLanguage: English
+  Value: Service at the tables of Skystone Castle
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 35
+QuestFormVersion: 0
+NextAliasID: 3
+Aliases:
+- Name: Server
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 6C4102:SkystoneCastle.esp
+  PackageData:
+  - 0210DF:BetterSkystoneCastle.esp
+  - 0210DD:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Waitress
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 0210BD:BetterSkystoneCastle.esp
+  PackageData:
+  - 0210DE:BetterSkystoneCastle.esp
+  - 0210DD:BetterSkystoneCastle.esp
+  - 0210DC:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 2
+  Name: Diner
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

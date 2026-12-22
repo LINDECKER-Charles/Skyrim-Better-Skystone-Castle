@@ -27,7 +27,7 @@ Not tested in game yet.
 
 Price of all the sections: 76,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
 
-**Closed for good**: the pool behind the armory with its cave, and the jail. Nothing in them was of any use. The door of the VIP
+**Closed for good**: the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
 Quarters stands where the way to the pool was, and the door of the jail is a plain one behind a grate. No reference of Skystone Castle is deleted, so this can be undone.
 
 ## Merchants of the crafting wing
@@ -126,7 +126,8 @@ the purchases. **To change a price or add a style**: edit the catalogue of [`too
   section left closed, how every piece is placed (floating, leaning, showing its back, sunk into another), once per style.
 - **Existing save**: every section locks the first time the save is loaded with this version, the merchants and the people of the castle leave, and the
   decorations go. Load it in a room that stays open. The configuration menu gives back what the save already had.
-  Take your things out of the Armory Pool and of the jail before updating: both are closed for good.
+  Take your things out of the Armory Pool, of the jail and of the armory's alcoves (three chests, a strong box, two satchels, three
+  soul gems and an iron helmet) before updating: they are closed for good.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still
   need the key of the house, which comes with the castle.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record

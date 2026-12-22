@@ -11,8 +11,9 @@ sealed class ServiceWriter
 {
     const string Hiring = "Contracts hang in the Company Hall.";
 
-    /// Box over a plate, and its middle from the bottom of the plate.
-    static readonly P3Float PlateBox = new(34, 34, 16), PlateMiddle = new(0, 0, 8);
+    /// Click trigger over a plate, lying on the table with its back down (local +Y up): 24.7 x 34 x 13.6 from the bottom of the plate.
+    internal static readonly P3Float PlateTurn = new(-MathF.PI / 2, 0, 0);
+    internal const float PlateScale = 0.85f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
@@ -39,6 +40,12 @@ sealed class ServiceWriter
         goods = new GoodsFactory(plugin);
         tooPoor = plugin.Message("BSC_ServiceTooPoor", "I need %.0f gold for this.");
     }
+
+    /// <summary>Order book of the chef, once written.</summary>
+    public FormKey Kitchen { get; private set; }
+
+    /// <summary>Receives the price.</summary>
+    public FormKey TooPoor => tooPoor;
 
     public void Write()
     {
@@ -74,18 +81,19 @@ sealed class ServiceWriter
             Scripts.Of("AlreadyEatenMessage", plugin.Message("BSC_MealAlreadyEaten", "I have had enough.")),
             Scripts.Of("ColdMessage", plugin.Message("BSC_MealCold", "The meal went cold, and the table was cleared.")));
         LayTable(kitchen, laid, dishes);
+        Kitchen = kitchen;
     }
 
-    /// One plate per seat and per dish, and a box over each plate for the player to point at.
+    /// One plate per seat and per dish, and an invisible click trigger over each plate for the player to point at.
     void LayTable(FormKey kitchen, FormKey laid, IReadOnlyList<FormKey> dishes)
     {
         var cell = rooms.CellOf("DiningHall");
-        var activator = plugin.Activator("plate", "BSC_Plate", "Meal", "Eat", null);
+        var activator = plugin.Activator("plate", "BSC_Plate", "Meal", "Eat", PluginBuilder.ClickTrigger);
         var spots = rooms.Plates("DiningHall");
         for (int seat = 0; seat < spots.Count; seat++)
         {
             var spot = spots[seat];
-            var box = plugin.PlaceBox(cell, "DiningHall:" + spot.Key, activator, spot.Position + PlateMiddle, PlateBox, 0, BoxLayer.Trigger);
+            var box = plugin.Place(cell, "DiningHall:" + spot.Key, activator, spot.Position, PlateTurn, PlateScale);
             box.EnableParent = PluginBuilder.Follow(laid);
             box.VirtualMachineAdapter = Scripts.Attach("BSC_Plate", Scripts.Of("Kitchen", kitchen));
             foreach (var (dish, marker) in Services.Dishes.Zip(dishes))
@@ -96,9 +104,22 @@ sealed class ServiceWriter
 
     static FormKey Plate(string id) => FormKey.Factory(id + ":SkystoneCastle.esp");
 
-    void WriteBaths() => Place(new("DiningHall", "bath", "Towel", "Bathe", "BSC_Refreshment") { Hours = 24, NotYet = "Another bath would do me no good yet. Hours left: %.0f." },
-        Scripts.Of("Benefit", goods.Potion("Bath", "Hot Bath", Services.Bath, null)),
-        Scripts.Of("DoneMessage", plugin.Message("BSC_Bathed", "The hot water washes away dirt, weariness and disease.")));
+    /// The bath of the castle (LA_SS_Pool), and its water as wide and long as the trigger 6EC954 of the castle. It goes from the bottom of the pool
+    /// to under the surface (-260), so that walking on the floor (-256) or sitting on the ledges (-247) does not count as a bath.
+    static readonly FormKey Pool = FormKey.Factory("938EE8:SkystoneCastle.esp");
+    static readonly P3Float PoolMiddle = new(-1, -3660, -357.5f), PoolWater = new(1496, 784, 175);
+
+    /// The towel, or stepping into the water.
+    void WriteBaths()
+    {
+        var towel = Place(new("DiningHall", "bath", "Towel", "Bathe", "BSC_Refreshment") { Hours = 24, NotYet = "Another bath would do me no good yet. Hours left: %.0f." },
+            Scripts.Of("Benefit", goods.Potion("Bath", "Hot Bath", Services.Bath, null)),
+            Scripts.Of("DoneMessage", plugin.Message("BSC_Bathed", "The hot water washes away dirt, weariness and disease.")));
+        var water = plugin.BoxActivator("bathWater", "BSC_BathWater", null, null, PoolWater);
+        var box = plugin.PlaceBox(rooms.CellOf("DiningHall"), "DiningHall:bathWater", water, PoolMiddle, PoolWater, 0, BoxLayer.Enter);
+        box.EnableParent = PluginBuilder.Follow(Pool);
+        box.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel));
+    }
 
     // ---- Lessons
 
