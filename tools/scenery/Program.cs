@@ -81,7 +81,7 @@ static class SceneryProgram
     }
 
     /// textures <plugins in load order, ours last> [--versions <other copies of the masters>]: the alternate textures of our records name the
-    /// shapes their number stands for, and the files of our texture sets are there; and every shape of a glass piece can turn to glass, or is hidden
+    /// shapes their number stands for, the files of our texture sets are there, and every shape of a glass piece can turn to glass, or is hidden
     static int Textures(string[] args)
     {
         var (plugins, versions) = SplitVersions(args);

@@ -1,0 +1,21 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: BetterSkystoneCastle-BathUndressing.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Flags:
+  - Small
+  Author: LINDECKER Charles
+  Description: Nobody undresses any more in the pools of Skystone Castle that Better Skystone Castle has drained or closed. Requires Better Skystone Castle and the original mod.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: SkystoneCastle.esp
+    FileSize: 0
+  - Master: dz_undress_common.esp
+    FileSize: 0
+  - Master: dz_skystone.esp
+    FileSize: 0
+  - Master: BetterSkystoneCastle.esp
+    FileSize: 0

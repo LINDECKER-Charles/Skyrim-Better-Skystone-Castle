@@ -51,11 +51,13 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Ways.cs` | The boxes that people walk around, under the pieces of the themes that stand in their way (see below) |
 | `Solids.cs`, `layouts/solids.json` | How much room each model takes. Written by `tools/scenery.ps1 -Solids` |
 | `People.cs` | Everyone for hire: **prices and texts are here** |
+| `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json` | The showroom: its room, its 20 stands (desk, ledger spot, sample box), the lectern that chooses the theme, and the boxes a theme may dress |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
+| `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves and racks that the player fills, and the hidden walls along the drops |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
@@ -66,6 +68,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `PeopleWriter`, `GuestWriter`, `ServiceWriter`, `HouseholdWriter` | Records of the household |
 | `TableServiceWriter` | Quest of the service at the tables: the waitresses, the player who sits down, the drinks |
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
+| `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
@@ -74,10 +77,12 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 
 **Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
 
+**Pools**: draining a pool of the castle leaves the trigger that undresses people in it. Take both out: the audit refuses the trigger without its water, and a mod that lays its own needs a line in a patch.
+
 New records start at FormID `020000`. A record keeps its FormID from one run to the next, and a FormID that is no longer used is
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
-The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, `BSC_AtmosphereQuest` `0F0003` and
+The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003` and
 `BSC_ThemeShellsRef` `0F0013`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
