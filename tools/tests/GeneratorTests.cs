@@ -60,6 +60,48 @@ public sealed class FormKeyStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_number_that_scripts_look_up_does_not_move_the_others()
+    {
+        var keys = new FormKeyStore(file, Mod);
+        var first = keys["first"];
+        Assert.Equal(FormKeyStore.LookedUp, keys.Fixed("looked up", FormKeyStore.LookedUp).ID);
+        Assert.Equal(first.ID + 1, keys["next"].ID);
+        Assert.InRange(keys.Next, FormKeyStore.First, FormKeyStore.LookedUp - 1);
+    }
+
+    [Fact]
+    public void A_number_that_scripts_look_up_is_kept_from_one_run_to_the_next()
+    {
+        var first = new FormKeyStore(file, Mod);
+        _ = first.Fixed("looked up", FormKeyStore.LookedUp);
+        first.Save();
+
+        var next = new FormKeyStore(file, Mod);
+        Assert.Equal(FormKeyStore.LookedUp, next.Fixed("looked up", FormKeyStore.LookedUp).ID);
+        Assert.Equal(FormKeyStore.First, next["new"].ID);
+    }
+
+    [Fact]
+    public void A_number_that_scripts_look_up_is_never_below_their_range() =>
+        Assert.Throws<InvalidOperationException>(() => new FormKeyStore(file, Mod).Fixed("looked up", FormKeyStore.LookedUp - 1));
+
+    [Fact]
+    public void A_number_that_scripts_look_up_belongs_to_one_record()
+    {
+        var keys = new FormKeyStore(file, Mod);
+        _ = keys.Fixed("one", FormKeyStore.LookedUp);
+        Assert.Contains("belongs to one", Assert.Throws<InvalidOperationException>(() => keys.Fixed("other", FormKeyStore.LookedUp)).Message);
+    }
+
+    [Fact]
+    public void A_record_that_scripts_look_up_keeps_its_number()
+    {
+        var keys = new FormKeyStore(file, Mod);
+        _ = keys.Fixed("one", FormKeyStore.LookedUp);
+        Assert.Contains("already has", Assert.Throws<InvalidOperationException>(() => keys.Fixed("one", FormKeyStore.LookedUp + 1)).Message);
+    }
+
+    [Fact]
     public void The_versioned_file_gives_each_number_once()
     {
         var ids = JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(Path.Combine(Repository.Tools, "works", "formkeys.json")));
