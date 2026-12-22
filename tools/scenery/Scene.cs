@@ -159,6 +159,9 @@ sealed class SceneReader
     /// <summary>The base object of a reference, null when it is not found.</summary>
     public ISkyrimMajorRecordGetter BaseOf(IPlacedObjectGetter reference) => links.TryResolve<ISkyrimMajorRecordGetter>(reference.Base.FormKey, out var item) ? item : null;
 
+    /// <summary>A record that another one names, null when it is not found.</summary>
+    public T Find<T>(FormKey key) where T : class, ISkyrimMajorRecordGetter => links.TryResolve<T>(key, out var item) ? item : null;
+
     /// The cell in each plugin that has it, the last one winning.
     IEnumerable<ICellGetter> Cell(string name) => mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.EditorID == name);
 
