@@ -36,6 +36,9 @@ sealed class GameFiles
 
     public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path))) || fallback?.Has(path) == true;
 
+    /// <summary>True for a file of the archives: a loose one may be a texture mod of the player.</summary>
+    public bool IsArchived(string path) => archived.ContainsKey(path);
+
     /// <summary>Paths of the files that the archives hold: those of the game and of the mods, none of ours.</summary>
     public IEnumerable<string> Archived => archived.Keys;
 

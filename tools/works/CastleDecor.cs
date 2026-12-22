@@ -261,6 +261,7 @@ static class CastleDecor
         }
     }
 
+    /// <summary><see cref="Shell"/>, the castle's own walls, is no longer for a theme to hide: its markers stay for the saves that know them.</summary>
     /// <remarks>Their FormIDs are given in this order: a new part goes last.</remarks>
     public enum FixturePart { Built, Common, Lights, Shell, Hidden }
 
