@@ -372,6 +372,110 @@ public class AuditTests
         Finds("is reached by 5 lights, more than 4");
     }
 
+    [Fact]
+    public void A_patch_that_lights_the_observatory_otherwise()
+    {
+        castle.ShardRoom.Lighting = new CellLighting { AmbientColor = System.Drawing.Color.White };
+        Finds("a patch lights");
+        Finds("otherwise than BetterSkystoneCastle.esp: the room would not start dark");
+    }
+
+    [Fact]
+    public void A_dim_crystal_shown_in_the_dark()
+    {
+        castle.ShardDim.EnableParent = null;
+        Finds("BSC_SKY_DimYard01");
+        Finds("shows in the dark");
+    }
+
+    [Fact]
+    public void A_crystal_twin_that_follows_nothing()
+    {
+        castle.ShardTwin.EnableParent = null;
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("shows in the dark");
+    }
+
+    // ---- Skyshard maps
+
+    [Fact]
+    public void Lights_and_shards_of_different_lengths()
+    {
+        castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Lights").Items.RemoveAt(1);
+        Finds("BSC_SKY_Shards has 2 entries, BSC_SKY_Lights has 1");
+    }
+
+    [Fact]
+    public void A_crystal_off_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(200, 0, 0);
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_over_the_edge_of_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 77, 0);
+        Finds("BSC_SKY_DimYard01");
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_floating_over_the_map()
+    {
+        castle.ShardDim.Placement.Position = castle.ShardDim.Placement.Position + new Noggog.P3Float(0, 0, 20);
+        Finds("does not rest on the picture of a Skyshard map");
+    }
+
+    [Fact]
+    public void A_crystal_without_its_twin()
+    {
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 10, 0);
+        Finds("BSC_SKY_DimYard01");
+        Finds("has no twin at its place on");
+        Finds("BSC_SkyMapCeiling");
+    }
+
+    [Fact]
+    public void A_twin_on_the_ceiling_in_the_place_of_the_floor()
+    {
+        // Straight above its crystal, not mirrored like the picture of the ceiling.
+        castle.ShardDimTwin.Placement.Position = castle.ShardDimTwin.Placement.Position + new Noggog.P3Float(0, 40, 0);
+        Finds("has no twin at its place on");
+        Finds("BSC_SkyMapCeiling");
+    }
+
+    [Fact]
+    public void A_twin_turned_otherwise()
+    {
+        castle.ShardTwin.Placement.Rotation = new(3.1415927f, 0, 0.5f);
+        Finds("BSC_SKY_LitYard01Sky");
+        Finds("is turned otherwise than its twin");
+    }
+
+    [Fact]
+    public void A_twin_that_does_not_follow_its_light()
+    {
+        castle.ShardTwin.EnableParent = PluginBuilder.Follow(castle.LitMarker.FormKey);
+        Finds("it would not light up with its Skyshard");
+    }
+
+    [Fact]
+    public void A_shard_light_that_starts_shown()
+    {
+        castle.ShardLight.MajorRecordFlagsRaw &= ~0x800;
+        Finds("must be persistent, start hidden and follow nothing");
+    }
+
+    [Fact]
+    public void A_shard_light_away_from_the_maps()
+    {
+        castle.ShardRoom.Persistent.Remove(castle.ShardLight);
+        castle.Hall.Persistent.Add(castle.ShardLight);
+        Finds("BSC_SKY_LitYard01");
+        Finds("is not on a Skyshard map");
+    }
+
     // ---- Sorting
 
     [Fact]
