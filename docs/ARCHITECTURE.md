@@ -292,11 +292,14 @@ courtyard and the horizon.
   and it tries again. `BSC_ShellWhenAway` at 1 puts the change off until the player has left the rooms that change.
 - *One marker per thing hidden*: an element may also hide a fire or an emblem of the bare castle. The marker belongs to the thing, not to the
   theme: a reference has a single enable parent, and two themes may hide the same one.
-- *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, about 135
+- *Outside, one purchase changes every wall* (`facade`, element `Skyline`): towers, keep, curtain walls, terraces and the floor of the courtyard, 186
   walls per theme. Copies stay persistent and drawn from afar where the originals are. The parent cell of a persistent piece of the world tells
   nothing of what is loaded, so the controller compares: a new wall is missed only where the former one, on the same spot, has its model. A player
-  farther than 32,000 units, or in a room, has no wall under his feet: the change is made at once. `Exterior.DressesWalls` in the generator leaves the
-  whole of it out.
+  farther than 32,000 units, or in a room, has no wall under his feet: the change is made at once. After a change that timed out, more than one look
+  stands: the comparison is with every one that goes, since only some of them carry the player.
+- *A switch that takes everything out*: `Exterior.DressesWalls` at `false` leaves neither copies, nor markers, nor changes to the castle's walls. Keeping the
+  markers would keep the doubt it is there for, a wall drawn from afar that follows a marker. Price: a save in which a theme has hidden the grey walls
+  may keep them hidden, with nothing left to show them. Take the themes back and save before such a build, or load a save from before the change.
 - *The fog belongs to a cell, not to a marker*: a script gives it (`BSC_Atmosphere`), each time the room is built around the player, and gives
   the room's own back when no theme wants another. A room that took its fog from its lighting template takes the same values as its own, or a
   script could not change them. The lighting template needs powerofthree's Papyrus Extender; without it only the fog changes.
