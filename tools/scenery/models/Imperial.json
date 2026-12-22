@@ -52,5 +52,6 @@
   "meshes\\clutter\\imperial\\impchandelliercandle03.nif": { "mount": "Ceiling" },
   "meshes\\clutter\\imperial\\impwallsconce02candleon01.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\clutter\\statues\\statuedibella.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" }
+  "meshes\\clutter\\statues\\statuemara01.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\effects\\ambient\\fxambbeamxbdustbig02.nif": { "mount": "Free" }
 }
