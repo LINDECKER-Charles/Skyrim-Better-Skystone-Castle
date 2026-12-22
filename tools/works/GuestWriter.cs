@@ -10,8 +10,8 @@ sealed class GuestWriter
     const string Hall = "CompanyHall";
 
     /// Click trigger over a plaque and its key, from the origin of the plaque: 12 x 21.8 x 30.2, its back against the plaque, turned to face the room (+X).
-    static readonly P3Float PlaqueTrigger = new(1, 0, 0), PlaqueTurn = new(0, 0, MathF.PI / 2);
-    const float PlaqueScale = 0.75f;
+    internal static readonly P3Float PlaqueTrigger = new(1, 0, 0), PlaqueTurn = new(0, 0, MathF.PI / 2);
+    internal const float PlaqueScale = 0.75f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;

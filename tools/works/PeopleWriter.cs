@@ -11,8 +11,8 @@ sealed class PeopleWriter
 
     /// Click trigger over a page, from the origin of the page: 19.7 x 10.9 x 27.2, its back just in front of the frame of the board, whose collision
     /// would hide it.
-    static readonly P3Float PageTrigger = new(0, -2.25f, 0);
-    const float PageScale = 0.68f;
+    internal static readonly P3Float PageTrigger = new(0, -2.25f, 0);
+    internal const float PageScale = 0.68f;
 
     /// Faction of the ones who follow the player when asked.
     static readonly FormKey Followers = FormKey.Factory("05C84D:Skyrim.esm");

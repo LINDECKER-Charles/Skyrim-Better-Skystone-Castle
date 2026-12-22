@@ -12,8 +12,8 @@ sealed class ServiceWriter
     const string Hiring = "Contracts hang in the Company Hall.";
 
     /// Click trigger over a plate, lying on the table with its back down (local +Y up): 24.7 x 34 x 13.6 from the bottom of the plate.
-    static readonly P3Float PlateTurn = new(-MathF.PI / 2, 0, 0);
-    const float PlateScale = 0.85f;
+    internal static readonly P3Float PlateTurn = new(-MathF.PI / 2, 0, 0);
+    internal const float PlateScale = 0.85f;
 
     readonly PluginBuilder plugin;
     readonly RoomWriter rooms;
