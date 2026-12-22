@@ -11,6 +11,7 @@ sealed class Library(string assets, string data, Sources sources, GameFiles file
     readonly Dictionary<string, SkinRecipe> recipes = [];
     readonly Dictionary<string, SkinMaps> maps = [];
     readonly Dictionary<string, GameSkin> tiled = [];
+    readonly Dictionary<string, GameSkin> own = [];
     readonly Dictionary<string, ModelFile> models = [];
     readonly HashSet<string> claimed = new(StringComparer.OrdinalIgnoreCase);
 
@@ -46,6 +47,8 @@ sealed class Library(string assets, string data, Sources sources, GameFiles file
 
     public bool Has(string skin) => Pictures(skin).All(sources.Has);
 
+    public byte[] Read(string picture) => sources.Read(picture);
+
     public SkinMaps Maps(string skin) => Of(maps, skin, () => new(Recipe(skin), sources.Read, null, LaidIn(skin) == null ? null : Maps(Recipe(skin).Pattern.Skin)));
 
     /// <summary>A material that repeats, or the texture of the base game in its place.</summary>
@@ -61,6 +64,14 @@ sealed class Library(string assets, string data, Sources sources, GameFiles file
         }
         Fallbacks.Add($"material {skin}: {recipe.Fallback}");
         return GameSkin.InPlaceOf(PathOf(skin), recipe, files, data);
+    });
+
+    /// <summary>The pictures of a model from elsewhere, turned into textures once, under the name of the first model that shows them: eight paintings have one frame.</summary>
+    /// <param name="path">Where they go when they are not there yet, under Data and without the extension.</param>
+    public GameSkin Own(string model, string skin, OwnMaterial material, string path) => Of(own, $"{model}|{material.Name}|{skin}", () =>
+    {
+        Claim(path + ".dds");
+        return GameSkin.Tiled(path, new(Recipe(skin), null, material), data);
     });
 
     /// <summary>A recipe whose missing models are replaced by the ones of the base game that stand in for them.</summary>

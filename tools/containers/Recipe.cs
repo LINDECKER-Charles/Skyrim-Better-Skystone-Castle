@@ -14,18 +14,22 @@ namespace CastleContainers;
 /// <param name="Glows">Pictures that give their own light, that nothing collides with.</param>
 /// <param name="Imports">Models from elsewhere, converted.</param>
 /// <param name="Turned">Pieces turned on a lathe.</param>
+/// <param name="Hangings">Cloths that hang in folds.</param>
+/// <param name="Domes">Skies seen from inside.</param>
 /// <param name="Hulls">Solids that stop the player around the imports, at most. None when left out.</param>
 sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Collision = null, Material Material = Material.Wood,
     IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null,
-    IReadOnlyList<Import> Imports = null, IReadOnlyList<Turned> Turned = null, int Hulls = 0, IReadOnlyList<Ramp> Ramps = null)
+    IReadOnlyList<Import> Imports = null, IReadOnlyList<Turned> Turned = null, int Hulls = 0, IReadOnlyList<Ramp> Ramps = null,
+    IReadOnlyList<Hanging> Hangings = null, IReadOnlyList<Dome> Domes = null)
 {
     internal static readonly JsonSerializerOptions Format = new() { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, Converters = { new JsonStringEnumConverter(allowIntegerValues: false) } };
 
     public static Recipe Load(string file)
     {
         var recipe = JsonSerializer.Deserialize<Recipe>(File.ReadAllText(file), Format);
-        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Imports = recipe.Imports ?? [], Turned = recipe.Turned ?? [], Ramps = recipe.Ramps ?? [] };
-        if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count + recipe.Imports.Count + recipe.Turned.Count == 0) throw new InvalidOperationException($"{file} has no parts, flats, glows, imports nor turned pieces");
+        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Imports = recipe.Imports ?? [], Turned = recipe.Turned ?? [], Ramps = recipe.Ramps ?? [], Hangings = recipe.Hangings ?? [], Domes = recipe.Domes ?? [] };
+        if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count + recipe.Imports.Count + recipe.Turned.Count + recipe.Hangings.Count + recipe.Domes.Count == 0)
+            throw new InvalidOperationException($"{file} has no parts, flats, glows, imports, turned pieces, hangings nor domes");
         if (recipe.Hulls is < 0 or > MostHulls) throw new InvalidOperationException($"{file}: \"hulls\" goes from 0 to {MostHulls}");
         if (recipe.Parts.FirstOrDefault(p => p.Mesh == null || p.At is not { Length: 2 or 3 } || p.Turn is { Length: not 3 }) is { } bad)
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
@@ -36,6 +40,8 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         foreach (var import in recipe.Imports) import.Check(file);
         foreach (var turned in recipe.Turned) turned.Check(file);
         foreach (var ramp in recipe.Ramps) ramp.Check(file);
+        foreach (var hanging in recipe.Hangings) hanging.Check(file);
+        foreach (var dome in recipe.Domes) dome.Check(file);
         return recipe;
     }
 
@@ -44,7 +50,7 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
 
     /// <summary>Materials of assets/materials that the model wears.</summary>
     [JsonIgnore] public IEnumerable<string> Skins => Imports.SelectMany(i => (i.Skins?.Values ?? Enumerable.Empty<string>()).Append(i.Skin).Append(i.Bake?.Inlay?.Skin))
-        .Concat(Turned.Select(t => t.Skin)).Concat(Flats.Select(f => f.Skin)).Concat(Glows.Select(g => g.Skin)).Concat(Parts.SelectMany(p => p.Skins?.Values ?? Enumerable.Empty<string>())).Where(s => s != null).Distinct();
+        .Concat(Turned.Select(t => t.Skin)).Concat(Hangings.Select(h => h.Skin)).Concat(Domes.Select(d => d.Skin)).Concat(Flats.Select(f => f.Skin)).Concat(Glows.Select(g => g.Skin)).Concat(Parts.SelectMany(p => p.Skins?.Values ?? Enumerable.Empty<string>())).Where(s => s != null).Distinct();
 }
 
 /// <summary>Materials of the game: the value is the hash of their name, in lower case.</summary>
