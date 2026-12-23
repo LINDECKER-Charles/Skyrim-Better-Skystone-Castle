@@ -62,10 +62,10 @@ Function Begin()
 	EndIf
 	Busy = True
 	Left = False
-	Greet()
 	LearnOrigins()
-	; The scripts of the game hang the weapons and dress the mannequins again on each arrival: they go first.
+	; The scripts of the game hang the weapons and dress the mannequins again on each arrival: they go first. The loading screen, too, would hide the message.
 	Utility.Wait(2.0)
+	Greet()
 	Unsure = 0
 	Carry(GetParentCell(), Mine)
 	Utility.Wait(1.0)
