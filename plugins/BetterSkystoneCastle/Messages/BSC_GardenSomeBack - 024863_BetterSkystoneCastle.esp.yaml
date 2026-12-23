@@ -1,0 +1,7 @@
+FormKey: 024863:BetterSkystoneCastle.esp
+EditorID: BSC_GardenSomeBack
+Description:
+  TargetLanguage: English
+  Value: 'Beds planted: %.0f. I have the rest back.'
+INAM: 0x00000000
+DisplayTime: 2

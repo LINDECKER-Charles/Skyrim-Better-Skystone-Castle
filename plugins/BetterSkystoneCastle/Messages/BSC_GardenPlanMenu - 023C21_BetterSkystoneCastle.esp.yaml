@@ -12,13 +12,13 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Gather the harvest
+    Value: Plant
 - Text:
     TargetLanguage: English
-    Value: Plant the same crop everywhere
+    Value: Harvest
 - Text:
     TargetLanguage: English
-    Value: Plant the first selection again
+    Value: Clear
 - Text:
     TargetLanguage: English
     Value: Leave

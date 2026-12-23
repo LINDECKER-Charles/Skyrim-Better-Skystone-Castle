@@ -177,7 +177,7 @@ MapInfos:
     ParentWorldspace: 00003C:Skyrim.esm
     ParentWorldspaceCoord: 5, 33
 - NavigationMesh: 021093:BetterSkystoneCastle.esp
-  Point: 24542.947, 8467.305, 8206.045
+  Point: 24541.695, 8464.299, 8206.064
   LinkedDoors:
   - Unknown: -460622861
     Door: 023625:BetterSkystoneCastle.esp
@@ -338,7 +338,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 001000:BetterSkystoneCastle.esp
 - NavigationMesh: 021094:BetterSkystoneCastle.esp
-  Point: 8156.585, 9272.337, 0.7906867
+  Point: 8154.632, 9284.949, 0.800784
   LinkedDoors:
   - Unknown: -460622861
     Door: 0101F4:BetterSkystoneCastle.esp
@@ -347,7 +347,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 010000:BetterSkystoneCastle.esp
 - NavigationMesh: 021095:BetterSkystoneCastle.esp
-  Point: 8242.974, 9130.362, 3.5675352
+  Point: 8243.8545, 9131.216, 3.5443318
   LinkedDoors:
   - Unknown: -460622861
     Door: 0203F8:BetterSkystoneCastle.esp
@@ -365,7 +365,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 020F04:BetterSkystoneCastle.esp
 - NavigationMesh: 021A05:BetterSkystoneCastle.esp
-  Point: 8082.455, 6752.538, 0.013693989
+  Point: 8079.8774, 6747.5225, 0.009860644
   LinkedDoors:
   - Unknown: -460622861
     Door: 021732:BetterSkystoneCastle.esp
@@ -374,7 +374,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 0214B4:BetterSkystoneCastle.esp
 - NavigationMesh: 024859:BetterSkystoneCastle.esp
-  Point: 8208.374, 10239.447, 188.24945
+  Point: 8200.591, 10239.074, 188.05516
   LinkedDoors:
   - Unknown: -460622861
     Door: 023A1B:BetterSkystoneCastle.esp
@@ -383,7 +383,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 02396B:BetterSkystoneCastle.esp
 - NavigationMesh: 02485A:BetterSkystoneCastle.esp
-  Point: 8183.3774, 8132.867, 190.82083
+  Point: 8183.984, 8143.332, 190.74593
   LinkedDoors:
   - Unknown: -460622861
     Door: 023C2C:BetterSkystoneCastle.esp

@@ -7,6 +7,9 @@ Description:
 
 
     Leave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.
+
+
+    The crafting wing sends its books, its recipes and the spell tomes that are missing here.
 Name:
   TargetLanguage: English
   Value: Great Library
@@ -16,19 +19,19 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Place what I carry
+    Value: Place my books
 - Text:
     TargetLanguage: English
-    Value: Bring books, recipes and missing tomes of the crafting wing
+    Value: Fetch from the wing
 - Text:
     TargetLanguage: English
-    Value: How many of each
+    Value: Count
 - Text:
     TargetLanguage: English
-    Value: Show or hide the missing ones
+    Value: Show or hide the missing
 - Text:
     TargetLanguage: English
-    Value: Take every book back
+    Value: Take all back
 - Text:
     TargetLanguage: English
     Value: Leave

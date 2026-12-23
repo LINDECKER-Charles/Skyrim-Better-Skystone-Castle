@@ -22,10 +22,10 @@ MenuButtons:
     Value: Haafingar
 - Text:
     TargetLanguage: English
-    Value: The Reach
+    Value: Reach
 - Text:
     TargetLanguage: English
-    Value: The Rift
+    Value: Rift
 - Text:
     TargetLanguage: English
     Value: Eastmarch
@@ -34,7 +34,7 @@ MenuButtons:
     Value: Hjaalmarch
 - Text:
     TargetLanguage: English
-    Value: The Pale
+    Value: Pale
 - Text:
     TargetLanguage: English
     Value: Falkreath

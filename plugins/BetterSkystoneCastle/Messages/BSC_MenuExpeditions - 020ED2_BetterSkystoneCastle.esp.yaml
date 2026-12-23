@@ -6,6 +6,17 @@ Description:
     Every hired adventurer who is in the castle takes part. What they find ends up in the chest of this room.
 
 
+    Hunt in the wilds: 1 or more, 1 day
+
+    Bandit camp: 2 or more, 1 day
+
+    Dwemer ruin: 3 or more, 2 days
+
+    Draugr barrow: 4 or more, 2 days
+
+    Dragon's lair: 6 or more, 3 days
+
+
     Where to?
 Name:
   TargetLanguage: English
@@ -16,19 +27,19 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Hunt in the wilds (1+, 1 day)
+    Value: Hunt
 - Text:
     TargetLanguage: English
-    Value: Bandit camp (2+, 1 day)
+    Value: Bandits
 - Text:
     TargetLanguage: English
-    Value: Dwemer ruin (3+, 2 days)
+    Value: Ruin
 - Text:
     TargetLanguage: English
-    Value: Draugr barrow (4+, 2 days)
+    Value: Barrow
 - Text:
     TargetLanguage: English
-    Value: Dragon's lair (6+, 3 days)
+    Value: Dragon
 - Text:
     TargetLanguage: English
     Value: Leave

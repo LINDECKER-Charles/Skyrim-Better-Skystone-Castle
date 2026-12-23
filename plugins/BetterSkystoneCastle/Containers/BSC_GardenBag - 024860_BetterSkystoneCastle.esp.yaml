@@ -1,0 +1,10 @@
+FormKey: 024860:BetterSkystoneCastle.esp
+EditorID: BSC_GardenBag
+ObjectBounds:
+  First: -8, -47, 0
+  Second: 8, 47, 16
+Name:
+  TargetLanguage: English
+  Value: Garden Bed
+Model:
+  File: Markers\Misc\InvisibleCollision01.nif

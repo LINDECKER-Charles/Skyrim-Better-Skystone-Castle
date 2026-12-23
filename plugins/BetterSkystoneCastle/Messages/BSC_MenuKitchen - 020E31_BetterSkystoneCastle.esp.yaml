@@ -6,7 +6,7 @@ Description:
     What should the chef cook?
 
 
-    Feast: health, magicka and stamina +40. Stew: stamina +40, and it comes back faster. Pie: carry weight +50. Soups: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls: magicka +40. Tart: health +40.
+    Feast, 150 gold: health, magicka and stamina +40. Stew, 80: stamina +40, and it comes back faster. Pie, 80: carry weight +50. Soups, 40: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls, 60: magicka +40. Tart, 60: health +40.
 
 
     Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.
@@ -19,28 +19,28 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Skystone Feast (150 gold)
+    Value: Feast
 - Text:
     TargetLanguage: English
-    Value: Hunter's Stew (80 gold)
+    Value: Stew
 - Text:
     TargetLanguage: English
-    Value: Meat Pie (80 gold)
+    Value: Meat Pie
 - Text:
     TargetLanguage: English
-    Value: Potato Soup (40 gold)
+    Value: Potato Soup
 - Text:
     TargetLanguage: English
-    Value: Cabbage Soup (40 gold)
+    Value: Cabbage Soup
 - Text:
     TargetLanguage: English
-    Value: Tomato Soup (40 gold)
+    Value: Tomato Soup
 - Text:
     TargetLanguage: English
-    Value: Sweet Rolls (60 gold)
+    Value: Sweet Rolls
 - Text:
     TargetLanguage: English
-    Value: Fruit Tart (60 gold)
+    Value: Fruit Tart
 - Text:
     TargetLanguage: English
     Value: Leave

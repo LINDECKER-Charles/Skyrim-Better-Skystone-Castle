@@ -1,0 +1,21 @@
+FormKey: 024866:BetterSkystoneCastle.esp
+EditorID: BSC_GardenBedMenu
+Description:
+  TargetLanguage: English
+  Value: This bed is planted.
+Name:
+  TargetLanguage: English
+  Value: Garden Bed
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Replant
+- Text:
+    TargetLanguage: English
+    Value: Clear
+- Text:
+    TargetLanguage: English
+    Value: Leave
