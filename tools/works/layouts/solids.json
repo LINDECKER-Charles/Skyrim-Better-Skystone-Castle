@@ -1,6 +1,7 @@
 {
   "actors\\dwarvenspider\\dwarvenspiderstatic.nif": [-51, -49, -23, 51, 49, 24],
   "architecture\\markarth\\mrkblockb01.nif": [-59, -52, -101, 59, 52, 101],
+  "architecture\\markarth\\mrkblockstatuea01.nif": [-41, -51, -68, 41, 51, 68],
   "architecture\\markarth\\mrkbrazierhanging02.nif": [-27, -27, -23, 27, 58, 158],
   "architecture\\markarth\\mrkkeepcollonadecolma01.nif": [-90, -90, -370, 90, 90, 298, -97, -97, 61, 96, 96, 286],
   "architecture\\markarth\\mrktreasurycolm01.nif": [-147, -104, -303, 78, 121, 398, -156, -112, 360, 86, 130, 398],
@@ -203,6 +204,7 @@
   "dungeons\\dwemer\\pipes\\dwepipeend01.nif": [-12, -68, -68, 17, 69, 69],
   "dungeons\\dwemer\\pipes\\dwepipegearassembly02.nif": [-53, -14, -16, 53, 14, 54],
   "dungeons\\dwemer\\platforms\\dwehitchpost01.nif": [-16, -16, -16, 16, 16, 98],
+  "dungeons\\dwemer\\platforms\\dweplatmid01.nif": [-128, -128, 64, 129, 128, 64],
   "dungeons\\dwemer\\platforms\\dweplatwall01.nif": [-128, 82, 0, 129, 129, 64],
   "dungeons\\dwemer\\smrooms\\dwedoorframeexbgtoexsm01.nif": [-128, -22, 0, -73, 22, 352, 74, -22, 0, 129, 22, 352, -73, -22, 234, 74, 22, 352],
   "dungeons\\dwemer\\smrooms\\dwermsmcolumnfixed01.nif": [-151, -151, 0, 151, 151, 412, -184, -184, 253, 184, 184, 412],
