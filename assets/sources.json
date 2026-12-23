@@ -1,29 +1,4 @@
 {
-  "AntlerChandelier": {
-    "title": "Large_Antler_Chandelier_FBX",
-    "author": "GetDeadEntertainment",
-    "licence": "CC-BY-4.0",
-    "page": "https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb",
-    "credit": "\"Large_Antler_Chandelier_FBX\" by GetDeadEntertainment (https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb), CC BY 4.0; converted and reduced for this mod.",
-    "manual": "the site asks for an account",
-    "note": "The credit has to be shown wherever the mod is shared.",
-    "files": [
-      { "path": "scene.gltf", "sha256": "79491759d6b2dd0c939276d58b8ac8ed26329f4115366343400f90101aa231a6" },
-      { "path": "scene.bin", "sha256": "9985ee5923a7488c49009383ec5f345b0832d00b62463a1182c900e1803292bd" },
-      { "path": "textures/Candle01_baseColor.png", "sha256": "3660cd0133f036852a97cf849edbafddbf261aa35a83aa71562923f91b39ca87" },
-      { "path": "textures/Candle01_metallicRoughness.png", "sha256": "6689182309210d58a347a44f3154d0f75666e7b2f9adbcb8ff9ed8a3a1692df6" },
-      { "path": "textures/Candle01_normal.png", "sha256": "9e5cc82fc779214562fc78eaab09f54c0d5d1740a5b7bcf28842d7f33196c5f8" },
-      { "path": "textures/chain_wood2_baseColor.png", "sha256": "49aa6bcb1c1fec21186192c7d0aac1640b30673e9d84b76667cb4905001d302c" },
-      { "path": "textures/chain_wood2_metallicRoughness.png", "sha256": "3bb875c847230f856867302e8d6e91f7f5edac90b44d2f9ab5ab3952f20eb960" },
-      { "path": "textures/chain_wood2_normal.png", "sha256": "61cd2dd93cf49523894d535c335a1d63443b34969af3edfc993f6c27bf7ee796" },
-      { "path": "textures/Horns_top_Bottom2_baseColor.png", "sha256": "ec8dbff4a5cd5832f804f752fb86db140efe633257243cf5d0ebf0481f56c3d5" },
-      { "path": "textures/Horns_top_Bottom2_metallicRoughness.png", "sha256": "9267a7cf2ade34745fe6959126517a259f2a8906c11f845dcfbe0cdf2a4f13bb" },
-      { "path": "textures/Horns_top_Bottom2_normal.png", "sha256": "dee3fb2f44cc216b01d9ff16f3e2cae02a08c67981f9953c364fe2fabd52d35d" },
-      { "path": "textures/wood_baseColor.png", "sha256": "d27a6333c4a8d03740e391c0044e05d8ccac464e28d2b28b399829746e05998e" },
-      { "path": "textures/wood_metallicRoughness.png", "sha256": "fb37f9c2eee37efc2dfdb42fb08549182e2129b9ee67e74a2b7e69aeaf7c21b2" },
-      { "path": "textures/wood_normal.png", "sha256": "20b282d9fb0fb78c6fdb136b827b66fa141b0c6fd2b1c9215b1a5b2fab5a02fd" }
-    ]
-  },
   "brass_candleholders": {
     "title": "Brass Candleholders",
     "author": "Tina",

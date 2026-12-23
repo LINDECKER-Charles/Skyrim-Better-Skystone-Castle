@@ -7,7 +7,6 @@ or reduced to fewer triangles. Their authors do not endorse the mod.
 
 | Work | Author | Licence | Credit |
 |---|---|---|---|
-| [Large_Antler_Chandelier_FBX](https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb) | GetDeadEntertainment | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | "Large_Antler_Chandelier_FBX" by GetDeadEntertainment (https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb), CC BY 4.0; converted and reduced for this mod. |
 | [Brass Candleholders](https://polyhaven.com/a/brass_candleholders) | Tina | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Brass Candleholders" by Tina, Poly Haven (CC0) |
 | [Brass Goblets](https://polyhaven.com/a/brass_goblets) | Tina | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Brass Goblets" by Tina, Poly Haven (CC0) |
 | [Brass Vase 01](https://polyhaven.com/a/brass_vase_01) | Rico Cilliers | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Brass Vase 01" by Rico Cilliers, Poly Haven (CC0) |
