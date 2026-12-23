@@ -15,6 +15,7 @@ static class SceneryProgram
             return args[0] switch
             {
                 "check" => Check(args[1], args[2], args[3], args[4..]),
+                "levels" => Levels(args[1], args[2], args[3], args[4], args[5..]),
                 "dump" => DumpState(args[1], args[2], args[3], args[4], args[5], args[6..]),
                 "view" => DrawOutside(args[1], args[2], args[3], args[4..]),
                 "sheet" => Sheet(args[1], args[2], args[3..]),
@@ -64,6 +65,32 @@ static class SceneryProgram
             problems += budget.Problems.Count;
         }
         Console.WriteLine($"scenery: {problems} problem(s)");
+        return problems == 0 ? 0 : 1;
+    }
+
+    /// levels <folder of our built files> <one cell, or * for all> <cell to leave out, or -> <state with its level, or * for all> <plugins in load order, ours last>
+    /// [--versions <other copies of the masters>]: what a level of detail leaves in each room, and what it costs
+    static int Levels(string ours, string only, string skipped, string state, string[] args)
+    {
+        var (plugins, versions) = SplitVersions(args);
+        var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var layers = CollisionLayers.Read(mods);
+        var states = state == "*" ? reader.Themes.Thinned.ToList() : [ThemeState.Parse(state)];
+        if (states.Count == 0) throw new InvalidOperationException("the plugin has no level of detail");
+        var budget = new LevelBudget();
+        int problems = 0;
+        foreach (string cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
+        {
+            var found = new LevelJudge(reader, cell, layers).Problems(states, budget);
+            foreach (string problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
+            Console.WriteLine($"{cell}: {found.Count} problem(s)");
+            problems += found.Count;
+        }
+        foreach (string line in budget.Lines) Console.WriteLine(line);
+        foreach (string problem in budget.Problems) Console.WriteLine($"PROBLEM {problem}");
+        problems += budget.Problems.Count;
+        Console.WriteLine($"levels: {problems} problem(s)");
         return problems == 0 ? 0 : 1;
     }
 
@@ -140,7 +167,7 @@ static class SceneryProgram
         var files = new GameFiles(plugins, ours, versions);
         var reader = new SceneReader(mods, new MeshReader(files));
         var known = reader.Cells.ToHashSet();
-        var states = state == "*" ? reader.Judged : [ThemeState.Parse(state)];
+        var states = state switch { "*" => reader.Judged, "Levels" => reader.Themes.Thinned.ToList(), _ => [ThemeState.Parse(state)] };
         var check = new DefectCheck(reader, files, TextureScale.Read(files, cache));
         var accepted = Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json"));
         int total = 0;

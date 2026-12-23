@@ -11,6 +11,8 @@
     - works: the generator of the works still runs on the current rooms (tools/works.ps1 -Replace -Check);
     - scenery: pieces turned the right way, held by something, within reach, in every state of the decoration themes (tools/scenery.ps1);
       in BSC_CollectionHall, only the pieces of the themes (-ThemesOnly);
+    - levels of detail: what goes at each level leaves nothing in the air nor out of reach, and each level costs no more than
+      the one before (tools/scenery.ps1 -Levels);
     - textures: each alternate texture of our records gives the number of the shape it names, and glass pieces leave nothing
       opaque; what we place looks like Skyrim (tools/scenery.ps1 -Textures);
     - stand-ins: each model and texture can also be built without the works of other authors (tools/containers.ps1 -WithoutSources);
@@ -100,6 +102,7 @@ if (-not $WithoutGame) {
 
     $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'scenery of the themes in BSC_CollectionHall' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', 'BSC_CollectionHall', '-ThemesOnly', '-NoBuild', '-DataPath', $data)
+    $steps += New-ScriptStep 'levels of detail' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Levels', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
     $steps += New-ScriptStep 'stand-ins' (Join-Path $PSScriptRoot 'containers.ps1') @('-WithoutSources', '-NoBuild')
     $steps += New-ScriptStep 'navmesh' (Join-Path $PSScriptRoot 'navmesh.ps1') @('-Check', '-NoBuild', '-DataPath', $data)

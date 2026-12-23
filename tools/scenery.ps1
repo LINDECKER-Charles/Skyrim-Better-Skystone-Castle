@@ -28,7 +28,12 @@
 
 .PARAMETER State
     The state of the decoration themes that -Dump writes or -View draws: NewGame, Bare, AsBuilt, Theme1..Theme3, Alone:<n>:<Element> or
-    Owned:<n>:<Element1>,<Element2>...
+    Owned:<n>:<Element1>,<Element2>... With @1, @2 or @3 behind it, at that level of detail: Theme1@3.
+    -Defects also takes Levels: every state that -Levels judges.
+
+.PARAMETER Levels
+    Judges the levels of detail instead: in -State, or with everything bought and no element at level 3, then in each theme at levels 1 to 3. Nothing may
+    lose what holds it, nor get out of reach, and a level may only show less than the one before. Prints what each one shows.
 
 .PARAMETER Sheet
     Text file with one model per line (meshes\...). Draws them from their six sides instead of checking the rooms: this is how a model is looked at
@@ -82,12 +87,13 @@
 [CmdletBinding(DefaultParameterSetName = 'Check')]
 param(
     [string] $DataPath,
-    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Defects')] [string] $Cell = '*',
-    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Skip = '-',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Defects')] [Parameter(ParameterSetName = 'Levels')] [string] $Cell = '*',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Levels')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
     [Parameter(ParameterSetName = 'View', Mandatory)] [string] $View,
-    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [Parameter(ParameterSetName = 'Defects')] [string] $State,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [Parameter(ParameterSetName = 'Defects')] [Parameter(ParameterSetName = 'Levels')] [string] $State,
+    [Parameter(ParameterSetName = 'Levels', Mandatory)] [switch] $Levels,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
@@ -115,6 +121,7 @@ $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
+elseif ($Levels) { & dotnet $program levels $data $Cell $Skip $(if ($State) { $State } else { '*' }) @masters @ours '--versions' @versions }
 elseif ($Defects) {
     $options = @(if ($All) { '--all' })
     & dotnet $program defects $data $Cell $(if ($State) { $State } else { '*' }) (Join-Path $layout.Root 'work\texture-scale.json') @options @masters @ours '--versions' @versions

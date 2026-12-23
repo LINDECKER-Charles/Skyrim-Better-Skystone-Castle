@@ -61,6 +61,9 @@ sealed class Reviews
 
     public Reviews(IReadOnlyDictionary<string, Review> byModel) => this.byModel = byModel;
 
+    /// <summary>For the checks that only ask what holds a piece, not how its model stands.</summary>
+    public static readonly Reviews None = new(new Dictionary<string, Review>());
+
     /// <summary>Reads models.json, then every file of the <see cref="Folder"/> beside it, when there is one.</summary>
     /// <exception cref="InvalidOperationException">Two files give one model different lines.</exception>
     public static Reviews Load(string file)
