@@ -329,6 +329,24 @@ public class HallMoveTests
         Assert.False(game.Passage.On);
     }
 
+    /// <summary>He goes out while a bust answers: its mask is his, once, and the hall waits for him.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Leaving_while_a_bust_answers_neither_loses_nor_makes_a_mask(bool worn)
+    {
+        var game = new Game();
+        game.Bust("LA_MaskBust", "Volsung", worn);
+        game.Bust("LA_MaskBust", "Krosis", true);
+        game.After("Activate", game.Leave);
+        game.Visit();
+        Assert.True(game.Passage.On);
+        Assert.Single(game.Held);
+        game.Visit();
+        Assert.Equal(worn ? ["Krosis", "Volsung"] : ["Krosis"], game.Held);
+        Assert.False(game.Passage.On);
+    }
+
     /// <summary>He goes out and comes back at once: the room is attached whenever the script looks, but half of the count was made of nothing.</summary>
     [Fact]
     public void Leaving_and_coming_back_meanwhile_proves_nothing()
