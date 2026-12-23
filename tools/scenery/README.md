@@ -206,7 +206,8 @@ Never guess a line: the check is only worth what was looked at.
 `Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
 piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
-than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
+than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Ceiling` piece too low for the ceiling may hang from another in the
+same way: a chandelier under a length of chain. A `Hung` piece left over is reported, unless it lies on what is
 below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 

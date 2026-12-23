@@ -270,6 +270,17 @@ public partial class SceneryTests
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
 
+    /// <summary>A chandelier that hangs low has a second length of chain above its own.</summary>
+    [Fact]
+    public void A_chandelier_may_hang_from_another_piece_that_the_ceiling_holds()
+    {
+        // Side by side, as two links are: nothing right above the lower one but the ceiling, 60 units up.
+        Piece Low(float aside, string parent = "000100") => HeldChandelier with { Id = "000011", Parent = parent, Position = new(aside, 0, Ceiling - 60) };
+        Assert.Empty(Hanging(HeldChandelier, Low(65)));
+        Assert.Contains("hangs in the air", Assert.Single(Hanging(HeldChandelier, Low(90))));
+        Assert.Contains("hangs in the air", Assert.Single(Hanging(HeldChandelier, Low(65, parent: "000200"))));
+    }
+
     /// Taken off its chain, as on a stand of the showroom.
     [Fact]
     public void A_bone_may_lie_on_the_floor()
