@@ -11,13 +11,23 @@ sealed class GardensWriter
 {
     public const string CellName = "BSC_TerracedGardens", Title = "Terraced Gardens";
 
-    /// <summary>The container that what is planted goes through. <c>BSC_GardenBag.Get</c> looks it up.</summary>
-    public const uint BagId = 0x0F0090;
+    /// <summary>The container that what is planted goes through, the list of each bed with its spots, and the plant of each crop: <c>BSC_GardenBag</c> looks them up.</summary>
+    public const uint BagId = 0x0F0090, SpotsId = 0x0F0091, FloraId = 0x0F0092;
 
     const string Castle = "Garden", Door = "terraces:door", Arrival = "terraces:arrival";
 
-    /// Of the soil, over the origin of a bed.
-    const float Soil = 41;
+    /// Of the plants of the first version, over the origin of a bed.
+    const float FormerSoil = 41;
+
+    /// <summary>Spots of a bed. The scripts count on it.</summary>
+    public const int SpotCount = 3;
+
+    /// Between two spots, over the origin of the bed, and the scale of the soil. The last two are those of the greenhouses of Hearthfire, which put a fourth spot in the same
+    /// planter: with three, most crops stand clear of one another.
+    const float SpotStep = 62, SpotHeight = 45, SoilScale = .5f;
+
+    /// The fertile soil of Hearthfire, whose model is smooth or turned over.
+    static readonly FormKey FertileSoil = FormKey.Factory("008240:HearthFires.esm");
 
     /// Away from the origin of the cell, like the other rooms of this mod.
     static readonly P3Float Origin = new(8192, 8192, 0);
@@ -53,6 +63,10 @@ sealed class GardensWriter
     readonly Room room;
     readonly PlacedObject gardens;
 
+    /// Each bed, then its spots.
+    readonly List<FormKey> spots = [];
+    FormKey soil;
+
     /// <param name="like">Room of this mod that gives its sounds.</param>
     public GardensWriter(PluginBuilder plugin, Cell like, Room room)
     {
@@ -81,9 +95,12 @@ sealed class GardensWriter
 
         var crops = WriteCrops();
         var bed = plugin.Activator("gardenbed", "BSC_GardenBed", "Garden Bed", "Tend", room.Beds[0].Place.Object);
+        soil = plugin.Activator("gardensoil", "BSC_GardenSoil", "Fertile Soil", "Tend", FertileSoil);
         var parts = Catalog.Terraces.Select((key, index) => WritePart(index + 1, key, bed, sections, outside, rooms.CellOf(Castle), before.Position)).ToList();
         WriteStore(parts, gardener);
         WriteBag(crops);
+        plugin.FormList(plugin.Fixed("flst:GardenSpots", SpotsId), "BSC_GardenSpots", spots);
+        plugin.FormList(plugin.Fixed("flst:GardenFlora", FloraId), "BSC_GardenFlora", GardenCrops.All.Select(c => FormKey.Factory(c.Plant)));
         WritePlans(parts);
         SendGardener(household);
         Console.WriteLine($"{room.Beds.Length} beds in {parts.Count} parts and {crops.Count} crops in the Terraced Gardens");
@@ -92,7 +109,8 @@ sealed class GardensWriter
 
     // ---- Crops
 
-    /// Each crop is a reference that a list holds: what a save already knows of the gardens does not have to change for a new one.
+    /// Each crop is a reference that a list holds: what a save already knows of the gardens does not have to change for a new one. The activators are the
+    /// plants of the first version: nothing places them any more, but a save holds some, which their script and their beds take away.
     IReadOnlyList<FormKey> WriteCrops() => GardenCrops.All.Select(crop =>
     {
         var plant = plugin.Activator("gardenplant:" + crop.Key, "BSC_GardenPlant" + crop.Key, crop.Name, "Tend", FormKey.Factory(crop.Plant));
@@ -114,7 +132,7 @@ sealed class GardensWriter
         bag.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBag",
             Scripts.Of("Items", plugin.FormList("GardenItems", "BSC_GardenItems", GardenCrops.All.Select(c => FormKey.Factory(c.Item)))),
             Scripts.Of("Crops", plugin.FormList("GardenCrops", "BSC_GardenCrops", crops)),
-            Scripts.Of("PlantedMessage", plugin.Message("BSC_GardenPlanted", "Planted. The first harvest is for tomorrow.")),
+            Scripts.Of("PlantedMessage", plugin.Message("BSC_GardenPlanted", "Planted. It will have grown by tomorrow.")),
             Scripts.Of("SomeBackMessage", plugin.Message("BSC_GardenSomeBack", "Beds planted: %.0f. I have the rest back.")),
             Scripts.Of("RefusedMessage", plugin.Message("BSC_GardenRefused", "Nothing new to plant there. I have it all back.")),
             Scripts.Of("FullMessage", plugin.Message("BSC_GardenFull", "Every bed is planted already.")),
@@ -140,9 +158,27 @@ sealed class GardensWriter
         }
         else part = new(sections.Write(section, door, castle, side, "BSC_GardenPart", list), null);
 
-        foreach (var placed in beds)
-            placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBed", Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", part.Control), Scripts.Of("Height", Soil));
+        foreach (var (placed, drawn) in beds.Zip(room.Beds.Where(b => b.Part == number)))
+        {
+            placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBed", Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", part.Control), Scripts.Of("Height", FormerSoil));
+            WriteSpots(drawn.Place, placed);
+        }
         return part;
+    }
+
+    /// The soils of a bed, which show with it. A plant is turned as its soil is: the wide ones across the bed, and never as the next one.
+    void WriteSpots(Layout.Piece place, PlacedObject bed)
+    {
+        spots.Add(bed.FormKey);
+        for (int spot = 0; spot < SpotCount; spot++)
+        {
+            var at = bed.Placement.Position + Geometry.Turned((spot - (SpotCount - 1) / 2f) * SpotStep, 0, bed.Placement.Rotation.Z) + new P3Float(0, 0, SpotHeight);
+            var turn = new P3Float(0, 0, Geometry.Wrapped(bed.Placement.Rotation.Z + (90 + (spots.Count / (SpotCount + 1) + spot) % 2 * 180) * Geometry.Degree));
+            var placed = plugin.Place(cell, $"gardens:{place.Key}:soil:{spot}", soil, at, turn, SoilScale, persistent: true);
+            placed.EnableParent = bed.EnableParent?.DeepCopy();
+            placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenSoil", Scripts.Of("Bed", bed.FormKey));
+            spots.Add(placed.FormKey);
+        }
     }
 
     // ---- What the parts share
@@ -161,11 +197,10 @@ sealed class GardensWriter
     void WritePlans(IReadOnlyList<Part> parts)
     {
         var plan = plugin.Activator("gardenplan", "BSC_GardenPlan", "Planting Plan", "Read", room.Plans[0].Place.Object);
-        var menu = plugin.Message("BSC_GardenPlanMenu", "Every bed of this part of the gardens.", "Planting Plan", "Plant", "Harvest", "Clear", "Leave");
-        var nothing = plugin.Message("BSC_GardenNothingRipe", "Nothing is ripe yet.");
+        var menu = plugin.Message("BSC_GardenPlanMenu", "Every bed of this part of the gardens.", "Planting Plan", "Plant", "Clear", "Leave");
         foreach (var (part, place) in room.Plans)
             plugin.Place(cell, "gardens", place, Origin, plan, persistent: true).VirtualMachineAdapter = Scripts.Attach("BSC_GardenPlan",
-                Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", parts[part - 1].Control), Scripts.Of("Menu", menu), Scripts.Of("NothingMessage", nothing));
+                Scripts.Of("Part", parts[part - 1].Control), Scripts.Of("Menu", menu));
     }
 
     /// The night comes first, then the day here once there is something to tend. The only way goes through the private chambers and the garden.

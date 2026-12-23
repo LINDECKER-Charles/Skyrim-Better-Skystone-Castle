@@ -6,10 +6,17 @@ using Noggog;
 
 namespace CastleAudit;
 
-/// <summary>The Terraced Gardens: each part is sold and has its beds, its plan and its place in the harvest; each thing that can be planted gives the crop it comes from.</summary>
+/// <summary>The Terraced Gardens: each part is sold and has its beds, its plan and its place in the harvest; each thing that can be planted gives the crop it comes from, and grows as a plant
+/// of the game that gives it back.</summary>
 sealed class GardenChecks
 {
-    const string PartScript = "BSC_GardenPart", BedScript = "BSC_GardenBed", CropScript = "BSC_Crop", BagScript = "BSC_GardenBag";
+    const string PartScript = "BSC_GardenPart", BedScript = "BSC_GardenBed", CropScript = "BSC_Crop", BagScript = "BSC_GardenBag", SoilScript = "BSC_GardenSoil";
+
+    /// Of the things that the plants of the greenhouses of Hearthfire give: it puts the real ones in the bag of the player.
+    const string HiddenScript = "BYOHHiddenObjectScript";
+
+    /// Spots of a bed, for the scripts.
+    const int Spots = 3;
 
     /// The scripts hold the beds of a part, and what they give, in arrays of this length.
     const int MostBeds = 32;
@@ -43,6 +50,13 @@ sealed class GardenChecks
     public static IReadOnlySet<FormKey> Beds(PluginSet plugins, IScriptEntryGetter section) =>
         section.Name == PartScript ? List(plugins, section.One("Beds")).ToHashSet() : [];
 
+    /// <summary>The same with the spots of these beds, which show with them.</summary>
+    public static IReadOnlySet<FormKey> Shown(PluginSet plugins, IScriptEntryGetter section)
+    {
+        var beds = Beds(plugins, section);
+        return beds.Count == 0 ? beds : beds.Concat(Placed(plugins, SoilScript).Where(s => beds.Contains(s.Script(SoilScript).One("Bed"))).Select(s => s.FormKey)).ToHashSet();
+    }
+
     void Check()
     {
         int crops = CheckBag();
@@ -53,6 +67,7 @@ sealed class GardenChecks
         int beds = parts.Sum(p => Beds(plugins, plugins.OnlyScript(p)).Count);
         if (beds != Placed(plugins, BedScript).Count()) report.Problem("a bed of the gardens belongs to no part, or to two");
         if (!HouseholdChecks.Staff(plugins).Contains(gardens.One("Gardener"))) report.Problem("nobody can be hired to tend the gardens");
+        CheckSpots(parts.SelectMany(p => Beds(plugins, plugins.OnlyScript(p))).ToHashSet());
         CheckStore();
         report.Note($"{beds} beds in {parts.Count} parts of the gardens, {crops} crops");
     }
@@ -79,6 +94,9 @@ sealed class GardenChecks
         if (!crops.ToHashSet().SetEquals(Placed(plugins, CropScript).Select(p => p.FormKey)) || crops.Distinct().Count() != crops.Count) report.Problem("a crop of the gardens cannot be planted, or in two ways");
         foreach (var twice in items.GroupBy(i => i).Where(g => g.Count() > 1)) report.Problem($"two crops give {twice.Key}");
         foreach (var crop in crops.Where(c => CropOf(c) != null)) CheckCrop(crop);
+        var flora = List(plugins, LookedUp(GardensWriter.FloraId));
+        if (flora.Count != items.Count) report.Problem($"{flora.Count} plants for {items.Count} things to plant in the gardens");
+        foreach (var (item, plant) in items.Zip(flora)) CheckPlant(item, plant);
         CheckButtons(bag.One("BedMenu"), 3);
         return crops.Count;
     }
@@ -97,10 +115,43 @@ sealed class GardenChecks
         if (!plugins.Links.TryResolve<IItemGetter>(crop.One("Item"), out _)) report.Problem($"{plugins.Records[key]} gives nothing");
         if (crop.Number("Yield") < 1) report.Problem($"{plugins.Records[key]} has no yield");
         if (crop.Number("Size") <= 0) report.Problem($"{plugins.Records[key]} has no size");
-        if (plugins.Records.GetValueOrDefault(crop.One("Plant")) is not IActivatorGetter plant || plant.Script("BSC_GardenPlant") == null) report.Problem($"{plugins.Records[key]}: its plant does not lead to its bed");
+        if (plugins.Records.GetValueOrDefault(crop.One("Plant")) is not IActivatorGetter plant || plant.Script("BSC_GardenPlant") == null) report.Problem($"{plugins.Records[key]}: the plant that an older save may hold does not lead to its bed");
     }
 
+    FormKey LookedUp(uint id) => new(plugins.Main.ModKey, id);
+
+    /// <summary>What the player picks is what was planted: the game gives it, no script of ours.</summary>
+    void CheckPlant(FormKey item, FormKey key)
+    {
+        plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(key, out var plant);
+        var given = plant switch { ITreeGetter tree => tree.Ingredient.FormKey, IFloraGetter flora => flora.Ingredient.FormKey, _ => FormKey.Null };
+        if (given.IsNull) report.Problem($"{plant?.ToString() ?? key.ToString()} is no plant that can be picked: {item} cannot grow in the gardens");
+        else if (given != item && !Hides(given, item)) report.Problem($"{plant} grows from {item} but gives {given}");
+    }
+
+    bool Hides(FormKey thing, FormKey item) => plugins.Links.TryResolve<IMiscItemGetter>(thing, out var hidden) && hidden.Script(HiddenScript) is { } script
+        && new[] { script.One("itemToAddIngredient"), script.One("itemToAddPotion") }.Where(i => !i.IsNull).SequenceEqual([item]) && script.Number("ItemCount") >= 1;
+
     // ---- Where it grows
+
+    /// <summary>The scripts find the spots of a bed right after it in one list.</summary>
+    void CheckSpots(IReadOnlySet<FormKey> beds)
+    {
+        var list = List(plugins, LookedUp(GardensWriter.SpotsId));
+        var groups = list.Chunk(Spots + 1).ToList();
+        if (groups.Count != beds.Count || !groups.Select(g => g[0]).ToHashSet().SetEquals(beds)) report.Problem("the list of the spots does not hold each bed of the gardens once");
+        var soils = groups.SelectMany(g => g.Skip(1)).ToList();
+        if (soils.Count != beds.Count * Spots || soils.Distinct().Count() != soils.Count || soils.Count != Placed(plugins, SoilScript).Count()) report.Problem($"{soils.Distinct().Count()} spots listed for {beds.Count} beds of the gardens, {Spots} each");
+        foreach (var group in groups)
+        {
+            var bed = plugins.Records.GetValueOrDefault(group[0]) as IPlacedObjectGetter;
+            foreach (var soil in group.Skip(1).Select(s => plugins.Records.GetValueOrDefault(s) as IPlacedObjectGetter))
+            {
+                if (soil?.Script(SoilScript)?.One("Bed") != group[0]) report.Problem($"{soil} is not a spot of {bed}");
+                else if (soil.EnableParent?.Reference.FormKey != bed?.EnableParent?.Reference.FormKey || soil.EnableParent?.Flags != bed?.EnableParent?.Flags) report.Problem($"{soil} does not show with its bed");
+            }
+        }
+    }
 
     void CheckPart(FormKey key)
     {
@@ -119,8 +170,8 @@ sealed class GardenChecks
         }
 
         var plans = Placed(plugins, "BSC_GardenPlan").Where(p => p.Script("BSC_GardenPlan").One("Part") == key).ToList();
-        if (plans.Count != 1 || plans[0].Script("BSC_GardenPlan").One("Gardens") != hub.FormKey) report.Problem($"{part.Title()} does not have one planting plan");
-        else CheckButtons(plans[0].Script("BSC_GardenPlan").One("Menu"), 4);
+        if (plans.Count != 1) report.Problem($"{part.Title()} does not have one planting plan");
+        else CheckButtons(plans[0].Script("BSC_GardenPlan").One("Menu"), 3);
     }
 
     void CheckStore()

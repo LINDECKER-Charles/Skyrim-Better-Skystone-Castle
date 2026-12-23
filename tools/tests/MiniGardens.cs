@@ -5,9 +5,11 @@ using Noggog;
 
 namespace CastleTests;
 
-/// <summary>The smallest Terraced Gardens that pass every check: a part behind a door and a part under boards, one bed and one plan each, and a bag for two crops.</summary>
+/// <summary>The smallest Terraced Gardens that pass every check: a part behind a door and a part under boards, one bed of three spots and one plan each, and a bag for two crops.</summary>
 sealed class MiniGardens
 {
+    static readonly FormKey TreeKey = FormKey.Factory("0009A0:Skyrim.esm"), FloraKey = FormKey.Factory("0009A1:Skyrim.esm"), HiddenKey = FormKey.Factory("0009A2:Skyrim.esm");
+
     readonly PluginBuilder plugin;
     readonly Cell hall;
     readonly P3Float here;
@@ -22,11 +24,33 @@ sealed class MiniGardens
     public FormList Items { get; }
     public FormList Planted { get; }
 
+    /// <summary>What comes up, in the order of what is planted: a tree that gives it, and a flora that gives it through a hidden object, as those of Hearthfire.</summary>
+    public FormList Flora { get; }
+
+    /// <summary>Each bed, then its spots.</summary>
+    public FormList Spots { get; }
+
     /// <summary>The two parts, their beds and their plans, in the same order.</summary>
     public IReadOnlyList<PlacedObject> Sections { get; }
     public IReadOnlyList<PlacedObject> Beds { get; }
     public IReadOnlyList<PlacedObject> Plans { get; }
     public IReadOnlyList<PlacedObject> Crops { get; }
+
+    /// <summary>Adds the two plants to the game.</summary>
+    /// <param name="items">What they give.</param>
+    public static (Tree Tree, MiscItem Hidden) AddPlants(SkyrimMod game, params FormKey[] items)
+    {
+        var tree = new Tree(TreeKey, SkyrimRelease.SkyrimSE) { EditorID = "Bush" };
+        tree.Ingredient.SetTo(items[0]);
+        game.Trees.Add(tree);
+        var hidden = new MiscItem(HiddenKey, SkyrimRelease.SkyrimSE) { EditorID = "HiddenHarvest" };
+        hidden.VirtualMachineAdapter = Scripts.Attach("BYOHHiddenObjectScript", Scripts.Of("itemToAddIngredient", items[1]), Scripts.Of("ItemCount", 3));
+        game.MiscItems.Add(hidden);
+        var flora = new Flora(FloraKey, SkyrimRelease.SkyrimSE) { EditorID = "Flower" };
+        flora.Ingredient.SetTo(hidden.FormKey);
+        game.Florae.Add(flora);
+        return (tree, hidden);
+    }
 
     /// <param name="gardener">Contract of whoever tends the beds.</param>
     /// <param name="door">Door that leads to the first part.</param>
@@ -46,9 +70,8 @@ sealed class MiniGardens
         Attach(0, shownFirst, Scripts.Of("Doors", new[] { door }));
         Attach(1, shown);
 
-        var menu = plugin.Message("BSC_MiniPlanMenu", "Beds.", "Plan", "Plant", "Harvest", "Clear", "Leave");
-        Plans = Sections.Select((section, i) => Place("garden:plan" + i, "BSC_GardenPlan", Scripts.Of("Gardens", Hub.FormKey), Scripts.Of("Part", section.FormKey), Scripts.Of("Menu", menu),
-            Scripts.Of("NothingMessage", menu))).ToList();
+        var menu = plugin.Message("BSC_MiniPlanMenu", "Beds.", "Plan", "Plant", "Clear", "Leave");
+        Plans = Sections.Select((section, i) => Place("garden:plan" + i, "BSC_GardenPlan", Scripts.Of("Part", section.FormKey), Scripts.Of("Menu", menu))).ToList();
         Store = Place("garden:store", "BSC_GardenStore", Scripts.Of("Gardens", Hub.FormKey));
 
         Parts = List("GardenParts", Sections.Select(s => s.FormKey));
@@ -59,7 +82,17 @@ sealed class MiniGardens
         (Items, Planted) = (List("GardenItems", items), List("GardenCrops", Crops.Select(c => c.FormKey)));
         Bag.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBag", [Scripts.Of("Items", Items.FormKey), Scripts.Of("Crops", Planted.FormKey), Scripts.Of("BedMenu", plugin.Message("BSC_MiniBedMenu", "Planted.", "Bed", "Replant", "Clear", "Leave")),
             .. new[] { "Planted", "SomeBack", "Refused", "Full", "Cleared" }.Select(m => Scripts.Of(m + "Message", menu))]);
+
+        Flora = (FormList)plugin.Written.FormLists[plugin.FormList(plugin.Fixed("flst:GardenFlora", GardensWriter.FloraId), "BSC_GardenFlora", [TreeKey, FloraKey])];
+        Spots = (FormList)plugin.Written.FormLists[plugin.FormList(plugin.Fixed("flst:GardenSpots", GardensWriter.SpotsId), "BSC_GardenSpots", Beds.SelectMany((bed, i) => new[] { bed.FormKey }.Concat(AddSpots(bed, i))))];
     }
+
+    IEnumerable<FormKey> AddSpots(PlacedObject bed, int index) => Enumerable.Range(0, GardensWriter.SpotCount).Select(spot =>
+    {
+        var soil = Place($"garden:soil{index}{spot}", "BSC_GardenSoil", Scripts.Of("Bed", bed.FormKey));
+        soil.EnableParent = bed.EnableParent?.DeepCopy();
+        return soil.FormKey;
+    }).ToList();
 
     FormList List(string name, IEnumerable<FormKey> items)
     {

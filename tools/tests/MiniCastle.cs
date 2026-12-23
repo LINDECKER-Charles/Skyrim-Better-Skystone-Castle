@@ -68,6 +68,11 @@ sealed class MiniCastle
     public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
     public MiniGardens Gardens { get; private set; }
+
+    /// <summary>A plant of the game, and what another one gives in place of the real thing.</summary>
+    public Tree GardenTree { get; }
+    public MiscItem HiddenHarvest { get; }
+
     public MiniBath Bath { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -139,6 +144,7 @@ sealed class MiniCastle
         // Before the builder reads the masters: the themes, when added, find their bases there.
         MiniThemes.AddBases(game, castle);
         MiniBooks.AddBooks(game);
+        (GardenTree, HiddenHarvest) = MiniGardens.AddPlants(game, Gravel, Id(game, 0x000805));
         game.Worldspaces.Add(new Worldspace(Exterior.WorldKey, Release) { EditorID = Exterior.World });
         game.MiscItems.Add(new MiscItem(Id(game, 0x00000F), Release) { EditorID = "Gold001" });
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });

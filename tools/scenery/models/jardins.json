@@ -1,5 +1,6 @@
 {
   "meshes\\_byoh\\architecture\\byohhouse\\byohbyohgreenhsplanter01.nif": { "mount": "Stands" },
+  "meshes\\_byoh\\clutter\\house crafting\\soil01.nif": { "mount": "Stands" },
   "meshes\\_byoh\\furniture\\draftingtable01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\basket04.nif": { "mount": "Stands" },
   "meshes\\clutter\\basket06.nif": { "mount": "Stands" },

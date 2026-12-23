@@ -3,11 +3,11 @@ namespace CastleWorks;
 /// <summary>What can grow in the Terraced Gardens: the plants are the ones of the greenhouses of Hearthfire and of the wilds, and they give the items of the game.</summary>
 static class GardenCrops
 {
-    /// <param name="Name">Of the plant in its bed.</param>
+    /// <param name="Name">Of the plant that the first version placed in the beds.</param>
     /// <param name="Item">What the player plants, and what a bed gives.</param>
-    /// <param name="Yield">How many of them, each day.</param>
-    /// <param name="Plant">Tree or flora of the game that lends its model.</param>
-    /// <param name="Size">Scale of the plant: the ones that do not come from a greenhouse are too large for a bed.</param>
+    /// <param name="Yield">How many of them the gardener brings in from a bed, each day.</param>
+    /// <param name="Plant">Tree or flora of the game that grows in the bed, and that the player picks.</param>
+    /// <param name="Size">Scale of the plant: the ones that do not come from a greenhouse are too large for a bed. A save keeps the one it knows: never change it.</param>
     public sealed record Crop(string Key, string Name, string Item, int Yield, string Plant, float Size = 1);
 
     public static readonly Crop[] All =
