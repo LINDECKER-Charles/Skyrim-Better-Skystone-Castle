@@ -14539,11 +14539,6 @@ Temporary:
   Placement:
     Position: 7490, 10494, 55.1
 - MutagenObjectType: PlacedObject
-  FormKey: 0F0038:BetterSkystoneCastle.esp
-  Base: 271C2C:SkystoneCastle.esp
-  Placement:
-    Position: 7488, 10524, 56.6
-- MutagenObjectType: PlacedObject
   FormKey: 010263:BetterSkystoneCastle.esp
   Base: 83B5EA:SkystoneCastle.esp
   Scale: 0.8
