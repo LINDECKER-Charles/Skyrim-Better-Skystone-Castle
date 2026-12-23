@@ -183,7 +183,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	Index = 0
 	Form[] Patches = BSC_Works.Get().KnownPatches()
 	While Index < Names.Length
-		BSC_CollectionVault Vault
+		BSC_CollectionVault Vault = None
 		If Patches
 			Vault = Patches[Index] as BSC_CollectionVault
 		EndIf
@@ -274,7 +274,7 @@ Function Gardens(BSC_ConfigMenu akMenu) Global
 		BSC_GardenPart Part = All[Index] as BSC_GardenPart
 		If Part
 			ShowPart(akMenu, Part)
-			BSC_GardenBed Bed
+			BSC_GardenBed Bed = None
 			If !Whole
 				Bed = Part.Beds.GetAt(0) as BSC_GardenBed
 			EndIf
