@@ -65,7 +65,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/uniques.json` | Every unique item of the game: its records, its part of the collection, its suit, and how it is held up. `"enabled": false` leaves the whole collection out of a replay |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
-| `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills, and the hidden walls along the drops |
+| `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |

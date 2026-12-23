@@ -2,7 +2,7 @@
 
 Builds the models and textures that the base game does not have: the storage containers of the Crafting Wing and of the castle, the floor of the
 hub, the seals of the Collection Hall, the star that brings the player back from a journey, and plain textures. A container shows what it holds: swords in a basket, keys on a board,
-red potions on a shelf. It also turns works of other authors, free of rights, into the materials and models of the decoration themes. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
+red potions on a shelf. It also turns works of other authors, free of rights, into materials for the texture sets of the plugin. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
 
 | Recipe | Becomes |
 |---|---|
@@ -136,8 +136,8 @@ A `pattern` covers the texture once, whatever `repeat` says:
 
 | Field | Meaning |
 |---|---|
-| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place. `assets/pictures/patterns.py` draws ours |
-| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldWorn` in marble. Left out: the drawing is only carved |
+| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place |
+| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldPolished` in marble. Left out: the drawing is only carved |
 | `relief` | Pixels of the texture between the lowest and the highest place, 0 when left out |
 | `repeat` | Times the material that is laid in repeats |
 | `glow` | Light of the part that is laid in: red, green, blue. It needs a shape that already glows, or a piece of ours |
@@ -155,7 +155,7 @@ has holes only if its own model already does. Brass and polished marble need suc
     { "model": "marble_bust_01/marble_bust_01_2k.gltf", "skin": "Own", "height": 60, "at": [0, 0, 70], "triangles": 6000, "fallback": "clutter/statues/statuedibella" }
   ],
   "turned": [
-    { "profile": [[0, 0], [26, 0], [26, 8], [18, 14], [18, 60], [24, 70], [0, 70]], "skin": "MarbleBlack" }
+    { "profile": [[0, 0], [26, 0], [26, 8], [18, 14], [18, 60], [24, 70], [0, 70]], "skin": "Brass" }
   ],
   "hulls": 4,
   "material": "Stone"
@@ -167,9 +167,9 @@ has holes only if its own model already does. Brass and polished marble need suc
 | Import field | Meaning |
 |---|---|
 | `model` | `"<source>/<file>"` of `assets/sources.json` |
-| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\BSC\Imperial\Bust.dds` for `meshes\BSC\Imperial\Bust.nif` |
+| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\<Folder>\<Name>.dds` for `meshes\<Folder>\<Name>.nif`, such as `textures\BSC\Showroom\Rack.dds` for `meshes\BSC\Showroom\Rack.nif` |
 | `fallback` | Model of the base game that stands in at the same place, as high, when the source is missing: path under `meshes`, without the extension |
-| `skins` | Other materials for some of its own, by the start of their name: `{ "glass": "GlassKnight" }` |
+| `skins` | Other materials for some of its own, by the start of their name: `{ "glass": "Crystal" }` |
 | `only`, `without` | Nodes to take; nodes and materials to leave out. By the start of their name: a file may hold a whole kit |
 | `height` | Units from its underside to its top. Left out, `scale`: units per metre, 69.99 when left out too |
 | `at`, `turn` | Where the middle of its underside goes, and degrees around x, then y, then z, as for the parts. Before the turn, the front of a glTF is on -Y |
@@ -202,7 +202,7 @@ has holes only if its own model already does. Brass and polished marble need suc
 |---|---|
 | `hulls` | Solids without hollows, at most, that stop the player around the imports: 0 when left out, up to 64. 1 for a bust, 6 to 12 for an arch |
 | `material` | `Metal` too, besides `Wood` and `Stone` |
-| `skins` of a part | Our materials on a piece of the base game, by its colour texture: `{ "seruinsmarble01": "MarbleBlack" }`. The result is a copy of the model: prefer a texture set of the plugin where its shader is enough |
+| `skins` of a part | Our materials on a piece of the base game, by its colour texture: `{ "seruinsmarble01": "Brass" }`. The result is a copy of the model: prefer a texture set of the plugin where its shader is enough |
 | `skin` of a flat | A material instead of `texture`. `"fit": true` stretches it once over the whole face: a painting, a tapestry, a window |
 | `skin` of a glow | A material instead of `texture`: its colour picture is shown |
 
@@ -256,10 +256,6 @@ of each end: a face a tenth of a unit inside the plinth, and a return along the 
 `Clear` is
 see-through everywhere. `GlassTemplate` is never looked at: `BSC_Glass` copies its material onto other models (see
 [Papyrus Extender](../../docs/mods/papyrus-extender.md#the-glass-template)).
-
-The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes. All are statics: the doors do not open, nobody sits on the chairs.
-A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
-Their materials without `colour` are `Own` (a little shine) and `OwnMetal`: the pictures of the model itself, with the reflection of the material.
 
 ## The star of the way back
 
