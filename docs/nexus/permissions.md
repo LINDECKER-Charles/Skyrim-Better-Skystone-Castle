@@ -64,24 +64,8 @@ in [`../research/features.md`](../research/features.md) with `?` permissions: ad
 The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, reached through the
 plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle): nothing of those is shipped.
 
-The mod also **ships models and textures of its own** for them, under `meshes/BSC` and `textures/BSC`. Two kinds of matter go in them:
-
-- works of other authors, all under CC0 or CC BY 4.0, each with its source and licence in [`assets/sources.json`](../../assets/sources.json)
-  and its line in the [credits](../CREDITS.md);
-- shapes of the base game and its expansions, combined again or scaled by a recipe of [`assets/meshes`](../../assets/meshes). They are read from
-  the game when the models are built, and are not in this repository; the built models carry a copy of them.
-
-**Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
-any release. If it may not, the shapes named under each theme are to be drawn again, or placed by the path of the game's model. The recipes of
-the containers that name a `mesh` of the game raise the same question.
-
-No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz's, and stays in his mod.
-
-`tools/package.ps1` ships only the models that a record or a script names, with their textures. A recipe that no theme uses stays in the
-repository, and its work in the credits, without going to the players.
-
-The **CC BY 4.0** licence asks for the credit wherever the mod is shared: the lines of the credits go on the mod page as they are. The works
-that the themes use are all under CC0 and ask for nothing; they are credited all the same.
+They ship **no model and no texture of their own**, and no work of another author. The records of ours that they place, such as lights and the
+turning wheels, name models of the game by their path, read from the player's own game.
 
 A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
 read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
@@ -90,40 +74,35 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 
 ### Hall of the Dragon Hunters
 
-Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. The theme dresses no wall again, places no work of another author
-and ships no model nor texture: its posts, planks, lofts, hearths, hides, trophies and candles are models of the game and of the castle, named by
-their record or their path.
+Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own.
 
 ### Imperial Court
 
-Records used: Skyrim.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Imperial` that the theme places (columns, painted ceilings, drapes,
-tapestries, statues, windows...) and the textures of its walls and floors. All the works are under CC0 1.0.
-
-| Work | Author | Used for |
-|---|---|---|
-| Carpet 016, Fabric 026, Marble 009, 012, 016 and 021, Metal 048 C, Paving Stones 062 and 063, Tiles 074, 078, 081 and 131, Travertine 009 | ambientCG | carpets, cloth, marbles, gold, floors |
-| Seven tapestries of Dido and Aeneas (Cleveland Museum of Art, 1915.79.1 to 1915.79.7) | Giovanni Francesco Romanelli and Michael Wauters | the tapestries |
-| Five Muses (Cleveland Museum of Art, 2003.6.1 to 2003.6.5) | Charles Meynier | painted ceilings and paintings |
-| Fancy Picture Frame 02 | Rico Cilliers and Rob Tuytel | frames of the paintings |
-| Horse Statue 01 | Rico Cilliers | the horse |
-| Lion Head | Tina | the lion |
-| Marble Mosaic Tiles | Amal Kumar | a floor |
-| Marble Tiles | Charlotte Baglioni | a floor |
-
-Shapes of the base game copied in the shipped models (`?`, see above): the shrines of the Divines, `statueofmeridia01`, and plants (ivy, ferns, juniper, mountain
-flowers).
+Records used: Skyrim.esm, SkystoneCastle.esp. Shipped: nothing of its own.
 
 ### Dwemer Arcanum
 
-Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own. Every piece of the theme is a record of the game or
-of Skystone Castle, or, for the turning wheels, a record of ours that names the game's own model
-(`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn, needed by the game's archives and not shipped). No model, no texture and no
-work of another author comes with it.
+Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own. The turning wheels are records of ours that
+name the game's own model (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn, needed by the game's archives).
+
+## Copies of game geometry
+
+Some recipes of [`assets/`](../../assets) name a `mesh` of the base game or its expansions: the containers, the unique items, the shelves of the
+Deep Armory, the rack of the showroom and the models of the Skyshard Arcanaeum. The shapes are read from the game when the models are built and are not
+in this repository; the built models carry a copy of them.
+
+**Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
+any release. If it may not, those shapes are to be drawn again, or placed by the path of the game's model.
+
+No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz's, and stays in his mod.
+
+`tools/package.ps1` ships only the models that a record or a script names, with their textures. The lines of the [credits](../CREDITS.md) go on the
+mod page as they are.
 
 ## Skyshard Arcanaeum (2026-12-23)
 
-**Open question before publishing (`?`)**: three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game
-or its DLC, in its own textures. See the question [above](#decoration-themes-2026-12-22).
+Three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game or its DLC, in its own textures: see
+[the open question](#copies-of-game-geometry).
 
 | Model | Shape it is cut from | Used for |
 |---|---|---|
