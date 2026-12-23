@@ -67,6 +67,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
 | `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops by family, then the room, its beds, its planting plans and the building site of each part |
+| `layouts/gallery.json` | The gallery of the Collection Hall: its walls, its dressing, the racks, plaques, cases and mannequins, its two doors and the places where guests stroll |
+| `layouts/regroup.json`, `layouts/retired.json` | How the collections were carried to the gallery, and the FormIDs that no record may use again: see [Carrying the collections](#carrying-the-collections) |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
@@ -85,6 +87,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory |
 | `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops and their menus, the day of the gardener there |
+| `GalleryWriter`, `HallMoveWriter` | The gallery with its exhibition room and its entrance; the closing of the Display Hall: the last visit, the chest of the former rooms and the doors of the armory |
+| `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
@@ -105,6 +109,12 @@ in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
 build, and the audit checks it. A record made in this plugin with the Creation Kit therefore gets `048000` or above: the audit reports it
 as outside every block, and `-Replace` takes it out with the works. Bring it into the layouts first.
+
+## Carrying the collections
+
+`tools/regroup.ps1` moves the pieces of the collection patches, group by group, from the places of `layouts/regroup.json`: `from` and `to` are the origin of the group
+before and after, with its turn, and every reference of the group follows as one block. It works on the text of `plugins/`, reports a reference that no group takes, and does nothing
+when it runs again. A reference that a save knows takes a new number, from `first` up, and its old one is added to `layouts/retired.json`.
 
 ## Decoration themes
 

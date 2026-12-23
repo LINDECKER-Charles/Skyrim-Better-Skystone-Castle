@@ -10,6 +10,7 @@ static class PackageFactory
     /// <summary>Templates of the game that every stay and every night are made from.</summary>
     public static readonly FormKey SandboxTemplate = FormKey.Factory("01C254:Skyrim.esm");
     public static readonly FormKey SleepTemplate = FormKey.Factory("019717:Skyrim.esm");
+    public static readonly FormKey PatrolTemplate = FormKey.Factory("017723:Skyrim.esm");
 
     /// Greets, chats and reacts to the world. Raw value of the vanilla packages, one of its bits has no name in Mutagen.
     const Package.InterruptFlag Sociable = (Package.InterruptFlag)0xFEFF;
@@ -67,6 +68,25 @@ static class PackageFactory
             [6] = Is(false), // preferred path only
             [24] = Number(50), // energy
         });
+
+    /// <summary>Walks from one marker to the next, along the links without a keyword that join them, and stops at each for as long as its patrol data say. Starts
+    /// with the nearest one, and goes round again.</summary>
+    /// <param name="first">A marker of the way. All of them must be persistent.</param>
+    /// <param name="near">How near a marker the actor has to come.</param>
+    public static Package Patrol(FormKey key, string editorId, FormKey first, float near, Schedule schedule = null, params Condition[] conditions)
+    {
+        var start = new PackageTargetSpecificReference();
+        start.Reference.SetTo(first);
+        return Create(key, editorId, PatrolTemplate, 3, 0x09, schedule, conditions, new()
+        {
+            [0] = new PackageDataTarget(start) { Type = PackageDataTarget.Types.SingleRef },
+            [1] = Number(near),
+            [2] = Is(true), // go round again
+            [4] = Is(true), // start at the nearest
+            [6] = Is(false), // ride a horse
+            [8] = Is(false), // static pathing
+        });
+    }
 
     /// <param name="version">Version of the inputs of the template.</param>
     /// <param name="marker">Byte that closes the inputs, as in the vanilla packages of the template.</param>

@@ -199,14 +199,15 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
+| `hangs` | `true` for a wall piece that may hang from the ceiling instead: moss |
 | `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
 
 Never guess a line: the check is only worth what was looked at.
 
-`Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook. Such a
-piece is held by a piece of the same enable parent that is either reviewed `Ceiling` and held by the ceiling, or `Hung` and held itself. Two
+`Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook, herbs under a wall shelf. Such a
+piece is held by a piece of the same enable parent that is either reviewed `Ceiling` or `Wall` and held by it, or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
-than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
+than 24. Held pieces spread from the held `Ceiling` and `Wall` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
 below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 

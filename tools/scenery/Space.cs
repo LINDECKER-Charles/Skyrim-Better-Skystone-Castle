@@ -6,7 +6,8 @@ namespace CastleScenery;
 sealed class Space
 {
     const int LeafSize = 8;
-    readonly record struct Face(Vector3 A, Vector3 B, Vector3 C, int Owner)
+    /// <param name="Edge">How far past its sides a ray still meets it, as a part of them.</param>
+    readonly record struct Face(Vector3 A, Vector3 B, Vector3 C, int Owner, float Edge)
     {
         public Vector3 Low => Vector3.Min(A, Vector3.Min(B, C));
         public Vector3 Normal => Vector3.Cross(B - A, C - A);
@@ -23,8 +24,18 @@ sealed class Space
     /// <param name="pieces">Corners, three per triangle, and the number that a hit reports.</param>
     public Space(IEnumerable<(int Owner, IReadOnlyList<Vector3> Corners)> pieces)
     {
-        faces = pieces.SelectMany(p => Enumerable.Range(0, p.Corners.Count / 3).Select(i => new Face(p.Corners[3 * i], p.Corners[3 * i + 1], p.Corners[3 * i + 2], p.Owner))).ToArray();
+        faces = pieces.SelectMany(p => Enumerable.Range(0, p.Corners.Count / 3).Select(i => Side(p.Corners[3 * i], p.Corners[3 * i + 1], p.Corners[3 * i + 2], p.Owner))).ToArray();
         if (faces.Length > 0) Split(0, faces.Length);
+    }
+
+    /// A room far from the origin has its corners rounded to larger steps: a ray along the outline that two stacked pieces share would pass beside it.
+    static Face Side(Vector3 a, Vector3 b, Vector3 c, int owner) =>
+        new(a, b, c, owner, Math.Clamp(Rounding(a) / MathF.Max(MathF.Min(Vector3.Distance(a, b), Vector3.Distance(a, c)), 1e-3f), 1e-5f, 1e-2f));
+
+    static float Rounding(Vector3 corner)
+    {
+        var size = Vector3.Abs(corner);
+        return 2 * MathF.BitIncrement(MathF.Max(size.X, MathF.Max(size.Y, size.Z))) - 2 * MathF.Max(size.X, MathF.Max(size.Y, size.Z));
     }
 
     Space(Space under, Space added, IReadOnlySet<int> hidden) => (faces, this.under, this.added, this.hidden) = ([], under, added, hidden);
@@ -139,6 +150,7 @@ sealed class Space
         Vector3 low = new(float.MaxValue), high = new(float.MinValue);
         foreach (var face in part) (low, high) = (Vector3.Min(low, face.Low), Vector3.Max(high, face.High));
         int index = nodes.Count;
+        (low, high) = (low - new Vector3(Rounding(low)), high + new Vector3(Rounding(high)));
         nodes.Add(new(low, high, first, count, 0));
         if (count <= LeafSize) return index;
 
@@ -162,16 +174,16 @@ sealed class Space
 
     static float Meet(in Face face, Vector3 from, Vector3 direction)
     {
-        const float Edge = 1e-5f;
+        float edge = face.Edge;
         Vector3 one = face.B - face.A, other = face.C - face.A, across = Vector3.Cross(direction, other);
         float slope = Vector3.Dot(one, across);
         if (MathF.Abs(slope) < 1e-9f) return float.PositiveInfinity;
         var start = from - face.A;
         float u = Vector3.Dot(start, across) / slope;
-        if (u < -Edge || u > 1 + Edge) return float.PositiveInfinity;
+        if (u < -edge || u > 1 + edge) return float.PositiveInfinity;
         var turned = Vector3.Cross(start, one);
         float v = Vector3.Dot(direction, turned) / slope;
-        if (v < -Edge || u + v > 1 + Edge) return float.PositiveInfinity;
+        if (v < -edge || u + v > 1 + edge) return float.PositiveInfinity;
         float distance = Vector3.Dot(other, turned) / slope;
         return distance > 0 ? distance : float.PositiveInfinity;
     }

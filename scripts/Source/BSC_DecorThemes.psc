@@ -17,7 +17,7 @@ FormList Property StartsOn Auto
 {The markers of Markers that the plugin starts on. A marker this script has never applied is still in that state.}
 Message Property TryingMessage Auto
 Float Property TrialHours = 2.0 AutoReadOnly
-Int Property Release = 4 AutoReadOnly
+Int Property Release = 5 AutoReadOnly
 {Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once. Not named Version as it was before:
 a save made in the middle of a change of walls still runs the former code, which would read the new number and set Refreshed without its work done.}
 
@@ -25,7 +25,7 @@ a save made in the middle of a change of walls still runs the former code, which
 ; whose instance only exists from this version on.
 BSC_ThemeElement Trying
 Float TrialEnds
-Int Refreshed = 4 ; that of Release: a new instance finds the markers as the plugin starts them, and has nothing to repair
+Int Refreshed = 5 ; that of Release: a new instance finds the markers as the plugin starts them, and has nothing to repair
 Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied

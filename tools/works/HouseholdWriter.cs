@@ -44,12 +44,14 @@ sealed class HouseholdWriter
     readonly GuestWriter guests;
     readonly FormKey served;
     readonly FormKey council;
+    readonly GalleryVisits visits;
     readonly Quest quest;
     readonly Dictionary<string, FormKey> packages = new();
 
     /// <param name="served">Global that is 1 while a meal is on the table.</param>
     /// <param name="council">Global that is 1 while the adventurers are called to the war table.</param>
-    public HouseholdWriter(PluginBuilder plugin, RoomWriter rooms, PeopleWriter people, GuestWriter guests, FormKey served, FormKey council)
+    /// <param name="visits">Of the guests, to the gallery.</param>
+    public HouseholdWriter(PluginBuilder plugin, RoomWriter rooms, PeopleWriter people, GuestWriter guests, FormKey served, FormKey council, GalleryVisits visits)
     {
         this.plugin = plugin;
         this.rooms = rooms;
@@ -57,6 +59,7 @@ sealed class HouseholdWriter
         this.guests = guests;
         this.served = served;
         this.council = council;
+        this.visits = visits;
         quest = plugin.Add(new Quest(plugin.Key("household"), SkyrimRelease.SkyrimSE)
         {
             EditorID = "BSC_HouseholdQuest", Name = "Household of Skystone Castle", Flags = Running, Priority = Priority, QuestFormVersion = 0, NextAliasID = 0,
@@ -144,7 +147,8 @@ sealed class HouseholdWriter
         AddPerson(adventurer.Key, called, sleep, evening, wait);
     }
 
-    /// Their bed is next to where they arrive. A meal on the table comes before any stroll.
+    /// Their bed is next to where they arrive. A meal on the table comes before any stroll. The visit to the gallery, which came with a later version, stands at the
+    /// head: it waits for no meal to be served, and never runs at night.
     void AddGuests()
     {
         var sleep = Once("SleepGuest", (form, name) => PackageFactory.Sleep(form, name, PackageArea.NearEditorLocation(200), Schedule.Between(22, 6)));
@@ -153,7 +157,7 @@ sealed class HouseholdWriter
         for (int i = 0; i < guests.Guests.Count; i++)
         {
             var strolls = Strolls[i % Strolls.Length].Select(s => Stroll(s.From, s.To, s.Where));
-            AddAlias("Guest" + (i + 1), guests.Guests[i], strolls.Prepend(meal).Prepend(sleep).Append(Stay(Dining)));
+            AddAlias("Guest" + (i + 1), guests.Guests[i], visits.Of(guests.RoomOfGuest[i], Once).Concat(strolls.Prepend(meal).Prepend(sleep).Append(Stay(Dining))));
         }
     }
 

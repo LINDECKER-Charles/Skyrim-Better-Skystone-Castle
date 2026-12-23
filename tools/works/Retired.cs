@@ -11,7 +11,7 @@ static class Retired
     /// <summary><c>layouts/retired.json</c>: by plugin, numbers and ranges of numbers.</summary>
     public static IReadOnlyDictionary<ModKey, IReadOnlySet<uint>> Read() => Layout.Read<Dictionary<string, string>>("retired").ToDictionary(p => ModKey.FromFileName(p.Key), p => Parse(p.Value));
 
-    static IReadOnlySet<uint> Parse(string ranges)
+    public static IReadOnlySet<uint> Parse(string ranges)
     {
         var numbers = new HashSet<uint>();
         foreach (string range in ranges.Split(' '))

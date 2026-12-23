@@ -55,9 +55,11 @@ static class WorksWriter
         showroom.Write();
         showroom.OpenAlcove();
         // After the rooms and the household: what they already decided of a piece wins.
+        var gallery = new GalleryWriter(plugin, keys, hall);
         var decor = new CastleDecorWriter(plugin, keys, cache, castle, zones, (name, editorId, disabled) => showroom.PlaceHidden(name, editorId, disabled), Rooms.All,
-            Layout.Read<Layout.Room[]>("rooms"));
+            Layout.Read<Layout.Room[]>("rooms"), dressed: gallery.Light());
         decor.Write();
+        gallery.Write(rooms);
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
@@ -103,7 +105,7 @@ static class WorksWriter
         guests.Write();
         var served = plugin.Global("glob:Served", "BSC_MealIsServed");
         var council = plugin.Global("glob:Council", "BSC_CouncilCalled");
-        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council);
+        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council, new GalleryVisits(plugin, office, GalleryWriter.Room.Read(), served, guests.Rooms.Count));
         household.Write();
         guests.WriteRegister(household.Key);
         var services = new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin);

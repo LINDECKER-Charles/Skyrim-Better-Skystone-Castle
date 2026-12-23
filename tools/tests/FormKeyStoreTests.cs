@@ -51,7 +51,7 @@ public sealed class FormKeyStoreTests : IDisposable
         var keys = new FormKeyStore(Path.Combine(Repository.Tools, "works", "formkeys.json"), Mod);
         var known = keys.MainIds.Values.Concat(keys.ThemeIds.Values.SelectMany(t => t.Values)).ToHashSet();
         Assert.Empty(Retired.Read()[Mod].Except(known));
-        Assert.Equal(873, Retired.Read().Where(p => p.Key != Mod).Sum(p => p.Value.Count));
+        Assert.Equal(1823, Retired.Read().Where(p => p.Key != Mod).Sum(p => p.Value.Count));
     }
 
     [Fact]

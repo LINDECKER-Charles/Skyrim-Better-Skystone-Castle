@@ -19,7 +19,7 @@ sealed class ShellWriter(PluginBuilder plugin, CastleDecorWriter decor)
     public const string Script = "BSC_ThemeShells", SparePrefix = "BSC_Spare_";
 
     /// <summary>The rooms of ours that were rebuilt since 2026-12-22. Whoever saved in one goes on the first load where its door leads.</summary>
-    public static readonly string[] Rebuilt = ["BSC_DeepArmory", "BSC_Showroom"];
+    public static readonly string[] Rebuilt = ["BSC_DeepArmory", "BSC_Showroom", "BSC_CollectionHall"];
 
     /// <summary>EditorID of the door of a room of ours, seen from inside.</summary>
     public static string DoorOf(string room) => room + "DoorInside";

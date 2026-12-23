@@ -43,7 +43,7 @@ static class BedChecks
             .Select(l => (((ILocationTargetGetter)l.Target).Link.FormKey, (float)l.Radius)).FirstOrDefault();
 
     /// <summary>Hours of the day the package runs at, from 0 to 23.</summary>
-    static IEnumerable<int> Hours(IPackageGetter package) =>
+    public static IEnumerable<int> Hours(IPackageGetter package) =>
         package.ScheduleHour < 0 ? Enumerable.Range(0, 24)
             : Enumerable.Range(0, Math.Max(1, (int)Math.Ceiling(package.ScheduleDurationInMinutes / 60.0))).Select(h => (package.ScheduleHour + h) % 24);
 

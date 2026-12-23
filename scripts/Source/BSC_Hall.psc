@@ -18,12 +18,12 @@ Bool Function IsPreviewing() Global
 	Return PreviewAll && PreviewAll.GetValueInt() == 1
 EndFunction
 
-; BSC_HallEntrance
-; A save made in a previous layout of the hall leaves the player where that hall used to be: in the void. The far north of the Skyshard Arcanaeum,
-; the room furthest from this marker, is 7090 units from it: a room built beyond 8000 would throw the player out.
+; BSC_GalleryEntrance
+; A save made in a previous layout of the hall leaves the player where that hall used to be: in the void, more than 8000 units from this marker. The whole
+; gallery is within that distance of it: a room built beyond would throw the player out.
 Function BringPlayerBack() Global
 	Actor Player = Game.GetPlayer()
-	ObjectReference Entrance = Game.GetFormFromFile(0x00095F, PluginName()) as ObjectReference
+	ObjectReference Entrance = Game.GetFormFromFile(0x0F0082, PluginName()) as ObjectReference
 	If Entrance && Player.GetParentCell() == Entrance.GetParentCell() && Player.GetDistance(Entrance) > 8000.0
 		Player.MoveTo(Entrance)
 	EndIf

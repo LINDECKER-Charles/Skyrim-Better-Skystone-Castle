@@ -483,6 +483,20 @@ public class ClearanceTests
         Assert.Equal(12 * 3, read.Things.Count);
     }
 
+    /// Steps placed at 60 percent are still steps: the same block under another name is a plinth.
+    [Theory]
+    [InlineData("stairs01", true)]
+    [InlineData("platform01", false)]
+    public void Only_a_tile_is_part_of_the_floor_when_it_is_smaller(string name, bool isFloor)
+    {
+        var room = new ThemedRoom();
+        room.Place(room.Block(name, new(-150, -150, 0), new(150, 150, 40)), Vector3.Zero);
+        var placed = room.Mod.EnumerateMajorRecords<PlacedObject>().Last();
+        placed.Scale = .6f;
+        var read = new RoomReader([room.Mod], new MeshReader(new Dictionary<string, Mesh> { [ThemedRoom.Path(name)] = ThemedRoom.Mesh(Solid.Box(new(-150, -150, 0), new(150, 150, 40)).ToArray()) })).Read(ThemedRoom.Cell, room.CellKey);
+        Assert.Equal((isFloor ? 36 : 0, isFloor ? 0 : 36), (read.Shell.Count, read.Things.Count));
+    }
+
     /// Others walk around a mannequin, and nobody is sent to it nor to the marker that it comes back to.
     [Theory]
     [InlineData("089A85:Skyrim.esm", 12 * 3, 0)]

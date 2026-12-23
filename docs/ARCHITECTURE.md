@@ -143,8 +143,12 @@ destroying and re-creating it) keeps tempering and enchantments, and one state c
 free); one plugin with every mod as a master (nobody could load it without owning them all); a FOMOD with merged variants
 (one variant per combination).
 
-The plugins come from a local Mutagen script and a computed layout, neither of them versioned. `plugins/` is the source of
-truth, and the script refuses to overwrite a plugin edited since: the first save in the Creation Kit retires it.
+The patches were first written by a local script, now retired: `plugins/` is their source of truth.
+
+**Decision (2026-12-23).** The architecture of the hall is under the generator of the works (`GalleryWriter`, `layouts/gallery.json`), like the Deep Armory; the
+patches keep the collections. When the walls move, `tools/regroup.ps1` carries whole groups of pieces rigidly, from a table of groups and transforms. A piece that a save knows gets a new
+FormID, since a save keeps the place of what it knows; its former number goes to `layouts/retired.json` and never serves again. **Trade-off:** each move spends numbers of a
+light plugin, which has 2,048 of them; Unique Treasures cannot afford another one of this size.
 
 ## 7. Sorting: our own rules into physical containers
 
@@ -156,7 +160,7 @@ Papyrus can neither list the content of a container nor read the school of a tom
 never needs a new script.
 
 **Trade-offs.**
-- SKSE64 is required: the crafting wing, and later the VIP Quarters, do not work without it. The Collection Hall still does.
+- SKSE64 is required: the crafting wing, and later the VIP Quarters, do not work without it, and the Display Hall never closes: nothing else tells what it still holds. The gallery works without it.
 - Vanilla keywords have gaps (ores and ingots share one, building materials have none): four form lists fill them, and they
   only know the items of the game.
 - The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.

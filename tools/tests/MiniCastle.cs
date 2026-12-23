@@ -139,8 +139,10 @@ sealed class MiniCastle
         game.Statics.Add(new Static(FormKey.Factory("000034:Skyrim.esm"), Release) { EditorID = "XMarkerHeading" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
         game.Packages.Add(new Package(PackageFactory.SleepTemplate, Release) { EditorID = "Sleep" });
+        game.Packages.Add(new Package(PackageFactory.PatrolTemplate, Release) { EditorID = "Patrol" });
         var keep = Keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
         AddCastle(keep);
+        AddDisplayHall();
 
         Hall = AddCell(Main, 0x000800, "BSC_CollectionHall", Cell.Flag.IsInteriorCell);
         AddHallDoors(keep);
@@ -270,6 +272,20 @@ sealed class MiniCastle
         return cell;
     }
 
+    /// <summary>In the armory, where the castle has its door to the Display Hall.</summary>
+    public static readonly P3Float DisplayDoorway = new(-1789, 1024, 248);
+
+    /// The hall that the gallery replaces, and the door of the armory that leads to it.
+    void AddDisplayHall()
+    {
+        AddCell(castle, HallMoveWriter.DisplayHall.ID, "00SkystoneDisplay", Cell.Flag.IsInteriorCell);
+        AddCell(castle, 0x00090E, "00SkystoneArmory", Cell.Flag.IsInteriorCell).Persistent.Add(new PlacedObject(HallMoveWriter.OldDoor, Release)
+        {
+            MajorRecordFlagsRaw = Persistent, Placement = new() { Position = DisplayDoorway }, TeleportDestination = new() { Position = new(100, 200, 300) },
+        });
+        AddCell(castle, 0x00090F, "00SkystoneStairs", Cell.Flag.IsInteriorCell).Persistent.Add(new PlacedObject(HallMoveWriter.OldStairsDoor, Release) { MajorRecordFlagsRaw = Persistent, Placement = new() { Position = Here } });
+    }
+
     /// The yard is outside. The keep and the cellar are inside, behind one another.
     void AddCastle(Cell keep)
     {
@@ -317,7 +333,7 @@ sealed class MiniCastle
     void AddHallDoors(Cell keep)
     {
         var outside = AddCell(Main, new Cell(keep.FormKey, Release) { EditorID = keep.EditorID, Flags = keep.Flags });
-        DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_HallDoorInside");
+        DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_CollectionHallDoorInside");
         Connect(AddDoor(Main, outside, 0x000810, "BSC_HallDoorOutside"), DoorInside);
     }
 

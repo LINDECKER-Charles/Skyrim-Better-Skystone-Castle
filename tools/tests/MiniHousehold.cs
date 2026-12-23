@@ -29,6 +29,9 @@ sealed class MiniHousehold
     public PlacedObject Plate { get; }
     public PlacedObject Table { get; }
     public Package Stroll { get; }
+    public Package Tour { get; }
+    /// <summary>The way of the <see cref="Tour"/>, a ring.</summary>
+    public IReadOnlyList<PlacedObject> Stops { get; }
     public Quest Quest { get; }
     public Quest TableService { get; }
     public QuestAlias Waitress { get; }
@@ -60,12 +63,22 @@ sealed class MiniHousehold
             Scripts.Of("WelcomeMessage", plugin.Message("BSC_Welcome", "Welcome.")), Scripts.Of("HangingKey", Table.FormKey), Scripts.Of("Occupant", plugin.Global("glob:Room", "BSC_OccupantRoom")));
 
         Stroll = plugin.Add(PackageFactory.Sandbox(plugin.Key("pack:Stroll"), "BSC_PackStroll", PackageArea.Near(Table.FormKey, 500)));
+        Stops = new[] { "West", "East" }.Select(side =>
+        {
+            var stop = plugin.PlaceHidden(hall, here, "stop:" + side, "BSC_GalleryStop_" + side);
+            stop.Patrol = new Patrol { IdleTime = 12 };
+            return stop;
+        }).ToList();
+        Lead(Stops[0], Stops[1]);
+        Lead(Stops[1], Stops[0]);
+        Tour = plugin.Add(PackageFactory.Patrol(plugin.Key("pack:Tour"), "BSC_PackTour", Stops[0].FormKey, 150, Schedule.Between(10, 12)));
         Quest = plugin.Add(new Quest(plugin.Key("household"), Release) { EditorID = "BSC_HouseholdQuest", VirtualMachineAdapter = new QuestAdapter() });
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household", Scripts.Of("Staff", new[] { CookHired.FormKey }), Scripts.Of("Rooms", new[] { GuestRoom.FormKey }),
             Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("Caterers", new[] { CookHired.FormKey })));
         // After the aliases that saves already know.
         var alias = new QuestAlias { ID = 50, Name = "Guest", Flags = QuestAlias.Flag.Optional };
         alias.ForcedReference.SetTo(Guest);
+        alias.PackageData.Add(Tour);
         alias.PackageData.Add(Stroll);
         Quest.Aliases.Add(alias);
         Register = Place("register", "BSC_GuestRegister", Scripts.Of("Household", Quest.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuRegister", "Which rooms?", "Register", "The rooms", "Leave")),
@@ -93,6 +106,13 @@ sealed class MiniHousehold
             Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What?", "Waitress", "Order", "Plate", "Drink", "Leave")),
             Scripts.Of("DrinkMenu", plugin.Message("BSC_MenuDrinks", "What?", "Waitress", "Soup", "Leave")),
             Scripts.Of("Drinks", new[] { meal.FormKey }), Scripts.Of("DrinkPrices", new[] { 10 }), Scripts.Of("TooPoorMessage", wait), Scripts.Of("NothingServedMessage", wait));
+    }
+
+    static void Lead(PlacedObject from, PlacedObject to)
+    {
+        var link = new LinkedReferences();
+        link.Reference.SetTo(to);
+        from.LinkedReferences.Add(link);
     }
 
     PlacedObject Place(string name, string script, params ScriptProperty[] properties)

@@ -25,6 +25,10 @@ Event OnPlayerLoadGame()
 	If Armory
 		Armory.Loaded()
 	EndIf
+	BSC_HallMove Display = BSC_HallMove.Get()
+	If Display
+		Display.Loaded()
+	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
 	BSC_Showroom.Loaded()
 EndEvent

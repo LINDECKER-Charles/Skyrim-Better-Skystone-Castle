@@ -1234,12 +1234,13 @@ public class MiniThemeAuditTests
         MiniCastle.AddCell(themes.Main, room);
         var door = themes.Place(room, new FormKey(themes.Main.ModKey, 0x030F11), themes.Rug.Base.FormKey, default, persistent: true);
         var way = themes.Place(themes.Showroom, new FormKey(themes.Main.ModKey, 0x030F12), PluginBuilder.Marker, default, persistent: true);
+        var known = themes.WaysOut.Items.Select(i => i.FormKey).ToArray();
         FindsNothingAbout("BSC_WaysOut");
         door.TeleportDestination = new() { Door = way.FormKey.ToLink<IPlacedObjectGetter>() };
         Finds("BSC_WaysOut does not name the door of BSC_DeepArmory");
-        Fill(themes.WaysOut, door.FormKey, way.FormKey);
+        Fill(themes.WaysOut, [.. known, door.FormKey, way.FormKey]);
         FindsNothingAbout("BSC_WaysOut");
-        Fill(themes.WaysOut, door.FormKey, door.FormKey);
+        Fill(themes.WaysOut, [.. known, door.FormKey, door.FormKey]);
         Finds("BSC_WaysOut does not name the door of BSC_DeepArmory");
     }
 

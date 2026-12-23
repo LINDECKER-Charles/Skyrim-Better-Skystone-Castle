@@ -26,6 +26,7 @@ sealed class CastleDecorWriter
     readonly IReadOnlyList<Rooms.Hall> halls;
     readonly IReadOnlyList<Layout.Room> rooms;
     readonly FormKeyStore keys;
+    readonly IReadOnlySet<FormKey> dressed;
     readonly Dictionary<string, Cell> cells = new(StringComparer.Ordinal);
     readonly List<Placed> pieces = new();
     readonly List<Lamp> lamps = new();
@@ -62,9 +63,11 @@ sealed class CastleDecorWriter
     /// <param name="marker">Places a hidden marker: key, EditorID, starts disabled.</param>
     /// <param name="halls">Rooms of this mod whose own pieces are classified too.</param>
     /// <param name="rooms">The rooms of <c>rooms.json</c>, for <see cref="CastleDecor.RoomDecor"/>.</param>
+    /// <param name="dressed">What the works placed in the halls for a theme to change, like what was made by hand there.</param>
     public CastleDecorWriter(PluginBuilder plugin, FormKeyStore keys, ILinkCache cache, ISkyrimModGetter castle, Zones zones,
-        Func<string, string, bool, PlacedObject> marker, IReadOnlyList<Rooms.Hall> halls, IReadOnlyList<Layout.Room> rooms, IEnumerable<string> wallModels = null)
+        Func<string, string, bool, PlacedObject> marker, IReadOnlyList<Rooms.Hall> halls, IReadOnlyList<Layout.Room> rooms, IEnumerable<string> wallModels = null, IReadOnlySet<FormKey> dressed = null)
     {
+        this.dressed = dressed ?? new HashSet<FormKey>();
         if (plugin.Theme != null) throw new InvalidOperationException("Lazz's decoration takes FormIDs of the main file");
         this.wallModels = WallModels(wallModels);
         (this.plugin, this.keys, this.cache, this.castle, this.zones, this.marker, this.halls, this.rooms) = (plugin, keys, cache, castle, zones, marker, halls, rooms);
@@ -127,7 +130,7 @@ sealed class CastleDecorWriter
             var cell = plugin.OwnCell(hall.Cell);
             cells[hall.Cell] = cell;
             // What the works placed stays neutral, and so does what something else already shows or hides.
-            var own = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.FormKey.ID < FormKeyStore.First && IsFree(p)).ToList();
+            var own = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => (p.FormKey.ID < FormKeyStore.First || dressed.Contains(p.FormKey)) && IsFree(p)).ToList();
             pieces.AddRange(classifier.OurRoom(hall.Cell, own, hall.OriginIn(cell).Z).Pieces.Select(p => new Placed(p, hall.Cell, true)));
             foreach (var light in own.Where(p => cache.TryResolve<ILightGetter>(p.Base.FormKey, out _)).OrderBy(p => p.FormKey.ID))
                 lamps.Add(new Lamp(light, hall.Cell, zones.Of(hall.Cell, light.Placement.Position)));

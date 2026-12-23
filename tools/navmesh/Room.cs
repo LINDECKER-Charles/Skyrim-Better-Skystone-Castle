@@ -26,6 +26,8 @@ sealed class RoomReader
     const string MainName = "BetterSkystoneCastle";
     /// What is as thin as a rug, or as wide as a piece of a room, is part of the floor. A plinth or a heap of ore is not, however low.
     const float Thin = 8, Wide = 200;
+    /// Models of the game that stay part of the floor when a room has them smaller than they were made: steps, and the rim of a pool. Never a platform nor a statue, which serve as plinths then.
+    static readonly string[] Tiles = ["stairs", "poolcor", "poolmid"];
     static readonly FormKey Mannequin = FormKey.Factory("089A85:Skyrim.esm");
     /// Half as wide as someone who stands still, and as high.
     static readonly Vector3 Body = new(20, 20, 120);
@@ -64,7 +66,8 @@ sealed class RoomReader
     {
         if (piece.IsDoor || piece.Collision.Count == 0) return false;
         var (low, high) = Solid.Bounds(piece.Collision);
-        return high.Z - low.Z <= Thin || (high.X - low.X >= Wide && high.Y - low.Y >= Wide);
+        float wide = Tiles.Any(t => Path.GetFileName(piece.Model).Contains(t, StringComparison.OrdinalIgnoreCase)) ? Wide * Math.Min(1, piece.Scale) : Wide;
+        return high.Z - low.Z <= Thin || (high.X - low.X >= wide && high.Y - low.Y >= wide);
     }
 
     /// <summary>Someone who never walks, whom others walk around: a mannequin of a player's house.</summary>
