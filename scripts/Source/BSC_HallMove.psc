@@ -68,15 +68,21 @@ Function SetWays(Bool abInside)
 	EndIf
 EndFunction
 
+Function Greet()
+	Debug.Notification("What I left in the Display Hall is being carried to the gallery: I wait here for a minute.")
+EndFunction
+
 Function Tell()
-	If !Done
-		If !Left
-			Debug.Notification("Something in the Display Hall cannot be carried: the hall stays open until I take it myself.")
-		EndIf
-	ElseIf Laid > 0 || Chest.GetNumItems() > 0
-		Debug.Notification("What the Display Hall held is at the entrance of the gallery, in the chest and beside it. The hall closes behind me.")
+	If !Done && Left
+		Debug.Notification("I left too early: the Display Hall is not emptied. I go back in and wait for a minute.")
+		Debug.Notification("The gallery has another door, up the stairs of the main hall.")
+	ElseIf !Done
+		Debug.Notification("Something in the Display Hall cannot be carried: the hall stays open until I take it myself.")
 	Else
-		Debug.Notification("The Display Hall is empty: it closes behind me, and the gallery takes its place.")
+		If Laid > 0 || Chest.GetNumItems() > 0
+			Debug.Notification("What the Display Hall held is at the entrance of the gallery, in the chest and beside it.")
+		EndIf
+		Debug.Notification("The Display Hall is empty: I go out, and the same door leads to the gallery from now on.")
 	EndIf
 EndFunction
 
@@ -96,7 +102,7 @@ EndFunction
 Int Function CountFull(Cell akRoom, Int aiKind, Bool abMannequins)
 	Int Count = 0
 	Int Index = akRoom.GetNumRefs(aiKind)
-	While Index > 0
+	While Index > 0 && !Left
 		Index -= 1
 		ObjectReference Holder = akRoom.GetNthRef(Index, aiKind)
 		If Holder && Holder.GetNumItems() > 0
@@ -110,10 +116,10 @@ EndFunction
 
 Function EmptyChests(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(28)
-	While Index > 0 && GoesOn(aiVisit)
+	While Index > 0 && Continues(aiVisit)
 		Index -= 1
 		ObjectReference Box = akRoom.GetNthRef(Index, 28)
-		If Box && Box.GetNumItems() > 0
+		If Box && Box.GetNumItems() > 0 && GoesOn(aiVisit)
 			Box.RemoveAllItems(Chest, True, True)
 		EndIf
 	EndWhile
@@ -122,7 +128,7 @@ EndFunction
 ; What a mannequin remembers would be made anew the next time it dresses.
 Function Undress(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(43)
-	While Index > 0 && GoesOn(aiVisit)
+	While Index > 0 && Continues(aiVisit)
 		Index -= 1
 		MannequinActivatorSCRIPT Body = akRoom.GetNthRef(Index, 43) as MannequinActivatorSCRIPT
 		If Body
@@ -142,10 +148,10 @@ Function Undress(Cell akRoom, Int aiVisit)
 EndFunction
 
 ; The stands of the castle and of the game destroy what is set on them, and only remember that they show it. Each gives back one of what it stands for.
-; What hangs on a rack is a thing of its own: Gather picks it up.
+; What hangs on a rack is a thing of its own: Gather picks it up. One activator of the hall in seven is a stand.
 Function TakeDown(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(24)
-	While Index > 0 && GoesOn(aiVisit)
+	While Index > 0 && Continues(aiVisit)
 		Index -= 1
 		TakeFrom(akRoom.GetNthRef(Index, 24))
 	EndWhile

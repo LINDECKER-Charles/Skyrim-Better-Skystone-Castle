@@ -104,7 +104,8 @@ The rule is that **nothing of the player's may be sealed in**:
 
 - the plugin starts with the hall open, and only the script closes it: at once in a new game, otherwise after a visit;
 - it closes only when a second count, made at the end with the player still inside, finds nothing of his. Whatever cannot be carried stays there, with the door open;
-- a visit that is cut short proves nothing: the next one starts again;
+- a visit takes less than a minute, for the game answers the script once per frame. A message asks the player to wait as he walks in, another tells him when he can go;
+- a visit that is cut short proves nothing: the next one starts again, and a message says so, with the other way to the gallery (up the stairs of the main hall);
 - without SKSE64 nothing tells what the hall holds: it stays open, and a message says why;
 - both doors of the hall lead somewhere as long as the player is inside, however he came in.
 

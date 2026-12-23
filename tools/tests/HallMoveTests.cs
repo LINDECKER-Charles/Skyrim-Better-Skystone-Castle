@@ -259,6 +259,50 @@ public class HallMoveTests
         Assert.Contains(game.Said, s => s.Contains("is empty"));
     }
 
+    /// <summary>The game answers one question per frame: what the real hall holds must be dealt with in 40 seconds, at 60 frames each.</summary>
+    [Fact]
+    public void A_visit_takes_less_than_a_minute()
+    {
+        const int Activators = 675, Containers = 50, Mannequins = 36, Scenery = 250;
+        var game = new Game();
+        for (int i = 0; i < Activators; i++) game.Add(24, "stand of the castle");
+        for (int i = 0; i < Containers; i++) game.Add(28, "barrel");
+        for (int i = 0; i < Mannequins; i++) game.Mannequin($"suit {i}");
+        for (int i = 0; i < Scenery; i++) game.Loose.Add(new("scenery") { Type = 41, Id = game.Loose[0].Id });
+        for (int i = 0; i < 10; i++) game.Drop(41, $"axe {i}");
+        game.Visit();
+        Assert.Equal(true, game.Move["Done"]);
+        Assert.Equal(10, game.BesideTheChest.Count());
+        Assert.InRange(game.Frames, Activators, 2400);
+    }
+
+    /// <summary>He walked in, saw an empty hall and nothing that says why, and left at once: the door went on leading there.</summary>
+    [Fact]
+    public void Whoever_walks_in_is_told_to_wait()
+    {
+        var game = new Game();
+        game.Drop(41, "axe");
+        game.Drop(41, "bow");
+        game.After("MoveTo", game.Leave);
+        game.Visit();
+        Assert.Contains("I wait here", game.Said[0]);
+        Assert.Contains(game.Said, s => s.Contains("I left too early"));
+        Assert.Contains(game.Said, s => s.Contains("up the stairs of the main hall"));
+        Assert.DoesNotContain(game.Said, s => s.Contains("is empty"));
+        game.Said.Clear();
+        game.Visit();
+        Assert.Contains(game.Said, s => s.Contains("the same door leads to the gallery"));
+        Assert.DoesNotContain(game.Said, s => s.Contains("too early"));
+        game.Said.Clear();
+        game.Visit();
+        Assert.Empty(game.Said);
+    }
+
+    /// <summary>A line of the screen holds about this much: the rest would run past its edge.</summary>
+    [Fact]
+    public void Messages_hold_on_a_line() =>
+        Assert.All(System.Text.RegularExpressions.Regex.Matches(Game.Source("BSC_HallMove") + Game.Source("BSC_LastVisit") + Game.Source("BSC_GalleryEntrance"), @"Notification\(""([^""]+)""\)").Select(m => m.Groups[1].Value), m => Assert.InRange(m.Length, 1, 105));
+
     [Fact]
     public void It_runs_once()
     {
@@ -436,7 +480,7 @@ public class HallMoveTests
     public void Every_patch_of_ours_is_known_as_ours()
     {
         string root = Path.Combine(Repository.Scripts, "..", "..", "plugins");
-        var known = System.Text.RegularExpressions.Regex.Matches(Game.Source("BSC_LastVisit"), @"IsOf\(aiLight, ""(\w+)""(?:, 0x(\w+))?\)").ToDictionary(m => m.Groups[1].Value, m => (m.Groups[2].Success ? m.Groups[2].Value : "800").PadLeft(6, '0'));
+        var known = System.Text.RegularExpressions.Regex.Matches(Game.Source("BSC_LastVisit"), @"= LightOf\(""(\w+)""(?:, 0x(\w+))?\)").ToDictionary(m => m.Groups[1].Value, m => (m.Groups[2].Success ? m.Groups[2].Value : "800").PadLeft(6, '0'));
         foreach (string folder in Directory.GetDirectories(root, "BetterSkystoneCastle-*"))
         {
             string patch = Path.GetFileName(folder)["BetterSkystoneCastle-".Length..];
@@ -595,6 +639,8 @@ public class HallMoveTests
         public Thing Player { get; } = new("player") { Type = 43 };
         public List<Thing> Loose { get; } = [];
         public List<string> Said { get; } = [];
+        /// <summary>What was asked of the game: each question waits for the next frame.</summary>
+        public int Frames { get; private set; }
         public IEnumerable<Thing> Stands => Loose.Where(l => l.Shown != null);
         public IEnumerable<string> Held => Chest.Items.Order(StringComparer.Ordinal);
         /// <summary>What was carried as it is.</summary>
@@ -695,6 +741,7 @@ public class HallMoveTests
         public object Call(object target, string function, object[] arguments)
         {
             var answer = Answer(target, function, arguments);
+            Frames++;
             if (interruption.Function != function) return answer;
             var then = interruption.Then;
             interruption = default;

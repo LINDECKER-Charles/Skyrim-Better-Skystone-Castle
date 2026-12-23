@@ -1,6 +1,6 @@
 ScriptName BSC_LastVisit Extends ObjectReference
 {Carries what the player left in a room that is given up to the entrance of the gallery, while he visits it: the game only tells what a room holds while he is
-in it. The room counts as emptied when a second count, made with the player still there, finds nothing of his. Until then every visit starts again: whatever
+in it, and answers one question per frame: ask nothing of a piece that is not needed. The room counts as emptied when a second count, made with the player still there, finds nothing of his. Until then every visit starts again: whatever
 goes wrong, his things stay where he can reach them.}
 
 ObjectReference Property Chest Auto
@@ -19,6 +19,10 @@ Float Property FirstRow = 110.0 AutoReadOnly
 
 Bool Busy ; a visit is being worked on
 Int Visit ; grows with each one: an older one, that a saved game brought back, stops at its next step
+; Where the scenery comes from, as numbers start with it. Asked once per visit: the load order may change between two of them.
+Int Ours
+Int OfCastle
+Int[] OurLights
 
 Event OnCellAttach()
 	Begin()
@@ -58,14 +62,18 @@ Function Begin()
 	EndIf
 	Busy = True
 	Left = False
+	Greet()
+	LearnOrigins()
 	; The scripts of the game hang the weapons and dress the mannequins again on each arrival: they go first.
 	Utility.Wait(2.0)
 	Unsure = 0
 	Carry(GetParentCell(), Mine)
 	Utility.Wait(1.0)
-	Int Rest = CountRest(GetParentCell()) + Unsure
 	If GoesOn(Mine)
-		Done = Rest == 0
+		Int Rest = CountRest(GetParentCell()) + Unsure
+		If GoesOn(Mine)
+			Done = Rest == 0
+		EndIf
 	EndIf
 	If Chest.GetNumItems() > 0
 		Chest.Enable()
@@ -76,10 +84,16 @@ Function Begin()
 	EndIf
 EndFunction
 
+; Asks nothing of the game: for each step of a loop.
+Bool Function Continues(Int aiVisit)
+	Return !Left && Visit == aiVisit
+EndFunction
+
+; Before something changes, and before the room is said to be empty: he may be out before the script hears of it.
 ; Nothing is asked of the game after Left and Visit are read: they cannot change before the answer is used.
 Bool Function GoesOn(Int aiVisit)
 	Bool Attached = GetParentCell().IsAttached()
-	Return Attached && !Left && Visit == aiVisit
+	Return Attached && Continues(aiVisit)
 EndFunction
 
 ; Below, what each room has of its own.
@@ -99,6 +113,11 @@ Bool Function IsInside(ObjectReference akPiece)
 	Return True
 EndFunction
 
+; As the visit begins.
+Function Greet()
+EndFunction
+
+; As it ends, or as he leaves before its end.
 Function Tell()
 EndFunction
 
@@ -139,10 +158,10 @@ Function Gather(Cell akRoom, Int aiVisit)
 	Int Kind = 0
 	While KindOf(Kind) > 0
 		Int Index = akRoom.GetNumRefs(KindOf(Kind))
-		While Index > 0 && GoesOn(aiVisit)
+		While Index > 0 && Continues(aiVisit)
 			Index -= 1
 			ObjectReference Piece = akRoom.GetNthRef(Index, KindOf(Kind))
-			If IsLeftBehind(Piece)
+			If IsLeftBehind(Piece) && GoesOn(aiVisit)
 				Lay(Piece)
 			EndIf
 		EndWhile
@@ -155,7 +174,7 @@ Int Function CountLoose(Cell akRoom)
 	Int Kind = 0
 	While KindOf(Kind) > 0
 		Int Index = akRoom.GetNumRefs(KindOf(Kind))
-		While Index > 0
+		While Index > 0 && !Left
 			Index -= 1
 			If IsLeftBehind(akRoom.GetNthRef(Index, KindOf(Kind)))
 				Count += 1
@@ -176,7 +195,7 @@ Function Lay(ObjectReference akPiece)
 EndFunction
 
 Bool Function IsLeftBehind(ObjectReference akPiece)
-	Return akPiece && !akPiece.IsDisabled() && WasBrought(akPiece) && IsInside(akPiece)
+	Return akPiece && WasBrought(akPiece) && !akPiece.IsDisabled() && IsInside(akPiece)
 EndFunction
 
 ; False for the scenery: placed by the castle or by this mod. The first two digits of a number say which plugin it comes from, and the next three when they are
@@ -185,26 +204,39 @@ Bool Function WasBrought(ObjectReference akPiece)
 	Int Number = akPiece.GetFormID()
 	Int Origin = Number / 0x1000000
 	If Origin == -1
-		Return !IsOfOurPatches((Number + 0x2000000) / 0x1000)
+		Return OurLights.Find((Number + 0x2000000) / 0x1000) < 0
 	EndIf
-	Return Origin != GetFormID() / 0x1000000 && Origin != Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp").GetFormID() / 0x1000000
+	Return Origin != Ours && Origin != OfCastle
 EndFunction
 
-Bool Function IsOfOurPatches(Int aiLight)
-	Return IsOf(aiLight, "GoldenEggs") || IsOf(aiLight, "HearthfireDolls") || IsOf(aiLight, "LovecraftBooks") || IsOf(aiLight, "MoreColorfulCollectibles") || IsOf(aiLight, "Skyshards", 0x804) || IsOf(aiLight, "UniqueTreasures") || IsOf(aiLight, "WorldOfDucky")
+Function LearnOrigins()
+	Ours = GetFormID() / 0x1000000
+	OfCastle = Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp").GetFormID() / 0x1000000
+	Int[] Lights = new Int[7]
+	Lights[0] = LightOf("GoldenEggs")
+	Lights[1] = LightOf("HearthfireDolls")
+	Lights[2] = LightOf("LovecraftBooks")
+	Lights[3] = LightOf("MoreColorfulCollectibles")
+	Lights[4] = LightOf("Skyshards", 0x804)
+	Lights[5] = LightOf("UniqueTreasures")
+	Lights[6] = LightOf("WorldOfDucky")
+	OurLights = Lights
 EndFunction
 
-; By a record of that patch. None: the player does not have it.
-Bool Function IsOf(Int aiLight, String asPatch, Int aiRecord = 0x800)
+; By a record of that patch. -1: the player does not have it.
+Int Function LightOf(String asPatch, Int aiRecord = 0x800)
 	Form Any = Game.GetFormFromFile(aiRecord, "BetterSkystoneCastle-" + asPatch + ".esp")
-	Return Any && (Any.GetFormID() + 0x2000000) / 0x1000 == aiLight
+	If !Any
+		Return -1
+	EndIf
+	Return (Any.GetFormID() + 0x2000000) / 0x1000
 EndFunction
 
 ; Followers told to wait, guests: nobody stays behind a door that closes.
 Function SendPeople(Cell akRoom, Int aiVisit)
 	ObjectReference Entrance = Game.GetFormFromFile(0x0F0082, BSC_Hall.PluginName()) as ObjectReference
 	Int Index = akRoom.GetNumRefs(43)
-	While Index > 0 && GoesOn(aiVisit)
+	While Index > 0 && Continues(aiVisit)
 		Index -= 1
 		ObjectReference Who = akRoom.GetNthRef(Index, 43)
 		If Who && Who != Game.GetPlayer() && !(Who as MannequinActivatorSCRIPT) && IsInside(Who)

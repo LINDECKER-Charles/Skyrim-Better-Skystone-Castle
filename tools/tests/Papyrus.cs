@@ -364,7 +364,12 @@ sealed class Papyrus
                     Expect("(");
                     var handed = Arguments();
                     return f => f.Self.CallParent(hidden, f.Level, handed.Select(g => g(f)).ToArray());
-                case "new": throw new NotSupportedException(string.Join(" ", tokens));
+                case "new":
+                    string kind = tokens[at++];
+                    Expect("[");
+                    var size = Either();
+                    Expect("]");
+                    return f => Enumerable.Repeat(Empty(kind), (int)size(f)).ToArray();
             }
             if (Take("(")) { var given = Arguments(); return f => f.Self.Call(token, given.Select(g => g(f)).ToArray()); }
             return f => f.Locals.TryGetValue(token, out var local) ? local : f.Self.Has(token) ? f.Self[token] : new Library(token);
