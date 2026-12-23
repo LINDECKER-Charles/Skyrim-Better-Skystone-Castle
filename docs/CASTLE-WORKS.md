@@ -91,13 +91,13 @@ For weaker computers the castle can show fewer small things. There are four leve
 |---|---|
 | 0, *High King's Splendor* | Everything. This is the castle as it is without levels, to the piece, and what a new game starts with |
 | 1, *Jarl's Comfort* | The same things. The heaviest books of the shelves are swapped for lighter models of the game with the same cover, and the broad beams of dust go |
-| 2, *Thane's Measure* | About half of the small things of the shelves and tables. Five fire lights give the same light without casting shadows |
-| 3, *Hearth and Bread* | About a quarter of them. The mists go, and in the Great Library the glass of the books not yet found, with powerofthree's Papyrus Extender |
+| 2, *Thane's Measure* | A little more than half of the small things of the shelves and tables. Five fire lights give the same light without casting shadows |
+| 3, *Hearth and Bread* | About half of them. The mists go, and in the Great Library the glass of the books not yet found, with powerofthree's Papyrus Extender |
 
 - **What never changes**: people, walls, furniture, workbenches, containers and what they show, weapon racks and what they hold, items to take, the pieces of the
   themes, carpets, banners, paintings, candles, chandeliers, and the number of lights.
 - Only Lazz's books, bottles, tableware, pottery and plants are thinned, in the rooms where that is worth it. Every element that was bought keeps
-  at least a quarter of its small things.
+  at least a quarter of its small things, and more where a shelf or a crate would look empty: so level 3 shows only a little less than level 2.
 - **What touches goes or stays together**: a row of books, a laid place, a pile. A bookcase, a shelf on a wall, a wine rack or a crate that held
   something keeps a row, a pot its plant and a large dish its food. What stays keeps what carries it.
 - From level 2 on, plants that can be picked in a thinned room go with the others: a copy would give its ingredient twice. The beds of the Terraced Gardens
@@ -108,17 +108,17 @@ replay moves it a little, `tools/scenery.ps1 -Levels` prints it for the plugin a
 
 | Cell | Level 0 | Level 1 | Level 2 | Level 3 | Shapes, triangles saved at level 3 |
 |---|---|---|---|---|---|
-| `00Skystone` | 1,480 / 4,836 / 1,124 | 1,474 / 4,395 / 1,061 | 1,317 / 3,894 / 955 | 1,239 / 3,707 / 917 | 23% / 18% |
-| `00SkystoneDining` | 2,096 / 5,854 / 1,465 | 2,096 / 5,354 / 1,394 | 1,885 / 4,253 / 1,161 | 1,820 / 4,145 / 1,120 | 29% / 24% |
-| `00SkystoneGuard` | 1,471 / 3,805 / 925 | 1,471 / 3,550 / 888 | 1,310 / 3,040 / 767 | 1,263 / 2,950 / 737 | 22% / 20% |
-| `00SkystoneUnderkeep` | 1,168 / 3,491 / 750 | 1,160 / 3,243 / 715 | 1,141 / 3,049 / 678 | 1,136 / 3,021 / 673 | 13% / 10% |
-| `00SkystoneGarden` | 529 / 1,329 / 289 | 525 / 1,125 / 260 | 490 / 1,052 / 244 | 489 / 1,048 / 244 | 21% / 16% |
+| `00Skystone` | 1,474 / 4,830 / 1,124 | 1,468 / 4,389 / 1,062 | 1,313 / 3,883 / 953 | 1,281 / 3,822 / 938 | 21% / 17% |
+| `00SkystoneDining` | 2,082 / 5,831 / 1,464 | 2,082 / 5,331 / 1,393 | 1,877 / 4,475 / 1,198 | 1,851 / 4,418 / 1,182 | 24% / 19% |
+| `00SkystoneGuard` | 1,473 / 3,807 / 925 | 1,473 / 3,552 / 889 | 1,318 / 3,062 / 766 | 1,297 / 3,022 / 757 | 21% / 18% |
+| `00SkystoneUnderkeep` | 1,162 / 3,485 / 750 | 1,154 / 3,237 / 715 | 1,139 / 3,116 / 693 | 1,134 / 3,088 / 688 | 11% / 8% |
+| `00SkystoneGarden` | 529 / 1,329 / 289 | 525 / 1,125 / 260 | 498 / 1,060 / 245 | 497 / 1,056 / 245 | 21% / 15% |
 | `00SkystoneStables` | 264 / 786 / 169 | 264 / 676 / 153 | 240 / 575 / 127 | 233 / 544 / 120 | 31% / 29% |
-| `00SkystoneGatehouse` | 167 / 662 / 165 | 163 / 589 / 156 | 134 / 400 / 116 | 132 / 396 / 115 | 40% / 30% |
-| `00SkystoneGateJail` | 126 / 373 / 83 | 122 / 365 / 82 | 94 / 259 / 60 | 83 / 168 / 42 | 55% / 49% |
-| `BSC_CraftingWing` | 412 / 2,432 / 1,013 | 412 / 2,432 / 1,013 | 362 / 1,819 / 883 | 346 / 1,750 / 862 | 28% / 15% |
-| `BSC_VipQuarters` | 333 / 1,423 / 424 | 333 / 1,423 / 424 | 302 / 1,031 / 340 | 292 / 980 / 330 | 31% / 22% |
-| `BSC_CollectionHall` | 2,165 / 7,058 / 3,763 | 2,164 / 7,056 / 3,763 | 2,085 / 6,905 / 3,724 | 2,074 / 6,892 / 3,718 | 2% / 1% |
+| `00SkystoneGatehouse` | 167 / 662 / 165 | 163 / 589 / 156 | 142 / 425 / 122 | 132 / 410 / 119 | 38% / 28% |
+| `00SkystoneGateJail` | 126 / 373 / 83 | 122 / 365 / 82 | 94 / 241 / 59 | 91 / 232 / 56 | 38% / 32% |
+| `BSC_CraftingWing` | 412 / 2,432 / 1,013 | 412 / 2,432 / 1,013 | 367 / 1,862 / 887 | 367 / 1,862 / 887 | 23% / 12% |
+| `BSC_VipQuarters` | 329 / 1,387 / 417 | 329 / 1,387 / 417 | 298 / 1,024 / 340 | 288 / 944 / 323 | 32% / 23% |
+| `BSC_CollectionHall` | 2,165 / 7,058 / 3,763 | 2,164 / 7,056 / 3,763 | 2,082 / 6,905 / 3,723 | 2,074 / 6,892 / 3,718 | 2% / 1% |
 | `BSC_GreatLibrary` | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 0% / 0% |
 | `BSC_DeepArmory` | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 0% / 0% |
 
@@ -127,7 +127,7 @@ The other cells change by 1 % at most.
 ### Limits of the levels
 
 - **The full collections gain almost nothing.** The Collection Hall, the Great Library and the Deep Armory cost what they cost because of the items on
-  display, which no level hides, except for the glass books of the library at level 3. Only room markers and portals would help there: not done.
+  display, which no level hides, except for the glass books of the library at level 3. Nothing is done for them yet.
 - The Deep Armory, the Great Library and the Terraced Gardens keep all their decoration. The grounds outside are not thinned.
 - Not tested in game, and **no frame rate was measured**: the table counts what there is to draw, not what a computer gains.
 
