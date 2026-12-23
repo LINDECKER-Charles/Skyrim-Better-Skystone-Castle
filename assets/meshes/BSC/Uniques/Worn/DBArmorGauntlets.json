@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "armor/dbarmor/dbarmorgauntlets_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-33.0, -9.3, 59.2, -18.1, 11.6, 91.4], [18.1, -9.3, 59.2, 33.0, 11.6, 91.4]]
 }

@@ -35,8 +35,8 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
         if (recipe.Parts.FirstOrDefault(p => p.Detail is <= 0 or > 1 || p.Own && p.At.Length != 3) is { } odd)
             throw new InvalidOperationException($"{file}: \"detail\" is a share above 0, up to 1, and a part placed by its own origin needs its height: {odd.Mesh}");
-        if (recipe.Parts.FirstOrDefault(p => p.Within != null && (!IsBox(p.Within) || !p.Own || p.Detail < 1)) is { } uncut)
-            throw new InvalidOperationException($"{file}: \"within\" needs six numbers, its lowest corner first, on a whole piece placed by its own origin: {uncut.Mesh}");
+        if (recipe.Parts.FirstOrDefault(p => p.Within != null && (!IsBox(p.Within) || !p.Own || p.Detail < 1 || p.Mannequin)) is { } uncut)
+            throw new InvalidOperationException($"{file}: \"within\" needs six numbers, its lowest corner first, on a whole piece placed by its own origin, that is not a mannequin: {uncut.Mesh}");
         if (recipe.Collision?.Any(b => !IsBox(b)) == true)
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
@@ -103,8 +103,10 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="Skins">Materials of assets/materials, by the colour texture they take the place of: its name without folder nor extension.</param>
 /// <param name="Own">Its own origin goes to <paramref name="At"/>, not the middle of its underside: pieces drawn around one body, or what a node holds.</param>
 /// <param name="Detail">Share of its faces to keep, for what is only seen from some steps away.</param>
+/// <param name="Mannequin">The skin that a suit leaves bare is the wood of the mannequins of the game. A recipe cannot turn skin as it is: the game lights it by a map of
+/// its own directions, and shapes a head after each face.</param>
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, float[] Within = null)
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 

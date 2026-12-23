@@ -1,5 +1,6 @@
 {
   "parts": [
-    {"mesh": "clothes/yarlclothes02/glovesm_1", "at": [0, 0, 0], "own": true, "without": ["HandMale_Big1stperson:0"]}
-  ]
+    {"mesh": "clothes/yarlclothes02/glovesm_1", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-33.6, -9.5, 59.5, -18.0, 11.3, 89.9], [18.0, -9.5, 59.5, 33.6, 11.3, 89.9]]
 }

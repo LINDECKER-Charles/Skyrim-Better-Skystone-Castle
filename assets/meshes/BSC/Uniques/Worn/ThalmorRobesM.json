@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "clothes/thalmor/thalmorrobesm_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "clothes/thalmor/thalmorrobesm_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -18.3, 36, 17, 11.9, 131.9]]
 }

@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "dlc01/armor/dawnguard/dawnguardbody2m_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "dlc01/armor/dawnguard/dawnguardbody2m_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -17.7, 36, 17, 13.7, 112]]
 }

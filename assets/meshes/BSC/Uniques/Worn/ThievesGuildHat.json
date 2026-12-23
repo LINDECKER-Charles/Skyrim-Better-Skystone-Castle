@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "armor/thievesguild/m/hat_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-7.6, -10.3, 112.5, 8.7, 11.4, 133.9]]
 }

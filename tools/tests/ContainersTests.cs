@@ -225,6 +225,34 @@ public sealed class ContainersTests : IDisposable
         Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
     }
 
+    /// The game lights skin by a map of its own directions, that a recipe cannot turn: a suit stands on wood instead, at the place of the skin and lit by its shape.
+    [Fact]
+    public void The_bare_skin_of_a_suit_is_refused_or_becomes_the_wood_of_a_mannequin()
+    {
+        WriteModel("suit", ("coat", new(-10, -5, 0), new(10, 5, 40)), ("arm", new(10, -2, 20), new(20, 2, 24)));
+        string file = Path.Combine(folder, "meshes", "suit.nif");
+        using (var suit = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            var arm = suit.GetShapes().Single(s => s.name.get() == "arm");
+            suit.SetTextureSlot(arm, @"textures\actors\character\male\malehands_1.dds", 0);
+            arm.SetNormals(false);
+            suit.Save(file);
+        }
+        const string Wood = @"textures\actors\character\manekin\";
+        WriteTexture(Wood + "ManakinHandM.dds", Wood + "ManakinMaleHead_n.dds");
+        Recipe Worn(bool mannequin) => new([new Part("suit", [0, 0, 0], Own: true, Mannequin: mannequin)]);
+
+        Assert.Throws<InvalidOperationException>(() => Written(Worn(false)));
+
+        using var nif = Read(Written(Worn(true)));
+        Assert.Equal(2, nif.GetShapes().Count);
+        var wood = nif.GetShapes().Single(s => s.name.get().StartsWith("arm"));
+        Assert.Equal(Wood + "ManakinHandM.dds", nif.GetTexturePathByIndex(wood, 0));
+        AssertNear(new(10, -2, 20), Solid.Bounds(Corners(nif, wood)).Low);
+        AssertNear(new(20, 2, 24), Solid.Bounds(Corners(nif, wood)).High);
+        Assert.All(nif.GetNormalsForShape(wood), n => Assert.Equal(1, n.length(), 2));
+    }
+
     /// The box is given in the model: it is cut first, then turned and put at its place.
     [Fact]
     public void Only_the_part_of_a_piece_that_lies_in_the_box_is_kept()
@@ -252,6 +280,7 @@ public sealed class ContainersTests : IDisposable
     [InlineData("\"own\": true, \"within\": [10, 0, 0, 0, 10, 10]")]
     [InlineData("\"within\": [0, 0, 0, 10, 10, 10]")]
     [InlineData("\"own\": true, \"detail\": 0.5, \"within\": [0, 0, 0, 10, 10, 10]")]
+    [InlineData("\"own\": true, \"mannequin\": true, \"within\": [0, 0, 0, 10, 10, 10]")]
     public void A_faulty_cut_is_refused(string cut)
     {
         string file = Path.Combine(folder, "cut.json");

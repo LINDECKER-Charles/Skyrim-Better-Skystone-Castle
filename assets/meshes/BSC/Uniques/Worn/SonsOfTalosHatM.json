@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "armor/sons of talos/hatm_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-10.2, -11.2, 112.5, 10.2, 12.6, 133.1]]
 }

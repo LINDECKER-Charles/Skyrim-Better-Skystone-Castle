@@ -149,7 +149,7 @@ sealed class UniqueWriter
                 "Place every piece I carry", "Take everything back", "Show or hide the missing pieces", "Leave")),
             Scripts.Of("StoredMessage", Named("BSC_CollectionStored")), Scripts.Of("NothingToStoreMessage", Named("BSC_CollectionNothing")), Scripts.Of("ReturnedMessage", Named("BSC_CollectionReturned")));
 
-        foreach (var suit in pieces.Where(p => p.Item.Worn).GroupBy(p => p.Item.Set)) WriteSuit(suit.Key, suit.ToList(), entries, vault.FormKey);
+        foreach (var suit in pieces.Where(p => p.Item.Worn).GroupBy(p => p.Item.Set).Where(s => s.Count() > 1)) WriteSuit(suit.Key, suit.ToList(), entries, vault.FormKey);
         return vault.FormKey;
     }
 
