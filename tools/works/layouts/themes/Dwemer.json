@@ -53,7 +53,7 @@
       "except": [],
       "replaces": [],
       "restyle": [
-        {"kind": "Heraldry", "zones": "#Hall", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3}
+        {"kind": "Heraldry", "zones": "#Hall", "families": [["01ED69:Skyrim.esm", "01ED66:Skyrim.esm"], null], "scale": 1.3, "offset": [12, 0, 0]}
       ],
       "relight": [],
       "sample": [
