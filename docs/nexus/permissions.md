@@ -88,7 +88,7 @@ name the game's own model (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`
 ## Copies of game geometry
 
 Some recipes of [`assets/`](../../assets) name a `mesh` of the base game or its expansions: the containers, the unique items, the shelves of the
-Deep Armory, the rack of the showroom and the models of the Skyshard Arcanaeum. The shapes are read from the game when the models are built and are not
+Deep Armory, the rack of the showroom and the models of the Great Library. The shapes are read from the game when the models are built and are not
 in this repository; the built models carry a copy of them.
 
 **Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
@@ -99,18 +99,18 @@ No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz'
 `tools/package.ps1` ships only the models that a record or a script names, with their textures. The lines of the [credits](../CREDITS.md) go on the
 mod page as they are.
 
-## Skyshard Arcanaeum (2026-12-23)
+## Great Library and Skyshard Arcanaeum (2026-12-23)
 
-Three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game or its DLC, in its own textures: see
-[the open question](#copies-of-game-geometry).
+The room is the kit of the College of Winterhold, named by the paths of its models. These models of ours, recipes in `assets/meshes/BSC/Library` and `assets/meshes/BSC/Arcanaeum`,
+hold a copy of a part of the game's geometry, in its own textures: see [the open question](#copies-of-game-geometry).
 
 | Model | Shape it is cut from | Used for |
 |---|---|---|
-| `Entry` | `winterholdtowerintwall10.nif` (Skyrim) | the wall of the tower with an opening to the hall |
-| `Sill` | `seruinshallbg1way01.nif` (Dawnguard) | the floor between the hall and the tower |
+| `Gallery...`, `Ring...`, `Balcony` | `winterholdtowerintwall01.nif` (Skyrim) | paving, arches and ribs of the galleries; the rest is drawn by us |
 | `ShardSpot` | `soulgempiece02.nif` (Skyrim) | the dull splinter of a Skyshard still to be found |
 
-The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the player's own files.
+`Stairs...`, `Flight...` and `Recess` are drawn by us alone, in the textures of the kit. The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the
+player's own files.
 
 ## Nexus settings for a future page
 
