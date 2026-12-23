@@ -17,6 +17,9 @@ sealed class DetailWriter
     const Light.Flag Shadows = Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional;
     const int MarkersInRow = 8;
 
+    /// <summary>What a placed light says of itself, apart from its shadow.</summary>
+    const PlacedObject.LightMajorFlag Manners = PlacedObject.LightMajorFlag.DoesNotLightWater | PlacedObject.LightMajorFlag.NeverFades | PlacedObject.LightMajorFlag.DoesNotLightLandscape;
+
     readonly PluginBuilder plugin;
     readonly ILinkCache cache;
     readonly ISkyrimModGetter castle;
@@ -276,6 +279,7 @@ sealed class DetailWriter
             plain = twins[name] = plugin.Add(copy).FormKey;
         }
         var twin = plugin.Place(home, Detail.LightStart + reference.FormKey, plain, reference.Placement.Position, reference.Placement.Rotation, reference.Scale ?? 1);
+        twin.MajorRecordFlagsRaw |= reference.MajorRecordFlagsRaw & (int)Manners;
         twin.Radius = reference.Radius;
         twin.LightData = reference.LightData?.DeepCopy();
         twin.Emittance.SetTo(reference.Emittance.FormKeyNullable);

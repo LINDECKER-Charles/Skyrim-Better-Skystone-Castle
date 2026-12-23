@@ -114,6 +114,16 @@ public class DetailAuditTests
     }
 
     [Fact]
+    public void A_light_without_shadow_that_forgets_never_to_fade()
+    {
+        var fire = levels.Themes.Placed(levels.Fire.FormKey);
+        var twin = levels.Followers(Until(2)).Single(p => p.EnableParent.Flags != 0);
+        const int neverFades = (int)PlacedObject.LightMajorFlag.NeverFades;
+        Assert.Equal(neverFades, fire.MajorRecordFlagsRaw & neverFades);
+        Assert.Equal(neverFades, twin.MajorRecordFlagsRaw & neverFades);
+    }
+
+    [Fact]
     public void A_fire_that_goes_out_for_good()
     {
         levels.Followers(Until(2)).Single(p => p.EnableParent.Flags != 0).Placement.Position += new P3Float(50, 0, 0);

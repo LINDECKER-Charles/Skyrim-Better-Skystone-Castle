@@ -38,6 +38,7 @@ sealed class MiniLevels
         Cups = Enumerable.Range(0, 8).Select(i => Themes.MainPiece($"cup:{i}", cup, MiniThemeAudit.Throne + new P3Float(-1000 + 40 * i, -700, 0))).ToList();
         Dust = Themes.MainPiece("dust", beam, MiniThemeAudit.Throne + new P3Float(-1000, -800, 0));
         Fire = Themes.MainPiece("fire", fire, MiniThemeAudit.Throne + new P3Float(-1000, -900, 0));
+        Fire.MajorRecordFlagsRaw |= (int)PlacedObject.LightMajorFlag.NeverFades;
         Add(Themes.Dragon.Carries, Themes.BooksIdle.FormKey);
         Add(Themes.Markers, Themes.BooksIdle.FormKey);
         Themes.Idle.Items.Clear();
