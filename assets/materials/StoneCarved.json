@@ -1,8 +1,0 @@
-{
-  "colour": "wood_inlaid_stone_wall/wood_inlaid_stone_wall_diff_2k.jpg",
-  "normal": "wood_inlaid_stone_wall/wood_inlaid_stone_wall_nor_dx_2k.jpg",
-  "roughness": "wood_inlaid_stone_wall/wood_inlaid_stone_wall_rough_2k.jpg",
-  "occlusion": "wood_inlaid_stone_wall/wood_inlaid_stone_wall_ao_2k.jpg",
-  "fallback": "architecture/whiterun/wrstoneblocks01",
-  "tile": 256
-}

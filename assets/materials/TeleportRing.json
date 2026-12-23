@@ -1,9 +1,0 @@
-{
-  "colour": "TeleportCircle/teleportCircle.png",
-  "roughness": 0.9,
-  "glow": "TeleportCircle/teleportCircle.png",
-  "crop": [0.75, 0.75, 0.25, 0.25],
-  "fallback": "architecture/whiterun/wrcitybannerinside01",
-  "size": 512,
-  "glowStrength": 2
-}

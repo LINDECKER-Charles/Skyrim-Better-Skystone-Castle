@@ -1,7 +1,0 @@
-{
-  "colour": "CellariusCopernicanum/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg",
-  "roughness": 0.9,
-  "crop": [0.138, 0.089, 0.724, 0.849],
-  "fallback": "architecture/whiterun/wrcitybannerinside01",
-  "size": 1024
-}

@@ -1,9 +1,0 @@
-{
-  "turned": [
-    {"profile": [[0.0, 0.0], [44.0, 0.0], [44.0, 14.0], [0.0, 14.0]], "skin": "ImperialMarble", "sides": 4, "flat": true},
-    {"profile": [[0.0, 14.0], [36.0, 14.0], [36.0, 96.0], [0.0, 96.0]], "skin": "ImperialPorphyry", "sides": 4, "flat": true},
-    {"profile": [[0.0, 86.0], [37.0, 86.0], [37.0, 92.0], [0.0, 92.0]], "skin": "GoldWorn", "sides": 4, "flat": true, "solid": false},
-    {"profile": [[0.0, 96.0], [44.0, 96.0], [44.0, 110.0], [0.0, 110.0]], "skin": "ImperialMarble", "sides": 4, "flat": true}
-  ],
-  "material": "Stone"
-}

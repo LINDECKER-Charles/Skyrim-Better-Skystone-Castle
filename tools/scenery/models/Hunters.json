@@ -94,8 +94,6 @@
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpromarchnub01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrwallshelf01.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\architecture\\windhelm\\whfirepit01.nif": { "mount": "Stands" },
-  "meshes\\bsc\\hunters\\keepcrown.nif": { "mount": "Room" },
-  "meshes\\bsc\\hunters\\towercrown.nif": { "mount": "Room" },
   "meshes\\clutter\\barrel01.nif": { "mount": "Stands" },
   "meshes\\clutter\\barrel02.nif": { "mount": "Stands" },
   "meshes\\clutter\\basket01.nif": { "mount": "Stands" },

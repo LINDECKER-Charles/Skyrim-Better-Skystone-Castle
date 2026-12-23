@@ -1,9 +1,0 @@
-{
-  "colour": "pictures/lamp-amber.png",
-  "roughness": 0.35,
-  "glow": "pictures/lamp-amber.png",
-  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
-  "size": 512,
-  "tile": 64,
-  "glowStrength": 1.1
-}

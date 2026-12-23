@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "DragonSkull/scene.gltf", "skin": "OwnMattFine", "height": 150, "triangles": 12000, "fallback": "dlc02/clutter/dragonbones/dlc2dragonbonehead"}
-  ],
-  "hulls": 6,
-  "material": "Stone"
-}

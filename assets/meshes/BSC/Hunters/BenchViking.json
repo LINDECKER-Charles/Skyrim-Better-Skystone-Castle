@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "KungsaraBench/scene.gltf", "skin": "OwnMatt", "height": 76, "turn": [0, 0, 180], "triangles": 12000, "fallback": "clutter/upperclass/upperbench01"}
-  ],
-  "collision": [[-74, -20, 0, 74, 20, 34], [-74, 10, 34, 74, 22, 76]]
-}

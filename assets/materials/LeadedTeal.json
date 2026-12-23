@@ -1,9 +1,0 @@
-{
-  "colour": "pictures/leaded-teal.png",
-  "roughness": 0.35,
-  "glow": "pictures/leaded-teal.png",
-  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
-  "size": 512,
-  "tile": 96,
-  "glowStrength": 1.1
-}

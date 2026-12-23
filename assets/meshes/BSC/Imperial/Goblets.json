@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "brass_goblets/brass_goblets_2k.gltf", "skin": "OwnMetal", "height": 16, "triangles": 3000, "fallback": "clutter/silver/silvercandlestick01off"}
-  ],
-  "hulls": 1,
-  "material": "Metal"
-}

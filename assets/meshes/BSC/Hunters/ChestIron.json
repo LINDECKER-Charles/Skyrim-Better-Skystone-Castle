@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "treasure_chest/treasure_chest_2k.gltf", "skin": "OwnMetal", "height": 44, "triangles": 5000, "fallback": "clutter/containers/chest01/chest01"}
-  ],
-  "hulls": 1
-}

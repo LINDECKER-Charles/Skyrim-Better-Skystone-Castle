@@ -1,8 +1,0 @@
-{
-  "colour": "pictures/DwemerDial.png",
-  "roughness": 0.25,
-  "glow": "pictures/DwemerDial_g.png",
-  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
-  "size": 1024,
-  "glowStrength": 2
-}

@@ -1,9 +1,0 @@
-{
-  "meshes\\bsc\\imperial\\bustgilt.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\bsc\\imperial\\doorcourt.nif": { "mount": "Wall", "front": "-Y" },
-  "meshes\\bsc\\imperial\\gategilt.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\bsc\\imperial\\lionwall.nif": { "mount": "Wall", "front": "-Y" },
-  "meshes\\bsc\\imperial\\lionwallstone.nif": { "mount": "Wall", "front": "-Y" },
-  "meshes\\bsc\\imperial\\statuemuse.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\bsc\\imperial\\statueruler.nif": { "mount": "Stands", "front": "-Y" }
-}

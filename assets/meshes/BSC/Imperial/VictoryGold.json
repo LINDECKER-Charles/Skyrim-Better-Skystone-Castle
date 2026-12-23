@@ -1,7 +1,0 @@
-{
-  "parts": [
-    {"mesh": "clutter/statues/statueofmeridia01", "at": [0.0, -27.18, 0.0], "skins": {"statueofmeridia01": "GoldWorn"}}
-  ],
-  "collision": [[-60, -60, 0, 60, 60, 560]],
-  "material": "Metal"
-}

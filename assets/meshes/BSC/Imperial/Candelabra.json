@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "brass_candleholders/brass_candleholders_2k.gltf", "skin": "OwnMetal", "height": 110, "triangles": 5000, "only": ["brass_candleholder_03"], "without": ["brass_candleholders_flame"], "fallback": "clutter/imperial/impcandelabranocandle"}
-  ],
-  "hulls": 1,
-  "material": "Metal"
-}

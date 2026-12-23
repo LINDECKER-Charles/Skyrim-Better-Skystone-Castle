@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "brass_vase_01/brass_vase_01_2k.gltf", "skin": "OwnMetal", "height": 72, "triangles": 4000, "fallback": "clutter/dwemer/tg01/tg01dwemerurn"}
-  ],
-  "hulls": 1,
-  "material": "Metal"
-}

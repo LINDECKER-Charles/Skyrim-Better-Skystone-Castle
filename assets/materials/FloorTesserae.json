@@ -1,9 +1,0 @@
-{
-  "colour": "marble_tiles/marble_tiles_diff_2k.jpg",
-  "normal": "marble_tiles/marble_tiles_nor_dx_2k.jpg",
-  "roughness": "marble_tiles/marble_tiles_rough_2k.jpg",
-  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
-  "tile": 96,
-  "cubemap": "cubemaps/shinycontrastflames_e",
-  "reflection": 0.2
-}

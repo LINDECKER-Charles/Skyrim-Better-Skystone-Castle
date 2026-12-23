@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "ClassicConsole_01/ClassicConsole_01_2k.gltf", "skin": "Own", "height": 66, "at": [0, -20.5, 0], "triangles": 5000, "fallback": "clutter/upperclass/upperendtable01"}
-  ],
-  "hulls": 1
-}

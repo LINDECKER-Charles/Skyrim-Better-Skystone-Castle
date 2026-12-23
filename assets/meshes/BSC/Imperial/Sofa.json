@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "Sofa_01/Sofa_01_2k.gltf", "skin": "Own", "height": 62, "triangles": 4100, "fallback": "clutter/upperclass/upperbench01"}
-  ],
-  "hulls": 3
-}

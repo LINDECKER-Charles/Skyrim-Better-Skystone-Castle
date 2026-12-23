@@ -1,9 +1,0 @@
-{
-  "colour": "pictures/HuntersSlate.png",
-  "normal": "pictures/HuntersSlate_n.png",
-  "roughness": 0.9,
-  "fallback": "architecture/whiterun/wrstoneblocks01",
-  "tile": 256,
-  "cubemap": "cubemaps/shinycontrastflames_e",
-  "reflection": 0.1
-}
