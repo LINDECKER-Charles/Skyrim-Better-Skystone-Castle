@@ -7,6 +7,11 @@ BSC_HallMove Function Get() Global
 	Return Game.GetFormFromFile(0x0F0080, BSC_Hall.PluginName()) as BSC_HallMove
 EndFunction
 
+; Optional.
+String Function UnofficialPatch() Global
+	Return "unofficial skyrim special edition patch.esp"
+EndFunction
+
 ; BSC_DisplayHallOpen: the old door of the armory shows while it is on, the one of the gallery while it is off.
 ObjectReference Function Passage() Global
 	Return Game.GetFormFromFile(0x0F0081, BSC_Hall.PluginName()) as ObjectReference
@@ -183,7 +188,7 @@ EndFunction
 
 ; The unofficial patch keeps the mask in a chest of its own, where the game destroys it. Asked for by number, as that patch does: without it, None.
 Function TakeKonahrik(Form akMask)
-	ObjectReference Kept = Game.GetFormFromFile(0x03B9F3, "unofficial skyrim special edition patch.esp") as ObjectReference
+	ObjectReference Kept = Game.GetFormFromFile(0x03B9F3, UnofficialPatch()) as ObjectReference
 	If Kept && Kept.GetItemCount(akMask) > 0
 		Kept.RemoveItem(akMask, 1, True, Chest)
 	Else

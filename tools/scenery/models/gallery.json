@@ -1,8 +1,15 @@
 {
+  "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovrugdendl.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovrugdendr.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovrugdmid01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintshield06.nif": { "mount": "Wall", "front": "-X" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpool01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolcor01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolmid01.nif": { "mount": "Room" },
   "meshes\\clutter\\common\\commontablelow02.nif": { "mount": "Stands" },
+  "meshes\\clutter\\deadanimals\\wallmountedbear03.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\deadanimals\\wallmountedsabrecat02.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\deadanimals\\wallmountedwolf02.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\clutter\\hay\\haymoundl01.nif": { "mount": "Stands" },
   "meshes\\clutter\\hay\\hayscatter03.nif": { "mount": "Stands" },
   "meshes\\clutter\\largerainbarrelwater01.nif": { "mount": "Free" },
@@ -19,5 +26,6 @@
   "meshes\\landscape\\plants\\swordfern01.nif": { "mount": "Stands" },
   "meshes\\landscape\\plants\\swordfern02.nif": { "mount": "Stands" },
   "meshes\\landscape\\plants\\swordfern03.nif": { "mount": "Stands" },
-  "meshes\\landscape\\plants\\swordfern04.nif": { "mount": "Stands" }
+  "meshes\\landscape\\plants\\swordfern04.nif": { "mount": "Stands" },
+  "meshes\\lazz\\booksets\\openbooknew15.nif": { "mount": "Stands", "front": "-Y", "lean": 45 }
 }

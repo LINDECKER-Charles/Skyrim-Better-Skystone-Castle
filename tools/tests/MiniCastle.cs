@@ -332,7 +332,7 @@ sealed class MiniCastle
     void AddHallDoors(Cell keep)
     {
         var outside = AddCell(Main, new Cell(keep.FormKey, Release) { EditorID = keep.EditorID, Flags = keep.Flags });
-        DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_HallDoorInside");
+        DoorInside = AddDoor(Main, Hall, 0x000811, "BSC_CollectionHallDoorInside");
         Connect(AddDoor(Main, outside, 0x000810, "BSC_HallDoorOutside"), DoorInside);
     }
 
