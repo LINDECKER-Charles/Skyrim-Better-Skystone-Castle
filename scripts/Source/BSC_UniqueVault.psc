@@ -60,6 +60,7 @@ EndEvent
 Function Prepare()
 	ReturnToSpot()
 	RefreshFor(None)
+	CountHeld() ; long the first time: before the player reaches the register
 EndFunction
 
 ; ---- Places and records

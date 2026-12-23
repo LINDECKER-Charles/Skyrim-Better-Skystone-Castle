@@ -352,6 +352,22 @@ public sealed class UniqueScriptTests
         Assert.Equal(game.Vault.Call("CountTotal"), game.Count());
     }
 
+    /// <summary>The largest part of the Deep Armory, 140 places: its chest has counted before the player reaches the register, the first time that a game is loaded included.</summary>
+    [Fact]
+    public void The_register_opens_at_once()
+    {
+        game.Fill(130);
+        game.Choose([[Skyrim.Hood, Skyrim.Boots], [Skyrim.Ring]], [[Skyrim.Star], [Skyrim.BlackStar]], [[Skyrim.Claw], [Skyrim.Sword]]);
+        game.PutInChest(Skyrim.Claw);
+        game.Vault.Call("Prepare");
+        Assert.InRange(game.Open().Frames, 1, 10);
+        Assert.Equal("Menu 1 135", game.Said[^1]);
+
+        game.PutInChest(Skyrim.Ring);
+        Assert.InRange(game.Open().Frames, 1, 30);
+        Assert.Equal("Menu 2 135", game.Said[^1]);
+    }
+
     /// <summary>The preview shows everything and counts nothing.</summary>
     [Fact]
     public void A_preview_gives_nothing_and_counts_nothing()
@@ -414,7 +430,8 @@ public sealed class UniqueScriptTests
         public static readonly object Player = "the player";
 
         readonly Dictionary<string, Papyrus.Instance> libraries = [];
-        readonly List items, pieces, guards;
+        List items, pieces;
+        readonly List guards;
         readonly Mission quest = new();
         readonly Dictionary<string, object> entries;
         readonly HashSet<Item> marked = [];
@@ -488,7 +505,37 @@ public sealed class UniqueScriptTests
             quest.Runs = false;
         }
 
-        public void Choose(params Item[][][] choices) => Vault["Choices"] = new List(choices.Select(c => new List(c.Select(s => new List(s)).ToArray())).ToArray());
+        /// <summary>Another version of the mod, found when a game is loaded: the chest learns its lists again.</summary>
+        public void Choose(params Item[][][] choices)
+        {
+            Vault["Choices"] = new List(choices.Select(c => new List(c.Select(s => new List(s)).ToArray())).ToArray());
+            Vault["Kinds"] = null;
+        }
+
+        /// <summary>That many more places, for things that the player does not have.</summary>
+        public void Fill(int places)
+        {
+            var more = Enumerable.Range(0, places).Select(i => new Item($"Far {i}")).ToList();
+            Vault["Items"] = items = new([.. items.Items, .. more]);
+            Vault["Pieces"] = pieces = new([.. pieces.Items, .. more.Select(m => new Piece(m.Name))]);
+        }
+
+        /// <summary>The player activates the register, and leaves.</summary>
+        /// <returns>What he has waited for.</returns>
+        public ScriptTime Open()
+        {
+            var ledger = new Papyrus.Instance([Source("BSC_CollectionLedger"), Source("BSC_UniqueLedger")], this);
+            ledger["Vault"] = Vault;
+            ledger["Menu"] = new Text("Menu");
+            var time = Time = new();
+            ledger.Call("OnActivate", Player);
+            Time = null;
+            return time;
+        }
+
+        ScriptTime Time { get; set; }
+
+        public void Spend(int instructions) => Time?.Ran(instructions);
 
         public int StoreAll() => (int)Vault.Call("StoreFrom", Player);
         public int Count() => (int)Vault.Call("CountHeld");
@@ -536,6 +583,7 @@ public sealed class UniqueScriptTests
 
         public object Call(object target, string function, object[] arguments)
         {
+            if (target is not Papyrus.Library { Name: var name } || !name.StartsWith("BSC_")) Time?.Asked(function); // ours answer by their own text
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
@@ -555,6 +603,8 @@ public sealed class UniqueScriptTests
                 case (Mission mission, "IsRunning"): return mission.Runs;
                 case (Mission mission, "IsCompleted"): return mission.Done;
                 case (Setting, "GetValueInt"): return Previewing ? 1 : 0;
+                case (Text { Name: "Menu" }, "Show"): Said.Add($"Menu {string.Join(' ', arguments)}"); return 3;
+                case (Papyrus.Instance, "GoToState"): return null;
                 case (Text text, "Show"): Said.Add(text.Name); return 0;
                 case (Piece piece, "EnableNoWait" or "DisableNoWait"): piece.On = function[0] == 'E'; return null;
                 case (Papyrus.Instance named, "SetDisplayName") when named == HornPiece: pieces.Items.Cast<Piece>().Single(p => p.Name == "Horn").Label = (string)arguments[0]; return null;

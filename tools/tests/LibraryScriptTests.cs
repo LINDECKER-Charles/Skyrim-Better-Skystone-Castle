@@ -99,15 +99,18 @@ public class LibraryScriptTests
     }
 
     /// <summary>A save made before the chests kept their count: they count once, then never again.</summary>
-    [Fact]
-    public void The_register_counts_right_in_an_older_save()
+    [Theory, InlineData(false), InlineData(true)]
+    public void The_register_counts_right_in_an_older_save(bool settled)
     {
-        var game = new Shelves { QuestRuns = false };
+        var game = new Shelves(titles: 618, papers: 380) { QuestRuns = false };
         foreach (var title in game.Titles) game.Return.Add(title.Records[0], 1);
         game.Drop();
         game.ForgetTheCount();
-        game.Open();
-        Assert.Equal($"Menu {game.Titles.Count - 1} {game.Titles.Count - 1}", game.Said[^1]);
+        // The return is told of the load, two seconds later: the chests have counted by the time the player opens the register, the first time included.
+        if (settled) game.Return.Script.Call("OnUpdate");
+        var opening = game.Open();
+        Assert.Equal("Menu 617 617", game.Said[^1]);
+        if (settled) Assert.InRange(opening.Frames, 1, 10);
     }
 
     /// <summary>The game is closed in the middle: the rest of that sorting never runs. The next load finishes it.</summary>

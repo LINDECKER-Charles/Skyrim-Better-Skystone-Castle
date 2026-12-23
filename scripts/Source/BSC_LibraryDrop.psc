@@ -26,7 +26,9 @@ Function Resume()
 	If GetNumItems() > 0 || UI.IsMenuOpen("ContainerMenu")
 		Sort(Library)
 	EndIf
-	Library.LearnRoutes() ; long, and once per loaded game: not under the hand of the player
+	; Long, and once per loaded game: not under the hand of the player, who may be on the way to the register.
+	Library.CountHeld()
+	Library.LearnRoutes()
 EndFunction
 
 Function WaitUntilClosed()
