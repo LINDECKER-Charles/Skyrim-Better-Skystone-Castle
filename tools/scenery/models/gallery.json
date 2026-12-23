@@ -8,6 +8,7 @@
   "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovrugdmid01.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\architecture\\whiterun\\wrclutter\\wrcastlerugefree01.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\architecture\\whiterun\\wrclutter\\wrintshield06.nif": { "mount": "Wall", "front": "-X" },
+  "meshes\\architecture\\whiterun\\wrinteriors\\wrintceilmid01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpool01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolcor01.nif": { "mount": "Room" },
   "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolmid01.nif": { "mount": "Room" },
@@ -62,6 +63,6 @@
   "meshes\\plants\\chickennest01.nif": { "mount": "Stands" },
   "meshes\\plants\\deathbell01.nif": { "mount": "Stands" },
   "meshes\\plants\\floratundracotton01.nif": { "mount": "Stands" },
-  "meshes\\plants\\lavender01.nif": { "mount": "Stands" },
+  "meshes\\plants\\lavender01.nif": { "mount": "Stands", "up": null },
   "meshes\\weapons\\iron\\irondagger.nif": { "mount": "Stands" }
 }
