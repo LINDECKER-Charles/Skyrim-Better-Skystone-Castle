@@ -50,7 +50,7 @@ String Function Describe(Int aiLevel) Global
 	If aiLevel == 1
 		Return "The big books of the decoration become simpler ones with the same covers, and the great beams of dust go. Nothing you own changes."
 	ElseIf aiLevel == 2
-		Return "Close to half of the clutter goes: books, bottles, dishes, pots and plants. A few fires cast no shadow any more. Nothing you own changes."
+		Return "Close to half of the clutter goes: books, bottles, dishes, pots, plants, and with them the few plants and sacks of flour to pick on the shelves. A few fires cast no shadow any more. Nothing you own changes."
 	ElseIf aiLevel == 3
 		Return "A little more of the clutter goes, and the mists too. With Papyrus Extender, the glass books of the Great Library hide: their places still take the books. Nothing you own changes."
 	EndIf
