@@ -106,6 +106,17 @@ public partial class SceneryTests
         Assert.Contains("leans", Placement(Coat, new(0, 0, 40), y: 90));
     }
 
+    /// The rib of a vault is a sheet: nothing is inside it.
+    [Theory]
+    [InlineData(0, "cut: ")]
+    [InlineData(40, null)]
+    public void A_suit_is_not_cut_by_what_stands_around_it(float x, string problem)
+    {
+        var sheet = Fixed(new(x - 0.1f, -100, 0), new(x + 0.1f, 100, 200));
+        var found = new PlacementCheck(Room().Append(sheet).Append(Piece(Coat, new(-5, 0, 0))).ToList(), Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(found); else Assert.Contains(problem, found);
+    }
+
     [Fact]
     public void Nothing_holds_a_flame() => Assert.Null(Placement(Flame, new(0, 0, 150)));
 
