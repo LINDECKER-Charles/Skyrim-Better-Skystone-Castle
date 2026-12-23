@@ -36,7 +36,7 @@ public partial class SceneryTests
         Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
     }
 
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif";
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -50,6 +50,7 @@ public partial class SceneryTests
         [Flame] = new(Mount.Free),
         [Banner] = new(Mount.Wall, "-Y", Gap: 24),
         [Moss] = new(Mount.Wall, "-Y", Hangs: true),
+        [Plinth] = new(Mount.Stands, Stacks: true),
         [Bone] = new(Mount.Hung, Up: null),
         [Pipe] = new(Mount.Span, Up: null),
         [Coat] = new(Mount.Worn, "-Y"),
@@ -64,6 +65,7 @@ public partial class SceneryTests
         [Flame] = Block(new(-5, -5, 0), new(5, 5, 10)),
         [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
         [Moss] = Block(new(-30, -2, -60), new(30, 2, 0)),
+        [Plinth] = Blocks((new(-50, -30, 0), new(50, -26, 4)), (new(-50, 26, 0), new(50, 30, 4)), (new(-50, -26, 0), new(-46, 26, 4)), (new(46, -26, 0), new(50, 26, 4)), (new(-44, -24, 5), new(44, 24, 38))),
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
         [Coat] = Block(new(-20, -10, 10), new(20, 10, 110)),
@@ -79,14 +81,13 @@ public partial class SceneryTests
     [Fact]
     public void A_shelf_on_its_side_leans() => Assert.Contains("leans", Placement(Shelf, new(0, 0, 40), y: 90));
 
-    /// Rounded to larger steps there, the outline that two stacked plinths share let the rays pass beside the lower one.
-    [Theory, InlineData(0), InlineData(9288), InlineData(26408.3f)]
-    public void A_stacked_plinth_stands_however_far_the_room_is(float away)
+    /// Its foot is wider than the rim of the one below: few of the rays cast down from it meet that rim.
+    [Theory, InlineData(0, 38, null), InlineData(45, 38, "floats"), InlineData(0, 60, "floats")]
+    public void A_plinth_stands_on_its_like(float turn, float height, string problem)
     {
-        var turned = Matrix4x4.CreateRotationZ(MathF.PI / 4) * Matrix4x4.CreateTranslation(away + .137f, away + .291f, 8232);
-        var plinth = Solid.Box(new(-65.3f, -39.2f, 0), new(65.3f, 39.2f, 38)).Select(p => Vector3.Transform(p, turned)).ToList();
-        var space = new Space([(0, plinth)]);
-        Assert.All(Solid.Points(plinth).Where(p => p.Z > 8269), p => Assert.Equal(20, space.Cast(p + Vector3.UnitZ * 20, -Vector3.UnitZ).Distance, .1f));
+        var below = Piece(Plinth, new(0, 0, 0), z: 30);
+        var said = new PlacementCheck([.. Room(), below, Piece(Plinth, new(0, 0, height), z: 30 + turn) with { Id = "000002" }], Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(said); else Assert.Contains(problem, said);
     }
 
     [Fact]
@@ -323,9 +324,11 @@ public partial class SceneryTests
 
     static Piece Fixed(Vector3 low, Vector3 high) => new("", "wall", "", Block(low, high), Vector3.Zero, Matrix4x4.Identity, 1, false, false, false);
 
-    static Mesh Block(Vector3 low, Vector3 high)
+    static Mesh Block(Vector3 low, Vector3 high) => Blocks((low, high));
+
+    static Mesh Blocks(params (Vector3 Low, Vector3 High)[] boxes)
     {
-        var corners = Solid.Box(low, high).ToArray();
+        var corners = boxes.SelectMany(b => Solid.Box(b.Low, b.High)).ToArray();
         return new(new[] { new MeshPart("block", corners, new Vector2[corners.Length], Enumerable.Repeat(Vector3.One, corners.Length).ToArray(), "", false, false) }, corners);
     }
 }

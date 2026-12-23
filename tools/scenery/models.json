@@ -1,6 +1,6 @@
 {
   "meshes\\_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal01.nif": { "mount": "Stands" },
-  "meshes\\_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif": { "mount": "Stands" },
+  "meshes\\_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif": { "mount": "Stands", "stacks": true },
   "meshes\\_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophydragon01.nif": { "mount": "Stands", "front": "+X" },
   "meshes\\_byoh\\clutter\\wine\\winebottle04.nif": { "mount": "Stands", "up": null },
   "meshes\\_byoh\\furniture\\ovenmarker.nif": { "mount": "Stands", "front": "-Y" },

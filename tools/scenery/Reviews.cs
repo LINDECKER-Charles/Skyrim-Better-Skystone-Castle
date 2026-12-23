@@ -34,8 +34,9 @@ enum Mount
 /// <param name="Lean">Degrees it may lean, for a book on a lectern.</param>
 /// <param name="Gap">Room that may be left behind a wall piece: walls are uneven, and a banner hangs from a post.</param>
 /// <param name="Hangs">A wall piece that may hang from the ceiling too: moss.</param>
+/// <param name="Stacks">Stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than its rim.</param>
 /// <param name="Ends">Both of its ends must touch something, not only one: a chain, a rib.</param>
-sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false, bool Hangs = false)
+sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false, bool Hangs = false, bool Stacks = false)
 {
     public const float UsualGap = 16;
 

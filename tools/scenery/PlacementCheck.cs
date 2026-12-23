@@ -126,7 +126,16 @@ sealed class PlacementCheck
             _ => (new[] { -Vector3.UnitZ }, RestingGap, FootHeld),
         };
         float gap = sides.Min(side => Gap(index, piece, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
-        return gap <= allowed || (review.Hangs && Gap(index, piece, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
+        return gap <= allowed || (review.Stacks && IsStacked(index, piece)) || (review.Hangs && Gap(index, piece, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
+    }
+
+    /// Whether the piece stands on another one of its model, in the same place and turned the same way.
+    bool IsStacked(int index, Piece piece)
+    {
+        float foot = Solid.Bounds(piece.Body).Low.Z;
+        return Enumerable.Range(0, pieces.Count).Any(i => i != index && !hidden.Contains(i) && pieces[i].Model == piece.Model
+            && Vector3.Distance(pieces[i].Position with { Z = piece.Position.Z }, piece.Position) < SamePlace && Vector3.Dot(pieces[i].Direction(Vector3.UnitX), piece.Direction(Vector3.UnitX)) > .999f
+            && foot - Solid.Bounds(pieces[i].Body).High.Z is <= RestingGap and >= -Sunk);
     }
 
     /// <param name="share">Part of that side that must have something behind it.</param>
