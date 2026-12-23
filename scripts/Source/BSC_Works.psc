@@ -92,13 +92,17 @@ Event OnUpdate()
 	EndIf
 EndEvent
 
-; After a purchase, so that the menu finds the counts ready. In game time: OnUpdate belongs to the passes.
+; After a purchase, or a change in the cabinets of the library, so that the menu finds the counts ready. In game time: OnUpdate belongs to the passes.
 Function CountSoon()
 	RegisterForSingleUpdateGameTime(0.005) ; about a second
 EndFunction
 
 Event OnUpdateGameTime()
 	BSC_Tally.CountOwned()
+	BSC_Library Library = BSC_Library.Get()
+	If Library && !Library.KnownPapers()
+		Library.CountPapers()
+	EndIf
 EndEvent
 
 ; What a new version adds may get its script a moment after the load. A purchase without one is left out of the pass, and its door would stay open until the

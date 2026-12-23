@@ -7,6 +7,8 @@ FormList Property Beds Auto
 Bool Counted
 Int Planted
 Int BedCount
+; Counts what is sown and cleared: a count that something overtook is not kept.
+Int Changes
 
 Function Apply()
 	Parent.Apply()
@@ -37,6 +39,7 @@ EndFunction
 
 ; A bed of this part was sown, or cleared.
 Function Forget()
+	Changes += 1
 	Counted = False
 EndFunction
 
@@ -45,7 +48,8 @@ Int Function CountPlanted()
 	If Counted
 		Return Planted
 	EndIf
-	Counted = True ; first: a bed that changes meanwhile takes it back
+	Int Before = Changes
+	Bool Whole = True
 	Form[] All = Beds.ToArray()
 	Int Count = 0
 	Int Index = All.Length
@@ -53,13 +57,14 @@ Int Function CountPlanted()
 		Index -= 1
 		BSC_GardenBed Bed = All[Index] as BSC_GardenBed
 		If !Bed
-			Counted = False ; its script comes a moment after the load
+			Whole = False ; its script comes a moment after the load
 		ElseIf Bed.GetCrop()
 			Count += 1
 		EndIf
 	EndWhile
 	Planted = Count
 	BedCount = All.Length
+	Counted = Whole && Before == Changes ; last: whoever comes meanwhile counts too
 	Return Count
 EndFunction
 

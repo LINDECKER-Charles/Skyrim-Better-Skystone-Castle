@@ -101,13 +101,30 @@ public class MenuPageTests
     public void The_player_never_hears_of_the_switch()
     {
         foreach (var script in new[] { "BSC_ConfigMenu", "BSC_MenuPages" })
-            Assert.DoesNotContain(Regex.Matches(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), "\"[^\"\r\n]*\"").Select(m => m.Value), s => s.Contains("BSC_") || s.Contains("console"));
+            Assert.DoesNotContain(Regex.Matches(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), "\"[^\"\r\n]*\"").Select(m => m.Value), s => (s.Contains("BSC_") || s.Contains("console")) && !s.StartsWith("\"Prices read 0"));
         var game = Counted();
         foreach (var page in Player)
         {
             game.Open(page);
             Assert.DoesNotContain(game.Lines, l => l.Text.Contains("Developer") || l.Text.Contains("free") || l.Text.StartsWith("Fill the"));
+            Assert.DoesNotContain(game.Lines.Where(l => l.Kind == "text" && !l.Grey), l => game.Tell(l).Contains("BSC_"));
         }
+    }
+
+    /// <summary>Unless a save comes with an option of those pages still on: every price would read 0, and nothing would say why.</summary>
+    [Theory, InlineData(true, -1, "Free prices"), InlineData(false, 0, "Previews"), InlineData(false, 1, "Previews"), InlineData(false, 2, "Previews"), InlineData(true, 1, "Free prices, previews")]
+    public void An_option_left_on_is_told_in_the_settings(bool free, int preview, string said)
+    {
+        var game = Counted(full: false);
+        game.Free.Value = free ? 1 : 0;
+        if (preview >= 0) game.Previews[preview].Value = 1;
+        game.Open("Settings");
+        var line = game.Lines.Single(l => l.Text == "Left on");
+        Assert.Equal(said, line.Value);
+        Assert.Contains("set BSC_DevMenu to 1", game.Tell(line));
+        Assert.InRange(game.Info.Length, 1, 220);
+        game.Select("Left on");
+        Assert.Empty(game.Changes);
     }
 
     [Fact]
@@ -126,7 +143,7 @@ public class MenuPageTests
     public void A_bed_is_selected_to_end_a_stay()
     {
         var game = Counted();
-        game.Free(4);
+        game.Leave(4);
         game.Open("VIP Quarters");
         Assert.Equal(20, game.Lines.Count(l => l.Kind == "text"));
         Assert.Equal(("Free", true), game.Lines.Where(l => l.Text == "Bed 5").Select(l => (l.Value, l.Grey)).Single());
@@ -146,7 +163,7 @@ public class MenuPageTests
         Assert.All(game.Lines.Where(l => l.Kind == "text"), l => Assert.False(l.Grey, l.Text));
         Assert.Equal(
             ["Skystone Castle: Yours", "Sections built: 18 of 18", "Merchants hired: 6 of 6", $"People hired: {People.All.Count()} of {People.All.Count()}", "Guests staying: 10 of 10", "Followers housed: 20 of 20",
-                "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Collections of other mods: 469 of 469", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
+                "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Papers: 346 of 346", "Collections of other mods: 469 of 469", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
             game.Lines.Where(l => l.Kind == "text").Select(l => $"{l.Text}: {l.Value}"));
     }
 
@@ -156,9 +173,9 @@ public class MenuPageTests
         var game = Counted(full: false, patches: false);
         game.Open("Overview");
         Assert.Equal("0 of 18", game.ValueOf("Sections built"));
-        foreach (string line in new[] { "Guests staying", "Followers housed", "Unique items", "Replicas", "Books" }) Assert.Equal("Not built yet", game.ValueOf(line));
-        foreach (string line in new[] { "Collections of other mods", "Skyshards" }) Assert.Equal("Mod not installed", game.ValueOf(line));
-        Assert.All(game.Lines, l => Assert.Equal(l.Value is "Not built yet" or "Mod not installed", l.Grey));
+        foreach (string line in new[] { "Guests staying", "Followers housed", "Unique items", "Replicas", "Books", "Papers" }) Assert.Equal("Not built yet", game.ValueOf(line));
+        foreach (string line in new[] { "Collections of other mods", "Skyshards" }) Assert.Equal("Patch not installed", game.ValueOf(line));
+        Assert.All(game.Lines, l => Assert.Equal(l.Value == "Not built yet", l.Grey));
         game.Open("VIP Quarters");
         Assert.Equal("Not built yet", game.ValueOf("VIP Quarters"));
         game.Open("Castle");
@@ -223,13 +240,199 @@ public class MenuPageTests
     {
         var game = new MenuGame();
         game.Open("Overview");
-        foreach (string line in new[] { "Unique items", "Replicas", "Books", "Collections of other mods" }) Assert.Equal("Counting...", game.ValueOf(line));
+        foreach (string line in new[] { "Unique items", "Replicas", "Books", "Papers", "Collections of other mods" }) Assert.Equal("Counting...", game.ValueOf(line));
         game.Open("Collections");
         Assert.All(game.Lines.Where(l => l.Text is "World of Ducky" or "Ancient Nords" or "Books"), l => Assert.Equal("Counting...", l.Value));
         Assert.DoesNotContain(game.Lines, l => l.Value.StartsWith("0 of"));
         game.Count();
         game.Open("Overview");
         Assert.DoesNotContain(game.Lines, l => l.Value == "Counting...");
+    }
+
+    // ---- From the loading of a game to the count
+
+    /// <summary>Nothing but the pass of the works after a load reads the chests.</summary>
+    [Fact]
+    public void A_game_that_is_loaded_is_counted_by_the_works()
+    {
+        var game = new MenuGame();
+        game.LoadGame();
+        Assert.Contains("BSC_Works.RegisterForSingleUpdate", game.Changes);
+        game.Open("Overview");
+        Assert.Equal("Counting...", game.ValueOf("Unique items"));
+        Assert.Contains("close the menu for a few seconds", game.Tell(game.Lines.Single(l => l.Text == "Unique items")));
+        game.Works.Call("OnUpdate");
+        game.Open("Overview");
+        Assert.DoesNotContain(game.Lines, l => l.Value == "Counting...");
+        // A pass that no load asked for reads nothing again.
+        game.CollectionVaults[0]["Kept"] = null;
+        game.Works.Call("OnUpdate");
+        game.Open("Overview");
+        Assert.Equal("Counting...", game.ValueOf("Collections of other mods"));
+    }
+
+    /// <summary>A patch may have gone since the last load: what was found then says nothing.</summary>
+    [Fact]
+    public void The_patches_are_looked_for_after_each_load()
+    {
+        var game = Counted();
+        game.LoadGame();
+        game.Open("Collections");
+        Assert.Equal(["Counting...", "Counting..."], new[] { "World of Ducky", "Skyshards" }.Select(game.ValueOf));
+    }
+
+    /// <summary>The save was made while a chest read its lists: that reading never comes back.</summary>
+    [Fact]
+    public void A_reading_that_a_save_has_cut_is_made_again()
+    {
+        var game = Counted();
+        game.BookVaults[3]["Reading"] = true;
+        game.Open("Overview");
+        Assert.Equal("Counting...", game.ValueOf("Books"));
+        game.Count();
+        game.Open("Overview");
+        Assert.Equal("605 of 605", game.ValueOf("Books"));
+    }
+
+    // ---- Two scripts at once
+
+    [Fact]
+    public void A_shelf_that_reads_its_lists_is_not_told()
+    {
+        var game = Counted();
+        var vault = game.BookVaults[2];
+        string told = null;
+        game.LoadGame();
+        game.Meanwhile((target, asked) => target == vault && asked == "GetContainerForms", () => { game.Open("Overview"); told = game.ValueOf("Books"); });
+        vault.Call("Learn");
+        Assert.Equal("Counting...", told);
+        game.Open("Overview");
+        Assert.Equal("605 of 605", game.ValueOf("Books"));
+    }
+
+    [Fact]
+    public void An_item_that_comes_while_its_chest_is_read_is_counted()
+    {
+        var game = new MenuGame(full: false);
+        foreach (var (vault, item) in new[] { game.CollectionVaults[2], game.UniqueVaults[0] }.Select(v => (v, (MenuGame.Item)((MenuGame.List)v["Items"]).Items[10])))
+        {
+            game.Meanwhile((target, asked) => target == vault && asked == "GetContainerForms", () => game.Put(vault, item));
+            vault.Call("ReadChest");
+            Assert.Equal(1, vault.Call("KnownHeld"));
+        }
+    }
+
+    /// <summary>The second reading runs whole while the first one waits for the game.</summary>
+    [Fact]
+    public void Two_readings_of_a_chest_at_once_agree()
+    {
+        var game = Counted();
+        foreach (var vault in game.UniqueVaults)
+        {
+            var alone = vault.Call("KnownHeld");
+            game.Meanwhile((target, asked) => target == vault && asked == "GetContainerForms", () => vault.Call("ReadChest"));
+            vault.Call("ReadChest");
+            Assert.Equal(alone, vault.Call("KnownHeld"));
+        }
+    }
+
+    [Fact]
+    public void A_part_that_is_being_counted_is_never_told_empty()
+    {
+        var game = new MenuGame();
+        var part = game.Section("HerbGallery");
+        (part["Counted"], part["Planted"], part["BedCount"]) = (false, 0, 0); // a save of an older version
+        string told = null;
+        game.Meanwhile((_, asked) => asked == "BSC_GardenBed", () => { game.Open("Gardens"); told = game.ValueOf("Herb Gallery"); });
+        part.Call("CountPlanted");
+        Assert.Equal("10 of 10", told);
+    }
+
+    /// <summary>The beds are looked at from the last to the first.</summary>
+    [Fact]
+    public void A_bed_that_is_cleared_during_the_count_is_counted_again()
+    {
+        var game = new MenuGame();
+        var part = game.Section("HerbGallery");
+        var beds = ((MenuGame.List)part["Beds"]).Items.Cast<Papyrus.Instance>().ToArray();
+        game.Meanwhile((target, asked) => target == beds[0] && asked == "BSC_GardenBed", () => { beds[5]["Sown"] = null; part.Call("Forget"); });
+        part.Call("Forget");
+        part.Call("CountPlanted");
+        Assert.Equal(9, part.Call("CountPlanted"));
+    }
+
+    // ---- What changes after the count
+
+    [Fact]
+    public void A_Skyshard_absorbed_since_is_told()
+    {
+        var game = Counted(full: false);
+        game.Absorb(0);
+        game.Open("Collections");
+        Assert.Equal(("1 of 108", "1 of 10"), (game.ValueOf("Skyshards"), game.ValueOf("Falkreath")));
+    }
+
+    /// <summary>Anyone opens a cabinet. The papers are counted again a moment later, away from the menu.</summary>
+    [Fact]
+    public void The_papers_follow_the_cabinets()
+    {
+        var game = Counted();
+        game.Take(game.Cabinet, game.In(game.Cabinet)[0]);
+        Assert.Equal(1, game.Awaited);
+        game.Open("Overview");
+        Assert.Equal("Counting...", game.ValueOf("Papers"));
+        game.Works.Call("OnUpdateGameTime");
+        foreach (string page in new[] { "Overview", "Collections" })
+        {
+            game.Open(page);
+            Assert.Equal("345 of 346", game.ValueOf("Papers"));
+        }
+    }
+
+    [Fact]
+    public void A_paper_filed_while_the_cabinets_are_read_is_not_forgotten()
+    {
+        var game = Counted(full: false);
+        var library = game.Library;
+        var paper = game.Routes.Items.OfType<MenuGame.Item>().Last();
+        game.Meanwhile((target, asked) => target == game.Cabinet && asked == "GetContainerForms", () => game.Put(game.Cabinet, paper));
+        library.Call("CountPapers");
+        Assert.Null(library.Call("KnownPapers"));
+        library.Call("CountPapers");
+        Assert.Equal([1, 346], (object[])library.Call("KnownPapers"));
+    }
+
+    // ---- Who owns the castle
+
+    /// <summary>Only the sign at the gate knows for sure, and it is only found from there.</summary>
+    [Theory, InlineData("Key", true), InlineData("Deed", true), InlineData("", true), InlineData("", false)]
+    public void The_owner_who_left_the_key_in_a_chest_is_still_the_owner(string carried, bool lived)
+    {
+        var game = Counted(full: false);
+        game.Carried.RemoveAll(i => carried == "" || !i.Name.StartsWith(carried));
+        foreach (string section in lived && carried == "" ? new[] { "DiningHall" } : ["Stables", "GuardHouse", "Gatehouse"]) ((MenuGame.Setting)game.Section(section)["Owned"]).Value = 1;
+        game.Open("Overview");
+        Assert.Equal(lived ? "Yours" : "Not yours yet", game.ValueOf("Skystone Castle"));
+    }
+
+    [Fact]
+    public void A_missing_patch_is_named()
+    {
+        var game = Counted(full: false, patches: false);
+        game.Open("Collections");
+        Assert.Contains("BetterSkystoneCastle-WorldOfDucky.esp", game.Tell(game.Lines.Single(l => l.Text == "World of Ducky")));
+        Assert.Contains("BetterSkystoneCastle-Skyshards.esp", game.Tell(game.Lines.Single(l => l.Text == "Skyshards")));
+    }
+
+    [Fact]
+    public void Nobody_is_sent_to_a_hall_that_is_not_built()
+    {
+        var game = Counted(full: false);
+        var guard = People.Guards.First(g => g.Quarters == null);
+        string Told() { game.Open("Household"); return game.Tell(game.Lines.Single(l => l.Text == guard.Title)); }
+        Assert.EndsWith("First build the Company Hall.", Told());
+        ((MenuGame.Setting)game.Section("CompanyHall")["Owned"]).Value = 1;
+        Assert.StartsWith("To hire, activate the page", Told());
     }
 
     /// <summary>A patch just added to a save: its chest is there before its script.</summary>
@@ -328,6 +531,20 @@ public class MenuPageTests
         game.Works.Call("OnUpdateGameTime");
         game.Open("Overview");
         Assert.Equal("1 of 6", game.ValueOf("Merchants hired"));
+    }
+
+    [Fact]
+    public void Ending_a_contract_asks_for_a_new_count()
+    {
+        var game = Counted();
+        var person = game.Person(0);
+        (person["Shown"], person["Who"]) = (new MenuGame.Shelf(0), new MenuGame.Follower("Guard"));
+        person["DismissMessage"] = MenuGame.Say("Dismiss");
+        person.Call("Dismiss");
+        Assert.Equal(1, game.Awaited);
+        game.Works.Call("OnUpdateGameTime");
+        game.Open("Overview");
+        Assert.Equal($"{People.All.Count() - 1} of {People.All.Count()}", game.ValueOf("People hired"));
     }
 
     /// <summary>A menu opened within that second counts by itself: it never shows an old number.</summary>
