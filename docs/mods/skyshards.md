@@ -15,18 +15,16 @@
 
 ## On display
 
-- The **Skyshard Arcanaeum**, behind the animated door at the end of the treasury of the Collection Hall: a round library in the kit of the
-  College of Winterhold, in the same cell as the hall. No loading screen, always lit.
-- In the middle, on a table, the parchment war map of the game (321 x 236 units). The Skyshards stand on it.
+- The **Skyshard Arcanaeum**, the middle of the [Great Library](../GREAT-LIBRARY.md), at the bottom of its well.
+- On a table, the parchment war map of the game (321 x 236 units). The Skyshards stand on it.
 - 108 Skyshards. A missing one is a dull shard, *Look for Skyshard near Secunda's Kiss*; a found one is the lit crystal of the Skyshards mod.
-- A hold has three states. *Unknown*, none of its Skyshards found. *Known*, one at least: two silver candlesticks stand on the bookcases of
-  that hold. *Whole*, all of them: one large Skyshard stands on top of them.
+- A hold has three states. *Unknown*, none of its Skyshards found. *Known*, one at least: two silver candlesticks stand on the bookcases
+  under the banner of that hold, on the ground floor. *Whole*, all of them: one large Skyshard stands on top of them.
 - **Travel**: the flag of a capital, on the crests of the map, or *Travel to Skyshard near Riverside Shack* on the crystal of a found Skyshard,
   takes the player there, for free, after a question that names the place: crystals stand close together. It is refused in a fight or with too
   heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
 - **Way back**: a star waits beside the place of arrival and brings the player back to the arcanaeum. It stays there until it is used or until the next
   journey; there is only one. It has the same rules. The followers who stand around come back with the player, except those told to wait.
-- The bookcases are those of the game, with its books in them: what they hold can be taken, and what the player puts there stays.
 - A lectern: *Consult* gives the count of Skyshards found, explains the map and the journeys, and checks every Skyshard again.
 
 ## Notes
@@ -34,10 +32,10 @@
 - **Built against the ESL version of the plugin** from [Skyshards - Tweaks and ESLed](https://www.nexusmods.com/skyrimspecialedition/mods/115820) (WhereDeadAngelsLie). Its FormIDs differ from the original plugin: with the original one, this patch points to the wrong records. A second build is needed to support it.
 - **The crystal is the mod's, the rest is the game's.** The lit crystal is the model of the Skyshards mod itself: our records name its path, the
   game reads it from the player's own copy of the mod, which the patch requires, and nothing of it is shipped. The room and its furniture only use
-  models of the base game and its DLC, plus three meshes cut from game shapes at build time
-  ([`Entry.json`](../../assets/meshes/BSC/Arcanaeum/Entry.json), [`Sill.json`](../../assets/meshes/BSC/Arcanaeum/Sill.json), [`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)).
+  models of the base game and its DLC, plus the dull splinter, cut from a game shape at build time
+  ([`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)).
 - The table, the map and the flags are in `BetterSkystoneCastle.esp`; the Skyshards, the marks of the holds and the lectern are in the patch.
-  Without this patch the arcanaeum has its map and its journeys to the capitals, and no Skyshard.
+  Without this patch the library has its map and its journeys to the capitals, and no Skyshard.
 - **Places on the map.** The war map of the game is not to scale: each Skyshard is placed by a smooth deformation (thin-plate spline) fitted on 16
   towns and forts and the 9 capitals drawn on it. The mean error on a landmark left out of the fit is 15 pixels of 1024. Neighbours are then pushed
   apart to 8 units, which moves none by more than 3.6.
@@ -51,16 +49,17 @@
   flags. After moving one by hand, look at it in the Creation Kit: feet on the land or on a static without enable parent; room for the body, and for the
   star 130 units away, 35 degrees to the right; no hole on the way to the star; no drop of more than 250 units within 120, unless there is no other place.
 - The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
-- The preview of the Collection Hall lights every crystal; only those in the list of absorbed Skyshards travel.
+- *Fill the hall* of the configuration menu lights every crystal; only those in the list of absorbed Skyshards travel.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
 - The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones and its text by FormID (`BSC_SKY_Zones`,
   `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
 - `BSC_SkyshardMap` keeps its crystals in a Papyrus array: a map holds 128 Skyshards at most, and the audit refuses more.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
-- A save made inside the former Skyshard Observatory brings the player to the arcanaeum when it is loaded, with the followers left there, even those told
-  to wait. From another place, only a follower of the game's own system (`DialogueFollower`) is found there. What was dropped on its floor stays there, out of reach.
-- The arcanaeum is in the cell of the hall: the fog that a decoration theme gives to the Collection Hall shows in it too.
-- Not seen in game yet. Unchecked: the door, the places of the Skyshards on the map, pointing at a crystal or a flag among its neighbours, the
+- A save made inside the former Skyshard Observatory, or in the arcanaeum that the Collection Hall held until 2026-12-23, brings the player beside the map of the library when it is loaded.
+  The followers left in the observatory come too, even those told to wait. From another place, only a follower of the game's own system (`DialogueFollower`) is found there. What was dropped on its floor stays there, out of reach.
+- The patch gives a new FormID to everything that stands on the map: a save would put a piece with a number of the former room back in the Collection Hall. The audit refuses those
+  numbers: `D30` to `D42`, `D50` to `E2F`, `EA0` to `EC7`.
+- Not seen in game yet. Unchecked: the places of the Skyshards on the map, pointing at a crystal or a flag among its neighbours, the
   marks of the holds, every journey and landing, the star of the way back, the followers (`Game.FastTravel` brings them on the way out,
   `BSC_Travel.MovePartyTo` on the way back).
 - The author asks not to extract the BSA of the mod: this patch does not need it.

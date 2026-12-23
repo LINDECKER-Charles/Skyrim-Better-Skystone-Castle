@@ -10,7 +10,7 @@ static class Catalog
 
     // ---- Sections
 
-    public const string VipQuarters = "VipQuarters", DeepArmory = "DeepArmory";
+    public const string VipQuarters = "VipQuarters", DeepArmory = "DeepArmory", GreatLibrary = "GreatLibrary";
 
     /// <summary>The parts of the Terraced Gardens, in the order of <c>layouts/gardens.json</c>. The first one opens the door.</summary>
     public static readonly string[] Terraces = ["KitchenGarden", "MeadowGarden", "HerbGallery", "FarLandsGallery", "MushroomGrotto"];
@@ -43,6 +43,7 @@ static class Catalog
         new("Gatehouse", "Gatehouse", 2500, "The gatehouse stands empty. An envoy could settle my bounties from there.", new[] { Door("8733E7") }),
         new(VipQuarters, "VIP Quarters", 6000, "The way to the old pool is walled up. The masons would fit out a house of its own behind the armory, with twenty beds for the people who travel with me. They stay for free, and I can send them there from anywhere."),
         new(DeepArmory, "Deep Armory", 20000, "Behind the armory a shaft goes down into the rock, three floors deep. The masons would line it with galleries, bridges and stairs, under a vault as high as a temple, with room for every weapon and every treasure I bring home."),
+        new(GreatLibrary, "Great Library", 15000, "The east alcove of the armory hides another door. Behind it the masons would raise a round hall like those of the College of Winterhold, with two galleries of bookcases, room for every book of Skyrim, and the map of the Skyshards in the middle."),
         new("KitchenGarden", "Kitchen Garden", 5000, "Behind the garden lies a hall of the Snow Elves, two floors high. The masons would open it, clear the great stairs and set thirteen beds of earth around the fountain and along the west side: vegetables, grain and flowers. I choose what grows, and the gardener brings in the harvest every day."),
         new("MeadowGarden", "Meadow Garden", 6500, "The east side of the terraced gardens is still a building site. Nine more beds would fit there, for berries and flowers of the meadows."),
         new("HerbGallery", "Herb Gallery", 8000, "The west gallery, up the great stairs, waits for its beds: ten of them, for the herbs and the poisons of an apothecary."),

@@ -44,7 +44,7 @@ sealed class UniqueChecks
         var listed = ListOf(plugins.Main.FormLists.SingleOrDefault(l => l.EditorID == Vaults)?.FormKey ?? FormKey.Null);
         if (listed.Count != chests.Count || !listed.ToHashSet().SetEquals(chests.Select(c => c.FormKey))) report.Problem($"{Vaults} lists {listed.Count} chests, not exactly the {chests.Count} that hold unique items");
         foreach (var chest in chests) CheckChest(chest, placed);
-        CheckGuards();
+        GuardChecks.Run(plugins, Guards, owners.Keys, report);
         report.Note($"  {places} unique items of {records} records in {chests.Count} chests, {suits} suits");
     }
 
@@ -93,28 +93,6 @@ sealed class UniqueChecks
                 && shown.Script("BSC_CollectionPiece") is { } given && given.Properties.OfType<IScriptBoolPropertyGetter>().Any(p => p.Name == "Readable" && p.Data)
                 && !(plugins.Links.TryResolve<IBookGetter>(given.One("Item"), out var book) && book.VirtualMachineAdapter == null))
                 report.Problem($"{shown.EditorID} opens a copy of {given.One("Item")}, which is not a plain book: its script would run, or nothing would open");
-    }
-
-    /// <summary>Without Papyrus Extender, the list is all that keeps the item of a quest on the player.</summary>
-    void CheckGuards()
-    {
-        var all = ListOf(plugins.Main.FormLists.SingleOrDefault(l => l.EditorID == Guards)?.FormKey ?? FormKey.Null);
-        foreach (var twice in all.GroupBy(i => i).Where(g => g.Count() > 1)) report.Problem($"{Guards} lists {twice.Key} twice: only its first group would be found");
-        var guarded = new Dictionary<FormKey, IReadOnlyList<FormKey>>();
-        IReadOnlyList<FormKey> quests = null;
-        foreach (var entry in all)
-            if (plugins.Links.TryResolve<IFormListGetter>(entry, out _))
-            {
-                quests = ListOf(entry);
-                foreach (var other in quests.Where(q => !plugins.Links.TryResolve<IQuestGetter>(q, out _))) report.Problem($"{Guards}: {entry} holds {other}, which is not a quest");
-            }
-            else if (quests == null) report.Problem($"{Guards} starts with {entry}: no quest comes before it");
-            else guarded[entry] = quests;
-
-        foreach (var quest in plugins.Masters.SelectMany(m => m.Quests))
-            foreach (var alias in quest.Aliases.Where(a => a.Flags?.HasFlag(QuestAlias.Flag.QuestObject) == true))
-                if (alias.CreateReferenceToObject?.Object.FormKey is { } item && owners.ContainsKey(item) && guarded.GetValueOrDefault(item)?.Contains(quest.FormKey) != true)
-                    report.Problem($"{item} belongs to {quest.EditorID} while it runs, and {Guards} does not say so: the register would take it");
     }
 
     IReadOnlyList<FormKey> ListOf(FormKey key) => plugins.Links.TryResolve<IFormListGetter>(key, out var list) ? list.Items.Select(i => i.FormKey).ToList() : [];

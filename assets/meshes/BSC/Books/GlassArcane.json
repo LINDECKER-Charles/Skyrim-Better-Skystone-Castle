@@ -1,0 +1,8 @@
+{
+  "parts": [
+    {
+      "mesh": "clutter/books/book02mg03lowpoly", "at": [0, 0, 0], "own": true,
+      "glass": { "opacity": 0.24, "edge": 0.85, "rim": 1.3, "texture": "effects/icespellbacklight", "reflection": "cubemaps/shinyglass_e" }
+    }
+  ]
+}

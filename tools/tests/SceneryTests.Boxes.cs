@@ -161,6 +161,20 @@ public partial class SceneryTests
         Assert.Equal(!water, SceneReader.IsUsed(sheet));
     }
 
+    /// <summary>The chests that hold the books of the library are under its floor on purpose. Any other one must be reached.</summary>
+    [Fact]
+    public void Only_the_chests_of_the_library_are_out_of_sight()
+    {
+        var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        var cell = new Cell(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+        var chests = Enumerable.Range(0, 2).Select(_ => new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE)).ToList();
+        cell.Persistent.AddRange(chests);
+        mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+        mod.FormLists.AddNew("BSC_LibraryVaults").Items.Add(chests[0].FormKey);
+
+        Assert.Equal(chests[1].FormKey, Assert.Single(new SceneReader([mod], new MeshReader(new GameFiles([]))).Shown("Room")).FormKey);
+    }
+
     /// The pages, keys and plates of the castle are clicked through the invisible model of a click trigger: it is read as a box, and must be reached.
     [Fact]
     public void An_invisible_click_trigger_buried_behind_a_shelf_is_out_of_reach()

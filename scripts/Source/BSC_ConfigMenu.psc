@@ -33,6 +33,7 @@ Int ThemeBackOption
 Int StatusOption
 Int BathOption
 Int ArmoryOption
+Int LibraryOption
 ; Number of the theme on the page, 0 on the other pages.
 Int PageTheme
 
@@ -53,7 +54,7 @@ String ShownPage
 ; The menu of a save made by an earlier version is updated too: SkyUI calls OnVersionUpdate for both. Raise it whenever a page, or a variable
 ; that must not keep its old value, changes.
 Int Function GetVersion()
-	Return 7
+	Return 8
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
@@ -93,6 +94,7 @@ Event OnPageReset(String a_page)
 		AddStatus()
 		PreviewOption = AddToggleOption("Fill the Collection Hall", IsPreviewing())
 		ShowArmoryPreview()
+		ShowLibraryPreview()
 		FreeOption = AddToggleOption("Everything is free", BSC_Works.Get().AllFree.GetValueInt() == 1)
 		RefreshOption = AddAction("Refresh the decorations")
 	EndIf
@@ -107,6 +109,8 @@ Event OnOptionHighlight(Int a_option)
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == ArmoryOption
 		SetInfoText("Only to see it full: every place of the unique items shows its piece, owned or not. You receive nothing, and what you placed stays yours. Off brings back your own collection. Applied when the menu closes.")
+	ElseIf a_option == LibraryOption
+		SetInfoText("Only to see it full: every book of the Great Library stands on its shelf, owned or not. You receive nothing, and what you placed stays yours. Off brings back your own library. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == RefreshOption
@@ -143,6 +147,8 @@ Event OnOptionSelect(Int a_option)
 		SetPreview(!IsPreviewing())
 	ElseIf a_option == ArmoryOption
 		SetArmoryPreview(!BSC_Uniques.Get().IsOn())
+	ElseIf a_option == LibraryOption
+		SetLibraryPreview(!BSC_Library.Get().IsOn())
 	ElseIf a_option == FreeOption
 		SetFree(BSC_Works.Get().AllFree.GetValueInt() != 1)
 	ElseIf a_option == BuildAllOption
@@ -185,6 +191,8 @@ Event OnOptionDefault(Int a_option)
 		SetPreview(False)
 	ElseIf a_option == ArmoryOption
 		SetArmoryPreview(False)
+	ElseIf a_option == LibraryOption
+		SetLibraryPreview(False)
 	ElseIf a_option == FreeOption
 		SetFree(False)
 	EndIf
@@ -240,6 +248,7 @@ Function ForgetOptions()
 	StatusOption = -1
 	BathOption = -1
 	ArmoryOption = -1
+	LibraryOption = -1
 	PageTheme = 0
 	Listed = new BSC_Purchase[128]
 	ListedOptions = new Int[128]
@@ -266,7 +275,8 @@ EndFunction
 
 Bool Function IsWaiting()
 	BSC_Uniques Uniques = BSC_Uniques.Get()
-	Return PreviewAsked || BSC_Works.Get().IsWaiting() || (Uniques && Uniques.IsWaiting())
+	BSC_Library Library = BSC_Library.Get()
+	Return PreviewAsked || BSC_Works.Get().IsWaiting() || (Uniques && Uniques.IsWaiting()) || (Library && Library.IsWaiting())
 EndFunction
 
 ; An option that starts something long: its value says that it waits for the menu to close, once clicked.
@@ -325,6 +335,9 @@ Function ShowProgress(BSC_Works akWorks)
 	AddEmptyOption()
 	AddHeaderOption("Deep Armory")
 	ShowUniques()
+	AddEmptyOption()
+	AddHeaderOption("Great Library")
+	ShowBooks()
 	AddEmptyOption()
 	AddHeaderOption("Customs of the castle")
 	ShowBath()
@@ -637,6 +650,34 @@ EndFunction
 Function SetArmoryPreview(Bool abShown)
 	BSC_Uniques.Get().Ask(abShown)
 	SetToggleOptionValue(ArmoryOption, abShown)
+	TellWaiting()
+EndFunction
+
+; How full the Great Library is.
+Function ShowBooks()
+	BSC_Library Library = BSC_Library.Get()
+	If Library && Library.IsBuilt()
+		AddTextOption("Books on their shelves", Library.CountHeld() + " of " + Library.CountTotal())
+	Else
+		AddTextOption("Books on their shelves", "Build it first", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
+; As ShowArmoryPreview.
+Function ShowLibraryPreview()
+	BSC_Library Library = BSC_Library.Get()
+	If !Library
+		AddTextOption("Fill the Great Library", "Not ready yet", OPTION_FLAG_DISABLED)
+	ElseIf Library.IsOn() || Library.IsBuilt()
+		LibraryOption = AddToggleOption("Fill the Great Library", Library.IsOn())
+	Else
+		AddTextOption("Fill the Great Library", "Build it first", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
+Function SetLibraryPreview(Bool abShown)
+	BSC_Library.Get().Ask(abShown)
+	SetToggleOptionValue(LibraryOption, abShown)
 	TellWaiting()
 EndFunction
 

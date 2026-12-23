@@ -1,0 +1,8 @@
+{
+  "parts": [
+    {"mesh": "clutter\\books\\basicbook01", "at": [0, 0, 0]}
+  ],
+  "collision": [
+    [-10, -12, 0, 10, 12, 4]
+  ]
+}

@@ -104,7 +104,7 @@ sealed class PlacementCheck
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
         if (!lies && Lean(piece, review) is { } leans) return leans;
-        if (Gap(index, piece, review, front) is { } gap)
+        if (Gap(index, piece, review, front) is { } gap && !(review.Mount == Mount.Ceiling && held.Value.Contains(index)))
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
         // A piece on a wall has its back to that wall, or it would hang in the air.
         return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker
@@ -186,7 +186,8 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or itself hung and held, or a <see cref="Mount.Span"/> that
+    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
+    /// and held, or a <see cref="Mount.Span"/> that
     /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
     /// <see cref="Sunk"/>.</summary>
@@ -202,10 +203,12 @@ sealed class PlacementCheck
             var held = new HashSet<int>();
             foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Wall or Mount.Span).GroupBy(i => pieces[i].Parent ?? ""))
             {
-                var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).ToList();
+                var ceiling = family.Where(i => mounts[i] == Mount.Ceiling).ToLookup(check.IsHeld);
+                // A chandelier too low for its own chain hangs from a longer one.
+                var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).Concat(ceiling[false]).ToList();
                 if (hung.Count == 0) continue;
                 var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
-                var holding = family.Where(i => mounts[i] is Mount.Ceiling or Mount.Wall && check.IsHeld(i)).Concat(spans).ToList();
+                var holding = ceiling[true].Concat(family.Where(i => mounts[i] == Mount.Wall && check.IsHeld(i))).Concat(spans).ToList();
                 held.UnionWith(spans);
                 hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)

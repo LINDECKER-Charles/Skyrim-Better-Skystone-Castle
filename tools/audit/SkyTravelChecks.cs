@@ -82,7 +82,7 @@ sealed class SkyTravelChecks
             report.Problem($"{star} must be persistent, start hidden and follow nothing: it waits for the first journey");
         if (!plugins.Links.TryResolve<IActivatorGetter>(star.Base.FormKey, out var shown) || shown.Script(ReturnScript) == null) report.Problem($"{star} brings nobody back: its base has no {ReturnScript}");
         // The script asks BSC_Hall where to go: a property would keep, in a save, the place of an earlier version.
-        if (ArcanaeumChecks.Entrance(plugins) == null) report.Problem($"{star} does not bring the player back to the arcanaeum: BSC_Hall finds no arrival marker in the Collection Hall");
+        if (ArcanaeumChecks.Entrance(plugins) == null) report.Problem($"{star} does not bring the player back to the arcanaeum: BSC_Hall finds no arrival marker in the Great Library");
     }
 
     // ---- The Skyshards

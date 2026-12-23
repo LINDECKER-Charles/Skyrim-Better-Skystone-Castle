@@ -1,0 +1,35 @@
+{
+  "parts": [
+    {"mesh": "furniture\\noble\\noblecrate02", "at": [0, 0, 0], "scale": 1.2},
+    {"mesh": "clutter\\books\\basicbook01", "at": [-24.18, -6.56, 15.36], "turn": [0, 0, -97], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03", "at": [-24.18, -6.56, 19.32], "turn": [0, 0, -97], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook04", "at": [-24.18, -6.56, 23.27], "turn": [0, 0, -99], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05", "at": [-24.18, -6.56, 27.23], "turn": [0, 0, -87], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06", "at": [-24.18, -6.56, 31.18], "turn": [0, 0, -82], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook07", "at": [-24.18, 10.66, 15.36], "turn": [0, 0, -90], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03a", "at": [-24.18, 10.66, 19.32], "turn": [0, 0, -98], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05a", "at": [-24.18, 10.66, 23.27], "turn": [0, 0, -92], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06a", "at": [-24.18, 10.66, 27.23], "turn": [0, 0, -83], "scale": 0.92},
+    {"mesh": "clutter\\books\\book02lowpoly", "at": [0.0, -5.74, 15.36], "turn": [0, 0, -82], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03", "at": [0.0, -5.74, 21.34], "turn": [0, 0, -88], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook04", "at": [0.0, -5.74, 25.3], "turn": [0, 0, -91], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05", "at": [0.0, -5.74, 29.25], "turn": [0, 0, -94], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06", "at": [0.93, 11.48, 15.36], "turn": [0, 0, -96], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook07", "at": [0.93, 11.48, 19.32], "turn": [0, 0, -91], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03a", "at": [0.93, 11.48, 23.27], "turn": [0, 0, -93], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05a", "at": [0.93, 11.48, 27.23], "turn": [0, 0, -99], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06a", "at": [0.93, 11.48, 31.18], "turn": [0, 0, -91], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook01", "at": [0.93, 11.48, 35.14], "turn": [0, 0, -91], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03", "at": [24.18, -7.38, 15.36], "turn": [0, 0, -93], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook04", "at": [24.18, -7.38, 19.32], "turn": [0, 0, -94], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05", "at": [24.18, -7.38, 23.27], "turn": [0, 0, -90], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06", "at": [24.18, -7.38, 27.23], "turn": [0, 0, -90], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook07", "at": [24.18, -7.38, 31.18], "turn": [0, 0, -88], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook03a", "at": [24.18, 9.84, 15.36], "turn": [0, 0, -97], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook05a", "at": [24.18, 9.84, 19.32], "turn": [0, 0, -89], "scale": 0.92},
+    {"mesh": "clutter\\books\\basicbook06a", "at": [24.18, 9.84, 23.27], "turn": [0, 0, -87], "scale": 0.92}
+  ],
+  "collision": [
+    [-43, -30, 0, 43, 30, 40]
+  ]
+}

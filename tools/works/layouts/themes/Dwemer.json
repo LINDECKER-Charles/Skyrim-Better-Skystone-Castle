@@ -668,8 +668,6 @@
       "relight": [],
       "pieces": [
         {"key": "forgeColumn0", "base": "074EBC:Skyrim.esm", "at": [690.07, 322.4, -0.0], "turn": [0.0, 0.0, 0.0], "scale": 0.65, "cell": "00SkystoneArmory"},
-        {"key": "forgeColumn1", "base": "074EBC:Skyrim.esm", "at": [330.07, 1214.4, -0.0], "turn": [0.0, 0.0, 0.0], "scale": 0.65, "cell": "00SkystoneArmory"},
-        {"key": "forgeColumn2", "base": "074EBC:Skyrim.esm", "at": [694.07, 1214.4, -0.0], "turn": [0.0, 0.0, 0.0], "scale": 0.65, "cell": "00SkystoneArmory"},
         {"key": "forgeSbars", "base": "059D5C:Skyrim.esm", "at": [371.76, 331.0, 48.69], "turn": [0.0, 0.0, 0.0], "scale": 0.72, "cell": "00SkystoneArmory"},
         {"key": "forgeSmain", "base": "05FBC0:Skyrim.esm", "at": [467.88, 309.0, 80.18], "turn": [0.0, 90.0, 0.0], "scale": 0.418, "cell": "00SkystoneArmory"},
         {"key": "forgeSgear0", "base": "08E815:Skyrim.esm", "at": [467.88, 311.0, 250.0], "turn": [0.0, 0.0, 0.0], "scale": 1.001, "cell": "00SkystoneArmory"},

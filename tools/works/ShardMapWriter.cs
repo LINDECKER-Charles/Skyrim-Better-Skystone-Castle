@@ -18,10 +18,16 @@ static class ShardMapWriter
     /// <summary>First FormID that belongs to this writer. Those below come from the first versions of the patch.</summary>
     public const uint First = 0xD30;
 
-    const uint StandId = First, KnownId = First + 1, WholeId = First + 10, LargeId = First + 19, LitId = 0xD50, SpotId = 0xDC0, MissingId = 0xE30, CandleId = 0xEA0, StandingId = 0xEB8, Next = 0xEC8;
+    /// The objects keep their numbers. Those of the references, D30 to D42, D50 to E2F and EA0 to EC7, stood in the arcanaeum of the Collection Hall:
+    /// a save remembers them there, so the ones of the Great Library are new. A light patch has no number after FFF.
+    const uint LargeId = First + 19, MissingId = 0xE30, StandId = 0xEC8, KnownId = StandId + 1, WholeId = KnownId + 9, LitId = 0xEE0, SpotId = 0xF50, CandleId = 0xFC0, StandingId = 0xFD8, Next = 0xFE8;
+
+    /// <summary>Numbers of the references that stood in the arcanaeum of the Collection Hall. They never serve again.</summary>
+    public static bool WasInTheHall(uint id) => id is >= First and < LargeId or >= 0xD50 and < MissingId or >= 0xEA0 and < StandId;
 
     /// <summary>As many as fit in the blocks above; BSC_SkyshardMap takes 128.</summary>
-    const int Most = (int)(SpotId - LitId), MostHolds = (int)(WholeId - KnownId), MostCandles = (int)(StandingId - CandleId);
+    public const int Most = (int)(SpotId - LitId);
+    const int MostHolds = (int)(WholeId - KnownId), MostCandles = (int)(StandingId - CandleId);
 
     const string Prefix = "BSC_SKY_", Lit = Prefix + "Lit", Title = "Skyshard Arcanaeum";
 
@@ -46,7 +52,7 @@ static class ShardMapWriter
     }
 
     /// <summary>Writes the crystals into the patch of the Skyshards.</summary>
-    /// <param name="main">Our main plugin: the patch adds to its Collection Hall.</param>
+    /// <param name="main">Our main plugin: the patch adds to its Great Library.</param>
     /// <returns>False for any other patch, which is left alone.</returns>
     public static bool Furnish(SkyrimMod patch, ISkyrimModGetter main, Map map = null)
     {
@@ -60,7 +66,7 @@ static class ShardMapWriter
     sealed class Room
     {
         readonly SkyrimMod patch;
-        readonly ICellGetter hall;
+        readonly ICellGetter library;
         readonly P3Float origin;
         readonly FormList shards, lights, zones;
         Cell cell;
@@ -68,8 +74,10 @@ static class ShardMapWriter
         public Room(SkyrimMod patch, ISkyrimModGetter main, ArcanaeumWriter.Room room)
         {
             this.patch = patch;
-            hall = main.EnumerateMajorRecords<ICellGetter>().Single(c => c.EditorID == Rooms.Collections.Cell);
-            origin = room.OriginIn(Rooms.Collections.OriginIn(hall));
+            library = main.EnumerateMajorRecords<ICellGetter>().Single(c => c.EditorID == LibraryWriter.CellName);
+            // The map lies in the middle of the hall, whose places are measured from there.
+            var map = library.Temporary.Concat(library.Persistent).OfType<IPlacedObjectGetter>().Single(r => r.FormKey.ID == ArcanaeumWriter.MapId);
+            origin = map.Placement.Position - room.Map.Position;
             (shards, lights, zones) = (List("Shards"), List("Lights"), List("Zones"));
         }
 
@@ -83,7 +91,7 @@ static class ShardMapWriter
             Check(map, names, members);
 
             Clear();
-            cell = OpenHall();
+            cell = OpenLibrary();
             var lectern = patch.Activators.Single(a => a.EditorID == Prefix + "Map");
             (lectern.Model, lectern.ObjectBounds) = (new Model { File = Lectern }, PluginBuilder.Bounds(-41, -30, 0, 41, 13, 114));
             Place(StandId, lectern.FormKey, map.Stand, Prefix + "MapStand", true).VirtualMachineAdapter = stand;
@@ -199,9 +207,9 @@ static class ShardMapWriter
         }
 
         /// <summary>The room, as the main plugin describes it, without what stands in it.</summary>
-        Cell OpenHall()
+        Cell OpenLibrary()
         {
-            var copy = hall.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
+            var copy = library.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
             var block = new CellBlock { BlockNumber = (int)(copy.FormKey.ID % 10), GroupType = GroupTypeEnum.InteriorCellBlock };
             var sub = new CellSubBlock { BlockNumber = (int)(copy.FormKey.ID / 10 % 10), GroupType = GroupTypeEnum.InteriorCellSubBlock };
             sub.Cells.Add(copy);

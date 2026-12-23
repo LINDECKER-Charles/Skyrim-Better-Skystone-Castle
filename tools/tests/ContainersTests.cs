@@ -209,7 +209,8 @@ public sealed class ContainersTests : IDisposable
             string model = r.Built.ToLowerInvariant();
             var review = reviews[model];
             Assert.True(review != null, $"{model} needs its line in models.json");
-            if (model.StartsWith(@"meshes\bsc\containers\")) Assert.True(review is { Mount: Mount.Stands, Front: "-Y" } or { Mount: Mount.Room }, $"{model}: a container stands with its front to -Y");
+            // A chest out of sight is nobody's to open.
+            if (model.StartsWith(@"meshes\bsc\containers\") && review.Mount != Mount.Free) Assert.True(review is { Mount: Mount.Stands, Front: "-Y" } or { Mount: Mount.Room }, $"{model}: a container stands with its front to -Y");
         });
     }
 
@@ -381,6 +382,7 @@ public sealed class ContainersTests : IDisposable
     [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "uv": [0, 0, 1] }] }""")]
     [InlineData("""{ "glows": [{ "texture": "map", "size": [10, 10], "cutout": 300 }] }""")]
     [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "skin": "MarbleWhite", "glass": { "opacity": 0.4, "reflection": "cubemaps/shinyglass_e" } }] }""")]
+    [InlineData("""{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "texture": "stone", "glass": { "opacity": 0.4, "edge": 0.8, "reflection": "cubemaps/shinyglass_e" } }] }""")]
     public void A_faulty_flat_or_glow_is_refused(string text)
     {
         string file = Path.Combine(folder, "faulty.json");
@@ -533,6 +535,69 @@ public sealed class ContainersTests : IDisposable
     {
         string file = Path.Combine(folder, "faulty.json");
         File.WriteAllText(file, """{ "flats": [{ "corners": [[0, 0, 0], [10, 0, 0], [10, 0, 10]], "texture": "stone", "glass": GLASS }] }""".Replace("GLASS", glass));
+        Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
+    }
+
+    /// The books of the Great Library that the player does not have: no script has to touch them.
+    [Fact]
+    public void A_part_of_glass_is_one_shape_that_blends_by_itself()
+    {
+        var glass = new GlassLook(0.42f, "map", 2, "stone", "stone_n");
+        var mesh = Written(new Recipe([new Part("rod", [1, 2, 3], Own: true, Glass: glass)]));
+        using var nif = Read(mesh);
+        var shape = Assert.Single(nif.GetShapes());
+        var shader = Lighting(nif, shape);
+        Assert.Equal((1u, 0.42f), (shader.GetShaderType(), shader.alpha));
+        Assert.Equal((0x82400380u, 0x8001u), (shader.shaderFlags1, shader.shaderFlags2));
+        Assert.Equal(4333, nif.GetAlphaProperty(shape).flags); // as the glass of the alchemy table
+        Assert.Equal(new[] { @"textures\stone.dds", @"textures\stone_n.dds", @"textures\map.dds" }, new uint[] { 0, 1, 4 }.Select(i => nif.GetTexturePathByIndex(shape, i)));
+        Assert.True(shape.HasNormals());
+        var (low, high) = Solid.Bounds(Corners(nif, shape));
+        AssertNear(new(0, -28, 2), low);
+        AssertNear(new(2, 12, 4), high);
+        Assert.NotEmpty(mesh.Collision); // the crosshair meets it
+    }
+
+    /// <summary>One material for all of it, and its corners say where it is thick: whole along the edges of its box, fainter in the middle of its faces.</summary>
+    [Fact]
+    public void Glass_with_an_edge_is_stronger_there_than_on_its_faces()
+    {
+        string file = Path.Combine(folder, "meshes", "rod.nif");
+        using (var rod = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            foreach (var part in rod.GetShapes()) rod.SetTextureSlot(part, @"textures\embossed_n.dds", 1);
+            rod.Save(file);
+        }
+        var mesh = Written(new Recipe([new Part("rod", [0, 0, 0], Own: true, Glass: new GlassLook(0.2f, "map", 1, "stone", Edge: 0.8f, Rim: 0.5f))]));
+        using var nif = Read(mesh);
+        var shape = Assert.Single(nif.GetShapes());
+        var shader = Lighting(nif, shape);
+        Assert.Equal(0.8f, shader.alpha);
+        Assert.Equal((0x82400389u, 0x8021u), (shader.shaderFlags1, shader.shaderFlags2)); // the glass above, with highlights and the opacity of its corners
+        Assert.Equal(4333, nif.GetAlphaProperty(shape).flags);
+        Assert.Equal(@"textures\embossed_n.dds", nif.GetTexturePathByIndex(shape, 1)); // its own relief
+
+        using var colours = new nifly.vectorColor4();
+        Assert.True(nif.GetColorsForShape(shape, colours));
+        var corners = nif.GetVertsForShape(shape).Select(v => new Vector3(v.x, v.y, v.z)).ToList();
+        var (low, high) = Solid.Bounds(corners);
+        Assert.Equal(corners.Count, colours.Count);
+        var opacity = corners.Zip(colours, (at, colour) => (Sides: Enumerable.Range(0, 3).Count(a => MathF.Min(at[a] - low[a], high[a] - at[a]) < 0.01f), Seen: colour.a * shader.alpha)).ToList();
+        Assert.All(opacity.Where(o => o.Sides >= 2), o => Assert.InRange(o.Seen, 0.79f, 0.81f));
+        Assert.Contains(opacity, o => o.Sides == 1 && MathF.Abs(o.Seen - 0.2f) < 0.01f);
+        Assert.All(opacity, o => Assert.InRange(o.Seen, 0.19f, 0.81f));
+    }
+
+    [Theory]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "edge": 0.3, "reflection": "map", "texture": "stone" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "edge": 0.8, "rim": 0, "reflection": "map", "texture": "stone" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "reflection": "map" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 2, "reflection": "map", "texture": "stone", "normals": "stone_n" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "detail": 0.5, "glass": { "opacity": 0.4, "reflection": "map", "texture": "stone", "normals": "stone_n" } }""")]
+    public void A_faulty_part_of_glass_is_refused(string part)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, """{ "parts": [PART] }""".Replace("PART", part));
         Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
     }
 

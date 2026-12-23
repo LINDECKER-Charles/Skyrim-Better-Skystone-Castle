@@ -25,10 +25,11 @@ Not tested in game yet.
 | Gatehouse | 2,500 | Settle a bounty in any hold | Outside |
 | VIP Quarters | 6,000 | [Beds for twenty followers](HOUSEHOLD.md#vip-quarters), sent there from anywhere | East end of the armory, where the way to the pool was |
 | Deep Armory | 20,000 | [A museum on two storeys](DEEP-ARMORY.md) under the armory, for the unique items of the game | Back wall of the armory, left of the door of the crafting wing |
+| Great Library | 15,000 | [Every book of Skyrim](GREAT-LIBRARY.md) on three storeys, around the map of the Skyshards | Back wall of the armory, right of the door of the crafting wing |
 | Kitchen Garden | 5,000 | Opens the [Terraced Gardens](TERRACED-GARDENS.md): thirteen beds of vegetables, grain and flowers, harvested every day | Elven door on the north side of the Garden |
 | Meadow Garden, Herb Gallery, Far Lands Gallery, Mushroom Grotto | 6,500, 8,000, 9,500, 12,000 | Nine or ten more beds each: flowers and berries, poisons, Solstheim, mushrooms | On their building site in the Terraced Gardens |
 
-Price of all the sections: 137,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
+Price of all the sections: 152,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
 
 **Closed for good**: the Display Hall, whose place the gallery of the Collection Hall takes ([what becomes of its content](mods/collections.md#the-former-rooms)), the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
 Quarters stands where the way to the pool was, and the door of the jail is a plain one behind a grate. No reference of Skystone Castle is deleted, so this can be undone.
@@ -86,7 +87,7 @@ to buy from another theme, switch to it first.
 Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not meant for a normal game.
 
 - **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the
-  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place. *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
+  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place, and *Fill the Great Library* [every book](BOOKS.md#in-game). *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
 - **Castle Progress**: one box per section and merchant, the sections of later versions included, and one line per theme: elements owned, and
   which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
   castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and
@@ -172,10 +173,10 @@ plugin whose rooms have changed.
 |---|---|
 | `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
-| `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
+| `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`), the Great Library (`0F0063`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
 | `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
-| `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory`, `BSC_TerracedGardens` | Cells of the stands, of the beds of the followers, of the Deep Armory and of the [Terraced Gardens](TERRACED-GARDENS.md#for-the-developer) |
+| `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory`, `BSC_GreatLibrary`, `BSC_TerracedGardens` | Cells of the stands, of the beds of the followers, of the Deep Armory, of the Great Library and of the [Terraced Gardens](TERRACED-GARDENS.md#for-the-developer) |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
@@ -235,7 +236,7 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   change; one that loads after this mod keeps it. What such a mod places, its ground and its navigation meshes are not touched in either case.
 - The plugin overrides the worldspace record of Skyrim, unchanged, because boards stand outside. A mod that edits this record
   must load after it, as with Skystone Castle itself.
-- The navigation meshes of the six rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory, Terraced Gardens) are written by
+- The navigation meshes of the seven rooms of this mod (Collection Hall, crafting wing, showroom, VIP Quarters, Deep Armory, Great Library, Terraced Gardens) are written by
   [`tools/navmesh`](../tools/navmesh/README.md), not by the Creation Kit. Checked against the meshes of the game, not seen in game. After a change of
   furniture in one of these rooms, run `tools/navmesh.ps1` again: `tools/test.ps1` fails until it is done.
 - A mod that changes the same pieces of Skystone Castle conflicts with ours: its decorations, and the furniture of the rooms that were rebuilt.

@@ -60,7 +60,7 @@ public sealed class ProgressTests
                 int begins = Regex.Matches(body.Groups[2].Value, @"\w\.Begin\(").Count;
                 opened += begins;
                 Assert.True(begins == Regex.Matches(body.Groups[2].Value, @"\w\.Finish\(\)").Count, $"{Path.GetFileName(file)}: {body.Groups[1].Value} opens and closes a different number of signs");
-                if (begins > 0) Assert.False(Regex.IsMatch(body.Groups[2].Value[body.Groups[2].Value.IndexOf(".Begin(", StringComparison.Ordinal)..], @"^\s*Return\b", RegexOptions.Multiline), $"{Path.GetFileName(file)}: {body.Groups[1].Value} may return with its sign open");
+                if (begins > 0) Assert.False(Regex.IsMatch(body.Groups[2].Value[body.Groups[2].Value.IndexOf(".Begin(", StringComparison.Ordinal)..body.Groups[2].Value.LastIndexOf(".Finish()", StringComparison.Ordinal)], @"^\s*Return\b", RegexOptions.Multiline), $"{Path.GetFileName(file)}: {body.Groups[1].Value} may return with its sign open");
             }
         Assert.True(opened > 0);
     }

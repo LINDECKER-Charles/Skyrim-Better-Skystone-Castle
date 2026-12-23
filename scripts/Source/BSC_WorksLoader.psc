@@ -4,13 +4,22 @@ ScriptName BSC_WorksLoader Extends ReferenceAlias
 Event OnPlayerLoadGame()
 	; First, and whatever becomes of the rest: he leaves a room that was rebuilt around him, and the castle's own walls stand again in a save that a theme
 	; had hidden them in.
+	BSC_ArcanaeumMove Former
 	BSC_ThemeShells Shells = BSC_ThemeShells.Get()
 	If Shells
 		BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 		If Themes && Themes.IsBehind()
-			Shells.LeaveRebuiltRooms()
+			; The former arcanaeum first: the way out of the hall it was in leads elsewhere.
+			If !BSC_Hall.LeaveFormerArcanaeum()
+				Shells.LeaveRebuiltRooms()
+			EndIf
+			Former = BSC_ArcanaeumMove.Get()
 		EndIf
 		Shells.Stand()
+	EndIf
+	; Once the walls stand: this takes its time.
+	If Former
+		Former.Take()
 	EndIf
 	; A save made behind a black screen gets its picture back.
 	BSC_Progress Sign = BSC_Progress.Get()
@@ -20,6 +29,10 @@ Event OnPlayerLoadGame()
 	BSC_Uniques Uniques = BSC_Uniques.Get()
 	If Uniques
 		Uniques.Loaded()
+	EndIf
+	BSC_Library Library = BSC_Library.Get()
+	If Library
+		Library.Loaded()
 	EndIf
 	BSC_ArmoryMove Armory = BSC_ArmoryMove.Get()
 	If Armory

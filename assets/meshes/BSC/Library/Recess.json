@@ -1,0 +1,9 @@
+{
+  "flats": [
+    {"corners": [[-64.0, 0.0, 0.0], [64.0, 0.0, 0.0], [64.0, 0.0, 192.0], [-64.0, 0.0, 192.0]], "texture": "architecture/winterhold/winterholdwall01", "offset": [0.25, 0]}
+  ],
+  "collision": [
+    [-64, 0, 0, 64, 6, 192]
+  ],
+  "material": "Stone"
+}

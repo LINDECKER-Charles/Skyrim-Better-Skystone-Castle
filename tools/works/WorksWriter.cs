@@ -43,7 +43,6 @@ static class WorksWriter
 
         var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
         var sections = Catalog.Sections.Where(s => s.Gates.Length > 0).ToDictionary(s => s.Key, s => sectionWriter.Write(s));
-        ArcanaeumWriter.Write(plugin, hall, Rooms.Collections.OriginIn(hall), ArcanaeumWriter.Room.Read());
         var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing), new FreeSpace(wing, patches, cache));
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
@@ -67,10 +66,17 @@ static class WorksWriter
         var later = armory.Write(rooms, sectionWriter);
         var gardens = new GardensWriter(plugin, wing, GardensWriter.Room.Read())
             .Write(rooms, sectionWriter, keys.Find("ref:PersonGardener") ?? throw new InvalidOperationException("nobody tends the gardens"), mod.Quests[household]);
-        plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, .. gardens]);
-        armory.Collect(masters, Uniques.Read(), Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
+        var uniques = Uniques.Read();
+        armory.Collect(masters, uniques, Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
+        var library = new LibraryWriter(plugin, keys).Write(rooms, sectionWriter, wing);
+        var arcanaeum = ArcanaeumWriter.Room.Read();
+        ArcanaeumWriter.Write(plugin, library.Cell, library.Origin, arcanaeum);
+        ArcanaeumWriter.Retire(plugin, hall, Rooms.Collections.OriginIn(hall), library.Cell, library.Origin, arcanaeum);
+        BookWriter.Write(plugin, library.Cell, library.Origin, library.Layout.Shelves, library.Layout.Places, Books.Read(uniques), uniques.Items.SelectMany(i => i.Forms), room.Models, masters);
+        // Read by the save as it goes: a new purchase comes last.
+        plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, library.Control, .. gardens]);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
-        new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key
+        new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : section == Catalog.GreatLibrary ? library.Control : sections.TryGetValue(section, out var key) ? key
             : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);
         var ways = plugin.CutWays();
         rooms.CheckUses();
@@ -80,7 +86,7 @@ static class WorksWriter
                 Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
         CheckWorlds(mod);
 
-        Console.WriteLine($"{sections.Count + 1} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
+        Console.WriteLine($"{sections.Count + 2 + gardens.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
         foreach (string model in plugin.Unmeasured.Order(StringComparer.Ordinal))
             Console.WriteLine($"NOTE {model} has no size: people walk through it. Run tools/scenery.ps1 -Solids, then the works again");
     }

@@ -1,7 +1,0 @@
-{
-  "parts": [
-    { "mesh": "dlc01/architecture/snowelfruins/interior/seruinshallbg1way01", "at": [0, 0, 0], "own": true, "within": [177, -180, -20, 256, 180, 6] }
-  ],
-  "collision": [[177, -180, -6, 256, 180, 0]],
-  "material": "Stone"
-}

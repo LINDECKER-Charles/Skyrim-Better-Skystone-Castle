@@ -9,7 +9,7 @@ beautiful one. Merchants and services, a full crafting wing, linked storage with
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
 > **Status: pre-alpha.** There is no release. First content: the [Collection Hall](docs/mods/collections.md), a new room that displays
-> what you collected from six mods, plus an arcanaeum where your Skyshards stand on the war map, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
+> what you collected from six mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
 

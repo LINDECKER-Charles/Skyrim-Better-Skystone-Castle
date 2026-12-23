@@ -12,7 +12,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
 | `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
 | `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
-| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum |
+| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum, in the [Great Library](../GREAT-LIBRARY.md) |
 
 ## In game
 
@@ -84,6 +84,8 @@ Forgotten Vale and in the armory next door.
 | North-east | Bonsai in the middle | Colorful jars, bonsai, statuettes |
 | **Banquet** | North of the court | Unique Treasures: tableware, copper, curiosities |
 | **Treasury** | Up the steps, Auriel at the end, gold on the floor | Unique Treasures: arms, plates, figurines, dragons |
+
+The Skyshards are not here any more: their map lies in the middle of the [Great Library](../GREAT-LIBRARY.md). See [Skyshards](skyshards.md).
 
 The rooms around the court also open into one another: a visitor walks a full loop without coming back on his steps. The strolling places of the guests are the
 list `strolls` of [`layouts/gallery.json`](../../tools/works/layouts/gallery.json).

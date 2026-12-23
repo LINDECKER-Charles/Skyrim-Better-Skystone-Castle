@@ -57,13 +57,16 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `People.cs` | Everyone for hire: **prices and texts are here** |
 | `BathWriter.cs` | The water of the bath, what undresses the player there, and what looks after people who undress in the baths of the castle |
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
-| `ArcanaeumWriter.cs`, `layouts/arcanaeum.json` | The Skyshard Arcanaeum, behind the treasury in the cell of the hall: its room, its door without a loading screen, the war map and the flag of each capital. Its entrance, map and door have chosen FormIDs, `0F0040` to `0F0042`: a script and the audit look for them |
+| `LibraryWriter.cs`, `layouts/library.json` | The Great Library: its cell, light, doors and pieces, every board for books and the places of its containers. Its section is `0F0063` |
+| `ArcanaeumWriter.cs`, `layouts/arcanaeum.json` | The Skyshard Arcanaeum, in the middle of that library: the war map and the flag of each capital, and the bookcases of the room that the Collection Hall had, out of sight, with the one that empties them. Its entrance, map and that bookcase have chosen FormIDs, `0F0060`, `0F0061` and `0F0064`: scripts and the audit look for them. `0F0040` to `0F0042` never serve again |
 | `ShardMapWriter.cs`, `layouts/skyshards.json` | The Skyshards on that map, in their own patch: a crystal and a dull splinter for each, the lectern, and what the bookcases of a hold show. Their places on the drawing of the game were worked out once, from its towns and forts (see `docs/mods/skyshards.md`); the FormIDs follow the order of `BSC_SKY_Shards` |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
 | `layouts/showroom.json` | The showroom: one open room, its 30 stands (what bears the ledger, its spot, the box of the pile, the wall or the rack that holds what hangs), the lecterns that tell where they are, the one that chooses the theme, and, by theme, what dresses the room (`touches`). A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/uniques.json` | Every unique item of the game: its records, its part of the collection, its suit, and how it is held up. `"enabled": false` leaves the whole collection out of a replay |
+| `Books.cs`, `BookPacker.cs`, `BookWriter.cs`, `layouts/books.json` | The books of the Great Library: the catalogue, their places on the boards, their records (see [its page](../../docs/BOOKS.md)) |
+| `layouts/deliveredbooks.json` | Which chest of the Great Library holds each book and paper, once delivered. **A delivered title never changes chest**: a save holds its books there, and no script would look for them. The list only grows; add the records of a new title to it by hand, the audit names them |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
 | `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops by family, then the room, its beds, its planting plans and the building site of each part |

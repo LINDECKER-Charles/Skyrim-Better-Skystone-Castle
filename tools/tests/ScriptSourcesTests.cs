@@ -132,7 +132,7 @@ public sealed class ThemeScriptTests
     /// <summary>Before anything else is done with a loaded game.</summary>
     [Fact]
     public void The_walls_stand_again_first() =>
-        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsBehind\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
+        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*BSC_ArcanaeumMove Former\s+BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsBehind\(\)\s+(;[^\n]*\s+)*If !BSC_Hall\.LeaveFormerArcanaeum\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+Former = BSC_ArcanaeumMove\.Get\(\)\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
 
     static string Body(string function) =>
         Regex.Match(Text(ThemeStates.ControllerScript), $@"^[^;\r\n]*\bFunction {function}\([^\n]*\n(.*?)^EndFunction", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;
@@ -158,7 +158,7 @@ public sealed class ThemeScriptTests
         var pages = Regex.Matches(menu, @"^String Property Theme(\d)Page = ""([^""]*)"" AutoReadOnly Hidden\s*$", RegexOptions.Multiline)
             .ToDictionary(m => int.Parse(m.Groups[1].Value), m => m.Groups[2].Value);
         Assert.Equal(Themes.ReadAll().Select(t => (t.Number, t.Title)), pages.Select(p => (p.Key, p.Value)).OrderBy(p => p.Key));
-        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 7\b"), menu);
+        Assert.Matches(new Regex(@"Int Function GetVersion\(\)\s+Return 8\b"), menu);
         Assert.Contains("Pages = new String[7]", menu);
         foreach (var number in pages.Keys) Assert.Contains($"Pages[{number + 3}] = Theme{number}Page", menu);
     }
