@@ -137,13 +137,16 @@ sealed class MiniDetail : Papyrus.IHost
     public double Now { get; private set; }
     public List<string> Said { get; } = [];
 
-    /// <summary>What happens in the middle of a pass: right before the marker of that rank turns, or once it has turned and the sign hears of it, where another
-    /// script may have run for long.</summary>
-    public (int Turns, bool Before, Action Happens)? Interruption { get; set; }
+    /// <summary>Where a save catches a pass: while it works out what it wants, while the sign darkens the screen, right before a marker turns, or once it has turned and the
+    /// sign hears of it. Another script may have run for long in all of them but the third.</summary>
+    public enum Moment { Thinking, Darkening, Turning, Stepping }
 
-    void Interrupt(bool before)
+    /// <summary>What happens at that moment, the given number of times later.</summary>
+    public (int Turns, Moment At, Action Happens)? Interruption { get; set; }
+
+    void Interrupt(Moment at)
     {
-        if (Interruption is not { } next || next.Before != before) return;
+        if (Interruption is not { } next || next.At != at) return;
         Interruption = next.Turns == 0 ? null : next with { Turns = next.Turns - 1 };
         if (next.Turns == 0) next.Happens();
     }
@@ -156,6 +159,9 @@ sealed class MiniDetail : Papyrus.IHost
     public int Announced { get; private set; }
     public int Stepped { get; private set; }
     public bool SignIsClosed => depth == 0;
+
+    /// <summary>Other works begin.</summary>
+    public void OpenSign() => depth++;
 
     /// <summary>One entry per call that the game makes into a script: each waits on its own, all share the instructions of a frame.</summary>
     public List<Stack> Stacks { get; } = [];
@@ -360,7 +366,7 @@ sealed class MiniDetail : Papyrus.IHost
 
     void Turn(Marker marker, bool on, bool waits)
     {
-        Interrupt(before: true);
+        Interrupt(Moment.Turning);
         Turned++;
         if (!waits && marker.On == on) Useless++;
         marker.On = on;
@@ -395,13 +401,18 @@ sealed class MiniDetail : Papyrus.IHost
                 var glass = placeOf[(Papyrus.Instance)arguments[0]];
                 if (glass.HasModel && (string)arguments[1] == "Glass 0") glass.Visible = !(bool)arguments[2];
                 return null;
-            case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return Now;
+            case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"):
+                Interrupt(Moment.Thinking);
+                return Now;
             case (Papyrus.Library { Name: "Utility" }, _) when Regex.IsMatch(function, "^Create(Bool|Form)Array$"):
                 return Enumerable.Repeat(function == "CreateBoolArray" ? (object)false : null, (int)arguments[0]).ToArray();
-            case ("the sign", "Begin"): (depth, Announced) = (depth + 1, Announced + (int)arguments[1]); return null;
+            case ("the sign", "Begin"):
+                (depth, Announced) = (depth + 1, Announced + (int)arguments[1]);
+                Interrupt(Moment.Darkening);
+                return null;
             case ("the sign", "Step"):
                 Stepped++;
-                Interrupt(before: false);
+                Interrupt(Moment.Stepping);
                 return null;
             case ("the sign", "Finish"): depth = Math.Max(0, depth - 1); return null;
             case ("the sign", "Percent"): return depth > 0 ? 50 : -1;

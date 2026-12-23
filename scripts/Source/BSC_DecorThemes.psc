@@ -33,7 +33,7 @@ Bool[] AppliedOn ; their states as last applied
 Int Run          ; grows with each load: a save may hold a pass in the middle of its work, which gives up when this has moved
 ; Of the lowest level of detail, which also hides the glass of the Great Library.
 Bool AtLowest    ; the last pass found that level
-Bool GlassDue    ; the places of the library have not been asked to look at the level since it changed, or since a game was loaded
+Bool GlassDue    ; the places of the library have not been asked to look at the level since it changed, or since a game was loaded among them
 Bool Unsaid      ; the player is to be told that the glass stays
 
 ; BSC_DecorThemesRef: the literal is checked against the plugin by the audit and check-repo.
@@ -64,8 +64,8 @@ Function Loaded()
 	Busy = False
 	Again = False
 	Run += 1
-	If AtLowest
-		GlassDue = True ; no save keeps a shape hidden
+	If AtLowest && IsInLibrary()
+		GlassDue = True ; no save keeps a shape hidden. From anywhere else, each place hides its own when the room loads
 	EndIf
 EndFunction
 
@@ -107,6 +107,9 @@ Function Update(Int aiRun)
 	If Cycling
 		Steps += All.Length + IdleLayers.GetSize()
 	EndIf
+	If aiRun != Run
+		Return
+	EndIf
 	; Cycling every marker is too long for a black screen: only the messages say how far it is.
 	If Sign
 		Sign.Begin("Decoration of the castle", Steps, !Cycling)
@@ -132,6 +135,9 @@ EndFunction
 
 ; akSign may be None; otherwise its caller opened it, and closes it however this ends.
 Function Switch(Form[] All, Bool[] Was, Bool[] Wanted, BSC_Progress akSign, Int aiRun)
+	If aiRun != Run
+		Return ; darkening the screen takes seconds, and Was may be out of date since
+	EndIf
 	; Was follows each marker as it turns: a save made on the way knows how far this went, whatever is wanted once it is loaded.
 	Applied = All
 	AppliedOn = Was
@@ -467,13 +473,16 @@ Function AskPlaces()
 	If !GlassDue || !BSC_Glass.IsSupported()
 		Return
 	EndIf
-	ObjectReference Inside = BSC_Library.Spare()
-	Actor Player = Game.GetPlayer()
-	If Inside && Inside.GetParentCell() == Player.GetParentCell()
+	If IsInLibrary()
 		GlassDue = False
 		UnregisterForMenu("Loading Menu")
-		BSC_Glass.AskPlaces(Player)
+		BSC_Glass.AskPlaces(Game.GetPlayer())
 	Else
 		RegisterForMenu("Loading Menu")
 	EndIf
+EndFunction
+
+Bool Function IsInLibrary()
+	ObjectReference Inside = BSC_Library.Spare()
+	Return Inside && Inside.GetParentCell() == Game.GetPlayer().GetParentCell()
 EndFunction

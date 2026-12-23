@@ -28,7 +28,8 @@ public class DetailScriptTests
             {
                 // The game is saved in the middle and loaded. The call that was running is gone, or goes on: before the pass that follows the load, or long after it.
                 int goesOn = random.Next(3);
-                game.Interruption = (random.Next(12), goesOn < 2, () =>
+                var at = goesOn < 2 ? MiniDetail.Moment.Turning : new[] { MiniDetail.Moment.Thinking, MiniDetail.Moment.Darkening, MiniDetail.Moment.Stepping }[random.Next(3)];
+                game.Interruption = (random.Next(at is MiniDetail.Moment.Thinking or MiniDetail.Moment.Darkening ? 2 : 12), at, () =>
                 {
                     game.BeginLoad();
                     if (random.Next(2) == 0) game.Write(random.Next(4), random.Next(1, 4), game.Elements[random.Next(game.Elements.Count)]);
@@ -61,6 +62,24 @@ public class DetailScriptTests
                 game.CloseMenu();
                 break;
         }
+    }
+
+    /// <summary>A load closes the sign. The pass that it cut must not close the one that other works have opened since.</summary>
+    [Fact]
+    public void A_pass_from_before_a_load_leaves_the_sign_to_others() => Foreign(null);
+
+    static void Foreign(Func<string, string, string> edit)
+    {
+        var game = new MiniDetail(edit: edit);
+        game.Load();
+        game.Interruption = (0, MiniDetail.Moment.Darkening, () =>
+        {
+            game.BeginLoad();
+            game.OpenSign();
+        });
+        game.Controller.Call("Apply");
+        Assert.Null(game.Interruption);
+        Assert.False(game.SignIsClosed);
     }
 
     [Theory, InlineData(false), InlineData(true)]
@@ -304,6 +323,11 @@ public class DetailScriptTests
         game.Stacks.Clear();
         game.Enter(MiniDetail.Library);
         Assert.InRange(Frames(game), 1, 150);
+        game.Enter(MiniDetail.Hall);
+        game.Load();
+        game.Stacks.Clear();
+        game.Enter(MiniDetail.Library);
+        Assert.InRange(Frames(game), 1, 150); // no second round after a load
         Assert.All(game.Stacks, s => Assert.InRange(s.Time.Frames, 0, 5)); // each place on its own
         IsGlassAsAsked(game);
 
@@ -370,6 +394,9 @@ public class DetailScriptTests
         { "castle", Controller, "\t\t\tIf aiRun != Run\n\t\t\t\tReturn\n\t\t\tEndIf\n", "" },
         { "castle", Controller, "While Index > 0 && aiRun == Run", "While Index > 0" },
         { "castle", Controller, "Run += 1", "Run += 0" },
+        { "castle", Controller, "\tIf aiRun != Run\n\t\tReturn\n\tEndIf\n\t; Cycling", "\t; Cycling" },
+        { "castle", Controller, "\tIf aiRun != Run\n\t\tReturn ; darkening", "\tIf False\n\t\tReturn ; darkening" },
+        { "sign", Controller, "If Sign && aiRun == Run", "If Sign" },
         { "count", Controller, "If akWanted[Index] == abOn && akWas[Index] != abOn", "If akWanted[Index] == abOn" },
         { "absurd", Detail, "If Value < 0 || Value > 3", "If Value < 0 && Value > 3" },
         { "absurd", Detail, "aiLevel = 0\n", "\n" },
@@ -404,6 +431,7 @@ public class DetailScriptTests
         {
             "castle" => () => { for (int seed = 1; seed <= 40; seed++) Play(seed, Edit); },
             "glass" => () => { for (int seed = 1; seed <= 40; seed++) Visit(seed, Edit); },
+            "sign" => () => Foreign(Edit),
             "count" => () => Count(edit: Edit),
             "design" => () => Design(Edit),
             "absurd" => () => Absurd(4, Edit),
