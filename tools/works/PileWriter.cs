@@ -32,8 +32,8 @@ sealed class PileWriter
 
     static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
 
-    /// <summary>Where the sign of a trial stands, from the origin of a stand: at the edge of the aisle.</summary>
-    static readonly P3Float BesideDesk = new(-140, -262, 0), BesideStage = new(-130, -392, 0);
+    /// <summary>Where the sign of a trial stands, from the origin of a stand: beside whoever reads the ledger, before the pile.</summary>
+    static readonly P3Float BesideDesk = new(-100, -172, 0), BesideTable = new(-128, -172, 0), BesideDais = new(-60, -286, 0);
 
     readonly PluginBuilder plugin;
     readonly ShowroomWriter showroom;
@@ -76,17 +76,16 @@ sealed class PileWriter
             var scope = plugin.For(theme.Key, theme.Number);
             var markers = new List<FormKey>();
             var piled = new List<string>();
+            var shown = new HashSet<string>(StringComparer.Ordinal);
             int lit = 0;
-            var lamps = LampsOf(theme);
+            var lamps = LampsOf(scope, theme);
             for (int i = 0; i < theme.Elements.Count && i < Stands.Count; i++)
             {
                 var element = theme.Elements[i];
                 var marker = scope.PlaceHidden(Cell, showroom.Origin, "marker:Glass:" + element.Key, $"BSC_Theme{theme.Key}{element.Key}GlassMarker", disabled: true).FormKey;
                 markers.Add(marker);
-                var samples = LayByHand(scope, theme, element, Stands[i], SamplesOf(theme, i));
                 var pieces = PiecesOf(element);
-                var backed = Back(scope, theme, Stands[i]) is { } back ? [.. fixedPieces, back] : fixedPieces;
-                var (real, cast) = Write(scope, element, Stands[i], backed, samples, SourcesOf(pieces), lamps, shownOn[i], marker, plain, glass);
+                var (real, cast) = Write(scope, theme, element, Stands[i], fixedPieces, SourcesOf(pieces), lamps, shownOn[i], shown, marker, plain, glass);
                 piled.Add($"{element.Key} {real}");
                 lit += cast;
             }
@@ -98,16 +97,16 @@ sealed class PileWriter
         List<IPlacedObjectGetter> PiecesOf(ThemeStates.Element element) =>
             element.Carries.Append(element.Marker).SelectMany(m => showing[m]).Where(p => !here.Any(h => h.FormKey == p.FormKey)).ToList();
 
-        List<PlacedObject> SamplesOf(ThemeStates.Theme theme, int rank) =>
-            here.Where(p => p.EnableParent?.Reference.FormKey == theme.Showroom && Stands[rank].Holds(new(p.Placement.Position, p.Placement.Position), showroom.Origin)
-                && p.VirtualMachineAdapter == null).ToList();
-
         // Its samples, when the element only lights again the lamps of the castle.
-        IReadOnlyList<PileSource> LampsOf(ThemeStates.Theme theme)
+        IReadOnlyList<PileSource> LampsOf(PluginBuilder scope, ThemeStates.Theme theme)
         {
             int rank = theme.Elements.ToList().FindIndex(e => e.Key == Lamps);
             if (rank < 0 || rank >= Stands.Count) return [];
-            return SourcesOf(PiecesOf(theme.Elements[rank])) is { Count: > 0 } own ? own : SourcesOf(SamplesOf(theme, rank));
+            var own = SourcesOf(PiecesOf(theme.Elements[rank]));
+            // And the chandeliers: what the stands with free posts sell.
+            var hung = Enumerable.Range(0, Math.Min(theme.Elements.Count, Stands.Count)).Where(i => Stands[i].Rack > 0 && !Stands[i].IsOnWall)
+                .SelectMany(i => SourcesOf([.. PiecesOf(theme.Elements[i]), .. SamplesOf(scope, theme.Key, theme.Elements[i].Key)])).Where(s => models.Reviews[s.Model] is { Mount: Mount.Ceiling });
+            return (own.Count > 0 ? own : SourcesOf(SamplesOf(scope, theme.Key, Lamps))).Concat(hung).DistinctBy(s => s.Skin).ToList();
         }
     }
 
@@ -121,37 +120,23 @@ sealed class PileWriter
     }
 
     /// <returns>Pieces of the pile and pieces of glass.</returns>
-    (int Real, int Glass) Write(PluginBuilder scope, ThemeStates.Element element, Stand stand, IReadOnlyList<Piece> fixedPieces, IReadOnlyList<PlacedObject> samples,
-        IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> lamps, HashSet<string> elsewhere, FormKey glassMarker, FormKey plain, FormKey glass)
+    (int Real, int Glass) Write(PluginBuilder scope, ThemeStates.Theme theme, ThemeStates.Element element, Stand stand, IReadOnlyList<Piece> fixedPieces, IReadOnlyList<PileSource> brings,
+        IReadOnlyList<PileSource> lamps, HashSet<string> elsewhere, HashSet<string> before, FormKey glassMarker, FormKey plain, FormKey glass)
     {
-        var given = samples.Select(p => (Reference: p, Piece: PieceOf(p, element.Marker.ToString()))).ToList();
+        var samples = SamplesOf(scope, theme.Key, element.Key);
+        var chosen = SourcesOf(samples).ToList();
+        int Choice(PileSource source) => chosen.FindIndex(c => c.Skin == source.Skin) is >= 0 and var rank ? rank : int.MaxValue;
+        List<PileSource> sources = [.. brings.Select(b => b with { Choice = Choice(b) }), .. chosen.Where(c => brings.All(b => b.Skin != c.Skin)).Select(c => c with { Choice = Choice(c), Scale = MathF.Max(1, c.Scale) })];
         var (from, to) = (PileMaker.From(stand.BoxIn(showroom.Origin).Min) - new System.Numerics.Vector3(40), PileMaker.From(stand.BoxIn(showroom.Origin).Max) + new System.Numerics.Vector3(40));
         var around = fixedPieces.Where(p => Solid.Bounds(p.Body) is var (low, high) && low.X < to.X && high.X > from.X && low.Y < to.Y && high.Y > from.Y).Append(Ledger(stand));
-        var maker = new PileMaker(models, stand, showroom.Origin, around, given.Where(g => g.Piece != null).Select(g => (SourceOf(g.Reference), g.Piece)));
-        var shown = sources.Count > 0 ? sources : given.Where(g => g.Piece != null).Select(g => SourceOf(g.Reference)).ToList();
-        var made = maker.Fill(shown, shown.Count > 0 ? lamps : null, elsewhere);
-        elsewhere.UnionWith(made.Select(p => p.Source.Skin));
+        var maker = new PileMaker(models, stand, showroom.Origin, around);
+        var made = maker.Fill(sources, sources.Count > 0 ? lamps : null, elsewhere.Union(before).ToHashSet());
+        foreach (var skins in new[] { elsewhere, before }) skins.UnionWith(made.Select(p => p.Source.Skin));
         if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show at the height of the eyes, its stand borrows the lamps of {Lamps}");
-        foreach (var (left, problem) in maker.LeftOut)
-        {
-            var sample = given.First(g => g.Piece == left).Reference;
-            Console.WriteLine($"showroom of {scope.Theme}: a sample of {element.Key} is left out of {stand.Key}: {problem}");
-            Cell.Temporary.Remove(sample);
-            Cell.Persistent.Remove(sample);
-        }
-        given.RemoveAll(g => maker.LeftOut.Any(l => l.Sample == g.Piece));
-        // A light has no shape: it goes with the lamp that it lit.
-        foreach (var (light, _) in given.Where(g => g.Piece == null && maker.LeftOut.Any(l => PileMaker.IsOver(l.Sample.Position, PileMaker.From(g.Reference.Placement.Position)))).ToList())
-        {
-            Cell.Temporary.Remove(light);
-            given.RemoveAll(g => g.Reference == light);
-        }
-        foreach (var (sample, _) in given) sample.EnableParent = PluginBuilder.Follow(element.Marker);
-
-        if (shown.Count > 0 && given.Count + made.Count < PileMaker.Poor)
+        if (sources.Count > 0 && made.Count < PileMaker.Poor)
         {
             var unused = sources.Select(s => (s.Model, Why: maker.WhyNot(s.Model))).Where(s => s.Why != null).Distinct().Select(s => $"{s.Model} ({s.Why})").ToList();
-            Console.WriteLine($"showroom of {scope.Theme}: the stand of {element.Key} is poor, with {given.Count + made.Count} pieces of {sources.Count} models. Not used: {(unused.Count == 0 ? "none" : string.Join(", ", unused))}");
+            Console.WriteLine($"showroom of {scope.Theme}: the stand of {element.Key} is poor, with {made.Count} pieces of {sources.Count} models. Not used: {(unused.Count == 0 ? "none" : string.Join(", ", unused))}");
         }
 
         var counts = new Dictionary<string, int>();
@@ -165,58 +150,66 @@ sealed class PileWriter
             var real = scope.Place(Cell, Name("pile", piece.Source.Model), RealBase(scope, piece.Source), At(piece.Position), At(piece.Turn), piece.Scale);
             real.EnableParent = PluginBuilder.Follow(element.Marker);
         }
+        Light(scope, element, samples, made);
         int casts = 0;
-        foreach (var (model, position, rotation, scale) in given.Where(g => g.Piece != null)
-            .Select(g => (g.Piece.Model, g.Reference.Placement.Position, g.Reference.Placement.Rotation, g.Reference.Scale ?? 1))
-            .Concat(made.Select(p => (p.Source.Model, At(p.Position), At(p.Turn), p.Scale))))
+        foreach (var solid in made)
         {
-            if (models.CastOf(model) is not { } cast) continue;
-            var piece = scope.Place(Cell, Name("glass", model), CastBase(scope, cast), position, rotation, scale);
+            if (models.CastOf(solid.Source.Model) is not { } cast) continue;
+            var piece = scope.Place(Cell, Name("glass", solid.Source.Model), CastBase(scope, cast), At(solid.Position), At(solid.Turn), solid.Scale);
             piece.EnableParent = PluginBuilder.Follow(glassMarker);
             var properties = new List<ScriptProperty> { Scripts.Of("Plain", plain), Scripts.Of("Glass", glass) };
             if (cast.Hidden.Count > 0) properties.Add(Scripts.Of("HiddenShapes", cast.Hidden));
             piece.VirtualMachineAdapter = Scripts.Attach(GlassScript, properties.ToArray());
             casts++;
         }
-        return (given.Count + made.Count, casts);
+        return (made.Count, casts);
     }
 
-    /// <summary>What <c>showroom.json</c> lays on a stand takes the place of the samples of the theme file.</summary>
-    IReadOnlyList<PlacedObject> LayByHand(PluginBuilder scope, ThemeStates.Theme theme, ThemeStates.Element element, Stand stand, List<PlacedObject> samples)
+    /// <summary>The flame and the light that a sample of the theme file has over it go with each piece that looks like it; the light with the first
+    /// one only. They have no shape that glass could show.</summary>
+    void Light(PluginBuilder scope, ThemeStates.Element element, IReadOnlyList<PlacedObject> samples, IReadOnlyList<PiledPiece> made)
     {
-        if (showroom.Layout.SamplesOf(theme.Key, element.Key) is not { } own) return samples;
-        foreach (var sample in samples)
+        const float SameSpot = 10;
+        int count = 0;
+        foreach (var bowl in samples.Where(s => !IsLoose(s)).DistinctBy(s => SourceOf(s).Skin))
         {
-            Cell.Temporary.Remove(sample);
-            Cell.Persistent.Remove(sample);
+            string skin = SourceOf(bowl).Skin;
+            var over = samples.Where(s => IsLoose(s) && Apart(s, bowl) is var apart && MathF.Abs(apart.X) < SameSpot && MathF.Abs(apart.Y) < SameSpot).ToList();
+            foreach (var (piece, rank) in made.Where(p => p.Source.Skin == skin).Select((p, i) => (p, i)))
+                foreach (var loose in over)
+                {
+                    bool isLight = ModelOf(loose.Base.FormKey) == null;
+                    if (isLight && rank > 0) continue;
+                    float grown = piece.Scale / (bowl.Scale ?? 1);
+                    var placed = scope.Place(Cell, $"showroom:{element.Key}:over:{++count}", loose.Base.FormKey, At(piece.Position) + Apart(loose, bowl) * grown, loose.Placement.Rotation, isLight ? 1 : (loose.Scale ?? 1) * grown);
+                    placed.Radius = loose.Radius;
+                    placed.EnableParent = PluginBuilder.Follow(element.Marker);
+                }
         }
-        return own.Select(sample =>
-        {
-            var (position, rotation) = stand.Place(sample, showroom.Origin);
-            var placed = scope.Place(Cell, $"showroom:{element.Key}:own:{sample.Key}", scope.BaseOf(sample.ToLayout()), position, rotation, sample.Scale);
-            placed.Radius = sample.Radius;
-            return placed;
-        }).ToList();
+
+        static P3Float Apart(PlacedObject one, PlacedObject from) => one.Placement.Position - from.Placement.Position;
     }
 
-    /// <summary>The panel of a stand in the materials of the theme, on while the castle follows it.</summary>
-    /// <returns>Null for a theme that has none.</returns>
-    Piece Back(PluginBuilder scope, ThemeStates.Theme theme, Stand stand)
+    /// <summary>Held by nothing: a light, a flame, a smoke.</summary>
+    bool IsLoose(PlacedObject sample) => SourceOf(sample) is not { } source || models.Reviews[source.Model] is { Mount: Mount.Free };
+
+    /// <summary>What the theme file names as samples of an element, in no cell: it tells what to show, and what burns over it.</summary>
+    IReadOnlyList<PlacedObject> SamplesOf(PluginBuilder scope, string theme, string element) => showroom.Layout.SamplesOf(theme, element).Select(sample =>
     {
-        string model = $@"BSC\Showroom\{(stand.IsStage ? "Stage" : "Booth")}{theme.Key}.nif";
-        if (models.Meshes[GameFiles.ModelPath(model)].Parts.Count == 0) return null;
-        var back = scope.Place(Cell, "showroom:back:" + stand.Key, scope.BaseOf(new Layout.Piece("back", model, [0, 0, 0])), showroom.Origin + stand.Desk.Position, stand.Desk.Rotation);
-        back.EnableParent = PluginBuilder.Follow(theme.Showroom);
-        return PieceOf(back);
-    }
+        var piece = sample.ToLayout();
+        var laid = new PlacedObject(FormKey.Null, SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = piece.Position, Rotation = piece.Rotation }, Scale = sample.Scale, Radius = sample.Radius };
+        laid.Base.SetTo(scope.BaseOf(ThemeWriter.Mesh(piece)));
+        return laid;
+    }).ToList();
 
     /// <summary>The controller of the glass, the sign that goes to the stand of the element on trial, and the place of that sign at each stand.</summary>
     void WriteController(IReadOnlyList<FormKey> casts)
     {
         var spots = Stands.Select(stand =>
         {
-            var at = showroom.Origin + stand.Desk.Position + Geometry.Rotated(stand.IsStage ? BesideStage : BesideDesk, stand.Desk.Rotation);
-            return plugin.Place(Cell, "spot:" + stand.Key, Heading, new P3Float(at.X, at.Y, showroom.Origin.Z), stand.Desk.Rotation, persistent: true).FormKey;
+            var beside = stand.Display switch { Display.Dais => BesideDais, Display.Table => BesideTable, _ => BesideDesk };
+            // A save keeps the place of a persistent marker: the ones of the former room are not used again.
+            return plugin.Place(Cell, "place:" + stand.Key, Heading, showroom.Origin + stand.Position + Geometry.Rotated(beside, stand.Rotation), stand.Rotation, persistent: true).FormKey;
         }).ToList();
         var text = plugin.Message("BSC_ShowroomTrial", "On trial: for two hours from the moment you asked, the castle shows this element as if it were yours. Its ledger still sells it.", "On trial");
         var lectern = plugin.Activator("showroomTrial", "BSC_ShowroomTrialSign", "On trial", "Read", showroom.Layout.Selector.Object);

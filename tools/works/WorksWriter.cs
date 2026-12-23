@@ -31,7 +31,7 @@ static class WorksWriter
         inputs ??= new();
         var themes = inputs.Themes ?? Themes.ReadAll();
         var zones = inputs.Zones ?? Layout.Zones();
-        var room = inputs.Showroom ?? Showroom.Read();
+        (themes, var room) = (inputs.Showroom ?? Showroom.Read()).TakeOver(themes);
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         // Before the cache of the themes: a theme names them like records of the masters.
         OwnObjects.Write(mod, keys, masterCache, inputs.Objects ?? OwnObjects.Read());

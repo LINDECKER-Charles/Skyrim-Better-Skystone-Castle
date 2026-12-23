@@ -688,11 +688,12 @@ sealed class MiniThemes
     public const string ShowroomJson = """
         {"pieces": [
            {"key": "floor", "base": "BSC\\Showroom\\Floor.nif", "at": [0, 0, 0]},
-           {"key": "booth:01", "base": "BSC\\Showroom\\Booth.nif", "at": [-300, 700, 0]},
-           {"key": "booth:02", "base": "BSC\\Showroom\\Booth.nif", "at": [300, 700, 0]}],
+           {"key": "bay", "base": "BSC\\Showroom\\Bay.nif", "at": [-300, 769, 0]},
+           {"key": "bay2", "base": "BSC\\Showroom\\Bay.nif", "at": [300, 769, 0]},
+           {"key": "rail", "base": "BSC\\Showroom\\Rail.nif", "at": [300, 725, 232]}],
          "stands": [
-           {"key": "stand:01", "base": "0D70EC:Skyrim.esm", "at": [-300, 700, 0], "ledger": [-300, 674, 65.8, 0], "box": [-428, 476, 0, -172, 760, 400]},
-           {"key": "stand:02", "base": "0D70EC:Skyrim.esm", "at": [300, 700, 0], "ledger": [300, 674, 65.8, 0], "box": [172, 476, 0, 428, 760, 400]}],
+           {"key": "stand:01", "base": "0D70EC:Skyrim.esm", "at": [-300, 700, 0], "ledger": [-300, 674, 65.8, 0], "box": [-474, 478, 0, -126, 769, 340], "isOnWall": true},
+           {"key": "stand:02", "base": "0D70EC:Skyrim.esm", "at": [300, 700, 0], "ledger": [300, 674, 65.8, 0], "box": [126, 478, 0, 474, 769, 340], "isOnWall": true, "rack": 232}],
          "selector": {"key": "selector", "base": "0F4B4B:Skyrim.esm", "at": [-150, -560, 0], "turn": [0, 0, 270]},
          "dressing": [[-1000, 700, 400, 1000, 760, 600]]}
         """;
@@ -702,7 +703,7 @@ sealed class MiniThemes
           {"key": "Banners", "title": "Banners", "price": 1000, "text": "Red banners.", "castle": ["Heraldry.Built@KeepWest", "Heraldry.Posts@KeepWest", "Carpets@KeepWest"],
            "replaces": ["Fixture.Built@KeepWest"], "sample": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [0, 53, 300], "scale": 0.5}]},
           {"key": "Lights", "title": "Lights", "price": 2000, "text": "Amber light.", "relight": [{"to": "0C82C7:Skyrim.esm", "base": "900010:SkystoneCastle.esp", "zones": "KeepEast"}],
-           "sample": [{"key": "horn", "base": "024F20:Skyrim.esm", "at": [0, -20, 378]}]}
+           "sample": [{"key": "horn", "base": "024F20:Skyrim.esm", "at": [0, -20, 230]}]}
         ], "dressing": [{"key": "banner", "base": "812C43:SkystoneCastle.esp", "at": [8192, 8922, 500]}]}
         """;
 
@@ -739,6 +740,7 @@ sealed class MiniThemes
         Zones = CastleWorks.Zones.Parse(ZonesJson);
         Showroom = CastleWorks.Showroom.Parse(ShowroomJson) with { Models = Models };
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
+        Showroom = Showroom.TakeOver(Themes).Room; // The planner still judges the samples of the theme files themselves.
         var cache = Cache = new ISkyrimModGetter[] { game, castle, main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         var showroom = new ShowroomWriter(builder, like, Showroom);
         showroom.Write();
@@ -778,7 +780,7 @@ sealed class MiniThemes
         (@"clutter\candles\candlehornchandelier01.nif", [.. Solid.Box(new(-60, -60, -80), new(60, 60, 0))], new(Mount.Ceiling)),
         (@"clutter\banners\civilwarbannerimp01.nif", [.. Solid.Box(new(-40, -2, -200), new(40, 2, 0))], new(Mount.Wall, "-Y")),
         (@"BSC\Showroom\Floor.nif", [.. Solid.Box(new(-2000, -2000, -20), new(2000, 2000, 0))], new(Mount.Room)),
-        (@"BSC\Showroom\Booth.nif", [.. Solid.Box(new(-128, 54, 0), new(128, 60, 392)), .. Solid.Box(new(-128, -120, 392), new(128, 60, 400))], new(Mount.Stands)),
+        (@"BSC\Showroom\Rail.nif", MiniSupports.Rail, new(Mount.Room)), (@"BSC\Showroom\Bay.nif", MiniSupports.Bay, new(Mount.Room)),
         (@"furniture\noble\nobledesk01.nif", [.. Solid.Box(new(-64, -45, 0), new(64, 45, 63.5f))], new(Mount.Stands)),
         (@"Clutter\Quest\TGRBusinessLedger.nif", [.. Solid.Box(new(-20, -14, 0), new(20, 14, 6))], new(Mount.Stands)));
 

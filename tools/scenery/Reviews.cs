@@ -22,6 +22,8 @@ enum Mount
     /// Hangs from another piece of the same enable parent, which hangs from the ceiling in the end: a bone on its chain, a chain on its hook.
     /// Or lies on what is below it, once taken down.
     Hung,
+    /// Runs from wall to wall: a pipe, a beam. The walls it meets hold it, or a held piece of the same enable parent that it touches.
+    Span,
 }
 
 /// <summary>What someone saw when looking at a model: which way it faces and what holds it.</summary>
