@@ -34,7 +34,10 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
     {
         var mesh = meshes[part.File];
         if (mesh.Parts.Count == 0) throw new InvalidOperationException($"{part.File} is not in the base game, or shows nothing");
-        return mesh.Parts.Where(p => !p.IsGlow && Keeps(part, p.Name)).SelectMany(p => p.Corners).ToList();
+        var body = mesh.Parts.Where(p => !p.IsGlow && Keeps(part, p.Name)).SelectMany(p => p.Corners).ToList();
+        if (part.Within == null) return body;
+        var cut = Clipper.Inside(body.Select(p => new Corner(p, default, default, default)).ToList(), part.Within).Select(c => c.At).ToList();
+        return cut.Count > 0 ? cut : throw new InvalidOperationException($"{part.File} has nothing within {string.Join(", ", part.Within)}");
     }
 
     /// <summary>Blood is drawn on weapons that have just hit something.</summary>

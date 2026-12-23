@@ -1,0 +1,241 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+using Activator = Mutagen.Bethesda.Skyrim.Activator;
+
+namespace CastleWorks;
+
+/// <summary>What the patch of the Skyshards adds to the arcanaeum: a crystal for each Skyshard on the map, dull until it is found, the lectern that counts them, and
+/// what the bookcases of a hold show once it is known, then whole. Every record it writes has a FormID of its own block, given by the place of its Skyshard in
+/// <c>BSC_SKY_Shards</c>: writing it again changes nothing.</summary>
+/// <remarks>The records that a save or the scripts know stay as they are: the lists, the journeys, their landings, the messages.</remarks>
+static class ShardMapWriter
+{
+    /// <summary>The patch, without its extension.</summary>
+    public const string Patch = "BetterSkystoneCastle-Skyshards";
+
+    /// <summary>First FormID that belongs to this writer. Those below come from the first versions of the patch.</summary>
+    public const uint First = 0xD30;
+
+    const uint StandId = First, KnownId = First + 1, WholeId = First + 10, LargeId = First + 19, LitId = 0xD50, SpotId = 0xDC0, MissingId = 0xE30, CandleId = 0xEA0, StandingId = 0xEB8, Next = 0xEC8;
+
+    /// <summary>As many as fit in the blocks above; BSC_SkyshardMap takes 128.</summary>
+    const int Most = (int)(SpotId - LitId), MostHolds = (int)(WholeId - KnownId), MostCandles = (int)(StandingId - CandleId);
+
+    const string Prefix = "BSC_SKY_", Lit = Prefix + "Lit", Title = "Skyshard Arcanaeum";
+
+    /// <summary>The crystal of the Skyshards mod, read from the player's own copy: the patch requires that mod.</summary>
+    const string Crystal = @"Deadmano\Skyshards\Skyshard.nif";
+
+    /// <summary>Bounds of that crystal, as its own mod gives them.</summary>
+    static readonly ObjectBounds CrystalBounds = PluginBuilder.Bounds(-30, -24, -9, 27, 18, 70);
+
+    /// <summary>Size of a crystal on the map: 7 units wide, where neighbours stand 8 apart.</summary>
+    const float OnMap = .13f;
+
+    const string Lectern = @"Furniture\Noble\NobleLectern01.nif", Splinter = @"BSC\Arcanaeum\ShardSpot.nif";
+
+    /// <param name="Stand">The lectern.</param>
+    /// <param name="Crystals">By hold and number, as in the names of the patch: <c>Whiterun01</c>.</param>
+    /// <param name="Known">Shown from the first Skyshard of a hold on: <c>&lt;Hold&gt;:&lt;side&gt;</c>.</param>
+    /// <param name="Whole">A large crystal, by hold, once all are found.</param>
+    public record Map(Layout.Piece Stand, Layout.Piece[] Crystals, Layout.Piece[] Known, Layout.Piece[] Whole)
+    {
+        public static Map Read() => Layout.Read<Map>("skyshards");
+    }
+
+    /// <summary>Writes the crystals into the patch of the Skyshards.</summary>
+    /// <param name="main">Our main plugin: the patch adds to its Collection Hall.</param>
+    /// <returns>False for any other patch, which is left alone.</returns>
+    public static bool Furnish(SkyrimMod patch, ISkyrimModGetter main, Map map = null)
+    {
+        if (patch.ModKey.Name != Patch) return false;
+        map ??= Map.Read();
+        var writer = new Room(patch, main, ArcanaeumWriter.Room.Read());
+        writer.Write(map);
+        return true;
+    }
+
+    sealed class Room
+    {
+        readonly SkyrimMod patch;
+        readonly ICellGetter hall;
+        readonly P3Float origin;
+        readonly FormList shards, lights, zones;
+        Cell cell;
+
+        public Room(SkyrimMod patch, ISkyrimModGetter main, ArcanaeumWriter.Room room)
+        {
+            this.patch = patch;
+            hall = main.EnumerateMajorRecords<ICellGetter>().Single(c => c.EditorID == Rooms.Collections.Cell);
+            origin = room.OriginIn(Rooms.Collections.OriginIn(hall));
+            (shards, lights, zones) = (List("Shards"), List("Lights"), List("Zones"));
+        }
+
+        public void Write(Map map)
+        {
+            // Read before anything goes: the names of the lights, in the order of the Skyshards, are the thread of everything else.
+            var placed = patch.EnumerateMajorRecords<IPlacedObjectGetter>().ToDictionary(r => r.FormKey);
+            var names = lights.Items.Select(l => placed[l.FormKey].EditorID[Lit.Length..]).ToList();
+            var members = zones.Items.Select(z => placed[z.FormKey]).ToDictionary(z => z.EditorID[(Prefix + "Known").Length..], Members);
+            var stand = placed.Values.Single(r => r.EditorID == Prefix + "MapStand").DeepCopy().VirtualMachineAdapter;
+            Check(map, names, members);
+
+            Clear();
+            cell = OpenHall();
+            var lectern = patch.Activators.Single(a => a.EditorID == Prefix + "Map");
+            (lectern.Model, lectern.ObjectBounds) = (new Model { File = Lectern }, PluginBuilder.Bounds(-41, -30, 0, 41, 13, 114));
+            Place(StandId, lectern.FormKey, map.Stand, Prefix + "MapStand", true).VirtualMachineAdapter = stand;
+
+            var spots = map.Crystals.ToDictionary(c => c.Key);
+            for (int i = 0; i < names.Count; i++) PlaceCrystal(i, names[i], spots[names[i]]);
+            Fill(lights, names.Select((_, i) => Key(LitId, i)));
+
+            var large = new MoveableStatic(Key(LargeId, 0), SkyrimRelease.SkyrimSE) { EditorID = Prefix + "LargeShard", Model = new Model { File = Crystal }, ObjectBounds = CrystalBounds.DeepCopy() };
+            patch.MoveableStatics.Add(large);
+            PlaceHolds(map, members, large.FormKey);
+
+            Rename();
+            patch.ModHeader.Stats.NextFormID = Next;
+            Console.WriteLine($"{patch.ModKey}: {names.Count} Skyshards on the map of the arcanaeum, {members.Count} holds");
+        }
+
+        static void Check(Map map, IReadOnlyList<string> names, IReadOnlyDictionary<string, int[]> holds)
+        {
+            Fits("Skyshards", names.Count, Most);
+            Fits("holds", map.Whole.Length, MostHolds);
+            Fits("candlesticks", map.Known.Length, MostCandles);
+            Same("crystals", map.Crystals.Select(c => c.Key), names);
+            Same("holds that are known", map.Known.Select(k => k.Key.Split(':')[0]).Distinct(), holds.Keys);
+            Same("holds that are whole", map.Whole.Select(w => w.Key), holds.Keys);
+
+            static void Fits(string what, int count, int most)
+            {
+                if (count > most) throw new InvalidOperationException($"skyshards: {count} {what}, {most} at most: the next ones would take the FormIDs of others");
+            }
+
+            static void Same(string what, IEnumerable<string> drawn, IEnumerable<string> known)
+            {
+                var (left, right) = (drawn.Order(StringComparer.Ordinal).ToList(), known.Order(StringComparer.Ordinal).ToList());
+                if (!left.SequenceEqual(right)) throw new InvalidOperationException($"skyshards: the {what} of the layout are not those of the patch: {string.Join(", ", left.Except(right).Concat(right.Except(left)))}");
+            }
+        }
+
+        /// A light, and what shows in its place until it is on. Both can be pointed at: the first takes the player there, the second tells where to look.
+        void PlaceCrystal(int index, string name, Layout.Piece spot)
+        {
+            var journey = patch.Activators.Single(a => a.EditorID == Prefix + "Travel" + name);
+            (journey.Model, journey.ObjectBounds) = (new Model { File = Crystal }, CrystalBounds.DeepCopy());
+            var light = Place(LitId, journey.FormKey, spot, Lit + name, true, index, OnMap);
+            light.MajorRecordFlagsRaw |= (int)Disabled;
+
+            var missing = new Activator(Key(MissingId, index), SkyrimRelease.SkyrimSE)
+            {
+                EditorID = Prefix + "Missing" + name, Name = journey.Name?.String, ActivateTextOverride = "Look for", Model = new Model { File = Splinter }, ObjectBounds = PluginBuilder.Bounds(-3, -3, -2, 3, 3, 12),
+                VirtualMachineAdapter = Scripts.Attach("BSC_MissingShard", Scripts.Of("NotFoundMessage", Message("NotFound").FormKey)),
+            };
+            patch.Activators.Add(missing);
+            Place(SpotId, missing.FormKey, spot, missing.EditorID + "Ref", false, index).EnableParent = PluginBuilder.Follow(light.FormKey, opposite: true);
+        }
+
+        void PlaceHolds(Map map, IReadOnlyDictionary<string, int[]> members, FormKey large)
+        {
+            var known = new List<FormKey>();
+            for (int i = 0; i < map.Whole.Length; i++)
+            {
+                string hold = map.Whole[i].Key;
+                var whole = Marker(WholeId, i, "Whole" + hold);
+                var marker = Marker(KnownId, i, "Known" + hold);
+                marker.VirtualMachineAdapter = Scripts.Attach("BSC_SkyZone", Scripts.Of("WholeMarker", whole.FormKey), Scripts.Of("Members", members[hold]));
+                Place(StandingId, large, map.Whole[i], null, false, i).EnableParent = PluginBuilder.Follow(whole.FormKey);
+                for (int k = 0; k < map.Known.Length; k++)
+                    if (map.Known[k].Key.Split(':')[0] == hold) Place(CandleId, map.Known[k].Object, map.Known[k], null, false, k).EnableParent = PluginBuilder.Follow(marker.FormKey);
+                known.Add(marker.FormKey);
+            }
+            Fill(zones, known);
+
+            PlacedObject Marker(uint first, int index, string name)
+            {
+                var marker = Place(first, PluginBuilder.Marker, map.Whole[index] with { Turn = null, Scale = 1 }, Prefix + name, true, index);
+                marker.MajorRecordFlagsRaw |= (int)Disabled;
+                return marker;
+            }
+        }
+
+        /// <summary>The words of the room: its name, and a map that carries the player where the stars did.</summary>
+        void Rename()
+        {
+            foreach (var message in patch.Messages.Where(m => m.Name != null)) message.Name = Title;
+            foreach (var journey in patch.Activators.Where(a => a.EditorID?.StartsWith(Prefix + "Travel", StringComparison.Ordinal) == true))
+                Message("Confirm" + journey.EditorID[(Prefix + "Travel").Length..]).Description = $"The map can carry me to the {journey.Name} at once. Shall I go?";
+            Message("NotFound").Description = "I have not found this Skyshard yet: the map does not know the way.";
+            Message("Guide").Description = "%.0f of %.0f Skyshards found.\n\n"
+                + "On the map, a dull splinter marks a Skyshard still to be found, and a bright crystal one that I have. The bookcases stand for the nine holds: two candlesticks stand on top once one of "
+                + "its Skyshards is found, and a great crystal between them once all are.\n\n"
+                + "The map also carries travelers, for free, unless they are in a fight or carry too much: choose the flag of a capital, or the crystal of a Skyshard I have found. A star then waits where I land, to bring me back here.";
+        }
+
+        // ---- The records
+
+        const uint Disabled = 0x800;
+
+        /// <summary>Takes out what this writer wrote before, and the lights of the former observatory.</summary>
+        void Clear()
+        {
+            foreach (var other in patch.EnumerateMajorRecords<Cell>().Where(c => c.Flags.HasFlag(Cell.Flag.IsInteriorCell)).ToList())
+            {
+                if (other.Persistent.Concat(other.Temporary).FirstOrDefault(r => r.FormKey.ModKey != patch.ModKey) is { } stranger) throw new InvalidOperationException($"{patch.ModKey} changes {stranger}, which it did not place");
+                other.Persistent.Clear();
+                other.Temporary.Clear();
+            }
+            patch.Cells.Records.Clear();
+            patch.Statics.Clear();
+            patch.MoveableStatics.Clear();
+            // Emptied whole, then filled: records taken out one by one would leave their places, and the next ones would come in another order.
+            var journeys = patch.Activators.Where(a => a.FormKey.ID < First || a.FormKey.ModKey != patch.ModKey).ToList();
+            patch.Activators.Clear();
+            foreach (var journey in journeys) patch.Activators.Add(journey);
+        }
+
+        /// <summary>The room, as the main plugin describes it, without what stands in it.</summary>
+        Cell OpenHall()
+        {
+            var copy = hall.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false });
+            var block = new CellBlock { BlockNumber = (int)(copy.FormKey.ID % 10), GroupType = GroupTypeEnum.InteriorCellBlock };
+            var sub = new CellSubBlock { BlockNumber = (int)(copy.FormKey.ID / 10 % 10), GroupType = GroupTypeEnum.InteriorCellSubBlock };
+            sub.Cells.Add(copy);
+            block.SubBlocks.Add(sub);
+            patch.Cells.Records.Add(block);
+            return copy;
+        }
+
+        PlacedObject Place(uint first, FormKey piece, Layout.Piece at, string editorId, bool persistent, int index = 0, float? scale = null)
+        {
+            var placed = new PlacedObject(Key(first, index), SkyrimRelease.SkyrimSE)
+            {
+                EditorID = editorId, Placement = new Placement { Position = origin + at.Position, Rotation = at.Rotation },
+            };
+            placed.Base.SetTo(piece);
+            if ((scale ?? at.Scale) is var size and not 1) placed.Scale = size;
+            if (persistent) placed.MajorRecordFlagsRaw |= (int)PluginBuilder.PersistentFlag;
+            (persistent ? cell.Persistent : cell.Temporary).Add(placed);
+            return placed;
+        }
+
+        FormKey Key(uint first, int index) => new(patch.ModKey, first + (uint)index);
+
+        FormList List(string name) => patch.FormLists.Single(l => l.EditorID == Prefix + name);
+
+        Message Message(string name) => patch.Messages.Single(m => m.EditorID == Prefix + name);
+
+        static void Fill(FormList list, IEnumerable<FormKey> items)
+        {
+            list.Items.Clear();
+            foreach (var item in items) list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
+        }
+
+        static int[] Members(IPlacedObjectGetter zone) =>
+            zone.VirtualMachineAdapter.Scripts.Single(s => s.Name == "BSC_SkyZone").Properties.OfType<IScriptIntListPropertyGetter>().Single(p => p.Name == "Members").Data.ToArray();
+    }
+}

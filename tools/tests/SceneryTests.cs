@@ -148,6 +148,14 @@ public partial class SceneryTests
     public void A_shelf_near_the_door_is_within_reach() => Assert.Empty(Reach(Piece(Shelf, new(0, 200, 0))));
 
     [Fact]
+    public void A_room_without_a_door_may_only_be_empty()
+    {
+        Assert.Empty(ReachCheck.Problems(Room().ToList(), Room().ToList(), []));
+        var room = Room().Append(Piece(Shelf, new(0, 200, 0))).ToList();
+        Assert.Contains("cannot walk from any of its doors", ReachCheck.Problems(room, room, []).Distinct().Single());
+    }
+
+    [Fact]
     public void A_shelf_behind_a_wall_is_out_of_reach()
     {
         var wall = Fixed(new(-Half, 250, 0), new(Half, 260, Ceiling));

@@ -36,7 +36,7 @@ shipped), `candidate` (not decided).
 | Golden Egg Treasure Hunt SSE | Kahjiit Raj (original), fiskin1 (SSE port) | SSE 19437 | https://www.nexusmods.com/skyrimspecialedition/mods/19437 | Some assets belong to other authors. Upload and conversion allowed with credit; modification, asset use, forks and AI use require permission; no use in sold mods or for Donation Points | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/golden-egg-treasure-hunt.md`](../mods/golden-egg-treasure-hunt.md) |
 | Additional Hearthfire Dolls | Kelretu | SSE 46930 | https://www.nexusmods.com/skyrimspecialedition/mods/46930 | Modification and asset use allowed without permission or credit; upload and conversion allowed with credit; forks and AI use require permission | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/additional-hearthfire-dolls.md`](../mods/additional-hearthfire-dolls.md) |
 | Skyrim's Unique Treasures | clintmich, Icecreamassassin, SirJesto | SSE 5261 | https://www.nexusmods.com/skyrimspecialedition/mods/5261 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; no use in sold mods or for Donation Points | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/skyrims-unique-treasures.md`](../mods/skyrims-unique-treasures.md) |
-| Skyshards | Deadmano | SSE 60748 | https://www.nexusmods.com/skyrimspecialedition/mods/60748 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; Donation Points require permission; no use in sold mods | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/skyshards.md`](../mods/skyshards.md) |
+| Skyshards | Deadmano | SSE 60748 | https://www.nexusmods.com/skyrimspecialedition/mods/60748 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; Donation Points require permission; no use in sold mods | 2026-12-21 | `to ask`: required master of its own patch, nothing of it is shipped. The patch names the path of its crystal model, read from the player's copy of the mod: confirm with the author before publication that this is fine; see [`../mods/skyshards.md`](../mods/skyshards.md) |
 | Diziet's Player Home Bath Undressing for SkyrimSE (7.1.2.7) | Diziet (from the name of the mod, page not read) | SSE 30265 | https://www.nexusmods.com/skyrimspecialedition/mods/30265 | ? : the page answers 403 without an account. To read before the patch is published | - (tried 2026-12-22) | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/diziet-bath-undressing.md`](../mods/diziet-bath-undressing.md) |
 | SKSE64 | SKSE team (Ian Patterson, Stephen Abel and others) | SSE 30379 | https://www.nexusmods.com/skyrimspecialedition/mods/30379 | ? (license text not checked) | - | `not needed`: required, nothing of it is shipped; see [`../mods/skse64.md`](../mods/skse64.md) |
 | SkyUI | SkyUI team (schlangster and others) | SSE 12604 | https://www.nexusmods.com/skyrimspecialedition/mods/12604 | "You may not use non-trivial parts of SkyUI in your mod unless given explicit permission" (source repository README, seen through a search); Nexus permissions: ? | 2026-12-21 | `not needed`: optional, nothing of it is shipped; see [`../mods/skyui.md`](../mods/skyui.md) |
@@ -139,6 +139,19 @@ pipes, columns, lamps, domes...) and the textures of its walls and floors. All t
 
 **Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
 `assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. See the question above.
+
+## Skyshard Arcanaeum (2026-12-23)
+
+**Open question before publishing (`?`)**: three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game
+or its DLC, in its own textures. See the question [above](#decoration-themes-2026-12-22).
+
+| Model | Shape it is cut from | Used for |
+|---|---|---|
+| `Entry` | `winterholdtowerintwall10.nif` (Skyrim) | the wall of the tower with an opening to the hall |
+| `Sill` | `seruinshallbg1way01.nif` (Dawnguard) | the floor between the hall and the tower |
+| `ShardSpot` | `soulgempiece02.nif` (Skyrim) | the dull splinter of a Skyshard still to be found |
+
+The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the player's own files.
 
 ## Nexus settings for a future page
 

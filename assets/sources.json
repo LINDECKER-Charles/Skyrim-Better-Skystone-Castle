@@ -118,39 +118,6 @@
       { "path": "Carpet016_2K-JPG_Displacement.jpg", "sha256": "0977dece0f4e837749a980be378cdc2ff8878f1710acd35db399cf4aea99921c" }
     ]
   },
-  "CellariusArateum": {
-    "title": "Planisphaerium Arateum, Harmonia Macrocosmica",
-    "author": "Andreas Cellarius",
-    "licence": "CC-PDM-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg",
-    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg", "sha256": "81a7d6ac16fb51554027ce8e4e3dfed61cba8bad1a41108e1c4924630ff182ae" }
-    ]
-  },
-  "CellariusBraheum": {
-    "title": "Planisphaerium Braheum, Harmonia Macrocosmica",
-    "author": "Andreas Cellarius",
-    "licence": "CC-PDM-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg",
-    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg", "sha256": "de13fc9c6df4260adf3aeca5a52bf361003efed9e7a370bda7fb64d94c1788e8" }
-    ]
-  },
-  "CellariusChristian": {
-    "title": "Celestial chart with the constellations of Christian symbolism, Harmonia Macrocosmica",
-    "author": "Andreas Cellarius",
-    "licence": "CC-PDM-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:1660_celestial_chart_representing_the_constellations_according_to_Christian_symbolism.jpg",
-    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1660, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "cellarius-1660.jpg", "sha256": "32a4be488a6da2e32846b40c03e153c9a23fd46d2bcf5e17bf4fdb1b153df298" }
-    ]
-  },
   "CellariusCopernicanum": {
     "title": "Planisphaerium Copernicanum, Harmonia Macrocosmica",
     "author": "Andreas Cellarius",
@@ -160,17 +127,6 @@
     "manual": "the site turns away programs that do not say who runs them",
     "files": [
       { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg", "sha256": "dd3d44e093f78b0c5aa15045a3379977ef04f19da1b51870bacf1ec3092f7abc" }
-    ]
-  },
-  "CellariusPtolemaicum": {
-    "title": "Planisphaerium Ptolemaicum, Harmonia Macrocosmica",
-    "author": "Andreas Cellarius",
-    "licence": "CC-PDM-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg",
-    "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1661, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg", "sha256": "15c32d31f116e16ec860761c34a99e493e677d1e04b9e54c6faf244cc40bee8e" }
     ]
   },
   "Chainmail004": {
@@ -492,39 +448,6 @@
       { "path": "textures/Material.001_baseColor.png", "sha256": "5b75142bea696de6421647dca0ebb496466c9195b4af1bac8292fb200b7e65ad" },
       { "path": "textures/Material.001_metallicRoughness.png", "sha256": "811caf89760ed59fe4ae4eab2049c432431617214a78483a50298dc38f3aeda8" },
       { "path": "textures/Material.001_normal.png", "sha256": "9f7e7eac60b9f31b9a19713b8c838d14fb612c3c1fbe0c43858d4eeca5813f03" }
-    ]
-  },
-  "DurerNorthern": {
-    "title": "The Northern Celestial Hemisphere",
-    "author": "Albrecht Dürer",
-    "licence": "CC0-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Northern_Celestial_Hemisphere,_1515,_NGA_43181.jpg",
-    "credit": "Albrecht Dürer, 1515, National Gallery of Art, Washington, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "durer-north.jpg", "sha256": "47a8c4fd134ee3ba4b6a543c47cf3c86eb3ab6549e60531412f4906f8a1fa7c6" }
-    ]
-  },
-  "DurerSouthern": {
-    "title": "The Southern Celestial Hemisphere",
-    "author": "Albrecht Dürer",
-    "licence": "CC0-1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Southern_Celestial_Hemisphere,_1515,_NGA_43182.jpg",
-    "credit": "Albrecht Dürer, 1515, National Gallery of Art, Washington, via Wikimedia Commons",
-    "manual": "the site turns away programs that do not say who runs them",
-    "files": [
-      { "path": "durer-south.jpg", "sha256": "9817a1b60d7b622245c064a3dc2c7f896db44292aa6f5f49cc16117032707fdd" }
-    ]
-  },
-  "EsoMilkyWay": {
-    "title": "The Milky Way panorama",
-    "author": "ESO/S. Brunier",
-    "licence": "CC-BY-4.0",
-    "page": "https://www.eso.org/public/images/eso0932a/",
-    "credit": "ESO/S. Brunier",
-    "note": "The credit is an obligation, visible to all users and unaltered: also on the page of the mod.",
-    "files": [
-      { "path": "eso0932a.jpg", "sha256": "60400c92c54b7c1bd12299c69e83b16e5b6256e7dabacc478c021758ecd28179", "url": "https://cdn.eso.org/images/large/eso0932a.jpg" }
     ]
   },
   "Fabric026": {

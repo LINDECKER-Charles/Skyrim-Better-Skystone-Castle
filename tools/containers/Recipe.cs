@@ -35,7 +35,9 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: a part needs a mesh, two or three numbers in \"at\" and three in \"turn\": {bad.Mesh}");
         if (recipe.Parts.FirstOrDefault(p => p.Detail is <= 0 or > 1 || p.Own && p.At.Length != 3) is { } odd)
             throw new InvalidOperationException($"{file}: \"detail\" is a share above 0, up to 1, and a part placed by its own origin needs its height: {odd.Mesh}");
-        if (recipe.Collision?.Any(b => b.Length != 6 || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5]) == true)
+        if (recipe.Parts.FirstOrDefault(p => p.Within != null && (!IsBox(p.Within) || !p.Own || p.Detail < 1)) is { } uncut)
+            throw new InvalidOperationException($"{file}: \"within\" needs six numbers, its lowest corner first, on a whole piece placed by its own origin: {uncut.Mesh}");
+        if (recipe.Collision?.Any(b => !IsBox(b)) == true)
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
         foreach (var glow in recipe.Glows) glow.Check(file);
@@ -46,6 +48,8 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         foreach (var dome in recipe.Domes) dome.Check(file);
         return recipe;
     }
+
+    static bool IsBox(float[] box) => box.Length == 6 && box[0] < box[3] && box[1] < box[4] && box[2] < box[5];
 
     /// More solids than this cost the game more than they are worth.
     const int MostHulls = 64;
@@ -99,7 +103,8 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="Skins">Materials of assets/materials, by the colour texture they take the place of: its name without folder nor extension.</param>
 /// <param name="Own">Its own origin goes to <paramref name="At"/>, not the middle of its underside: pieces drawn around one body, or what a node holds.</param>
 /// <param name="Detail">Share of its faces to keep, for what is only seen from some steps away.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1)
+/// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, float[] Within = null)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 

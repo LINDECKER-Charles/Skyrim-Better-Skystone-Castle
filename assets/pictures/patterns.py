@@ -673,7 +673,7 @@ def LeadsLight():
     Image.fromarray((np.clip(picture, 0, 1) * 255).round().astype("u1")).resize((512, 512), Image.LANCZOS).save(HERE / "PatternLeadsLight.png", optimize=True)
 
 
-# ---- the observatory
+# ---- night
 
 @pattern
 def Stars():

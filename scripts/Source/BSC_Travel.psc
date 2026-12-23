@@ -59,6 +59,38 @@ Actor[] Function FollowersAround() Global
 	Return Followers
 EndFunction
 
+; Moves every follower out of a place, even those told to wait.
+Function FetchFollowers(Cell akFrom, ObjectReference akDestination) Global
+	; Someone out in the world may be in no cell either.
+	If !akFrom
+		Return
+	EndIf
+
+	; Those of every follower mod, when the player is there too: a cell that is not loaded has nobody.
+	Int Index = akFrom.GetNumRefs(43)
+	While Index > 0
+		Index -= 1
+		Actor Who = akFrom.GetNthRef(Index, 43) as Actor
+		If Who && Who != Game.GetPlayer() && Who.IsPlayerTeammate()
+			Who.MoveTo(akDestination)
+		EndIf
+	EndWhile
+
+	; From afar, only DialogueFollower tells who they are.
+	Quest FollowerQuest = Game.GetFormFromFile(0x0750BA, "Skyrim.esm") as Quest
+	Index = FollowerQuest.GetNumAliases()
+	While Index > 0
+		Index -= 1
+		ReferenceAlias Slot = FollowerQuest.GetNthAlias(Index) as ReferenceAlias
+		If Slot
+			Actor Known = Slot.GetReference() as Actor
+			If Known && Known.GetParentCell() == akFrom
+				Known.MoveTo(akDestination)
+			EndIf
+		EndIf
+	EndWhile
+EndFunction
+
 Bool Function IsComing(Actor akWho) Global
 	Return akWho && akWho.Is3DLoaded() && !akWho.IsDead() && akWho.IsPlayerTeammate() && akWho.GetActorValue("WaitingForPlayer") == 0.0
 EndFunction

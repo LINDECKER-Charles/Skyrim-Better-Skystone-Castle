@@ -1,5 +1,6 @@
 using System.Numerics;
 using CastleContainers;
+using CastleContainers.Lights;
 using CastleScenery;
 using nifly;
 using Vector2 = System.Numerics.Vector2;
@@ -224,6 +225,40 @@ public sealed class ContainersTests : IDisposable
         Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
     }
 
+    /// The box is given in the model: it is cut first, then turned and put at its place.
+    [Fact]
+    public void Only_the_part_of_a_piece_that_lies_in_the_box_is_kept()
+    {
+        var (low, high) = Built(new Part("table", P(100, 0, 0), P(0, 0, 90), Own: true, Within: [-10, -100, 10, 60, 100, 30]));
+        AssertNear(new(80, -50, 10), low);
+        AssertNear(new(120, 10, 30), high);
+    }
+
+    [Fact]
+    public void A_cut_goes_through_the_faces_with_their_texture()
+    {
+        Corner At(float x, float y) => new(new(x, y, 0), Vector3.UnitZ, new(x / 100, y / 100), new(x / 100, 0, 0, 1));
+        var kept = Clipper.Inside([At(0, 0), At(100, 0), At(0, 100)], [-10, -10, -1, 50, 40, 1]);
+        Assert.Equal(0, kept.Count % 3);
+        Assert.All(kept, c => Assert.True(c.At is { X: >= 0 and <= 50, Y: >= 0 and <= 40 }));
+        Assert.All(kept, c => Assert.Equal(c.At.X / 100, c.Uv.X, 4));
+        Assert.All(kept, c => Assert.Equal(c.At.X / 100, c.Colour.X, 4));
+        // The square of 50 by 40, all of it under the slope of the triangle.
+        Assert.Equal(50 * 40, kept.Chunk(3).Sum(t => Vector3.Cross(t[1].At - t[0].At, t[2].At - t[0].At).Z / 2), 1);
+    }
+
+    [Theory]
+    [InlineData("\"own\": true, \"within\": [0, 0, 0, 10, 10]")]
+    [InlineData("\"own\": true, \"within\": [10, 0, 0, 0, 10, 10]")]
+    [InlineData("\"within\": [0, 0, 0, 10, 10, 10]")]
+    [InlineData("\"own\": true, \"detail\": 0.5, \"within\": [0, 0, 0, 10, 10, 10]")]
+    public void A_faulty_cut_is_refused(string cut)
+    {
+        string file = Path.Combine(folder, "cut.json");
+        File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0], {{cut}} }] }""");
+        Assert.Contains("within", Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+    }
+
     [Fact]
     public void Flats_of_the_same_texture_make_one_shape()
     {
@@ -332,6 +367,51 @@ public sealed class ContainersTests : IDisposable
         string file = Path.Combine(folder, "faulty.json");
         File.WriteAllText(file, text);
         Assert.ThrowsAny<Exception>(() => TextureRecipe.Load(file));
+    }
+
+    [Fact]
+    public void The_star_of_the_way_back_is_light_that_the_player_points_at_and_walks_through()
+    {
+        WayBack.Write(new MeshWriter(files), folder, _ => { });
+        // L_NONCOLLIDABLE, the layer of the flowers that the player picks and walks through.
+        Assert.Equal([15], meshes[WayBack.Model].UsedLayers);
+
+        using var nif = new NifFile(new vectoruchar(File.ReadAllBytes(Path.Combine(folder, WayBack.Model))));
+        var header = nif.GetHeader();
+        var shapes = nif.GetShapes().Select(s =>
+        {
+            var shader = Assert.IsType<BSEffectShaderProperty>(header.GetBlockById(header.GetBlockID(nif.GetShader(s))));
+            Assert.Equal(WayBack.Picture, nif.GetTexturePathByIndex(s, 0));
+            return (nif.GetAlphaProperty(s)?.flags ?? -1, shader.shaderFlags2);
+        }).ToList();
+        // The crystal hides what is behind it; the glows are added to it, from both sides, without writing the depths.
+        Assert.Equal([(-1, 0x21u), (4109, 0x30u)], shapes);
+
+        using var picture = Pfim.Pfimage.FromFile(Path.Combine(folder, WayBack.Picture));
+        Assert.Equal((1024, 1024), (picture.Width, picture.Height));
+        Assert.Equal(255, picture.Data[900 * picture.Stride + 900 * picture.BitsPerPixel / 8]); // the plain white of the crystal
+    }
+
+    [Fact]
+    public void Someone_has_looked_at_the_star_of_the_way_back() =>
+        Assert.NotNull(Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"))[WayBack.Model.ToLowerInvariant()]);
+
+    [Fact]
+    public void A_picture_reads_back_as_it_was_painted()
+    {
+        string file = Path.Combine(folder, "picture.dds");
+        Vector3 Colour(int x, int y) => new(x / 63f, y / 31f, 0.25f);
+        new Canvas(64, 32).Paint(Colour).Write(file);
+        using var image = Pfim.Pfimage.FromFile(file);
+        Assert.Equal((64, 32), (image.Width, image.Height));
+        for (int y = 0; y < 32; y++)
+            for (int x = 0; x < 64; x++)
+            {
+                int at = y * image.Stride + x * image.BitsPerPixel / 8;
+                var read = new Vector3(image.Data[at + 2], image.Data[at + 1], image.Data[at]) / 255;
+                Assert.True(Vector3.Distance(read, Colour(x, y)) < 0.06f, $"{x}, {y}: {read}");
+            }
+        Assert.True(new FileInfo(file).Length > 64 * 32 * 4 / 3, "the smaller copies are missing");
     }
 
     /// BSC_Glass copies this material. It is the one of the wayshrine water used before, except for a light of its own that no animation of the shape brings back.

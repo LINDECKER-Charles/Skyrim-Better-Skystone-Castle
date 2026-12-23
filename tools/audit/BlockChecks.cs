@@ -11,8 +11,8 @@ static class BlockChecks
     public static void Run(PluginSet plugins, ThemeRules rules, Report report)
     {
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        // The statics and lights that the patches and the themes name have chosen numbers too.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).ToHashSet();
+        // The statics and lights that the patches and the themes name have chosen numbers too, and so have the map and the door of the arcanaeum.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(ArcanaeumChecks.DoorId).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;

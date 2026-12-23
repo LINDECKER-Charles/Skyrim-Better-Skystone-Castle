@@ -1,9 +1,7 @@
 ScriptName BSC_SkyReturn Extends BSC_Usable
-{Star that waits where the player lands, and brings them back to the Skyshard Observatory. There is one for the whole world: it stays at the
+{Star that waits where the player lands, and brings them back to the Skyshard Arcanaeum. There is one for the whole world: it stays at the
 last landing until it is used, or until the next journey calls it elsewhere. Persistent, and hidden until the first journey.}
 
-ObjectReference Property Entrance Auto
-{Where the player comes back.}
 Message Property ConfirmMessage Auto
 {The first button leaves, any other one stays.}
 Message Property CannotTravelMessage Auto
@@ -20,11 +18,12 @@ Function WaitAt(ObjectReference akLanding)
 	Enable()
 EndFunction
 
+; Where it leads is looked up: a star that a save already met would keep the place that its property gave, in the old observatory.
 Function Use()
 	If !BSC_Travel.IsFree(Game.GetPlayer())
 		CannotTravelMessage.Show()
 	ElseIf ConfirmMessage.Show() == 0
 		Disable()
-		BSC_Travel.MovePartyTo(Entrance)
+		BSC_Travel.MovePartyTo(BSC_Hall.Arcanaeum())
 	EndIf
 EndFunction

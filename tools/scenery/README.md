@@ -127,7 +127,7 @@ night or glow, and trees as the game's models have them.
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
-| out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
+| out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair. A room without a door passes only when nothing in it is to be used |
 | cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
 | leaves a gap | A door that does not close its opening: looking past its edges, the eye lands more than 12 units behind its back, or on nothing |
 

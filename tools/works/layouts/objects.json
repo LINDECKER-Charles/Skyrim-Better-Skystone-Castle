@@ -31,7 +31,12 @@
     {"key": "BrassPlate", "id": "0F0114", "like": "052B4F:Skyrim.esm", "skins": ["BrassSheet"]},
     {"key": "DockingArch", "id": "0F0115", "like": "023635:Skyrim.esm"},
     {"key": "GiltCandelabra", "id": "0F0116", "like": "0CE026:Skyrim.esm", "skins": [null, null, null, "ImperialGold"]},
-    {"key": "GiltSconce", "id": "0F0117", "like": "05D6EA:Skyrim.esm", "skins": [null, null, "ImperialGold"]}
+    {"key": "GiltSconce", "id": "0F0117", "like": "05D6EA:Skyrim.esm", "skins": [null, null, "ImperialGold"]},
+    {"key": "MapInkwell", "id": "0F0190", "like": "04C3C6:Skyrim.esm"},
+    {"key": "MapQuill", "id": "0F0191", "like": "04C3C8:Skyrim.esm"},
+    {"key": "MapBookGuide", "id": "0F0192", "like": "083B38:Skyrim.esm"},
+    {"key": "MapBookHolds", "id": "0F0193", "like": "0ED030:Skyrim.esm"},
+    {"key": "MapPaperRoll", "id": "0F0194", "like": "033761:Skyrim.esm"}
   ],
   "lights": [
     {"key": "ChandelierHunters", "id": "0F0120", "like": "03611F:Skyrim.esm", "color": [255, 182, 112], "fade": 2.55},

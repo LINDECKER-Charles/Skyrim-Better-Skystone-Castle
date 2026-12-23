@@ -33,11 +33,11 @@ static class Audit
         Check("fixtures", FixtureChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);
-        Check("Skyshard Observatory", SkyRoomChecks.Run);
-        Check("Skyshard maps", SkyMapChecks.Run);
+        Check("Skyshard Arcanaeum", ArcanaeumChecks.Run);
+        Check("Skyshard map", SkyMapChecks.Run);
         Check("baths", BathChecks.Run);
         Check("cells of the patches", PatchCellChecks.Run);
-        Check("Journeys of the observatory", SkyTravelChecks.Run);
+        Check("journeys of the arcanaeum", SkyTravelChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

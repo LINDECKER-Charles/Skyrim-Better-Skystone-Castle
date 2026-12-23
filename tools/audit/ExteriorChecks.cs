@@ -32,7 +32,7 @@ static class ExteriorChecks
         {
             if (world.FormKey != World)
             {
-                // The arrivals of the observatory: SkyTravelChecks judges them, and that the patch repeats the world as it was.
+                // The arrivals of the arcanaeum: SkyTravelChecks judges them, and that the patch repeats the world as it was.
                 if (mod == plugins.Main || world.EnumerateMajorRecords<IPlacedGetter>().Any(p => !IsArrival(p)))
                     report.Problem($"{world}: our plugins only add to the world of Skyrim, and a patch its arrivals to the others");
                 continue;

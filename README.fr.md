@@ -9,7 +9,7 @@ seulement la plus belle. Marchands et services, aile d'artisanat complète, stoc
 collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
 
 > **Statut : pré-alpha.** Aucune release. Premier contenu : la [salle des collections](docs/mods/collections.md), une nouvelle pièce qui expose
-> ce que tu as trouvé dans six mods, plus une carte de tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
+> ce que tu as trouvé dans six mods, plus un arcanéum où tes Skyshards se dressent sur la carte de guerre, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
 > qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
 > et la [checklist de publication](docs/nexus/go-public-checklist.md).
 

@@ -1,0 +1,5 @@
+{
+  "parts": [{ "mesh": "clutter/soulgem/soulgempiece02", "at": [0, 0, -1.2], "scale": 0.6 }],
+  "collision": [[-3, -3, -1.2, 3, 3, 12]],
+  "material": "Stone"
+}

@@ -10,9 +10,9 @@ static class Rooms
     /// <param name="AnchorAt">Its coordinates relative to the origin of the rooms.</param>
     public record Hall(string Cell, uint Anchor, P3Float AnchorAt)
     {
-        public P3Float OriginIn(Cell cell)
+        public P3Float OriginIn(ICellGetter cell)
         {
-            var anchor = cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().SingleOrDefault(p => p.FormKey.ID == Anchor && p.FormKey.ModKey == cell.FormKey.ModKey)
+            var anchor = cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().SingleOrDefault(p => p.FormKey.ID == Anchor && p.FormKey.ModKey == cell.FormKey.ModKey)
                 ?? throw new InvalidOperationException($"{Cell}: reference {Anchor:X6}, which locates the rooms, is gone");
             return anchor.Placement.Position - AnchorAt;
         }

@@ -1,7 +1,0 @@
-{
-  "colour": "EsoMilkyWay/eso0932a.jpg",
-  "roughness": 0.9,
-  "fallback": "architecture/whiterun/wrcitybannerinside01",
-  "size": 2048,
-  "sky": {"reach": 104, "elevation": 52, "roll": 58, "fade": [80, 100]}
-}
