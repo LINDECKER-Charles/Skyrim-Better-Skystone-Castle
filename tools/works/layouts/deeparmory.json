@@ -89,6 +89,9 @@
     {"key": "entry:plinth:e:end", "base": "0008CA:Dawnguard.esm", "at": [256, -2561, -256], "turn": [0, 0, 270]},
     {"key": "stair:0", "base": "0028A8:Dawnguard.esm", "at": [0, -1691, -244], "turn": [0, 0, 180]},
     {"key": "stair:1", "base": "0028A8:Dawnguard.esm", "at": [0, -1431, -488], "turn": [0, 0, 180]},
+    {"key": "stair:back", "base": "0008CB:Dawnguard.esm", "at": [0, -1580.0, -50], "scale": 0.75},
+    {"key": "stair:side:w", "base": "0008CB:Dawnguard.esm", "at": [-23.8, -1689, -234], "turn": [0, 0, 90], "scale": 0.51},
+    {"key": "stair:side:e", "base": "0008CB:Dawnguard.esm", "at": [23.8, -1689, -234], "turn": [0, 0, 270], "scale": 0.51},
     {"key": "arch:hall", "base": "018C5F:Dawnguard.esm", "at": [0, -283, -482]},
     {"key": "arch:apse", "base": "018C5F:Dawnguard.esm", "at": [0, 229, -482]},
     {"key": "apse", "base": "018C60:Dawnguard.esm", "at": [0, 229, -482]},
@@ -110,6 +113,7 @@
     {"key": "rackend:1e:a:0:0:r", "base": "08E5FE:Skyrim.esm", "at": [240.0, -2303.0, -230]},
     {"key": "armourer:plinth:0", "base": "0028A6:Dawnguard.esm", "at": [120.0, -2227.0, -345], "turn": [0, 0, 180], "scale": 0.7},
     {"key": "armourer:plinth:1", "base": "0028A6:Dawnguard.esm", "at": [-120.0, -2227.0, -345], "turn": [0, 0, 180], "scale": 0.7},
+    {"key": "armourer:banner", "base": "0C5699:Skyrim.esm", "at": [0.0, -1830.0, -176], "scale": 0.8},
     {"key": "armourer:rug", "base": "093D41:Skyrim.esm", "at": [0, -2047, -359], "turn": [0, 0, 90], "scale": 1.35},
     {"key": "armourer:table", "base": "08C4B1:Skyrim.esm", "at": [0, -2077, -360]},
     {"key": "armourer:candles", "base": "01F24A:Skyrim.esm", "at": [-95, -2082, -296]},
@@ -144,7 +148,7 @@
     {"key": "door:lamp:e", "base": "01F249:Skyrim.esm", "at": [195, -2282, 0]},
     {"key": "door:elk:e", "base": "0DD9E0:Skyrim.esm", "at": [330.0, -2304.0, 395], "turn": [0, 0, 180]},
     {"key": "light:door", "base": "088238:Skyrim.esm", "at": [0, -2187, 230], "radius": 364},
-    {"key": "gallery:rug", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -2052, 1]}
+    {"key": "gallery:rug", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -2034, 1]}
   ],
   "storage": [
     {"key": "1w:end:0", "base": "BSC\\Deep\\ShelfWeapons.nif", "at": [-965.1, -2163.0, -360], "turn": [0, 0, 270], "scale": 0.56},
