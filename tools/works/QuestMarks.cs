@@ -30,4 +30,16 @@ sealed class QuestMarks
     /// <returns>Null for an item that no quest marks; no quest for one that is marked by nobody knows which.</returns>
     public IReadOnlyList<FormKey> Of(FormKey item, bool known) =>
         quests[item].Any() ? quests[item].ToList() : known ? named[item].ToList() : null;
+
+    /// <summary>For each item that a quest marks, that quest: how the scripts tell without Papyrus Extender (<c>BSC_QuestItems</c>). No list twice: items of the same quests share theirs.</summary>
+    /// <param name="list">The list that the scripts look up.</param>
+    /// <param name="name">Whose items: Unique, Library.</param>
+    /// <param name="marks">As <see cref="Of"/>.</param>
+    public static void WriteGuards(PluginBuilder plugin, FormKey list, string name, IEnumerable<FormKey> items, Func<FormKey, IReadOnlyList<FormKey>> marks)
+    {
+        var marked = items.Select(f => (Record: f, Quests: marks(f))).Where(m => m.Quests != null)
+            .GroupBy(m => string.Join("+", m.Quests.Select(q => q.ToString()).Order(StringComparer.Ordinal))).OrderBy(g => g.Key, StringComparer.Ordinal).ToList();
+        plugin.FormList(list, $"BSC_{name}QuestItems", marked.SelectMany((g, i) =>
+            g.Select(m => m.Record).Prepend(plugin.FormList($"{name}Guard:" + (g.Key == "" ? "unknown" : g.Key), $"BSC_{name}Guard_{i}", g.First().Quests))));
+    }
 }
