@@ -62,11 +62,13 @@ static class WorksWriter
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
         var armory = new DeepArmoryWriter(plugin, keys, wing);
         var later = armory.Write(rooms, sectionWriter);
-        armory.Collect(masters, Uniques.Read(), Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
+        var uniques = Uniques.Read();
+        armory.Collect(masters, uniques, Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
         var library = new LibraryWriter(plugin, keys).Write(rooms, sectionWriter, wing);
         var arcanaeum = ArcanaeumWriter.Room.Read();
         ArcanaeumWriter.Write(plugin, library.Cell, library.Origin, arcanaeum);
         ArcanaeumWriter.Retire(plugin, hall, Rooms.Collections.OriginIn(hall), library.Cell, library.Origin, arcanaeum);
+        BookWriter.Write(plugin, library.Cell, library.Origin, library.Layout.Shelves, library.Layout.Places, Books.Read(uniques), uniques.Items.SelectMany(i => i.Forms), room.Models, masters);
         // Read by the save as it goes: a new purchase comes last.
         plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, library.Control]);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);

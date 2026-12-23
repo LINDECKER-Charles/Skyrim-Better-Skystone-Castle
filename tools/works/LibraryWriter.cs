@@ -28,22 +28,10 @@ sealed class LibraryWriter(PluginBuilder plugin, FormKeyStore keys)
     /// <param name="Walls">Boxes that nobody sees, where a railing is not enough.</param>
     /// <param name="Shelves">Every board that books stand on.</param>
     /// <param name="Places">Where the containers of the reception stand.</param>
-    public record Room(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Lights, Layout.Box[] Walls, Shelf[] Shelves, Place[] Places)
+    public record Room(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Lights, Layout.Box[] Walls, BookPacker.Shelf[] Shelves, BookWriter.Place[] Places)
     {
         public static Room Read() => Layout.Read<Room>("library");
     }
-
-    /// <summary>One board of a bookcase.</summary>
-    /// <param name="Bay">The bookcase.</param>
-    /// <param name="Level">From the bottom, 0 first.</param>
-    /// <param name="At">Middle of its back edge, on the surface that the books stand on. Its own +Y goes into the wall, the visitor stands at -Y.</param>
-    /// <param name="Turn">In degrees.</param>
-    /// <param name="Height">Free above the board.</param>
-    public record Shelf(string Key, string Bay, int Level, float[] At, float[] Turn, float Width, float Height, float Depth);
-
-    /// <param name="Kind">drop, spare, archive, register or vault.</param>
-    /// <param name="At">Middle of its back edge, turned like a <see cref="Shelf"/>.</param>
-    public record Place(string Key, string Kind, float[] At, float[] Turn);
 
     /// <param name="Control">Purchase of the section.</param>
     public record Built(Cell Cell, P3Float Origin, Room Layout, FormKey Control);

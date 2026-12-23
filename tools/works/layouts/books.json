@@ -28,7 +28,7 @@
     "dlc01\\clutter\\books\\dlc01dwemerbooklowpoly.nif": {"solid": "Dwemer", "glass": "GlassDwemer"}
   },
   "keepsakes": { "KeepsakeSkull": 180, "KeepsakeInkwell": 0, "KeepsakeDwarvenCup": 0, "KeepsakeDwarvenBowl": 0, "KeepsakeDwarvenGyro": 0, "KeepsakeGoblet": 0, "KeepsakeCandlestick": 0, "KeepsakeLamp": 0 },
-  "free": ["hall:120:l", "hall:120:r", "hall:240:l", "hall:240:r", "gallery:120:l", "gallery:120:r", "gallery:240:l", "gallery:240:r", "top:150:l", "top:150:r", "top:210:l", "top:210:r"],
+  "free": [],
   "vaults": [
     {"key": "history", "title": "Histories and Chronicles"},
     {"key": "lands", "title": "Lands and Learning"},

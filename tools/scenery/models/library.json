@@ -22,6 +22,8 @@
   "meshes\\clutter\\books\\book02\\character assets\\book05.nif": { "mount": "Stands", "up": null },
   "meshes\\clutter\\books\\book02\\character assets\\book06.nif": { "mount": "Stands", "up": null },
   "meshes\\clutter\\books\\book02\\character assets\\book07a.nif": { "mount": "Stands", "up": null },
+  "meshes\\clutter\\books\\note01\\note01.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\clutter\\books\\note01\\note02.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\clutter\\common\\rug10.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\furniture\\noble\\noblenighttable01.nif": { "mount": "Stands", "front": "-Y" }
 }
