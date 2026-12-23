@@ -6,7 +6,7 @@ namespace CastleTests;
 /// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
 public partial class SceneryTests
 {
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -21,6 +21,7 @@ public partial class SceneryTests
         [Banner] = new(Mount.Wall, "-Y", Gap: 24),
         [Bone] = new(Mount.Hung, Up: null),
         [Pipe] = new(Mount.Span, Up: null),
+        [Coat] = new(Mount.Worn, "-Y"),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -33,6 +34,7 @@ public partial class SceneryTests
         [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
+        [Coat] = Block(new(-20, -10, 10), new(20, 10, 110)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
@@ -95,6 +97,26 @@ public partial class SceneryTests
     {
         var room = Room().Append(Fixed(new(-5, -5, 0), new(5, 5, 10))).Append(Piece(Shelf, new(0, 0, 0)));
         Assert.Contains("covers wall", new PlacementCheck(room.ToList(), Seen).Problems().Single());
+    }
+
+    /// The pieces of a suit lie in one another, and a coat ends above the ground.
+    [Fact]
+    public void A_suit_on_its_stand_is_fine_as_long_as_it_is_upright()
+    {
+        var room = Room().Append(Piece(Coat, new(0, 0, 0))).Append(Piece(Coat, new(0, 0, 0)) with { Id = "another" });
+        Assert.Empty(new PlacementCheck(room.ToList(), Seen).Problems());
+        Assert.Contains("leans", Placement(Coat, new(0, 0, 40), y: 90));
+    }
+
+    /// The rib of a vault is a sheet: nothing is inside it.
+    [Theory]
+    [InlineData(0, "cut: ")]
+    [InlineData(40, null)]
+    public void A_suit_is_not_cut_by_what_stands_around_it(float x, string problem)
+    {
+        var sheet = Fixed(new(x - 0.1f, -100, 0), new(x + 0.1f, 100, 200));
+        var found = new PlacementCheck(Room().Append(sheet).Append(Piece(Coat, new(-5, 0, 0))).ToList(), Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(found); else Assert.Contains(problem, found);
     }
 
     [Fact]

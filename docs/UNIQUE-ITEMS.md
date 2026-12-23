@@ -12,7 +12,7 @@ Not tested in game yet.
 - **What was placed is what comes back**, tempered and enchanted as it was. An item that exists in several levels has one place, and any level fills it.
 - **Register** of each part: place every piece I carry, take everything back, show the missing pieces, and how many are there. *Place every piece* leaves what is worn,
   marked as a favorite or needed by a quest.
-- **Suits** stand whole. Each piece can be placed by itself; the foot of the suit places or takes back all of them.
+- **Suits** stand whole. Each piece can be placed by itself, and pointed at by itself; the foot of the suit places or takes back all of them.
 - **Total**: Mod Configuration, *Castle Progress*. *Fill the Deep Armory*, under *Developer*, previews every place and gives nothing.
 
 ## What counts
@@ -21,9 +21,9 @@ Not tested in game yet.
 |---|---|---|
 | Item | One | One |
 | A choice that a quest gives, such as the Ring of the Beast or that of the Erudite | One each | One for the choice, once either side is complete |
-| Kept only by leaving a quest unfinished | One | Not counted: the empty place says so |
+| Taken back by its quest, such as the Skeleton Key: 13 items | One, for the original or its [replica](REPLICAS.md) | One: the workbench of the room makes the replica once the quest took the original |
 
-The total is 307. The Oghma Infinium and Jarrin Root are destroyed by using them: their empty places warn the player.
+The total is 320. The Oghma Infinium and Jarrin Root are destroyed by using them: their empty places warn the player.
 
 ## What a quest still needs
 
@@ -38,10 +38,10 @@ By hand, the item of a completed quest may go: some quests, as the one of the At
 | The items: records, part, suit, choice, how each one is held up | `tools/works/layouts/uniques.json` |
 | Places | The bays of the [room](DEEP-ARMORY.md#how-it-is-made). `UniquePacker` shares them out, and the replay stops with a list when something has none |
 | Records | `UniqueWriter` |
-| Models without blood, scabbard or skin, and the suits as they are worn | `assets/meshes/BSC/Uniques`: recipes that copy the models of the game at build time |
-| Scripts | `BSC_UniqueVault` (a chest, the only source of truth), `BSC_UniqueSpot`, `BSC_UniqueLedger`, `BSC_UniqueSuit`, `BSC_Uniques`, `BSC_QuestItems` |
+| Models without blood nor scabbard, and the suits as they are worn: wood of the game's mannequins where they leave skin bare, one collision box per piece | `assets/meshes/BSC/Uniques`: recipes that copy the models of the game at build time |
+| Scripts | `BSC_UniqueVault` (a chest, the only source of truth), `BSC_UniqueSpot`, `BSC_UniqueLedger`, `BSC_UniqueSuit`, `BSC_ReplicaPiece`, `BSC_Uniques`, `BSC_QuestItems` |
 
-`"enabled": false` in `uniques.json` leaves the whole collection out of a replay. **Empty every chest before**: they go with it.
+`"optional": true` leaves an item out of the total; nothing uses it since the replicas exist. `"enabled": false` in `uniques.json` leaves the whole collection out of a replay. **Empty every chest before**: they go with it.
 
 Looked up by FormID, never renumber: `0F0050` quest, `0F0051` chests, `0F0052` preview, `0F0053` quests that need an item, `0F0054` and `0F0055` templates of the glass.
 The audit rule `unique items` holds the lists together, and `tools/scenery.ps1` checks that each cast can be glass.

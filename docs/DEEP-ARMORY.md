@@ -20,6 +20,7 @@ The collection is cut in six parts, called strata in the code: `men`, `nord`, `e
 and a chest.
 
 - **Storage**: 22 shelves and chests that keep what is put in them; the chests are sorted by kind and show it. Whatever looks like a container opens.
+- **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back. See [Replicas](REPLICAS.md).
 - **Racks**: 14 places for a weapon, the ones of the game for a player's house.
 - **Mannequins**: 4, for the player's own suits. The unique suits stand on plinths and are no mannequins.
 - **The two old halls stay** as they are: nothing in them moves.
@@ -45,6 +46,7 @@ over it lands on the floor of the hall, 360 units below, and walks back up. The 
 | Dressing of each part, bays and desks | `tools/works/layouts/deeparmory/gallery.json`, `hall.json`, `sanctum.json` |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
 | Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. The room keeps only the shelves of `assets/meshes/BSC/Deep`, which show what they hold |
+| Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
 A **bay** is a free volume for the slots: `kind` (`wall`, `case`, `shelf`, `niche`, `pedestal`, `stand`), `stratum`, `size` along its own axes, `from` (its lowest
@@ -58,5 +60,9 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall. A new lamp is worth its place only if the pieces around it have room for it.
+- Lights: the game draws a limited number of lights on one piece of wall. No piece of this room meets more than 7 of its 26 lamps. To brighten a dark corner, raise
+  `fade`, the strength of a lamp, before its radius.
+- Triangles: 538,684 for the room, 472,824 for its 335 places, 1,011,508 in all, and at most 1,033,015 with a theme. `tools/scenery.ps1` refuses a room above 1,450,000.
+  In one field of view of 100 degrees, as if no wall hid anything, from a point every 100 units of the floor: at worst 993,481, in the south-east corner of
+  the gallery looking across the hall, and more than 900,000 from 33 points of 643. No frame rate was measured in the game.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.

@@ -312,7 +312,10 @@ sealed class MiniThemeAudit
     /// <summary>What the audit finds, with the rules of two themes of two elements.</summary>
     public IReadOnlyList<string> Problems(string scripts = null) => Run(scripts).Problems;
 
-    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules with { Delivered = Delivered });
+    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules with { Delivered = Delivered }, losses: Losses);
+
+    /// <summary>What the quests of this small game take back: nothing, unless a test says so.</summary>
+    public IReadOnlyList<ReplicaChecks.Loss> Losses { get; set; } = [];
 
     /// <param name="withKeys">False for the audit without the FormID files.</param>
     public PluginSet Set(string scripts = null, bool withKeys = true) =>

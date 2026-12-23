@@ -6,8 +6,9 @@ static class Audit
 {
     /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
     /// <param name="themes">What the decoration themes must be; the game's, with nothing pending, when not given.</param>
+    /// <param name="losses">What the quests take back; the game's, when not given.</param>
     /// <param name="draft">The plugins are a draft of the works, which tools/supports.ps1 has not followed yet.</param>
-    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false)
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null)
     {
         themes = (themes ?? ThemeRules.Game) with { Draft = draft };
         var report = new Report();
@@ -17,6 +18,7 @@ static class Audit
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
+        Check("replicas", (p, r) => ReplicaChecks.Run(p, losses ?? ReplicaChecks.Game, r));
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);

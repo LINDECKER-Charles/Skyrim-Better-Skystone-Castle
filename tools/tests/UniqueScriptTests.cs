@@ -74,6 +74,119 @@ public sealed class UniqueScriptTests
         Assert.Equal(["Chillrend", "Claw"], game.Shown.Order());
     }
 
+    // ---- Replicas
+
+    [Fact]
+    public void A_replica_fills_the_place_and_counts()
+    {
+        var copy = game.Give(Skyrim.HornCopy);
+        game.Activate("Horn");
+        Assert.Equal(["Horn"], game.Shown);
+        Assert.Equal((1, Skyrim.HornCopy.Name), (game.Count(), game.HornLabel));
+        Assert.True(game.TakeBack("Horn"));
+        Assert.Same(copy, Assert.Single(game.Bag));
+        Assert.Empty(game.Shown);
+        Assert.Equal(0, game.Count());
+    }
+
+    [Fact]
+    public void The_original_goes_before_its_replica()
+    {
+        game.Give(Skyrim.HornCopy);
+        game.Give(Skyrim.Horn);
+        game.Activate("Horn");
+        Assert.Equal([Skyrim.Horn], game.Chest.Select(t => t.Form));
+        Assert.Equal([Skyrim.HornCopy], game.Bag.Select(t => t.Form));
+        Assert.Equal(Skyrim.Horn.Name, game.HornLabel);
+    }
+
+    /// <summary>By the register: the replica comes back, nothing is lost, and the place never empties.</summary>
+    [Fact]
+    public void The_original_takes_the_place_of_the_replica()
+    {
+        var copy = game.Give(Skyrim.HornCopy);
+        game.StoreAll();
+        var original = game.Give(Skyrim.Horn, "engraved");
+        Assert.Equal(1, game.StoreAll());
+        Assert.Same(original, Assert.Single(game.Chest));
+        Assert.Same(copy, Assert.Single(game.Bag));
+        Assert.Equal(["Horn"], game.Shown);
+        Assert.Equal((1, Skyrim.Horn.Name), (game.Count(), game.HornLabel));
+        Assert.Equal(0, game.StoreAll());
+        Assert.Same(original, Assert.Single(game.Chest));
+    }
+
+    /// <summary>The empty place cannot be activated while the replica shows, but a script may still ask.</summary>
+    [Fact]
+    public void By_hand_too_the_original_takes_the_place_of_the_replica()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.Give(Skyrim.Horn);
+        game.Activate("Horn");
+        Assert.Equal([Skyrim.Horn], game.Chest.Select(t => t.Form));
+        Assert.Equal([Skyrim.HornCopy], game.Bag.Select(t => t.Form));
+    }
+
+    [Fact]
+    public void A_second_replica_changes_nothing()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.Give(Skyrim.HornCopy);
+        Assert.Equal(0, game.StoreAll());
+        game.Activate("Horn");
+        Assert.Single(game.Chest);
+        Assert.Single(game.Bag);
+        Assert.Empty(game.Said);
+    }
+
+    /// <summary>What the quest still wants stays with the player, and the replica stays on display.</summary>
+    [Fact]
+    public void An_original_that_a_quest_needs_does_not_replace_its_replica()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.Give(Skyrim.Horn);
+        game.Need(Skyrim.Horn);
+        Assert.Equal(0, game.StoreAll());
+        Assert.Equal([Skyrim.HornCopy], game.Chest.Select(t => t.Form));
+        Assert.Equal([Skyrim.Horn], game.Bag.Select(t => t.Form));
+    }
+
+    [Fact]
+    public void An_original_that_is_worn_stays_worn()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.Give(Skyrim.Horn);
+        game.Worn.Add(Skyrim.Horn);
+        Assert.Equal(0, game.StoreAll());
+        Assert.Equal([Skyrim.HornCopy], game.Chest.Select(t => t.Form));
+    }
+
+    /// <summary>Both put in the chest by hand: the place says the original, and gives each of them back.</summary>
+    [Fact]
+    public void Both_in_the_chest_come_back_one_after_the_other()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.PutInChest(Skyrim.Horn);
+        Assert.Equal((1, Skyrim.Horn.Name), (game.Count(), game.HornLabel));
+        game.TakeBack("Horn");
+        Assert.Equal(Skyrim.HornCopy.Name, game.HornLabel);
+        game.TakeBack("Horn");
+        Assert.Equal([Skyrim.Horn, Skyrim.HornCopy], game.Bag.Select(t => t.Form));
+        Assert.Empty(game.Shown);
+    }
+
+    /// <summary>A loaded game: the name is read again from the chest.</summary>
+    [Fact]
+    public void A_loaded_piece_says_what_it_is()
+    {
+        game.PutInChest(Skyrim.HornCopy);
+        game.HornPiece["OriginalName"] = "Horn of old";
+        game.HornPiece.Call("OnLoad");
+        Assert.Equal(Skyrim.HornCopy.Name, game.HornLabel);
+        game.TakeBack("Horn");
+        Assert.Equal("Horn of old", game.HornLabel);
+    }
+
     // ---- Quests
 
     /// <summary>The extender reads the mark of the inventory; without it the quest that marks the item tells.</summary>
@@ -202,11 +315,11 @@ public sealed class UniqueScriptTests
 
     // ---- The count
 
-    /// <summary>Nine places: the star or the black star count for one, the key for nothing.</summary>
+    /// <summary>Ten places: the star or the black star count for one, the key for nothing.</summary>
     [Fact]
     public void Items_that_a_quest_gives_one_of_count_for_one()
     {
-        Assert.Equal(7, game.Vault.Call("CountTotal"));
+        Assert.Equal(8, game.Vault.Call("CountTotal"));
         game.PutInChest(Skyrim.Star);
         Assert.Equal(1, game.Count());
         game.PutInChest(Skyrim.BlackStar);
@@ -221,21 +334,21 @@ public sealed class UniqueScriptTests
     public void A_choice_counts_once_one_of_its_sides_is_complete()
     {
         game.Choose([[Skyrim.Hood, Skyrim.Boots], [Skyrim.Ring]], [[Skyrim.Star], [Skyrim.BlackStar]]);
-        Assert.Equal(5, game.Vault.Call("CountTotal"));
+        Assert.Equal(6, game.Vault.Call("CountTotal"));
         game.PutInChest(Skyrim.Hood);
         Assert.Equal(0, game.Count());
         game.PutInChest(Skyrim.Boots);
         Assert.Equal(1, game.Count());
         game.PutInChest(Skyrim.Ring);
         Assert.Equal(1, game.Count());
-        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Sword, Skyrim.Star, Skyrim.BlackStar, Skyrim.Key }) game.PutInChest(item);
-        Assert.Equal(5, game.Count());
+        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Sword, Skyrim.Star, Skyrim.BlackStar, Skyrim.Key, Skyrim.HornCopy }) game.PutInChest(item);
+        Assert.Equal(6, game.Count());
     }
 
     [Fact]
     public void The_count_reaches_the_total()
     {
-        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Ring, Skyrim.Sword, Skyrim.Hood, Skyrim.Boots, Skyrim.BlackStar }) game.PutInChest(item);
+        foreach (var item in new[] { Skyrim.Chillrend40, Skyrim.Claw, Skyrim.Ring, Skyrim.Sword, Skyrim.Hood, Skyrim.Boots, Skyrim.BlackStar, Skyrim.HornCopy }) game.PutInChest(item);
         Assert.Equal(game.Vault.Call("CountTotal"), game.Count());
     }
 
@@ -246,7 +359,7 @@ public sealed class UniqueScriptTests
         game.PutInChest(Skyrim.Claw);
         game.Previewing = true;
         game.Vault.Call("RefreshFor", [null]);
-        Assert.Equal(9, game.Shown.Count());
+        Assert.Equal(10, game.Shown.Count());
         Assert.Equal(1, game.Count());
         Assert.False(game.TakeBack("Ring"));
         Assert.Empty(game.Bag);
@@ -290,13 +403,14 @@ public sealed class UniqueScriptTests
             public string Mark { get; } = mark;
         }
         sealed class List(params object[] items) { public object[] Items { get; } = items; }
-        sealed class Piece(string name) { public string Name { get; } = name; public bool On { get; set; } }
+        sealed class Piece(string name) { public string Name { get; } = name; public bool On { get; set; } public string Label { get; set; } }
         sealed class Mission { public bool Runs { get; set; } public bool Done { get; set; } }
         sealed class Text(string name) { public string Name { get; } = name; }
         sealed class Setting { }
 
         public static readonly Item Chillrend40 = new("Chillrend 40"), Chillrend46 = new("Chillrend 46"), Claw = new("Claw"), Ring = new("Ring"), Sword = new("Sword"),
-            Hood = new("Hood"), Boots = new("Boots"), Star = new("Star"), BlackStar = new("Black Star"), Key = new("Key");
+            Hood = new("Hood"), Boots = new("Boots"), Star = new("Star"), BlackStar = new("Black Star"), Key = new("Key"),
+            Horn = new("Horn"), HornCopy = new("Replica of the Horn");
         public static readonly object Player = "the player";
 
         readonly Dictionary<string, Papyrus.Instance> libraries = [];
@@ -308,14 +422,21 @@ public sealed class UniqueScriptTests
         public Skyrim()
         {
             var chillrend = new List(Chillrend46, Chillrend40);
-            entries = new() { ["Chillrend"] = chillrend, ["Claw"] = Claw, ["Ring"] = Ring, ["Sword"] = Sword, ["Hood"] = Hood, ["Boots"] = Boots, ["Star"] = Star, ["BlackStar"] = BlackStar, ["Key"] = Key };
+            var horn = new List(Horn, HornCopy);
+            entries = new() { ["Chillrend"] = chillrend, ["Claw"] = Claw, ["Ring"] = Ring, ["Sword"] = Sword, ["Hood"] = Hood, ["Boots"] = Boots, ["Star"] = Star, ["BlackStar"] = BlackStar, ["Key"] = Key, ["Horn"] = horn };
             items = new(entries.Values.ToArray());
             pieces = new(entries.Keys.Select(k => (object)new Piece(k)).ToArray());
             guards = new(new List(quest), Claw, Chillrend46, Boots, new List(), Sword);
             Vault = new([Source("BSC_CollectionVault"), Source("BSC_UniqueVault")], this);
             Vault["Items"] = items;
             Vault["Pieces"] = pieces;
-            Vault["Variants"] = new List(chillrend, Chillrend46, Chillrend40);
+            Vault["Variants"] = new List(chillrend, Chillrend46, Chillrend40, horn, Horn, HornCopy);
+            Vault["Replicas"] = new List(HornCopy);
+            HornPiece = new(Source("BSC_ReplicaPiece"), this);
+            HornPiece["Item"] = horn;
+            HornPiece["Vault"] = Vault;
+            HornPiece["OriginalName"] = Horn.Name;
+            HornPiece["ReplicaName"] = HornCopy.Name;
             Vault["Uncounted"] = new List(Key);
             Vault["Choices"] = new List(new List(new List(Star), new List(BlackStar)));
             Suit = new(Source("BSC_UniqueSuit"), this);
@@ -329,6 +450,10 @@ public sealed class UniqueScriptTests
 
         public Papyrus.Instance Vault { get; }
         public Papyrus.Instance Suit { get; }
+
+        /// <summary>The script that names the piece of the horn, and the name it gave.</summary>
+        public Papyrus.Instance HornPiece { get; }
+        public string HornLabel => pieces.Items.Cast<Piece>().Single(p => p.Name == "Horn").Label;
         public List<Thing> Bag { get; } = [];
         public List<Thing> Chest { get; } = [];
         public HashSet<Item> Worn { get; } = [];
@@ -404,6 +529,7 @@ public sealed class UniqueScriptTests
             "quest" => value as Mission,
             "bsc_uniquevault" => value == Vault ? value : null,
             "objectreference" => value as Piece,
+            "bsc_replicapiece" => value is Piece { Name: "Horn" } ? HornPiece : null,
             "globalvariable" => value as Setting,
             _ => throw new NotSupportedException($"as {type}"),
         };
@@ -431,6 +557,7 @@ public sealed class UniqueScriptTests
                 case (Setting, "GetValueInt"): return Previewing ? 1 : 0;
                 case (Text text, "Show"): Said.Add(text.Name); return 0;
                 case (Piece piece, "EnableNoWait" or "DisableNoWait"): piece.On = function[0] == 'E'; return null;
+                case (Papyrus.Instance named, "SetDisplayName") when named == HornPiece: pieces.Items.Cast<Piece>().Single(p => p.Name == "Horn").Label = (string)arguments[0]; return null;
                 case (string, "IsEquipped"): return Worn.Contains(arguments[0]);
                 case (_, "GetItemCount"): return Of(target).Count(t => arguments[0] is List list ? list.Items.Contains(t.Form) : t.Form == arguments[0]);
                 case (_, "RemoveItem"): Move(Of(target).First(t => t.Form == arguments[0]), Of(target), Of(arguments[3])); return null;

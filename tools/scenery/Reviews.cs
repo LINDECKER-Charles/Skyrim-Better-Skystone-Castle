@@ -24,6 +24,8 @@ enum Mount
     Hung,
     /// Runs from wall to wall: a pipe, a beam. The walls it meets hold it, or a held piece of the same enable parent that it touches.
     Span,
+    /// Is a piece of a suit on its stand, drawn around one body with the others: it lies in them, and touches the ground or one of them that does.
+    Worn,
 }
 
 /// <summary>What someone saw when looking at a model: which way it faces and what holds it.</summary>

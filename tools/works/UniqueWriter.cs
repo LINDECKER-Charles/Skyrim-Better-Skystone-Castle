@@ -47,7 +47,8 @@ sealed class UniqueWriter
     }
 
     /// <param name="shaft">The room: its bays, its registers, and where the samples of the glass stand, out of sight.</param>
-    public void Write(DeepArmoryWriter.Shaft shaft)
+    /// <returns>The chest of each part of the collection.</returns>
+    public IReadOnlyDictionary<string, FormKey> Write(DeepArmoryWriter.Shaft shaft)
     {
         var (bays, desks, glass) = (shaft.Bays, shaft.Desks, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
         var items = catalogue.Enabled ? catalogue.Items : [];
@@ -56,12 +57,12 @@ sealed class UniqueWriter
 
         Template(Plain, "BSC_UniquePlainRef", PlainId, origin + glass);
         Template(Glass, "BSC_UniqueGlassRef", GlassId, origin + glass + new P3Float(160, 0, 0));
-        var vaults = new List<FormKey>();
+        var vaults = new Dictionary<string, FormKey>();
         foreach (var stratum in catalogue.Strata.Where(s => items.Any(i => i.Stratum == s.Key)))
-            vaults.Add(Write(stratum, desks.SingleOrDefault(d => d.Stratum == stratum.Key) ?? throw new InvalidOperationException($"the room has no register for {stratum.Key}"),
+            vaults.Add(stratum.Key, Write(stratum, desks.SingleOrDefault(d => d.Stratum == stratum.Key) ?? throw new InvalidOperationException($"the room has no register for {stratum.Key}"),
                 shown.Placed.Where(p => p.Item.Stratum == stratum.Key).ToList()));
 
-        plugin.FormList(plugin.Fixed("flst:Uniques", VaultsId), "BSC_UniqueVaults", vaults);
+        plugin.FormList(plugin.Fixed("flst:Uniques", VaultsId), "BSC_UniqueVaults", vaults.Values);
         plugin.Global(plugin.Fixed("glob:UniquePreview", PreviewId), "BSC_UniquePreview");
         WriteGuards(items);
         var quest = new Quest(plugin.Fixed("uniques", QuestId), SkyrimRelease.SkyrimSE)
@@ -72,6 +73,7 @@ sealed class UniqueWriter
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Uniques"));
         plugin.Add(quest);
         Console.WriteLine($"{items.Length} unique items in {vaults.Count} parts, {Uniques.Suits(items).Count()} suits, {shown.Placed.Select(p => p.Bay).Distinct().Count()} of {bays.Length} places used");
+        return vaults;
     }
 
     // ---- What takes a place
@@ -136,6 +138,7 @@ sealed class UniqueWriter
             Scripts.Of("Pieces", plugin.FormList("UniquePieces:" + stratum.Key, name + "_Pieces", made)),
             Scripts.Of("Variants", plugin.FormList("UniqueVariants:" + stratum.Key, name + "_Variants", pieces.Where(p => p.Item.Records.Length > 1).SelectMany(p => p.Item.Forms.Prepend(entries[p.Item.Key])))),
             Scripts.Of("Uncounted", plugin.FormList("UniqueUncounted:" + stratum.Key, name + "_Uncounted", pieces.Where(p => p.Item.Optional).Select(p => entries[p.Item.Key]))),
+            Scripts.Of("Replicas", plugin.FormList("UniqueReplicas:" + stratum.Key, name + "_Replicas", pieces.Where(p => p.Item.Copy != null).Select(p => p.Item.Copy.Value))),
             Scripts.Of("Choices", plugin.FormList("UniqueChoices:" + stratum.Key, name + "_Choices", choices)));
         // As in the Collection Hall: a save keeps the chest where it first met it, and the marker says where it stands now.
         var spot = plugin.Place(cell, "unique:chestspot:" + stratum.Key, Heading, vault.Placement.Position, vault.Placement.Rotation, editorId: name + "_ChestSpot", persistent: true);
@@ -168,6 +171,9 @@ sealed class UniqueWriter
         var piece = Activator("unique:piece:" + item.Key, id, item.Name, readable ? "Read" : "Take", PieceModel(item, placed.Model), bounds);
         piece.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionPiece", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotOwnedMessage", Named("BSC_CollectionNotOwned")),
             Scripts.Of("Readable", readable));
+        if (item.Copy != null)
+            piece.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_ReplicaPiece", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("OriginalName", item.Name),
+                Scripts.Of("ReplicaName", item.ReplicaName)));
         var cast = Activator("unique:cast:" + item.Key, id + "Spot", item.Name, "Place", CastModel(item, catalogue.CastOf(placed.Model), out var opaque), bounds.DeepCopy());
         cast.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueSpot", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotCarriedMessage", NotCarried(item)),
             Scripts.Of("NeededMessage", Say("Needed", "A quest still needs this: it stays with me.")));
@@ -285,6 +291,7 @@ sealed class UniqueWriter
 
     FormKey NotCarried(Uniques.Item item) =>
         item.Warning != null ? Say(Clean(item.Key), "I do not carry it. " + item.Warning)
+        : item.Copy != null ? Say("Replica", "I do not carry it. Its quest takes it back: once it is gone, I can make a replica at the workbench of this armory.")
         : item.Optional ? Say("Optional", "I do not carry it. It does not count in the total: the only way to keep it is to leave its quest unfinished.")
         : item.Pair != null ? Say("Choice", "I do not carry it. Its quest gives this piece or another one: either of them completes the collection.")
         : Named("BSC_CollectionNotCarried");

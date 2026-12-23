@@ -2,6 +2,9 @@ using System.IO;
 using System.Numerics;
 using CastleContainers;
 using CastleScenery;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
 
 namespace CastleTests;
 
@@ -109,6 +112,19 @@ public class DefectCheckTests
         Assert.Contains("reads a cube map, and BSC_Skin has none", Assert.Single(Worn(reflecting, "BSC_Skin")));
         Assert.Contains("gives a cube map that the shader of the shape does not read", Assert.Single(Worn(Board() with { Slots = Slots(Wood, Relief, "", "", @"textures\cube.dds") }, "BSC_Skin")));
         Assert.Empty(Worn(reflecting with { Slots = Slots(Wood, Relief, "", "", @"textures\cube.dds") }, "BSC_Skin"));
+    }
+
+    /// What the record of a cast wears is only seen without the script that turns it to glass.
+    [Theory]
+    [InlineData("BSC_CollectionSpot", true)]
+    [InlineData("BSC_UniqueSpot", true)]
+    [InlineData("BSC_UniqueLedger", false)]
+    public void The_empty_places_of_both_collections_are_casts(string script, bool isCast)
+    {
+        var plugin = new SkyrimMod(ModKey.FromFileName("Casts.esp"), SkyrimRelease.SkyrimSE);
+        var spot = plugin.Activators.AddNew();
+        spot.VirtualMachineAdapter = new() { Scripts = { new ScriptEntry { Name = script } } };
+        Assert.Equal(isCast, GlassCheck.IsCast(new PlacedObject(plugin), spot));
     }
 
     [Fact]

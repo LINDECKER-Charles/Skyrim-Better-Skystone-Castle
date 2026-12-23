@@ -12,7 +12,7 @@ public partial class SceneryTests
 {
     const string Chain = @"meshes\chain.nif", Wall = @"meshes\hoarding.nif", Rib = @"meshes\rib.nif", OnPost = @"meshes\onpost.nif";
 
-    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room), [Rib] = new(Mount.Room, Ends: true), [OnPost] = new(Mount.Wall, "-Y", Gap: 24) });
+    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room), [Rib] = new(Mount.Room, Ends: true), [OnPost] = new(Mount.Wall, "-Y", Gap: 24), [Coat] = new(Mount.Worn) });
 
     static Piece Block(string model, string id, Vector3 low, Vector3 high, string parent = null) =>
         new(id, Path.GetFileNameWithoutExtension(model), model, Block(low, high), Vector3.Zero, Matrix4x4.Identity, 1, true, false, false, Parent: parent);
@@ -56,6 +56,17 @@ public partial class SceneryTests
     {
         var found = Contacts(Block(Shelf, "1", new(0, 0, 100), new(20, 20, 150)), Block(Shelf, "2", new(0, 0, 150), new(20, 20, 200)));
         Assert.Equal(2, found.Count(f => f.Contains("touches only 1 piece(s) that nothing holds either")));
+    }
+
+    /// The boots hold the coat, and nothing holds a suit in the air.
+    [Fact]
+    public void A_suit_is_held_by_the_piece_that_touches_the_ground()
+    {
+        Piece Boots(float height) => Block(Coat, "1", new(0, 0, height), new(20, 20, height + 30));
+        Piece Body(float height) => Block(Coat, "2", new(0, 0, height + 10), new(20, 20, height + 110));
+        Assert.Empty(Contacts(Boots(0), Body(0)));
+        Assert.Equal(2, Contacts(Boots(20), Body(20)).Count);
+        Assert.Contains("touches nothing", Assert.Single(Contacts(Body(0))));
     }
 
     /// The corners of the small one are far from every corner of the large one.
