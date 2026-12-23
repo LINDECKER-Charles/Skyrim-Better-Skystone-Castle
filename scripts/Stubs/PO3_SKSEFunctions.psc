@@ -9,3 +9,5 @@ Function ToggleChildNode(ObjectReference akRef, String asNodeName, Bool abDisabl
 Function SetLightingTemplate(Cell akCell, LightingTemplate akLightingTemplate) Global Native
 
 Form[] Function GetQuestItems(ObjectReference akRef, Bool abNoEquipped = False, Bool abNoFavorited = False) Global Native
+
+ObjectReference[] Function FindAllReferencesOfFormType(ObjectReference akRef, Int formType, Float afRadius) Global Native

@@ -1,5 +1,5 @@
 ScriptName BSC_DecorThemes Extends ObjectReference
-{Decides every marker of the decoration themes from the globals: the active theme, the elements owned, the trial. Nothing else enables or
+{Decides every marker of the decoration themes from the globals: the active theme, the elements owned, the trial, the level of detail. Nothing else enables or
 disables them. Safe to run at any time, as often as wanted: it only touches the markers whose state differs, the ones to turn off first. The
 castle's own walls are none of them: BSC_ThemeShells keeps those up.}
 
@@ -30,7 +30,11 @@ Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
 Bool[] AppliedOn ; their states as last applied
-Int Run          ; grows with each load: a save may hold a change of walls of an older version in the middle of its wait, which gives up when this has moved
+Int Run          ; grows with each load: a save may hold a pass in the middle of its work, which gives up when this has moved
+; Of the lowest level of detail, which also hides the glass of the Great Library.
+Bool AtLowest    ; the last pass found that level
+Bool GlassDue    ; the places of the library have not been asked to look at the level since it changed, or since a game was loaded among them
+Bool Unsaid      ; the player is to be told that the glass stays
 
 ; BSC_DecorThemesRef: the literal is checked against the plugin by the audit and check-repo.
 BSC_DecorThemes Function Get() Global
@@ -44,19 +48,25 @@ Function Apply()
 	EndIf
 	Busy = True
 	Again = True
-	While Again
+	Int Mine = Run
+	While Again && Mine == Run
 		Again = False
-		Update()
+		Update(Mine)
 	EndWhile
-	Busy = False
+	If Mine == Run
+		Busy = False
+	EndIf
 EndFunction
 
 ; Asked when a game is loaded. A save made in the middle of Apply may come back without its running call, if the script changed in the
-; meantime: Busy would then stay set for good. Two calls at once only both write the same wanted states.
+; meantime: Busy would then stay set for good. When the call does come back it stops at its next marker: the pass that follows the load does the work.
 Function Loaded()
 	Busy = False
 	Again = False
 	Run += 1
+	If AtLowest && IsInLibrary()
+		GlassDue = True ; no save keeps a shape hidden. From anywhere else, each place hides its own when the room loads
+	EndIf
 EndFunction
 
 ; Whether this save comes from a version whose rooms or markers were not those of now, and has not been brought up to date yet.
@@ -64,7 +74,8 @@ Bool Function IsBehind()
 	Return Refreshed < Release
 EndFunction
 
-Function Update()
+; aiRun is the Run it belongs to: a game loaded meanwhile stops it, for the pass that follows the load may want something else.
+Function Update(Int aiRun)
 	If !Markers || Markers.GetSize() == 0 || !Themes
 		Return
 	EndIf
@@ -86,6 +97,8 @@ Function Update()
 	Form[] Elements = ToArray(Current.Elements)
 	MarkElements(All, Elements, Wanted, True)  ; what the effective elements show
 	MarkElements(All, Elements, Wanted, False) ; then what they hide: hiding wins
+	Int Level = BSC_Detail.Level()
+	MarkDetail(All, Wanted, Level)
 
 	Bool[] Was = States(All)
 	Bool Cycling = Refreshed < Release
@@ -94,13 +107,19 @@ Function Update()
 	If Cycling
 		Steps += All.Length + IdleLayers.GetSize()
 	EndIf
+	If aiRun != Run
+		Return
+	EndIf
 	; Cycling every marker is too long for a black screen: only the messages say how far it is.
 	If Sign
 		Sign.Begin("Decoration of the castle", Steps, !Cycling)
 	EndIf
-	Switch(All, Was, Wanted, Sign)
-	If Sign
+	Switch(All, Was, Wanted, Sign, aiRun)
+	If Sign && aiRun == Run ; a load has closed it: the one that is open now belongs to someone else
 		Sign.Finish()
+	EndIf
+	If aiRun == Run
+		FollowLevel(Level)
 	EndIf
 EndFunction
 
@@ -115,14 +134,23 @@ Int Function CountChanges(Bool[] akWas, Bool[] akWanted)
 EndFunction
 
 ; akSign may be None; otherwise its caller opened it, and closes it however this ends.
-Function Switch(Form[] All, Bool[] Was, Bool[] Wanted, BSC_Progress akSign)
-	Toggle(All, Was, Wanted, False, akSign) ; off first: two themes never stand in one place
-	Toggle(All, Was, Wanted, True, akSign)
+Function Switch(Form[] All, Bool[] Was, Bool[] Wanted, BSC_Progress akSign, Int aiRun)
+	If aiRun != Run
+		Return ; darkening the screen takes seconds, and Was may be out of date since
+	EndIf
+	; Was follows each marker as it turns: a save made on the way knows how far this went, whatever is wanted once it is loaded.
 	Applied = All
-	AppliedOn = Wanted
+	AppliedOn = Was
+	Toggle(All, Was, Wanted, False, akSign, aiRun) ; off first: two themes never stand in one place
+	Toggle(All, Was, Wanted, True, akSign, aiRun)
 	If Refreshed < Release
-		Refresh(All, Wanted, akSign)
-		Refreshed = Release
+		Refresh(All, Wanted, akSign, aiRun)
+		If aiRun == Run
+			Refreshed = Release
+		EndIf
+	EndIf
+	If aiRun != Run
+		Return
 	EndIf
 	BSC_Atmosphere Atmosphere = BSC_Atmosphere.Get()
 	If Atmosphere
@@ -167,11 +195,14 @@ Bool[] Function States(Form[] akAll)
 	Return Result
 EndFunction
 
-Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn, BSC_Progress akSign)
+Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn, BSC_Progress akSign, Int aiRun)
 	Int Index = akAll.Length
 	While Index > 0
 		Index -= 1
 		If akWanted[Index] == abOn && akWas[Index] != abOn
+			If aiRun != Run
+				Return
+			EndIf
 			ObjectReference Marker = akAll[Index] as ObjectReference
 			If !Marker
 			ElseIf abOn
@@ -179,6 +210,7 @@ Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn, BSC_Prog
 			Else
 				Marker.DisableNoWait()
 			EndIf
+			akWas[Index] = abOn
 			If akSign
 				akSign.Step()
 			EndIf
@@ -187,9 +219,9 @@ Function Toggle(Form[] akAll, Bool[] akWas, Bool[] akWanted, Bool abOn, BSC_Prog
 EndFunction
 
 ; Cycles every marker once with the waiting calls, so that children whose own state was stored in the save catch up with it.
-Function Refresh(Form[] akAll, Bool[] akOn, BSC_Progress akSign)
+Function Refresh(Form[] akAll, Bool[] akOn, BSC_Progress akSign, Int aiRun)
 	Int Index = akAll.Length
-	While Index > 0
+	While Index > 0 && aiRun == Run
 		Index -= 1
 		Cycle(akAll[Index] as ObjectReference, akOn[Index])
 		If akSign
@@ -198,7 +230,7 @@ Function Refresh(Form[] akAll, Bool[] akOn, BSC_Progress akSign)
 	EndWhile
 	Form[] Unused = ToArray(IdleLayers)
 	Index = Unused.Length
-	While Index > 0
+	While Index > 0 && aiRun == Run
 		Index -= 1
 		Cycle(Unused[Index] as ObjectReference, False)
 		If akSign
@@ -233,6 +265,46 @@ Function MarkElements(Form[] akAll, Form[] akElements, Bool[] akWanted, Bool abS
 				MarkList(akAll, Element.Carries, akWanted, True)
 			Else
 				MarkList(akAll, Element.Replaces, akWanted, False)
+			EndIf
+		EndIf
+	EndWhile
+EndFunction
+
+; What the level of detail makes of it, last. A layer that shows gives way to its sets, copies of a part of its pieces. The sets of a layer that does not show
+; stay off, and so does every set at level 0: nothing has marked them.
+Function MarkDetail(Form[] akAll, Bool[] akWanted, Int aiLevel)
+	Form[] Always = ToArray(BSC_Detail.Always())
+	Int Index = Always.Length
+	While Index > 0
+		Index -= 1
+		MarkOne(akAll, Always[Index], akWanted, aiLevel <= Index)
+	EndWhile
+	If aiLevel == 0
+		Return
+	EndIf
+
+	Form[] Layers = ToArray(BSC_Detail.Layers())
+	Form[] Quarter = ToArray(BSC_Detail.Quarter())
+	Form[] Half = ToArray(BSC_Detail.Half())
+	Form[] Rest = ToArray(BSC_Detail.Rest())
+	If Quarter.Length != Layers.Length || Half.Length != Layers.Length || Rest.Length > Layers.Length
+		Return ; nobody knows which set belongs to which layer: they all stay whole
+	EndIf
+	Index = Layers.Length
+	If aiLevel == 1
+		Index = Rest.Length ; only the big books
+	EndIf
+	While Index > 0
+		Index -= 1
+		Int Layer = akAll.Find(Layers[Index])
+		If Layer >= 0 && akWanted[Layer]
+			akWanted[Layer] = False
+			MarkOne(akAll, Quarter[Index], akWanted, True)
+			If aiLevel < 3
+				MarkOne(akAll, Half[Index], akWanted, True)
+			EndIf
+			If aiLevel == 1
+				MarkOne(akAll, Rest[Index], akWanted, True)
 			EndIf
 		EndIf
 	EndWhile
@@ -360,4 +432,57 @@ EndFunction
 ; The next Apply cycles every marker once: it repairs a save whose pieces disagree with their markers.
 Function RequestRefresh()
 	Refreshed = 0
+EndFunction
+
+; ---- The glass of the Great Library, which the lowest level of detail hides: no marker does it. Nothing here runs above that level.
+
+Function FollowLevel(Int aiLevel)
+	If (aiLevel == 3) != AtLowest
+		AtLowest = !AtLowest
+		GlassDue = True
+		Unsaid = AtLowest && !BSC_Glass.IsSupported()
+	EndIf
+	If GlassDue
+		RegisterForSingleUpdate(0.1)
+	EndIf
+EndFunction
+
+; Away from the pass that asked for it: whoever reads a message would keep the works waiting, maybe behind a black screen.
+Event OnUpdate()
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign && Sign.Percent() >= 0
+		RegisterForSingleUpdate(1.0)
+		Return
+	EndIf
+	If Unsaid
+		Unsaid = False
+		Message GlassStays = BSC_Detail.GlassStays()
+		If GlassStays
+			GlassStays.Show()
+		EndIf
+	EndIf
+	AskPlaces()
+EndEvent
+
+; The places can only be asked in their room. Until the player comes there, each loading screen may be the door of it.
+Event OnMenuClose(String asMenu)
+	AskPlaces()
+EndEvent
+
+Function AskPlaces()
+	If !GlassDue || !BSC_Glass.IsSupported()
+		Return
+	EndIf
+	If IsInLibrary()
+		GlassDue = False
+		UnregisterForMenu("Loading Menu")
+		BSC_Glass.AskPlaces(Game.GetPlayer())
+	Else
+		RegisterForMenu("Loading Menu")
+	EndIf
+EndFunction
+
+Bool Function IsInLibrary()
+	ObjectReference Inside = BSC_Library.Spare()
+	Return Inside && Inside.GetParentCell() == Game.GetPlayer().GetParentCell()
 EndFunction
