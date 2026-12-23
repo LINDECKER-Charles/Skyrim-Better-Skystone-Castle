@@ -24,6 +24,22 @@ public partial class SceneryTests
     [Fact]
     public void A_cup_goes_and_the_bowl_stays_on_its_table() => Assert.Empty(Loosened([Table, Bowl, Cup], Table, Bowl));
 
+    /// The table floats a little, as some of the castle's do: the bowl on it was all that it touched.
+    [Fact]
+    public void A_table_is_not_held_by_its_bowl()
+    {
+        var table = Block(Shelf, "table", new(0, 0, 8), new(100, 100, 70)) with { Position = new(4, 0, 0) };
+        Assert.Empty(Loosened([table, Bowl], table));
+    }
+
+    [Fact]
+    public void Dust_holds_nothing()
+    {
+        var dust = Block(@"meshes\effects\beam.nif", "dust", new(0, 0, 0), new(100, 100, 100)) with { Position = new(5, 0, 0) };
+        var door = Block(Coat, "door", new(40, 40, 50), new(60, 60, 90)) with { Position = new(6, 0, 0) };
+        Assert.Empty(Loosened([dust, door], door));
+    }
+
     /// A copy has another number: it is compared with the piece on its spot.
     [Fact]
     public void A_copy_needs_what_its_original_stood_on() =>
