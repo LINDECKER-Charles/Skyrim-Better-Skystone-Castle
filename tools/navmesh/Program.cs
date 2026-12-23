@@ -56,6 +56,7 @@ static class NavmeshProgram
         var (mod, writer, _) = Generate(gameData, castleFile, ours, plugin, keyFile, others);
         var problems = writer.Problems.ToList();
         problems.AddRange(Clearance(mod, writer.Castle, writer.Rooms, writer.Keys));
+        problems.AddRange(VisitCheck.Run(mod, writer.Castle, writer.Rooms));
         var (was, now) = (Records(SkyrimMod.CreateFromBinary(plugin, Release)), Records(mod));
         problems.AddRange(now.Keys.Except(was.Keys).Select(k => $"{k} is missing"));
         problems.AddRange(was.Keys.Except(now.Keys).Select(k => $"{k} should no longer be there"));

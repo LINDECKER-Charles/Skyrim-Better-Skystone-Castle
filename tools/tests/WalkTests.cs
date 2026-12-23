@@ -1,0 +1,169 @@
+extern alias navmesh;
+using System.Numerics;
+using CastleScenery;
+using CastleWorks;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+using navmesh::CastleNavmesh;
+
+namespace CastleTests;
+
+/// <summary>A guest walks from a bedroom to a stop of the gallery through a load door, then one thing at a time stands in the way.</summary>
+public class WalkTests
+{
+    const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
+    const uint BoxLayer = 49;
+
+    readonly SkyrimMod mod = new(ModKey.FromFileName("BetterSkystoneCastle.esp"), Release), castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
+    readonly CellSubBlock rooms = new() { GroupType = GroupTypeEnum.InteriorCellSubBlock };
+    readonly Cell bedroom, gallery;
+    readonly PlacedObject stop, last;
+    readonly Package tour;
+    uint next = 0x000900;
+
+    public WalkTests()
+    {
+        mod.Cells.Records.Add(new CellBlock { GroupType = GroupTypeEnum.InteriorCellBlock, SubBlocks = { rooms } });
+        (bedroom, gallery) = (Room("BSC_Bedroom"), Room("BSC_CollectionHall"));
+        Join(bedroom, gallery);
+        (stop, last) = (Place(gallery, new(50, 350, 0)), Place(gallery, new(350, 350, 0)));
+        Lead(stop, last);
+        Lead(last, stop);
+
+        var guest = new PlacedNpc(Next(), Release) { Placement = new Placement { Position = new(350, 50, 0) } };
+        bedroom.Persistent.Add(guest);
+        tour = PackageFactory.Patrol(Next(), "BSC_PackTour", stop.FormKey, 150);
+        mod.Packages.Add(tour);
+        var household = new Quest(Next(), Release) { EditorID = "BSC_HouseholdQuest" };
+        var alias = new QuestAlias { ID = 20, Name = "Guest1" };
+        alias.ForcedReference.SetTo(guest);
+        alias.PackageData.Add(tour);
+        household.Aliases.Add(alias);
+        mod.Quests.Add(household);
+    }
+
+    FormKey Next() => new(mod.ModKey, next++);
+
+    Cell Room(string name)
+    {
+        var cell = new Cell(Next(), Release) { EditorID = name, Flags = Cell.Flag.IsInteriorCell };
+        rooms.Cells.Add(cell);
+        return cell;
+    }
+
+    PlacedObject Place(Cell cell, Vector3 at)
+    {
+        var placed = new PlacedObject(Next(), Release) { MajorRecordFlagsRaw = 0x400, Placement = new Placement { Position = new(at.X, at.Y, at.Z) } };
+        cell.Persistent.Add(placed);
+        return placed;
+    }
+
+    static void Lead(PlacedObject from, PlacedObject to)
+    {
+        var link = new LinkedReferences();
+        link.Reference.SetTo(to);
+        from.LinkedReferences.Add(link);
+    }
+
+    /// A square of 400 with its doors on the first triangle, beside x = 0 and y = 0.
+    void Pave(Cell cell, float from = 0, params PlacedObject[] doors)
+    {
+        var shape = new Shape([new(from, 0, 0), new(from + 400, 0, 0), new(from + 400, 400, 0), new(from, 400, 0)], [new(0, 1, 2), new(0, 2, 3)], doors.Select(d => new DoorFace(0, d.FormKey)).ToList());
+        cell.NavigationMeshes.Add(new NavigationMesh(Next(), Release) { Data = DerivedFields.Data(shape, cell.FormKey) });
+    }
+
+    /// Two doors that lead to each other, on the floors of their rooms.
+    void Join(Cell one, Cell other)
+    {
+        var (here, there) = (Place(one, new(200, 0, 0)), Place(other, new(200, 0, 0)));
+        foreach (var (from, to) in new[] { (here, there), (there, here) })
+        {
+            from.TeleportDestination = new TeleportDestination { Position = new(200, 40, 0) };
+            from.TeleportDestination.Door.SetTo(to);
+        }
+        foreach (var (cell, door) in new[] { (one, here), (other, there) })
+        {
+            var old = cell.NavigationMeshes.SelectMany(m => m.Data.DoorTriangles).Select(d => d.Door.FormKey).ToHashSet();
+            cell.NavigationMeshes.Clear();
+            Pave(cell, 0, [.. cell.Persistent.OfType<PlacedObject>().Where(p => old.Contains(p.FormKey)), door]);
+        }
+    }
+
+    IReadOnlyList<string> Problems() => VisitCheck.Run(mod, castle, new RoomReader([castle, mod], new MeshReader(new Dictionary<string, Mesh>())));
+
+    void Finds(string text) => Assert.Contains(Problems(), p => p.Contains(text));
+
+    [Fact]
+    public void A_way_through_a_door_has_no_problem() => Assert.Empty(Problems());
+
+    [Fact]
+    public void A_stop_beside_the_floor()
+    {
+        last.Placement.Position = new P3Float(600, 200, 0);
+        Finds("no way leads there");
+    }
+
+    /// The floors touch, but no triangle of one knows a triangle of the other.
+    [Fact]
+    public void A_stop_on_an_island()
+    {
+        Pave(gallery, 400);
+        last.Placement.Position = new P3Float(600, 200, 0);
+        Finds("no way leads there");
+    }
+
+    [Fact]
+    public void A_door_that_the_floor_does_not_know()
+    {
+        gallery.NavigationMeshes.Clear();
+        Pave(gallery);
+        Finds("no way leads there");
+    }
+
+    [Fact]
+    public void A_guest_who_stands_beside_the_floor()
+    {
+        bedroom.Persistent.OfType<PlacedNpc>().Single().Placement.Position = new P3Float(900, 0, 0);
+        Finds("the guest stands away from the floor");
+    }
+
+    [Theory]
+    [InlineData("BSC_DeepArmory")]
+    [InlineData("BSC_GreatLibrary")]
+    public void A_visit_to_a_private_room(string room)
+    {
+        gallery.EditorID = room;
+        Finds("no guest goes to " + room);
+    }
+
+    [Fact]
+    public void A_way_through_a_private_room()
+    {
+        foreach (var door in new[] { bedroom, gallery }.SelectMany(c => c.Persistent).OfType<PlacedObject>()) door.TeleportDestination = null;
+        var vault = Room("BSC_DeepArmory");
+        Join(bedroom, vault);
+        Join(vault, gallery);
+        Finds("the way there goes through BSC_DeepArmory");
+    }
+
+    /// The boards of a section across the room: the way is open once it is bought, and the package waits for that.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_way_that_boards_close(bool waits)
+    {
+        var owned = new GlobalFloat(Next(), Release) { EditorID = "BSC_OwnsWing" };
+        mod.Globals.Add(owned);
+        var marker = Place(gallery, default);
+        marker.MajorRecordFlagsRaw |= 0x800;
+        Place(gallery, default).VirtualMachineAdapter = Scripts.Attach("BSC_Section", Scripts.Of("Owned", owned.FormKey), Scripts.Of("Shown", marker.FormKey));
+        var boards = Place(gallery, new(200, 200, 0));
+        boards.CollisionLayer = BoxLayer;
+        boards.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(1000, 60, 300) };
+        boards.EnableParent = PluginBuilder.Follow(marker.FormKey, opposite: true);
+        if (waits) tour.Conditions.Add(PackageCondition.GlobalIs(owned.FormKey, 1));
+        Assert.Equal(waits, Problems().Count == 0);
+    }
+}
