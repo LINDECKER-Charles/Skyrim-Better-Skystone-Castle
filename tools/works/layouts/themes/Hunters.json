@@ -214,10 +214,10 @@
         {"key": "hallRugSq2", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24576, 8737, 8192.6], "scale": 1.15},
         {"key": "hallRugSq3", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24031, 8192, 8192.6], "scale": 1.15},
         {"key": "hallRugSq4", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [25121, 8192, 8192.6], "scale": 1.15},
-        {"key": "hallRugSq5", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24276, 6264, 8192.6], "scale": 1.25},
-        {"key": "hallRugSq6", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24876, 6264, 8192.6], "scale": 1.25},
-        {"key": "hallRugSq7", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24276, 5634, 8192.6], "scale": 1.25},
-        {"key": "hallRugSq8", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24876, 5634, 8192.6], "scale": 1.25},
+        {"key": "hallRugSq5", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24276, 6206, 8192.6], "scale": 1.25},
+        {"key": "hallRugSq6", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24876, 6206, 8192.6], "scale": 1.25},
+        {"key": "hallRugSq7", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24276, 5688, 8192.6], "scale": 1.25},
+        {"key": "hallRugSq8", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [24876, 5688, 8192.6], "scale": 1.25},
         {"key": "vipmFur11", "cell": "BSC_VipQuarters", "base": "05C015:Skyrim.esm", "at": [6692, 8757, 43.6], "turn": [0, 0, 90], "scale": 0.6},
         {"key": "vipmFur31", "cell": "BSC_VipQuarters", "base": "05C017:Skyrim.esm", "at": [7056, 8757, 43.6], "turn": [0, 0, 270], "scale": 0.6},
         {"key": "vipmFur21", "cell": "BSC_VipQuarters", "base": "05C016:Skyrim.esm", "at": [7280, 8757, 43.6], "turn": [0, 0, 90], "scale": 0.6},
@@ -265,8 +265,7 @@
       "restyle": [],
       "relight": [
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "#Wings", "to": "059A93:Skyrim.esm"},
-        {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "0F0120:BetterSkystoneCastle.esp"},
-        {"base": "035F62:Skyrim.esm", "zones": "CollectionHall", "to": "0F0121:BetterSkystoneCastle.esp"}
+        {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "0F0120:BetterSkystoneCastle.esp"}
       ],
       "pieces": [],
       "sample": [

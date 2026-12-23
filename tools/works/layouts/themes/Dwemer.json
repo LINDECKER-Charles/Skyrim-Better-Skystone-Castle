@@ -557,7 +557,6 @@
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "SecretCabinet", "to": "0F0147:BetterSkystoneCastle.esp", "radius": 0},
         {"refs": ["AC4CCF:SkystoneCastle.esp", "AC4D39:SkystoneCastle.esp"], "to": "0F0147:BetterSkystoneCastle.esp", "radius": -56},
         {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "0F0124:BetterSkystoneCastle.esp", "radius": 260},
-        {"base": "035F62:Skyrim.esm", "zones": "CollectionHall", "to": "0F0125:BetterSkystoneCastle.esp", "radius": 110},
         {"refs": ["365E26:SkystoneCastle.esp", "365E27:SkystoneCastle.esp", "365E28:SkystoneCastle.esp", "365E29:SkystoneCastle.esp", "365E2A:SkystoneCastle.esp", "365E2B:SkystoneCastle.esp", "365E2C:SkystoneCastle.esp", "365E2D:SkystoneCastle.esp"], "to": "0F0146:BetterSkystoneCastle.esp", "radius": 100},
         {"refs": ["365E25:SkystoneCastle.esp", "B953F4:SkystoneCastle.esp"], "to": "0F0146:BetterSkystoneCastle.esp", "radius": 60},
         {"refs": ["B251A2:SkystoneCastle.esp", "B253D4:SkystoneCastle.esp", "365E73:SkystoneCastle.esp", "365E74:SkystoneCastle.esp"], "to": "0F0146:BetterSkystoneCastle.esp", "radius": 0},
