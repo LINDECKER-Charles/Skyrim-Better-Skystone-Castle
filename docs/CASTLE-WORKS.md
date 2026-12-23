@@ -58,7 +58,7 @@ room, so that the three cannot be mistaken for one another.
 
 | Theme | Signature in the nave | Its thirty elements |
 |---|---|---|
-| Hall of the Dragon Hunters | The bones of a dragon hang on chains under the vault | 123,500 gold |
+| Hall of the Dragon Hunters | Carved posts, plank walls and a long hearth, as in Jorrvaskr | 120,500 gold |
 | Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 122,000 gold |
 | Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 123,500 gold |
 
