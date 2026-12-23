@@ -40,11 +40,12 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         foreach (var part in recipe.Parts.Where(p => p.Glass != null))
         {
             part.Glass.Check(file);
-            if (part.Glass.Texture == null || part.Glass.Normals == null) throw new InvalidOperationException($"{file}: the glass of a part needs a \"texture\" and its \"normals\": {part.Mesh}");
+            if (part.Glass.Texture == null) throw new InvalidOperationException($"{file}: the glass of a part needs a \"texture\": {part.Mesh}");
             if (part.Skins != null || part.Within != null || part.Detail < 1 || part.Mannequin) throw new InvalidOperationException($"{file}: a part of glass is whole, and wears nothing else: {part.Mesh}");
         }
         if (recipe.Collision?.Any(b => !IsBox(b)) == true)
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
+        if (recipe.Flats.FirstOrDefault(f => f.Glass?.Edge != null) != null) throw new InvalidOperationException($"{file}: a flat has no \"edge\": only a part does");
         foreach (var flat in recipe.Flats) flat.Check(file);
         foreach (var glow in recipe.Glows) glow.Check(file);
         foreach (var import in recipe.Imports) import.Check(file);

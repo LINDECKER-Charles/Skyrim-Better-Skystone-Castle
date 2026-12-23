@@ -19,7 +19,7 @@ sealed partial class MeshWriter
     /// Collision layers: what stops everything, and what only the crosshair meets, like the flowers of the game.
     const byte Static = 1, NonCollidable = 15;
     /// Flags of the shaders, as the game names them.
-    const uint Specular = 1, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
+    const uint Specular = 1, VertexAlpha = 1 << 3, ReceiveShadows = 1 << 8, CastShadows = 1 << 9, ZBufferTest = 1u << 31;
     const uint EnvironmentMapping = 1 << 7, OwnEmit = 1 << 22, RemappableTextures = 1 << 25;
     const uint ZBufferWrite = 1, DoubleSided = 1 << 4, VertexColours = 1 << 5, EnvMapLightFade = 1 << 15;
     /// The texture repeats both ways.
@@ -271,28 +271,99 @@ sealed partial class MeshWriter
     void AddGlass(NifFile nif, Part part, Matrix4x4 place)
     {
         using var source = new NifFile(new vectoruchar(files.Read(part.File)));
-        var (corners, normals, uvs, faces) = (new vectorVector3(), new vectorVector3(), new vectorVector2(), new vectorTriangle());
-        foreach (var shape in source.GetShapes().Where(s => MeshReader.IsShown(source, s) && source.GetShader(s) != null && Assembly.Keeps(part, s.name?.get() ?? "")))
+        var shapes = source.GetShapes().Where(s => MeshReader.IsShown(source, s) && source.GetShader(s) != null && Assembly.Keeps(part, s.name?.get() ?? ""))
+            .Select(s => (Normals: source.GetTexturePathByIndex(s, 1), Corners: CornersOf(source, s, part))).ToList();
+        var main = shapes.MaxBy(s => Area(s.Corners));
+        // One relief for all of it: what comes from another shape, the pages of a book, only sees a small patch of it.
+        const float Patch = 0.1f;
+        IReadOnlyList<Corner> all = shapes.SelectMany(s => part.Glass.Normals != null || s == main ? s.Corners : s.Corners.Select(c => c with { Uv = c.Uv * Patch })).ToList();
+        if (part.Glass.Edge is { } edge) all = Rimmed(all, part.Glass.Rim, part.Glass.Opacity / edge);
+
+        var (corners, normals, uvs, colours, faces, known) = (new vectorVector3(), new vectorVector3(), new vectorVector2(), new vectorColor4(), new vectorTriangle(), new Dictionary<Corner, int>());
+        var numbers = all.Select(c =>
         {
-            var (inModel, start) = (MeshReader.Place(source, shape), corners.Count);
-            var (points, directions, pictures, triangles) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape), new vectorTriangle());
-            if (directions is not { Count: > 0 } || pictures.Count == 0) throw new InvalidOperationException($"{part.Mesh}: {shape.name.get()} has no normals or no picture, it cannot be glass");
-            if (start + points.Count > MostOfEach) throw new InvalidOperationException($"{part.Mesh} is too large to be one shape");
-            foreach (var point in points) corners.Add(Moved(inModel.ApplyTransform(point), place));
-            foreach (var direction in directions) normals.Add(Turned(inModel.ApplyTransformToDir(direction), place));
-            foreach (var uv in pictures) uvs.Add(uv);
-            shape.GetTriangles(triangles);
-            foreach (var f in triangles) faces.Add(new Triangle((ushort)(start + f.p1), (ushort)(start + f.p2), (ushort)(start + f.p3)));
-        }
+            if (known.TryGetValue(c, out int number)) return number;
+            corners.Add(Moved(Of(c.At), place));
+            normals.Add(Turned(Of(c.Normal), place));
+            uvs.Add(new nifly.Vector2(c.Uv.X, c.Uv.Y));
+            colours.Add(new Color4(c.Colour.X, c.Colour.Y, c.Colour.Z, c.Colour.W));
+            return known[c] = known.Count;
+        }).ToList();
+        if (known.Count > MostOfEach) throw new InvalidOperationException($"{part.Mesh} is too large to be one shape");
+        for (int i = 0; i < numbers.Count; i += 3) faces.Add(new Triangle((ushort)numbers[i], (ushort)numbers[i + 1], (ushort)numbers[i + 2]));
         var made = nif.CreateShapeFromData($"Glass {nif.GetShapes().Count}", corners, faces, uvs, normals);
         if (nif.GetParentNode(made) == null) nif.SetParentNode(made, nif.GetRootNode());
         made.UpdateBounds();
         var shader = LightPlainly(nif, made, doubleSided: false);
         nif.SetTextureSlot(made, Texture(TexturePath.Of(part.Glass.Texture)), 0);
-        nif.SetTextureSlot(made, Texture(TexturePath.Of(part.Glass.Normals)), 1);
+        nif.SetTextureSlot(made, part.Glass.Normals == null ? main.Normals : Texture(TexturePath.Of(part.Glass.Normals)), 1);
         MakeGlass(nif, made, shader, part.Glass);
+        if (part.Glass.Edge is { } strongest)
+        {
+            nif.SetColorsForShape(made, colours);
+            shader.alpha = strongest;
+            shader.shaderFlags1 |= Specular | VertexAlpha;
+            shader.shaderFlags2 |= VertexColours;
+        }
         SetAlpha(nif, made, Blended, 0);
         nif.CalcTangentsForShape(made);
+    }
+
+    static IReadOnlyList<Corner> CornersOf(NifFile source, NiShape shape, Part part)
+    {
+        var inModel = MeshReader.Place(source, shape);
+        var (points, directions, pictures, triangles) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape), new vectorTriangle());
+        if (directions is not { Count: > 0 } || pictures.Count == 0) throw new InvalidOperationException($"{part.Mesh}: {shape.name.get()} has no normals or no picture, it cannot be glass");
+        shape.GetTriangles(triangles);
+        return triangles.SelectMany(t => new[] { t.p1, t.p2, t.p3 }).Select(i =>
+        {
+            var (at, normal) = (inModel.ApplyTransform(points[i]), inModel.ApplyTransformToDir(directions[i]));
+            return new Corner(new(at.x, at.y, at.z), new(normal.x, normal.y, normal.z), new(pictures[i].u, pictures[i].v), System.Numerics.Vector4.One);
+        }).ToList();
+    }
+
+    static float Area(IReadOnlyList<Corner> triangles) => Enumerable.Range(0, triangles.Count / 3).Sum(i => Vector3.Cross(triangles[3 * i + 1].At - triangles[3 * i].At, triangles[3 * i + 2].At - triangles[3 * i].At).Length());
+
+    /// <summary>Whole along the edges of its box, fainter on its faces: what tells a block of glass from a white card.</summary>
+    /// <param name="face">Share of the opacity that is left on a face, away from its edges.</param>
+    static IReadOnlyList<Corner> Rimmed(IReadOnlyList<Corner> triangles, float rim, float face)
+    {
+        const float Unseen = 0.15f;
+        var (low, high) = Solid.Bounds(triangles.Select(c => c.At));
+        // A thin side keeps a face between its two edges.
+        var width = Vector3.Min(new(rim), (high - low) / 3);
+        var limits = Enumerable.Range(0, 3).SelectMany(a => new[] { (Axis: a, At: low[a] + width[a]), (Axis: a, At: high[a] - width[a]) }).ToList();
+        return Enumerable.Range(0, triangles.Count / 3).SelectMany(i => Cut([triangles[3 * i], triangles[3 * i + 1], triangles[3 * i + 2]])).Select(c => c with { Colour = new(1, 1, 1, Seen(c.At)) }).ToList();
+
+        // How far from each pair of sides, 0 on it and 1 inside. On a face one of them is 0; on an edge, two are.
+        float Seen(Vector3 at)
+        {
+            var inside = Enumerable.Range(0, 3).Select(a => Math.Clamp(MathF.Min(at[a] - low[a], high[a] - at[a]) / width[a], 0, 1)).Order().ToArray();
+            return float.Lerp(1, face, inside[1]);
+        }
+
+        // Only where the game, which blends the three corners, would show something else: a model that is finely cut already stays as it is.
+        IEnumerable<Corner> Cut(IReadOnlyList<Corner> triangle)
+        {
+            if (Wrong(triangle) <= Unseen) return triangle;
+            var pieces = limits.Select(l => Clipper.Split(triangle, l.Axis, l.At)).Where(p => p.Count > 3).MinBy(p => p.Chunk(3).Sum(t => Wrong(t)) + p.Count / 3 * Unseen);
+            return pieces == null ? triangle : pieces.Chunk(3).SelectMany(Cut);
+        }
+
+        float Wrong(IReadOnlyList<Corner> triangle)
+        {
+            const int Steps = 6;
+            var seen = triangle.Select(c => Seen(c.At)).ToArray();
+            float worst = 0;
+            for (int i = 0; i <= Steps; i++)
+                for (int k = 0; k <= Steps - i; k++)
+                {
+                    var (a, b) = ((float)i / Steps, (float)k / Steps);
+                    float c = 1 - a - b;
+                    worst = MathF.Max(worst, MathF.Abs(Seen(triangle[0].At * a + triangle[1].At * b + triangle[2].At * c) - (seen[0] * a + seen[1] * b + seen[2] * c)));
+                }
+            return worst;
+        }
     }
 
     static BSLightingShaderProperty LightPlainly(NifFile nif, NiShape shape, bool doubleSided)
