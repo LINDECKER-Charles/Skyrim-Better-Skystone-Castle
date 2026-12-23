@@ -1,0 +1,45 @@
+FormKey: 031A6A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_weaponsbarrel
+ObjectBounds:
+  First: -21, -26, -1
+  Second: 26, 24, 123
+Model:
+  File: lazz\loliceptresource\barrel\weaponsbarrel.nif
+  AlternateTextures:
+  - Name: Barrel01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: IronHammer01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: IronSword01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: IronAxe01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SteelAxe01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DweMace01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: EbonySword01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: ElvenAxe01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: OrcSword01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: DaedricHammer01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: GlassSword01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: GlassSword02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+MaxAngle: 90
+Unused: 0x000000

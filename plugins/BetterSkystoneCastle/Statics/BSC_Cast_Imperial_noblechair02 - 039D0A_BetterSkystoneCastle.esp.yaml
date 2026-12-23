@@ -1,0 +1,15 @@
+FormKey: 039D0A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_noblechair02
+ObjectBounds:
+  First: -30, -33, -1
+  Second: 30, 27, 75
+Model:
+  File: furniture\noble\noblechair02.nif
+  AlternateTextures:
+  - Name: NobleChair02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: NobleChair02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,44 @@
+FormKey: 022660:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawGlassSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 07C260:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Glass Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawglass.nif
+  AlternateTextures:
+  - Name: DragonClawGlass:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DragonClawGlass:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DragonClawGlass:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DragonClawGlass:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DragonClawGlass:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

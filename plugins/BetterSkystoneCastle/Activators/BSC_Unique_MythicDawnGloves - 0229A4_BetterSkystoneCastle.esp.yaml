@@ -1,0 +1,28 @@
+FormKey: 0229A4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B145B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -4, 59
+  Second: 33, 12, 81
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Gloves
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdgloves.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

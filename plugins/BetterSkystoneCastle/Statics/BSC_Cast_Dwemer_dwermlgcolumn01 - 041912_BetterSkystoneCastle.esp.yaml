@@ -1,0 +1,24 @@
+FormKey: 041912:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwermlgcolumn01
+ObjectBounds:
+  First: -132, -127, -33
+  Second: 132, 127, 961
+Model:
+  File: dungeons\dwemer\lgrooms\dwermlgcolumn01.nif
+  AlternateTextures:
+  - Name: DweRmLgColumn01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweRmLgColumn01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweRmLgColumn01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweRmLgColumn01:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweRmLgColumn01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,32 @@
+FormKey: 02267C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DrainheartSwordSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F71DD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 12, 73, 3
+Name:
+  TargetLanguage: English
+  Value: Drainheart Sword
+Model:
+  File: bsc\uniques\arms\draugrsword.nif
+  AlternateTextures:
+  - Name: 1stPersonNordHeroSword:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

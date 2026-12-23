@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialChandeliers
 Description:
   TargetLanguage: English
   Value: >-
-    Iron-ring chandeliers of the Empire in every room but the nave and the Collection Hall.
+    The iron rings with candles that light the palace, the college and the keep of Solitude.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Imperial chandeliers
+  Value: Iron chandeliers of Solitude
 INAM: 0x00000000
 Flags:
 - MessageBox

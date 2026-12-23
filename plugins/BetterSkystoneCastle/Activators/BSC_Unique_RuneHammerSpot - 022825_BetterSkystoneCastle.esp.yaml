@@ -1,0 +1,38 @@
+FormKey: 022825:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RuneHammerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 011BAD:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -53, -4
+  Second: 16, 41, 4
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Rune Hammer
+Model:
+  File: dlc01\weapons\hunterhammer\1stpersonmagichunterhammer.nif
+  AlternateTextures:
+  - Name: Object07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Object08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: 1stPersonDawnguardHammer:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

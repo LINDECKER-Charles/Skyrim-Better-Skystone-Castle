@@ -1,0 +1,28 @@
+FormKey: 0224DC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HeadsmansAxe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0BE25E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -19, -40, -3
+  Second: 12, 106, 3
+Name:
+  TargetLanguage: English
+  Value: Headsman's Axe
+Model:
+  File: bsc\uniques\arms\executioneraxe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

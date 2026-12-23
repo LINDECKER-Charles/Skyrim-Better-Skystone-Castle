@@ -1,0 +1,32 @@
+FormKey: 022752:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_FirinielsEndSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 017059:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -58, -3
+  Second: 10, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Firiniel's End
+Model:
+  File: weapons\elven\elvenbowskinned.nif
+  AlternateTextures:
+  - Name: ElvenBowSkinned:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

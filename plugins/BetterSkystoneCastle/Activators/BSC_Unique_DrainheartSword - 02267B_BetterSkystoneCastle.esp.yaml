@@ -1,0 +1,28 @@
+FormKey: 02267B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DrainheartSword
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F71DD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 12, 73, 3
+Name:
+  TargetLanguage: English
+  Value: Drainheart Sword
+Model:
+  File: weapons\draugr\draugrmagicsword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

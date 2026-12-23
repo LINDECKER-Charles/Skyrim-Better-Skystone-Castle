@@ -1,0 +1,12 @@
+FormKey: 039D0C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_hangingfrostmirriam01
+ObjectBounds:
+  First: -21, -21, -49
+  Second: 21, 15, 9
+Model:
+  File: plants\hangingfrostmirriam01.nif
+  AlternateTextures:
+  - Name: HangingFrostMirriam01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

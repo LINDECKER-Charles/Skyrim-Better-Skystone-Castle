@@ -1,0 +1,12 @@
+FormKey: 039D3A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_barrel02
+ObjectBounds:
+  First: -28, -28, 0
+  Second: 28, 28, 80
+Model:
+  File: clutter\barrel02.nif
+  AlternateTextures:
+  - Name: Barrel02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

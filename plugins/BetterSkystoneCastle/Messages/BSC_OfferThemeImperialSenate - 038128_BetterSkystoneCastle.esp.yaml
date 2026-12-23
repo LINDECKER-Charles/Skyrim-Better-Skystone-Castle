@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialSenate
 Description:
   TargetLanguage: English
   Value: >-
-    Tall white banners of the Senate in the pillars of the VIP Quarters.
+    Carved benches, side tables, bookcases and cabinets of dark wood.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Senator's suite
+  Value: Benches and cabinets of the court
 INAM: 0x00000000
 Flags:
 - MessageBox

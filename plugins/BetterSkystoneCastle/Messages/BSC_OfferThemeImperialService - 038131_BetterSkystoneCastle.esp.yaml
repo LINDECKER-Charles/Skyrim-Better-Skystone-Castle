@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialService
 Description:
   TargetLanguage: English
   Value: >-
-    Gold plates and goblets, bread and fruit on every table but those of the library.
+    Plates, cups and jugs on the tables of the castle.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Gilded service
+  Value: Tableware of the court
 INAM: 0x00000000
 Flags:
 - MessageBox

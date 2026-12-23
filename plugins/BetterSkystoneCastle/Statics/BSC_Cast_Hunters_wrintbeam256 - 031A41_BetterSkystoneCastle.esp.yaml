@@ -1,0 +1,12 @@
+FormKey: 031A41:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintbeam256
+ObjectBounds:
+  First: -120, -11, 241
+  Second: 121, 12, 256
+Model:
+  File: architecture\whiterun\wrinteriors\wrintbeam256.nif
+  AlternateTextures:
+  - Name: WRIntBeam256:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

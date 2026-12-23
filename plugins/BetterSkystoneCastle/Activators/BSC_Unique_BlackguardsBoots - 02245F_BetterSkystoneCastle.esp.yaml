@@ -1,0 +1,28 @@
+FormKey: 02245F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackguardsBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02AD34:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -2
+  Second: 21, 10, 30
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Boots
+Model:
+  File: bsc\uniques\worn\thievesguildbootsvariant.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

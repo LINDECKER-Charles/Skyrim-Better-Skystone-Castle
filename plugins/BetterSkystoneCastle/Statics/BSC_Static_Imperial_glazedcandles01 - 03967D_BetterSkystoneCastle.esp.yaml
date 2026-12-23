@@ -1,0 +1,8 @@
+FormKey: 03967D:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_glazedcandles01
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 12
+Model:
+  File: clutter\glazedcandles01.nif
+Unused: 0x000000

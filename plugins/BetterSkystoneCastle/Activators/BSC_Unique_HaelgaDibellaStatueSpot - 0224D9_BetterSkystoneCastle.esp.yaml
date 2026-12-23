@@ -1,0 +1,35 @@
+FormKey: 0224D9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HaelgaDibellaStatueSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A5:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -9, -1
+  Second: 10, 12, 73
+Name:
+  TargetLanguage: English
+  Value: Haelga's Statue of Dibella
+Model:
+  File: clutter\statues\tg01dibellastatue.nif
+  AlternateTextures:
+  - Name: TG01DibellaStatue:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TG01DibellaStatue:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

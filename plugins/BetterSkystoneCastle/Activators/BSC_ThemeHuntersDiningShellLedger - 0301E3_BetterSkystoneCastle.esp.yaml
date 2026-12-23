@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Carved oak and slate
+  Value: Great hall of the Skaal
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

@@ -1,0 +1,28 @@
+FormKey: 022781:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AncientFalmerGauntlets
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00C817:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -8, 59
+  Second: 34, 12, 93
+Name:
+  TargetLanguage: English
+  Value: Ancient Falmer Gauntlets
+Model:
+  File: bsc\uniques\worn\ivorygauntletsivory.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

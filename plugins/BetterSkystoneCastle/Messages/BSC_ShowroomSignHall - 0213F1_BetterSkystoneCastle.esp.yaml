@@ -2,9 +2,9 @@ FormKey: 0213F1:BetterSkystoneCastle.esp
 EditorID: BSC_ShowroomSignHall
 Description:
   TargetLanguage: English
-  Value: 'Before you: the great pieces of the theme and what dresses the great hall. Everything shown as glass is still for sale.'
+  Value: 'On both sides of the hearth, the great pieces of the hall. Along the wall on your left, what hangs: draperies, trophies, paintings and banners. On this island, carpets, statues, gardens and towers. What shows as glass is still for sale: consult its ledger.'
 Name:
   TargetLanguage: English
-  Value: Stands 1 to 7
+  Value: Great hall, walls and carpets
 INAM: 0x00000000
 DisplayTime: 2

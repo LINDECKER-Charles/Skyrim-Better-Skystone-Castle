@@ -1,0 +1,32 @@
+FormKey: 022811:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BloodstoneChaliceSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0227FD:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -14, -14, -1
+  Second: 15, 14, 23
+Name:
+  TargetLanguage: English
+  Value: Bloodstone Chalice
+Model:
+  File: dlc01\clutter\dlc01chalice.nif
+  AlternateTextures:
+  - Name: Chalice01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

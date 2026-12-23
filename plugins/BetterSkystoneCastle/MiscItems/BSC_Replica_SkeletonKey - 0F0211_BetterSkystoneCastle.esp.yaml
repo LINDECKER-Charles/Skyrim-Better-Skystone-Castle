@@ -1,0 +1,16 @@
+FormKey: 0F0211:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_SkeletonKey
+Version2: 10
+ObjectBounds:
+  First: -2, -2, -8
+  Second: 2, 2, 8
+Name:
+  TargetLanguage: English
+  Value: Replica of the Skeleton Key
+Model:
+  File: Clutter\SkeletonKey\SkeletonKey.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 20
+Weight: 0.5

@@ -1,0 +1,32 @@
+FormKey: 022821:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RuneAxeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01668C:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -13, -2
+  Second: 12, 34, 2
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Rune Axe
+Model:
+  File: bsc\uniques\arms\hunteraxemagichunteraxe.nif
+  AlternateTextures:
+  - Name: HunterAxe:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

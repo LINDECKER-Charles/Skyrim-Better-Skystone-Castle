@@ -1,0 +1,28 @@
+FormKey: 02266F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawRuby
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04B56C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Ruby Dragon Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawruby.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

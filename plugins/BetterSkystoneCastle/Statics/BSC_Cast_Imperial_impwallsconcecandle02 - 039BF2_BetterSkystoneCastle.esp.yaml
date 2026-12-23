@@ -1,0 +1,15 @@
+FormKey: 039BF2:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_impwallsconcecandle02
+ObjectBounds:
+  First: -14, -6, -24
+  Second: 1, 6, 20
+Model:
+  File: clutter\imperial\impwallsconcecandle02.nif
+  AlternateTextures:
+  - Name: ImpWallSconceCandle02:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ImpWallSconceCandle02:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

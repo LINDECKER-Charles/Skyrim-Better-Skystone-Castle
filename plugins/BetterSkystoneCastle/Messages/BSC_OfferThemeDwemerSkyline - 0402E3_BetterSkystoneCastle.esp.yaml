@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerSkyline
 Description:
   TargetLanguage: English
   Value: >-
-    Domes and spires of verdigris on the towers, and beacons on the walls and along the road.
+    Domed roofs of a Dwemer city on four towers of the castle, and three columns with a lantern on top.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Domes of the Deep Elves
+  Value: Roofs of the Deep Elves
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,9 +1,0 @@
-FormKey: 000B9B:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_SkyKnownFalkreath
-ObjectBounds:
-  First: -467, -554, 1
-  Second: 305, -128, 3
-Model:
-  File: BSC\Sky\SkyKnownFalkreath.nif
-MaxAngle: 90
-Unused: 0x000000

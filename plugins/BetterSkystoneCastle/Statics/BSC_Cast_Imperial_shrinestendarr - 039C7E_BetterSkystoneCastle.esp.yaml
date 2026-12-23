@@ -1,0 +1,12 @@
+FormKey: 039C7E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_shrinestendarr
+ObjectBounds:
+  First: -17, -17, 54
+  Second: 16, 16, 87
+Model:
+  File: clutter\shrines\shrinestendarr.nif
+  AlternateTextures:
+  - Name: ShrineStendarr:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

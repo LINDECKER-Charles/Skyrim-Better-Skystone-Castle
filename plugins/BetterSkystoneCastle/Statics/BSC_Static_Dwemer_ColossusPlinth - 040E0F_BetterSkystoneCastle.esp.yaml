@@ -1,8 +1,0 @@
-FormKey: 040E0F:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_ColossusPlinth
-ObjectBounds:
-  First: -155, -155, 0
-  Second: 155, 155, 166
-Model:
-  File: BSC\Dwemer\ColossusPlinth.nif
-Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 031A1D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_candlehornwall01
+ObjectBounds:
+  First: -5, -29, -29
+  Second: 5, 29, 10
+Model:
+  File: clutter\candles\candlehornwall01.nif
+  AlternateTextures:
+  - Name: CandleHornWall01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

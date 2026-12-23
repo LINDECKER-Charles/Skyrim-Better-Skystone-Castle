@@ -1,0 +1,8 @@
+FormKey: 03142C:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_hangingpheasant01
+ObjectBounds:
+  First: -27, -17, -58
+  Second: -11, 0, 7
+Model:
+  File: clutter\deadanimals\hangingpheasant01.nif
+Unused: 0x000000

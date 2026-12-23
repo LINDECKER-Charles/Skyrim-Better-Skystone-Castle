@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerUnderShell
 Description:
   TargetLanguage: English
   Value: >-
-    Every room of the Underkeep in the dark stone and brass of Blackreach.
+    Carved walls, columns, stone tables and shelves in the war room, beaded pillars and stone footings in the dormitory and the lounge.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Deep
+  Value: Stone of the Underkeep
 INAM: 0x00000000
 Flags:
 - MessageBox

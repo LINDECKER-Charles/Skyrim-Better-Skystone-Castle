@@ -5,20 +5,5 @@ ObjectBounds:
   Second: 117, 28, 117
 Model:
   File: _BYOH\Architecture\BYOHHouse\BYOHBYOHTrophyPedistal01.nif
-  AlternateTextures:
-  - Name: BYOHBYOHTrophyPedistal01:10
-    NewTexture: 021A10:BetterSkystoneCastle.esp
-  - Name: BYOHBYOHTrophyPedistal01:15
-    NewTexture: 021A10:BetterSkystoneCastle.esp
-    Index: 1
-  - Name: BYOHBYOHTrophyPedistal01:26
-    NewTexture: 021A11:BetterSkystoneCastle.esp
-    Index: 2
-  - Name: BYOHBYOHTrophyPedistal01:33
-    NewTexture: 021A12:BetterSkystoneCastle.esp
-    Index: 3
-  - Name: BYOHBYOHTrophyPedistal01:34
-    NewTexture: 021A13:BetterSkystoneCastle.esp
-    Index: 4
 MaxAngle: 90
 Unused: 0x000000

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialGallery
 Description:
   TargetLanguage: English
   Value: >-
-    The castle's own paintings, back on its walls.
+    Paintings on the walls, and the lutes, flutes and drums of the Bards College.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Gallery of Cyrodiil
+  Value: Paintings and music
 INAM: 0x00000000
 Flags:
 - MessageBox

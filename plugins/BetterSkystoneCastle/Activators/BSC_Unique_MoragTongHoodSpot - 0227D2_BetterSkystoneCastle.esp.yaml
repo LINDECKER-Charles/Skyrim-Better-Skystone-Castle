@@ -1,0 +1,32 @@
+FormKey: 0227D2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MoragTongHoodSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0292AE:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -13, 100
+  Second: 12, 11, 136
+Name:
+  TargetLanguage: English
+  Value: Morag Tong Hood
+Model:
+  File: bsc\uniques\worn\chitinlighthelmet.nif
+  AlternateTextures:
+  - Name: ChitinHelmet_1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

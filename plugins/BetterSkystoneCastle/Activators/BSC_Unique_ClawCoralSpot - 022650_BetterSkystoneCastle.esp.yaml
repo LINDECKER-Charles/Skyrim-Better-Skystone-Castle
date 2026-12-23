@@ -1,0 +1,41 @@
+FormKey: 022650:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawCoralSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B634C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Coral Dragon Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawcoral01.nif
+  AlternateTextures:
+  - Name: RuinsDragonClawCoral01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: RuinsDragonClawCoral01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: RuinsDragonClawCoral01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: RuinsDragonClawCoral01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

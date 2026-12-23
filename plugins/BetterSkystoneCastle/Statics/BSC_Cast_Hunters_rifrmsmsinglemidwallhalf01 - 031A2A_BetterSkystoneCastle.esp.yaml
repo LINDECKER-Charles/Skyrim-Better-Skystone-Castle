@@ -1,0 +1,27 @@
+FormKey: 031A2A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_rifrmsmsinglemidwallhalf01
+ObjectBounds:
+  First: -128, 0, -4
+  Second: 128, 115, 438
+Model:
+  File: architecture\riften\interior\smallroomsingle\rifrmsmsinglemidwallhalf01.nif
+  AlternateTextures:
+  - Name: RifRmSmSingleMidWallHalf01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: RifRmSmSingleMidWallHalf01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: RifRmSmSingleMidWallHalf01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: RifRmSmSingleMidWallHalf01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: RifRmSmSingleMidWallHalf01:12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: RifRmSmSingleMidWallHalf01:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

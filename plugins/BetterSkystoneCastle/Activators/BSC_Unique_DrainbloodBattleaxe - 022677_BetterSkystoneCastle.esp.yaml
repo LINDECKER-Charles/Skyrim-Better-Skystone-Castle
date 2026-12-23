@@ -1,0 +1,28 @@
+FormKey: 022677:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DrainbloodBattleaxe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F82FA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -19, -50, -3
+  Second: 22, 46, 3
+Name:
+  TargetLanguage: English
+  Value: Drainblood Battleaxe
+Model:
+  File: weapons\draugr\draugrmagicbattleaxe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

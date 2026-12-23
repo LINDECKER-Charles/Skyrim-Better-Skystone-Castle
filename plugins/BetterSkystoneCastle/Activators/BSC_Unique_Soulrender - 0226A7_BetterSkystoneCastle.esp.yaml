@@ -1,0 +1,28 @@
+FormKey: 0226A7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Soulrender
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 036689:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -9, -6
+  Second: 22, 63, 6
+Name:
+  TargetLanguage: English
+  Value: Soulrender
+Model:
+  File: bsc\uniques\arms\scimitar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

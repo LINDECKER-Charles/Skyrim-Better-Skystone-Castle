@@ -1,0 +1,12 @@
+FormKey: 039D45:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_nobleshelf02
+ObjectBounds:
+  First: -42, -11, -1
+  Second: 42, 19, 202
+Model:
+  File: furniture\noble\nobleshelf02.nif
+  AlternateTextures:
+  - Name: NobleShelf02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

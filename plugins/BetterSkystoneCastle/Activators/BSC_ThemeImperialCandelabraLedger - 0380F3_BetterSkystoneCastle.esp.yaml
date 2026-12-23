@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Suns and candelabra
+  Value: Standing candelabra
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

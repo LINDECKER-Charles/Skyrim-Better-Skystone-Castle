@@ -1,0 +1,35 @@
+FormKey: 022470:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CicerosClothesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06492C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -18, 7
+  Second: 31, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Cicero's Clothes
+Model:
+  File: bsc\uniques\worn\jesterm.nif
+  AlternateTextures:
+  - Name: JesterBody 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ManakinHead 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

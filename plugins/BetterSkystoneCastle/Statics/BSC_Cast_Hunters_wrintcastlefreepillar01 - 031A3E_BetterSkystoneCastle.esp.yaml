@@ -1,0 +1,15 @@
+FormKey: 031A3E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintcastlefreepillar01
+ObjectBounds:
+  First: -36, -37, -32
+  Second: 35, 37, 515
+Model:
+  File: architecture\whiterun\wrinteriors\wrcastle\wrintcastlefreepillar01.nif
+  AlternateTextures:
+  - Name: WRIntCastleFreePillar01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntCastleFreePillar01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

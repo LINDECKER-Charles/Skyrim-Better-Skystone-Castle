@@ -1,0 +1,12 @@
+FormKey: 0319BA:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_hanginganimalsring02
+ObjectBounds:
+  First: -20, -19, 0
+  Second: 20, 19, 50
+Model:
+  File: clutter\deadanimals\hanginganimalsring02.nif
+  AlternateTextures:
+  - Name: HangingAnimalsRing02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

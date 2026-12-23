@@ -1,8 +1,0 @@
-FormKey: 040454:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_GearWall
-ObjectBounds:
-  First: -512, -58, -512
-  Second: 512, 0, 512
-Model:
-  File: BSC\Dwemer\GearWall.nif
-Unused: 0x000000

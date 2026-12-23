@@ -1,8 +1,0 @@
-FormKey: 03869C:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_HearthGarden
-ObjectBounds:
-  First: -250, -152, -10
-  Second: 262, 161, 173
-Model:
-  File: BSC\Imperial\HearthGarden.nif
-Unused: 0x000000

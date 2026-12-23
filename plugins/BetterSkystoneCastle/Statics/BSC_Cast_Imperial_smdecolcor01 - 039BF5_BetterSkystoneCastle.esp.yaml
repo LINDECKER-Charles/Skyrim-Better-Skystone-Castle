@@ -1,0 +1,15 @@
+FormKey: 039BF5:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_smdecolcor01
+ObjectBounds:
+  First: -17, -17, 0
+  Second: 17, 16, 272
+Model:
+  File: architecture\solitude\interiors\smdecolcor01.nif
+  AlternateTextures:
+  - Name: SMdEColCor01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SMdEColCor01:12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

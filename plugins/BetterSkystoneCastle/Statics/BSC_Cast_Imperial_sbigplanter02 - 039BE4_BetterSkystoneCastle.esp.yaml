@@ -1,0 +1,21 @@
+FormKey: 039BE4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_sbigplanter02
+ObjectBounds:
+  First: -44, -44, 0
+  Second: 44, 44, 97
+Model:
+  File: architecture\solitude\clutter\sbigplanter02.nif
+  AlternateTextures:
+  - Name: SBigPlanter02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SBigPlanter02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SBigPlanter02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SBigPlanter02:22
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

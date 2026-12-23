@@ -1,0 +1,35 @@
+FormKey: 02242C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShieldOfSolitudeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A2:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -23, -6
+  Second: 23, 23, 3
+Name:
+  TargetLanguage: English
+  Value: Shield of Solitude
+Model:
+  File: armor\stormcloaks\shield3rd.nif
+  AlternateTextures:
+  - Name: Symbol
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Shield01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

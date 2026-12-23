@@ -1,0 +1,42 @@
+FormKey: 022880:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Dragonstone
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022876:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022876:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Dragonstone
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Dragonstone
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -22, 0
+  Second: 30, 31, 4
+Name:
+  TargetLanguage: English
+  Value: Dragonstone
+Model:
+  File: clutter\dragonmap\dragontablet01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

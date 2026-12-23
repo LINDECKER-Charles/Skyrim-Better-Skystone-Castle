@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallBanners
 Description:
   TargetLanguage: English
   Value: >-
-    Banners of the Deep Elves on the walls of the great hall.
+    Woven cloths of Markarth on the walls of the entrance and of the stairs behind the throne room.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass banners of the great hall
+  Value: Cloths of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,28 @@
+FormKey: 022494:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ArmorOfTheOldGods
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0EAFD0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -19, 11
+  Second: 30, 16, 132
+Name:
+  TargetLanguage: English
+  Value: Armor of the Old Gods
+Model:
+  File: bsc\uniques\worn\forswornarmor.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

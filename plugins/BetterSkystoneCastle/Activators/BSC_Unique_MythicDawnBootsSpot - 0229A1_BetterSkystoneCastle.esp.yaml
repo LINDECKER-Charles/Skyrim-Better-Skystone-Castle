@@ -1,0 +1,35 @@
+FormKey: 0229A1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B1460:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -11, -1
+  Second: 20, 9, 13
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Boots
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdshoes.nif
+  AlternateTextures:
+  - Name: FootMale_Big 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Mythic_Dawn_Outfit_foot 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

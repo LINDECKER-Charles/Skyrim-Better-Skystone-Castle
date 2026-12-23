@@ -1,0 +1,15 @@
+FormKey: 04185A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_rug12
+ObjectBounds:
+  First: -34, -78, -1
+  Second: 34, 77, 2
+Model:
+  File: clutter\common\rug12.nif
+  AlternateTextures:
+  - Name: Rug12:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Rug12:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,32 @@
+FormKey: 0223C0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleBladeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022398:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -12, -3
+  Second: 6, 71, 3
+Name:
+  TargetLanguage: English
+  Value: Nightingale Blade
+Model:
+  File: bsc\uniques\arms\nightingalesword.nif
+  AlternateTextures:
+  - Name: NightingaleSword:1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

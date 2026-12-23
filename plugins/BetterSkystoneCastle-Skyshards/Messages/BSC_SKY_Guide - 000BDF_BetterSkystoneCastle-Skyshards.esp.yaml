@@ -6,13 +6,13 @@ Description:
     %.0f of %.0f Skyshards found.
 
 
-    Each hold is a constellation, and its stars are its Skyshards. A hold lights up with the first one you find there, and shines whole with the last.
+    On the map, a dull splinter marks a Skyshard still to be found, and a bright crystal one that I have. The bookcases stand for the nine holds: two candlesticks stand on top once one of its Skyshards is found, and a great crystal between them once all are.
 
 
-    The stars also carry travelers, for free, unless they are in a fight or carry too much. On the map, choose a capital, or the crystal of a Skyshard you have found. A star then waits where you land, to bring you back here.
+    The map also carries travelers, for free, unless they are in a fight or carry too much: choose the flag of a capital, or the crystal of a Skyshard I have found. A star then waits where I land, to bring me back here.
 Name:
   TargetLanguage: English
-  Value: Skyshard Observatory
+  Value: Skyshard Arcanaeum
 INAM: 0x00000000
 Flags:
 - MessageBox

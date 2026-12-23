@@ -1,0 +1,35 @@
+FormKey: 0225C2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_UlfricsClothesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 062303:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -21, 7
+  Second: 31, 16, 132
+Name:
+  TargetLanguage: English
+  Value: Ulfric's Clothes
+Model:
+  File: bsc\uniques\worn\yarlclothes02ulfric.nif
+  AlternateTextures:
+  - Name: ClothesREVISED 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ManakinHead 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

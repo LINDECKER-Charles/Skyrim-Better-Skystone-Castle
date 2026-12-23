@@ -1,0 +1,18 @@
+FormKey: 03193F:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_tanningrack01
+ObjectBounds:
+  First: -57, -26, -1
+  Second: 57, 39, 121
+Model:
+  File: clutter\common\tanningrack01.nif
+  AlternateTextures:
+  - Name: TanningRack:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: TanningRack:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: TanningRack:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

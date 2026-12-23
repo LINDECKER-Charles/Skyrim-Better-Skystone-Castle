@@ -1,0 +1,32 @@
+FormKey: 022924:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackStarSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 063B29:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -25, -25
+  Second: 5, 25, 25
+Name:
+  TargetLanguage: English
+  Value: The Black Star
+Model:
+  File: clutter\daedric\azurastar.nif
+  AlternateTextures:
+  - Name: AzuraStar:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

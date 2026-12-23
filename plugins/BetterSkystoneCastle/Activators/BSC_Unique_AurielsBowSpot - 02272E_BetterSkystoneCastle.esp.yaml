@@ -1,0 +1,32 @@
+FormKey: 02272E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AurielsBowSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000800:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -60, -5
+  Second: 7, 60, 5
+Name:
+  TargetLanguage: English
+  Value: Auriel's Bow
+Model:
+  File: dlc01\weapons\auriel\aurielsbow.nif
+  AlternateTextures:
+  - Name: ElvenBow:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

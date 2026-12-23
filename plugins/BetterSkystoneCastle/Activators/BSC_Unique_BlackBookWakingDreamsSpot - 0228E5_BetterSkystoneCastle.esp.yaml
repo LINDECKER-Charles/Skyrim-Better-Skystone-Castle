@@ -1,0 +1,47 @@
+FormKey: 0228E5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackBookWakingDreamsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 016E22:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -17, -6
+  Second: 12, 17, 5
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: Waking Dreams'
+Model:
+  File: dlc02\clutter\dlc2blackbook01.nif
+  AlternateTextures:
+  - Name: LargestBook:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: LargestBook:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: LargestBook:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: LargestBook:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: p_Dust
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Bound
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

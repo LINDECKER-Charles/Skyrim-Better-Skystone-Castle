@@ -1,0 +1,32 @@
+FormKey: 022839:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BoneHawkAmuletSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01AA0B:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -10, -1
+  Second: 8, 16, 5
+Name:
+  TargetLanguage: English
+  Value: Bone Hawk Amulet
+Model:
+  File: dlc01\armor\dlc1hawkamuletgo.nif
+  AlternateTextures:
+  - Name: Hawkskullamulet:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

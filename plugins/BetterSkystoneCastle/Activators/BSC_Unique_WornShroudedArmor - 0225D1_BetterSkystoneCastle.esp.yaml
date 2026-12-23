@@ -1,0 +1,28 @@
+FormKey: 0225D1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WornShroudedArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 10EB5B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -15, 7
+  Second: 31, 11, 132
+Name:
+  TargetLanguage: English
+  Value: Worn Shrouded Armor
+Model:
+  File: bsc\uniques\worn\dbarmortorso.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

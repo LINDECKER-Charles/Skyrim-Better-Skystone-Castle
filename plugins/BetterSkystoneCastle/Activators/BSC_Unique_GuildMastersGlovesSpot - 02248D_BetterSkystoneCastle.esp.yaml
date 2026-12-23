@@ -1,0 +1,35 @@
+FormKey: 02248D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GuildMastersGlovesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E35D8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Guild Master's Gloves
+Model:
+  File: bsc\uniques\worn\thievesguildbracerleader.nif
+  AlternateTextures:
+  - Name: HandMaleBig3rd 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BracersLeader 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

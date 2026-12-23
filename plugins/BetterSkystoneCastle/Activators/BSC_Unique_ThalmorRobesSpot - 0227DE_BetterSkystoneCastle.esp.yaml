@@ -1,0 +1,38 @@
+FormKey: 0227DE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ThalmorRobesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022724:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -19, 3
+  Second: 31, 12, 132
+Name:
+  TargetLanguage: English
+  Value: Thalmor Robes
+Model:
+  File: bsc\uniques\worn\thalmorrobesm.nif
+  AlternateTextures:
+  - Name: ThalmorRobes 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Collar 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ManakinHead 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

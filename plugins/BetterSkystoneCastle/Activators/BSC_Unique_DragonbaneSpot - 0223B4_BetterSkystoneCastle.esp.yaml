@@ -1,0 +1,32 @@
+FormKey: 0223B4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DragonbaneSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022396:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -19, -5
+  Second: 6, 77, 3
+Name:
+  TargetLanguage: English
+  Value: Dragonbane
+Model:
+  File: bsc\uniques\arms\akaviribladessword.nif
+  AlternateTextures:
+  - Name: AkaviriKatana:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

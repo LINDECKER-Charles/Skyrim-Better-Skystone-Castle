@@ -1,0 +1,28 @@
+FormKey: 022808:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AmuletOfBats
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0068AE:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -12, -2
+  Second: 8, 12, 2
+Name:
+  TargetLanguage: English
+  Value: Amulet of Bats
+Model:
+  File: dlc01\armor\amuletsandrings\vampireamulet01_gnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

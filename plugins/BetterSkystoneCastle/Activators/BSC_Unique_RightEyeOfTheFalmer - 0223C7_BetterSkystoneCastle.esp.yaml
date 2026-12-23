@@ -1,0 +1,28 @@
+FormKey: 0223C7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RightEyeOfTheFalmer
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 1092B8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -11, -11
+  Second: 20, 11, 11
+Name:
+  TargetLanguage: English
+  Value: Right Eye of the Falmer
+Model:
+  File: clutter\gemstones\falmereyegemstone01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

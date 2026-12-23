@@ -1,0 +1,8 @@
+FormKey: 03154A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_deadsalmon01
+ObjectBounds:
+  First: -4, -8, -49
+  Second: 4, 8, 4
+Model:
+  File: clutter\deadanimals\deadsalmon01.nif
+Unused: 0x000000

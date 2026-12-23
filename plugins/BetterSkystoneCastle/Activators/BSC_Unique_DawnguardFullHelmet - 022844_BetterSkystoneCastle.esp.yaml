@@ -1,0 +1,28 @@
+FormKey: 022844:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnguardFullHelmet
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0050D0:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -10, 107
+  Second: 9, 13, 135
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Full Helmet
+Model:
+  File: bsc\uniques\worn\dawnguardhelmetfull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerWingCarpets
 Description:
   TargetLanguage: English
   Value: >-
-    Blue rugs in every other room, and a floor of brass plates through the Collection Hall.
+    Dwemer runners, round mats and Markarth rugs in the rooms of the wings.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Azure carpets
+  Value: Rugs of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

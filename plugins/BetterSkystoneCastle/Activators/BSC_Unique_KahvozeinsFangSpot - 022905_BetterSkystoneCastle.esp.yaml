@@ -1,0 +1,32 @@
+FormKey: 022905:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_KahvozeinsFangSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D0758:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -13, -2
+  Second: 4, 36, 2
+Name:
+  TargetLanguage: English
+  Value: Kahvozein's Fang
+Model:
+  File: bsc\uniques\arms\dragonpriestdagger3rd.nif
+  AlternateTextures:
+  - Name: DragonPriestDagger:1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

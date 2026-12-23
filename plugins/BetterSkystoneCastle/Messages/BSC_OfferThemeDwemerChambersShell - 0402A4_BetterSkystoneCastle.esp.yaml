@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerChambersShell
 Description:
   TargetLanguage: English
   Value: >-
-    Private chambers lined like the hull of a vessel, and hot mains along the hall of the company.
+    Stone counters and beaded pillars in the company hall, columns of the Treasury House, tables and benches in the private chambers.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Hull of the Chambers
+  Value: Stone of the Treasury House
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,28 @@
+FormKey: 022785:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_LinwesArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 108544:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -19, 6
+  Second: 30, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Linwe's Armor
+Model:
+  File: bsc\uniques\worn\thievesguildtorsovariant.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

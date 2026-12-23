@@ -1,9 +1,0 @@
-FormKey: 000B93:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_GroundWholeTheRift
-ObjectBounds:
-  First: 249, -674, 3
-  Second: 959, 660, 398
-Model:
-  File: BSC\Sky\GroundWholeTheRift.nif
-MaxAngle: 90
-Unused: 0x000000

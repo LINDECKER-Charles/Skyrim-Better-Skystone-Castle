@@ -1,0 +1,43 @@
+FormKey: 0F0228:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipe_HornOfJurgenWindcaller
+Items:
+- Item:
+    Item: 03AD68:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0800E4:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 0242BA:Skyrim.esm
+    Stage: 240
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 03292F:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022625:BetterSkystoneCastle.esp
+    ItemOrList: 03292F:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0218:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022625:BetterSkystoneCastle.esp
+    ItemOrList: 0F0218:BetterSkystoneCastle.esp
+CreatedObject: 0F0218:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

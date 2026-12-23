@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialBusts
 Description:
   TargetLanguage: English
   Value: >-
-    Stone eagle heads on the walls of the library, and marble urns there and on the stairs.
+    Glazed teal urns, cups and vases, as in the Blue Palace.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Eagles and urns
+  Value: Teal urns and vases
 INAM: 0x00000000
 Flags:
 - MessageBox

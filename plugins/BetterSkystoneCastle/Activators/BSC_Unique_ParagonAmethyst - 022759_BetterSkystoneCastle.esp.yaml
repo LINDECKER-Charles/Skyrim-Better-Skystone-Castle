@@ -1,0 +1,28 @@
+FormKey: 022759:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ParagonAmethyst
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 012F97:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -7, -11
+  Second: 7, 7, 11
+Name:
+  TargetLanguage: English
+  Value: Amethyst Paragon
+Model:
+  File: dlc01\clutter\animated\portalgem01\portalgempurple01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

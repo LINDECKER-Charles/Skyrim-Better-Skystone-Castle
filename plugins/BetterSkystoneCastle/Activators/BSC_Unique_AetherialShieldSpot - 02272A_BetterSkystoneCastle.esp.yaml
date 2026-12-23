@@ -1,0 +1,47 @@
+FormKey: 02272A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetherialShieldSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005759:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -27, -42, -14
+  Second: 27, 27, 9
+Name:
+  TargetLanguage: English
+  Value: Aetherial Shield
+Model:
+  File: dlc01\armor\dwarven\1stpersondwarvenshieldcrystal.nif
+  AlternateTextures:
+  - Name: Aetherium
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: g_Wisps
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Grill
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: g_Glow
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SHIELD
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Base:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersLibrary
 Description:
   TargetLanguage: English
   Value: >-
-    Books and scrolls on every shelf, with goats and wolves on the walls above them.
+    Books and scrolls on every shelf.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Skald's library
+  Value: Books of the skalds
 INAM: 0x00000000
 Flags:
 - MessageBox

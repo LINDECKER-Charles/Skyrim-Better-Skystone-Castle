@@ -1,0 +1,28 @@
+FormKey: 0227BD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SunhallowedArrow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0098A1:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -61, -4
+  Second: 13, 1, 4
+Name:
+  TargetLanguage: English
+  Value: Sunhallowed Elven Arrow
+Model:
+  File: dlc01\weapons\auriel\aurielsarrow.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

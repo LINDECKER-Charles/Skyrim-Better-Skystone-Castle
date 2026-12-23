@@ -1,0 +1,28 @@
+FormKey: 022804:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HarkonsSword
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0067CF:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -19, -6
+  Second: 6, 77, 4
+Name:
+  TargetLanguage: English
+  Value: Harkon's Sword
+Model:
+  File: bsc\uniques\arms\vampiresword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

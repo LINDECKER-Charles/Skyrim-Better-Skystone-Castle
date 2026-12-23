@@ -1,0 +1,44 @@
+FormKey: 02266C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawIvorySpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AB7BB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Ivory Dragon Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawivory.nif
+  AlternateTextures:
+  - Name: DragonClawIvory:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DragonClawIvory:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DragonClawIvory:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DragonClawIvory:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DragonClawIvory:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

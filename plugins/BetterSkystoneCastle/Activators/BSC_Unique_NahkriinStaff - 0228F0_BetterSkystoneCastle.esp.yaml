@@ -1,0 +1,28 @@
+FormKey: 0228F0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NahkriinStaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04DE5B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -73, -3
+  Second: 11, 57, 3
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Staff (Nahkriin)
+Model:
+  File: weapons\mqdragonpriest\mq_dragonprieststaff.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

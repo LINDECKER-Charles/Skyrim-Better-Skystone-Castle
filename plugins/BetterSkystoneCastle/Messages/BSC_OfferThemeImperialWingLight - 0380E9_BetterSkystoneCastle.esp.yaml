@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialWingLight
 Description:
   TargetLanguage: English
   Value: >-
-    Golden lamps, and pale daylight from the skylights of every other room.
+    Cream candlelight in every wing. The red, blue and green lamps go out.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Lamps of the wings
+  Value: Light of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

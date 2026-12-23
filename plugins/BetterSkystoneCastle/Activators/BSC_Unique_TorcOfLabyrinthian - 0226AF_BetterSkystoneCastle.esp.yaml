@@ -1,0 +1,42 @@
+FormKey: 0226AF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TorcOfLabyrinthian
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02262E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02262E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Torc of Labyrinthian
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Torc of Labyrinthian
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -19, -6, -38
+  Second: 19, 6, 3
+Name:
+  TargetLanguage: English
+  Value: Torc of Labyrinthian
+Model:
+  File: dungeons\nordic\exterior\animated\norlabyrinthiandoor\norlabyrinthiandoorknocker01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

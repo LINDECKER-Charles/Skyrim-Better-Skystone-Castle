@@ -1,0 +1,32 @@
+FormKey: 02240C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GrayFoxBustSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 019954:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -18, -16, 0
+  Second: 19, 13, 57
+Name:
+  TargetLanguage: English
+  Value: Bust of the Gray Fox
+Model:
+  File: clutter\grayfox\grayfox.nif
+  AlternateTextures:
+  - Name: GrayFoxBust:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

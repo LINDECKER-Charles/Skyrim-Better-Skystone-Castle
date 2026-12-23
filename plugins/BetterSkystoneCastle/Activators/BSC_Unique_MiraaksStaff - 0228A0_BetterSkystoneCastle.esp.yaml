@@ -1,0 +1,28 @@
+FormKey: 0228A0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MiraaksStaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022878:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -48, -7
+  Second: 14, 61, 7
+Name:
+  TargetLanguage: English
+  Value: Miraak's Staff
+Model:
+  File: dlc02\weapons\miraak\miraak.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

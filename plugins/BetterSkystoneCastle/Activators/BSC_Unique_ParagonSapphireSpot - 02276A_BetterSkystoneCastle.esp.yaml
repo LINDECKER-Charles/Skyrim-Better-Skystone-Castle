@@ -1,0 +1,38 @@
+FormKey: 02276A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ParagonSapphireSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 019ABB:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -7, -11
+  Second: 7, 7, 11
+Name:
+  TargetLanguage: English
+  Value: Sapphire Paragon
+Model:
+  File: dlc01\clutter\animated\portalgem01\portalgemblue01.nif
+  AlternateTextures:
+  - Name: PortalGemBlue01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: PortalGemBlue01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: PortalGemBlue01:10
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

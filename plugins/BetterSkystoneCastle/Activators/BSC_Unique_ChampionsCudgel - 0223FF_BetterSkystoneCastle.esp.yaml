@@ -1,0 +1,28 @@
+FormKey: 0223FF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ChampionsCudgel
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A578:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -39, -5
+  Second: 21, 55, 5
+Name:
+  TargetLanguage: English
+  Value: Champion's Cudgel
+Model:
+  File: bsc\uniques\arms\hammer.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

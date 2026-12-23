@@ -1,0 +1,28 @@
+FormKey: 0223D3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239B:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -17, 7
+  Second: 31, 13, 132
+Name:
+  TargetLanguage: English
+  Value: Nightingale Armor
+Model:
+  File: bsc\uniques\worn\nightingaletorso.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

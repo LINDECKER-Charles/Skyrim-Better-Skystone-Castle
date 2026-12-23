@@ -1,0 +1,32 @@
+FormKey: 022819:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RingOfTheBeastSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00E7FD:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 2
+Name:
+  TargetLanguage: English
+  Value: Ring of The Beast
+Model:
+  File: dlc01\armor\amuletsandrings\vampirering01gnd.nif
+  AlternateTextures:
+  - Name: VampireRing01GND:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

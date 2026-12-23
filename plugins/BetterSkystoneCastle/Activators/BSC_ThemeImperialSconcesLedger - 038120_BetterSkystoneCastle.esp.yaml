@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Gilded sconces
+  Value: Wall candles
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

@@ -1,7 +1,0 @@
-FormKey: 030D6D:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Hunters_dlc2thirskwalls01_30
-Diffuse: dlc02\architecture\thirsk\meadhall\dlc2thirskwalls01.dds
-NormalOrGloss: dlc02\architecture\thirsk\meadhall\dlc2thirskwalls01_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSoot_m.dds
-Environment: cubemaps\shinybright_e.dds
-Flags: []

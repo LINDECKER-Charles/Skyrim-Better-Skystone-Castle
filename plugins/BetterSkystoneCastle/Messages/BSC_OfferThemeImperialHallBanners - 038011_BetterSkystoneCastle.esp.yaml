@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallBanners
 Description:
   TargetLanguage: English
   Value: >-
-    Standards of the Legion between the columns of the nave, and crimson drapes at the entrance.
+    Carved half columns on the pillars of the great hall, long white cloths on them, and one pair of Empire banners before the throne.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Standards of the nave
+  Value: White cloths of the court
 INAM: 0x00000000
 Flags:
 - MessageBox

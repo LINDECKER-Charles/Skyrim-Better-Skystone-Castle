@@ -1,8 +1,0 @@
-FormKey: 0384CB:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Corbel
-ObjectBounds:
-  First: -38, -38, -44
-  Second: 38, 38, 0
-Model:
-  File: BSC\Imperial\Corbel.nif
-Unused: 0x000000

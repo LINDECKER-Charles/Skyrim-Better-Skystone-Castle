@@ -1,0 +1,35 @@
+FormKey: 0225BE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_UlfricsBracersSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06230B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 90
+Name:
+  TargetLanguage: English
+  Value: Ulfric's Bracers
+Model:
+  File: bsc\uniques\worn\yarlclothes02glovesm.nif
+  AlternateTextures:
+  - Name: HandMale_Big1stperson:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: glove 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

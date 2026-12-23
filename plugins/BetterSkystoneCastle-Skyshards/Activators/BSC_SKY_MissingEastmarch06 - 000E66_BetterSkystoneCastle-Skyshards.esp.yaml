@@ -1,0 +1,20 @@
+FormKey: 000E66:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_MissingEastmarch06
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_MissingShard
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotFoundMessage
+      Object: 000BE0:BetterSkystoneCastle-Skyshards.esp
+ObjectBounds:
+  First: -3, -3, -2
+  Second: 3, 3, 12
+Name:
+  TargetLanguage: English
+  Value: Skyshard near Morvunskar
+Model:
+  File: BSC\Arcanaeum\ShardSpot.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Look for

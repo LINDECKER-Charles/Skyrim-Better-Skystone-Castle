@@ -1,8 +1,0 @@
-FormKey: 03858C:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_WindowTall
-ObjectBounds:
-  First: -122, -26, -6
-  Second: 122, 0, 442
-Model:
-  File: BSC\Imperial\WindowTall.nif
-Unused: 0x000000

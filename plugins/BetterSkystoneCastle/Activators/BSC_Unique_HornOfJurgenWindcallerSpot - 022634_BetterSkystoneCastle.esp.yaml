@@ -1,0 +1,32 @@
+FormKey: 022634:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HornOfJurgenWindcallerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022626:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -6, -3
+  Second: 19, 17, 17
+Name:
+  TargetLanguage: English
+  Value: Horn of Jurgen Windcaller
+Model:
+  File: clutter\windcallerhorn01.nif
+  AlternateTextures:
+  - Name: WindcallerHorn01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

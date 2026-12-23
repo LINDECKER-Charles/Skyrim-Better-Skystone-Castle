@@ -1,0 +1,31 @@
+FormKey: 0F0210:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_JaggedCrown
+Version2: 8
+ObjectBounds:
+  First: -9, -10, -11
+  Second: 9, 10, 11
+Name:
+  TargetLanguage: English
+  Value: Replica of the Jagged Crown
+WorldModel:
+  Male:
+    Model:
+      File: Armor\BoneCrown\BoneCrownGO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+Armature:
+- 0DA74F:Skyrim.esm
+- 10FCE3:Skyrim.esm
+- 10FCE4:Skyrim.esm
+Value: 25
+Weight: 9
+ArmorRating: 12

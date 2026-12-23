@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Statuary of the Eight
+  Value: Temple of the Divines
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

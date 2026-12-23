@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCandelabra
 Description:
   TargetLanguage: English
   Value: >-
-    Tall gilded candelabra before the throne, and gilded suns of Auriel under gilded chandeliers in the Collection Hall.
+    Tall iron candelabra beside the altar, the tables and the stairs.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Suns and candelabra
+  Value: Standing candelabra
 INAM: 0x00000000
 Flags:
 - MessageBox

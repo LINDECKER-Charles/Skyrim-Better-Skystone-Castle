@@ -1,0 +1,27 @@
+FormKey: 041910:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwewall01
+ObjectBounds:
+  First: -48, -16, 0
+  Second: 48, 784, 512
+Model:
+  File: dungeons\dwemer\walls\dwewall01.nif
+  AlternateTextures:
+  - Name: DweWall01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweWall01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweWall01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweWall01:13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweWall01:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DweWall01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

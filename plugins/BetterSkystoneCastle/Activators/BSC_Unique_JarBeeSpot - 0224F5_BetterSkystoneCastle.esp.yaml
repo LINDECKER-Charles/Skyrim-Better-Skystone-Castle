@@ -1,0 +1,53 @@
+FormKey: 0224F5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JarBeeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B08C7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Bee in a Jar
+Model:
+  File: critters\bee\beeinjar.nif
+  AlternateTextures:
+  - Name: Dirt
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Jar
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Wings:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Bee:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Bee:2
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Warp
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Plane01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

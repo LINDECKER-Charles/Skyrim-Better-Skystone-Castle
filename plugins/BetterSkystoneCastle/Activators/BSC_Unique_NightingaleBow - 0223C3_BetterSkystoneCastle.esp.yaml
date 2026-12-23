@@ -1,0 +1,28 @@
+FormKey: 0223C3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleBow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022399:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -18, -59, -6
+  Second: 10, 59, 6
+Name:
+  TargetLanguage: English
+  Value: Nightingale Bow
+Model:
+  File: weapons\nightingale\nightingalebow.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

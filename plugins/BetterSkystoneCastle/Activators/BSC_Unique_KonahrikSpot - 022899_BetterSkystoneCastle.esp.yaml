@@ -1,0 +1,32 @@
+FormKey: 022899:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_KonahrikSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 061CD6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -5, -10
+  Second: 8, 5, 10
+Name:
+  TargetLanguage: English
+  Value: Konahrik
+Model:
+  File: armor\dragonpriesthelms\dragonhelm_ultra_go.nif
+  AlternateTextures:
+  - Name: Plane01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

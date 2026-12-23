@@ -1,0 +1,28 @@
+FormKey: 02243B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TargeOfTheBlooded
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0FC5BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -23, -21
+  Second: 23, 23, 3
+Name:
+  TargetLanguage: English
+  Value: Targe of the Blooded
+Model:
+  File: weapons\spikedshield\spikedshield.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

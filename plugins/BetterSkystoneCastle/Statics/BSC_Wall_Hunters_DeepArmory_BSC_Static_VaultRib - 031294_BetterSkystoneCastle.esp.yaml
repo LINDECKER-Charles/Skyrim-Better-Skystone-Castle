@@ -1,8 +1,0 @@
-FormKey: 031294:BetterSkystoneCastle.esp
-EditorID: BSC_Wall_Hunters_DeepArmory_BSC_Static_VaultRib
-Model:
-  File: BSC\Deep\VaultRib.nif
-  AlternateTextures:
-  - Name: Flat 0
-    NewTexture: 030609:BetterSkystoneCastle.esp
-Unused: 0x000000

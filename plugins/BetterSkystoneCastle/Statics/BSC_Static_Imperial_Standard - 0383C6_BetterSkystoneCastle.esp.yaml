@@ -1,8 +1,0 @@
-FormKey: 0383C6:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Standard
-ObjectBounds:
-  First: -36, -25, 0
-  Second: 36, 25, 330
-Model:
-  File: BSC\Imperial\Standard.nif
-Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 02292B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EbonyBlade
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022918:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -23, -5
+  Second: 10, 90, 6
+Name:
+  TargetLanguage: English
+  Value: Ebony Blade
+Model:
+  File: bsc\uniques\arms\ebonyblade.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

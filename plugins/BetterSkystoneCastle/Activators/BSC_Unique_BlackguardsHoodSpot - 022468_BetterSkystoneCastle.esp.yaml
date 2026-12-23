@@ -1,0 +1,32 @@
+FormKey: 022468:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackguardsHoodSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02AD31:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -14, 103
+  Second: 10, 13, 134
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Hood
+Model:
+  File: bsc\uniques\worn\thievesguildhoodvariant.nif
+  AlternateTextures:
+  - Name: HoodVariant 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,8 +1,0 @@
-FormKey: 03038A:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Hunters_AntlerChandelier
-ObjectBounds:
-  First: -91, -91, -318
-  Second: 91, 91, -1
-Model:
-  File: BSC\Hunters\AntlerChandelier.nif
-Unused: 0x000000

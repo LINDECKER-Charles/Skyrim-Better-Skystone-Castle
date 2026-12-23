@@ -1,0 +1,28 @@
+FormKey: 02273D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetherialStaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00575E:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -39, -6
+  Second: 6, 67, 6
+Name:
+  TargetLanguage: English
+  Value: Aetherial Staff
+Model:
+  File: dlc01\weapons\dwarven\dwarvenstaffcrystal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

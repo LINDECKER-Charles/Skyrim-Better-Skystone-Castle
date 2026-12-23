@@ -1,0 +1,28 @@
+FormKey: 0225C5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WeddingDress
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 088956:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -18, 6
+  Second: 33, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Wedding Dress
+Model:
+  File: bsc\uniques\worn\fineclothes01weddingoutfitmwhole.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

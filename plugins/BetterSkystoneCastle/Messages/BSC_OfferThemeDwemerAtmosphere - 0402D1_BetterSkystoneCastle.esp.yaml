@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerAtmosphere
 Description:
   TargetLanguage: English
   Value: >-
-    Steam from the joints, a blue haze between the walls, and the beat of the wheels.
+    A thin haze in every hall, wisps of steam over the gratings of the throne room, and the beat of the gears beside the machines that turn.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Breath of the Machine
+  Value: Breath of the ruins
 INAM: 0x00000000
 Flags:
 - MessageBox

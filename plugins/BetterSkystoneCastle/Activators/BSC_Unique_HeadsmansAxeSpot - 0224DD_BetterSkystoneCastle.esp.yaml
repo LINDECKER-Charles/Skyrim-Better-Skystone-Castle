@@ -1,0 +1,32 @@
+FormKey: 0224DD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HeadsmansAxeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0BE25E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -19, -40, -3
+  Second: 12, 106, 3
+Name:
+  TargetLanguage: English
+  Value: Headsman's Axe
+Model:
+  File: bsc\uniques\arms\executioneraxe.nif
+  AlternateTextures:
+  - Name: Axe3rd1:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

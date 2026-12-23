@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialChambersShell
 Description:
   TargetLanguage: English
   Value: >-
-    Azure walls, painted ceilings and a tall window in the private chambers, crimson and marble in the hall of the company.
+    Plaster, leaded windows and carved wood in your chambers and in the company hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Apartments of the Emperor
+  Value: Rooms of the Blue Palace
 INAM: 0x00000000
 Flags:
 - MessageBox

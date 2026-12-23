@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Barrow halls
+  Value: Barrack of Falkreath
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

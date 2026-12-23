@@ -1,0 +1,32 @@
+FormKey: 022400:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ChampionsCudgelSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A578:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -39, -5
+  Second: 21, 55, 5
+Name:
+  TargetLanguage: English
+  Value: Champion's Cudgel
+Model:
+  File: bsc\uniques\arms\hammer.nif
+  AlternateTextures:
+  - Name: 2H_Hammer1:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

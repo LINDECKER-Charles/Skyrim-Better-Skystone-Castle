@@ -1,0 +1,42 @@
+FormKey: 02293F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MeridiasBeacon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Meridia's Beacon
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of Meridia's Beacon
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -11, -1
+  Second: 11, 13, 21
+Name:
+  TargetLanguage: English
+  Value: Meridia's Beacon
+Model:
+  File: clutter\dawnbreakerpedestal\crystal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,35 @@
+FormKey: 0223CC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StaffOfMagnusSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 035369:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -47, -9
+  Second: 8, 67, 6
+Name:
+  TargetLanguage: English
+  Value: Staff of Magnus
+Model:
+  File: weapons\staffofmagnus\staffofmagnus.nif
+  AlternateTextures:
+  - Name: Box08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: StaffofMagnus:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

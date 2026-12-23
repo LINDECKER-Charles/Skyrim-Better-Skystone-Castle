@@ -1,9 +1,0 @@
-FormKey: 000802:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_MissingShards
-ObjectBounds:
-  First: -906, -625, -62
-  Second: 878, 625, 147
-Model:
-  File: BSC\Sky\MissingShards.nif
-MaxAngle: 90
-Unused: 0x000000

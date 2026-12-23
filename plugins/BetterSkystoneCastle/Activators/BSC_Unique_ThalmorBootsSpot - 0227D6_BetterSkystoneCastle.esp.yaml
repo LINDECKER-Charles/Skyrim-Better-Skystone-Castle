@@ -1,0 +1,32 @@
+FormKey: 0227D6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ThalmorBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 065BAC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 15, 41
+Name:
+  TargetLanguage: English
+  Value: Thalmor Boots
+Model:
+  File: bsc\uniques\worn\thalmorbootsm.nif
+  AlternateTextures:
+  - Name: ThalmorBoots 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

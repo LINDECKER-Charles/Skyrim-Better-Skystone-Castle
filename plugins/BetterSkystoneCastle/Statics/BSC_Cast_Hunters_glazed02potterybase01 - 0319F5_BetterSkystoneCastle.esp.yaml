@@ -1,0 +1,12 @@
+FormKey: 0319F5:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_glazed02potterybase01
+ObjectBounds:
+  First: -35, -35, -1
+  Second: 35, 35, 59
+Model:
+  File: clutter\glazed02potterybase01.nif
+  AlternateTextures:
+  - Name: Glazed02PotteryBase01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

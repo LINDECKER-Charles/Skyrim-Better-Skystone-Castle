@@ -1,0 +1,21 @@
+FormKey: 041843:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_mrkblockb01
+ObjectBounds:
+  First: -62, -56, -103
+  Second: 62, 56, 103
+Model:
+  File: architecture\markarth\mrkblockb01.nif
+  AlternateTextures:
+  - Name: MrkBlockB01:55
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MrkBlockB01:56
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkBlockB01:57
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MrkBlockB01:59
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

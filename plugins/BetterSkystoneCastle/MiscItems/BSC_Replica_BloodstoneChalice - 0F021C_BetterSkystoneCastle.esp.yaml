@@ -1,0 +1,16 @@
+FormKey: 0F021C:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_BloodstoneChalice
+Version2: 6
+ObjectBounds:
+  First: -27, -27, -20
+  Second: 27, 27, 25
+Name:
+  TargetLanguage: English
+  Value: Replica of the Bloodstone Chalice
+Model:
+  File: DLC01\Clutter\DLC01Chalice.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 50
+Weight: 10

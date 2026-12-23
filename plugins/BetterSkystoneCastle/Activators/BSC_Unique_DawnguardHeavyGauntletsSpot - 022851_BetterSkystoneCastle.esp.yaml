@@ -1,0 +1,32 @@
+FormKey: 022851:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnguardHeavyGauntletsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 014758:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -11, 59
+  Second: 33, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Heavy Gauntlets
+Model:
+  File: bsc\uniques\worn\dawnguardgloves1m.nif
+  AlternateTextures:
+  - Name: Gloves3rdPerson 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

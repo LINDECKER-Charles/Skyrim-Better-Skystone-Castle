@@ -1,0 +1,28 @@
+FormKey: 022457:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ArchmageBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 07C92E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 9, 30
+Name:
+  TargetLanguage: English
+  Value: Arch-Mage's Boots
+Model:
+  File: bsc\uniques\worn\archmagebootsm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

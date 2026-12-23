@@ -1,0 +1,42 @@
+FormKey: 02241B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PotemasSkull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A1:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A1:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Potema's Skull
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of Potema's Skull
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -9, -9
+  Second: 7, 9, 9
+Name:
+  TargetLanguage: English
+  Value: Potema's Skull
+Model:
+  File: clutter\potema\potemasskull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

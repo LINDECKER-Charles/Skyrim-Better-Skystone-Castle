@@ -1,0 +1,28 @@
+FormKey: 022551:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TravelersSkull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F6767:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -9, -9
+  Second: 6, 9, 9
+Name:
+  TargetLanguage: English
+  Value: Ancient Traveler's Skull
+Model:
+  File: clutter\bones\humanskullfull.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

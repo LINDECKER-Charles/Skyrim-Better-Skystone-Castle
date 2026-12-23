@@ -1,0 +1,16 @@
+FormKey: 0F0219:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Dragonstone
+Version2: 7
+ObjectBounds:
+  First: -12, -5, -2
+  Second: 12, 5, 2
+Name:
+  TargetLanguage: English
+  Value: Replica of the Dragonstone
+Model:
+  File: Clutter\DragonMap\DragonTablet01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 5
+Weight: 25

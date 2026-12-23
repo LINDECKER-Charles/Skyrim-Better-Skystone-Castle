@@ -2,9 +2,9 @@ FormKey: 0213F4:BetterSkystoneCastle.esp
 EditorID: BSC_ShowroomSignOrnaments
 Description:
   TargetLanguage: English
-  Value: 'Behind you, along the wall of the entrance: runners, lights and ornaments for the galleries and the wings.'
+  Value: On this island, the table, the books, the cellar and the plants, then the lamps, the chandeliers and the fires.
 Name:
   TargetLanguage: English
-  Value: Stands 8 to 13
+  Value: Table and light
 INAM: 0x00000000
 DisplayTime: 2

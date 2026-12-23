@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersCandles
 Description:
   TargetLanguage: English
   Value: >-
-    Candles on every table and shelf, and tall horn candlesticks beside the throne and at the door of the library.
+    Candles on every table and shelf, and tall stands of horn beside the way to the throne.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Horn candles
+  Value: Candles of horn
 INAM: 0x00000000
 Flags:
 - MessageBox

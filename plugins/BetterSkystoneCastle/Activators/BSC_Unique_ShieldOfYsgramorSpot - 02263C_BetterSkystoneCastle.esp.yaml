@@ -1,0 +1,32 @@
+FormKey: 02263C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShieldOfYsgramorSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E41D8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -34, -13
+  Second: 30, 28, 8
+Name:
+  TargetLanguage: English
+  Value: Shield of Ysgramor
+Model:
+  File: armor\shieldofysgramor\shieldofysgramor.nif
+  AlternateTextures:
+  - Name: Box01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

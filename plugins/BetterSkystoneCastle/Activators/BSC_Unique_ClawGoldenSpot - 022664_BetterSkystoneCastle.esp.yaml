@@ -1,0 +1,38 @@
+FormKey: 022664:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawGoldenSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 039647:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Golden Claw
+Model:
+  File: clutter\ruins\ruinsdragonclaw02.nif
+  AlternateTextures:
+  - Name: DragonClaw:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DragonClaw:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DragonClaw:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

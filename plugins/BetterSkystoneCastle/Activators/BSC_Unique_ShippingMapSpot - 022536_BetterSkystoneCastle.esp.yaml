@@ -1,0 +1,32 @@
+FormKey: 022536:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShippingMapSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 060CC2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -16, -1
+  Second: 23, 16, 3
+Name:
+  TargetLanguage: English
+  Value: East Empire Shipping Map
+Model:
+  File: clutter\quest\tgshippingmap.nif
+  AlternateTextures:
+  - Name: TGShippingMap:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

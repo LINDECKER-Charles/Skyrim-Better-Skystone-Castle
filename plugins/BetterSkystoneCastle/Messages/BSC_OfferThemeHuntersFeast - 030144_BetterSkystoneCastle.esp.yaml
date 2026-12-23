@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersFeast
 Description:
   TargetLanguage: English
   Value: >-
-    Silver, tankards, bread and meat on every table, and a long fire down the middle of the hall.
+    Two long tables along the hearth, with their cloths, benches, plates, jugs and drinking horns, and the tableware of every other table.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Feast of the Companions
+  Value: Tables of the feast
 INAM: 0x00000000
 Flags:
 - MessageBox

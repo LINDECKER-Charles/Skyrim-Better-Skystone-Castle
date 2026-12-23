@@ -1,0 +1,28 @@
+FormKey: 022739:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Keening
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06A13C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -10, -2
+  Second: 6, 33, 2
+Name:
+  TargetLanguage: English
+  Value: Keening
+Model:
+  File: bsc\uniques\arms\keening.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

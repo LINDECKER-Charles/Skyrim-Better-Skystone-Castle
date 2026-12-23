@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersSentinels
 Description:
   TargetLanguage: English
   Value: >-
-    Stone totems between the bays of the Collection Hall, and two carved dragons at its apse.
+    A bear stands in the great hall, and an elk, a sabre cat and a wolf in the greenhouse, stuffed.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Totems of Sovngarde
+  Value: Beasts of the hunt
 INAM: 0x00000000
 Flags:
 - MessageBox

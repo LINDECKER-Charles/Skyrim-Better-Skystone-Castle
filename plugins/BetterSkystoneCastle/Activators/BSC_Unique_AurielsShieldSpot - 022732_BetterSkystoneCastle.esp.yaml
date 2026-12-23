@@ -1,0 +1,35 @@
+FormKey: 022732:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AurielsShieldSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00284D:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -25, -38, -11
+  Second: 25, 28, 3
+Name:
+  TargetLanguage: English
+  Value: Auriel's Shield
+Model:
+  File: dlc01\armor\auriel\aurielsshield.nif
+  AlternateTextures:
+  - Name: ShieldGlow01:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+  - Name: AurielsShield:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

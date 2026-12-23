@@ -1,0 +1,28 @@
+FormKey: 0227A1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_FalmerBookFaireAgarwen
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Diary of Faire Agarwen
+Model:
+  File: dlc01\clutter\books\dlc01falmerbooklowpolyhavok.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

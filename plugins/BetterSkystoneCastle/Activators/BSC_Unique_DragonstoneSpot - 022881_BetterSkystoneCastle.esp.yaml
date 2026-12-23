@@ -1,0 +1,32 @@
+FormKey: 022881:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DragonstoneSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022876:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -22, 0
+  Second: 30, 31, 4
+Name:
+  TargetLanguage: English
+  Value: Dragonstone
+Model:
+  File: clutter\dragonmap\dragontablet01.nif
+  AlternateTextures:
+  - Name: DragonTablet:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

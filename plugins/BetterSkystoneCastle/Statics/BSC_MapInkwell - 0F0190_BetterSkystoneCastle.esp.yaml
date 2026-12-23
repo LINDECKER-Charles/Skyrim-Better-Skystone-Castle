@@ -1,0 +1,8 @@
+FormKey: 0F0190:BetterSkystoneCastle.esp
+EditorID: BSC_MapInkwell
+ObjectBounds:
+  First: -3, -3, 0
+  Second: 3, 3, 8
+Model:
+  File: Clutter\Common\InkWell01.nif
+Unused: 0x000000

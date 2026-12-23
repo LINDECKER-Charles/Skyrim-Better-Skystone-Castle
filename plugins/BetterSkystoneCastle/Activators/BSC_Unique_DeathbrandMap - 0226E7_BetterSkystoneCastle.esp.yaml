@@ -1,0 +1,28 @@
+FormKey: 0226E7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DeathbrandMap
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02BAAE:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -69, -51, 0
+  Second: 68, 51, 9
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Treasure Map
+Model:
+  File: dlc02\clutter\dlc2mapsolstheim01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

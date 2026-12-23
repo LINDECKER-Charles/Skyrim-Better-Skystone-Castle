@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersDiningShell
 Description:
   TargetLanguage: English
   Value: >-
-    Carved oak in the dining hall. Timber, slate and bone in the library, the kitchen, the baths and the guest wings.
+    Trunks, planks and beams in the dining hall, as in the great hall of the Skaal, lofts over the rooms of the guests, and shelves of timber in the library and the kitchen.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Carved oak and slate
+  Value: Great hall of the Skaal
 INAM: 0x00000000
 Flags:
 - MessageBox

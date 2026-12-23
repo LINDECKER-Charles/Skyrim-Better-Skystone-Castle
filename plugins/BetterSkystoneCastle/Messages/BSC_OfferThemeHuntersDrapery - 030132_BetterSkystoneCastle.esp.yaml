@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersDrapery
 Description:
   TargetLanguage: English
   Value: >-
-    Swags of Sovngarde cloth in the arches of the throne room.
+    Beams in the arches of the great hall, with the red cloth of Jorrvaskr over them.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Sovngarde draperies
+  Value: Red cloth of the mead hall
 INAM: 0x00000000
 Flags:
 - MessageBox

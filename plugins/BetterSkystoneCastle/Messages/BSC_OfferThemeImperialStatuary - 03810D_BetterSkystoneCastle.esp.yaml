@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialStatuary
 Description:
   TargetLanguage: English
   Value: >-
-    The Eight Divines in gold in the throne room and the temple of Talos, Victories by the throne, golden Auriels in the Collection Hall, marble horses in the guardhouse, and lions in the Display Hall.
+    Stone arches and tall columns line the seats of the temple under the keep, with white cloths, church windows, and the shrines of the eight other Divines round Talos.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Statuary of the Eight
+  Value: Temple of the Divines
 INAM: 0x00000000
 Flags:
 - MessageBox

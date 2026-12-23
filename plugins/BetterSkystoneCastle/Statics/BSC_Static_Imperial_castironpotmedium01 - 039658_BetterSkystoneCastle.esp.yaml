@@ -1,0 +1,8 @@
+FormKey: 039658:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_castironpotmedium01
+ObjectBounds:
+  First: -15, -20, 0
+  Second: 15, 20, 15
+Model:
+  File: clutter\kitchen\castironpotmedium01.nif
+Unused: 0x000000

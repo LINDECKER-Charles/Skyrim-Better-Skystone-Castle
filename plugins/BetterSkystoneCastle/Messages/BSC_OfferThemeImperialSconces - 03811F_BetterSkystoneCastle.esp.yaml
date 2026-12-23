@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialSconces
 Description:
   TargetLanguage: English
   Value: >-
-    Candle sconces of gilded iron at the doors of the three stairs behind the throne room.
+    Iron wall candles of Solitude in the place of the torches, at the doors of the great hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Gilded sconces
+  Value: Wall candles
 INAM: 0x00000000
 Flags:
 - MessageBox

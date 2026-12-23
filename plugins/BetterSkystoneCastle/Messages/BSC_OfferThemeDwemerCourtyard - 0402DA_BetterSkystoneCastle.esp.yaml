@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerCourtyard
 Description:
   TargetLanguage: English
   Value: >-
-    A great wheel over the gate, two colossi before it, a ring of light over the fountain, and green fires at the door of the keep.
+    A brass wheel turns over the gate between two steam centurions, the faces of centurions look down from the walls, braziers and lanterns line the way, and the statue of the fountain comes back.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: The Open Works
+  Value: Gate of the Deep Elves
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallShell
 Description:
   TargetLanguage: English
   Value: >-
-    White marble, porphyry floors and gilded trim, two rows of columns down the nave and painted ceilings above.
+    Tall leaded windows, cream plaster and carved columns stand in the bays of the great hall, with half walls between its pillars.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Basilica of the great hall
+  Value: Windows of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

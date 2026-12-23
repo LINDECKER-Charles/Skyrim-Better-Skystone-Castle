@@ -1,0 +1,18 @@
+FormKey: 039C68:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_mapframe
+ObjectBounds:
+  First: -36, -7, -32
+  Second: 36, 4, 32
+Model:
+  File: lazz\booksets\maps\mapframe.nif
+  AlternateTextures:
+  - Name: Canvas
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Frame
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: g
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

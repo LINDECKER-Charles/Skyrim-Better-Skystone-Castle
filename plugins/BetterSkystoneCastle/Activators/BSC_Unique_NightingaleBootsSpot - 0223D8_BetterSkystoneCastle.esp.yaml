@@ -1,0 +1,32 @@
+FormKey: 0223D8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -13, -1
+  Second: 20, 11, 29
+Name:
+  TargetLanguage: English
+  Value: Nightingale Boots
+Model:
+  File: bsc\uniques\worn\nightingaleboots.nif
+  AlternateTextures:
+  - Name: Boots 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

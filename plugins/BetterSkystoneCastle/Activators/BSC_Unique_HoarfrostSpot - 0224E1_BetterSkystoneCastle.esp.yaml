@@ -1,0 +1,32 @@
+FormKey: 0224E1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HoarfrostSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0179C9:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -6, -4
+  Second: 21, 43, 3
+Name:
+  TargetLanguage: English
+  Value: Hoarfrost
+Model:
+  File: dlc02\clutter\dlc02pickaxenordic.nif
+  AlternateTextures:
+  - Name: Pickaxe02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

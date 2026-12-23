@@ -1,0 +1,18 @@
+FormKey: 041976:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dweclutterincensebrnr01
+ObjectBounds:
+  First: -39, -39, -1
+  Second: 39, 39, 50
+Model:
+  File: dungeons\dwemer\clutter\dweclutterincensebrnr01.nif
+  AlternateTextures:
+  - Name: DweClutterIncenseBrnr01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweClutterIncenseBrnr01:13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweClutterIncenseBrnr01:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

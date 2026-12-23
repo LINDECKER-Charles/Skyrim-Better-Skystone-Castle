@@ -1,0 +1,13 @@
+FormKey: 022912:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_Miraak
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Miraak's Robes
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

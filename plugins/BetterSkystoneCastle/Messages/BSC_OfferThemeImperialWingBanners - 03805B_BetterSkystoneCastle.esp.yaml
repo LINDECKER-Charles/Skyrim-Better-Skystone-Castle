@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialWingBanners
 Description:
   TargetLanguage: English
   Value: >-
-    Crimson drapes edged with gold in the wings, green ones in the dining hall, and the standards of the Legion in the halls of the company and of war.
+    White cloths on the walls of the other rooms, and one pair of Empire banners in the war room.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Drapes and standards of the wings
+  Value: White cloths of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

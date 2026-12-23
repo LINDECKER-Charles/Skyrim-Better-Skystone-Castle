@@ -1,0 +1,8 @@
+FormKey: 0395E1:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_shrinestendarr
+ObjectBounds:
+  First: -17, -17, 54
+  Second: 16, 16, 87
+Model:
+  File: clutter\shrines\shrinestendarr.nif
+Unused: 0x000000

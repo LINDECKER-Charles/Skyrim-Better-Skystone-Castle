@@ -1,0 +1,28 @@
+FormKey: 0229A0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B1460:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -11, -1
+  Second: 20, 9, 13
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Boots
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdshoes.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

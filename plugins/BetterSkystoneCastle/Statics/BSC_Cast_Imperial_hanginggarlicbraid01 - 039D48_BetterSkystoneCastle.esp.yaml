@@ -1,0 +1,15 @@
+FormKey: 039D48:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_hanginggarlicbraid01
+ObjectBounds:
+  First: -8, -8, -47
+  Second: 8, 9, 1
+Model:
+  File: plants\hanginggarlicbraid01.nif
+  AlternateTextures:
+  - Name: GarlicBraid01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: GarlicBraid01_1:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

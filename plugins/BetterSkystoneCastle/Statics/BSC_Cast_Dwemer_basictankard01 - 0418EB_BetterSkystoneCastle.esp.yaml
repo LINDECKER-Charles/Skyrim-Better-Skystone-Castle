@@ -1,0 +1,12 @@
+FormKey: 0418EB:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_basictankard01
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 9, 13
+Model:
+  File: clutter\dining set\basictankard01.nif
+  AlternateTextures:
+  - Name: BasicTankard01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

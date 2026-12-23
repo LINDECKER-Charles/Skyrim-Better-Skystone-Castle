@@ -1,0 +1,41 @@
+FormKey: 0227A2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_FalmerBookFaireAgarwenSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Diary of Faire Agarwen
+Model:
+  File: dlc01\clutter\books\dlc01falmerbooklowpolyhavok.nif
+  AlternateTextures:
+  - Name: Book01a:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Book01a:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Book01a:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Book01a:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

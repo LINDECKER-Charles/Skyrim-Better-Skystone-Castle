@@ -1,0 +1,15 @@
+FormKey: 031A74:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintfreewallcolum02
+ObjectBounds:
+  First: -32, -31, -32
+  Second: 32, 30, 260
+Model:
+  File: architecture\whiterun\wrinteriors\wrintfreewallcolum02.nif
+  AlternateTextures:
+  - Name: WRIntFreeWallColum02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntFreeWallColum02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

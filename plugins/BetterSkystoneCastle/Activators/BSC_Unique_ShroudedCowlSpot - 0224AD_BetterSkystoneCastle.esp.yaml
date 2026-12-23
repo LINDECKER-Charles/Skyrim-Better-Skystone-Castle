@@ -1,0 +1,32 @@
+FormKey: 0224AD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShroudedCowlSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A4:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -13, 109
+  Second: 9, 11, 134
+Name:
+  TargetLanguage: English
+  Value: Shrouded Cowl
+Model:
+  File: bsc\uniques\worn\dbarmorhoodmaskless.nif
+  AlternateTextures:
+  - Name: DBArmorHoodMaskLess 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerArmsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The forge as a smelter, galleries of arms in brass and onyx, and four drive shafts in the Deep Armory.
+    Carved piers and a free colonnade in the forge, scaled columns on plinths in the mannequin gallery, great columns round the Display Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Smelter
+  Value: Stone of the armory
 INAM: 0x00000000
 Flags:
 - MessageBox

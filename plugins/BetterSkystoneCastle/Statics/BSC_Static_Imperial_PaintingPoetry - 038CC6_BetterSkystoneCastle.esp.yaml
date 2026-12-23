@@ -1,8 +1,0 @@
-FormKey: 038CC6:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_PaintingPoetry
-ObjectBounds:
-  First: -48, -13, 0
-  Second: 47, 0, 110
-Model:
-  File: BSC\Imperial\PaintingPoetry.nif
-Unused: 0x000000

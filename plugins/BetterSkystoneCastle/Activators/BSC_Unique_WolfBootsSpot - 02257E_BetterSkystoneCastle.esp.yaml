@@ -1,0 +1,32 @@
+FormKey: 02257E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WolfBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0CEE7C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -14, -1
+  Second: 21, 12, 36
+Name:
+  TargetLanguage: English
+  Value: Wolf Boots
+Model:
+  File: bsc\uniques\worn\wolfbootsm.nif
+  AlternateTextures:
+  - Name: WolfBoots 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

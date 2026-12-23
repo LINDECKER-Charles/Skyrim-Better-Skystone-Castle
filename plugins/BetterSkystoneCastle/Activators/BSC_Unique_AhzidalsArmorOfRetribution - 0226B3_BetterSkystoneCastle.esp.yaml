@@ -1,0 +1,28 @@
+FormKey: 0226B3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AhzidalsArmorOfRetribution
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01DB97:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -17, 11
+  Second: 30, 15, 132
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Armor of Retribution
+Model:
+  File: bsc\uniques\worn\draugrarmormale.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

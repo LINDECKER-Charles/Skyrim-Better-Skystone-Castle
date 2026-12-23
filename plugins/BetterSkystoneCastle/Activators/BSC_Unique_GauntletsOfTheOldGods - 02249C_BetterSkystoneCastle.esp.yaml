@@ -1,0 +1,28 @@
+FormKey: 02249C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GauntletsOfTheOldGods
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0EAFD2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -10, 59
+  Second: 35, 12, 91
+Name:
+  TargetLanguage: English
+  Value: Gauntlets of the Old Gods
+Model:
+  File: bsc\uniques\worn\forswornarmorforsworngauntlets.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

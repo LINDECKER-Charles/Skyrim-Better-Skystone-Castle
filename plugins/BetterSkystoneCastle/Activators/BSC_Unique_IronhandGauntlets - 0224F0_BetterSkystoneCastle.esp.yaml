@@ -1,0 +1,28 @@
+FormKey: 0224F0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_IronhandGauntlets
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E1643:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -13, -1
+  Second: 13, 16, 10
+Name:
+  TargetLanguage: English
+  Value: Ironhand Gauntlets
+Model:
+  File: armor\steel\gauntletssteelgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

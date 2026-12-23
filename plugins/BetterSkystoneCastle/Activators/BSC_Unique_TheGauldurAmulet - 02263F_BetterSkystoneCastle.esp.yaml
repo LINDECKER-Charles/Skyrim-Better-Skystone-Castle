@@ -1,0 +1,28 @@
+FormKey: 02263F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TheGauldurAmulet
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02D773:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -10, -1
+  Second: 6, 17, 2
+Name:
+  TargetLanguage: English
+  Value: The Gauldur Amulet
+Model:
+  File: armor\amuletsandrings\ancientnord\ancientnordamuletgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

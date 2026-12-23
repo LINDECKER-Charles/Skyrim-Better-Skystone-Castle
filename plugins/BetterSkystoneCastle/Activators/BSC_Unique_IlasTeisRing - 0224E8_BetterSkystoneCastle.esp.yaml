@@ -1,0 +1,28 @@
+FormKey: 0224E8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_IlasTeisRing
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D5047:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Ilas-Tei's Ring
+Model:
+  File: armor\amuletsandrings\silverringamethystgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

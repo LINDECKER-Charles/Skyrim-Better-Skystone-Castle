@@ -1,0 +1,12 @@
+FormKey: 039C2E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_rug09
+ObjectBounds:
+  First: -74, -172, -1
+  Second: 74, 170, 3
+Model:
+  File: clutter\common\rug09.nif
+  AlternateTextures:
+  - Name: Rug09:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

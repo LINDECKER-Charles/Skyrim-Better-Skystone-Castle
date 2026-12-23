@@ -1,8 +1,0 @@
-FormKey: 0384A7:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Urn
-ObjectBounds:
-  First: -50, -50, 0
-  Second: 50, 50, 126
-Model:
-  File: BSC\Imperial\Urn.nif
-Unused: 0x000000

@@ -1,0 +1,32 @@
+FormKey: 0224C5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DancersFluteSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 105109:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -3, -20, -3
+  Second: 3, 20, 3
+Name:
+  TargetLanguage: English
+  Value: The Dancer's Flute
+Model:
+  File: clutter\common\flute01.nif
+  AlternateTextures:
+  - Name: Flute01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

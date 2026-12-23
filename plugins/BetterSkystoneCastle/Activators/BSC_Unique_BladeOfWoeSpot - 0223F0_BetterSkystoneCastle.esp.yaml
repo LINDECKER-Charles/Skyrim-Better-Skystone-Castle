@@ -1,0 +1,32 @@
+FormKey: 0223F0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladeOfWoeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -11, -2
+  Second: 3, 43, 2
+Name:
+  TargetLanguage: English
+  Value: Blade of Woe
+Model:
+  File: bsc\uniques\arms\bladeofwoe.nif
+  AlternateTextures:
+  - Name: BladeofWoe:1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

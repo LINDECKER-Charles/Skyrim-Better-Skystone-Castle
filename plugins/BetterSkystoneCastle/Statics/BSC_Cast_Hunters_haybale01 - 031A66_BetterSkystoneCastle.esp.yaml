@@ -1,0 +1,18 @@
+FormKey: 031A66:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_haybale01
+ObjectBounds:
+  First: -87, -50, 0
+  Second: 87, 50, 85
+Model:
+  File: clutter\hay\haybale01.nif
+  AlternateTextures:
+  - Name: L1_Details
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: HayBale01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: HayBale01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

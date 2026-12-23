@@ -1,0 +1,28 @@
+FormKey: 0228A4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MiraaksSword
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022879:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -19, -5
+  Second: 7, 66, 4
+Name:
+  TargetLanguage: English
+  Value: Miraak's Sword
+Model:
+  File: bsc\uniques\arms\miraaksword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

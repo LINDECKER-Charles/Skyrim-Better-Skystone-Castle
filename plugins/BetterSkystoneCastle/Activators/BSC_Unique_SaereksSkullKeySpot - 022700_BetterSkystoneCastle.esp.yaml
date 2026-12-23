@@ -1,0 +1,35 @@
+FormKey: 022700:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SaereksSkullKeySpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AADB6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -7, -5
+  Second: 6, 11, 10
+Name:
+  TargetLanguage: English
+  Value: Saerek's Skull Key
+Model:
+  File: clutter\sarcophagusboltlock\sarcophagusskulllock\sarcophagusskullfetishkey01.nif
+  AlternateTextures:
+  - Name: SarcophagusSkullFetishKey01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SarcophagusSkullFetishKey01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

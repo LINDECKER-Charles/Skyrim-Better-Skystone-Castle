@@ -1,0 +1,13 @@
+FormKey: 0F0215:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_KarstaagsSkull
+Version2: 3
+Name:
+  TargetLanguage: English
+  Value: Replica of Karstaag's Skull
+Model:
+  File: DLC02\Clutter\karstaagskull.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 20
+Weight: 3

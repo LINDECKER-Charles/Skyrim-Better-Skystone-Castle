@@ -1,0 +1,32 @@
+FormKey: 02246C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CicerosBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06492A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -13, -2
+  Second: 21, 14, 33
+Name:
+  TargetLanguage: English
+  Value: Cicero's Boots
+Model:
+  File: bsc\uniques\worn\jesterbootsm.nif
+  AlternateTextures:
+  - Name: boot 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

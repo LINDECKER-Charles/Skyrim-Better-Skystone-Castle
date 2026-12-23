@@ -1,0 +1,8 @@
+FormKey: 041513:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_blackreachsmallmushroom01
+ObjectBounds:
+  First: -28, -20, -1
+  Second: 20, 26, 104
+Model:
+  File: clutter\blackreach\blackreachsmallmushroom01.nif
+Unused: 0x000000

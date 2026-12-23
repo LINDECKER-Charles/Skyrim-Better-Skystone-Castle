@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersCourtyard
 Description:
   TargetLanguage: English
   Value: >-
-    A claw of tusks holds a fire over the fountain.
+    Lamp posts of timber around the fountain, hides on their racks, a pole of game and firewood along the walls.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Dragon court
+  Value: Hunters' yard
 INAM: 0x00000000
 Flags:
 - MessageBox

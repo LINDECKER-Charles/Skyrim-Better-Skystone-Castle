@@ -1,8 +1,0 @@
-FormKey: 038698:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Oculus
-ObjectBounds:
-  First: -300, -300, -1
-  Second: 300, 300, -1
-Model:
-  File: BSC\Imperial\Oculus.nif
-Unused: 0x000000

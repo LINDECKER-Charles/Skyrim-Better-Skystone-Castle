@@ -1,7 +1,0 @@
-FormKey: 030570:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Hunters_HuntersSlate_10
-Diffuse: BSC\HuntersSlate.dds
-NormalOrGloss: BSC\HuntersSlate_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\HuntersSlate_m.dds
-Environment: cubemaps\shinybright_e.dds
-Flags: []

@@ -1,0 +1,8 @@
+FormKey: 041522:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_blackreachcrystalm01
+ObjectBounds:
+  First: -129, -75, -14
+  Second: 120, 91, 111
+Model:
+  File: clutter\blackreach\blackreachcrystalm01.nif
+Unused: 0x000000

@@ -1,0 +1,42 @@
+FormKey: 022633:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HornOfJurgenWindcaller
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022626:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022626:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Horn of Jurgen Windcaller
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Horn of Jurgen Windcaller
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -6, -3
+  Second: 19, 17, 17
+Name:
+  TargetLanguage: English
+  Value: Horn of Jurgen Windcaller
+Model:
+  File: clutter\windcallerhorn01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

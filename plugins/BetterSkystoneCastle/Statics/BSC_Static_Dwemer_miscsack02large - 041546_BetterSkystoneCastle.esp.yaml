@@ -1,0 +1,8 @@
+FormKey: 041546:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_miscsack02large
+ObjectBounds:
+  First: -9, -16, -27
+  Second: 10, 16, 22
+Model:
+  File: clutter\containers\miscsack02large.nif
+Unused: 0x000000

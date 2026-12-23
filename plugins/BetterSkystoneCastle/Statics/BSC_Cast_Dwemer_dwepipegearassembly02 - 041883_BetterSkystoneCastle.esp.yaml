@@ -1,0 +1,15 @@
+FormKey: 041883:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwepipegearassembly02
+ObjectBounds:
+  First: -62, -27, -54
+  Second: 62, 27, 54
+Model:
+  File: dungeons\dwemer\pipes\dwepipegearassembly02.nif
+  AlternateTextures:
+  - Name: Gear01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DwePipeGearAssembly02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

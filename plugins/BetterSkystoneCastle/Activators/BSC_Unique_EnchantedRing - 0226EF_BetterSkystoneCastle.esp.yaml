@@ -1,0 +1,28 @@
+FormKey: 0226EF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EnchantedRing
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02584C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Enchanted Ring
+Model:
+  File: armor\amuletsandrings\goldringgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

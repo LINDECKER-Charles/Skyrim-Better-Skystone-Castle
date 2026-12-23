@@ -1,0 +1,15 @@
+FormKey: 0F0213:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_CrownOfBarenziah
+Version2: 7
+ObjectBounds:
+  First: -24, -15, -24
+  Second: 24, 13, 24
+Name:
+  TargetLanguage: English
+  Value: Replica of the Crown of Barenziah
+Model:
+  File: Clutter\Quest\BarenziahsCrown.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 90

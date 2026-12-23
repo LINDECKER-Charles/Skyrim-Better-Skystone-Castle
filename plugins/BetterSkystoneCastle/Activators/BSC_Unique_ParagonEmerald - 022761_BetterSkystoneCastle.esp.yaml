@@ -1,0 +1,28 @@
+FormKey: 022761:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ParagonEmerald
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 019ABC:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -7, -11
+  Second: 7, 7, 11
+Name:
+  TargetLanguage: English
+  Value: Emerald Paragon
+Model:
+  File: dlc01\clutter\animated\portalgem01\portalgemgreen01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

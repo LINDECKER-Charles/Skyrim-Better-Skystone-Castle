@@ -1,9 +1,0 @@
-FormKey: 001040:BetterSkystoneCastle.esp
-EditorID: BSC_SkyChart
-ObjectBounds:
-  First: -1260, -749, 0
-  Second: 1260, 749, 3
-Model:
-  File: BSC\Sky\SkyChart.nif
-MaxAngle: 90
-Unused: 0x000000

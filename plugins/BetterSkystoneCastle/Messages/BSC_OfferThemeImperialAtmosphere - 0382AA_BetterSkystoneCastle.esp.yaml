@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialAtmosphere
 Description:
   TargetLanguage: English
   Value: >-
-    Clear pale air in place of the smoke, skylights over the garden and the Display Hall, and gold dust in their light.
+    The clear, pale light of the great rooms of Solitude, with a thin grey haze in the distance.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Golden air
+  Value: Air of Solitude
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,8 @@
+FormKey: 03190E:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_cratesmalllong04
+ObjectBounds:
+  First: -34, -70, -25
+  Second: 34, 70, 25
+Model:
+  File: clutter\common\cratesmalllong04.nif
+Unused: 0x000000

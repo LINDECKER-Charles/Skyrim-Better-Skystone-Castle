@@ -1,8 +1,0 @@
-FormKey: 04046D:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_MainCopper
-ObjectBounds:
-  First: -576, -53, -145
-  Second: 576, 53, 2
-Model:
-  File: BSC\Dwemer\MainCopper.nif
-Unused: 0x000000

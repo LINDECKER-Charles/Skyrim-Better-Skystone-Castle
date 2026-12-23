@@ -1,0 +1,8 @@
+FormKey: 03148F:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_silverjug01
+ObjectBounds:
+  First: -14, -14, 0
+  Second: 17, 14, 42
+Model:
+  File: clutter\silver\silverjug01.nif
+Unused: 0x000000

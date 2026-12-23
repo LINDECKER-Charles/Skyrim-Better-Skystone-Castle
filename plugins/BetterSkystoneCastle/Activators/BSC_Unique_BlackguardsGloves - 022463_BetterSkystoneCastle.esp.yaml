@@ -1,0 +1,28 @@
+FormKey: 022463:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackguardsGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02AD32:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Gloves
+Model:
+  File: bsc\uniques\worn\thievesguildbracervariant.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

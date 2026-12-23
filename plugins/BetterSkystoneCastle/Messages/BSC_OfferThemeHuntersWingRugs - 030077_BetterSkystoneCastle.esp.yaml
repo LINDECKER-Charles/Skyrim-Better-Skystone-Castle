@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersWingRugs
 Description:
   TargetLanguage: English
   Value: >-
-    Hides on the floors of the bedrooms, of the dining hall and its kitchen and pool, of the war room and of the galleries, rugs of the castle in a few other rooms, and one long runner through the Collection Hall.
+    Furs beside the beds and the hearths, and woven rugs and runners as in Whiterun and Jorrvaskr.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Rugs of the wings
+  Value: Furs and rugs of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

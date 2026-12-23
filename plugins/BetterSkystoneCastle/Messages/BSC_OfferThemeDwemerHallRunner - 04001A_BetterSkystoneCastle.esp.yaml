@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallRunner
 Description:
   TargetLanguage: English
   Value: >-
-    A runner of brass plates down the throne room, and blue rugs in the great hall.
+    Three brass gratings let into the floor of the nave, and Markarth rugs in the entrance and on the landings of the stairs.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass runner of the great hall
+  Value: Gratings of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

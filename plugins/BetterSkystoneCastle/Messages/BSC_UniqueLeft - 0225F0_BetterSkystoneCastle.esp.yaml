@@ -1,0 +1,7 @@
+FormKey: 0225F0:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueLeft
+Description:
+  TargetLanguage: English
+  Value: '%.0f pieces stay with me: a quest still needs them.'
+INAM: 0x00000000
+DisplayTime: 2

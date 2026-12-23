@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCourt
 Description:
   TargetLanguage: English
   Value: >-
-    A throne cased in marble and gold under a gilded canopy on porphyry columns, and three great chandeliers down the nave.
+    A wall of cream plaster, leaded windows and carved columns rises behind the throne, with small maples, teal urns, white cloths, candelabra and hanging moss.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Court of the Emperor
+  Value: Throne of the Blue Palace
 INAM: 0x00000000
 Flags:
 - MessageBox

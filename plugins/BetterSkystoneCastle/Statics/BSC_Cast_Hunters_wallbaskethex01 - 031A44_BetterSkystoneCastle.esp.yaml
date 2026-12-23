@@ -1,0 +1,12 @@
+FormKey: 031A44:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wallbaskethex01
+ObjectBounds:
+  First: -28, -8, -24
+  Second: 28, 0, 24
+Model:
+  File: clutter\wallbaskethex01.nif
+  AlternateTextures:
+  - Name: WallBasketHex01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

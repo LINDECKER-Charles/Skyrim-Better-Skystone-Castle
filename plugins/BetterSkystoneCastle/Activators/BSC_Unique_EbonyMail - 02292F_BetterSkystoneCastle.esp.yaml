@@ -1,0 +1,28 @@
+FormKey: 02292F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EbonyMail
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 052794:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -25, -22, -1
+  Second: 25, 28, 21
+Name:
+  TargetLanguage: English
+  Value: Ebony Mail
+Model:
+  File: armor\ebonymail\cuirassgnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

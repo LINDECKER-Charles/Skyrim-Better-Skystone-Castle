@@ -1,0 +1,13 @@
+FormKey: 02286E:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_VampireRoyal
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Vampire Royal Armor
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

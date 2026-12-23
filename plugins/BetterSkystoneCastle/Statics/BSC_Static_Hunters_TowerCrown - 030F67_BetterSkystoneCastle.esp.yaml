@@ -1,8 +1,0 @@
-FormKey: 030F67:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Hunters_TowerCrown
-ObjectBounds:
-  First: -629, -562, -110
-  Second: 629, 562, 907
-Model:
-  File: BSC\Hunters\TowerCrown.nif
-Unused: 0x000000

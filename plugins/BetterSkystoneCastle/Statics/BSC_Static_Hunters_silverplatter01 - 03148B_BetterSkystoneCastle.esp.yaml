@@ -1,0 +1,8 @@
+FormKey: 03148B:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_silverplatter01
+ObjectBounds:
+  First: -51, -37, 0
+  Second: 51, 37, 6
+Model:
+  File: clutter\silver\silverplatter01.nif
+Unused: 0x000000

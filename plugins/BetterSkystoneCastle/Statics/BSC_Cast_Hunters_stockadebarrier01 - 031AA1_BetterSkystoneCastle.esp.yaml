@@ -1,0 +1,15 @@
+FormKey: 031AA1:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_stockadebarrier01
+ObjectBounds:
+  First: -142, -51, -1
+  Second: 141, 51, 88
+Model:
+  File: clutter\stockade\stockadebarrier01.nif
+  AlternateTextures:
+  - Name: StockadeBarrier01:2 - L1_Wood:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: StockadeBarrier01:0 - L1_Wood:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

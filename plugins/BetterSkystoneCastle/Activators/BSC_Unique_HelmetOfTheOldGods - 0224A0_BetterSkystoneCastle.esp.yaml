@@ -1,0 +1,28 @@
+FormKey: 0224A0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HelmetOfTheOldGods
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0EAFD1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -22, -23, 106
+  Second: 22, 19, 159
+Name:
+  TargetLanguage: English
+  Value: Helmet of the Old Gods
+Model:
+  File: bsc\uniques\worn\forswornarmorforswornhelmet.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

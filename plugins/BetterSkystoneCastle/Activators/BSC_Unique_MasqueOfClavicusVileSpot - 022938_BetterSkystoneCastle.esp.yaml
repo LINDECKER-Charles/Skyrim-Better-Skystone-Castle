@@ -1,0 +1,32 @@
+FormKey: 022938:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MasqueOfClavicusVileSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D2846:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -12, -1
+  Second: 11, 12, 28
+Name:
+  TargetLanguage: English
+  Value: Masque of Clavicus Vile
+Model:
+  File: clothes\clavicusvilemask\clavicusvilemaskgnd.nif
+  AlternateTextures:
+  - Name: DBBootsGND:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

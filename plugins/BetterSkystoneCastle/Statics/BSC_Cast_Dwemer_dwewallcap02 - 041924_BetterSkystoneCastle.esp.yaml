@@ -1,0 +1,21 @@
+FormKey: 041924:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwewallcap02
+ObjectBounds:
+  First: -107, -107, 0
+  Second: 107, 107, 522
+Model:
+  File: dungeons\dwemer\walls\dwewallcap02.nif
+  AlternateTextures:
+  - Name: DweWallCap02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweWallCap02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweWallCap02:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweWallCap02:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

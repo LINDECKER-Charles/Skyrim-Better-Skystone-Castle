@@ -1,0 +1,8 @@
+FormKey: 0316CE:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_glazedpot01
+ObjectBounds:
+  First: -19, -19, 0
+  Second: 19, 19, 32
+Model:
+  File: clutter\glazedpot01.nif
+Unused: 0x000000

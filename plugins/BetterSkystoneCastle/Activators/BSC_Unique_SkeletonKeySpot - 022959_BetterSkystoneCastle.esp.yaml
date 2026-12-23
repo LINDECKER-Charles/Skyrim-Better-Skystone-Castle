@@ -1,0 +1,32 @@
+FormKey: 022959:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SkeletonKeySpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -3, -3, -9
+  Second: 3, 3, 9
+Name:
+  TargetLanguage: English
+  Value: Skeleton Key
+Model:
+  File: clutter\skeletonkey\skeletonkey.nif
+  AlternateTextures:
+  - Name: SkeletonKey:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

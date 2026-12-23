@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerMechanisms
 Description:
   TargetLanguage: English
   Value: >-
-    Wheels on the walls of the great hall and the gatehouse, dials in the galleries, a turbine in the pool, and a line shaft in the crafting wing.
+    Trains of brass gears turn behind their grilles in the forge and at the smithy of the crafting wing, and brass grilles close two bays of the mannequin gallery.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Wall mechanisms
+  Value: Machines behind bars
 INAM: 0x00000000
 Flags:
 - MessageBox

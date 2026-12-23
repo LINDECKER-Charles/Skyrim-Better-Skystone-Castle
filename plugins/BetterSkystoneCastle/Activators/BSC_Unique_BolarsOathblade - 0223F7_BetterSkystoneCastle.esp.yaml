@@ -1,0 +1,28 @@
+FormKey: 0223F7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BolarsOathblade
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0C1989:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -19, -5
+  Second: 6, 77, 3
+Name:
+  TargetLanguage: English
+  Value: Bolar's Oathblade
+Model:
+  File: bsc\uniques\arms\akaviribladessword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

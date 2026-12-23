@@ -1,0 +1,32 @@
+FormKey: 0223E8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AmuletOfArticulationSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239F:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -12, -1
+  Second: 8, 12, 1
+Name:
+  TargetLanguage: English
+  Value: Amulet of Articulation
+Model:
+  File: armor\amuletsandrings\talismanoftreachery\talismanoftreacherygo.nif
+  AlternateTextures:
+  - Name: Box01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,32 @@
+FormKey: 02264C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BloodscytheSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 018DDD:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -9, -6
+  Second: 22, 63, 6
+Name:
+  TargetLanguage: English
+  Value: Bloodscythe
+Model:
+  File: bsc\uniques\arms\scimitar.nif
+  AlternateTextures:
+  - Name: Scimitar:1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

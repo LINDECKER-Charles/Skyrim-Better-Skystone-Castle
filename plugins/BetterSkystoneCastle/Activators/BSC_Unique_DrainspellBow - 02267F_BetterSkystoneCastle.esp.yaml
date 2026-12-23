@@ -1,0 +1,28 @@
+FormKey: 02267F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DrainspellBow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F82FC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -58, -4
+  Second: 9, 58, 4
+Name:
+  TargetLanguage: English
+  Value: Drainspell Bow
+Model:
+  File: weapons\draugr\draugrmagicbowskinned.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

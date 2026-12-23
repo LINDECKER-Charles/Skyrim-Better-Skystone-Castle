@@ -1,0 +1,28 @@
+FormKey: 02246B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CicerosBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06492A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -13, -2
+  Second: 21, 14, 33
+Name:
+  TargetLanguage: English
+  Value: Cicero's Boots
+Model:
+  File: bsc\uniques\worn\jesterbootsm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

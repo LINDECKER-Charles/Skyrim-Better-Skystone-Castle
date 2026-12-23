@@ -1,0 +1,18 @@
+FormKey: 031A3C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintwallstr01
+ObjectBounds:
+  First: -128, 81, -32
+  Second: 128, 121, 256
+Model:
+  File: architecture\whiterun\wrinteriors\wrintwallstr01.nif
+  AlternateTextures:
+  - Name: WRIntWallStr01:34
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntWallStr01:36
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntWallStr01:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

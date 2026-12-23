@@ -1,0 +1,32 @@
+FormKey: 02256E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladesGauntletsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04B28D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -10, 59
+  Second: 33, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Blades Gauntlets
+Model:
+  File: bsc\uniques\worn\bladesgauntlets.nif
+  AlternateTextures:
+  - Name: BladesGauntletsLow 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

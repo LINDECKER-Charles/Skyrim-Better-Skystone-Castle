@@ -1,0 +1,27 @@
+FormKey: 039CDD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_slgcwalwin01
+ObjectBounds:
+  First: 10, -113, -1
+  Second: 170, 113, 522
+Model:
+  File: architecture\solitude\interiors\slgcwalwin01.nif
+  AlternateTextures:
+  - Name: SLgCWalWin01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SLgCWalWin01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SLgCWalWin01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SLgCWalWin01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SLgCWalWin01:18
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: SLgCWalWin01:23
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

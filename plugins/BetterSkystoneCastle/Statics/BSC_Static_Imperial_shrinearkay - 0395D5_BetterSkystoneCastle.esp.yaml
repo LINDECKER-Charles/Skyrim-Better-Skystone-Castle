@@ -1,0 +1,8 @@
+FormKey: 0395D5:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_shrinearkay
+ObjectBounds:
+  First: -18, -18, 55
+  Second: 18, 18, 96
+Model:
+  File: clutter\shrines\shrinearkay.nif
+Unused: 0x000000

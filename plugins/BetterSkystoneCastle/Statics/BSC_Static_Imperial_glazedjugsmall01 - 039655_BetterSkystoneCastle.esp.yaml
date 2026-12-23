@@ -1,0 +1,8 @@
+FormKey: 039655:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_glazedjugsmall01
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 29
+Model:
+  File: clutter\glazedjugsmall01.nif
+Unused: 0x000000

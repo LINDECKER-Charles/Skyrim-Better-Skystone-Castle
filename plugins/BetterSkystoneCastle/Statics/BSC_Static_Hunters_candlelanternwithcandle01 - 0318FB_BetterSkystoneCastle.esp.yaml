@@ -1,0 +1,8 @@
+FormKey: 0318FB:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_candlelanternwithcandle01
+ObjectBounds:
+  First: -10, -9, -2
+  Second: 10, 9, 42
+Model:
+  File: clutter\common\candlelanternwithcandle01.nif
+Unused: 0x000000

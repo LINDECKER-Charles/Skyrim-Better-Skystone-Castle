@@ -1,0 +1,9 @@
+FormKey: 0414A7:BetterSkystoneCastle.esp
+EditorID: BSC_Moving_Dwemer_dweastrolabearmillary01
+ObjectBounds:
+  First: -768, -776, -1401
+  Second: 770, 784, 169
+Model:
+  File: dungeons\dwemer\animated\astrolabe\armillary\dweastrolabearmillary01.nif
+Flags:
+- OnLocalMap

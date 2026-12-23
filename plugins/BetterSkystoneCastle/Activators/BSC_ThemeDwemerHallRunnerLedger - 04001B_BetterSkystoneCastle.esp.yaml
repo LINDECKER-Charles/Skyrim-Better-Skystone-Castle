@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Brass runner of the great hall
+  Value: Gratings of the great hall
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

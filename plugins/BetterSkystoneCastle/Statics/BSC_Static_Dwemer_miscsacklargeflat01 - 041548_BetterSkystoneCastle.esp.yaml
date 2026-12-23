@@ -1,0 +1,8 @@
+FormKey: 041548:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_miscsacklargeflat01
+ObjectBounds:
+  First: -21, -25, -29
+  Second: 21, 32, 34
+Model:
+  File: clutter\containers\miscsacklargeflat01.nif
+Unused: 0x000000

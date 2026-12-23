@@ -1,0 +1,50 @@
+FormKey: 0224FD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JarDragonflySpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0FBC3B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Dragonfly in a Jar
+Model:
+  File: critters\dragonfly\dragonflyinjar.nif
+  AlternateTextures:
+  - Name: Dirt02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Jar02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Cork02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Wings03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Bee02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Plane03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Warp02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialPlanters
 Description:
   TargetLanguage: English
   Value: >-
-    Junipers in marble tubs in the dining hall and the lounge of the Underkeep, great stone planters in the VIP Quarters.
+    Small maples and flowers in pale planters.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Planters of the palace
+  Value: Maples of the palace
 INAM: 0x00000000
 Flags:
 - MessageBox

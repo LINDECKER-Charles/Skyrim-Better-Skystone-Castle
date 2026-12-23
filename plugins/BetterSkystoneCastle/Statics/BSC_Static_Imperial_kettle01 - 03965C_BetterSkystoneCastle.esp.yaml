@@ -1,0 +1,8 @@
+FormKey: 03965C:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_kettle01
+ObjectBounds:
+  First: -28, -27, 0
+  Second: 27, 27, 41
+Model:
+  File: clutter\kettle01.nif
+Unused: 0x000000

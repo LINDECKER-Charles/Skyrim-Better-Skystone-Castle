@@ -1,0 +1,28 @@
+FormKey: 0226E3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawAmethystRight
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01CAC1:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -5, -16
+  Second: 16, 5, 16
+Name:
+  TargetLanguage: English
+  Value: Amethyst Claw, Right Half
+Model:
+  File: dlc02\clutter\dlc2rightclawamethyst.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

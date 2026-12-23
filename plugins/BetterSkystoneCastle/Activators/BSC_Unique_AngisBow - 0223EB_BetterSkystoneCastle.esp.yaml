@@ -1,0 +1,28 @@
+FormKey: 0223EB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AngisBow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0CC392:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -18, -58, -3
+  Second: 5, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Angi's Bow
+Model:
+  File: weapons\steel\steelbow.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

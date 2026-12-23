@@ -1,0 +1,32 @@
+FormKey: 0227CE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MoragTongBracersSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0292AD:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -35, -10, 59
+  Second: 35, 12, 92
+Name:
+  TargetLanguage: English
+  Value: Morag Tong Bracers
+Model:
+  File: bsc\uniques\worn\chitinlightgauntlets.nif
+  AlternateTextures:
+  - Name: ChitinGloves_1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

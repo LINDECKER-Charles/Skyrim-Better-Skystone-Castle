@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialGardens
 Description:
   TargetLanguage: English
   Value: >-
-    Plants, pots and ivy in the rooms of the castle, and junipers in the lounge of the garden.
+    Potted plants, flowers and clay pots through the castle.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Palace gardens
+  Value: Flowers and pots
 INAM: 0x00000000
 Flags:
 - MessageBox

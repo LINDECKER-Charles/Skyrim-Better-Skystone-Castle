@@ -1,0 +1,28 @@
+FormKey: 022854:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_VampireBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0227FF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -13, -1
+  Second: 21, 10, 32
+Name:
+  TargetLanguage: English
+  Value: Vampire Boots
+Model:
+  File: bsc\uniques\worn\vampireboots.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

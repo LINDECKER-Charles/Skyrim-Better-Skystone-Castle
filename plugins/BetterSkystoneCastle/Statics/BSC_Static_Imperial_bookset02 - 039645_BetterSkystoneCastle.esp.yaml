@@ -1,0 +1,8 @@
+FormKey: 039645:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_bookset02
+ObjectBounds:
+  First: -34, -8, 15
+  Second: 34, 14, 41
+Model:
+  File: lazz\booksets\bookset02.nif
+Unused: 0x000000

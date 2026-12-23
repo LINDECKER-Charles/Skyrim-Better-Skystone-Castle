@@ -1,0 +1,8 @@
+FormKey: 031426:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_hangingrabbit02
+ObjectBounds:
+  First: -22, -16, -38
+  Second: -13, -2, 10
+Model:
+  File: clutter\deadanimals\hangingrabbit02.nif
+Unused: 0x000000

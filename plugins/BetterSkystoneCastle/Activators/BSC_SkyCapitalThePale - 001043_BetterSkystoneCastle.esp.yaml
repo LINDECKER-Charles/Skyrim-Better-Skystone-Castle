@@ -17,13 +17,13 @@ VirtualMachineAdapter:
       Name: WayBack
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
-  First: -71, -53, -50
-  Second: 71, 53, 330
+  First: -1, -1, 0
+  Second: 5, 1, 10
 Name:
   TargetLanguage: English
   Value: Dawnstar
 Model:
-  File: BSC\Sky\CapitalThePale.nif
+  File: Clutter\CivilWar\CWMapFlagCityRed01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Travel to

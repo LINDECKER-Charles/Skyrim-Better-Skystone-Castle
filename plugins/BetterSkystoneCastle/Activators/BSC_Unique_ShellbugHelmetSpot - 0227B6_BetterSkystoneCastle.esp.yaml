@@ -1,0 +1,32 @@
+FormKey: 0227B6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShellbugHelmetSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 012E8A:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -12, -2
+  Second: 7, 12, 18
+Name:
+  TargetLanguage: English
+  Value: Shellbug Helmet
+Model:
+  File: dlc01\armor\falmerheavy\shellbughelmetgo.nif
+  AlternateTextures:
+  - Name: shellbughelmGO:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,9 +1,0 @@
-FormKey: 000B79:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_StarHaafingar
-ObjectBounds:
-  First: -38, -38, 2
-  Second: 38, 38, 3
-Model:
-  File: BSC\Sky\StarHaafingar.nif
-MaxAngle: 90
-Unused: 0x000000

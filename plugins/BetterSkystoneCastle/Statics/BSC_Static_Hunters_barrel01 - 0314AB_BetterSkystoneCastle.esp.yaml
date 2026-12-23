@@ -1,0 +1,8 @@
+FormKey: 0314AB:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_barrel01
+ObjectBounds:
+  First: -28, -28, 0
+  Second: 28, 28, 80
+Model:
+  File: clutter\barrel01.nif
+Unused: 0x000000

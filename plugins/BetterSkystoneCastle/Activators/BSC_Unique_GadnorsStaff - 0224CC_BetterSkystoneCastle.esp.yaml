@@ -1,0 +1,28 @@
+FormKey: 0224CC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GadnorsStaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 046E0B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -73, -3
+  Second: 4, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Gadnor's Staff of Charming
+Model:
+  File: weapons\staff02\staff02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

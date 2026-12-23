@@ -1,8 +1,0 @@
-FormKey: 038575:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_ColumnTall
-ObjectBounds:
-  First: -50, -50, 0
-  Second: 50, 50, 540
-Model:
-  File: BSC\Imperial\ColumnTall.nif
-Unused: 0x000000

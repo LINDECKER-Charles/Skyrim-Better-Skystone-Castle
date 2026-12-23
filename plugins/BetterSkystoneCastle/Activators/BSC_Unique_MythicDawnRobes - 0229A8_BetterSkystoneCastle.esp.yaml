@@ -1,0 +1,28 @@
+FormKey: 0229A8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnRobes
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -32, -20, 2
+  Second: 32, 13, 132
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Robes
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdrobe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

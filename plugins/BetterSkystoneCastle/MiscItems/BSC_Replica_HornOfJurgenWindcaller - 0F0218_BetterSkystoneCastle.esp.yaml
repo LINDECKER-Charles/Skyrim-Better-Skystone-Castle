@@ -1,0 +1,16 @@
+FormKey: 0F0218:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_HornOfJurgenWindcaller
+Version2: 8
+ObjectBounds:
+  First: -32, -21, -18
+  Second: 32, 21, 18
+Name:
+  TargetLanguage: English
+  Value: Replica of the Horn of Jurgen Windcaller
+Model:
+  File: Clutter\WindcallerHorn01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 20
+Weight: 4

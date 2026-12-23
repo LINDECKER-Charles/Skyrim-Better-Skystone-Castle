@@ -1,0 +1,32 @@
+FormKey: 0226A4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RedEagleSwordSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02262D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 12, 69, 2
+Name:
+  TargetLanguage: English
+  Value: Red Eagle's Bane
+Model:
+  File: bsc\uniques\arms\draugrsword.nif
+  AlternateTextures:
+  - Name: 1stPersonNordHeroSword:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

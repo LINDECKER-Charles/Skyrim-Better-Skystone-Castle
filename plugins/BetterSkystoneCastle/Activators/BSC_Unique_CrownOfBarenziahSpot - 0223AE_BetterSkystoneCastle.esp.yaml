@@ -1,0 +1,32 @@
+FormKey: 0223AE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CrownOfBarenziahSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022395:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -25, -16, -25
+  Second: 25, 14, 25
+Name:
+  TargetLanguage: English
+  Value: Crown of Barenziah
+Model:
+  File: clutter\quest\barenziahscrown.nif
+  AlternateTextures:
+  - Name: BarenziahsCrown01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -8,7 +8,7 @@ ObjectBounds:
   Second: 38, 40, 48
 Time: -1
 Radius: 256
-Color: '#00FF9B50'
+Color: '#00D8AA65'
 Flags:
 - Dynamic
 - Flicker

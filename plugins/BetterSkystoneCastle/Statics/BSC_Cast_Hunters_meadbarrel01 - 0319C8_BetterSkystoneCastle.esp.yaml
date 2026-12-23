@@ -1,0 +1,21 @@
+FormKey: 0319C8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_meadbarrel01
+ObjectBounds:
+  First: -21, -31, 0
+  Second: 21, 20, 45
+Model:
+  File: clutter\meadery\meadbarrel01.nif
+  AlternateTextures:
+  - Name: Support01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Support02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Spout
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: MeadBarrel01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

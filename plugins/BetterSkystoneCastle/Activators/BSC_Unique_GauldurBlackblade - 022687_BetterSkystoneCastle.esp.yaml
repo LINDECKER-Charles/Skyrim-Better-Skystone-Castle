@@ -1,0 +1,28 @@
+FormKey: 022687:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GauldurBlackblade
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022629:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 12, 69, 2
+Name:
+  TargetLanguage: English
+  Value: Gauldur Blackblade
+Model:
+  File: bsc\uniques\arms\draugrsword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,32 @@
+FormKey: 022961:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SpellbreakerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 045F96:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -35, -20
+  Second: 24, 26, 2
+Name:
+  TargetLanguage: English
+  Value: Spellbreaker
+Model:
+  File: armor\spellbreaker\spellbreaker.nif
+  AlternateTextures:
+  - Name: Spellbreaker:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

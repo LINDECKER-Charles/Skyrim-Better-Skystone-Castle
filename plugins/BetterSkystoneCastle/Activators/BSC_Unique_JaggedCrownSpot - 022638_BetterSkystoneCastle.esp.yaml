@@ -1,0 +1,32 @@
+FormKey: 022638:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JaggedCrownSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022627:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -11, -12
+  Second: 10, 11, 12
+Name:
+  TargetLanguage: English
+  Value: Jagged Crown
+Model:
+  File: armor\bonecrown\bonecrowngo.nif
+  AlternateTextures:
+  - Name: BoneCrown:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

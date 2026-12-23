@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerConsole
 Description:
   TargetLanguage: English
   Value: >-
-    A map of light in the war room, and a console of levers and lenses in the lounge of the Underkeep.
+    A stone counter with a spider, a sphere and the face of a centurion in the war room, two still machines at the foot of the armory stair, and the study table of the secret cabinet.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: War console
+  Value: Study of Calcelmo
 INAM: 0x00000000
 Flags:
 - MessageBox

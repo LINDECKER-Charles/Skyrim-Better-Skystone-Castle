@@ -1,0 +1,32 @@
+FormKey: 022630:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BloodskalBladeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01AEA4:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -22, -4
+  Second: 8, 94, 5
+Name:
+  TargetLanguage: English
+  Value: Bloodskal Blade
+Model:
+  File: bsc\uniques\arms\bloodsword.nif
+  AlternateTextures:
+  - Name: BloodSword:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

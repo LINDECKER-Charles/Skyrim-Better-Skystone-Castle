@@ -1,0 +1,32 @@
+FormKey: 022776:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ZephyrSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00CFB6:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -57, -3
+  Second: 6, 57, 3
+Name:
+  TargetLanguage: English
+  Value: Zephyr
+Model:
+  File: weapons\dwarven\dwarvenbowskinned.nif
+  AlternateTextures:
+  - Name: BowMesh:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

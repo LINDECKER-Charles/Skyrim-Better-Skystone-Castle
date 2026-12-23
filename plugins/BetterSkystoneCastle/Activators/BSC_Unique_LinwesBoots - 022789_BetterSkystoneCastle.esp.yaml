@@ -1,0 +1,28 @@
+FormKey: 022789:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_LinwesBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 108543:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -2
+  Second: 21, 10, 30
+Name:
+  TargetLanguage: English
+  Value: Linwe's Boots
+Model:
+  File: bsc\uniques\worn\thievesguildbootsvariant.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

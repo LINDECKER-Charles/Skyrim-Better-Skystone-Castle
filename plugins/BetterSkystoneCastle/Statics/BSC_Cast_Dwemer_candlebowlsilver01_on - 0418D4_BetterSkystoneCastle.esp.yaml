@@ -1,0 +1,15 @@
+FormKey: 0418D4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_candlebowlsilver01_on
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 11
+Model:
+  File: lazz\oaristys\candles\candlebowlsilver01_on.nif
+  AlternateTextures:
+  - Name: Candles
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Bowl
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

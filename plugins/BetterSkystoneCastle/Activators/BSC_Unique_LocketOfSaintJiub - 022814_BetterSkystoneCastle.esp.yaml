@@ -1,0 +1,28 @@
+FormKey: 022814:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_LocketOfSaintJiub
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 018B91:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -10, -1
+  Second: 4, 10, 2
+Name:
+  TargetLanguage: English
+  Value: Locket of Saint Jiub
+Model:
+  File: armor\amuletsandrings\goldamuletgemsgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

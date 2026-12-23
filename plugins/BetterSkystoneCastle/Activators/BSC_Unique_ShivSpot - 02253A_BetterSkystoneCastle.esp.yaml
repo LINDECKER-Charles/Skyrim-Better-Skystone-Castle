@@ -1,0 +1,32 @@
+FormKey: 02253A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShivSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0426C8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -1, -8, -1
+  Second: 1, 22, 1
+Name:
+  TargetLanguage: English
+  Value: Shiv
+Model:
+  File: bsc\uniques\arms\shiv.nif
+  AlternateTextures:
+  - Name: Shiv:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

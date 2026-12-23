@@ -1,0 +1,21 @@
+FormKey: 0225F5:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit
+Description:
+  TargetLanguage: English
+  Value: This suit can be placed piece by piece, or as a whole.
+Name:
+  TargetLanguage: English
+  Value: Suit
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place what I carry
+- Text:
+    TargetLanguage: English
+    Value: Take the suit back
+- Text:
+    TargetLanguage: English
+    Value: Leave

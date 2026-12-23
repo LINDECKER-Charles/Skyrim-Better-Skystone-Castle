@@ -1,0 +1,21 @@
+FormKey: 041903:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwefurniturebench01
+ObjectBounds:
+  First: -82, -23, -1
+  Second: 82, 23, 31
+Model:
+  File: furniture\dwemer\dwefurniturebench01.nif
+  AlternateTextures:
+  - Name: DweFurnitureBench01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweFurnitureBench01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweFurnitureBench01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweFurnitureBench01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

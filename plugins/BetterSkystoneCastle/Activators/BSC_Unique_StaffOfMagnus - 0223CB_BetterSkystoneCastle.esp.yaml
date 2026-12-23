@@ -1,0 +1,28 @@
+FormKey: 0223CB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StaffOfMagnus
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 035369:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -47, -9
+  Second: 8, 67, 6
+Name:
+  TargetLanguage: English
+  Value: Staff of Magnus
+Model:
+  File: weapons\staffofmagnus\staffofmagnus.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

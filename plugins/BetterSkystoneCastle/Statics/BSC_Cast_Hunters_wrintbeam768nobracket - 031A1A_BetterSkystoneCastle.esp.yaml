@@ -1,0 +1,12 @@
+FormKey: 031A1A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintbeam768nobracket
+ObjectBounds:
+  First: -11, -384, 241
+  Second: 11, 385, 256
+Model:
+  File: architecture\whiterun\wrinteriors\wrintbeam768nobracket.nif
+  AlternateTextures:
+  - Name: WRIntBeam768NoBacket:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

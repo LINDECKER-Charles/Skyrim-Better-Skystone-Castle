@@ -1,0 +1,12 @@
+FormKey: 039CE1:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_florahangingmoss03
+ObjectBounds:
+  First: -26, -12, -57
+  Second: 26, 12, 57
+Model:
+  File: plants\florahangingmoss03.nif
+  AlternateTextures:
+  - Name: L1_FloraHangingMoss03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

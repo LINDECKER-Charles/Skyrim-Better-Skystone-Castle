@@ -1,0 +1,12 @@
+FormKey: 039CF3:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_nobletablethin01
+ObjectBounds:
+  First: -79, -19, -1
+  Second: 79, 19, 64
+Model:
+  File: furniture\noble\nobletablethin01.nif
+  AlternateTextures:
+  - Name: NobleTableThin01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

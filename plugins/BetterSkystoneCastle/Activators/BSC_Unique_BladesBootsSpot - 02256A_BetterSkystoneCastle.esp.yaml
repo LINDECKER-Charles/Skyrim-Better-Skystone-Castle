@@ -1,0 +1,32 @@
+FormKey: 02256A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladesBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04B288:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -11, -1
+  Second: 21, 10, 33
+Name:
+  TargetLanguage: English
+  Value: Blades Boots
+Model:
+  File: bsc\uniques\worn\bladesboots.nif
+  AlternateTextures:
+  - Name: BladesBootsLow 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

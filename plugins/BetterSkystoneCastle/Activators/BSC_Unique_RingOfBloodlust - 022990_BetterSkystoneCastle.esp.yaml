@@ -1,0 +1,28 @@
+FormKey: 022990:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RingOfBloodlust
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0275B6:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Ring of Bloodlust
+Model:
+  File: armor\amuletsandrings\silverringgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,8 +1,0 @@
-FormKey: 040450:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_Armillary
-ObjectBounds:
-  First: -178, -175, -406
-  Second: 178, 175, 0
-Model:
-  File: BSC\Dwemer\Armillary.nif
-Unused: 0x000000

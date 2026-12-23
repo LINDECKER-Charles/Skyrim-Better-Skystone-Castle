@@ -1,0 +1,28 @@
+FormKey: 0223CF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ArchmagesRobes
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -21, 3
+  Second: 33, 16, 132
+Name:
+  TargetLanguage: English
+  Value: Archmage's Robes
+Model:
+  File: bsc\uniques\worn\archmagerobesmwhole.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,18 @@
+FormKey: 039D63:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_smarketstall02
+ObjectBounds:
+  First: -102, -50, 0
+  Second: 103, 50, 78
+Model:
+  File: architecture\solitude\clutter\smarketstall02.nif
+  AlternateTextures:
+  - Name: SMarketStall02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SMarketStall02:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SMarketStall02:40
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

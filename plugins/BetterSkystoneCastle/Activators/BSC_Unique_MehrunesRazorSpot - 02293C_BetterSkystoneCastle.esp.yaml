@@ -1,0 +1,32 @@
+FormKey: 02293C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MehrunesRazorSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0240D2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -9, -2
+  Second: 8, 34, 3
+Name:
+  TargetLanguage: English
+  Value: Mehrunes' Razor
+Model:
+  File: bsc\uniques\arms\mehrunesrazor.nif
+  AlternateTextures:
+  - Name: Mehrune'sRazor:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

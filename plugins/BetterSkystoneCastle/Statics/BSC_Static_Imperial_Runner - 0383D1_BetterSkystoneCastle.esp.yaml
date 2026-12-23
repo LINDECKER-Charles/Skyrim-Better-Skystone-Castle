@@ -1,8 +1,0 @@
-FormKey: 0383D1:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Runner
-ObjectBounds:
-  First: -256, -96, 0
-  Second: 256, 96, 1
-Model:
-  File: BSC\Imperial\Runner.nif
-Unused: 0x000000

@@ -1,0 +1,17 @@
+FormKey: 0F0216:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_LexiconSeptimus
+Version2: 6
+ObjectBounds:
+  First: -6, -6, -6
+  Second: 6, 6, 6
+Name:
+  TargetLanguage: English
+  Value: Replica of the Runed Lexicon
+Model:
+  File: Clutter\Dwemer\DweLexiconCubeRunes01.nif
+PickUpSound: 05CEF9:Skyrim.esm
+PutDownSound: 05CEF9:Skyrim.esm
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 35

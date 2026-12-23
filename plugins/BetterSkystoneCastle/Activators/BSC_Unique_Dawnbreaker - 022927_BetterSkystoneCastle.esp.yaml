@@ -1,0 +1,28 @@
+FormKey: 022927:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Dawnbreaker
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04E4EE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -13, -3
+  Second: 6, 64, 3
+Name:
+  TargetLanguage: English
+  Value: Dawnbreaker
+Model:
+  File: bsc\uniques\arms\dawnbreaker.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

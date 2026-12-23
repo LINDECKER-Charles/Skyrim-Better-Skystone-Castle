@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Totems of Sovngarde
+  Value: Beasts of the hunt
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

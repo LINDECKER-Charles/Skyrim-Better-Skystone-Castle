@@ -1,0 +1,28 @@
+FormKey: 022828:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StaffOfRuunvald
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01958C:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -73, -3
+  Second: 4, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Staff of Ruunvald
+Model:
+  File: weapons\staff02\staff02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

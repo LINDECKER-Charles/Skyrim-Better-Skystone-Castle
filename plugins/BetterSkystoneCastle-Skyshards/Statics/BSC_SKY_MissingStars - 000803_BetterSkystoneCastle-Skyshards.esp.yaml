@@ -1,9 +1,0 @@
-FormKey: 000803:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_MissingStars
-ObjectBounds:
-  First: -914, -633, 2
-  Second: 886, 634, 3
-Model:
-  File: BSC\Sky\MissingStars.nif
-MaxAngle: 90
-Unused: 0x000000

@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 41, 13, 114
 Name:
   TargetLanguage: English
-  Value: Stands 21 to 30
+  Value: Rooms, courtyard and towers
 Model:
   File: Furniture\Noble\NobleLectern01.nif
 ActivateTextOverride:

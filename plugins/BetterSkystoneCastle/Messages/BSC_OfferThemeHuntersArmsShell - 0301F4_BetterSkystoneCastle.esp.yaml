@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersArmsShell
 Description:
   TargetLanguage: English
   Value: >-
-    Black planks and slate in the forge, ivory and dark beams in the galleries of arms, slate and timber in the depths. A dragon skull watches over the forge. In the Deep Armory the bridges run through the ribs of a dragon, and its skull waits at the far end.
+    The timber of Warmaiden's around the forge, bays of plaster and wood behind the mannequins, and the arches of Dragonsreach over the display hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Halls of the hunt
+  Value: Halls of arms
 INAM: 0x00000000
 Flags:
 - MessageBox
