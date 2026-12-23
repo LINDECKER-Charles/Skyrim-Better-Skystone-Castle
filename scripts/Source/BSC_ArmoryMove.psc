@@ -42,7 +42,8 @@ Function Move()
 	Empty()
 	If GetParentCell().IsAttached()
 		Gather(GetParentCell())
-		Done = True
+		; The player may have left meanwhile, and the room no longer counts what it holds: the next arrival takes the rest.
+		Done = GetParentCell().IsAttached()
 	EndIf
 	Busy = False
 	If Chest.GetNumItems() > 0
@@ -66,6 +67,11 @@ Function Settle()
 		If Rack
 			Rack.PlayersDroppedWeapon = None
 			Rack.Enable()
+		EndIf
+		; An earlier version made the empty ones invisible under its show pieces.
+		Actor Body = Piece as Actor
+		If Body
+			Body.SetAlpha(1.0)
 		EndIf
 	EndWhile
 EndFunction
@@ -112,6 +118,7 @@ Function Gather(Cell akRoom)
 	Collect(akRoom, 52) ; soul gems
 	Collect(akRoom, 45) ; keys
 	Collect(akRoom, 23) ; scrolls
+	Collect(akRoom, 31) ; torches
 	Int Index = akRoom.GetNumRefs(43)
 	While Index > 0
 		Index -= 1
