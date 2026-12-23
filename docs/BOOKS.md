@@ -1,6 +1,6 @@
 # Books of the Great Library
 
-The Great Library has a place for each book of Skyrim and its three expansions: 618 titles on 46 bookcases, and 346 papers in six cabinets. Built from the records
+The Great Library has a place for each book of Skyrim and its three expansions: 618 titles on 34 of its 46 bookcases, and 346 papers in six cabinets. Built from the records
 and the models of the player's own game: no mod is needed, and none of its files are shipped. The unique books are not here, but in the
 [Deep Armory](UNIQUE-ITEMS.md).
 
