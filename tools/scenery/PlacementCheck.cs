@@ -61,12 +61,16 @@ sealed class PlacementCheck
         return asked.AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
     }
 
-    /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
+    /// <summary>How much higher or lower a piece may be than the one whose place it takes: the rugs of the themes lie a little above Lazz's.</summary>
+    const float SamePlace = .5f;
+
+    /// <summary>Those of some places where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
     public IReadOnlySet<Vector3> Accepted(IEnumerable<Vector3> places)
     {
-        var asked = places.ToHashSet();
-        return Enumerable.Range(0, pieces.Count).Where(i => !pieces[i].IsOurs && asked.Contains(pieces[i].Position) && reviews[pieces[i].Model] != null)
-            .Where(i => Problem(i) != null).Select(i => pieces[i].Position).ToHashSet();
+        var asked = places.Distinct().ToLookup(p => (p.X, p.Y));
+        return Enumerable.Range(0, pieces.Count).Where(i => !pieces[i].IsOurs && reviews[pieces[i].Model] != null)
+            .Select(i => (Index: i, Taken: asked[(pieces[i].Position.X, pieces[i].Position.Y)].Where(p => MathF.Abs(p.Z - pieces[i].Position.Z) <= SamePlace).ToList()))
+            .Where(p => p.Taken.Count > 0 && Problem(p.Index) != null).SelectMany(p => p.Taken).ToHashSet();
     }
 
     string Problem(int index) => reviews[pieces[index].Model] switch
