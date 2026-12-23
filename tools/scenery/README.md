@@ -193,14 +193,12 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, and `Room` (walls, floors), which must only touch something |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
 | `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
-
-The contact rule judges `Room` too: a wall or a floor that we place must touch something.
 
 Never guess a line: the check is only worth what was looked at.
 
