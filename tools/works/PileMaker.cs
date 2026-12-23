@@ -61,6 +61,9 @@ sealed class PileMaker
     /// <summary>Nor any smaller than this, or than this share of its size when it is small.</summary>
     const float Toy = 80, Readable = 0.4f;
 
+    /// <summary>How much of these limits holds: half of it when the stand would be empty otherwise.</summary>
+    float strict = 1;
+
     /// <summary>Share of the size that a place allows, under which another place is better.</summary>
     const float Shrunk = 0.5f;
 
@@ -344,6 +347,10 @@ sealed class PileMaker
         Fill(usual.Where(s => s.IsChosen || !seen.Contains(s.Skin)).ToList(), copies, most);
         Fill(usual, copies, most);
         if (pieces.Count < Poor) Fill(good, MoreCopies, Poor);
+        if (pieces.Count >= Solids) return;
+        strict = 0.5f;
+        Fill(good, 2 * MoreCopies, Solids);
+        strict = 1;
     }
 
     List<PileSource> Good(IReadOnlyList<PileSource> sources) =>
@@ -365,7 +372,7 @@ sealed class PileMaker
             if (pieces.Count >= most) break;
             if (slot.Hold == Hold.Room && taken.Any(t => t.Hold == Hold.Room)) continue; // One bit of room: its floor would show through another one.
             int tries = 0;
-            foreach (var source in good.Where(s => Fits(s, slot.Hold) && used.GetValueOrDefault(s.Skin) < Most(s, slot)).OrderBy(s => slot.Hold == Hold.Room ? Rank(s) : used.GetValueOrDefault(s.Skin)).ToList())
+            foreach (var source in good.Where(s => Fits(s, slot.Hold) && used.GetValueOrDefault(s.Skin) < Most(s, slot)).OrderBy(s => slot.Hold == Hold.Room ? Rank(s.Model) : used.GetValueOrDefault(s.Skin)).ToList())
             {
                 // Alone on its side, a piece would unbalance the stand: the other side takes the same one, at the same size, or something else.
                 bool isPut = Put(source, slot);
@@ -403,7 +410,7 @@ sealed class PileMaker
             Hold.Room => mount == Mount.Room && !IsPillar(source) && size.Z >= Walled,
             // A beam is a post as well, once upright.
             Hold.Pillar => (mount is Mount.Room or Mount.Stands && IsPillar(source)) || (isBeam && mount is Mount.Hung or Mount.Span && review.UpAxis == null),
-            Hold.Table => mount is Mount.Stands or Mount.Hung && Size(source) < (stand.Display == Display.Table ? 200 : 90),
+            Hold.Table => mount is Mount.Stands or Mount.Hung && strict * Size(source) < (stand.Display == Display.Table ? 200 : 90),
             _ when mount == Mount.Span => false,
             // A desk has no corner of a room beside it: a pillar, an arch or the rib of a dragon stands on its floor, in small.
             _ => mount is Mount.Stands or Mount.Hung || (!isDais && mount == Mount.Room),
@@ -414,11 +421,14 @@ sealed class PileMaker
     const float Walled = 64;
 
     /// <summary>For the bit of room on a dais: a corner tells the most, then a wall.</summary>
-    int Rank(PileSource source)
+    static int Rank(string model)
     {
-        string name = Path.GetFileName(source.Model);
+        string name = Path.GetFileName(model);
         return name.Contains("cor") && !name.Contains("corridor") ? 0 : name.Contains("wall") && !name.Contains("wallex") ? 1 : 2;
     }
+
+    /// <summary>Whether something may hang on it: a post, or a bit of room with a wall. The skull of a dragon takes the same place, but bears nothing.</summary>
+    bool Bears(string model, Hold hold) => hold == Hold.Room ? Rank(model) < 2 : models.Reviews[model] is { Mount: Mount.Room or Mount.Span };
 
     bool IsLid(PileSource source)
     {
@@ -461,7 +471,7 @@ sealed class PileMaker
             {
                 float rounded = MathF.Max(Smallest, MathF.Floor(scale / Step) * Step);
                 if (rounded * size.Z < slot.Tall || rounded * size.X < slot.Across) break;
-                if (rounded * Vector3.Distance(low, high) is var shown && ((shown < 14 && rounded < 0.9f) || shown < MathF.Min(Toy, Vector3.Distance(low, high) * Readable))) break; // Nobody would know it.
+                if (rounded * Vector3.Distance(low, high) is var shown && ((shown < 14 && rounded < 0.9f) || shown < strict * MathF.Min(Toy, Vector3.Distance(low, high) * Readable))) break; // Nobody would know it.
                 if (Try(source, slot, mesh, angles, way, low * rounded, high * rounded, rounded)) return true;
             }
         }
@@ -492,8 +502,8 @@ sealed class PileMaker
         if (isFlat && taken.Any(t => t.Hold == slot.Hold && Meets((from, to), (t.Low with { Z = from.Z }, t.High with { Z = to.Z }), Apart))) return false;
         // Two things on a wall are never one before the other.
         if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), Apart))) return false;
-        // It hangs on the wall, or on a post, and not on what stands before the wall.
-        if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar && models.Reviews[pieces[i].Model] is not { Mount: Mount.Room or Mount.Span }).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
+        // It hangs on a wall, or on a post, and not on what stands before the wall.
+        if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar or Hold.Room && !Bears(pieces[i].Model, t.Hold)).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
         if (!isFlat && taken.Any(t => t.Hold is not (Hold.Rug or Hold.Room) && (IsHidden((from, to), slot.Hold, (t.Low, t.High)) || IsHidden((t.Low, t.High), t.Hold, (from, to))))) return false;
 
         var position = Vector3.Transform(at, turn) + origin;

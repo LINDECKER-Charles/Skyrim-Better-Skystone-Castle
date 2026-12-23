@@ -11,7 +11,7 @@ namespace CastleTests;
 public class PileMakerTests
 {
     const string Banner = @"meshes\banner.nif", Statue = @"meshes\statue.nif", Lamp = @"meshes\lamp.nif", Rug = @"meshes\rug.nif", Cup = @"meshes\cup.nif", Unseen = @"meshes\unseen.nif",
-        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Tusk = @"meshes\tusk.nif", Cloth = @"meshes\cloth.nif", Rack = @"meshes\rack.nif", Bay = @"meshes\bay.nif", Rail = @"meshes\rail.nif", Drape = @"meshes\drape.nif", Beam = @"meshes\beam.nif", Post = @"meshes\post.nif", Pipe = @"meshes\pipe.nif", Bowl = @"meshes\firepot.nif", Chain = @"meshes\chain.nif",
+        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Tusk = @"meshes\tusk.nif", Cloth = @"meshes\cloth.nif", Rack = @"meshes\rack.nif", Bay = @"meshes\bay.nif", Rail = @"meshes\rail.nif", Drape = @"meshes\drape.nif", Beam = @"meshes\beam.nif", Post = @"meshes\post.nif", Pipe = @"meshes\pipe.nif", Bowl = @"meshes\firepot.nif", Crystal = @"meshes\crystal.nif", Chain = @"meshes\chain.nif",
         Skull = @"meshes\skull.nif", Desk = @"meshes\desk.nif", Table = @"meshes\table.nif", EndTable = @"meshes\endtable.nif", Dais = @"meshes\dais.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
 
     static readonly Showroom Room = Showroom.Read();
@@ -39,6 +39,7 @@ public class PileMakerTests
         (Rack, MiniSupports.Rack, new(Mount.Stands)), (Bay, MiniSupports.Bay, new(Mount.Room)),
         (Ledger, Block(new(-20, -14, 0), new(20, 14, 6)), new(Mount.Stands)),
         (Skull, [.. Block(new(-40, -30, 40), new(40, 30, 160)), .. Block(new(-6, -6, 0), new(6, 6, 40))], new(Mount.Hung, null, null)),
+        (Crystal, Block(new(-131, -76, -19), new(115, 94, 112)), new(Mount.Stands)),
         (Flame, Block(new(-8, -8, 0), new(8, 8, 20)), new(Mount.Free)),
         (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)));
 
@@ -206,6 +207,15 @@ public class PileMakerTests
         var stand = Room.Stands[20];
         foreach (var made in new[] { Fill(21, Source(Statue, 9), Source(Banner)), Fill(21, Source(Tusk, 9), Source(Banner), Source(Statue)), Fill(21, Source(Skull, 9) with { Choice = 0 }, Source(Banner), Source(Statue)) })
             Assert.All(made.Where(p => p.Source.Model == Banner), p => Assert.InRange(Room.Origin.X + stand.Position.X + stand.Back - p.Position.X, 0, 40));
+    }
+
+    /// <summary>An element of large crystals alone: its table shows three of them all the same, smaller than another stand would.</summary>
+    [Theory, InlineData(16), InlineData(18), InlineData(20)]
+    public void A_table_shows_three_pieces_of_a_single_large_model(int number)
+    {
+        var made = Fill(number, Source(Crystal));
+        Assert.True(made.Count >= 3, $"{made.Count} pieces");
+        Assert.Empty(Problems(Filled(number, made)));
     }
 
     /// <summary>The lamp that it bears in the castle is another piece.</summary>
