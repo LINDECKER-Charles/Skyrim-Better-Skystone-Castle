@@ -4,7 +4,5 @@
   { "rule": "stretch", "pieces": ["LA_SS_Planter04Mushrooms", "LA_SS_Planter04Deathbell"], "cell": "BSC_CraftingWing", "upTo": 5.7, "why": "Pots of Lazz at a quarter of their size: the stone reads as fine grain" },
   { "rule": "stretch", "pieces": ["BSC_BinSoulGems"], "cell": "BSC_CraftingWing", "upTo": 6.6, "why": "The game's own Dwemer chest: its fine border is made so" },
   { "rule": "stretch", "pieces": ["BSC_BinTools"], "cell": "BSC_CraftingWing", "upTo": 2.8, "why": "The game's own key holder: its wood grain is fine" },
-  { "rule": "stretch", "pieces": ["BSC_BinAmmo"], "cell": "BSC_CraftingWing", "upTo": 4.8, "why": "The game's own quiver: its leather is drawn that large" },
-  { "rule": "contact", "pieces": ["SOVBoneRib01"], "cell": "00Skystone", "upTo": 115, "why": "The canopy of the great bed: six tusks rooted in the vault, their tips free over the bed" },
-  { "rule": "contact", "pieces": ["SOVBoneRib01"], "cell": "00SkystoneDining", "upTo": 55, "why": "The claw over the fire of the dining hall: eight ribs rooted in the ceiling, their tips free" }
+  { "rule": "stretch", "pieces": ["BSC_BinAmmo"], "cell": "BSC_CraftingWing", "upTo": 4.8, "why": "The game's own quiver: its leather is drawn that large" }
 ]

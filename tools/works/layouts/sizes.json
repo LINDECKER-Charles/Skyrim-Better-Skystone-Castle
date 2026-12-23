@@ -89,6 +89,7 @@
   "clutter\\bucket01.nif": [-18, -19, 0, 18, 19, 30],
   "clutter\\common\\candlelanternwithcandle01.nif": [-10, -9, -2, 10, 9, 42],
   "clutter\\common\\commoncrate02.nif": [-37, -20, -1, 37, 27, 32],
+  "clutter\\common\\cratesmalllong04.nif": [-34, -70, -25, 34, 70, 25],
   "clutter\\common\\tanningrack01.nif": [-57, -26, -1, 57, 39, 121],
   "clutter\\containers\\miscsacklarge.nif": [-20, -27, -29, 19, 30, 42],
   "clutter\\deadanimals\\deadsalmon01.nif": [-4, -8, -49, 4, 8, 4],

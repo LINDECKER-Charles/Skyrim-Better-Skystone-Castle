@@ -34,7 +34,7 @@
       "sample": [
         {"key": "skull", "base": "102089:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "post", "base": "074F3F:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "planks", "base": "075DA6:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "plaster", "base": "0602D6:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "pelt", "base": "05C036:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "horns", "base": "01F249:Skyrim.esm", "at": [400, 0, 0]}
       ]
@@ -106,7 +106,7 @@
       ],
       "pieces": [],
       "sample": [
-        {"key": "hearth", "base": "0F4850:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hearth", "base": "0C3D36:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "flame", "base": "035F4A:Skyrim.esm", "at": [0, 0, 24]},
         {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, 0, 90]},
         {"key": "horns", "base": "01F249:Skyrim.esm", "at": [100, 0, 0]},
@@ -122,7 +122,7 @@
       "except": ["ThroneNave"],
       "replaces": [],
       "restyle": [
-        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["024F20:Skyrim.esm"]], "scale": 1.43, "lift": -60}
+        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["024F20:Skyrim.esm"]], "scale": 1.1, "lift": 18}
       ],
       "relight": [],
       "pieces": [],
@@ -152,7 +152,8 @@
         {"key": "p2", "base": "05C036:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "p1", "base": "05C035:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "elk", "base": "03F94E:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "p3", "base": "05C037:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "p3", "base": "05C037:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "f3", "base": "05C017:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -160,7 +161,7 @@
       "title": "Furs and rugs of the wings",
       "price": 2500,
       "text": "Furs beside the beds and the hearths, and woven rugs and runners as in Whiterun and Jorrvaskr.",
-      "castle": ["Carpets@PrivateChambers", "Carpets@GuestsWest", "Carpets@GuestsEast", "Carpets@Library", "Carpets@DisplayHall", "Carpets@SecretCabinet", "Carpets@WarRoom", "Carpets@CraftingWing", "Carpets@CollectionHall"],
+      "castle": ["Carpets@PrivateChambers", "Carpets@GuestsWest", "Carpets@GuestsEast", "Carpets@Library", "Carpets@DisplayHall", "Carpets@SecretCabinet", "Carpets@WarRoom", "Carpets@CraftingWing"],
       "replaces": [],
       "restyle": [],
       "relight": [],
@@ -209,12 +210,20 @@
         {"key": "suitFur11", "cell": "00Skystone", "base": "05C015:Skyrim.esm", "at": [7322, 2831, 425.5], "turn": [0, 0, 90], "scale": 0.72},
         {"key": "suitFur31", "cell": "00Skystone", "base": "05C017:Skyrim.esm", "at": [7290, 2130, 293], "turn": [0, 0, 75]},
         {"key": "suitFur21", "cell": "00Skystone", "base": "05C016:Skyrim.esm", "at": [7300, 2430, 293], "turn": [0, 0, 200]},
-        {"key": "greaCRugL1", "cell": "00SkystoneDisplay", "base": "0DEDDE:Skyrim.esm", "at": [-20, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
-        {"key": "greaCRugR1", "cell": "00SkystoneDisplay", "base": "0DEDDD:Skyrim.esm", "at": [799.2, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
-        {"key": "greaCRug1", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [82.4, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
-        {"key": "greaCRug2", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [287.2, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
-        {"key": "greaCRug3", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [492, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
-        {"key": "greaCRug4", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [696.8, 2545, 656.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRugL1", "cell": "00SkystoneDisplay", "base": "0DEDDE:Skyrim.esm", "at": [-20, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRugR1", "cell": "00SkystoneDisplay", "base": "0DEDDD:Skyrim.esm", "at": [799.2, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRug1", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [82.4, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRug2", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [287.2, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRug3", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [492, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "greaCRug4", "cell": "00SkystoneDisplay", "base": "0DEDDC:Skyrim.esm", "at": [696.8, 2545, 657.8], "turn": [0, 0, 270], "scale": 0.8},
+        {"key": "hallRugSq1", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [8192, 12538, 8192.4], "scale": 1.25},
+        {"key": "hallRugSq2", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [7424, 8448, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq3", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [7424, 9472, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq4", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [7424, 11520, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq5", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [8960, 8448, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq6", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [8960, 9472, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq7", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [8960, 10496, 8192.4], "scale": 1.4},
+        {"key": "hallRugSq8", "cell": "BSC_CollectionHall", "base": "0CE659:Skyrim.esm", "at": [8960, 11520, 8192.4], "scale": 1.4},
         {"key": "vipmFur11", "cell": "BSC_VipQuarters", "base": "05C015:Skyrim.esm", "at": [6692, 8757, 43.6], "turn": [0, 0, 90], "scale": 0.6},
         {"key": "vipmFur31", "cell": "BSC_VipQuarters", "base": "05C017:Skyrim.esm", "at": [7056, 8757, 43.6], "turn": [0, 0, 270], "scale": 0.6},
         {"key": "vipmFur21", "cell": "BSC_VipQuarters", "base": "05C016:Skyrim.esm", "at": [7280, 8757, 43.6], "turn": [0, 0, 90], "scale": 0.6},
@@ -245,10 +254,10 @@
         {"key": "skaalWrrug22", "cell": "00SkystoneDining", "base": "0B9645:Skyrim.esm", "at": [355, -2800, -255.2], "turn": [0, 0, 90]}
       ],
       "sample": [
-        {"key": "f1", "base": "05C015:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "f2", "base": "05C016:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "f3", "base": "05C017:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "run", "base": "0DEDDC:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "run", "base": "0DEDDC:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "mat", "base": "0CE659:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "f1", "base": "05C015:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "orange", "base": "093D43:Skyrim.esm", "at": [300, 0, 0]}
       ]
     },
     {
@@ -267,10 +276,11 @@
       ],
       "pieces": [],
       "sample": [
-        {"key": "lantern", "base": "02D847:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, 0, 20]},
+        {"key": "chandelier", "base": "024F20:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "horns", "base": "01F249:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "horn", "base": "01F24A:Skyrim.esm", "at": [200, 0, 0]}
+        {"key": "light", "base": "0DA628:Skyrim.esm", "at": [100, 0, 60]},
+        {"key": "horn", "base": "01F24A:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "candles", "base": "0C841C:Skyrim.esm", "at": [300, 0, 0]}
       ]
     },
     {
@@ -296,11 +306,13 @@
         {"key": "naveFireSound1", "cell": "00Skystone", "base": "100FA5:Skyrim.esm", "at": [2348, 1754, 60]}
       ],
       "sample": [
-        {"key": "hearth", "base": "0F4854:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hearth", "base": "0C3D36:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "fire", "base": "035F4A:Skyrim.esm", "at": [0, 0, 24]},
         {"key": "light", "base": "0DA628:Skyrim.esm", "at": [0, 0, 90]},
         {"key": "logs", "base": "0185B2:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "horns", "base": "01F249:Skyrim.esm", "at": [200, 0, 0]}
+        {"key": "horns", "base": "01F249:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "bench", "base": "furniture\\noble\\noblebench02.nif", "at": [300, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel01.nif", "at": [400, 0, 0]}
       ]
     },
     {
@@ -355,7 +367,8 @@
         {"key": "elk", "base": "0DD9E0:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "sabre", "base": "0D928D:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "wolf", "base": "0D9288:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "goat", "base": "0D9276:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "goat", "base": "0D9276:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "fur", "base": "05C015:Skyrim.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -386,9 +399,9 @@
       ],
       "sample": [
         {"key": "hide", "base": "clutter\\common\\tanningrack01.nif", "at": [0, 0, 0]},
-        {"key": "pole", "base": "01769A:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "wood", "base": "0185B2:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "wood", "base": "0185B2:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel02.nif", "at": [300, 0, 0]}
       ]
     },
     {
@@ -642,7 +655,10 @@
       "sample": [
         {"key": "planter", "base": "A0416D:SkystoneCastle.esp", "at": [0, 0, 0]},
         {"key": "fern", "base": "AC4D5F:SkystoneCastle.esp", "at": [100, 0, 0]},
-        {"key": "pot", "base": "clutter\\glazedpot01.nif", "at": [200, 0, 0]}
+        {"key": "pot", "base": "clutter\\glazedpot01.nif", "at": [200, 0, 0]},
+        {"key": "basket", "base": "clutter\\basket05.nif", "at": [300, 0, 0]},
+        {"key": "jug", "base": "clutter\\glazedjuglarge01.nif", "at": [400, 0, 0]},
+        {"key": "vase", "base": "clutter\\basket02.nif", "at": [500, 0, 0]}
       ]
     },
     {
@@ -754,7 +770,7 @@
       ],
       "sample": [
         {"key": "post", "base": "074F3F:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "planks", "base": "075DA6:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "plaster", "base": "0602D6:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "shield", "base": "077FEC:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "elk", "base": "03F94E:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "bench", "base": "104FEE:Skyrim.esm", "at": [400, 0, 0]},
@@ -851,8 +867,8 @@
         {"key": "feastBarrel3", "cell": "00SkystoneDining", "base": "meshes\\clutter\\barrel01.nif", "at": [500, -600, 295.5]},
         {"key": "feastBarrel23", "cell": "00SkystoneDining", "base": "meshes\\clutter\\barrel02.nif", "at": [505, -540, 295.5]},
         {"key": "feastBasket52", "cell": "00SkystoneDining", "base": "meshes\\clutter\\basket05.nif", "at": [600, -745, 295.5]},
-        {"key": "feastPelt11", "cell": "00SkystoneDining", "base": "05C035:Skyrim.esm", "at": [-691.2, -1441, 175], "turn": [0, 0, 270], "scale": 0.6},
-        {"key": "feastPelt21", "cell": "00SkystoneDining", "base": "05C036:Skyrim.esm", "at": [-691.2, -607.5, 175], "turn": [0, 0, 270], "scale": 0.6},
+        {"key": "feastPelt11", "cell": "00SkystoneDining", "base": "05C035:Skyrim.esm", "at": [-721.2, -1441, 175], "turn": [0, 0, 270], "scale": 0.6},
+        {"key": "feastPelt21", "cell": "00SkystoneDining", "base": "05C036:Skyrim.esm", "at": [-721.2, -607.5, 175], "turn": [0, 0, 270], "scale": 0.6},
         {"key": "dengFarm1", "cell": "00SkystoneDining", "base": "05D5DE:Skyrim.esm", "at": [-1536, -285.7, -28], "scale": 1.5},
         {"key": "dengFarm2", "cell": "00SkystoneDining", "base": "05D5DE:Skyrim.esm", "at": [-1536, -1762.3, -28], "scale": 1.5},
         {"key": "dengFarm3", "cell": "00SkystoneDining", "base": "05D5DE:Skyrim.esm", "at": [-2048, -285.7, -28], "scale": 1.5},
@@ -1056,10 +1072,11 @@
       ],
       "sample": [
         {"key": "pillar", "base": "031098:Dragonborn.esm", "at": [0, 0, 0]},
-        {"key": "planks", "base": "05D5DE:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "planks", "base": "075D56:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "pelt", "base": "05C036:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "horn", "base": "01F248:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "bench", "base": "104FEE:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "bench", "base": "104FEE:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "shield", "base": "077283:Skyrim.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -1079,8 +1096,8 @@
         {"key": "compWrCol1", "cell": "00Skystone", "base": "03EE53:Skyrim.esm", "at": [5741, 2424, -236], "scale": 1.4},
         {"key": "compWrCol2", "cell": "00Skystone", "base": "03EE53:Skyrim.esm", "at": [6289, 2424, -236], "scale": 1.4},
         {"key": "compBeam5121", "cell": "00Skystone", "base": "0602AF:Skyrim.esm", "at": [6015, 2424, -145.6], "turn": [0, 0, 90], "scale": 1.07},
-        {"key": "compStripW1", "cell": "00Skystone", "base": "078020:Skyrim.esm", "at": [5742.5, 2413.2, 121.8], "scale": 1.15},
-        {"key": "compStripW2", "cell": "00Skystone", "base": "078020:Skyrim.esm", "at": [6290.5, 2413.2, 121.8], "scale": 1.15},
+        {"key": "compStripW1", "cell": "00Skystone", "base": "078020:Skyrim.esm", "at": [5742, 2405.6, 93.8], "scale": 0.8},
+        {"key": "compStripW2", "cell": "00Skystone", "base": "078020:Skyrim.esm", "at": [6290, 2405.6, 93.8], "scale": 0.8},
         {"key": "compHornW1", "cell": "00Skystone", "base": "01F248:Skyrim.esm", "at": [5810.3, 2424, -55], "turn": [0, 0, 270]},
         {"key": "compHornW2", "cell": "00Skystone", "base": "01F248:Skyrim.esm", "at": [6219.7, 2424, -55], "turn": [0, 0, 90]},
         {"key": "compHornCh1", "cell": "00Skystone", "base": "024F20:Skyrim.esm", "at": [6012, 2262, -4.4], "scale": 0.8},
@@ -1142,7 +1159,7 @@
       ],
       "sample": [
         {"key": "post", "base": "09CD5C:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "logs", "base": "09CD5D:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "logs", "base": "094EC9:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "strip", "base": "078020:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "pelt", "base": "05C037:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "rail", "base": "08C48E:Skyrim.esm", "at": [400, 0, 0]},
@@ -1297,7 +1314,7 @@
       ],
       "sample": [
         {"key": "pillar", "base": "087837:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "plaster", "base": "05D618:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "plaster", "base": "05D17A:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "elk", "base": "03F94E:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "basket", "base": "0B9FD1:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "counter", "base": "028B10:Skyrim.esm", "at": [400, 0, 0]}
@@ -1402,7 +1419,7 @@
         {"key": "falkPelt31", "cell": "00SkystoneUnderkeep", "base": "05C037:Skyrim.esm", "at": [1640, 8828.1, 119.4], "scale": 0.85}
       ],
       "sample": [
-        {"key": "planks", "base": "05D5DE:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "wall", "base": "079492:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "post", "base": "05D520:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "pelt", "base": "05C035:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "bear", "base": "0D9282:Skyrim.esm", "at": [300, 0, 0]},
@@ -1527,15 +1544,15 @@
         {"key": "barrRtRail22", "cell": "00SkystoneGuard", "base": "08C48E:Skyrim.esm", "at": [2516, 5414, 14], "turn": [0, 0, 90], "scale": 0.96},
         {"key": "barrRtRail23", "cell": "00SkystoneGuard", "base": "08C48E:Skyrim.esm", "at": [2516, 5972, 14], "turn": [0, 0, 90], "scale": 0.94},
         {"key": "barrRtRail24", "cell": "00SkystoneGuard", "base": "08C48E:Skyrim.esm", "at": [2516, 6212, 14], "turn": [0, 0, 90], "scale": 0.94},
-        {"key": "barrRtLow1", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5101, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow2", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5277, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow3", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5453, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow4", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5940, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow5", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 6116, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow6", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 6292, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow7", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5101, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow8", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5277, -155], "turn": [0, 0, 90], "scale": 0.69},
-        {"key": "barrRtLow9", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5453, -155], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow1", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5101, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow2", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5277, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow3", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5453, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow4", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 5940, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow5", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 6116, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow6", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1111, 6292, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow7", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5101, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow8", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5277, -155.7], "turn": [0, 0, 90], "scale": 0.69},
+        {"key": "barrRtLow9", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2471, 5453, -155.7], "turn": [0, 0, 90], "scale": 0.69},
         {"key": "barrRtLow10", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1238, 4985, -156], "scale": 0.98},
         {"key": "barrRtLow11", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [1494, 4985, -156], "scale": 0.98},
         {"key": "barrRtLow12", "cell": "00SkystoneGuard", "base": "09CD7C:Skyrim.esm", "at": [2078, 4985, -156], "scale": 0.98},
@@ -1563,13 +1580,13 @@
         {"key": "barrHornW6", "cell": "00SkystoneGuard", "base": "01F248:Skyrim.esm", "at": [3215.3, 5362, 235], "turn": [0, 0, 90]},
         {"key": "barrHornW7", "cell": "00SkystoneGuard", "base": "01F248:Skyrim.esm", "at": [3215.3, 6016, 235], "turn": [0, 0, 90]},
         {"key": "gateRtPost1", "cell": "00SkystoneGatehouse", "base": "09CD7B:Skyrim.esm", "at": [258.1, 1899, 404], "turn": [0, 270, 0], "scale": 1.03},
-        {"key": "gateFarm1", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [386, 1903, 426], "scale": 1.03},
+        {"key": "gateFarm1", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [386, 1903, 422], "scale": 1.03},
         {"key": "gateRtPost2", "cell": "00SkystoneGatehouse", "base": "09CD7B:Skyrim.esm", "at": [642.1, 1899, 404], "turn": [0, 270, 0], "scale": 1.03},
-        {"key": "gateFarm2", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [770, 1903, 426], "scale": 1.03},
+        {"key": "gateFarm2", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [770, 1903, 422], "scale": 1.03},
         {"key": "gateRtPost3", "cell": "00SkystoneGatehouse", "base": "09CD7B:Skyrim.esm", "at": [1026.1, 1899, 404], "turn": [0, 270, 0], "scale": 1.03},
-        {"key": "gateFarm3", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [1154, 1903, 426], "scale": 1.03},
+        {"key": "gateFarm3", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [1154, 1903, 422], "scale": 1.03},
         {"key": "gateRtPost4", "cell": "00SkystoneGatehouse", "base": "09CD7B:Skyrim.esm", "at": [1410.1, 1899, 404], "turn": [0, 270, 0], "scale": 1.03},
-        {"key": "gateFarm4", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [1538, 1903, 426], "scale": 1.03},
+        {"key": "gateFarm4", "cell": "00SkystoneGatehouse", "base": "05D5DE:Skyrim.esm", "at": [1538, 1903, 422], "scale": 1.03},
         {"key": "gateSide1", "cell": "00SkystoneGatehouse", "base": "077FAF:Skyrim.esm", "at": [194, 2039, 575], "turn": [0, 0, 270], "scale": 0.88},
         {"key": "gateSide2", "cell": "00SkystoneGatehouse", "base": "077FAF:Skyrim.esm", "at": [578, 2039, 575], "turn": [0, 0, 270], "scale": 0.88},
         {"key": "gateSide3", "cell": "00SkystoneGatehouse", "base": "077FAF:Skyrim.esm", "at": [962, 2039, 575], "turn": [0, 0, 270], "scale": 0.88},
@@ -1788,7 +1805,7 @@
         {"key": "baldLoft8", "cell": "BSC_CraftingWing", "base": "05D1B1:Skyrim.esm", "at": [8704, 9344, 0], "turn": [0, 0, 90]},
         {"key": "baldWrail9", "cell": "BSC_CraftingWing", "base": "060322:Skyrim.esm", "at": [8704, 9344, 0], "turn": [0, 0, 90]},
         {"key": "baldWrail10", "cell": "BSC_CraftingWing", "base": "060322:Skyrim.esm", "at": [8704, 8576, 0]},
-        {"key": "baldWrail11", "cell": "BSC_CraftingWing", "base": "060322:Skyrim.esm", "at": [8704, 9344, 0], "turn": [0, 0, 180]},
+        {"key": "baldWrail11", "cell": "BSC_CraftingWing", "base": "060322:Skyrim.esm", "at": [8704, 9343.5, 0.4], "turn": [0, 0, 180]},
         {"key": "baldWpost3", "cell": "BSC_CraftingWing", "base": "0616DE:Skyrim.esm", "at": [8580, 8452, 255]},
         {"key": "baldWpost4", "cell": "BSC_CraftingWing", "base": "0616DE:Skyrim.esm", "at": [8580, 9468, 255]},
         {"key": "baldBeam7681", "cell": "BSC_CraftingWing", "base": "0602A6:Skyrim.esm", "at": [8192, 8448, 0], "turn": [0, 0, 90]},
@@ -1841,7 +1858,7 @@
       ],
       "sample": [
         {"key": "post", "base": "03EE53:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "painted", "base": "0C8307:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "plaster", "base": "0602D6:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "elk", "base": "03F94E:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "crate", "base": "0C2C1C:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "pelt", "base": "05C037:Skyrim.esm", "at": [400, 0, 0]}
@@ -1910,10 +1927,11 @@
         {"key": "hallDust1", "cell": "BSC_CollectionHall", "base": "06ED5F:Skyrim.esm", "at": [8192, 12420, 8192], "scale": 0.6}
       ],
       "sample": [
-        {"key": "hearth", "base": "0F4850:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [0, 0, 60]},
-        {"key": "logs", "base": "0185B2:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "kettle", "base": "0F4859:Skyrim.esm", "at": [200, 0, 0]}
+        {"key": "logs", "base": "0185B2:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hearth", "base": "0C3D36:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "smoke", "base": "01643A:Skyrim.esm", "at": [100, 0, 60]},
+        {"key": "horns", "base": "01F249:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel02.nif", "at": [300, 0, 0]}
       ]
     },
     {
@@ -1941,6 +1959,7 @@
         {"key": "yardChop1", "zone": "Courtyard", "base": "02F590:Skyrim.esm", "at": [-12480, -25450, -5189]},
         {"key": "yardWood11", "zone": "Courtyard", "base": "0185B2:Skyrim.esm", "at": [-12420, -25330, -5188], "turn": [0, 0, 20]},
         {"key": "yardFishRack1", "zone": "Courtyard", "base": "01769A:Skyrim.esm", "at": [-11705, -25215, -5205], "turn": [0, 0, 90]},
+        {"key": "yardGameCrate1", "zone": "Courtyard", "base": "meshes\\clutter\\common\\cratesmalllong04.nif", "at": [-11706, -25215, -5165], "turn": [0, 0, 90]},
         {"key": "yardRing21", "zone": "Courtyard", "base": "05AD5A:Skyrim.esm", "at": [-11763, -25215, -5088.5], "turn": [0, 0, 20]},
         {"key": "yardRabbit21", "zone": "Courtyard", "base": "meshes\\clutter\\deadanimals\\hangingrabbit02.nif", "at": [-11763, -25215, -5088.5], "turn": [0, 0, 20]},
         {"key": "yardRabbit11", "zone": "Courtyard", "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif", "at": [-11763, -25215, -5088.5], "turn": [0, 0, 155]},
@@ -1957,8 +1976,8 @@
       "sample": [
         {"key": "lamp", "base": "1097E7:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "hide", "base": "clutter\\common\\tanningrack01.nif", "at": [100, 0, 0]},
-        {"key": "pole", "base": "01769A:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel02.nif", "at": [300, 0, 0]}
       ]
     },
     {
