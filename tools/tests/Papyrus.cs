@@ -15,6 +15,9 @@ sealed class Papyrus
 
         /// <summary>What an object is once cast to a script or a type of the game; None when it is not one. By default it stays what it is.</summary>
         object Cast(object value, string type) => value;
+
+        /// <summary>Told of each instruction that the script runs, near enough to what the compiler makes of its text. See <see cref="ScriptTime"/>.</summary>
+        void Spend(int instructions) { }
     }
 
     /// <summary>A script named by its global functions, as in <c>Utility.Wait</c>.</summary>
@@ -138,8 +141,11 @@ sealed class Papyrus
             var body = Block(lines, ref at);
             return frame =>
             {
-                while (True(goes(frame)))
+                while (Test(frame, goes))
+                {
                     if (body(frame) is { } returned) return returned;
+                    Spend(frame);
+                }
                 return null;
             };
         }
@@ -152,19 +158,24 @@ sealed class Papyrus
                 at++;
                 branches.Add((head.Groups[1].Success ? new Expression(head.Groups[1].Value).Whole() : _ => true, Block(lines, ref at)));
             }
-            return frame => branches.FirstOrDefault(b => True(b.When(frame))).Then?.Invoke(frame);
+            return frame => branches.FirstOrDefault(b => Test(frame, b.When)).Then?.Invoke(frame);
         }
         if (Regex.Match(line, @"^Return\b(.*)$", RegexOptions.IgnoreCase) is { Success: true } back)
         {
             if (back.Groups[1].Value.Trim().Length == 0) return _ => new(null);
             var result = new Expression(back.Groups[1].Value).Whole();
-            return frame => new(result(frame));
+            return frame =>
+            {
+                Spend(frame);
+                return new(result(frame));
+            };
         }
         if (Regex.Match(line, @"^(\w+(?:\[\])?)\s+(\w+)(?:\s*=\s*(.+))?$") is { Success: true } declared)
         {
             var first = declared.Groups[3].Success ? new Expression(declared.Groups[3].Value).Whole() : _ => Empty(declared.Groups[1].Value);
             return frame =>
             {
+                Spend(frame);
                 frame.Locals[declared.Groups[2].Value] = first(frame);
                 return null;
             };
@@ -176,6 +187,7 @@ sealed class Papyrus
             if (assigned.Groups[1].Success)
                 return frame =>
                 {
+                    Spend(frame);
                     object next = value(frame);
                     if (by != "") next = Compute(by, frame.Locals.TryGetValue(name, out var before) ? before : frame.Self[name], next);
                     if (frame.Locals.ContainsKey(name)) frame.Locals[name] = next;
@@ -185,6 +197,7 @@ sealed class Papyrus
             var (array, index) = (new Expression(assigned.Groups[2].Value).Whole(), new Expression(assigned.Groups[3].Value).Whole());
             return frame =>
             {
+                Spend(frame);
                 var (into, place) = ((object[])array(frame), (int)index(frame));
                 into[place] = by == "" ? value(frame) : Compute(by, into[place], value(frame));
                 return null;
@@ -196,6 +209,7 @@ sealed class Papyrus
             return frame =>
             {
                 if (owner(frame) is not Instance other) throw new InvalidOperationException($"{line} on something without a script");
+                Spend(frame);
                 other[given.Groups[2].Value] = value(frame);
                 return null;
             };
@@ -206,6 +220,15 @@ sealed class Papyrus
             call(frame);
             return null;
         };
+    }
+
+    static void Spend(Frame frame, int instructions = 1) => frame.Self.Host.Spend(instructions);
+
+    /// The condition, then the jump.
+    static bool Test(Frame frame, Func<Frame, object> condition)
+    {
+        Spend(frame);
+        return True(condition(frame));
     }
 
     static object Compute(string by, object left, object right)
@@ -249,15 +272,22 @@ sealed class Papyrus
         Func<Frame, object> Either()
         {
             var left = Both();
-            while (Take("||")) { var (a, b) = (left, Both()); left = f => True(a(f)) || True(b(f)); }
+            while (Take("||")) { var (a, b) = (left, Both()); left = f => Joined(f) && (True(a(f)) || True(b(f))); }
             return left;
         }
 
         Func<Frame, object> Both()
         {
             var left = Comparison();
-            while (Take("&&")) { var (a, b) = (left, Comparison()); left = f => True(a(f)) && True(b(f)); }
+            while (Take("&&")) { var (a, b) = (left, Comparison()); left = f => Joined(f) && True(a(f)) && True(b(f)); }
             return left;
+        }
+
+        /// The first side is copied, then the second one is jumped over.
+        static bool Joined(Frame frame)
+        {
+            Spend(frame, 2);
+            return true;
         }
 
         Func<Frame, object> Comparison()
@@ -268,6 +298,7 @@ sealed class Papyrus
                 var (a, sign, b) = (left, tokens[at++], Sum());
                 left = f =>
                 {
+                    Spend(f);
                     var (x, y) = (a(f), b(f));
                     if (sign is "==" or "!=") return (x is int or double && y is int or double ? Convert.ToDouble(x) == Convert.ToDouble(y) : Equals(x, y)) == (sign == "==");
                     int order = Convert.ToDouble(x).CompareTo(Convert.ToDouble(y));
@@ -284,16 +315,16 @@ sealed class Papyrus
         Func<Frame, object> Chain(Func<Func<Frame, object>> next, params string[] signs)
         {
             var left = next();
-            while (at < tokens.Length && signs.Contains(tokens[at])) { var (a, sign, b) = (left, tokens[at++], next()); left = f => Compute(sign, a(f), b(f)); }
+            while (at < tokens.Length && signs.Contains(tokens[at])) { var (a, sign, b) = (left, tokens[at++], next()); left = f => Counted(f, () => Compute(sign, a(f), b(f))); }
             return left;
         }
 
         Func<Frame, object> Unary()
         {
-            if (Take("!")) { var denied = Unary(); return f => !True(denied(f)); }
-            if (Take("-")) { var negated = Unary(); return f => Compute("-", 0, negated(f)); }
+            if (Take("!")) { var denied = Unary(); return f => Counted(f, () => !True(denied(f))); }
+            if (Take("-")) { var negated = Unary(); return f => Counted(f, () => Compute("-", 0, negated(f))); }
             var value = Postfix();
-            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => As(f, from(f), type); }
+            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => Counted(f, () => As(f, from(f), type)); }
             return value;
         }
 
@@ -310,29 +341,35 @@ sealed class Papyrus
         {
             var value = Primary();
             while (at < tokens.Length)
-                if (Take("[")) { var (array, index) = (value, Either()); Expect("]"); value = f => ((object[])array(f))[(int)index(f)]; }
+                if (Take("[")) { var (array, index) = (value, Either()); Expect("]"); value = f => Counted(f, () => ((object[])array(f))[(int)index(f)]); }
                 else if (Take("."))
                 {
                     var (target, name) = (value, tokens[at++]);
                     if (Take("(")) { var given = Arguments(); value = f => Call(f, target(f), name, given.Select(g => g(f)).ToArray()); }
-                    else value = f => target(f) switch
+                    else value = f => Counted(f, () => target(f) switch
                     {
                         object[] array when Same.Equals(name, "Length") => array.Length,
                         Instance other => other[name],
                         var other => throw new InvalidOperationException($"{name} of {other ?? "None"}"),
-                    };
+                    });
                 }
                 else break;
             return value;
         }
 
-        static object Call(Frame frame, object target, string name, object[] arguments) => target switch
+        static object Counted(Frame frame, Func<object> instruction)
+        {
+            Spend(frame);
+            return instruction();
+        }
+
+        static object Call(Frame frame, object target, string name, object[] arguments) => Counted(frame, () => target switch
         {
             null => throw new InvalidOperationException($"{name}() is called on None"),
             Instance instance => instance.Call(name, arguments),
             object[] array when Same.Equals(name, "Find") => Array.FindIndex(array, a => Equals(a, arguments[0])),
             _ => frame.Self.Host.Call(target, name, arguments),
-        };
+        });
 
         List<Func<Frame, object>> Arguments()
         {
@@ -371,7 +408,7 @@ sealed class Papyrus
                     Expect("]");
                     return f => Enumerable.Repeat(nothing, (int)size(f)).ToArray();
             }
-            if (Take("(")) { var given = Arguments(); return f => f.Self.Call(token, given.Select(g => g(f)).ToArray()); }
+            if (Take("(")) { var given = Arguments(); return f => Counted(f, () => f.Self.Call(token, given.Select(g => g(f)).ToArray())); }
             return f => f.Locals.TryGetValue(token, out var local) ? local : f.Self.Has(token) ? f.Self[token] : new Library(token);
         }
     }
