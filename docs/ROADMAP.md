@@ -102,10 +102,12 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 First delivery, brought forward at the owner's request: the **Collection Hall** ([`mods/collections.md`](mods/collections.md)).
 
 - [x] Room next to the Display Hall, seven collection patches, Skyshard map
-- [x] Skyshard Arcanaeum behind the treasury, in the cell of the hall: a round library, the Skyshards on the war map of the game
+- [x] Skyshard Arcanaeum: the Skyshards on the war map of the game
+- [x] [Great Library](GREAT-LIBRARY.md) beside the Deep Armory, three storeys around the arcanaeum
+- [ ] Test the library in game: door, purchase, light on the shelves, stairs and galleries on foot and with a follower, a save made in the former arcanaeum
 - [x] Free journeys from the map to the nine capitals
 - [x] Journeys to each found Skyshard, on 108 landings of our own, and a star to come back
-- [ ] Test the arcanaeum in game: door, places on the map, pointing at crystals and flags, marks of the holds, journeys, landings, way back, a save made in the former observatory
+- [ ] Test the arcanaeum in game: places on the map, pointing at crystals and flags, marks of the holds, journeys, landings, way back, a save made in the former observatory
 - [x] Developer switch in the configuration menu: fill the whole hall
 - [x] One spot per collectible, placed by hand
 - [x] One chapel per collection, glass casts in place of the missing pieces
