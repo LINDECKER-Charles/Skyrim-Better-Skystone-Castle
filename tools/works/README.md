@@ -62,6 +62,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/uniques.json` | Every unique item of the game: its records, its part of the collection, its suit, and how it is held up. `"enabled": false` leaves the whole collection out of a replay |
+| `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills, and the hidden walls along the drops |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
@@ -78,6 +79,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `VipWriter` | Room, beds, quest and power of the VIP Quarters |
 | `DisplayWriter` | Plaques, glass cases and mannequins, linked like the ones of the Display Hall |
 | `Uniques.cs`, `UniquePacker`, `UniqueWriter`, `QuestMarks` | The unique items of the Deep Armory: what each one is, where it stands, its cast, its piece, the chests and the registers, and which quests need it. See [Unique items](../../docs/UNIQUE-ITEMS.md) |
+| `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
@@ -93,7 +95,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`. `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each

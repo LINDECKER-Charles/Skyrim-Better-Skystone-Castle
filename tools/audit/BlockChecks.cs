@@ -10,15 +10,16 @@ static class BlockChecks
 {
     public static void Run(PluginSet plugins, ThemeRules rules, Report report)
     {
+        var workshop = Replicas.Ids(Replicas.Read()).ToHashSet();
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        // The statics and lights that the patches and the themes name have chosen numbers too, and so does the workshop of the replicas.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Concat(Replicas.Ids(Replicas.Read())).ToHashSet();
+        // The statics and lights that the patches and the themes name have chosen numbers too.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;
             if (id is >= FormKeyStore.ThemesEnd and < FormKeyStore.LookedUp)
                 report.Problem($"{record} lies outside every block of FormIDs: the main one ends at {FormKeyStore.MainLast:X6}, the themes' at {FormKeyStore.ThemesEnd - 1:X6}");
-            else if (id >= FormKeyStore.LookedUp && !chosen.Contains(id))
+            else if (id >= FormKeyStore.LookedUp && !chosen.Contains(id) && !workshop.Contains(id))
                 report.Problem($"{record} lies among the FormIDs that scripts look up, from {FormKeyStore.LookedUp:X6}, but no script looks it up");
         }
 

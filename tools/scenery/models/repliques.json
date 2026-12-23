@@ -1,3 +1,4 @@
 {
-  "meshes\\_byoh\\furniture\\craftingworkbench01.nif": { "mount": "Stands", "front": "-Y" }
+  "meshes\\_byoh\\furniture\\craftingworkbench01.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\clutter\\bones\\humanskullstatic.nif": { "mount": "Stands", "front": "+Y" }
 }

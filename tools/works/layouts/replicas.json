@@ -1,8 +1,8 @@
 {
   "bench": {"name": "Replica Workbench", "like": "003065:HearthFires.esm", "at": [415, -2003, -360], "turn": [0, 0, 180]},
   "dressing": [
-    {"key": "candle", "base": "01F24A:Skyrim.esm", "at": [462, -2040, -296.7]},
-    {"key": "skull", "base": "0C49EE:Skyrim.esm", "at": [372, -2044, -296.7], "turn": [0, 0, 160]}
+    {"key": "candle", "base": "01F24A:Skyrim.esm", "at": [456, -2050, -296.7], "turn": [0, 0, 180]},
+    {"key": "skull", "base": "0C49EE:Skyrim.esm", "at": [364, -2052, -296.7], "turn": [0, 0, 20]}
   ],
   "items": [
     {"of": "jagged-crown", "number": 0, "name": "Replica of the Jagged Crown", "value": 25, "armor": 12,
