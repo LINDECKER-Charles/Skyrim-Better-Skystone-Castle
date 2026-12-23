@@ -1,10 +1,10 @@
 {
   "parts": [
     {"mesh": "furniture\\noble\\nobletablethin01", "at": [0, 0, 0], "scale": 0.8},
-    {"mesh": "armor\\glass\\m\\cuirassglassgo", "at": [0, 5, 50.5], "turn": [90, 0, 0], "scale": 1.35},
-    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [-52, 0], "scale": 1.25},
+    {"mesh": "armor\\glass\\m\\cuirassglassgo", "at": [0, 4.1, 50.7], "turn": [84, 0, 0], "scale": 1.35},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [-52, 0, 50.7], "scale": 1.25},
     {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [-52, 0, 58], "scale": 1.25},
-    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [52, 0], "scale": 1.25},
+    {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [52, 0, 50.7], "scale": 1.25},
     {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [52, 0, 58], "scale": 1.25}
   ],
   "collision": [
