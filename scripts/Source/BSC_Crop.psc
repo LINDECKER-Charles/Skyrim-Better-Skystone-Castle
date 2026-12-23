@@ -5,8 +5,8 @@ properties of the gardens as they were.}
 Form Property Item Auto
 {What it gives.}
 Int Property Yield Auto
-{How many of them a bed gives in a day.}
+{How many of them the gardener brings in from a bed, each day.}
 Form Property Plant Auto
-{What stands in the bed. Its script is BSC_GardenPlant.}
+{What stood in the beds of the first version, which a save may still hold. The plant that grows now is in the list BSC_GardenFlora.}
 Float Property Size = 1.0 Auto
 {Scale of each plant.}

@@ -1,34 +1,39 @@
 ScriptName BSC_GardenBed Extends BSC_Usable
-{A bed of the Terraced Gardens, bare until the player plants something there. It then gives one harvest of it a day. Nothing runs meanwhile: the days are counted
-when someone picks.}
+{A bed of the Terraced Gardens: three spots of soil, bare until the player plants something there. Three plants of the game then come up, a day later, for the player to
+pick; they grow again every three days, as in the planters of Hearthfire. What the gardener brings in is counted apart, by days, whatever the player picks.}
 
 BSC_Gardens Property Gardens Auto
 BSC_GardenPart Property Part Auto
 {Part of the gardens where it stands.}
 Float Property Height Auto
-{Of the soil, over the bed.}
+{Of the soil, over the bed. Only the first version used it: the plants now stand on their soil.}
 
 ; A save knows the variables below by their names: none of them may change.
-; What the player planted, None in a bare bed, and what stands there: the second follows the first a moment later.
+; What the player planted, None in a bare bed, and what stands there: the second follows the first.
 BSC_Crop Sown
 BSC_Crop Standing
 ObjectReference[] Plants
 Bool Busy
-; Game day of the last harvest.
+; Game day of the last harvest of the gardener.
 Float PickedAt
 
-; Six plants in two rows, along the length of the bed.
-Int Property PlantCount = 6 AutoReadOnly Hidden
-Float Property Step = 36.0 AutoReadOnly Hidden
-Float Property RowOffset = 13.0 AutoReadOnly Hidden
+; Game day when it was planted, and when the plants that stand there came up. Both are 0 in a save of the first version, whose six plants only opened the menu of the
+; bed: they are older than any real one, so three real plants of the same crop, already grown, take their place.
+Float SownAt
+Float GrownAt
+; Something was asked since the last look at the bed.
+Bool Changed
+
+Int Property SpotCount = 3 AutoReadOnly Hidden
+; In days, those of Hearthfire.
+Float Property GrowDays = 1.0 AutoReadOnly Hidden
+Float Property RegrowDays = 3.0 AutoReadOnly Hidden
 
 Function Use()
 	If !Part.IsOwned()
 		Part.Propose()
 	ElseIf !Sown
 		Plant()
-	ElseIf !Gardens.IsTended() && IsRipe()
-		Pick()
 	Else
 		Tend()
 	EndIf
@@ -55,19 +60,7 @@ BSC_Crop Function GetCrop()
 	Return Sown
 EndFunction
 
-Bool Function IsRipe()
-	Return Sown && Utility.GetCurrentGameTime() - PickedAt >= 1.0
-EndFunction
-
-; By hand: a bed that nobody tends waits with one harvest, however long the player was away.
-Function Pick()
-	Int Days = TakeDays(Utility.GetCurrentGameTime(), 1)
-	If Days > 0
-		Game.GetPlayer().AddItem(Sown.Item, Days * Sown.Yield)
-	EndIf
-EndFunction
-
-; Number of harvests since the last time, which are then taken. The hours of a day that has begun are kept.
+; Number of harvests of the gardener since the last time, which are then taken. The hours of a day that has begun are kept.
 Int Function TakeDays(Float afNow, Int aiMost)
 	Int Days = Math.Floor(afNow - PickedAt)
 	If !Sown || Days <= 0
@@ -86,13 +79,14 @@ Bool Function Sow(BSC_Crop akCrop)
 		Return False
 	EndIf
 	Uproot(Game.GetPlayer())
+	SownAt = Utility.GetCurrentGameTime()
+	PickedAt = SownAt
 	Sown = akCrop
-	PickedAt = Utility.GetCurrentGameTime()
 	Refresh()
 	Return True
 EndFunction
 
-; What was ripe goes to the store, and what was planted to akTo: changing one's mind costs the day that has begun, nothing more.
+; What the gardener had ready goes to the store, and what was planted to akTo: changing one's mind costs the day that has begun, nothing more.
 Function Uproot(ObjectReference akTo)
 	If !Sown
 		Return
@@ -103,23 +97,29 @@ Function Uproot(ObjectReference akTo)
 	Refresh()
 EndFunction
 
-; The part was bought or taken back. It has bare beds each time it is bought.
+; The part was bought or taken back, or a game was loaded a moment ago. It has bare beds each time it is bought.
 Function Open(Bool abOpen)
+	; A save made while the plants came up may not give the running call back: no other one would ever start.
+	Busy = False
 	If !abOpen
 		Uproot(Gardens.Store)
 	EndIf
 	Refresh()
 EndFunction
 
-; A bed that was planted from afar, by the plan of its part, shows it when the player comes in.
+; Whatever happened while the player was away shows when they come in.
 Event OnLoad()
 	Refresh()
 EndEvent
 
+; The player waited, or slept, beside it.
+Event OnUpdateGameTime()
+	Refresh()
+EndEvent
+
 Function Refresh()
-	If Standing != Sown
-		RegisterForSingleUpdate(0.1)
-	EndIf
+	Changed = True
+	RegisterForSingleUpdate(0.1)
 EndFunction
 
 ; Each bed grows on its own: a whole part takes no longer than one bed.
@@ -128,23 +128,65 @@ Event OnUpdate()
 		Return
 	EndIf
 	Busy = True
-	; Nothing is placed around a bed that is not there: it is planted when it shows.
-	While Standing != Sown && (!Sown || Is3DLoaded())
-		BSC_Crop Next = Sown
-		Clear()
-		If Next
-			Grow(Next)
-		EndIf
-		Standing = Next
+	While Changed
+		Changed = False
+		Show()
 	EndWhile
 	Busy = False
 EndEvent
 
-Function Clear()
-	If !Plants
+; What stands there becomes what should stand there by now.
+Function Show()
+	BSC_Crop Wanted = Sown
+	Float Now = Utility.GetCurrentGameTime()
+	; Something else, or the same planted again, or three days old: whatever was picked grows again. This also takes away the plants of the first version.
+	If (Plants || Standing) && (Standing != Wanted || GrownAt <= SownAt || Now - GrownAt >= RegrowDays)
+		Clear()
+	EndIf
+	; Nothing is placed around a bed that is not there: that waits until it shows.
+	If !Is3DLoaded()
 		Return
 	EndIf
-	Int Index = Plants.Length
+
+	BSC_GardenSoil[] Spots = GetSpots()
+	Int Index = 0
+	While Index < SpotCount
+		Spots[Index].Show(Wanted as Bool)
+		Index += 1
+	EndWhile
+	If !Wanted
+		Return
+	EndIf
+
+	Float Next = SownAt + GrowDays
+	If Now >= Next
+		If !Standing
+			Grow(Wanted, Spots, Now)
+		EndIf
+		Next = GrownAt + RegrowDays
+	EndIf
+	; In hours, a little late rather than a little early.
+	RegisterForSingleUpdateGameTime((Next - Now) * 24.0 + 0.1)
+EndFunction
+
+; The list gives each bed, then its spots.
+BSC_GardenSoil[] Function GetSpots()
+	FormList All = BSC_GardenBag.GetSpots()
+	Int First = All.Find(Self) + 1
+	BSC_GardenSoil[] Spots = new BSC_GardenSoil[3]
+	Int Index = 0
+	While Index < SpotCount
+		Spots[Index] = All.GetAt(First + Index) as BSC_GardenSoil
+		Index += 1
+	EndWhile
+	Return Spots
+EndFunction
+
+Function Clear()
+	Int Index = 0
+	If Plants
+		Index = Plants.Length
+	EndIf
 	While Index > 0
 		Index -= 1
 		If Plants[Index]
@@ -153,27 +195,22 @@ Function Clear()
 			Plants[Index] = None
 		EndIf
 	EndWhile
+	Plants = None
+	Standing = None
 EndFunction
 
-Function Grow(BSC_Crop akCrop)
-	Plants = new ObjectReference[6]
-	Float Turn = GetAngleZ()
-	Float Cosine = Math.Cos(Turn)
-	Float Sine = Math.Sin(Turn)
+; The plants of the game themselves, without a script of ours: picking them is the business of the game.
+Function Grow(BSC_Crop akCrop, BSC_GardenSoil[] akSpots, Float afNow)
+	Form Kind = BSC_GardenBag.Get().PlantOf(akCrop)
+	Plants = new ObjectReference[3]
 	Int Index = 0
-	While Index < PlantCount
-		Float Along = (Index - (PlantCount - 1) / 2.0) * Step
-		Float Across = RowOffset
-		If Index % 2 == 1
-			Across = -RowOffset
-		EndIf
-		ObjectReference Sprout = PlaceAtMe(akCrop.Plant, 1, False, True)
-		(Sprout as BSC_GardenPlant).Bed = Self
-		Sprout.SetScale(akCrop.Size)
-		Sprout.SetPosition(X + Along * Cosine + Across * Sine, Y - Along * Sine + Across * Cosine, Z + Height)
-		Sprout.SetAngle(0.0, 0.0, Turn + Index * 137.0)
-		Sprout.EnableNoWait()
+	While Index < SpotCount
+		ObjectReference Sprout = akSpots[Index].PlaceAtMe(Kind, 1, False, True)
 		Plants[Index] = Sprout
+		Sprout.SetScale(akCrop.Size)
+		Sprout.EnableNoWait()
 		Index += 1
 	EndWhile
+	GrownAt = afNow
+	Standing = akCrop
 EndFunction

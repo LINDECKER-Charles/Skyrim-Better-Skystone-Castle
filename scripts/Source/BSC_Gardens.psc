@@ -7,18 +7,19 @@ BSC_Person Property Gardener Auto
 ObjectReference Property Store Auto
 {Where the harvest goes.}
 
-; The beds wait that long for the player while someone tends them.
+; The harvest of the gardener waits that long for the player.
 Int Property TendedDays = 14 AutoReadOnly Hidden
 
 Bool Function IsTended()
 	Return Gardener.IsOwned()
 EndFunction
 
+; Nobody else brings anything in: the player picks the plants themselves.
 Int Function GetMostDays()
 	If IsTended()
 		Return TendedDays
 	EndIf
-	Return 1
+	Return 0
 EndFunction
 
 ; Brings in what the gardener picked since the last time.

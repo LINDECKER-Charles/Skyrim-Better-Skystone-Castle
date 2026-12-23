@@ -137,6 +137,74 @@ public class GardenTests
         Finds("does not lead to its bed");
     }
 
+    // ---- The plants of the game
+
+    [Fact]
+    public void A_plant_that_gives_something_else()
+    {
+        castle.GardenTree.Ingredient.SetTo(MiniCastle.Bench);
+        Finds("grows from 00080E:Skyrim.esm but gives");
+    }
+
+    [Fact]
+    public void Plants_that_are_not_in_the_order_of_what_is_planted()
+    {
+        (Gardens.Flora.Items[0], Gardens.Flora.Items[1]) = (Gardens.Flora.Items[1], Gardens.Flora.Items[0]);
+        Assert.Equal(2, castle.Problems().Count(p => p.Contains("grows from")));
+    }
+
+    [Fact]
+    public void A_crop_without_a_plant()
+    {
+        Gardens.Flora.Items.RemoveAt(1);
+        Finds("1 plants for 2 things to plant");
+    }
+
+    [Fact]
+    public void A_plant_that_nobody_can_pick()
+    {
+        Gardens.Flora.Items[0] = Of(Gardens.Crops[0], "Plant").Object;
+        Finds("is no plant that can be picked");
+    }
+
+    /// The plants of Hearthfire give an object that a script turns into the real things.
+    [Fact]
+    public void A_plant_whose_hidden_object_turns_into_something_else()
+    {
+        ((ScriptObjectProperty)castle.HiddenHarvest.VirtualMachineAdapter.Scripts[0].Properties.Single(p => p.Name == "itemToAddIngredient")).Object.SetTo(MiniCastle.Bench);
+        Finds("but gives");
+    }
+
+    [Fact]
+    public void A_plant_whose_hidden_object_stays_what_it_is()
+    {
+        castle.HiddenHarvest.VirtualMachineAdapter = null;
+        Finds("but gives");
+    }
+
+    // ---- The spots
+
+    [Fact]
+    public void A_bed_without_its_spots()
+    {
+        Gardens.Spots.Items.RemoveAt(3);
+        Finds("the list of the spots does not hold each bed");
+    }
+
+    [Fact]
+    public void A_spot_that_answers_for_another_bed()
+    {
+        (Gardens.Spots.Items[1], Gardens.Spots.Items[5]) = (Gardens.Spots.Items[5], Gardens.Spots.Items[1]);
+        Assert.Equal(2, castle.Problems().Count(p => p.Contains("is not a spot of")));
+    }
+
+    [Fact]
+    public void A_spot_that_shows_before_its_bed()
+    {
+        castle.Hall.Persistent.OfType<PlacedObject>().Single(p => p.FormKey == Gardens.Spots.Items[5].FormKey).EnableParent = null;
+        Finds("does not show with its bed");
+    }
+
     [Fact]
     public void Two_plans_for_one_part()
     {
@@ -195,6 +263,16 @@ public class GardenTests
             var beds = Room.Beds.Where(b => b.Part == site.Part).Select(b => b.Place.Position).ToList();
             Assert.All(site.Works.Concat(site.Boards), w => Assert.True(beds.Min(b => b.Distance(w.Position)) < 260, $"{w.Key} of part {site.Part} stands far from every bed"));
         }
+    }
+
+    /// A save knows both lists: a crop is only ever added at the end.
+    [Fact]
+    public void The_crops_that_were_delivered_keep_their_place()
+    {
+        string[] delivered = ["Wheat", "Potato", "Leek", "Cabbage", "Carrot", "Gourd", "BlueFlower", "RedFlower", "PurpleFlower", "YellowFlower", "Lavender", "DragonsTongue", "TundraCotton", "Thistle", "Gleamblossom",
+            "Snowberry", "Juniper", "Jazbay", "CanisRoot", "SpikyGrass", "CreepCluster", "Nightshade", "Deathbell", "Nirnroot", "FlyAmanita", "BleedingCrown", "WhiteCap", "ImpStool", "NamirasRot", "Blisterwort",
+            "ScalyPholiota", "MoraTapinella", "GlowingMushroom", "SwampFungalPod", "GiantLichen", "AshYam", "Scathecraw", "TramaRoot", "AshCreepCluster", "AshenGrass"];
+        Assert.Equal(delivered, GardenCrops.All.Take(delivered.Length).Select(c => c.Key));
     }
 
     [Fact]
