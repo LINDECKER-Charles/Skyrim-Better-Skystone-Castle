@@ -26,6 +26,20 @@ BSC_GardenBag Function Get() Global
 	Return Game.GetFormFromFile(0x0F0090, BSC_Hall.PluginName()) as BSC_GardenBag
 EndFunction
 
+; The three spots of each bed, after it: BSC_GardenSpots.
+FormList Function GetSpots() Global
+	Return Game.GetFormFromFile(0x0F0091, BSC_Hall.PluginName()) as FormList
+EndFunction
+
+; The plants of the game, in the order of Items and Crops: BSC_GardenFlora. A save keeps the plants of the first version in its crops, so those do not say it.
+FormList Function GetFlora() Global
+	Return Game.GetFormFromFile(0x0F0092, BSC_Hall.PluginName()) as FormList
+EndFunction
+
+Form Function PlantOf(BSC_Crop akCrop)
+	Return GetFlora().GetAt(Crops.Find(akCrop))
+EndFunction
+
 ; Each bed takes one thing, in the order of the array, which ends with None.
 Function Fill(BSC_GardenBed[] akBeds)
 	Turn += 1

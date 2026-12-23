@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace CastleTests;
 
 /// <summary>What the scripts of the Terraced Gardens do with what the player plants, on their own text: nothing is lost, whatever is put in the bag and whenever the game is cut short, and
-/// the beds that an earlier version planted go on as they were.</summary>
+/// the player picks real plants, which the count of the gardener ignores. The beds that an earlier version planted keep their crop.</summary>
 public class GardenScriptTests
 {
     // ---- One bed
@@ -21,9 +21,183 @@ public class GardenScriptTests
         garden.Carry(("Wheat", 1));
         garden.Use(garden.Beds[0], puts: [("Wheat", 1)]);
         Assert.Equal("Wheat", garden.GrowsIn(0));
-        Assert.Equal((6, 0), (garden.Sprouts.Count, garden.Player.Count("Wheat")));
+        Assert.Equal((0, 0), (garden.Sprouts.Count, garden.Player.Count("Wheat")));
         Assert.Equal("Planted", garden.Said.Single());
     }
+
+    // ---- What grows there
+
+    /// <summary>One thing plants the three spots, on their own soil, with the plant of the game: a day later, as in Hearthfire.</summary>
+    [Fact]
+    public void Three_plants_come_up_a_day_after_planting()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        Assert.Equal([true, true, true, false], garden.Turned.Take(4));
+        garden.Later(.9);
+        garden.Enter();
+        Assert.Empty(garden.Sprouts);
+        garden.Later(.1);
+        garden.Enter();
+        Assert.Equal([(0, "flora of Wheat"), (1, "flora of Wheat"), (2, "flora of Wheat")], garden.Sprouts.Select(s => (s.Spot, s.Kind)));
+        Assert.All(garden.Sprouts, s => Assert.True(s.Shown));
+        Assert.Equal([true, true, true, false], garden.Turned.Take(4));
+    }
+
+    /// <summary>The game wakes the bed up when the player waits or sleeps in the room.</summary>
+    [Fact]
+    public void They_come_up_beside_a_player_who_waits()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Wait(1.1);
+        Assert.Equal(3, garden.Sprouts.Count);
+        garden.PickAll();
+        garden.Wait(2);
+        Assert.All(garden.Sprouts, s => Assert.True(s.Picked));
+        garden.Wait(1.1);
+        Assert.Equal((3, 0), (garden.Sprouts.Count, garden.Sprouts.Count(s => s.Picked)));
+    }
+
+    [Fact]
+    public void What_was_picked_grows_again_after_three_days()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(1);
+        garden.Enter();
+        garden.PickAll();
+        garden.Later(2.9);
+        garden.Enter();
+        Assert.All(garden.Sprouts, s => Assert.True(s.Picked));
+        garden.Later(.1);
+        garden.Enter();
+        Assert.Equal((3, 0), (garden.Sprouts.Count, garden.Sprouts.Count(s => s.Picked)));
+        garden.Later(40);
+        garden.Enter();
+        Assert.Equal(3, garden.Sprouts.Count);
+    }
+
+    /// <summary>Clearing a bed and planting the same there at once is no way to pick it sooner.</summary>
+    [Fact]
+    public void The_same_planted_again_takes_a_day_too()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(1);
+        garden.Enter();
+        garden.Beds[0].Call("Uproot", garden.Player);
+        garden.Beds[0].Call("Sow", garden.CropOf("Wheat"));
+        garden.Deliver();
+        Assert.Empty(garden.Sprouts);
+        garden.Later(1);
+        garden.Enter();
+        Assert.Equal(3, garden.Sprouts.Count);
+    }
+
+    [Fact]
+    public void A_cleared_bed_shows_bare_soil()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(1);
+        garden.Enter();
+        garden.Use(garden.Beds[0], answer: 1);
+        Assert.Empty(garden.Sprouts);
+        Assert.All(garden.Turned, Assert.False);
+        Assert.Equal((1, "Cleared"), (garden.Player.Count("Wheat"), garden.Said.Last()));
+    }
+
+    /// <summary>Nothing is placed in a room where the player is not; what has to go does.</summary>
+    [Fact]
+    public void A_bed_far_away_waits_for_the_player()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Away = true;
+        garden.Later(5);
+        garden.Load();
+        Assert.Empty(garden.Sprouts);
+        garden.Enter();
+        Assert.Equal(3, garden.Sprouts.Count);
+        garden.Away = true;
+        garden.TakeBack(0);
+        Assert.Empty(garden.Sprouts);
+    }
+
+    /// <summary>The soil of a bed is what the player points at: it does what its bed does.</summary>
+    [Fact]
+    public void The_soil_answers_for_its_bed()
+    {
+        var garden = new Garden();
+        garden.Carry(("Carrot", 1));
+        garden.Use(garden.Soils[3 * 4 + 2], puts: [("Carrot", 1)]);
+        Assert.Equal(("Carrot", 1), (garden.GrowsIn(4), garden.Beds.Count(b => b["Sown"] != null)));
+        garden.Soils[3 * 4].Call("OnActivate", garden.Store);
+        Assert.Equal(1, garden.Opened);
+    }
+
+    /// <summary>A soil may show after its bed: it reads there how it should look.</summary>
+    [Fact]
+    public void A_soil_that_shows_late_looks_as_its_bed_says()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Turned[1] = false;
+        garden.Soils[1].Call("OnLoad");
+        Assert.True(garden.Turned[1]);
+    }
+
+    /// <summary>What the player picks is the business of the game: the gardener brings in as much, on the same days.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Picking_the_plants_does_not_change_what_the_gardener_brings_in(bool picks)
+    {
+        var garden = new Garden { Hired = true };
+        garden.Plant(0, "Wheat");
+        for (int day = 0; day < 7; day++)
+        {
+            garden.Later(1);
+            garden.Enter();
+            if (picks) garden.PickAll();
+        }
+        garden.Settle();
+        Assert.Equal((7 * 3, "Wheat"), (garden.Store.Count("Wheat"), garden.GrowsIn(0)));
+        Assert.Equal(picks ? 3 * 3 : 0, garden.Picked);
+    }
+
+    [Fact]
+    public void Nothing_is_kept_without_a_gardener()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(9);
+        garden.Settle();
+        garden.Consult(0, answer: 1);
+        Assert.Empty(garden.Store.Items);
+        Assert.Equal(1, garden.Player.Count("Wheat"));
+    }
+
+    /// <summary>A gardener who is hired late brings in the days since the planting, two weeks of them at most.</summary>
+    [Theory]
+    [InlineData(5.5, 5)]
+    [InlineData(40, 14)]
+    public void A_gardener_hired_late_finds_what_has_grown(double before, int harvests)
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(before);
+        garden.Enter();
+        garden.PickAll();
+        garden.Settle();
+        Assert.Empty(garden.Store.Items);
+        garden.Hired = true;
+        garden.Settle();
+        Assert.Equal(harvests * 3, garden.Store.Count("Wheat"));
+    }
+
+    // ---- What comes back
 
     /// <summary>One bed takes one thing: the others of the same kind, the other plants and what does not grow all come back.</summary>
     [Fact]
@@ -69,8 +243,9 @@ public class GardenScriptTests
         Assert.Equal("Carrot", garden.GrowsIn(0));
         Assert.Equal((1, 0), (garden.Player.Count("Wheat"), garden.Player.Count("Carrot")));
         Assert.Equal(3 * 3, garden.Store.Count("Wheat"));
-        Assert.Equal(6, garden.Sprouts.Count);
-        Assert.All(garden.Sprouts, s => Assert.Equal("plant of Carrot", s.Kind));
+        garden.Later(1);
+        garden.Enter();
+        Assert.Equal(["flora of Carrot", "flora of Carrot", "flora of Carrot"], garden.Sprouts.Select(s => s.Kind));
     }
 
     [Fact]
@@ -89,8 +264,8 @@ public class GardenScriptTests
 
     [Theory]
     [InlineData(true, 3 * 2)]
-    [InlineData(false, 3)]
-    public void A_bed_that_is_cleared_gives_back_what_was_planted_and_keeps_what_was_ripe(bool hired, int kept)
+    [InlineData(false, 0)]
+    public void A_bed_that_is_cleared_gives_back_what_was_planted_and_keeps_what_the_gardener_had(bool hired, int kept)
     {
         var garden = new Garden { Hired = hired };
         garden.Plant(0, "Wheat");
@@ -110,19 +285,6 @@ public class GardenScriptTests
         garden.Use(garden.Beds[0], answer: 2);
         Assert.Equal("Wheat", garden.GrowsIn(0));
         Assert.Empty(garden.Player.Items);
-    }
-
-    /// <summary>Without a gardener a ripe bed is picked first, and only then can it be changed.</summary>
-    [Fact]
-    public void A_ripe_bed_that_nobody_tends_is_picked()
-    {
-        var garden = new Garden();
-        garden.Plant(0, "Nirnroot");
-        garden.Days += 9;
-        garden.Use(garden.Beds[0], answer: 1);
-        Assert.Equal((1, "Nirnroot"), (garden.Player.Count("Nirnroot"), garden.GrowsIn(0)));
-        garden.Use(garden.Beds[0], answer: 1);
-        Assert.Equal((2, null), (garden.Player.Count("Nirnroot"), garden.Beds[0]["Sown"]));
     }
 
     // ---- A whole part
@@ -165,7 +327,7 @@ public class GardenScriptTests
     {
         var garden = new Garden();
         for (int i = 0; i < garden.Beds.Count; i++) garden.Plant(i, i % 2 == 0 ? "Wheat" : "Carrot");
-        garden.Consult(0, answer: 2);
+        garden.Consult(0, answer: 1);
         Assert.Equal(garden.Beds.Skip(Garden.BedsOfAPart), garden.Beds.Where(b => b["Sown"] != null));
         Assert.Equal((7, 6), (garden.Player.Count("Wheat"), garden.Player.Count("Carrot")));
     }
@@ -216,10 +378,12 @@ public class GardenScriptTests
         {
             var puts = garden.Handful(random);
             if (random.Next(2) == 0) garden.Use(garden.Beds[random.Next(garden.Beds.Count)], random.Next(3), puts);
-            else garden.Consult(random.Next(2), random.Next(3), puts);
+            else garden.Consult(random.Next(2), random.Next(2), puts);
             Assert.Empty(garden.Bag.Items);
             Assert.Equal(before, garden.Total());
-            Assert.Equal(6 * garden.Beds.Count(b => b["Sown"] != null), garden.Sprouts.Count);
+            garden.Later(1.5);
+            garden.Enter();
+            Assert.Equal(3 * garden.Beds.Count(b => b["Sown"] != null), garden.Sprouts.Count);
         }
     }
 
@@ -294,40 +458,110 @@ public class GardenScriptTests
         Assert.True((bool)garden.Parts[0].Call("IsUpToDate"));
     }
 
-    // ---- A save of the version of 2026-12-23, whose parts were planted when they were bought
+    // ---- A save of the first version, whose beds showed six plants that only opened their menu
 
-    [Fact]
-    public void A_bed_of_an_older_save_goes_on_with_what_it_grew()
+    /// <summary>The crop stays, already grown, wherever the player is when the save is loaded. Nothing goes to the store for it, and no day of the gardener is lost.</summary>
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    [InlineData(false, 1)]
+    [InlineData(true, 1)]
+    public void A_bed_of_an_older_save_keeps_its_crop(bool away, int settledBefore)
     {
-        var garden = new Garden { Hired = true };
+        var garden = new Garden { Hired = true, Away = away };
         garden.WasPlanted(0, "Wheat", days: 2.4);
-        var sprouts = garden.Sprouts.ToList();
-        Assert.True((bool)garden.Parts[0].Call("IsUpToDate"));
-        garden.Parts[0].Call("Apply");
-        garden.Beds[0].Call("OnLoad");
-        garden.Deliver();
-        Assert.Equal(sprouts, garden.Sprouts);
+        garden.WasPlanted(20, "Nirnroot", days: .3);
+        if (settledBefore == 1) garden.Settle();
+        double picked = (double)garden.Beds[0]["PickedAt"];
+        garden.Load();
+        Assert.DoesNotContain(garden.Sprouts, s => s.Kind.StartsWith("plant"));
+        garden.Enter();
+        Assert.Equal(["flora of Wheat", "flora of Wheat", "flora of Wheat", "flora of Nirnroot", "flora of Nirnroot", "flora of Nirnroot"], garden.Sprouts.OrderBy(s => s.Spot).Select(s => s.Kind));
+        Assert.Equal((picked, settledBefore * 2 * 3), ((double)garden.Beds[0]["PickedAt"], garden.Store.Count("Wheat")));
+        Assert.Equal((0, 0), (garden.Player.Items.Count, garden.Said.Count));
+        Assert.Equal(24, garden.Beds.Count(b => b["Sown"] == null));
+        Assert.Equal(6, garden.Turned.Count(t => t));
+
         garden.Settle();
         Assert.Equal(2 * 3, garden.Store.Count("Wheat"));
-        garden.Days += .6;
+        garden.Later(.6);
         garden.Settle();
         Assert.Equal(3 * 3, garden.Store.Count("Wheat"));
+    }
 
-        garden.Consult(0, answer: 2);
+    /// <summary>It happens once: the plants that took their place live like any other.</summary>
+    [Fact]
+    public void The_plants_of_an_older_save_are_replaced_once()
+    {
+        var garden = new Garden();
+        garden.WasPlanted(0, "Wheat", days: 2);
+        garden.Load();
+        garden.PickAll();
+        var sprouts = garden.Sprouts.ToList();
+        garden.Load();
+        garden.Later(2.9);
+        garden.Load();
+        garden.Enter();
+        Assert.Equal(sprouts, garden.Sprouts);
+        garden.Later(.1);
+        garden.Enter();
+        Assert.Equal((3, 0), (garden.Sprouts.Count, garden.Sprouts.Count(s => s.Picked)));
+    }
+
+    /// <summary>A bed that the player never saw since it was planted holds no plant yet.</summary>
+    [Fact]
+    public void A_bed_of_an_older_save_that_never_showed_grows_too()
+    {
+        var garden = new Garden { Away = true };
+        garden.WasPlanted(0, "Wheat", days: 2, standing: 0);
+        garden.Load();
         Assert.Empty(garden.Sprouts);
-        Assert.Equal(1, garden.Player.Count("Wheat"));
+        garden.Enter();
+        Assert.Equal(3, garden.Sprouts.Count);
+    }
+
+    /// <summary>Saved while the first version placed its plants: the running call is lost, some stand, and the last one is known of no bed.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void An_older_save_made_in_the_middle_of_a_planting(int standing)
+    {
+        var garden = new Garden();
+        garden.WasPlanted(0, "Wheat", days: 0, standing);
+        garden.Beds[0]["Busy"] = true;
+        var lost = garden.Lose("Wheat");
+        garden.Load();
+        lost.Call("OnLoad");
+        Assert.Equal(["flora of Wheat", "flora of Wheat", "flora of Wheat"], garden.Sprouts.Select(s => s.Kind));
+    }
+
+    /// <summary>Saved while this version replaces them, at any point: the next load goes to the end, without a plant too many.</summary>
+    [Theory, MemberData(nameof(Seeds))]
+    public void A_replacement_that_is_cut_goes_on_at_the_next_load(int seed)
+    {
+        var garden = new Garden();
+        garden.WasPlanted(0, "Wheat", days: 2.5);
+        garden.CutAt = garden.Calls + seed;
+        try { garden.Load(); }
+        catch (Garden.Cut) { }
+        garden.CutAt = null;
+        garden.Load();
+        Assert.Equal([(0, "flora of Wheat", true), (1, "flora of Wheat", true), (2, "flora of Wheat", true)], garden.Sprouts.Select(s => (s.Spot, s.Kind, s.Shown)));
+        Assert.Equal((0, 0), (garden.Player.Items.Count, garden.Store.Items.Count));
     }
 
     [Fact]
-    public void A_bed_of_an_older_save_is_planted_again()
+    public void A_bed_of_an_older_save_is_cleared_and_planted_again()
     {
         var garden = new Garden();
         garden.WasPlanted(0, "Wheat", days: .5);
+        garden.WasPlanted(1, "Wheat", days: .5);
         garden.Carry(("Carrot", 1));
         garden.Use(garden.Beds[0], answer: 0, puts: [("Carrot", 1)]);
-        Assert.Equal("Carrot", garden.GrowsIn(0));
-        Assert.Equal(6, garden.Sprouts.Count);
-        Assert.All(garden.Sprouts, s => Assert.Equal("plant of Carrot", s.Kind));
+        garden.Use(garden.Beds[1], answer: 1);
+        Assert.Equal(("Carrot", null), (garden.GrowsIn(0), garden.GrowsIn(1)));
+        Assert.Empty(garden.Sprouts);
+        Assert.Equal((2, 0), (garden.Player.Count("Wheat"), garden.Store.Items.Count));
     }
 
     /// <summary>A save gives a variable its value back by its name and its type: another one starts empty, and the plants of the bed would stay there for ever.</summary>
@@ -358,8 +592,16 @@ public class GardenScriptTests
             public void Add(string item, int count) => Items[item] = Count(item) + count;
         }
 
-        /// <summary>One of the six plants of a bed.</summary>
-        public sealed record Sprout(string Kind, int Number);
+        /// <summary>A plant that stands in a bed: one of the game, or one of the six of the first version.</summary>
+        /// <param name="spot">Number of its soil; below 0 for the first version.</param>
+        public sealed class Sprout(string kind, int number, int spot)
+        {
+            public string Kind { get; } = kind;
+            public int Number { get; } = number;
+            public int Spot { get; } = spot;
+            public bool Shown { get; set; }
+            public bool Picked { get; set; }
+        }
 
         sealed record List(params object[] Items);
         sealed record Text(string Name);
@@ -371,12 +613,24 @@ public class GardenScriptTests
         readonly Papyrus.Instance gardens, bag, gardener;
         readonly List<Papyrus.Instance> plans = [];
         readonly Dictionary<string, Papyrus.Instance> crops = [], libraries = [];
-        readonly Dictionary<Papyrus.Instance, Sprout> plants = [];
+        readonly Dictionary<object, Sprout> plants = [];
         readonly HashSet<Papyrus.Instance> updates = [];
+        readonly Dictionary<Papyrus.Instance, double> alarms = [];
+        readonly List spots, flora;
         readonly List<Setting> owned = [];
         (string Item, int Count)[] puts = [];
         int answer, sprouts;
         bool open;
+
+        /// <summary>The soils of the beds, three for each, and whether each one is turned over.</summary>
+        public List<Papyrus.Instance> Soils { get; } = [];
+        public bool[] Turned { get; }
+
+        /// <summary>The player is somewhere else: nothing shows.</summary>
+        public bool Away { get; set; }
+
+        /// <summary>Plants of the game that the player picked.</summary>
+        public int Picked { get; private set; }
 
         /// <param name="others">How many things that do not grow there are, besides the sword.</param>
         public Garden(bool bought = true, int others = 3)
@@ -397,21 +651,27 @@ public class GardenScriptTests
             for (int number = 0; number < 2; number++)
             {
                 var part = new Papyrus.Instance([Source("BSC_Purchase"), Source("BSC_Section"), Source("BSC_GardenPart")], this);
-                var beds = Enumerable.Range(0, BedsOfAPart).Select(_ => new Papyrus.Instance([Place, Source("BSC_Usable"), Source("BSC_GardenBed")], this)).ToList();
+                var beds = Enumerable.Range(0, BedsOfAPart).Select(_ => new Papyrus.Instance([Source("BSC_Usable"), Source("BSC_GardenBed")], this)).ToList();
                 foreach (var bed in beds) (bed["Gardens"], bed["Part"], bed["Height"]) = (gardens, part, 41.0);
                 owned.Add(new() { Value = bought ? 1 : 0 });
                 (part["Owned"], part["Shown"], part["Beds"]) = (owned[number], new Marker { Off = !bought }, new List([.. beds]));
                 Beds.AddRange(beds);
                 Parts.Add(part);
                 var plan = new Papyrus.Instance([Source("BSC_Usable"), Source("BSC_GardenPlan")], this);
-                (plan["Gardens"], plan["Part"], plan["Menu"], plan["NothingMessage"]) = (gardens, part, new Text("?plan"), new Text("Nothing"));
+                (plan["Part"], plan["Menu"]) = (part, new Text("?plan"));
                 plans.Add(plan);
             }
             (gardens["Parts"], gardens["Gardener"], gardens["Store"]) = (new List([.. Parts]), gardener, Store);
+            foreach (var bed in Beds)
+                for (int spot = 0; spot < 3; spot++)
+                {
+                    Soils.Add(new(Source("BSC_GardenSoil"), this));
+                    Soils[^1]["Bed"] = bed;
+                }
+            Turned = new bool[Soils.Count];
+            spots = new([.. Beds.SelectMany((bed, i) => Soils.GetRange(3 * i, 3).Prepend(bed))]);
+            flora = new([.. Grown.Select(g => "flora of " + g.Item)]);
         }
-
-        /// Where a reference stands: the game knows it, no script says it.
-        const string Place = "Float Property X Auto\nFloat Property Y Auto\nFloat Property Z Auto";
 
         /// The machine knows no states: only the one that a script starts in answers. The others are there to ignore a second click.
         static string Source(string script) => Regex.Replace(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")).ReplaceLineEndings("\n"), @"^State \w+\n.*?^EndState$", "", RegexOptions.Multiline | RegexOptions.Singleline);
@@ -436,6 +696,8 @@ public class GardenScriptTests
 
         /// <summary>The plants that stand in the beds, in the order in which they came.</summary>
         public IReadOnlyList<Sprout> Sprouts => plants.Values.OrderBy(p => p.Number).ToList();
+
+        public Papyrus.Instance CropOf(string item) => crops[item];
 
         public string GrowsIn(int bed) => (string)(Beds[bed]["Sown"] as Papyrus.Instance)?["Item"];
 
@@ -471,10 +733,61 @@ public class GardenScriptTests
         }
 
         /// <summary>What a save of the first version holds for a bed.</summary>
-        public void WasPlanted(int bed, string item, double days)
+        /// <param name="standing">How many of its six plants were there.</param>
+        public void WasPlanted(int bed, string item, double days, int standing = 6)
         {
-            var standing = Enumerable.Range(0, 6).Select(_ => (object)Grow("plant of " + item)).ToArray();
-            (Beds[bed]["Sown"], Beds[bed]["Standing"], Beds[bed]["Plants"], Beds[bed]["Busy"], Beds[bed]["PickedAt"]) = (crops[item], crops[item], standing, false, Days - days);
+            var sprouts = Enumerable.Range(0, 6).Select(i => i < standing ? (object)Lose(item) : null).ToArray();
+            (Beds[bed]["Sown"], Beds[bed]["Standing"], Beds[bed]["Plants"], Beds[bed]["Busy"], Beds[bed]["PickedAt"]) =
+                (crops[item], standing == 6 ? crops[item] : null, standing == 0 ? null : sprouts, false, Days - days);
+        }
+
+        /// <summary>A plant of the first version that no bed knows.</summary>
+        public Papyrus.Instance Lose(string item)
+        {
+            var plant = new Papyrus.Instance(Source("BSC_GardenPlant"), this);
+            plants[plant] = new("plant of " + item, sprouts++, -1) { Shown = true };
+            return plant;
+        }
+
+        /// <summary>Time goes by, elsewhere.</summary>
+        public void Later(double days) => Days += days;
+
+        /// <summary>Time goes by while the player waits in the room.</summary>
+        public void Wait(double days)
+        {
+            Days += days;
+            foreach (var bed in alarms.Where(a => a.Value <= Days).Select(a => a.Key).ToList())
+            {
+                alarms.Remove(bed);
+                bed.Call("OnUpdateGameTime");
+            }
+            Deliver();
+        }
+
+        /// <summary>The player comes in: everything shows.</summary>
+        public void Enter()
+        {
+            Away = false;
+            foreach (var thing in Beds.Concat(Soils)) thing.Call("OnLoad");
+            Deliver();
+        }
+
+        /// <summary>A game is loaded: the works apply every purchase.</summary>
+        public void Load()
+        {
+            updates.Clear();
+            foreach (var part in Parts) part.Call("Apply");
+            Deliver();
+        }
+
+        /// <summary>The player picks what can be picked.</summary>
+        public void PickAll()
+        {
+            foreach (var sprout in plants.Values.Where(p => p.Spot >= 0 && p.Shown && !p.Picked))
+            {
+                sprout.Picked = true;
+                Picked++;
+            }
         }
 
         public void Settle() => gardens.Call("Settle");
@@ -497,13 +810,6 @@ public class GardenScriptTests
                 updates.Remove(next);
                 next.Call("OnUpdate");
             }
-        }
-
-        Papyrus.Instance Grow(string kind)
-        {
-            var plant = new Papyrus.Instance(Source("BSC_GardenPlant"), this);
-            plants[plant] = new(kind, sprouts++);
-            return plant;
         }
 
         Chest Of(object holder) => holder as Chest ?? (holder == bag ? Bag : throw new InvalidOperationException($"{holder} holds nothing"));
@@ -531,7 +837,8 @@ public class GardenScriptTests
         {
             "bsc_gardenbed" => value is Papyrus.Instance bed && Beds.Contains(bed) ? value : null,
             "bsc_gardenpart" => value is Papyrus.Instance part && Parts.Contains(part) ? value : null,
-            "bsc_gardenplant" => value is Papyrus.Instance plant && plants.ContainsKey(plant) ? value : null,
+            "bsc_gardensoil" => value is Papyrus.Instance soil && Soils.Contains(soil) ? value : null,
+            "formlist" => value as List,
             "bsc_crop" => value is Papyrus.Instance crop && crops.ContainsValue(crop) ? value : null,
             "bsc_gardenbag" => value == bag ? value : null,
             _ => throw new NotSupportedException($"as {type}"),
@@ -549,7 +856,7 @@ public class GardenScriptTests
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
-                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] == 0x0F0090 ? bag : throw new NotSupportedException($"{arguments[0]:X6}");
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F0090 => bag, 0x0F0091 => spots, 0x0F0092 => flora, var other => throw new NotSupportedException($"{other:X6}") };
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return "BetterSkystoneCastle.esp";
                 case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return Days;
                 case (Papyrus.Library { Name: "Utility" }, "Wait"):
@@ -557,8 +864,6 @@ public class GardenScriptTests
                     return null;
                 case (Papyrus.Library { Name: "UI" }, "IsMenuOpen"): return open && (string)arguments[0] == "ContainerMenu";
                 case (Papyrus.Library { Name: "Math" }, "Floor"): return (int)Math.Floor(Convert.ToDouble(arguments[0]));
-                case (Papyrus.Library { Name: "Math" }, "Cos"): return Math.Cos(Convert.ToDouble(arguments[0]) * Math.PI / 180);
-                case (Papyrus.Library { Name: "Math" }, "Sin"): return Math.Sin(Convert.ToDouble(arguments[0]) * Math.PI / 180);
                 case (List list, "GetSize"): return list.Items.Length;
                 case (List list, "GetAt"): return list.Items[(int)arguments[0]];
                 case (List list, "Find"): return Array.IndexOf(list.Items, arguments[0]);
@@ -570,11 +875,20 @@ public class GardenScriptTests
                     if (CallsOfPlanting == 0) CallsOfPlanting = Calls;
                     Said.Add(string.Join(" ", arguments.Prepend(text.Name)));
                     return 0;
-                case (Papyrus.Instance plant, "Delete"): plants.Remove(plant); return null;
-                case (Papyrus.Instance plant, "SetScale" or "SetPosition" or "SetAngle" or "EnableNoWait" or "DisableNoWait") when plants.ContainsKey(plant): return null;
-                case (Papyrus.Instance, "PlaceAtMe"): return Grow((string)arguments[0]);
-                case (Papyrus.Instance, "GetAngleZ"): return 90.0;
-                case (Papyrus.Instance, "Is3DLoaded"): return true;
+                case (_, "Delete"): plants.Remove(target); return null;
+                case (_, "EnableNoWait" or "DisableNoWait") when plants.TryGetValue(target, out var sprout): sprout.Shown = function[0] == 'E'; return null;
+                // Deleted already: the game still knows the reference.
+                case (Papyrus.Instance, "DisableNoWait"): return null;
+                case (_, "SetScale") when plants.ContainsKey(target): return null;
+                case (Papyrus.Instance soil, "PlaceAtMe"):
+                    Assert.False(Away);
+                    var grown = new object();
+                    plants[grown] = new((string)arguments[0], sprouts++, Soils.IndexOf(soil));
+                    return grown;
+                case (Papyrus.Instance soil, "PlayAnimation"): Turned[Soils.IndexOf(soil)] = (string)arguments[0] == "PlayAnim02"; return null;
+                case (Papyrus.Instance, "Is3DLoaded"): return !Away;
+                case (Papyrus.Instance bed, "RegisterForSingleUpdateGameTime"): alarms[bed] = Days + Convert.ToDouble(arguments[0]) / 24; return null;
+                case (Papyrus.Instance bed, "Activate") when Beds.Contains(bed): return bed.Call("OnActivate", arguments[0]);
                 case (Papyrus.Instance, "GoToState"): return null;
                 case (Papyrus.Instance bed, "RegisterForSingleUpdate"): updates.Add(bed); return null;
                 case (Papyrus.Instance, "Activate") when target == bag:
