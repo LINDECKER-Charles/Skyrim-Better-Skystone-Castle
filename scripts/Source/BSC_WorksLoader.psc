@@ -10,6 +10,9 @@ Event OnPlayerLoadGame()
 		If Themes && Themes.IsBehind()
 			Shells.LeaveRebuiltRooms()
 		EndIf
+		If Themes && Themes.IsOlderThan(5)
+			BSC_HallMove.Reopen()
+		EndIf
 		Shells.Stand()
 	EndIf
 	; A save made behind a black screen gets its picture back.
@@ -24,6 +27,10 @@ Event OnPlayerLoadGame()
 	BSC_ArmoryMove Armory = BSC_ArmoryMove.Get()
 	If Armory
 		Armory.Loaded()
+	EndIf
+	BSC_HallMove Display = BSC_HallMove.Get()
+	If Display
+		Display.Loaded()
 	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
 	BSC_Showroom.Loaded()
