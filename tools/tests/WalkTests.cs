@@ -75,12 +75,12 @@ public class WalkTests
     }
 
     /// Two doors that lead to each other, on the floors of their rooms.
-    void Join(Cell one, Cell other)
+    void Join(Cell one, Cell other, float x = 200)
     {
-        var (here, there) = (Place(one, new(200, 0, 0)), Place(other, new(200, 0, 0)));
+        var (here, there) = (Place(one, new(x, 0, 0)), Place(other, new(x, 0, 0)));
         foreach (var (from, to) in new[] { (here, there), (there, here) })
         {
-            from.TeleportDestination = new TeleportDestination { Position = new(200, 40, 0) };
+            from.TeleportDestination = new TeleportDestination { Position = new(x, 40, 0) };
             from.TeleportDestination.Door.SetTo(to);
         }
         foreach (var (cell, door) in new[] { (one, here), (other, there) })
@@ -145,6 +145,22 @@ public class WalkTests
         var vault = Room("BSC_DeepArmory");
         Join(bedroom, vault);
         Join(vault, gallery);
+        Finds("the way there goes through BSC_DeepArmory");
+    }
+
+    /// The way of the plugin as it starts is sound, and a shorter one leads through a private room once a script shows its door.
+    [Fact]
+    public void A_door_shown_later_on_that_leads_through_a_private_room()
+    {
+        var hall = Room("BSC_Passage");
+        foreach (var door in new[] { bedroom, gallery }.SelectMany(c => c.Persistent).OfType<PlacedObject>()) door.TeleportDestination = null;
+        Join(bedroom, hall);
+        Join(hall, gallery, 380);
+        Assert.Empty(Problems());
+        var vault = Room("BSC_DeepArmory");
+        Join(bedroom, vault);
+        Join(vault, gallery);
+        foreach (var door in bedroom.Persistent.OfType<PlacedObject>().Where(d => d.TeleportDestination?.Door.FormKey is { } to && vault.Persistent.Any(v => v.FormKey == to))) door.MajorRecordFlagsRaw |= 0x800;
         Finds("the way there goes through BSC_DeepArmory");
     }
 

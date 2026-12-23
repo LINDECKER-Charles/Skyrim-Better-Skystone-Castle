@@ -97,22 +97,28 @@ sealed class VisitCheck
         else
         {
             visited.Add(marker);
-            var through = way.Doors.Select(d => cells[rooms.Doors[rooms.Doors[d].Other].Cell].EditorID).ToList();
-            if (through.FirstOrDefault(Private.Contains) is { } room) problems.Add($"{name}: the way there goes through {room}");
-            crossed.Add(string.Join(" > ", through));
+            foreach (var through in new[] { Through(way), Through(WalkFrom(bed, bought, hidden: true).To(place)) })
+            {
+                if (through.FirstOrDefault(Private.Contains) is { } room) problems.Add($"{name}: the way there goes through {room}");
+                crossed.Add(string.Join(" > ", through));
+            }
             if (way.Length > longest.Length) longest = (way.Length, name);
         }
     }
 
+    /// The cells on the way, the one of the start left out.
+    IReadOnlyList<string> Through((float Length, IReadOnlyList<FormKey> Doors)? way) => way?.Doors.Select(d => cells[rooms.Doors[rooms.Doors[d].Other].Cell].EditorID).ToList() ?? [];
+
     /// One walk for all that starts at the same bed with the same rooms bought.
-    Walk WalkFrom(Spot bed, IReadOnlySet<FormKey> bought)
+    /// <param name="hidden">With the doors that a script shows or hides later on: a shorter way may open.</param>
+    Walk WalkFrom(Spot bed, IReadOnlySet<FormKey> bought, bool hidden = false)
     {
-        string name = $"{bed}{string.Join(",", bought.Select(b => b.ToString()).Order(StringComparer.Ordinal))}";
+        string name = $"{bed}{hidden}{string.Join(",", bought.Select(b => b.ToString()).Order(StringComparer.Ordinal))}";
         if (walks.TryGetValue(name, out var known)) return known;
         var (open, closed) = (sections.Where(s => bought.Contains(s.Owned)).ToList(), sections.Where(s => !bought.Contains(s.Owned)).ToList());
         var opened = open.Select(s => s.Shown.ToString()).ToHashSet();
         var shut = closed.SelectMany(s => s.Doors).ToHashSet();
-        var doors = rooms.Doors.Where(d => shown.Contains(d.Key) && !shut.Contains(d.Key)).ToDictionary(d => d.Key, d => d.Value);
+        var doors = rooms.Doors.Where(d => (hidden || shown.Contains(d.Key)) && !shut.Contains(d.Key)).ToDictionary(d => d.Key, d => d.Value);
         return walks[name] = new(shapes.Select(s => new Floor(s.Cell, s.Room, s.Shape, boxes[s.Cell].Where(b => b.Parent == null || !opened.Contains(b.Parent)).ToList())).ToList(), doors, bed);
     }
 
