@@ -16,6 +16,10 @@ static class BookPacker
     {
         public string Storey => Bay.Contains(':') ? Bay[..Bay.IndexOf(':')] : "";
         public Vector3 Place => new(At[0], At[1], At[2]);
+
+        /// <summary>Higher than the eyes: the board itself hides what stands at its back.</summary>
+        public bool IsHigh => Level > 2;
+
         public Matrix4x4 Pose => Turn == null ? Matrix4x4.Identity : CastleScenery.Piece.Rotation(Turn[0] * Geometry.Degree, Turn[1] * Geometry.Degree, Turn[2] * Geometry.Degree);
     }
 
@@ -67,6 +71,9 @@ static class BookPacker
 
     /// <summary>Between two books that touch, between two blocks at least, and at each end of a board.</summary>
     const float Leaf = .15f, Gap = 1.6f, End = 1.5f;
+
+    /// <summary>A cover on a high board leaves this much of it in front.</summary>
+    const float Edge = 1;
 
     /// <summary>Series of this many volumes at least always turn their spines, all together.</summary>
     const int LongSeries = 4;
@@ -149,7 +156,7 @@ static class BookPacker
     /// <summary>Which books go to which board, in their order, and how they stand there: the boards as full as they can, each with something else than covers. Null when they do not fit.</summary>
     static IReadOnlyList<IReadOnlyList<Block>> Spread(IReadOnlyList<Volume> books, IReadOnlyList<Shelf> boards)
     {
-        var known = new Dictionary<(int, Way, float, float, float), IReadOnlyList<(float Cost, IReadOnlyList<Block> Blocks)>>();
+        var known = new Dictionary<(int, Way, float, float, float, bool), IReadOnlyList<(float Cost, IReadOnlyList<Block> Blocks)>>();
         // The best way to put the first n books on the boards so far, and what the last board holds then.
         var (best, last) = (new float[boards.Count + 1, books.Count + 1], new IReadOnlyList<Block>[boards.Count + 1, books.Count + 1]);
         for (int b = 0; b <= boards.Count; b++) for (int n = 0; n <= books.Count; n++) best[b, n] = float.PositiveInfinity;
@@ -159,7 +166,8 @@ static class BookPacker
             {
                 if (float.IsInfinity(best[b, n])) continue;
                 var (board, wish) = (boards[b], Rota[b % Rota.Length]);
-                if (!known.TryGetValue((n, wish, board.Width, board.Height, board.Depth), out var ways)) known[(n, wish, board.Width, board.Height, board.Depth)] = ways = Ways(books, n, board, wish);
+                var asked = (n, wish, board.Width, board.Height, board.Depth, board.IsHigh);
+                if (!known.TryGetValue(asked, out var ways)) known[asked] = ways = Ways(books, n, board, wish);
                 for (int taken = 0; taken < ways.Count; taken++)
                     if (ways[taken].Blocks != null && best[b, n] + ways[taken].Cost < best[b + 1, n + taken]) (best[b + 1, n + taken], last[b + 1, n + taken]) = (best[b, n] + ways[taken].Cost, ways[taken].Blocks);
             }
@@ -217,8 +225,8 @@ static class BookPacker
                 var volumes = books.Skip(at).Take(count).ToList();
                 if (volumes.GroupBy(v => v.Book.Series).Any(g => g.Key != null && g.Count() >= LongSeries)) continue;
                 if (before?.IsRun != true) yield return new(Way.Spine, volumes);
-                // The largest at the bottom.
-                if (count is >= LeastPile and <= MostPile && blocks.All(b => b.Way != Way.Pile)) yield return new(Way.Pile, [.. volumes.OrderByDescending(v => v.Size.Y)]);
+                // The largest at the bottom. Never above the eyes: a book that lies there shows nothing but its edge.
+                if (!board.IsHigh && count is >= LeastPile and <= MostPile && blocks.All(b => b.Way != Way.Pile)) yield return new(Way.Pile, [.. volumes.OrderByDescending(v => v.Size.Y)]);
             }
         }
 
@@ -293,12 +301,12 @@ static class BookPacker
         return new(key, keepsake, board, board.Place + Vector3.Transform(at, board.Pose), turn * board.Pose);
     }
 
-    /// <summary>It leans on the back of the bookcase: far back on the low boards, that one looks down on, and hardly on the high ones.</summary>
+    /// <summary>It leans on the back of the bookcase: far back on the low boards, that one looks down on. On the high ones it hardly leans, and stands at the edge.</summary>
     static Placed Cover(Shelf board, Volume volume, float x)
     {
         float lean = board.Level switch { 0 => 21, 1 => 16, 2 => 11, _ => 7 };
         var turn = Poses.Facing(Vector3.UnitZ, Vector3.UnitY) * Matrix4x4.CreateRotationX(-lean * Geometry.Degree) * Yaw(volume, 2.5f);
-        return Put(board, volume, Way.Cover, turn, (low, high) => new(x + volume.Size.X / 2 - (low.X + high.X) / 2, -.2f - high.Y, -low.Z));
+        return Put(board, volume, Way.Cover, turn, (low, high) => new(x + volume.Size.X / 2 - (low.X + high.X) / 2, board.IsHigh ? Edge - board.Depth - low.Y : -.2f - high.Y, -low.Z));
     }
 
     static IEnumerable<Placed> Spines(Shelf board, Block block, float x)

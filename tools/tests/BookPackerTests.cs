@@ -97,6 +97,19 @@ public class BookPackerTests
         Assert.Contains(placed, p => p.Way == Way.Spine);
     }
 
+    /// <summary>The top board is higher than the eyes: whatever is at its back hides behind its edge.</summary>
+    [Fact]
+    public void Books_stand_at_the_front_of_a_board_above_the_eyes()
+    {
+        var placed = Fill(Room(("hall", 6)), Volumes(Section("a", 90)));
+        IsTidy(placed, 90);
+        var high = placed.Where(p => p.Shelf.Level == 3).ToList();
+        Assert.Equal([Way.Cover, Way.Spine], high.Select(p => p.Way).Distinct().Order());
+        Assert.All(high.Where(p => p.Way == Way.Cover), p => Assert.InRange(Bounds(p).Low.Y, -Depth, -Depth + 2));
+        Assert.Contains(placed, p => p.Way == Way.Pile);
+        Assert.All(placed.Where(p => p.Way == Way.Cover && p.Shelf.Level < 3), p => Assert.InRange(Bounds(p).High.Y, -.5f, 0));
+    }
+
     /// <summary>A gap that no book fills gets a trinket, that fits under the next board, and no two of a kind on one board.</summary>
     [Fact]
     public void A_keepsake_holds_the_books_where_a_gap_stays()
@@ -147,7 +160,6 @@ public class BookPackerTests
         var crowded = Fill(Room(("hall", 1)), Volumes(Section("a", 52)));
         IsTidy(crowded, 52);
         Assert.All(crowded, p => Assert.InRange(p.Volume.Scale, 1, 1.2f));
-        Assert.Contains(crowded, p => p.Way == Way.Pile);
     }
 
     [Fact]
