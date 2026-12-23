@@ -13,13 +13,24 @@ FormList Property Replaces Auto
 FormList Property Needs Auto
 {Empty, or the one section that holds everything it brings in.}
 
+; Name of its offer, empty until it was read once.
+String Name
+
 ; A save keeps the title it first met, and an element may change its name: its offer is a record, always read from the plugin.
 String Function GetTitle()
-	String Current = Offer.GetName()
-	If Current
-		Return Current
+	If !Name
+		ReadName()
 	EndIf
-	Return Title
+	Return Name
+EndFunction
+
+; Asked after each load too: the game answers once per frame, and a page of the menu has thirty of them.
+Function ReadName()
+	String Current = Offer.GetName()
+	If !Current
+		Current = Title
+	EndIf
+	Name = Current
 EndFunction
 
 ; Offer buttons: 0 buys, 1 tries, 2 leaves. True when the player owns it in the end.

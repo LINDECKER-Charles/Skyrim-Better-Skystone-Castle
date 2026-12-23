@@ -3,6 +3,11 @@ ScriptName BSC_GardenPart Extends BSC_Section
 
 FormList Property Beds Auto
 
+; For the menu. Counted is False until this version has looked at the beds.
+Bool Counted
+Int Planted
+Int BedCount
+
 Function Apply()
 	Parent.Apply()
 	Bool Open = IsOwned()
@@ -28,6 +33,37 @@ Bool Function IsUpToDate()
 		EndIf
 	EndWhile
 	Return True
+EndFunction
+
+; A bed of this part was sown, or cleared.
+Function Forget()
+	Counted = False
+EndFunction
+
+; Counted again only after a bed has changed.
+Int Function CountPlanted()
+	If Counted
+		Return Planted
+	EndIf
+	Counted = True ; first: a bed that changes meanwhile takes it back
+	Form[] All = Beds.ToArray()
+	Int Count = 0
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		BSC_GardenBed Bed = All[Index] as BSC_GardenBed
+		If Bed && Bed.GetCrop()
+			Count += 1
+		EndIf
+	EndWhile
+	Planted = Count
+	BedCount = All.Length
+	Return Count
+EndFunction
+
+; Call CountPlanted first.
+Int Function CountBeds()
+	Return BedCount
 EndFunction
 
 ; The bare beds, then None: a part has 32 beds at most.

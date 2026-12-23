@@ -583,7 +583,7 @@ public class LibraryScriptTests
         /// <summary>As the script finds its variables in a save made before they existed.</summary>
         public void ForgetTheCount()
         {
-            foreach (var vault in vaults) (vault.Script["HeldCount"], vault.Script["TotalCount"], vault.Script["HeldIn"]) = (0, 0, null);
+            foreach (var vault in vaults) (vault.Script["HeldCount"], vault.Script["TotalCount"], vault.Script["HeldIn"], vault.Script["TotalIn"]) = (0, 0, null, null);
         }
 
         ScriptTime Time { get; set; }

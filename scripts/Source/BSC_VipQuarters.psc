@@ -202,6 +202,21 @@ Actor Function FindOwner(Int aiBed)
 	Return OwnerOf(aiBed).GetReference() as Actor
 EndFunction
 
+; The owner of each bed, None for a free one: one question for all of them. The beds are the first aliases of the quest, in order.
+Actor[] Function GetOwners()
+	Actor[] Owners = new Actor[32]
+	Alias[] All = GetAliases()
+	Int Index = Spots.Length
+	While Index > 0
+		Index -= 1
+		ReferenceAlias Owner = All[Index] as ReferenceAlias
+		If Owner
+			Owners[Index] = Owner.GetReference() as Actor
+		EndIf
+	EndWhile
+	Return Owners
+EndFunction
+
 ; The first free one for None. Below 0 when there is none.
 Int Function FindBed(Actor akWho)
 	Int Index = 0
@@ -215,11 +230,12 @@ Int Function FindBed(Actor akWho)
 EndFunction
 
 Int Function CountOwners()
+	Actor[] Owners = GetOwners()
 	Int Total = 0
 	Int Index = Spots.Length
 	While Index > 0
 		Index -= 1
-		Total += (FindOwner(Index) != None) as Int
+		Total += (Owners[Index] != None) as Int
 	EndWhile
 	Return Total
 EndFunction

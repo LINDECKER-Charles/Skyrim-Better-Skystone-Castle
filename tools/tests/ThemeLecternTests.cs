@@ -59,6 +59,7 @@ public sealed class ThemeLecternTests
         public object Call(object target, string function, object[] arguments)
         {
             if (target is Papyrus.Library { Name: "BSC_DecorThemes" }) return controller;
+            if (target is Papyrus.Library { Name: "BSC_Works" }) return null; // nothing says that the last count still holds
             time.Asked(function);
             switch (target, function)
             {

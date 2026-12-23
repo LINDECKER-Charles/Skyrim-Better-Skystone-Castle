@@ -1,0 +1,370 @@
+using System.Text.RegularExpressions;
+using CastleAudit;
+using CastleWorks;
+using Mutagen.Bethesda.Skyrim;
+
+namespace CastleTests;
+
+/// <summary>What the configuration menu tells the player, how long he waits for it, and that he can change nothing with it.</summary>
+public class MenuPageTests
+{
+    static readonly string[] Themes = CastleWorks.Themes.ReadAll().Select(t => t.Title).ToArray();
+    static readonly string[] Player = ["Overview", "Castle", "Household", "VIP Quarters", "Collections", "Gardens", .. Themes, "Settings"];
+    static readonly string[] Developer = ["Developer", "Castle Progress", "Staff", .. Themes.Select(t => "Dev: " + t)];
+
+    public static IEnumerable<object[]> PlayerPages => Player.Select(p => new object[] { p });
+
+    static MenuGame Counted(bool full = true, bool patches = true)
+    {
+        var game = new MenuGame(full, patches);
+        game.Count();
+        game.Changes.Clear();
+        return game;
+    }
+
+    // ---- Which pages
+
+    [Fact]
+    public void The_pages_follow_the_switch_each_time_the_menu_opens()
+    {
+        var game = new MenuGame();
+        Assert.Equal(Player, game.Pages);
+        game.Dev.Value = 1;
+        game.OpenMenu();
+        Assert.Equal([.. Player, .. Developer], game.Pages);
+        game.Dev.Value = 0;
+        game.OpenMenu();
+        Assert.Equal(Player, game.Pages);
+    }
+
+    [Fact]
+    public void The_menu_opens_on_the_overview()
+    {
+        var game = Counted();
+        game.Open("Overview");
+        var overview = game.Lines.Select(l => (l.Text, l.Value)).ToList();
+        game.OpenMenu();
+        Assert.Equal(overview, game.Lines.Select(l => (l.Text, l.Value)));
+    }
+
+    /// <summary>A list of pages that is still on the screen while the switch goes back to 0.</summary>
+    [Fact]
+    public void A_page_of_the_developer_is_not_drawn_without_the_switch()
+    {
+        var game = Counted();
+        foreach (var page in Developer)
+        {
+            game.Open(page);
+            Assert.DoesNotContain(game.Lines, l => l.Kind == "toggle");
+        }
+    }
+
+    // ---- Nothing is given, taken nor made free
+
+    [Theory, MemberData(nameof(PlayerPages))]
+    public void The_player_changes_nothing(string page)
+    {
+        foreach (var game in new[] { Counted(), Counted(full: false) })
+            foreach (string todo in new[] { "OnOptionSelect", "OnOptionDefault", "OnOptionHighlight" })
+            {
+                game.Open(page);
+                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
+                int first = 256 * (1 + Array.IndexOf(game.Pages, page));
+                foreach (int option in Enumerable.Range(first, 128).Except(todo == "OnOptionSelect" ? allowed : []))
+                {
+                    game.Menu.Call(todo, option);
+                    Assert.True(game.Changes.Count == 0, $"{page}: {todo} on {game.Lines.FirstOrDefault(l => l.Option == option)} did {string.Join(", ", game.Changes)}");
+                }
+            }
+    }
+
+    /// <summary>The test above would see it: the same clicks, on the pages of the developer.</summary>
+    [Fact]
+    public void The_developer_gives_and_takes_back()
+    {
+        var game = Counted(full: false);
+        game.Dev.Value = 1;
+        game.OpenMenu();
+        game.Open("Castle Progress");
+        game.Select("Stables");
+        Assert.Equal(1, ((MenuGame.Setting)game.Section("Stables")["Owned"]).Value);
+        game.Select("Stables");
+        Assert.Equal(0, ((MenuGame.Setting)game.Section("Stables")["Owned"]).Value);
+        game.Open("Developer");
+        Assert.Contains(game.Lines, l => l.Text == "Everything is free" && l.Kind == "toggle");
+        game.Open("Dev: " + Themes[1]);
+        Assert.Contains(game.Lines, l => l.Text == "Own the whole theme");
+        Assert.Equal(31, game.Lines.Count(l => l.Kind == "toggle"));
+    }
+
+    [Fact]
+    public void The_player_never_hears_of_the_switch()
+    {
+        foreach (var script in new[] { "BSC_ConfigMenu", "BSC_MenuPages" })
+            Assert.DoesNotContain(Regex.Matches(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), "\"[^\"\r\n]*\"").Select(m => m.Value), s => s.Contains("BSC_") || s.Contains("console"));
+        var game = Counted();
+        foreach (var page in Player)
+        {
+            game.Open(page);
+            Assert.DoesNotContain(game.Lines, l => l.Text.Contains("Developer") || l.Text.Contains("free") || l.Text.StartsWith("Fill the"));
+        }
+    }
+
+    [Fact]
+    public void The_settings_are_the_baths_and_the_repair()
+    {
+        var game = Counted();
+        game.Open("Settings");
+        Assert.Equal(["Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
+        game.Select("Undress in the baths");
+        Assert.Equal(0, game.Bath.Value);
+        game.Select("Refresh the decorations");
+        Assert.Contains("BSC_Works.RegisterForSingleUpdate", game.Changes);
+    }
+
+    [Fact]
+    public void A_bed_is_selected_to_end_a_stay()
+    {
+        var game = Counted();
+        game.Free(4);
+        game.Open("VIP Quarters");
+        Assert.Equal(20, game.Lines.Count(l => l.Kind == "text"));
+        Assert.Equal(("Free", true), game.Lines.Where(l => l.Text == "Bed 5").Select(l => (l.Value, l.Grey)).Single());
+        Assert.Equal("Follower 20", game.ValueOf("Bed 20"));
+        game.Select("Bed 12");
+        Assert.Null(game.OwnerOf(11));
+        Assert.Equal(18, Enumerable.Range(0, 20).Count(b => game.OwnerOf(b) != null));
+    }
+
+    // ---- What the pages say
+
+    [Fact]
+    public void A_whole_castle_is_told_whole()
+    {
+        var game = Counted();
+        game.Open("Overview");
+        Assert.All(game.Lines.Where(l => l.Kind == "text"), l => Assert.False(l.Grey, l.Text));
+        Assert.Equal(
+            ["Skystone Castle: Yours", "Sections built: 18 of 18", "Merchants hired: 6 of 6", $"People hired: {People.All.Count()} of {People.All.Count()}", "Guests staying: 10 of 10", "Followers housed: 20 of 20",
+                "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Collections of other mods: 469 of 469", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
+            game.Lines.Where(l => l.Kind == "text").Select(l => $"{l.Text}: {l.Value}"));
+    }
+
+    [Fact]
+    public void An_empty_castle_says_what_is_missing()
+    {
+        var game = Counted(full: false, patches: false);
+        game.Open("Overview");
+        Assert.Equal("0 of 18", game.ValueOf("Sections built"));
+        foreach (string line in new[] { "Guests staying", "Followers housed", "Unique items", "Replicas", "Books" }) Assert.Equal("Not built yet", game.ValueOf(line));
+        foreach (string line in new[] { "Collections of other mods", "Skyshards" }) Assert.Equal("Mod not installed", game.ValueOf(line));
+        Assert.All(game.Lines, l => Assert.Equal(l.Value is "Not built yet" or "Mod not installed", l.Grey));
+        game.Open("VIP Quarters");
+        Assert.Equal("Not built yet", game.ValueOf("VIP Quarters"));
+        game.Open("Castle");
+        Assert.Equal("15000 gold", game.ValueOf("Dining Hall"));
+        game.Open("Household");
+        Assert.Contains(game.Lines, l => l.Value == "Needs Company Hall");
+        Assert.Equal(2, game.Lines.Count(l => l.Text == "Rooms" && l.Value == "Not built yet"));
+    }
+
+    [Fact]
+    public void Each_part_of_a_collection_has_its_line()
+    {
+        var game = Counted();
+        game.Take(game.CollectionVaults[2], game.In(game.CollectionVaults[2])[0]);
+        game.Take(game.CollectionVaults[2], game.In(game.CollectionVaults[2])[0]);
+        game.Take(game.BookVaults[0], game.In(game.BookVaults[0])[0]);
+        game.Open("Collections");
+        Assert.Equal("45 of 47", game.ValueOf("World of Ducky"));
+        Assert.Equal("162 of 162", game.ValueOf("Skyrim's Unique Treasures"));
+        Assert.Equal("78 of 79", game.ValueOf("Histories and Chronicles"));
+        Assert.Equal("604 of 605", game.ValueOf("Books"));
+        Assert.Equal("58 of 58", game.ValueOf("Men and Guilds"));
+        Assert.Equal("18 of 18", game.ValueOf("Whiterun"));
+    }
+
+    /// <summary>What comes and goes afterwards is counted as it does: the page never reads a chest.</summary>
+    [Fact]
+    public void The_counts_follow_the_chests()
+    {
+        var game = Counted(full: false);
+        foreach (string section in new[] { Catalog.DeepArmory, Catalog.GreatLibrary }) ((MenuGame.Setting)game.Section(section)["Owned"]).Value = 1;
+        var vault = game.UniqueVaults[0];
+        var entries = ((MenuGame.List)vault["Items"]).Items;
+        void Says(int uniques, int replicas)
+        {
+            game.Open("Overview");
+            Assert.Equal(($"{uniques} of 323", $"{replicas} of 6"), (game.ValueOf("Unique items"), game.ValueOf("Replicas")));
+        }
+        Says(0, 0);
+        var item = (MenuGame.Item)entries[10];
+        game.Put(vault, item);
+        Says(1, 0);
+        game.Put(vault, (MenuGame.Item)entries[0]); // it does not count
+        Says(1, 0);
+        game.Put(vault, (MenuGame.Item)entries[1]); // one side of a choice, then the other
+        Says(2, 0);
+        game.Put(vault, (MenuGame.Item)entries[2]);
+        Says(2, 0);
+        game.Take(vault, (MenuGame.Item)entries[1]);
+        Says(2, 0);
+        var replica = (MenuGame.Item)((MenuGame.List)vault["Replicas"]).Items[0];
+        game.Put(vault, replica);
+        Says(3, 1);
+        game.Take(vault, replica);
+        game.Take(vault, item);
+        Says(1, 0);
+    }
+
+    /// <summary>The variables that this version adds are empty in a save of an older one. The page says that it counts, then what is there: never a zero that is not true.</summary>
+    [Fact]
+    public void A_save_of_an_older_version_never_tells_a_false_number()
+    {
+        var game = new MenuGame();
+        game.Open("Overview");
+        foreach (string line in new[] { "Unique items", "Replicas", "Books", "Collections of other mods" }) Assert.Equal("Counting...", game.ValueOf(line));
+        game.Open("Collections");
+        Assert.All(game.Lines.Where(l => l.Text is "World of Ducky" or "Ancient Nords" or "Books"), l => Assert.Equal("Counting...", l.Value));
+        Assert.DoesNotContain(game.Lines, l => l.Value.StartsWith("0 of"));
+        game.Count();
+        game.Open("Overview");
+        Assert.DoesNotContain(game.Lines, l => l.Value == "Counting...");
+    }
+
+    [Fact]
+    public void The_preview_does_not_change_the_counts()
+    {
+        var game = Counted(full: false);
+        ((MenuGame.Setting)game.Menu["PreviewAll"]).Value = 1;
+        game.Open("Overview");
+        Assert.Equal("0 of 469", game.ValueOf("Collections of other mods"));
+    }
+
+    [Fact]
+    public void An_expedition_tells_where_it_is_and_when_it_ends()
+    {
+        var game = Counted();
+        (game.Table["Destination"], game.Table["BackAt"]) = (2, 11.5);
+        game.Open("Overview");
+        var line = game.Lines.Single(l => l.Text == "Expedition");
+        Assert.Equal("36 hours left", line.Value);
+        Assert.StartsWith("Dwemer ruin.", game.Tell(line));
+        game.Now = 11.47;
+        game.Open("Overview");
+        Assert.Equal("1 hour left", game.ValueOf("Expedition"));
+        game.Now = 12;
+        game.Open("Overview");
+        Assert.Equal("back any moment", game.ValueOf("Expedition"));
+        Assert.Empty(game.Changes);
+        Assert.Equal(2, game.Table["Destination"]);
+    }
+
+    /// <summary>SkyUI cuts what is longer. A line that can be selected tells where to go.</summary>
+    [Theory, MemberData(nameof(PlayerPages))]
+    public void Every_line_is_short_and_explained(string page)
+    {
+        foreach (var game in new[] { Counted(), Counted(full: false), Counted(full: false, patches: false), new MenuGame() })
+        {
+            game.Open(page);
+            Assert.Equal(game.Lines.Count, game.Lines.Select(l => l.Option).Distinct().Count());
+            foreach (var line in game.Lines.Where(l => l.Kind is not ("header" or "empty")))
+            {
+                Assert.True(line.Text.Length <= 45 && line.Value.Length <= 28 && line.Text.Length + line.Value.Length <= 62, $"{page}: {line.Text} | {line.Value}");
+                if (!line.Grey) Assert.True(game.Tell(line).Length is > 0 and <= 220, $"{page}: {line.Text} tells {game.Info}");
+            }
+        }
+    }
+
+    [Fact]
+    public void Every_section_says_where_its_boards_are()
+    {
+        var game = Counted(full: false);
+        game.Open("Castle");
+        var gardens = Catalog.Terraces.Skip(1).Select(k => Catalog.Sections.Single(s => s.Key == k).Title).ToHashSet();
+        foreach (var section in Catalog.Sections)
+            Assert.Equal(gardens.Contains(section.Title), game.Tell(game.Lines.Single(l => l.Text == section.Title)).Contains("on its building site"));
+    }
+
+    // ---- How long the player waits
+
+    /// <summary>In frames, 60 to a second, SkyUI's own work left out: it is the same for every page of every mod.</summary>
+    [Theory, MemberData(nameof(PlayerPages))]
+    public void A_page_opens_at_once(string page)
+    {
+        foreach (var game in new[] { Counted(), Counted(full: false) }) Assert.InRange(game.Open(page).Frames, 0, 45);
+    }
+
+    /// <summary>A purchase starts the counts again, once: the next page has them.</summary>
+    [Fact]
+    public void A_purchase_is_counted_once()
+    {
+        var game = Counted();
+        game.Section("Stables").Call("StartOver");
+        Assert.InRange(game.Open("Overview").Frames, 0, 65);
+        Assert.Equal("17 of 18", game.ValueOf("Sections built"));
+        Assert.InRange(game.Open("Overview").Frames, 0, 45);
+        var theme = (Papyrus.Instance)game.Themes[0];
+        ((Papyrus.Instance)((MenuGame.List)theme["Elements"]).Items[3]).Call("SetOwned", false);
+        game.Open("Overview");
+        Assert.Equal("29 of 30", game.ValueOf("Elements owned"));
+    }
+
+    [Fact]
+    public void A_bed_that_is_cleared_is_no_longer_planted()
+    {
+        var game = Counted();
+        var bed = (Papyrus.Instance)((MenuGame.List)game.Section("HerbGallery")["Beds"]).Items[2];
+        bed["Sown"] = null;
+        bed["Part"] = game.Section("HerbGallery");
+        ((Papyrus.Instance)bed["Part"]).Call("Forget");
+        game.Open("Gardens");
+        Assert.Equal("9 of 10", game.ValueOf("Herb Gallery"));
+        game.Open("Overview");
+        Assert.Equal("51 of 52", game.ValueOf("Beds planted"));
+        foreach (string change in new[] { "Sown = akCrop", "Sown = None" })
+            Assert.Contains(change + "\n\tPart.Forget()", File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_GardenBed.psc")).ReplaceLineEndings("\n"));
+    }
+
+    [Fact]
+    public void The_accounts_are_those_of_the_household()
+    {
+        var game = Counted();
+        var household = (Papyrus.Instance)game.Works["Household"];
+        game.Open("Household");
+        Assert.Equal($"{household.Call("DailyRents")} gold", game.ValueOf("Rents"));
+        Assert.Equal($"{household.Call("DailySales")} gold", game.ValueOf("Food and drink"));
+        Assert.Equal("Guest 7.1", game.Lines.Last(l => l.Text == "Room 3").Value);
+    }
+
+    // ---- Titles that the scripts write again
+
+    static string[] Written(string function, string script = "BSC_MenuPages") => Regex.Matches(
+        Regex.Match(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), $@"Function {function}\(\) Global(.*?)EndFunction", RegexOptions.Singleline).Groups[1].Value, @"Titles\[(\d+)\] = ""([^""]+)""")
+        .Select((m, i) => int.Parse(m.Groups[1].Value) == i ? m.Groups[2].Value : throw new InvalidOperationException($"{function}: {m.Value} is not in order")).ToArray();
+
+    [Fact]
+    public void The_titles_are_those_of_the_plugins()
+    {
+        var uniques = Uniques.Read();
+        Assert.Equal(uniques.Strata.Where(s => uniques.Items.Any(i => i.Stratum == s.Key)).Select(s => s.Title), Written("PartTitles"));
+        Assert.Equal(Books.Read(uniques).Sections.Select(s => s.Title), Written("ShelfTitles"));
+        Assert.Equal(Services.Expeditions.Select(e => e.Name), Written("DestinationTitles"));
+    }
+
+    /// <summary>The holds are named by their markers alone, and the collections by their patches.</summary>
+    [Fact]
+    public void The_holds_and_the_collections_are_those_of_the_patches()
+    {
+        string Text(string patch, string kind, string record) => File.ReadAllText(Directory.GetFiles(Path.Combine(Repository.Plugins, "BetterSkystoneCastle-" + patch), "*", SearchOption.AllDirectories).Single(f => f.Contains(kind) && Path.GetFileName(f).StartsWith(record)));
+        string map = string.Join("\n", Directory.GetFiles(Path.Combine(Repository.Plugins, "BetterSkystoneCastle-Skyshards"), "*.yaml", SearchOption.AllDirectories).Select(File.ReadAllText));
+        var names = Regex.Matches(map, @"FormKey: (\w{6}):BetterSkystoneCastle-Skyshards\.esp\r?\n(?:  \w+: .*\r?\n)*?  EditorID: BSC_SKY_Known(\w+)").ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+        var order = Regex.Matches(Text("Skyshards", "FormLists", "BSC_SKY_Zones"), @"- (\w{6}):").Select(m => names[m.Groups[1].Value]);
+        Assert.Equal(order, Written("HoldTitles").Select(t => t.Replace(" ", "")));
+
+        string tally = File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_Tally.psc"));
+        var patches = Regex.Matches(tally, @"Return ""(BetterSkystoneCastle-\w+)\.esp""").Select(m => m.Groups[1].Value).ToList();
+        Assert.Equal(Written("CollectionTitles", "BSC_Tally").Length, patches.Count);
+        Assert.Equal(Directory.GetDirectories(Repository.Plugins, "BetterSkystoneCastle-*").Select(Path.GetFileName).Where(p => p is not ("BetterSkystoneCastle-Skyshards" or "BetterSkystoneCastle-BathUndressing")).Order(), patches.Order());
+    }
+}

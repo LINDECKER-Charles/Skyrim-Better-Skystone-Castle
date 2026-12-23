@@ -18,6 +18,11 @@ Int StatesSession
 Bool Refreshing
 Int RefreshingSession
 Bool Again
+; Which entries of Items the chest holds, and how many: what it holds, never what a preview shows. None until it was read once.
+Bool[] Kept
+Int KeptCount
+; Counts what comes and goes: a reading that something overtook is made again.
+Int Moves
 
 ; Both events matter: a save made inside the hall loads the chest without the player walking in.
 Event OnLoad()
@@ -30,17 +35,21 @@ EndEvent
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Again = True
+	Moves += 1
 	Int Index = Items.Find(akBaseItem)
 	If Index >= 0
 		ShowPiece(Index, True)
+		Note(Index, akBaseItem)
 	EndIf
 EndEvent
 
 Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
 	Again = True
+	Moves += 1
 	Int Index = Items.Find(akBaseItem)
 	If Index >= 0
 		ShowPiece(Index, IsShown(akBaseItem))
+		Note(Index, akBaseItem)
 	EndIf
 EndEvent
 
@@ -62,6 +71,74 @@ EndFunction
 Int Function GetCollectionSize()
 	Return Pieces.GetSize()
 EndFunction
+
+; ---- The count, for the menu: it is kept as things come and go, so that a page waits for nothing
+
+; Below 0 until the chest was read once.
+Int Function KnownHeld()
+	If !Kept
+		Return -1
+	EndIf
+	Return KeptCount
+EndFunction
+
+Int Function KnownTotal()
+	If !Kept
+		Return 0
+	EndIf
+	Return Kept.Length
+EndFunction
+
+; Asked after each load, away from any page: the chest may be out of reach, and a new version of the mod may have changed the lists. One question for each list,
+; whatever its size.
+Function ReadChest()
+	Form[] All = Items.ToArray()
+	Int Before = -1
+	While Before != Moves
+		Before = Moves
+		Form[] Inside = GetContainerForms()
+		Bool[] Found = Utility.CreateBoolArray(All.Length)
+		Int Sum = 0
+		Int Index = Inside.Length
+		While Index > 0
+			Index -= 1
+			Int Entry = -1
+			If Inside[Index]
+				Entry = EntryOf(Inside[Index], All)
+			EndIf
+			If Entry >= 0 && !Found[Entry]
+				Found[Entry] = True
+				Sum += 1
+			EndIf
+		EndWhile
+		If Before == Moves
+			Keep(Found, Sum)
+		EndIf
+	EndWhile
+EndFunction
+
+; akAll is Items, as an array.
+Int Function EntryOf(Form akRecord, Form[] akAll)
+	Return akAll.Find(akRecord)
+EndFunction
+
+Function Keep(Bool[] akFound, Int aiSum)
+	Kept = akFound
+	KeptCount = aiSum
+EndFunction
+
+Function Note(Int aiEntry, Form akItem)
+	If !Kept
+		Return
+	EndIf
+	Bool Inside = GetItemCount(akItem) > 0
+	If aiEntry < Kept.Length && Kept[aiEntry] != Inside
+		Kept[aiEntry] = Inside
+		KeptCount += 2 * (Inside as Int) - 1
+	EndIf
+EndFunction
+
+; ---- Comings and goings
 
 ; Puts one collectible on display. Returns False when the actor does not carry it.
 Bool Function Store(Form akItem, Actor akActor)
