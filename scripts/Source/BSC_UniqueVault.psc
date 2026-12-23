@@ -7,6 +7,8 @@ FormList Property Variants Auto
 {For each entry of Items that is a FormList: that list, then its records.}
 FormList Property Uncounted Auto
 {Entries of Items that have a place but do not count in the total: the player only keeps them by leaving a quest unfinished.}
+FormList Property Replicas Auto
+{Records of ours that stand in for an item that a quest takes back, each one the last of its entry. A replica gives its place up to the original.}
 FormList Property Choices Auto
 {One FormList for each choice that a quest gives. It holds a FormList for each side, and a side holds its entries of Items. A choice counts for one, once a side is complete.}
 
@@ -35,6 +37,7 @@ Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefere
 	If Slot >= 0
 		Mark(Slot, True)
 		ShowPiece(Slot, True)
+		SayWhich(Slot)
 	EndIf
 EndEvent
 
@@ -45,6 +48,7 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 		Bool Left = GetItemCount(Items.GetAt(Slot)) > 0
 		Mark(Slot, Left)
 		ShowPiece(Slot, Left || ShowsEverything())
+		SayWhich(Slot)
 	EndIf
 EndEvent
 
@@ -74,6 +78,37 @@ Function Mark(Int aiSlot, Bool abHeld)
 	EndIf
 EndFunction
 
+; ---- Replicas
+
+; The replica that holds the place of an entry. None while the original is there, or nothing.
+Form Function ReplicaIn(Form akEntry)
+	FormList Group = akEntry as FormList
+	If !Group || !Replicas
+		Return None
+	EndIf
+	Form Copy = None
+	Int Index = Group.GetSize()
+	While Index > 0
+		Index -= 1
+		Form Record = Group.GetAt(Index)
+		If Record && GetItemCount(Record) > 0
+			If Replicas.Find(Record) < 0
+				Return None
+			EndIf
+			Copy = Record
+		EndIf
+	EndWhile
+	Return Copy
+EndFunction
+
+; The name of the piece says whether it is the original.
+Function SayWhich(Int aiSlot)
+	BSC_ReplicaPiece Piece = Pieces.GetAt(aiSlot) as BSC_ReplicaPiece
+	If Piece
+		Piece.ShowName()
+	EndIf
+EndFunction
+
 ; ---- From the player to the chest
 
 Bool Function Store(Form akItem, Actor akActor)
@@ -82,12 +117,18 @@ EndFunction
 
 ; Puts one item on display, asked for by hand: what is worn or marked as a favorite goes too. An item that a quest still needs never does.
 Int Function Offer(Form akEntry, Actor akActor)
-	If GetItemCount(akEntry) > 0
+	Bool Full = GetItemCount(akEntry) > 0
+	If Full && !ReplicaIn(akEntry)
 		Return Placed
-	ElseIf akActor.GetItemCount(akEntry) == 0
-		Return Missing
 	EndIf
-	Return Take(akEntry, akActor, BSC_QuestItems.HeldBy(akActor), True, False)
+	Int Answer = Missing
+	If akActor.GetItemCount(akEntry) > 0
+		Answer = Take(akEntry, akActor, BSC_QuestItems.HeldBy(akActor), True, False)
+	EndIf
+	If Full && Answer == Missing
+		Return Placed ; by the replica that is there
+	EndIf
+	Return Answer
 EndFunction
 
 ; Everything the actor carries, except what is worn, marked as a favorite or still needed by a quest.
@@ -108,7 +149,7 @@ Int Function StoreMany(FormList akEntries, Actor akActor, Bool abByHand)
 	While Index > 0
 		Index -= 1
 		Form Entry = akEntries.GetAt(Index)
-		If Entry && akActor.GetItemCount(Entry) > 0 && GetItemCount(Entry) == 0
+		If Entry && akActor.GetItemCount(Entry) > 0 && (GetItemCount(Entry) == 0 || ReplicaIn(Entry))
 			Int Answer = Take(Entry, akActor, ForQuests, abByHand, True)
 			If Answer == Placed
 				Stored += 1
@@ -121,9 +162,12 @@ Int Function StoreMany(FormList akEntries, Actor akActor, Bool abByHand)
 	Return Stored
 EndFunction
 
-; Moves the first record of the entry that may go. akForQuests: what BSC_QuestItems.HeldBy answered.
+; Moves the first record of the entry that may go, the original before its replica. Where a replica is on display, only the original may take its place:
+; it goes in first, then the replica comes back, so that the place is never empty and nothing is lost on the way.
+; akForQuests: what BSC_QuestItems.HeldBy answered.
 Int Function Take(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand, Bool abSilent)
 	Int Answer = Missing
+	Form Copy = ReplicaIn(akEntry)
 	FormList Group = akEntry as FormList
 	Int Size = 1
 	If Group
@@ -135,11 +179,14 @@ Int Function Take(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand
 		If Group
 			Record = Group.GetAt(Index)
 		EndIf
-		If Record && akActor.GetItemCount(Record) > 0
+		If Record && akActor.GetItemCount(Record) > 0 && !(Copy && Replicas.Find(Record) >= 0)
 			If BSC_QuestItems.IsNeeded(Record, akForQuests, abByHand)
 				Answer = Needed
 			ElseIf abByHand || !(akActor.IsEquipped(Record) || Game.IsObjectFavorited(Record))
 				akActor.RemoveItem(Record, 1, abSilent, Self)
+				If Copy
+					RemoveItem(Copy, 1, abSilent, akActor)
+				EndIf
 				Return Placed
 			EndIf
 		EndIf
