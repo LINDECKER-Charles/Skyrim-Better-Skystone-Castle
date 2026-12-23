@@ -120,8 +120,12 @@
       "price": 3000,
       "text": "Cream candlelight on the pillars and under the chandeliers, pale daylight at the windows.",
       "relight": [
-        {"refs": ["360CD9:SkystoneCastle.esp", "360CDD:SkystoneCastle.esp", "365F31:SkystoneCastle.esp", "365F3F:SkystoneCastle.esp", "4B4716:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp", "4B982E:SkystoneCastle.esp", "4B982F:SkystoneCastle.esp", "4B9833:SkystoneCastle.esp", "4B9834:SkystoneCastle.esp", "4B9837:SkystoneCastle.esp", "4B9838:SkystoneCastle.esp", "4BE943:SkystoneCastle.esp", "4BE945:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC280:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4EC288:SkystoneCastle.esp", "4EC28B:SkystoneCastle.esp", "AD917B:SkystoneCastle.esp", "AD917C:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 104},
-        {"refs": ["262614:SkystoneCastle.esp", "360CDB:SkystoneCastle.esp", "B953ED:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 144},
+        {"refs": ["4B4716:SkystoneCastle.esp", "4B4717:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": -20},
+        {"refs": ["360CD9:SkystoneCastle.esp", "360CDD:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 0},
+        {"refs": ["365F31:SkystoneCastle.esp", "4EC27E:SkystoneCastle.esp", "4EC286:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 70},
+        {"refs": ["365F3F:SkystoneCastle.esp", "4B982E:SkystoneCastle.esp", "4B982F:SkystoneCastle.esp", "4B9833:SkystoneCastle.esp", "4B9834:SkystoneCastle.esp", "4B9837:SkystoneCastle.esp", "4B9838:SkystoneCastle.esp", "4BE943:SkystoneCastle.esp", "4BE945:SkystoneCastle.esp", "4EC27C:SkystoneCastle.esp", "4EC27D:SkystoneCastle.esp", "4EC27F:SkystoneCastle.esp", "4EC280:SkystoneCastle.esp", "4EC281:SkystoneCastle.esp", "4EC287:SkystoneCastle.esp", "4EC288:SkystoneCastle.esp", "4EC28B:SkystoneCastle.esp", "AD917B:SkystoneCastle.esp", "AD917C:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 104},
+        {"refs": ["262614:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 132},
+        {"refs": ["360CDB:SkystoneCastle.esp", "B953ED:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 144},
         {"refs": ["B953EE:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 184},
         {"refs": ["3197D7:SkystoneCastle.esp", "3197DE:SkystoneCastle.esp", "3197DF:SkystoneCastle.esp", "3197E1:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 224},
         {"refs": ["B953EC:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 304},
@@ -130,8 +134,8 @@
       "hides": ["271BF4:SkystoneCastle.esp"],
       "pieces": [
         {"key": "naveLWarmDay1", "cell": "00Skystone", "base": "057A43:Skyrim.esm", "at": [1580, 716, 250], "turn": [0, 0, 0], "scale": 1, "radius": 130},
-        {"key": "naveLWarmDay2", "cell": "00Skystone", "base": "057A43:Skyrim.esm", "at": [2604, 2790, 250], "turn": [0, 0, 0], "scale": 1, "radius": 130},
-        {"key": "naveLWarmDay3", "cell": "00Skystone", "base": "057A43:Skyrim.esm", "at": [2604, 716, 250], "turn": [0, 0, 0], "scale": 1, "radius": 130},
+        {"key": "naveLWarmDay2", "cell": "00Skystone", "base": "057A43:Skyrim.esm", "at": [2604, 2790, 250], "turn": [0, 0, 0], "scale": 1, "radius": 40},
+        {"key": "naveLWarmDay3", "cell": "00Skystone", "base": "057A43:Skyrim.esm", "at": [2604, 716, 250], "turn": [0, 0, 0], "scale": 1, "radius": 40},
         {"key": "naveLLamp3", "cell": "00Skystone", "base": "0CE016:Skyrim.esm", "at": [2092, 1754, 400], "turn": [0, 0, 0], "scale": 1, "radius": 200},
         {"key": "naveLLamp4", "cell": "00Skystone", "base": "0CE016:Skyrim.esm", "at": [2604, 1754, 400], "turn": [0, 0, 0], "scale": 1, "radius": 200},
         {"key": "naveLLamp5", "cell": "00Skystone", "base": "0CE016:Skyrim.esm", "at": [3116, 1754, 400], "turn": [0, 0, 0], "scale": 1, "radius": 440},
@@ -387,8 +391,8 @@
         {"key": "diningLLamp1", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [-495, -1545, 190], "turn": [0, 0, 0], "scale": 1, "radius": 40},
         {"key": "diningLLamp2", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [495, -1545, 190], "turn": [0, 0, 0], "scale": 1, "radius": 40},
         {"key": "diningLLamp3", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [560, -600, 190], "turn": [0, 0, 0], "scale": 1, "radius": -30},
-        {"key": "diningLLamp4", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [-250, -1025, 360], "turn": [0, 0, 0], "scale": 1, "radius": 260},
-        {"key": "diningLLamp5", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [250, -1025, 360], "turn": [0, 0, 0], "scale": 1, "radius": 260},
+        {"key": "diningLLamp4", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [-250, -1025, 360], "turn": [0, 0, 0], "scale": 1, "radius": 246},
+        {"key": "diningLLamp5", "cell": "00SkystoneDining", "base": "0CE016:Skyrim.esm", "at": [250, -1025, 360], "turn": [0, 0, 0], "scale": 1, "radius": 246},
         {"key": "libraryLWarmDay1", "cell": "00SkystoneDining", "base": "057A43:Skyrim.esm", "at": [-3072, -520, 270], "turn": [0, 0, 0], "scale": 1, "radius": 60},
         {"key": "libraryLWarmDay2", "cell": "00SkystoneDining", "base": "057A43:Skyrim.esm", "at": [-2560, -1520, 230], "turn": [0, 0, 0], "scale": 1, "radius": 40},
         {"key": "kitchenLWarmDay1", "cell": "00SkystoneDining", "base": "057A43:Skyrim.esm", "at": [2048, -1560, 230], "turn": [0, 0, 0], "scale": 1, "radius": 120},
@@ -1863,8 +1867,7 @@
         {"key": "s1", "base": "06CD0B:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "s2", "base": "furniture\\noble\\noblewardrobe01.nif", "at": [100, 0, 0]},
         {"key": "s3", "base": "05D6E5:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "s4", "base": "02136D:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "057034:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s4", "base": "057034:Skyrim.esm", "at": [300, 0, 0]}
       ]
     },
     {
