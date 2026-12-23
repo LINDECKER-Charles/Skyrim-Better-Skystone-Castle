@@ -86,6 +86,10 @@ public class BookWriterTests
         Finds($"{MiniBooks.Record(3)} is looked for on the player by {MiniCastle.OtherQuest}");
     }
 
+    [Fact]
+    public void The_place_of_a_tome_that_was_used_up_says_so() =>
+        Assert.Contains("used it up", main.Messages.Single(m => m.EditorID == "BSC_LibrarySingle").Description.String);
+
     /// <summary>What a save holds in a chest would lie there for ever.</summary>
     [Fact]
     public void A_delivered_book_that_changes_chest()
@@ -322,7 +326,7 @@ static class MiniBooks
 
         // The first section has two books, the last one is a spell tome.
         var books = Enumerable.Range(0, 14).Select(i => new Books.Book($"book{(i == 13 ? 12 : i == 12 ? 13 : i)}", $"Title {i}", $"s{Math.Max(0, i - 1)}", i == 0 ? [Record(0).ToString(), Second.ToString()] : [Record(i).ToString()],
-            Uncounted: i == 1, Doubt: i == 1 ? "Seen nowhere." : null)).ToArray();
+            Uncounted: i == 1, Doubt: i == 1 ? "One, used up once read." : null, Single: i == 1)).ToArray();
         var catalogue = new Books.Catalogue(enabled, new() { ["book0.nif"] = new("Solid0", "Glass0") }, [new("one", "One"), new("two", "Two")],
             [.. Enumerable.Range(0, sections).Select(i => new Books.Section($"s{i}", $"Section {i}", i < 8 ? "one" : "two"))], [new("letters", "Letters")], books,
             [new("letters", "A letter", Letter.ToString()), new("letters", "A note", Note.ToString())], new() { ["KeepsakeSkull"] = 0 });

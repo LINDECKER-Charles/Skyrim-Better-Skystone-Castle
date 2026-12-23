@@ -79,5 +79,17 @@ public class BooksTests
     {
         Refuses("it must not count", Catalogue(First, Second with { Doubt = "Seen nowhere." }, Other));
         Assert.NotNull(Catalogue(First, Second with { Doubt = "Seen nowhere.", Uncounted = true }, Other).Checked());
+        Refuses("may be used up for good", Catalogue(First, Second with { Single = true, Uncounted = true }, Other));
+    }
+
+    /// <summary>The game has one copy of each, which goes once it is read: who read it already must still complete the total. Flame Thrall has two.</summary>
+    [Fact]
+    public void Tomes_that_reading_uses_up_for_good_do_not_count()
+    {
+        var books = Books.Read(Uniques.Read()).Items;
+        Assert.Equal(["0045B0:Dawnguard.esm", "0045B1:Dawnguard.esm", "0045B2:Dawnguard.esm", "0A271C:Skyrim.esm", "0B45F7:Skyrim.esm", "0D2B4E:Skyrim.esm", "0F4997:Skyrim.esm"],
+            books.Where(b => b.Single).SelectMany(b => b.Records).Order(StringComparer.Ordinal));
+        Assert.All(books.Where(b => b.Single), b => Assert.True(b.Uncounted && b.Doubt != null, b.Key));
+        Assert.False(books.Single(b => b.Records.Contains("0A26FA:Skyrim.esm")).Uncounted);
     }
 }
