@@ -207,7 +207,7 @@ sealed class ThemeWriter
     }
 
     /// <summary>A model under meshes becomes a static whose model is given from inside the folder of meshes.</summary>
-    static Layout.Piece Mesh(Layout.Piece piece) =>
+    public static Layout.Piece Mesh(Layout.Piece piece) =>
         PluginBuilder.IsMesh(piece.Base) && piece.Base.StartsWith(@"meshes\", StringComparison.OrdinalIgnoreCase) ? piece with { Base = piece.Base[@"meshes\".Length..] } : piece;
 
     static void Follow(PlacedObject piece, FormKey parent, float? radius = null)

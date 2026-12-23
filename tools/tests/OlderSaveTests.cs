@@ -165,6 +165,22 @@ public class OlderSaveTests
         Assert.Equal("BSC_DeepArmory", castle.Room);
     }
 
+    /// <summary>The showroom is smaller than it was: he may load in what is now rock, or under the floor. Only the room counts, never the place in it.</summary>
+    [Theory]
+    [InlineData(-1582, 1860, 0)] // a stand along the former west wall
+    [InlineData(1582, 1860, 0)]
+    [InlineData(0, 2860, 0)] // behind the hearth
+    [InlineData(0, 400, 0)] // still in the room
+    [InlineData(-1582, 1860, -9000)] // he already fell
+    public void He_leaves_the_showroom_from_any_place_in_it(float x, float y, float z)
+    {
+        var castle = new Castle("BSC_Showroom") { At = [x, y, z] };
+        castle.Load();
+        Assert.Equal(("out of BSC_Showroom", 0), (castle.Room, castle.TurnedBeforeLeaving));
+        castle.Pass(60);
+        Assert.False(castle.Fell);
+    }
+
     /// <summary>Rooms that he has not visited yet keep their spare walls; away from the castle, the script only asks where he is.</summary>
     [Fact]
     public void Away_from_the_castle_nothing_is_looked_at()
@@ -256,6 +272,10 @@ public class OlderSaveTests
         public Papyrus.Instance Controller { get; }
         public string Room { get; private set; }
         public int Theme { get; set; } = 1;
+
+        /// <summary>Where he stood in the room when he saved, from its origin.</summary>
+        public float[] At { get; init; } = [0, 0, 0];
+
         public bool Owned { get; set; } = true;
 
         /// <summary>Seconds between a marker turned on and the models of its walls.</summary>
@@ -352,6 +372,7 @@ public class OlderSaveTests
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return PluginName;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
                 case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" }, "Get"): return null;
+                case (Papyrus.Library { Name: "BSC_Showroom" }, "Loaded"): return null; // Of glass alone.
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return byNumber[(int)arguments[0]];
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return 0.0;
@@ -367,6 +388,7 @@ public class OlderSaveTests
                 case (Papyrus.Instance, "IsOwned"): return Owned;
                 case (string, "GetValueInt") when target == ThemeGlobal: return Theme;
                 case (string, "GetParentCell") when target == Player: return Room;
+                case (string, "GetPositionX" or "GetPositionY" or "GetPositionZ") when target == Player: return At[function[^1] - 'X'];
                 case (string, "MoveTo") when target == Player && arguments[0] is WayOut way: (Room, TurnedBeforeLeaving) = ("out of " + way.Room, turns); return null;
                 case (Door door, "GetParentCell"): return door.Room;
                 case (List list, "GetSize"): return list.Items.Length;

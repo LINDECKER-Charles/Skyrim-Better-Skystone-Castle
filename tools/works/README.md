@@ -59,7 +59,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Services.cs` | Dishes, baths, lessons, crops, destinations, expeditions |
 | `layouts/rooms.json` | For each room of the castle: what is taken away, added, moved, used, and the places where people stand |
 | `layouts/guests.json` | Guest rooms, and the three people who can stay in each: rent, food and drink, tip, gift. The guest register reads them in this order |
-| `layouts/showroom.json` | The showroom: its room, its 30 stands (desk in a booth or stage, ledger spot, box of the pile), the lecterns that tell where they are, the one that chooses the theme, and the boxes a theme may dress. A stand past the last element of the themes is not built |
+| `layouts/showroom.json` | The showroom: one open room, its 30 stands (what bears the ledger, its spot, the box of the pile, the wall or the rack that holds what hangs), the lecterns that tell where they are, the one that chooses the theme, and, by theme, what dresses the room (`touches`). A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/deeparmory-demo.json` | What the option *Fill the Deep Armory* shows on each rack, plaque, mannequin, glass case and shelf of `deeparmory.json`, and beside some of its pieces |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills, and the hidden walls along the drops |
@@ -67,7 +67,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
 | `ThemePlanner`, `ThemeWriter` | Read the theme files, refuse what does not fit (all at once), work out what each element hides and needs, then write each theme in its own FormID block, and the controller with its lists |
-| `PileWriter`, `PileMaker`, `StandModels` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
+| `PileWriter`, `PileMaker`, `StandModels`, `SampleRules` | Fill the stands of the showroom once the themes are written: see [Piles of the showroom](#piles-of-the-showroom) |
 | `ShellWriter` | What brings the castle's own walls back in a save where a theme had hidden them (see [Walls of older saves](#walls-of-older-saves)) |
 | `Ground.cs` | What may not go from a room: what people walk or stand on, use or take. Shared with the audit |
 | `AirWriter` | Fog and light of the rooms: one reference per set of values, and the quest `BSC_AtmosphereQuest` |
@@ -193,32 +193,88 @@ no piece. What it becomes follows from its place:
 ### Piles of the showroom
 
 A stand shows its element without any work in the theme file. `PileMaker` takes the models that the element shows in the castle, the largest
-and the most frequent first, and gives each the place it suits: what hangs on a wall goes on the panel, what hangs from a ceiling under the
-roof, rugs on the floor, small things on the desk. A stage starts with a bit of room in its new skin, a corner if the element has one, then a
-pillar and furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
+and the most frequent first, and composes a small scene that is the same on both sides: large things behind, lower ones before them, small ones on
+the furniture. What is too large is shown as a model of itself. Two pieces of one model at most, four when the element has three models or fewer.
+
+The room is open, so the place of a stand decides what it can show:
+
+- **What hangs needs a wall of the room.** The smooth part of the wall between two piers bears banners, trophies and paintings. A stand in
+  the middle has none: keep the elements that hang on the numbers of the walls.
+- **What hangs from a ceiling** shows on 5 and 8, under a rack of posts and beam, and on 14, under a rail of the wall. Nowhere else. When the
+  element of one of them brings nothing of the kind, a chandelier of the theme hangs there.
+- **A pipe or a beam** stands upright by two on the platforms against a wall, and crosses over two posts of the same height. It never lies about.
+- **Nothing in the middle is taller than about 130**, the rack apart: one sees the whole room from its door.
+- **Nothing small lies on the floor**: a cup, a book or a candlestick goes on the furniture or is not shown.
+- What leans, a tusk or a rib, goes by two, tops together, as an arch.
+- One brazier, fire pot or candelabra is enough as soon as the element brings two other models: every theme has them everywhere, and the stands would
+  look alike.
+
+And for every stand:
 
 - Each piece is judged by the check of `tools/scenery` before it is kept. A model without a line in `tools/scenery/models*` is therefore never
   piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
 - A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
   the game has one.
-- A `sample` of the theme file comes first and the pile fills what is left: use it for what a pile cannot guess, such as a light (one per stand),
-  or for an element that only relights. Its place is relative to the stand, in the box below. A sample that would float, or stand in
-  front of the ledger, is left out, and the run says so. One without a review stays, for the check of the scenery to report.
-- The section `samples` of `layouts/showroom.json` does the same from the side of the showroom, theme by theme: what it gives for an element
-  replaces the samples of the theme file on that stand. It holds what makes the same stand differ from one theme to the next.
-- What the other themes already show on a stand comes last there, and in a booth what an element brings less than once in fifty pieces is left out.
-- Nothing stands between the ledger and the visitor, a rug apart. A flame or a light goes with the lamp that is left out.
-- An element of rugs alone shows some of them upright on the panel.
-- The panel behind a stand comes from `BSC\Showroom\Booth<Theme>.nif` and `Stage<Theme>.nif`; it follows the set of the theme.
+- The `sample` list of the theme file names what tells the element: it goes first, in the order of the list. See [Samples](#samples).
+- The `dressing` of the theme files was written for a room of another shape and is not placed any more: `touches` of `layouts/showroom.json` takes its place.
+- What the other themes already show on a stand, or the theme on the stands before it, comes last there, unless it is a sample. And beside a desk what an element brings less than once in fifty pieces is left out.
+- Nothing stands between the ledger and the visitor, a rug apart.
+- An element of rugs alone shows some of them upright, on a stand that has a wall.
 - An element that brings only smoke, dust or glows has nothing that glass can show, and one whose pieces all hang from
-  the ceiling leaves its stage bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
+  the ceiling leaves its platform bare: the stand borrows the lamps of `HallLight`. Better, give it solid samples.
 - The player takes nothing from a stand: a base that he could use is copied as a static.
 - Each piece of a pile has its twin in glass at the same place. The run prints how many there are per theme.
 
-| Stand | x | y (the visitor stands on the negative side) | z |
-|---|---|---|---|
-| 1 to 20, booth | -174 to 174 | -222 to 69, the panel from 54 | 0 to 392; the desk top is at 63.5 |
-| 21 to 30, stage | -234 to 234 | -346 to 69, the panel from 54 | 10 to 412 |
+| Stand | Shown on | x | y (the visitor stands on the negative side) | z |
+|---|---|---|---|---|
+| 2, 6, 10, 11, 13, 14, 15 | a wall, over a wide desk | -174 to 174 | -222 to 69, the wall at 69 | 0 to 340; what hangs from 84 to 236, up to 326 when it is tall. 14 has a rail at 232 |
+| 1, 21 to 25, 27 | a platform against a wall | -172 to 172 | -226 to 69, the wall at 69 | 10 to 340; what hangs from 96 to 236, up to 326 when it is tall |
+| 3, 7, 26, 28, 29, 30 | a low platform in the middle | -152 to 152 | -262 to 40 | 10 to 142 |
+| 4, 5, 8, 9, 12, 17 | the floor around a desk | -174 to 174 | -222 to 69 | 0 to 132; 5 and 8 up to the rack, 254 |
+| 16, 18, 19, 20 | a table and two end tables | -174 to 174 | -222 to 69 | 0 to 132; the tops are at 64 |
+
+### Samples
+
+What an element shows on its stand, in its theme file. Within the limits below the stand comes out right whatever the samples are: at least three
+pieces, none ill placed, none over the height of the stand (`SampleRulesTests` draws them at random on the 30 stands).
+
+```json
+"sample": [
+  {"key": "chair", "base": "0C7CB4:Skyrim.esm", "at": [0, 0, 0]},
+  {"key": "banner", "base": "10EA43:Skyrim.esm", "at": [100, 0, 0]},
+  {"key": "brazier", "base": "08278D:Skyrim.esm", "at": [200, 0, 0]},
+  {"key": "glow", "base": "0A0F3E:Skyrim.esm", "at": [200, 0, 80]}
+]
+```
+
+- **3 to 6 different solid models**, the most telling first. Never the same twice: the stand repeats a model by itself. A room (stands 1, 21 to 27)
+  needs a tall one, one that hangs and one piece of furniture.
+- **The stand finds the place, the turn and the scale.** `at` only tells which flame or light burns over which sample: the same x and y, within 10. Give
+  each solid sample its own x, and leave `turn` and `scale` out.
+- **Size**: the bounds of the model as made, across x deep x high, against the place of the table. Up to these numbers it is shown whole; up to
+  **four times** as large, as a model of itself; beyond, it is refused.
+- **Light**: one per element at most, radius **256** at most (base and `radius` together), over a solid sample. Flames as well are over one.
+- A model needs its line in `tools/scenery/models/`, and shapes that can turn to glass.
+- What is under 45 high and 110 across never lies on the floor: it goes on furniture, best on the tables 16, 18, 19 and 20.
+
+| Stands | Stands on the floor | On the furniture | Hangs on the wall | Rug | Under a ceiling | Height of the stand |
+|---|---|---|---|---|---|---|
+| 1, 21 to 25, 27 | 80 x 80 x 300 | none | 125 x 60 x 140 | 160 x 150 | none; beams and pipes stand as posts | 340 |
+| 2, 6, 10, 11, 13, 15 | 80 x 80 x 330 | 24 x 50 x 60 | 125 x 60 x 140 | 160 x 160 | none | 340 |
+| 14 | 80 x 80 x 330 | 24 x 50 x 60 | 125 x 60 x 140 | 160 x 160 | 80 x 80 x 110 | 340 |
+| 3, 7, 26, 28, 29, 30 | 115 x 115 x 130 | none | none | 190 x 190 | none | 142 |
+| 4, 9, 12, 17 | 120 x 120 x 130 | 20 x 26 x 60 | none | 160 x 160 | none | 132 |
+| 5, 8 | 120 x 120 x 130 | 20 x 26 x 60 | none | 160 x 160 | 80 x 80 x 135 | 254, the rack |
+| 16, 18, 19, 20 | 80 x 80 x 95 | 55 x 40 x 60 | none | 150 x 150 | none | 132 |
+
+The numbers are those of `SampleRoom` in `SampleRules.cs`; a test holds each of them on every stand. To write the samples of a theme:
+
+1. `.\tools\showroom.ps1 -Samples -Theme Dwemer`, after `tools\build.ps1`. Every fault names its sample: *SAMPLE sample arch of Dwemer.Columns, stand 13
+   (arch.nif) is 434 x 128 x 456, and would be shown at 0.16 of its size, 0.25 at least: what stands has 80 x 80 x 330 on the floor*.
+2. `.\tools\showroom.ps1` for the whole room in the three themes: samples, audit, orientation, ways, and what each theme shows, under
+   `work/showroom/dump`. It writes `solids.json` and `sizes.json` again, and no plugin.
+
+`tools/works.ps1` prints the same `SAMPLE` lines and goes on. Its audit refuses a stand of fewer than three pieces.
 
 ### Rules for every later version
 

@@ -1,0 +1,12 @@
+{
+  "material": "Wood",
+  "collision": [[-141, -13, 0, -115, 13, 264], [115, -13, 0, 141, 13, 264], [-146, -15, 262, 146, 15, 291]],
+  "parts": [
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [-128, 0, 0], "scale": 0.6},
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [128, 0, 0], "scale": 0.6},
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [0, 0, 262], "scale": 0.66, "turn": [0, 90, 0]},
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [-86, 0, 254], "scale": 0.3, "turn": [90, 0, 0]},
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [0, 0, 254], "scale": 0.3, "turn": [90, 0, 0]},
+    {"mesh": "architecture/riften/interior/smallroomsingle/rifrmsmpartitionbeamtall01", "at": [86, 0, 254], "scale": 0.3, "turn": [90, 0, 0]}
+  ]
+}

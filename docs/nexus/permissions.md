@@ -92,7 +92,7 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 ### Hall of the Dragon Hunters
 
 Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Hunters` that the theme places (the antler
-chandelier, the giant's hand, the shield trophy, the bone crowns of the keep and of the towers, the showroom panels) and the textures of its walls.
+chandelier, the giant's hand, the shield trophy, the bone crowns of the keep and of the towers) and the textures of its walls.
 
 | Work | Author | Licence | Used for |
 |---|---|---|---|

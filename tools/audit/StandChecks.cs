@@ -12,14 +12,14 @@ static class StandChecks
 {
     /// <summary>What a theme may show in the showroom, everything bought or nothing, and how poor a stand may be.</summary>
     /// <remarks>Each piece of glass costs a script and four native calls each time the room loads.</remarks>
-    public const int MostGlass = 200, MostReferences = 600, MostLights = 8, FewestPieces = 3, FewestGlass = 3;
+    public const int MostGlass = CastleWorks.PileWriter.MostGlass, MostReferences = 600, MostLights = 8, FewestPieces = 3, FewestGlass = 3;
 
     const int Persistent = 0x400;
     const float SameSpot = 0.1f;
 
-    /// <summary>Model of a stage, and how far its ledger may be from its middle.</summary>
-    const string StageModel = @"BSC\Showroom\Stage.nif";
-    const float StageReach = 400;
+    /// <summary>Model of the platform of a large stand, and how far its ledger may be from its middle.</summary>
+    public const string DaisModel = @"dlc01\dungeons\castle\platforms\casplatfree01.nif";
+    const float DaisReach = 300;
 
     /// <summary>The glass markers of each theme, in the order of the themes, as the controller of the showroom lists them. Empty without it.</summary>
     public static IReadOnlyList<IReadOnlyList<FormKey>> GlassMarkers(PluginSet plugins)
@@ -85,8 +85,8 @@ static class StandChecks
         var followers = pieces.Where(p => p.EnableParent != null).ToLookup(p => p.EnableParent.Reference.FormKey);
         int real = followers[theme.Showroom].Count(), casts = 0;
         var lights = followers[theme.Showroom].Where(p => IsLight(themes, p)).ToList();
-        var stages = pieces.Where(p => p.Placement != null && themes.Plugins.Links.TryResolve<IStaticGetter>(p.Base.FormKey, out var shown)
-            && string.Equals(shown.Model?.File.GivenPath, StageModel, StringComparison.OrdinalIgnoreCase)).ToList();
+        var platforms = pieces.Where(p => p.Placement != null && themes.Plugins.Links.TryResolve<IStaticGetter>(p.Base.FormKey, out var shown)
+            && string.Equals(shown.Model?.File.GivenPath, DaisModel, StringComparison.OrdinalIgnoreCase)).ToList();
         var ledgers = themes.Carrying(ShowroomChecks.StandScript).ToLookup(l => l.Script(ShowroomChecks.StandScript).One("Element"));
         for (int i = 0; i < glass.Count; i++)
         {
@@ -102,9 +102,9 @@ static class StandChecks
             if (brings && (pile.Count < FewestPieces || cast.Count < FewestGlass))
                 report.Problem($"the stand of {theme.Key}.{element.Key} looks empty: {pile.Count} pieces and {cast.Count} of glass, at least {FewestPieces} and {FewestGlass} are needed");
             else if (cast.Count > 0 && ledgers[element.Reference].FirstOrDefault()?.Placement is { } ledger
-                && stages.Select(s => s.Placement.Position).Where(s => Across(s, ledger.Position) < StageReach).OrderBy(s => Across(s, ledger.Position)).Select(s => (P3Float?)s).FirstOrDefault() is { } stage
-                && cast.All(p => BottomOf(themes, p) > stage.Z + PileMaker.EyeLevel))
-                report.Problem($"the stage of {theme.Key}.{element.Key} looks empty: all of its glass hangs more than {PileMaker.EyeLevel} above it");
+                && platforms.Select(s => s.Placement.Position).Where(s => Across(s, ledger.Position) < DaisReach).OrderBy(s => Across(s, ledger.Position)).Select(s => (P3Float?)s).FirstOrDefault() is { } platform
+                && cast.All(p => BottomOf(themes, p) > platform.Z + PileMaker.EyeLevel))
+                report.Problem($"the platform of {theme.Key}.{element.Key} looks empty: all of its glass hangs more than {PileMaker.EyeLevel} above it");
         }
         if (casts > MostGlass) report.Problem($"theme {theme.Key} has {casts} pieces of glass in the showroom, more than {MostGlass}");
         if (real + casts > MostReferences) report.Problem($"theme {theme.Key} has {real + casts} references in the showroom, more than {MostReferences}");
