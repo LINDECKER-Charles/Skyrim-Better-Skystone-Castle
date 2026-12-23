@@ -1,5 +1,5 @@
 ScriptName BSC_GardenPart Extends BSC_Section
-{One of the five parts of the Terraced Gardens: its beds are planted when it is bought.}
+{One of the five parts of the Terraced Gardens. Its beds are bare when it is bought.}
 
 FormList Property Beds Auto
 
@@ -13,33 +13,45 @@ Function Apply()
 	EndWhile
 EndFunction
 
-; A bed holds a crop as long as its part is bought.
+; Nothing grows in a part that is not bought. In one that is, the player decides.
 Bool Function IsUpToDate()
 	If !Parent.IsUpToDate()
 		Return False
+	ElseIf IsOwned()
+		Return True
 	EndIf
-	Bool Open = IsOwned()
 	Int Index = Beds.GetSize()
 	While Index > 0
 		Index -= 1
-		If ((Beds.GetAt(Index) as BSC_GardenBed).GetCrop() != None) != Open
+		If (Beds.GetAt(Index) as BSC_GardenBed).GetCrop()
 			Return False
 		EndIf
 	EndWhile
 	Return True
 EndFunction
 
-; Every bed is planted with the same crop, or with the one it had at first.
-Function Sow(BSC_Crop akCrop)
+; The bare beds, then None: a part has 32 beds at most.
+BSC_GardenBed[] Function GetBareBeds()
+	BSC_GardenBed[] Bare = new BSC_GardenBed[33]
+	Int Count = 0
+	Int Size = Beds.GetSize()
+	Int Index = 0
+	While Index < Size
+		BSC_GardenBed Bed = Beds.GetAt(Index) as BSC_GardenBed
+		If !Bed.GetCrop()
+			Bare[Count] = Bed
+			Count += 1
+		EndIf
+		Index += 1
+	EndWhile
+	Return Bare
+EndFunction
+
+Function Uproot(ObjectReference akTo)
 	Int Index = Beds.GetSize()
 	While Index > 0
 		Index -= 1
-		BSC_GardenBed Bed = Beds.GetAt(Index) as BSC_GardenBed
-		If akCrop
-			Bed.Sow(akCrop)
-		Else
-			Bed.Sow(Bed.FirstCrop)
-		EndIf
+		(Beds.GetAt(Index) as BSC_GardenBed).Uproot(akTo)
 	EndWhile
 EndFunction
 

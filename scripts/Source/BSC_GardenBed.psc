@@ -1,16 +1,15 @@
 ScriptName BSC_GardenBed Extends BSC_Usable
-{A bed of the Terraced Gardens. It gives one harvest a day of what the player chose to grow there. Nothing runs meanwhile: the days are counted
+{A bed of the Terraced Gardens, bare until the player plants something there. It then gives one harvest of it a day. Nothing runs meanwhile: the days are counted
 when someone picks.}
 
 BSC_Gardens Property Gardens Auto
 BSC_GardenPart Property Part Auto
 {Part of the gardens where it stands.}
-BSC_Crop Property FirstCrop Auto
-{What grows there until the player chooses.}
 Float Property Height Auto
 {Of the soil, over the bed.}
 
-; What the player chose, and what stands in the bed: the second follows the first a moment later.
+; A save knows the variables below by their names: none of them may change.
+; What the player planted, None in a bare bed, and what stands there: the second follows the first a moment later.
 BSC_Crop Sown
 BSC_Crop Standing
 ObjectReference[] Plants
@@ -26,13 +25,29 @@ Float Property RowOffset = 13.0 AutoReadOnly Hidden
 Function Use()
 	If !Part.IsOwned()
 		Part.Propose()
+	ElseIf !Sown
+		Plant()
 	ElseIf !Gardens.IsTended() && IsRipe()
 		Pick()
 	Else
-		BSC_Crop Choice = Gardens.ChooseCrop()
-		If Choice
-			Sow(Choice)
-		EndIf
+		Tend()
+	EndIf
+EndFunction
+
+Function Plant()
+	BSC_GardenBed[] Here = new BSC_GardenBed[2]
+	Here[0] = Self
+	BSC_GardenBag.Get().Fill(Here)
+EndFunction
+
+Function Tend()
+	BSC_GardenBag Bag = BSC_GardenBag.Get()
+	Int Choice = Bag.BedMenu.Show()
+	If Choice == 0
+		Plant()
+	ElseIf Choice == 1
+		Uproot(Game.GetPlayer())
+		Bag.ClearedMessage.Show()
 	EndIf
 EndFunction
 
@@ -65,31 +80,38 @@ Int Function TakeDays(Float afNow, Int aiMost)
 	Return Days
 EndFunction
 
-; What was ripe goes to the store first: changing one's mind costs the day that has begun, nothing more.
-Function Sow(BSC_Crop akCrop)
+; False when that grows there already.
+Bool Function Sow(BSC_Crop akCrop)
 	If akCrop == Sown
-		Return
+		Return False
 	EndIf
-	If Sown
-		Gardens.Keep(Sown, TakeDays(Utility.GetCurrentGameTime(), Gardens.GetMostDays()))
-	EndIf
+	Uproot(Game.GetPlayer())
 	Sown = akCrop
 	PickedAt = Utility.GetCurrentGameTime()
 	Refresh()
+	Return True
 EndFunction
 
-; The part was bought or taken back.
+; What was ripe goes to the store, and what was planted to akTo: changing one's mind costs the day that has begun, nothing more.
+Function Uproot(ObjectReference akTo)
+	If !Sown
+		Return
+	EndIf
+	Gardens.Keep(Sown, TakeDays(Utility.GetCurrentGameTime(), Gardens.GetMostDays()))
+	akTo.AddItem(Sown.Item, 1, True)
+	Sown = None
+	Refresh()
+EndFunction
+
+; The part was bought or taken back. It has bare beds each time it is bought.
 Function Open(Bool abOpen)
 	If !abOpen
-		Sown = None
-	ElseIf !Sown
-		Sown = FirstCrop
-		PickedAt = Utility.GetCurrentGameTime()
+		Uproot(Gardens.Store)
 	EndIf
 	Refresh()
 EndFunction
 
-; The first part is bought from the garden of the castle: its beds are planted when the player comes in.
+; A bed that was planted from afar, by the plan of its part, shows it when the player comes in.
 Event OnLoad()
 	Refresh()
 EndEvent
