@@ -209,6 +209,9 @@ has holes only if its own model already does. Brass and polished marble need suc
 Refused, with the reason: compressed glTF, textures moved by an extension, glass (see-through materials, to leave out with `without` or to dress with `skins`), a `bake` on a
 model that uses its texture twice, two recipes that write the same file, a file that the manifest does not list. Skeletons, animations and levels of detail are not handled.
 
+A model built here stays still. What moved a piece in the model it comes from, such as the beating glow of a soul gem or the dissolving mask of Miraak, is left out: its links lead to blocks
+that were not copied, and the game stops while it loads such a model. Any link that leads to no block is refused for the same reason.
+
 ## Works of other authors
 
 They are never in git. `assets/sources.json` lists them:

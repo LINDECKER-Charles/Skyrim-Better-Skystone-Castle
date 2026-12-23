@@ -97,7 +97,26 @@ sealed partial class MeshWriter
     static void Save(NifFile nif, string file)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(file));
+        CheckLinks(nif);
         if (nif.Save(file) != 0) throw new InvalidOperationException($"cannot write {file}");
+    }
+
+    /// <summary>The game follows the links of a model without a look: one that leads to no block stops it while the room loads. The clock of
+    /// another model is refused even when its links lead somewhere, for what it moves is not there.</summary>
+    internal static void CheckLinks(NifFile nif)
+    {
+        var header = nif.GetHeader();
+        uint blocks = header.GetNumBlocks();
+        for (uint id = 0; id < blocks; id++)
+        {
+            var block = header.GetBlockById(id);
+            if (block is NiTimeController or NiInterpolator) throw new InvalidOperationException($"it still has a {block.GetBlockName()}, that moved a piece in the model it comes from");
+            using var links = new setNiRef();
+            block.GetChildRefs(links);
+            block.GetPtrs(links);
+            foreach (var link in links)
+                if (!link.IsEmpty() && link.index >= blocks) throw new InvalidOperationException($"its {block.GetBlockName()} leads to block {link.index}, of {blocks}");
+        }
     }
 
     /// What came along with the shapes: their nodes, the bones of the bows and books, and the blocks that nothing refers to any more.
@@ -164,7 +183,10 @@ sealed partial class MeshWriter
         // The copy brings the material of the shape along. Only its geometry is replaced.
         var header = nif.GetHeader();
         var copy = (BSTriShape)header.GetBlockById(header.GetBlockID(nif.CloneShape(shape, $"{shape.name.get()} {nif.GetShapes().Count}", source)));
-        nif.GetShader(copy).controllerRef.Clear(); // The glow of a soul gem beats with a clock of the model it comes from.
+        // It stays still: the glow of a soul gem beats, and the mask of Miraak dissolves, with a clock of the model they come from.
+        copy.controllerRef.Clear();
+        nif.GetShader(copy).controllerRef.Clear();
+        nif.GetAlphaProperty(copy)?.controllerRef.Clear();
         if (copy.IsSkinned()) // Bows bend and books open. Here they are at rest.
         {
             nif.DeleteSkinning(copy);

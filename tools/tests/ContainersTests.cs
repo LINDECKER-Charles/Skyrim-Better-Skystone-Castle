@@ -89,6 +89,65 @@ public sealed class ContainersTests : IDisposable
         Assert.StartsWith("box", Assert.Single(Written(new(new[] { new Part("pair", new float[] { 0, 0, 0 }, Without: new[] { "Lid" }) })).Parts).Name);
     }
 
+    /// The boots and the mask of Miraak dissolve: a clock moves the threshold of their transparency. Once copied, it pointed at a block that the new model
+    /// does not have, and the game stopped while the armoury loaded.
+    [Fact]
+    public void What_moved_a_piece_does_not_come_along()
+    {
+        WriteModel("mask", ("face", new(-5, -5, 0), new(5, 5, 20)));
+        string file = Path.Combine(folder, "meshes", "mask.nif");
+        using (var mask = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            var face = mask.GetShapes().Single();
+            using var alpha = new NiAlphaProperty { flags = 4844, threshold = 90 };
+            mask.AssignAlphaProperty(face, (NiAlphaProperty)alpha.Clone());
+            face.controllerRef.index = Clock(mask, face);
+            mask.GetShader(face).controllerRef.index = Clock(mask, mask.GetShader(face));
+            mask.GetAlphaProperty(face).controllerRef.index = Clock(mask, mask.GetAlphaProperty(face));
+            mask.Save(file);
+        }
+        Assert.Equal(6, Blocks(new(new vectoruchar(File.ReadAllBytes(file)))).Count(IsClock));
+
+        using var nif = Read(Written(new([new Part("mask", [0, 0, 0], Own: true)])));
+        Assert.DoesNotContain(Blocks(nif), IsClock);
+        var kept = nif.GetAlphaProperty(Assert.Single(nif.GetShapes()));
+        Assert.Equal((4844, 90), (kept.flags, kept.threshold));
+
+        static uint Clock(NifFile nif, NiObject moved)
+        {
+            var header = nif.GetHeader();
+            using var value = new NiBlendFloatInterpolator();
+            using var clock = new BSNiAlphaPropertyTestRefController();
+            clock.interpolatorRef.index = header.AddBlock(value.Clone());
+            clock.targetRef.index = header.GetBlockID(moved);
+            return header.AddBlock(clock.Clone());
+        }
+    }
+
+    [Fact]
+    public void A_model_that_would_stop_the_game_is_refused()
+    {
+        string file = Path.Combine(folder, "meshes", "table.nif");
+        using var table = new NifFile(new vectoruchar(File.ReadAllBytes(file)));
+        var header = table.GetHeader();
+        MeshWriter.CheckLinks(table);
+
+        var top = (NiAVObject)table.GetShapes().Single();
+        top.collisionRef.index = header.GetNumBlocks();
+        Assert.Contains($"block {header.GetNumBlocks()}", Assert.Throws<InvalidOperationException>(() => MeshWriter.CheckLinks(table)).Message);
+        top.collisionRef.Clear();
+        MeshWriter.CheckLinks(table);
+
+        using var clock = new BSNiAlphaPropertyTestRefController();
+        clock.targetRef.index = 0; // a block that is there, by chance
+        header.AddBlock(clock.Clone());
+        Assert.Contains("BSNiAlphaPropertyTestRefController", Assert.Throws<InvalidOperationException>(() => MeshWriter.CheckLinks(table)).Message);
+    }
+
+    static IEnumerable<NiObject> Blocks(NifFile nif) => Enumerable.Range(0, (int)nif.GetHeader().GetNumBlocks()).Select(i => nif.GetHeader().GetBlockById((uint)i));
+
+    static bool IsClock(NiObject block) => block is NiTimeController or NiInterpolator;
+
     [Fact]
     public void One_box_around_everything_stops_the_player_by_default()
     {
