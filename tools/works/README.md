@@ -220,6 +220,7 @@ And for every stand:
   piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
 - A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
   the game has one.
+- A thing of a quest that nobody would buy, such as the sick vine of Peryite, stays off the stands: `Unfit` in `StandModels.cs`.
 - The `sample` list of the theme file names what tells the element: it goes first, in the order of the list. See [Samples](#samples).
 - The `dressing` of the theme files was written for a room of another shape and is not placed any more: `touches` of `layouts/showroom.json` takes its place.
 - What the other themes already show on a stand, or the theme on the stands before it, comes last there, unless it is a sample. And beside a desk what an element brings less than once in fifty pieces is left out.
