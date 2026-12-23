@@ -448,6 +448,16 @@ public class StandModelsTests
     [Fact]
     public void Nothing_but_a_flame_is_no_glass() => Assert.Null(With(("fire.nif", [Root(1), Shape("Flame", "particles")])).CastOf("fire.nif"));
 
+    /// <summary>The castle holds it, so a stand of its plants would take it: the same model under another name goes on.</summary>
+    [Fact]
+    public void The_sick_vine_of_a_quest_is_not_for_sale()
+    {
+        var review = new Review(Mount.Stands); Vector3[] block = [.. Solid.Box(new(-9, -9, 0), new(9, 9, 60))];
+        var models = MiniModels.Of(("clutter/quest/da13vinegiantcluster01.nif", block, review), ("clutter/quest/vine.nif", block, review));
+        Assert.Equal("not a thing to sell", models.WhyNot(GameFiles.ModelPath("clutter/quest/da13vinegiantcluster01.nif")));
+        Assert.Null(models.WhyNot(GameFiles.ModelPath("clutter/quest/vine.nif")));
+    }
+
     [Fact]
     public void A_missing_model_is_no_glass() => Assert.Null(With().CastOf("none.nif"));
 }

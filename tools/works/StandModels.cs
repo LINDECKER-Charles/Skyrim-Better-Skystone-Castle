@@ -20,6 +20,9 @@ sealed record StandModels(MeshReader Meshes, Reviews Reviews, Func<string, IRead
     /// <summary>End of the file of a lit lamp: the game names the same one put out without it.</summary>
     const string Lit = "on.nif";
 
+    /// <summary>Things of a quest that the castle holds and that nobody would buy: the sick vine of Peryite among the flowers.</summary>
+    static readonly string[] Unfit = ["da13vinegiantcluster01.nif"];
+
     readonly Dictionary<string, Cast> casts = new();
 
     StandModels(StandModels other) => (Meshes, Reviews, Shapes, Nodes, casts) = (other.Meshes, other.Reviews, other.Shapes, other.Nodes, new()); // Not what it found.
@@ -35,6 +38,7 @@ sealed record StandModels(MeshReader Meshes, Reviews Reviews, Func<string, IRead
 
     /// <summary>Why a model never goes on a stand, null when it may.</summary>
     public string WhyNot(string model) =>
+        Unfit.Contains(Path.GetFileName(model)) ? "not a thing to sell" :
         Reviews[model] == null ? "no line in tools/scenery/models" : Meshes[model].Parts.Count == 0 ? "nothing to see in it" : CastOf(model) == null ? "cannot be glass" : null;
 
     /// <summary>Null for a model that cannot be glass from end to end: a flame, a light, or one whose opaque shapes share a name.</summary>

@@ -44,7 +44,7 @@
     {
       "key": "HallBanners",
       "title": "Cloths of the great hall",
-      "price": 2000,
+      "price": 3000,
       "text": "Woven cloths of Markarth on the walls of the entrance and of the stairs behind the throne room.",
       "castle": [],
       "except": [],
@@ -492,7 +492,7 @@
       "except": [],
       "replaces": [],
       "restyle": [
-        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["08D28A:Skyrim.esm"]], "scale": 0.6, "lift": 90}
+        {"kind": "Chandeliers", "zones": "CollectionHall", "families": [["08D28A:Skyrim.esm"]], "scale": 0.6, "lift": 54}
       ],
       "relight": [
         {"base": "A5A6EF:SkystoneCastle.esp", "zones": "CompanyHall", "to": "0F0148:BetterSkystoneCastle.esp", "radius": 0},
@@ -737,7 +737,7 @@
     {
       "key": "Columns",
       "title": "Carved columns",
-      "price": 1500,
+      "price": 2000,
       "text": "Tall carved columns in the temple of Talos, the cavern, the secret cabinet, the Display Hall, the company hall, the private chambers, the garden and the crafting wing.",
       "castle": [],
       "except": [],
@@ -823,7 +823,7 @@
     {
       "key": "Console",
       "title": "Study of Calcelmo",
-      "price": 1500,
+      "price": 2000,
       "text": "A stone counter with a spider, a sphere and the face of a centurion in the war room, two still machines at the foot of the armory stair, and the study table of the secret cabinet.",
       "castle": [],
       "except": [],
@@ -1873,7 +1873,7 @@
     {
       "key": "Skyline",
       "title": "Roofs of the Deep Elves",
-      "price": 6000,
+      "price": 8000,
       "text": "Domed roofs of a Dwemer city on four towers of the castle, and three columns with a lantern on top.",
       "pieces": [
         {"key": "frontWRoof", "base": "055126:Skyrim.esm", "at": [-14685.0, -24085.0, -5058.88], "turn": [0.0, 0.0, 0.0], "scale": 1.16, "cell": "Tamriel"},

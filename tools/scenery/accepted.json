@@ -14,9 +14,8 @@
   { "rule": "stretch", "pieces": ["BSC_DeepSoulGems"], "cell": "BSC_DeepArmory", "upTo": 6.6, "why": "The game's own Dwemer chest: its fine border is made so" },
   { "rule": "stretch", "pieces": ["BSC_DeepTools"], "cell": "BSC_DeepArmory", "upTo": 2.8, "why": "The game's own key holder: its wood grain is fine" },
   { "rule": "stretch", "pieces": ["BSC_DeepAmmo"], "cell": "BSC_DeepArmory", "upTo": 4.8, "why": "The game's own quiver: its leather is drawn that large" },
-  { "rule": "stretch", "pieces": ["BSC_DeepTwoHanded", "BSC_DeepJewelry"], "cell": "BSC_DeepArmory", "upTo": 2.1, "why": "The game's own bucket and jewelry box, larger than it draws them" },
   { "rule": "stretch", "pieces": ["BSC_DeepShelfArmor", "BSC_DeepShelfTreasure", "BSC_DeepShelfWeapons"], "cell": "BSC_DeepArmory", "upTo": 3.2, "why": "Shelves of small arms and coins, drawn at half of their size" },
   { "rule": "flicker", "pieces": ["SMarketStall01"], "cell": "Tamriel", "upTo": 673, "why": "The underside of the game's own stall, whose feet stand in the ground: nobody sees it" },
   { "rule": "flicker", "pieces": ["SMarketStall02"], "cell": "Tamriel", "upTo": 673, "why": "The underside of the game's own stall, whose feet stand in the ground: nobody sees it" },
-  { "rule": "stretch", "pieces": ["TreeVineMaple01"], "cell": "BSC_Showroom", "upTo": 3.9, "why": "A maple as a young shoot beside the planters of its stand: small leaves, drawn and looked at" }
+  { "rule": "stretch", "pieces": ["TreeVineMaple01", "LA_SS_PlanterSE01"], "cell": "BSC_Showroom", "upTo": 4, "why": "A maple as a young shoot, beside the planters or in one, a third of its size on a stand: small leaves, drawn and looked at" }
 ]
