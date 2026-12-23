@@ -46,6 +46,20 @@ Ten rooms of the Dining Hall have one bed each. The board of keys of the Company
 there among three people, or nobody. A guest sleeps in the bed of the room, comes to eat when a meal is served, and spends the rest of
 the day walking around: hall of the baths, library, dining table, throne room, Company Hall, and the garden once it can be reached.
 
+### Visits to the gallery
+
+Once a day, each guest walks to the gallery of the castle: the exhibition of arms, then the collections. They go from one piece to the next, stop about twelve seconds
+in front of each, and end with an hour in the court, where they talk, sit or look around.
+
+- **When**: each room has its own hour, whoever stays there, from 8:00 (West Room 1) to 17:00 (East Room 5). The first half of the rooms takes the even hours, the
+  other half the odd ones. A visit lasts four hours of the game, twelve minutes for the player, the walk from the bed included: four guests at most are there at a time, between 8:00
+  and 21:00.
+- **Where**: two ways, west and east, share the places to stop of `layouts/gallery.json`; neighbours of the same wing do not all take the same one. Nobody goes to the
+  Deep Armory, the Great Library, the crafting wing or the VIP Quarters, not even on the way.
+- **What comes first**: a meal on the table, and the night. Without the Dining Hall, nobody visits anything: the guests are not there yet.
+- **Who**: the guests only. The people for hire keep their posts, which the services need, and the adventurers wait where the player looks for them. Followers come along with the
+  player, as everywhere.
+
 Staying is not free. The guests are the ones who bring gold in, and each of them does it in their own way:
 
 - **Rent**, every day. The bard adds 25 percent to all of them.
@@ -184,6 +198,10 @@ back at once.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
 - **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
   player. The alias is emptied when their stay ends or when they die, and nothing of it stays on them.
+- **The visits** are two packages per room, at the head of the day of its guests: a patrol of the base game along markers that are linked in a ring, then a sandbox in the court.
+  `GalleryVisits` makes both from the places to stop of the layout. No alias is added, moved or renumbered, and no package that was there before changes: a save
+  keeps who stands in an alias by its number, and what is new comes at the head of its packages, as for the war council ([decision 9](ARCHITECTURE.md)).
+  `tools/navmesh.ps1 -Check` walks from every bed to every place to stop.
 - Guests and new adventurers borrow the face, the voice and the race of people of the base game.
 - What there is to change is in [`tools/works`](../tools/works/README.md): people and prices in `People.cs`, services in `Services.cs`, guests in
   `layouts/guests.json`, rooms in `layouts/rooms.json`.
@@ -197,6 +215,10 @@ back at once.
 - To check on a save made before the click triggers: aim at each key of the guest rooms. From the console, `prid` on a key's trigger
   (references 020D88, 020D95, 020DA1, 020DAD, 020DB9, 020DC5, 020DD2, 020DDE, 020DEA, 020DF6, behind the load order index of the plugin),
   then `getpos x` and `getangle z`, give the placement of the plugin (x 5516.5, angle 90), not the old one (5522.5, 0).
+- Visits to the gallery: that a guest who already stays in the castle takes up the visits, and when, is not checked in game. If one never goes, letting the room to someone else, then to
+  them again, is the first thing to try. How long a way takes is reckoned for
+  the pace of time that the game starts with (20): with a slower one the guests go round again, with a faster one they turn back earlier.
+- A place to stop that moves after a release needs a new key in the layout: a save keeps a persistent reference where it first met it.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress
   comes last on the page Staff of the configuration menu, after the people the household already knew.
