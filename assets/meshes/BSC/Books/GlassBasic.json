@@ -1,8 +1,0 @@
-{
-  "parts": [
-    {
-      "mesh": "clutter/books/basicbook03", "at": [0, 0, 0], "own": true,
-      "glass": { "opacity": 0.42, "texture": "effects/icespellbacklight", "normals": "clutter/plainglasstile01_n", "reflection": "cubemaps/shinyglass_e", "repeat": 3.438775 }
-    }
-  ]
-}
