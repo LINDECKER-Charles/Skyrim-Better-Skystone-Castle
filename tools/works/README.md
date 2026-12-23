@@ -170,7 +170,7 @@ The navigation meshes of the castle and of the world stay as they are. A solid p
 nothing to write in the theme file. In the rooms of this mod, `tools/navmesh` works the floor out around the pieces instead.
 
 - Its size is the collision of the model, from `layouts/solids.json`: run `tools/scenery.ps1 -Solids` after a theme file changed, before the
-  works. An arch, whose feet stand 90 apart or more under a height of 150, gets a box under each foot, and one between them when it is placed so small that less than 150 stay free; a floor that comes with a wall, a sill
+  works. An arch, whose feet stand 90 apart or more under a height of 140, gets a box under each foot, and one between them when it is placed so small that less than 140 stay free; a floor that comes with a wall, a sill
   (people step over 24) and a vault higher than 250 take no room. A model that the file does not name takes the bounds of its record; one that has none is told by a `NOTE`, and gets no box.
 - What people step over (24), what hangs 140 above their floor, and what has no collision cuts nothing.
 - `tools/navmesh.ps1 -Check` (inside) and `tools/scenery.ps1 -Cell Tamriel` (outside) refuse a piece that people would walk through, and boxes
