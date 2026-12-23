@@ -26,6 +26,9 @@ sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, s
     /// <summary>Numbers of references that are gone, by plugin: <see cref="CastleWorks.Retired"/>, or what a test gives.</summary>
     public IReadOnlyDictionary<Mutagen.Bethesda.Plugins.ModKey, IReadOnlySet<uint>> Retired { get; init; } = CastleWorks.Retired.Read();
 
+    /// <summary>What a save may hold in the chests of the Great Library: <see cref="CastleWorks.Books.Delivered"/>, or what a test gives.</summary>
+    public IReadOnlyDictionary<string, Mutagen.Bethesda.Plugins.FormKey[]> DeliveredBooks { get; init; } = CastleWorks.Books.Delivered();
+
     /// <summary>The plugins are a draft of the works, which <c>tools/supports.ps1</c> has not followed yet.</summary>
     public bool Draft { get; init; }
 

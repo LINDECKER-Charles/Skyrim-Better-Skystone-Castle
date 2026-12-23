@@ -85,7 +85,7 @@ to buy from another theme, switch to it first.
 Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not meant for a normal game.
 
 - **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the
-  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place. *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
+  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place, and *Fill the Great Library* [every book](BOOKS.md#in-game). *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
 - **Castle Progress**: one box per section and merchant, the sections of later versions included, and one line per theme: elements owned, and
   which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
   castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and

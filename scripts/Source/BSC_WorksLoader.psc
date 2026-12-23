@@ -30,6 +30,10 @@ Event OnPlayerLoadGame()
 	If Uniques
 		Uniques.Loaded()
 	EndIf
+	BSC_Library Library = BSC_Library.Get()
+	If Library
+		Library.Loaded()
+	EndIf
 	BSC_ArmoryMove Armory = BSC_ArmoryMove.Get()
 	If Armory
 		Armory.Loaded()

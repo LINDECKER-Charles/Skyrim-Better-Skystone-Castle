@@ -34,6 +34,20 @@ static class Clipper
         return kept;
     }
 
+    /// <summary>Cuts every triangle that crosses a plane, and keeps both halves.</summary>
+    public static IReadOnlyList<Corner> Split(IReadOnlyList<Corner> triangles, int axis, float limit)
+    {
+        var kept = new List<Corner>();
+        for (int i = 0; i < triangles.Count; i += 3)
+        {
+            var triangle = new List<Corner> { triangles[i], triangles[i + 1], triangles[i + 2] };
+            bool crosses = triangle.Any(c => c.At[axis] < limit - Near) && triangle.Any(c => c.At[axis] > limit + Near);
+            foreach (var half in crosses ? [Beyond(triangle, axis, limit, 1), Beyond(triangle, axis, limit, -1)] : new[] { triangle })
+                for (int k = 2; k < half.Count; k++) kept.AddRange([half[0], half[k - 1], half[k]]);
+        }
+        return kept;
+    }
+
     /// <param name="side">1 to keep what is above the limit, -1 what is below.</param>
     static List<Corner> Beyond(List<Corner> polygon, int axis, float limit, int side)
     {

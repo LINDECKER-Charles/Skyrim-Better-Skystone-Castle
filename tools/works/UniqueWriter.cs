@@ -64,7 +64,7 @@ sealed class UniqueWriter
 
         plugin.FormList(plugin.Fixed("flst:Uniques", VaultsId), "BSC_UniqueVaults", vaults.Values);
         plugin.Global(plugin.Fixed("glob:UniquePreview", PreviewId), "BSC_UniquePreview");
-        WriteGuards(items);
+        QuestMarks.WriteGuards(plugin, plugin.Fixed("flst:UniqueGuards", GuardsId), "Unique", items.SelectMany(i => i.Forms), marks);
         var quest = new Quest(plugin.Fixed("uniques", QuestId), SkyrimRelease.SkyrimSE)
         {
             EditorID = "BSC_UniquesQuest", Name = "Unique items of the Deep Armory", Flags = HouseholdWriter.Running, QuestFormVersion = 0, NextAliasID = 0,
@@ -267,15 +267,6 @@ sealed class UniqueWriter
     }
 
     // ---- What everything shares
-
-    /// <summary>For each item that a quest marks, that quest: how the scripts tell without Papyrus Extender. No list twice: records of the same quests share theirs.</summary>
-    void WriteGuards(IReadOnlyList<Uniques.Item> items)
-    {
-        var marked = items.SelectMany(i => i.Forms).Select(f => (Record: f, Quests: marks(f))).Where(m => m.Quests != null)
-            .GroupBy(m => string.Join("+", m.Quests.Select(q => q.ToString()).Order(StringComparer.Ordinal))).OrderBy(g => g.Key, StringComparer.Ordinal).ToList();
-        plugin.FormList(plugin.Fixed("flst:UniqueGuards", GuardsId), "BSC_UniqueQuestItems", marked.SelectMany((g, i) =>
-            g.Select(m => m.Record).Prepend(plugin.FormList("UniqueGuard:" + (g.Key == "" ? "unknown" : g.Key), $"BSC_UniqueGuard_{i}", g.First().Quests))));
-    }
 
     /// <summary>A save keeps the lists of the marker that it first met: new lists come on a new marker.</summary>
     PlacedObject HiddenShapes(Uniques.Stratum stratum, IReadOnlyList<(FormKey Cast, string Shape)> hidden)

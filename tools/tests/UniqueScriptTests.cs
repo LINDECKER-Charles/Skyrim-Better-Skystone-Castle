@@ -540,7 +540,7 @@ public sealed class UniqueScriptTests
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Game" }, "IsObjectFavorited"): return Favorites.Contains(arguments[0]);
-                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F0052 => new Setting(), 0x0F0053 => guards, var id => throw new NotSupportedException($"{id:X6}") };
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F0052 => new Setting(), 0x0F0053 => guards, 0x0F0075 or 0x0F0077 => null, var id => throw new NotSupportedException($"{id:X6}") };
                 case (Papyrus.Library { Name: "SKSE" }, "GetPluginVersion"): return Extender ? 6 : -1;
                 case (Papyrus.Library { Name: "PO3_SKSEFunctions" }, "GetQuestItems"): return Extender ? marked.Where(m => Of(arguments[0]).Any(t => t.Form == m)).ToArray<object>() : throw new InvalidOperationException("the extender is not there");
                 case (Papyrus.Library { Name: "BSC_Works" or "BSC_Progress" }, "Get"): return null;

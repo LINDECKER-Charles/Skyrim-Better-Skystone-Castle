@@ -64,7 +64,7 @@ A model may also have flat faces and glows, that nothing collides with:
 | `tile` | Units covered by one repeat of the texture, 256 when left out. The texture stands upright: its top towards +z, or +y on a face that lies flat |
 | `offset` | u and v added to the place on the texture, to carry on the texture of a neighbouring face |
 | `doubleSided` | Also drawn from behind |
-| `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game; `repeat` (1 when left out) is how many times the material repeats its textures |
+| `glass` | See-through with a reflection: `{ "opacity": 0.42, "reflection": "cubemaps/shinyglass_e" }`. `opacity` lies between 0 and 1; `reflection` is a cube map of the base game; `repeat` (1 when left out) is how many times the material repeats its textures. `edge`, for the glass of a whole model, is the opacity of the parts seen from the side and of the outlines, between `opacity` and 1; `rim` (1.5 when left out) is the width of an outline, in units. `texture` and `normals` name the colour and relief of the glass of a whole model: without `normals` it keeps the relief of its largest shape. A flat has no `edge` |
 
 A flat is lit like the walls of the game: specular, casting and receiving shadows, without vertex colours. The flats of a recipe that share their
 textures make one shape.
