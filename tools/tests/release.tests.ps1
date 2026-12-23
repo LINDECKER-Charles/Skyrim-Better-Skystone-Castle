@@ -117,6 +117,18 @@ try {
         Assert-Equal '' @(Get-InstallerProblems -ConfigPath (Join-Path $PSScriptRoot '../installer/ModuleConfig.xml') -PluginsDir (Join-Path $PSScriptRoot '../../plugins'))
     }
 
+    # ---- Levels of detail
+    Test-That 'a list that holds what the version hides passes, with more from older ones' {
+        Assert-Equal '' @(Get-DetailProblems -Listed '{ "000001:A.esp": 2, "000002:A.esp": 1 }' -Published '{ "000001:A.esp": 2 }')
+        Assert-Equal '' @(Get-DetailProblems -Listed '{}' -Published '{}')
+    }
+    Test-That 'a piece that the list forgets, or holds at another level, is reported' {
+        $problems = @(Get-DetailProblems -Listed '{ "000001:A.esp": 2 }' -Published '{ "000001:A.esp": 1, "000002:A.esp": 3 }')
+        Assert-Equal 2 $problems.Count
+        Assert-Match '000001:A\.esp: goes at level 1, and the list says 2' $problems[0]
+        Assert-Match '000002:A\.esp: goes at level 3, and is not in the list' $problems[1]
+    }
+
     # ---- Archive
     Test-That 'a sound archive passes, its names with slashes' {
         Assert-Equal '' (Get-ProblemsWith 'archive' 'Patches/BetterSkystoneCastle-Ducks.esp')

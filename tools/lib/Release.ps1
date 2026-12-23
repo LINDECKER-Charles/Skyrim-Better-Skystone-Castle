@@ -34,6 +34,18 @@ function Get-ScriptHeader {
     [pscustomobject]@{ Source = $texts[0].Text; User = $texts[1].Text; Computer = $texts[2].Text; UserAt = $texts[1].At; End = $at }
 }
 
+# A save made at a low level of detail holds as hidden what the version put behind the markers of the levels. The next versions only know it by tools/works/layouts/delivereddetail.json.
+# One message per piece that the list does not hold as the plugin does.
+function Get-DetailProblems {
+    param([Parameter(Mandatory)] [string] $Listed, [Parameter(Mandatory)] [string] $Published)
+    $known = $Listed | ConvertFrom-Json
+    foreach ($piece in ($Published | ConvertFrom-Json).PSObject.Properties) {
+        $line = $known.PSObject.Properties[$piece.Name]
+        if (-not $line) { "$($piece.Name): goes at level $($piece.Value), and is not in the list" }
+        elseif ($line.Value -ne $piece.Value) { "$($piece.Name): goes at level $($piece.Value), and the list says $($line.Value)" }
+    }
+}
+
 # A player who ticks a patch without its mod cannot start the game. One message per plugin that the installer forgets, installs twice or offers without asking for its masters.
 function Get-InstallerProblems {
     param([Parameter(Mandatory)] [string] $ConfigPath, [Parameter(Mandatory)] [string] $PluginsDir)

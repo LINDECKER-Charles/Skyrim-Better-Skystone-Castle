@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     1. Refuses uncommitted changes and an installer that forgets a plugin.
-    2. Builds everything into a new folder, work/release/<version>-<commit>, never into work/Data (tools/build.ps1).
+    2. Builds everything into a new folder, work/release/<version>-<commit>, never into work/Data (tools/build.ps1), and refuses a list of the levels of detail that is out of date.
     3. Keeps what the plugins use (tools/package.ps1), and takes the names of the account and of the computer out of the scripts.
     4. Zips it with the installer of tools/installer, the credits and the licence, then reads the archive back.
     Publishes nothing and deletes nothing. Run tools/test.ps1 on the same commit first.
@@ -46,6 +46,10 @@ New-Item -ItemType Directory -Force -Path $content, (Join-Path $content 'Patches
 
 $data = if ($DataPath) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DataPath) } else { Join-Path $folder 'build' }
 if (-not $DataPath) { & (Join-Path $PSScriptRoot 'build.ps1') -OutputPath $data }
+$published = @(& dotnet (Get-Tool 'works') 'detail' (Join-Path $data 'BetterSkystoneCastle.esp')) -join "`n"
+if ($LASTEXITCODE -ne 0) { throw 'works detail failed.' }
+$problems = @(Get-DetailProblems -Listed ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'works\layouts\delivereddetail.json'))) -Published $published)
+if ($problems.Count -gt 0) { throw "tools/works/layouts/delivereddetail.json does not hold what this version hides at a level of detail ($($problems.Count) pieces): write there what 'works detail <plugin>' prints.`n$(($problems | Select-Object -First 5) -join "`n")" }
 & (Join-Path $PSScriptRoot 'package.ps1') -DataPath $data -OutputPath $package
 
 Get-ChildItem -LiteralPath $package -File -Filter 'BetterSkystoneCastle-*.esp' | Move-Item -Destination (Join-Path $content 'Patches')
