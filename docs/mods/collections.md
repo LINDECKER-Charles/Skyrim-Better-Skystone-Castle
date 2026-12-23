@@ -12,7 +12,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
 | `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
 | `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
-| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum |
+| `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum, in the [Great Library](../GREAT-LIBRARY.md) |
 
 ## In game
 
@@ -78,8 +78,7 @@ on a pedestal in the middle, the others on two-step stone plinths along the wall
 | Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
 | Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
 
-An animated door at the end of the treasury opens on the Skyshard Arcanaeum, a round library of the College of Winterhold in the same cell as the
-hall: no loading screen, always lit. Its war map of Skyrim lies on a table, the Skyshards on it. See [Skyshards](skyshards.md).
+The Skyshards are not here any more: their map lies in the middle of the [Great Library](../GREAT-LIBRARY.md). See [Skyshards](skyshards.md).
 
 The pedestals and plinths are two statics of the main plugin, `BSC_Pedestal01Bare` (`0F0100`) and `BSC_Pedestal02Bare` (`0F0101`): the trophy
 pedestals of Hearthfire as the game has them, stone panels in a wooden frame. A patch places these, never the ones of `HearthFires.esm`, so no patch
