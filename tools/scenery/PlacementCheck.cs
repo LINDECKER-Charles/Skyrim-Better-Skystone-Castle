@@ -96,8 +96,8 @@ sealed class PlacementCheck
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
-    /// <summary>Whether a piece that hangs from the ceiling is held by it.</summary>
-    bool IsHeldByCeiling(int index) => Gap(index, pieces[index], reviews[pieces[index].Model], null) == null;
+    /// <summary>Whether the ceiling or the wall that a piece is made for holds it.</summary>
+    bool IsHeld(int index) => reviews[pieces[index].Model] is var review && Gap(index, pieces[index], review, review.FrontAxis is { } axis ? pieces[index].Direction(axis) : null) == null;
 
     string Problem(int index, Piece piece, Review review)
     {
@@ -126,7 +126,7 @@ sealed class PlacementCheck
             _ => (new[] { -Vector3.UnitZ }, RestingGap, FootHeld),
         };
         float gap = sides.Min(side => Gap(index, piece, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
-        return gap <= allowed ? null : gap;
+        return gap <= allowed || (review.Hangs && Gap(index, piece, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
     }
 
     /// <param name="share">Part of that side that must have something behind it.</param>
@@ -177,7 +177,7 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> and held by the ceiling, or itself hung and held, or a <see cref="Mount.Span"/> that
+    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or itself hung and held, or a <see cref="Mount.Span"/> that
     /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
     /// <see cref="Sunk"/>.</summary>
@@ -191,12 +191,12 @@ sealed class PlacementCheck
         {
             var mounts = Enumerable.Range(0, pieces.Count).Select(i => check.hidden.Contains(i) ? null : check.reviews[pieces[i].Model]?.Mount).ToList();
             var held = new HashSet<int>();
-            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Span).GroupBy(i => pieces[i].Parent ?? ""))
+            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Wall or Mount.Span).GroupBy(i => pieces[i].Parent ?? ""))
             {
                 var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).ToList();
                 if (hung.Count == 0) continue;
                 var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
-                var holding = family.Where(i => mounts[i] == Mount.Ceiling && check.IsHeldByCeiling(i)).Concat(spans).ToList();
+                var holding = family.Where(i => mounts[i] is Mount.Ceiling or Mount.Wall && check.IsHeld(i)).Concat(spans).ToList();
                 held.UnionWith(spans);
                 hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)
