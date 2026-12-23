@@ -125,6 +125,7 @@ function Build-Containers {
 # Spriggit keeps no next FormID, and Mutagen then gives the highest record + 1: past the controller, among the FormIDs that scripts look
 # up (0x0F0000 and up), where the Creation Kit would make its records. The plugin gets the works' value instead, as FormKeyStore.NextFormID
 # computes it: past the blocks of the themes, and past every key below the looked-up ones. The audit's rule 13 checks the result.
+# A patch gets the number after the last one it no longer uses (layouts/retired.json): a save would hide whatever took one of those.
 function Set-NextFormId {
     $plugin = Join-Path $data 'BetterSkystoneCastle.esp'
     $works = Join-Path $layout.Root 'tools\works'
@@ -143,19 +144,31 @@ function Set-NextFormId {
     }
     $next = [Math]::Max($themesEnd, $highest + 1)
 
+    Write-NextFormId $plugin $next
+
+    $retired = Get-Content -LiteralPath (Join-Path $works 'layouts\retired.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($patch in $retired.PSObject.Properties | Where-Object { $_.Name -ne 'BetterSkystoneCastle.esp' }) {
+        $path = Join-Path $data $patch.Name
+        if (Test-Path -LiteralPath $path) { Write-NextFormId $path ([Convert]::ToUInt32(($patch.Value -split '[ -]')[-1], 16) + 1) }
+    }
+}
+
+# Raises the next FormID of a plugin, and never lowers that of a patch: what is above the retired numbers may be its own newer records.
+function Write-NextFormId([string]$Plugin, [uint32]$Next) {
     # The TES4 record header (24 bytes), then HEDR: its type and size (6), the version (4), the number of records (4), the next FormID (4).
-    $stream = [IO.File]::Open($plugin, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite)
+    $stream = [IO.File]::Open($Plugin, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite)
     try {
         $head = New-Object byte[] 42
         $read = $stream.Read($head, 0, $head.Length)
         if ($read -ne $head.Length -or [Text.Encoding]::ASCII.GetString($head, 0, 4) -ne 'TES4' -or [Text.Encoding]::ASCII.GetString($head, 24, 4) -ne 'HEDR') {
-            throw "$plugin does not start with a TES4 header and its HEDR."
+            throw "$Plugin does not start with a TES4 header and its HEDR."
         }
+        if ((Split-Path -Leaf $Plugin) -ne 'BetterSkystoneCastle.esp') { $Next = [Math]::Max($Next, [BitConverter]::ToUInt32($head, 38)) }
         $stream.Position = 38
-        $stream.Write([BitConverter]::GetBytes([uint32]$next), 0, 4)
+        $stream.Write([BitConverter]::GetBytes($Next), 0, 4)
     }
     finally { $stream.Dispose() }
-    Write-Host ('{0}: next FormID {1:X6}' -f (Split-Path -Leaf $plugin), $next)
+    Write-Host ('{0}: next FormID {1:X6}' -f (Split-Path -Leaf $Plugin), $Next)
 }
 
 Build-Plugins

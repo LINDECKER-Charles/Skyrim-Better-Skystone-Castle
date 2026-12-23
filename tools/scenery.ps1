@@ -41,15 +41,19 @@
     Checks the alternate textures of our records instead of the rooms: the number of each one must be the one of the shape it names, in
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
-    Also checks that every shape of the pieces that turn to glass can do so, or is hidden.
+    Also checks that every shape of the pieces that turn to glass can do so, or is hidden, and that what the themes, the Deep Armory and the showroom
+    place wears textures of the game, its add-ons or Skystone Castle.
+
+.PARAMETER Defects
+    Looks for the defects of texture that a player notices: faces that flicker, stretched textures, missing maps, backs and voids, facets. In
+    -Cell (several by commas, any cell of the game too), in -State, or in every state that the rooms are judged in. See the README.
+
+.PARAMETER All
+    With -Defects: those of the castle itself too, where none of our pieces has a part.
 
 .PARAMETER Solids
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
     lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
-
-.PARAMETER Shells
-    Writes again tools/works/layouts/shells.json: the shapes and textures of each model it names, which the themes dress again. Then lists the
-    models of the rooms that it does not name. To add one, add its line with an empty list, and run this again.
 
 .PARAMETER NoBuild
     The tool is already compiled.
@@ -70,22 +74,26 @@
     tools/scenery.ps1 -Sheet work/models.txt -Picture work/models.png
 
 .EXAMPLE
+    tools/scenery.ps1 -Defects -Cell BSC_CraftingWing -State Theme2
+
+.EXAMPLE
     tools/scenery.ps1 -Textures
 #>
 [CmdletBinding(DefaultParameterSetName = 'Check')]
 param(
     [string] $DataPath,
-    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Cell = '*',
+    [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Defects')] [string] $Cell = '*',
     [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
     [Parameter(ParameterSetName = 'View', Mandatory)] [string] $View,
-    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [string] $State,
+    [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [Parameter(ParameterSetName = 'Defects')] [string] $State,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Sheet,
     [Parameter(ParameterSetName = 'Sheet', Mandatory)] [string] $Picture,
     [Parameter(ParameterSetName = 'Textures', Mandatory)] [switch] $Textures,
+    [Parameter(ParameterSetName = 'Defects', Mandatory)] [switch] $Defects,
+    [Parameter(ParameterSetName = 'Defects')] [switch] $All,
     [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
-    [Parameter(ParameterSetName = 'Shells', Mandatory)] [switch] $Shells,
     [switch] $NoBuild
 )
 
@@ -107,11 +115,14 @@ $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
+elseif ($Defects) {
+    $options = @(if ($All) { '--all' })
+    & dotnet $program defects $data $Cell $(if ($State) { $State } else { '*' }) (Join-Path $layout.Root 'work\texture-scale.json') @options @masters @ours '--versions' @versions
+}
 elseif ($Solids) {
     $layouts = Join-Path $PSScriptRoot 'works\layouts'
     & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions
 }
-elseif ($Shells) { & dotnet $program shells (Join-Path $PSScriptRoot 'works\layouts\shells.json') @masters @ours '--versions' @versions }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
 elseif ($View) { & dotnet $program view $data (Resolve-UserPath $View) $State @masters @ours '--versions' @versions }
 elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }

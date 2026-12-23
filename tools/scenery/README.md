@@ -11,8 +11,8 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
-| `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, that glass pieces leave nothing opaque, and that what the themes, the Deep Armory and the showroom place looks like Skyrim (see below) |
+| `tools/scenery.ps1 -Defects -Cell BSC_CraftingWing -State Theme2` | Looks for the defects of texture that a player notices (see [Defects of texture](#defects-of-texture)) |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -34,9 +34,8 @@ of another element floats there. Together, the whole themes and the elements alo
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
 
-The walls that a theme dresses again are not judged: the audit sees to it that each stands exactly where the castle's own does. They hold and
-hide the other pieces, as the walls they stand for. The second copies that the plugin keeps of a few of the castle's walls, to know when they
-stand, are left out.
+The [spare walls](../works/README.md#walls-of-older-saves) that carry the player while an older save loads show in no state. The second ones that the plugin keeps of a
+few of the castle's walls, to know when they stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
 nothing holds it there.
@@ -83,7 +82,7 @@ are problems:
 and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
 from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
 also its base's colour, radius and flags, and the radius that its reference adds. `skins` lists the shapes that wear another texture than the
-model's, with the files they take: without it, a wall dressed again would be drawn as before. `-Cell` and `-Skip` choose the cells. The renders are made
+model's, with the files they take: without it, a piece in another dress would be drawn as its model is. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
 
 ## The outside
@@ -106,8 +105,7 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 | Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
 | New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
 
-The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
-pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 The places to keep clear and the ends of the ways are named in the code (`Places`, `Ends`): one that the plugins no longer have is a problem too. A `NOTE` lists
 the large pieces that rise over the walls without being drawn from afar: right for what is only worth it from near, a mistake on a tower.
@@ -124,11 +122,18 @@ night or glow, and trees as the game's models have them.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
+| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
+| touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
+| its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
 | leaves a gap | A door that does not close its opening: looking past its edges, the eye lands more than 12 units behind its back, or on nothing |
+
+Contact is judged with the shapes that show, in each theme, then in each element alone on the bare castle: what an element rests on must come with it. A flame or a glow (`Free`)
+holds nothing. What holds the others is the castle, its walls dressed again, and the `Room` pieces that stand in a room of ours in every theme. A piece that is meant to
+hang free has a `contact` line in `accepted.json` (see [Defects of texture](#defects-of-texture)), with its measure in units: it is printed as `ACCEPTED`.
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
 What a new game keeps behind the boards of a section only has to be reached once everything is bought.
@@ -188,11 +193,12 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, and `Room` (walls, floors), which must only touch something |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
+| `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
 
 Never guess a line: the check is only worth what was looked at.
 
@@ -202,6 +208,43 @@ pieces hold each other when they touch: sample points of one, cast along the axe
 than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes. A `Hung` piece left over is reported, unless it lies on what is
 below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
+
+## Defects of texture
+
+`-Defects` looks at the shapes themselves, in the textures that their records give them, and prints one `DEFECT` line per defect: the cell, the states that show it,
+the rule, the reference, the model with the number and name of the shape, the place and the measure. The worst of each rule comes first.
+
+| Command | Looks at |
+|---|---|
+| `-Defects` | Every room of ours, in the five states that the rooms are judged in |
+| `-Defects -Cell BSC_CraftingWing,BSC_VipQuarters -State Theme2` | Those rooms, in that state |
+| `-Defects -Cell 00Skystone -All` | Also what the castle has by itself. Left out otherwise: a line names a piece or a model of ours |
+| `-Defects -Cell WhiterunDragonsreach` | A room of the game, by its EditorID, whole: this is how the limits were chosen |
+
+| Rule | Refuses | Limits |
+|---|---|---|
+| `flicker` | Two faces in one plane, turned the same way, in different textures, where someone sees them. Decals and what is seen through are left out | At most 0.05 units apart, over 150 square units. The game lays its table cloths 0.08 above their tables |
+| `stretch` | A texture drawn larger, smaller or longer than the game draws it | 1.7 times out of the range that nine shapes of the game in ten keep, or 3 times longer one way; on 900 square units at least. A model of the game in its own textures is only judged by its scale: past 1.6, or under 0.6 when that draws it 3 times too small. A texture of ours needs 1.5 texels per unit. Rocks, bones, earth and plain black are left out |
+| `skin` | A file that is nowhere, a shape of ours or a texture set without normal map, a cube map or a glow that the set and the shader do not both have, a shape of ours without normals, without tangents, or that its vertex colours turn black | None |
+| `back` | The back of a one-sided face, which the game does not draw | 80 square degrees from one place, seen from 4 places at least |
+| `void` | A look that meets nothing, not even the sky, water or a beam | The same |
+| `facets` | A round shape that our build draws, lit face by face | Half of its sides that turn by 6 to 32 degrees, 12 at least |
+
+`back`, `void` and `flicker` look from up to 220 places where the player can stand, walking from the doors. When the walk leaks out of the walls, the places
+that mostly see backs and void are left out, and the line of the cell says how many. Outside, nobody walks: `back` and `void` say nothing there.
+
+The range of each texture is measured on every model of the archives, in a few seconds, then kept in `work/texture-scale.json` until the archives change.
+
+On eight rooms of the game (Dragonsreach, Jorrvaskr, the Blue Palace, Castle Dour, the hall of Volkihar, the Palace of the Kings, Sky Haven Temple, Mistveil Keep: 8,790 pieces),
+these limits leave 51 lines: 40 flickers, 7 stretches, 3 files that the game itself lacks and one back. Four of the rooms have two lines or fewer; the hall of Volkihar, with its
+rubble and snow laid on the floors, has 28. Going by their measures, the flickers are real ones of the game: hay 0.00 units from its platform, rugs under the feet of the furniture.
+A line is a place to look at, not a proof: draw it before correcting it.
+
+`accepted.json` holds the defects that someone drew and left as they are. The check prints them as `ACCEPTED`, with their reason, and refuses all the others: it exits with 1
+as soon as one `DEFECT` line is left. A line there gives the rule, the EditorIDs of the pieces, all those of the defect, the measure not to go past (times, square units or
+square degrees, those of the `DEFECT` line) and the reason. A full run also names the lines that nothing needs any more.
+
+The check does not see what a script shows, a texture that the player replaced, nor a hard seam between two pieces.
 
 ## Alternate textures
 
@@ -220,6 +263,18 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### It stays Skyrim
+
+The same command reads every record of ours that a theme, the Deep Armory or the showroom places (`StyleCheck.cs`), and names who places it.
+
+| Problem | Meaning |
+|---|---|
+| not of Skyrim | A model of ours, or a texture set, names a texture that the archives of the game, its add-ons and Skystone Castle do not have. Use one of theirs, on the shape it was made for. `StyleCheck.Allowed` lists the few that may stay, with the reason |
+| a static keeps it still | The model of a record of ours moves by a behaviour graph, a flag for one: give the piece `"moves": true`. One that should stay still gets a line in `StyleCheck.Still` |
+
+A record of the game placed as it is passes. The candles, the torches and the pipe gears of the game are statics whose model holds its own animation:
+the game places hundreds of them without a script, so they are taken to move there. That has not been watched in game.
 
 ### Glass
 

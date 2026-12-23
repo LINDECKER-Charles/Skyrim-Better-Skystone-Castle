@@ -5,13 +5,10 @@ namespace CastleScenery;
 /// Placement is judged as a new game, with everything bought and no element, then with each theme whole, a piece once: two themes may use one
 /// place, two elements of a theme may not. Then each element alone on the bare castle, with its own pieces judged again: a piece that rests on
 /// the piece of another element floats there. The bare castle is sorted once; each element only adds its pieces and hides the fixtures it
-/// replaces. Reach is judged as a new game against the bare castle, then in each theme.
+/// replaces. Reach is judged as a new game against the bare castle, then in each theme. Contact is judged with the placement, in the same states.
 /// </remarks>
-sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null)
+sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null, Accepted leftAsIs = null)
 {
-    /// The walls that a theme dresses again stand exactly where the castle's stand (the audit sees to it): they hold and hide the other pieces, and
-    /// are not judged themselves.
-    readonly HashSet<string> copies = SceneReader.Parents(reader.Themes.Shells.Keys).ToHashSet();
     readonly HashSet<string> twins = reader.Themes.Witnesses.Where(w => w.ModKey.Name == SceneReader.MainName).Select(w => w.ToString()).ToHashSet();
 
     readonly List<(IReadOnlySet<string> Ids, PlacementCheck Check)> checks = new();
@@ -56,20 +53,42 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         var replacing = states.Skip(2).Select(s => rooms[s]).Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position);
         var accepted = CheckOf(asBuilt).Accepted(replacing);
 
-        foreach (var state in states) found.UnionWith(CheckOf(rooms[state]).Problems(Known, accepted, IsJudged));
+        var touching = new HashSet<string>();
+        foreach (var state in states)
+        {
+            found.UnionWith(CheckOf(rooms[state]).Problems(Known, accepted, IsJudged));
+            Contacts(CheckOf(rooms[state]), touching, IsJudged);
+        }
         var onBare = CheckOf(bare);
         foreach (var (element, own, room) in alone)
-            found.UnionWith(onBare.With(room).Problems(new HashSet<string>(), accepted, p => own.Contains(p.Parent) && IsJudged(p)));
+        {
+            var check = onBare.With(room);
+            found.UnionWith(check.Problems(new HashSet<string>(), accepted, p => own.Contains(p.Parent) && IsJudged(p)));
+            Contacts(check, new HashSet<string>(), p => own.Contains(p.Parent) && IsJudged(p));
+        }
 
         var known = Known;
         ThemePieces = rooms.Values.Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => known.Contains(p.Id) && reader.IsThemePiece(p)).Select(p => p.Id).Distinct().Count();
         return found.ToList();
+
+        void Contacts(PlacementCheck check, ISet<string> known, Func<Piece, bool> judged)
+        {
+            foreach (var defect in check.Contacts(known, accepted, judged, IsFixed))
+                if (leftAsIs?.For(cell, defect) is { } line) AcceptedContacts.Add($"{defect.Text} ({line.Why})");
+                else found.Add(defect.Text);
+        }
     }
 
-    bool IsJudged(Piece piece) => (piece.Parent == null || !copies.Contains(piece.Parent)) && judged?.Invoke(piece) != false;
+    /// <summary>The pieces that touch nothing and were left as they are, each with the reason.</summary>
+    public HashSet<string> AcceptedContacts { get; } = new();
 
-    /// Without our second copies of some walls: they stand in the first ones, on purpose. The copies of a theme are all there.
-    IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id) || (p.Parent != null && copies.Contains(p.Parent))).ToList();
+    /// The castle and the walls of a room of ours. The walls that an element adds have to hold to these.
+    bool IsFixed(Piece piece) => !piece.IsOurs || (!reader.IsThemePiece(piece) && reviews[piece.Model] is { Mount: Mount.Room });
+
+    bool IsJudged(Piece piece) => judged?.Invoke(piece) != false;
+
+    /// Without our second ones of some walls: they stand in the first ones, on purpose.
+    IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id)).ToList();
 
     /// <summary>Adds the budget of the cell for each theme. After <see cref="Problems"/>.</summary>
     /// <remarks>A room of ours has no castle to be compared with: only its triangles count, against <see cref="Budget.MostTrianglesInCell"/>. People
