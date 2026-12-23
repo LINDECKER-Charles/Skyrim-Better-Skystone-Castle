@@ -13,6 +13,10 @@ static class DetailChecks
     const string Script = "BSC_Detail";
 
     const float SameSpot = .01f, SameTurn = .0001f, SameScale = .0001f;
+
+    /// <summary>How far from what it is for a click trigger may stand.</summary>
+    const float Reach = 8;
+
     const Light.Flag Shadows = Light.Flag.ShadowSpotlight | Light.Flag.ShadowHemisphere | Light.Flag.ShadowOmnidirectional;
 
     public static void Run(ThemeContext themes)
@@ -26,6 +30,7 @@ static class DetailChecks
         CheckNumbers(themes);
         CheckMarkers(themes, levels);
         CheckUntil(themes, levels);
+        CheckPointedAt(themes, levels);
         CheckDelivered(themes, levels);
         CheckShares(themes, levels);
         if (themes.Plugins.Keys == null) themes.Report.Note("levels of detail: no FormID files given, so the copies are not compared with their originals");
@@ -80,6 +85,22 @@ static class DetailChecks
                 if (!themes.Plugins.Links.TryResolve<ILightGetter>(twin.Base.FormKey, out var light) || (light.Flags & Shadows) != 0) themes.Report.Problem($"{twin} shows once {themes.Name(marker)} is off, and is no light without shadow");
         }
     }
+
+    /// <summary>An invisible trigger stays whatever the level. What it is for must stay too: the player would point at nothing.</summary>
+    static void CheckPointedAt(ThemeContext themes, ThemeStates.Detail levels)
+    {
+        string invisible = ModelOf(themes, PluginBuilder.ClickTrigger);
+        foreach (var cell in themes.Plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()).GroupBy(c => c.FormKey))
+        {
+            var placed = cell.SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>().Where(p => p.Placement != null).ToList();
+            var triggers = placed.Where(p => p.VirtualMachineAdapter != null && invisible != null && ModelOf(themes, p.Base.FormKey) == invisible).ToList();
+            foreach (var piece in placed.Where(p => p.EnableParent is { } parent && levels.Until.Contains(parent.Reference.FormKey) && !IsOpposite(p)))
+                if (triggers.FirstOrDefault(t => (t.Placement.Position - piece.Placement.Position).Magnitude <= Reach) is { } trigger)
+                    themes.Report.Problem($"{piece} follows {themes.Name(piece.EnableParent.Reference.FormKey)}, but the player points at it: {trigger} stands over it and stays");
+        }
+    }
+
+    static string ModelOf(ThemeContext themes, FormKey key) => themes.Plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(key, out var found) ? (found as IModeledGetter)?.Model?.File.GivenPath : null;
 
     static bool IsOpposite(IPlacedObjectGetter piece) => piece.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
 

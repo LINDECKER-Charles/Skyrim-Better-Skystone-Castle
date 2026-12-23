@@ -101,6 +101,18 @@ public class DetailAuditTests
         Finds("but has a script or a link");
     }
 
+    /// The pages of the hiring boards went with the books, and left their triggers behind.
+    [Fact]
+    public void A_page_that_goes_and_leaves_its_trigger()
+    {
+        var cup = levels.Followers(Until(2)).First(p => levels.Cups.Contains(p));
+        var read = levels.Themes.Castle.Builder.Activator("page:cup", "BSC_PageCup", "Cup", "Read", PluginBuilder.ClickTrigger);
+        var trigger = levels.Themes.MainPiece("contract:cup", read, cup.Placement.Position + new P3Float(0, -2.25f, 0));
+        Assert.DoesNotContain(levels.Themes.Problems(), p => p.Contains("stands over it and stays"));
+        trigger.VirtualMachineAdapter = Scripts.Attach("BSC_Contract");
+        Finds("stands over it and stays");
+    }
+
     [Fact]
     public void A_fire_that_goes_out_for_good()
     {
