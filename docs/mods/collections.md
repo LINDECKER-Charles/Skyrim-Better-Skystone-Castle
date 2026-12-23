@@ -48,7 +48,7 @@ hidden behind the walls, onto every lit shape of the cast, whatever it wears, an
 stay invisible. Without Papyrus Extender the textures of the cast are what the player sees. Details and trade-offs:
 [Papyrus Extender](papyrus-extender.md#how-bsc_glass-uses-it).
 
-The menu switch is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
+The switch of the developer's preview is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
 
 A chest remembers what it last told each piece, until a game is loaded: only the pieces that change are touched, and a refresh reads the chest
