@@ -790,7 +790,7 @@ public class ThemeWriterTests
             Assert.Equal(lamp.Radius, copy.Radius);
             Assert.Equal(lights, ParentOf(lamp.FormKey));
         }
-        Assert.False(Placed.ContainsKey(themes.WestLamp.FormKey));
+        Assert.NotEqual(lights, ParentOf(themes.WestLamp.FormKey));
     }
 
     [Fact]
@@ -861,9 +861,11 @@ public class ThemeWriterTests
     {
         var states = States;
         var lists = castle.Main.FormLists.ToDictionary(l => l.EditorID, l => l.Items.Select(i => i.FormKey).ToList());
-        Assert.Equal(states.Markers.Order(), lists["BSC_ThemeMarkers"].Concat(lists["BSC_ThemeIdleMarkers"]).Order());
+        // The castle's own walls and the spare ones are nobody's to switch.
+        var walls = states.Walls.Keys.Concat(states.Spares.Keys).ToList();
+        Assert.Equal(states.Markers.Except(walls).Order(), lists["BSC_ThemeMarkers"].Concat(lists["BSC_ThemeIdleMarkers"]).Order());
         Assert.Equal(lists["BSC_ThemeFixtures"].Prepend(states.Themes[0].Showroom).Order(), lists["BSC_ThemeStartsOn"].Order());
-        Assert.Equal(states.On(new ThemeState.NewGame()).Order(), lists["BSC_ThemeStartsOn"].Order());
+        Assert.Equal(states.On(new ThemeState.NewGame()).Except(walls).Order(), lists["BSC_ThemeStartsOn"].Order());
         var idle = themes.Decor.Layers[new CastleDecor.Group("Heraldry", "Built", "KeepEast")];
         Assert.Contains(idle, lists["BSC_ThemeIdleMarkers"]);
     }
@@ -878,7 +880,9 @@ public class ThemeWriterTests
         var plugins = castle.Plugins;
         var set = new PluginSet(plugins.Take(2).ToList(), plugins.Skip(2).ToList(), new ScriptSources(Repository.Scripts),
             new KeyFiles(castle.Keys.MainIds, castle.Keys.ThemeIds));
-        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules).Problems);
+        var ids = castle.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EditorID != null).ToDictionary(p => p.EditorID, p => p.FormKey.ID);
+        var delivered = themes.Delivered.Select(g => g with { Id = ids[g.Marker] }).ToList();
+        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules with { Delivered = delivered }).Problems);
     }
 
     /// <summary>What a theme carries never moves a FormID of the main file: a variant carried later finds its FormIDs kept.</summary>

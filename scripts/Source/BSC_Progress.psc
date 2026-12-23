@@ -201,7 +201,7 @@ Function Darken()
 	Int Mine = Turn
 	Actor Player = Game.GetPlayer()
 	Cell Here = Player.GetParentCell()
-	Bool Allowed = IsRunning() && IsInCastle(Player) && !Player.IsInCombat()
+	Bool Allowed = IsRunning() && BSC_Hall.IsInCastle(Player) && !Player.IsInCombat()
 	If Mine != Turn || Dark != Black
 		Return
 	ElseIf !Allowed
@@ -241,12 +241,6 @@ EndFunction
 Bool Function MustSee()
 	Actor Player = Game.GetPlayer()
 	Return Room && (Player.GetParentCell() != Room || Player.IsInCombat())
-EndFunction
-
-; 00SkystoneExtLocation: the courtyard. The castle, and every room of this mod, is a location inside it.
-Bool Function IsInCastle(Actor akPlayer)
-	Location Castle = Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp") as Location
-	Return Castle && akPlayer.IsInLocation(Castle)
 EndFunction
 
 ; FadeToBlackImod

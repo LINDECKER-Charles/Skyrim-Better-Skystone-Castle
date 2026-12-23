@@ -9,9 +9,6 @@ namespace CastleScenery;
 /// </remarks>
 sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null, Accepted leftAsIs = null)
 {
-    /// The walls that a theme dresses again stand exactly where the castle's stand (the audit sees to it): they hold and hide the other pieces, and
-    /// are not judged themselves.
-    readonly HashSet<string> copies = SceneReader.Parents(reader.Themes.Shells.Keys).ToHashSet();
     readonly HashSet<string> twins = reader.Themes.Witnesses.Where(w => w.ModKey.Name == SceneReader.MainName).Select(w => w.ToString()).ToHashSet();
 
     readonly List<(IReadOnlySet<string> Ids, PlacementCheck Check)> checks = new();
@@ -85,13 +82,13 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// <summary>The pieces that touch nothing and were left as they are, each with the reason.</summary>
     public HashSet<string> AcceptedContacts { get; } = new();
 
-    /// The castle, its walls dressed again, and the walls of a room of ours. The walls that an element adds have to hold to these.
-    bool IsFixed(Piece piece) => !piece.IsOurs || (piece.Parent != null && copies.Contains(piece.Parent)) || (!reader.IsThemePiece(piece) && reviews[piece.Model] is { Mount: Mount.Room });
+    /// The castle and the walls of a room of ours. The walls that an element adds have to hold to these.
+    bool IsFixed(Piece piece) => !piece.IsOurs || (!reader.IsThemePiece(piece) && reviews[piece.Model] is { Mount: Mount.Room });
 
-    bool IsJudged(Piece piece) => (piece.Parent == null || !copies.Contains(piece.Parent)) && judged?.Invoke(piece) != false;
+    bool IsJudged(Piece piece) => judged?.Invoke(piece) != false;
 
-    /// Without our second copies of some walls: they stand in the first ones, on purpose. The copies of a theme are all there.
-    IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id) || (p.Parent != null && copies.Contains(p.Parent))).ToList();
+    /// Without our second ones of some walls: they stand in the first ones, on purpose.
+    IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id)).ToList();
 
     /// <summary>Adds the budget of the cell for each theme. After <see cref="Problems"/>.</summary>
     /// <remarks>A room of ours has no castle to be compared with: only its triangles count, against <see cref="Budget.MostTrianglesInCell"/>. People
