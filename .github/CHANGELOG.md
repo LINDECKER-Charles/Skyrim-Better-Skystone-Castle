@@ -45,6 +45,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
 
 - The patches for Skyshards and for Golden Egg Treasure Hunt only fit the ESL versions of these two mods.
 - The castle is heavy: a complete theme and the Collection Hall with its six mods ask for a good graphics card. Quality levels for smaller computers come in the next version.
+- A game saved while the castle is changing its decorations, under the loading sign, may come back with some of them wrong. *Refresh the decorations*, on the page Settings
+  of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
 [Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...HEAD
