@@ -31,6 +31,8 @@ sealed partial class MeshWriter
     const ushort AlphaTestGreater = 4844;
     /// Added to what is behind: the blending of the beams and glows of the game.
     const ushort Added = 4109;
+    /// Drawn over what is behind, by its opacity: the glass of the alchemy table and the gems of the dragon claws.
+    const ushort Blended = 4333;
     readonly GameFiles files;
 
     public MeshWriter(GameFiles files) => this.files = files;
@@ -45,7 +47,7 @@ sealed partial class MeshWriter
             var (x, y, z) = ramp.Axes;
             AddCollision(nif, new() { translation = Of(ramp.Centre), rotation = new Matrix3(x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z) }, ramp.Size, assembly.Material);
         }
-        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, Box: string.Join(";", p.Part.Within ?? []))))
+        foreach (var sameModel in assembly.Placed.Where(p => p.Part.Glass == null).GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, Box: string.Join(";", p.Part.Within ?? []))))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
             var outline = sameModel.Key.Detail < 1 ? new Outline() : null;
@@ -64,6 +66,7 @@ sealed partial class MeshWriter
             }
             outline?.Check(sameModel.Key.File, sameModel.Key.Detail);
         }
+        foreach (var (part, place) in assembly.Placed.Where(p => p.Part.Glass != null)) AddGlass(nif, part, place);
         foreach (var alike in assembly.Flats.Where(f => f.Skin == null).GroupBy(f => (f.ColourPath, f.NormalsPath, f.DoubleSided, f.Glass))) AddFlat(nif, alike.First(), alike.Select(f => f.Shape()).ToList());
         foreach (var glow in assembly.Glows) AddGlow(nif, glow, own?.Library);
         madeHere = 0;
@@ -261,6 +264,35 @@ sealed partial class MeshWriter
         nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
         if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
         nif.CalcTangentsForShape(shape);
+    }
+
+    /// <summary>A whole model as one shape of glass. It is see-through by itself, as the glass of the game is: its opacity, and an alpha property that blends it. It still writes its
+    /// depth: of two pieces of glass one behind the other, the front one alone shows, and they never fight for the order.</summary>
+    void AddGlass(NifFile nif, Part part, Matrix4x4 place)
+    {
+        using var source = new NifFile(new vectoruchar(files.Read(part.File)));
+        var (corners, normals, uvs, faces) = (new vectorVector3(), new vectorVector3(), new vectorVector2(), new vectorTriangle());
+        foreach (var shape in source.GetShapes().Where(s => MeshReader.IsShown(source, s) && source.GetShader(s) != null && Assembly.Keeps(part, s.name?.get() ?? "")))
+        {
+            var (inModel, start) = (MeshReader.Place(source, shape), corners.Count);
+            var (points, directions, pictures, triangles) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape), new vectorTriangle());
+            if (directions is not { Count: > 0 } || pictures.Count == 0) throw new InvalidOperationException($"{part.Mesh}: {shape.name.get()} has no normals or no picture, it cannot be glass");
+            if (start + points.Count > MostOfEach) throw new InvalidOperationException($"{part.Mesh} is too large to be one shape");
+            foreach (var point in points) corners.Add(Moved(inModel.ApplyTransform(point), place));
+            foreach (var direction in directions) normals.Add(Turned(inModel.ApplyTransformToDir(direction), place));
+            foreach (var uv in pictures) uvs.Add(uv);
+            shape.GetTriangles(triangles);
+            foreach (var f in triangles) faces.Add(new Triangle((ushort)(start + f.p1), (ushort)(start + f.p2), (ushort)(start + f.p3)));
+        }
+        var made = nif.CreateShapeFromData($"Glass {nif.GetShapes().Count}", corners, faces, uvs, normals);
+        if (nif.GetParentNode(made) == null) nif.SetParentNode(made, nif.GetRootNode());
+        made.UpdateBounds();
+        var shader = LightPlainly(nif, made, doubleSided: false);
+        nif.SetTextureSlot(made, Texture(TexturePath.Of(part.Glass.Texture)), 0);
+        nif.SetTextureSlot(made, Texture(TexturePath.Of(part.Glass.Normals)), 1);
+        MakeGlass(nif, made, shader, part.Glass);
+        SetAlpha(nif, made, Blended, 0);
+        nif.CalcTangentsForShape(made);
     }
 
     static BSLightingShaderProperty LightPlainly(NifFile nif, NiShape shape, bool doubleSided)

@@ -536,6 +536,37 @@ public sealed class ContainersTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
     }
 
+    /// The books of the Great Library that the player does not have: no script has to touch them.
+    [Fact]
+    public void A_part_of_glass_is_one_shape_that_blends_by_itself()
+    {
+        var glass = new GlassLook(0.42f, "map", 2, "stone", "stone_n");
+        var mesh = Written(new Recipe([new Part("rod", [1, 2, 3], Own: true, Glass: glass)]));
+        using var nif = Read(mesh);
+        var shape = Assert.Single(nif.GetShapes());
+        var shader = Lighting(nif, shape);
+        Assert.Equal((1u, 0.42f), (shader.GetShaderType(), shader.alpha));
+        Assert.Equal((0x82400380u, 0x8001u), (shader.shaderFlags1, shader.shaderFlags2));
+        Assert.Equal(4333, nif.GetAlphaProperty(shape).flags); // as the glass of the alchemy table
+        Assert.Equal(new[] { @"textures\stone.dds", @"textures\stone_n.dds", @"textures\map.dds" }, new uint[] { 0, 1, 4 }.Select(i => nif.GetTexturePathByIndex(shape, i)));
+        Assert.True(shape.HasNormals());
+        var (low, high) = Solid.Bounds(Corners(nif, shape));
+        AssertNear(new(0, -28, 2), low);
+        AssertNear(new(2, 12, 4), high);
+        Assert.NotEmpty(mesh.Collision); // the crosshair meets it
+    }
+
+    [Theory]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "reflection": "map" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 2, "reflection": "map", "texture": "stone", "normals": "stone_n" } }""")]
+    [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "detail": 0.5, "glass": { "opacity": 0.4, "reflection": "map", "texture": "stone", "normals": "stone_n" } }""")]
+    public void A_faulty_part_of_glass_is_refused(string part)
+    {
+        string file = Path.Combine(folder, "faulty.json");
+        File.WriteAllText(file, """{ "parts": [PART] }""".Replace("PART", part));
+        Assert.Throws<InvalidOperationException>(() => Recipe.Load(file));
+    }
+
     /// The end of a column of the Collection Hall (SERuinsRmPartition01Endcap01) has a plinth that the walls it ends (SERuinsRmWall01,
     /// SERuinsRmCorIn01) do not have: from |x| = 92 to the outline of the plinth, its back at y = 0 is open, and the room shows through.
     [Fact]

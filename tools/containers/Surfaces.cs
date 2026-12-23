@@ -60,7 +60,9 @@ sealed record Flat(float[][] Corners, string Texture = null, string Normals = nu
 /// <param name="Opacity">From 0, invisible, to 1. It belongs to the material, not to the texture.</param>
 /// <param name="Reflection">Cube map of the base game: path under textures, without the extension.</param>
 /// <param name="Repeat">Times the textures are repeated, by the material itself: it goes with the material when that one is copied, unlike the tile of the flat.</param>
-sealed record GlassLook(float Opacity, string Reflection, float Repeat = 1)
+/// <param name="Texture">For a part, which leaves its own textures: its colour, a path under textures without the extension. A flat has its own.</param>
+/// <param name="Normals">For a part.</param>
+sealed record GlassLook(float Opacity, string Reflection, float Repeat = 1, string Texture = null, string Normals = null)
 {
     public string ReflectionPath => TexturePath.Of(Reflection);
 

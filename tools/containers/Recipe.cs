@@ -37,6 +37,12 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: \"detail\" is a share above 0, up to 1, and a part placed by its own origin needs its height: {odd.Mesh}");
         if (recipe.Parts.FirstOrDefault(p => p.Within != null && (!IsBox(p.Within) || !p.Own || p.Detail < 1 || p.Mannequin)) is { } uncut)
             throw new InvalidOperationException($"{file}: \"within\" needs six numbers, its lowest corner first, on a whole piece placed by its own origin, that is not a mannequin: {uncut.Mesh}");
+        foreach (var part in recipe.Parts.Where(p => p.Glass != null))
+        {
+            part.Glass.Check(file);
+            if (part.Glass.Texture == null || part.Glass.Normals == null) throw new InvalidOperationException($"{file}: the glass of a part needs a \"texture\" and its \"normals\": {part.Mesh}");
+            if (part.Skins != null || part.Within != null || part.Detail < 1 || part.Mannequin) throw new InvalidOperationException($"{file}: a part of glass is whole, and wears nothing else: {part.Mesh}");
+        }
         if (recipe.Collision?.Any(b => !IsBox(b)) == true)
             throw new InvalidOperationException($"{file}: a box needs six numbers, its lowest corner first");
         foreach (var flat in recipe.Flats) flat.Check(file);
@@ -105,8 +111,9 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="Detail">Share of its faces to keep, for what is only seen from some steps away.</param>
 /// <param name="Mannequin">The skin that a suit leaves bare is the wood of the mannequins of the game. A recipe cannot turn skin as it is: the game lights it by a map of
 /// its own directions, and shapes a head after each face.</param>
+/// <param name="Glass">All of the model becomes one see-through shape, that shows as it is, without a script.</param>
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null)
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
