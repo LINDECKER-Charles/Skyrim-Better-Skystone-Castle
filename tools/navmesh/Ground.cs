@@ -6,8 +6,9 @@ namespace CastleNavmesh;
 /// <summary>Finds the floor of a room under a point, and tells whether someone has the space to walk there.</summary>
 sealed class Ground
 {
-    /// <summary>Size of the people the meshes are made for, highest step they climb, steepest slope in degrees. Seats, beds and tables are higher than the step.</summary>
-    public const float Radius = 18, Height = 128, Climb = 22, Slope = 45;
+    /// <summary>Size of the people the meshes are made for, highest step they climb, steepest slope in degrees. Seats, beds and tables are higher than the step.
+    /// The tallest race of the game stands 138 high: under a ceiling at 129, a player bumps their head and stays there.</summary>
+    public const float Radius = 18, Height = 140, Climb = 22, Slope = 45;
     readonly Space space;
 
     public Ground(IReadOnlyList<Vector3> solids) => space = new(new[] { (0, solids) });
@@ -19,10 +20,11 @@ sealed class Ground
         return float.IsInfinity(drop) ? null : point.Z + Climb - drop;
     }
 
-    /// <summary>Someone can stand there: a floor, and nothing around the body above the highest step.</summary>
+    /// <summary>Someone can stand there: a floor, and nothing around the body above the highest step, nor over it.</summary>
     public bool IsFree(Vector3 point)
     {
         if (Under(point) is not { } floor) return false;
+        if (space.Cast(new Vector3(point.X, point.Y, floor + Climb), Vector3.UnitZ, Height - Climb).Owner >= 0) return false;
         for (float z = Climb + 4; z < Height; z += 20)
             for (int side = 0; side < 8; side++)
             {

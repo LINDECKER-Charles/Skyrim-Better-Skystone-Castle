@@ -21,7 +21,7 @@ tools/navmesh.ps1 -Prove                            # compares the derived field
 1. Reads the collision of what stands in the room, in every state that `tools/scenery` judges: a new game, everything bought with no element of
    the decoration themes, and each theme whole. An element alone, or a few of them, shows a part of its theme: its pieces are in that union.
    A plugin made before the themes is read in a new game and with everything bought, in every style.
-2. Works out the floor for someone 18 wide on each side and 128 high, who climbs 22 and walks up to 45 degrees (DotRecast). Only the shell of the room can be walked on: furniture and heaps are holes.
+2. Works out the floor for someone 18 wide on each side and 140 high (the tallest race stands at 138), who climbs 22 and walks up to 45 degrees (DotRecast). Only the shell of the room can be walked on: furniture and heaps are holes.
 3. Keeps what can be reached from a load door, and the patches where someone of ours stands (islands).
 4. Links each load door on both sides: the mesh names the door, and the door names its triangle. On the castle's side its mesh is overridden whole. When it stops short of the door, two triangles are added over free floor.
 5. Writes the map of the meshes (NAVI): the ones of our cells and the castle's that changed.

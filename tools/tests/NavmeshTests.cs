@@ -101,6 +101,17 @@ public class NavmeshFloorTests
     [Fact]
     public void Nobody_walks_over_a_heap_even_when_it_is_low() => Assert.Equal(-1, Assert.Single(Meshes(Heap)).FaceAt(new(140, 140, 0)));
 
+    /// <summary>The tallest race of the game stands 138 high.</summary>
+    [Theory]
+    [InlineData(130, false)]
+    [InlineData(144, true)]
+    public void The_floor_stops_where_the_ceiling_is_too_low(float height, bool open)
+    {
+        var ceiling = Box(new(100, 100, height), new(220, 220, height + 20));
+        Assert.Equal(open, Assert.Single(Meshes(ceiling)).FaceAt(new(160, 160, 0)) >= 0);
+        Assert.Equal(open, new Ground([.. Shell, .. ceiling]).IsFree(new(160, 160, 0)));
+    }
+
     [Fact]
     public void A_floor_has_neither_a_slit_nor_a_triangle_upside_down()
     {
