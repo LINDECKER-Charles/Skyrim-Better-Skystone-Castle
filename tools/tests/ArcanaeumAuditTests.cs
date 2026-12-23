@@ -781,12 +781,13 @@ public sealed class ObservatoryRescueTests
     [Fact]
     public void Nobody_is_fetched_from_nowhere() => Assert.Empty(Fetch(null, new([], ("Jenassa", null, true))));
 
-    /// <summary>The update that a loaded game asks for, and the one of a save that meets the mod.</summary>
+    /// <summary>The update that a loaded game asks for, and the one of a save that meets the mod. A save made in the first Collection Hall knows no theme: nothing
+    /// else brings him back from the void.</summary>
     [Fact]
     public void The_works_look_for_the_player_first()
     {
         string works = Source("BSC_Works");
-        Assert.Matches(new Regex(@"Event OnUpdate\(\)\s+BSC_Hall\.LeaveObservatory\(\)\s+Apply\(\)"), works);
+        Assert.Matches(new Regex(@"Event OnUpdate\(\)\s+BSC_Hall\.LeaveObservatory\(\)\s+(;[^\n]*\s+)*BSC_Hall\.BringPlayerBack\(\)\s+If Everything\s+AwaitAdditions\(\)\s+EndIf\s+Apply\(\)"), works);
         Assert.Matches(new Regex(@"Event OnInit\(\)[^E]+Everything = True\s+RegisterForSingleUpdate\("), works);
         Assert.Matches(new Regex(@"Function Loaded\(\)(?:(?!EndFunction)[\s\S])+RegisterForSingleUpdate\("), works);
     }

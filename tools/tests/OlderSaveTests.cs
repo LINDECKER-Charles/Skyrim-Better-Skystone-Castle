@@ -185,6 +185,50 @@ public class OlderSaveTests
         Assert.Equal(1, castle.Emptied);
     }
 
+    /// <summary>The bookcase that takes what the former arcanaeum held is new too, and only this load asks for it.</summary>
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(4, 1)]
+    [InlineData(3600, 0)] // its script never comes: the rest of the load goes on
+    public void The_bookcase_is_awaited(double scripted, int emptied)
+    {
+        var castle = new Castle("Forge") { Scripted = scripted };
+        castle.Load();
+        castle.Pass(60);
+        Assert.Equal(emptied, castle.Emptied);
+        Assert.True(castle.OwnWallsCarry("Forge"));
+        Assert.False(castle.Fell);
+    }
+
+    /// <summary>A purchase that has no script yet when the works look at it would leave its door open.</summary>
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(7, 7)]
+    [InlineData(int.MaxValue, 50)]
+    public void The_later_purchases_are_awaited(int late, int waited)
+    {
+        var additions = new Additions(late);
+        new Papyrus.Instance(File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_Works.psc")), additions).Call("AwaitAdditions");
+        Assert.Equal(waited, additions.Waited);
+    }
+
+    /// <summary>Two purchases, the second of which gets its script after a number of waits.</summary>
+    sealed class Additions(int late) : Papyrus.IHost
+    {
+        public int Waited { get; private set; }
+
+        public object Cast(object value, string type) => type == "BSC_Purchase" && Equals(value, "purchase 1") && Waited < late ? null : value;
+
+        public object Call(object target, string function, object[] arguments) => (target, function) switch
+        {
+            (Papyrus.Library { Name: "BSC_Additions" }, "LaterPurchases") => "later",
+            ("later", "GetSize") => 2,
+            ("later", "GetAt") => $"purchase {arguments[0]}",
+            (Papyrus.Library { Name: "Utility" }, "Wait") => ++Waited,
+            _ => throw new NotSupportedException($"{target}.{function}"),
+        };
+    }
+
     /// <summary>The showroom is smaller than it was: he may load in what is now rock, or under the floor. Only the room counts, never the place in it.</summary>
     [Theory]
     [InlineData(-1582, 1860, 0)] // a stand along the former west wall
@@ -236,7 +280,7 @@ public class OlderSaveTests
         sealed record Door(string Room);
         sealed record WayOut(string Room);
 
-        static readonly object Player = "the player", ThemeGlobal = "the theme", Showroom = "a set";
+        static readonly object Player = "the player", ThemeGlobal = "the theme", Showroom = "a set", Bookcase = "the bookcase";
 
         readonly Dictionary<string, Marker> walls, spares;
         readonly Marker rug = new(Rug, null, false) { On = true }, other = new(OtherRug, null, false);
@@ -272,7 +316,7 @@ public class OlderSaveTests
             {
                 [(int)ShellWriter.ReferenceId] = shells, [(int)Themes.ControllerId] = Controller, [(int)ShellWriter.SparesId] = new List(spares.Values.ToArray<object>()),
                 [(int)ShellWriter.SpareWitnessesId] = Told(spares.Values), [(int)ShellWriter.WaysOutId] = new List(ShellWriter.Rebuilt.SelectMany(r => new object[] { new Door(r), new WayOut(r) }).ToArray()),
-                [0x00095F] = new Door("BSC_CollectionHall"), [(int)ArcanaeumWriter.EntranceId] = new Door("the library"),
+                [0x00095F] = new Door("BSC_CollectionHall"), [(int)ArcanaeumWriter.EntranceId] = new Door("the library"), [0x0F0064] = Bookcase,
             };
             Look();
         }
@@ -366,6 +410,11 @@ public class OlderSaveTests
             }
         }
 
+        /// <summary>When what this version adds gets its scripts.</summary>
+        public double Scripted { get; init; }
+
+        public object Cast(object value, string type) => value == Bookcase && Now < Scripted ? null : value;
+
         bool HasModel(Marker marker) => marker.On && Room == marker.Zone && (marker.IsSpare || !Stuck.Contains(marker.Zone)) && Now - marker.Since >= Delay;
 
         void Look()
@@ -395,8 +444,8 @@ public class OlderSaveTests
                 case (Papyrus.Library { Name: "BSC_DecorThemes" }, "Get"): return Controller;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return PluginName;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "LeaveFormerArcanaeum"): return new Papyrus.Instance(Source("BSC_Hall"), this).Call(function);
-                case (Papyrus.Library { Name: "BSC_ArcanaeumMove" }, "Get"): return "the bookcase";
-                case ("the bookcase", "Take"): Emptied++; return null;
+                case (Papyrus.Library { Name: "BSC_ArcanaeumMove" }, "Fetch"): return new Papyrus.Instance(Source("BSC_ArcanaeumMove"), this).Call(function);
+                case (string, "Take") when target == Bookcase: Emptied++; return null;
                 case (Papyrus.Library { Name: "BSC_Travel" }, "MovePartyTo") when arguments[0] is Door to: Room = to.Room; return null;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
                 case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" or "BSC_Uniques" or "BSC_ArmoryMove" or "BSC_Library" }, "Get"): return null;

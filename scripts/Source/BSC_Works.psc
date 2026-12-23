@@ -34,8 +34,32 @@ EndEvent
 ; The first one comes a second after a game is loaded, or after the mod is added to a save: the followers around the player are there to come along.
 Event OnUpdate()
 	BSC_Hall.LeaveObservatory()
+	; The chests of the hall do it as they load, but a save made inside may not say that they do.
+	BSC_Hall.BringPlayerBack()
+	If Everything
+		AwaitAdditions()
+	EndIf
 	Apply()
 EndEvent
+
+; What a new version adds may get its script a moment after the load. A purchase without one is left out of the pass, and its door would stay open until the
+; next.
+Function AwaitAdditions()
+	FormList Later = BSC_Additions.LaterPurchases()
+	If !Later
+		Return
+	EndIf
+	Int Tries = 50
+	Int Index = 0
+	While Index < Later.GetSize() && Tries > 0
+		If Later.GetAt(Index) as BSC_Purchase
+			Index += 1
+		Else
+			Tries -= 1
+			Utility.Wait(0.1)
+		EndIf
+	EndWhile
+EndFunction
 
 ; For what the player asked. Updates only run once the game is unpaused, so a menu never waits for the whole castle.
 Function ApplySoon(Float afDelay = 0.1)

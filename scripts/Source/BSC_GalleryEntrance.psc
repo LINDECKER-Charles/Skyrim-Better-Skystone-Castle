@@ -9,6 +9,10 @@ Bool Function IsInside(ObjectReference akPiece)
 	Return akPiece.GetDistance(Self) > Reach
 EndFunction
 
+Float Function Shift()
+	Return 22.0
+EndFunction
+
 Function Tell()
 	If Laid > 0
 		Debug.Notification("What I had laid down in the former Collection Hall is by the chest, at the entrance of the gallery.")

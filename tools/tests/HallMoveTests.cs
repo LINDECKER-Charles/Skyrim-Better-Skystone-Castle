@@ -497,6 +497,22 @@ public class HallMoveTests
         Assert.Single(game.BesideTheChest);
     }
 
+    /// <summary>Whoever comes in arrives 150 units east of the chest and 20 north of it; the plants begin 320 north.</summary>
+    [Fact]
+    public void What_is_laid_leaves_the_way_in_clear()
+    {
+        var game = new Game();
+        for (int i = 0; i < 60; i++) game.Drop(41, $"sword {i}").Away = 20000;
+        game.Entrance.Call("OnCellAttach");
+        var first = game.Loose.Where(l => l.MovedTo == game.Chest).ToArray();
+        for (int i = 0; i < 60; i++) game.Drop(41, $"axe {i}");
+        game.Visit();
+        var laid = game.Loose.Where(l => l.MovedTo == game.Chest).ToArray();
+        Assert.Equal((60, 120), (first.Length, laid.Length));
+        Assert.Equal(laid.Length, laid.Select(l => l.At).Distinct().Count());
+        Assert.All(laid, l => Assert.True(Math.Sqrt(Math.Pow(l.At.X - 150, 2) + Math.Pow(l.At.Y - 20, 2)) > 60 && l.At.Y < 320, $"{l.At}"));
+    }
+
     [Fact]
     public void The_former_floors_are_not_forgotten_when_he_leaves_meanwhile()
     {
@@ -526,6 +542,8 @@ public class HallMoveTests
         /// <summary>From the entrance of the gallery.</summary>
         public double Away { get; set; } = 10;
         public object MovedTo { get; set; }
+        /// <summary>From what it was moved to.</summary>
+        public (double X, double Y, double Z) At { get; set; }
         public string ScriptName { get; init; }
         public Papyrus.Instance Script { get; set; }
         /// <summary>What a stand of the castle shows while something is set on it.</summary>
@@ -719,6 +737,7 @@ public class HallMoveTests
                 case (Thing, "MoveTo"):
                     Assert.Null(thing.MovedTo);
                     if (!thing.Stuck) thing.MovedTo = other;
+                    if (arguments.Length > 3) thing.At = (Convert.ToDouble(arguments[1]), Convert.ToDouble(arguments[2]), Convert.ToDouble(arguments[3]));
                     return null;
                 case (Thing, "GetItemCount"): return thing.Items.Count(i => Equals(i, arguments[0]));
                 case (Thing, "RemoveItem"):

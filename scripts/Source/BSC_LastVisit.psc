@@ -14,6 +14,9 @@ Int Property Laid Auto Hidden
 Int Property Unsure Auto Hidden
 {Stands that did not say whether they hold something.}
 
+Float Property FirstRow = 110.0 AutoReadOnly
+{From the chest to the nearest thing laid by it.}
+
 Bool Busy ; a visit is being worked on
 Int Visit ; grows with each one: an older one, that a saved game brought back, stops at its next step
 
@@ -99,6 +102,11 @@ EndFunction
 Function Tell()
 EndFunction
 
+; Two rooms bring their things to the same chest: the second lays its own between those of the first.
+Float Function Shift()
+	Return 0.0
+EndFunction
+
 ; Kinds of things that lie about, one after the other. 0 past the last one.
 Int Function KindOf(Int aiIndex)
 	If aiIndex == 0
@@ -159,10 +167,11 @@ Int Function CountLoose(Cell akRoom)
 EndFunction
 
 ; Beside the chest, as it is, and not in it: a heap of arrows or of gold is one thing on the floor, and nothing tells how much of it a chest would take.
+; On the carpet, past the place where whoever comes in arrives and before the plants.
 Function Lay(ObjectReference akPiece)
 	akPiece.SetMotionType(1) ; a rack holds its weapon in the air: it falls again
-	Int Row = (Laid / 5) % 10
-	akPiece.MoveTo(Chest, 60.0 + 45.0 * (Laid % 5), 45.0 * Row, 20.0 + 20.0 * (Laid / 50), False)
+	Int Row = (Laid / 5) % 5
+	akPiece.MoveTo(Chest, 60.0 + 45.0 * (Laid % 5) + Shift(), FirstRow + 45.0 * Row + Shift(), 20.0 + 20.0 * (Laid / 25), False)
 	Laid += 1
 EndFunction
 
