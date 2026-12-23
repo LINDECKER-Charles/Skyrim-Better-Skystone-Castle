@@ -195,7 +195,7 @@ public sealed class ArcanaeumAuditTests : IDisposable
         castle.DoorInside.TeleportDestination.Door.SetTo(inside);
         Finds("BSC_SkyRoomDoorInside");
         var problems = themed.Problems();
-        foreach (string door in new[] { "BSC_SkyRoomDoorInside", "BSC_HallDoorInside" }) Assert.Contains(problems, p => p.Contains(door) && p.Contains("still opens on the former observatory"));
+        foreach (string door in new[] { "BSC_SkyRoomDoorInside", "BSC_CollectionHallDoorInside" }) Assert.Contains(problems, p => p.Contains(door) && p.Contains("still opens on the former observatory"));
     }
 
     [Fact]

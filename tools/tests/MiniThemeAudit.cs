@@ -224,6 +224,7 @@ sealed class MiniThemeAudit
         Spares = MainList("BSC_Spares", ShellWriter.SparesId);
         SpareWitnesses = MainList("BSC_SpareWitnesses", ShellWriter.SpareWitnessesId);
         WaysOut = MainList("BSC_WaysOut", ShellWriter.WaysOutId);
+        Fill(WaysOut, Castle.DoorInside.FormKey, Castle.DoorInside.TeleportDestination.Door.FormKey);
         Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey));
         // By its real writer, with a room that a theme fills with fog.
         new AirWriter(Castle.Builder, _ => keepOverride, new ISkyrimModGetter[] { Castle.Plugins[0], Castle.Plugins[1] }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (Castle.Hall, MiniCastle.Here))

@@ -385,6 +385,7 @@ public class OlderSaveTests
                 case (Papyrus.Instance caller, "RegisterForSingleUpdate") when caller == shells: Due = Now + Convert.ToDouble(arguments[0]); return null;
                 case (Papyrus.Instance caller, "GetOwningQuest") when caller == loader: return "the works";
                 case ("the works", "Loaded"): return null; // Load does what it does.
+                case (Papyrus.Library { Name: "BSC_HallMove" }, "Get"): return null; // HallMoveTests plays it.
                 case (Papyrus.Instance, "IsOwned"): return Owned;
                 case (string, "GetValueInt") when target == ThemeGlobal: return Theme;
                 case (string, "GetParentCell") when target == Player: return Room;
