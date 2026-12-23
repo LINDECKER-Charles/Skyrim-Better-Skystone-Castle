@@ -1,0 +1,16 @@
+FormKey: 023B1B:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantBlueFlower
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Blue Mountain Flowers
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMtFlBlue01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

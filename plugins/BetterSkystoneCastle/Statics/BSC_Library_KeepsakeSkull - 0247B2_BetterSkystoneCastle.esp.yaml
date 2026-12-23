@@ -1,0 +1,8 @@
+FormKey: 0247B2:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeSkull
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 10, 15
+Model:
+  File: BSC\Books\KeepsakeSkull.nif
+Unused: 0x000000

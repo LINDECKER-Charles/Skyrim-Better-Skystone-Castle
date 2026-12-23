@@ -1,0 +1,16 @@
+FormKey: 023B59:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantTramaRoot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -119, -141, -107
+  Second: 149, 141, 49
+Name:
+  TargetLanguage: English
+  Value: Trama Root
+Model:
+  File: DLC02\Plants\FloraDLC01TramaRoot01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

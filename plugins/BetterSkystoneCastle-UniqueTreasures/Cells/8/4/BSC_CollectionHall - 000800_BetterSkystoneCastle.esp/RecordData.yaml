@@ -8,11 +8,11 @@ Flags:
 Lighting:
   AmbientColor: '#004A423A'
   DirectionalColor: '#004D3E37'
-  FogNearColor: '#00595F66'
-  FogFar: 12000
+  FogNearColor: '#000E0D0C'
+  FogNear: 2500
+  FogFar: 9000
   DirectionalFade: 1
-  FogClipDistance: 12000
-  FogPower: 0.7
+  FogPower: 0.8
   AmbientColors:
     DirectionalXPlus: '#004A423A'
     DirectionalXMinus: '#004A423A'
@@ -22,10 +22,10 @@ Lighting:
     DirectionalZMinus: '#003A342E'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00565845'
-  FogMax: 1
-  LightFadeBegin: 5000
-  LightFadeEnd: 5600
+  FogFarColor: '#001E1D1B'
+  FogMax: 0.5
+  LightFadeBegin: 6500
+  LightFadeEnd: 7500
   Inherits:
   - DirectionalColor
   - DirectionalRotation
@@ -60,6 +60,50 @@ Persistent:
   Placement:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 5.1050878
+- MutagenObjectType: PlacedObject
+  FormKey: 000CF3:BetterSkystoneCastle-UniqueTreasures.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SUT_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 000A84:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A7B:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A7B:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A7E:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A75:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A75:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - Plane04
+        - Plane02
+        - Bee01:4
+        - Plane05
+        - Plane01
+        - Bee:2
+        - Plane02
+        - Bee01:4
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 25118.875, 11097.674, 8288
+    Rotation: 0, 0, 1.9634957
 - MutagenObjectType: PlacedObject
   FormKey: 000DFF:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
@@ -1975,50 +2019,6 @@ Persistent:
   Placement:
     Position: 25140.324, 11175.381, 8386.915
     Rotation: 0.20758235, 0.46169117, 2.0124507
-- MutagenObjectType: PlacedObject
-  FormKey: 000CF3:BetterSkystoneCastle-UniqueTreasures.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_SUT_HiddenShapes
-  SkyrimMajorRecordFlags:
-  - 0x400
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_HiddenShapes
-      Properties:
-      - MutagenObjectType: ScriptObjectListProperty
-        Name: Casts
-        Objects:
-        - Name: ''
-          Object: 000A84:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A7B:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A7B:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A7E:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A75:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A75:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
-        - Name: ''
-          Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
-      - MutagenObjectType: ScriptStringListProperty
-        Name: Shapes
-        Data:
-        - Plane04
-        - Plane02
-        - Bee01:4
-        - Plane05
-        - Plane01
-        - Bee:2
-        - Plane02
-        - Bee01:4
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 25118.875, 11097.674, 8288
-    Rotation: 0, 0, 1.9634957
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000B54:BetterSkystoneCastle-UniqueTreasures.esp

@@ -1,0 +1,29 @@
+FormKey: 02418E:BetterSkystoneCastle.esp
+EditorID: BSC_Library_MS05KingOlafBook01Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023E89:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 02418F:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE0:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: King Olaf's Verse
+Model:
+  File: BSC\Books\GlassBasic03a.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

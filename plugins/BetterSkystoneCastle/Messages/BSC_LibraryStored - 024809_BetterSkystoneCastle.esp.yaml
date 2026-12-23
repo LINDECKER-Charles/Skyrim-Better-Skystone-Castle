@@ -1,0 +1,7 @@
+FormKey: 024809:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryStored
+Description:
+  TargetLanguage: English
+  Value: '%.0f on the shelves, %.0f in the cabinets, %.0f stay with me: a quest still needs them.'
+INAM: 0x00000000
+DisplayTime: 2

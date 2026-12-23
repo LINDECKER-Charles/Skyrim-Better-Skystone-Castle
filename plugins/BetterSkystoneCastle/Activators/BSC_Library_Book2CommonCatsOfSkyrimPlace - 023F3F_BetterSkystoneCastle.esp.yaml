@@ -1,0 +1,29 @@
+FormKey: 023F3F:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book2CommonCatsOfSkyrimPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 023F40:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDE:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Cats of Skyrim
+Model:
+  File: BSC\Books\GlassBasic03.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

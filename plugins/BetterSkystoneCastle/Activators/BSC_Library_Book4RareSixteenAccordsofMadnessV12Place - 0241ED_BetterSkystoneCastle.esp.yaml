@@ -1,0 +1,29 @@
+FormKey: 0241ED:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book4RareSixteenAccordsofMadnessV12Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 0241EE:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE2:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: 16 Accords of Madness, v. XII
+Model:
+  File: BSC\Books\GlassBasic06.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,24 @@
+FormKey: 023C21:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlanMenu
+Description:
+  TargetLanguage: English
+  Value: Every bed of this part of the gardens.
+Name:
+  TargetLanguage: English
+  Value: Planting Plan
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Gather the harvest
+- Text:
+    TargetLanguage: English
+    Value: Plant the same crop everywhere
+- Text:
+    TargetLanguage: English
+    Value: Plant the first selection again
+- Text:
+    TargetLanguage: English
+    Value: Leave

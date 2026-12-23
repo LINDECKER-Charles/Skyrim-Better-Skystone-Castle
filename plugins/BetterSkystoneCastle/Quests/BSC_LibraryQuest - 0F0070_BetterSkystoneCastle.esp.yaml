@@ -1,0 +1,14 @@
+FormKey: 0F0070:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Library
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Books of the Great Library
+Flags:
+- StartGameEnabled
+- 0x10
+QuestFormVersion: 0
+NextAliasID: 0

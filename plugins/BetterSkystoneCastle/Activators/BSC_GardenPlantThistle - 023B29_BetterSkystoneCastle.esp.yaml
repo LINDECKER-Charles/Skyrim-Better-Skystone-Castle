@@ -1,0 +1,16 @@
+FormKey: 023B29:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantThistle
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Thistle
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdThistle01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

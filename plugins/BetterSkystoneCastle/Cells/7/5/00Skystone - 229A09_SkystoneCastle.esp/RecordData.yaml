@@ -5705,6 +5705,9 @@ NavigationMeshes:
     - TriangleBeforeDoor: 586
       Unknown: -460622861
       Door: 020412:BetterSkystoneCastle.esp
+    - TriangleBeforeDoor: 693
+      Unknown: -460622861
+      Door: 023969:BetterSkystoneCastle.esp
     NavmeshGridDivisor: 12
     MaxDistanceX: 672.25
     MaxDistanceY: 340.75
@@ -7521,6 +7524,43 @@ Persistent:
     Position: 556, 2204, 2
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
+  FormKey: 023308:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_GalleryStairs_arrival
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 1579, 4541, 292
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 023969:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_GalleryStairsDoorOutside
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: B2AB52:SkystoneCastle.esp
+  TeleportDestination:
+    Door: 023625:BetterSkystoneCastle.esp
+    Position: 24576, 5320, 8194
+  Scale: 1.07
+  NavigationDoorLink:
+    NavMesh: 3C642D:SkystoneCastle.esp
+    TeleportMarkerTriangle: 693
+  Placement:
+    Position: 1580, 4613, 412
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024857:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_WayOutOfCollectionHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 1579, 4541, 292
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
   FormKey: 229AC9:SkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
@@ -7614,6 +7654,25 @@ Persistent:
   MajorFlags:
   - Persistent
   - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: B2ABB0:SkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: B2AB52:SkystoneCastle.esp
+  TeleportDestination:
+    Door: B2AB43:SkystoneCastle.esp
+    Position: 815, 1818, 656
+  Scale: 1.07
+  NavigationDoorLink:
+    NavMesh: 3C642D:SkystoneCastle.esp
+    TeleportMarkerTriangle: 693
+  EnableParent:
+    Reference: 0F0083:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1580, 4613, 412
+    Rotation: 0, 0, 4.712389
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 020008:BetterSkystoneCastle.esp

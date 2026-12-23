@@ -1,0 +1,16 @@
+FormKey: 023B45:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantImpStool
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -14, -13, -8
+  Second: 15, 15, 14
+Name:
+  TargetLanguage: English
+  Value: Imp Stool
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMushroom04.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

@@ -1,0 +1,28 @@
+FormKey: 02433F:BetterSkystoneCastle.esp
+EditorID: BSC_Library_SkillOneHanded1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryBook
+    Properties:
+    - MutagenObjectType: ScriptBoolProperty
+      Name: IsTome
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 023DEC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TomeMenu
+      Object: 023DEB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE4:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Importance of Where
+Model:
+  File: BSC\Books\Basic03a.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

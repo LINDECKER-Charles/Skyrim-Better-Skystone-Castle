@@ -8,11 +8,11 @@ Flags:
 Lighting:
   AmbientColor: '#004A423A'
   DirectionalColor: '#004D3E37'
-  FogNearColor: '#00595F66'
-  FogFar: 12000
+  FogNearColor: '#000E0D0C'
+  FogNear: 2500
+  FogFar: 9000
   DirectionalFade: 1
-  FogClipDistance: 12000
-  FogPower: 0.7
+  FogPower: 0.8
   AmbientColors:
     DirectionalXPlus: '#004A423A'
     DirectionalXMinus: '#004A423A'
@@ -22,10 +22,10 @@ Lighting:
     DirectionalZMinus: '#003A342E'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00565845'
-  FogMax: 1
-  LightFadeBegin: 5000
-  LightFadeEnd: 5600
+  FogFarColor: '#001E1D1B'
+  FogMax: 0.5
+  LightFadeBegin: 6500
+  LightFadeEnd: 7500
   Inherits:
   - DirectionalColor
   - DirectionalRotation
@@ -60,6 +60,239 @@ Persistent:
   Placement:
     Position: 26990.352, 8150, 8192
     Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 000AFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_MCC_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000956:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000956:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008E4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008E4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008E7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008EA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008ED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008F0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008F3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000929:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009BC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 00094A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 00094A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009DA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 00095C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000959:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009D7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000938:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000950:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 000953:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008F9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0008FC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009E6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009AD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+        - Name: ''
+          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - Plane03
+        - :88
+        - :113
+        - :138
+        - :163
+        - soil
+        - :53
+        - :73
+        - :93
+        - :113
+        - :133
+        - soil
+        - Bee:2
+        - INV
+        - Glow1:0
+        - INV
+        - INV
+        - INV
+        - INV
+        - INV
+        - INV
+        - netch_1
+        - Rock03Shine
+        - BeeWings02
+        - :92
+        - :117
+        - :142
+        - :167
+        - soil
+        - BoneMealBowl01:60
+        - :85
+        - :110
+        - soil
+        - Bee:2
+        - soil
+        - soil
+        - Plane03
+        - :88
+        - :113
+        - :138
+        - :163
+        - soil
+        - soil
+        - BeeWings02
+        - :123
+        - :148
+        - BeeIngredientBody01:92
+        - :117
+        - :142
+        - Bee01:4
+        - soil
+        - soil
+        - soil
+        - soil
+        - crystal0101
+        - crystal0103
+        - Bee01:4
+        - soil
+        - Bee:2
+        - soil
+        - BoneMealBowl01:63
+        - :88
+        - :113
+        - :138
+        - :163
+        - soil
+        - :265
+        - :290
+        - :315
+        - :340
+        - :365
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 26990.352, 8150, 8192
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000BCA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 1024
@@ -1245,239 +1478,6 @@ Persistent:
   Placement:
     Position: 26980.43, 8230, 8290.915
     Rotation: 0, 0.50312483, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 000AFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_MCC_HiddenShapes
-  SkyrimMajorRecordFlags:
-  - 0x400
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_HiddenShapes
-      Properties:
-      - MutagenObjectType: ScriptObjectListProperty
-        Name: Casts
-        Objects:
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000956:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000956:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008E4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008E4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008E7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008EA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008ED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008F0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008F3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000929:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009BC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 00094A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 00094A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009DA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 00095C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000959:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009D7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000938:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000950:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 000953:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008F9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0008FC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009E6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009AD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-        - Name: ''
-          Object: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
-      - MutagenObjectType: ScriptStringListProperty
-        Name: Shapes
-        Data:
-        - Plane03
-        - :88
-        - :113
-        - :138
-        - :163
-        - soil
-        - :53
-        - :73
-        - :93
-        - :113
-        - :133
-        - soil
-        - Bee:2
-        - INV
-        - Glow1:0
-        - INV
-        - INV
-        - INV
-        - INV
-        - INV
-        - INV
-        - netch_1
-        - Rock03Shine
-        - BeeWings02
-        - :92
-        - :117
-        - :142
-        - :167
-        - soil
-        - BoneMealBowl01:60
-        - :85
-        - :110
-        - soil
-        - Bee:2
-        - soil
-        - soil
-        - Plane03
-        - :88
-        - :113
-        - :138
-        - :163
-        - soil
-        - soil
-        - BeeWings02
-        - :123
-        - :148
-        - BeeIngredientBody01:92
-        - :117
-        - :142
-        - Bee01:4
-        - soil
-        - soil
-        - soil
-        - soil
-        - crystal0101
-        - crystal0103
-        - Bee01:4
-        - soil
-        - Bee:2
-        - soil
-        - BoneMealBowl01:63
-        - :88
-        - :113
-        - :138
-        - :163
-        - soil
-        - :265
-        - :290
-        - :315
-        - :340
-        - :365
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 26990.352, 8150, 8192
-    Rotation: 0, 0, 1.5707965
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0009F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp

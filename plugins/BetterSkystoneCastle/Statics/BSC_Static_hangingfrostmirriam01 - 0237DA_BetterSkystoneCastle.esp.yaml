@@ -1,0 +1,8 @@
+FormKey: 0237DA:BetterSkystoneCastle.esp
+EditorID: BSC_Static_hangingfrostmirriam01
+ObjectBounds:
+  First: -21, -21, -49
+  Second: 21, 15, 9
+Model:
+  File: plants\hangingfrostmirriam01.nif
+Unused: 0x000000

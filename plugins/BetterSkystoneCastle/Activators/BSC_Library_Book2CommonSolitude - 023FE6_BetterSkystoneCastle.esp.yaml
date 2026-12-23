@@ -1,0 +1,28 @@
+FormKey: 023FE6:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book2CommonSolitude
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryBook
+    Properties:
+    - MutagenObjectType: ScriptBoolProperty
+      Name: IsTome
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 023DEC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TomeMenu
+      Object: 023DEB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDE:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Name:
+  TargetLanguage: English
+  Value: Walking the World, Vol XI
+Model:
+  File: BSC\Books\Large02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

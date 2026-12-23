@@ -1,0 +1,16 @@
+FormKey: 023B41:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantBleedingCrown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -14, -17, -9
+  Second: 15, 16, 26
+Name:
+  TargetLanguage: English
+  Value: Bleeding Crown
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMushroom02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

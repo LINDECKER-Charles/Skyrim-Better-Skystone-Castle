@@ -1,0 +1,29 @@
+FormKey: 0240C6:BetterSkystoneCastle.esp
+EditorID: BSC_Library_DA02BookBoethiahsProvingPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 0240C7:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE0:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Boethiah's Proving
+Model:
+  File: BSC\Books\GlassBoethiah.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

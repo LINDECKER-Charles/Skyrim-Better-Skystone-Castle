@@ -1,0 +1,27 @@
+FormKey: 024808:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryTomesPage
+Description:
+  TargetLanguage: English
+  Value: >-
+    Spell Tomes: Alteration: %.0f of 15
+
+    Spell Tomes: Conjuration: %.0f of 24
+
+    Spell Tomes: Destruction: %.0f of 24
+
+    Spell Tomes: Illusion: %.0f of 15
+
+    Spell Tomes: Restoration: %.0f of 22
+
+
+    Papers in the cabinets: %.0f
+Name:
+  TargetLanguage: English
+  Value: Great Library
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Close

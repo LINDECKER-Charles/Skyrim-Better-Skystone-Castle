@@ -1,0 +1,16 @@
+FormKey: 023B35:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantSpikyGrass
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Grass Pods
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdSpikyGrass01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

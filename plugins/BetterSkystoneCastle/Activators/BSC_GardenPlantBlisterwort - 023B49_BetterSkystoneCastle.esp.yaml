@@ -1,0 +1,16 @@
+FormKey: 023B49:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantBlisterwort
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -16, -17, -12
+  Second: 16, 15, 21
+Name:
+  TargetLanguage: English
+  Value: Blisterwort
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMushroom06.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

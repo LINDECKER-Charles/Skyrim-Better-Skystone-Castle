@@ -1,0 +1,16 @@
+FormKey: 023B51:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantSwampFungalPod
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Swamp Fungal Pods
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdFungalPod01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

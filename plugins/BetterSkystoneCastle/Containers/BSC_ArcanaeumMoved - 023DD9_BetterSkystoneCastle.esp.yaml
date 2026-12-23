@@ -1,0 +1,12 @@
+FormKey: 023DD9:BetterSkystoneCastle.esp
+EditorID: BSC_ArcanaeumMoved
+ObjectBounds:
+  First: -41, -14, 0
+  Second: 41, 18, 201
+Name:
+  TargetLanguage: English
+  Value: From the Former Arcanaeum
+Model:
+  File: Architecture\Winterhold\WinterholdBookCase01.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

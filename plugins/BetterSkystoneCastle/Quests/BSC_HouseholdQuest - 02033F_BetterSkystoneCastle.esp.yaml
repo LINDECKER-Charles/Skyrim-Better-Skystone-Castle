@@ -219,6 +219,7 @@ Aliases:
   ForcedReference: 6D3417:SkystoneCastle.esp
   PackageData:
   - 020E00:BetterSkystoneCastle.esp
+  - 023C2A:BetterSkystoneCastle.esp
   VoiceTypes: Null
 - ID: 10
   Name: StableHand
@@ -352,6 +353,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D7E:BetterSkystoneCastle.esp
   PackageData:
+  - 023327:BetterSkystoneCastle.esp
+  - 023328:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -368,6 +371,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D80:BetterSkystoneCastle.esp
   PackageData:
+  - 023327:BetterSkystoneCastle.esp
+  - 023328:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -384,6 +389,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D82:BetterSkystoneCastle.esp
   PackageData:
+  - 023327:BetterSkystoneCastle.esp
+  - 023328:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -400,6 +407,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D8C:BetterSkystoneCastle.esp
   PackageData:
+  - 023329:BetterSkystoneCastle.esp
+  - 02332A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -416,6 +425,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D8E:BetterSkystoneCastle.esp
   PackageData:
+  - 023329:BetterSkystoneCastle.esp
+  - 02332A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -432,6 +443,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D90:BetterSkystoneCastle.esp
   PackageData:
+  - 023329:BetterSkystoneCastle.esp
+  - 02332A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -448,6 +461,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D98:BetterSkystoneCastle.esp
   PackageData:
+  - 02332B:BetterSkystoneCastle.esp
+  - 02332C:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -464,6 +479,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D9A:BetterSkystoneCastle.esp
   PackageData:
+  - 02332B:BetterSkystoneCastle.esp
+  - 02332C:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -480,6 +497,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020D9C:BetterSkystoneCastle.esp
   PackageData:
+  - 02332B:BetterSkystoneCastle.esp
+  - 02332C:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -496,6 +515,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DA4:BetterSkystoneCastle.esp
   PackageData:
+  - 02332D:BetterSkystoneCastle.esp
+  - 02332E:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -512,6 +533,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DA6:BetterSkystoneCastle.esp
   PackageData:
+  - 02332D:BetterSkystoneCastle.esp
+  - 02332E:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -528,6 +551,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DA8:BetterSkystoneCastle.esp
   PackageData:
+  - 02332D:BetterSkystoneCastle.esp
+  - 02332E:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -544,6 +569,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DB0:BetterSkystoneCastle.esp
   PackageData:
+  - 02332F:BetterSkystoneCastle.esp
+  - 023330:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -560,6 +587,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DB2:BetterSkystoneCastle.esp
   PackageData:
+  - 02332F:BetterSkystoneCastle.esp
+  - 023330:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -576,6 +605,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DB4:BetterSkystoneCastle.esp
   PackageData:
+  - 02332F:BetterSkystoneCastle.esp
+  - 023330:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -592,6 +623,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DBC:BetterSkystoneCastle.esp
   PackageData:
+  - 023331:BetterSkystoneCastle.esp
+  - 023332:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -608,6 +641,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DBE:BetterSkystoneCastle.esp
   PackageData:
+  - 023331:BetterSkystoneCastle.esp
+  - 023332:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -624,6 +659,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DC0:BetterSkystoneCastle.esp
   PackageData:
+  - 023331:BetterSkystoneCastle.esp
+  - 023332:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -640,6 +677,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DC9:BetterSkystoneCastle.esp
   PackageData:
+  - 023333:BetterSkystoneCastle.esp
+  - 023334:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -656,6 +695,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DCB:BetterSkystoneCastle.esp
   PackageData:
+  - 023333:BetterSkystoneCastle.esp
+  - 023334:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -672,6 +713,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DCD:BetterSkystoneCastle.esp
   PackageData:
+  - 023333:BetterSkystoneCastle.esp
+  - 023334:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -688,6 +731,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DD5:BetterSkystoneCastle.esp
   PackageData:
+  - 023335:BetterSkystoneCastle.esp
+  - 023336:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -704,6 +749,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DD7:BetterSkystoneCastle.esp
   PackageData:
+  - 023335:BetterSkystoneCastle.esp
+  - 023336:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -720,6 +767,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DD9:BetterSkystoneCastle.esp
   PackageData:
+  - 023335:BetterSkystoneCastle.esp
+  - 023336:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -736,6 +785,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DE1:BetterSkystoneCastle.esp
   PackageData:
+  - 023337:BetterSkystoneCastle.esp
+  - 023338:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -752,6 +803,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DE3:BetterSkystoneCastle.esp
   PackageData:
+  - 023337:BetterSkystoneCastle.esp
+  - 023338:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -768,6 +821,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DE5:BetterSkystoneCastle.esp
   PackageData:
+  - 023337:BetterSkystoneCastle.esp
+  - 023338:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp
@@ -784,6 +839,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DED:BetterSkystoneCastle.esp
   PackageData:
+  - 023339:BetterSkystoneCastle.esp
+  - 02333A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E15:BetterSkystoneCastle.esp
@@ -800,6 +857,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DEF:BetterSkystoneCastle.esp
   PackageData:
+  - 023339:BetterSkystoneCastle.esp
+  - 02333A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E19:BetterSkystoneCastle.esp
@@ -816,6 +875,8 @@ Aliases:
   - AllowReserved
   ForcedReference: 020DF1:BetterSkystoneCastle.esp
   PackageData:
+  - 023339:BetterSkystoneCastle.esp
+  - 02333A:BetterSkystoneCastle.esp
   - 020E13:BetterSkystoneCastle.esp
   - 020E14:BetterSkystoneCastle.esp
   - 020E1D:BetterSkystoneCastle.esp

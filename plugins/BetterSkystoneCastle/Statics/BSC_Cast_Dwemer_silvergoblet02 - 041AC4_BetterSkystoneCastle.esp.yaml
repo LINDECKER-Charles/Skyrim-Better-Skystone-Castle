@@ -1,0 +1,12 @@
+FormKey: 041AC4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_silvergoblet02
+ObjectBounds:
+  First: -6, -7, 0
+  Second: 7, 7, 19
+Model:
+  File: clutter\silver\silvergoblet02.nif
+  AlternateTextures:
+  - Name: SilverGoblet02:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

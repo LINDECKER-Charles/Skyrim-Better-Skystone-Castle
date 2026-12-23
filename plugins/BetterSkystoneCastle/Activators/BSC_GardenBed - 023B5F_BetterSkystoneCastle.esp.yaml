@@ -1,0 +1,13 @@
+FormKey: 023B5F:BetterSkystoneCastle.esp
+EditorID: BSC_GardenBed
+ObjectBounds:
+  First: -126, -55, -1
+  Second: 126, 55, 47
+Name:
+  TargetLanguage: English
+  Value: Garden Bed
+Model:
+  File: _BYOH\Architecture\BYOHHouse\BYOHBYOHGreenhsPlanter01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

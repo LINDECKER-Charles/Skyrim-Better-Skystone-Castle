@@ -1,0 +1,28 @@
+FormKey: 023EBF:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book2CommonOblivionCrisis
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryBook
+    Properties:
+    - MutagenObjectType: ScriptBoolProperty
+      Name: IsTome
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 023DEC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TomeMenu
+      Object: 023DEB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Oblivion Crisis
+Model:
+  File: BSC\Books\Basic06.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

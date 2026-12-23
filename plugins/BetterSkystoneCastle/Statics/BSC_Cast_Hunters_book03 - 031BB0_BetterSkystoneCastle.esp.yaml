@@ -1,0 +1,36 @@
+FormKey: 031BB0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_book03
+ObjectBounds:
+  First: -10, -13, -3
+  Second: 10, 12, 3
+Model:
+  File: clutter\books\book02\character assets\book03.nif
+  AlternateTextures:
+  - Name: PageText
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Book01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Book01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Book01:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Base Page1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Base Page3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Base Page2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Base Page4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Base Page05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+MaxAngle: 90
+Unused: 0x000000

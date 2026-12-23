@@ -1,0 +1,29 @@
+FormKey: 023F24:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book4RareWaroftheFirstCouncilPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 023F25:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: War of the First Council
+Model:
+  File: BSC\Books\GlassBasic04a.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

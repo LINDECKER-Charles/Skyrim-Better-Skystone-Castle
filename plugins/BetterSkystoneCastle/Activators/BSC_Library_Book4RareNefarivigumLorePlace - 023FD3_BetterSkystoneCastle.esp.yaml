@@ -1,0 +1,29 @@
+FormKey: 023FD3:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book4RareNefarivigumLorePlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 023FD4:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDE:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Treatise on Ayleidic Cities
+Model:
+  File: BSC\Books\GlassBasic03.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

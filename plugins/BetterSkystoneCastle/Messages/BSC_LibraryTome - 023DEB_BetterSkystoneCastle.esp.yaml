@@ -1,0 +1,18 @@
+FormKey: 023DEB:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryTome
+Description:
+  TargetLanguage: English
+  Value: 'Whoever opens a spell tome learns its spell, and the tome is gone: it stays closed on its shelf.'
+Name:
+  TargetLanguage: English
+  Value: Spell Tome
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Take it
+- Text:
+    TargetLanguage: English
+    Value: Leave it

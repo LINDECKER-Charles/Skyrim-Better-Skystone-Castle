@@ -1,0 +1,16 @@
+FormKey: 023B5B:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantAshCreepCluster
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -88, -97, -12
+  Second: 88, 97, 15
+Name:
+  TargetLanguage: English
+  Value: Ash Creep Cluster
+Model:
+  File: DLC02\Plants\FloraDLC2CreepClusterAsh01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

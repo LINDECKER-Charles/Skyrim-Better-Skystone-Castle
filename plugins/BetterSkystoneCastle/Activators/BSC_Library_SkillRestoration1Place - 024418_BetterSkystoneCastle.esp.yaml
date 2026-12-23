@@ -1,0 +1,29 @@
+FormKey: 024418:BetterSkystoneCastle.esp
+EditorID: BSC_Library_SkillRestoration1Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 024419:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE4:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Withershins
+Model:
+  File: BSC\Books\GlassTomeRestoration.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

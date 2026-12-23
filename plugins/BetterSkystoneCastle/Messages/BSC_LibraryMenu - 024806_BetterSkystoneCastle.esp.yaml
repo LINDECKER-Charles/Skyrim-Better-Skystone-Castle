@@ -1,0 +1,34 @@
+FormKey: 024806:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryMenu
+Description:
+  TargetLanguage: English
+  Value: >-
+    %.0f of %.0f titles stand on their shelves.
+
+
+    Leave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.
+Name:
+  TargetLanguage: English
+  Value: Great Library
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place what I carry
+- Text:
+    TargetLanguage: English
+    Value: Bring books, recipes and missing tomes of the crafting wing
+- Text:
+    TargetLanguage: English
+    Value: How many of each
+- Text:
+    TargetLanguage: English
+    Value: Show or hide the missing ones
+- Text:
+    TargetLanguage: English
+    Value: Take every book back
+- Text:
+    TargetLanguage: English
+    Value: Leave

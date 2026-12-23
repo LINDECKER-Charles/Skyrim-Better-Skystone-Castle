@@ -1,0 +1,8 @@
+FormKey: 0237DC:BetterSkystoneCastle.esp
+EditorID: BSC_Static_hanginggarlicbraid01
+ObjectBounds:
+  First: -7, -8, -47
+  Second: 8, 9, 1
+Model:
+  File: plants\hanginggarlicbraid01.nif
+Unused: 0x000000

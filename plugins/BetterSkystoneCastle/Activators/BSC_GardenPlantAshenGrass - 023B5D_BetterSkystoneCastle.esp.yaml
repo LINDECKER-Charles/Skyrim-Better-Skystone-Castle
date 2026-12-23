@@ -1,0 +1,16 @@
+FormKey: 023B5D:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantAshenGrass
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -37, -34, -4
+  Second: 37, 34, 68
+Name:
+  TargetLanguage: English
+  Value: Ashen Grass Pods
+Model:
+  File: DLC02\Plants\FloraSpikyGrassAsh01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

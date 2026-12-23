@@ -1,0 +1,8 @@
+FormKey: 023AAA:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Basket05
+ObjectBounds:
+  First: -26, -25, 0
+  Second: 26, 25, 36
+Model:
+  File: Clutter\Basket05.nif
+Unused: 0x000000

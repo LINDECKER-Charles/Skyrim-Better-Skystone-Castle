@@ -1,0 +1,16 @@
+FormKey: 023B19:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantGourd
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -32, -36, -6
+  Second: 37, 29, 25
+Name:
+  TargetLanguage: English
+  Value: Gourds
+Model:
+  File: _BYOH\Plants\BYOHHouseFloraGourd01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

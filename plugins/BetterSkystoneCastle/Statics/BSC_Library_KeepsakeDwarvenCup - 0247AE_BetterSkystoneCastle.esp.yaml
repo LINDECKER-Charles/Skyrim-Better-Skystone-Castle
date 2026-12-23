@@ -1,0 +1,8 @@
+FormKey: 0247AE:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeDwarvenCup
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 11
+Model:
+  File: BSC\Books\KeepsakeDwarvenCup.nif
+Unused: 0x000000

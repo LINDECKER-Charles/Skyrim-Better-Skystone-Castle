@@ -1,0 +1,16 @@
+FormKey: 023B33:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantCanisRoot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -25, -37, -9
+  Second: 27, 21, 56
+Name:
+  TargetLanguage: English
+  Value: Canis Root
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdCanisRoot01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

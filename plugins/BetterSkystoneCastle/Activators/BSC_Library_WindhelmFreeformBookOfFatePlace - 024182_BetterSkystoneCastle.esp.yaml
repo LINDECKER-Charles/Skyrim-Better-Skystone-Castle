@@ -1,0 +1,29 @@
+FormKey: 024182:BetterSkystoneCastle.esp
+EditorID: BSC_Library_WindhelmFreeformBookOfFatePlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 024183:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE0:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: The Book of Fate
+Model:
+  File: BSC\Books\GlassBasic06.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

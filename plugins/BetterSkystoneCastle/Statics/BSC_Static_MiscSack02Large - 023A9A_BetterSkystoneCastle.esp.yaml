@@ -1,0 +1,8 @@
+FormKey: 023A9A:BetterSkystoneCastle.esp
+EditorID: BSC_Static_MiscSack02Large
+ObjectBounds:
+  First: -9, -16, -27
+  Second: 10, 16, 22
+Model:
+  File: Clutter\Containers\MiscSack02Large.nif
+Unused: 0x000000

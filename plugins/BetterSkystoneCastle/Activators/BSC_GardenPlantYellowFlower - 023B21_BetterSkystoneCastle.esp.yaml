@@ -1,0 +1,16 @@
+FormKey: 023B21:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantYellowFlower
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -93, -90, -4
+  Second: 134, 89, 77
+Name:
+  TargetLanguage: English
+  Value: Yellow Mountain Flowers
+Model:
+  File: DLC01\Plants\DLC01FloraMountainFlower01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

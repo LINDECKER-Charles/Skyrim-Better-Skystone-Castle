@@ -1,0 +1,29 @@
+FormKey: 024358:BetterSkystoneCastle.esp
+EditorID: BSC_Library_SkillTwoHanded1Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 024359:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE4:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Name:
+  TargetLanguage: English
+  Value: Words and Philosophy
+Model:
+  File: BSC\Books\GlassLarge01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

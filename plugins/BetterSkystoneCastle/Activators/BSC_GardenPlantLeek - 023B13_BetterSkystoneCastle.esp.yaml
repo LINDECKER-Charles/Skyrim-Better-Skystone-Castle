@@ -1,0 +1,16 @@
+FormKey: 023B13:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantLeek
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -21, -32, -4
+  Second: 29, 28, 37
+Name:
+  TargetLanguage: English
+  Value: Leeks
+Model:
+  File: _BYOH\Plants\BYOHHouseFloraLeek01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

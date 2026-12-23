@@ -1,0 +1,16 @@
+FormKey: 023B55:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantAshYam
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -42, -68, -20
+  Second: 45, 50, 44
+Name:
+  TargetLanguage: English
+  Value: Ash Yams
+Model:
+  File: DLC02\Plants\FloraDLC2AshYam01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

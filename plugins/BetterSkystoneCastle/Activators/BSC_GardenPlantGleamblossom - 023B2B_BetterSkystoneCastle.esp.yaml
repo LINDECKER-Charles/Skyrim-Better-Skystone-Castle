@@ -1,0 +1,16 @@
+FormKey: 023B2B:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantGleamblossom
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -75, -28, -10
+  Second: 75, 19, 91
+Name:
+  TargetLanguage: English
+  Value: Gleamblossom
+Model:
+  File: DLC01\Plants\DLC01GlowPlant01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

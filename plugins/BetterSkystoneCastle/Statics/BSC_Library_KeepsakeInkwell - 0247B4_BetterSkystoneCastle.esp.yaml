@@ -1,0 +1,8 @@
+FormKey: 0247B4:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeInkwell
+ObjectBounds:
+  First: -4, -4, -1
+  Second: 4, 4, 9
+Model:
+  File: BSC\Books\KeepsakeInkwell.nif
+Unused: 0x000000

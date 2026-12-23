@@ -1,0 +1,12 @@
+FormKey: 0247FE:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Spare
+ObjectBounds:
+  First: -45, -30, 0
+  Second: 45, 30, 100
+Name:
+  TargetLanguage: English
+  Value: Spare Books
+Model:
+  File: BSC\Containers\LibrarySpare.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

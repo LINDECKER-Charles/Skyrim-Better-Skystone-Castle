@@ -1,0 +1,16 @@
+FormKey: 023B25:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantDragonsTongue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Dragon's Tongue
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdDragonTongue01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

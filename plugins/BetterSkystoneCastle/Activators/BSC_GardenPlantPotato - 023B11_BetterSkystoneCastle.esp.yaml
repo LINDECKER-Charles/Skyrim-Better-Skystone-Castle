@@ -1,0 +1,16 @@
+FormKey: 023B11:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantPotato
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -29, -27, -11
+  Second: 31, 25, 62
+Name:
+  TargetLanguage: English
+  Value: Potatoes
+Model:
+  File: _BYOH\Plants\BYOHHouseFloraPotato01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

@@ -1,0 +1,28 @@
+FormKey: 024208:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book02920v7
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryBook
+    Properties:
+    - MutagenObjectType: ScriptBoolProperty
+      Name: IsTome
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 023DEC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TomeMenu
+      Object: 023DEB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE2:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: 2920, Sun's Height, v7
+Model:
+  File: BSC\Books\Basic01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

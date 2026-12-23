@@ -1,0 +1,16 @@
+FormKey: 023B27:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantTundraCotton
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Tundra Cotton
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdCotton01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

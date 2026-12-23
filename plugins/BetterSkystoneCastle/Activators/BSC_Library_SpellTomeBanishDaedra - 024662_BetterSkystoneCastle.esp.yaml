@@ -1,0 +1,29 @@
+FormKey: 024662:BetterSkystoneCastle.esp
+EditorID: BSC_Library_SpellTomeBanishDaedra
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryBook
+    Properties:
+    - MutagenObjectType: ScriptBoolProperty
+      Name: IsTome
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 023DEC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TomeMenu
+      Object: 023DEB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE8:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: 'Spell Tome: Banish Daedra'
+Model:
+  File: BSC\Books\TomeConjuration.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -8,11 +8,11 @@ Flags:
 Lighting:
   AmbientColor: '#004A423A'
   DirectionalColor: '#004D3E37'
-  FogNearColor: '#00595F66'
-  FogFar: 12000
+  FogNearColor: '#000E0D0C'
+  FogNear: 2500
+  FogFar: 9000
   DirectionalFade: 1
-  FogClipDistance: 12000
-  FogPower: 0.7
+  FogPower: 0.8
   AmbientColors:
     DirectionalXPlus: '#004A423A'
     DirectionalXMinus: '#004A423A'
@@ -22,10 +22,10 @@ Lighting:
     DirectionalZMinus: '#003A342E'
     Specular: '#00000000'
     Scale: 1
-  FogFarColor: '#00565845'
-  FogMax: 1
-  LightFadeBegin: 5000
-  LightFadeEnd: 5600
+  FogFarColor: '#001E1D1B'
+  FogMax: 0.5
+  LightFadeBegin: 6500
+  LightFadeEnd: 7500
   Inherits:
   - DirectionalColor
   - DirectionalRotation

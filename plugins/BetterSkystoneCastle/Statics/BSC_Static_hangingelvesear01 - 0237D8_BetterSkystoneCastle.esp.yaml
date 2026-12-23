@@ -1,0 +1,8 @@
+FormKey: 0237D8:BetterSkystoneCastle.esp
+EditorID: BSC_Static_hangingelvesear01
+ObjectBounds:
+  First: -14, -6, -58
+  Second: 14, 17, 16
+Model:
+  File: plants\hangingelvesear01.nif
+Unused: 0x000000

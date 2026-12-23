@@ -1,0 +1,16 @@
+FormKey: 023B3B:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantDeathbell
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Deathbell
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdDeathbell01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

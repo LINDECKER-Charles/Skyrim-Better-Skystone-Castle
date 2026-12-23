@@ -1,0 +1,42 @@
+FormKey: 023C15:BetterSkystoneCastle.esp
+EditorID: BSC_GardenFamilyFlowers
+Description:
+  TargetLanguage: English
+  Value: What should grow here?
+Name:
+  TargetLanguage: English
+  Value: Flowers
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Blue Mountain Flowers
+- Text:
+    TargetLanguage: English
+    Value: Red Mountain Flowers
+- Text:
+    TargetLanguage: English
+    Value: Purple Mountain Flowers
+- Text:
+    TargetLanguage: English
+    Value: Yellow Mountain Flowers
+- Text:
+    TargetLanguage: English
+    Value: Lavender
+- Text:
+    TargetLanguage: English
+    Value: Dragon's Tongue
+- Text:
+    TargetLanguage: English
+    Value: Tundra Cotton
+- Text:
+    TargetLanguage: English
+    Value: Thistle
+- Text:
+    TargetLanguage: English
+    Value: Gleamblossom
+- Text:
+    TargetLanguage: English
+    Value: Back

@@ -1,0 +1,22 @@
+FormKey: 023DCC:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionGreatLibrary
+Description:
+  TargetLanguage: English
+  Value: >-
+    The east alcove of the armory hides another door. Behind it the masons would raise a round hall like those of the College of Winterhold, with two galleries of bookcases, room for every book of Skyrim, and the map of the Skyshards in the middle.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Great Library
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

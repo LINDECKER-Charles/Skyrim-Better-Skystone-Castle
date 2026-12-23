@@ -1,0 +1,16 @@
+FormKey: 023B15:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantCabbage
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -27, -27, -7
+  Second: 25, 27, 17
+Name:
+  TargetLanguage: English
+  Value: Cabbages
+Model:
+  File: _BYOH\Plants\BYOHHouseFloraCabbage01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

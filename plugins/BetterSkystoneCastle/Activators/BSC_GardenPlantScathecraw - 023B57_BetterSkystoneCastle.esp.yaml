@@ -1,0 +1,16 @@
+FormKey: 023B57:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantScathecraw
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -166, -103, -8
+  Second: 196, 118, 112
+Name:
+  TargetLanguage: English
+  Value: Scathecraw
+Model:
+  File: DLC02\Plants\FloraScathecraw01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

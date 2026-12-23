@@ -1,0 +1,12 @@
+FormKey: 041AC9:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_swordfern01
+ObjectBounds:
+  First: -58, -59, -5
+  Second: 64, 60, 71
+Model:
+  File: landscape\plants\swordfern01.nif
+  AlternateTextures:
+  - Name: L2_SwordFern01:0 - L1_SwordFern01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 0247FB:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Maps
+ObjectBounds:
+  First: -45, -30, 0
+  Second: 45, 30, 100
+Name:
+  TargetLanguage: English
+  Value: Treasure Maps
+Model:
+  File: BSC\Containers\LibraryMaps.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

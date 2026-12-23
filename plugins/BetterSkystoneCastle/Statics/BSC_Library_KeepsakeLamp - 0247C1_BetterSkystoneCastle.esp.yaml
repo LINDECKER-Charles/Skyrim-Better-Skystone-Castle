@@ -1,0 +1,8 @@
+FormKey: 0247C1:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeLamp
+ObjectBounds:
+  First: -10, -11, 0
+  Second: 11, 11, 31
+Model:
+  File: BSC\Books\KeepsakeLamp.nif
+Unused: 0x000000

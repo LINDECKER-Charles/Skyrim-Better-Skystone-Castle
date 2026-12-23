@@ -1,0 +1,8 @@
+FormKey: 0247B7:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeGoblet
+ObjectBounds:
+  First: -6, -7, 0
+  Second: 7, 7, 19
+Model:
+  File: BSC\Books\KeepsakeGoblet.nif
+Unused: 0x000000

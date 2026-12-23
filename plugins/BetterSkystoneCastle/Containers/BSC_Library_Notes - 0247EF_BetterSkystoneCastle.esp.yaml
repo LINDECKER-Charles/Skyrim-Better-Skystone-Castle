@@ -1,0 +1,12 @@
+FormKey: 0247EF:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Notes
+ObjectBounds:
+  First: -45, -30, 0
+  Second: 45, 30, 100
+Name:
+  TargetLanguage: English
+  Value: Notes
+Model:
+  File: BSC\Containers\LibraryNotes.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

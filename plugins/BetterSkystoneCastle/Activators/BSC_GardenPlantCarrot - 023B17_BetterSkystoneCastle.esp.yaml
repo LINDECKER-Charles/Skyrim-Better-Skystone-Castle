@@ -1,0 +1,16 @@
+FormKey: 023B17:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantCarrot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -14, -14, -8
+  Second: 16, 14, 25
+Name:
+  TargetLanguage: English
+  Value: Carrots
+Model:
+  File: _BYOH\Plants\BYOHHouseFloraCarrots01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

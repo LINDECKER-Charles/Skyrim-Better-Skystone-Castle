@@ -1,0 +1,16 @@
+FormKey: 023B47:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantNamirasRot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -16, -17, -11
+  Second: 17, 15, 21
+Name:
+  TargetLanguage: English
+  Value: Namira's Rot
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMushroom05.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

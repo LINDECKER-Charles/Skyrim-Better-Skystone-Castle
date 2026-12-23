@@ -1,0 +1,29 @@
+FormKey: 02426D:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book3ValuableCharwichKoniingeLettersBookIIPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 02426E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE2:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: Charwich-Koniinge, v2
+Model:
+  File: BSC\Books\GlassBasic05.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

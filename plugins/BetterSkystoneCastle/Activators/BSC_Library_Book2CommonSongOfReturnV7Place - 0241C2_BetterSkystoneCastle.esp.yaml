@@ -1,0 +1,29 @@
+FormKey: 0241C2:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Book2CommonSongOfReturnV7Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 0241C3:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE0:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Name:
+  TargetLanguage: English
+  Value: Songs of the Return, Vol 7
+Model:
+  File: BSC\Books\GlassLarge02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

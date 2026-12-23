@@ -1,0 +1,12 @@
+FormKey: 023DDB:BetterSkystoneCastle.esp
+EditorID: BSC_Library_VaultBase
+ObjectBounds:
+  First: -10, -12, 0
+  Second: 10, 12, 4
+Name:
+  TargetLanguage: English
+  Value: Books of the Great Library
+Model:
+  File: BSC\Containers\LibraryVault.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

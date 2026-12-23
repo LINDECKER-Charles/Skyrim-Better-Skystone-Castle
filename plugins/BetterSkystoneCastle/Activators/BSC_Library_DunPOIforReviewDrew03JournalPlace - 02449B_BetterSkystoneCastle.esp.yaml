@@ -1,0 +1,29 @@
+FormKey: 02449B:BetterSkystoneCastle.esp
+EditorID: BSC_Library_DunPOIforReviewDrew03JournalPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 02449C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE6:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 9, 2
+Name:
+  TargetLanguage: English
+  Value: Decree of Monument
+Model:
+  File: BSC\Books\GlassJournal01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

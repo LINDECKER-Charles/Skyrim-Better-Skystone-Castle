@@ -1,0 +1,16 @@
+FormKey: 023B2D:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantSnowberry
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Snowberries
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdSnowberry01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

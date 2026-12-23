@@ -1,0 +1,22 @@
+FormKey: 023B82:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionMeadowGarden
+Description:
+  TargetLanguage: English
+  Value: >-
+    The east side of the terraced gardens is still a building site. Nine more beds would fit there, for berries and flowers of the meadows.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Meadow Garden
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

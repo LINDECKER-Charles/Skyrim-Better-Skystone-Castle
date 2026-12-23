@@ -1,0 +1,12 @@
+FormKey: 023C10:BetterSkystoneCastle.esp
+EditorID: BSC_HarvestStore
+ObjectBounds:
+  First: -66, -47, 0
+  Second: 61, 34, 62
+Name:
+  TargetLanguage: English
+  Value: Harvest Store
+Model:
+  File: BSC\Containers\FoodRaw.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

@@ -1,0 +1,29 @@
+FormKey: 023E6F:BetterSkystoneCastle.esp
+EditorID: BSC_Library_DLC2Book4RareGuardianAndTheTraitorPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 023E70:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DDC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Name:
+  TargetLanguage: English
+  Value: The Guardian and the Traitor
+Model:
+  File: BSC\Books\GlassLarge02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

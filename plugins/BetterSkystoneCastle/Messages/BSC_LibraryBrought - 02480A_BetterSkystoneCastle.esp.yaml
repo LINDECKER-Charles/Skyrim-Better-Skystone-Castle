@@ -1,0 +1,11 @@
+FormKey: 02480A:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryBrought
+Description:
+  TargetLanguage: English
+  Value: >-
+    From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.
+
+
+    The spell tomes that the library has already stay in their bookcases, over there.
+INAM: 0x00000000
+DisplayTime: 2

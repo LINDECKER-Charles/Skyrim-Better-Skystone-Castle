@@ -1,0 +1,8 @@
+FormKey: 0247B0:BetterSkystoneCastle.esp
+EditorID: BSC_Library_KeepsakeCandlestick
+ObjectBounds:
+  First: -11, -10, 0
+  Second: 11, 10, 31
+Model:
+  File: BSC\Books\KeepsakeCandlestick.nif
+Unused: 0x000000

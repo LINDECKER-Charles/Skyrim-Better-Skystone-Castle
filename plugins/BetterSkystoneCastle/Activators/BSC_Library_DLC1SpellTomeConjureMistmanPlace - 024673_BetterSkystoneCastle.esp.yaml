@@ -1,0 +1,29 @@
+FormKey: 024673:BetterSkystoneCastle.esp
+EditorID: BSC_Library_DLC1SpellTomeConjureMistmanPlace
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 024610:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 024674:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE8:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Name:
+  TargetLanguage: English
+  Value: 'Spell Tome: Conjure Mistman'
+Model:
+  File: BSC\Books\GlassTomeConjuration.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,22 @@
+FormKey: 023BFA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionMushroomGrotto
+Description:
+  TargetLanguage: English
+  Value: >-
+    The gardens end in a grotto where giant mushrooms glow. Ten beds would stand in the damp and the dark, for everything that hates the sun.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Mushroom Grotto
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

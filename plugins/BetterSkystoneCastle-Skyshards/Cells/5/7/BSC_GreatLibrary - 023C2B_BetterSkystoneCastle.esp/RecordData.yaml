@@ -1,0 +1,3282 @@
+FormKey: 023C2B:BetterSkystoneCastle.esp
+EditorID: BSC_GreatLibrary
+Name:
+  TargetLanguage: English
+  Value: Great Library
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#006C5E4C'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#000E0D0B'
+  FogNear: 1500
+  FogFar: 6500
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#00716350'
+    DirectionalXMinus: '#00665948'
+    DirectionalYPlus: '#00716350'
+    DirectionalYMinus: '#00665948'
+    DirectionalZPlus: '#0052473A'
+    DirectionalZMinus: '#007A6B57'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#001E1C19'
+  FogMax: 0.5
+  LightFadeBegin: 5000
+  LightFadeEnd: 6500
+LightingTemplate: 0A1196:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+ImageSpace: 059B60:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC8:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SKY_MapStand
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyshardMap
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AbsorbedShards
+        Object: 00080A:Skyshards.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Lights
+        Object: 000805:BetterSkystoneCastle-Skyshards.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ProgressMessage
+        Object: 000806:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shards
+        Object: 000804:BetterSkystoneCastle-Skyshards.esp
+  Base: 0008DE:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8014, 7956, -48
+    Rotation: 0, 0, 0.34906584
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownFalkreath
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 5
+        - 6
+        - 26
+        - 27
+        - 48
+        - 49
+        - 50
+        - 70
+        - 71
+        - 91
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED2:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7167.07, 7779.23, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECA:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownTheReach
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 7
+        - 8
+        - 9
+        - 28
+        - 29
+        - 30
+        - 64
+        - 65
+        - 66
+        - 78
+        - 79
+        - 80
+        - 99
+        - 100
+        - 101
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED3:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7098, 8192, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownHaafingar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 18
+        - 22
+        - 39
+        - 62
+        - 63
+        - 72
+        - 73
+        - 92
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED4:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7244.57, 8739, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECC:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownHjaalmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 15
+        - 16
+        - 17
+        - 37
+        - 38
+        - 60
+        - 61
+        - 74
+        - 75
+        - 93
+        - 94
+        - 95
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED5:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7645, 9139.43, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownWhiterun
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 23
+        - 24
+        - 25
+        - 43
+        - 44
+        - 45
+        - 46
+        - 47
+        - 84
+        - 85
+        - 86
+        - 105
+        - 106
+        - 107
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED6:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8192, 9286, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECE:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownThePale
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 13
+        - 14
+        - 35
+        - 36
+        - 58
+        - 59
+        - 76
+        - 77
+        - 97
+        - 98
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED7:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8739, 9139.43, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ECF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownWinterhold
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 12
+        - 33
+        - 34
+        - 56
+        - 57
+        - 87
+        - 88
+        - 96
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED8:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9139.43, 8739, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED0:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownEastmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 0
+        - 10
+        - 11
+        - 31
+        - 32
+        - 54
+        - 55
+        - 67
+        - 68
+        - 69
+        - 89
+        - 90
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000ED9:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9286, 8192, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_KnownTheRift
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SkyZone
+      Properties:
+      - MutagenObjectType: ScriptIntListProperty
+        Name: Members
+        Data:
+        - 19
+        - 20
+        - 21
+        - 40
+        - 41
+        - 42
+        - 51
+        - 52
+        - 53
+        - 81
+        - 82
+        - 83
+        - 102
+        - 103
+        - 104
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WholeMarker
+        Object: 000EDA:BetterSkystoneCastle-Skyshards.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9061.93, 7510.77, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED2:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeFalkreath
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7167.07, 7779.23, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeTheReach
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7098, 8192, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED4:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeHaafingar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7244.57, 8739, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeHjaalmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 7645, 9139.43, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED6:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeWhiterun
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8192, 9286, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeThePale
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 8739, 9139.43, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED8:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeWinterhold
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9139.43, 8739, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000ED9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeEastmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9286, 8192, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000EDA:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_WholeTheRift
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 9061.93, 7510.77, 254
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE0:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE1:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8248.02, 8164.11, 12.65
+    Rotation: 0, 0, 5.5518923
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE2:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8190.9, 8166.79, 12.65
+    Rotation: 0, 0, 1.5341444
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE2:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE3:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8149.37, 8175.9, 12.65
+    Rotation: 0, 0, 3.933972
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE4:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8192.78, 8190.42, 12.65
+    Rotation: 0, 0, 0.05061455
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE4:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE5:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8181.32, 8150.02, 12.65
+    Rotation: 0, 0, 2.450442
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE6:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8163.35, 8132.93, 12.65
+    Rotation: 0, 0, 4.4191737
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE6:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE7:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8177.09, 8113.33, 12.65
+    Rotation: 0, 0, 0.5358161
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE8:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8070.17, 8203.21, 12.65
+    Rotation: 0, 0, 3.234095
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE8:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BE9:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8095.24, 8179.79, 12.65
+    Rotation: 0, 0, 5.6339226
+- MutagenObjectType: PlacedObject
+  FormKey: 000EE9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BEA:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8077.45, 8229.81, 12.65
+    Rotation: 0, 0, 1.7505653
+- MutagenObjectType: PlacedObject
+  FormKey: 000EEA:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BEB:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8285.03, 8198.74, 12.65
+    Rotation: 0, 0, 0.7522369
+- MutagenObjectType: PlacedObject
+  FormKey: 000EEB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BEC:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8315.02, 8179.43, 12.65
+    Rotation: 0, 0, 3.1520648
+- MutagenObjectType: PlacedObject
+  FormKey: 000EEC:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BED:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8247.71, 8273.93, 12.65
+    Rotation: 0, 0, 2.8832839
+- MutagenObjectType: PlacedObject
+  FormKey: 000EED:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BEE:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8205.39, 8243.1, 12.65
+    Rotation: 0, 0, 4.017748
+- MutagenObjectType: PlacedObject
+  FormKey: 000EEE:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BEF:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8229.95, 8220.36, 12.65
+    Rotation: 0, 0, 0.13439035
+- MutagenObjectType: PlacedObject
+  FormKey: 000EEF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF0:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8144.29, 8222.91, 12.65
+    Rotation: 0, 0, 0.35081118
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF0:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF1:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8153.56, 8246.12, 12.65
+    Rotation: 0, 0, 2.750639
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF2:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8116.13, 8238.94, 12.65
+    Rotation: 0, 0, 5.150467
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF2:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF3:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8076.54, 8270.59, 12.65
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift01
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF4:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8276.44, 8126.1, 12.65
+    Rotation: 0, 0, 3.2847097
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF4:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF5:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8327.98, 8103.43, 12.65
+    Rotation: 0, 0, 5.6862826
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF5:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF6:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8327.48, 8137.94, 12.65
+    Rotation: 0, 0, 1.8029251
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF6:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF7:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8133.83, 8279.19, 12.65
+    Rotation: 0, 0, 2.3998277
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF7:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF8:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8216.25, 8172.47, 12.65
+    Rotation: 0, 0, 4.8520155
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF8:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BF9:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8160.15, 8193.17, 12.65
+    Rotation: 0, 0, 0.96865773
+- MutagenObjectType: PlacedObject
+  FormKey: 000EF9:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFA:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8137.23, 8168.71, 12.65
+    Rotation: 0, 0, 3.3684855
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFA:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFB:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8205.79, 8127.33, 12.65
+    Rotation: 0, 0, 2.9356437
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFC:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8133.9, 8137.14, 12.65
+    Rotation: 0, 0, 5.3354716
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFC:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFD:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8131.11, 8159.58, 12.65
+    Rotation: 0, 0, 4.150393
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFD:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFE:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8050.96, 8177.26, 12.65
+    Rotation: 0, 0, 0.26703537
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFE:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000BFF:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8100.07, 8220.47, 12.65
+    Rotation: 0, 0, 2.6668632
+- MutagenObjectType: PlacedObject
+  FormKey: 000EFF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C00:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8319.29, 8241.66, 12.65
+    Rotation: 0, 0, 1.6685348
+- MutagenObjectType: PlacedObject
+  FormKey: 000F00:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C01:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8326.48, 8162.24, 12.65
+    Rotation: 0, 0, 4.0683627
+- MutagenObjectType: PlacedObject
+  FormKey: 000F01:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold02
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C02:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8267.02, 8251.64, 12.65
+    Rotation: 0, 0, 5.283112
+- MutagenObjectType: PlacedObject
+  FormKey: 000F02:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C03:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8275.87, 8230.78, 12.65
+    Rotation: 0, 0, 1.4014994
+- MutagenObjectType: PlacedObject
+  FormKey: 000F03:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C04:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8178.67, 8262.27, 12.65
+    Rotation: 0, 0, 2.534218
+- MutagenObjectType: PlacedObject
+  FormKey: 000F04:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C05:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8239.32, 8199.72, 12.65
+    Rotation: 0, 0, 4.934046
+- MutagenObjectType: PlacedObject
+  FormKey: 000F05:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C06:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8185.85, 8240.84, 12.65
+    Rotation: 0, 0, 1.267109
+- MutagenObjectType: PlacedObject
+  FormKey: 000F06:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C07:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8145.24, 8264.43, 12.65
+    Rotation: 0, 0, 3.6669369
+- MutagenObjectType: PlacedObject
+  FormKey: 000F07:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar03
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C08:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8091.29, 8261.55, 12.65
+    Rotation: 0, 0, 4.7996554
+- MutagenObjectType: PlacedObject
+  FormKey: 000F08:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C09:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8263, 8111.98, 12.65
+    Rotation: 0, 0, 4.202753
+- MutagenObjectType: PlacedObject
+  FormKey: 000F09:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0A:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8264.25, 8144.89, 12.65
+    Rotation: 0, 0, 0.31939524
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0A:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0B:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8312.93, 8124.72, 12.65
+    Rotation: 0, 0, 2.719223
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0C:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8215.22, 8197.12, 12.65
+    Rotation: 0, 0, 5.768313
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0C:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0D:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8125.51, 8196.07, 12.65
+    Rotation: 0, 0, 1.8849555
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0E:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8229.41, 8147.34, 12.65
+    Rotation: 0, 0, 4.2847834
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0E:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0F:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8120.65, 8175.74, 12.65
+    Rotation: 0, 0, 0.40142572
+- MutagenObjectType: PlacedObject
+  FormKey: 000F0F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C10:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8228.78, 8177.61, 12.65
+    Rotation: 0, 0, 2.8012533
+- MutagenObjectType: PlacedObject
+  FormKey: 000F10:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C11:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8211.72, 8109.2, 12.65
+    Rotation: 0, 0, 1.4521139
+- MutagenObjectType: PlacedObject
+  FormKey: 000F11:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C12:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8184.14, 8132.44, 12.65
+    Rotation: 0, 0, 3.8519416
+- MutagenObjectType: PlacedObject
+  FormKey: 000F12:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C13:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8148.09, 8147.23, 12.65
+    Rotation: 0, 0, 6.2517695
+- MutagenObjectType: PlacedObject
+  FormKey: 000F13:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C14:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8310.56, 8141.05, 12.65
+    Rotation: 0, 0, 5.1190505
+- MutagenObjectType: PlacedObject
+  FormKey: 000F14:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C15:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8283.14, 8106.5, 12.65
+    Rotation: 0, 0, 1.2356931
+- MutagenObjectType: PlacedObject
+  FormKey: 000F15:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C16:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8243.25, 8124.16, 12.65
+    Rotation: 0, 0, 3.635521
+- MutagenObjectType: PlacedObject
+  FormKey: 000F16:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C17:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8286.04, 8211.76, 12.65
+    Rotation: 0, 0, 0.1850049
+- MutagenObjectType: PlacedObject
+  FormKey: 000F17:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C18:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8306.31, 8216.54, 12.65
+    Rotation: 0, 0, 2.5848327
+- MutagenObjectType: PlacedObject
+  FormKey: 000F18:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C19:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8232.02, 8255.7, 12.65
+    Rotation: 0, 0, 3.8013272
+- MutagenObjectType: PlacedObject
+  FormKey: 000F19:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1A:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8304.79, 8273.5, 12.65
+    Rotation: 0, 0, 6.2011547
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1A:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1B:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8202.97, 8262.4, 12.65
+    Rotation: 0, 0, 1.0506883
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1C:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8248.36, 8229.29, 12.65
+    Rotation: 0, 0, 3.4505157
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1C:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1D:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8162.2, 8212.61, 12.65
+    Rotation: 0, 0, 6.0667644
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1E:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8124.38, 8226.69, 12.65
+    Rotation: 0, 0, 2.1834068
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1E:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar04
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C1F:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8118.46, 8288.78, 12.65
+    Rotation: 0, 0, 0.91629785
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar05
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C20:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8073.22, 8255.86, 12.65
+    Rotation: 0, 0, 3.3161256
+- MutagenObjectType: PlacedObject
+  FormKey: 000F20:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C21:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8057.95, 8223.57, 12.65
+    Rotation: 0, 0, 5.068436
+- MutagenObjectType: PlacedObject
+  FormKey: 000F21:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C22:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8079.45, 8171.67, 12.65
+    Rotation: 0, 0, 1.1850786
+- MutagenObjectType: PlacedObject
+  FormKey: 000F22:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C23:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8052.38, 8205.97, 12.65
+    Rotation: 0, 0, 3.584906
+- MutagenObjectType: PlacedObject
+  FormKey: 000F23:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C24:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8283.35, 8160.76, 12.65
+    Rotation: 0, 0, 4.9846606
+- MutagenObjectType: PlacedObject
+  FormKey: 000F24:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C25:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8265.45, 8183.92, 12.65
+    Rotation: 0, 0, 1.1013027
+- MutagenObjectType: PlacedObject
+  FormKey: 000F25:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C26:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8312.04, 8193.02, 12.65
+    Rotation: 0, 0, 3.5011306
+- MutagenObjectType: PlacedObject
+  FormKey: 000F26:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C27:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8176.07, 8122.26, 12.65
+    Rotation: 0, 0, 2.3684118
+- MutagenObjectType: PlacedObject
+  FormKey: 000F27:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C28:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8166.27, 8143.82, 12.65
+    Rotation: 0, 0, 4.7682395
+- MutagenObjectType: PlacedObject
+  FormKey: 000F28:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C29:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8135.06, 8295.42, 12.61
+    Rotation: 0, 0, 5.7159534
+- MutagenObjectType: PlacedObject
+  FormKey: 000F29:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2A:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8099.62, 8279.66, 12.65
+    Rotation: 0, 0, 1.8325957
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2A:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2B:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8160.21, 8232.66, 12.65
+    Rotation: 0, 0, 4.583235
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2C:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8162.93, 8259.08, 12.65
+    Rotation: 0, 0, 0.699877
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2C:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2D:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8203.66, 8226.91, 12.65
+    Rotation: 0, 0, 5.8503437
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2E:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8210.61, 8212.43, 12.65
+    Rotation: 0, 0, 1.966986
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2E:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C2F:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8094.58, 8210.95, 12.65
+    Rotation: 0, 0, 5.984734
+- MutagenObjectType: PlacedObject
+  FormKey: 000F2F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C30:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8064.7, 8189.32, 12.65
+    Rotation: 0, 0, 2.1013765
+- MutagenObjectType: PlacedObject
+  FormKey: 000F30:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C31:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8115.79, 8159.76, 12.65
+    Rotation: 0, 0, 4.501204
+- MutagenObjectType: PlacedObject
+  FormKey: 000F31:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C32:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8295.88, 8130.79, 12.65
+    Rotation: 0, 0, 6.0353484
+- MutagenObjectType: PlacedObject
+  FormKey: 000F32:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C33:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8311.12, 8095.42, 12.65
+    Rotation: 0, 0, 2.151991
+- MutagenObjectType: PlacedObject
+  FormKey: 000F33:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C34:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8294.08, 8146.1, 12.65
+    Rotation: 0, 0, 4.5518184
+- MutagenObjectType: PlacedObject
+  FormKey: 000F34:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C35:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8104.53, 8198.37, 12.65
+    Rotation: 0, 0, 5.2010813
+- MutagenObjectType: PlacedObject
+  FormKey: 000F35:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C36:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8203.97, 8149.02, 12.65
+    Rotation: 0, 0, 1.3177236
+- MutagenObjectType: PlacedObject
+  FormKey: 000F36:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C37:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8114.39, 8202.44, 12.65
+    Rotation: 0, 0, 3.7175512
+- MutagenObjectType: PlacedObject
+  FormKey: 000F37:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold06
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C38:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8299.26, 8248.05, 12.65
+    Rotation: 0, 0, 2.3177972
+- MutagenObjectType: PlacedObject
+  FormKey: 000F38:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold07
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C39:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8248.67, 8246.87, 12.65
+    Rotation: 0, 0, 4.7176247
+- MutagenObjectType: PlacedObject
+  FormKey: 000F39:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3A:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8320.9, 8231.1, 12.65
+    Rotation: 0, 0, 5.900958
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3A:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitEastmarch12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3B:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8291.3, 8177.1, 12.65
+    Rotation: 0, 0, 2.0193458
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitFalkreath10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3C:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8149.67, 8123.07, 12.65
+    Rotation: 0, 0, 0.8848819
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3C:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHaafingar08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3D:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8113.92, 8269.65, 12.65
+    Rotation: 0, 0, 4.234169
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3D:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3E:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8134.04, 8214.56, 12.65
+    Rotation: 0, 0, 3.0997047
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3E:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch11
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C3F:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8128.81, 8250.84, 12.65
+    Rotation: 0, 0, 5.4995327
+- MutagenObjectType: PlacedObject
+  FormKey: 000F3F:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitHjaalmarch12
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C40:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8175.48, 8223.29, 12.65
+    Rotation: 0, 0, 1.6179202
+- MutagenObjectType: PlacedObject
+  FormKey: 000F40:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWinterhold08
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C41:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8280.15, 8268.84, 12.65
+    Rotation: 0, 0, 0.8342674
+- MutagenObjectType: PlacedObject
+  FormKey: 000F41:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale09
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C42:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8249.62, 8214.41, 12.65
+    Rotation: 0, 0, 4.3668137
+- MutagenObjectType: PlacedObject
+  FormKey: 000F42:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitThePale10
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8199.76, 8212.09, 12.65
+    Rotation: 0, 0, 0.48345622
+- MutagenObjectType: PlacedObject
+  FormKey: 000F43:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C44:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8078.81, 8213.28, 12.65
+    Rotation: 0, 0, 0.61784655
+- MutagenObjectType: PlacedObject
+  FormKey: 000F44:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C45:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8101.87, 8172.69, 12.65
+    Rotation: 0, 0, 3.0176742
+- MutagenObjectType: PlacedObject
+  FormKey: 000F45:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheReach15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C46:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8086.02, 8195.08, 12.65
+    Rotation: 0, 0, 5.417502
+- MutagenObjectType: PlacedObject
+  FormKey: 000F46:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift13
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C47:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8298.36, 8114.08, 12.65
+    Rotation: 0, 0, 0.6684611
+- MutagenObjectType: PlacedObject
+  FormKey: 000F47:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift14
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C48:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8340.22, 8109.14, 13.11
+    Rotation: 0, 0, 3.0682888
+- MutagenObjectType: PlacedObject
+  FormKey: 000F48:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitTheRift15
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C49:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8314.93, 8134.35, 12.65
+    Rotation: 0, 0, 5.4698615
+- MutagenObjectType: PlacedObject
+  FormKey: 000F49:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun16
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C4A:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8206.88, 8183.47, 12.65
+    Rotation: 0, 0, 6.117379
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4A:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun17
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C4B:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8139.81, 8195.88, 12.65
+    Rotation: 0, 0, 2.235767
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4B:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_LitWhiterun18
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C4C:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.13
+  Placement:
+    Position: 8178.8, 8203.67, 12.65
+    Rotation: 0, 0, 4.6355944
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000F50:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch03Ref
+  Base: 000E30:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE0:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8248.02, 8164.11, 12.65
+    Rotation: 0, 0, 5.5518923
+- MutagenObjectType: PlacedObject
+  FormKey: 000F51:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun01Ref
+  Base: 000E31:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE1:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8190.9, 8166.79, 12.65
+    Rotation: 0, 0, 1.5341444
+- MutagenObjectType: PlacedObject
+  FormKey: 000F52:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun02Ref
+  Base: 000E32:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE2:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8149.37, 8175.9, 12.65
+    Rotation: 0, 0, 3.933972
+- MutagenObjectType: PlacedObject
+  FormKey: 000F53:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun03Ref
+  Base: 000E33:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE3:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8192.78, 8190.42, 12.65
+    Rotation: 0, 0, 0.05061455
+- MutagenObjectType: PlacedObject
+  FormKey: 000F54:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun04Ref
+  Base: 000E34:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE4:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8181.32, 8150.02, 12.65
+    Rotation: 0, 0, 2.450442
+- MutagenObjectType: PlacedObject
+  FormKey: 000F55:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath01Ref
+  Base: 000E35:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE5:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8163.35, 8132.93, 12.65
+    Rotation: 0, 0, 4.4191737
+- MutagenObjectType: PlacedObject
+  FormKey: 000F56:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath02Ref
+  Base: 000E36:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE6:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8177.09, 8113.33, 12.65
+    Rotation: 0, 0, 0.5358161
+- MutagenObjectType: PlacedObject
+  FormKey: 000F57:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach01Ref
+  Base: 000E37:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE7:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8070.17, 8203.21, 12.65
+    Rotation: 0, 0, 3.234095
+- MutagenObjectType: PlacedObject
+  FormKey: 000F58:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach02Ref
+  Base: 000E38:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE8:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8095.24, 8179.79, 12.65
+    Rotation: 0, 0, 5.6339226
+- MutagenObjectType: PlacedObject
+  FormKey: 000F59:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach03Ref
+  Base: 000E39:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EE9:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8077.45, 8229.81, 12.65
+    Rotation: 0, 0, 1.7505653
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5A:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch01Ref
+  Base: 000E3A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EEA:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8285.03, 8198.74, 12.65
+    Rotation: 0, 0, 0.7522369
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5B:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch02Ref
+  Base: 000E3B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EEB:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8315.02, 8179.43, 12.65
+    Rotation: 0, 0, 3.1520648
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5C:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold01Ref
+  Base: 000E3C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EEC:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8247.71, 8273.93, 12.65
+    Rotation: 0, 0, 2.8832839
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5D:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale01Ref
+  Base: 000E3D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EED:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8205.39, 8243.1, 12.65
+    Rotation: 0, 0, 4.017748
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5E:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale02Ref
+  Base: 000E3E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EEE:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8229.95, 8220.36, 12.65
+    Rotation: 0, 0, 0.13439035
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5F:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch01Ref
+  Base: 000E3F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EEF:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8144.29, 8222.91, 12.65
+    Rotation: 0, 0, 0.35081118
+- MutagenObjectType: PlacedObject
+  FormKey: 000F60:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch02Ref
+  Base: 000E40:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF0:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8153.56, 8246.12, 12.65
+    Rotation: 0, 0, 2.750639
+- MutagenObjectType: PlacedObject
+  FormKey: 000F61:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch03Ref
+  Base: 000E41:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF1:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8116.13, 8238.94, 12.65
+    Rotation: 0, 0, 5.150467
+- MutagenObjectType: PlacedObject
+  FormKey: 000F62:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar01Ref
+  Base: 000E42:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF2:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8076.54, 8270.59, 12.65
+- MutagenObjectType: PlacedObject
+  FormKey: 000F63:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift01Ref
+  Base: 000E43:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF3:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8276.44, 8126.1, 12.65
+    Rotation: 0, 0, 3.2847097
+- MutagenObjectType: PlacedObject
+  FormKey: 000F64:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift02Ref
+  Base: 000E44:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF4:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8327.98, 8103.43, 12.65
+    Rotation: 0, 0, 5.6862826
+- MutagenObjectType: PlacedObject
+  FormKey: 000F65:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift03Ref
+  Base: 000E45:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF5:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8327.48, 8137.94, 12.65
+    Rotation: 0, 0, 1.8029251
+- MutagenObjectType: PlacedObject
+  FormKey: 000F66:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar02Ref
+  Base: 000E46:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF6:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8133.83, 8279.19, 12.65
+    Rotation: 0, 0, 2.3998277
+- MutagenObjectType: PlacedObject
+  FormKey: 000F67:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun05Ref
+  Base: 000E47:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF7:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8216.25, 8172.47, 12.65
+    Rotation: 0, 0, 4.8520155
+- MutagenObjectType: PlacedObject
+  FormKey: 000F68:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun06Ref
+  Base: 000E48:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF8:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8160.15, 8193.17, 12.65
+    Rotation: 0, 0, 0.96865773
+- MutagenObjectType: PlacedObject
+  FormKey: 000F69:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun07Ref
+  Base: 000E49:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EF9:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8137.23, 8168.71, 12.65
+    Rotation: 0, 0, 3.3684855
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6A:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath03Ref
+  Base: 000E4A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFA:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8205.79, 8127.33, 12.65
+    Rotation: 0, 0, 2.9356437
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6B:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath04Ref
+  Base: 000E4B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFB:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8133.9, 8137.14, 12.65
+    Rotation: 0, 0, 5.3354716
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6C:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach04Ref
+  Base: 000E4C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFC:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8131.11, 8159.58, 12.65
+    Rotation: 0, 0, 4.150393
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6D:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach05Ref
+  Base: 000E4D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFD:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8050.96, 8177.26, 12.65
+    Rotation: 0, 0, 0.26703537
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6E:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach06Ref
+  Base: 000E4E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFE:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8100.07, 8220.47, 12.65
+    Rotation: 0, 0, 2.6668632
+- MutagenObjectType: PlacedObject
+  FormKey: 000F6F:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch04Ref
+  Base: 000E4F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000EFF:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8319.29, 8241.66, 12.65
+    Rotation: 0, 0, 1.6685348
+- MutagenObjectType: PlacedObject
+  FormKey: 000F70:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch05Ref
+  Base: 000E50:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F00:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8326.48, 8162.24, 12.65
+    Rotation: 0, 0, 4.0683627
+- MutagenObjectType: PlacedObject
+  FormKey: 000F71:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold02Ref
+  Base: 000E51:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F01:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8267.02, 8251.64, 12.65
+    Rotation: 0, 0, 5.283112
+- MutagenObjectType: PlacedObject
+  FormKey: 000F72:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold03Ref
+  Base: 000E52:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F02:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8275.87, 8230.78, 12.65
+    Rotation: 0, 0, 1.4014994
+- MutagenObjectType: PlacedObject
+  FormKey: 000F73:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale03Ref
+  Base: 000E53:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F03:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8178.67, 8262.27, 12.65
+    Rotation: 0, 0, 2.534218
+- MutagenObjectType: PlacedObject
+  FormKey: 000F74:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale04Ref
+  Base: 000E54:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F04:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8239.32, 8199.72, 12.65
+    Rotation: 0, 0, 4.934046
+- MutagenObjectType: PlacedObject
+  FormKey: 000F75:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch04Ref
+  Base: 000E55:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F05:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8185.85, 8240.84, 12.65
+    Rotation: 0, 0, 1.267109
+- MutagenObjectType: PlacedObject
+  FormKey: 000F76:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch05Ref
+  Base: 000E56:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F06:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8145.24, 8264.43, 12.65
+    Rotation: 0, 0, 3.6669369
+- MutagenObjectType: PlacedObject
+  FormKey: 000F77:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar03Ref
+  Base: 000E57:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F07:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8091.29, 8261.55, 12.65
+    Rotation: 0, 0, 4.7996554
+- MutagenObjectType: PlacedObject
+  FormKey: 000F78:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift04Ref
+  Base: 000E58:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F08:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8263, 8111.98, 12.65
+    Rotation: 0, 0, 4.202753
+- MutagenObjectType: PlacedObject
+  FormKey: 000F79:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift05Ref
+  Base: 000E59:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F09:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8264.25, 8144.89, 12.65
+    Rotation: 0, 0, 0.31939524
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7A:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift06Ref
+  Base: 000E5A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0A:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8312.93, 8124.72, 12.65
+    Rotation: 0, 0, 2.719223
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7B:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun08Ref
+  Base: 000E5B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0B:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8215.22, 8197.12, 12.65
+    Rotation: 0, 0, 5.768313
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7C:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun09Ref
+  Base: 000E5C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0C:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8125.51, 8196.07, 12.65
+    Rotation: 0, 0, 1.8849555
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7D:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun10Ref
+  Base: 000E5D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0D:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8229.41, 8147.34, 12.65
+    Rotation: 0, 0, 4.2847834
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7E:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun11Ref
+  Base: 000E5E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0E:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8120.65, 8175.74, 12.65
+    Rotation: 0, 0, 0.40142572
+- MutagenObjectType: PlacedObject
+  FormKey: 000F7F:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun12Ref
+  Base: 000E5F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F0F:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8228.78, 8177.61, 12.65
+    Rotation: 0, 0, 2.8012533
+- MutagenObjectType: PlacedObject
+  FormKey: 000F80:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath05Ref
+  Base: 000E60:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F10:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8211.72, 8109.2, 12.65
+    Rotation: 0, 0, 1.4521139
+- MutagenObjectType: PlacedObject
+  FormKey: 000F81:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath06Ref
+  Base: 000E61:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F11:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8184.14, 8132.44, 12.65
+    Rotation: 0, 0, 3.8519416
+- MutagenObjectType: PlacedObject
+  FormKey: 000F82:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath07Ref
+  Base: 000E62:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F12:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8148.09, 8147.23, 12.65
+    Rotation: 0, 0, 6.2517695
+- MutagenObjectType: PlacedObject
+  FormKey: 000F83:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift07Ref
+  Base: 000E63:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F13:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8310.56, 8141.05, 12.65
+    Rotation: 0, 0, 5.1190505
+- MutagenObjectType: PlacedObject
+  FormKey: 000F84:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift08Ref
+  Base: 000E64:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F14:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8283.14, 8106.5, 12.65
+    Rotation: 0, 0, 1.2356931
+- MutagenObjectType: PlacedObject
+  FormKey: 000F85:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift09Ref
+  Base: 000E65:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F15:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8243.25, 8124.16, 12.65
+    Rotation: 0, 0, 3.635521
+- MutagenObjectType: PlacedObject
+  FormKey: 000F86:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch06Ref
+  Base: 000E66:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F16:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8286.04, 8211.76, 12.65
+    Rotation: 0, 0, 0.1850049
+- MutagenObjectType: PlacedObject
+  FormKey: 000F87:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch07Ref
+  Base: 000E67:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F17:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8306.31, 8216.54, 12.65
+    Rotation: 0, 0, 2.5848327
+- MutagenObjectType: PlacedObject
+  FormKey: 000F88:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold04Ref
+  Base: 000E68:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F18:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8232.02, 8255.7, 12.65
+    Rotation: 0, 0, 3.8013272
+- MutagenObjectType: PlacedObject
+  FormKey: 000F89:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold05Ref
+  Base: 000E69:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F19:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8304.79, 8273.5, 12.65
+    Rotation: 0, 0, 6.2011547
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8A:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale05Ref
+  Base: 000E6A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1A:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8202.97, 8262.4, 12.65
+    Rotation: 0, 0, 1.0506883
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8B:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale06Ref
+  Base: 000E6B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1B:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8248.36, 8229.29, 12.65
+    Rotation: 0, 0, 3.4505157
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8C:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch06Ref
+  Base: 000E6C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1C:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8162.2, 8212.61, 12.65
+    Rotation: 0, 0, 6.0667644
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8D:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch07Ref
+  Base: 000E6D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1D:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8124.38, 8226.69, 12.65
+    Rotation: 0, 0, 2.1834068
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8E:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar04Ref
+  Base: 000E6E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1E:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8118.46, 8288.78, 12.65
+    Rotation: 0, 0, 0.91629785
+- MutagenObjectType: PlacedObject
+  FormKey: 000F8F:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar05Ref
+  Base: 000E6F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F1F:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8073.22, 8255.86, 12.65
+    Rotation: 0, 0, 3.3161256
+- MutagenObjectType: PlacedObject
+  FormKey: 000F90:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach07Ref
+  Base: 000E70:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F20:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8057.95, 8223.57, 12.65
+    Rotation: 0, 0, 5.068436
+- MutagenObjectType: PlacedObject
+  FormKey: 000F91:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach08Ref
+  Base: 000E71:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F21:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8079.45, 8171.67, 12.65
+    Rotation: 0, 0, 1.1850786
+- MutagenObjectType: PlacedObject
+  FormKey: 000F92:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach09Ref
+  Base: 000E72:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F22:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8052.38, 8205.97, 12.65
+    Rotation: 0, 0, 3.584906
+- MutagenObjectType: PlacedObject
+  FormKey: 000F93:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch08Ref
+  Base: 000E73:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F23:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8283.35, 8160.76, 12.65
+    Rotation: 0, 0, 4.9846606
+- MutagenObjectType: PlacedObject
+  FormKey: 000F94:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch09Ref
+  Base: 000E74:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F24:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8265.45, 8183.92, 12.65
+    Rotation: 0, 0, 1.1013027
+- MutagenObjectType: PlacedObject
+  FormKey: 000F95:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch10Ref
+  Base: 000E75:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F25:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8312.04, 8193.02, 12.65
+    Rotation: 0, 0, 3.5011306
+- MutagenObjectType: PlacedObject
+  FormKey: 000F96:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath08Ref
+  Base: 000E76:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F26:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8176.07, 8122.26, 12.65
+    Rotation: 0, 0, 2.3684118
+- MutagenObjectType: PlacedObject
+  FormKey: 000F97:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath09Ref
+  Base: 000E77:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F27:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8166.27, 8143.82, 12.65
+    Rotation: 0, 0, 4.7682395
+- MutagenObjectType: PlacedObject
+  FormKey: 000F98:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar06Ref
+  Base: 000E78:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F28:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8135.06, 8295.42, 12.61
+    Rotation: 0, 0, 5.7159534
+- MutagenObjectType: PlacedObject
+  FormKey: 000F99:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar07Ref
+  Base: 000E79:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F29:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8099.62, 8279.66, 12.65
+    Rotation: 0, 0, 1.8325957
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9A:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch08Ref
+  Base: 000E7A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2A:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8160.21, 8232.66, 12.65
+    Rotation: 0, 0, 4.583235
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9B:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch09Ref
+  Base: 000E7B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2B:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8162.93, 8259.08, 12.65
+    Rotation: 0, 0, 0.699877
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9C:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale07Ref
+  Base: 000E7C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2C:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8203.66, 8226.91, 12.65
+    Rotation: 0, 0, 5.8503437
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9D:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale08Ref
+  Base: 000E7D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2D:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8210.61, 8212.43, 12.65
+    Rotation: 0, 0, 1.966986
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9E:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach10Ref
+  Base: 000E7E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2E:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8094.58, 8210.95, 12.65
+    Rotation: 0, 0, 5.984734
+- MutagenObjectType: PlacedObject
+  FormKey: 000F9F:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach11Ref
+  Base: 000E7F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F2F:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8064.7, 8189.32, 12.65
+    Rotation: 0, 0, 2.1013765
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA0:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach12Ref
+  Base: 000E80:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F30:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8115.79, 8159.76, 12.65
+    Rotation: 0, 0, 4.501204
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA1:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift10Ref
+  Base: 000E81:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F31:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8295.88, 8130.79, 12.65
+    Rotation: 0, 0, 6.0353484
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA2:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift11Ref
+  Base: 000E82:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F32:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8311.12, 8095.42, 12.65
+    Rotation: 0, 0, 2.151991
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA3:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift12Ref
+  Base: 000E83:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F33:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8294.08, 8146.1, 12.65
+    Rotation: 0, 0, 4.5518184
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA4:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun13Ref
+  Base: 000E84:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F34:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8104.53, 8198.37, 12.65
+    Rotation: 0, 0, 5.2010813
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA5:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun14Ref
+  Base: 000E85:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F35:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8203.97, 8149.02, 12.65
+    Rotation: 0, 0, 1.3177236
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA6:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun15Ref
+  Base: 000E86:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F36:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8114.39, 8202.44, 12.65
+    Rotation: 0, 0, 3.7175512
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA7:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold06Ref
+  Base: 000E87:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F37:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8299.26, 8248.05, 12.65
+    Rotation: 0, 0, 2.3177972
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA8:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold07Ref
+  Base: 000E88:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F38:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8248.67, 8246.87, 12.65
+    Rotation: 0, 0, 4.7176247
+- MutagenObjectType: PlacedObject
+  FormKey: 000FA9:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch11Ref
+  Base: 000E89:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F39:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8320.9, 8231.1, 12.65
+    Rotation: 0, 0, 5.900958
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAA:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingEastmarch12Ref
+  Base: 000E8A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3A:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8291.3, 8177.1, 12.65
+    Rotation: 0, 0, 2.0193458
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAB:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingFalkreath10Ref
+  Base: 000E8B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3B:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8149.67, 8123.07, 12.65
+    Rotation: 0, 0, 0.8848819
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAC:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHaafingar08Ref
+  Base: 000E8C:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3C:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8113.92, 8269.65, 12.65
+    Rotation: 0, 0, 4.234169
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAD:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch10Ref
+  Base: 000E8D:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3D:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8134.04, 8214.56, 12.65
+    Rotation: 0, 0, 3.0997047
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAE:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch11Ref
+  Base: 000E8E:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3E:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8128.81, 8250.84, 12.65
+    Rotation: 0, 0, 5.4995327
+- MutagenObjectType: PlacedObject
+  FormKey: 000FAF:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingHjaalmarch12Ref
+  Base: 000E8F:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F3F:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8175.48, 8223.29, 12.65
+    Rotation: 0, 0, 1.6179202
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB0:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWinterhold08Ref
+  Base: 000E90:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F40:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8280.15, 8268.84, 12.65
+    Rotation: 0, 0, 0.8342674
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB1:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale09Ref
+  Base: 000E91:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F41:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8249.62, 8214.41, 12.65
+    Rotation: 0, 0, 4.3668137
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB2:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingThePale10Ref
+  Base: 000E92:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F42:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8199.76, 8212.09, 12.65
+    Rotation: 0, 0, 0.48345622
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB3:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach13Ref
+  Base: 000E93:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F43:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8078.81, 8213.28, 12.65
+    Rotation: 0, 0, 0.61784655
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB4:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach14Ref
+  Base: 000E94:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F44:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8101.87, 8172.69, 12.65
+    Rotation: 0, 0, 3.0176742
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB5:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheReach15Ref
+  Base: 000E95:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F45:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8086.02, 8195.08, 12.65
+    Rotation: 0, 0, 5.417502
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB6:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift13Ref
+  Base: 000E96:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F46:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8298.36, 8114.08, 12.65
+    Rotation: 0, 0, 0.6684611
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB7:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift14Ref
+  Base: 000E97:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F47:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8340.22, 8109.14, 13.11
+    Rotation: 0, 0, 3.0682888
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB8:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingTheRift15Ref
+  Base: 000E98:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F48:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8314.93, 8134.35, 12.65
+    Rotation: 0, 0, 5.4698615
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB9:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun16Ref
+  Base: 000E99:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F49:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8206.88, 8183.47, 12.65
+    Rotation: 0, 0, 6.117379
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBA:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun17Ref
+  Base: 000E9A:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F4A:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8139.81, 8195.88, 12.65
+    Rotation: 0, 0, 2.235767
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBB:BetterSkystoneCastle-Skyshards.esp
+  EditorID: BSC_SKY_MissingWhiterun18Ref
+  Base: 000E9B:BetterSkystoneCastle-Skyshards.esp
+  EnableParent:
+    Reference: 000F4B:BetterSkystoneCastle-Skyshards.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 8178.8, 8203.67, 12.65
+    Rotation: 0, 0, 4.6355944
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC0:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000EC9:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7185.07, 7748.06, 252.2
+    Rotation: 0, 0, 3.106686
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC1:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000EC9:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7149.07, 7810.41, 252.2
+    Rotation: 0, 0, 5.2708945
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC2:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECA:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7098, 8130, 252.2
+    Rotation: 0, 0, 3.6302848
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC3:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECA:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7098, 8254, 252.2
+    Rotation: 0, 0, 5.794493
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC4:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECB:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7213.57, 8685.31, 252.2
+    Rotation: 0, 0, 4.1538835
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC5:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECB:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7275.57, 8792.69, 252.2
+    Rotation: 0, 0, 0.034906585
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC6:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECC:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7591.31, 9108.43, 252.2
+    Rotation: 0, 0, 4.677482
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC7:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECC:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7698.69, 9170.43, 252.2
+    Rotation: 0, 0, 0.55850536
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC8:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECD:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8130, 9286, 252.2
+    Rotation: 0, 0, 5.2010813
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC9:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECD:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8254, 9286, 252.2
+    Rotation: 0, 0, 1.0821041
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCA:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECE:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8685.31, 9170.43, 252.2
+    Rotation: 0, 0, 5.72468
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCB:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECE:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8792.69, 9108.43, 252.2
+    Rotation: 0, 0, 1.6057029
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCC:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECF:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9108.43, 8792.69, 252.2
+    Rotation: 0, 0, 6.2482786
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCD:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ECF:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9170.43, 8685.31, 252.2
+    Rotation: 0, 0, 2.1293018
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCE:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ED0:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9286, 8254, 252.2
+    Rotation: 0, 0, 0.4886922
+- MutagenObjectType: PlacedObject
+  FormKey: 000FCF:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ED0:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9286, 8130, 252.2
+    Rotation: 0, 0, 2.6529005
+- MutagenObjectType: PlacedObject
+  FormKey: 000FD0:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ED1:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9079.93, 7541.94, 252.2
+    Rotation: 0, 0, 1.012291
+- MutagenObjectType: PlacedObject
+  FormKey: 000FD1:BetterSkystoneCastle-Skyshards.esp
+  Base: 086016:Skyrim.esm
+  EnableParent:
+    Reference: 000ED1:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9043.93, 7479.59, 252.2
+    Rotation: 0, 0, 3.1764991
+- MutagenObjectType: PlacedObject
+  FormKey: 000FD8:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED2:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7167.07, 7779.23, 254
+    Rotation: 0, 0, 1.0471976
+- MutagenObjectType: PlacedObject
+  FormKey: 000FD9:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED3:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7098, 8192, 254
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDA:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED4:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7244.57, 8739, 254
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDB:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED5:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7645, 9139.43, 254
+    Rotation: 0, 0, 2.6179938
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDC:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED6:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 9286, 254
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDD:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED7:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8739, 9139.43, 254
+    Rotation: 0, 0, 3.6651914
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDE:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED8:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9139.43, 8739, 254
+    Rotation: 0, 0, 4.1887903
+- MutagenObjectType: PlacedObject
+  FormKey: 000FDF:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000ED9:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9286, 8192, 254
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000FE0:BetterSkystoneCastle-Skyshards.esp
+  Base: 000D43:BetterSkystoneCastle-Skyshards.esp
+  Scale: 0.55
+  EnableParent:
+    Reference: 000EDA:BetterSkystoneCastle-Skyshards.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9061.93, 7510.77, 254
+    Rotation: 0, 0, 5.2359877

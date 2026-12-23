@@ -1,0 +1,22 @@
+FormKey: 023BAA:BetterSkystoneCastle.esp
+EditorID: BSC_OfferSectionHerbGallery
+Description:
+  TargetLanguage: English
+  Value: >-
+    The west gallery, up the great stairs, waits for its beds: ten of them, for the herbs and the poisons of an apothecary.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Herb Gallery
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Build it
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -1,0 +1,16 @@
+FormKey: 023B31:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantJazbay
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -117, -28, -117
+  Second: 117, 28, 117
+Name:
+  TargetLanguage: English
+  Value: Jazbay Grapes
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdJazbay01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

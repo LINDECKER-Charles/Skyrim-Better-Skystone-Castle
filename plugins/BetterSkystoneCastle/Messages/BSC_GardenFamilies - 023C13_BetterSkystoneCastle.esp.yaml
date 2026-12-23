@@ -1,0 +1,30 @@
+FormKey: 023C13:BetterSkystoneCastle.esp
+EditorID: BSC_GardenFamilies
+Description:
+  TargetLanguage: English
+  Value: What should grow here?
+Name:
+  TargetLanguage: English
+  Value: Terraced Gardens
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Vegetables and grain
+- Text:
+    TargetLanguage: English
+    Value: Flowers
+- Text:
+    TargetLanguage: English
+    Value: Berries, herbs and poisons
+- Text:
+    TargetLanguage: English
+    Value: Mushrooms
+- Text:
+    TargetLanguage: English
+    Value: Marsh and Solstheim
+- Text:
+    TargetLanguage: English
+    Value: Leave it

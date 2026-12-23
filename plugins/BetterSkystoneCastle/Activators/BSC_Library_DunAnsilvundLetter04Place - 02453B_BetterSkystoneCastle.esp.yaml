@@ -1,0 +1,29 @@
+FormKey: 02453B:BetterSkystoneCastle.esp
+EditorID: BSC_Library_DunAnsilvundLetter04Place
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_LibraryPlace
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 023DF0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 023DEF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shelved
+      Object: 02453C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 023DE6:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 9, 2
+Name:
+  TargetLanguage: English
+  Value: Lu-ah's Journal
+Model:
+  File: BSC\Books\GlassJournal01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

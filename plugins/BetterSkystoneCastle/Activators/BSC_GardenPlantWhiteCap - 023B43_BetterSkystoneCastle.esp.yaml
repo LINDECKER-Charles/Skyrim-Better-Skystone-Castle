@@ -1,0 +1,16 @@
+FormKey: 023B43:BetterSkystoneCastle.esp
+EditorID: BSC_GardenPlantWhiteCap
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_GardenPlant
+ObjectBounds:
+  First: -17, -18, -10
+  Second: 18, 18, 21
+Name:
+  TargetLanguage: English
+  Value: White Cap
+Model:
+  File: _BYOH\Plants\BYOHHouseIngrdMushroom03.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

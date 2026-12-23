@@ -1,0 +1,12 @@
+FormKey: 0247F5:BetterSkystoneCastle.esp
+EditorID: BSC_Library_Papers
+ObjectBounds:
+  First: -45, -30, 0
+  Second: 45, 30, 100
+Name:
+  TargetLanguage: English
+  Value: Deeds and Papers
+Model:
+  File: BSC\Containers\LibraryPapers.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

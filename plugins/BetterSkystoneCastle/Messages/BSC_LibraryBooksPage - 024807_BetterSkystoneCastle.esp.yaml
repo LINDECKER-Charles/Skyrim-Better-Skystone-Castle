@@ -1,0 +1,30 @@
+FormKey: 024807:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryBooksPage
+Description:
+  TargetLanguage: English
+  Value: >-
+    Histories and Chronicles: %.0f of 78
+
+    Lands, Peoples and Beasts: %.0f of 53
+
+    Dwemer, Scrolls and Learning: %.0f of 26
+
+    Gods and Daedra: %.0f of 57
+
+    Songs, Theatre and Riddles: %.0f of 22
+
+    Tales and Novels: %.0f of 84
+
+    The Eighteen Skills: %.0f of 61
+
+    Journals and Diaries: %.0f of 108
+Name:
+  TargetLanguage: English
+  Value: Great Library
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Next
