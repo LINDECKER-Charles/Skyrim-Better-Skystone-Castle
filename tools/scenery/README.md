@@ -184,7 +184,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
    collision.
 2. Find the side meant for the visitor. The first column shows the -Y side: a piece whose front is in that column has the front `-Y`.
 3. Add its line to `models.json`, one line per model, in alphabetical order. The pieces of a theme get theirs in `models/<Theme>.json`
-   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json` and `models/showroom.json`: each author writes its own file. Every file of
+   (`Hunters`, `Imperial`, `Dwemer`), those of the showroom in `models/framework.json` and `models/showroom.json`, the unique items in `models/uniques.json`: each author writes its own file. Every file of
    `models/` is read after `models.json`; one model may have a line in two files only when they are the same.
 
 ```json
@@ -193,7 +193,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, and `Room` (walls, floors), which must only touch something |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, `Worn` (a piece of a suit on its stand, drawn around one body with the others: it may lie in them, and touches the ground or one of them that does), and `Room` (walls, floors), which must only touch something |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
