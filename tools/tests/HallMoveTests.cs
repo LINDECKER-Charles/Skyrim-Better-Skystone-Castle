@@ -79,12 +79,26 @@ public class HallMoveAuditTests
         Finds("has no chest of the gallery");
     }
 
-    /// <summary>A new game would open on the hall that is closed.</summary>
+    /// <summary>Whatever the script does or not, a save that holds things in the hall must find its door.</summary>
     [Fact]
-    public void A_passage_open_from_the_start()
+    public void A_passage_closed_from_the_start()
     {
-        Of(HallMoveWriter.PassageId).MajorRecordFlagsRaw &= ~Disabled;
-        Finds("a new game has no Display Hall");
+        Of(HallMoveWriter.PassageId).MajorRecordFlagsRaw |= Disabled;
+        Finds("would be sealed in");
+    }
+
+    [Fact]
+    public void Two_doors_on_the_stairs()
+    {
+        Of(HallMoveWriter.VisitId).MajorRecordFlagsRaw &= ~Disabled;
+        Finds("the gallery has its own door on the stairs");
+    }
+
+    [Fact]
+    public void No_way_out_by_the_stairs()
+    {
+        castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == HallMoveWriter.OldStairsDoor).EnableParent = null;
+        Finds("must be able to leave that way");
     }
 
     [Fact]
@@ -133,13 +147,14 @@ public class HallMoveTests
         game.Drop(41, "axe hung on a rack");
         game.Drop(27, "book on a table");
 
-        game.Move.Call("OnCellAttach");
+        game.Visit();
 
-        Assert.Equal(["axe hung on a rack", "book on a table", "claw", "cuirass", "gem", "gold", "potion", "shield", "sword"], game.Held);
+        Assert.Equal(["claw", "cuirass", "gem", "gold", "potion", "shield", "sword"], game.Held);
+        Assert.Equal(["axe hung on a rack", "book on a table"], game.BesideTheChest);
         Assert.True(game.Chest.On);
         Assert.False(game.Passage.On);
         Assert.Null(body.Script["ArmorSlot01"]);
-        Assert.Contains(game.Loose, l => l.Items.Contains("scenery of the castle"));
+        Assert.Null(game.Loose[0].MovedTo);
         Assert.All(game.Stands, s => Assert.False(s.Shown.On));
     }
 
@@ -156,7 +171,7 @@ public class HallMoveTests
     {
         var game = new Game();
         game.Miraak(number);
-        game.Move.Call("OnCellAttach");
+        game.Visit();
         Assert.Equal(mask == null ? [] : [mask], game.Held);
     }
 
@@ -170,7 +185,7 @@ public class HallMoveTests
     {
         var game = new Game();
         var bust = game.Bust(script, "Volsung", worn);
-        game.Move.Call("OnCellAttach");
+        game.Visit();
         Assert.Equal(worn ? ["Volsung"] : [], game.Held);
         Assert.False(bust.Worn);
         Assert.Equal(worn, game.Chest.On);
@@ -184,43 +199,146 @@ public class HallMoveTests
         game.Add(28, "barrel").Items.Add("Volsung");
         game.Bust("LA_MaskBust", "Volsung", true);
         game.Bust("LA_MaskBust", "Volsung", false);
-        game.Move.Call("OnCellAttach");
+        game.Visit();
         Assert.Equal(["Volsung", "Volsung"], game.Held);
+    }
+
+    /// <summary>With the unofficial patch, a bust that this patch gave no chest destroys the mask instead of handing it over.</summary>
+    [Theory]
+    [InlineData(true, 0)]
+    [InlineData(false, 0)]
+    [InlineData(true, 2)]
+    [InlineData(false, 2)]
+    public void A_bust_that_destroys_its_mask_loses_none(bool worn, int others)
+    {
+        var game = new Game();
+        var bust = game.Bust("dunLabyrinthianMaskBustSCRIPT", "Volsung", worn);
+        bust.Destroys = true;
+        game.Add(28, "barrel").Items.AddRange(Enumerable.Repeat("Volsung", others));
+        game.Visit();
+        Assert.Equal(others + (worn ? 1 : 0), game.Held.Count());
+        Assert.False(bust.Worn);
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>It may hold a mask or not: nobody knows, so nothing closes, and the chest gets nothing for free.</summary>
+    [Fact]
+    public void A_bust_that_does_not_answer_keeps_the_hall_open()
+    {
+        var game = new Game();
+        game.Bust("LA_MaskBust", "Volsung", true).Deaf = true;
+        game.Visit();
+        Assert.Empty(game.Held);
+        Assert.True(game.Passage.On);
+        Assert.Contains(game.Said, s => s.Contains("stays open"));
+    }
+
+    /// <summary>The unofficial patch keeps the mask of Konahrik in a chest of its own: that one moves, and no second one is made.</summary>
+    [Theory]
+    [InlineData(null)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_mask_of_Konahrik_comes_from_where_it_is(bool? keptByThePatch)
+    {
+        var game = new Game();
+        if (keptByThePatch != null) game.KonahrikChest = new("chest of the unofficial patch");
+        if (keptByThePatch == true) game.KonahrikChest.Items.Add("Konahrik");
+        game.Konahrik();
+        game.Visit();
+        Assert.Equal(["Konahrik"], game.Held);
+        Assert.Empty(game.KonahrikChest?.Items ?? []);
     }
 
     [Fact]
     public void An_empty_hall_closes_without_a_chest()
     {
         var game = new Game();
-        game.Move.Call("OnCellAttach");
+        game.Visit();
         Assert.False(game.Chest.On);
         Assert.False(game.Passage.On);
-        Assert.Contains(game.Said, s => s.Contains("empty and closed"));
+        Assert.Contains(game.Said, s => s.Contains("is empty"));
     }
 
     [Fact]
     public void It_runs_once()
     {
         var game = new Game();
-        game.Move.Call("OnCellAttach");
+        game.Visit();
         game.Drop(41, "laid down since");
-        game.Move.Call("OnCellAttach");
-        Assert.Empty(game.Held);
+        game.Visit();
+        Assert.Empty(game.BesideTheChest);
     }
 
     /// <summary>The door stays as long as the hall is not empty.</summary>
     [Fact]
     public void A_visit_cut_short_is_taken_up_again()
     {
-        var game = new Game { LeavesAfter = 1 };
+        var game = new Game();
         game.Drop(41, "axe");
         game.Drop(41, "bow");
-        game.Move.Call("OnCellAttach");
-        Assert.Single(game.Held);
+        game.After("MoveTo", game.Leave);
+        game.Visit();
+        Assert.Single(game.BesideTheChest);
         Assert.True(game.Passage.On);
-        game.Attached = true;
-        game.Move.Call("OnCellAttach");
-        Assert.Equal(["axe", "bow"], game.Held);
+        game.Visit();
+        Assert.Equal(["axe", "bow"], game.BesideTheChest);
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>He goes out and comes back at once: the room is attached whenever the script looks, but half of the count was made of nothing.</summary>
+    [Fact]
+    public void Leaving_and_coming_back_meanwhile_proves_nothing()
+    {
+        var game = new Game();
+        game.After("GetNumRefs", () => game.Move.Call("OnCellDetach"));
+        game.Visit();
+        Assert.True(game.Passage.On);
+        Assert.Equal(false, game.Move["Done"]);
+    }
+
+    /// <summary>The save that the game makes on arrival, loaded while the sweep runs: the older sweep stops, the newer one takes over.</summary>
+    [Fact]
+    public void Two_sweeps_at_once_take_nothing_twice()
+    {
+        var game = new Game();
+        foreach (string item in new[] { "axe", "bow", "mace" }) game.Drop(41, item);
+        game.Stand("LA_WeaponHolderScript", "sword");
+        game.After("MoveTo", () =>
+        {
+            game.Move["Busy"] = false; // as after its ten seconds
+            game.Move.Call("Loaded");
+        });
+        game.Visit();
+        Assert.Equal(["axe", "bow", "mace"], game.BesideTheChest);
+        Assert.Equal(["sword"], game.Held);
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>The door never closes on the player: both ways out are on during the visit and after it, until he is out.</summary>
+    [Fact]
+    public void Both_ways_out_stay_until_he_has_left()
+    {
+        var game = new Game();
+        game.Drop(41, "axe");
+        game.Enter();
+        Assert.Equal(true, game.Move["Done"]);
+        Assert.True(game.Passage.On);
+        Assert.True(game.OtherWayOut.On);
+        game.Leave();
+        Assert.False(game.Passage.On);
+        Assert.False(game.OtherWayOut.On);
+    }
+
+    /// <summary>However he came back, by a command or a mod.</summary>
+    [Fact]
+    public void Whoever_comes_back_to_a_closed_hall_can_leave_it()
+    {
+        var game = new Game();
+        game.Visit();
+        game.Enter();
+        Assert.True(game.Passage.On);
+        Assert.True(game.OtherWayOut.On);
+        game.Leave();
         Assert.False(game.Passage.On);
     }
 
@@ -233,18 +351,131 @@ public class HallMoveTests
         game.Player.Room = inside ? game.Closed : null;
         game.Drop(41, "axe");
         game.Move.Call("Loaded");
-        Assert.Equal(inside ? ["axe"] : [], game.Held);
+        Assert.Equal(inside ? ["axe"] : [], game.BesideTheChest);
+        Assert.Equal(inside, game.OtherWayOut.On);
+        game.Leave();
         Assert.Equal(!inside, game.Passage.On);
     }
 
+    /// <summary>A new game closes the hall unseen. Whatever does not look like one leaves it open: the game has gone on, the character has grown, or he has the key.</summary>
+    [Theory]
+    [InlineData(1.33, 0.001, 1, false, false)]
+    [InlineData(1.6, 0.001, 1, false, true)]
+    [InlineData(1.33, 1.0, 1, false, true)]
+    [InlineData(1.33, 0.001, 2, false, true)]
+    [InlineData(1.33, 0.001, 1, true, true)]
+    [InlineData(214.0, 90.0, 42, true, true)]
+    [InlineData(214.0, 90.0, 42, false, true)]
+    public void Only_a_new_game_closes_the_hall_unseen(double day, double played, int level, bool owned, bool open)
+    {
+        var game = new Game { Day = day, Played = played, Level = level, Owned = owned };
+        game.Move.Call("OnInit");
+        Assert.Equal(open, game.Passage.On);
+        Assert.Equal(!open, game.Move["Done"]);
+        game.Move.Call("Loaded");
+        Assert.Equal(open, game.Passage.On);
+    }
+
+    /// <summary>A game that never had this mod, saved in the hall, with what a real one held there: 35 things lying about, 14 dressed mannequins, 4 stands and a chest.</summary>
     [Fact]
-    public void A_follower_left_inside_comes_to_the_way_out()
+    public void A_game_that_never_had_the_mod_loses_nothing()
+    {
+        var game = new Game { Day = 214, Played = 90, Level = 42, Owned = true };
+        for (int i = 0; i < 35; i++) game.Drop(i % 2 == 0 ? 41 : 26, $"thing {i}");
+        for (int i = 0; i < 14; i++) game.Mannequin($"suit {i}");
+        for (int i = 0; i < 4; i++) game.Stand("LA_ArmorHolderScript", $"shield {i}");
+        game.Add(28, "chest").Items.Add("gold");
+        game.Player.Room = game.Closed;
+
+        game.Move.Call("OnInit");
+
+        Assert.Equal(35, game.BesideTheChest.Count());
+        Assert.Equal(19, game.Held.Count());
+        Assert.True(game.Passage.On);
+        Assert.True(game.OtherWayOut.On);
+        game.Leave();
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>Without SKSE64 the room looks empty, whatever it holds.</summary>
+    [Fact]
+    public void Without_SKSE_the_hall_stays_open_and_says_why()
+    {
+        var game = new Game { Skse = 0 };
+        game.Drop(41, "axe");
+        game.Visit();
+        Assert.True(game.Passage.On);
+        Assert.Equal(false, game.Move["Done"]);
+        Assert.Contains(game.Said, s => s.Contains("SKSE64"));
+        game.Skse = 2;
+        game.Visit();
+        Assert.Equal(["axe"], game.BesideTheChest);
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>A light plugin has FE for number, and three digits of its own: ours places scenery, the others what the player brought.</summary>
+    [Theory]
+    [InlineData(0xFE001900, true)]
+    [InlineData(0xFE002900, false)]
+    [InlineData(0xFF000900, true)]
+    [InlineData(0x00013900, true)]
+    [InlineData(0x80013900, true)]
+    [InlineData(0x04013900, false)]
+    [InlineData(0x05013900, false)]
+    public void What_the_player_brought_is_told_by_its_number(long number, bool brought)
+    {
+        var game = new Game { LightPatch = unchecked((int)0xFE002800) };
+        var piece = new Thing("piece") { Type = 41, Id = unchecked((int)number) };
+        game.Loose.Add(piece);
+        game.Visit();
+        Assert.Equal(brought, piece.MovedTo == game.Chest);
+    }
+
+    /// <summary>Every patch that has records of its own is known, by a record that it has. The one of the baths only changes those of others.</summary>
+    [Fact]
+    public void Every_patch_of_ours_is_known_as_ours()
+    {
+        string root = Path.Combine(Repository.Scripts, "..", "..", "plugins");
+        var known = System.Text.RegularExpressions.Regex.Matches(Game.Source("BSC_LastVisit"), @"IsOf\(aiLight, ""(\w+)""(?:, 0x(\w+))?\)").ToDictionary(m => m.Groups[1].Value, m => (m.Groups[2].Success ? m.Groups[2].Value : "800").PadLeft(6, '0'));
+        foreach (string folder in Directory.GetDirectories(root, "BetterSkystoneCastle-*"))
+        {
+            string patch = Path.GetFileName(folder)["BetterSkystoneCastle-".Length..];
+            var records = Directory.EnumerateFiles(folder, "*.yaml", SearchOption.AllDirectories).SelectMany(File.ReadLines).Where(l => l.Contains("FormKey: ") && l.EndsWith($":BetterSkystoneCastle-{patch}.esp")).ToList();
+            if (records.Count == 0) Assert.DoesNotContain(patch, known.Keys);
+            else Assert.Contains(records, r => r.Contains($"FormKey: {known[patch]}:"));
+        }
+    }
+
+    /// <summary>What the script cannot take, whatever the reason, stays there with the door open.</summary>
+    [Fact]
+    public void What_cannot_be_carried_keeps_the_hall_open()
+    {
+        var game = new Game();
+        game.Drop(41, "stuck").Stuck = true;
+        game.Drop(41, "axe");
+        game.Visit();
+        Assert.True(game.Passage.On);
+        Assert.Contains(game.Said, s => s.Contains("stays open"));
+        game.Loose.RemoveAll(l => l.Stuck);
+        game.Visit();
+        Assert.False(game.Passage.On);
+    }
+
+    /// <summary>Followers, guests, bodies: all but the mannequins and the player.</summary>
+    [Fact]
+    public void Nobody_stays_behind()
     {
         var game = new Game();
         var follower = game.Add(43, "follower");
-        follower.Follows = true;
-        game.Move.Call("OnCellAttach");
-        Assert.Equal(game.MoveRef, follower.MovedTo);
+        var guest = game.Add(43, "guest");
+        var body = game.Mannequin("cuirass");
+        game.Loose.Add(game.Player);
+        game.Visit();
+        Assert.Equal(game.EntranceRef, follower.MovedTo);
+        Assert.Equal(game.EntranceRef, guest.MovedTo);
+        Assert.Null(body.MovedTo);
+        Assert.Null(game.Player.MovedTo);
+        Assert.Empty(guest.Items);
     }
 
     /// <summary>The gallery and the floors of the former hall share a cell: only what lies on those floors was left behind.</summary>
@@ -255,35 +486,28 @@ public class HallMoveTests
         game.Drop(41, "axe of the former hall").Away = 20000;
         game.Drop(41, "axe shown in the gallery").Away = 3000;
         var (left, near) = (game.Add(43, "left behind"), game.Add(43, "near"));
-        (left.Follows, left.Away, near.Follows, near.Away) = (true, 20000, true, 300);
+        (left.Away, near.Away) = (20000, 300);
         game.Entrance.Call("OnCellAttach");
-        Assert.Equal(["axe of the former hall"], game.Held);
-        Assert.True(game.Chest.On);
+        Assert.Equal(["axe of the former hall"], game.BesideTheChest);
         Assert.NotNull(left.MovedTo);
         Assert.Null(near.MovedTo);
 
         game.Drop(41, "laid down since").Away = 20000;
         game.Entrance.Call("OnCellAttach");
-        Assert.Single(game.Held);
+        Assert.Single(game.BesideTheChest);
     }
 
     [Fact]
-    public void An_older_save_gets_its_door_back()
+    public void The_former_floors_are_not_forgotten_when_he_leaves_meanwhile()
     {
         var game = new Game();
-        game.Passage.On = false;
-        game.Move.Call("Reopen");
-        Assert.True(game.Passage.On);
-    }
-
-    /// <summary>Only a save of an earlier version reopens the hall, and before its themes are brought up to date.</summary>
-    [Fact]
-    public void Only_an_older_save_reopens_the_hall()
-    {
-        string loader = File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_WorksLoader.psc")), themes = File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_DecorThemes.psc"));
-        Assert.Matches(@"If Themes && Themes\.IsOlderThan\(5\)\s+BSC_HallMove\.Reopen\(\)", loader);
-        Assert.Contains("Int Property Release = 5 AutoReadOnly", themes);
-        Assert.Contains("Int Refreshed = 5 ;", themes);
+        game.Drop(41, "axe").Away = 20000;
+        game.After("GetNumRefs", () => game.Entrance.Call("OnCellDetach"));
+        game.Entrance.Call("OnCellAttach");
+        Assert.Equal(false, game.Entrance["Done"]);
+        game.Entrance.Call("OnCellAttach");
+        Assert.Equal(["axe"], game.BesideTheChest);
+        Assert.Equal(true, game.Entrance["Done"]);
     }
 
     /// <summary>A stand, a container, a person, or something that lies about.</summary>
@@ -295,7 +519,10 @@ public class HallMoveTests
         public int Type { get; init; }
         public int Id { get; init; } = 0x05000900;
         public object Room { get; set; }
-        public bool Follows { get; set; }
+        /// <summary>A bust that takes the mask back without handing it over, or that does nothing. A thing that does not move.</summary>
+        public bool Destroys { get; set; }
+        public bool Deaf { get; set; }
+        public bool Stuck { get; set; }
         /// <summary>From the entrance of the gallery.</summary>
         public double Away { get; set; } = 10;
         public object MovedTo { get; set; }
@@ -325,10 +552,12 @@ public class HallMoveTests
 
         Papyrus.Instance Read(string script, Thing carrier)
         {
-            var instance = new Papyrus.Instance(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), this) { ["Chest"] = Chest };
+            var instance = new Papyrus.Instance([Source("BSC_LastVisit"), Source(script)], this) { ["Chest"] = Chest };
             carrier.Script = instance;
             return instance;
         }
+
+        internal static string Source(string script) => File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc"));
 
         public object Closed { get; }
         public Thing MoveRef { get; } = new("move");
@@ -337,13 +566,44 @@ public class HallMoveTests
         public Papyrus.Instance Entrance { get; }
         public Thing Chest { get; } = new("chest") { On = false };
         public Thing Passage { get; } = new("passage");
-        public Thing Player { get; } = new("player");
+        public Thing OtherWayOut { get; } = new("other way out") { On = false };
+        public Thing KonahrikChest { get; set; }
+        public int LightPatch { get; init; }
+        public int Skse { get; set; } = 2;
+        public double Day { get; init; } = 214;
+        public double Played { get; init; } = 90;
+        public int Level { get; init; } = 42;
+        public bool Owned { get; init; } = true;
+        public Thing Player { get; } = new("player") { Type = 43 };
         public List<Thing> Loose { get; } = [];
         public List<string> Said { get; } = [];
         public IEnumerable<Thing> Stands => Loose.Where(l => l.Shown != null);
         public IEnumerable<string> Held => Chest.Items.Order(StringComparer.Ordinal);
-        public bool Attached { get; set; } = true;
-        public int LeavesAfter { get; init; }
+        /// <summary>What was carried as it is.</summary>
+        public IEnumerable<string> BesideTheChest => Loose.Where(l => l.MovedTo == Chest).Select(l => l.Name).Order(StringComparer.Ordinal);
+        bool attached = true;
+        (string Function, Action Then) interruption;
+
+        /// <summary>Something that happens during the sweep, once, after the first call of a function.</summary>
+        public void After(string function, Action then) => interruption = (function, then);
+
+        public void Enter()
+        {
+            (attached, Player.Room) = (true, Closed);
+            Move.Call("OnCellAttach");
+        }
+
+        public void Leave()
+        {
+            (attached, Player.Room) = (false, null);
+            Move.Call("OnCellDetach");
+        }
+
+        public void Visit()
+        {
+            Enter();
+            Leave();
+        }
 
         public Thing Add(int type, string name)
         {
@@ -394,7 +654,15 @@ public class HallMoveTests
             return bust;
         }
 
-        IEnumerable<Thing> OfType(object type) => Attached ? Loose.Where(l => l.Type == (int)type) : [];
+        public void Konahrik()
+        {
+            var stand = new Thing("Konahrik") { Type = 24, ScriptName = "dunLabyrinthianUltraMaskBustSCRIPT", Script = new("ScriptName dunLabyrinthianUltraMaskBustSCRIPT\nArmor Property ArmorDragonPriestMaskUltraHelmet Auto\nBool Property placed Auto", this), Shown = new("shown mask") };
+            (stand.Script["ArmorDragonPriestMaskUltraHelmet"], stand.Script["placed"]) = ("Konahrik", true);
+            Loose.Add(stand);
+        }
+
+        // What was carried to the gallery is no longer in the room.
+        IEnumerable<Thing> OfType(object type) => attached && Skse > 0 ? Loose.Where(l => l.Type == (int)type && l.MovedTo == null) : [];
 
         public object Cast(object value, string type) => value switch
         {
@@ -408,6 +676,16 @@ public class HallMoveTests
 
         public object Call(object target, string function, object[] arguments)
         {
+            var answer = Answer(target, function, arguments);
+            if (interruption.Function != function) return answer;
+            var then = interruption.Then;
+            interruption = default;
+            then();
+            return answer;
+        }
+
+        object Answer(object target, string function, object[] arguments)
+        {
             if (target is Papyrus.Instance scripted) target = Owner(scripted);
             var thing = target as Thing;
             var other = arguments.FirstOrDefault() is Papyrus.Instance given ? Owner(given) : arguments.FirstOrDefault();
@@ -415,12 +693,17 @@ public class HallMoveTests
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"):
-                    return (int)arguments[0] switch { (int)HallMoveWriter.PassageId => Passage, (int)HallMoveWriter.MoveId => MoveRef, 0x3EEDE2 => new Thing("castle") { Id = (Castle << 24) + 0x3EEDE2 }, var id => throw new NotSupportedException($"{id:X}") };
+                    return (int)arguments[0] switch { (int)HallMoveWriter.PassageId => Passage, (int)HallMoveWriter.MoveId => MoveRef, (int)HallMoveWriter.VisitId => OtherWayOut, (int)GalleryWriter.EntranceId => EntranceRef,
+                        0x03B9F3 => KonahrikChest, 0x800 or 0x804 => LightPatch != 0 && (string)arguments[1] == "BetterSkystoneCastle-GoldenEggs.esp" ? new Thing("patch") { Id = LightPatch } : null, 0x3EEDE2 => new Thing("castle") { Id = (Castle << 24) + 0x3EEDE2 }, var id => throw new NotSupportedException($"{id:X}") };
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return "BetterSkystoneCastle.esp";
                 case (Papyrus.Library { Name: "BSC_HallMove" }, _): return Move.Call(function, arguments);
+                case (Papyrus.Library { Name: "Game" }, "GetRealHoursPassed"): return Played;
+                case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return Day;
                 case (Papyrus.Library { Name: "Utility" }, "Wait"): return null;
+                case (Papyrus.Library { Name: "SKSE" }, "GetVersion"): return Skse;
+                case (Papyrus.Library { Name: "BSC_Castle" }, "IsOwned"): return Owned;
                 case (Papyrus.Library { Name: "Debug" }, "Notification"): Said.Add((string)arguments[0]); return null;
-                case (Cell, "IsAttached"): return Attached;
+                case (Cell, "IsAttached"): return attached;
                 case (Cell, "GetNumRefs"): return OfType(arguments[0]).Count();
                 case (Cell, "GetNthRef"): return OfType(arguments[1]).ElementAtOrDefault((int)arguments[0]);
                 case (Thing, "GetParentCell"): return thing == Player ? Player.Room : Closed;
@@ -428,12 +711,20 @@ public class HallMoveTests
                 case (Thing, "GetFormID"): return thing.Id;
                 case (Thing, "IsDisabled"): return !thing.On;
                 case (Thing, "Enable" or "Disable" or "DisableNoWait"): thing.On = function == "Enable"; return null;
+                case (Thing, "GetLevel"): return Level;
+                case (Thing, "SetMotionType"): return null;
+                case (Thing, "RegisterForSingleUpdate"): thing.Script.Call("OnUpdate"); return null;
                 case (Thing, "GetLinkedRef"): return thing.Shown;
                 case (Thing, "GetDistance"): return thing.Away;
-                case (Thing, "MoveTo"): thing.MovedTo = other; return null;
-                case (Thing, "IsPlayerTeammate"): return thing.Follows;
+                case (Thing, "MoveTo"):
+                    Assert.Null(thing.MovedTo);
+                    if (!thing.Stuck) thing.MovedTo = other;
+                    return null;
                 case (Thing, "GetItemCount"): return thing.Items.Count(i => Equals(i, arguments[0]));
-                case (Thing, "RemoveItem"): Assert.True(thing.Items.Remove((string)arguments[0]), $"no {arguments[0]} to take"); return null;
+                case (Thing, "RemoveItem"):
+                    for (int i = 0; i < (int)arguments[1]; i++) Assert.True(thing.Items.Remove((string)arguments[0]), $"no {arguments[0]} to take");
+                    if (arguments.Length > 3) ((Thing)arguments[3]).Items.Add((string)arguments[0]);
+                    return null;
                 case (Thing, "RemoveAllItems"):
                     ((Thing)arguments[0]).Items.AddRange(thing.Items);
                     thing.Items.Clear();
@@ -441,17 +732,13 @@ public class HallMoveTests
                 case (Thing, "Activate"):
                     // As dunLabyrinthianMaskBustSCRIPT does, whoever activates it.
                     var hand = (Thing)other;
-                    if (thing.Worn) hand.Items.Add(thing.Mask);
+                    if (thing.Deaf) return false;
+                    if (thing.Worn && thing.Destroys) { }
+                    else if (thing.Worn) hand.Items.Add(thing.Mask);
                     else if (!hand.Items.Remove(thing.Mask)) return false;
                     thing.Worn = !thing.Worn;
                     return true;
-                case (Thing, "AddItem") when arguments[0] is string item: thing.Items.Add(item); return null;
-                case (Thing, "AddItem"):
-                    var piece = (Thing)arguments[0];
-                    Assert.True(Loose.Remove(piece), $"{piece.Name} is taken twice");
-                    thing.Items.AddRange(piece.Items);
-                    if (LeavesAfter > 0 && thing.Items.Count == LeavesAfter) Attached = false;
-                    return null;
+                case (Thing, "AddItem"): thing.Items.AddRange(Enumerable.Repeat((string)arguments[0], (int)arguments[1])); return null;
                 default: throw new NotSupportedException($"{target}.{function}");
             }
         }

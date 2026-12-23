@@ -7,7 +7,7 @@ using Noggog;
 namespace CastleAudit;
 
 /// <summary>The gallery of the guests replaces the Display Hall of the castle and the former Collection Hall: what a save holds in them must reach the chest by
-/// the door, and exactly one of the two doors of the armory may show.</summary>
+/// the door, exactly one of the two doors of the armory may show, and whoever is still in the Display Hall must find a way out.</summary>
 static class HallMoveChecks
 {
     const int StartsDisabled = 0x800, Persistent = 0x400;
@@ -32,13 +32,18 @@ static class HallMoveChecks
         else if (Value(entrance, GalleryWriter.Script) != chest.FormKey) report.Problem($"{GalleryWriter.Script} and {HallMoveWriter.Script} do not fill the same chest");
 
         var passage = Of(hall).SingleOrDefault(p => p.FormKey == Key(HallMoveWriter.PassageId));
-        if (passage == null || !Has(passage, Persistent) || !Has(passage, StartsDisabled)) report.Problem($"{HallMoveWriter.PassageName} must be in the hall, loaded, and off: a new game has no Display Hall");
-        else if (!plugins.Sources.LookedUpBy(HallMoveWriter.Script).Contains(passage.FormKey.ID)) report.Problem($"{passage} is not where {HallMoveWriter.Script} looks for it");
+        if (passage == null || !Has(passage, Persistent) || Has(passage, StartsDisabled)) report.Problem($"{HallMoveWriter.PassageName} must be in the hall, loaded, and on: what a save holds in the Display Hall would be sealed in");
+        var visit = Of(hall).SingleOrDefault(p => p.FormKey == Key(HallMoveWriter.VisitId));
+        if (visit == null || !Has(visit, Persistent) || !Has(visit, StartsDisabled)) report.Problem($"{HallMoveWriter.VisitName} must be in the hall, loaded, and off: the gallery has its own door on the stairs");
+        foreach (var marker in new[] { passage, visit }.Where(m => m != null && !plugins.Sources.LookedUpBy(HallMoveWriter.Script).Contains(m.FormKey.ID)))
+            report.Problem($"{marker} is not where {HallMoveWriter.Script} looks for it");
 
         var placed = plugins.Main.EnumerateMajorRecords<IPlacedObjectGetter>().ToList();
         var former = placed.SingleOrDefault(p => p.FormKey == HallMoveWriter.OldDoor);
         var door = placed.SingleOrDefault(p => p.EditorID == GalleryWriter.ArmoryDoorOutside);
         if (former == null || !Follows(former, opposite: false)) report.Problem($"the door of the armory to the Display Hall must show while {HallMoveWriter.PassageName} is on: one visit empties the hall");
+        var stairs = placed.SingleOrDefault(p => p.FormKey == HallMoveWriter.OldStairsDoor);
+        if (stairs == null || !Follows(stairs, opposite: false, HallMoveWriter.VisitId)) report.Problem($"the door of the stairs to the Display Hall must show while {HallMoveWriter.VisitName} is on: whoever is inside must be able to leave that way");
         if (door == null || !Follows(door, opposite: true)) report.Problem($"the door of the armory to the gallery must show while {HallMoveWriter.PassageName} is off");
         if (former != null && door != null && (former.Placement.Position - door.Placement.Position).Magnitude > SameDoorway) report.Problem($"{door} does not stand in the doorway of the one it replaces");
 
@@ -48,8 +53,8 @@ static class HallMoveChecks
                 report.Problem($"{far} is more than {Reach} units from the entrance of the gallery: what lies there is taken for a thing of the former hall");
 
         FormKey Key(uint id) => new(plugins.Main.ModKey, id);
-        bool Follows(IPlacedObjectGetter piece, bool opposite) =>
-            piece.EnableParent is { } parent && parent.Reference.FormKey == Key(HallMoveWriter.PassageId) && parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) == opposite;
+        bool Follows(IPlacedObjectGetter piece, bool opposite, uint marker = HallMoveWriter.PassageId) =>
+            piece.EnableParent is { } parent && parent.Reference.FormKey == Key(marker) && parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) == opposite;
 
         IPlacedObjectGetter Carrier(string script, ICellGetter cell, string lost)
         {
