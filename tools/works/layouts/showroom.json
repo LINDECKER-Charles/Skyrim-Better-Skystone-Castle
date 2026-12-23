@@ -144,10 +144,10 @@
   "signs": [
     {"key": "sign:hall", "title": "Great hall, walls and carpets", "at": [-330, 262, 0], "text": "On both sides of the hearth, the great pieces of the hall. Along the wall on your left, what hangs: draperies, trophies, paintings and banners. On this island, carpets, statues, gardens and towers. What shows as glass is still for sale: consult its ledger."},
     {"key": "sign:ornaments", "title": "Table and light", "at": [300, 250, 0], "text": "On this island, the table, the books, the cellar and the plants, then the lamps, the chandeliers and the fires."},
-    {"key": "sign:walls", "title": "Rooms, courtyard and towers", "first": 21, "at": [168, -170, 0], "text": "On the platforms along the wall on your right: what fills whole rooms, from the great hall by the door to the deepest vaults by the hearth. The courtyard and the towers are on the island on your left."}
+    {"key": "sign:walls", "title": "Rooms, courtyard and towers", "first": 21, "at": [168, -170, 0], "turn": [0, 0, 90], "text": "On the platforms along the wall on your right: what fills whole rooms, from the great hall by the door to the deepest vaults by the hearth. The courtyard and the towers are on the island on your left."}
   ],
-  "selector": {"key": "selector", "base": "0F4B4B:Skyrim.esm", "at": [-168, -170, 0]},
-  "book": {"key": "selector:book", "base": "2904FA:SkystoneCastle.esp", "at": [-168, -172, 101.3], "turn": [0, 330, 270]},
+  "selector": {"key": "selector", "base": "0F4B4B:Skyrim.esm", "at": [-168, -170, 0], "turn": [0, 0, 270]},
+  "book": {"key": "selector:book", "base": "2904FA:SkystoneCastle.esp", "at": [-166, -170, 101.3], "turn": [0, 330, 270]},
   "dressing": [
     [-1250, -250, 400, 1250, 2300, 600]
   ],
