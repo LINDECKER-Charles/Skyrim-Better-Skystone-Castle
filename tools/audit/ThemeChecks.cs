@@ -32,6 +32,7 @@ static class ThemeChecks
         CheckMenu(themes);
         ThemeMarkerChecks.Run(themes);
         ThemeShellChecks.Run(themes);
+        DetailChecks.Run(themes);
         ThemeHideChecks.Run(themes);
         ThemeAirChecks.Run(themes);
         BareCastleCheck.Run(themes);
