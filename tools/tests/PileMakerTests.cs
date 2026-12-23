@@ -199,6 +199,15 @@ public class PileMakerTests
         Assert.DoesNotContain(Fill(12, Source(Pipe, 18), Source(Statue)), p => p.Source.Model == Pipe);
     }
 
+    /// <summary>A trophy behind a tall piece hangs on the wall or is left out: it never hangs on the piece.</summary>
+    [Fact]
+    public void Nothing_hangs_on_what_stands_before_the_wall()
+    {
+        var stand = Room.Stands[20];
+        foreach (var made in new[] { Fill(21, Source(Statue, 9), Source(Banner)), Fill(21, Source(Tusk, 9), Source(Banner), Source(Statue)), Fill(21, Source(Skull, 9) with { Choice = 0 }, Source(Banner), Source(Statue)) })
+            Assert.All(made.Where(p => p.Source.Model == Banner), p => Assert.InRange(Room.Origin.X + stand.Position.X + stand.Back - p.Position.X, 0, 40));
+    }
+
     /// <summary>The lamp that it bears in the castle is another piece.</summary>
     [Fact]
     public void A_chain_does_not_end_in_the_air() => Assert.All(Fill(5, Source(Chain, 40), Source(Lamp), Source(Statue)), p => Assert.NotEqual(Chain, p.Source.Model));

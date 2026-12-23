@@ -492,6 +492,8 @@ sealed class PileMaker
         if (isFlat && taken.Any(t => t.Hold == slot.Hold && Meets((from, to), (t.Low with { Z = from.Z }, t.High with { Z = to.Z }), Apart))) return false;
         // Two things on a wall are never one before the other.
         if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), Apart))) return false;
+        // It hangs on the wall, or on a post, and not on what stands before the wall.
+        if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar && models.Reviews[pieces[i].Model] is not { Mount: Mount.Room or Mount.Span }).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
         if (!isFlat && taken.Any(t => t.Hold is not (Hold.Rug or Hold.Room) && (IsHidden((from, to), slot.Hold, (t.Low, t.High)) || IsHidden((t.Low, t.High), t.Hold, (from, to))))) return false;
 
         var position = Vector3.Transform(at, turn) + origin;
