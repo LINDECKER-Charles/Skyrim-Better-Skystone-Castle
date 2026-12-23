@@ -12,7 +12,7 @@ static class StandChecks
 {
     /// <summary>What a theme may show in the showroom, everything bought or nothing, and how poor a stand may be.</summary>
     /// <remarks>Each piece of glass costs a script and four native calls each time the room loads.</remarks>
-    public const int MostGlass = 200, MostReferences = 600, MostLights = 8, FewestPieces = 3, FewestGlass = 3;
+    public const int MostGlass = CastleWorks.PileWriter.MostGlass, MostReferences = 600, MostLights = 8, FewestPieces = 3, FewestGlass = 3;
 
     const int Persistent = 0x400;
     const float SameSpot = 0.1f;

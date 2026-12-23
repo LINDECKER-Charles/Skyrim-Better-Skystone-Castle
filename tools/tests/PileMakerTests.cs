@@ -16,7 +16,9 @@ public class PileMakerTests
 
     static readonly Showroom Room = Showroom.Read();
 
-    static readonly StandModels Models = MiniModels.Of(
+    /// <summary>The furniture of the stands, then one model of each kind.</summary>
+    internal static readonly (string Path, Vector3[] Corners, Review Review)[] Known =
+    [
         (Banner, Block(new(-40, -2, -160), new(40, 2, 0)), new(Mount.Wall, "-Y")),
         (Statue, Block(new(-30, -30, 0), new(30, 30, 200)), new(Mount.Stands, "+X")),
         (Lamp, Block(new(-50, -50, -120), new(50, 50, 0)), new(Mount.Ceiling)),
@@ -41,7 +43,10 @@ public class PileMakerTests
         (Skull, [.. Block(new(-40, -30, 40), new(40, 30, 160)), .. Block(new(-6, -6, 0), new(6, 6, 40))], new(Mount.Hung, null, null)),
         (Crystal, Block(new(-131, -76, -19), new(115, 94, 112)), new(Mount.Stands)),
         (Flame, Block(new(-8, -8, 0), new(8, 8, 20)), new(Mount.Free)),
-        (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)));
+        (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)),
+    ];
+
+    static readonly StandModels Models = MiniModels.Of(Known);
 
     static Vector3[] Block(Vector3 low, Vector3 high) => Solid.Box(low, high).ToArray();
 
@@ -50,7 +55,7 @@ public class PileMakerTests
     static Piece Put(string model, P3Float at, float turn = 0, float scale = 1) =>
         new(model, Path.GetFileNameWithoutExtension(model), model, Models.Meshes[model], new(at.X, at.Y, at.Z), Piece.Rotation(0, 0, turn), scale, true, false, false);
 
-    static IReadOnlyList<Piece> Around(Stand stand)
+    internal static IReadOnlyList<Piece> Around(Stand stand)
     {
         var ledger = stand.LedgerAt(Room.Origin);
         var furniture = stand.Display switch { Display.Dais => EndTable, Display.Table => Table, _ => Desk };

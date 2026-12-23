@@ -209,8 +209,8 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a
   piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations* in the configuration menu
   repairs a castle whose pieces disagree with their markers.
-- **Showroom, unverified in the engine**: 181 to 191 pieces of glass load with the room before anything is bought (181 for the Hunters, 191
-  for the Imperial theme, 183 for the Dwemer one). The audit refuses more than 200 in a theme, so the Imperial one has room for 9 more. Each has
+- **Showroom, unverified in the engine**: up to 200 pieces of glass load with the room before anything is bought: `tools/showroom.ps1`
+  prints the count of each theme, and the audit refuses more. Each has
   one script and four native calls, as in the Collection Hall. How long the glass takes to come was not measured. Without powerofthree's
   Papyrus Extender the piles stay in pale stone. The works ask the stands to follow as soon as the themes are applied; the look every five
   seconds is only for what ends by itself, a trial.

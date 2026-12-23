@@ -33,6 +33,10 @@ sealed record StandModels(MeshReader Meshes, Reviews Reviews, Func<string, IRead
             model => files.Read(model) is { } bytes ? ShapeOrder.Number(bytes) : null, model => files.Read(model) is { } bytes ? GlassShapes.Read(bytes) : null);
     }
 
+    /// <summary>Why a model never goes on a stand, null when it may.</summary>
+    public string WhyNot(string model) =>
+        Reviews[model] == null ? "no line in tools/scenery/models" : Meshes[model].Parts.Count == 0 ? "nothing to see in it" : CastOf(model) == null ? "cannot be glass" : null;
+
     /// <summary>Null for a model that cannot be glass from end to end: a flame, a light, or one whose opaque shapes share a name.</summary>
     public Cast CastOf(string model)
     {

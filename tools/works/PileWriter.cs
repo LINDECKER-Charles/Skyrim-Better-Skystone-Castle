@@ -85,7 +85,7 @@ sealed class PileWriter
                 var marker = scope.PlaceHidden(Cell, showroom.Origin, "marker:Glass:" + element.Key, $"BSC_Theme{theme.Key}{element.Key}GlassMarker", disabled: true).FormKey;
                 markers.Add(marker);
                 var pieces = PiecesOf(element);
-                var (real, cast) = Write(scope, theme, element, Stands[i], fixedPieces, SourcesOf(pieces), lamps, shownOn[i], shown, marker, plain, glass);
+                var (real, cast) = Write(scope, theme, element, Stands[i], fixedPieces, SourcesOf(pieces), lamps, shownOn[i], shown, Allowed(lit, Math.Min(theme.Elements.Count, Stands.Count) - i - 1), marker, plain, glass);
                 piled.Add($"{element.Key} {real}");
                 lit += cast;
             }
@@ -110,6 +110,17 @@ sealed class PileWriter
         }
     }
 
+    /// <summary>Pieces of glass that a theme may have in the room: the player loads them all with it.</summary>
+    public const int MostGlass = 200;
+
+    /// <summary>What the stands that follow keep of it, each.</summary>
+    const int Kept = 5;
+
+    /// <summary>Pieces that a stand may take, so that a theme never goes over <see cref="MostGlass"/>.</summary>
+    /// <param name="placed">On the stands before it.</param>
+    /// <param name="left">Stands after it.</param>
+    public static int Allowed(int placed, int left) => MostGlass - placed - Kept * left;
+
     FormKey Made(string editorId) => (own.Values.FirstOrDefault(r => r.EditorID == editorId) ?? throw new InvalidOperationException($"the showroom needs {editorId} of the plugin for its glass")).FormKey;
 
     FormKey Template(string name, string editorId, float x)
@@ -121,7 +132,7 @@ sealed class PileWriter
 
     /// <returns>Pieces of the pile and pieces of glass.</returns>
     (int Real, int Glass) Write(PluginBuilder scope, ThemeStates.Theme theme, ThemeStates.Element element, Stand stand, IReadOnlyList<Piece> fixedPieces, IReadOnlyList<PileSource> brings,
-        IReadOnlyList<PileSource> lamps, HashSet<string> elsewhere, HashSet<string> before, FormKey glassMarker, FormKey plain, FormKey glass)
+        IReadOnlyList<PileSource> lamps, HashSet<string> elsewhere, HashSet<string> before, int limit, FormKey glassMarker, FormKey plain, FormKey glass)
     {
         var samples = SamplesOf(scope, theme.Key, element.Key);
         var chosen = SourcesOf(samples).ToList();
@@ -130,12 +141,14 @@ sealed class PileWriter
         var (from, to) = (PileMaker.From(stand.BoxIn(showroom.Origin).Min) - new System.Numerics.Vector3(40), PileMaker.From(stand.BoxIn(showroom.Origin).Max) + new System.Numerics.Vector3(40));
         var around = fixedPieces.Where(p => Solid.Bounds(p.Body) is var (low, high) && low.X < to.X && high.X > from.X && low.Y < to.Y && high.Y > from.Y).Append(Ledger(stand));
         var maker = new PileMaker(models, stand, showroom.Origin, around);
-        var made = maker.Fill(sources, sources.Count > 0 ? lamps : null, elsewhere.Union(before).ToHashSet());
+        var made = maker.Fill(sources, sources.Count > 0 ? lamps : null, elsewhere.Union(before).ToHashSet(), limit);
+        foreach (string problem in SampleRules.Problems($"{theme.Key}.{element.Key}", Array.IndexOf(showroom.Layout.Stands, stand) + 1, stand, Named(theme.Key, element.Key, samples), models, Alone, made)) Console.WriteLine("SAMPLE " + problem);
+        float? Alone(PileSource source) => new PileMaker(models, stand, showroom.Origin, around).Fill([source with { Choice = 0 }]).Select(p => (float?)p.Scale).Max();
         foreach (var skins in new[] { elsewhere, before }) skins.UnionWith(made.Select(p => p.Source.Skin));
         if (maker.HasBorrowed) Console.WriteLine($"showroom of {scope.Theme}: {element.Key} has nothing solid to show at the height of the eyes, its stand borrows the lamps of {Lamps}");
         if (sources.Count > 0 && made.Count < PileMaker.Poor)
         {
-            var unused = sources.Select(s => (s.Model, Why: maker.WhyNot(s.Model))).Where(s => s.Why != null).Distinct().Select(s => $"{s.Model} ({s.Why})").ToList();
+            var unused = sources.Select(s => (s.Model, Why: models.WhyNot(s.Model))).Where(s => s.Why != null).Distinct().Select(s => $"{s.Model} ({s.Why})").ToList();
             Console.WriteLine($"showroom of {scope.Theme}: the stand of {element.Key} is poor, with {made.Count} pieces of {sources.Count} models. Not used: {(unused.Count == 0 ? "none" : string.Join(", ", unused))}");
         }
 
@@ -169,12 +182,11 @@ sealed class PileWriter
     /// one only. They have no shape that glass could show.</summary>
     void Light(PluginBuilder scope, ThemeStates.Element element, IReadOnlyList<PlacedObject> samples, IReadOnlyList<PiledPiece> made)
     {
-        const float SameSpot = 10;
         int count = 0;
         foreach (var bowl in samples.Where(s => !IsLoose(s)).DistinctBy(s => SourceOf(s).Skin))
         {
             string skin = SourceOf(bowl).Skin;
-            var over = samples.Where(s => IsLoose(s) && Apart(s, bowl) is var apart && MathF.Abs(apart.X) < SameSpot && MathF.Abs(apart.Y) < SameSpot).ToList();
+            var over = samples.Where(s => IsLoose(s) && Apart(s, bowl) is var apart && MathF.Abs(apart.X) < SampleRules.SameSpot && MathF.Abs(apart.Y) < SampleRules.SameSpot).ToList();
             foreach (var (piece, rank) in made.Where(p => p.Source.Skin == skin).Select((p, i) => (p, i)))
                 foreach (var loose in over)
                 {
@@ -189,6 +201,11 @@ sealed class PileWriter
 
         static P3Float Apart(PlacedObject one, PlacedObject from) => one.Placement.Position - from.Placement.Position;
     }
+
+    /// <summary>The samples of an element, as <see cref="SampleRules"/> judges them.</summary>
+    List<SampleRules.Sample> Named(string theme, string element, IReadOnlyList<PlacedObject> samples) =>
+        samples.Zip(showroom.Layout.SamplesOf(theme, element), (laid, sample) => new SampleRules.Sample(sample.Key, PileMaker.From(laid.Placement.Position), SourceOf(laid),
+            Record(laid.Base.FormKey) is ILightGetter light ? light.Radius + (laid.Radius ?? 0) : 0)).ToList();
 
     /// <summary>Held by nothing: a light, a flame, a smoke.</summary>
     bool IsLoose(PlacedObject sample) => SourceOf(sample) is not { } source || models.Reviews[source.Model] is { Mount: Mount.Free };

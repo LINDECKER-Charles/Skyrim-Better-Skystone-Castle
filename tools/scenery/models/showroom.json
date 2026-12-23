@@ -24,6 +24,8 @@
   "meshes\\clutter\\quest\\tghorkerscrimshawstatic.nif": { "mount": "Free" },
   "meshes\\clutter\\silver\\silverplatter01.nif": { "mount": "Stands" },
   "meshes\\dlc01\\dungeons\\castle\\lgrooms\\caslgrmfreepillar01.nif": { "mount": "Room" },
+  "meshes\\furniture\\noble\\nobleendtable01.nif": { "mount": "Stands" },
+  "meshes\\furniture\\noble\\nobletableshort01.nif": { "mount": "Stands" },
   "meshes\\landscape\\plants\\vinemaple01.nif": { "mount": "Stands" },
   "meshes\\lazz\\booksets\\openbook01.nif": { "mount": "Stands", "front": "-Y", "lean": 45 },
   "meshes\\lazz\\oaristys\\food\\traygarlicbread[hf].nif": { "mount": "Stands" },
