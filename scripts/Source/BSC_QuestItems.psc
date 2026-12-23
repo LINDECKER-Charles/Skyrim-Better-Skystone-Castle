@@ -8,7 +8,7 @@ Bool Function CanTell() Global
 	Return SKSE.GetPluginVersion("powerofthree's Papyrus Extender") >= 5
 EndFunction
 
-; BSC_UniqueQuestItems: a FormList of quests, then the records that they mark, and so on. An empty list of quests: nobody knows which one, always needed.
+; BSC_UniqueQuestItems, and BSC_Library.Guards for the books: a FormList of quests, then the records that they mark, and so on. An empty list of quests: nobody knows which one, always needed.
 FormList Function Guards() Global
 	Return Game.GetFormFromFile(0x0F0053, BSC_Hall.PluginName()) as FormList
 EndFunction
@@ -31,6 +31,9 @@ Bool Function IsNeeded(Form akRecord, Form[] akHeld, Bool abByHand) Global
 		EndIf
 	EndIf
 	FormList Quests = BSC_Uniques.GroupOf(Guards(), akRecord)
+	If !Quests && BSC_Library.Guards()
+		Quests = BSC_Uniques.GroupOf(BSC_Library.Guards(), akRecord)
+	EndIf
 	If !Quests
 		Return CanTell()
 	EndIf
