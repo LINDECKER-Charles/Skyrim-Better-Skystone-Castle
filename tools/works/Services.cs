@@ -14,12 +14,13 @@ static class Services
 
     /// <param name="Plates">Statics of the castle, one after the other around the table.</param>
     /// <param name="Lift">Height of the origin of the model over the table, for the ones that are not drawn from their bottom.</param>
-    public sealed record Dish(string Key, string Name, int Price, string[] Plates, Benefit[] Benefits, float Lift = 0);
+    /// <param name="Button">Shorter than the name: the buttons of a menu share one line.</param>
+    public sealed record Dish(string Key, string Name, int Price, string[] Plates, Benefit[] Benefits, float Lift = 0, string Button = null);
 
     public static readonly Dish[] Dishes =
     {
-        new("Feast", "Skystone Feast", 150, ["82C1CD", "82C1CE", "82C1CF"], [new("AlchFortifyHealth", 40), new("AlchFortifyStamina", 40), new("AlchFortifyMagicka", 40)]),
-        new("Stew", "Hunter's Stew", 80, ["83B5E9"], [new("AlchFortifyStamina", 40), new("AlchFortifyStaminaRate", 25)], 3),
+        new("Feast", "Skystone Feast", 150, ["82C1CD", "82C1CE", "82C1CF"], [new("AlchFortifyHealth", 40), new("AlchFortifyStamina", 40), new("AlchFortifyMagicka", 40)], Button: "Feast"),
+        new("Stew", "Hunter's Stew", 80, ["83B5E9"], [new("AlchFortifyStamina", 40), new("AlchFortifyStaminaRate", 25)], 3, "Stew"),
         new("Pie", "Meat Pie", 80, ["83B5EB"], [new("AlchFortifyCarryWeight", 50)], 4.8f),
         new("PotatoSoup", "Potato Soup", 40, ["82C1C7"], [new("AlchFortifyHealRate", 25)]),
         new("CabbageSoup", "Cabbage Soup", 40, ["82C1C8"], [new("AlchFortifyMagickaRate", 25)]),
@@ -89,15 +90,16 @@ static class Services
     /// <param name="Needed">Adventurers it takes at least.</param>
     /// <param name="Danger">Percentage taken off the chances of success.</param>
     /// <param name="Loot">What the company brings back, twice when it goes well: leveled lists and items of the game, and how many of each.</param>
-    public sealed record Expedition(string Key, string Name, int Needed, int Days, int Danger, (string Item, int Count)[] Loot);
+    /// <param name="Button">Shorter than the name: the buttons of a menu share one line.</param>
+    public sealed record Expedition(string Key, string Name, string Button, int Needed, int Days, int Danger, (string Item, int Count)[] Loot);
 
     public static readonly Expedition[] Expeditions =
     {
-        new("Hunt", "Hunt in the wilds", 1, 1, 0, [("10D9D3", 3), ("10D9D1", 2), ("0DB5D2", 2)]),
-        new("Bandits", "Bandit camp", 2, 1, 20, [("0B420A", 1), ("00000F", 60)]),
-        new("Dwemer", "Dwemer ruin", 3, 2, 35, [("070C1F", 1), ("068525", 1), ("00000F", 80)]),
-        new("Barrow", "Draugr barrow", 4, 2, 45, [("0B4209", 1), ("068525", 1), ("00000F", 100)]),
-        new("Dragon", "Dragon's lair", 6, 3, 70, [("03ADA4", 1), ("03ADA3", 1), ("0F77F6", 1), ("0F77F3", 1), ("068525", 1), ("00000F", 200)]),
+        new("Hunt", "Hunt in the wilds", "Hunt", 1, 1, 0, [("10D9D3", 3), ("10D9D1", 2), ("0DB5D2", 2)]),
+        new("Bandits", "Bandit camp", "Bandits", 2, 1, 20, [("0B420A", 1), ("00000F", 60)]),
+        new("Dwemer", "Dwemer ruin", "Ruin", 3, 2, 35, [("070C1F", 1), ("068525", 1), ("00000F", 80)]),
+        new("Barrow", "Draugr barrow", "Barrow", 4, 2, 45, [("0B4209", 1), ("068525", 1), ("00000F", 100)]),
+        new("Dragon", "Dragon's lair", "Dragon", 6, 3, 70, [("03ADA4", 1), ("03ADA3", 1), ("0F77F6", 1), ("0F77F3", 1), ("068525", 1), ("00000F", 200)]),
     };
 
     // ---- Waitresses

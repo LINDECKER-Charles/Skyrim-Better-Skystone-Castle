@@ -65,10 +65,10 @@ sealed class ServiceWriter
     {
         var laid = Hidden("Meal");
         var dishes = Services.Dishes.Select(d => Hidden("Dish" + d.Key)).ToList();
-        var menu = Menu("Kitchen", "What should the chef cook?\n\nFeast: health, magicka and stamina +40. Stew: stamina +40, and it comes back faster. Pie: carry weight +50. " +
-            "Soups: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls: magicka +40. Tart: health +40.\n\n" +
+        var menu = Menu("Kitchen", $"What should the chef cook?\n\nFeast, {Price("Feast")} gold: health, magicka and stamina +40. Stew, {Price("Stew")}: stamina +40, and it comes back faster. Pie, {Price("Pie")}: carry weight +50. " +
+            $"Soups, {Price("PotatoSoup")}: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls, {Price("SweetRolls")}: magicka +40. Tart, {Price("Tart")}: health +40.\n\n" +
             "Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.",
-            "Order Book", Services.Dishes.Select(d => $"{d.Name} ({d.Price} gold)"));
+            "Order Book", Services.Dishes.Select(d => d.Button ?? d.Name));
         var kitchen = Place(new("DiningHall", "orders", "Order Book", "Read", "BSC_Kitchen")
             {
                 Workers = ["Chef", "Server"], Nobody = "It takes a chef and a server to serve a meal.", Hours = 8, NotYet = "The chef is not ready for another meal. Hours left: %.0f.",
@@ -82,6 +82,8 @@ sealed class ServiceWriter
             Scripts.Of("ColdMessage", plugin.Message("BSC_MealCold", "The meal went cold, and the table was cleared.")));
         LayTable(kitchen, laid, dishes);
         Kitchen = kitchen;
+
+        static int Price(string dish) => Services.Dishes.Single(d => d.Key == dish).Price;
     }
 
     /// One plate per seat and per dish, and an invisible click trigger over each plate for the player to point at.
@@ -158,7 +160,7 @@ sealed class ServiceWriter
         Scripts.Of("CannotTravelMessage", plugin.Message("BSC_CannotTravel", "I cannot travel in a fight, or with such a heavy load.")));
 
     void WriteBounties() => Place(new("Gatehouse", "bounty", "Bounty Book", "Read", "BSC_BountyBook") { Workers = ["Envoy"], Nobody = "It takes an envoy to deal with the holds." },
-        Scripts.Of("Menu", Menu("Bounties", "The envoy pays my bounty in any hold, without a trial and without jail.\n\nWhich one?", "Bounty Book", Services.Holds.Select(h => h.Name))),
+        Scripts.Of("Menu", Menu("Bounties", "The envoy pays my bounty in any hold, without a trial and without jail.\n\nWhich one?", "Bounty Book", Services.Holds.Select(h => h.Name.Replace("The ", "")))),
         Scripts.Of("Holds", Services.Holds.Select(h => GoodsFactory.Vanilla(h.Crimes))), Scripts.Of("EnvoyFee", Services.EnvoyFee), Scripts.Of("TooPoorMessage", tooPoor),
         Scripts.Of("ConfirmMessage", plugin.Message("BSC_BountyConfirm", "Bounty: %.0f gold\nThe trip of the envoy: %.0f gold", "Bounty Book", "Pay", "Not now")),
         Scripts.Of("CleanMessage", plugin.Message("BSC_BountyClean", "I owe nothing there.")));
@@ -172,8 +174,9 @@ sealed class ServiceWriter
         var chest = plugin.Place(rooms.CellOf(room), room, spoils, default, goods.Chest("Spoils", "Spoils of the Company", spoils.Base, PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78)), persistent: true);
         Place(new(room, "war", "War Table", "Plan", "BSC_WarTable"),
             Scripts.Of("Company", People.Adventurers.Select(p => people.Controllers[p.Key])), Scripts.Of("Guards", People.Guards.Select(p => people.Controllers[p.Key])),
-            Scripts.Of("Menu", Menu("Expeditions", "Every hired adventurer who is in the castle takes part. What they find ends up in the chest of this room.\n\nWhere to?", "War Table",
-                Services.Expeditions.Select(e => $"{e.Name} ({e.Needed}+, {e.Days} {(e.Days == 1 ? "day" : "days")})"))),
+            Scripts.Of("Menu", Menu("Expeditions", "Every hired adventurer who is in the castle takes part. What they find ends up in the chest of this room.\n\n" +
+                string.Join("\n", Services.Expeditions.Select(e => $"{e.Name}: {e.Needed} or more, {e.Days} {(e.Days == 1 ? "day" : "days")}")) + "\n\nWhere to?", "War Table",
+                Services.Expeditions.Select(e => e.Button))),
             Scripts.Of("Needed", Services.Expeditions.Select(e => e.Needed)), Scripts.Of("Days", Services.Expeditions.Select(e => e.Days)),
             Scripts.Of("Danger", Services.Expeditions.Select(e => e.Danger)), Scripts.Of("Loot", Services.Expeditions.Select(e => goods.LeveledList("Loot" + e.Key, e.Loot))),
             Scripts.Of("LootChest", chest.FormKey),

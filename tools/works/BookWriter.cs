@@ -217,8 +217,9 @@ sealed class BookWriter
         register.EditorID = "BSC_LibraryRegister";
         var (first, second) = (books.Sections.Take(FirstPage), books.Sections.Skip(FirstPage));
         register.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryRegister", Scripts.Of("Workshop", Bins("Workshop", Workshop)), Scripts.Of("WorkshopTomes", Bins("WorkshopTomes", WorkshopTomes)),
-            Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nLeave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.",
-                "Great Library", "Place what I carry", "Bring books, recipes and missing tomes of the crafting wing", "How many of each", "Show or hide the missing ones", "Take every book back", "Leave")),
+            Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nLeave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.\n\n" +
+                "The crafting wing sends its books, its recipes and the spell tomes that are missing here.",
+                "Great Library", "Place my books", "Fetch from the wing", "Count", "Show or hide the missing", "Take all back", "Leave")),
             Scripts.Of("BooksPage", Say("BooksPage", Lines(first), "Great Library", "Next")),
             Scripts.Of("TomesPage", Say("TomesPage", Lines(second) + "\n\nPapers in the cabinets: %.0f", "Great Library", "Close")),
             Scripts.Of("StoredMessage", Say("Stored", "%.0f on the shelves, %.0f in the cabinets, %.0f stay with me: a quest still needs them.")),

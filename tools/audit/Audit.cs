@@ -15,6 +15,7 @@ static class Audit
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
         Check("records", (p, r) => RecordChecks.Run(p, draft, r));
         Check("scripts", ScriptChecks.Run);
+        Check("menus", MenuChecks.Run);
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);

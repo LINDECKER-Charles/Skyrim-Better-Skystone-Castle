@@ -24,6 +24,23 @@ public class AuditTests
     [Fact]
     public void A_sound_castle_has_no_problem() => Assert.Empty(themed.Problems());
 
+    // ---- Menus
+
+    /// <summary>The register of the library ran past both sides of the screen.</summary>
+    [Fact]
+    public void Buttons_wider_than_the_screen()
+    {
+        castle.Builder.Message("BSC_LongMenu", "What now?", "Register", "Place what I carry", "Bring books, recipes and missing tomes of the crafting wing", "How many of each", "Show or hide the missing ones", "Take every book back", "Leave");
+        Finds("BSC_LongMenu: its 6 buttons take");
+    }
+
+    [Fact]
+    public void A_long_text_over_short_buttons_passes()
+    {
+        castle.Builder.Message("BSC_LongText", string.Join(' ', Enumerable.Repeat("The text wraps.", 40)), "Register", "Place my books", "Fetch from the wing", "Count", "Show or hide the missing", "Take all back", "Leave");
+        Assert.Empty(themed.Problems());
+    }
+
     // ---- Records
 
     [Fact]

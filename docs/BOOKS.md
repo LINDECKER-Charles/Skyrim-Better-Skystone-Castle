@@ -13,8 +13,10 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **An empty place** shows the book in glass. Activate it while carrying the book: *Place*.
 - **A book on its shelf** opens when it is activated. Taking it from the reading screen takes it off the shelf.
 - **Spell tomes stay closed**: opening one learns its spell and destroys it. They ask *Take it* or *Leave it* instead. So does the last state of *Power of the Elements*, for the same reason.
-- **Register**, on the desk: place what I carry (one of each missing title, never what is worn, marked as a favorite or needed by a quest), bring books, recipes and missing tomes of the
-  [crafting wing](CRAFTING-WING.md): all of *Books and Notes* and of the recipes, and from the bookcases of spell tomes only one of each title that is missing here, how many of each section, show or hide the missing ones, take every book back.
+- **Register**, on the desk:
+  - *Place my books*: one of each missing title that I carry, never what is worn, marked as a favorite or needed by a quest.
+  - *Fetch from the wing*: all of *Books and Notes* and of the recipes of the [crafting wing](CRAFTING-WING.md), and from its bookcases of spell tomes only one of each title that is missing here.
+  - *Count*: how many of each section. *Show or hide the missing*: their glass. *Take all back*: every book of the shelves.
 - **Total**: Mod Configuration, *Castle Progress*. *Fill the Great Library*, under *Developer*, previews every shelf and gives nothing.
 
 ## What counts
