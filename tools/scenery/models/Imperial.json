@@ -62,7 +62,7 @@
   "meshes\\architecture\\solitude\\interiors\\smdfwinsol01.nif": { "mount": "Room", "front": "+Y" },
   "meshes\\architecture\\solitude\\interiors\\ssmawinsol02.nif": { "mount": "Room", "front": "+X" },
   "meshes\\architecture\\solitude\\swell.nif": { "mount": "Room" },
-  "meshes\\architecture\\whiterun\\wrclutter\\wrintcastlewallstrwin01drapery01.nif": { "mount": "Wall", "front": "-Y", "gap": 24 },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintcastlewallstrwin01drapery01.nif": { "mount": "Wall", "front": "-Y", "gap": 30 },
   "meshes\\architecture\\whiterun\\wrclutter\\wrintcastlewallstrwin01drapery02.nif": { "mount": "Hung", "up": null },
   "meshes\\architecture\\windhelm\\interiorkits\\wood\\whintwoodloghorizontalthinshort01.nif": { "mount": "Hung", "up": null },
   "meshes\\architecture\\windhelm\\whheadbust1.nif": { "mount": "Wall", "front": "+X" },

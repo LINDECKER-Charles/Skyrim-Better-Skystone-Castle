@@ -1,5 +1,4 @@
 {
-  "meshes\\_byoh\\clutter\\doll\\doll.nif": { "mount": "Stands", "front": "+Z", "up": "+Y" },
   "meshes\\_byoh\\furniture\\draftingtable01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\architecture\\riften\\clutter\\rtleavesflat01.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\architecture\\riften\\clutter\\rtleavesflat02.nif": { "mount": "Wall", "front": "+Z", "up": null },
@@ -64,5 +63,24 @@
   "meshes\\plants\\deathbell01.nif": { "mount": "Stands" },
   "meshes\\plants\\floratundracotton01.nif": { "mount": "Stands" },
   "meshes\\plants\\lavender01.nif": { "mount": "Stands", "up": null },
-  "meshes\\weapons\\iron\\irondagger.nif": { "mount": "Stands" }
+  "meshes\\weapons\\iron\\irondagger.nif": { "mount": "Stands" },
+  "meshes\\architecture\\whiterun\\wrinteriors\\wrintfreewallstr02.nif": { "mount": "Room" },
+  "meshes\\_byoh\\clutter\\woodensword\\woodensword.nif": { "mount": "Stands" },
+  "meshes\\clutter\\food\\bread01a.nif": { "mount": "Stands" },
+  "meshes\\clutter\\ingredients\\horkermeatcooked.nif": { "mount": "Stands" },
+  "meshes\\clutter\\ingredients\\horsemeatcooked.nif": { "mount": "Stands" },
+  "meshes\\clutter\\ingredients\\venisoncooked.nif": { "mount": "Stands" },
+  "meshes\\clutter\\sovngarde\\sovroastoxleg01.nif": { "mount": "Hung", "up": null },
+  "meshes\\clutter\\tolfdirsalembic01\\alchemytolfdirsalembic01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\upperclass\\upperbench03.nif": { "mount": "Stands" },
+  "meshes\\clutter\\woodfires\\spit01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\common\\rug01rolled.nif": { "mount": "Stands" },
+  "meshes\\plants\\garlic01.nif": { "mount": "Stands" },
+  "meshes\\plants\\juniper01.nif": { "mount": "Stands" },
+  "meshes\\architecture\\whiterun\\wrclutter\\wrintcastlewallstrwin01drapery01a.nif": { "mount": "Wall", "front": "-Y", "gap": 30 },
+  "meshes\\_byoh\\clutter\\doll\\doll.nif": { "mount": "Stands", "up": null },
+  "meshes\\clutter\\food\\cookedchickenmeat01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\food\\grilledpotatoes01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\food\\cookedsalmonsteak01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\woodfires\\fireplacewood01off.nif": { "mount": "Stands" }
 }
