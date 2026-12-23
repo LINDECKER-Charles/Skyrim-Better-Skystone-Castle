@@ -20,7 +20,7 @@ static class FacetCheck
         foreach (var worn in room.Where(w => GameFiles.IsOurs(w.Piece.Model) && IsDrawn(w.Shape.Name) && !w.Shape.Look.IsEffect && w.Shape.Normals != null).DistinctBy(w => (w.Piece.Model, w.Shape.Number, w.Shape.Name)))
         {
             var (round, cut) = Sides(worn.Shape);
-            if (cut >= Least && cut > round * Share) yield return new("facets", $"{worn.Label}: {cut} of its {round} round sides are lit as edges", true, cut);
+            if (cut >= Least && cut > round * Share) yield return new("facets", $"{worn.Label}: {cut} of its {round} round sides are lit as edges", true, cut, cut, worn.Piece);
         }
     }
 
