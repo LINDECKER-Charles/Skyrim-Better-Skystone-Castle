@@ -10,6 +10,9 @@ static class Repository
     /// <summary>The text of the plugins, that Spriggit reads and writes.</summary>
     public static string Plugins { get; } = Path.Combine(Root(), "plugins");
 
+    /// <summary>The recipes of our own models.</summary>
+    public static string Meshes { get; } = Path.Combine(Root(), "assets", "meshes", "BSC");
+
     static string Root()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
