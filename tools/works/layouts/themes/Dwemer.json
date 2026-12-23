@@ -409,7 +409,11 @@
         {"key": "glowMap", "base": "0F0142:BetterSkystoneCastle.esp", "at": [1290, 8350, 120], "radius": 264, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
-        {"key": "console", "base": "02BF1C:Dragonborn.esm", "at": [45, -15, 70.1], "turn": [0, 0, 0], "scale": 0.25}
+        {"key": "column", "base": "074EBC:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "sphere", "base": "0EC19B:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "pedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "burner", "base": "08D5FB:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
