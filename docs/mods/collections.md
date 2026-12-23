@@ -73,7 +73,7 @@ Forgotten Vale and in the armory next door.
 
 | Room, from the door | Shape | What it shows |
 |---|---|---|
-| **Exhibition of arms** | Wide low room, red carpet | What the player chooses: 9 mannequins, 16 weapon racks, 6 plaques, 8 glass cases, by sets, a suit with its arms beside it |
+| **Exhibition of arms** | A nave with a carpet under a round window, an arcade and an aisle on each side | What the player chooses: 9 mannequins, 16 weapon racks, 6 plaques, 8 glass cases, by sets, a suit with its arms beside it |
 | Hall of skulls | Short passage | Unique Treasures: skulls, ships |
 | **Court** | Octagon under a round window, a harp on a stepped platform | Unique Treasures: music, jade |
 | South-west | Pool of the temple of Kynareth, ferns | Ducks |
@@ -94,10 +94,21 @@ size that were tuned by hand: [`layouts/regroup.json`](../../tools/works/layouts
 
 ### The former rooms
 
-The Display Hall of the castle (`00SkystoneDisplay`) is closed. A new game never sees it. In a save that knew it, its armory door stays open for **one last visit**: when
-the player walks in, everything he left there (containers, racks, mannequins, plaques, cases, what lies on the floor) goes into the *chest of the former rooms*, near the entrance of the
-gallery, and the door gives way to the one of the gallery on his way out. The castle's own exhibits stay. What he had laid on the floor of the former Collection Hall goes into the
-same chest. Scripts: [`BSC_HallMove`](../../scripts/Source/BSC_HallMove.psc), [`BSC_GalleryEntrance`](../../scripts/Source/BSC_GalleryEntrance.psc).
+The Display Hall of the castle (`00SkystoneDisplay`) closes. A new game never sees it. Any other save finds its armory door open for **one last visit**: when
+the player walks in, what he left there (containers, racks, mannequins, plaques, cases, what lies on the floor) goes to the entrance of the gallery, into the *chest of the
+former rooms* or beside it, and so do the people who waited there. The door gives way to the one of the gallery behind him. The castle's own exhibits stay.
+
+The rule is that **nothing of the player's may be sealed in**:
+
+- the plugin starts with the hall open, and only the script closes it: at once in a new game, otherwise after a visit;
+- it closes only when a second count, made at the end with the player still inside, finds nothing of his. Whatever cannot be carried stays there, with the door open;
+- a visit that is cut short proves nothing: the next one starts again;
+- without SKSE64 nothing tells what the hall holds: it stays open, and a message says why;
+- both doors of the hall lead somewhere as long as the player is inside, however he came in.
+
+What he had laid on the floors of the former Collection Hall goes to the same chest, under the same rules. Scripts:
+[`BSC_LastVisit`](../../scripts/Source/BSC_LastVisit.psc), and what each room has of its own in [`BSC_HallMove`](../../scripts/Source/BSC_HallMove.psc) and
+[`BSC_GalleryEntrance`](../../scripts/Source/BSC_GalleryEntrance.psc).
 
 The pedestals and plinths are two statics of the main plugin, `BSC_Pedestal01Bare` (`0F0100`) and `BSC_Pedestal02Bare` (`0F0101`): the trophy
 pedestals of Hearthfire as the game has them, stone panels in a wooden frame. A patch places these, never the ones of `HearthFires.esm`, so no patch
