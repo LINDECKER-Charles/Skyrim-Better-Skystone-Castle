@@ -34,7 +34,7 @@
   "meshes\\clutter\\bones\\mammothribcage.nif": { "mount": "Ceiling", "up": null },
   "meshes\\clutter\\bones\\mammothskull1.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\clutter\\candles\\candlehornfloor01.nif": { "mount": "Stands" },
-  "meshes\\clutter\\common\\candlelanternwithcandle01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\common\\candlelanternwithcandle01.nif": { "mount": "Room" },
   "meshes\\clutter\\common\\tanningrack01.nif": { "mount": "Stands" },
   "meshes\\clutter\\deadanimals\\fishrack01.nif": { "mount": "Stands" },
   "meshes\\clutter\\deadanimals\\hanginganimalsring02.nif": { "mount": "Ceiling" },
