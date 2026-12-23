@@ -150,6 +150,17 @@ public partial class SceneryTests
         Assert.Equal((new Vector3(90, 195, 285), new Vector3(110, 205, 315)), Solid.Bounds(box.Picked(Crosshair)));
     }
 
+    /// The game keeps its sheets of water among the activators: nobody clicks them.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_sheet_of_water_is_not_used(bool water)
+    {
+        var sheet = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE).Activators.AddNew("Sheet");
+        if (water) sheet.WaterType.SetTo(new FormKey(ModKey.FromFileName("Skyrim.esm"), 0x18));
+        Assert.Equal(!water, SceneReader.IsUsed(sheet));
+    }
+
     /// The pages, keys and plates of the castle are clicked through the invisible model of a click trigger: it is read as a box, and must be reached.
     [Fact]
     public void An_invisible_click_trigger_buried_behind_a_shelf_is_out_of_reach()

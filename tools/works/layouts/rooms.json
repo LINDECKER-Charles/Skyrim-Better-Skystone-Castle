@@ -292,7 +292,6 @@
   {
     "key": "GalleryStairs",
     "cell": "00Skystone",
-    "gone": ["B2ABB0:SkystoneCastle.esp"],
     "uses": [
       {"key": "door", "base": "B2AB52:SkystoneCastle.esp", "at": [1580, 4613, 412], "turn": [0, 0, 270], "scale": 1.07}
     ],

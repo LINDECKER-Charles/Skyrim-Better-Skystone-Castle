@@ -282,6 +282,7 @@ sealed class MiniCastle
         {
             MajorRecordFlagsRaw = Persistent, Placement = new() { Position = DisplayDoorway }, TeleportDestination = new() { Position = new(100, 200, 300) },
         });
+        AddCell(castle, 0x00090F, "00SkystoneStairs", Cell.Flag.IsInteriorCell).Persistent.Add(new PlacedObject(HallMoveWriter.OldStairsDoor, Release) { MajorRecordFlagsRaw = Persistent, Placement = new() { Position = Here } });
     }
 
     /// The yard is outside. The keep and the cellar are inside, behind one another.

@@ -42,7 +42,7 @@ If he objects, the project complies.
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing and for the VIP Quarters.
+- [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing, for the VIP Quarters, and to empty the Display Hall of a save that knew it.
 - Optional: [SkyUI](docs/mods/skyui.md), for the configuration menu.
 - Optional: [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), for see-through glass on the empty places of the Collection Hall.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.

@@ -160,7 +160,7 @@ Papyrus can neither list the content of a container nor read the school of a tom
 never needs a new script.
 
 **Trade-offs.**
-- SKSE64 is required: the crafting wing, and later the VIP Quarters, do not work without it. The Collection Hall still does.
+- SKSE64 is required: the crafting wing, and later the VIP Quarters, do not work without it, and the Display Hall never closes: nothing else tells what it still holds. The gallery works without it.
 - Vanilla keywords have gaps (ores and ingots share one, building materials have none): four form lists fill them, and they
   only know the items of the game.
 - The rules hold references to placed containers: deleting one in the Creation Kit breaks its rule.

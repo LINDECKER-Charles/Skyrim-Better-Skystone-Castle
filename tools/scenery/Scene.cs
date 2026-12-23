@@ -10,7 +10,7 @@ namespace CastleScenery;
 /// <summary>Something placed in a room.</summary>
 /// <param name="Name">EditorID of its base object.</param>
 /// <param name="IsOurs">Placed by one of our plugins, not by the castle.</param>
-/// <param name="IsUsed">The player activates it: container, door, activator, crafting station or book.</param>
+/// <param name="IsUsed">The player activates it: container, door, activator other than a sheet of water, crafting station or book.</param>
 /// <param name="IsBox">An activator that nothing shows, only its collision: without a model, that the Creation Kit draws as a box, or with an
 /// invisible one, such as the click trigger of the weapon plaques. It has no front.</param>
 /// <param name="Parent">The reference that shows and hides it, its enable parent; null when nothing does.</param>
@@ -232,9 +232,11 @@ sealed class SceneReader
                         reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(invisible.Name?.String), false, true)
                     : Unreadable(reference, invisible, isOurs, path);
 
-        bool isUsed = item is IContainerGetter or IDoorGetter or IActivatorGetter or IFurnitureGetter or IBookGetter;
-        return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, isUsed, item is IDoorGetter);
+        return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, IsUsed(item), item is IDoorGetter);
     }
+
+    /// The game keeps its sheets of water among the activators: nobody clicks them.
+    internal static bool IsUsed(ISkyrimMajorRecordGetter item) => item is IContainerGetter or IDoorGetter or IActivatorGetter { WaterType.IsNull: true } or IFurnitureGetter or IBookGetter;
 
     /// <summary>An activator of ours that the player should use, but that has nothing the crosshair could meet: no model and no box, a model
     /// that is missing, or an invisible one without collision. Read without any collision, so that the reach check reports it instead of
