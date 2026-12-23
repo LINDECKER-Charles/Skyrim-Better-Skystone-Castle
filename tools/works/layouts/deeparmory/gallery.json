@@ -110,7 +110,16 @@
     {"key": "gallery:e:runner:5", "base": "821F68:SkystoneCastle.esp", "at": [745, -921.0, 1], "scale": 0.6},
     {"key": "gallery:e:runner:n", "base": "821F66:SkystoneCastle.esp", "at": [745, -844.2, 1], "scale": 0.6},
     {"key": "gallery:e:runner:s", "base": "821F67:SkystoneCastle.esp", "at": [745, -1765.8, 1], "scale": 0.6},
-    {"key": "gallery:door:rug", "base": "093D43:Skyrim.esm", "at": [0, -2097, 1], "turn": [0, 0, 90], "scale": 1.2}
+    {"key": "empire:war:table", "base": "08C4B1:Skyrim.esm", "at": [-395.0, -1895.0, 0], "scale": 0.85},
+    {"key": "empire:war:map", "base": "070BB9:Skyrim.esm", "at": [-395.0, -1895.0, 54.7], "turn": [0, 0, 180], "scale": 0.9},
+    {"key": "empire:war:candles:0", "base": "01F24A:Skyrim.esm", "at": [-500.0, -1887.0, 54.7]},
+    {"key": "empire:war:candles:1", "base": "01F24A:Skyrim.esm", "at": [-290.0, -1887.0, 54.7]},
+    {"key": "empire:war:chair", "base": "0C7CB4:Skyrim.esm", "at": [-413, -1979, 0], "turn": [0, 0, 172]},
+    {"key": "storm:war:table", "base": "08C4B1:Skyrim.esm", "at": [395.0, -1895.0, 0], "scale": 0.85},
+    {"key": "storm:war:map", "base": "070BC2:Skyrim.esm", "at": [395.0, -1895.0, 54.7], "turn": [0, 0, 180], "scale": 0.9},
+    {"key": "storm:war:candles:0", "base": "01F24A:Skyrim.esm", "at": [290.0, -1887.0, 54.7]},
+    {"key": "storm:war:candles:1", "base": "01F24A:Skyrim.esm", "at": [500.0, -1887.0, 54.7]},
+    {"key": "storm:war:chair", "base": "0C7CB4:Skyrim.esm", "at": [377, -1979, 0], "turn": [0, 0, 188]}
   ],
   "bays": [
     {"key": "empire:arms", "kind": "wall", "stratum": "men", "at": [-969.5, -2075.0, 0], "turn": [0, 0, 270], "size": [224, 16, 195], "from": 40, "holds": ["arms"]},

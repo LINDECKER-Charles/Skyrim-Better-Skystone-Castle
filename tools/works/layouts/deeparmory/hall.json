@@ -108,7 +108,7 @@
     {"key": "arch:flag:e", "base": "0043E1:Dawnguard.esm", "at": [395.0, -362.0, 60], "turn": [0, 0, 270], "scale": 1.3},
     {"key": "arch:flag:e:rod", "base": "01ED86:Skyrim.esm", "at": [395.0, -362.0, 60], "turn": [0, 0, 270], "scale": 1.209},
     {"key": "hall:rug:0", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -1177, -359]},
-    {"key": "hall:rug:1", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -737, -359]}
+    {"key": "hall:rug:1", "base": "82C1AF:SkystoneCastle.esp", "at": [0, -667, -359]}
   ],
   "bays": [
     {"key": "nord:tomb", "kind": "niche", "stratum": "nord", "at": [-1193.0, -1563.0, -320], "turn": [0, 0, 270], "size": [56, 26, 150], "holds": ["bloodskal-blade"]},
