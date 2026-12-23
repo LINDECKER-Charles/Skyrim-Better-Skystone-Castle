@@ -50,9 +50,9 @@ String Function Describe(Int aiLevel) Global
 	If aiLevel == 1
 		Return "The big books of the decoration become simpler ones with the same covers, and the great beams of dust go. Nothing you own changes."
 	ElseIf aiLevel == 2
-		Return "Half of the clutter goes: books, bottles, dishes, pots and plants. A few fires cast no shadow any more. Nothing you own changes."
+		Return "Close to half of the clutter goes: books, bottles, dishes, pots and plants. A few fires cast no shadow any more. Nothing you own changes."
 	ElseIf aiLevel == 3
-		Return "A quarter of the clutter stays, and the mists go. With Papyrus Extender, the glass books of the Great Library hide: their places still take the books. Nothing you own changes."
+		Return "A little more of the clutter goes, and the mists too. With Papyrus Extender, the glass books of the Great Library hide: their places still take the books. Nothing you own changes."
 	EndIf
 	Return "Everything shows. If the castle is too heavy for your computer, choose a lower level. It is free, and you can come back at any time."
 EndFunction
@@ -69,7 +69,7 @@ FormList Function Always() Global
 	Return Game.GetFormFromFile(0x0F00B2, BSC_Hall.PluginName()) as FormList
 EndFunction
 
-; BSC_DetailA, in the order of the layers: a quarter of each.
+; BSC_DetailA, in the order of the layers: a quarter of each, or more so that no shelf looks empty.
 FormList Function Quarter() Global
 	Return Game.GetFormFromFile(0x0F00B3, BSC_Hall.PluginName()) as FormList
 EndFunction
