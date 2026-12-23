@@ -13,8 +13,8 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **An empty place** shows the book in glass. Activate it while carrying the book: *Place*.
 - **A book on its shelf** opens when it is activated. Taking it from the reading screen takes it off the shelf.
 - **Spell tomes stay closed**: opening one learns its spell and destroys it. They ask *Take it* or *Leave it* instead. So does the last state of *Power of the Elements*, for the same reason.
-- **Register**, on the desk: place what I carry (one of each missing title, never what is worn, marked as a favorite or needed by a quest), bring the books of the
-  [crafting wing](CRAFTING-WING.md), how many of each section, show or hide the missing ones, take every book back.
+- **Register**, on the desk: place what I carry (one of each missing title, never what is worn, marked as a favorite or needed by a quest), bring books, recipes and missing tomes of the
+  [crafting wing](CRAFTING-WING.md): all of *Books and Notes* and of the recipes, and from the bookcases of spell tomes only one of each title that is missing here, how many of each section, show or hide the missing ones, take every book back.
 - **Total**: Mod Configuration, *Castle Progress*. *Fill the Great Library*, under *Developer*, previews every shelf and gives nothing.
 
 ## What counts
@@ -29,48 +29,59 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 | Tales and Novels | 85 | 84 |
 | The Eighteen Skills | 61 | 61 |
 | Journals and Diaries | 112 | 108 |
-| Spell Tomes: Alteration, Conjuration, Destruction, Illusion, Restoration | 17, 28, 25, 16, 23 | 17, 28, 24, 16, 22 |
-| **All** | **618** | **596** |
+| Spell Tomes: Alteration, Conjuration, Destruction, Illusion, Restoration | 17, 28, 25, 16, 23 | 15, 24, 24, 15, 22 |
+| **All** | **618** | **589** |
 
 - **One place per title and text.** Six titles have several records with the same use: any of them fills the place, and the one that was put there is what comes back.
   Books that share a name and not a text have a place each, told apart by where they lie: *Journal (Harmugstahl)*.
-- **22 titles have a place and do not count.** A quest takes 20 of them back; *Fire Storm* and *Bane of the Undead* are not known to be sold or found as tomes.
+- **29 titles have a place and do not count.** A quest takes 20 of them back; *Fire Storm* and *Bane of the Undead* are not known to be sold or found as tomes; and the game has a single copy of
+  seven tomes, which is gone once read: *Dragonhide*, *Equilibrium*, *Hysteria*, *Flaming Familiar*, *Conjure Boneman*, *Conjure Mistman*, *Conjure Wrathman*. The total stays within reach of a save
+  that has learned them.
 - **Left out**: what no container, list, person or place of the game gives.
 - **Papers** are filed and not shown: 93 notes, 85 recipes, 82 letters, 43 orders and contracts, 30 deeds and papers, 13 treasure maps.
 
 ## Reading from a shelf
 
-The book on the shelf only has the look of the book: the real one is in a chest, out of sight. Reading opens a copy of it, which is deleted afterwards.
+The book on the shelf only has the look of the book: the real one is in a chest, out of sight. Reading opens a copy of it, which is deleted afterwards. Whoever takes
+that copy keeps it, and the one of the chest is deleted instead: nothing leaves the bag of the player.
 
 - **Skill books** teach their skill the first time that they are read, as anywhere else. The game keeps that on the record: neither the copy nor a second reading gives more.
 - **13 books start something when read**, by a script of their quest: *Lost Legends*, *Boethiah's Proving*, *The Aetherium Wars* and others. They do so from the shelf too, as they would from the bag.
 
 ## When something goes wrong
 
-An item only ever moves from one container to another: none is made or destroyed. A sorting that the player cuts short by saving, loading or closing the game leaves the rest in the
+An item only ever moves from one container to another; only the copy opened by a reading is made, and one of the two deleted. A sorting that the player cuts short by saving, loading or closing the game leaves the rest in the
 book return, and the next load finishes it. The simulation of `LibraryScriptTests` runs the scripts themselves on random contents, stops them at random calls, and counts every item.
 
-Sorting costs one call to the game per book, and fewer than 200 for the rest: about ten seconds for 300 books, behind the loading sign (an estimate, at 60 frames a second).
+Only what was in the container when the sorting began is moved. A sorting that was cut short waits until the container is closed.
+
+**What a quest needs stays with the player**, in two lists. `0F0075`: what a quest marks as its own. `0F0077`: what a quest only looks for on him, in a line that is said to who carries it or in
+an objective, without marking it; Papyrus Extender does not tell of these. Both hold for as long as the quest runs.
+
+Measured in the simulation: 411 calls to the game for 300 different books, 1,011 for 300 books in three copies each. At one call a frame and 60 frames a second, 7 and 17 seconds, behind the
+loading sign (an estimate).
 
 ## How it is made
 
 | What | Where |
 |---|---|
 | The titles, their records, sections, series, and the papers | `tools/works/layouts/books.json`, read by `Books` |
-| Places | The boards of the room. `BookPacker` gives each section its bookcases: covers out and leaning, long series spine to spine, a pile now and then. The replay stops when a section does not fit |
+| Places | The boards of the room. `BookPacker` gives each section its bookcases, and mixes on a board covers that lean, runs of spines and small piles; a trinket of the game (`keepsakes`) stands where a gap must stay. Twelve bookcases (`free`) hold no book. The replay stops when a section does not fit |
 | Records | `BookWriter` |
-| Books that stay where they are put, and their glass | `assets/meshes/BSC/Books`: recipes that copy the models of the game at build time. The glass is see-through by itself: no script, no Papyrus Extender |
+| Books that stay where they are put, and their glass | `assets/meshes/BSC/Books`: recipes that copy the models of the game at build time. The glass keeps the relief of its book, with outlines stronger than its faces, and is see-through by itself: no script, no Papyrus Extender |
 | Cabinets, book return, spare books | `assets/containers/Library*.json` |
 | Scripts | `BSC_LibraryVault` (about a hundred titles each, the only source of truth), `BSC_LibraryBook`, `BSC_LibraryPlace`, `BSC_LibraryDrop`, `BSC_LibraryRegister`, `BSC_LibraryChest`, `BSC_Library` |
 
 The FormIDs of a book come from its `key`: never change it. `"enabled": false` in `books.json` leaves the books out of a replay. **Empty the shelves before**: the chests go with them.
 
 Looked up by FormID, never renumber: `0F0070` quest, `0F0071` chests, `0F0072` preview, `0F0073` where each book goes, `0F0074` spare books, `0F0075` quests that need a book,
-`0F0076` book return. The audit rule `books` holds the lists together, checks that no two books stand in each other, and that the register tells the numbers of the shelves.
+`0F0076` book return, `0F0077` quests that look for a book without marking it. A record that was delivered in a chest never moves to another: `layouts/deliveredbooks.json` says which, chest by
+chest, and only grows. The audit rule `books` checks that, holds the lists together, checks that no two books stand in each other, and that the register tells the numbers of the shelves.
 
 ## Not proven in game
 
-- The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room and its books are 722,000 triangles.
+- The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room of the draft and its glass books are 960,000 triangles, of the 1,450,000 allowed.
 - The time of a sorting.
+- That a stolen, enchanted or renamed copy keeps its owner, enchantment and name when a script moves it. The scripts do nothing to change them.
 - That a skill book teaches once, whichever copy is read: the game is known to mark the record, and nothing here depends on it.
 - Whether `GetContainerForms` lists an item whose count fell to zero. The scripts do not depend on it for what they move, but a shelf could show a book that is gone until the next visit.
