@@ -80,18 +80,29 @@ sealed class DetailWriter
         var until = Enumerable.Range(1, DetailPlan.Lowest).Select(level => PlaceMarker($"marker:DetailUntil:{level}", Detail.UntilStart + level, disabled: false)).ToList();
         var sets = layers.ToDictionary(l => l.Marker, l => (l.HasTwins ? Detail.Sets : Detail.Sets[..2]).ToDictionary(s => s,
             s => PlaceMarker($"marker:DetailSet:{s}:{l.Group.Name}", $"{Detail.SetStart}{s}_{l.Group.Kind}_{l.Group.Style}_{l.Group.Zone}", disabled: true)));
+        // Before anything follows a marker: what was published has its part in the plan, or each version would thin what the last one left.
+        var clutter = rooms.Where(r => !rules.Whole.Contains(r.Key)).ToDictionary(r => r.Key, r => r.Value.Where(p => WasClutter(p) || IsClutter(p)).ToHashSet());
+        int copies = 0, gone = 0, lights = 0;
         foreach (var (key, level) in delivered.OrderBy(d => d.Key.ToString(), StringComparer.Ordinal))
         {
-            if (rooms.Values.SelectMany(r => r).FirstOrDefault(p => p.Reference.FormKey == key) is not { } piece) continue;
+            if (rooms.Values.SelectMany(r => r.Select(p => (Room: r, Piece: p))).FirstOrDefault(p => p.Piece.Reference.FormKey == key) is not { Piece: { } piece } found) continue;
             if (!IsFree(piece)) throw new InvalidOperationException($"detail: {key} was published behind the marker of level {level}, and something else shows or hides it now");
-            Follow(piece, until[level - 1]);
+            if (piece.Base is ILightGetter)
+            {
+                Shade(found.Room.Cell, piece, until[level - 1]);
+                lights++;
+            }
+            else
+            {
+                Follow(piece, until[level - 1]);
+                gone++;
+            }
         }
 
-        int copies = 0, gone = 0, lights = 0;
         foreach (var (cell, pieces) in rooms)
         {
             var own = layers.Where(l => l.Cell == cell).ToList();
-            var free = rules.Whole.Contains(cell) ? [] : pieces.Where(IsClutter).ToHashSet();
+            var free = clutter.GetValueOrDefault(cell) ?? [];
             var last = DetailPlan.Of(Plan(pieces, own, free, cell), rules.Shares);
             foreach (var layer in own)
                 foreach (var piece in layer.Pieces.Where(MayBeCopied))
@@ -102,7 +113,7 @@ sealed class DetailWriter
                     Copy(pieces.Cell, piece, set, parent);
                     copies++;
                 }
-            foreach (var piece in free.Where(p => last.ContainsKey(p.Reference.FormKey)).OrderBy(p => p.Reference.FormKey.ID))
+            foreach (var piece in free.Where(p => last.ContainsKey(p.Reference.FormKey) && !delivered.ContainsKey(p.Reference.FormKey)).OrderBy(p => p.Reference.FormKey.ID))
             {
                 Follow(piece, until[last[piece.Reference.FormKey]]);
                 gone++;
@@ -199,8 +210,9 @@ sealed class DetailWriter
                 continue;
             }
             var model = models(piece.Path);
-            bool goes = SizeOf(piece) <= rules.Largest && !rules.IsKept(piece.Path);
-            yield return new(piece.Reference.FormKey, BoxOf(piece, model), TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece), RootOf(piece), rules.IsHolder(piece.Path));
+            bool published = delivered.TryGetValue(piece.Reference.FormKey, out int level);
+            bool goes = published || SizeOf(piece) <= rules.Largest && !rules.IsKept(piece.Path);
+            yield return new(piece.Reference.FormKey, BoxOf(piece, model), TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, published ? level - 1 : rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece), RootOf(piece), rules.IsHolder(piece.Path));
         }
     }
 
@@ -219,6 +231,9 @@ sealed class DetailWriter
     static bool MayBeCopied(Placed piece) => (piece.Base is IStaticGetter or IMoveableStaticGetter || piece.Base is ITreeGetter tree && tree.Ingredient.IsNull) && piece.Reference.VirtualMachineAdapter == null;
 
     static bool IsStill(Placed piece) => piece.Base is IStaticGetter or IMoveableStaticGetter;
+
+    /// <summary>Clutter that a published version thinned, whatever the rules say of it today.</summary>
+    bool WasClutter(Placed piece) => delivered.ContainsKey(piece.Reference.FormKey) && piece.Base is not ILightGetter && piece.Path != null && rules.AirOf(piece.Path) == null;
 
     /// <summary>A small thing of a thinned kind that nothing shows, hides or names.</summary>
     bool IsClutter(Placed piece) => IsStill(piece) && piece.Path != null && CastleDecor.Of(piece.Path) is { } kind && rules.Kinds.Contains(kind.Key) && !rules.IsKept(piece.Path)

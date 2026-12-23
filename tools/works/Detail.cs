@@ -92,8 +92,8 @@ static class Detail
     }
 
     /// <summary><c>layouts/delivereddetail.json</c>: what the versions that were published put behind the markers of <see cref="Always"/>, by reference, with the level at
-    /// which each goes. A save made at a low level holds them as hidden: only their marker shows them again. Empty until a version with levels is published;
-    /// <c>works detail</c> prints what to write there.</summary>
+    /// which each goes. A save made at a low level holds them as hidden: only their marker shows them again, and they keep that level in the next
+    /// versions. <c>works detail</c> prints what to write there.</summary>
     public static IReadOnlyDictionary<FormKey, int> Delivered() => Layout.Read<Dictionary<string, int>>("delivereddetail").ToDictionary(d => FormKey.Factory(d.Key), d => d.Value);
 
     /// <summary>What a plugin puts behind the markers of <see cref="Always"/>, as <see cref="Delivered"/> keeps it. Not the lights that take the place of others.</summary>

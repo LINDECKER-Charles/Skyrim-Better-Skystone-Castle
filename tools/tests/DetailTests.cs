@@ -176,6 +176,19 @@ public class DetailTests
         Assert.Empty(levels.Themes.Problems());
     }
 
+    /// The list of a version is filled when it is published: the next one starts from it. It neither thins what was left, nor puts a light out for good.
+    [Fact]
+    public void A_version_made_from_its_own_list_is_the_same()
+    {
+        var first = new MiniLevels();
+        var published = Detail.Published(first.Themes.Main);
+        var next = new MiniLevels(_ => published);
+        Assert.Contains(first.Fire.FormKey, published.Keys);
+        Assert.Equal(published.OrderBy(p => p.Key.ToString()), Detail.Published(next.Themes.Main).OrderBy(p => p.Key.ToString()));
+        Assert.All(["Bare", "Bare@3", "Theme1", "Theme1@1", "Theme1@2", "Theme1@3", "Theme2@2"], state => Assert.Equal(first.Shown(state), next.Shown(state)));
+        Assert.Empty(next.Themes.Problems());
+    }
+
     [Theory]
     [InlineData("""{ "3": 0.25 }""", "{}", "a share for the level 2")]
     [InlineData("""{ "2": 0.2, "3": 0.25 }""", "{}", "a share for the level 2")]

@@ -26,7 +26,7 @@ sealed class MiniLevels
     public PlacedObject Dust { get; }
     public PlacedObject Fire { get; }
 
-    /// <param name="delivered">What a published version put behind the marker of a level, among the cups.</param>
+    /// <param name="delivered">What a published version put behind the marker of a level, given the cups.</param>
     public MiniLevels(Func<IReadOnlyList<PlacedObject>, IReadOnlyDictionary<FormKey, int>> delivered = null)
     {
         var (book, cup, beam) = (Still(0x0F8B01, BigBook), Still(0x0F8B02, CupModel), Still(0x0F8B03, Beam));
