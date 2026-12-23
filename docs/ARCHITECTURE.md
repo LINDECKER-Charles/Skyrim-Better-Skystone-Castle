@@ -92,7 +92,7 @@ Papyrus sources live in `scripts/Source/*.psc`; `tools/build.ps1` compiles them 
 (extracted once from `<game>\Data\Scripts.zip` into `work/vanilla-scripts`). Compiled `.pex` go to `work/Data/Scripts` and
 are never committed. Our own meshes and textures are not committed either: `assets/` holds their recipes (JSON), and
 [`tools/containers`](../tools/containers/README.md) builds them into `work/Data/meshes` and `work/Data/textures` at build time: models of the
-base game put together, flat faces and glows that name textures of the base game by path, plain textures, and textures and models converted
+base game put together, flat faces and glows that name textures of the base game by path, plain textures, and textures converted
 from works of other authors under CC0, CC BY or in the public domain. `tools/check-repo.ps1` refuses any `.nif` or `.dds` in git, and anything
 but recipes in `assets/`.
 
@@ -192,7 +192,7 @@ undoing is the same operation as buying, and a state half applied is repaired by
 - Every decorative piece of Skystone Castle, of the hall and of the wing has an enable parent: thousands of references of the castle are overridden. A mod
   that moves the same pieces conflicts with ours.
 - Decorations are sold for the whole castle, not by room, in one room that sells them instead of a lectern everywhere. Since 2026-12-22 they
-  come as the elements of three themes (decision 10), not as ten kinds with styles: sixty globals instead of ten, for a castle that the player
+  come as the elements of three themes (decision 10), not as ten kinds with styles: ninety globals instead of ten, for a castle that the player
   dresses a piece at a time. The price is still that two rooms cannot follow different themes.
 - The merchants of the wing are enabled in the plugin and removed by the script, so that the wing stays independent of the works.
 

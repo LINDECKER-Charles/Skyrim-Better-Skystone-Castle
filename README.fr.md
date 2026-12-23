@@ -28,7 +28,7 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Marchands et services** : biens généraux, forgeron, alchimiste, vendeur de sorts, livres, receleur, entraîneurs.
 - **Artisanat** : toutes les stations dans une [aile](docs/CRAFTING-WING.md), leurs matériaux à côté.
 - **Progression** : un château qui commence petit. Le joueur paie chaque section, embauche les marchands et achète les [décorations](docs/CASTLE-WORKS.md).
-- **Thèmes de décoration** : le château commence nu et se [pare](docs/CASTLE-WORKS.md#themes) en Salle des chasseurs de dragons, Cour impériale ou Arcanum dwemer, vingt éléments chacun, achetés un à un ; on change de thème à volonté.
+- **Thèmes de décoration** : le château commence nu et se [pare](docs/CASTLE-WORKS.md#themes) en Salle des chasseurs de dragons, Cour impériale ou Arcanum dwemer, trente éléments chacun, achetés un à un, jusqu'à la lumière, la brume et les tours à l'extérieur, sur les murs que Lazz a bâtis ; on change de thème à volonté.
 - **Un château qui sert** : aucune salle n'est là pour faire joli. Une [maisonnée](docs/HOUSEHOLD.md) de 30 personnes à embaucher, des invités dans dix chambres, des lits pour vingt suivants,
   des repas servis à table, entraînement, étude, expéditions, récoltes, une voiture à cheval et un émissaire pour les primes.
 - **Stockage** : un seul coffre qui trie tout dans les conteneurs de chaque salle.

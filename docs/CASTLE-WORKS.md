@@ -53,14 +53,14 @@ are never decoration: they stay too, and so does whatever holds an item to take,
 The castle is dressed through one of three **themes**. Each is sold as thirty **elements**, bought one by one: the theme fills up a little at a
 time, and never comes whole. The first twenty bring furniture, hangings, lights and statues. The last ten go further: pieces along the walls,
 on the floors and under the ceilings, fog and light, and, outside, the courtyard and the towers. The castle keeps the walls, floors and ceilings that Lazz gave it, in
-every theme. Each theme has its own banners, carpets, light colour, statuary and a signature that fills the nave of the throne
-room, so that the three cannot be mistaken for one another.
+every theme. Each theme copies real places of the game and has its own cloths, carpets, light and a signature in the throne room, so that
+the three cannot be mistaken for one another.
 
-| Theme | Signature in the nave | Its thirty elements |
-|---|---|---|
-| Hall of the Dragon Hunters | Carved posts, plank walls and a long hearth, as in Jorrvaskr | 120,500 gold |
-| Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 122,000 gold |
-| Dwemer Arcanum | Three brass wheels turn in carved shafts over the nave, between the stone piers of Understone Keep | 119,500 gold |
+| Theme | Modelled on | Signature in the throne room | Its thirty elements |
+|---|---|---|---|
+| Hall of the Dragon Hunters | The mead halls, lodges and hunting camps of Skyrim | A wall of planks between carved posts behind the throne, with the skull of a dragon on it | 120,500 gold |
+| Imperial Court | The palace, the college and the temple of Solitude | A wall of cream plaster, leaded windows and carved columns behind the throne | 122,000 gold |
+| Dwemer Arcanum | Markarth, a city of the Deep Elves | Three brass wheels that turn over the nave, each with a lit chandelier | 119,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
 of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
@@ -170,10 +170,9 @@ plugin whose rooms have changed.
 |---|---|
 | `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
-| `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves: a save keeps the list of `BSC_WorksQuest` as it was |
+| `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`): a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
 | `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
-| `BSC_LaterPurchases` (`0F000B`) | Sections added after the first saves, such as the Deep Armory (`0F0005`): a save keeps the lists of `BSC_Works` as they were. Looked up by FormID: never renumber them |
 | `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory` | Cells of the stands, of the beds of the followers and of the Deep Armory |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |

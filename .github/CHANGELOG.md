@@ -18,9 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One spot per collectible, marked by a glass cast of the missing piece: the player places each piece by hand. The glass is
   see-through with powerofthree's Papyrus Extender (optional), opaque without it. Not tested in game yet.
 - Register and chest for each collection: place every carried piece, take everything back, preview the missing ones.
-- **Castle works**: ten sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired. Not tested in game yet.
+- **Castle works**: twelve sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired. Not tested in game yet.
 - **Showroom**: one room that sells the elements of the decoration themes. Each stand shows a pile that sums up its element, in see-through glass until
-  it is bought, for real afterwards; the element on trial is signalled. Booths, stages and signs, for up to thirty elements. Not tested in game yet.
+  it is bought, for real afterwards; the element on trial is signalled. One open room, for the thirty elements of a theme. Not tested in game yet.
 - **Household**: every room of the castle does something. Not tested in game yet.
   - Company Hall, in the former baths under the throne room: 30 people to hire (guards, staff, adventurers), for a price paid once, with accounts and a strongbox.
   - Ten guest rooms, 30 guests to choose from: they pay rent, buy food and drink, tip or not, leave gifts, sleep in their bed, come to the table and walk around.
@@ -68,7 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The people of Skystone Castle are no longer there from the start: they are hired. The pool behind the armory and the jail, which had no use, are closed.
 - The old workshop of the armory is now a weapon hall: its stations are disabled, its chests and its merchant stay.
-- The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on marble plinths.
+- The Collection Hall is a nave with one chapel per collection and a treasury at the end. Pieces are larger, on stone plinths.
 - Development moves from a separate MO2 instance to the owner's main one.
 
 [Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/commits/main
