@@ -38,7 +38,7 @@ The [spare walls](../works/README.md#walls-of-older-saves) that carry the player
 few of the castle's walls, to know when they stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
-nothing holds it there.
+nothing holds it there. The same spot is within half a unit of height: the rugs of the themes lie 0.3 above Lazz's.
 
 A plugin made before the themes (the decoration kinds and their `Styles`) has no state of the themes: it is judged as a new game, then with
 everything bought in each of its styles, as before. That reading goes once no plugin has a `BSC_DecorKind` with styles.
