@@ -1,0 +1,8 @@
+{
+  "parts": [
+    {"mesh": "clothes/fineclothes01/weddingoutfitm_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekinhands", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-32.5, -17.0, 36, 32.5, 13.1, 112]]
+}

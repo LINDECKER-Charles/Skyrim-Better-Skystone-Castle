@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "clothes/yarlclothes02/ulfric_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "clothes/yarlclothes02/ulfric_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -20.5, 36, 17, 15.3, 131.9]]
 }

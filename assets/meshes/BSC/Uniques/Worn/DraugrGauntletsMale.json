@@ -1,5 +1,6 @@
 {
   "parts": [
-    {"mesh": "armor/draugr/draugrgauntletsmale_1", "at": [0, 0, 0], "own": true, "without": ["HeavyArmorSkinHand"]}
-  ]
+    {"mesh": "armor/draugr/draugrgauntletsmale_1", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-34.3, -10.3, 59.5, -18.6, 11.3, 92.5], [18.6, -10.3, 59.5, 34.3, 11.3, 92.5]]
 }

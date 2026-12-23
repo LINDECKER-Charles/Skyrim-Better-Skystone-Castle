@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "armor/thievesguild/m/hoodvariant_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-8.7, -13.7, 112.5, 9.8, 12.4, 133.1]]
 }

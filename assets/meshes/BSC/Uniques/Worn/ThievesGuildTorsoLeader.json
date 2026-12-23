@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "armor/thievesguild/m/torsoleader_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "armor/thievesguild/m/torsoleader_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -18.1, 36, 17, 13.7, 112]]
 }

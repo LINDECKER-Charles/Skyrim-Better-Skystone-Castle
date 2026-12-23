@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "clothes/robemythicdawn/mdrobe_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "clothes/robemythicdawn/mdrobe_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -19.9, 36, 17, 12.5, 131.9]]
 }

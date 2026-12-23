@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {"mesh": "clothes/emperor/emperoroutfitm_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekinhands", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekin_feet", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-33.4, -19.6, 0, 33.4, 11.6, 131.9]]
+}
