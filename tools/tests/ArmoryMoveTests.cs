@@ -145,10 +145,11 @@ public class ArmoryMoveTests
         game.Drop(41, "hung on a retired rack");
         game.Drop(27, "book in a flat case");
         game.Drop(26, "ring on the floor");
+        game.Drop(31, "torch on the floor");
 
         game.Move.Call("OnCellAttach");
 
-        Assert.Equal(["book in a flat case", "cuirass", "gold", "hung on a rack that stays", "hung on a retired rack", "potion", "ring on the floor"], game.Chest.Items.Order(StringComparer.Ordinal));
+        Assert.Equal(["book in a flat case", "cuirass", "gold", "hung on a rack that stays", "hung on a retired rack", "potion", "ring on the floor", "torch on the floor"], game.Chest.Items.Order(StringComparer.Ordinal));
         Assert.True(game.Chest.On);
         Assert.Equal(["sword kept"], game.NewShelf.Items);
         Assert.Equal(["suit kept"], game.NewBody.Items);
@@ -186,6 +187,31 @@ public class ArmoryMoveTests
         Assert.Equal(["gold", "on the floor"], game.Chest.Items);
     }
 
+    /// <summary>He leaves while the floor is gone through, and the game no longer counts what the room holds: the next visit takes the rest.</summary>
+    [Fact]
+    public void A_departure_in_the_middle_leaves_nothing_behind()
+    {
+        var game = new Game { LeavesAfter = 1 };
+        game.Drop(41, "axe");
+        game.Drop(41, "bow");
+        game.Drop(26, "ring");
+        game.Move.Call("OnCellAttach");
+        Assert.Single(game.Chest.Items);
+        game.Attached = true;
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(["axe", "bow", "ring"], game.Chest.Items.Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>An earlier version hid the empty mannequins under its show pieces.</summary>
+    [Fact]
+    public void A_mannequin_made_invisible_shows_again()
+    {
+        var game = new Game();
+        game.NewBody.Alpha = 0;
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(1, game.NewBody.Alpha);
+    }
+
     /// <summary>A save made inside stands on a floor that is gone.</summary>
     [Theory]
     [InlineData(true)]
@@ -207,6 +233,7 @@ public class ArmoryMoveTests
         public string Name => name;
         public List<string> Items { get; } = [];
         public bool On { get; set; } = true;
+        public double Alpha { get; set; } = 1;
         public string At { get; set; } = "somewhere";
         public bool Inside { get; set; } = true;
         public int Id { get; init; } = 0x05000900;
@@ -249,6 +276,8 @@ public class ArmoryMoveTests
         public Thing Follower { get; } = new("follower") { Type = 43 };
         public List<Thing> Loose { get; } = [];
         public bool Attached { get; set; } = true;
+        /// <summary>How many pieces are picked up before the player is gone; none: he stays.</summary>
+        public int LeavesAfter { get; init; }
 
         /// <summary>A reference made by the game has a number of its own, that starts with FF.</summary>
         public Thing Drop(int type, string item)
@@ -259,10 +288,14 @@ public class ArmoryMoveTests
             return thing;
         }
 
-        IEnumerable<Thing> OfType(object type) => Loose.Append(Follower).Where(l => l.Type == (int)type);
+        /// The game knows the references of a room only while it is there.
+        IEnumerable<Thing> OfType(object type) => !Attached ? [] : Loose.Append(Follower).Where(l => l.Type == (int)type);
 
-        /// Only the two scripts of the game that ours looks into tell one thing from another here.
-        public object Cast(object value, string type) => value is Thing thing && type.EndsWith("SCRIPT") ? (thing == NewRack) == type.StartsWith("Weapon") ? thing.Script : null : value;
+        /// The two scripts of the game that ours looks into, and people, mannequins among them.
+        public object Cast(object value, string type) => value is not Thing thing ? value
+            : type.EndsWith("SCRIPT") ? (thing == NewRack) == type.StartsWith("Weapon") ? thing.Script : null
+            : type == "Actor" && thing != OldBody && thing != NewBody && thing != Follower ? null
+            : value;
 
         public object Call(object target, string function, object[] arguments)
         {
@@ -279,7 +312,7 @@ public class ArmoryMoveTests
                 case (List list, "GetAt"): return list.Items[(int)arguments[0]];
                 case (Room, "IsAttached"): return Attached;
                 case (Room, "GetNumRefs"): return OfType(arguments[0]).Count();
-                case (Room, "GetNthRef"): return OfType(arguments[1]).ElementAt((int)arguments[0]);
+                case (Room, "GetNthRef"): return OfType(arguments[1]).ElementAtOrDefault((int)arguments[0]);
                 case (Thing thing, "GetParentCell"): return thing.Inside ? Armory : null;
                 case (Thing thing, "GetNumItems"): return thing.Items.Count;
                 case (Thing thing, "GetFormID"): return thing.Id;
@@ -287,6 +320,7 @@ public class ArmoryMoveTests
                 case (Thing thing, "Enable" or "Disable"): thing.On = function == "Enable"; return null;
                 case (Thing thing, "GetDistance"): return thing.At == ((Thing)arguments[0]).At ? 0.0 : 500.0;
                 case (Thing, "GetAngleZ"): return 0.0;
+                case (Thing thing, "SetAlpha"): thing.Alpha = Convert.ToDouble(arguments[0]); return null;
                 case (Thing thing, "MoveTo"): thing.At = arguments[0] is Thing to ? to.At : Door; return null;
                 case (Thing thing, "IsPlayerTeammate"): return thing == Follower;
                 case (Thing thing, "RemoveAllItems"):
@@ -297,6 +331,7 @@ public class ArmoryMoveTests
                     var piece = (Thing)arguments[0];
                     Assert.True(Loose.Remove(piece), $"{piece.Name} is taken twice");
                     chest.Items.AddRange(piece.Items);
+                    if (LeavesAfter > 0 && chest.Items.Count == LeavesAfter) Attached = false;
                     return null;
                 default: throw new NotSupportedException($"{target}.{function}");
             }
