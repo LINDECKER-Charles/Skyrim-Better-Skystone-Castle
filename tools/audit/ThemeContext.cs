@@ -103,12 +103,13 @@ sealed class ThemeContext
         .Select(c => new Copy(c.Key, c.Theme, Members.FirstOrDefault(m => m.Theme == c.Theme && m.Element.Key == c.Key.Element), c.Placed)).ToList();
 
     /// <summary>As the works do: the castle's cells in the order of their records, with the room pieces that are decoration, then our rooms,
-    /// whose own pieces below the works' FormIDs only.</summary>
+    /// whose own pieces only are below the works' FormIDs, and the lamps of the gallery.</summary>
     List<Decorated> Classify()
     {
         var classifier = new CastleDecor.Classifier(Plugins.Links, Zones.Of);
         var roomDecor = (Plugins.Keys?.Main ?? new Dictionary<string, uint>()).Where(p => p.Key.Split(':', 2) is [var room, var piece] && CastleDecor.IsRoomDecor(room, piece))
             .Select(p => new FormKey(Plugins.Main.ModKey, p.Value)).ToHashSet();
+        var lamps = (Plugins.Keys?.Main ?? new Dictionary<string, uint>()).Where(p => p.Key.StartsWith(GalleryWriter.DecorPrefix + ":", StringComparison.Ordinal)).Select(p => p.Value).ToHashSet();
         var ownCells = Plugins.Main.EnumerateMajorRecords<ICellGetter>().ToLookup(c => c.FormKey);
         var found = new List<CastleDecor.CellDecor>();
         foreach (var cell in Plugins.Castle.EnumerateMajorRecords<ICellGetter>().Where(c => CastleDecor.Cells.Contains(c.EditorID)))
@@ -123,7 +124,7 @@ sealed class ThemeContext
             var pieces = Placed(cell).Where(p => p.FormKey.ModKey == Plugins.Main.ModKey).ToList();
             // Without the reference that locates the room, no plant counts as standing on its floor.
             float floor = pieces.FirstOrDefault(p => p.FormKey.ID == hall.Anchor)?.Placement is { } anchor ? anchor.Position.Z - hall.AnchorAt.Z : float.MinValue;
-            found.Add(classifier.OurRoom(hall.Cell, pieces.Where(p => p.FormKey.ID < FormKeyStore.First).ToList(), floor));
+            found.Add(classifier.OurRoom(hall.Cell, pieces.Where(p => p.FormKey.ID < FormKeyStore.First || lamps.Contains(p.FormKey.ID)).ToList(), floor));
         }
         foreach (var cell in Plugins.Castle.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID != null && CastleDecor.HandDecor.ContainsKey(c.EditorID)))
             found.Add(classifier.Hand(cell.EditorID, ownCells[cell.FormKey].SelectMany(Placed).Where(p => p.FormKey.ModKey == Plugins.Main.ModKey).ToList()));
