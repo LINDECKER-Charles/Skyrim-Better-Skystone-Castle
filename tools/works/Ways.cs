@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using CastleScenery;
 using Noggog;
 
 namespace CastleWorks;
@@ -18,11 +19,11 @@ sealed class Ways
     /// What a box adds around a piece, for the shoulders of those who walk by, and under it, down to the low side of a slope.
     const float Beside = 16, UnderOutside = 96, UnderInside = 32;
 
-    /// How far a piece may reach over the edge of the walkable floor: in a fire pit that people already walk around, a box would only widen the pit.
-    const float Brush = 5;
+    /// How far a piece may reach over the edge of the walkable floor.
+    const float Brush = Solid.Brush;
 
     /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang, and the top of an arch.
-    const float Headroom = 250, Arch = 150;
+    const float Headroom = Solid.High, Arch = Solid.Head;
 
     readonly ILinkCache masters;
     readonly Func<FormKey, IMajorRecordGetter> baseOf;

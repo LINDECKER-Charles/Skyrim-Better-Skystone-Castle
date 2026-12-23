@@ -113,7 +113,8 @@ public class WaysTests
     /// <summary>Placed smaller than its model, an arch or a vault comes down to those who pass.</summary>
     [Theory]
     [InlineData("Arch", 1, 2)]
-    [InlineData("Arch", .7f, 3)]
+    [InlineData("Arch", .75f, 2)] // 150 free, more than the 140 of a body.
+    [InlineData("Arch", .65f, 3)]
     [InlineData("Vault", 1, 1)]
     [InlineData("Vault", .9f, 2)]
     public void What_a_small_scale_brings_down_is_walked_around(string model, float scale, int boxes)
