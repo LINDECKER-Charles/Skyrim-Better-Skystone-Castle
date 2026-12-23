@@ -680,11 +680,11 @@
         {"key": "cabLantern", "base": "0E72C8:Skyrim.esm", "at": [2806.0, 8904.97, 37.59], "turn": [0.0, 0.0, 15.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
-        {"key": "dwecluttercolmlarge", "base": "074EBC:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "dwecenturionbust", "base": "0B879D:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "spherecenturi", "base": "0EC19B:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "dweclutterincensebrnr", "base": "08D5FB:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "column", "base": "074EBC:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "sphere", "base": "0EC19B:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "pedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "burner", "base": "08D5FB:Skyrim.esm", "at": [400, 0, 0]}
       ],
       "hides": ["AED5B1:SkystoneCastle.esp"]
     },

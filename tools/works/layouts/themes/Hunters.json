@@ -590,7 +590,11 @@
         {"key": "drN3", "cell": "00Skystone", "base": "0E9D65:Skyrim.esm", "at": [3628, 2388, 352.4], "turn": [0, 0, 90], "scale": 0.44}
       ],
       "sample": [
-        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 343.3], "turn": [0, 0, 90], "scale": 0.16}
+        {"key": "swag", "base": "078028:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "post", "base": "077FE8:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "strip", "base": "078020:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "herbs", "base": "05AD5A:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "bench", "base": "furniture\\noble\\noblebench02.nif", "at": [400, 0, 0]}
       ]
     },
     {
@@ -955,7 +959,11 @@
         {"key": "gatehouseLight1", "cell": "00SkystoneGatehouse", "base": "0AF8BA:Skyrim.esm", "at": [771, 2160, 330]}
       ],
       "sample": [
-        {"key": "panel", "base": "BSC\\Hunters\\PanelGrounds.nif", "at": [0, 46, 150]}
+        {"key": "horn", "base": "01F249:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hide", "base": "0E2414:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "hay", "base": "clutter\\hay\\haybale01.nif", "at": [200, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel02.nif", "at": [300, 0, 0]},
+        {"key": "fur", "base": "05C015:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -1137,10 +1145,10 @@
         {"key": "courtyardSound1", "zone": "Courtyard", "base": "100FA5:Skyrim.esm", "at": [-12110, -25934, -5100]}
       ],
       "sample": [
-        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [-75, -130, 10], "scale": 0.2},
-        {"key": "ribEast", "base": "0BBB1A:Skyrim.esm", "at": [75, -130, 10], "turn": [0, 0, 180], "scale": 0.2},
-        {"key": "ribBack", "base": "0BBB1A:Skyrim.esm", "at": [0, -60, 10], "turn": [0, 0, 90], "scale": 0.2},
-        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 50], "scale": 0.35}
+        {"key": "lamp", "base": "1097E7:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hide", "base": "0E2414:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "pole", "base": "01769A:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [300, 0, 0]}
       ]
     },
     {
