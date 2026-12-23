@@ -10,6 +10,8 @@
   "meshes\\bsc\\dwemer\\gearwall.nif": { "mount": "Wall", "front": "-Y", "gap": 34 },
   "meshes\\bsc\\dwemer\\gearvault.nif": { "mount": "Ceiling" },
   "meshes\\bsc\\dwemer\\gearaxle.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\dungeons\\dwemer\\clutter\\dwecluttercolmlarge01.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\clutter\\dweclutterincensebrnr01.nif": { "mount": "Stands" },
   "meshes\\effects\\ambient\\fxambbeamdustbig00.nif": { "mount": "Free" },
   "meshes\\effects\\ambient\\fxmistlow01halfvisadjust.nif": { "mount": "Free" },
   "meshes\\effects\\ambient\\fxmistlowswirls01.nif": { "mount": "Free" },
