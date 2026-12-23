@@ -33,6 +33,12 @@ static class StyleCheck
         [@"meshes\clutter\books\"] = "a closed book",
         [@"meshes\dungeons\dwemer\animated\dwecenturionambush\"] = "the berth of a centurion, whose gate stays as it is",
         [@"meshes\dlc02\dungeons\dwemer\animated\dwekagrumezpanel01\"] = "a panel that only moves for the puzzle it belongs to",
+        [@"meshes\clutter\dragonpriestmaskaltar\bust\"] = "a bust that only moves on its own altar",
+        [@"meshes\dlc01\clutter\vampirecoffin\"] = "a closed coffin",
+        [@"meshes\dlc01\dungeons\castle\animated\cascoffinpuzzlespike\"] = "a post that only moves for the puzzle it belongs to",
+        [@"meshes\dlc01\dungeons\castle\animated\maingate\"] = "a gate that stays shut: arms hang on it",
+        [@"meshes\dungeons\nordic\doors\animated\portcullis\"] = "a gate that stays shut: arms hang on it",
+        [@"meshes\dungeons\nordic\doors\animated\puzzledoor\"] = "a door that stays shut behind the claws",
     };
 
     /// <summary>The glass of what the showroom still sells: never more than a look at the piece.</summary>
