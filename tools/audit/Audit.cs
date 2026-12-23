@@ -24,6 +24,7 @@ static class Audit
         Check("purchases", PurchaseChecks.Run);
         Check("loading sign", ProgressChecks.Run);
         Check("move into the new Deep Armory", ArmoryMoveChecks.Run);
+        Check("move into the gallery", HallMoveChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));

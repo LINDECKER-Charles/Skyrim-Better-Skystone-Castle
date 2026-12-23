@@ -19,6 +19,9 @@ sealed class GalleryWriter
     public static readonly string StairsDoor = ShellWriter.DoorOf(Rooms.Collections.Cell);
     public const string ArmoryDoor = "BSC_GalleryArmoryDoorInside";
 
+    /// <summary>The door of the armory: it shares its doorway with the one of the Display Hall (<see cref="HallMoveWriter"/>).</summary>
+    public const string ArmoryDoorOutside = "BSC_GalleryArmoryDoorOutside";
+
     /// <summary>Start of the names of <see cref="Room.Decor"/> among the FormIDs: the audit knows by it what a theme may change.</summary>
     public const string DecorPrefix = "gallery:decor";
 
@@ -81,7 +84,7 @@ sealed class GalleryWriter
         entrance.VirtualMachineAdapter = Scripts.Attach(Script, Scripts.Of("Chest", chest));
 
         Join(rooms, doors[StairsKey], StairsDoor, room.Arrival, Stairs, "BSC_GalleryStairsDoorOutside");
-        var outside = Join(rooms, doors[ArmoryKey], ArmoryDoor, room.Armory, Armory, "BSC_GalleryArmoryDoorOutside");
+        var outside = Join(rooms, doors[ArmoryKey], ArmoryDoor, room.Armory, Armory, ArmoryDoorOutside);
         move.Write(chest, outside, cell);
         Console.WriteLine($"{room.Pieces.Length + room.Decor.Length} pieces, {room.Mannequins.Length} mannequins, {room.Racks.Length} racks, {room.Plaques.Length} plaques, {room.Cases.Length} glass cases "
             + $"and {room.Strolls.Length} places to stop in the gallery");

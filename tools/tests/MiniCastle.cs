@@ -140,6 +140,7 @@ sealed class MiniCastle
         game.Packages.Add(new Package(PackageFactory.SleepTemplate, Release) { EditorID = "Sleep" });
         var keep = Keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
         AddCastle(keep);
+        AddDisplayHall();
 
         Hall = AddCell(Main, 0x000800, "BSC_CollectionHall", Cell.Flag.IsInteriorCell);
         AddHallDoors(keep);
@@ -267,6 +268,19 @@ sealed class MiniCastle
         if (sub == null) block.SubBlocks.Add(sub = new CellSubBlock { BlockNumber = id % 100 / 10, GroupType = GroupTypeEnum.InteriorCellSubBlock });
         sub.Cells.Add(cell);
         return cell;
+    }
+
+    /// <summary>In the armory, where the castle has its door to the Display Hall.</summary>
+    public static readonly P3Float DisplayDoorway = new(-1789, 1024, 248);
+
+    /// The hall that the gallery replaces, and the door of the armory that leads to it.
+    void AddDisplayHall()
+    {
+        AddCell(castle, HallMoveWriter.DisplayHall.ID, "00SkystoneDisplay", Cell.Flag.IsInteriorCell);
+        AddCell(castle, 0x00090E, "00SkystoneArmory", Cell.Flag.IsInteriorCell).Persistent.Add(new PlacedObject(HallMoveWriter.OldDoor, Release)
+        {
+            MajorRecordFlagsRaw = Persistent, Placement = new() { Position = DisplayDoorway }, TeleportDestination = new() { Position = new(100, 200, 300) },
+        });
     }
 
     /// The yard is outside. The keep and the cellar are inside, behind one another.

@@ -1,0 +1,459 @@
+using CastleAudit;
+using CastleWorks;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
+
+namespace CastleTests;
+
+/// <summary>What the audit says of the closing of the Display Hall, as the works write it, then one defect at a time.</summary>
+public class HallMoveAuditTests
+{
+    const int Disabled = 0x800, Persistent = 0x400;
+
+    readonly MiniCastle castle = new();
+
+    public HallMoveAuditTests()
+    {
+        var plugin = castle.Builder;
+        if (castle.Hall.Persistent.Concat(castle.Hall.Temporary).All(p => p.FormKey.ID != Rooms.Collections.Anchor))
+            castle.Hall.Persistent.Add(new PlacedObject(new FormKey(castle.Main.ModKey, Rooms.Collections.Anchor), SkyrimRelease.SkyrimSE) { MajorRecordFlagsRaw = Persistent, Placement = new() { Position = MiniCastle.Here } });
+        var writer = new HallMoveWriter(plugin, castle.Keys);
+        var chest = writer.WriteChest(castle.Hall, MiniCastle.Here, new("moved", @"BSC\Containers\Spoils.nif", [100, 0, 0]));
+        var entrance = plugin.Place(castle.Hall, castle.Keys.Fixed("gallery:entrance", GalleryWriter.EntranceId), PluginBuilder.Heading, MiniCastle.Here, default, 1, persistent: true);
+        entrance.VirtualMachineAdapter = Scripts.Attach(GalleryWriter.Script, Scripts.Of("Chest", chest));
+        plugin.Place(castle.Hall, "door:in", PluginBuilder.Heading, MiniCastle.Here, default, 1, GalleryWriter.ArmoryDoor, persistent: true);
+        var outside = plugin.Place((Cell)plugin.CellOf(castle.Plugins[1].EnumerateMajorRecords<ICellGetter>().Single(c => c.EditorID == "00SkystoneArmory").FormKey), "door:out", PluginBuilder.Heading, MiniCastle.DisplayDoorway, default, 1, GalleryWriter.ArmoryDoorOutside, persistent: true);
+        writer.Write(chest, outside, castle.Hall);
+    }
+
+    PlacedObject Of(uint id) => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == id);
+    PlacedObject Chest => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.EditorID == "BSC_GalleryMovedChest");
+    PlacedObject Former => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == HallMoveWriter.OldDoor);
+
+    IReadOnlyList<string> Problems()
+    {
+        var report = new Report();
+        HallMoveChecks.Run(castle.Set(), report);
+        return report.Problems;
+    }
+
+    void Finds(string text) => Assert.Contains(Problems(), p => p.Contains(text));
+
+    [Fact]
+    public void What_the_works_write_has_no_problem() => Assert.Empty(Problems());
+
+    [Fact]
+    public void Nobody_empties_the_display_hall()
+    {
+        Of(HallMoveWriter.MoveId).VirtualMachineAdapter = null;
+        Finds("what the player left in the Display Hall stays there");
+    }
+
+    [Fact]
+    public void Nobody_empties_the_former_hall()
+    {
+        Of(GalleryWriter.EntranceId).VirtualMachineAdapter = null;
+        Finds("wakes up in the void");
+    }
+
+    [Fact]
+    public void Two_chests()
+    {
+        Of(GalleryWriter.EntranceId).VirtualMachineAdapter = Scripts.Attach(GalleryWriter.Script, Scripts.Of("Chest", Of(HallMoveWriter.PassageId).FormKey));
+        Finds("do not fill the same chest");
+    }
+
+    [Fact]
+    public void An_empty_chest_that_shows()
+    {
+        Chest.MajorRecordFlagsRaw &= ~Disabled;
+        Finds("start out of sight");
+    }
+
+    [Fact]
+    public void No_chest()
+    {
+        castle.Hall.Persistent.Remove(Chest);
+        Finds("has no chest of the gallery");
+    }
+
+    /// <summary>A new game would open on the hall that is closed.</summary>
+    [Fact]
+    public void A_passage_open_from_the_start()
+    {
+        Of(HallMoveWriter.PassageId).MajorRecordFlagsRaw &= ~Disabled;
+        Finds("a new game has no Display Hall");
+    }
+
+    [Fact]
+    public void A_former_door_that_no_longer_opens()
+    {
+        Former.EnableParent = PluginBuilder.Follow(Of(HallMoveWriter.PassageId).FormKey, opposite: true);
+        Finds("one visit empties the hall");
+    }
+
+    [Fact]
+    public void Two_doors_at_once()
+    {
+        castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.EditorID == GalleryWriter.ArmoryDoorOutside).EnableParent = null;
+        Finds("to the gallery must show while");
+    }
+
+    [Fact]
+    public void A_door_beside_the_doorway()
+    {
+        Former.Placement.Position += new P3Float(200, 0, 0);
+        Finds("does not stand in the doorway");
+    }
+
+    [Fact]
+    public void A_collection_out_of_reach_of_the_entrance()
+    {
+        castle.Piece.Placement.Position = MiniCastle.Here + new P3Float(0, HallMoveChecks.Reach + 100, 0);
+        Finds("taken for a thing of the former hall");
+    }
+}
+
+/// <summary>The move itself, played on the text of the real scripts, with the stands of the castle and of the game as they behave.</summary>
+public class HallMoveTests
+{
+    [Fact]
+    public void Everything_left_in_the_display_hall_reaches_the_chest()
+    {
+        var game = new Game();
+        game.Add(28, "barrel").Items.AddRange(["gold", "potion"]);
+        var body = game.Mannequin("cuirass");
+        game.Stand("LA_ArmorHolderScript", "shield");
+        game.Stand("LA_WeaponHolderScript", "sword");
+        game.Stand("LA_GemHolderScript", "gem");
+        game.Stand("LA_DragonClawHolderScript", "claw");
+        game.Stand("LA_WeaponHolderScript", "never set down", placed: false);
+        game.Drop(41, "axe hung on a rack");
+        game.Drop(27, "book on a table");
+
+        game.Move.Call("OnCellAttach");
+
+        Assert.Equal(["axe hung on a rack", "book on a table", "claw", "cuirass", "gem", "gold", "potion", "shield", "sword"], game.Held);
+        Assert.True(game.Chest.On);
+        Assert.False(game.Passage.On);
+        Assert.Null(body.Script["ArmorSlot01"]);
+        Assert.Contains(game.Loose, l => l.Items.Contains("scenery of the castle"));
+        Assert.All(game.Stands, s => Assert.False(s.Shown.On));
+    }
+
+    /// <summary>By number: light first, then heavy.</summary>
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(1, "DLC2MKMiraakMask1L")]
+    [InlineData(2, "DLC2MKMiraakMask2L")]
+    [InlineData(3, "DLC2MKMiraakMask3L")]
+    [InlineData(4, "DLC2MKMiraakMask1H")]
+    [InlineData(5, "DLC2MKMiraakMask2H")]
+    [InlineData(6, "DLC2MKMiraakMask3H")]
+    public void The_mask_of_Miraak_that_was_set_down_comes_back(int number, string mask)
+    {
+        var game = new Game();
+        game.Miraak(number);
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(mask == null ? [] : [mask], game.Held);
+    }
+
+    /// <summary>A bust does not tell whether it wears its mask: neither is one lost, nor one made.</summary>
+    [Theory]
+    [InlineData("LA_MaskBust", true)]
+    [InlineData("LA_MaskBust", false)]
+    [InlineData("dunLabyrinthianMaskBustSCRIPT", true)]
+    [InlineData("dunLabyrinthianMaskBustSCRIPT", false)]
+    public void The_bust_of_a_priest_gives_back_what_it_wears(string script, bool worn)
+    {
+        var game = new Game();
+        var bust = game.Bust(script, "Volsung", worn);
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(worn ? ["Volsung"] : [], game.Held);
+        Assert.False(bust.Worn);
+        Assert.Equal(worn, game.Chest.On);
+    }
+
+    /// <summary>Two busts of one mask, one of them bare, and the same mask in a barrel.</summary>
+    [Fact]
+    public void Masks_that_are_alike_are_counted_one_by_one()
+    {
+        var game = new Game();
+        game.Add(28, "barrel").Items.Add("Volsung");
+        game.Bust("LA_MaskBust", "Volsung", true);
+        game.Bust("LA_MaskBust", "Volsung", false);
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(["Volsung", "Volsung"], game.Held);
+    }
+
+    [Fact]
+    public void An_empty_hall_closes_without_a_chest()
+    {
+        var game = new Game();
+        game.Move.Call("OnCellAttach");
+        Assert.False(game.Chest.On);
+        Assert.False(game.Passage.On);
+        Assert.Contains(game.Said, s => s.Contains("empty and closed"));
+    }
+
+    [Fact]
+    public void It_runs_once()
+    {
+        var game = new Game();
+        game.Move.Call("OnCellAttach");
+        game.Drop(41, "laid down since");
+        game.Move.Call("OnCellAttach");
+        Assert.Empty(game.Held);
+    }
+
+    /// <summary>The door stays as long as the hall is not empty.</summary>
+    [Fact]
+    public void A_visit_cut_short_is_taken_up_again()
+    {
+        var game = new Game { LeavesAfter = 1 };
+        game.Drop(41, "axe");
+        game.Drop(41, "bow");
+        game.Move.Call("OnCellAttach");
+        Assert.Single(game.Held);
+        Assert.True(game.Passage.On);
+        game.Attached = true;
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(["axe", "bow"], game.Held);
+        Assert.False(game.Passage.On);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_save_made_inside_empties_the_hall_as_it_loads(bool inside)
+    {
+        var game = new Game();
+        game.Player.Room = inside ? game.Closed : null;
+        game.Drop(41, "axe");
+        game.Move.Call("Loaded");
+        Assert.Equal(inside ? ["axe"] : [], game.Held);
+        Assert.Equal(!inside, game.Passage.On);
+    }
+
+    [Fact]
+    public void A_follower_left_inside_comes_to_the_way_out()
+    {
+        var game = new Game();
+        var follower = game.Add(43, "follower");
+        follower.Follows = true;
+        game.Move.Call("OnCellAttach");
+        Assert.Equal(game.MoveRef, follower.MovedTo);
+    }
+
+    /// <summary>The gallery and the floors of the former hall share a cell: only what lies on those floors was left behind.</summary>
+    [Fact]
+    public void The_entrance_only_gathers_what_lies_on_the_former_floors()
+    {
+        var game = new Game();
+        game.Drop(41, "axe of the former hall").Away = 20000;
+        game.Drop(41, "axe shown in the gallery").Away = 3000;
+        var (left, near) = (game.Add(43, "left behind"), game.Add(43, "near"));
+        (left.Follows, left.Away, near.Follows, near.Away) = (true, 20000, true, 300);
+        game.Entrance.Call("OnCellAttach");
+        Assert.Equal(["axe of the former hall"], game.Held);
+        Assert.True(game.Chest.On);
+        Assert.NotNull(left.MovedTo);
+        Assert.Null(near.MovedTo);
+
+        game.Drop(41, "laid down since").Away = 20000;
+        game.Entrance.Call("OnCellAttach");
+        Assert.Single(game.Held);
+    }
+
+    [Fact]
+    public void An_older_save_gets_its_door_back()
+    {
+        var game = new Game();
+        game.Passage.On = false;
+        game.Move.Call("Reopen");
+        Assert.True(game.Passage.On);
+    }
+
+    /// <summary>Only a save of an earlier version reopens the hall, and before its themes are brought up to date.</summary>
+    [Fact]
+    public void Only_an_older_save_reopens_the_hall()
+    {
+        string loader = File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_WorksLoader.psc")), themes = File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_DecorThemes.psc"));
+        Assert.Matches(@"If Themes && Themes\.IsOlderThan\(5\)\s+BSC_HallMove\.Reopen\(\)", loader);
+        Assert.Contains("Int Property Release = 5 AutoReadOnly", themes);
+        Assert.Contains("Int Refreshed = 5 ;", themes);
+    }
+
+    /// <summary>A stand, a container, a person, or something that lies about.</summary>
+    sealed class Thing(string name)
+    {
+        public string Name => name;
+        public List<string> Items { get; } = [];
+        public bool On { get; set; } = true;
+        public int Type { get; init; }
+        public int Id { get; init; } = 0x05000900;
+        public object Room { get; set; }
+        public bool Follows { get; set; }
+        /// <summary>From the entrance of the gallery.</summary>
+        public double Away { get; set; } = 10;
+        public object MovedTo { get; set; }
+        public string ScriptName { get; init; }
+        public Papyrus.Instance Script { get; set; }
+        /// <summary>What a stand of the castle shows while something is set on it.</summary>
+        public Thing Shown { get; init; }
+        public bool Worn { get; set; }
+        public string Mask { get; init; }
+    }
+
+    sealed class Game : Papyrus.IHost
+    {
+        const int Ours = 0x05, Castle = 0x04;
+        static readonly string Body = "ScriptName MannequinActivatorSCRIPT\n" + string.Join('\n', Enumerable.Range(1, 10).Select(i => $"Form Property ArmorSlot{i:00} Auto"));
+
+        sealed record Cell;
+
+        public Game()
+        {
+            Closed = new Cell();
+            Move = Read("BSC_HallMove", MoveRef);
+            Entrance = Read("BSC_GalleryEntrance", EntranceRef);
+            Loose.Add(new("scenery") { Type = 41, Id = (Castle << 24) + 0x20001 });
+            Loose[0].Items.Add("scenery of the castle");
+        }
+
+        Papyrus.Instance Read(string script, Thing carrier)
+        {
+            var instance = new Papyrus.Instance(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")), this) { ["Chest"] = Chest };
+            carrier.Script = instance;
+            return instance;
+        }
+
+        public object Closed { get; }
+        public Thing MoveRef { get; } = new("move");
+        public Thing EntranceRef { get; } = new("entrance");
+        public Papyrus.Instance Move { get; }
+        public Papyrus.Instance Entrance { get; }
+        public Thing Chest { get; } = new("chest") { On = false };
+        public Thing Passage { get; } = new("passage");
+        public Thing Player { get; } = new("player");
+        public List<Thing> Loose { get; } = [];
+        public List<string> Said { get; } = [];
+        public IEnumerable<Thing> Stands => Loose.Where(l => l.Shown != null);
+        public IEnumerable<string> Held => Chest.Items.Order(StringComparer.Ordinal);
+        public bool Attached { get; set; } = true;
+        public int LeavesAfter { get; init; }
+
+        public Thing Add(int type, string name)
+        {
+            var thing = new Thing(name) { Type = type };
+            Loose.Add(thing);
+            return thing;
+        }
+
+        public Thing Drop(int type, string item)
+        {
+            var thing = new Thing(item) { Type = type, Id = unchecked((int)0xFF000800) + Loose.Count };
+            thing.Items.Add(item);
+            Loose.Add(thing);
+            return thing;
+        }
+
+        public Thing Mannequin(string wears)
+        {
+            var body = new Thing("mannequin") { Type = 43, ScriptName = "MannequinActivatorSCRIPT", Script = new(Body, this) };
+            body.Items.Add(wears);
+            body.Script["ArmorSlot01"] = wears;
+            Loose.Add(body);
+            return body;
+        }
+
+        static string Stub(string script) => File.ReadAllText(Path.Combine(Repository.Scripts, "..", "Stubs", script + ".psc"));
+
+        public void Stand(string script, string item, bool placed = true)
+        {
+            var stand = new Thing(script) { Type = 24, ScriptName = script, Script = new(Stub(script), this), Shown = new("shown " + item) { On = placed } };
+            (stand.Script["ClawToPlace"], stand.Script["isPlaced"]) = (item, placed);
+            Loose.Add(stand);
+        }
+
+        public void Miraak(int number)
+        {
+            var stand = new Thing("Miraak") { Type = 24, ScriptName = "LA_DBMaskHolderScript", Script = new(Stub("LA_DBMaskHolderScript"), this), Shown = new("shown mask") { On = number > 0 } };
+            foreach (string mask in from kind in "LH" from level in "123" select $"DLC2MKMiraakMask{level}{kind}") stand.Script[mask] = mask;
+            stand.Script["isPlaced"] = number;
+            Loose.Add(stand);
+        }
+
+        public Thing Bust(string script, string mask, bool worn)
+        {
+            var bust = new Thing(script) { Type = 24, ScriptName = script, Mask = mask, Worn = worn, Script = new($"ScriptName {script}\nArmor Property myMask Auto", this) };
+            bust.Script["myMask"] = mask;
+            Loose.Add(bust);
+            return bust;
+        }
+
+        IEnumerable<Thing> OfType(object type) => Attached ? Loose.Where(l => l.Type == (int)type) : [];
+
+        public object Cast(object value, string type) => value switch
+        {
+            Thing thing when type == "ObjectReference" || type == "Form" => thing,
+            Thing thing when type == "Actor" => thing.Type == 43 ? thing : null,
+            Thing thing when type is "BSC_HallMove" || type.EndsWith("Script", StringComparison.OrdinalIgnoreCase) || type == "LA_MaskBust" => string.Equals(thing.ScriptName, type, StringComparison.OrdinalIgnoreCase) ? thing.Script : null,
+            _ => value,
+        };
+
+        Thing Owner(Papyrus.Instance script) => Loose.Append(MoveRef).Append(EntranceRef).Single(t => t.Script == script);
+
+        public object Call(object target, string function, object[] arguments)
+        {
+            if (target is Papyrus.Instance scripted) target = Owner(scripted);
+            var thing = target as Thing;
+            var other = arguments.FirstOrDefault() is Papyrus.Instance given ? Owner(given) : arguments.FirstOrDefault();
+            switch (target, function)
+            {
+                case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"):
+                    return (int)arguments[0] switch { (int)HallMoveWriter.PassageId => Passage, (int)HallMoveWriter.MoveId => MoveRef, 0x3EEDE2 => new Thing("castle") { Id = (Castle << 24) + 0x3EEDE2 }, var id => throw new NotSupportedException($"{id:X}") };
+                case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return "BetterSkystoneCastle.esp";
+                case (Papyrus.Library { Name: "BSC_HallMove" }, _): return Move.Call(function, arguments);
+                case (Papyrus.Library { Name: "Utility" }, "Wait"): return null;
+                case (Papyrus.Library { Name: "Debug" }, "Notification"): Said.Add((string)arguments[0]); return null;
+                case (Cell, "IsAttached"): return Attached;
+                case (Cell, "GetNumRefs"): return OfType(arguments[0]).Count();
+                case (Cell, "GetNthRef"): return OfType(arguments[1]).ElementAtOrDefault((int)arguments[0]);
+                case (Thing, "GetParentCell"): return thing == Player ? Player.Room : Closed;
+                case (Thing, "GetNumItems"): return thing.Items.Count;
+                case (Thing, "GetFormID"): return thing.Id;
+                case (Thing, "IsDisabled"): return !thing.On;
+                case (Thing, "Enable" or "Disable" or "DisableNoWait"): thing.On = function == "Enable"; return null;
+                case (Thing, "GetLinkedRef"): return thing.Shown;
+                case (Thing, "GetDistance"): return thing.Away;
+                case (Thing, "MoveTo"): thing.MovedTo = other; return null;
+                case (Thing, "IsPlayerTeammate"): return thing.Follows;
+                case (Thing, "GetItemCount"): return thing.Items.Count(i => Equals(i, arguments[0]));
+                case (Thing, "RemoveItem"): Assert.True(thing.Items.Remove((string)arguments[0]), $"no {arguments[0]} to take"); return null;
+                case (Thing, "RemoveAllItems"):
+                    ((Thing)arguments[0]).Items.AddRange(thing.Items);
+                    thing.Items.Clear();
+                    return null;
+                case (Thing, "Activate"):
+                    // As dunLabyrinthianMaskBustSCRIPT does, whoever activates it.
+                    var hand = (Thing)other;
+                    if (thing.Worn) hand.Items.Add(thing.Mask);
+                    else if (!hand.Items.Remove(thing.Mask)) return false;
+                    thing.Worn = !thing.Worn;
+                    return true;
+                case (Thing, "AddItem") when arguments[0] is string item: thing.Items.Add(item); return null;
+                case (Thing, "AddItem"):
+                    var piece = (Thing)arguments[0];
+                    Assert.True(Loose.Remove(piece), $"{piece.Name} is taken twice");
+                    thing.Items.AddRange(piece.Items);
+                    if (LeavesAfter > 0 && thing.Items.Count == LeavesAfter) Attached = false;
+                    return null;
+                default: throw new NotSupportedException($"{target}.{function}");
+            }
+        }
+    }
+}
