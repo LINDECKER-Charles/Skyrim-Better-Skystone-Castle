@@ -98,7 +98,7 @@ static class GlassCheck
     /// <summary>Whether a script turns a piece to glass: an empty place of a collection, or a reference that glazes itself.</summary>
     /// <param name="item">Its base.</param>
     public static bool IsCast(IPlacedObjectGetter reference, IMajorRecordGetter item) =>
-        Script(reference, "BSC_GlassPiece") != null || (item is IActivatorGetter activator && Script(activator, "BSC_CollectionSpot") != null);
+        Script(reference, "BSC_GlassPiece") != null || (item is IActivatorGetter activator && Spots.Any(s => Script(activator, s) != null));
 
     static IScriptEntryGetter Script(IHaveVirtualMachineAdapterGetter record, string name) => record.VirtualMachineAdapter?.Scripts.FirstOrDefault(s => s.Name == name);
 
