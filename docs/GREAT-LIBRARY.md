@@ -1,11 +1,11 @@
 # Great Library
 
 A round library of three storeys under one vault, for every book of Skyrim. In the middle, at the bottom of its well, lies the war map with the Skyshards.
-Its door, under the banner of Winterhold, is in the back wall of the armory, on the right of the door of the crafting wing; the Deep Armory is on the left.
+Its door, under a green banner of the castle, is in the back wall of the armory, on the right of the door of the crafting wing; the Deep Armory is on the left.
 
 It is a [section](CASTLE-WORKS.md#sections) to build: 15,000 gold, at the boards across its door. One cell, without a loading door between the storeys.
 
-Not tested in game yet. 351,000 triangles without the books.
+Not tested in game yet. 1,027,000 triangles with its books, of the 1,450,000 allowed.
 
 ## The room
 
@@ -16,11 +16,11 @@ stairs and the balcony are ours, in the same stone; their railings are those of 
 |---|---|---|
 | Reception | 0 | Behind the door: the desk with the register, where books are dropped, the bookcase of what is left over, the archives in the walls |
 | Well | -48 | The Skyshard Arcanaeum: the war map on its table, the lectern, an astrolabe, four reading tables under the great chandelier |
-| Hall | 0 | Nine bays around the well, each a wall of four bookcases: a pair for the books, between two of the College with their glass doors shut. A seat and a lamp behind each pillar. Under the gallery, the banner of a hold |
-| Gallery | 352 | Two stairs beside the entrance lead up to it. Nine more bays, bookcases beside the head of the stairs, and a corner to talk over the entrance |
-| Top gallery | 744 | Two flights rise from the balcony of the north, along the wall of the well. Ten bookcases for the spell tomes, a lectern under each round window, a seat at both ends |
+| Hall | 0 | Nine bays around the well. Seven are a wall of four bookcases: a pair for the books, between two of the College with their glass doors shut. In the two others a desk takes the place of the pair: a scribe's, a map maker's. A seat and a lamp behind each pillar. Under the gallery, the banner of a hold |
+| Gallery | 352 | Two stairs beside the entrance lead up to it. Nine more bays, with the desks of an anatomist and of a scholar of the Dwemer; bookcases beside the head of the stairs, and a corner to talk over the entrance |
+| Top gallery | 744 | Two flights rise from the balcony of the north, along the wall of the well. Six bookcases for the spell tomes between glazed ones, a lectern under each round window, a seat at both ends |
 
-- **46 bookcases, 184 boards**. The 44 bookcases with glass doors are part of the room: they never open. `layouts/library.json` gives every board: where it is, how it is turned, its free height and depth.
+- **34 open bookcases, 136 boards**, all for books. The 50 with glass doors are part of the room: they never open. `layouts/library.json` gives every board: where it is, how it is turned, its free height and depth.
 - **Seven lamps** light the whole room, in a warm light of their own (`0F01A0` in `layouts/objects.json`), none with a shadow: no piece can be reached by more, whatever its size, and the game drops the lamps past the seventh.
 - **Everything can be walked**: one navigation mesh goes from the door to the four floors, and the audit fails when a floor is missing from it. Every edge has a railing; whoever jumps over it lands in the hall or in the well.
 

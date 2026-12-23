@@ -1,6 +1,6 @@
 # Books of the Great Library
 
-The Great Library has a place for each book of Skyrim and its three expansions: 618 titles on 34 of its 46 bookcases, and 346 papers in six cabinets. Built from the records
+The Great Library has a place for each book of Skyrim and its three expansions: 618 titles on its 34 open bookcases, and 346 papers in six cabinets. Built from the records
 and the models of the player's own game: no mod is needed, and none of its files are shipped. The unique books are not here, but in the
 [Deep Armory](UNIQUE-ITEMS.md).
 
@@ -66,7 +66,7 @@ loading sign (an estimate).
 | What | Where |
 |---|---|
 | The titles, their records, sections, series, and the papers | `tools/works/layouts/books.json`, read by `Books` |
-| Places | The boards of the room. `BookPacker` gives each section its bookcases, and mixes on a board covers that lean, runs of spines and small piles; a trinket of the game (`keepsakes`) stands where a gap must stay. Twelve bookcases (`free`) hold no book. The replay stops when a section does not fit |
+| Places | The boards of the room. `BookPacker` gives each section its bookcases, and mixes on a board covers that lean, runs of spines and small piles; a trinket of the game (`keepsakes`) stands where a gap must stay. On the boards above the eyes, covers stand at the front and nothing is piled, so that each book can be pointed at from the floor. The replay stops when a section does not fit |
 | Records | `BookWriter` |
 | Books that stay where they are put, and their glass | `assets/meshes/BSC/Books`: recipes that copy the models of the game at build time. The glass keeps the relief of its book, with outlines stronger than its faces, and is see-through by itself: no script, no Papyrus Extender |
 | Cabinets, book return, spare books | `assets/containers/Library*.json` |
@@ -80,7 +80,7 @@ chest, and only grows. The audit rule `books` checks that, holds the lists toget
 
 ## Not proven in game
 
-- The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room of the draft and its glass books are 960,000 triangles, of the 1,450,000 allowed.
+- The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room and its glass books are 1,027,000 triangles, of the 1,450,000 allowed.
 - The time of a sorting.
 - That a stolen, enchanted or renamed copy keeps its owner, enchantment and name when a script moves it. The scripts do nothing to change them.
 - That a skill book teaches once, whichever copy is read: the game is known to mark the record, and nothing here depends on it.
