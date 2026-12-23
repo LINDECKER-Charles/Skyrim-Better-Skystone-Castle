@@ -342,8 +342,12 @@
     {"key": "hall:banner:-1", "base": "0D2031:Skyrim.esm", "at": [-208.0, -1268.0, 387.0], "turn": [0.0, 0.0, 270.0]},
     {"key": "hall:post:1", "base": "10967C:Skyrim.esm", "at": [208.0, -1264.0, 390.0], "turn": [0.0, 0.0, 180.0]},
     {"key": "hall:banner:1", "base": "0D2031:Skyrim.esm", "at": [208.0, -1268.0, 387.0], "turn": [0.0, 0.0, 270.0]},
-    {"key": "hall:lamp:-1", "base": "0CE026:Skyrim.esm", "at": [-205.0, -1625.0, 0.0]},
-    {"key": "hall:lamp:1", "base": "0CE026:Skyrim.esm", "at": [205.0, -1625.0, 0.0]}
+    {"key": "cabinet:door:-1", "base": "Architecture\\Winterhold\\WinterholdBookCase01.nif", "at": [-208.0, -1607.47, 0.0], "turn": [0.0, 0.0, 180.0], "scale": 1.25},
+    {"key": "hall:post:side:-1", "base": "10967C:Skyrim.esm", "at": [-304.0, -1440.0, 520.0], "turn": [0.0, 0.0, 90.0]},
+    {"key": "hall:arms:-1", "base": "812C43:SkystoneCastle.esp", "at": [-300.0, -1440.0, 517.0], "turn": [0.0, 0.0, 180.0]},
+    {"key": "cabinet:door:1", "base": "Architecture\\Winterhold\\WinterholdBookCase01.nif", "at": [208.0, -1607.47, 0.0], "turn": [0.0, 0.0, 180.0], "scale": 1.25},
+    {"key": "hall:post:side:1", "base": "10967C:Skyrim.esm", "at": [304.0, -1440.0, 520.0], "turn": [0.0, 0.0, 270.0]},
+    {"key": "hall:arms:1", "base": "812C43:SkystoneCastle.esp", "at": [300.0, -1440.0, 517.0]}
   ],
   "lights": [
     {"key": "light:well", "base": "0F01A0:BetterSkystoneCastle.esp", "at": [0.0, 0.0, 720.0], "radius": 788},
