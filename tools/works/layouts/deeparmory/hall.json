@@ -94,7 +94,7 @@
     {"key": "night:lamp:w", "base": "0CE026:Skyrim.esm", "at": [-530, -382, -360]},
     {"key": "light:night:w", "base": "088252:Skyrim.esm", "at": [-835, -522, -180], "radius": 29, "fade": 0.7},
     {"key": "night:lamp:e", "base": "0CE026:Skyrim.esm", "at": [530, -382, -360]},
-    {"key": "light:night:e", "base": "088238:Skyrim.esm", "at": [835, -587, -180], "radius": 34, "fade": 0.7},
+    {"key": "light:night:e", "base": "088238:Skyrim.esm", "at": [905, -528, -245], "radius": 21, "fade": 0.7},
     {"key": "arch:plinth:w", "base": "0028A6:Dawnguard.esm", "at": [-395, -435, -315], "scale": 0.6},
     {"key": "arch:gargoyle:w", "base": "013B85:Dawnguard.esm", "at": [-395, -435, -302], "turn": [0, 0, 180], "scale": 1.1},
     {"key": "arch:plinth:e", "base": "0028A6:Dawnguard.esm", "at": [395, -435, -315], "scale": 0.6},
