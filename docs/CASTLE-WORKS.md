@@ -122,8 +122,8 @@ Every piece of decoration has exactly one *enable parent*, a marker:
 
 - a **layer** holds Lazz's pieces of one kind, style and zone (`BSC_Layer_<Kind>_<Style>_<Zone>`), and starts off;
 - a **fixture** holds the chandeliers, their glows or the lights of a zone (`BSC_Fixture_Built_<Zone>`, `BSC_Fixture_Common_<Zone>`,
-  `BSC_Lights_<Zone>`), one thing alone that some element hides (`BSC_Hidden_<Zone>_<FormID>`), or what an earlier version could hide and no theme does
-  any more (`BSC_Kept_<Zone>`), and starts on;
+  `BSC_Lights_<Zone>`), one thing alone that some element hides (`BSC_Hidden_<Zone>_<FormID>`), and starts on. What an earlier version could hide
+  keeps such a marker though no theme hides it any more: a save made then needs it to show the piece again;
 - the **marker of an element** holds what the element adds: its new pieces, and its copies of Lazz's pieces under another model or another
   light at the very same place;
 - the **set of a theme** holds its ledgers and the dressing of the showroom. The pile of an element follows the marker of that element, and
@@ -179,9 +179,8 @@ plugin whose rooms have changed.
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
 | `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
-| `BSC_Kept_<Zone>` | Marker of the lights and things that an earlier version could hide, and that no theme does any more |
 | `BSC_Shell_<Zone>`, `BSC_Spare_<Zone>` | Markers of the castle's own walls in a zone, and of the spare ones on the same spots |
-| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_Spares` (`0F0020`), `BSC_SpareWitnesses` (`0F0021`), `BSC_DeepArmoryWay` (`0F0022`) | Looked up by FormID: never renumber them. The markers of the walls and of the spare ones, the pieces that tell when each set stands, and the way out of the Deep Armory |
+| `BSC_ThemeShellsRef` (`0F0013`), `BSC_ShellMarkers`, `BSC_ShellWitnesses`, `BSC_Spares` (`0F0020`), `BSC_SpareWitnesses` (`0F0021`), `BSC_WaysOut` (`0F0022`) | Looked up by FormID: never renumber them. The markers of the walls and of the spare ones, the pieces that tell when each set stands, and the ways out of the rooms that were built again |
 | `BSC_AtmosphereQuest` (`0F0003`), `BSC_AirRooms`, `BSC_Air_...`, `BSC_Airs_...` | Looked up by FormID: never renumber it. The rooms whose air a theme changes, and their airs: as built, then one per theme |
 | `BSC_Theme<Theme>Ref`, `...Elements`, `...ShowroomMarker`, `...Chosen` | A theme, its thirty elements in stand order, its set in the showroom, and the message shown when it is chosen |
 | `BSC_Theme<Theme><Element>Ref`, `...Marker`, `...Carries`, `...Replaces`, `...Needs`, `...Ledger` | An element, its marker, the layers it shows, the fixtures it hides, the sections it asks for, and its ledger. The three lists are always written, even empty |

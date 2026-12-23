@@ -67,8 +67,9 @@ sealed class ThemePlanner
     /// of its model with it.</summary>
     public static readonly FormKey NoTexture = FormKey.Factory("000028:Skyrim.esm");
 
+    /// <param name="delivered">What older saves may hold as hidden, and behind which marker: nothing by default.</param>
     /// <exception cref="InvalidOperationException">Lists every refusal.</exception>
-    public IReadOnlyList<ThemePlan> Plan(IReadOnlyList<Themes.Theme> themes)
+    public IReadOnlyList<ThemePlan> Plan(IReadOnlyList<Themes.Theme> themes, IReadOnlyList<Delivered.Group> delivered = null)
     {
         problems.Clear();
         CheckPrices(themes);
@@ -79,10 +80,27 @@ sealed class ThemePlanner
         foreach (var plan in plans)
         {
             CheckTheme(plan);
+            CheckHides(plan, delivered ?? []);
             CheckShowroom(plan.Theme);
         }
         if (problems.Count > 0) throw new InvalidOperationException($"the themes are refused:\n  {string.Join("\n  ", problems)}");
-        return plans;
+        return WithDeliveredLights(plans, delivered ?? []);
+    }
+
+    /// <summary>A light that a delivered theme relit and no theme does any more keeps its marker, which goes off with the other lights of its zone: whoever relights the
+    /// zone shows it again as it is.</summary>
+    IReadOnlyList<ThemePlan> WithDeliveredLights(IReadOnlyList<ThemePlan> plans, IReadOnlyList<Delivered.Group> delivered)
+    {
+        var known = delivered.Where(g => g.Fixture?.Part == FixturePart.Lights).SelectMany(g => g.References.Select(r => (r, g.Fixture.Value.Zone))).ToHashSet();
+        var forgotten = Lights.ToDictionary(z => z.Key, z => decor.Lamps.Where(l => l.Zone == z.Key && known.Contains((l.FormKey, l.Zone)) && z.Value.All(o => o.FormKey != l.FormKey)).ToList());
+        Lights = Lights.ToDictionary(z => z.Key, z => (IReadOnlyList<CastleDecorWriter.Lamp>)z.Value.Concat(forgotten[z.Key]).OrderBy(l => l.FormKey.ID).ToList());
+        return plans.Select(p => p with
+        {
+            Elements = p.Elements.Select(e => e with
+            {
+                Relights = e.Relights.Concat(e.Relights.Select(r => r.Light.Zone).Distinct().SelectMany(z => forgotten[z]).Select(l => new Relit(l, l.Reference.Base.FormKey, l.Reference.Radius, null))).ToList(),
+            }).ToList(),
+        }).ToList();
     }
 
     // ---- Themes as a whole
@@ -127,6 +145,15 @@ sealed class ThemePlanner
                 if (missing.Count > 0)
                     Refuse($"{theme}.{element.Element.Key}", $"relights part of the lights of {zone.Key} and not {string.Join(", ", missing.Take(5))}{(missing.Count > 5 ? $" and {missing.Count - 5} more" : "")}: another theme relights them");
             }
+    }
+
+    /// <summary>Its new marker would never show it again in a save that hid it behind the former one.</summary>
+    void CheckHides(ThemePlan plan, IReadOnlyList<Delivered.Group> delivered)
+    {
+        var known = delivered.SelectMany(g => g.References.Select(r => (r, g))).ToDictionary(p => p.r, p => p.g);
+        foreach (var element in plan.Elements)
+            foreach (var thing in element.Hides.Where(h => known.TryGetValue(h.Reference.FormKey, out var group) && !Equals(group.Fixture, h.Fixture)))
+                Refuse($"{plan.Theme.Key}.{element.Element.Key}", $"hides {thing.Reference.FormKey}, which a save may hold as hidden behind {known[thing.Reference.FormKey].Marker}: it follows that marker for ever");
     }
 
     // ---- One element

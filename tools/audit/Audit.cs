@@ -9,7 +9,7 @@ static class Audit
     /// <param name="draft">The plugins are a draft of the works, which tools/supports.ps1 has not followed yet.</param>
     public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false)
     {
-        themes ??= ThemeRules.Game;
+        themes = (themes ?? ThemeRules.Game) with { Draft = draft };
         var report = new Report();
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
         Check("records", (p, r) => RecordChecks.Run(p, draft, r));
@@ -23,6 +23,7 @@ static class Audit
         Check("show pieces of the Deep Armory", ArmoryDemoChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
+        Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));
         Check("household", HouseholdChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);

@@ -1046,7 +1046,7 @@ public class MiniThemeAuditTests
     {
         var floor = themes.AddFloor();
         themes.Remove(floor.Marker);
-        Finds("BSC_Shell_ThroneRoom is gone: a save that turned it off keeps the walls of ThroneRoom hidden");
+        Finds("BSC_Shell_ThroneRoom is gone from");
     }
 
     [Fact]
@@ -1054,18 +1054,54 @@ public class MiniThemeAuditTests
     {
         var floor = themes.AddFloor();
         floor.Original.EnableParent = null;
-        Finds("Shell@ThroneRoom follows no marker: a save that hid it never shows it again");
+        Finds("no longer follows BSC_Shell_ThroneRoom: a save that hid it with that marker never shows it again");
         floor.Original.EnableParent = PluginBuilder.Follow(themes.RugsBuilt.FormKey);
         floor.Original.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
-        Finds("Shell@ThroneRoom follows no marker: a save that hid it never shows it again");
+        Finds("no longer follows BSC_Shell_ThroneRoom: a save that hid it with that marker never shows it again");
     }
 
+    /// <summary>Another marker that is on shows nothing of what the save holds as hidden behind the former one.</summary>
     [Fact]
-    public void A_wall_behind_a_marker_that_nothing_turns_on()
+    public void A_wall_given_to_another_marker()
     {
         var floor = themes.AddFloor();
         floor.Original.EnableParent = PluginBuilder.Follow(floor.SpareMarker.FormKey);
-        Finds("a wall of ThroneRoom, follows BSC_Spare_ThroneRoom: nothing turns that marker on");
+        Finds("no longer follows BSC_Shell_ThroneRoom: a save that hid it with that marker never shows it again");
+    }
+
+    /// <summary>The pedestals of the collections stand in the patches, and followed the walls of their hall.</summary>
+    [Fact]
+    public void A_piece_of_a_patch_that_lost_its_marker()
+    {
+        var floor = themes.AddFloor();
+        var pedestal = themes.Castle.Patch.EnumerateMajorRecords<PlacedObject>().First();
+        themes.Delivered[0] = themes.Delivered[0] with { References = [.. themes.Delivered[0].References, pedestal.FormKey] };
+        pedestal.EnableParent = PluginBuilder.Follow(floor.Marker.FormKey);
+        Assert.Empty(themes.Problems());
+        pedestal.EnableParent = null;
+        Finds($"{pedestal} no longer follows BSC_Shell_ThroneRoom");
+        var draft = Audit.Run(themes.Set(), MiniCastle.Sorted, MiniThemeAudit.Rules with { Delivered = themes.Delivered }, draft: true);
+        Assert.DoesNotContain(draft.Problems, p => p.Contains("no longer follows"));
+        Assert.Contains(draft.Notes, n => n.Contains("Run tools/supports.ps1"));
+    }
+
+    [Fact]
+    public void A_layer_or_a_fixture_that_lost_a_piece()
+    {
+        var (thing, marker) = themes.HideThing();
+        themes.Delivered.Add(new(marker.EditorID, marker.FormKey.ID, [thing.FormKey]));
+        Assert.Empty(themes.Problems());
+        themes.Delivered.Add(new("BSC_Layer_Rugs_Built_ThroneRoom", themes.RugsBuilt.FormKey.ID, [thing.FormKey]));
+        Finds("no longer follows BSC_Layer_Rugs_Built_ThroneRoom");
+    }
+
+    [Fact]
+    public void A_marker_that_the_controller_forgot()
+    {
+        var (thing, marker) = themes.HideThing();
+        themes.Delivered.Add(new(marker.EditorID, marker.FormKey.ID, [thing.FormKey]));
+        themes.Fixtures.Items.RemoveAll(i => i.FormKey == marker.FormKey);
+        Finds($"nothing turns {marker.EditorID} on again");
     }
 
     [Fact]
@@ -1190,20 +1226,39 @@ public class MiniThemeAuditTests
         Finds("0 references carry BSC_ThemeShells");
     }
 
-    /// <summary>What the room built again leaves of the former one needs no spare: whoever saved there is taken outside.</summary>
+    /// <summary>Whoever saved in a room that was rebuilt since goes to its door.</summary>
     [Fact]
-    public void A_deep_armory_without_a_way_out()
+    public void A_rebuilt_room_without_a_way_out()
     {
-        var room = new Cell(new FormKey(themes.Main.ModKey, 0x030F10), SkyrimRelease.SkyrimSE) { EditorID = "BSC_DeepArmory" };
-        room.Flags = Cell.Flag.IsInteriorCell;
+        var room = new Cell(new FormKey(themes.Main.ModKey, 0x030F10), SkyrimRelease.SkyrimSE) { EditorID = "BSC_DeepArmory", Flags = Cell.Flag.IsInteriorCell };
         MiniCastle.AddCell(themes.Main, room);
-        Finds("BSC_DeepArmoryWay does not name the door");
         var door = themes.Place(room, new FormKey(themes.Main.ModKey, 0x030F11), themes.Rug.Base.FormKey, default, persistent: true);
         var way = themes.Place(themes.Showroom, new FormKey(themes.Main.ModKey, 0x030F12), PluginBuilder.Marker, default, persistent: true);
-        Fill(themes.WayOut, door.FormKey, way.FormKey);
-        FindsNothingAbout("BSC_DeepArmoryWay");
-        Fill(themes.WayOut, door.FormKey, door.FormKey);
-        Finds("BSC_DeepArmoryWay does not name the door");
+        FindsNothingAbout("BSC_WaysOut");
+        door.TeleportDestination = new() { Door = way.FormKey.ToLink<IPlacedObjectGetter>() };
+        Finds("BSC_WaysOut does not name the door of BSC_DeepArmory");
+        Fill(themes.WaysOut, door.FormKey, way.FormKey);
+        FindsNothingAbout("BSC_WaysOut");
+        Fill(themes.WaysOut, door.FormKey, door.FormKey);
+        Finds("BSC_WaysOut does not name the door of BSC_DeepArmory");
+    }
+
+    // ---- Numbers that are gone
+
+    /// <summary>A save holds the reference that had this number as disabled: a new one would never show there.</summary>
+    [Fact]
+    public void Whatever_takes_a_number_that_is_gone_is_refused()
+    {
+        var patch = themes.Castle.Patch;
+        var pedestal = patch.EnumerateMajorRecords<PlacedObject>().First();
+        Report Run(uint gone, bool draft = false) => Audit.Run(themes.Set(), MiniCastle.Sorted,
+            MiniThemeAudit.Rules with { Delivered = themes.Delivered, Retired = new Dictionary<ModKey, IReadOnlySet<uint>> { [patch.ModKey] = new HashSet<uint> { gone } } }, draft);
+        patch.ModHeader.Stats.NextFormID = 0xF00;
+        Assert.Empty(Run(0xE00).Problems);
+        Assert.Contains(Run(pedestal.FormKey.ID).Problems, p => p.Contains($"{pedestal} has the number of a reference that is gone"));
+        Assert.DoesNotContain(Run(pedestal.FormKey.ID, draft: true).Problems, p => p.Contains("that is gone"));
+        patch.ModHeader.Stats.NextFormID = 0xE00;
+        Assert.Contains(Run(0xE00).Problems, p => p.Contains("the Creation Kit would give their numbers again"));
     }
 
     // ---- What an element hides of the bare castle

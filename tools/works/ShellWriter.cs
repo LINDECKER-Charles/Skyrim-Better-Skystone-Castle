@@ -14,12 +14,15 @@ sealed class ShellWriter(PluginBuilder plugin, CastleDecorWriter decor)
     public const uint ReferenceId = 0x0F0013;
 
     /// <summary>The lists that the script looks up by number: a save that knows the reference without them would leave new properties empty.</summary>
-    public const uint SparesId = 0x0F0020, SpareWitnessesId = 0x0F0021, WayOutId = 0x0F0022;
+    public const uint SparesId = 0x0F0020, SpareWitnessesId = 0x0F0021, WaysOutId = 0x0F0022;
 
     public const string Script = "BSC_ThemeShells", SparePrefix = "BSC_Spare_";
 
-    /// <summary>The door of the Deep Armory, seen from inside: whoever stands there on the first load goes where it leads.</summary>
-    public const string DeepArmoryDoor = "BSC_DeepArmoryDoorInside";
+    /// <summary>The rooms of ours that were rebuilt since 2026-12-22. Whoever saved in one goes on the first load where its door leads.</summary>
+    public static readonly string[] Rebuilt = ["BSC_DeepArmory", "BSC_Showroom"];
+
+    /// <summary>EditorID of the door of a room of ours, seen from inside.</summary>
+    public static string DoorOf(string room) => room + "DoorInside";
 
     /// <summary>Walls of each zone whose presence tells that the whole of it is there: the script looks for their models.</summary>
     public const int Witnesses = 3;
@@ -35,10 +38,10 @@ sealed class ShellWriter(PluginBuilder plugin, CastleDecorWriter decor)
 
     /// <summary>To call once every theme is written.</summary>
     /// <param name="cell">Where the reference of the script stands.</param>
-    public void Write(Cell cell, P3Float origin, IReadOnlyDictionary<string, FormKey[]> delivered)
+    public void Write(Cell cell, P3Float origin, IReadOnlyList<Delivered.Group> delivered)
     {
         // Those with spare walls first: the script reads the lists side by side. The room that was built again needs none, as nobody stays in it
-        // (BSC_ThemeShells.LeaveDeepArmory).
+        // (BSC_ThemeShells.LeaveRebuiltRooms).
         var zones = decor.Keep(delivered).OrderBy(z => !NeedsSpares(z)).ToList();
         var spares = zones.Where(NeedsSpares).Select(z => Spare(cell, origin, z)).ToList();
         (Count, Zones) = (zones.Sum(z => z.Walls.Count), zones.Count);
@@ -49,7 +52,7 @@ sealed class ShellWriter(PluginBuilder plugin, CastleDecorWriter decor)
             Scripts.Of("Witnesses", plugin.FormList("ShellWitnesses", "BSC_ShellWitnesses", spares.Select(s => s.Own))));
         plugin.FormList(decor.Fixed("flst:Spares", SparesId), "BSC_Spares", spares.Select(s => s.Marker));
         plugin.FormList(decor.Fixed("flst:SpareWitnesses", SpareWitnessesId), "BSC_SpareWitnesses", spares.Select(s => s.Told));
-        WriteWayOut();
+        WriteWaysOut();
     }
 
     static bool NeedsSpares(CastleDecorWriter.Walled zone) => zone.Zone != Catalog.DeepArmory && zone.Walls.Count > 0;
@@ -79,16 +82,17 @@ sealed class ShellWriter(PluginBuilder plugin, CastleDecorWriter decor)
         return copy.FormKey;
     }
 
-    /// <summary>The door of the Deep Armory and a marker where it leads. Empty without that room.</summary>
-    void WriteWayOut()
+    /// <summary>For each room that was rebuilt, its door and a marker where that door leads.</summary>
+    void WriteWaysOut()
     {
-        var way = new List<FormKey>();
-        if (plugin.Records.OfType<PlacedObject>().FirstOrDefault(p => p.EditorID == DeepArmoryDoor) is { TeleportDestination: { } leads } door)
-        {
-            var home = plugin.Written.EnumerateMajorRecords<Cell>().Single(c => c.Persistent.Any(p => p.FormKey == leads.Door.FormKey));
-            way.AddRange([door.FormKey, plugin.Place(home, "marker:DeepArmoryWayOut", PluginBuilder.Marker, leads.Position, leads.Rotation, editorId: "BSC_DeepArmoryWayOut", persistent: true).FormKey]);
-        }
-        plugin.FormList(decor.Fixed("flst:DeepArmoryWayOut", WayOutId), "BSC_DeepArmoryWay", way);
+        var ways = new List<FormKey>();
+        foreach (string room in Rebuilt)
+            if (plugin.Records.OfType<PlacedObject>().FirstOrDefault(p => p.EditorID == DoorOf(room)) is { TeleportDestination: { } leads } door)
+            {
+                var home = plugin.Written.EnumerateMajorRecords<Cell>().Single(c => c.Persistent.Any(p => p.FormKey == leads.Door.FormKey));
+                ways.AddRange([door.FormKey, plugin.Place(home, "marker:WayOut:" + room, PluginBuilder.Marker, leads.Position, leads.Rotation, editorId: "BSC_WayOutOf" + room["BSC_".Length..], persistent: true).FormKey]);
+            }
+        plugin.FormList(decor.Fixed("flst:WaysOut", WaysOutId), "BSC_WaysOut", ways);
     }
 
     static IReadOnlyList<CastleDecorWriter.Wall> WitnessesOf(IReadOnlyList<CastleDecorWriter.Wall> walls)

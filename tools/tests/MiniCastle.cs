@@ -730,12 +730,12 @@ sealed class MiniThemes
         Floors[1].Placement.Rotation = new(0, 0, 1);
 
         // The version before hid the walls of the west, the lights of the east and the lamp of the west, and a wall that is gone since.
-        Delivered = !hidden ? [] : new()
-        {
-            ["Shell@KeepWest"] = [.. Floors.Take(4).Select(f => f.FormKey), new(castle.ModKey, 0x0FFFFE)],
-            ["Lights@KeepEast"] = EastLamps.Select(l => l.FormKey).ToArray(),
-            [$"Hidden@KeepWest:{WestLamp.FormKey}"] = [WestLamp.FormKey],
-        };
+        Delivered = !hidden ? [] :
+        [
+            new("BSC_Shell_KeepWest", 0, [.. Floors.Take(4).Select(f => f.FormKey), new(castle.ModKey, 0x0FFFFE)]),
+            new("BSC_Lights_KeepEast", 0, EastLamps.Select(l => l.FormKey).ToList()),
+            new($"BSC_Hidden_KeepWest_{WestLamp.FormKey.ID:X6}", 0, [WestLamp.FormKey]),
+        ];
         Zones = CastleWorks.Zones.Parse(ZonesJson);
         Showroom = CastleWorks.Showroom.Parse(ShowroomJson) with { Models = Models };
         Themes = [CastleWorks.Themes.Parse(hunters ?? HuntersJson), CastleWorks.Themes.Parse(ImperialJson)];
@@ -783,7 +783,7 @@ sealed class MiniThemes
         (@"Clutter\Quest\TGRBusinessLedger.nif", [.. Solid.Box(new(-20, -14, 0), new(20, 14, 6))], new(Mount.Stands)));
 
     /// <summary>What an older save may hold as hidden.</summary>
-    public Dictionary<string, FormKey[]> Delivered { get; }
+    public IReadOnlyList<Delivered.Group> Delivered { get; }
 
     public Zones Zones { get; }
     public ILinkCache Cache { get; }

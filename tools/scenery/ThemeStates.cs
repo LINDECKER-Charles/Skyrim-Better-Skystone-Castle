@@ -59,7 +59,7 @@ abstract record ThemeState
 /// The themes are found by their scripts' names, <see cref="ControllerScript"/>, <see cref="ThemeScript"/> and <see cref="ElementScript"/>, never
 /// by guessing from a property: a renamed script fails loudly. A layer tells its kind, style and zone by its EditorID,
 /// <c>BSC_Layer_&lt;Kind&gt;_&lt;Style&gt;_&lt;Zone&gt;</c>; a fixture by <c>BSC_Fixture_Built_&lt;Zone&gt;</c>, <c>BSC_Fixture_Common_&lt;Zone&gt;</c>,
-/// <c>BSC_Lights_&lt;Zone&gt;</c>, <c>BSC_Kept_&lt;Zone&gt;</c> or <c>BSC_Hidden_&lt;Zone&gt;_&lt;FormID&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and
+/// <c>BSC_Lights_&lt;Zone&gt;</c> or <c>BSC_Hidden_&lt;Zone&gt;_&lt;FormID&gt;</c>. These follow <c>CastleWorks.CastleDecor.Group</c> and
 /// <c>Fixture</c>, which write them. The castle's own walls, <c>BSC_Shell_&lt;Zone&gt;</c>, show in every state; their spare ones, <c>BSC_Spare_&lt;Zone&gt;</c>, in
 /// none: they only carry the player while an older save loads (<c>CastleWorks.ShellWriter</c>).
 /// The rule, with <c>t</c> the active theme: an element marker is on when its element is effective; a layer when an effective element of
@@ -71,7 +71,7 @@ sealed class ThemeStates
 
     const string WallStart = "BSC_Shell_", SpareStart = "BSC_Spare_", LayerStart = "BSC_Layer_", ThemeStart = "BSC_Theme", RefEnd = "Ref";
     const string HiddenPart = "Hidden", HiddenStart = "BSC_" + HiddenPart + "_";
-    static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_", "BSC_Kept_"];
+    static readonly string[] FixtureStarts = ["BSC_Fixture_Built_", "BSC_Fixture_Common_", "BSC_Lights_"];
     static readonly string[] Originals = ["Common", "Built", "Posts"];
 
     /// <param name="Key">Element key, read from the EditorID <c>BSC_Theme&lt;T&gt;&lt;E&gt;Ref</c>; the EditorID itself when it does not fit.</param>
@@ -88,7 +88,7 @@ sealed class ThemeStates
         public bool IsOriginal => Originals.Contains(Style);
     }
 
-    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, <c>Kept</c>, or <c>Hidden</c> for one thing alone.</param>
+    /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, or <c>Hidden</c> for one thing alone.</param>
     public sealed record Fixture(string Part, string Zone);
 
     ThemeStates(FormKey? controller, IReadOnlyList<Theme> themes, IReadOnlyDictionary<FormKey, Layer> layers, IReadOnlyDictionary<FormKey, Fixture> fixtures,

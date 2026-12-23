@@ -868,7 +868,9 @@ public class ThemeWriterTests
         var plugins = castle.Plugins;
         var set = new PluginSet(plugins.Take(2).ToList(), plugins.Skip(2).ToList(), new ScriptSources(Repository.Scripts),
             new KeyFiles(castle.Keys.MainIds, castle.Keys.ThemeIds));
-        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules).Problems);
+        var ids = castle.Main.EnumerateMajorRecords<PlacedObject>().Where(p => p.EditorID != null).ToDictionary(p => p.EditorID, p => p.FormKey.ID);
+        var delivered = themes.Delivered.Select(g => g with { Id = ids[g.Marker] }).ToList();
+        Assert.Empty(Audit.Run(set, MiniCastle.Sorted, MiniThemeAudit.Rules with { Delivered = delivered }).Problems);
     }
 
     /// <summary>What a theme carries never moves a FormID of the main file: a variant carried later finds its FormIDs kept.</summary>

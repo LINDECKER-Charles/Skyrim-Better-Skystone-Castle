@@ -114,7 +114,7 @@ public class SupportsTests
         public IReadOnlyList<string> Links(bool draft)
         {
             var report = new Report();
-            RecordChecks.Run(Castle.Set(), draft, report);
+            RecordChecks.Run(castle.Set(), draft, report);
             return report.Problems;
         }
     }
@@ -171,13 +171,14 @@ public class SupportsTests
     [Fact]
     public void A_draft_of_the_works_may_undress_the_hall_before_the_pedestals()
     {
+        const string Gone = "030400:BetterSkystoneCastle.esp";
         var shown = new Shown();
-        shown.Undress();
-        Assert.Contains(shown.Links(draft: false), p => p.EndsWith($"{shown.Hunters.FormKey} does not exist"));
-        Assert.DoesNotContain(shown.Links(draft: true), p => p.Contains(shown.Hunters.FormKey.ToString()));
-        shown.Castle.Hall.Persistent.Remove(shown.Bare);
-        shown.Pedestal.Base.SetTo(PluginBuilder.Marker);
-        Assert.Contains(shown.Links(draft: true), p => p.EndsWith($"{shown.Bare.FormKey} does not exist"));
+        var copy = shown.Another(dressed: true);
+        copy.EnableParent = PluginBuilder.Follow(FormKey.Factory(Gone));
+        Assert.Contains(shown.Links(draft: false), p => p.EndsWith($"{Gone} does not exist"));
+        Assert.DoesNotContain(shown.Links(draft: true), p => p.Contains(Gone));
+        copy.Base.SetTo(PluginBuilder.Marker);
+        Assert.Contains(shown.Links(draft: true), p => p.EndsWith($"{Gone} does not exist"));
     }
 
     [Fact]

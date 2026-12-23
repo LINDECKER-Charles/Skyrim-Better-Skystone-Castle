@@ -41,7 +41,8 @@
     Checks the alternate textures of our records instead of the rooms: the number of each one must be the one of the shape it names, in
     the model of the mod that ships it. Its files are looked for next to each master, then in every other mod that has a plugin of the
     same name (an ESL version installed apart from its meshes). A model found nowhere is skipped and said so.
-    Also checks that every shape of the pieces that turn to glass can do so, or is hidden.
+    Also checks that every shape of the pieces that turn to glass can do so, or is hidden, and that what the themes, the Deep Armory and the showroom
+    place wears textures of the game, its add-ons or Skystone Castle.
 
 .PARAMETER Defects
     Looks for the defects of texture that a player notices: faces that flicker, stretched textures, missing maps, backs and voids, facets. In

@@ -47,12 +47,13 @@ sealed class ThemeWriter
     /// <summary>Plans every theme, refuses what does not fit, then writes them all, and the controller with its lists.</summary>
     /// <param name="controller">FormID of the controller, which its script looks up by number (<see cref="Themes.ControllerId"/>).</param>
     /// <param name="delivered">What older saves may hold as hidden: <see cref="Delivered"/> by default, tests give their own.</param>
-    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller, IReadOnlyDictionary<string, FormKey[]> delivered = null)
+    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller, IReadOnlyList<Delivered.Group> delivered = null)
     {
-        var plans = planner.Plan(files);
+        delivered ??= Delivered.Read();
+        var plans = planner.Plan(files, delivered);
         var alreadyOwned = plugin.Message("BSC_ThemeAlreadyOwned", "This is already part of the castle.");
         foreach (var plan in plans) themes.Add(Write(plan, alreadyOwned));
-        shells.Write(showroom.Cell, showroom.Origin, delivered ?? Delivered.Read());
+        shells.Write(showroom.Cell, showroom.Origin, delivered);
         airs.Write(themes.SelectMany(t => t.Plan.Elements.Zip(t.Elements).SelectMany(e => e.First.Airs.Select(a => new AirWriter.Air(a.Cell, t.Plan.Theme.Key, e.Second, a.Fog, a.Light)))),
             decor.Fixed("atmosphere", AirWriter.QuestId));
         WriteController(controller);
