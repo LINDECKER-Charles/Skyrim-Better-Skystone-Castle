@@ -56,7 +56,10 @@ static class Solid
 
     /// <summary>What people step over, the height that they need under an arch, the height from which a piece is in nobody's way, and the least
     /// width between the feet of an arch.</summary>
-    public const float Step = 24, Head = 150, High = 250, Passage = 90;
+    public const float Step = 24, Head = 140, High = 250, Passage = 90;
+    /// <summary>How far a piece may reach over the edge of the walkable floor and still be out of the way: in a fire pit that people already walk
+    /// around, a box would only widen the pit.</summary>
+    public const float Brush = 5;
 
     /// Thinner than that, a foot is only one face of a block whose collision has no ends.
     const float Thick = 8;
