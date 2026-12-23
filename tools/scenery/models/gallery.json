@@ -1,0 +1,23 @@
+{
+  "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpool01.nif": { "mount": "Room" },
+  "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolcor01.nif": { "mount": "Room" },
+  "meshes\\architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpoolmid01.nif": { "mount": "Room" },
+  "meshes\\clutter\\common\\commontablelow02.nif": { "mount": "Stands" },
+  "meshes\\clutter\\hay\\haymoundl01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\hay\\hayscatter03.nif": { "mount": "Stands" },
+  "meshes\\clutter\\largerainbarrelwater01.nif": { "mount": "Free" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\interior\\seruinsrmceiling01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\interior\\seruinsrmceilingskylight01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\interior\\seruinsrmpillarfreebroken01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\interior\\seruinsrmwallfree01win01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\seruinsarchwayfree01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\seruinsstairsfree01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\architecture\\snowelfruins\\seruinswaygateplatform01.nif": { "mount": "Room" },
+  "meshes\\dlc02\\clutter\\dlc2coinpile01.nif": { "mount": "Stands" },
+  "meshes\\dlc02\\clutter\\dlc2coinpile02.nif": { "mount": "Stands" },
+  "meshes\\dlc02\\dungeons\\apocrypha\\stacks\\apostackswallstraight01.nif": { "mount": "Room" },
+  "meshes\\landscape\\plants\\swordfern01.nif": { "mount": "Stands" },
+  "meshes\\landscape\\plants\\swordfern02.nif": { "mount": "Stands" },
+  "meshes\\landscape\\plants\\swordfern03.nif": { "mount": "Stands" },
+  "meshes\\landscape\\plants\\swordfern04.nif": { "mount": "Stands" }
+}
