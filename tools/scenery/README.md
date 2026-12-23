@@ -122,7 +122,7 @@ night or glow, and trees as the game's models have them.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
-| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. Told with the distance and the name of that thing |
+| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
@@ -193,7 +193,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, and `Room` (walls, floors), which must only touch something |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |

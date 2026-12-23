@@ -82,7 +82,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// <summary>The pieces that touch nothing and were left as they are, each with the reason.</summary>
     public HashSet<string> AcceptedContacts { get; } = new();
 
-    /// The castle, and the walls of a room of ours. The walls that an element adds have to hold to these.
+    /// The castle and the walls of a room of ours. The walls that an element adds have to hold to these.
     bool IsFixed(Piece piece) => !piece.IsOurs || (!reader.IsThemePiece(piece) && reviews[piece.Model] is { Mount: Mount.Room });
 
     bool IsJudged(Piece piece) => judged?.Invoke(piece) != false;
