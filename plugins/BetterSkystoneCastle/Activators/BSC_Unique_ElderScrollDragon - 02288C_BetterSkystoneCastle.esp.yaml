@@ -1,0 +1,28 @@
+FormKey: 02288C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ElderScrollDragon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022877:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -78, -14, -8
+  Second: 78, 2, 8
+Name:
+  TargetLanguage: English
+  Value: Elder Scroll (Dragon)
+Model:
+  File: clutter\elderscroll\elderscrollfurled.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

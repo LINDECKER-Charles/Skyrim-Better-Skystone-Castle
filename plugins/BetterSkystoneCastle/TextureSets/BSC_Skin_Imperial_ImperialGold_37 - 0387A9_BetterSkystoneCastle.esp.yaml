@@ -1,7 +1,0 @@
-FormKey: 0387A9:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Imperial_ImperialGold_37
-Diffuse: BSC\ImperialGold.dds
-NormalOrGloss: dlc01\architecture\snowelfruins\seruinswall01_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\ImperialGold_m.dds
-Environment: cubemaps\shinybright_e.dds
-Flags: []

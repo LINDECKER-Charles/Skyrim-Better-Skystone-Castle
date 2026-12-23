@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersUnderShell
 Description:
   TargetLanguage: English
   Value: >-
-    Slate and black boards in the Underkeep. The hand of a giant comes down through the vault of the cavern, a dragon skull hangs before Talos and furs cover the floor of the war room.
+    Walls of planks, round posts and logs under the ceiling, in the dormitory, the lounge and the war room, with furs, chests and candles of horn. A camp in the cavern.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Barrow halls
+  Value: Barrack of Falkreath
 INAM: 0x00000000
 Flags:
 - MessageBox

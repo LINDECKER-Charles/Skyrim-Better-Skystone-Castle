@@ -1,0 +1,15 @@
+FormKey: 0319A4:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_firewoodpilehuge01
+ObjectBounds:
+  First: -129, -38, -2
+  Second: 129, 38, 102
+Model:
+  File: clutter\firewood\firewoodpilehuge01.nif
+  AlternateTextures:
+  - Name: FirewoodPileHuge01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: FirewoodPileHuge01:14
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

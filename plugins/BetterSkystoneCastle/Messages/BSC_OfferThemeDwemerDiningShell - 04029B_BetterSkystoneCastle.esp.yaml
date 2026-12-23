@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerDiningShell
 Description:
   TargetLanguage: English
   Value: >-
-    Onyx, basalt and warm brass in the dining hall, the library, the kitchen, the pool and the guest rooms.
+    Carved piers and framed doors in the dining hall, stone counters in the kitchen, columns and busts in the library, stone ledges in the guest rooms, and Dibella on both sides of the pool.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Kettle
+  Value: Stone of the Silver-Blood Inn
 INAM: 0x00000000
 Flags:
 - MessageBox

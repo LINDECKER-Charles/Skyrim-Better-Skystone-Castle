@@ -71,9 +71,9 @@ sealed class SceneReader
             .Select(r => r.TeleportDestination).Where(t => t != null).ToList();
         var main = mods.Where(m => m.ModKey.Name == MainName).ToList();
         var scripts = main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).SelectMany(r => r.VirtualMachineAdapter?.Scripts ?? []).SelectMany(s => s.Properties).ToList();
-        // The show pieces of the Deep Armory count as bought: an option shows them, and they are judged like the rest.
+        // The unique items of the Deep Armory count as placed: each hides its cast, and is judged like the rest.
         bought = scripts.OfType<IScriptObjectPropertyGetter>().Where(p => Showing.Contains(p.Name)).Select(p => p.Object.FormKey)
-            .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID == "BSC_ArmoryDemoMarkers").SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
+            .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID?.StartsWith("BSC_Unique_") == true && l.EditorID.EndsWith("_Pieces")).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
         stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).ToHashSet();
         Themes = main.Count == 1 ? ThemeStates.Read(main[0]) : ThemeStates.Read(new SkyrimMod(ModKey.FromFileName(MainName + ".esp"), SkyrimRelease.SkyrimSE));
@@ -127,6 +127,11 @@ sealed class SceneReader
         var doors = References(cell).Select(r => r.FormKey).ToHashSet();
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
+
+    /// <summary>Where each door that leads to the cell drops people, for any cell: read from the other side of its own doors.</summary>
+    public IReadOnlyList<Vector3> ArrivalsByDoors(string cell) => References(cell).OfType<IPlacedObjectGetter>().Select(r => r.TeleportDestination).Where(t => t != null)
+        .Select(t => links.TryResolve<IPlacedObjectGetter>(t.Door.FormKey, out var door) ? door.TeleportDestination : null).Where(t => t != null)
+        .Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
 
     /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
     int Styles => styles.Max(s => (int?)s.Count) ?? 1;

@@ -1,0 +1,28 @@
+FormKey: 022888:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ElderScrollBlood
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0118F9:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -78, -14, -8
+  Second: 78, 2, 8
+Name:
+  TargetLanguage: English
+  Value: Elder Scroll (Blood)
+Model:
+  File: clutter\elderscroll\elderscrollfurled.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,8 @@
+FormKey: 03141E:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_tanningrack01
+ObjectBounds:
+  First: -57, -26, -1
+  Second: 57, 39, 121
+Model:
+  File: clutter\common\tanningrack01.nif
+Unused: 0x000000

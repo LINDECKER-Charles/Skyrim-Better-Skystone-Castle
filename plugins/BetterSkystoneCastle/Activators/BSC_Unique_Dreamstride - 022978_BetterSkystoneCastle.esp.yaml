@@ -1,0 +1,29 @@
+FormKey: 022978:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Dreamstride
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 09DE3D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -17, -6
+  Second: 11, 17, 5
+Name:
+  TargetLanguage: English
+  Value: The Dreamstride
+Model:
+  File: clutter\books\bookda16lowpoly.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHeads
 Description:
   TargetLanguage: English
   Value: >-
-    Heads of centurions on the piers of the throne room, and one on a stand in the secret cabinet.
+    The brass faces of centurions on blocks of carved stone, in the forge, the mannequin gallery, the Display Hall, the gatehouse and the crafting wing, and a mountain goat in the stables.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Centurion heads
+  Value: Faces of brass
 INAM: 0x00000000
 Flags:
 - MessageBox

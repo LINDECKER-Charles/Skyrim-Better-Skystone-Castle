@@ -1,0 +1,32 @@
+FormKey: 0223FC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BowOfTheHuntSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AB705:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -18, -58, -3
+  Second: 5, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Bow of the Hunt
+Model:
+  File: weapons\steel\steelbow.nif
+  AlternateTextures:
+  - Name: BowMesh:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

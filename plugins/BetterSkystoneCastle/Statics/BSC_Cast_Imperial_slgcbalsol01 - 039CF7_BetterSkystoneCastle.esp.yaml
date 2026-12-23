@@ -1,0 +1,24 @@
+FormKey: 039CF7:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_slgcbalsol01
+ObjectBounds:
+  First: -17, -104, -33
+  Second: 25, 105, 70
+Model:
+  File: architecture\solitude\interiors\slgcbalsol01.nif
+  AlternateTextures:
+  - Name: SLgCBalSol01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SLgCBalSol01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SLgCBalSol01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SLgCBalSol01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SLgCBalSol01:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+MaxAngle: 90
+Unused: 0x000000

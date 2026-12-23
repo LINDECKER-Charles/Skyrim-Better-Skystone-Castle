@@ -1,0 +1,32 @@
+FormKey: 0226AC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StaffOfJyrikSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E5F43:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -88, -6
+  Second: 5, 47, 6
+Name:
+  TargetLanguage: English
+  Value: Staff of Jyrik Gauldurson
+Model:
+  File: weapons\staff01\staff01.nif
+  AlternateTextures:
+  - Name: Staff01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

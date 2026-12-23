@@ -1,0 +1,28 @@
+FormKey: 022697:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HelmOfYngol
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0295F3:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -9, -16
+  Second: 11, 15, 19
+Name:
+  TargetLanguage: English
+  Value: Helm of Yngol
+Model:
+  File: armor\yngolshelm\yngolshelm_go.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

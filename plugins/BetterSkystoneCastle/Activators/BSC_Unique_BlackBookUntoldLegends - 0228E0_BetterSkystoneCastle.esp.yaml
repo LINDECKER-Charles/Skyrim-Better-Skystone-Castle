@@ -1,0 +1,28 @@
+FormKey: 0228E0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackBookUntoldLegends
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 016E2D:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -17, -6
+  Second: 12, 17, 5
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: Untold Legends'
+Model:
+  File: dlc02\clutter\dlc2blackbook01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

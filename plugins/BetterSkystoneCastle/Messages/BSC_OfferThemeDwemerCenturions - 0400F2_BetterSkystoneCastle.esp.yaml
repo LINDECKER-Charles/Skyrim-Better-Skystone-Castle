@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerCenturions
 Description:
   TargetLanguage: English
   Value: >-
-    Two steam centurions stand guard before the throne, and two more in the court of the guardhouse.
+    Two steam centurions stand guard on either side of the throne.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Centurion guards
+  Value: Centurions of the throne
 INAM: 0x00000000
 Flags:
 - MessageBox

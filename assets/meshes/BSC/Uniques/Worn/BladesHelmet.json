@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/blades/bladeshelmet", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-8.3, -12.4, 115.0, 8.3, 11.8, 135.3]]
+}

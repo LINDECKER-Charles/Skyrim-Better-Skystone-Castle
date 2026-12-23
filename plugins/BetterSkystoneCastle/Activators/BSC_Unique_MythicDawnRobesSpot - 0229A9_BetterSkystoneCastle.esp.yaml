@@ -1,0 +1,35 @@
+FormKey: 0229A9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnRobesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -32, -20, 2
+  Second: 32, 13, 132
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Robes
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdrobe.nif
+  AlternateTextures:
+  - Name: Mythic_Dawn_Outfit_body 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ManakinHead 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

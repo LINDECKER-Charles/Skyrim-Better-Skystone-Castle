@@ -1,0 +1,28 @@
+FormKey: 0226BF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AhzidalsHelmOfVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01DB98:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -10, 112
+  Second: 16, 12, 133
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Helm of Vision
+Model:
+  File: bsc\uniques\worn\draugrhelmetmale.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

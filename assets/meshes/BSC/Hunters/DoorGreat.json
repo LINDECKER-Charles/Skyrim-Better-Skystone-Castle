@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "large_castle_door/large_castle_door_2k.gltf", "skin": "Own", "height": 230, "at": [0, -10, 0], "triangles": 9000, "fallback": "architecture/whiterun/wrcastledoor01"}
-  ],
-  "hulls": 1
-}

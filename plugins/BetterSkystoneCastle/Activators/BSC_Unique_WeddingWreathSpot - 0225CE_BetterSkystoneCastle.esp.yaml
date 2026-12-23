@@ -1,0 +1,32 @@
+FormKey: 0225CE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WeddingWreathSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 08895A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -11, 122
+  Second: 8, 10, 132
+Name:
+  TargetLanguage: English
+  Value: Wedding Wreath
+Model:
+  File: bsc\uniques\worn\weddingdresshatf.nif
+  AlternateTextures:
+  - Name: Wedding_Dress_crown 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

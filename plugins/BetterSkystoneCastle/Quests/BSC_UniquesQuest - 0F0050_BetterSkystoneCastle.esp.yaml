@@ -1,0 +1,14 @@
+FormKey: 0F0050:BetterSkystoneCastle.esp
+EditorID: BSC_UniquesQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_Uniques
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Unique items of the Deep Armory
+Flags:
+- StartGameEnabled
+- 0x10
+QuestFormVersion: 0
+NextAliasID: 0

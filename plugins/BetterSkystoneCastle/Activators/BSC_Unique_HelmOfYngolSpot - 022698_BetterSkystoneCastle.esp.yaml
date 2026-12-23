@@ -1,0 +1,32 @@
+FormKey: 022698:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HelmOfYngolSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0295F3:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -9, -16
+  Second: 11, 15, 19
+Name:
+  TargetLanguage: English
+  Value: Helm of Yngol
+Model:
+  File: armor\yngolshelm\yngolshelm_go.nif
+  AlternateTextures:
+  - Name: YngolsHelm:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,32 @@
+FormKey: 0226F0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EnchantedRingSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02584C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Enchanted Ring
+Model:
+  File: armor\amuletsandrings\goldringgo.nif
+  AlternateTextures:
+  - Name: Gold01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

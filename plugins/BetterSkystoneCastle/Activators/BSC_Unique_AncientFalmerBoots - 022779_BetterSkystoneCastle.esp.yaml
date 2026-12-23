@@ -1,0 +1,28 @@
+FormKey: 022779:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AncientFalmerBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00C815:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -12, -2
+  Second: 20, 13, 38
+Name:
+  TargetLanguage: English
+  Value: Ancient Falmer Boots
+Model:
+  File: bsc\uniques\worn\ivorybootsivory.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

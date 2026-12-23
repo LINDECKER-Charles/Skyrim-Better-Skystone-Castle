@@ -1,0 +1,28 @@
+FormKey: 022729:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetherialShield
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005759:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -27, -42, -14
+  Second: 27, 27, 9
+Name:
+  TargetLanguage: English
+  Value: Aetherial Shield
+Model:
+  File: dlc01\armor\dwarven\1stpersondwarvenshieldcrystal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

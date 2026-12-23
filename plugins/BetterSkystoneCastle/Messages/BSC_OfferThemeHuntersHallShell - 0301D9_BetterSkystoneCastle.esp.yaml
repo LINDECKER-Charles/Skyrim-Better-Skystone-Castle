@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersHallShell
 Description:
   TargetLanguage: English
   Value: >-
-    Ivory piers and black boards in the great hall, under ribs that meet at a spine. A dragon skull hangs over the throne.
+    The frame of Jorrvaskr in front of the stone: carved posts and tie beams down the nave, railings behind the tables, and bays of planks with red banners in the entrance.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Ribs of the great hall
+  Value: Mead hall
 INAM: 0x00000000
 Flags:
 - MessageBox

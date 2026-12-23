@@ -1,0 +1,28 @@
+FormKey: 0225C9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WeddingSandals
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 088958:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 10, 29
+Name:
+  TargetLanguage: English
+  Value: Wedding Sandals
+Model:
+  File: bsc\uniques\worn\fineclothes01weddingbootsm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

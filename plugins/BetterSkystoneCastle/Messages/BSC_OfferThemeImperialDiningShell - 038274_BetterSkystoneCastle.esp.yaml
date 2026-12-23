@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialDiningShell
 Description:
   TargetLanguage: English
   Value: >-
-    Green marble and a painted sky over the banquet, a tree in the old hearth under a gilded pergola, a colonnade before the pool, and marble in the library, the kitchen, the pool and the guest rooms.
+    Tall leaded windows and cream plaster between carved columns, over the benches of the dining hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Banquet halls of Solitude
+  Value: Windows of the Bards College
 INAM: 0x00000000
 Flags:
 - MessageBox

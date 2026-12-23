@@ -1,0 +1,28 @@
+FormKey: 02241F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PuzzleCube
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 05598C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -6, -6
+  Second: 6, 6, 6
+Name:
+  TargetLanguage: English
+  Value: Dwemer Puzzle Cube
+Model:
+  File: clutter\dwemer\dwepuzzlecube.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

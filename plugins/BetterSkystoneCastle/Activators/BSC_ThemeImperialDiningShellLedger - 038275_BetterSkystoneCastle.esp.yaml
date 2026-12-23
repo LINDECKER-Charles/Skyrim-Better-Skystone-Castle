@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Banquet halls of Solitude
+  Value: Windows of the Bards College
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

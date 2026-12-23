@@ -1,0 +1,28 @@
+FormKey: 02268B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GauldurBlackbow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02262A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -58, -4
+  Second: 9, 58, 4
+Name:
+  TargetLanguage: English
+  Value: Gauldur Blackbow
+Model:
+  File: weapons\draugr\draugrbowskinned.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

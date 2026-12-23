@@ -1,0 +1,28 @@
+FormKey: 0226D3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DeathbrandGauntlets
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02401C:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -9, 59
+  Second: 34, 12, 91
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Gauntlets
+Model:
+  File: bsc\uniques\worn\stahlrimlightgauntlets.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

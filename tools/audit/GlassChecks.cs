@@ -10,6 +10,8 @@ namespace CastleAudit;
 static class GlassChecks
 {
     const string Plain = "BSC_PlainTemplateRef", Glass = "BSC_GlassTemplateRef", Clear = "BSC_CastClear";
+    /// Each script of an empty place copies the two references of its own room.
+    static readonly IReadOnlyList<(string Spot, string[] Templates)> Kinds = [("BSC_CollectionSpot", [Plain, Glass]), ("BSC_UniqueSpot", ["BSC_UniquePlainRef", "BSC_UniqueGlassRef"])];
     const int Disabled = 0x800;
     const int MostEntries = 128;
 
@@ -25,12 +27,17 @@ static class GlassChecks
 
         if (SkinOf(plugins, Find(plugins, Glass).Template)?.Diffuse == null) report.Problem($"{Glass} wears no texture of ours");
 
-        var rooms = plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()).Where(c => HasSpots(plugins, c)).Select(c => c.FormKey).ToHashSet();
-        foreach (string name in new[] { Plain, Glass })
+        foreach (var (script, templates) in Kinds)
         {
-            var (template, cell) = Find(plugins, name);
-            if (IsHideable(template)) report.Problem($"{name} can be hidden: nothing could be copied from it");
-            if (rooms.Any(r => r != cell)) report.Problem($"{name} is not in the room of every empty place");
+            var rooms = plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()).Where(c => HasSpots(plugins, c, script)).Select(c => c.FormKey).ToHashSet();
+            if (rooms.Count == 0) continue;
+            foreach (var (name, original) in templates.Zip(new[] { Plain, Glass }))
+            {
+                var (template, cell) = Find(plugins, name);
+                if (template.Base.FormKey != Find(plugins, original).Template.Base.FormKey) report.Problem($"{name} is not the sample that {original} is");
+                if (IsHideable(template)) report.Problem($"{name} can be hidden: nothing could be copied from it");
+                if (rooms.Any(r => r != cell)) report.Problem($"{name} is not in the room of every empty place");
+            }
         }
         CheckHiddenShapes(plugins, report);
         CheckPieces(plugins, report);
@@ -49,7 +56,7 @@ static class GlassChecks
             foreach (var twice in casts.Zip(shapes).GroupBy(e => e).Where(g => g.Count() > 1)) report.Problem($"{list} hides {twice.Key.Second} of {twice.Key.First} twice");
             foreach (var cast in casts.Distinct())
             {
-                var spot = plugins.Links.TryResolve<IActivatorGetter>(cast, out var shown) ? shown.Script("BSC_CollectionSpot") : null;
+                var spot = plugins.Links.TryResolve<IActivatorGetter>(cast, out var shown) ? shown.SpotScript() : null;
                 if (spot == null) report.Problem($"{list} hides shapes of {cast}, which is not an empty place");
                 else if (Linked(plugins, Linked(plugins, spot.One("Vault"))) != list.FormKey) report.Problem($"{shown.EditorID} does not find {list}: the marker of its chest is not linked to it");
             }
@@ -89,7 +96,7 @@ static class GlassChecks
         plugins.Links.Resolve<IStaticGetter>(template.Base.FormKey).Model?.AlternateTextures is [var only]
             && plugins.Links.TryResolve<ITextureSetGetter>(only.NewTexture.FormKey, out var skin) ? skin : null;
 
-    static bool HasSpots(PluginSet plugins, ICellGetter cell) =>
+    static bool HasSpots(PluginSet plugins, ICellGetter cell, string script) =>
         cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>()
-            .Any(r => plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var shown) && shown.Script("BSC_CollectionSpot") != null);
+            .Any(r => plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var shown) && shown.Script(script) != null);
 }

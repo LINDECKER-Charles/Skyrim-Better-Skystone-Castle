@@ -1,0 +1,8 @@
+FormKey: 03969E:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_bucket01
+ObjectBounds:
+  First: -18, -19, 0
+  Second: 18, 19, 30
+Model:
+  File: clutter\bucket01.nif
+Unused: 0x000000

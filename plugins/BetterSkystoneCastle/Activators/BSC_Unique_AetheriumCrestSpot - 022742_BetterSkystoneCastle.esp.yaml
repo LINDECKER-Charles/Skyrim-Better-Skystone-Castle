@@ -1,0 +1,38 @@
+FormKey: 022742:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetheriumCrestSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -2, -13
+  Second: 13, 2, 13
+Name:
+  TargetLanguage: English
+  Value: Aetherium Crest
+Model:
+  File: dlc01\dungeons\dwemer\animated\dwespecialforge01\aetheriumcrest01.nif
+  AlternateTextures:
+  - Name: g_Glow
+    NewTexture: 000898:BetterSkystoneCastle.esp
+  - Name: AetheriumCrest01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: AetheriumCrest01:46
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,15 @@
+FormKey: 0319AE:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_byohhousetrophybear2ft01
+ObjectBounds:
+  First: -50, -37, -2
+  Second: 65, 78, 180
+Model:
+  File: _byoh\architecture\byohhouse\trophy\byohhousetrophybear2ft01.nif
+  AlternateTextures:
+  - Name: BYOHHouseTrophyBear2ft01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BYOHHouseTrophyBear2ft01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

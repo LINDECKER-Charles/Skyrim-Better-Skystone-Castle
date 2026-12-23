@@ -1,9 +1,0 @@
-{
-  "colour": "old_mosaic_floor/old_mosaic_floor_diff_2k.jpg",
-  "normal": "old_mosaic_floor/old_mosaic_floor_nor_dx_2k.jpg",
-  "roughness": "old_mosaic_floor/old_mosaic_floor_rough_2k.jpg",
-  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
-  "tile": 192,
-  "cubemap": "cubemaps/shinycontrastflames_e",
-  "reflection": 0.2
-}

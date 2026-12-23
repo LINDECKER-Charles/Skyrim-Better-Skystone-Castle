@@ -1,0 +1,32 @@
+FormKey: 0226D0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DeathbrandBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02401A:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Boots
+Model:
+  File: bsc\uniques\worn\stahlrimlightboots.nif
+  AlternateTextures:
+  - Name: StahlrimLightBoots_1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,31 @@
+FormKey: 022595:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PenitusOculatusHelmet
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D3EAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -12, 115
+  Second: 10, 10, 134
+Name:
+  TargetLanguage: English
+  Value: Penitus Oculatus Helmet
+Model:
+  File: bsc\uniques\worn\imperialhelmetlight.nif
+  AlternateTextures:
+  - Name: HelmetLight 0
+    NewTexture: 0D3EA5:Skyrim.esm
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

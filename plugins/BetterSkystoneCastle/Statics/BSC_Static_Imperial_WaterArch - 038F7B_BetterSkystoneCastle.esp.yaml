@@ -1,8 +1,0 @@
-FormKey: 038F7B:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_WaterArch
-ObjectBounds:
-  First: -166, -166, 0
-  Second: 166, 0, 436
-Model:
-  File: BSC\Imperial\WaterArch.nif
-Unused: 0x000000

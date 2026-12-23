@@ -1,0 +1,28 @@
+FormKey: 0225A5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StormcloakOfficerHelmet
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 086985:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -12, 107
+  Second: 11, 13, 134
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Helmet
+Model:
+  File: bsc\uniques\worn\sonsoftaloshatm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

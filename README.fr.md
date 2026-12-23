@@ -9,7 +9,7 @@ seulement la plus belle. Marchands et services, aile d'artisanat complète, stoc
 collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
 
 > **Statut : pré-alpha.** Aucune release. Premier contenu : la [salle des collections](docs/mods/collections.md), une nouvelle pièce qui expose
-> ce que tu as trouvé dans six mods, plus une carte de tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
+> ce que tu as trouvé dans six mods, plus un arcanéum où tes Skyshards se dressent sur la carte de guerre, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
 > qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
 > et la [checklist de publication](docs/nexus/go-public-checklist.md).
 
@@ -28,7 +28,7 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Marchands et services** : biens généraux, forgeron, alchimiste, vendeur de sorts, livres, receleur, entraîneurs.
 - **Artisanat** : toutes les stations dans une [aile](docs/CRAFTING-WING.md), leurs matériaux à côté.
 - **Progression** : un château qui commence petit. Le joueur paie chaque section, embauche les marchands et achète les [décorations](docs/CASTLE-WORKS.md).
-- **Thèmes de décoration** : le château commence nu et se [pare](docs/CASTLE-WORKS.md#themes) en Salle des chasseurs de dragons, Cour impériale ou Arcanum dwemer, vingt éléments chacun, achetés un à un ; on change de thème à volonté.
+- **Thèmes de décoration** : le château commence nu et se [pare](docs/CASTLE-WORKS.md#themes) en Salle des chasseurs de dragons, Cour impériale ou Arcanum dwemer, trente éléments chacun, achetés un à un, jusqu'à la lumière, la brume et les tours à l'extérieur, sur les murs que Lazz a bâtis ; on change de thème à volonté.
 - **Un château qui sert** : aucune salle n'est là pour faire joli. Une [maisonnée](docs/HOUSEHOLD.md) de 30 personnes à embaucher, des invités dans dix chambres, des lits pour vingt suivants,
   des repas servis à table, entraînement, étude, expéditions, récoltes, une voiture à cheval et un émissaire pour les primes.
 - **Stockage** : un seul coffre qui trie tout dans les conteneurs de chaque salle.

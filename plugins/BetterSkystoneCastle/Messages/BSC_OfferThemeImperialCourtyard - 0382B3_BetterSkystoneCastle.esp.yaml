@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCourtyard
 Description:
   TargetLanguage: English
   Value: >-
-    Two columns of Victory lit from their feet before the gate, a warm light on the keep, and junipers in marble tubs.
+    White cloths on posts, stone planters, benches and lanterns in the courtyard and at the gate.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Court of honour
+  Value: Streets of Solitude
 INAM: 0x00000000
 Flags:
 - MessageBox

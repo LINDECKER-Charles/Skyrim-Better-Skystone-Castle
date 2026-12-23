@@ -1,0 +1,12 @@
+FormKey: 031A46:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_counterstraight01
+ObjectBounds:
+  First: -33, -32, 0
+  Second: 33, 33, 78
+Model:
+  File: clutter\counterset\counterstraight01.nif
+  AlternateTextures:
+  - Name: CounterStraight01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

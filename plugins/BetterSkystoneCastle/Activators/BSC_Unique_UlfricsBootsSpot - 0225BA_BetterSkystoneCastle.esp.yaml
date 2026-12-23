@@ -1,0 +1,35 @@
+FormKey: 0225BA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_UlfricsBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 062311:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 11, 30
+Name:
+  TargetLanguage: English
+  Value: Ulfric's Boots
+Model:
+  File: bsc\uniques\worn\yarlclothes02ulfricboots.nif
+  AlternateTextures:
+  - Name: boot 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BootShinguard 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

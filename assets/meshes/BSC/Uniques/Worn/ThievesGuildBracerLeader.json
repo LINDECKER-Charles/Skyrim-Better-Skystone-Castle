@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/thievesguild/m/bracerleader_1", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-33.5, -9.3, 59.5, -19.4, 11.3, 88.7], [19.4, -9.3, 59.5, 33.5, 11.3, 88.7]]
+}

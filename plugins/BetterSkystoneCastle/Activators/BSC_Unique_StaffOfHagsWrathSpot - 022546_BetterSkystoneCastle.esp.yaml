@@ -1,0 +1,32 @@
+FormKey: 022546:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StaffOfHagsWrathSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 07A4FB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -54, -5
+  Second: 9, 68, 5
+Name:
+  TargetLanguage: English
+  Value: Staff of Hag's Wrath
+Model:
+  File: weapons\forsworn\forswornstaff.nif
+  AlternateTextures:
+  - Name: staff01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

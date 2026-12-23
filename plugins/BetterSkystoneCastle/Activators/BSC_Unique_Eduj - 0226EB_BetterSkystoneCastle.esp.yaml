@@ -1,0 +1,28 @@
+FormKey: 0226EB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Eduj
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 08FFDF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -15, -2
+  Second: 12, 65, 2
+Name:
+  TargetLanguage: English
+  Value: Eduj
+Model:
+  File: bsc\uniques\arms\nordherosword.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

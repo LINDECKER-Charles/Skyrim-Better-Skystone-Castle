@@ -1,0 +1,12 @@
+FormKey: 031A52:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_farmbcolumn02
+ObjectBounds:
+  First: -20, -20, 0
+  Second: 20, 20, 237
+Model:
+  File: architecture\farmhouse\interior\basement\farmbcolumn02.nif
+  AlternateTextures:
+  - Name: FarmBColumn02:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 022974:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladeOfSacrifice
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 079B1D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -11, -2
+  Second: 2, 33, 2
+Name:
+  TargetLanguage: English
+  Value: Blade of Sacrifice
+Model:
+  File: bsc\uniques\arms\ceremonialblade.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

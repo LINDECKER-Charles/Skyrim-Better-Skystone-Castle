@@ -1,5 +1,5 @@
 ScriptName BSC_ShardTravel Extends BSC_SkyTravel
-{Crystal of a found Skyshard on the map of the observatory: the stars take the player to the place where it was. Read only for Skyshards.}
+{Crystal of a found Skyshard on the map of the Skyshard Arcanaeum: the stars take the player to the place where it was. Read only for Skyshards.}
 
 ObjectReference Property Shard Auto
 FormList Property AbsorbedShards Auto

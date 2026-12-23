@@ -1,0 +1,28 @@
+FormKey: 022923:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackStar
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 063B29:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -25, -25
+  Second: 5, 25, 25
+Name:
+  TargetLanguage: English
+  Value: The Black Star
+Model:
+  File: clutter\daedric\azurastar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

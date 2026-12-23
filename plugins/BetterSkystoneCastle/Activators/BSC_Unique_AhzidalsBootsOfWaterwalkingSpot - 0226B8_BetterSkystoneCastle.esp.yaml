@@ -1,0 +1,32 @@
+FormKey: 0226B8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AhzidalsBootsOfWaterwalkingSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01C655:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -13, -1
+  Second: 21, 11, 35
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Boots of Waterwalking
+Model:
+  File: bsc\uniques\worn\draugrbootsmale.nif
+  AlternateTextures:
+  - Name: Boots 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

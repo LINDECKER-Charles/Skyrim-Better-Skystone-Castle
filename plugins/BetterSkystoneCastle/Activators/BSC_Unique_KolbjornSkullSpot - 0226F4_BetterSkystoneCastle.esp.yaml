@@ -1,0 +1,32 @@
+FormKey: 0226F4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_KolbjornSkullSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 020DCF:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -10, -6
+  Second: 7, 11, 10
+Name:
+  TargetLanguage: English
+  Value: Kolbjorn Skull
+Model:
+  File: dlc02\clutter\dlc2dunkolbjornskull.nif
+  AlternateTextures:
+  - Name: DLC2dunKolbjornSkull:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,18 @@
+FormKey: 041899:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_mrkbrazierhanging02
+ObjectBounds:
+  First: -25, -25, -22
+  Second: 25, 57, 158
+Model:
+  File: architecture\markarth\mrkbrazierhanging02.nif
+  AlternateTextures:
+  - Name: MrkBrazierHanging01chain
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MrkBrazierHanging01:30
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MrkBrazierHanging01:52
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

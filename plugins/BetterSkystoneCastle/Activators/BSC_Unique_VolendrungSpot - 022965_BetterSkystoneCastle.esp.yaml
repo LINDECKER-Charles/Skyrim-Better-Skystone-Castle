@@ -1,0 +1,32 @@
+FormKey: 022965:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_VolendrungSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02ACD2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -52, -7
+  Second: 21, 69, 7
+Name:
+  TargetLanguage: English
+  Value: Volendrung
+Model:
+  File: bsc\uniques\arms\volendrung.nif
+  AlternateTextures:
+  - Name: Volendrung3rd:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

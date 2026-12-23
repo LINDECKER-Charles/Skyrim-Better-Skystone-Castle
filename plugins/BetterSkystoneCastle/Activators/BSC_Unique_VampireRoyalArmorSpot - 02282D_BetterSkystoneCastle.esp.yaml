@@ -1,0 +1,35 @@
+FormKey: 02282D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_VampireRoyalArmorSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00B5DB:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -21, 2
+  Second: 33, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Vampire Royal Armor
+Model:
+  File: bsc\uniques\worn\vampirerobes.nif
+  AlternateTextures:
+  - Name: robes 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ManakinHead 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

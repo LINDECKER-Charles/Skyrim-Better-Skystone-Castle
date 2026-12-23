@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "wine_barrel_01/wine_barrel_01_2k.gltf", "skin": "Own", "height": 62, "triangles": 4000, "fallback": "clutter/barrel01"}
-  ],
-  "hulls": 1
-}

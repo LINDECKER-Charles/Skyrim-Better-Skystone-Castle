@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/imperial/m/helmetlight", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-9.1, -11.3, 115.3, 9.1, 9.2, 133.7]]
+}

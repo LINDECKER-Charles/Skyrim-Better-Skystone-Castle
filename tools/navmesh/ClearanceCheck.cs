@@ -8,7 +8,8 @@ namespace CastleNavmesh;
 /// them walk around (<c>CastleWorks.Ways</c>). The boxes themselves leave room to pass and to stand.</summary>
 /// <remarks>
 /// A piece enters the way when its collision lies in the column above a walkable triangle, between <see cref="Low"/> and <see cref="High"/>
-/// above it. Pieces without collision pass, and so does what stays lower, a rug. Lazz's own pieces, shown through the layers, are not judged.
+/// above it. Pieces without collision pass, and so does what stays lower, a rug. An arch only has to leave <see cref="Solid.Head"/> free
+/// between its feet. Lazz's own pieces, shown through the layers, are not judged.
 /// <para>Some of Lazz's pieces already stand in that band, the castle as he built it. A restyle copy of one of them passes, whatever its
 /// model; so does a piece whose origin lies within <see cref="Anchor"/> units of the origin of one of them and whose collision stays inside
 /// its column: a banner on Lazz's banner post, a head in a niche of a pier. A new piece at the very place of one of Lazz's is no restyle: it
@@ -17,7 +18,7 @@ namespace CastleNavmesh;
 static class ClearanceCheck
 {
     /// <summary>The band above a walkable triangle that the pieces of the themes keep out of, and how near an anchor stands.</summary>
-    public const float Low = 22, High = 250, Anchor = 16;
+    public const float Low = 22, High = Solid.High, Anchor = 16;
     /// <summary>Room that the boxes leave around a door, a bed, a workbench or someone's post, and the width that the ways between the doors keep.</summary>
     public const float Room = 160;
     /// Distance between the points looked at on a triangle, and the margin of a column.
@@ -34,7 +35,7 @@ static class ClearanceCheck
     public static Result Run(IReadOnlyList<Shape> floors, IReadOnlyList<Piece> judged, IReadOnlyList<Piece> castle, IReadOnlyDictionary<string, string> restyled = null, IReadOnlyList<Cut> cuts = null)
     {
         restyled ??= new Dictionary<string, string>();
-        var anchors = castle.Where(p => !p.IsOurs && p.Collision.Count > 0 && judged.Any(j => Vector3.Distance(j.Position, p.Position) <= Anchor) && Enters(p, floors)).ToList();
+        var anchors = castle.Where(p => !p.IsOurs && p.Collision.Count > 0 && judged.Any(j => Vector3.Distance(j.Position, p.Position) <= Anchor) && Meets(p, floors)).ToList();
         var (problems, exempted) = (new List<string>(), new List<string>());
         var boxes = (cuts ?? []).Where(c => c.Parent != null).ToLookup(c => c.Parent);
         foreach (var piece in judged.Where(p => p.Collision.Count > 0 && Enters(p, floors, p.Parent == null ? [] : boxes[p.Parent].ToList())))
@@ -71,23 +72,31 @@ static class ClearanceCheck
         return pieceLow.X >= low.X - Edge && pieceLow.Y >= low.Y - Edge && pieceHigh.X <= high.X + Edge && pieceHigh.Y <= high.Y + Edge;
     }
 
+    /// <summary>Whether a piece is in the way of those who walk: it meets the floor, and still does once it steps aside by <see cref="Solid.Brush"/>,
+    /// whichever the side. The works lay no box for less.</summary>
+    /// <param name="cuts">Boxes that make people walk around the piece: what stands over the floor they cover is out of the way.</param>
+    static bool Enters(Piece piece, IReadOnlyList<Shape> floors, IReadOnlyList<Cut> cuts) =>
+        Meets(piece, floors, cuts) && new[] { Vector3.UnitX, -Vector3.UnitX, Vector3.UnitY, -Vector3.UnitY }.All(way => Meets(piece, floors, cuts, way * Solid.Brush));
+
     /// <summary>Whether the collision of a piece lies in the band above some walkable triangle. Every triangle under the piece is looked at,
     /// not only the nearest one: floors lie over one another.</summary>
-    /// <param name="cuts">Boxes that make people walk around the piece: what stands over the floor they cover is out of the way.</param>
-    public static bool Enters(Piece piece, IReadOnlyList<Shape> floors, IReadOnlyList<Cut> cuts = null)
+    /// <param name="aside">How far from its place the piece is looked at.</param>
+    static bool Meets(Piece piece, IReadOnlyList<Shape> floors, IReadOnlyList<Cut> cuts = null, Vector3 aside = default)
     {
         var (low, high) = Solid.Bounds(piece.Collision);
+        (low, high) = (low + aside, high + aside);
         var body = new Space([(0, piece.Collision)]);
+        float headroom = Solid.Feet(piece.Collision).Count > 1 ? Solid.Head : High;
         foreach (var floor in floors)
             for (int face = 0; face < floor.Faces.Count; face++)
             {
                 var (a, b, c) = (floor.Points[floor.Faces[face].A], floor.Points[floor.Faces[face].B], floor.Points[floor.Faces[face].C]);
                 var (faceLow, faceHigh) = (Vector3.Min(a, Vector3.Min(b, c)), Vector3.Max(a, Vector3.Max(b, c)));
                 if (faceHigh.X < low.X || faceLow.X > high.X || faceHigh.Y < low.Y || faceLow.Y > high.Y) continue;
-                if (high.Z < faceLow.Z + Low || low.Z > faceHigh.Z + High) continue;
+                if (high.Z < faceLow.Z + Low || low.Z > faceHigh.Z + headroom) continue;
                 foreach (var (x, y) in Points(Vector2.Max(new(faceLow.X, faceLow.Y), new(low.X, low.Y)), Vector2.Min(new(faceHigh.X, faceHigh.Y), new(high.X, high.Y))))
                     if (floor.Height(face, new(x, y, 0)) is { } ground && cuts?.Any(c => c.Holds(new(x, y, ground + 1))) != true
-                        && (body.Cast(new(x, y, ground + Low), Vector3.UnitZ, High - Low).Owner >= 0 || IsInside(body, new(x, y, ground + (Low + High) / 2))))
+                        && (body.Cast(new Vector3(x, y, ground + Low) - aside, Vector3.UnitZ, headroom - Low).Owner >= 0 || IsInside(body, new Vector3(x, y, ground + (Low + headroom) / 2) - aside)))
                         return true;
             }
         return false;

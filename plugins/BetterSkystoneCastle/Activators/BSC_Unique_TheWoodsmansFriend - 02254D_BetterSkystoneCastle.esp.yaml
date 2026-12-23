@@ -1,0 +1,28 @@
+FormKey: 02254D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TheWoodsmansFriend
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022265:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -40, -3
+  Second: 23, 58, 3
+Name:
+  TargetLanguage: English
+  Value: The Woodsman's Friend
+Model:
+  File: bsc\uniques\arms\ironbattleaxe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

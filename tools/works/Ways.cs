@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using CastleScenery;
 using Noggog;
 
 namespace CastleWorks;
@@ -18,11 +19,11 @@ sealed class Ways
     /// What a box adds around a piece, for the shoulders of those who walk by, and under it, down to the low side of a slope.
     const float Beside = 16, UnderOutside = 96, UnderInside = 32;
 
-    /// How far a piece may reach over the edge of the walkable floor: in a fire pit that people already walk around, a box would only widen the pit.
-    const float Brush = 5;
+    /// How far a piece may reach over the edge of the walkable floor.
+    const float Brush = Solid.Brush;
 
-    /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang.
-    const float Headroom = 250;
+    /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang, and the top of an arch.
+    const float Headroom = Solid.High, Arch = Solid.Head;
 
     readonly ILinkCache masters;
     readonly Func<FormKey, IMajorRecordGetter> baseOf;
@@ -47,26 +48,48 @@ sealed class Ways
     /// <summary>Remembers a piece placed in a room.</summary>
     public void Add(PluginBuilder builder, string name, Cell room, PlacedObject piece) => placed.Add(new(builder, name, room, room.FormKey, piece));
 
-    /// <summary>Lays a box under each piece that stands in the way. It follows the marker of the piece: the way is open again when the piece goes.</summary>
+    /// <summary>Lays a box under each piece that stands in the way, or under each foot of an arch. It follows the marker of the piece: the way is open again when the piece goes.</summary>
     /// <returns>Number of boxes, inside and outside.</returns>
     public (int Inside, int Outside) Cut()
     {
         var count = (Inside: 0, Outside: 0);
         foreach (var piece in placed.ToList()) // A box laid outside is placed like any piece.
-            if (Cut(piece))
-            {
-                if (piece.Home == null) count.Outside++;
-                else count.Inside++;
-            }
+        {
+            int boxes = Cut(piece);
+            if (piece.Home == null) count.Outside += boxes;
+            else count.Inside += boxes;
+        }
         placed.Clear();
         return count;
     }
 
-    bool Cut(Standing standing)
+    int Cut(Standing standing)
+    {
+        var floor = FloorOf(standing.Floor);
+        if (floor.Count == 0 || baseOf(standing.Piece.Base.FormKey) is not { } record) return 0;
+        var parts = solids.Value.Of(record);
+        if (parts.Count == 0) return 0;
+        var feet = parts.Where(p => p.Low.Z <= parts[0].Low.Z).ToList();
+        // Leaning, no foot stands under what it holds: one box, over the whole of it.
+        if (standing.Piece.Placement.Rotation is { X: not 0 } or { Y: not 0 }) feet = [Around(parts.SelectMany(p => new[] { p.Low, p.High }).ToList())];
+        else feet.AddRange(parts.Except(feet).Where(p => IsLow(standing.Piece, floor, p, feet[0].Low.Z, feet.Count > 1 ? Arch : Headroom)).Select(p => (p.Low with { Z = feet[0].Low.Z }, p.High)).ToList());
+        return feet.Select((part, i) => Cut(standing, floor, part.Low, part.High, "way:" + standing.Name + (i == 0 ? "" : $":{i + 1}"))).Count(laid => laid);
+    }
+
+    /// <summary>Whether a part that hangs over the way leaves less than some headroom: people walk around what is under it too.</summary>
+    /// <param name="foot">Height of the foot of the piece, in its own axes.</param>
+    static bool IsLow(PlacedObject piece, IReadOnlyList<P3Float[]> floor, (P3Float Low, P3Float High) part, float foot, float headroom)
+    {
+        var (at, scale) = (piece.Placement.Position, piece.Scale ?? 1);
+        var under = Meeting(floor, at, piece.Placement.Rotation, (part.Low with { Z = foot }) * scale, part.High * scale).ToList();
+        return under.Count > 0 && at.Z + part.Low.Z * scale < under.Max(t => t.Max(p => p.Z)) + headroom;
+    }
+
+    /// <param name="low">With <paramref name="high"/>, the corners of the piece or of one foot of it, in its own axes.</param>
+    /// <param name="name">Of the box.</param>
+    static bool Cut(Standing standing, IReadOnlyList<P3Float[]> floor, P3Float low, P3Float high, string name)
     {
         var piece = standing.Piece;
-        var floor = FloorOf(standing.Floor);
-        if (floor.Count == 0 || baseOf(piece.Base.FormKey) is not { } record || solids.Value.Of(record) is not var (low, high)) return false;
         var (at, turn, scale) = (piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1);
         // Upright, the box turns with the piece; leaning, it holds what people meet of it, and not what goes over their heads.
         if (turn.X != 0 || turn.Y != 0)
@@ -85,7 +108,7 @@ sealed class Ways
         var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
         bottom = Math.Min(bottom, under.Min(t => t.Min(p => p.Z))) - (standing.Home == null ? UnderOutside : UnderInside);
         var middle = at + Geometry.Rotated(new P3Float(low.X + high.X, low.Y + high.Y, 0) * (scale / 2), turn);
-        var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), "way:" + standing.Name, new(middle.X, middle.Y, (bottom + top) / 2),
+        var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), name, new(middle.X, middle.Y, (bottom + top) / 2),
             new((high.X - low.X) * scale + 2 * Beside, (high.Y - low.Y) * scale + 2 * Beside, top - bottom), turn.Z);
         if (piece.EnableParent != null) cut.EnableParent = PluginBuilder.Follow(piece.EnableParent.Reference.FormKey);
         return true;

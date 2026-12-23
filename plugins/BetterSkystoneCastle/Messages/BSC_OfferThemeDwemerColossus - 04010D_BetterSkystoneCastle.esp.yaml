@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerColossus
 Description:
   TargetLanguage: English
   Value: >-
-    Two steam centurions wait in their docks at the apse of the Collection Hall.
+    A steam centurion on a stone balcony at the far end of the gatehouse, over all who come in.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Steam colossi
+  Value: Colossus of the gatehouse
 INAM: 0x00000000
 Flags:
 - MessageBox

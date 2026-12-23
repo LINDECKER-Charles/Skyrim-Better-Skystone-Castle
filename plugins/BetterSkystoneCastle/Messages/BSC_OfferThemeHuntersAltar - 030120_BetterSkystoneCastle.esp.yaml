@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersAltar
 Description:
   TargetLanguage: English
   Value: >-
-    The ribs of a dragon stand over the way to the apse of the Collection Hall.
+    Racks of hides, a pole with the game of the day and a great pile of firewood, at the end of the training yard.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Ribs of the dragon
+  Value: Tanners' yard
 INAM: 0x00000000
 Flags:
 - MessageBox

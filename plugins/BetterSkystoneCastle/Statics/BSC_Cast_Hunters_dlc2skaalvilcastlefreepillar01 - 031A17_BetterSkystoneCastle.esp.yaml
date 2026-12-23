@@ -1,0 +1,18 @@
+FormKey: 031A17:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_dlc2skaalvilcastlefreepillar01
+ObjectBounds:
+  First: -36, -37, -32
+  Second: 35, 37, 513
+Model:
+  File: dlc02\architecture\skaalvillage\dlc2skaalvilcastlefreepillar01.nif
+  AlternateTextures:
+  - Name: DLC2SkaalVilCastleFreePillar01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DLC2SkaalVilCastleFreePillar01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DLC2SkaalVilCastleFreePillar01:18
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

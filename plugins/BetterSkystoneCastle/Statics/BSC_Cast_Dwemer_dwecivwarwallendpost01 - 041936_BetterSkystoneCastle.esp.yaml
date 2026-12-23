@@ -1,0 +1,27 @@
+FormKey: 041936:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwecivwarwallendpost01
+ObjectBounds:
+  First: -62, -62, -131
+  Second: 62, 62, 73
+Model:
+  File: dungeons\dwemer\clutter\dwecivwarwallendpost01.nif
+  AlternateTextures:
+  - Name: DweCivWarWallEndpost01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweCivWarWallEndpost01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweCivWarWallEndpost01:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweCivWarWallEndpost01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweCivWarWallEndpost01:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DweCivWarWallEndpost01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+MaxAngle: 90
+Unused: 0x000000

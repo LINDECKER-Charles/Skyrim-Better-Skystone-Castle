@@ -1,0 +1,353 @@
+ScriptName BSC_UniqueVault Extends BSC_CollectionVault
+{Storage chest of the unique items of one part of the Deep Armory. As in the Collection Hall, the chest is the only source of truth. Here an entry of Items may
+be a FormList: the records of one item, such as the six levels of Chillrend. Any of them fills the place, and the one that was placed is the one that comes back.
+Lists, never arrays: they may grow from one version to the next.}
+
+FormList Property Variants Auto
+{For each entry of Items that is a FormList: that list, then its records.}
+FormList Property Uncounted Auto
+{Entries of Items that have a place but do not count in the total: the player only keeps them by leaving a quest unfinished.}
+FormList Property Replicas Auto
+{Records of ours that stand in for an item that a quest takes back, each one the last of its entry. A replica gives its place up to the original.}
+FormList Property Choices Auto
+{One FormList for each choice that a quest gives. It holds a FormList for each side, and a side holds its entries of Items. A choice counts for one, once a side is complete.}
+
+; What Offer answers.
+Int Property Missing = 0 AutoReadOnly Hidden
+Int Property Placed = 1 AutoReadOnly Hidden
+Int Property Needed = 2 AutoReadOnly Hidden
+
+Int Property LeftForQuests Auto Hidden
+{Pieces that the last call of StoreFrom or StoreListed left to the actor because a quest still needs them.}
+
+; None of these relies on an initial value.
+Bool ShowingAll
+; Whether the chest holds each entry, whatever the room shows.
+Bool[] Held
+; How each entry counts: 0 for one, -1 not at all, above 0 the number of its side of a choice. Read again each time a game is loaded.
+Int[] Kinds
+Int KindsSession
+; For each side, how many entries it holds, and which choice it belongs to. There is no side 0.
+Int[] SideSizes
+Int[] SideChoices
+
+Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
+	Parent.OnItemAdded(akBaseItem, aiItemCount, akItemReference, akSourceContainer)
+	Int Slot = FindSlot(akBaseItem)
+	If Slot >= 0
+		Mark(Slot, True)
+		ShowPiece(Slot, True)
+		SayWhich(Slot)
+	EndIf
+EndEvent
+
+Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
+	Parent.OnItemRemoved(akBaseItem, aiItemCount, akItemReference, akDestContainer)
+	Int Slot = FindSlot(akBaseItem)
+	If Slot >= 0
+		Bool Left = GetItemCount(Items.GetAt(Slot)) > 0
+		Mark(Slot, Left)
+		ShowPiece(Slot, Left || ShowsEverything())
+		SayWhich(Slot)
+	EndIf
+EndEvent
+
+; The Deep Armory is not an exhibit of the Collection Hall: its own quest lists its chests.
+Function Prepare()
+	ReturnToSpot()
+	RefreshFor(None)
+EndFunction
+
+; ---- Places and records
+
+; The place that a record fills, below 0 when it has none here.
+Int Function FindSlot(Form akRecord)
+	Int Slot = Items.Find(akRecord)
+	If Slot < 0
+		FormList Group = BSC_Uniques.GroupOf(Variants, akRecord)
+		If Group
+			Slot = Items.Find(Group)
+		EndIf
+	EndIf
+	Return Slot
+EndFunction
+
+Function Mark(Int aiSlot, Bool abHeld)
+	If Held && aiSlot < Held.Length
+		Held[aiSlot] = abHeld
+	EndIf
+EndFunction
+
+; ---- Replicas
+
+; The replica that holds the place of an entry. None while the original is there, or nothing.
+Form Function ReplicaIn(Form akEntry)
+	FormList Group = akEntry as FormList
+	If !Group || !Replicas
+		Return None
+	EndIf
+	Form Copy = None
+	Int Index = Group.GetSize()
+	While Index > 0
+		Index -= 1
+		Form Record = Group.GetAt(Index)
+		If Record && GetItemCount(Record) > 0
+			If Replicas.Find(Record) < 0
+				Return None
+			EndIf
+			Copy = Record
+		EndIf
+	EndWhile
+	Return Copy
+EndFunction
+
+; The name of the piece says whether it is the original.
+Function SayWhich(Int aiSlot)
+	BSC_ReplicaPiece Piece = Pieces.GetAt(aiSlot) as BSC_ReplicaPiece
+	If Piece
+		Piece.ShowName()
+	EndIf
+EndFunction
+
+; ---- From the player to the chest
+
+Bool Function Store(Form akItem, Actor akActor)
+	Return Offer(akItem, akActor) == Placed
+EndFunction
+
+; Puts one item on display, asked for by hand: what is worn or marked as a favorite goes too. An item that a quest still needs never does.
+Int Function Offer(Form akEntry, Actor akActor)
+	Bool Full = GetItemCount(akEntry) > 0
+	If Full && !ReplicaIn(akEntry)
+		Return Placed
+	EndIf
+	Int Answer = Missing
+	If akActor.GetItemCount(akEntry) > 0
+		Answer = Take(akEntry, akActor, BSC_QuestItems.HeldBy(akActor), True, False)
+	EndIf
+	If Full && Answer == Missing
+		Return Placed ; by the replica that is there
+	EndIf
+	Return Answer
+EndFunction
+
+; Everything the actor carries, except what is worn, marked as a favorite or still needed by a quest.
+Int Function StoreFrom(Actor akActor)
+	Return StoreMany(Items, akActor, False)
+EndFunction
+
+; The entries of a list, asked for by hand: a suit.
+Int Function StoreListed(FormList akEntries, Actor akActor)
+	Return StoreMany(akEntries, akActor, True)
+EndFunction
+
+Int Function StoreMany(FormList akEntries, Actor akActor, Bool abByHand)
+	Form[] ForQuests = BSC_QuestItems.HeldBy(akActor)
+	Int Stored = 0
+	Int Left = 0
+	Int Index = akEntries.GetSize()
+	While Index > 0
+		Index -= 1
+		Form Entry = akEntries.GetAt(Index)
+		If Entry && akActor.GetItemCount(Entry) > 0 && (GetItemCount(Entry) == 0 || ReplicaIn(Entry))
+			Int Answer = Take(Entry, akActor, ForQuests, abByHand, True)
+			If Answer == Placed
+				Stored += 1
+			ElseIf Answer == Needed
+				Left += 1
+			EndIf
+		EndIf
+	EndWhile
+	LeftForQuests = Left
+	Return Stored
+EndFunction
+
+; Moves the first record of the entry that may go, the original before its replica. Where a replica is on display, only the original may take its place:
+; it goes in first, then the replica comes back, so that the place is never empty and nothing is lost on the way.
+; akForQuests: what BSC_QuestItems.HeldBy answered.
+Int Function Take(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand, Bool abSilent)
+	Int Answer = Missing
+	Form Copy = ReplicaIn(akEntry)
+	FormList Group = akEntry as FormList
+	Int Size = 1
+	If Group
+		Size = Group.GetSize()
+	EndIf
+	Int Index = 0
+	While Index < Size
+		Form Record = akEntry
+		If Group
+			Record = Group.GetAt(Index)
+		EndIf
+		If Record && akActor.GetItemCount(Record) > 0 && !(Copy && Replicas.Find(Record) >= 0)
+			If BSC_QuestItems.IsNeeded(Record, akForQuests, abByHand)
+				Answer = Needed
+			ElseIf abByHand || !(akActor.IsEquipped(Record) || Game.IsObjectFavorited(Record))
+				akActor.RemoveItem(Record, 1, abSilent, Self)
+				If Copy
+					RemoveItem(Copy, 1, abSilent, akActor)
+				EndIf
+				Return Placed
+			EndIf
+		EndIf
+		Index += 1
+	EndWhile
+	Return Answer
+EndFunction
+
+; ---- From the chest to the player
+
+Bool Function ReturnTo(Form akItem, Actor akActor)
+	FormList Group = akItem as FormList
+	If !Group
+		Return Parent.ReturnTo(akItem, akActor)
+	EndIf
+	Int Index = 0
+	While Index < Group.GetSize()
+		If Parent.ReturnTo(Group.GetAt(Index), akActor)
+			Return True
+		EndIf
+		Index += 1
+	EndWhile
+	Return False
+EndFunction
+
+Int Function ReturnListed(FormList akEntries, Actor akActor)
+	Int Returned = 0
+	Int Index = akEntries.GetSize()
+	While Index > 0
+		Index -= 1
+		Returned += ReturnTo(akEntries.GetAt(Index), akActor) as Int
+	EndWhile
+	Return Returned
+EndFunction
+
+; ---- What the room shows
+
+Bool Function ToggleMissing()
+	ShowingAll = !ShowingAll
+	Refresh()
+	Return ShowingAll
+EndFunction
+
+Bool Function ShowsEverything()
+	Return ShowingAll || BSC_Uniques.IsPreviewing()
+EndFunction
+
+; Reads the chest even when everything shows: the count never comes from what is shown.
+Bool[] Function FindWanted(BSC_Progress akSign)
+	Bool[] Found = Utility.CreateBoolArray(GetCollectionSize())
+	Int Index = GetNumItems()
+	While Index > 0
+		Index -= 1
+		Form Record = GetNthForm(Index)
+		Int Slot = -1
+		If Record
+			Slot = FindSlot(Record)
+		EndIf
+		If Slot >= 0 && Slot < Found.Length && GetItemCount(Record) > 0
+			Found[Slot] = True
+		EndIf
+		If akSign && Index % 50 == 0
+			akSign.Step(0)
+		EndIf
+	EndWhile
+	Held = Found
+	If ShowsEverything()
+		Return Utility.CreateBoolArray(Found.Length, True)
+	EndIf
+	Return Found
+EndFunction
+
+; ---- The count: it calls the game for the choices and the pieces left out only, once each time a game is loaded
+
+Int Function CountHeld()
+	Return Count(True)
+EndFunction
+
+Int Function CountTotal()
+	Return Count(False)
+EndFunction
+
+; A choice counts for one as soon as one of its sides is complete, whatever the others hold: the count never goes past the total.
+Int Function Count(Bool abHeld)
+	LearnKinds()
+	Int Counted = 0
+	Int[] Lacking = Utility.CreateIntArray(SideSizes.Length)
+	Int Index = SideSizes.Length
+	While Index > 0
+		Index -= 1
+		Lacking[Index] = SideSizes[Index]
+	EndWhile
+	Index = Kinds.Length
+	While Index > 0
+		Index -= 1
+		If !abHeld || (Held && Index < Held.Length && Held[Index])
+			Int Kind = Kinds[Index]
+			If Kind == 0
+				Counted += 1
+			ElseIf Kind > 0
+				Lacking[Kind] = Lacking[Kind] - 1
+			EndIf
+		EndIf
+	EndWhile
+
+	; The sides of a choice follow one another: a new choice starts where the number changes.
+	Int Done = -1
+	Index = SideSizes.Length
+	While Index > 1
+		Index -= 1
+		If Lacking[Index] <= 0 && SideChoices[Index] != Done
+			Done = SideChoices[Index]
+			Counted += 1
+		EndIf
+	EndWhile
+	Return Counted
+EndFunction
+
+Function LearnKinds()
+	Int Now = CurrentSession()
+	Int Size = GetCollectionSize()
+	If Kinds && Kinds.Length == Size && KindsSession == Now
+		Return
+	EndIf
+	Int[] Learned = Utility.CreateIntArray(Size)
+	Int Sides = 0
+	Int Number = Choices.GetSize()
+	While Number > 0
+		Number -= 1
+		Sides += (Choices.GetAt(Number) as FormList).GetSize()
+	EndWhile
+	Int[] Sizes = Utility.CreateIntArray(Sides + 1)
+	Int[] Owners = Utility.CreateIntArray(Sides + 1)
+	Number = Choices.GetSize()
+	While Number > 0
+		Number -= 1
+		FormList Choice = Choices.GetAt(Number) as FormList
+		Int Part = Choice.GetSize()
+		While Part > 0
+			Part -= 1
+			FormList Side = Choice.GetAt(Part) as FormList
+			Sizes[Sides] = Side.GetSize()
+			Owners[Sides] = Number
+			SetKind(Learned, Side, Sides)
+			Sides -= 1
+		EndWhile
+	EndWhile
+	SetKind(Learned, Uncounted, -1)
+	SideSizes = Sizes
+	SideChoices = Owners
+	Kinds = Learned
+	KindsSession = Now
+EndFunction
+
+Function SetKind(Int[] akKinds, FormList akEntries, Int aiKind)
+	Int Index = akEntries.GetSize()
+	While Index > 0
+		Index -= 1
+		Int Slot = Items.Find(akEntries.GetAt(Index))
+		If Slot >= 0 && Slot < akKinds.Length
+			akKinds[Slot] = aiKind
+		EndIf
+	EndWhile
+EndFunction

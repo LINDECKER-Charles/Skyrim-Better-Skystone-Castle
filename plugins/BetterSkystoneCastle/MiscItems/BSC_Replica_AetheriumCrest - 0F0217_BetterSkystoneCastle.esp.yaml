@@ -1,0 +1,16 @@
+FormKey: 0F0217:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_AetheriumCrest
+Version2: 7
+ObjectBounds:
+  First: -15, -15, -3
+  Second: 15, 15, 3
+Name:
+  TargetLanguage: English
+  Value: Replica of the Aetherium Crest
+Model:
+  File: DLC01\Dungeons\Dwemer\Animated\DweSpecialForge01\AetheriumCrest01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 75
+Weight: 1

@@ -1,0 +1,32 @@
+FormKey: 0225D6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WornShroudedBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 10EB5C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -11, -1
+  Second: 20, 10, 36
+Name:
+  TargetLanguage: English
+  Value: Worn Shrouded Boots
+Model:
+  File: bsc\uniques\worn\dbarmorboots.nif
+  AlternateTextures:
+  - Name: DBBoots 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

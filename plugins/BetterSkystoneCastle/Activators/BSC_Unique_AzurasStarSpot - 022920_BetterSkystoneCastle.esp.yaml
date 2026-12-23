@@ -1,0 +1,32 @@
+FormKey: 022920:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AzurasStarSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022917:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -25, -25
+  Second: 5, 25, 25
+Name:
+  TargetLanguage: English
+  Value: Azura's Star
+Model:
+  File: clutter\daedric\azurastarlite.nif
+  AlternateTextures:
+  - Name: AzuraStarLite:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

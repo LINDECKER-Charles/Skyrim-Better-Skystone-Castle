@@ -26,13 +26,13 @@ VirtualMachineAdapter:
       Name: WayBack
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
-  First: -30, -30, -114
-  Second: 30, 30, 30
+  First: -30, -24, -9
+  Second: 27, 18, 70
 Name:
   TargetLanguage: English
   Value: Skyshard near Sundered Towers
 Model:
-  File: BSC\Sky\ShardTheReach.nif
+  File: Deadmano\Skyshards\Skyshard.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Travel to

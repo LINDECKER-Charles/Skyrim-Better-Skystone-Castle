@@ -1,0 +1,28 @@
+FormKey: 022749:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BowOfTheStagPrince
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 018ED5:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -17, -58, -3
+  Second: 10, 58, 3
+Name:
+  TargetLanguage: English
+  Value: Glass Bow of the Stag Prince
+Model:
+  File: weapons\glass\glassbowskinned.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

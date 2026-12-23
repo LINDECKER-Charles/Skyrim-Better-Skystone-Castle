@@ -1,0 +1,28 @@
+FormKey: 02259D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StormcloakOfficerBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 086981:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 10, 33
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Boots
+Model:
+  File: bsc\uniques\worn\sonsoftalosbootsm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

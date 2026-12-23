@@ -1,0 +1,38 @@
+FormKey: 02276E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TheLonghammerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AE085:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -43, -4
+  Second: 11, 45, 4
+Name:
+  TargetLanguage: English
+  Value: The Longhammer
+Model:
+  File: weapons\orcish\orcishwarhammer.nif
+  AlternateTextures:
+  - Name: Object04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Object03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: OrcishWarHammer:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

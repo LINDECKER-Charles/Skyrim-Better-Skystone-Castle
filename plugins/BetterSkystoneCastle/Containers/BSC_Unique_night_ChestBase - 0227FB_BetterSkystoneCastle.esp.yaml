@@ -1,0 +1,12 @@
+FormKey: 0227FB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_ChestBase
+ObjectBounds:
+  First: -48, -23, 0
+  Second: 48, 26, 49
+Name:
+  TargetLanguage: English
+  Value: 'Collection Chest: Vampires and Dawnguard'
+Model:
+  File: Clutter\Upperclass\UpperChest01.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

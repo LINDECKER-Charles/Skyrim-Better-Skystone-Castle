@@ -1,0 +1,32 @@
+FormKey: 0226EC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EdujSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 08FFDF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -15, -2
+  Second: 12, 65, 2
+Name:
+  TargetLanguage: English
+  Value: Eduj
+Model:
+  File: bsc\uniques\arms\nordherosword.nif
+  AlternateTextures:
+  - Name: NordHeroSword01:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

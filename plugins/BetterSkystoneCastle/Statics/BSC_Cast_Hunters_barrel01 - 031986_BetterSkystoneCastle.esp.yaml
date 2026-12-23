@@ -1,0 +1,12 @@
+FormKey: 031986:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_barrel01
+ObjectBounds:
+  First: -28, -28, 0
+  Second: 28, 28, 80
+Model:
+  File: clutter\barrel01.nif
+  AlternateTextures:
+  - Name: Barrel01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

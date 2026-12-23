@@ -1,0 +1,28 @@
+FormKey: 0225F1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Menu
+Description:
+  TargetLanguage: English
+  Value: >-
+    %.0f of %.0f pieces are on display here.
+
+
+    Whatever is in the chest beside this register is on display.
+Name:
+  TargetLanguage: English
+  Value: Men and Guilds
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place every piece I carry
+- Text:
+    TargetLanguage: English
+    Value: Take everything back
+- Text:
+    TargetLanguage: English
+    Value: Show or hide the missing pieces
+- Text:
+    TargetLanguage: English
+    Value: Leave

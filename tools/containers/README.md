@@ -1,8 +1,8 @@
 # containers
 
 Builds the models and textures that the base game does not have: the storage containers of the Crafting Wing and of the castle, the floor of the
-hub, the seals of the Collection Hall, the map and the sky of the Skyshard Observatory, and plain textures. A container shows what it holds: swords in a basket, keys on a board,
-red potions on a shelf. It also turns works of other authors, free of rights, into the materials and models of the decoration themes. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
+hub, the seals of the Collection Hall, the star that brings the player back from a journey, and plain textures. A container shows what it holds: swords in a basket, keys on a board,
+red potions on a shelf. It also turns works of other authors, free of rights, into materials for the texture sets of the plugin. Called by `tools/containers.ps1`, itself called by `tools/build.ps1`.
 
 | Recipe | Becomes |
 |---|---|
@@ -10,7 +10,6 @@ red potions on a shelf. It also turns works of other authors, free of rights, in
 | `assets/meshes/<Folder>/<Name>.json` | `meshes\<Folder>\<Name>.nif`, e.g. `meshes\BSC\Seals\EndcapSeal.nif` |
 | `assets/textures/<Folder>/<Name>.json` | `textures\<Folder>\<Name>.dds`, e.g. `textures\BSC\Clear.dds` |
 | `assets/materials/<Name>.json` | `textures\BSC\<Name>.dds`, with `_n` (relief), `_m` (reflection), `_g` (glow) and `_i` (inner layer) as the material needs them |
-| `assets/charts/Skyrim.json` | All of `meshes\BSC\Sky` but `MapPlane`, and `textures\BSC\Sky` (see [Charts](#charts)) |
 
 Models and textures come from the base game and its three expansions, read from the archives next to `Skyrim.esm`, and from the works listed in
 [`assets/sources.json`](../../assets/sources.json) ([below](#works-of-other-authors)). Nothing of another mod is copied, and what is built is never versioned.
@@ -34,7 +33,9 @@ Models and textures come from the base game and its three expansions, read from 
 | `turn` | Degrees around x, then y, then z. Seen from above, z turns clockwise, as in the Creation Kit |
 | `scale` | 1 when left out |
 | `own` | `true`: the origin of the model goes to `at`, not the middle of its underside. For pieces drawn around one body, such as a suit of armour, and for what hangs from a node of another model |
+| `mannequin` | `true`: the bare skin of a suit is the wood of the mannequins of the game, with their pictures. Without it, a recipe refuses skin, which the game lights in a way that cannot be turned: leave it out with `without` |
 | `detail` | Share of its faces to keep, above 0 and up to 1, for what is only seen from some steps away: `Simplifier.cs` takes out the faces that show least. Its points stay where they are, and the seams of its texture with them, unless its faces are all apart, as on a cut stone. A piece keeps its length, and `Outline.cs` refuses a model that loses more than 12 % of what one sees of it from some side: a handle that comes apart, a hole in a breastplate |
+| `within` | Box of the model to keep, in its own coordinates: two opposite corners. The faces are cut along it. For a piece placed with `own`, whole: one arch of a wall that comes with a staircase |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
 | `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like |
@@ -135,8 +136,8 @@ A `pattern` covers the texture once, whatever `repeat` says:
 
 | Field | Meaning |
 |---|---|
-| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place. `assets/pictures/patterns.py` draws ours |
-| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldWorn` in marble. Left out: the drawing is only carved |
+| `map` | Picture: red is the share of the other material, green the height, blue the light that reaches the place |
+| `skin` | Material that is laid in, with a colour picture and no pattern of its own: `GoldPolished` in marble. Left out: the drawing is only carved |
 | `relief` | Pixels of the texture between the lowest and the highest place, 0 when left out |
 | `repeat` | Times the material that is laid in repeats |
 | `glow` | Light of the part that is laid in: red, green, blue. It needs a shape that already glows, or a piece of ours |
@@ -154,7 +155,7 @@ has holes only if its own model already does. Brass and polished marble need suc
     { "model": "marble_bust_01/marble_bust_01_2k.gltf", "skin": "Own", "height": 60, "at": [0, 0, 70], "triangles": 6000, "fallback": "clutter/statues/statuedibella" }
   ],
   "turned": [
-    { "profile": [[0, 0], [26, 0], [26, 8], [18, 14], [18, 60], [24, 70], [0, 70]], "skin": "MarbleBlack" }
+    { "profile": [[0, 0], [26, 0], [26, 8], [18, 14], [18, 60], [24, 70], [0, 70]], "skin": "Brass" }
   ],
   "hulls": 4,
   "material": "Stone"
@@ -166,9 +167,9 @@ has holes only if its own model already does. Brass and polished marble need suc
 | Import field | Meaning |
 |---|---|
 | `model` | `"<source>/<file>"` of `assets/sources.json` |
-| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\BSC\Imperial\Bust.dds` for `meshes\BSC\Imperial\Bust.nif` |
+| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\<Folder>\<Name>.dds` for `meshes\<Folder>\<Name>.nif` |
 | `fallback` | Model of the base game that stands in at the same place, as high, when the source is missing: path under `meshes`, without the extension |
-| `skins` | Other materials for some of its own, by the start of their name: `{ "glass": "GlassKnight" }` |
+| `skins` | Other materials for some of its own, by the start of their name: `{ "glass": "Crystal" }` |
 | `only`, `without` | Nodes to take; nodes and materials to leave out. By the start of their name: a file may hold a whole kit |
 | `height` | Units from its underside to its top. Left out, `scale`: units per metre, 69.99 when left out too |
 | `at`, `turn` | Where the middle of its underside goes, and degrees around x, then y, then z, as for the parts. Before the turn, the front of a glTF is on -Y |
@@ -201,7 +202,7 @@ has holes only if its own model already does. Brass and polished marble need suc
 |---|---|
 | `hulls` | Solids without hollows, at most, that stop the player around the imports: 0 when left out, up to 64. 1 for a bust, 6 to 12 for an arch |
 | `material` | `Metal` too, besides `Wood` and `Stone` |
-| `skins` of a part | Our materials on a piece of the base game, by its colour texture: `{ "seruinsmarble01": "MarbleBlack" }`. The result is a copy of the model: prefer a texture set of the plugin where its shader is enough |
+| `skins` of a part | Our materials on a piece of the base game, by its colour texture: `{ "seruinsmarble01": "Brass" }`. The result is a copy of the model: prefer a texture set of the plugin where its shader is enough |
 | `skin` of a flat | A material instead of `texture`. `"fit": true` stretches it once over the whole face: a painting, a tapestry, a window |
 | `skin` of a glow | A material instead of `texture`: its colour picture is shown |
 
@@ -252,37 +253,16 @@ room: nobody can walk there, and no room of the game uses it. The recipe keeps i
 `EndcapSeal` closes the back of the plinth of `SERuinsRmPartition01Endcap01`: the end of a column of the Collection Hall is made for the plinth of
 `SERuinsRmPartition01/02`, and the walls it ends there have none, which left a hole on each side of each column foot. It is placed at the exact place
 of each end: a face a tenth of a unit inside the plinth, and a return along the end of each wall, hidden in it, that closes the gap between the two.
-`MapPlane` is the map of `CivilWarMap02` on a flat glowing plane, in the same frame, for the sky room. `Clear` is
+`Clear` is
 see-through everywhere. `GlassTemplate` is never looked at: `BSC_Glass` copies its material onto other models (see
 [Papyrus Extender](../../docs/mods/papyrus-extender.md#the-glass-template)).
 
-The folders `Imperial`, `Dwemer` and `Hunters` hold the signature pieces of the decoration themes, `Observatory` the charts of the sky, to lay on a floor, and the Milky Way. All are statics: the doors do not open, nobody sits on the chairs.
-A standing piece has the middle of its foot at the origin, its front to -Y. A wall piece has its back on y = 0. A hanging one has its top on z = 0.
-Their materials without `colour` are `Own` (a little shine) and `OwnMetal`: the pictures of the model itself, with the reflection of the material.
+## The star of the way back
 
-## Charts
-
-`assets/charts/Skyrim.json` describes the map of the Skyshard Observatory; `Charts/` turns it into its models and pictures. Nothing in it comes from
-another map: the borders were drawn over the relief of the game, and the land is read from `Skyrim.esm` when building.
-
-| Field | Meaning |
-|---|---|
-| `centre`, `scale` | Place of the world in the middle of the map, and units of the world for one of the map |
-| `floor` | Width and depth of the map, in its units |
-| `sea`, `heights` | Height of the sea in the world, and how much the relief is flattened |
-| `sky` | Where the sky chart stands from the map (`at`), its `tilt` in degrees from flat to upright, and its `scale` |
-| `lines` | Pieces of border in units of the world, each written once: two holds that share one cannot disagree. They are rounded when drawn |
-| `holds` | `name` as in the EditorIDs, `title`, `colour`, `outline` (its lines in turn, whichever way each was drawn: they must close), `titleAt`, `capital`, `shards` |
-| `capital` | `name`, `at`, height of its name (`nameAt`), and its `model`: distant models of the base game, turned to face the south |
-
-Its lights use the effect shader of the game with the flags of its own glows (`Sky\SovngardeSky.nif`): added to what is behind (4109), vertex colours, never
-written in the depths of the room. The relief, the crystals and the capitals hide what is behind them.
-
-Two kinds of boxes meet the crosshair. A capital stops people like any furniture (layer 1). A crystal and `WayBack`, the star that brings the player back, are on layer 15
-(`L_NONCOLLIDABLE`), that of the flowers of the game: the player points at them and walks through. A crystal that would stand inside a landmark floats above its roof.
-
-The pose of the sky chart, the places of the crystals and stars and the size of each model are copied into the records: after a change of the chart, they must be
-worked out again. `tools/audit` compares both maps and refuses a star that is not at the place of its crystal.
+`Lights/WayBack.cs` makes `meshes\BSC\Sky\WayBack.nif` and its one picture, `textures\BSC\Sky\Lights.dds`, without any recipe: a crystal under a beam,
+drawn by the effect shader of the game. The crystal hides what is behind it. The beam, the halos and the ring take the flags of the glows of the
+game (`Sky\SovngardeSky.nif`): added to what is behind (4109), never written in the depths of the room. Its box is on layer 15 (`L_NONCOLLIDABLE`), that of the flowers of the game: the player points at it and
+walks through.
 
 ## What the tool does to the models
 

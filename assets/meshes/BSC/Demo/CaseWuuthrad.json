@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/axeofysgramor/axeofysgramor", "at": [14.13, -8.19, 59.46], "turn": [176.99, 10.06, 106.77], "own": true, "detail": 0.24}
-  ]
-}

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The Collection Hall, the crafting wing and the VIP Quarters in onyx, stone and brass.
+    Scaled columns and door frames in the crafting wing and the VIP Quarters, stone arches over the beds, and columns of stone and brass down the nave of the Collection Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Vault
+  Value: Stone of the great halls
 INAM: 0x00000000
 Flags:
 - MessageBox

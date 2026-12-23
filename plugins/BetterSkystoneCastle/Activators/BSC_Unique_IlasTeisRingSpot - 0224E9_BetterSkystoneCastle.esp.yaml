@@ -1,0 +1,32 @@
+FormKey: 0224E9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_IlasTeisRingSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D5047:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Ilas-Tei's Ring
+Model:
+  File: armor\amuletsandrings\silverringamethystgo.nif
+  AlternateTextures:
+  - Name: Amethyst01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

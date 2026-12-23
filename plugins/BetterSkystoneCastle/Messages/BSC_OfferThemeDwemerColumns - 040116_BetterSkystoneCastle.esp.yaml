@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerColumns
 Description:
   TargetLanguage: English
   Value: >-
-    A great arch in the temple, and copper mains to the workshops of the crafting wing.
+    Tall carved columns in the temple of Talos, the cavern, the secret cabinet, the Display Hall, the company hall, the private chambers, the garden and the crafting wing.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass arch and mains
+  Value: Carved columns
 INAM: 0x00000000
 Flags:
 - MessageBox

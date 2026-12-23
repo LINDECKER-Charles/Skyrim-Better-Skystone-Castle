@@ -1,0 +1,18 @@
+FormKey: 031A07:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_mountedmaleelk
+ObjectBounds:
+  First: -115, -1, -50
+  Second: 115, 96, 88
+Model:
+  File: clutter\deadanimals\mountedmaleelk.nif
+  AlternateTextures:
+  - Name: MountedMaleElk:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MountedMaleElk:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MountedMaleElk:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

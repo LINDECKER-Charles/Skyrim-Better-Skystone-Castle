@@ -1,0 +1,35 @@
+FormKey: 022736:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ChillrendSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -17, -2
+  Second: 11, 68, 2
+Name:
+  TargetLanguage: English
+  Value: Chillrend
+Model:
+  File: bsc\uniques\arms\glassswordchillrend.nif
+  AlternateTextures:
+  - Name: GlassSwordChillRend:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: GlassSwordChillRend:1 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

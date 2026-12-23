@@ -1,0 +1,28 @@
+FormKey: 02243F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TumblerbaneGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F5981:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -17, -1
+  Second: 10, 22, 7
+Name:
+  TargetLanguage: English
+  Value: Tumblerbane Gloves
+Model:
+  File: armor\dbarmor\dbarmorgauntletsgnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

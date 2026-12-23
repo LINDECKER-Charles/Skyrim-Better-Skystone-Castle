@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialUnderShell
 Description:
   TargetLanguage: English
   Value: >-
-    Marble vaults all through the Underkeep, the story of Aeneas on the walls of the war room, and a night of gold stars over Talos.
+    Plaster, leaded windows and carved columns in the dormitory and the lounge under the keep, dark arches in the war room.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Vaults of the Empire
+  Value: Rooms of the students
 INAM: 0x00000000
 Flags:
 - MessageBox

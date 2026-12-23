@@ -43,8 +43,11 @@ sealed class MeshReader
         return place;
     }
 
+    /// <summary>Whether the game draws a shape: neither hidden nor for the Creation Kit alone, and with a material. A few models of the game keep a hull without
+    /// one, such as the dragon bones of Dragonborn: nothing shows of it.</summary>
     public static bool IsShown(NifFile nif, NiShape shape)
     {
+        if (!shape.HasShaderProperty()) return false;
         for (NiAVObject item = shape; item != null; item = nif.GetParentNode(item))
             if ((item.flags & Hidden) != 0 || item.name?.get()?.StartsWith("EditorMarker", StringComparison.OrdinalIgnoreCase) == true) return false;
         return true;

@@ -1,0 +1,15 @@
+FormKey: 039D04:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_noblewardrobe01
+ObjectBounds:
+  First: -42, -15, -1
+  Second: 42, 15, 189
+Model:
+  File: furniture\noble\noblewardrobe01.nif
+  AlternateTextures:
+  - Name: Wardrobe01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DoorR01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

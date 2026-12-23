@@ -1,0 +1,28 @@
+FormKey: 0225A9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ThievesGuildArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A9:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -19, 6
+  Second: 31, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Thieves Guild Armor
+Model:
+  File: bsc\uniques\worn\thievesguildtorso.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

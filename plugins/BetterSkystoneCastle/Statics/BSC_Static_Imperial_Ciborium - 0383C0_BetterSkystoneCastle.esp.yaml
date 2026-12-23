@@ -1,8 +1,0 @@
-FormKey: 0383C0:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_Ciborium
-ObjectBounds:
-  First: -299, -299, 0
-  Second: 299, 299, 574
-Model:
-  File: BSC\Imperial\Ciborium.nif
-Unused: 0x000000

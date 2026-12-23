@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersSkyline
 Description:
   TargetLanguage: English
   Value: >-
-    A palisade of tarred timber for the walls, tusks and a pyre on each great tower, and an arch of ribs over the road to the gate.
+    A stockade of stakes along the front wall, barriers on the road, and a fire on each great tower.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Crowns of the towers
+  Value: Hoardings and watch fires
 INAM: 0x00000000
 Flags:
 - MessageBox

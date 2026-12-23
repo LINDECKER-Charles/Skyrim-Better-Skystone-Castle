@@ -1,0 +1,32 @@
+FormKey: 0227CA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MoragTongBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0292AB:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -22, -12, -1
+  Second: 22, 11, 39
+Name:
+  TargetLanguage: English
+  Value: Morag Tong Boots
+Model:
+  File: bsc\uniques\worn\chitinlightboots.nif
+  AlternateTextures:
+  - Name: ChitinBoots_1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

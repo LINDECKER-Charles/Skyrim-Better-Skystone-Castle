@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/dbarmor/dbarmorhoodmaskless_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-8.3, -12.7, 112.5, 8.6, 10.7, 133.2]]
+}

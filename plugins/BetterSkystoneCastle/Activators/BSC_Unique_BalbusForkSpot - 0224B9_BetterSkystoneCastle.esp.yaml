@@ -1,0 +1,32 @@
+FormKey: 0224B9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BalbusForkSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 1058AA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -3, -10, -1
+  Second: 3, 25, 1
+Name:
+  TargetLanguage: English
+  Value: Balbus's Fork
+Model:
+  File: bsc\uniques\arms\diningsetbasicfork01.nif
+  AlternateTextures:
+  - Name: BasicFork01:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -2,6 +2,6 @@ FormKey: 000BE0:BetterSkystoneCastle-Skyshards.esp
 EditorID: BSC_SKY_NotFound
 Description:
   TargetLanguage: English
-  Value: 'I have not found this Skyshard yet: the stars do not know the way.'
+  Value: 'I have not found this Skyshard yet: the map does not know the way.'
 INAM: 0x00000000
 DisplayTime: 2

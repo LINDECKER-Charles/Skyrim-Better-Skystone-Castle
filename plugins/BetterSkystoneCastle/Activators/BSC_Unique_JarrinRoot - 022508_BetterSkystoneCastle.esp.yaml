@@ -1,0 +1,28 @@
+FormKey: 022508:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JarrinRoot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01BCBC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -9, -15
+  Second: 9, 5, 5
+Name:
+  TargetLanguage: English
+  Value: Jarrin Root
+Model:
+  File: plants\jarrinroot01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

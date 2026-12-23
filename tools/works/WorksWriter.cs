@@ -31,7 +31,7 @@ static class WorksWriter
         inputs ??= new();
         var themes = inputs.Themes ?? Themes.ReadAll();
         var zones = inputs.Zones ?? Layout.Zones();
-        var room = inputs.Showroom ?? Showroom.Read();
+        (themes, var room) = (inputs.Showroom ?? Showroom.Read()).TakeOver(themes);
         var masterCache = masters.Cast<ISkyrimModGetter>().ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
         // Before the cache of the themes: a theme names them like records of the masters.
         OwnObjects.Write(mod, keys, masterCache, inputs.Objects ?? OwnObjects.Read());
@@ -43,6 +43,7 @@ static class WorksWriter
 
         var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
         var sections = Catalog.Sections.Where(s => s.Gates.Length > 0).ToDictionary(s => s.Key, s => sectionWriter.Write(s));
+        ArcanaeumWriter.Write(plugin, hall, Rooms.Collections.OriginIn(hall), ArcanaeumWriter.Room.Read());
         var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing), new FreeSpace(wing, patches, cache));
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
@@ -60,7 +61,9 @@ static class WorksWriter
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
-        var later = new DeepArmoryWriter(plugin, keys, wing).Write(rooms, sectionWriter);
+        var armory = new DeepArmoryWriter(plugin, keys, wing);
+        var later = armory.Write(rooms, sectionWriter);
+        armory.Collect(masters, Uniques.Read(), Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
         new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key
             : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);

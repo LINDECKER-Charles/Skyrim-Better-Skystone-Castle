@@ -1,0 +1,32 @@
+FormKey: 022418:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NettlebaneSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01C492:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -11, -2
+  Second: 2, 33, 2
+Name:
+  TargetLanguage: English
+  Value: Nettlebane
+Model:
+  File: bsc\uniques\arms\ebonydagger.nif
+  AlternateTextures:
+  - Name: EbonyDagger:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

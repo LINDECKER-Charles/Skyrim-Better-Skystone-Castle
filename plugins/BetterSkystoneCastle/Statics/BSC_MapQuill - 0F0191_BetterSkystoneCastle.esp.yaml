@@ -1,0 +1,8 @@
+FormKey: 0F0191:BetterSkystoneCastle.esp
+EditorID: BSC_MapQuill
+ObjectBounds:
+  First: 0, -2, -15
+  Second: 0, 2, 15
+Model:
+  File: Clutter\Common\Quill01.nif
+Unused: 0x000000

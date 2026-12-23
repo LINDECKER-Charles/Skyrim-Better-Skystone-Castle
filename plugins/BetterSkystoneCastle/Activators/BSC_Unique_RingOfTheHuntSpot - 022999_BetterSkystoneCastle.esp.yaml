@@ -1,0 +1,32 @@
+FormKey: 022999:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RingOfTheHuntSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0275B9:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Ring of the Hunt
+Model:
+  File: armor\amuletsandrings\silverringrubygo.nif
+  AlternateTextures:
+  - Name: Ruby01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

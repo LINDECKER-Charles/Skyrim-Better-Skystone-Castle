@@ -1,0 +1,12 @@
+FormKey: 04181E:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwepipeend01
+ObjectBounds:
+  First: -19, -68, -69
+  Second: 18, 68, 68
+Model:
+  File: dungeons\dwemer\pipes\dwepipeend01.nif
+  AlternateTextures:
+  - Name: DwePipeEnd01:8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

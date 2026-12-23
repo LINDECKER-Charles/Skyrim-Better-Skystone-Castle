@@ -25,7 +25,7 @@ enum BoxLayer : uint
 sealed class PluginBuilder
 {
     public const uint PersistentFlag = 0x400;
-    const uint DisabledFlag = 0x800;
+    public const uint DisabledFlag = 0x800;
 
     public static readonly FormKey Marker = FormKey.Factory("00003B:Skyrim.esm");
 
@@ -34,7 +34,7 @@ sealed class PluginBuilder
     public static readonly FormKey ClickTrigger = FormKey.Factory("0E49CB:Skyrim.esm");
 
     /// <summary>XMarkerHeading: a place and a heading, that only the Creation Kit shows.</summary>
-    static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
+    public static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
 
     /// <summary>Base of the boxes that keep people away.</summary>
     static readonly FormKey CollisionMarker = FormKey.Factory("000021:Skyrim.esm");
@@ -76,8 +76,8 @@ sealed class PluginBuilder
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
-    /// <summary>A record of the masters, or a static of this plugin, even one written after the link caches were made.</summary>
-    public IMajorRecordGetter RecordOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
+    /// <summary>A record of the masters, or a static of this plugin, movable or not, even one written after the link caches were made.</summary>
+    public IMajorRecordGetter RecordOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key) ?? (IMajorRecordGetter)mod.MoveableStatics.TryGetValue(key);
 
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
@@ -312,19 +312,25 @@ sealed class PluginBuilder
     {
         var placed = Place(cell, $"{room}:{layout.Key}", piece ?? BaseOf(layout), origin + layout.Position, layout.Rotation, layout.Scale, persistent: persistent);
         placed.Radius = layout.Radius;
+        if (layout.Fade is { } fade) placed.LightData = new LightData { FadeOffset = fade };
         return placed;
     }
 
     /// <summary>Object of the masters, or a mesh that none of them uses as mere scenery. A mesh becomes one static per scope: a theme never
-    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>).</summary>
+    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>). One that moves becomes a movable
+    /// static, beside the static that other pieces may use.</summary>
     public FormKey BaseOf(Layout.Piece piece)
     {
         if (!IsMesh(piece.Base)) return piece.Object;
-        string scoped = keys.Prefix + piece.Base;
+        string scoped = $"{keys.Prefix}{(piece.Moves ? "mstt" : "stat")}:{piece.Base}";
         if (statics.TryGetValue(scoped, out var known)) return known;
         string name = Path.GetFileNameWithoutExtension(piece.Base);
-        string editorId = "BSC_Static_" + (keys.Theme is { } theme ? theme + "_" : "") + name;
-        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base }, ObjectBounds = sizes.Value.Of(piece.Base) ?? new() }).FormKey;
+        string owner = keys.Theme is { } theme ? theme + "_" : "";
+        var model = new Model { File = piece.Base };
+        var bounds = sizes.Value.Of(piece.Base) ?? new();
+        return statics[scoped] = piece.Moves
+            ? Add(new MoveableStatic(Key("mstt:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Moving_{owner}{name}", Model = model, ObjectBounds = bounds, Flags = MoveableStatic.Flag.OnLocalMap }).FormKey
+            : Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Static_{owner}{name}", Model = model, ObjectBounds = bounds }).FormKey;
     }
 
     /// <summary>True for the path of a model rather than a FormKey.</summary>

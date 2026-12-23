@@ -1,0 +1,42 @@
+FormKey: 041901:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwewallsconcesmall01on
+ObjectBounds:
+  First: -35, -68, -68
+  Second: 1, 68, 68
+Model:
+  File: dungeons\dwemer\dwewallsconcesmall01on.nif
+  AlternateTextures:
+  - Name: DweWallSconce04:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweWallSconce04:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ColumnFacingGlow01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: testfogcircle03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DwLighttest_interior03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: L2_warp18:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: flickerDwLighttest_interior01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: DwLighttest107:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: DwLighttest05:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: testfogcircle04:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: testfogcircle237:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+MaxAngle: 90
+Unused: 0x000000

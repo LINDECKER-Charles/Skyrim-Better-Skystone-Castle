@@ -1,8 +1,0 @@
-FormKey: 038CCC:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_TapestryAeneas6
-ObjectBounds:
-  First: -89, -9, 0
-  Second: 89, 1, 186
-Model:
-  File: BSC\Imperial\TapestryAeneas6.nif
-Unused: 0x000000

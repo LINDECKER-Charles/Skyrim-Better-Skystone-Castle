@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Halls of the Divines
+  Value: Halls of the college
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

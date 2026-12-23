@@ -1,0 +1,12 @@
+FormKey: 039C7B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_shrinemara
+ObjectBounds:
+  First: -16, -13, 55
+  Second: 16, 13, 95
+Model:
+  File: clutter\shrines\shrinemara.nif
+  AlternateTextures:
+  - Name: ShrineMara:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

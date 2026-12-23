@@ -1,9 +1,0 @@
-{
-  "colour": "Onyx006/Onyx006_2K-JPG_Color.jpg",
-  "normal": "Onyx006/Onyx006_2K-JPG_NormalDX.jpg",
-  "roughness": "Onyx006/Onyx006_2K-JPG_Roughness.jpg",
-  "fallback": "dlc01/architecture/snowelfruins/seruinsmarble01",
-  "tile": 160,
-  "cubemap": "cubemaps/shinycontrastflames_e",
-  "reflection": 0.4
-}

@@ -6,23 +6,27 @@ static class Audit
 {
     /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
     /// <param name="themes">What the decoration themes must be; the game's, with nothing pending, when not given.</param>
+    /// <param name="losses">What the quests take back; the game's, when not given.</param>
     /// <param name="draft">The plugins are a draft of the works, which tools/supports.ps1 has not followed yet.</param>
-    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false)
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null)
     {
-        themes ??= ThemeRules.Game;
+        themes = (themes ?? ThemeRules.Game) with { Draft = draft };
         var report = new Report();
         report.Note($"{plugins.Ours.Count} plugins of ours, {plugins.Masters.Count} masters");
-        Check("records", RecordChecks.Run);
+        Check("records", (p, r) => RecordChecks.Run(p, draft, r));
         Check("scripts", ScriptChecks.Run);
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
+        Check("unique items", UniqueChecks.Run);
+        Check("replicas", (p, r) => ReplicaChecks.Run(p, losses ?? ReplicaChecks.Game, r));
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
         Check("loading sign", ProgressChecks.Run);
-        Check("show pieces of the Deep Armory", ArmoryDemoChecks.Run);
+        Check("move into the new Deep Armory", ArmoryMoveChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
+        Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));
         Check("household", HouseholdChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);
@@ -32,11 +36,11 @@ static class Audit
         Check("fixtures", FixtureChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);
-        Check("Skyshard Observatory", SkyRoomChecks.Run);
-        Check("Skyshard maps", SkyMapChecks.Run);
+        Check("Skyshard Arcanaeum", ArcanaeumChecks.Run);
+        Check("Skyshard map", SkyMapChecks.Run);
         Check("baths", BathChecks.Run);
         Check("cells of the patches", PatchCellChecks.Run);
-        Check("Journeys of the observatory", SkyTravelChecks.Run);
+        Check("journeys of the arcanaeum", SkyTravelChecks.Run);
         return report;
 
         // A plugin broken enough to stop a check must not hide what the next ones find.

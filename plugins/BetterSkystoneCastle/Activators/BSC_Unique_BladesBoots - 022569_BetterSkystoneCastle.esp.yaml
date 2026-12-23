@@ -1,0 +1,28 @@
+FormKey: 022569:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladesBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04B288:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -11, -1
+  Second: 21, 10, 33
+Name:
+  TargetLanguage: English
+  Value: Blades Boots
+Model:
+  File: bsc\uniques\worn\bladesboots.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

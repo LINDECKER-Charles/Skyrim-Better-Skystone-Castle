@@ -1,0 +1,32 @@
+FormKey: 02287D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AhzidalSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0240FE:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -14, 0
+  Second: 8, 12, 12
+Name:
+  TargetLanguage: English
+  Value: Ahzidal
+Model:
+  File: dlc02\armor\acolytemasks\acolytemask_gnd.nif
+  AlternateTextures:
+  - Name: robe_GND:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

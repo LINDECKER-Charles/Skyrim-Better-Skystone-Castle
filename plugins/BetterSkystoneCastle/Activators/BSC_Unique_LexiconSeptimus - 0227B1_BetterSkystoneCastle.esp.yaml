@@ -1,0 +1,42 @@
+FormKey: 0227B1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_LexiconSeptimus
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022722:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022722:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Lexicon (Septimus)
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Runed Lexicon
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -7, -7
+  Second: 7, 7, 7
+Name:
+  TargetLanguage: English
+  Value: Lexicon (Septimus)
+Model:
+  File: clutter\dwemer\dwelexiconcuberunes01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

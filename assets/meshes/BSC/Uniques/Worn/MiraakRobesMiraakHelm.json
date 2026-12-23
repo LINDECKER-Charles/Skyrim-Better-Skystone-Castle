@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "dlc02/clothes/miraakrobes/miraakhelm_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-10.3, -14.7, 112.5, 10.4, 10.9, 134.8]]
+}

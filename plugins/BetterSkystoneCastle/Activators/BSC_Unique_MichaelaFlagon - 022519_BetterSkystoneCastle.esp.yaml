@@ -1,0 +1,28 @@
+FormKey: 022519:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MichaelaFlagon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F257D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -8, 0
+  Second: 6, 7, 22
+Name:
+  TargetLanguage: English
+  Value: Michaela's Flagon
+Model:
+  File: clutter\common\flagon01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

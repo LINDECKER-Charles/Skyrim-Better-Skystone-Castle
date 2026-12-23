@@ -1,0 +1,28 @@
+FormKey: 0226CB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DeathbrandArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02401B:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -17, 10
+  Second: 30, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Armor
+Model:
+  File: bsc\uniques\worn\stahlrimlightcuirass.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

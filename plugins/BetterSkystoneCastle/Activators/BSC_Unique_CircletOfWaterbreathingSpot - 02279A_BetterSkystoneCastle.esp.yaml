@@ -1,0 +1,35 @@
+FormKey: 02279A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CircletOfWaterbreathingSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0FC036:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -10, -3
+  Second: 7, 10, 3
+Name:
+  TargetLanguage: English
+  Value: Circlet of Waterbreathing
+Model:
+  File: armor\circlets\circlet5_go.nif
+  AlternateTextures:
+  - Name: F5_GO:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: F5_GO:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

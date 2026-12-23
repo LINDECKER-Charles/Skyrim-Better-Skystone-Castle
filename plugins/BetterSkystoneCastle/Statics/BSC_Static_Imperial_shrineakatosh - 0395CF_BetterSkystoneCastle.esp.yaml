@@ -1,0 +1,8 @@
+FormKey: 0395CF:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_shrineakatosh
+ObjectBounds:
+  First: -17, -17, 55
+  Second: 18, 18, 110
+Model:
+  File: clutter\shrines\shrineakatosh.nif
+Unused: 0x000000

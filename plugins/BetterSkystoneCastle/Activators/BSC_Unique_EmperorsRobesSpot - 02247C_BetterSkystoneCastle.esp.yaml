@@ -1,0 +1,44 @@
+FormKey: 02247C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EmperorsRobesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 015516:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -20, -1
+  Second: 34, 12, 132
+Name:
+  TargetLanguage: English
+  Value: Emperor's Robes
+Model:
+  File: bsc\uniques\worn\emperoroutfitmwhole.nif
+  AlternateTextures:
+  - Name: Torso 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Sleeves 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ManakinHead 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: HandMale_Big1stperson 3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: FootMale_Big 4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

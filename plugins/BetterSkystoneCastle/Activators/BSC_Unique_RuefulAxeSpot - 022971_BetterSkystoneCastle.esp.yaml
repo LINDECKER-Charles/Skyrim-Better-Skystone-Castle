@@ -1,0 +1,32 @@
+FormKey: 022971:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RuefulAxeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01C4E6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -17, -41, -4
+  Second: 17, 55, 4
+Name:
+  TargetLanguage: English
+  Value: The Rueful Axe
+Model:
+  File: weapons\ruefulaxe\ruefulaxe.nif
+  AlternateTextures:
+  - Name: Rueful_Axe01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

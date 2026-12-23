@@ -326,6 +326,24 @@ public class ClearanceTests
         if (reported) Assert.Contains("stands where the people of the castle walk", Assert.Single(problems)); else Assert.Empty(problems);
     }
 
+    /// <summary>The works lay no box under what only brushes the edge of the floor.</summary>
+    [Theory]
+    [InlineData(-16, false)] // 4 units over the edge.
+    [InlineData(-10, true)] // 10 units.
+    public void A_piece_that_brushes_the_edge_of_the_floor_is_in_nobodys_way(float x, bool reported) =>
+        Assert.Equal(reported ? 1 : 0, Run(Block("000010", new(x, 200, 0), 200)).Problems.Count);
+
+    /// <summary>Its feet stand on both sides of the floor.</summary>
+    [Theory]
+    [InlineData(130, 1)]
+    [InlineData(160, 0)]
+    public void An_arch_leaves_room_for_a_body_under_it(float height, int reported)
+    {
+        var corners = new[] { Solid.Box(new(-60, 180, 0), new(-20, 220, 300)), Solid.Box(new(420, 180, 0), new(460, 220, 300)), Solid.Box(new(-60, 180, height), new(460, 220, 300)) }.SelectMany(b => b).ToArray();
+        Piece arch = new("000010", "arch", @"meshes\arch.nif", new(Array.Empty<MeshPart>(), corners), default, Matrix4x4.Identity, 1, true, false, false);
+        Assert.Equal(reported, Run(arch).Problems.Count);
+    }
+
     [Fact]
     public void A_pillar_through_the_whole_band_is_reported() => Assert.Single(Run(Block("000010", new(200, 200, 0), 400)).Problems);
 

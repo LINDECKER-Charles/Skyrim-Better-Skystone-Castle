@@ -1,0 +1,28 @@
+FormKey: 02263B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShieldOfYsgramor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E41D8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -34, -13
+  Second: 30, 28, 8
+Name:
+  TargetLanguage: English
+  Value: Shield of Ysgramor
+Model:
+  File: armor\shieldofysgramor\shieldofysgramor.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

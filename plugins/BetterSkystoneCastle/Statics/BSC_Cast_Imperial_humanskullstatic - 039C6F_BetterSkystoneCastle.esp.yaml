@@ -1,0 +1,12 @@
+FormKey: 039C6F:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_humanskullstatic
+ObjectBounds:
+  First: -7, -10, -1
+  Second: 7, 10, 15
+Model:
+  File: clutter\bones\humanskullstatic.nif
+  AlternateTextures:
+  - Name: UpperSkull:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

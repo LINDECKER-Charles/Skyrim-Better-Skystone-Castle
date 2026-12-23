@@ -1,0 +1,8 @@
+FormKey: 0395F5:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_floralavender01
+ObjectBounds:
+  First: -90, -65, -6
+  Second: 58, 85, 102
+Model:
+  File: plants\floralavender01.nif
+Unused: 0x000000

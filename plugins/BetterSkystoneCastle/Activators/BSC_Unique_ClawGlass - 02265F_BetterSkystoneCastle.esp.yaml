@@ -1,0 +1,28 @@
+FormKey: 02265F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawGlass
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 07C260:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Glass Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawglass.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,32 @@
+FormKey: 0225DE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WornShroudedGlovesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 10EB5E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -10, 59
+  Second: 33, 12, 92
+Name:
+  TargetLanguage: English
+  Value: Worn Shrouded Gloves
+Model:
+  File: bsc\uniques\worn\dbarmorgauntlets.nif
+  AlternateTextures:
+  - Name: DBGloves 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

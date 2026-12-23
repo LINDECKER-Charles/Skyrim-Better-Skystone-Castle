@@ -1,0 +1,28 @@
+FormKey: 0228C4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Zahkriisos
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 024037:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -14, 0
+  Second: 8, 12, 12
+Name:
+  TargetLanguage: English
+  Value: Zahkriisos
+Model:
+  File: dlc02\armor\acolytemasks\acolytemask_gnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

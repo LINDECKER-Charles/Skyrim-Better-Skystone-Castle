@@ -1,0 +1,13 @@
+FormKey: 0229BC:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_MythicDawn
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Robes
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

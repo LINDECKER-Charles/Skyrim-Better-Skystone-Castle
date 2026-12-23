@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Feast of the Companions
+  Value: Tables of the feast
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

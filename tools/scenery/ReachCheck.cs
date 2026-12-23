@@ -54,7 +54,8 @@ sealed class ReachCheck
     public IEnumerable<string> Problems(IReadOnlyList<Vector3> arrivals, Func<Piece, bool> judged = null)
     {
         var asked = pieces.Select((p, i) => (Piece: p, Index: i)).Where(p => p.Piece.IsOurs && p.Piece.IsUsed && judged?.Invoke(p.Piece) != false).ToList();
-        if (asked.Count == 0 && judged != null) return [];
+        // A room without a door, such as what is left of a room that a save may still hold, has nobody to walk in: fine as long as nothing waits there.
+        if (asked.Count == 0 && (judged != null || arrivals.Count == 0)) return [];
         var walked = Walk(arrivals);
         if (walked.Count == 0) return new[] { "the player cannot walk from any of its doors" };
         return asked.AsParallel().AsOrdered()

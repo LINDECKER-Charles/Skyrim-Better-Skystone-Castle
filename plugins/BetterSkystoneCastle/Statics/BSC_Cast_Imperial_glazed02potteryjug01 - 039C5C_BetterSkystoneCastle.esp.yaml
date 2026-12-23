@@ -1,0 +1,12 @@
+FormKey: 039C5C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_glazed02potteryjug01
+ObjectBounds:
+  First: -17, -16, 0
+  Second: 19, 17, 42
+Model:
+  File: clutter\glazed02potteryjug01.nif
+  AlternateTextures:
+  - Name: Glazed02PotteryJug01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

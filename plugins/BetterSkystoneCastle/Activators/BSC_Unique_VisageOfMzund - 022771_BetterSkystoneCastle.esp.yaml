@@ -1,0 +1,28 @@
+FormKey: 022771:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_VisageOfMzund
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 038ADD:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -12, 0
+  Second: 9, 18, 32
+Name:
+  TargetLanguage: English
+  Value: Visage of Mzund
+Model:
+  File: armor\dwarven\dwarvenhelmetgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

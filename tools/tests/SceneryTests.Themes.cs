@@ -68,7 +68,10 @@ public class SceneryThemeTests
         room.Controller();
         var reader = room.Reader();
         Assert.Equal(2, Judge().Count(p => p.Contains("floats")));
-        Assert.Contains("(100, 0, 50)", Assert.Single(Judge(reader.IsThemePiece)));
+        Assert.Equal(2, Judge().Count(p => p.Contains("touches nothing")));
+        var themed = Judge(reader.IsThemePiece);
+        Assert.Equal(2, themed.Count); // It floats, and touches nothing.
+        Assert.All(themed, p => Assert.Contains("(100, 0, 50)", p));
     }
 
     [Fact]
@@ -250,7 +253,7 @@ public class SceneryThemeTests
 /// <summary>The states of the themes on the room of these tests: what hangs, and one room seen in two states.</summary>
 public partial class SceneryTests
 {
-    const string Bone = @"meshes\bone.nif";
+    const string Bone = @"meshes\bone.nif", Pipe = @"meshes\pipe.nif";
 
     /// The bone hangs under the chandelier, from 220 down to 180.
     static Piece Hung(string id, float top, string parent = "000100") =>
@@ -318,6 +321,29 @@ public partial class SceneryTests
         var problems = Hanging(HeldChandelier with { Position = new(0, 0, Ceiling - 50) }, Hung("000011", Ceiling - 130));
         Assert.Equal(2, problems.Count);
         Assert.Contains(problems, p => p.Contains("nothing of its own holds it"));
+    }
+
+    /// The pipe is 200 long, along X.
+    static Piece Span(string id, float x, string parent = "000100") => Piece(Pipe, new(x, 0, 200)) with { Id = id, Parent = parent };
+
+    [Fact]
+    public void A_pipe_that_runs_into_a_wall_is_held_and_holds_the_next() =>
+        Assert.Empty(Hanging(Span("000011", Half - 100), Span("000012", Half - 300)));
+
+    [Fact]
+    public void A_pipe_far_from_any_wall_hangs_in_the_air() =>
+        Assert.Contains("no wall holds it", Assert.Single(Hanging(Span("000011", 0))));
+
+    [Fact]
+    public void A_pipe_is_held_only_by_the_pipes_of_its_own_marker() =>
+        Assert.Contains("no wall holds it", Assert.Single(Hanging(Span("000011", Half - 100), Span("000012", Half - 300, parent: "000200"))));
+
+    [Fact]
+    public void A_bone_hangs_from_a_pipe_that_a_wall_holds()
+    {
+        var bone = Piece(Bone, new(Half - 100, 0, 188)) with { Id = "000012", Parent = "000100" };
+        Assert.Empty(Hanging(Span("000011", Half - 100), bone));
+        Assert.Equal(2, Hanging(Span("000011", 0), bone with { Position = new(0, 0, 188) }).Count);
     }
 
     /// A state made from another hides what it lacks and adds what it shows, without sorting the room again.

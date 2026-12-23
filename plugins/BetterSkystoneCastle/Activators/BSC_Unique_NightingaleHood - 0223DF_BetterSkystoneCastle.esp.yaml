@@ -1,0 +1,28 @@
+FormKey: 0223DF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleHood
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239E:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -13, 106
+  Second: 11, 13, 134
+Name:
+  TargetLanguage: English
+  Value: Nightingale Hood
+Model:
+  File: bsc\uniques\worn\nightingalecowl.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

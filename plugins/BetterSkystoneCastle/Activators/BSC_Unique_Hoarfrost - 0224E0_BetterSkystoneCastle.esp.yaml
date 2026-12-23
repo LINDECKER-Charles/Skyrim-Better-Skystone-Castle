@@ -1,0 +1,28 @@
+FormKey: 0224E0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Hoarfrost
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0179C9:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -23, -6, -4
+  Second: 21, 43, 3
+Name:
+  TargetLanguage: English
+  Value: Hoarfrost
+Model:
+  File: dlc02\clutter\dlc02pickaxenordic.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,56 @@
+FormKey: 022835:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BloodcursedArrowSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0098A0:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -61, -4
+  Second: 13, 1, 4
+Name:
+  TargetLanguage: English
+  Value: Bloodcursed Elven Arrow
+Model:
+  File: dlc01\weapons\auriel\aurielsarrowblood.nif
+  AlternateTextures:
+  - Name: Arrow5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Arrow6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Arrow7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Arrow1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Arrow2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Arrow3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Arrow4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: ArrowQuiver:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Arrow:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

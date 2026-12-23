@@ -1,0 +1,21 @@
+FormKey: 031A50:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrdunintwallfreestr01
+ObjectBounds:
+  First: -128, 109, -32
+  Second: 128, 179, 256
+Model:
+  File: architecture\whiterun\wrinteriors\wrdungeon\wrdunintwallfreestr01.nif
+  AlternateTextures:
+  - Name: WRDunIntWallfreeStr01:31
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRDunIntWallfreeStr01:38
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRDunIntWallfreeStr01:42
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: WRDunIntWallfreeStr01:45
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "dlc01/clothes/vampire/vampiregloves_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-32.6, -3.3, 58.8, -23.7, 11.7, 79.5], [23.7, -3.3, 58.8, 32.6, 11.7, 79.5]]
+}

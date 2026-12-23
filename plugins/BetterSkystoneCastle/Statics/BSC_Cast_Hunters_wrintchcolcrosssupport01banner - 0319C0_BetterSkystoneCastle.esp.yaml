@@ -1,0 +1,12 @@
+FormKey: 0319C0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintchcolcrosssupport01banner
+ObjectBounds:
+  First: -103, -32, -62
+  Second: 118, 21, 21
+Model:
+  File: architecture\whiterun\wrclutter\wrintchcolcrosssupport01banner.nif
+  AlternateTextures:
+  - Name: WRIntCHColCrossSupport01Banner:58
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 0319D1:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_glazedplate01
+ObjectBounds:
+  First: -16, -16, 0
+  Second: 16, 16, 4
+Model:
+  File: clutter\glazedplate01.nif
+  AlternateTextures:
+  - Name: GlazedPlate01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

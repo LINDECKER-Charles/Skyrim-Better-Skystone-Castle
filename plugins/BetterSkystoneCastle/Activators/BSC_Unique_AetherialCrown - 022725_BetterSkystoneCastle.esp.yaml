@@ -1,0 +1,28 @@
+FormKey: 022725:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetherialCrown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00575A:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -8, -3
+  Second: 6, 10, 3
+Name:
+  TargetLanguage: English
+  Value: Aetherial Crown
+Model:
+  File: dlc01\armor\circlets\circletcrystal_go.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,28 @@
+FormKey: 0224F8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JarButterfly
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0FBC3C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Butterfly in a Jar
+Model:
+  File: critters\moths\mothmonarchinjar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

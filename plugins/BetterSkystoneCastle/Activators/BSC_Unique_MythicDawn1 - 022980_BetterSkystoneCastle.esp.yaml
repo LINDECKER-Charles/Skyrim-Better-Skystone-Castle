@@ -1,0 +1,29 @@
+FormKey: 022980:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawn1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 086EF8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+      Data: True
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -17, -4
+  Second: 12, 17, 4
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Commentaries 1
+Model:
+  File: clutter\books\book02da07lowpoly.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Read

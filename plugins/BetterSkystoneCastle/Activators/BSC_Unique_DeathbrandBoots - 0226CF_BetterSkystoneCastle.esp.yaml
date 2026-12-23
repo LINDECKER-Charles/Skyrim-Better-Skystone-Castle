@@ -1,0 +1,28 @@
+FormKey: 0226CF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DeathbrandBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02401A:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Boots
+Model:
+  File: bsc\uniques\worn\stahlrimlightboots.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

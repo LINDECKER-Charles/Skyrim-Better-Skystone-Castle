@@ -57,16 +57,30 @@ sealed class PlacementCheck
     {
         var asked = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].IsOurs && !pieces[i].IsBox && judged?.Invoke(pieces[i]) != false
             && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList();
-        if (asked.Any(i => reviews[pieces[i].Model] is { Mount: Mount.Hung })) _ = held.Value; // Worked out once, before the pieces are judged side by side.
+        if (asked.Any(i => reviews[pieces[i].Model] is { Mount: Mount.Hung or Mount.Span })) _ = held.Value; // Worked out once, before the pieces are judged side by side.
         return asked.AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
     }
 
-    /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
+    /// <summary>The pieces that touch nothing, among ours: see <see cref="ContactCheck"/>.</summary>
+    /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
+    /// <param name="accepted">Places where a piece may be held by nothing.</param>
+    /// <param name="isFixed">What holds the others: the castle, and the walls of a room of ours.</param>
+    public IReadOnlyList<Defect> Contacts(ISet<string> known, IReadOnlySet<Vector3> accepted, Func<Piece, bool> judged, Func<Piece, bool> isFixed)
+    {
+        var asked = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].IsOurs && !isFixed(pieces[i]) && judged(pieces[i]) && known.Add(pieces[i].Id) && !accepted.Contains(pieces[i].Position)).ToList();
+        return new ContactCheck(pieces, reviews, space, hidden, isFixed).Find(asked).ToList();
+    }
+
+    /// <summary>How much higher or lower a piece may be than the one whose place it takes: the rugs of the themes lie a little above Lazz's.</summary>
+    const float SamePlace = .5f;
+
+    /// <summary>Those of some places where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
     public IReadOnlySet<Vector3> Accepted(IEnumerable<Vector3> places)
     {
-        var asked = places.ToHashSet();
-        return Enumerable.Range(0, pieces.Count).Where(i => !pieces[i].IsOurs && asked.Contains(pieces[i].Position) && reviews[pieces[i].Model] != null)
-            .Where(i => Problem(i) != null).Select(i => pieces[i].Position).ToHashSet();
+        var asked = places.Distinct().ToLookup(p => (p.X, p.Y));
+        return Enumerable.Range(0, pieces.Count).Where(i => !pieces[i].IsOurs && reviews[pieces[i].Model] != null)
+            .Select(i => (Index: i, Taken: asked[(pieces[i].Position.X, pieces[i].Position.Y)].Where(p => MathF.Abs(p.Z - pieces[i].Position.Z) <= SamePlace).ToList()))
+            .Where(p => p.Taken.Count > 0 && Problem(p.Index) != null).SelectMany(p => p.Taken).ToHashSet();
     }
 
     string Problem(int index) => reviews[pieces[index].Model] switch
@@ -76,6 +90,9 @@ sealed class PlacementCheck
         // Taken off its chain, a bone may also lie on what is below it.
         { Mount: Mount.Hung } => held.Value.Contains(index) || Lies(index, pieces[index])
             ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it, and it does not lie on what is below it",
+        { Mount: Mount.Span } => held.Value.Contains(index) || Lies(index, pieces[index])
+            ? overlaps.Problem(index) : "hangs in the air: no wall holds it, nor a piece of its own that a wall holds",
+        { Mount: Mount.Worn } worn => Lean(pieces[index], worn) ?? overlaps.Cut(index, p => reviews[p.Model] is { Mount: Mount.Worn }),
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
@@ -86,13 +103,16 @@ sealed class PlacementCheck
     {
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
-        if (!lies && review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180)) return $"leans: its top points to {Name(piece.Direction(up))}";
+        if (!lies && Lean(piece, review) is { } leans) return leans;
         if (Gap(index, piece, review, front) is { } gap)
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
         // A piece on a wall has its back to that wall, or it would hang in the air.
         return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker
             ? $"shows its back: its front points to {Name(facing)}, against {blocker.Name}" : null;
     }
+
+    static string Lean(Piece piece, Review review) =>
+        review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180) ? $"leans: its top points to {Name(piece.Direction(up))}" : null;
 
     /// Room between a piece and what should hold it. Null when it is held.
     float? Gap(int index, Piece piece, Review review, Vector3? front)
@@ -157,7 +177,8 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> and held by the ceiling, or itself hung and held. Two pieces hold each other when they
+    /// that is either reviewed <see cref="Mount.Ceiling"/> and held by the ceiling, or itself hung and held, or a <see cref="Mount.Span"/> that
+    /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
     /// <see cref="Sunk"/>.</summary>
     sealed class Hanging(PlacementCheck check)
@@ -170,11 +191,14 @@ sealed class PlacementCheck
         {
             var mounts = Enumerable.Range(0, pieces.Count).Select(i => check.hidden.Contains(i) ? null : check.reviews[pieces[i].Model]?.Mount).ToList();
             var held = new HashSet<int>();
-            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling).GroupBy(i => pieces[i].Parent ?? ""))
+            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Span).GroupBy(i => pieces[i].Parent ?? ""))
             {
-                var hung = family.Where(i => mounts[i] == Mount.Hung).ToList();
+                var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).ToList();
                 if (hung.Count == 0) continue;
-                var holding = family.Where(i => mounts[i] == Mount.Ceiling && check.IsHeldByCeiling(i)).ToList();
+                var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
+                var holding = family.Where(i => mounts[i] == Mount.Ceiling && check.IsHeldByCeiling(i)).Concat(spans).ToList();
+                held.UnionWith(spans);
+                hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)
                 {
                     var reached = hung.Where(h => holding.Any(g => Touches(h, g))).ToList();
@@ -185,6 +209,34 @@ sealed class PlacementCheck
                 }
             }
             return held;
+
+            bool IsWall(int i) => !check.hidden.Contains(i) && !pieces[i].IsBox && (mounts[i] == Mount.Room || (!pieces[i].IsOurs && mounts[i] != Mount.Free));
+        }
+
+        /// A wall that the piece runs into or through, end to end along its longest side, or that it lies against.
+        bool MeetsWall(int index, Func<int, bool> isWall)
+        {
+            var piece = pieces[index];
+            var (low, high) = Solid.Bounds(piece.Mesh.Body);
+            var size = high - low;
+            var axis = size.X >= size.Y && size.X >= size.Z ? Vector3.UnitX : size.Y >= size.Z ? Vector3.UnitY : Vector3.UnitZ;
+            var half = axis * Vector3.Dot(size, axis) / 2;
+            var (from, to) = (piece.ToRoom((low + high) / 2 - half), piece.ToRoom((low + high) / 2 + half));
+            var way = Vector3.Normalize(to - from);
+            return Runs(from - way * Touch, way) || Runs(to + way * Touch, -way) || Enumerable.Range(0, pieces.Count).Any(i => isWall(i) && Touches(index, i));
+
+            bool Runs(Vector3 start, Vector3 direction)
+            {
+                for (float left = Vector3.Distance(from, to) + 2 * Touch; left > 0;)
+                {
+                    var hit = check.space.Cast(start, direction, left, index);
+                    if (hit.Owner < 0) return false;
+                    if (isWall(hit.Owner)) return true;
+                    start += direction * (hit.Distance + 1);
+                    left -= hit.Distance + 1;
+                }
+                return false;
+            }
         }
 
         bool Touches(int one, int other)
@@ -212,7 +264,8 @@ sealed class PlacementCheck
     static List<Vector3> Spread(List<Vector3> points, int most = Samples) =>
         points.Count <= most ? points : Enumerable.Range(0, most).Select(i => points[(int)((long)i * points.Count / most)]).ToList();
 
-    static string Name(Vector3 way)
+    /// <summary>Where a direction of the room points, for people.</summary>
+    public static string Name(Vector3 way)
     {
         var size = Vector3.Abs(way);
         if (size.Z > size.X && size.Z > size.Y) return way.Z > 0 ? "the ceiling" : "the floor";

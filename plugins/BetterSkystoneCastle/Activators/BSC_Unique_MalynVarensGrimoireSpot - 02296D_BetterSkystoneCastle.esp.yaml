@@ -1,0 +1,38 @@
+FormKey: 02296D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MalynVarensGrimoireSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 028ADC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -17, -4
+  Second: 12, 17, 4
+Name:
+  TargetLanguage: English
+  Value: Malyn Varen's Grimoire
+Model:
+  File: clutter\books\book02da01lowpoly.nif
+  AlternateTextures:
+  - Name: LargestBook:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: LargestBook:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: LargestBook:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

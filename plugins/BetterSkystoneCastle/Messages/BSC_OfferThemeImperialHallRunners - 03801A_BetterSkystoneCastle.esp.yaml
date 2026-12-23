@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallRunners
 Description:
   TargetLanguage: English
   Value: >-
-    A crimson and gold carpet from the entrance to the throne.
+    Brown woven runners lead down the great hall to the throne.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Crimson runners of the great hall
+  Value: Rugs of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

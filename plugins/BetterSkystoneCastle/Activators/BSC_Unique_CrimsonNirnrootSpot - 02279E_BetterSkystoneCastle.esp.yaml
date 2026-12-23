@@ -1,0 +1,32 @@
+FormKey: 02279E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CrimsonNirnrootSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B701A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -14, -22, -32
+  Second: 14, 6, 22
+Name:
+  TargetLanguage: English
+  Value: Crimson Nirnroot
+Model:
+  File: plants\nirnroot01red.nif
+  AlternateTextures:
+  - Name: Nirnroot01Red:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

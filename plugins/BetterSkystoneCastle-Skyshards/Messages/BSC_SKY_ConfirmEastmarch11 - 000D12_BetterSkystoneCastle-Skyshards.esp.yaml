@@ -2,10 +2,10 @@ FormKey: 000D12:BetterSkystoneCastle-Skyshards.esp
 EditorID: BSC_SKY_ConfirmEastmarch11
 Description:
   TargetLanguage: English
-  Value: The stars can carry me to the Skyshard near Refugees' Rest at once. Shall I go?
+  Value: The map can carry me to the Skyshard near Refugees' Rest at once. Shall I go?
 Name:
   TargetLanguage: English
-  Value: Skyshard Observatory
+  Value: Skyshard Arcanaeum
 INAM: 0x00000000
 Flags:
 - MessageBox

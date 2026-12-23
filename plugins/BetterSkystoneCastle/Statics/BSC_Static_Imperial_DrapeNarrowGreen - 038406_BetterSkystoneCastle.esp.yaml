@@ -1,8 +1,0 @@
-FormKey: 038406:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_DrapeNarrowGreen
-ObjectBounds:
-  First: -59, -15, -382
-  Second: 59, -1, 7
-Model:
-  File: BSC\Imperial\DrapeNarrowGreen.nif
-Unused: 0x000000

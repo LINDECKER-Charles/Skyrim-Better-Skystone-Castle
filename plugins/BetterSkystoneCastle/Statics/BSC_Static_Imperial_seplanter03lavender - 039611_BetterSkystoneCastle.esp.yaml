@@ -1,0 +1,8 @@
+FormKey: 039611:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_seplanter03lavender
+ObjectBounds:
+  First: -44, -88, 0
+  Second: 44, 88, 149
+Model:
+  File: lazz\snowelf\planters\seplanter03lavender.nif
+Unused: 0x000000

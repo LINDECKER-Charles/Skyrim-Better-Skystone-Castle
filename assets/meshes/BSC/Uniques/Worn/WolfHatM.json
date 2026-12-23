@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/wolf/hatm_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-8.5, -10.2, 114.1, 8.5, 12.4, 135.7]]
+}

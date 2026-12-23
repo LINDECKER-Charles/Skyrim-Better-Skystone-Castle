@@ -1,0 +1,12 @@
+FormKey: 04197B:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_ruinspot03static
+ObjectBounds:
+  First: -22, -22, 0
+  Second: 22, 22, 81
+Model:
+  File: clutter\ruins\ruinspot03static.nif
+  AlternateTextures:
+  - Name: RuinsPot03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

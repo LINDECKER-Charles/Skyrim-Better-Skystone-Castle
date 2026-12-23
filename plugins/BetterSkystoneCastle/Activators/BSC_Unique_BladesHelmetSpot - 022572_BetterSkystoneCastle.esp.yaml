@@ -1,0 +1,32 @@
+FormKey: 022572:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BladesHelmetSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04B28F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -13, 115
+  Second: 9, 12, 136
+Name:
+  TargetLanguage: English
+  Value: Blades Helmet
+Model:
+  File: bsc\uniques\worn\bladeshelmet.nif
+  AlternateTextures:
+  - Name: BladesHelmetNew 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

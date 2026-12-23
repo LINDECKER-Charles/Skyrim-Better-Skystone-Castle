@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerArchives
 Description:
   TargetLanguage: English
   Value: >-
-    Books and scrolls on every shelf.
+    Books and candles on every shelf and desk of the castle, and brass shelves with urns and bowls in the dormitory and the lounge of the Underkeep.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Dwemer archives
+  Value: Shelves and books
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,12 @@
+FormKey: 031938:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_dragonbonesskull01
+ObjectBounds:
+  First: -44, -73, -75
+  Second: 44, 73, 75
+Model:
+  File: clutter\deadanimals\dragonbonesskull01.nif
+  AlternateTextures:
+  - Name: DragonBonesSkull01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

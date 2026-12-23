@@ -1,0 +1,28 @@
+FormKey: 022840:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MovarthsBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 096D9B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -16, -1
+  Second: 13, 16, 32
+Name:
+  TargetLanguage: English
+  Value: Movarth's Boots
+Model:
+  File: armor\hide\m\bootslightgnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

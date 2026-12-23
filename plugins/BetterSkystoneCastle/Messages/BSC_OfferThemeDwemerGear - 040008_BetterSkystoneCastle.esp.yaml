@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerGear
 Description:
   TargetLanguage: English
   Value: >-
-    Two brass wheels, each as wide as the nave, mesh under the vault; a third rises behind the throne.
+    Three brass wheels turn in carved shafts over the nave of the throne room, each with a lit brass chandelier on its axle.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: The Great Gear
+  Value: Wheels of Understone Keep
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,8 +1,0 @@
-FormKey: 030483:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Hunters_ShieldTrophy
-ObjectBounds:
-  First: -57, -27, -1
-  Second: 56, 0, 112
-Model:
-  File: BSC\Hunters\ShieldTrophy.nif
-Unused: 0x000000

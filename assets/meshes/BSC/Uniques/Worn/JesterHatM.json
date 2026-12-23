@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clothes/jester/jesterhatm_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-8.6, -11.9, 116.3, 8.6, 7.8, 135.4]]
+}

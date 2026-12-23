@@ -1,0 +1,32 @@
+FormKey: 022562:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_YisrasNecklaceSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D4FF7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -10, -1
+  Second: 4, 10, 1
+Name:
+  TargetLanguage: English
+  Value: Yisra's Necklace
+Model:
+  File: armor\amuletsandrings\silveramuletgo.nif
+  AlternateTextures:
+  - Name: SilverAmuletGO:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

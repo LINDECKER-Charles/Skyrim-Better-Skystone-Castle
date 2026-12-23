@@ -1,0 +1,28 @@
+FormKey: 0228C8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Miraak
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02287A:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -15, 99
+  Second: 11, 11, 135
+Name:
+  TargetLanguage: English
+  Value: Miraak
+Model:
+  File: bsc\uniques\worn\miraakrobesmiraakhelm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

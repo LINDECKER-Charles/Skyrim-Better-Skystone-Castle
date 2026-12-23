@@ -1,0 +1,8 @@
+FormKey: 041507:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Dwemer_blackreachgiantmushanim04
+ObjectBounds:
+  First: -106, -216, 0
+  Second: 175, 59, 535
+Model:
+  File: clutter\blackreach\blackreachgiantmushanim04.nif
+Unused: 0x000000

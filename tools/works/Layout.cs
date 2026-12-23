@@ -13,7 +13,9 @@ static class Layout
     /// <param name="At">Relative to the origin of the room.</param>
     /// <param name="Turn">Around each axis, in degrees.</param>
     /// <param name="Radius">Lights only: added to the one of the light.</param>
-    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null)
+    /// <param name="Moves">For a model given by its path: it moves by a behaviour graph, which a static would never play. It becomes a movable static.</param>
+    /// <param name="Fade">Lights only: added to the strength of the light.</param>
+    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, bool Moves = false, float? Fade = null)
     {
         public FormKey Object => FormKey.Factory(Base);
         public P3Float Position => new(At[0], At[1], At[2]);
@@ -54,6 +56,8 @@ static class Layout
         using var file = typeof(Layout).Assembly.GetManifestResourceStream($"{name}.json") ?? throw new InvalidOperationException($"no layout named {name}");
         return JsonSerializer.Deserialize<T>(file, Options);
     }
+
+    public static T Parse<T>(Stream file) => JsonSerializer.Deserialize<T>(file, Options);
 
     /// <summary>Every layout of a folder of the layouts (<c>themes</c>), in the order of their names.</summary>
     /// <param name="parse">Reads one file, and refuses it when it is wrong.</param>

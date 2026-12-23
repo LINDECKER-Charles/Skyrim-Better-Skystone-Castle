@@ -1,7 +1,0 @@
-FormKey: 030751:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Hunters_HuntersBraid_18
-Diffuse: BSC\HuntersBraid.dds
-NormalOrGloss: BSC\HuntersBraid_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\HuntersBraid_m.dds
-Environment: cubemaps\shinybright_e.dds
-Flags: []

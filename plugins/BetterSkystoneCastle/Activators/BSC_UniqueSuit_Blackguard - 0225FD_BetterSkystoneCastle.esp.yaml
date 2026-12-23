@@ -1,0 +1,13 @@
+FormKey: 0225FD:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_Blackguard
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Armor
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

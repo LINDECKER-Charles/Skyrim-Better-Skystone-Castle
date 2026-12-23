@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallShell
 Description:
   TargetLanguage: English
   Value: >-
-    Black onyx under a brass vault from the entrance to the throne room, and stairs in panels of brass.
+    Two rows of carved piers down the throne room under a coffered ceiling, a stone arch behind the throne between two towers, and carved piers in the entrance and on the stairs.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Machine
+  Value: Stone of Understone Keep
 INAM: 0x00000000
 Flags:
 - MessageBox

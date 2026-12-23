@@ -12,12 +12,15 @@ sealed class Papyrus
     {
         /// <param name="target">An object of the host, an <see cref="Instance"/> for a native function of its parent, or a <see cref="Library"/>.</param>
         object Call(object target, string function, object[] arguments);
+
+        /// <summary>What an object is once cast to a script or a type of the game; None when it is not one. By default it stays what it is.</summary>
+        object Cast(object value, string type) => value;
     }
 
     /// <summary>A script named by its global functions, as in <c>Utility.Wait</c>.</summary>
     public sealed record Library(string Name);
 
-    sealed record Function(string[] Parameters, Func<Frame, object>[] Defaults, string[] Body);
+    sealed record Function(string[] Parameters, Func<Frame, object>[] Defaults, string[] Body, Function Hidden, int Level);
 
     sealed record Returned(object Value);
 
@@ -28,11 +31,19 @@ sealed class Papyrus
     {
         readonly Dictionary<string, object> fields = new(Same);
         readonly Dictionary<string, Function> functions = new(Same);
-        readonly Dictionary<string, Func<Frame, Returned>> compiled = new(Same);
+        readonly Dictionary<Function, Func<Frame, Returned>> compiled = new(ReferenceEqualityComparer.Instance);
 
-        public Instance(string source, IHost host)
+        public Instance(string source, IHost host) : this([source], host) { }
+
+        /// <param name="sources">The script last, after the ones it extends: what it writes again takes their place, and <c>Parent</c> reaches it.</param>
+        public Instance(string[] sources, IHost host)
         {
             Host = host;
+            for (int level = 0; level < sources.Length; level++) Read(sources[level], level);
+        }
+
+        void Read(string source, int level)
+        {
             var lines = Regex.Replace(source, @"\{[^}]*\}", "").Split('\n').Select(l => Regex.Replace(l, @";.*$", "").Trim()).Where(l => l.Length > 0).ToList();
             for (int i = 0; i < lines.Count; i++)
             {
@@ -42,7 +53,8 @@ sealed class Papyrus
                     int end = lines.FindIndex(i, l => Regex.IsMatch(l, "^End(Function|Event)$", RegexOptions.IgnoreCase));
                     var parameters = opening.Groups[2].Value.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(p => Regex.Match(p.Trim(), @"^\S+\s+(\w+)\s*(?:=\s*(.+))?$")).ToList();
                     functions[opening.Groups[1].Value] = new(parameters.Select(p => p.Groups[1].Value).ToArray(),
-                        parameters.Select(p => p.Groups[2].Success ? new Expression(p.Groups[2].Value).Whole() : null).ToArray(), lines.GetRange(i + 1, end - i - 1).ToArray());
+                        parameters.Select(p => p.Groups[2].Success ? new Expression(p.Groups[2].Value).Whole() : null).ToArray(), lines.GetRange(i + 1, end - i - 1).ToArray(),
+                        functions.TryGetValue(opening.Groups[1].Value, out var before) ? before.Level < level ? before : before.Hidden : null, level);
                     i = end;
                 }
                 else if (Regex.Match(lines[i], @"^(\w+(?:\[\])?)\s+(?:Property\s+)?(\w+)(?:\s*=\s*(.+?))?(?:\s+(?:Auto|AutoReadOnly|Hidden))*$", RegexOptions.IgnoreCase) is { Success: true } field && !Same.Equals(field.Groups[1].Value, "ScriptName"))
@@ -63,17 +75,31 @@ sealed class Papyrus
         public object Call(string name, params object[] arguments)
         {
             if (!functions.TryGetValue(name, out var function)) return Host.Call(this, name, arguments);
-            if (!compiled.TryGetValue(name, out var body)) compiled[name] = body = Block(function.Body);
-            var frame = new Frame(this);
+            return Run(name, function, arguments);
+        }
+
+        /// <summary>The version of a function that the script of <paramref name="level"/> has written again.</summary>
+        internal object CallParent(string name, int level, object[] arguments)
+        {
+            functions.TryGetValue(name, out var function);
+            while (function != null && function.Level >= level) function = function.Hidden;
+            return function == null ? Host.Call(this, name, arguments) : Run(name, function, arguments);
+        }
+
+        object Run(string name, Function function, object[] arguments)
+        {
+            if (!compiled.TryGetValue(function, out var body)) compiled[function] = body = Block(function.Body);
+            var frame = new Frame(this, function.Level);
             for (int i = 0; i < function.Parameters.Length; i++)
                 frame.Locals[function.Parameters[i]] = i < arguments.Length ? arguments[i] : (function.Defaults[i] ?? throw new InvalidOperationException($"{name} lacks {function.Parameters[i]}"))(frame);
             return body(frame)?.Value;
         }
     }
 
-    sealed class Frame(Instance self)
+    sealed class Frame(Instance self, int level = 0)
     {
         public Instance Self { get; } = self;
+        public int Level { get; } = level;
         public Dictionary<string, object> Locals { get; } = new(Same);
     }
 
@@ -164,6 +190,16 @@ sealed class Papyrus
                 return null;
             };
         }
+        if (Regex.Match(line, @"^(.+)\.(\w+)\s*=(?!=)\s*(.+)$") is { Success: true } given)
+        {
+            var (owner, value) = (new Expression(given.Groups[1].Value).Whole(), new Expression(given.Groups[3].Value).Whole());
+            return frame =>
+            {
+                if (owner(frame) is not Instance other) throw new InvalidOperationException($"{line} on something without a script");
+                other[given.Groups[2].Value] = value(frame);
+                return null;
+            };
+        }
         var call = new Expression(line).Whole();
         return frame =>
         {
@@ -175,7 +211,7 @@ sealed class Papyrus
     static object Compute(string by, object left, object right)
     {
         if (left is string || right is string) return by == "+" ? $"{left}{right}" : throw new NotSupportedException(by);
-        if (left is int a && right is int b) return by switch { "+" => a + b, "-" => a - b, "*" => a * b, "/" => a / b, _ => throw new NotSupportedException(by) };
+        if (left is int a && right is int b) return by switch { "+" => a + b, "-" => a - b, "*" => a * b, "/" => a / b, "%" => a % b, _ => throw new NotSupportedException(by) };
         var (x, y) = (Convert.ToDouble(left), Convert.ToDouble(right));
         return by switch { "+" => x + y, "-" => x - y, "*" => x * y, "/" => x / y, _ => throw new NotSupportedException(by) };
     }
@@ -243,7 +279,7 @@ sealed class Papyrus
 
         Func<Frame, object> Sum() => Chain(Product, "+", "-");
 
-        Func<Frame, object> Product() => Chain(Unary, "*", "/");
+        Func<Frame, object> Product() => Chain(Unary, "*", "/", "%");
 
         Func<Frame, object> Chain(Func<Func<Frame, object>> next, params string[] signs)
         {
@@ -257,17 +293,17 @@ sealed class Papyrus
             if (Take("!")) { var denied = Unary(); return f => !True(denied(f)); }
             if (Take("-")) { var negated = Unary(); return f => Compute("-", 0, negated(f)); }
             var value = Postfix();
-            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => As(from(f), type); }
+            while (Take("as")) { var (from, type) = (value, tokens[at++]); value = f => As(f, from(f), type); }
             return value;
         }
 
         /// An object keeps its identity: the host decides what it is by its class. Only a list and a number change.
-        static object As(object value, string type) => type.ToLowerInvariant() switch
+        static object As(Frame frame, object value, string type) => type.ToLowerInvariant() switch
         {
             "int" => value is bool yes ? (yes ? 1 : 0) : Convert.ToInt32(Math.Truncate(Convert.ToDouble(value))),
             "float" => Convert.ToDouble(value),
             "bool" => True(value),
-            _ => value,
+            _ => value == null ? null : frame.Self.Host.Cast(value, type),
         };
 
         Func<Frame, object> Postfix()
@@ -323,6 +359,11 @@ sealed class Papyrus
                 case "false": return _ => false;
                 case "none": return _ => null;
                 case "self": return f => f.Self;
+                case "parent" when Take("."):
+                    string hidden = tokens[at++];
+                    Expect("(");
+                    var handed = Arguments();
+                    return f => f.Self.CallParent(hidden, f.Level, handed.Select(g => g(f)).ToArray());
                 case "new": throw new NotSupportedException(string.Join(" ", tokens));
             }
             if (Take("(")) { var given = Arguments(); return f => f.Self.Call(token, given.Select(g => g(f)).ToArray()); }

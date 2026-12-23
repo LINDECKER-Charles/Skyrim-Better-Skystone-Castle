@@ -1,0 +1,13 @@
+FormKey: 022714:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_Ahzidal
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Armor of Retribution
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

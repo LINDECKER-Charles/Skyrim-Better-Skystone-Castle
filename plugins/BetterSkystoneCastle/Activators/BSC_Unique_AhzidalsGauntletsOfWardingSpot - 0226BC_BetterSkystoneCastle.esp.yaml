@@ -1,0 +1,35 @@
+FormKey: 0226BC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AhzidalsGauntletsOfWardingSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01DB99:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -35, -11, 59
+  Second: 35, 12, 93
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Gauntlets of Warding
+Model:
+  File: bsc\uniques\worn\draugrgauntletsmale.nif
+  AlternateTextures:
+  - Name: Gauntlets 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: HeavyArmorSkinHand 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

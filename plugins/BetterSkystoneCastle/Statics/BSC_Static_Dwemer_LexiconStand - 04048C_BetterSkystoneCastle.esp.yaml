@@ -1,8 +1,0 @@
-FormKey: 04048C:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_LexiconStand
-ObjectBounds:
-  First: -40, -40, 0
-  Second: 40, 40, 86
-Model:
-  File: BSC\Dwemer\LexiconStand.nif
-Unused: 0x000000

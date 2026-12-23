@@ -1,0 +1,12 @@
+FormKey: 039D1C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_commontable02
+ObjectBounds:
+  First: -86, -57, 0
+  Second: 86, 55, 64
+Model:
+  File: clutter\common\commontable02.nif
+  AlternateTextures:
+  - Name: CommonTable02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

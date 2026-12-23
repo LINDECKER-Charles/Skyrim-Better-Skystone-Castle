@@ -1,0 +1,28 @@
+FormKey: 022848:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnguardHeavyArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0227FE:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -18, 8
+  Second: 33, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Heavy Armor
+Model:
+  File: bsc\uniques\worn\dawnguardbody2m.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

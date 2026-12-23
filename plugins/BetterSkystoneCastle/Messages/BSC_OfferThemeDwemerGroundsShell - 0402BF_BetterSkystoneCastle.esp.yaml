@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerGroundsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The garden, the guardhouse, the stables and the gatehouse as the machine rooms of a city.
+    A stone arch over the pool of the garden, a tower face over the court of the guardhouse, columns in the gatehouse, a trough and hitching posts in the stables.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Walls of the Garrison
+  Value: Stone of the garrison
 INAM: 0x00000000
 Flags:
 - MessageBox

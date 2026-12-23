@@ -1,0 +1,8 @@
+FormKey: 0F0194:BetterSkystoneCastle.esp
+EditorID: BSC_MapPaperRoll
+ObjectBounds:
+  First: -27, -2, -2
+  Second: 27, 2, 2
+Model:
+  File: Clutter\Quest\TGParchment01.nif
+Unused: 0x000000

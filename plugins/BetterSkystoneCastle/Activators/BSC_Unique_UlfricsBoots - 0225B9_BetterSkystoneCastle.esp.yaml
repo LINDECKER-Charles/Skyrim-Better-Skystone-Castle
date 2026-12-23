@@ -1,0 +1,28 @@
+FormKey: 0225B9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_UlfricsBoots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 062311:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 11, 30
+Name:
+  TargetLanguage: English
+  Value: Ulfric's Boots
+Model:
+  File: bsc\uniques\worn\yarlclothes02ulfricboots.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

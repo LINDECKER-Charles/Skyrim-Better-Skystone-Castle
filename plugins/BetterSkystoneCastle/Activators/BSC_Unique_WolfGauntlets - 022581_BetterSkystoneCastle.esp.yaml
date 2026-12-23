@@ -1,0 +1,28 @@
+FormKey: 022581:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WolfGauntlets
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0CEE7E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -11, 58
+  Second: 34, 12, 92
+Name:
+  TargetLanguage: English
+  Value: Wolf Gauntlets
+Model:
+  File: bsc\uniques\worn\wolfglovesm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

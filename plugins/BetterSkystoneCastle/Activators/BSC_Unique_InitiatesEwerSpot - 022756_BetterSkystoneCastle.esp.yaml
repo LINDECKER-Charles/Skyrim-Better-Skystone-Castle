@@ -1,0 +1,32 @@
+FormKey: 022756:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_InitiatesEwerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00A89E:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -15, -1
+  Second: 17, 15, 42
+Name:
+  TargetLanguage: English
+  Value: Initiate's Ewer
+Model:
+  File: dlc01\clutter\dlc01snowelfpitcher.nif
+  AlternateTextures:
+  - Name: DLC01SnowElfPitcher:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

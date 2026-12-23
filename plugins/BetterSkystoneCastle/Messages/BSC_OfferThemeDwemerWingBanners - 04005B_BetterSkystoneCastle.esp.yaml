@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerWingBanners
 Description:
   TargetLanguage: English
   Value: >-
-    Banners of the Deep Elves on every other wall, and brass grilles in the Collection Hall.
+    Woven cloths of Markarth on the walls of the wings, from the kitchen to the VIP Quarters.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Brass banners of the wings
+  Value: Cloths of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

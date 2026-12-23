@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerWingLight
 Description:
   TargetLanguage: English
   Value: >-
-    Each room of the wings in its own light: embers in the forge and the company hall, cyan in the dining hall and the galleries, warm brass elsewhere.
+    Each room of the wings in the warm light of its own lamps and hearths, and brass rings down the nave of the Collection Hall.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Aetherial lamps of the wings
+  Value: Firelight of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

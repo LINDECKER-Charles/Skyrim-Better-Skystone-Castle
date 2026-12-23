@@ -1,0 +1,28 @@
+FormKey: 022535:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShippingMap
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 060CC2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -16, -1
+  Second: 23, 16, 3
+Name:
+  TargetLanguage: English
+  Value: East Empire Shipping Map
+Model:
+  File: clutter\quest\tgshippingmap.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

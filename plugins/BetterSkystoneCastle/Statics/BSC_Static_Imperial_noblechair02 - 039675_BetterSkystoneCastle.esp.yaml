@@ -1,0 +1,8 @@
+FormKey: 039675:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_noblechair02
+ObjectBounds:
+  First: -30, -33, 0
+  Second: 30, 27, 75
+Model:
+  File: furniture\noble\noblechair02.nif
+Unused: 0x000000

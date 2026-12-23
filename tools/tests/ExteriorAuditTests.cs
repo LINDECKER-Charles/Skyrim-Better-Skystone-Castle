@@ -43,7 +43,7 @@ public class ExteriorAuditTests
         Breaks("only add to the world of Skyrim");
     }
 
-    /// <summary>The arrivals of the observatory stand in the mini world of the patch from the start; a piece of the castle may not join them.</summary>
+    /// <summary>The landings of the Skyshards stand in the mini world of the patch from the start; a piece of the castle may not join them.</summary>
     [Fact]
     public void A_patch_only_adds_arrivals_to_another_world()
     {

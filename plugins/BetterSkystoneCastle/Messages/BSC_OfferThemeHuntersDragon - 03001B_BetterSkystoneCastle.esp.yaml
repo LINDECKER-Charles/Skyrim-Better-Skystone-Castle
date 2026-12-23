@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersDragon
 Description:
   TargetLanguage: English
   Value: >-
-    The bones of a dragon hang on chains under the vault of the throne room.
+    A wall of planks between carved posts behind the throne, with the skull of a dragon on it, two hides and tall candles of horn.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: The Hanging Dragon
+  Value: The skull above the throne
 INAM: 0x00000000
 Flags:
 - MessageBox

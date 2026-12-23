@@ -1,0 +1,28 @@
+FormKey: 02247F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GeneralTulliusArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 05CBFE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -18, -1
+  Second: 33, 14, 132
+Name:
+  TargetLanguage: English
+  Value: General Tullius' Armor
+Model:
+  File: bsc\uniques\worn\generaltuliusmwhole.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

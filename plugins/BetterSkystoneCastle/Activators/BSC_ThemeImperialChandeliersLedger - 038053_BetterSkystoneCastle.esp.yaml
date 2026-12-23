@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Imperial chandeliers
+  Value: Iron chandeliers of Solitude
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

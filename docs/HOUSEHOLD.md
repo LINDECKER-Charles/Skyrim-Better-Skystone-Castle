@@ -119,7 +119,7 @@ The people of the castle cannot have one: they have a bed already.
 | Gatehouse | Settle the bounty of any hold | Envoy | The bounty and 100 gold |
 | Private Chambers | Beds and storage for the player, the spouse and the children | | |
 | VIP Quarters | [Beds for twenty followers](#vip-quarters) | | Free |
-| Armory, crafting wing, Collection Hall, showroom | [Crafting and sorting](CRAFTING-WING.md), [collections](mods/collections.md), [decorations](CASTLE-WORKS.md#decorations) | | |
+| Armory, crafting wing, Collection Hall, showroom | [Crafting and sorting](CRAFTING-WING.md), [collections](mods/collections.md), [decorations](CASTLE-WORKS.md#themes) | | |
 
 Expeditions:
 

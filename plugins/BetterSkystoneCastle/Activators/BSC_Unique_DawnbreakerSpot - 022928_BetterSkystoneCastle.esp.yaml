@@ -1,0 +1,47 @@
+FormKey: 022928:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnbreakerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04E4EE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -13, -3
+  Second: 6, 64, 3
+Name:
+  TargetLanguage: English
+  Value: Dawnbreaker
+Model:
+  File: bsc\uniques\arms\dawnbreaker.nif
+  AlternateTextures:
+  - Name: BigGLow:2 0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+  - Name: GlowMesh12:0 1
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Wisps:0 2
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Flash06:1 3
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: rainbowFlash05:1 4
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Dawnbreaker3rdP:0 5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

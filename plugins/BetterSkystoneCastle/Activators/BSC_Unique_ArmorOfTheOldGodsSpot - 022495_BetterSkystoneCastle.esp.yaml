@@ -1,0 +1,38 @@
+FormKey: 022495:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ArmorOfTheOldGodsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0EAFD0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -19, 11
+  Second: 30, 16, 132
+Name:
+  TargetLanguage: English
+  Value: Armor of the Old Gods
+Model:
+  File: bsc\uniques\worn\forswornarmor.nif
+  AlternateTextures:
+  - Name: torso 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ForswornBodySkin 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: ManakinHead 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

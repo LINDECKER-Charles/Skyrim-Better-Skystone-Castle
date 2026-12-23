@@ -1,0 +1,28 @@
+FormKey: 022500:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_JarMoth
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0FBC3D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Moth in a Jar
+Model:
+  File: critters\moths\mothlunarinjar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,32 @@
+FormKey: 02252A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PoachersAxeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AE086:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -33, -3
+  Second: 7, 39, 3
+Name:
+  TargetLanguage: English
+  Value: Poacher's Axe
+Model:
+  File: bsc\uniques\arms\choppingblockaxe01.nif
+  AlternateTextures:
+  - Name: Axe01:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

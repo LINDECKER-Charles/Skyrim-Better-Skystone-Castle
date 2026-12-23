@@ -1,0 +1,12 @@
+FormKey: 039C78:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_shrineakatosh
+ObjectBounds:
+  First: -17, -17, 55
+  Second: 18, 18, 110
+Model:
+  File: clutter\shrines\shrineakatosh.nif
+  AlternateTextures:
+  - Name: ShrineAkatosh:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

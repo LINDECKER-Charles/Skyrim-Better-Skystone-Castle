@@ -1,8 +1,0 @@
-FormKey: 040F07:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_TowerSpire
-ObjectBounds:
-  First: -281, -281, 0
-  Second: 281, 281, 1049
-Model:
-  File: BSC\Dwemer\TowerSpire.nif
-Unused: 0x000000

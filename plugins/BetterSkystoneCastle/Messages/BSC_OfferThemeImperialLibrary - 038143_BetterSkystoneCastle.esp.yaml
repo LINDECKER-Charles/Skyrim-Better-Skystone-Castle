@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialLibrary
 Description:
   TargetLanguage: English
   Value: >-
-    Books and scrolls on every shelf, and the cups and plates the readers left among them.
+    The books, scrolls and inkwells of the library.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Imperial library
+  Value: Books of the college
 INAM: 0x00000000
 Flags:
 - MessageBox

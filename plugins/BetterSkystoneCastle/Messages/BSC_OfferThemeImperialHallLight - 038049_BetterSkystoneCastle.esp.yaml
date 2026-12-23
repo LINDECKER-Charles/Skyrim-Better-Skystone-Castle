@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallLight
 Description:
   TargetLanguage: English
   Value: >-
-    Golden firelight, and daylight falling from the painted ceilings of the great hall.
+    Cream candlelight on the pillars and under the chandeliers, pale daylight at the windows.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Light of the Blue Palace
+  Value: Light of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

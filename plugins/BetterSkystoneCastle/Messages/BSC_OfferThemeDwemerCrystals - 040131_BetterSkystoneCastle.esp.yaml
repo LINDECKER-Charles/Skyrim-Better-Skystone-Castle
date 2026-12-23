@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerCrystals
 Description:
   TargetLanguage: English
   Value: >-
-    The mushrooms, crystals and captive sun of Blackreach in the Underkeep, the dining pool and the garden lounge.
+    Glowing mushrooms as tall as trees, ferns and crystals of Blackreach in the cavern under the castle.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Blackreach crystals
+  Value: Grove of Blackreach
 INAM: 0x00000000
 Flags:
 - MessageBox

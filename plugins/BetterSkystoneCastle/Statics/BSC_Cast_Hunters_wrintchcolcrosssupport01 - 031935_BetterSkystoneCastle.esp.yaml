@@ -1,0 +1,12 @@
+FormKey: 031935:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintchcolcrosssupport01
+ObjectBounds:
+  First: -27, -385, -22
+  Second: 26, 385, 22
+Model:
+  File: architecture\whiterun\wrinteriors\wrjorvaskr\wrintchcolcrosssupport01.nif
+  AlternateTextures:
+  - Name: WRIntCHColCrossSupport01:57
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

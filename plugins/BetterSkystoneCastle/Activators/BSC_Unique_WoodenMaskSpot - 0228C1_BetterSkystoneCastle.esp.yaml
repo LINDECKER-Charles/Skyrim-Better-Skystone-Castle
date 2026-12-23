@@ -1,0 +1,32 @@
+FormKey: 0228C1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WoodenMaskSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 061CCA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, 3, 0
+  Second: 6, 12, 18
+Name:
+  TargetLanguage: English
+  Value: Wooden Mask
+Model:
+  File: armor\dragonpriesthelms\dragonhelm_wood_go.nif
+  AlternateTextures:
+  - Name: DragonMask:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

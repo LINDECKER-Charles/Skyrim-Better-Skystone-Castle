@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialArmsShell
 Description:
   TargetLanguage: English
   Value: >-
-    Black marble and porphyry in the forge, white marble in the galleries of arms and in the depths, columns of Victory around the hoard, and daylight over the mannequins.
+    The dark piers, blind arches and narrow windows of Castle Dour in the display hall and the guard house, with plain cloths and narrow windows in the smithy.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Armories of the Legion
+  Value: Halls of Castle Dour
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,12 @@
+FormKey: 041864:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwerunner04
+ObjectBounds:
+  First: -85, -128, 0
+  Second: 74, 128, 1
+Model:
+  File: clutter\dwemer\dwerunner04.nif
+  AlternateTextures:
+  - Name: DweRunner04:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

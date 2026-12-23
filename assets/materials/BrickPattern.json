@@ -1,8 +1,0 @@
-{
-  "colour": "patterned_brick_wall_03/patterned_brick_wall_03_diff_2k.jpg",
-  "normal": "patterned_brick_wall_03/patterned_brick_wall_03_nor_dx_2k.jpg",
-  "roughness": "patterned_brick_wall_03/patterned_brick_wall_03_rough_2k.jpg",
-  "occlusion": "patterned_brick_wall_03/patterned_brick_wall_03_ao_2k.jpg",
-  "fallback": "architecture/whiterun/wrstoneblocks01",
-  "tile": 192
-}

@@ -228,7 +228,7 @@ TopCell:
     - 0x400
     Base: 020C9C:BetterSkystoneCastle.esp
     Placement:
-      Position: -12390, -24247, -5528
+      Position: -12390, -24247, -5528.5
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
     FormKey: 020C9F:BetterSkystoneCastle.esp
@@ -430,748 +430,728 @@ TopCell:
       Position: -11837, -23454, -5540
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030E81:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Hunters_Skyline
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11701, -27543, -4045
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E84:BetterSkystoneCastle.esp
+    FormKey: 022BA6:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
-    Scale: 0.6
+    Base: 007BF5:Dawnguard.esm
     EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11701, -27543, -4045
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E85:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
-    Scale: 0.6
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12519, -27543, -4045
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E87:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 030E86:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12108, -27314, -4099
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E88:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 019A3E:Dawnguard.esm
-    Scale: 1.1
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12911, -26609, -4002.4258
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E89:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 019A3E:Dawnguard.esm
-    Scale: 1.1
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11304, -26609, -4002
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E8A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 06DA93:Skyrim.esm
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11855, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E8B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 06DA93:Skyrim.esm
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12367, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E8E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 030E8C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13130, -24264, -4511
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E90:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 030E8C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13904, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E91:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 030E8C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10448, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E92:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 030E8C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 030E81:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10321, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E94:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Hunters_Courtyard
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11342, -26711, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 030E96:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 030E95:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11342, -26711, -5043
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030E98:BetterSkystoneCastle.esp
+    FormKey: 022BA7:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E97:BetterSkystoneCastle.esp
+    Base: 007BF3:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12110, -26711, -5043
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030E99:BetterSkystoneCastle.esp
+    FormKey: 022BA8:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E95:BetterSkystoneCastle.esp
+    Base: 007BF5:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12878, -26711, -5043
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030E9A:BetterSkystoneCastle.esp
+    FormKey: 022BA9:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E95:BetterSkystoneCastle.esp
+    Base: 007BF5:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12878, -28245, -5043
   - MutagenObjectType: PlacedObject
-    FormKey: 030E9C:BetterSkystoneCastle.esp
+    FormKey: 022BAA:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E9B:BetterSkystoneCastle.esp
+    Base: 007BF4:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12110, -28245, -5043
   - MutagenObjectType: PlacedObject
-    FormKey: 030E9D:BetterSkystoneCastle.esp
+    FormKey: 022BAB:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E95:BetterSkystoneCastle.esp
+    Base: 007BF5:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11342, -28245, -5043
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030E9E:BetterSkystoneCastle.esp
+    FormKey: 022BAC:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E9B:BetterSkystoneCastle.esp
+    Base: 007BF4:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12878, -27479, -5043
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030EA1:BetterSkystoneCastle.esp
+    FormKey: 022BAE:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E9B:BetterSkystoneCastle.esp
+    Base: 007BF4:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11342, -27479, -5043
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030EA2:BetterSkystoneCastle.esp
+    FormKey: 022BAF:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
+    Base: 007BF6:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12118, -28402, -4725
   - MutagenObjectType: PlacedObject
-    FormKey: 030EA4:BetterSkystoneCastle.esp
+    FormKey: 022BB0:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EA3:BetterSkystoneCastle.esp
+    Base: 0E76E7:Skyrim.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13752, -25720, -4824
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EA6:BetterSkystoneCastle.esp
+    FormKey: 022BB1:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EA5:BetterSkystoneCastle.esp
+    Base: 092C95:Skyrim.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10517, -25338, -4799
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EA8:BetterSkystoneCastle.esp
+    FormKey: 022BB2:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EA7:BetterSkystoneCastle.esp
+    Base: 0A7224:Skyrim.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10517, -25722, -4799
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EAA:BetterSkystoneCastle.esp
+    FormKey: 022BB3:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EA9:BetterSkystoneCastle.esp
+    Base: 092C96:Skyrim.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10517, -26106, -4799
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EB7:BetterSkystoneCastle.esp
+    FormKey: 022BBE:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13203, -25473, -4755
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030EBB:BetterSkystoneCastle.esp
+    FormKey: 022BC0:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 33792
     SkyrimMajorRecordFlags:
     - 0x400
     - VisibleWhenDistant
-    Base: 030EBA:BetterSkystoneCastle.esp
+    Base: 86E27C:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13203, -25729, -4755
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030ED0:BetterSkystoneCastle.esp
+    FormKey: 022BD4:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030ECF:BetterSkystoneCastle.esp
+    Base: 859DEA:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12110, -24071, -5528
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030ED2:BetterSkystoneCastle.esp
+    FormKey: 022BD5:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030ED1:BetterSkystoneCastle.esp
+    Base: 859DEC:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13838, -24071, -5528
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030ED3:BetterSkystoneCastle.esp
+    FormKey: 022BD6:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030ED1:BetterSkystoneCastle.esp
+    Base: 859DEC:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10382, -24071, -5528
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030ED4:BetterSkystoneCastle.esp
+    FormKey: 022BD7:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
+    Base: 007BF6:Dawnguard.esm
     Scale: 0.9
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -14685, -24085, -5202
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030ED5:BetterSkystoneCastle.esp
+    FormKey: 022BD8:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
+    Base: 007BF6:Dawnguard.esm
     Scale: 0.9
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -14685, -24085, -5317
       Rotation: 3.1415927, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EDB:BetterSkystoneCastle.esp
+    FormKey: 022BDE:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030ED1:BetterSkystoneCastle.esp
+    Base: 859DEC:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -14685, -24929, -5528
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030EDD:BetterSkystoneCastle.esp
+    FormKey: 022BE0:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
+    Base: 007BF6:Dawnguard.esm
     Scale: 0.9
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -9559, -24085, -5202
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EDE:BetterSkystoneCastle.esp
+    FormKey: 022BE1:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030E82:BetterSkystoneCastle.esp
+    Base: 007BF6:Dawnguard.esm
     Scale: 0.9
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -9559, -24085, -5317
       Rotation: 3.1415927, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030EDF:BetterSkystoneCastle.esp
+    FormKey: 022BE2:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030ED1:BetterSkystoneCastle.esp
+    Base: 859DEC:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -9559, -24932, -5528
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030EF3:BetterSkystoneCastle.esp
+    FormKey: 022BF2:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EE5:BetterSkystoneCastle.esp
+    Base: 864008:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13384, -26024, -5320
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030F07:BetterSkystoneCastle.esp
+    FormKey: 022C05:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EE5:BetterSkystoneCastle.esp
+    Base: 864008:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10647, -24469, -5587
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F0A:BetterSkystoneCastle.esp
+    FormKey: 022C08:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 99328
     SkyrimMajorRecordFlags:
     - 0x400
     - VisibleWhenDistant
     - 0x10000
-    Base: 030EBA:BetterSkystoneCastle.esp
+    Base: 86E27C:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13256, -25729, -4755
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F0B:BetterSkystoneCastle.esp
+    FormKey: 022C09:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13256, -25985, -4755
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F11:BetterSkystoneCastle.esp
+    FormKey: 022C0F:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -14045, -24825, -4753
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030F13:BetterSkystoneCastle.esp
+    FormKey: 022C11:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13378, -26533, -4753
       Rotation: 0, 0, 2.3561945
   - MutagenObjectType: PlacedObject
-    FormKey: 030F15:BetterSkystoneCastle.esp
+    FormKey: 022C13:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13333, -26578, -4753
       Rotation: 0, 0, 5.4977875
   - MutagenObjectType: PlacedObject
-    FormKey: 030F17:BetterSkystoneCastle.esp
+    FormKey: 022C15:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13723, -26658, -4753
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030F18:BetterSkystoneCastle.esp
+    FormKey: 022C16:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13723, -26722, -4753
   - MutagenObjectType: PlacedObject
-    FormKey: 030F1F:BetterSkystoneCastle.esp
+    FormKey: 022C1D:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EE5:BetterSkystoneCastle.esp
+    Base: 864008:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10840, -26024, -5320
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F28:BetterSkystoneCastle.esp
+    FormKey: 022C26:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 33792
     SkyrimMajorRecordFlags:
     - 0x400
     - VisibleWhenDistant
-    Base: 030EBA:BetterSkystoneCastle.esp
+    Base: 86E27C:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11014, -25729, -4755
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F29:BetterSkystoneCastle.esp
+    FormKey: 022C27:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11014, -25985, -4755
       Rotation: 0, 0, 1.5707964
   - MutagenObjectType: PlacedObject
-    FormKey: 030F2B:BetterSkystoneCastle.esp
+    FormKey: 022C29:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 99328
     SkyrimMajorRecordFlags:
     - 0x400
     - VisibleWhenDistant
     - 0x10000
-    Base: 030EBA:BetterSkystoneCastle.esp
+    Base: 86E27C:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10968, -25729, -4755
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030F2C:BetterSkystoneCastle.esp
+    FormKey: 022C2A:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10968, -25473, -4755
       Rotation: 0, 0, 4.712389
   - MutagenObjectType: PlacedObject
-    FormKey: 030F33:BetterSkystoneCastle.esp
+    FormKey: 022C31:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10186, -24825, -4753
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030F3D:BetterSkystoneCastle.esp
+    FormKey: 022C3B:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
     Base: 06DA93:Skyrim.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -11837, -23454, -5540
       Rotation: 0, 0, 3.1415927
   - MutagenObjectType: PlacedObject
-    FormKey: 030F42:BetterSkystoneCastle.esp
+    FormKey: 022C40:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -14045, -24872, -4753
   - MutagenObjectType: PlacedObject
-    FormKey: 030F44:BetterSkystoneCastle.esp
+    FormKey: 022C42:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030EB6:BetterSkystoneCastle.esp
+    Base: 86400D:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -10186, -24869, -4753
   - MutagenObjectType: PlacedObject
-    FormKey: 030F4A:BetterSkystoneCastle.esp
+    FormKey: 022C48:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030E8C:BetterSkystoneCastle.esp
+    Base: 8B0258:SkystoneCastle.esp
     Scale: 1.5
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13904, -24224, -4533
   - MutagenObjectType: PlacedObject
-    FormKey: 030F4E:BetterSkystoneCastle.esp
+    FormKey: 022C4C:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030E9F:BetterSkystoneCastle.esp
+    Base: 00CF0D:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12110, -24712, -6497
   - MutagenObjectType: PlacedObject
-    FormKey: 030F51:BetterSkystoneCastle.esp
+    FormKey: 022C4F:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030E9F:BetterSkystoneCastle.esp
+    Base: 00CF0D:Dawnguard.esm
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -12622, -24712, -6497
   - MutagenObjectType: PlacedObject
-    FormKey: 030F52:BetterSkystoneCastle.esp
+    FormKey: 022C50:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 030EE5:BetterSkystoneCastle.esp
+    Base: 864008:SkystoneCastle.esp
     EnableParent:
-      Reference: 030E94:BetterSkystoneCastle.esp
+      Reference: 022BA5:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13207, -24498, -5705
       Rotation: 0, 0, 4.712389
+  - MutagenObjectType: PlacedObject
+    FormKey: 023103:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 66560
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - 0x10000
+    Base: 007BF6:Dawnguard.esm
+    Scale: 0.6
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -11701, -27543, -4045
+      Rotation: 0, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 023104:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 66560
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - 0x10000
+    Base: 007BF6:Dawnguard.esm
+    Scale: 0.6
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -12519, -27543, -4045
+      Rotation: 0, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 023105:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 66560
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - 0x10000
+    Base: 00F357:Dawnguard.esm
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -12108, -27314, -4099
+      Rotation: 0, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 023106:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 019A3E:Dawnguard.esm
+    Scale: 1.1
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -12911, -26609, -4002.4258
+  - MutagenObjectType: PlacedObject
+    FormKey: 023107:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 019A3E:Dawnguard.esm
+    Scale: 1.1
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -11304, -26609, -4002
+  - MutagenObjectType: PlacedObject
+    FormKey: 023108:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 06DA93:Skyrim.esm
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -11855, -26768, -4085
+      Rotation: 0, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 023109:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 06DA93:Skyrim.esm
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -12367, -26768, -4085
+      Rotation: 0, 0, 3.1415927
+  - MutagenObjectType: PlacedObject
+    FormKey: 02310B:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 8B0258:SkystoneCastle.esp
+    Scale: 1.5
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -13130, -24264, -4511
+  - MutagenObjectType: PlacedObject
+    FormKey: 02310D:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 8B0258:SkystoneCastle.esp
+    Scale: 1.5
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -13904, -24248, -4520
+  - MutagenObjectType: PlacedObject
+    FormKey: 02310E:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 8B0258:SkystoneCastle.esp
+    Scale: 1.5
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -10448, -24248, -4520
+  - MutagenObjectType: PlacedObject
+    FormKey: 02310F:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 8B0258:SkystoneCastle.esp
+    Scale: 1.5
+    EnableParent:
+      Reference: 023102:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -10321, -24248, -4520
   - MutagenObjectType: PlacedObject
     FormKey: 030F56:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
@@ -1251,60 +1231,6 @@ TopCell:
     Placement:
       Position: -12118, -28402, -3764
   - MutagenObjectType: PlacedObject
-    FormKey: 030F5C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0BBB1A:Skyrim.esm
-    Scale: 2.121
-    EnableParent:
-      Reference: 030224:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12314.3, -21188.1, -4541.7
-      Rotation: 3.0953414, 0.3907792, -0.3090978
-  - MutagenObjectType: PlacedObject
-    FormKey: 030F5D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0BBB1A:Skyrim.esm
-    Scale: 1.691
-    EnableParent:
-      Reference: 030224:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11944.8, -21119.6, -4551.9
-      Rotation: -3.0928981, -0.49706975, 2.8269098
-  - MutagenObjectType: PlacedObject
-    FormKey: 030F63:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 01643A:Skyrim.esm
-    Scale: 2.5
-    EnableParent:
-      Reference: 030224:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -3700
-  - MutagenObjectType: PlacedObject
-    FormKey: 030F64:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 01643A:Skyrim.esm
-    Scale: 2.5
-    EnableParent:
-      Reference: 030224:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -3700
-  - MutagenObjectType: PlacedObject
     FormKey: 030F65:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
@@ -1318,2000 +1244,303 @@ TopCell:
     Placement:
       Position: -12118, -28402, -3000
   - MutagenObjectType: PlacedObject
-    FormKey: 030F68:BetterSkystoneCastle.esp
+    FormKey: 03191C:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030F67:BetterSkystoneCastle.esp
+    Base: 06F26D:Skyrim.esm
+    Scale: 1.25
     EnableParent:
       Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -14685, -24085, -4338
+      Position: -14403.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 030F69:BetterSkystoneCastle.esp
+    FormKey: 03191D:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030F67:BetterSkystoneCastle.esp
+    Base: 06F269:Skyrim.esm
+    Scale: 1.25
     EnableParent:
       Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -9559, -24085, -4338
+      Position: -14018.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 030F6B:BetterSkystoneCastle.esp
+    FormKey: 03191E:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 030F6A:BetterSkystoneCastle.esp
+    Base: 06F26A:Skyrim.esm
+    Scale: 1.25
     EnableParent:
       Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12118, -28402, -3764
+      Position: -13634.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039065:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Imperial_Skyline
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11701, -27543, -4045
-  - MutagenObjectType: PlacedObject
-    FormKey: 03906A:BetterSkystoneCastle.esp
+    FormKey: 03191F:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.6
+    Base: 06F26B:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -11701, -27543, -4045
-      Rotation: 0, 0, 3.1415927
+      Position: -13249.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 03906B:BetterSkystoneCastle.esp
+    FormKey: 031920:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.6
+    Base: 06F26D:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12519, -27543, -4045
-      Rotation: 0, 0, 3.1415927
+      Position: -12864.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 03906D:BetterSkystoneCastle.esp
+    FormKey: 031921:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 03906C:BetterSkystoneCastle.esp
+    Base: 06F269:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12108, -27314, -4099
-      Rotation: 0, 0, 3.1415927
+      Position: -11778.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039070:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 03906E:BetterSkystoneCastle.esp
-    Scale: 1.1
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12911, -26609, -4002.4258
-  - MutagenObjectType: PlacedObject
-    FormKey: 039071:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 03906E:BetterSkystoneCastle.esp
-    Scale: 1.1
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11304, -26609, -4002
-  - MutagenObjectType: PlacedObject
-    FormKey: 039076:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039072:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11855, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039077:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039072:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12367, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 03907A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039078:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13130, -24264, -4511
-  - MutagenObjectType: PlacedObject
-    FormKey: 03907C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039078:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13904, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 03907D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039078:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10448, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 03907E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039078:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 039065:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10321, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 039080:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Imperial_Courtyard
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11342, -26711, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 039082:BetterSkystoneCastle.esp
+    FormKey: 031922:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039081:BetterSkystoneCastle.esp
+    Base: 06F26A:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -11342, -26711, -5043
-      Rotation: 0, 0, 3.1415927
+      Position: -11393.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039084:BetterSkystoneCastle.esp
+    FormKey: 031923:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039083:BetterSkystoneCastle.esp
+    Base: 06F26B:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12110, -26711, -5043
-      Rotation: 0, 0, 3.1415927
+      Position: -11009.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039085:BetterSkystoneCastle.esp
+    FormKey: 031924:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039081:BetterSkystoneCastle.esp
+    Base: 06F26D:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12878, -26711, -5043
-      Rotation: 0, 0, 1.5707964
+      Position: -10624.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039086:BetterSkystoneCastle.esp
+    FormKey: 031925:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039081:BetterSkystoneCastle.esp
+    Base: 06F269:Skyrim.esm
+    Scale: 1.25
     EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
+      Reference: 030224:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12878, -28245, -5043
+      Position: -10240.25, -23952, -4532
   - MutagenObjectType: PlacedObject
-    FormKey: 039088:BetterSkystoneCastle.esp
+    FormKey: 039BD3:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 039087:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -28245, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 039089:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039081:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11342, -28245, -5043
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 03908A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039087:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12878, -27479, -5043
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 03908D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039087:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11342, -27479, -5043
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 03908E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12118, -28402, -4725
-  - MutagenObjectType: PlacedObject
-    FormKey: 039097:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03908F:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13752, -25720, -4824
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039099:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039098:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -25338, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 03909C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03909A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -25722, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 03909E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03909D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -26106, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390AE:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13203, -25473, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390B2:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 33792
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    Base: 0390B1:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13203, -25729, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390CF:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390CD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390D1:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390D0:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13838, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390D2:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390D0:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10382, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390D3:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -5202
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390D4:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -5317
-      Rotation: 3.1415927, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390DA:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390D0:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24929, -5528
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390DC:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -5202
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390DD:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 039066:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -5317
-      Rotation: 3.1415927, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390DE:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390D0:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24932, -5528
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 0390F2:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390E4:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13384, -26024, -5320
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 039106:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390E4:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10647, -24469, -5587
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 039109:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 99328
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    - 0x10000
-    Base: 0390B1:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13256, -25729, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 03910A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13256, -25985, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 039110:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14045, -24825, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039112:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13378, -26533, -4753
-      Rotation: 0, 0, 2.3561945
-  - MutagenObjectType: PlacedObject
-    FormKey: 039114:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13333, -26578, -4753
-      Rotation: 0, 0, 5.4977875
-  - MutagenObjectType: PlacedObject
-    FormKey: 039116:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13723, -26658, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039117:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13723, -26722, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 03911E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390E4:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10840, -26024, -5320
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 039127:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 33792
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    Base: 0390B1:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11014, -25729, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 039128:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11014, -25985, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 03912A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 99328
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    - 0x10000
-    Base: 0390B1:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10968, -25729, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 03912B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10968, -25473, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 039132:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10186, -24825, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 03913C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039072:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11837, -23454, -5540
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039145:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14045, -24872, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 039147:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0390AD:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10186, -24869, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 03914E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 039078:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13904, -24224, -4533
-  - MutagenObjectType: PlacedObject
-    FormKey: 039152:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 03908B:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -24712, -6497
-  - MutagenObjectType: PlacedObject
-    FormKey: 039155:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 03908B:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12622, -24712, -6497
-  - MutagenObjectType: PlacedObject
-    FormKey: 039156:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0390E4:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 039080:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13207, -24498, -5705
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 03915B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03915A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -4338
-  - MutagenObjectType: PlacedObject
-    FormKey: 03915C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03915A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -4338
-  - MutagenObjectType: PlacedObject
-    FormKey: 03915D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03915A:BetterSkystoneCastle.esp
-    Scale: 1.12
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12118, -28402, -3764
-  - MutagenObjectType: PlacedObject
-    FormKey: 03915E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03915A:BetterSkystoneCastle.esp
-    Scale: 0.66
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12519, -27543, -3469
-  - MutagenObjectType: PlacedObject
-    FormKey: 03915F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 03915A:BetterSkystoneCastle.esp
-    Scale: 0.66
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11701, -27543, -3469
-  - MutagenObjectType: PlacedObject
-    FormKey: 039383:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0383C6:BetterSkystoneCastle.esp
+    Base: 04939E:Skyrim.esm
     Scale: 1.2
     EnableParent:
       Reference: 0382B6:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -13838, -24071, -4504
-      Rotation: 0, 0, 3.1415927
+      Position: -14685, -24085, -4077.8
+      Rotation: 0, 0, 0.7853982
   - MutagenObjectType: PlacedObject
-    FormKey: 039384:BetterSkystoneCastle.esp
+    FormKey: 039BD4:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 0383C6:BetterSkystoneCastle.esp
+    Base: 04939E:Skyrim.esm
     Scale: 1.2
     EnableParent:
       Reference: 0382B6:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -13400, -24071, -4504
-      Rotation: 0, 0, 3.1415927
+      Position: -9559, -24085, -4077.8
+      Rotation: 0, 0, 0.7853982
   - MutagenObjectType: PlacedObject
-    FormKey: 039385:BetterSkystoneCastle.esp
+    FormKey: 041808:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 0383C6:BetterSkystoneCastle.esp
-    Scale: 1.2
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10800, -24071, -4504
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039386:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 0383C6:BetterSkystoneCastle.esp
-    Scale: 1.2
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10382, -24071, -4504
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 039387:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 038A7C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13700, -20400, -6394
-  - MutagenObjectType: PlacedObject
-    FormKey: 039388:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 038A7C:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13500, -19100, -6411
-  - MutagenObjectType: PlacedObject
-    FormKey: 039389:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 033DA4:Skyrim.esm
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13700, -20400, -6042
-  - MutagenObjectType: PlacedObject
-    FormKey: 03938A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 033DA4:Skyrim.esm
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13500, -19100, -6059
-  - MutagenObjectType: PlacedObject
-    FormKey: 03938D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 0BBAE5:Skyrim.esm
-    Radius: 132
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13600, -19750, -6000
-  - MutagenObjectType: PlacedObject
-    FormKey: 039412:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 000021:Skyrim.esm
-    Primitive:
-      Bounds: 197, 197, 503.7954
-      Color: '#00CC4C33'
-      Unknown: 0.15
-      Type: Box
-    CollisionLayer: 49
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13700, -20400, -6272.3975
-  - MutagenObjectType: PlacedObject
-    FormKey: 039413:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 000021:Skyrim.esm
-    Primitive:
-      Bounds: 197, 197, 486.7954
-      Color: '#00CC4C33'
-      Unknown: 0.15
-      Type: Box
-    CollisionLayer: 49
-    EnableParent:
-      Reference: 0382B6:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13500, -19100, -6280.8975
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E14:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040459:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402D4:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -23522, -4480
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E22:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Dwemer_Skyline
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11701, -27543, -4045
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E26:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.6
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11701, -27543, -4045
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E27:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.6
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12519, -27543, -4045
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E29:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E28:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12108, -27314, -4099
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E2C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E2A:BetterSkystoneCastle.esp
-    Scale: 1.1
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12911, -26609, -4002.4258
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E2D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E2A:BetterSkystoneCastle.esp
-    Scale: 1.1
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11304, -26609, -4002
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E2F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E2E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11855, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E30:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E2E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12367, -26768, -4085
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E33:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E31:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13130, -24264, -4511
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E35:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E31:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13904, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E36:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E31:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10448, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E37:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E31:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 040E22:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10321, -24248, -4520
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E39:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 3072
-    EditorID: BSC_ThemeShell_Dwemer_Courtyard
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - InitiallyDisabled
-    Base: 00003B:Skyrim.esm
-    Placement:
-      Position: -11342, -26711, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E3B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E3A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11342, -26711, -5043
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E3D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E3C:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -26711, -5043
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E3E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E3A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12878, -26711, -5043
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E3F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E3A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12878, -28245, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E41:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E40:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -28245, -5043
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E42:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E3A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11342, -28245, -5043
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E43:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E40:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12878, -27479, -5043
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E46:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E40:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11342, -27479, -5043
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E47:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12118, -28402, -4725
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E49:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E48:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13752, -25720, -4824
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E4B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E4A:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -25338, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E4D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E4C:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -25722, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E4F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E4E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -26106, -4799
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E5E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13203, -25473, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E62:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 33792
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    Base: 040E61:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13203, -25729, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E7D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E7C:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E7F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E7E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13838, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E80:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E7E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10382, -24071, -5528
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E81:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -5202
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E82:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24085, -5317
-      Rotation: 3.1415927, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E88:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E7E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14685, -24929, -5528
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E8A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -5202
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E8B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E23:BetterSkystoneCastle.esp
-    Scale: 0.9
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24085, -5317
-      Rotation: 3.1415927, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040E8C:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E7E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9559, -24932, -5528
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EA0:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E92:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13384, -26024, -5320
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EB4:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E92:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10647, -24469, -5587
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EB7:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 99328
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    - 0x10000
-    Base: 040E61:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13256, -25729, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EB8:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13256, -25985, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EBE:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14045, -24825, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EC0:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13378, -26533, -4753
-      Rotation: 0, 0, 2.3561945
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EC2:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13333, -26578, -4753
-      Rotation: 0, 0, 5.4977875
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EC4:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13723, -26658, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EC5:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13723, -26722, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 040ECC:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E92:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10840, -26024, -5320
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040ED5:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 33792
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    Base: 040E61:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11014, -25729, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040ED6:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11014, -25985, -4755
-      Rotation: 0, 0, 1.5707964
-  - MutagenObjectType: PlacedObject
-    FormKey: 040ED8:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 99328
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - VisibleWhenDistant
-    - 0x10000
-    Base: 040E61:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10968, -25729, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040ED9:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10968, -25473, -4755
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EE0:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10186, -24825, -4753
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EEA:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E2E:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11837, -23454, -5540
-      Rotation: 0, 0, 3.1415927
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EF0:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -14045, -24872, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EF2:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040E5D:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10186, -24869, -4753
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EF8:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E31:BetterSkystoneCastle.esp
-    Scale: 1.5
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13904, -24224, -4533
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EFC:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E44:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12110, -24712, -6497
-  - MutagenObjectType: PlacedObject
-    FormKey: 040EFF:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E44:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12622, -24712, -6497
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F00:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 040E92:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 040E39:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13207, -24498, -5705
-      Rotation: 0, 0, 4.712389
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F05:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F04:BetterSkystoneCastle.esp
+    Base: 055126:Skyrim.esm
+    Scale: 1.16
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -14685, -24085, -4338
+      Position: -14685, -24085, -5058.88
   - MutagenObjectType: PlacedObject
-    FormKey: 040F06:BetterSkystoneCastle.esp
+    FormKey: 041809:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 040F04:BetterSkystoneCastle.esp
+    Base: 055126:Skyrim.esm
+    Scale: 1.16
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -9559, -24085, -4338
-      Rotation: 0, 0, 0.3926991
+      Position: -9559, -24085, -5058.88
   - MutagenObjectType: PlacedObject
-    FormKey: 040F08:BetterSkystoneCastle.esp
+    FormKey: 04180A:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 040F07:BetterSkystoneCastle.esp
+    Base: 055126:Skyrim.esm
+    Scale: 0.78
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12519, -27543, -3469
+      Position: -12519, -27543, -3956.04
   - MutagenObjectType: PlacedObject
-    FormKey: 040F09:BetterSkystoneCastle.esp
+    FormKey: 04180B:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 040F07:BetterSkystoneCastle.esp
+    Base: 055126:Skyrim.esm
+    Scale: 0.78
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -11701, -27543, -3469
+      Position: -11701, -27543, -3956.04
   - MutagenObjectType: PlacedObject
-    FormKey: 040F0B:BetterSkystoneCastle.esp
+    FormKey: 04180C:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 040F0A:BetterSkystoneCastle.esp
+    Base: 074EBC:Skyrim.esm
+    Scale: 0.7
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -12118, -28402, -3764
-      Rotation: 0, 0, 0.3926991
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F0D:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F0C:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11200, -21500, -5630
+      Position: -11200, -21500, -5636
       Rotation: 0, 0, 0.34906584
   - MutagenObjectType: PlacedObject
-    FormKey: 040F0E:BetterSkystoneCastle.esp
+    FormKey: 04180E:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:
     - 0x400
     - 0x10000
-    Base: 040F0C:BetterSkystoneCastle.esp
+    Base: 074EBC:Skyrim.esm
+    Scale: 0.7
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -13700, -20400, -6392
+      Position: -13700, -20400, -6404
       Rotation: 0, 0, 0.2617994
   - MutagenObjectType: PlacedObject
-    FormKey: 040F0F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F0C:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13500, -19100, -6407
-      Rotation: 0, 0, 0.2617994
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F11:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    Scale: 1.4
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9900, -20300, -6010
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F12:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    Scale: 1.4
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -16600, -22900, -6190
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F13:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13838, -24071, -4504
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F14:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13400, -24071, -4504
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F15:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10800, -24071, -4504
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F16:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10382, -24071, -4504
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F17:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    Scale: 1.2
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -12806, -26783, -4074
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F18:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F10:BetterSkystoneCastle.esp
-    Scale: 1.2
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -11414, -26783, -4074
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F1A:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F19:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -13700, -25720, -4376
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F1B:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 66560
-    SkyrimMajorRecordFlags:
-    - 0x400
-    - 0x10000
-    Base: 040F19:BetterSkystoneCastle.esp
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -10517, -25722, -4352
-  - MutagenObjectType: PlacedObject
-    FormKey: 040F1F:BetterSkystoneCastle.esp
+    FormKey: 04180F:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
-    Base: 0F7CC2:Skyrim.esm
-    Radius: 644
+    Base: 0E72C8:Skyrim.esm
+    Scale: 0.67
+    EnableParent:
+      Reference: 0402DD:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -13700, -20400, -6014.4
+      Rotation: 0, 0, 0.2617994
+  - MutagenObjectType: PlacedObject
+    FormKey: 041810:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 66560
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - 0x10000
+    Base: 074EBC:Skyrim.esm
+    Scale: 0.7
+    EnableParent:
+      Reference: 0402DD:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -13500, -19100, -6420
+      Rotation: 0, 0, 0.2617994
+  - MutagenObjectType: PlacedObject
+    FormKey: 041811:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 0E72C8:Skyrim.esm
+    Scale: 0.67
+    EnableParent:
+      Reference: 0402DD:BetterSkystoneCastle.esp
+      Unknown: 0x000000
+    Placement:
+      Position: -13500, -19100, -6030.4
+      Rotation: 0, 0, 0.2617994
+  - MutagenObjectType: PlacedObject
+    FormKey: 041813:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 088C9A:Skyrim.esm
+    Radius: 600
     EnableParent:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
       Position: -13600, -19750, -6000
   - MutagenObjectType: PlacedObject
-    FormKey: 04103C:BetterSkystoneCastle.esp
+    FormKey: 041A90:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
     Base: 000021:Skyrim.esm
     Primitive:
-      Bounds: 152, 152, 732.2954
+      Bounds: 158, 158, 511.5952
       Color: '#00CC4C33'
       Unknown: 0.15
       Type: Box
@@ -3320,16 +1549,16 @@ TopCell:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -13700, -20400, -6158.1475
+      Position: -13700, -20400, -6268.498
       Rotation: 0, 0, 0.2617994
   - MutagenObjectType: PlacedObject
-    FormKey: 04103D:BetterSkystoneCastle.esp
+    FormKey: 041A91:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 1024
     SkyrimMajorRecordFlags:
     - 0x400
     Base: 000021:Skyrim.esm
     Primitive:
-      Bounds: 152, 152, 717.2954
+      Bounds: 158, 158, 495.5952
       Color: '#00CC4C33'
       Unknown: 0.15
       Type: Box
@@ -3338,42 +1567,8 @@ TopCell:
       Reference: 0402DD:BetterSkystoneCastle.esp
       Unknown: 0x000000
     Placement:
-      Position: -13500, -19100, -6165.6475
+      Position: -13500, -19100, -6276.498
       Rotation: 0, 0, 0.2617994
-  - MutagenObjectType: PlacedObject
-    FormKey: 04103E:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 000021:Skyrim.esm
-    Primitive:
-      Bounds: 99.2, 99.2, 602
-      Color: '#00CC4C33'
-      Unknown: 0.15
-      Type: Box
-    CollisionLayer: 49
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -9900, -20300, -5891
-  - MutagenObjectType: PlacedObject
-    FormKey: 04103F:BetterSkystoneCastle.esp
-    MajorRecordFlagsRaw: 1024
-    SkyrimMajorRecordFlags:
-    - 0x400
-    Base: 000021:Skyrim.esm
-    Primitive:
-      Bounds: 99.2, 99.2, 531.8711
-      Color: '#00CC4C33'
-      Unknown: 0.15
-      Type: Box
-    CollisionLayer: 49
-    EnableParent:
-      Reference: 0402DD:BetterSkystoneCastle.esp
-      Unknown: 0x000000
-    Placement:
-      Position: -16600, -22900, -6035.9355
   - MutagenObjectType: PlacedObject
     FormKey: 17296D:SkystoneCastle.esp
     MajorRecordFlagsRaw: 66560

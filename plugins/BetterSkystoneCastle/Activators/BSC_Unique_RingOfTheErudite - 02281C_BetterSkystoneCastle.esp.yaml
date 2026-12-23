@@ -1,0 +1,28 @@
+FormKey: 02281C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RingOfTheErudite
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00E7FE:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 2
+Name:
+  TargetLanguage: English
+  Value: Ring of the Erudite
+Model:
+  File: dlc01\armor\amuletsandrings\vampirering03gnd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

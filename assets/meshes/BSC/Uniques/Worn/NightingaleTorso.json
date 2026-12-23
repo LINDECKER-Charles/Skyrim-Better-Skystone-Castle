@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"mesh": "armor/nightingale/m/torso_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -16.7, 36, 17, 12.0, 112]]
+}

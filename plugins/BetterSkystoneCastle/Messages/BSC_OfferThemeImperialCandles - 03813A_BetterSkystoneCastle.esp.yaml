@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialCandles
 Description:
   TargetLanguage: English
   Value: >-
-    Candles on every table and shelf.
+    Candles on the tables, the shelves and the nightstands.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Candlelight
+  Value: Table candles
 INAM: 0x00000000
 Flags:
 - MessageBox

@@ -1,0 +1,8 @@
+FormKey: 031431:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_byohhousetrophyelk01
+ObjectBounds:
+  First: -104, -61, -2
+  Second: 59, 61, 178
+Model:
+  File: _byoh\architecture\byohhouse\trophy\byohhousetrophyelk01.nif
+Unused: 0x000000

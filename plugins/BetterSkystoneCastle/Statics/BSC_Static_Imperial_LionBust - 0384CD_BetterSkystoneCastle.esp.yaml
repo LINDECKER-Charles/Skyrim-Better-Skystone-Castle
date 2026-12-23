@@ -1,8 +1,0 @@
-FormKey: 0384CD:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_LionBust
-ObjectBounds:
-  First: -18, -12, 0
-  Second: 18, 12, 48
-Model:
-  File: BSC\Imperial\LionBust.nif
-Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 022643:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WhitePhial
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022628:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -5, -1
+  Second: 5, 5, 16
+Name:
+  TargetLanguage: English
+  Value: The White Phial
+Model:
+  File: clutter\quest\ms12whitephialrepaired.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

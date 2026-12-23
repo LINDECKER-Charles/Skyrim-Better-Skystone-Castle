@@ -1,0 +1,8 @@
+FormKey: 0395D2:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_shrinejulianos
+ObjectBounds:
+  First: -18, -18, 55
+  Second: 18, 18, 77
+Model:
+  File: clutter\shrines\shrinejulianos.nif
+Unused: 0x000000

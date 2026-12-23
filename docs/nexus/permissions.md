@@ -36,7 +36,7 @@ shipped), `candidate` (not decided).
 | Golden Egg Treasure Hunt SSE | Kahjiit Raj (original), fiskin1 (SSE port) | SSE 19437 | https://www.nexusmods.com/skyrimspecialedition/mods/19437 | Some assets belong to other authors. Upload and conversion allowed with credit; modification, asset use, forks and AI use require permission; no use in sold mods or for Donation Points | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/golden-egg-treasure-hunt.md`](../mods/golden-egg-treasure-hunt.md) |
 | Additional Hearthfire Dolls | Kelretu | SSE 46930 | https://www.nexusmods.com/skyrimspecialedition/mods/46930 | Modification and asset use allowed without permission or credit; upload and conversion allowed with credit; forks and AI use require permission | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/additional-hearthfire-dolls.md`](../mods/additional-hearthfire-dolls.md) |
 | Skyrim's Unique Treasures | clintmich, Icecreamassassin, SirJesto | SSE 5261 | https://www.nexusmods.com/skyrimspecialedition/mods/5261 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; no use in sold mods or for Donation Points | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/skyrims-unique-treasures.md`](../mods/skyrims-unique-treasures.md) |
-| Skyshards | Deadmano | SSE 60748 | https://www.nexusmods.com/skyrimspecialedition/mods/60748 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; Donation Points require permission; no use in sold mods | 2026-12-21 | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/skyshards.md`](../mods/skyshards.md) |
+| Skyshards | Deadmano | SSE 60748 | https://www.nexusmods.com/skyrimspecialedition/mods/60748 | Some assets belong to other authors. Upload and conversion not allowed; modification, asset use, forks and AI use require permission; Donation Points require permission; no use in sold mods | 2026-12-21 | `to ask`: required master of its own patch, nothing of it is shipped. The patch names the path of its crystal model, read from the player's copy of the mod: confirm with the author before publication that this is fine; see [`../mods/skyshards.md`](../mods/skyshards.md) |
 | Diziet's Player Home Bath Undressing for SkyrimSE (7.1.2.7) | Diziet (from the name of the mod, page not read) | SSE 30265 | https://www.nexusmods.com/skyrimspecialedition/mods/30265 | ? : the page answers 403 without an account. To read before the patch is published | - (tried 2026-12-22) | `not needed`: required master of its own patch, nothing of it is shipped; see [`../mods/diziet-bath-undressing.md`](../mods/diziet-bath-undressing.md) |
 | SKSE64 | SKSE team (Ian Patterson, Stephen Abel and others) | SSE 30379 | https://www.nexusmods.com/skyrimspecialedition/mods/30379 | ? (license text not checked) | - | `not needed`: required, nothing of it is shipped; see [`../mods/skse64.md`](../mods/skse64.md) |
 | SkyUI | SkyUI team (schlangster and others) | SSE 12604 | https://www.nexusmods.com/skyrimspecialedition/mods/12604 | "You may not use non-trivial parts of SkyUI in your mod unless given explicit permission" (source repository README, seen through a search); Nexus permissions: ? | 2026-12-21 | `not needed`: optional, nothing of it is shipped; see [`../mods/skyui.md`](../mods/skyui.md) |
@@ -64,25 +64,8 @@ in [`../research/features.md`](../research/features.md) with `?` permissions: ad
 The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, reached through the
 plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle): nothing of those is shipped.
 
-The mod also **ships models and textures of its own** for them, under `meshes/BSC` and `textures/BSC`. Two kinds of matter go in them:
-
-- works of other authors, all under CC0 or CC BY 4.0, each with its source and licence in [`assets/sources.json`](../../assets/sources.json)
-  and its line in the [credits](../CREDITS.md);
-- shapes of the base game and its expansions, combined again or scaled by a recipe of [`assets/meshes`](../../assets/meshes). They are read from
-  the game when the models are built, and are not in this repository; the built models carry a copy of them.
-
-**Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
-any release. If it may not, the shapes named under each theme are to be drawn again, or placed by the path of the game's model. The recipes of
-the containers that name a `mesh` of the game raise the same question.
-
-No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz's, and stays in his mod.
-
-`tools/package.ps1` ships only the models that a record or a script names, with their textures. A recipe that no theme uses stays in the
-repository, and its work in the credits, without going to the players.
-
-The **CC BY 4.0** licence asks for the credit wherever the mod is shared: the lines of the credits go on the mod page as they are. Of the works
-that the themes use, one is under CC BY 4.0, in the Hall of the Dragon Hunters. The others are under CC0 and ask for nothing; they are
-credited all the same.
+They ship **no model and no texture of their own**, and no work of another author. The records of ours that they place are lights copied from
+the game's own, and the turning wheels, which name a model of the game by its path, read from the player's own game.
 
 A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
 read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
@@ -91,54 +74,43 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 
 ### Hall of the Dragon Hunters
 
-Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Hunters` that the theme places (the antler
-chandelier, the giant's hand, the shield trophy, the bone crowns of the keep and of the towers, the showroom panels) and the textures of its walls.
-
-| Work | Author | Licence | Used for |
-|---|---|---|---|
-| [Large_Antler_Chandelier_FBX](https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb) | GetDeadEntertainment | **CC BY 4.0**, credit required | the antler chandelier of the company hall, with its textures; converted and reduced |
-| Leather 033 B, Metal 046 B, Planks 025 A, Roofing Tiles 013 A | ambientCG | CC0 1.0 | leather, iron, planks, roof slates |
-| Dark Paneled Wood | Dimitrios Savva | CC0 1.0 | wood panels |
-| Medieval Wood | Rob Tuytel | CC0 1.0 | sooted and riveted wood |
-| Wooden Gate | Amal Kumar | CC0 1.0 | gate wood |
-
-The bone, braid, slate and timber textures are drawn by [`assets/pictures/hunters.py`](../../assets/pictures/hunters.py), from formulas alone.
-Shapes of the base game copied in the shipped models (`?`, see above): `sovbonehand01` (the hand), `sovbonerib01` (the crowns), `nordherobattleaxe` (the trophy).
+Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own.
 
 ### Imperial Court
 
-Records used: Skyrim.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Imperial` that the theme places (columns, painted ceilings, drapes,
-tapestries, statues, windows...) and the textures of its walls and floors. All the works are under CC0 1.0.
-
-| Work | Author | Used for |
-|---|---|---|
-| Carpet 016, Fabric 026, Marble 009, 012, 016 and 021, Metal 048 C, Paving Stones 062 and 063, Tiles 074, 078, 081 and 131, Travertine 009 | ambientCG | carpets, cloth, marbles, gold, floors |
-| Seven tapestries of Dido and Aeneas (Cleveland Museum of Art, 1915.79.1 to 1915.79.7) | Giovanni Francesco Romanelli and Michael Wauters | the tapestries |
-| Five Muses (Cleveland Museum of Art, 2003.6.1 to 2003.6.5) | Charles Meynier | painted ceilings and paintings |
-| Fancy Picture Frame 02 | Rico Cilliers and Rob Tuytel | frames of the paintings |
-| Horse Statue 01 | Rico Cilliers | the horse |
-| Lion Head | Tina | the lion |
-| Marble Mosaic Tiles | Amal Kumar | a floor |
-| Marble Tiles | Charlotte Baglioni | a floor |
-
-Shapes of the base game copied in the shipped models (`?`, see above): the shrines of the Divines, `statueofmeridia01`, and plants (ivy, ferns, juniper, mountain
-flowers).
+Records used: Skyrim.esm, SkystoneCastle.esp. Shipped: nothing of its own.
 
 ### Dwemer Arcanum
 
-Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Dwemer` that the theme places (gears,
-pipes, columns, lamps, domes...) and the textures of its walls and floors. All the works are under CC0 1.0.
+Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own. The turning wheels are records of ours that
+name the game's own model (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn, needed by the game's archives).
 
-| Work | Author | Used for |
+## Copies of game geometry
+
+Some recipes of [`assets/`](../../assets) name a `mesh` of the base game or its expansions: the containers, the unique items, the shelves of the
+Deep Armory, the rack of the showroom and the models of the Skyshard Arcanaeum. The shapes are read from the game when the models are built and are not
+in this repository; the built models carry a copy of them.
+
+**Open question before publishing (`?`)**: whether a copy of game geometry may be shipped in a model of ours is not sourced. The owner settles it before
+any release. If it may not, those shapes are to be drawn again, or placed by the path of the game's model.
+
+No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz's, and stays in his mod.
+
+`tools/package.ps1` ships only the models that a record or a script names, with their textures. The lines of the [credits](../CREDITS.md) go on the
+mod page as they are.
+
+## Skyshard Arcanaeum (2026-12-23)
+
+Three models of this room, recipes in `assets/meshes/BSC/Arcanaeum`, hold a copy of the geometry of the game or its DLC, in its own textures: see
+[the open question](#copies-of-game-geometry).
+
+| Model | Shape it is cut from | Used for |
 |---|---|---|
-| Lava 002, Marble 006, 009, 012 and 016, Metal 035, 042 B, 046 B, 048 C and 058 C, Metal Plates 002 and 010, Paving Stones 079, Travertine 009 | ambientCG | basalt, onyx, brass, copper, iron, embers, floors |
-| Crystal | iPoly3D | the crystal clusters |
-| Metal Plate 02 | Rob Tuytel | dark plates |
-| Modular Industrial Pipes 01 | Jorge Camacho | the pipes |
-| Rusty Metal Grid | Amal Kumar | green plates |
+| `Entry` | `winterholdtowerintwall10.nif` (Skyrim) | the wall of the tower with an opening to the hall |
+| `Sill` | `seruinshallbg1way01.nif` (Dawnguard) | the floor between the hall and the tower |
+| `ShardSpot` | `soulgempiece02.nif` (Skyrim) | the dull splinter of a Skyshard still to be found |
 
-**Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
-`assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. See the question above.
+The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the player's own files.
 
 ## Nexus settings for a future page
 

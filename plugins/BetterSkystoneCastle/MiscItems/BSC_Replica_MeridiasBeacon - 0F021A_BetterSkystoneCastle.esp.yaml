@@ -1,0 +1,16 @@
+FormKey: 0F021A:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_MeridiasBeacon
+Version2: 10
+ObjectBounds:
+  First: -10, -10, 0
+  Second: 10, 12, 20
+Name:
+  TargetLanguage: English
+  Value: Replica of Meridia's Beacon
+Model:
+  File: Clutter\DawnbreakerPedestal\Crystal.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 45
+Weight: 0.5

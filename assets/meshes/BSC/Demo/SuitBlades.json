@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/blades/bladesboots_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.24},
-    {"mesh": "armor/blades/bladesgauntlets_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.1},
-    {"mesh": "armor/blades/bladesarmor_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.13},
-    {"mesh": "armor/blades/bladeshelmet", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.17}
-  ]
-}

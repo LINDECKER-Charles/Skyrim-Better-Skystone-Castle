@@ -1,0 +1,12 @@
+FormKey: 039D1A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_blacksmithanvil01
+ObjectBounds:
+  First: -31, -27, -1
+  Second: 31, 27, 60
+Model:
+  File: clutter\blacksmith\blacksmithanvil01.nif
+  AlternateTextures:
+  - Name: BlacksmithAnvil01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

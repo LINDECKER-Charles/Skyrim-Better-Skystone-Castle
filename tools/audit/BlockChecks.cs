@@ -10,15 +10,16 @@ static class BlockChecks
 {
     public static void Run(PluginSet plugins, ThemeRules rules, Report report)
     {
+        var workshop = Replicas.Ids(Replicas.Read()).ToHashSet();
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        // The statics and lights that the patches and the themes name have chosen numbers too.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).ToHashSet();
+        // The statics and lights that the patches and the themes name have chosen numbers too, and so have the map and the door of the arcanaeum.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(ArcanaeumChecks.DoorId).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;
             if (id is >= FormKeyStore.ThemesEnd and < FormKeyStore.LookedUp)
                 report.Problem($"{record} lies outside every block of FormIDs: the main one ends at {FormKeyStore.MainLast:X6}, the themes' at {FormKeyStore.ThemesEnd - 1:X6}");
-            else if (id >= FormKeyStore.LookedUp && !chosen.Contains(id))
+            else if (id >= FormKeyStore.LookedUp && !chosen.Contains(id) && !workshop.Contains(id))
                 report.Problem($"{record} lies among the FormIDs that scripts look up, from {FormKeyStore.LookedUp:X6}, but no script looks it up");
         }
 
@@ -89,7 +90,7 @@ static class BlockChecks
                 report.Problem($"{reference} lies in the block of theme {number}, which the plugin does not have");
                 continue;
             }
-            var markers = theme.Elements.Select(e => e.Marker).Append(theme.Showroom).Concat(glass).Concat(states.Shells.Where(s => s.Value.Theme == theme.Key).Select(s => s.Key)).ToHashSet();
+            var markers = theme.Elements.Select(e => e.Marker).Append(theme.Showroom).Concat(glass).ToHashSet();
             bool belongs = reference.FormKey == theme.Reference || markers.Contains(reference.FormKey) || theme.Elements.Any(e => e.Reference == reference.FormKey)
                 || (reference.EnableParent is { } parent && markers.Contains(parent.Reference.FormKey));
             if (!belongs) report.Problem($"{reference} lies in the block of theme {theme.Key} but is neither its reference, an element, one of its markers, nor a piece that follows them");

@@ -10,15 +10,12 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: ConfirmMessage
       Object: 00104A:BetterSkystoneCastle.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Entrance
-      Object: 001009:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -62, -62, -90
   Second: 62, 62, 1400
 Name:
   TargetLanguage: English
-  Value: Skyshard Observatory
+  Value: Skyshard Arcanaeum
 Model:
   File: BSC\Sky\WayBack.nif
 ActivateTextOverride:

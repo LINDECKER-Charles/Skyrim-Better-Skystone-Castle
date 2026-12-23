@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"mesh": "armor/sons of talos/outfitm_1", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -18.6, 36, 17, 14.9, 112]]
+}

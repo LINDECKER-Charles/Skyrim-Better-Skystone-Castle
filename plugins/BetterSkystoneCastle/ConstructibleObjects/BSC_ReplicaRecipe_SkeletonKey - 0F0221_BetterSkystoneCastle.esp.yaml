@@ -1,0 +1,43 @@
+FormKey: 0F0221:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipe_SkeletonKey
+Items:
+- Item:
+    Item: 05AD93:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 033760:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 021555:Skyrim.esm
+    Stage: 45
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 03A070:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022916:BetterSkystoneCastle.esp
+    ItemOrList: 03A070:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0211:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022916:BetterSkystoneCastle.esp
+    ItemOrList: 0F0211:BetterSkystoneCastle.esp
+CreatedObject: 0F0211:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

@@ -1,0 +1,32 @@
+FormKey: 022955:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SaviorsHideSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02AC61:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -22, -24, -12
+  Second: 22, 23, 13
+Name:
+  TargetLanguage: English
+  Value: Savior's Hide
+Model:
+  File: armor\savior'shide\go.nif
+  AlternateTextures:
+  - Name: SaviorsHideGO:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

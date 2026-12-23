@@ -1,0 +1,28 @@
+FormKey: 0223E3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Aegisbane
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D2AFE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -42, -5
+  Second: 14, 58, 5
+Name:
+  TargetLanguage: English
+  Value: Aegisbane
+Model:
+  File: bsc\uniques\arms\ironwarhammer.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

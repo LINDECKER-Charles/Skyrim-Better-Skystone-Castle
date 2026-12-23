@@ -1,12 +1,12 @@
 {
   "parts": [
     {"mesh": "clutter\\common\\commonshelf04open", "at": [0, 0, 0], "scale": 0.95},
-    {"mesh": "armor\\steel\\cuirasssteelgo", "at": [0, 10, 59.9], "turn": [90, 0, 0], "scale": 1.4},
-    {"mesh": "armor\\steel\\helmetsteelgo", "at": [-47, -4, 59.9], "turn": [0, 0, 12], "scale": 1.25},
-    {"mesh": "armor\\dwarven\\dwarvenhelmetgo", "at": [47, -4, 59.9], "turn": [0, 0, -12], "scale": 1.3},
-    {"mesh": "armor\\steel\\bootssteelgo", "at": [-42, 0, 18.5], "turn": [0, 0, 6], "scale": 1.15},
-    {"mesh": "armor\\steel\\gauntletssteelgo", "at": [0, -2, 18.5], "scale": 1.4},
-    {"mesh": "armor\\iron\\male\\bootsgnd", "at": [42, 0, 18.5], "turn": [0, 0, -8], "scale": 1.1}
+    {"mesh": "armor\\steel\\cuirasssteelgo", "at": [0, 10.9, 59.8], "turn": [84, 0, 0], "scale": 1.4},
+    {"mesh": "armor\\steel\\helmetsteelgo", "at": [-44, -4, 59.4], "turn": [0, 0, 12], "scale": 1.1},
+    {"mesh": "armor\\dwarven\\dwarvenhelmetgo", "at": [47, -4, 59.7], "turn": [0, 0, -12], "scale": 1.3},
+    {"mesh": "armor\\steel\\bootssteelgo", "at": [-36, -2, 16.1], "turn": [0, 0, 6]},
+    {"mesh": "armor\\steel\\gauntletssteelgo", "at": [0, -2, 16.1], "scale": 1.3},
+    {"mesh": "armor\\iron\\male\\bootsgnd", "at": [34, -2, 16.1], "turn": [0, 0, -8], "scale": 1.05}
   ],
   "collision": [
     [-65, -26, 0, 65, 26, 60],

@@ -1,0 +1,32 @@
+FormKey: 0223E4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AegisbaneSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D2AFE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -12, -42, -5
+  Second: 14, 58, 5
+Name:
+  TargetLanguage: English
+  Value: Aegisbane
+Model:
+  File: bsc\uniques\arms\ironwarhammer.nif
+  AlternateTextures:
+  - Name: WarHammer02:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

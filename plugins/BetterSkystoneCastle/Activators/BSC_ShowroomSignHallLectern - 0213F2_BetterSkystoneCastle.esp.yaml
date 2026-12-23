@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 41, 13, 114
 Name:
   TargetLanguage: English
-  Value: Stands 1 to 7
+  Value: Great hall, walls and carpets
 Model:
   File: Furniture\Noble\NobleLectern01.nif
 ActivateTextOverride:

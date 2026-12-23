@@ -1,0 +1,28 @@
+FormKey: 022657:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawEbony
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 05AF48:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Ebony Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawebony.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

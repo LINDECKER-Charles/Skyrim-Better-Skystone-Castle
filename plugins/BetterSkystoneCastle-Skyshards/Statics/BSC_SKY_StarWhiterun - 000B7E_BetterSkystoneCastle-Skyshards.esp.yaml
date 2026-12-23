@@ -1,9 +1,0 @@
-FormKey: 000B7E:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_StarWhiterun
-ObjectBounds:
-  First: -38, -38, 2
-  Second: 38, 38, 3
-Model:
-  File: BSC\Sky\StarWhiterun.nif
-MaxAngle: 90
-Unused: 0x000000

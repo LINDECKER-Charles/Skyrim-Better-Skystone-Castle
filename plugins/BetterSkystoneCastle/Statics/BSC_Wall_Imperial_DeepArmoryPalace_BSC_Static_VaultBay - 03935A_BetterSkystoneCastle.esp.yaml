@@ -1,8 +1,0 @@
-FormKey: 03935A:BetterSkystoneCastle.esp
-EditorID: BSC_Wall_Imperial_DeepArmoryPalace_BSC_Static_VaultBay
-Model:
-  File: BSC\Deep\VaultBay.nif
-  AlternateTextures:
-  - Name: Flat 0
-    NewTexture: 0392A7:BetterSkystoneCastle.esp
-Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 022647:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Wuuthrad
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0956B5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -17, -43, -2
+  Second: 16, 57, 3
+Name:
+  TargetLanguage: English
+  Value: Wuuthrad
+Model:
+  File: bsc\uniques\arms\axeofysgramor.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

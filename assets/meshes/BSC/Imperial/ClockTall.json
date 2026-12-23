@@ -1,6 +1,0 @@
-{
-  "imports": [
-    {"model": "vintage_grandfather_clock_01/vintage_grandfather_clock_01_2k.gltf", "skin": "Own", "height": 165, "at": [0, -16.1, 0], "triangles": 6000, "without": ["vintage_grandfather_clock_01_glass"], "fallback": "clutter/upperclass/upperendtable02"}
-  ],
-  "hulls": 1
-}

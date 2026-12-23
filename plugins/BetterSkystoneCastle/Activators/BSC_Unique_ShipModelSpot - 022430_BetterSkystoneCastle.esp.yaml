@@ -1,0 +1,32 @@
+FormKey: 022430:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ShipModelSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06F266:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -27, -1
+  Second: 11, 26, 27
+Name:
+  TargetLanguage: English
+  Value: Model Ship
+Model:
+  File: clutter\modelship\modelship01.nif
+  AlternateTextures:
+  - Name: ModelShip01:30
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

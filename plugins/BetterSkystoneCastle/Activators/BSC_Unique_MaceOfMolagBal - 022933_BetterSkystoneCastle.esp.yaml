@@ -1,0 +1,28 @@
+FormKey: 022933:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MaceOfMolagBal
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022919:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -21, -9
+  Second: 12, 60, 12
+Name:
+  TargetLanguage: English
+  Value: Mace of Molag Bal
+Model:
+  File: bsc\uniques\arms\maceofmolagbaltestmaceofmolagbal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

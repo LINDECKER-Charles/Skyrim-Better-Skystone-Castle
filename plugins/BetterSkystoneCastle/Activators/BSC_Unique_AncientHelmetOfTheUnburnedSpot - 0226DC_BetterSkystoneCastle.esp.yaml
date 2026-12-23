@@ -1,0 +1,32 @@
+FormKey: 0226DC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AncientHelmetOfTheUnburnedSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F494E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -15, -11, -3
+  Second: 15, 12, 15
+Name:
+  TargetLanguage: English
+  Value: Ancient Helmet of the Unburned
+Model:
+  File: armor\draugr\draugrhelmetmale_go.nif
+  AlternateTextures:
+  - Name: DraugrHelmetGO:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

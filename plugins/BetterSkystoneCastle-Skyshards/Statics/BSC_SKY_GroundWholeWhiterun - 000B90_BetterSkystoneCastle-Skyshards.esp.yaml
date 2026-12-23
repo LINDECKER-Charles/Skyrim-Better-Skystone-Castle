@@ -1,9 +1,0 @@
-FormKey: 000B90:BetterSkystoneCastle-Skyshards.esp
-EditorID: BSC_SKY_GroundWholeWhiterun
-ObjectBounds:
-  First: -475, -296, 5
-  Second: 381, 530, 786
-Model:
-  File: BSC\Sky\GroundWholeWhiterun.nif
-MaxAngle: 90
-Unused: 0x000000

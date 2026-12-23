@@ -17,6 +17,9 @@ static class GlassCheck
     /// <param name="Accepted">Opaque shapes that stay, on purpose.</param>
     public sealed record Result(int Pieces, int Hidden, int Accepted, IReadOnlyList<string> Notes, IReadOnlyList<string> Skipped, IReadOnlyList<string> Problems);
 
+    /// Scripts of the empty places: of the collections, and of the unique items.
+    static readonly string[] Spots = ["BSC_CollectionSpot", "BSC_UniqueSpot"];
+
     /// Bases of the templates, with the shader type that BSC_Glass asks of each: the default one, then the one with a reflection.
     static readonly IReadOnlyDictionary<string, int> Templates = new Dictionary<string, int> { ["BSC_PlainTemplate"] = 0, ["BSC_GlassTemplate"] = 1 };
 
@@ -85,12 +88,17 @@ static class GlassCheck
         var placed = ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).ToList();
         var names = placed.Select(r => Script(r, "BSC_HiddenShapes")).Where(s => s != null)
             .SelectMany(s => Objects(s, "Casts").Zip(Texts(s, "Shapes"))).ToLookup(e => e.First, e => e.Second);
-        foreach (var cast in ours.SelectMany(m => m.EnumerateMajorRecords<IActivatorGetter>()).Where(a => a.Model != null && Script(a, "BSC_CollectionSpot") != null))
+        foreach (var cast in ours.SelectMany(m => m.EnumerateMajorRecords<IActivatorGetter>()).Where(a => a.Model != null && Spots.Any(s => Script(a, s) != null)))
             yield return (cast.EditorID, cast.Model.File.GivenPath, names[cast.FormKey].ToList());
         foreach (var piece in placed)
             if (Script(piece, "BSC_GlassPiece") is { } script && find(piece.Base.FormKey) is IModeledGetter { Model: { } model })
                 yield return (piece.EditorID ?? piece.FormKey.ToString(), model.File.GivenPath, Texts(script, "HiddenShapes"));
     }
+
+    /// <summary>Whether a script turns a piece to glass: an empty place of a collection, or a reference that glazes itself.</summary>
+    /// <param name="item">Its base.</param>
+    public static bool IsCast(IPlacedObjectGetter reference, IMajorRecordGetter item) =>
+        Script(reference, "BSC_GlassPiece") != null || (item is IActivatorGetter activator && Spots.Any(s => Script(activator, s) != null));
 
     static IScriptEntryGetter Script(IHaveVirtualMachineAdapterGetter record, string name) => record.VirtualMachineAdapter?.Scripts.FirstOrDefault(s => s.Name == name);
 

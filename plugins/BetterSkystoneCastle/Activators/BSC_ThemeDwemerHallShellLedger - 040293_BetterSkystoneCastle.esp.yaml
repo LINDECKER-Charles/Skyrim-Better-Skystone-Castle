@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 20, 14, 6
 Name:
   TargetLanguage: English
-  Value: Walls of the Machine
+  Value: Stone of Understone Keep
 Model:
   File: Clutter\Quest\TGRBusinessLedger.nif
 ActivateTextOverride:

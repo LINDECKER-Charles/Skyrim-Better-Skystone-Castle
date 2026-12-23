@@ -1,0 +1,28 @@
+FormKey: 022745:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AttunementSphere
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 03532C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -4, -4, -3
+  Second: 4, 4, 3
+Name:
+  TargetLanguage: English
+  Value: Attunement Sphere
+Model:
+  File: dungeons\dwemer\animated\blackreachlock\atunementsphere01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

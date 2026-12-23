@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeDwemerHallLight
 Description:
   TargetLanguage: English
   Value: >-
-    Cyan light from the hearts of the great wheels and on the piers, and steady warm light everywhere else in the great hall.
+    Every lamp and brazier of the throne room, the entrance and the stairs burns with the same warm fire.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Aetherial glow
+  Value: Firelight of the great hall
 INAM: 0x00000000
 Flags:
 - MessageBox

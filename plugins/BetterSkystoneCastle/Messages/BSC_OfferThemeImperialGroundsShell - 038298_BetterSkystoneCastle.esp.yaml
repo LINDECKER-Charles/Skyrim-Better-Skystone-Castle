@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialGroundsShell
 Description:
   TargetLanguage: English
   Value: >-
-    A painted sky over the garden lounge, a wall of water in the greenhouse, crimson marble in the guardhouse, and white in the stables and the gatehouse.
+    Pale half walls, columns and hanging moss in the greenhouse and its lounge.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Patios of the palace
+  Value: Winter garden of the palace
 INAM: 0x00000000
 Flags:
 - MessageBox

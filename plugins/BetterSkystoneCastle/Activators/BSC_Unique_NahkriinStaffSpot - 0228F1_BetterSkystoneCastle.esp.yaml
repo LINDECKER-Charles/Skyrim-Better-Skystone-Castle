@@ -1,0 +1,32 @@
+FormKey: 0228F1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NahkriinStaffSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04DE5B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -73, -3
+  Second: 11, 57, 3
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Staff (Nahkriin)
+Model:
+  File: weapons\mqdragonpriest\mq_dragonprieststaff.nif
+  AlternateTextures:
+  - Name: MQ_DragonPriestStaff3rd01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

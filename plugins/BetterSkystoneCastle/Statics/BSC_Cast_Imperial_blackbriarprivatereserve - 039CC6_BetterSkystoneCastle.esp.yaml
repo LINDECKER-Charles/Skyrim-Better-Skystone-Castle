@@ -1,0 +1,18 @@
+FormKey: 039CC6:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_blackbriarprivatereserve
+ObjectBounds:
+  First: -4, -4, 0
+  Second: 4, 4, 25
+Model:
+  File: clutter\potions\blackbriarprivatereserve.nif
+  AlternateTextures:
+  - Name: MeadBlackBriarPrivateReserve:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: MeadBlackBriarPrivateReserve:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MeadBlackBriarPrivateReserve:9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

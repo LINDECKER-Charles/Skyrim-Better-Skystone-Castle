@@ -1,5 +1,0 @@
-{
-  "imports": [
-    {"model": "ornate_mirror_01/ornate_mirror_01_2k.gltf", "skin": "OwnMetal", "height": 120, "at": [0, -2.1, 0], "triangles": 5000, "fallback": "clutter/weaponrack/wrplaque01"}
-  ]
-}

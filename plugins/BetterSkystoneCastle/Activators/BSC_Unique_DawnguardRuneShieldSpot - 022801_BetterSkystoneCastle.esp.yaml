@@ -1,0 +1,32 @@
+FormKey: 022801:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnguardRuneShieldSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 011BAF:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -28, -24, -8
+  Second: 29, 25, 2
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Rune Shield
+Model:
+  File: dlc01\armor\dawnguard\dawnguardshieldalt.nif
+  AlternateTextures:
+  - Name: Shield:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

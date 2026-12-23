@@ -1,0 +1,35 @@
+FormKey: 02278E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_LinwesGlovesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 108545:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Linwe's Gloves
+Model:
+  File: bsc\uniques\worn\thievesguildbracervariant.nif
+  AlternateTextures:
+  - Name: BracersVariant 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: HandThievesGuild01 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

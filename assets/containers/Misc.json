@@ -1,12 +1,15 @@
 {
   "parts": [
-    {"mesh": "clutter\\common\\crateopen01", "at": [0, 0, 0], "turn": [0, 0, 90], "scale": 2.3},
-    {"mesh": "clutter\\common\\drum01", "at": [-28, 6, 22], "turn": [18, 0, 0], "scale": 1.1},
-    {"mesh": "clutter\\common\\lute01", "at": [14, 8, 22], "turn": [-12, 10, 0], "scale": 1.15},
-    {"mesh": "clutter\\common\\broom", "at": [34, 20, 12], "turn": [8, 6, 0]},
-    {"mesh": "clutter\\kettle01", "at": [10, -12, 26], "turn": [0, 0, 30], "scale": 0.75},
-    {"mesh": "clutter\\common\\candlelantern01", "at": [-6, -16, 28], "scale": 1.1},
-    {"mesh": "clutter\\silver\\silverjug01", "at": [34, -12, 26], "turn": [0, 0, 40], "scale": 0.95}
+    {"mesh": "clutter\\common\\crateopen01", "at": [-24, 0, 0], "scale": 1.5},
+    {"mesh": "clutter\\common\\crateopen01", "at": [24, 0, 0], "scale": 1.5},
+    {"mesh": "_byoh\\clutter\\_byohbyohstraw", "at": [-24, 0, 4], "scale": 1.12},
+    {"mesh": "_byoh\\clutter\\_byohbyohstraw", "at": [24, 0, 4], "scale": 1.12},
+    {"mesh": "clutter\\common\\drum01", "at": [-24, 13, 27.2]},
+    {"mesh": "clutter\\common\\candlelantern01", "at": [-31, -19, 27], "turn": [0, 0, 20]},
+    {"mesh": "clutter\\silver\\silverjug01", "at": [-9, -19, 32.6], "turn": [0, 0, 40], "scale": 0.8},
+    {"mesh": "clutter\\common\\lute01", "at": [22, 15, 14], "turn": [-10, 8, 0], "scale": 1.15},
+    {"mesh": "clutter\\common\\broom", "at": [34, -16, 6], "turn": [-4, 3, 0]},
+    {"mesh": "clutter\\glazedpot01", "at": [14, -18, 27.5], "scale": 0.62}
   ],
   "collision": [
     [-52, -36, 0, 52, 36, 58],

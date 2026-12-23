@@ -1,0 +1,32 @@
+FormKey: 02288D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ElderScrollDragonSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022877:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -78, -14, -8
+  Second: 78, 2, 8
+Name:
+  TargetLanguage: English
+  Value: Elder Scroll (Dragon)
+Model:
+  File: clutter\elderscroll\elderscrollfurled.nif
+  AlternateTextures:
+  - Name: ElderScrollFurled:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,8 +1,0 @@
-{
-  "colour": "wooden_gate/wooden_gate_diff_2k.jpg",
-  "normal": "wooden_gate/wooden_gate_nor_dx_2k.jpg",
-  "roughness": "wooden_gate/wooden_gate_rough_2k.jpg",
-  "occlusion": "wooden_gate/wooden_gate_ao_2k.jpg",
-  "fallback": "architecture/whiterun/wrwoodplanks01",
-  "tile": 256
-}

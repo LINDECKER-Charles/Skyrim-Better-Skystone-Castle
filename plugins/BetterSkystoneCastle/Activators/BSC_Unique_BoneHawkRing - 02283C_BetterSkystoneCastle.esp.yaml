@@ -1,0 +1,28 @@
+FormKey: 02283C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BoneHawkRing
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 011CF5:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -3, -2, -1
+  Second: 4, 3, 2
+Name:
+  TargetLanguage: English
+  Value: Bone Hawk Ring
+Model:
+  File: dlc01\armor\dlc1hawkclawringgo.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

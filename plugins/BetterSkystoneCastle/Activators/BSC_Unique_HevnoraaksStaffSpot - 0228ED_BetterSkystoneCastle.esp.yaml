@@ -1,0 +1,32 @@
+FormKey: 0228ED:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_HevnoraaksStaffSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 10076D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -70, -3
+  Second: 7, 65, 3
+Name:
+  TargetLanguage: English
+  Value: Hevnoraak's Staff
+Model:
+  File: weapons\dragonpriest\dragonprieststaff3rd.nif
+  AlternateTextures:
+  - Name: DragonPriestStaff3rd:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

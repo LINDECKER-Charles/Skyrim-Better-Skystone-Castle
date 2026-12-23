@@ -1,0 +1,28 @@
+FormKey: 0228BC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_Volsung
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 061CAB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -4, -9
+  Second: 6, 4, 9
+Name:
+  TargetLanguage: English
+  Value: Volsung
+Model:
+  File: armor\dragonpriesthelms\dragonhelm_corondrum_go.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

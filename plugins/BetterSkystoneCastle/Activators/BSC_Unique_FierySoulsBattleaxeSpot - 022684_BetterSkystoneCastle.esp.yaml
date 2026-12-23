@@ -1,0 +1,32 @@
+FormKey: 022684:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_FierySoulsBattleaxeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 040002:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -18, -43, -5
+  Second: 18, 57, 5
+Name:
+  TargetLanguage: English
+  Value: Steel Battleaxe of Fiery Souls
+Model:
+  File: bsc\uniques\arms\steelbattleaxe.nif
+  AlternateTextures:
+  - Name: 1stPersonSteelBattleAxe01:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

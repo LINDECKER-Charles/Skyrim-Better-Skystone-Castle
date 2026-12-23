@@ -54,6 +54,87 @@ static class Solid
         }
     }
 
+    /// <summary>What people step over, the height that they need under an arch, the height from which a piece is in nobody's way, and the least
+    /// width between the feet of an arch.</summary>
+    public const float Step = 24, Head = 140, High = 250, Passage = 90;
+    /// <summary>How far a piece may reach over the edge of the walkable floor and still be out of the way: in a fire pit that people already walk
+    /// around, a box would only widen the pit.</summary>
+    public const float Brush = 5;
+
+    /// Thinner than that, a foot is only one face of a block whose collision has no ends.
+    const float Thick = 8;
+
+    static readonly Func<Vector3, float>[] Sides = [p => p.X, p => p.Y];
+
+    /// <summary>What people walk around: the bounds of a body, or those of each foot when they pass under it. What they step over, the sill of an
+    /// arch or the floor that comes with a wall, takes no room, nor does what is higher than <see cref="High"/>, a vault: see <see cref="Overhead"/>.</summary>
+    /// <param name="corners">Triangles, three corners each.</param>
+    public static IReadOnlyList<(Vector3 Low, Vector3 High)> Feet(IReadOnlyList<Vector3> corners)
+    {
+        var (low, high) = Bounds(corners);
+        var standing = Triangles(corners).Select(t => Cut(Cut(t, Height, low.Z + Step, -1), Height, low.Z + High, 1)).Where(t => t.Count > 0).ToList();
+        if (standing.Count == 0) return [(low, high)];
+        var met = standing.Select(t => Cut(t, Height, low.Z + Head, 1)).Where(t => t.Count > 0).ToList();
+        if (high.Z - low.Z > Head)
+            foreach (var along in Sides)
+            {
+                float reached = float.NaN; // Nothing yet: the first triangle opens no gap.
+                foreach (var next in met.OrderBy(t => t.Min(along)))
+                {
+                    float from = next.Min(along);
+                    if (from - reached >= Passage && Foot(met.Where(t => t.Min(along) < from)) is var one && Foot(met.Where(t => t.Min(along) >= from)) is var other
+                        && along(one.High - one.Low) >= Thick && along(other.High - other.Low) >= Thick) return [one, other];
+                    reached = float.IsNaN(reached) ? next.Max(along) : MathF.Max(reached, next.Max(along));
+                }
+            }
+        return [Foot(standing)];
+
+        (Vector3 Low, Vector3 High) Foot(IEnumerable<List<Vector3>> part)
+        {
+            var (least, most) = Bounds(part.SelectMany(t => t));
+            return (least with { Z = low.Z }, most with { Z = high.Z });
+        }
+    }
+
+    /// <summary>What hangs beside the feet, over the heads of those who pass: the top of an arch, the vault that comes with a wall. A piece placed
+    /// smaller than its model may bring it down to them.</summary>
+    /// <param name="feet">Of the same body, by <see cref="Feet"/>.</param>
+    /// <returns>Its bounds, from its lowest point. Null when there is none.</returns>
+    public static (Vector3 Low, Vector3 High)? Overhead(IReadOnlyList<Vector3> corners, IReadOnlyList<(Vector3 Low, Vector3 High)> feet)
+    {
+        float from = feet[0].Low.Z + (feet.Count > 1 ? Head : High);
+        var (low, high) = Bounds(feet.SelectMany(f => new[] { f.Low, f.High }));
+        var beside = new List<Vector3>();
+        foreach (var part in Triangles(corners).Select(t => Cut(t, Height, from, -1)).Where(t => t.Count > 0))
+            foreach (var along in Sides)
+            {
+                beside.AddRange(Cut(part, along, along(low) - 1, 1));
+                beside.AddRange(Cut(part, along, along(high) + 1, -1));
+                if (feet.Count > 1 && along(feet[1].Low) - along(feet[0].High) >= Passage) beside.AddRange(Cut(Cut(part, along, along(feet[0].High) + 1, -1), along, along(feet[1].Low) - 1, 1));
+            }
+        return beside.Count == 0 ? null : Bounds(beside);
+    }
+
+    static float Height(Vector3 point) => point.Z;
+
+    static IEnumerable<Vector3[]> Triangles(IReadOnlyList<Vector3> corners) => Enumerable.Range(0, corners.Count / 3).Select(i => new[] { corners[3 * i], corners[3 * i + 1], corners[3 * i + 2] });
+
+    /// <summary>The part of a flat shape that lies on one side of a limit.</summary>
+    /// <param name="shape">Its corners, in order.</param>
+    /// <param name="side">1 for what lies under the limit, -1 for what lies above.</param>
+    static List<Vector3> Cut(IReadOnlyList<Vector3> shape, Func<Vector3, float> along, float limit, int side)
+    {
+        var kept = new List<Vector3>();
+        for (int i = 0; i < shape.Count; i++)
+        {
+            var (here, next) = (shape[i], shape[(i + 1) % shape.Count]);
+            bool isKept = (limit - along(here)) * side >= 0;
+            if (isKept) kept.Add(here);
+            if (isKept != (limit - along(next)) * side >= 0) kept.Add(Vector3.Lerp(here, next, (limit - along(here)) / (along(next) - along(here))));
+        }
+        return kept;
+    }
+
     public static (Vector3 Low, Vector3 High) Bounds(IEnumerable<Vector3> points)
     {
         Vector3 low = new(float.MaxValue), high = new(float.MinValue);

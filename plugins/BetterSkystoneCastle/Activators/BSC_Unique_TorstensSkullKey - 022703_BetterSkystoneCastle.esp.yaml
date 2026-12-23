@@ -1,0 +1,28 @@
+FormKey: 022703:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_TorstensSkullKey
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0AADB7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -6, -7, -5
+  Second: 6, 11, 10
+Name:
+  TargetLanguage: English
+  Value: Torsten's Skull Key
+Model:
+  File: clutter\sarcophagusboltlock\sarcophagusskulllock\sarcophagusskullfetishkey01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

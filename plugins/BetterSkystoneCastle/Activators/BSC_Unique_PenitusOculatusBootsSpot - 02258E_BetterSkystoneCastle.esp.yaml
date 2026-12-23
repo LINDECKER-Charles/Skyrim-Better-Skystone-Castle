@@ -1,0 +1,32 @@
+FormKey: 02258E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PenitusOculatusBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D3EA7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -11, -1
+  Second: 19, 11, 33
+Name:
+  TargetLanguage: English
+  Value: Penitus Oculatus Boots
+Model:
+  File: bsc\uniques\worn\imperialbootslight.nif
+  AlternateTextures:
+  - Name: BootsLight_1 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

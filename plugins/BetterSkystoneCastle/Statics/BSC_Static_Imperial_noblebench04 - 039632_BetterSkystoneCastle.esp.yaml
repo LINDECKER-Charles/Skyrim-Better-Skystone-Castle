@@ -1,0 +1,8 @@
+FormKey: 039632:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_noblebench04
+ObjectBounds:
+  First: -78, -18, 0
+  Second: 78, 18, 64
+Model:
+  File: furniture\noble\noblebench04.nif
+Unused: 0x000000

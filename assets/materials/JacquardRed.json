@@ -1,7 +1,0 @@
-{
-  "colour": "quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_2k.jpg",
-  "normal": "quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_nor_dx_2k.jpg",
-  "roughness": "quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_rough_2k.jpg",
-  "fallback": "architecture/whiterun/wrcarpet01",
-  "tile": 64
-}

@@ -1,0 +1,32 @@
+FormKey: 02259E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StormcloakOfficerBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 086981:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -1
+  Second: 21, 10, 33
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Boots
+Model:
+  File: bsc\uniques\worn\sonsoftalosbootsm.nif
+  AlternateTextures:
+  - Name: 2-Sons-of-Talos_shoes 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

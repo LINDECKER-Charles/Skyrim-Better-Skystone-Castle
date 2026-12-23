@@ -1,0 +1,32 @@
+FormKey: 022680:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DrainspellBowSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0F82FC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -20, -58, -4
+  Second: 9, 58, 4
+Name:
+  TargetLanguage: English
+  Value: Drainspell Bow
+Model:
+  File: weapons\draugr\draugrbowskinned.nif
+  AlternateTextures:
+  - Name: NordHeroBow:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

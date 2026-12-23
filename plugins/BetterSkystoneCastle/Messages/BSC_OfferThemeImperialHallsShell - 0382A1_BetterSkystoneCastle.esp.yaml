@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialHallsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The Collection Hall, the crafting wing and the VIP Quarters in marble and gold, under skylights.
+    Plaster, windows and carved columns in the collection hall, the crafting wing and the guest quarters.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Halls of the Divines
+  Value: Halls of the college
 INAM: 0x00000000
 Flags:
 - MessageBox

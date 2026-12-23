@@ -1,0 +1,43 @@
+FormKey: 0F0227:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipe_AetheriumCrest
+Items:
+- Item:
+    Item: 0DB8A2:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 05ADA1:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 005817:Dawnguard.esm
+    Stage: 225
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 00575B:Dawnguard.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 02271B:BetterSkystoneCastle.esp
+    ItemOrList: 00575B:Dawnguard.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0217:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 02271B:BetterSkystoneCastle.esp
+    ItemOrList: 0F0217:BetterSkystoneCastle.esp
+CreatedObject: 0F0217:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

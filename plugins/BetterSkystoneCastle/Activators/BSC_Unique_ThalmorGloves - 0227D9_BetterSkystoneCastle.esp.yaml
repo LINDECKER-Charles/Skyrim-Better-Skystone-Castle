@@ -1,0 +1,28 @@
+FormKey: 0227D9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ThalmorGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 065BB3:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 91
+Name:
+  TargetLanguage: English
+  Value: Thalmor Gloves
+Model:
+  File: bsc\uniques\worn\thalmorglovesm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

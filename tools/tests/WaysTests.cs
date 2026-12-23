@@ -27,7 +27,8 @@ public class WaysTests
         room.NavigationMeshes.Add(Floor(new(0, 0, 0), new(1000, 0, 0), new(1000, 1000, 0)));
         castle.Cells.Records.Add(new CellBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellBlock, SubBlocks = { new CellSubBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellSubBlock, Cells = { room } } } });
         builder = new(main, new FormKeyStore("no such file", main.ModKey), new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), Zones.Parse("""{"zones": [{"key": "Room", "cell": "00Room"}]}"""),
-            new Solids(new Dictionary<string, float[]> { [@"clutter\column.nif"] = [-20, -20, 0, 20, 20, 200], [@"clutter\cloth.nif"] = null, [@"bsc\boiler.nif"] = [-50, -50, 0, 50, 50, 250] }));
+            new Solids(new Dictionary<string, float[]> { [@"clutter\column.nif"] = [-20, -20, 0, 20, 20, 200], [@"clutter\cloth.nif"] = null, [@"bsc\boiler.nif"] = [-50, -50, 0, 50, 50, 250], [@"bsc\arch.nif"] = [-120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300, -79, -10, 200, 79, 10, 300],
+                [@"bsc\vault.nif"] = [-20, -20, 0, 20, 20, 400, -80, -20, 260, 80, 20, 400] }));
         marker = builder.Place(Home, "marker", PluginBuilder.Marker, default, default, persistent: true, disabled: true).FormKey;
     }
 
@@ -98,6 +99,30 @@ public class WaysTests
         Assert.Equal((boxes, 0), builder.CutWays());
     }
 
+    /// <summary>People pass between the feet of an arch: one box over the whole of it would close the way.</summary>
+    [Fact]
+    public void An_arch_gets_a_box_under_each_foot()
+    {
+        Place("arch", builder.BaseOf(new("arch", @"BSC\Arch.nif", [0, 0, 0])), new(700, 300, 0));
+        Assert.Equal(2, builder.CutWays().Inside);
+        var boxes = main.EnumerateMajorRecords<IPlacedObjectGetter>().Where(p => p.CollisionLayer == (uint)BoxLayer.Path).OrderBy(p => p.Placement.Position.X).ToList();
+        Assert.Equal([600f, 800f], boxes.Select(b => b.Placement.Position.X));
+        Assert.All(boxes, b => Assert.Equal((40 + 32, marker), ((int)b.Primitive.Bounds.X, b.EnableParent.Reference.FormKey)));
+    }
+
+    /// <summary>Placed smaller than its model, an arch or a vault comes down to those who pass.</summary>
+    [Theory]
+    [InlineData("Arch", 1, 2)]
+    [InlineData("Arch", .75f, 2)] // 150 free, more than the 140 of a body.
+    [InlineData("Arch", .65f, 3)]
+    [InlineData("Vault", 1, 1)]
+    [InlineData("Vault", .9f, 2)]
+    public void What_a_small_scale_brings_down_is_walked_around(string model, float scale, int boxes)
+    {
+        Place("piece", builder.BaseOf(new("piece", $@"BSC\{model}.nif", [0, 0, 0])), new(700, 300, 0), default, scale);
+        Assert.Equal(boxes, builder.CutWays().Inside);
+    }
+
     [Fact]
     public void What_hangs_low_is_walked_around_from_the_floor_up()
     {
@@ -122,6 +147,19 @@ public class WaysTests
         Assert.Equal(1, builder.CutWays().Inside);
         Assert.Equal(100 + 32, Box.Primitive.Bounds.X);
         Assert.Equal([@"bsc\lost.nif"], builder.Unmeasured);
+    }
+
+    /// <summary>A static never plays the behaviour graph of its model. The same model may stand still elsewhere: two records.</summary>
+    [Fact]
+    public void A_model_that_moves_is_no_static()
+    {
+        var turning = builder.BaseOf(new("gear", @"BSC\Boiler.nif", [0, 0, 0], Moves: true));
+        var still = builder.BaseOf(new("scrap", @"BSC\Boiler.nif", [0, 0, 0]));
+        Assert.Equal(turning, builder.BaseOf(new("other", @"BSC\Boiler.nif", [0, 0, 0], Moves: true)));
+        Assert.Equal((@"BSC\Boiler.nif", "BSC_Moving_Boiler"), (((IMoveableStaticGetter)builder.RecordOf(turning)).Model.File.GivenPath, builder.RecordOf(turning).EditorID));
+        Assert.Equal("BSC_Static_Boiler", ((IStaticGetter)builder.RecordOf(still)).EditorID);
+        Place("gear", turning, new(700, 300, 0));
+        Assert.Equal(1, builder.CutWays().Inside);
     }
 
     /// <summary>tools/navmesh works the floor of our rooms out around the pieces.</summary>

@@ -1,0 +1,43 @@
+FormKey: 0F0223:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipe_CrownOfBarenziah
+Items:
+- Item:
+    Item: 05AD9E:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 063B46:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 09DD77:Skyrim.esm
+    Stage: 200
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 09DFF5:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022394:BetterSkystoneCastle.esp
+    ItemOrList: 09DFF5:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0213:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022394:BetterSkystoneCastle.esp
+    ItemOrList: 0F0213:BetterSkystoneCastle.esp
+CreatedObject: 0F0213:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

@@ -1,9 +1,0 @@
-FormKey: 001002:BetterSkystoneCastle.esp
-EditorID: BSC_SkyDome
-ObjectBounds:
-  First: -2900, -2900, -702
-  Second: 2900, 2900, 2900
-Model:
-  File: BSC\Sky\StarDome.nif
-MaxAngle: 90
-Unused: 0x000000

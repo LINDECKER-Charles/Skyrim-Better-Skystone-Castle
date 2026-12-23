@@ -1,0 +1,44 @@
+FormKey: 02241C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PotemasSkullSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A1:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -9, -9
+  Second: 7, 9, 9
+Name:
+  TargetLanguage: English
+  Value: Potema's Skull
+Model:
+  File: clutter\potema\potemasskull.nif
+  AlternateTextures:
+  - Name: Jaw:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Skull:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Skull:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Skull:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Skull:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

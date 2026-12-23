@@ -1,0 +1,15 @@
+FormKey: 039BE0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_slgccolsol02
+ObjectBounds:
+  First: -56, -57, -1
+  Second: 57, 56, 400
+Model:
+  File: architecture\solitude\interiors\slgccolsol02.nif
+  AlternateTextures:
+  - Name: SLgCColSol02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SLgCColSol02:20
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 022585:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WolfHelmet
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 04C3D0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -11, 114
+  Second: 9, 13, 136
+Name:
+  TargetLanguage: English
+  Value: Wolf Helmet
+Model:
+  File: bsc\uniques\worn\wolfhatm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersLodge
 Description:
   TargetLanguage: English
   Value: >-
-    Mounted heads of elk, bear, sabre cat, wolf and goat above the beds of the guests and of the followers.
+    Heads and antlers over the hearths, hides on their racks and stores against the walls, in the rooms of the guests, the company and the followers.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Hunting lodge walls
+  Value: Lodge of the guests
 INAM: 0x00000000
 Flags:
 - MessageBox

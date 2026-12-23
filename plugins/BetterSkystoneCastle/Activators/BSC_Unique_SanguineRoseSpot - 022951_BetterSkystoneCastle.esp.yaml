@@ -1,0 +1,32 @@
+FormKey: 022951:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_SanguineRoseSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01CB36:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -11, -70, -8
+  Second: 13, 50, 12
+Name:
+  TargetLanguage: English
+  Value: Sanguine Rose
+Model:
+  File: weapons\sanguinerose\sanguinerose.nif
+  AlternateTextures:
+  - Name: DragonPriestStaff1st:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

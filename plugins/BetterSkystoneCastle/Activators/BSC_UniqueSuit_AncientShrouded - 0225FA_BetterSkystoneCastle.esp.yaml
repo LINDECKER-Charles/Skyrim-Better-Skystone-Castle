@@ -1,0 +1,13 @@
+FormKey: 0225FA:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_AncientShrouded
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Ancient Shrouded Armor
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

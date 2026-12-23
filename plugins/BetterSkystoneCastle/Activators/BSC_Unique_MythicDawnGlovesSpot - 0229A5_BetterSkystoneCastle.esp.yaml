@@ -1,0 +1,32 @@
+FormKey: 0229A5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MythicDawnGlovesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B145B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -4, 59
+  Second: 33, 12, 81
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Gloves
+Model:
+  File: bsc\uniques\worn\robemythicdawnmdgloves.nif
+  AlternateTextures:
+  - Name: Mythic_Dawn_Outfit_hand 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

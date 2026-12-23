@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "weapons/keening/keening", "at": [0, 0, 0], "own": true, "without": ["Scb"]}
+  ]
+}

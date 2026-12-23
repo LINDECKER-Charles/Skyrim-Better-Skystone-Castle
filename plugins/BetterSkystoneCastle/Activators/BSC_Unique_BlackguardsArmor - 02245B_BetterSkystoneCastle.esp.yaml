@@ -1,0 +1,28 @@
+FormKey: 02245B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BlackguardsArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02AD33:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -30, -19, 6
+  Second: 30, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Armor
+Model:
+  File: bsc\uniques\worn\thievesguildtorsovariant.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

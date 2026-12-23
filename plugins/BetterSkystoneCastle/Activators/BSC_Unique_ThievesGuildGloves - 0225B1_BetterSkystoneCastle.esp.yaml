@@ -1,0 +1,28 @@
+FormKey: 0225B1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ThievesGuildGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223AB:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -10, 59
+  Second: 34, 12, 89
+Name:
+  TargetLanguage: English
+  Value: Thieves Guild Gloves
+Model:
+  File: bsc\uniques\worn\thievesguildbracers.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

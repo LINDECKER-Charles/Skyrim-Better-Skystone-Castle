@@ -1,0 +1,28 @@
+FormKey: 02264F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ClawCoral
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B634C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -24, -9, -18
+  Second: 9, 9, 15
+Name:
+  TargetLanguage: English
+  Value: Coral Dragon Claw
+Model:
+  File: clutter\ruins\ruinsdragonclawcoral01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

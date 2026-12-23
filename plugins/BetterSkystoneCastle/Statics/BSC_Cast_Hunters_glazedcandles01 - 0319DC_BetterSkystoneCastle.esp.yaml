@@ -1,0 +1,15 @@
+FormKey: 0319DC:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_glazedcandles01
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 12
+Model:
+  File: clutter\glazedcandles01.nif
+  AlternateTextures:
+  - Name: GlazedCandles01:5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: GlazedCandles01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

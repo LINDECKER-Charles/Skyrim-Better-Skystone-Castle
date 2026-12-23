@@ -1,0 +1,35 @@
+FormKey: 022930:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_EbonyMailSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 052794:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -25, -22, -1
+  Second: 25, 28, 21
+Name:
+  TargetLanguage: English
+  Value: Ebony Mail
+Model:
+  File: armor\ebonymail\cuirassgnd.nif
+  AlternateTextures:
+  - Name: CuirassGND:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: CuirassGND:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

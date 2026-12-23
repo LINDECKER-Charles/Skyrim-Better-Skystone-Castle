@@ -1,0 +1,28 @@
+FormKey: 02246F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_CicerosClothes
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 06492C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -18, 7
+  Second: 31, 14, 132
+Name:
+  TargetLanguage: English
+  Value: Cicero's Clothes
+Model:
+  File: bsc\uniques\worn\jesterm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

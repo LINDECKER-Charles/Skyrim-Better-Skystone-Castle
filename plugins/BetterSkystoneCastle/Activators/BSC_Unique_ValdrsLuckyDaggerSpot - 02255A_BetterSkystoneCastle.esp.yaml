@@ -1,0 +1,32 @@
+FormKey: 02255A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ValdrsLuckyDaggerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0B994E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -10, -1
+  Second: 5, 33, 1
+Name:
+  TargetLanguage: English
+  Value: Valdr's Lucky Dagger
+Model:
+  File: bsc\uniques\arms\steeldagger.nif
+  AlternateTextures:
+  - Name: SteelDagger:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

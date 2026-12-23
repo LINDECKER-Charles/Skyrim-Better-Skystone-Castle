@@ -1,8 +1,0 @@
-FormKey: 040F04:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Dwemer_TowerDome
-ObjectBounds:
-  First: -424, -424, 0
-  Second: 424, 424, 958
-Model:
-  File: BSC\Dwemer\TowerDome.nif
-Unused: 0x000000

@@ -1,9 +1,0 @@
-{
-  "colour": "pictures/HuntersBone.png",
-  "normal": "pictures/HuntersBone_n.png",
-  "roughness": 0.75,
-  "fallback": "architecture/sovngarde/whalebonebridge02",
-  "tile": 192,
-  "cubemap": "cubemaps/shinycontrastflames_e",
-  "reflection": 0.1
-}

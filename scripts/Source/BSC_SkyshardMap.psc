@@ -1,10 +1,11 @@
 ScriptName BSC_SkyshardMap Extends ObjectReference
-{Map of Skyrim on which every absorbed Skyshard lights up. Read only: it never changes anything in Skyshards.}
+{Map of the Skyshard Arcanaeum, on which every absorbed Skyshard lights up. Read only: it never changes anything in Skyshards.}
 
 FormList Property Shards Auto
 {Every placed Skyshard.}
 FormList Property Lights Auto
-{The lit crystal of each Skyshard, in the order of Shards. At most 128: the size of a Papyrus array.}
+{The lit crystal of each Skyshard, in the order of Shards. At most 128: the size of a Papyrus array. What stands for a missing one follows its
+crystal by itself, the other way round.}
 FormList Property AbsorbedShards Auto
 {List in which Skyshards records the absorbed ones, in the order they are found.}
 Message Property ProgressMessage Auto
@@ -17,13 +18,10 @@ Int Listed = -1
 Bool[] Found
 Int Handled = 0
 
-; What the crystals must show. A pass reads them as it goes, so two passes that cross set the same state.
-Bool Shown = False
+; What the crystals must show. A pass reads it as it goes, so two passes that cross set the same state.
 Bool Previewing = False
 ; A pass stops as soon as a newer one starts: the newest covers every crystal.
 Int Generation = 0
-; Light() calls so far: a state read from the room must not override a newer one that the room gave meanwhile.
-Int Requests = 0
 
 Event OnLoad()
 	BSC_Hall.SignUp(Self)
@@ -51,25 +49,8 @@ Function Refresh()
 	Update(False)
 EndFunction
 
-; Called by the Skyshard Observatory when the player walks in, and when the room goes dark again.
-Function Light(Bool abLit)
-	Requests += 1
-	Shown = abLit
-	If abLit
-		Previewing = BSC_Hall.IsPreviewing()
-	EndIf
-	Prepare()
-	CatchUp(False)
-	Show()
-EndFunction
-
-; A map that is not in the observatory is always lit. abAgain checks every absorbed Skyshard again.
+; abAgain checks every absorbed Skyshard again.
 Function Update(Bool abAgain)
-	Int Asked = Requests
-	Bool Lit = !BSC_SkyRoom.IsDark(Self)
-	If Asked == Requests
-		Shown = Lit
-	EndIf
 	Previewing = BSC_Hall.IsPreviewing()
 	Prepare()
 	CatchUp(abAgain)
@@ -150,14 +131,14 @@ Function Show()
 	ShowZones(Mine)
 	Int Index = 0
 	While Index < Count && Mine == Generation
-		If Shown && (Previewing || Found[Index])
+		If Previewing || Found[Index]
 			Crystals[Index].EnableNoWait(True)
 		EndIf
 		Index += 1
 	EndWhile
 	Index = 0
 	While Index < Count && Mine == Generation
-		If !(Shown && (Previewing || Found[Index]))
+		If !(Previewing || Found[Index])
 			Crystals[Index].DisableNoWait(True)
 		EndIf
 		Index += 1
@@ -174,7 +155,7 @@ Function ShowZones(Int aiMine)
 		Index -= 1
 		BSC_SkyZone Zone = Holds.GetAt(Index) as BSC_SkyZone
 		If Zone
-			Zone.Show(Found, Shown, Previewing)
+			Zone.Show(Found, Previewing)
 		EndIf
 	EndWhile
 EndFunction

@@ -17,13 +17,13 @@ VirtualMachineAdapter:
       Name: WayBack
       Object: 00105E:BetterSkystoneCastle.esp
 ObjectBounds:
-  First: -81, -53, -50
-  Second: 81, 53, 291
+  First: -1, -1, 0
+  Second: 5, 1, 10
 Name:
   TargetLanguage: English
   Value: Winterhold
 Model:
-  File: BSC\Sky\CapitalWinterhold.nif
+  File: Clutter\CivilWar\CWMapFlagCityRed01.nif
 ActivateTextOverride:
   TargetLanguage: English
   Value: Travel to

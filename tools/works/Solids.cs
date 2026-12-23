@@ -12,7 +12,7 @@ sealed class Solids
     readonly IReadOnlyDictionary<string, float[]> models;
     readonly HashSet<string> unknown = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <param name="models">By path under meshes, in lower case with backslashes: <c>[x0, y0, z0, x1, y1, z1]</c>, or null for a model that one walks through.</param>
+    /// <param name="models">By path under meshes, in lower case with backslashes: <c>[x0, y0, z0, x1, y1, z1]</c>, twice for an arch, once for each foot, once more for what hangs over the way beside them, or null for a model that one walks through.</param>
     public Solids(IReadOnlyDictionary<string, float[]> models) => this.models = new Dictionary<string, float[]>(models, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The ones of <c>layouts/solids.json</c>.</summary>
@@ -25,17 +25,18 @@ sealed class Solids
     /// <summary>Models asked for that the file does not name, and that no record gives bounds to: nobody walks around them.</summary>
     public IReadOnlyCollection<string> Unknown => unknown;
 
-    /// <summary>What a piece takes, in its own axes. Null when one walks through it. A model that the file does not name takes the bounds of its record.</summary>
-    public (P3Float Low, P3Float High)? Of(IMajorRecordGetter piece)
+    /// <summary>What a piece takes, in its own axes: a box, or one for each foot of an arch, then what hangs over the way beside them, which starts higher.
+    /// None when one walks through it. A model that the file does not name takes the bounds of its record.</summary>
+    public IReadOnlyList<(P3Float Low, P3Float High)> Of(IMajorRecordGetter piece)
     {
-        if (piece is ILightGetter) return null;
+        if (piece is ILightGetter) return [];
         string model = (piece as IModeledGetter)?.Model?.File.GivenPath is { } path ? PathOf(path) : null;
-        if (model != null && models.TryGetValue(model, out var box))
-            return box == null ? null : (new(box[0], box[1], box[2]), new(box[3], box[4], box[5]));
+        if (model != null && models.TryGetValue(model, out var corners))
+            return (corners ?? []).Chunk(6).Select(c => (new P3Float(c[0], c[1], c[2]), new P3Float(c[3], c[4], c[5]))).ToList();
         if (piece is IObjectBoundedGetter { ObjectBounds: { } bounds } && (bounds.First != P3Int16.Origin || bounds.Second != P3Int16.Origin))
-            return (new(bounds.First.X, bounds.First.Y, bounds.First.Z), new(bounds.Second.X, bounds.Second.Y, bounds.Second.Z));
+            return [(new(bounds.First.X, bounds.First.Y, bounds.First.Z), new(bounds.Second.X, bounds.Second.Y, bounds.Second.Z))];
         if (model != null) unknown.Add(model);
-        return null;
+        return [];
     }
 
     /// <summary>A model as these files name it: under meshes, in lower case, with backslashes.</summary>

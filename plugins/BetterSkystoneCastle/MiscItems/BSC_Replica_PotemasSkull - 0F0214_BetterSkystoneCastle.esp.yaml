@@ -1,0 +1,15 @@
+FormKey: 0F0214:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_PotemasSkull
+Version2: 7
+ObjectBounds:
+  First: -5, -8, -8
+  Second: 5, 8, 8
+Name:
+  TargetLanguage: English
+  Value: Replica of Potema's Skull
+Model:
+  File: Clutter\Potema\PotemasSkull.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 10

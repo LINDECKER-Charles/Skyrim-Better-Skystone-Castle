@@ -1,0 +1,32 @@
+FormKey: 0228FD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MiraaksGlovesSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02B0F9:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -35, -9, 59
+  Second: 35, 12, 90
+Name:
+  TargetLanguage: English
+  Value: Miraak's Gloves
+Model:
+  File: bsc\uniques\worn\miraakrobesmiraakgloves.nif
+  AlternateTextures:
+  - Name: MiraakGloves 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

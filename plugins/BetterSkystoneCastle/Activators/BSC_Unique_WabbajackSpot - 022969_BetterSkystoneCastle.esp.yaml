@@ -1,0 +1,32 @@
+FormKey: 022969:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WabbajackSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02291D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -5, -56, -5
+  Second: 5, 65, 4
+Name:
+  TargetLanguage: English
+  Value: Wabbajack
+Model:
+  File: weapons\wabbajack\wabbajack.nif
+  AlternateTextures:
+  - Name: Wabbajack:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

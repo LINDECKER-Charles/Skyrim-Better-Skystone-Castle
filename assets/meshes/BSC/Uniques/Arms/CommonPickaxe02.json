@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "clutter/common/pickaxe02", "at": [0, 0, 0], "own": true, "without": ["Scb"]}
+  ]
+}

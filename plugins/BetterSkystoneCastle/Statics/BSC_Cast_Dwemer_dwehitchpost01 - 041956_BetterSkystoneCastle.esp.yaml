@@ -1,0 +1,15 @@
+FormKey: 041956:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwehitchpost01
+ObjectBounds:
+  First: -19, -16, -16
+  Second: 16, 16, 99
+Model:
+  File: dungeons\dwemer\platforms\dwehitchpost01.nif
+  AlternateTextures:
+  - Name: DweHitchPost01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweHitchPost01:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

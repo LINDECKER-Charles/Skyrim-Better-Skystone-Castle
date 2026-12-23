@@ -1,0 +1,32 @@
+FormKey: 0224C9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_FrokisBowSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0C0186:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -58, -2
+  Second: 2, 58, 2
+Name:
+  TargetLanguage: English
+  Value: Froki's Bow
+Model:
+  File: weapons\wooden\woodenbow.nif
+  AlternateTextures:
+  - Name: Bow_WoodenMesh:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

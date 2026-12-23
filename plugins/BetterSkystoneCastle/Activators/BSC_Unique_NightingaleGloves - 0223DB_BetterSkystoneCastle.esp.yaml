@@ -1,0 +1,28 @@
+FormKey: 0223DB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_NightingaleGloves
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02239D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -34, -9, 59
+  Second: 34, 12, 92
+Name:
+  TargetLanguage: English
+  Value: Nightingale Gloves
+Model:
+  File: bsc\uniques\worn\nightingalegauntlets.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

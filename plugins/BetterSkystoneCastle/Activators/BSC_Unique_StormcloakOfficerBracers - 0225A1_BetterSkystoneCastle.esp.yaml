@@ -1,0 +1,28 @@
+FormKey: 0225A1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StormcloakOfficerBracers
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 086983:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -35, -8, 59
+  Second: 35, 12, 88
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Bracers
+Model:
+  File: bsc\uniques\worn\sonsoftalosglovesm.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

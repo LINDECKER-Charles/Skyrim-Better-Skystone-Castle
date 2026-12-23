@@ -1,0 +1,32 @@
+FormKey: 022859:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_VampireGauntletsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01A51F:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -4, 58
+  Second: 33, 12, 80
+Name:
+  TargetLanguage: English
+  Value: Vampire Gauntlets
+Model:
+  File: bsc\uniques\worn\vampiregloves.nif
+  AlternateTextures:
+  - Name: vampiregloves 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

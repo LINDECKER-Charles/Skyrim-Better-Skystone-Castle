@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"mesh": "armor/wolf/bodym_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -17.1, 36, 17, 14.4, 112]]
+}

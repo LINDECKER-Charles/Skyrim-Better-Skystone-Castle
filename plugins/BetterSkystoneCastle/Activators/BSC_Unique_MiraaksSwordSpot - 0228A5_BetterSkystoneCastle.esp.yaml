@@ -1,0 +1,38 @@
+FormKey: 0228A5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_MiraaksSwordSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022879:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -10, -19, -5
+  Second: 7, 66, 4
+Name:
+  TargetLanguage: English
+  Value: Miraak's Sword
+Model:
+  File: bsc\uniques\arms\miraaksword.nif
+  AlternateTextures:
+  - Name: Plane07 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: tentacles 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: MiraakSword:0 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

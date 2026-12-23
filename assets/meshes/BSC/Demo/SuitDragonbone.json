@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/dragonbone/dragonboneboots_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.03},
-    {"mesh": "armor/dragonbone/dragonbonegauntlets_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.08},
-    {"mesh": "armor/dragonbone/dragonbonearmorm_1", "at": [0.0, 0.0, 0.0], "without": ["MaleArmorBody"], "own": true, "detail": 0.09},
-    {"mesh": "armor/dragonbone/dragonbonehelmet_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.15}
-  ]
-}

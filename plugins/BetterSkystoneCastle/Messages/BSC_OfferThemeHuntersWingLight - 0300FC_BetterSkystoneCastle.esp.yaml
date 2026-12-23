@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersWingLight
 Description:
   TargetLanguage: English
   Value: >-
-    The same amber fire in every other room.
+    The same warm light in every other room.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Fires of the wings
+  Value: Firelight of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

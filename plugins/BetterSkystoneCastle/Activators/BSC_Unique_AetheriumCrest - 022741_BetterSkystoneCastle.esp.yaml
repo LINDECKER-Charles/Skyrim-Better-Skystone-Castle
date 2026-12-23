@@ -1,0 +1,42 @@
+FormKey: 022741:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AetheriumCrest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02271D:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Aetherium Crest
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Aetherium Crest
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -2, -13
+  Second: 13, 2, 13
+Name:
+  TargetLanguage: English
+  Value: Aetherium Crest
+Model:
+  File: dlc01\dungeons\dwemer\animated\dwespecialforge01\aetheriumcrest01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

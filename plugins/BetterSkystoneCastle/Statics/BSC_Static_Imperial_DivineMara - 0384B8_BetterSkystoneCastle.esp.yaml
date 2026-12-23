@@ -1,8 +1,0 @@
-FormKey: 0384B8:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_DivineMara
-ObjectBounds:
-  First: -38, -38, -44
-  Second: 38, 38, 82
-Model:
-  File: BSC\Imperial\DivineMara.nif
-Unused: 0x000000

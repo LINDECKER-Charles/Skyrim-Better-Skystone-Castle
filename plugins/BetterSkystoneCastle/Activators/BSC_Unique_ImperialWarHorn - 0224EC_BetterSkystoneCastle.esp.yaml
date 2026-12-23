@@ -1,0 +1,28 @@
+FormKey: 0224EC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ImperialWarHorn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0200BA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -36, -7, -7
+  Second: 36, 7, 7
+Name:
+  TargetLanguage: English
+  Value: Imperial War Horn
+Model:
+  File: clutter\warhorns\imperialwarhorn.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

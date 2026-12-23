@@ -10,7 +10,11 @@ using Mutagen.Bethesda.Skyrim;
 //   patches <game Data> <castle plugin> <plugin> <output folder> <patch>...
 //     Writes the patches there, with their rooms described as in the plugin.
 //   supports <folder of the text of the plugins>
-//     Called by tools/supports.ps1: the pedestals of the collection patches in the dress of each theme.
+//     Called by tools/supports.ps1: one pedestal under each piece of the collection patches, the same in every theme.
+//   poses <game Data> <castle plugin> <folder of our built files> <output> [<kind or part of a key>...]
+//     Every unique item as the Deep Armory shows it, hanging then lying, in rows of eight: a list of references to draw, and what each one measures.
+//   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
+//     What each bay of the Deep Armory holds and what has no place, without a replay. The list of references to draw shows every second piece as its cast.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
@@ -24,6 +28,8 @@ try
         "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily([args[1], .. new[] { args[2], args[3] }.Select(p => Path.GetDirectoryName(Path.GetFullPath(p)))]),
             StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), Path.GetDirectoryName(Path.GetFullPath(args[3])))),
         "patches" => Patches(masters, args[3], args[4], args[5..]),
+        "poses" => Poses(masters, args[3], args[4], args[5..], StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
+        "bays" => Bays(masters, args[4], args.ElementAtOrDefault(5), StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
         "compare" => Compare(masters, args[3], args[4]),
         _ => throw new ArgumentException($"unknown command {args[0]}"),
     };
@@ -62,6 +68,51 @@ static int Apply(List<ISkyrimModGetter> masters, string input, string output, st
     keys.Save();
     Console.WriteLine($"{mod.EnumerateMajorRecords().Count()} records, {patches.Count} patches looked at, {keys.Unused.Count} FormIDs no longer used, next {keys.NextFormID:X6}");
     return 0;
+}
+
+static int Poses(List<ISkyrimModGetter> masters, string ours, string output, string[] only, StandModels models)
+{
+    const float Step = 170;
+    const int InRow = 8;
+    var catalogue = Uniques.Read();
+    var writer = UniqueWriter.ToLook(masters, catalogue, models);
+    var entries = new List<object>();
+    foreach (var item in catalogue.Items.Where(i => i.Set != null || i.Family is "cuirass" or "robe"))
+        if (writer.WornModel(item)?.File.GivenPath is { } worn) Console.WriteLine($"WORN {item.Key} {worn} | {string.Join(", ", models.Shapes(CastleScenery.GameFiles.ModelPath(worn)) ?? [])}");
+    foreach (var item in catalogue.Items.Where(i => only.Length == 0 || only.Any(o => i.Family == o || i.Key.Contains(o))))
+        foreach (var hold in Enum.GetValues<Uniques.Hold>())
+        {
+            if (writer.ShownAs(item, hold) is not { } shown) continue;
+            var (size, turn, n) = (shown.High - shown.Low, CastleWorks.Poses.Angles(shown.Turn), entries.Count);
+            entries.Add(new
+            {
+                id = item.Key, model = shown.Model, scale = shown.Scale, rotation = new[] { turn.X, turn.Y, turn.Z },
+                position = new[] { n % InRow * Step - (shown.Low.X + shown.High.X) / 2, -(shown.Low.Y + shown.High.Y) / 2, -(n / InRow) * Step - (shown.Low.Z + shown.High.Z) / 2 },
+            });
+            Console.WriteLine($"{n / InRow + 1}.{n % InRow + 1} {item.Key} {hold} {size.X:0} x {size.Y:0} x {size.Z:0} {shown.Model}{(models.Meshes[shown.Model].Collision.Count == 0 ? " NO COLLISION" : "")} | {string.Join(", ", models.Shapes(shown.Model))}{(models.CastOf(shown.Model) == null ? " | NO GLASS" : "")}");
+        }
+    File.WriteAllText(output, System.Text.Json.JsonSerializer.Serialize(entries));
+    return 0;
+}
+
+static int Bays(List<ISkyrimModGetter> masters, string output, string file, StandModels models)
+{
+    DeepArmoryWriter.Bay[] bays;
+    if (file == null) bays = DeepArmoryWriter.Read().Bays;
+    else using (var part = File.OpenRead(file)) bays = Layout.Parse<DeepArmoryWriter.Part>(part).Bays;
+    var catalogue = Uniques.Read();
+    var plan = UniqueWriter.ToLook(masters, catalogue, models).Plan(bays, catalogue.Items);
+    File.WriteAllText(output, System.Text.Json.JsonSerializer.Serialize(plan.Placed.Select((p, i) => new
+    {
+        id = p.Item.Key, bay = p.Bay, position = new[] { p.At.X, p.At.Y, p.At.Z }, rotation = Turned(CastleWorks.Poses.Angles(p.Turn)), scale = p.Scale, model = i % 2 == 0 ? p.Model : catalogue.CastOf(p.Model),
+        skins = i % 2 == 0 ? null : models.Shapes(catalogue.CastOf(p.Model)).Select((_, shape) => new { shape, diffuse = @"effects\icespellbacklight.dds" }).ToArray(),
+    })));
+    foreach (var bay in bays)
+        Console.WriteLine($"{bay.Key} ({bay.Stratum}, {bay.Kind}): {string.Join(", ", plan.Placed.Where(p => p.Bay == bay.Key).Select(p => p.Item.Key))}");
+    Console.WriteLine(plan.Left.Count == 0 ? $"{plan.Placed.Count} items, all placed" : UniqueWriter.Missing(plan.Left));
+    return 0;
+
+    static float[] Turned(System.Numerics.Vector3 angles) => [angles.X, angles.Y, angles.Z];
 }
 
 static int Patches(List<ISkyrimModGetter> masters, string plugin, string folder, string[] patches)

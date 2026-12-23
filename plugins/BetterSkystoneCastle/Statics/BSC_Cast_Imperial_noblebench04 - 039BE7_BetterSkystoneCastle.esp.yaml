@@ -1,0 +1,12 @@
+FormKey: 039BE7:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_noblebench04
+ObjectBounds:
+  First: -78, -18, -1
+  Second: 78, 18, 64
+Model:
+  File: furniture\noble\noblebench04.nif
+  AlternateTextures:
+  - Name: NobleBench04:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

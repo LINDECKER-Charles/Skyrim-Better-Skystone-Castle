@@ -1,0 +1,32 @@
+FormKey: 02284D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DawnguardHeavyBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 014757:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -13, -1
+  Second: 21, 12, 30
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Heavy Boots
+Model:
+  File: bsc\uniques\worn\dawnguardboots1m.nif
+  AlternateTextures:
+  - Name: BootsLo 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

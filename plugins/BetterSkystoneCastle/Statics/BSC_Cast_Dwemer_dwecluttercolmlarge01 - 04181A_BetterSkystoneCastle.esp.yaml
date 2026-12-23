@@ -1,0 +1,33 @@
+FormKey: 04181A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dwecluttercolmlarge01
+ObjectBounds:
+  First: -106, -107, 0
+  Second: 106, 105, 559
+Model:
+  File: dungeons\dwemer\clutter\dwecluttercolmlarge01.nif
+  AlternateTextures:
+  - Name: DweClutterColmLarge01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DweClutterColmLarge01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: DweClutterColmLarge01:3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: DweClutterColmLarge01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: DweClutterColmLarge01:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: DweClutterColmLarge01:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: DweClutterColmLarge01:27
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: DweClutterColmLarge01:29
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 04184D:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_mrkblockstatuea01
+ObjectBounds:
+  First: -41, -51, -68
+  Second: 41, 51, 68
+Model:
+  File: architecture\markarth\mrkblockstatuea01.nif
+  AlternateTextures:
+  - Name: MrkBlockStatueA01:51
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

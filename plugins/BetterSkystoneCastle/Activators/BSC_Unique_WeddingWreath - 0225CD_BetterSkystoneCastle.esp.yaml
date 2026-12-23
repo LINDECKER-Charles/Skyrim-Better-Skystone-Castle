@@ -1,0 +1,28 @@
+FormKey: 0225CD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WeddingWreath
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 08895A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -9, -11, 122
+  Second: 8, 10, 132
+Name:
+  TargetLanguage: English
+  Value: Wedding Wreath
+Model:
+  File: bsc\uniques\worn\weddingdresshatf.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

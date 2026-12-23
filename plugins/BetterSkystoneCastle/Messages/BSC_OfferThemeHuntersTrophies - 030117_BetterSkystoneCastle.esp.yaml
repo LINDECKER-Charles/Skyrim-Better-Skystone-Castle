@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersTrophies
 Description:
   TargetLanguage: English
   Value: >-
-    Skulls, maps, arms and armour on the walls, paintings of the wild in their frames, and mammoth skulls at the roots of the ribs of the throne room.
+    Mounted heads in the side chapels of the entrance, at the top of the stairs and in the corridors of the upper floor.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Trophies and hunting scenes
+  Value: Heads of the hunt
 INAM: 0x00000000
 Flags:
 - MessageBox

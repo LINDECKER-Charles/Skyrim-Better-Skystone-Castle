@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor/draugr/draugrhelmetmale_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-14.8, -9.8, 112.6, 15.1, 11.1, 132.8]]
+}

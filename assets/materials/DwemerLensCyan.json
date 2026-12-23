@@ -1,8 +1,0 @@
-{
-  "colour": "pictures/DwemerLensCyan.png",
-  "roughness": 0.25,
-  "glow": "pictures/DwemerLensCyan.png",
-  "fallback": "dungeons/dwemerruins/dwemetalsheet01",
-  "size": 512,
-  "glowStrength": 2
-}

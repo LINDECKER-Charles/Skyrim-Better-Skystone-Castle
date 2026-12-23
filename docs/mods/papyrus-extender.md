@@ -6,10 +6,10 @@
 | Nexus | SSE 22854 - https://www.nexusmods.com/skyrimspecialedition/mods/22854 |
 | Version | 6.5.2 (checked 2026-12-21); `SetShaderType` read in its source at tags 6.5.2 (`81e4c6b`) and 6.5.3 (`14b76e1`), the same code (2026-12-22) |
 | Permissions | ? : the README of the [source repository](https://github.com/powerof3/PapyrusExtenderSSE) says MIT, its LICENSE file is the GPL 3.0 (read on 2026-12-21); Nexus page: ?; [ledger](../nexus/permissions.md) |
-| Role | Optional runtime dependency (with SKSE64 and Address Library): only the glass of the empty places needs it |
-| What we use | Two functions, `PO3_SKSEFunctions.SetShaderType` and `ToggleChildNode`, called by [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc). Nothing of its files is shipped |
-| Patch strategy | Require only. `scripts/Stubs/PO3_SKSEFunctions.psc` declares both; it is written for this repository, imported by the compiler and never compiled itself |
-| Compatibility | Without it, the empty places of the [Collection Hall](collections.md) wear the texture of `BSC_CastStone`, `effects\icespellbacklight.dds`: opaque pale blue, and nothing is hidden; everything else works the same |
+| Role | Optional runtime dependency (with SKSE64 and Address Library): the glass of the empty places, and the surest way to tell what a quest still needs |
+| What we use | `PO3_SKSEFunctions.SetShaderType` and `ToggleChildNode`, called by [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc), and `GetQuestItems` (5.3.0 and later), called by [`BSC_QuestItems`](../../scripts/Source/BSC_QuestItems.psc). Nothing of its files is shipped |
+| Patch strategy | Require only. `scripts/Stubs/PO3_SKSEFunctions.psc` declares them; it is written for this repository, imported by the compiler and never compiled itself |
+| Compatibility | Without it, the empty places of the [Collection Hall](collections.md) wear the texture of `BSC_CastStone`, `effects\icespellbacklight.dds`: opaque pale blue, and nothing is hidden; an item counts as [needed by a quest](../UNIQUE-ITEMS.md#what-a-quest-still-needs) while one of the quests that mark it runs; everything else works the same |
 | Credit text | powerofthree: powerofthree's Papyrus Extender |
 | Status | integrated, not tested in game yet |
 

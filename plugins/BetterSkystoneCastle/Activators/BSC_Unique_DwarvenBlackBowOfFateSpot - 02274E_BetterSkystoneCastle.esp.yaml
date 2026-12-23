@@ -1,0 +1,38 @@
+FormKey: 02274E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_DwarvenBlackBowOfFateSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02C01A:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -16, -57, -3
+  Second: 6, 57, 3
+Name:
+  TargetLanguage: English
+  Value: Dwarven Black Bow of Fate
+Model:
+  File: dlc02\weapons\dwarven\dwarvenbowkarztev01.nif
+  AlternateTextures:
+  - Name: BowMesh:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BowMesh:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: BowMesh:3
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

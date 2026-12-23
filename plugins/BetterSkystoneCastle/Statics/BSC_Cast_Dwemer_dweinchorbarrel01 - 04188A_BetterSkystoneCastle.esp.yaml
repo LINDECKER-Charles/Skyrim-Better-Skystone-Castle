@@ -1,0 +1,15 @@
+FormKey: 04188A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Dwemer_dweinchorbarrel01
+ObjectBounds:
+  First: -50, -43, 0
+  Second: 50, 43, 89
+Model:
+  File: clutter\dwemer\dweinchorbarrel01.nif
+  AlternateTextures:
+  - Name: IchorBarrell:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: IchorBarrell:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

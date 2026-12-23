@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "dlc02/armor/stahlrimheavy/m/boots_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.17},
-    {"mesh": "dlc02/armor/stahlrimheavy/m/gauntlets_1", "at": [0.0, 0.0, 0.0], "without": ["ArmorHand1stperson"], "own": true, "detail": 0.15},
-    {"mesh": "dlc02/armor/stahlrimheavy/m/cuirass_1", "at": [0.0, 0.0, 0.0], "without": ["ArmorHand1stperson"], "own": true, "detail": 0.07},
-    {"mesh": "dlc02/armor/stahlrimheavy/m/helmet", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.17}
-  ]
-}

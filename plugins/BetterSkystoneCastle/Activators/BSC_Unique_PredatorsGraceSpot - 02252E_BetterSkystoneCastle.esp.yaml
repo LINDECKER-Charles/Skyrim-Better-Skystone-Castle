@@ -1,0 +1,32 @@
+FormKey: 02252E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PredatorsGraceSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0A4DCD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -16, -1
+  Second: 13, 16, 32
+Name:
+  TargetLanguage: English
+  Value: Predator's Grace
+Model:
+  File: armor\hide\m\bootslightgnd.nif
+  AlternateTextures:
+  - Name: BootsLightGND:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

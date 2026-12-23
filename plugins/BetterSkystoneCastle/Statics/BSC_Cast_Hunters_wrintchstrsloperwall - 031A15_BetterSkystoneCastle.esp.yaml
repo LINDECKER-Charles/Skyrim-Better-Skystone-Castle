@@ -1,0 +1,18 @@
+FormKey: 031A15:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintchstrsloperwall
+ObjectBounds:
+  First: 7, -128, 0
+  Second: 114, 128, 251
+Model:
+  File: architecture\whiterun\wrinteriors\wrjorvaskr\wrintchstrsloperwall.nif
+  AlternateTextures:
+  - Name: WRIntCHStrSlopeRWall:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntCHStrSlopeRWall:54
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCHStrSlopeRWall:55
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

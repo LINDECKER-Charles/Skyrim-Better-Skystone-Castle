@@ -1,8 +1,0 @@
-FormKey: 0384D8:BetterSkystoneCastle.esp
-EditorID: BSC_Static_Imperial_OliveTub
-ObjectBounds:
-  First: -131, -118, 0
-  Second: 131, 142, 192
-Model:
-  File: BSC\Imperial\OliveTub.nif
-Unused: 0x000000

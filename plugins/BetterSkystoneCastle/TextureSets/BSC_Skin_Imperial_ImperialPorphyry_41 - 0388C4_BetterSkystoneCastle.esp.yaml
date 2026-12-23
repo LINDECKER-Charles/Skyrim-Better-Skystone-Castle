@@ -1,7 +1,0 @@
-FormKey: 0388C4:BetterSkystoneCastle.esp
-EditorID: BSC_Skin_Imperial_ImperialPorphyry_41
-Diffuse: BSC\ImperialPorphyry.dds
-NormalOrGloss: dlc01\dungeons\castle\castlewallstone02_n.dds
-EnvironmentMaskOrSubsurfaceTint: BSC\ImperialPorphyry_m.dds
-Environment: cubemaps\ore_iron_e.dds
-Flags: []

@@ -1,0 +1,32 @@
+FormKey: 022489:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GuildMastersBootsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E35D6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -21, -12, -2
+  Second: 21, 10, 29
+Name:
+  TargetLanguage: English
+  Value: Guild Master's Boots
+Model:
+  File: bsc\uniques\worn\thievesguildbootleader.nif
+  AlternateTextures:
+  - Name: BootsLeader 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

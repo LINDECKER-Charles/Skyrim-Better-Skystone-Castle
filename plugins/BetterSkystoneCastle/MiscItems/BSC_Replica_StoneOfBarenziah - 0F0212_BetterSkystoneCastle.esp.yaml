@@ -1,0 +1,16 @@
+FormKey: 0F0212:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_StoneOfBarenziah
+Version2: 8
+ObjectBounds:
+  First: -6, -4, 0
+  Second: 6, 10, 12
+Name:
+  TargetLanguage: English
+  Value: Replica of a Stone of Barenziah
+Model:
+  File: Clutter\Quest\BarenziahsJewelryBox.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60
+Weight: 0.5

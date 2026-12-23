@@ -1,0 +1,32 @@
+FormKey: 022591:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_PenitusOculatusBracers
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0D3EAB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -33, -7, 59
+  Second: 33, 12, 88
+Name:
+  TargetLanguage: English
+  Value: Penitus Oculatus Bracers
+Model:
+  File: bsc\uniques\worn\imperialgauntletslight.nif
+  AlternateTextures:
+  - Name: GauntletsLight_1 1
+    NewTexture: 0D3EA3:Skyrim.esm
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,13 @@
+FormKey: 0227EF:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueSuit_AncientFalmer
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Value: Ancient Falmer Cuirass
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Arrange

@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeHuntersGroundsShell
 Description:
   TargetLanguage: English
   Value: >-
-    The garden, the guardhouse, the stables and the gatehouse in timber. A bear and a sabre cat watch over the guardhouse, mammoth skulls over the gatehouse.
+    Log walls and posts under the galleries of the training yard, tie beams in the gatehouse, stalls in the stables, and a gallery of timber in the garden, with herbs hung to dry.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Hunting grounds
+  Value: Barns and yards
 INAM: 0x00000000
 Flags:
 - MessageBox

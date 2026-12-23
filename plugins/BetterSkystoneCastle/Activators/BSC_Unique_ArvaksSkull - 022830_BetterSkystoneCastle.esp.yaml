@@ -1,0 +1,28 @@
+FormKey: 022830:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_ArvaksSkull
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 002B29:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -13, -25, -29
+  Second: 13, 25, 29
+Name:
+  TargetLanguage: English
+  Value: Arvak's Skull
+Model:
+  File: dlc01\soulcairn\sc_skeletonhorsehead.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

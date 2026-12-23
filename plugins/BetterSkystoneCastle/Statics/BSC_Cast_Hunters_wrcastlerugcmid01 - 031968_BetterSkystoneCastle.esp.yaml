@@ -1,0 +1,15 @@
+FormKey: 031968:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrcastlerugcmid01
+ObjectBounds:
+  First: -120, -128, 0
+  Second: 120, 128, 2
+Model:
+  File: architecture\whiterun\wrclutter\wrcastlerugcmid01.nif
+  AlternateTextures:
+  - Name: WRCastleRugCMid01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRCastleRugCMid01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

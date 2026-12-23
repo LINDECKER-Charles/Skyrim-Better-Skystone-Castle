@@ -6,7 +6,37 @@ namespace CastleTests;
 /// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
 public partial class SceneryTests
 {
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";
+    /// <summary>People walk under an arch, and not under a table: too low.</summary>
+    [Theory]
+    [InlineData(300, new[] { -120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300, -79, -10, 260, 79, 10, 300 })]
+    [InlineData(100, new[] { -120, -10, 0, 120, 10, 100 })]
+    public void The_feet_of_an_arch_are_measured_apart(float height, int[] expected)
+    {
+        var corners = new[]
+        {
+            Solid.Box(new(-120, -10, 0), new(-80, 10, height)), Solid.Box(new(80, -10, 0), new(120, 10, height)), Solid.Box(new(-120, -10, height - 40), new(120, 10, height)),
+            Solid.Box(new(-120, -10, 0), new(120, 10, 2)), // The sill, which people step over.
+        }.SelectMany(b => b).ToList();
+        Assert.Equal(expected, SolidFile.FeetOf(corners));
+    }
+
+    /// <summary>Some walls of the game come with a piece of floor, on which people walk, or of vault.</summary>
+    [Fact]
+    public void The_floor_and_the_vault_that_come_with_a_wall_take_no_room()
+    {
+        var corners = Solid.Box(new(-100, 0, -2), new(100, 150, 0)).Concat(Solid.Box(new(-100, 140, 0), new(100, 150, 300))).Concat(Solid.Box(new(-100, 20, 300), new(100, 150, 400))).ToList();
+        Assert.Equal([-100, 140, -2, 100, 150, 400, -100, 20, 300, 100, 139, 400], SolidFile.FeetOf(corners));
+    }
+
+    /// <summary>The collision of some blocks of the game is a front and a back, without ends: nobody passes between them.</summary>
+    [Fact]
+    public void Two_faces_of_a_block_are_no_feet()
+    {
+        var corners = Solid.Box(new(-128, -52, 0), new(129, -50, 200)).Concat(Solid.Box(new(-128, 50, 0), new(129, 52, 200))).ToList();
+        Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
+    }
+
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -20,6 +50,8 @@ public partial class SceneryTests
         [Flame] = new(Mount.Free),
         [Banner] = new(Mount.Wall, "-Y", Gap: 24),
         [Bone] = new(Mount.Hung, Up: null),
+        [Pipe] = new(Mount.Span, Up: null),
+        [Coat] = new(Mount.Worn, "-Y"),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -31,6 +63,8 @@ public partial class SceneryTests
         [Flame] = Block(new(-5, -5, 0), new(5, 5, 10)),
         [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
+        [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
+        [Coat] = Block(new(-20, -10, 10), new(20, 10, 110)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
@@ -95,6 +129,26 @@ public partial class SceneryTests
         Assert.Contains("covers wall", new PlacementCheck(room.ToList(), Seen).Problems().Single());
     }
 
+    /// The pieces of a suit lie in one another, and a coat ends above the ground.
+    [Fact]
+    public void A_suit_on_its_stand_is_fine_as_long_as_it_is_upright()
+    {
+        var room = Room().Append(Piece(Coat, new(0, 0, 0))).Append(Piece(Coat, new(0, 0, 0)) with { Id = "another" });
+        Assert.Empty(new PlacementCheck(room.ToList(), Seen).Problems());
+        Assert.Contains("leans", Placement(Coat, new(0, 0, 40), y: 90));
+    }
+
+    /// The rib of a vault is a sheet: nothing is inside it.
+    [Theory]
+    [InlineData(0, "cut: ")]
+    [InlineData(40, null)]
+    public void A_suit_is_not_cut_by_what_stands_around_it(float x, string problem)
+    {
+        var sheet = Fixed(new(x - 0.1f, -100, 0), new(x + 0.1f, 100, 200));
+        var found = new PlacementCheck(Room().Append(sheet).Append(Piece(Coat, new(-5, 0, 0))).ToList(), Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(found); else Assert.Contains(problem, found);
+    }
+
     [Fact]
     public void Nothing_holds_a_flame() => Assert.Null(Placement(Flame, new(0, 0, 150)));
 
@@ -126,6 +180,17 @@ public partial class SceneryTests
         Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, place)).ToList(), Seen).Problems(accepted: accepted));
     }
 
+    [Theory]
+    [InlineData(.3f, true)]
+    [InlineData(2, false)]
+    public void What_replaces_a_floating_piece_may_lie_a_little_higher(float lift, bool isAccepted)
+    {
+        var castle = new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90)) with { IsOurs = false }).ToList(), Seen);
+        var ours = new Vector3(0, 0, 90 + lift);
+        var problems = new PlacementCheck(Room().Append(Piece(Shelf, ours)).ToList(), Seen).Problems(accepted: castle.Accepted(new[] { ours }));
+        Assert.Equal(isAccepted, !problems.Any());
+    }
+
     [Fact]
     public void A_chain_may_end_between_two_blocks_of_a_ceiling()
     {
@@ -135,6 +200,14 @@ public partial class SceneryTests
 
     [Fact]
     public void A_shelf_near_the_door_is_within_reach() => Assert.Empty(Reach(Piece(Shelf, new(0, 200, 0))));
+
+    [Fact]
+    public void A_room_without_a_door_may_only_be_empty()
+    {
+        Assert.Empty(ReachCheck.Problems(Room().ToList(), Room().ToList(), []));
+        var room = Room().Append(Piece(Shelf, new(0, 200, 0))).ToList();
+        Assert.Contains("cannot walk from any of its doors", ReachCheck.Problems(room, room, []).Distinct().Single());
+    }
 
     [Fact]
     public void A_shelf_behind_a_wall_is_out_of_reach()

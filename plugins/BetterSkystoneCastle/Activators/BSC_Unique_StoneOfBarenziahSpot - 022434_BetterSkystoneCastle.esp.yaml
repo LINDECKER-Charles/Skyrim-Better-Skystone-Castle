@@ -1,0 +1,35 @@
+FormKey: 022434:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_StoneOfBarenziahSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A3:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 0223AF:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -5, 0
+  Second: 7, 11, 13
+Name:
+  TargetLanguage: English
+  Value: Stone of Barenziah
+Model:
+  File: clutter\quest\barenziahsjewelrybox.nif
+  AlternateTextures:
+  - Name: Gem:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BarenziahsJewelryBox:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

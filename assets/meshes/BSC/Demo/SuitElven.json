@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/elven/m/boots_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.19},
-    {"mesh": "armor/elven/m/gauntlets_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.08},
-    {"mesh": "armor/elven/m/cuirass_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.08},
-    {"mesh": "armor/elven/m/helmet_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.19}
-  ]
-}

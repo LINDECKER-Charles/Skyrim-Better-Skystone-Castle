@@ -1,0 +1,15 @@
+FormKey: 03198F:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintshield07
+ObjectBounds:
+  First: -17, -52, -52
+  Second: 0, 52, 52
+Model:
+  File: architecture\whiterun\wrclutter\wrintshield07.nif
+  AlternateTextures:
+  - Name: WRIntShield07:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntShield07:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,28 @@
+FormKey: 022579:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_WolfArmor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0CAE15:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -31, -18, 10
+  Second: 30, 15, 132
+Name:
+  TargetLanguage: English
+  Value: Wolf Armor
+Model:
+  File: bsc\uniques\worn\wolfbodym.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

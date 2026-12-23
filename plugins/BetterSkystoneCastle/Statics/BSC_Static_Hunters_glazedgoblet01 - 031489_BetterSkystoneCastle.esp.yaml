@@ -1,0 +1,8 @@
+FormKey: 031489:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Hunters_glazedgoblet01
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 6, 15
+Model:
+  File: clutter\glazedgoblet01.nif
+Unused: 0x000000

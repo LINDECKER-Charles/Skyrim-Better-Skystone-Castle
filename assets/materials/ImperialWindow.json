@@ -1,7 +1,0 @@
-{
-  "colour": "pictures/ImperialWindow.png",
-  "roughness": 0.35,
-  "glow": "pictures/ImperialWindow.png",
-  "fallback": "architecture/solitude/swoodplaster01",
-  "glowStrength": 0.35
-}

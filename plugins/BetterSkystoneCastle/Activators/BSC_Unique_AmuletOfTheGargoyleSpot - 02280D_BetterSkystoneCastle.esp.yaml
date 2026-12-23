@@ -1,0 +1,32 @@
+FormKey: 02280D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AmuletOfTheGargoyleSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_UniqueSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00F4D5:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NeededMessage
+      Object: 0223B0:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 022481:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -12, -2
+  Second: 8, 12, 2
+Name:
+  TargetLanguage: English
+  Value: Amulet of The Gargoyle
+Model:
+  File: dlc01\armor\amuletsandrings\vampireamulet03_gnd.nif
+  AlternateTextures:
+  - Name: VampireAmulet03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

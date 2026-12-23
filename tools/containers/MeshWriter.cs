@@ -1,5 +1,5 @@
 using System.Numerics;
-using CastleContainers.Charts;
+using CastleContainers.Lights;
 using CastleScenery;
 using nifly;
 using Vector3 = System.Numerics.Vector3;
@@ -45,7 +45,7 @@ sealed partial class MeshWriter
             var (x, y, z) = ramp.Axes;
             AddCollision(nif, new() { translation = Of(ramp.Centre), rotation = new Matrix3(x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z) }, ramp.Size, assembly.Material);
         }
-        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail)))
+        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, Box: string.Join(";", p.Part.Within ?? []))))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
             var outline = sameModel.Key.Detail < 1 ? new Outline() : null;
@@ -54,7 +54,12 @@ sealed partial class MeshWriter
                 string shapeName = shape.name?.get() ?? "";
                 var places = sameModel.Where(p => Assembly.Keeps(p.Part, shapeName)).Select(p => p.Place).ToList();
                 if (places.Count == 0) continue;
-                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline);
+                if (sameModel.Key.Mannequin && IsSkin(source, shape))
+                {
+                    foreach (var place in places) AddWood(nif, source, shape, place);
+                    continue;
+                }
+                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline, sameModel.First().Part.Within);
                 if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
             outline?.Check(sameModel.Key.File, sameModel.Key.Detail);
@@ -70,9 +75,9 @@ sealed partial class MeshWriter
     /// <summary>Writes a model made of light. Its textures are those of the base game, or built along with it.</summary>
     public void Write(string name, LightModel model, string file)
     {
-        var boxes = model.Boxes ?? [];
-        using var nif = Started(name, boxes.Count > 0);
-        foreach (var (low, high) in boxes) AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, Material.Stone, model.StopsPeople ? Static : NonCollidable);
+        using var nif = Started(name, true);
+        var (low, high) = model.Box;
+        AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, Material.Stone, NonCollidable);
         foreach (var light in model.Shapes) AddLight(nif, light);
         Save(nif, file);
     }
@@ -113,15 +118,15 @@ sealed partial class MeshWriter
         }
     }
 
-    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline)
+    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within)
     {
         if (shape.GetBlockName() != "BSTriShape") throw new InvalidOperationException($"{shape.name.get()} is a {shape.GetBlockName()}, that changes with the character who wears it: use the model of the item on the ground");
         int each = Math.Max(1, MostOfEach / (int)Math.Max(shape.GetNumVertices(), shape.GetNumTriangles()));
-        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail, outline)).ToList();
+        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail, outline, within)).Where(s => s != null).ToList();
     }
 
     /// One shape that holds the model at each of its places.
-    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline)
+    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within)
     {
         var inModel = MeshReader.Place(source, shape);
         var (corners, normals, uvs) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape));
@@ -136,6 +141,8 @@ sealed partial class MeshWriter
             left = Simplifier.Reduce(points, whole, detail);
             outline.Add(points, whole, left);
         }
+        if (within != null) left = Cut(inModel, ref corners, ref normals, ref uvs, ref colours, left, within);
+        if (left.Length == 0) return null;
         var kept = detail < 1 ? left.Distinct().Order().ToArray() : Enumerable.Range(0, corners.Count).ToArray();
         var number = kept.Select((point, i) => (point, i)).ToDictionary(k => k.point, k => k.i);
 
@@ -176,26 +183,78 @@ sealed partial class MeshWriter
         return copy;
     }
 
+    const string Wood = @"textures\actors\character\manekin\";
+
+    static bool IsSkin(NifFile source, NiShape shape) => shape.GetBlockName() == "BSDynamicTriShape" || source.GetNormalsForShape(shape) is not { Count: > 0 };
+
+    /// <summary>The body of a suit in the wood of a mannequin of the game, whose pictures fit every body and hand. Its grain is the one of the head: the other maps hold
+    /// their own directions too.</summary>
+    void AddWood(NifFile nif, NifFile source, NiShape shape, Matrix4x4 place)
+    {
+        var inModel = MeshReader.Place(source, shape);
+        var faces = new vectorTriangle();
+        shape.GetTriangles(faces);
+        var corners = source.GetVertsForShape(shape).Select(p => inModel.ApplyTransform(p)).Select(p => Vector3.Transform(new Vector3(p.x, p.y, p.z), place)).ToArray();
+        var model = Model.Checked(corners, new Vector3[corners.Length], source.GetUvsForShape(shape).Select(t => new System.Numerics.Vector2(t.u, t.v)).ToArray(), faces.SelectMany(f => new int[] { f.p1, f.p2, f.p3 }).ToArray());
+        var made = AddModel(nif, model);
+        made.name = new NiStringRef($"{shape.name.get()} {nif.GetShapes().Count - 1}");
+        string skin = Path.GetFileNameWithoutExtension(source.GetTexturePathByIndex(shape, 0));
+        string picture = skin.Contains("head", StringComparison.OrdinalIgnoreCase) ? "ManakinMaleHead" : skin.Contains("hand", StringComparison.OrdinalIgnoreCase) ? "ManakinHandM" : "ManakinBodyM";
+        LightPlainly(nif, made, doubleSided: false);
+        nif.SetTextureSlot(made, Texture(Wood + picture + ".dds"), 0);
+        nif.SetTextureSlot(made, Texture(Wood + "ManakinMaleHead_n.dds"), 1);
+    }
+
+    /// <summary>The faces of a shape that lie in a box of its model, cut along it. Every face gets corners of its own.</summary>
+    /// <param name="inModel">Takes the shape to its place in the model, where the box is.</param>
+    /// <returns>Three numbers of corners for each face.</returns>
+    static int[] Cut(MatTransform inModel, ref vectorVector3 corners, ref vectorVector3 normals, ref vectorVector2 uvs, ref vectorColor4 colours, int[] faces, float[] box)
+    {
+        var (points, directions, places, tints) = (corners, normals, uvs, colours);
+        Vector3 Numbers(nifly.Vector3 v) => new(v.x, v.y, v.z);
+        var whole = faces.Select(i => new Corner(Numbers(inModel.ApplyTransform(points[i])), Numbers(directions[i]), places.Count > 0 ? new(places[i].u, places[i].v) : default,
+            tints != null ? new(tints[i].r, tints[i].g, tints[i].b, tints[i].a) : default)).ToList();
+        var kept = Clipper.Inside(whole, box);
+        var back = inModel.InverseTransform();
+        (corners, normals, uvs) = (new(), new(), new());
+        var kinds = new vectorColor4();
+        foreach (var corner in kept)
+        {
+            corners.Add(back.ApplyTransform(Of(corner.At)));
+            normals.Add(Of(corner.Normal));
+            if (places.Count > 0) uvs.Add(new nifly.Vector2(corner.Uv.X, corner.Uv.Y));
+            kinds.Add(new Color4(corner.Colour.X, corner.Colour.Y, corner.Colour.Z, corner.Colour.W));
+        }
+        if (tints != null) colours = kinds;
+        return Enumerable.Range(0, kept.Count).ToArray();
+    }
+
     /// <summary>A face lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.</summary>
     /// <param name="flat">Gives its textures to all the faces: they make one shape.</param>
     void AddFlat(NifFile nif, Flat flat, IReadOnlyList<Surface> faces)
     {
         var shape = AddSurface(nif, "Flat", faces);
+        var shader = LightPlainly(nif, shape, flat.DoubleSided);
+        nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
+        nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
+        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
+        nif.CalcTangentsForShape(shape);
+    }
+
+    static BSLightingShaderProperty LightPlainly(NifFile nif, NiShape shape, bool doubleSided)
+    {
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
         shader.SetShaderType(PlainShader);
         shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
-        shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);
+        shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (doubleSided ? DoubleSided : 0u);
         shader.emissiveColor = new nifly.Vector3(0, 0, 0);
         shader.emissiveMultiple = 1;
         shader.alpha = 1;
         shader.glossiness = 80;
         shader.specularColor = new nifly.Vector3(1, 1, 1);
         shader.specularStrength = 1;
-        nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
-        nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
-        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
-        nif.CalcTangentsForShape(shape);
+        return shader;
     }
 
     /// <summary>The flags of the wayshrine water of the game. The light of its own is black, and multiplied by zero: a shape
@@ -235,9 +294,8 @@ sealed partial class MeshWriter
         shape.SetVertexColors(true);
         nif.SetColorsForShape(shape, colours);
         shape.UpdateBounds();
-        SetEffect(nif, shape, light.Texture, VertexColours | (light.IsAdded ? 0u : ZBufferWrite) | (light.HasTwoSides ? DoubleSided : 0u), light.Brightness);
+        SetEffect(nif, shape, light.Texture, VertexColours | (light.IsAdded ? DoubleSided : ZBufferWrite), light.Brightness);
         if (light.IsAdded) SetAlpha(nif, shape, Added, 0);
-        else if (light.Cutout > 0) SetAlpha(nif, shape, AlphaTestGreater, light.Cutout);
     }
 
     /// <summary>The effect shader of the glows and spells: it does not look at the lights of the room.</summary>

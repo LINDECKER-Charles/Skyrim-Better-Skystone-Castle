@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "dlc02/armor/chitinlight/m/gauntlets_1", "at": [0, 0, 0], "own": true}
+  ],
+  "collision": [[-34.1, -9.9, 59.3, -19.5, 11.2, 91.1], [19.5, -9.9, 59.3, 34.1, 11.2, 91.1]]
+}

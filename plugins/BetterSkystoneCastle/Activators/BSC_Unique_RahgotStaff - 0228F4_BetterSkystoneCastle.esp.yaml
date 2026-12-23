@@ -1,0 +1,28 @@
+FormKey: 0228F4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RahgotStaff
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 07E5BB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -7, -70, -3
+  Second: 7, 65, 3
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Staff (Rahgot)
+Model:
+  File: weapons\dragonpriest\dragonprieststaff3rd.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

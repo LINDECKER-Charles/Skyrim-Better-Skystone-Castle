@@ -1,0 +1,28 @@
+FormKey: 022490:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_GuildMastersHood
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0E35D9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -8, -11, 110
+  Second: 9, 12, 134
+Name:
+  TargetLanguage: English
+  Value: Guild Master's Hood
+Model:
+  File: bsc\uniques\worn\thievesguildhoodleader.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,16 @@
+FormKey: 0F021B:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_TorcOfLabyrinthian
+Version2: 8
+ObjectBounds:
+  First: -8, -9, -12
+  Second: 8, 9, 12
+Name:
+  TargetLanguage: English
+  Value: Replica of the Torc of Labyrinthian
+Model:
+  File: Dungeons\Nordic\Exterior\Animated\NorLabyrinthianDoor\NorLabyrinthianDoorKnocker01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 10
+Weight: 1

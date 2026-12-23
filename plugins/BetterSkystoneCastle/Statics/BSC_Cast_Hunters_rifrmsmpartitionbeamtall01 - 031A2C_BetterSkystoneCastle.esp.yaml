@@ -1,0 +1,12 @@
+FormKey: 031A2C:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_rifrmsmpartitionbeamtall01
+ObjectBounds:
+  First: -23, -23, -4
+  Second: 23, 23, 438
+Model:
+  File: architecture\riften\interior\smallroomsingle\rifrmsmpartitionbeamtall01.nif
+  AlternateTextures:
+  - Name: RifRmSmPartitionBeamTall01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

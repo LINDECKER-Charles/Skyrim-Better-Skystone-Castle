@@ -1,0 +1,28 @@
+FormKey: 022731:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_AurielsShield
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00284D:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 02271B:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -25, -38, -11
+  Second: 25, 28, 3
+Name:
+  TargetLanguage: English
+  Value: Auriel's Shield
+Model:
+  File: dlc01\armor\auriel\aurielsshield.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

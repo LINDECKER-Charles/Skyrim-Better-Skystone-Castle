@@ -1,4 +1,4 @@
-using CastleContainers.Charts;
+using CastleContainers.Lights;
 using CastleScenery;
 
 namespace CastleContainers;
@@ -45,8 +45,7 @@ static class ContainersProgram
                 }
                 Console.WriteLine($"built {built}");
             });
-        foreach (var chart in Outputs.Charts(assets))
-            progress.Try(chart, () => ChartFiles.Write(Chart.Load(chart), Land.Read(game), meshes, writer, data, built => Console.WriteLine($"built {built}")));
+        progress.Try(Path.Combine(assets, "WayBack"), () => WayBack.Write(writer, data, built => Console.WriteLine($"built {built}")));
         store.Clean();
         return progress.Finish() ? 0 : 1;
     }
@@ -92,8 +91,6 @@ static class Outputs
 
     /// <summary>materials/X.json gives textures\BSC\X.dds, and _n, _m, _g, _i as the material needs them.</summary>
     public static IEnumerable<string> Materials(string assets) => Recipes(Path.Combine(assets, "materials"), SearchOption.TopDirectoryOnly);
-    /// <summary>Charts: each one becomes the many files that <see cref="ChartFiles.Of"/> lists.</summary>
-    public static IEnumerable<string> Charts(string assets) => Recipes(Path.Combine(assets, "charts"), SearchOption.TopDirectoryOnly);
 
     public static bool IsTexture(string built) => built.EndsWith(".dds", StringComparison.OrdinalIgnoreCase);
 

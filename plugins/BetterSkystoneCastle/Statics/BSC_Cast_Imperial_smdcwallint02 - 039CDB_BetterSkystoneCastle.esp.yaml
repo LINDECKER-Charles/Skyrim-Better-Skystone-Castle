@@ -1,0 +1,18 @@
+FormKey: 039CDB:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_smdcwallint02
+ObjectBounds:
+  First: -113, 111, -1
+  Second: 113, 126, 256
+Model:
+  File: architecture\solitude\interiors\smdcwallint02.nif
+  AlternateTextures:
+  - Name: SMdCWallInt02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SMdCWallInt02:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SMdCWallInt02:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

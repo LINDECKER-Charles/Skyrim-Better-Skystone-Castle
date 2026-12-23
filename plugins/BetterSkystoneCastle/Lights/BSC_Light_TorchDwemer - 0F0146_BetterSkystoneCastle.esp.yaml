@@ -8,7 +8,7 @@ ObjectBounds:
   Second: 38, 40, 48
 Time: -1
 Radius: 256
-Color: '#00FFB05C'
+Color: '#00DEA75C'
 Flags:
 - Dynamic
 - Pulse
@@ -18,4 +18,4 @@ NearClip: 17.4332
 FlickerPeriod: 0.16666667
 FlickerIntensityAmplitude: 0.6
 FlickerMovementAmplitude: 1
-FadeValue: 1.4
+FadeValue: 1.5

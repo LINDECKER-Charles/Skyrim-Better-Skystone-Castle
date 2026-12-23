@@ -1,8 +1,0 @@
-{
-  "turned": [
-    {"profile": [[11.8, -5], [16.3, -5], [16.3, 5], [11.8, 5]], "skin": "IronDark", "sides": 24, "solid": false},
-    {"profile": [[0, 0], [3.5, 0], [3.5, 24], [0, 24]], "skin": "IronDark", "sides": 12, "at": [0, 15, 0], "turn": [-90, 0, 0], "solid": false},
-    {"profile": [[0, 0], [15, 0], [15, 2], [12, 4], [0, 4]], "skin": "IronDark", "sides": 20, "at": [0, 40, 0], "turn": [90, 0, 0], "solid": false}
-  ],
-  "material": "Metal"
-}

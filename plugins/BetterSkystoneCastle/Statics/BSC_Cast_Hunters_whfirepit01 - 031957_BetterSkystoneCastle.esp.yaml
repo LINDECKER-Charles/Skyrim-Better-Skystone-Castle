@@ -1,0 +1,12 @@
+FormKey: 031957:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_whfirepit01
+ObjectBounds:
+  First: -53, -61, -22
+  Second: 52, 61, 8
+Model:
+  File: architecture\windhelm\whfirepit01.nif
+  AlternateTextures:
+  - Name: Whfirepit01:4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

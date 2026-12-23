@@ -3,13 +3,13 @@ EditorID: BSC_OfferThemeImperialWingRunners
 Description:
   TargetLanguage: English
   Value: >-
-    Crimson and gold carpets in the Collection Hall, red runners in every other room.
+    Woven rugs by the tables and the beds, and a pale pelt over each bed of the dormitory.
 
 
     Price: %.0f gold.
 Name:
   TargetLanguage: English
-  Value: Crimson runners of the wings
+  Value: Rugs and pelts of the wings
 INAM: 0x00000000
 Flags:
 - MessageBox

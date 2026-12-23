@@ -1,0 +1,28 @@
+FormKey: 02294C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_RingOfNamira
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02C37B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -2, -2, -1
+  Second: 2, 2, 1
+Name:
+  TargetLanguage: English
+  Value: Ring of Namira
+Model:
+  File: armor\amuletsandrings\ringofnamirago.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

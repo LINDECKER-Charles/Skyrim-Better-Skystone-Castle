@@ -1,0 +1,28 @@
+FormKey: 0224B8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_BalbusFork
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 1058AA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptBoolProperty
+      Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+ObjectBounds:
+  First: -3, -10, -1
+  Second: 3, 25, 1
+Name:
+  TargetLanguage: English
+  Value: Balbus's Fork
+Model:
+  File: bsc\uniques\arms\diningsetbasicfork01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

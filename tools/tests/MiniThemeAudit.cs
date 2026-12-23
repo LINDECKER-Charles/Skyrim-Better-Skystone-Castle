@@ -23,7 +23,10 @@ sealed class MiniThemeAudit
     const int Persistent = 0x400, Disabled = 0x800;
 
     /// <summary>Two themes of two elements, nothing pending.</summary>
-    public static readonly ThemeRules Rules = new(2, 2, new Dictionary<string, string>());
+    public static readonly ThemeRules Rules = new(2, 2, new Dictionary<string, string>()) { Delivered = [], Retired = new Dictionary<ModKey, IReadOnlySet<uint>>() };
+
+    /// <summary>What older saves may hold as hidden: nothing, until a test adds walls.</summary>
+    public List<Delivered.Group> Delivered { get; } = [];
 
     /// <summary>The throne room and the axis of its nave, as <c>zones.json</c> cuts <c>00Skystone</c>.</summary>
     public static readonly P3Float Throne = new(2000, 800, 0), Nave = new(2000, 1750, 400);
@@ -87,8 +90,9 @@ sealed class MiniThemeAudit
     public PlacedObject Shells { get; }
     public FormList ShellMarkers { get; }
     public FormList ShellWitnesses { get; }
-    public FormList ShellZones { get; }
-    public FormList ShellsOutside { get; }
+    public FormList Spares { get; }
+    public FormList SpareWitnesses { get; }
+    public FormList WaysOut { get; }
 
     /// <summary>What turns the piles of the showroom to glass: its controller, the lists of its markers, and the sign of a trial.</summary>
     public PlacedObject Glazier { get; }
@@ -217,11 +221,10 @@ sealed class MiniThemeAudit
         Shells = Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new FormKey(Main.ModKey, ShellWriter.ReferenceId), "BSC_ThemeShellsRef");
         ShellMarkers = MainList("BSC_ShellMarkers");
         ShellWitnesses = MainList("BSC_ShellWitnesses");
-        ShellZones = MainList("BSC_ShellZones");
-        ShellsOutside = MainList("BSC_ShellsOutside");
-        Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey),
-            Scripts.Of("Zones", ShellZones.FormKey), Scripts.Of("Outside", ShellsOutside.FormKey), Scripts.Of("World", Exterior.WorldKey),
-            Scripts.Of("WhenAway", Castle.Builder.Global("glob:ShellWhenAway", "BSC_ShellWhenAway")));
+        Spares = MainList("BSC_Spares", ShellWriter.SparesId);
+        SpareWitnesses = MainList("BSC_SpareWitnesses", ShellWriter.SpareWitnessesId);
+        WaysOut = MainList("BSC_WaysOut", ShellWriter.WaysOutId);
+        Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey));
         // By its real writer, with a room that a theme fills with fog.
         new AirWriter(Castle.Builder, _ => keepOverride, new ISkyrimModGetter[] { Castle.Plugins[0], Castle.Plugins[1] }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (Castle.Hall, MiniCastle.Here))
             .Write([new("00Skystone", "Imperial", Court.Reference.FormKey, new(100, 5000, [90, 80, 70]), null)], new FormKey(Main.ModKey, AirWriter.QuestId));
@@ -243,31 +246,54 @@ sealed class MiniThemeAudit
     public PlacedObject CourtAir => Castle.Placed("BSC_Air_00Skystone_Imperial");
     public FormList KeepAirs => Main.FormLists.Single(l => l.EditorID == "BSC_Airs_00Skystone");
 
-    /// <summary>The floor of the throne room, that <see cref="HallRug"/> dresses again once <see cref="DressFloor"/> is called.</summary>
-    public sealed record Floor(PlacedObject Original, PlacedObject Twin, PlacedObject Marker, PlacedObject Copy, PlacedObject CopyMarker);
+    /// <summary>A wall that a delivered theme hid, and what brings it back.</summary>
+    /// <param name="Marker">Of the castle's own walls.</param>
+    /// <param name="Witness">What tells that they stand: the wall itself when it is persistent.</param>
+    /// <param name="Told">The witnesses of the castle's own walls, then those of the spare ones.</param>
+    public sealed record Wall(PlacedObject Original, PlacedObject Marker, PlacedObject Witness, PlacedObject Spare, PlacedObject SpareMarker, FormList Told, FormList SpareTold);
 
-    /// <summary>Adds the walls of a zone: two floors of Lazz's, their marker, and what an element shows instead.</summary>
-    public Floor DressFloor()
+    /// <summary>Adds the floor of the throne room.</summary>
+    public Wall AddFloor() => AddWall("ThroneRoom", LazzStatic(0x000A53, "Architecture\\Floor01.nif"), Throne, keepOverride, keepOverride, 0);
+
+    /// <summary>Adds the outside, one wall in each of its two zones: <c>Skyline</c>, a tower that is drawn from afar, then <c>Courtyard</c>.</summary>
+    public (Wall Tower, Wall Court) AddOutside()
     {
-        var stone = LazzStatic(0x000A53, "Architecture\\Floor01.nif");
-        var wood = new Static(ThemeId("Hunters", "stat:shell:Wood:000A53"), Release) { EditorID = "BSC_Wall_Hunters_Wood_Floor01", Model = new Model { File = "architecture\\floor01.nif" } };
-        Main.Statics.Add(wood);
-        var marker = FixtureMarker(CastleDecor.FixturePart.Shell, "ThroneRoom");
-        var original = Lazz(stone, Throne, marker);
-        var twin = Put(keepOverride, new FormKey(Main.ModKey, nextMain++), stone, Throne, persistent: true);
-        twin.EnableParent = PluginBuilder.Follow(marker.FormKey);
-        var copyMarker = Put(Castle.Hall, ThemeId("Hunters", "marker:Shell:ThroneRoom"), PluginBuilder.Marker, MiniCastle.Here, "BSC_ThemeShell_Hunters_ThroneRoom", persistent: true, disabled: true);
-        var copy = Put(keepOverride, ThemeId("Hunters", $"reshell:HallRug:{original.FormKey}"), wood.FormKey, Throne, persistent: true);
-        copy.EnableParent = PluginBuilder.Follow(copyMarker.FormKey);
-        foreach (var (list, item) in new[] { (HallRug.Carries, copyMarker), (HallRug.Replaces, marker), (Markers, marker), (Markers, copyMarker), (Fixtures, marker), (StartsOn, marker), (ShellMarkers, marker), (ShellMarkers, copyMarker), (ShellZones, marker), (ShellZones, marker) })
-            list.Items.Add(item.FormKey.ToLink<ISkyrimMajorRecordGetter>());
-        foreach (var (name, witness) in new[] { ("Bare", twin), ("Hunters", copy) })
+        var world = new Worldspace(Exterior.WorldKey, Release) { EditorID = Exterior.World, TopCell = new Cell(Exterior.PersistentCell, Release) };
+        var grid = Exterior.GridOf(MiniWorld.Court);
+        var court = new Cell(Exterior.CastleCells[grid], Release) { Grid = new CellGrid { Point = grid } };
+        var sub = new WorldspaceSubBlock { GroupType = GroupTypeEnum.ExteriorCellSubBlock };
+        sub.Items.Add(court);
+        var block = new WorldspaceBlock { GroupType = GroupTypeEnum.ExteriorCellBlock };
+        block.Items.Add(sub);
+        world.SubCells.Add(block);
+        Main.Worldspaces.Add(world);
+        var stone = LazzStatic(0x000A54, "Architecture\\Tower01.nif");
+        return (AddWall("Skyline", stone, MiniWorld.Roof, world.TopCell, world.TopCell, Persistent | Exterior.FullLod), AddWall("Courtyard", stone, MiniWorld.Court, court, world.TopCell, 0));
+    }
+
+    Wall AddWall(string zone, FormKey piece, P3Float at, Cell home, Cell persistent, int flags)
+    {
+        var marker = FixtureMarker(CastleDecor.FixturePart.Shell, zone);
+        var original = Put(home, new FormKey(lazz.ModKey, nextLazz++), piece, at, persistent: flags != 0);
+        original.MajorRecordFlagsRaw = flags;
+        original.EnableParent = PluginBuilder.Follow(marker.FormKey);
+        var witness = original;
+        if (flags == 0)
         {
-            var one = MainList("BSC_ShellWitnesses_" + name);
-            Fill(one, witness.FormKey);
-            ShellWitnesses.Items.Add(one.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+            witness = Put(persistent, new FormKey(Main.ModKey, nextMain++), piece, at, persistent: true);
+            witness.EnableParent = PluginBuilder.Follow(marker.FormKey);
         }
-        return new(original, twin, marker, copy, copyMarker);
+        var spareMarker = Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, "marker:Spare:" + zone, ShellWriter.SparePrefix + zone);
+        var spare = Put(persistent, new FormKey(Main.ModKey, nextMain++), piece, at, persistent: true);
+        spare.MajorRecordFlagsRaw |= flags;
+        spare.EnableParent = PluginBuilder.Follow(spareMarker.FormKey);
+        var (told, spareTold) = (MainList("BSC_ShellWitnesses_" + zone), MainList("BSC_SpareWitnesses_" + zone));
+        Fill(told, witness.FormKey);
+        Fill(spareTold, spare.FormKey);
+        foreach (var (list, item) in new[] { (ShellMarkers, marker.FormKey), (Spares, spareMarker.FormKey), (ShellWitnesses, told.FormKey), (SpareWitnesses, spareTold.FormKey) })
+            list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
+        Delivered.Add(new(marker.EditorID, marker.FormKey.ID, [original.FormKey]));
+        return new(original, marker, witness, spare, spareMarker, told, spareTold);
     }
 
     /// <summary>Something of the bare throne room that <see cref="HallRug"/> hides, and its marker.</summary>
@@ -281,63 +307,15 @@ sealed class MiniThemeAudit
         return (keepOverride.Temporary.OfType<PlacedObject>().Single(p => p.FormKey == key), marker);
     }
 
-    /// <summary>The walls of a zone outside, that <see cref="HallRug"/> dresses again: a tower that is drawn from afar or a wall of the courtyard.</summary>
-    /// <param name="Told">The witnesses of the castle's own walls, then those of the copies.</param>
-    public sealed record Outside(PlacedObject Wall, PlacedObject Marker, PlacedObject Copy, PlacedObject CopyMarker, FormList Told, FormList CopyTold);
-
-    /// <summary>Adds the outside, one wall in each of its two zones: <c>Skyline</c>, then <c>Courtyard</c>.</summary>
-    public (Outside Tower, Outside Court) DressOutside()
-    {
-        var world = new Worldspace(Exterior.WorldKey, Release) { EditorID = Exterior.World, TopCell = new Cell(Exterior.PersistentCell, Release) };
-        var grid = Exterior.GridOf(MiniWorld.Court);
-        var court = new Cell(Exterior.CastleCells[grid], Release) { Grid = new CellGrid { Point = grid } };
-        var sub = new WorldspaceSubBlock { GroupType = GroupTypeEnum.ExteriorCellSubBlock };
-        sub.Items.Add(court);
-        var block = new WorldspaceBlock { GroupType = GroupTypeEnum.ExteriorCellBlock };
-        block.Items.Add(sub);
-        world.SubCells.Add(block);
-        Main.Worldspaces.Add(world);
-        var stone = LazzStatic(0x000A54, "Architecture\\Tower01.nif");
-        var slate = new Static(ThemeId("Hunters", "stat:shell:Slate:000A54"), Release) { EditorID = "BSC_Wall_Hunters_Slate_Tower01", Model = new Model { File = "architecture\\tower01.nif" }, ObjectBounds = PluginBuilder.Bounds(-100, -100, 0, 100, 100, 400) };
-        Main.Statics.Add(slate);
-        return (Dress("Skyline", MiniWorld.Roof, Persistent | Exterior.FullLod), Dress("Courtyard", MiniWorld.Court, 0));
-
-        Outside Dress(string zone, P3Float at, int flags)
-        {
-            var marker = FixtureMarker(CastleDecor.FixturePart.Shell, zone);
-            var home = flags == 0 ? court : world.TopCell;
-            var wall = Put(home, new FormKey(lazz.ModKey, nextLazz++), stone, at, persistent: flags != 0);
-            wall.MajorRecordFlagsRaw = flags;
-            wall.EnableParent = PluginBuilder.Follow(marker.FormKey);
-            var told = wall;
-            if (flags == 0)
-            {
-                told = Put(world.TopCell, new FormKey(Main.ModKey, nextMain++), stone, at, persistent: true);
-                told.EnableParent = PluginBuilder.Follow(marker.FormKey);
-            }
-            var copyMarker = Put(world.TopCell, ThemeId("Hunters", "marker:Shell:" + zone), PluginBuilder.Marker, at, "BSC_ThemeShell_Hunters_" + zone, persistent: true, disabled: true);
-            var copy = Put(world.TopCell, ThemeId("Hunters", $"reshell:HallRug:{wall.FormKey}"), slate.FormKey, at, persistent: true);
-            copy.MajorRecordFlagsRaw |= flags;
-            copy.EnableParent = PluginBuilder.Follow(copyMarker.FormKey);
-            foreach (var (list, item) in new[] { (HallRug.Carries, copyMarker), (HallRug.Replaces, marker), (Markers, marker), (Markers, copyMarker), (Fixtures, marker), (StartsOn, marker), (ShellMarkers, marker), (ShellMarkers, copyMarker), (ShellZones, marker), (ShellZones, marker), (ShellsOutside, marker) })
-                list.Items.Add(item.FormKey.ToLink<ISkyrimMajorRecordGetter>());
-            var lists = new[] { told, copy }.Select((witness, i) =>
-            {
-                var one = MainList($"BSC_ShellWitnesses_{zone}_{i}");
-                Fill(one, witness.FormKey);
-                ShellWitnesses.Items.Add(one.FormKey.ToLink<ISkyrimMajorRecordGetter>());
-                return one;
-            }).ToArray();
-            return new(wall, marker, copy, copyMarker, lists[0], lists[1]);
-        }
-    }
-
     const uint ControllerId = CastleWorks.Themes.ControllerId;
 
     /// <summary>What the audit finds, with the rules of two themes of two elements.</summary>
     public IReadOnlyList<string> Problems(string scripts = null) => Run(scripts).Problems;
 
-    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules);
+    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules with { Delivered = Delivered }, losses: Losses);
+
+    /// <summary>What the quests of this small game take back: nothing, unless a test says so.</summary>
+    public IReadOnlyList<ReplicaChecks.Loss> Losses { get; set; } = [];
 
     /// <param name="withKeys">False for the audit without the FormID files.</param>
     public PluginSet Set(string scripts = null, bool withKeys = true) =>
@@ -442,9 +420,9 @@ sealed class MiniThemeAudit
     PlacedObject FixtureMarker(CastleDecor.FixturePart part, string zone, FormKey piece = default) =>
         Castle.Builder.PlaceHidden(Castle.Hall, MiniCastle.Here, new CastleDecor.Fixture(part, zone, piece).Key, new CastleDecor.Fixture(part, zone, piece).EditorId);
 
-    FormList MainList(string editorId)
+    FormList MainList(string editorId, uint? id = null)
     {
-        var list = new FormList(new FormKey(Main.ModKey, nextMain++), Release) { EditorID = editorId };
+        var list = new FormList(new FormKey(Main.ModKey, id ?? nextMain++), Release) { EditorID = editorId };
         Main.FormLists.Add(list);
         return list;
     }
