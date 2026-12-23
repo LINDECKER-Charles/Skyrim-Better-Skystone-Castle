@@ -326,6 +326,13 @@ public class ClearanceTests
         if (reported) Assert.Contains("stands where the people of the castle walk", Assert.Single(problems)); else Assert.Empty(problems);
     }
 
+    /// <summary>The works lay no box under what only brushes the edge of the floor.</summary>
+    [Theory]
+    [InlineData(-16, false)] // 4 units over the edge.
+    [InlineData(-10, true)] // 10 units.
+    public void A_piece_that_brushes_the_edge_of_the_floor_is_in_nobodys_way(float x, bool reported) =>
+        Assert.Equal(reported ? 1 : 0, Run(Block("000010", new(x, 200, 0), 200)).Problems.Count);
+
     /// <summary>Its feet stand on both sides of the floor.</summary>
     [Theory]
     [InlineData(130, 1)]
