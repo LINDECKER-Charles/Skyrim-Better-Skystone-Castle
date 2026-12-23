@@ -371,7 +371,7 @@ public class OlderSaveTests
                 case (Papyrus.Library { Name: "BSC_DecorThemes" }, "Get"): return Controller;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return PluginName;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
-                case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" or "BSC_Uniques" or "BSC_ArmoryMove" }, "Get"): return null;
+                case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" or "BSC_Uniques" or "BSC_ArmoryMove" or "BSC_Library" }, "Get"): return null;
                 case (Papyrus.Library { Name: "BSC_Showroom" }, "Loaded"): return null; // Of glass alone.
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return byNumber[(int)arguments[0]];
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;

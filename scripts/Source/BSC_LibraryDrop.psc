@@ -23,9 +23,15 @@ Function Resume()
 	EndIf
 	BlockActivation(False)
 	GoToState("Ready")
-	If GetNumItems() > 0
+	If GetNumItems() > 0 || UI.IsMenuOpen("ContainerMenu")
 		Sort(Library)
 	EndIf
+EndFunction
+
+Function WaitUntilClosed()
+	While UI.IsMenuOpen("ContainerMenu")
+		Utility.Wait(0.5)
+	EndWhile
 EndFunction
 
 Auto State Ready
@@ -36,9 +42,7 @@ Auto State Ready
 		GoToState("Sorting")
 		; Wait does not elapse while a menu pauses the game. The loop covers mods that keep the game running in menus.
 		Utility.Wait(0.5)
-		While UI.IsMenuOpen("ContainerMenu")
-			Utility.Wait(0.5)
-		EndWhile
+		WaitUntilClosed()
 		Sort(BSC_Library.Get())
 		GoToState("Ready")
 	EndEvent
@@ -51,6 +55,8 @@ EndState
 
 Function Sort(BSC_Library akLibrary)
 	BlockActivation(True)
+	; Someone may still have it open, after a load for instance.
+	WaitUntilClosed()
 	; The register may be at work, for a minute at most.
 	Int Tries = 60
 	While Tries > 0 && GetNumItems() > 0

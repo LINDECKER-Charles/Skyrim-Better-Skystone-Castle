@@ -42,16 +42,18 @@ public class LibraryScriptTests
     [Fact]
     public void A_full_bag_of_books_costs_one_call_a_book()
     {
-        var (few, many) = (CallsFor(20), CallsFor(300));
-        Assert.InRange(few.Sorting - 20, 1, 200);
-        Assert.InRange(many.Sorting - few.Sorting, 280, 285);
+        var (few, many, alone) = (CallsFor(20, 3), CallsFor(300, 3), CallsFor(300, 1));
+        // The two copies in excess leave together: how many there are, then the move.
+        Assert.InRange(few.Sorting - 3 * 20, 1, 200);
+        Assert.InRange(many.Sorting - few.Sorting, 3 * 280, 3 * 280 + 5);
+        Assert.InRange(alone.Sorting - 300, 1, 200);
         // Each book then shows by itself, on the thread of its chest.
         Assert.InRange(many.Events, 280, 2 * 280);
 
-        static (int Sorting, int Events) CallsFor(int books)
+        static (int Sorting, int Events) CallsFor(int books, int copies)
         {
             var game = new Shelves(titles: 280, papers: 60) { QuestRuns = false };
-            foreach (var item in game.Titles.Select(t => t.Records[0]).Concat(game.Papers).Take(books)) game.Return.Add(item, 3);
+            foreach (var item in game.Titles.Select(t => t.Records[0]).Concat(game.Papers).Take(books)) game.Return.Add(item, copies);
             game.WalkIn(); // each empty place is told so, once
             var (calls, events) = (game.Calls, game.CallsOfEvents);
             game.Drop();
@@ -77,6 +79,55 @@ public class LibraryScriptTests
         game.Load();
         game.IsWhole(all);
         Assert.Empty(game.Return.Items);
+    }
+
+    /// <summary>The container is locked while it is sorted, but a script or a follower may still put something in: nobody has looked at it, so nobody moves it.</summary>
+    [Theory, MemberData(nameof(Seeds))]
+    public void What_comes_in_meanwhile_stays_for_the_next_time(int seed)
+    {
+        var random = new Random(seed);
+        var game = new Shelves();
+        Fill(game, random, 70);
+        var late = new[] { game.Sword, game.Needed, game.Museum }.Where(i => game.Return.Count(i) == 0).ToList();
+        var all = game.Total();
+        foreach (var item in late) all[item] = all.GetValueOrDefault(item) + 1;
+        game.ArrivesAt = (game.Calls + random.Next(8, 150), late);
+        game.Drop();
+        Assert.Null(game.ArrivesAt);
+        game.IsWhole(all);
+        Assert.All(late, i => Assert.Equal(1, game.Return.Count(i) + game.Player.Count(i)));
+        Assert.DoesNotContain(game.Needed.Title.Records, r => game.VaultOf(game.Needed.Title).Count(r) > 0);
+        game.Drop();
+        game.IsWhole(all);
+        Assert.Empty(game.Return.Items);
+    }
+
+    /// <summary>The player loads his game and opens the return at once, before the library has looked at what the last sorting left there.</summary>
+    [Fact]
+    public void Nothing_is_sorted_under_the_hands_of_the_player()
+    {
+        var game = new Shelves();
+        game.Return.Add(game.Titles[0].Records[0], 1);
+        game.OpenFor = 5;
+        game.WhileOpen = () =>
+        {
+            Assert.DoesNotContain(game.Titles, t => t.On);
+            game.Return.Add(game.Titles[10 + game.OpenFor].Records[0], 1);
+        };
+        game.Load();
+        Assert.Equal((0, 6), (game.OpenFor, game.Shelved));
+        Assert.Empty(game.Return.Items);
+        game.IsWhole(game.Total());
+    }
+
+    /// <summary>The sign needs a moment to close: a game loaded then does not undo a sorting that is over.</summary>
+    [Fact]
+    public void A_sorting_that_is_over_says_so_whatever_comes_after()
+    {
+        var game = new Shelves { LoadsWithTheSign = true };
+        game.Return.Add(game.Titles[0].Records[0], 1);
+        game.Drop();
+        Assert.Equal("Sorted 1 0 0 0", game.Said[^1]);
     }
 
     /// <summary>A save made in the middle brings the sorting back as well: the one of the load and the old one then run side by side.</summary>
@@ -117,13 +168,54 @@ public class LibraryScriptTests
     public void The_books_of_the_crafting_wing_come_and_nothing_else()
     {
         var game = new Shelves();
-        foreach (var item in new[] { game.Titles[0].Records[0], game.Museum, game.Unknown, game.Sword, game.Papers[1] }) game.Workshop.Add(item, 2);
+        foreach (var item in new[] { game.Titles[0].Records[0], game.Museum, game.Unknown, game.Sword }) game.Workshop.Add(item, 2);
+        game.Recipes.Add(game.Papers[1], 2);
         var all = game.Total();
         game.Choose(1);
         game.IsWhole(all);
         Assert.Equal([game.Museum, game.Sword], game.Workshop.Items.Keys.OrderBy(i => i.Order));
         Assert.Empty(game.Player.Items);
         Assert.Equal((1, 2, 1), (game.Spare.Count(game.Titles[0].Records[0]), game.Spare.Count(game.Unknown), game.Spare.Count(game.Papers[1])));
+    }
+
+    /// <summary>The player likes his bookcases of tomes as they are: one of each missing title leaves them, whichever of them holds it.</summary>
+    [Fact]
+    public void The_bookcases_of_the_crafting_wing_keep_what_the_library_has()
+    {
+        var game = new Shelves();
+        var (there, missing, both) = (game.Titles[20].Records[0], game.Titles[21].Records[0], game.Titles[23].Records[0]);
+        game.Return.Add(there, 1);
+        game.Drop();
+        game.Tomes[0].Add(there, 2);
+        game.Tomes[0].Add(missing, 3);
+        game.Tomes[0].Add(game.Unknown, 1);
+        foreach (var bin in game.Tomes) bin.Add(both, 1);
+        var all = game.Total();
+        game.Choose(1);
+        game.IsWhole(all);
+        Assert.Equal((2, 2, 1), (game.Tomes[0].Count(there), game.Tomes[0].Count(missing), game.Tomes[0].Count(game.Unknown)));
+        Assert.Equal(1, game.Tomes.Sum(b => b.Count(both)));
+        Assert.Empty(game.Spare.Items);
+        Assert.Equal("Brought 2 0 0", game.Said[^1]);
+    }
+
+    /// <summary>A line of a quest is only said to who carries it, and nothing marks it: Papyrus Extender does not tell.</summary>
+    [Theory, InlineData(true), InlineData(false)]
+    public void What_a_quest_looks_for_stays_with_the_player(bool extender)
+    {
+        var game = new Shelves { Extender = extender };
+        game.Player.Add(game.Counted, 1);
+        game.Choose(0);
+        Assert.Equal(("Stored 0 0 1", 1), (game.Said[^1], game.Player.Count(game.Counted)));
+        game.Place(game.Counted.Title);
+        Assert.Equal("Needed", game.Said[^1]);
+        game.Player.Clear();
+        game.Return.Add(game.Counted, 1);
+        game.Drop();
+        Assert.Equal(1, game.Player.Count(game.Counted));
+        game.QuestRuns = false;
+        game.Choose(0);
+        Assert.True(game.Counted.Title.On);
     }
 
     [Fact]
@@ -175,7 +267,7 @@ public class LibraryScriptTests
         game.Drop();
         game.Choose(2);
         var told = game.Said[^2..].SelectMany(s => s.Split(' ')[1..].Select(int.Parse)).ToList();
-        Assert.Equal(game.Sections.Select(s => s.Count(t => t.Counts)).Append(1), told);
+        Assert.Equal(game.Sections.Select(s => s.Count(t => t.Counts)).Append(1), told); // the paper last
     }
 
     [Theory, InlineData(true), InlineData(false)]
@@ -219,11 +311,13 @@ public class LibraryScriptTests
         var title = game.Titles.First(t => t.Records.Length > 1);
         game.Return.Add(title.Records[1], 1);
         game.Drop();
+        game.Player.Add(title.Records[1], 1); // the one that a quest holds, it may be: nobody touches it
         var all = game.Total();
         game.Activate(title, tome: false);
         game.IsWhole(all);
         Assert.Equal([title.Records[1]], game.Opened);
-        Assert.Equal(takes ? 1 : 0, game.Player.Count(title.Records[1]));
+        Assert.Equal(takes ? 2 : 1, game.Player.Count(title.Records[1]));
+        Assert.False(game.HasLostFromHisBag);
         Assert.Equal(!takes, title.On);
         Assert.Equal(takes ? 0 : 1, game.CopiesGone);
     }
@@ -292,7 +386,7 @@ public class LibraryScriptTests
         readonly Dictionary<string, Papyrus.Instance> libraries = [];
         readonly List<Chest> vaults = [], cabinets = [];
         readonly Dictionary<Papyrus.Instance, Chest> scripted = [];
-        readonly List vaultList, routes, guards;
+        readonly List vaultList, routes, guards, counted;
         readonly Setting preview = new();
         readonly Quest quest = new();
         readonly Papyrus.Instance works;
@@ -317,7 +411,9 @@ public class LibraryScriptTests
             Sword = new("Sword", 20001, IsBook: false);
             Needed = Titles[5].Records[0];
             Everything = [.. Titles.SelectMany(t => t.Records), .. Papers, Museum, Unknown, Sword, .. Enumerable.Range(0, 5).Select(i => new Item($"Thing {i}", 20002 + i, IsBook: false)), .. Enumerable.Range(0, 5).Select(i => new Item($"Strange book {i}", 20010 + i))];
+            Counted = Titles[6].Records[0];
             Everything.Remove(Needed);
+            Everything.Remove(Counted);
 
             // As in the catalogue: the sections follow one another, and so do the chests.
             Sections = Enumerable.Range(0, FirstPage + SecondPage).Select(s => Titles.Where(t => t.Number * (FirstPage + SecondPage) / titles == s).ToList()).ToList();
@@ -336,6 +432,7 @@ public class LibraryScriptTests
             routes = new([Museum, .. vaults.Zip(ofVault).SelectMany(v => v.Second.SelectMany(p => p).SelectMany(t => t.Records).Prepend<object>(v.First.Script)),
                 .. cabinets.SelectMany((c, i) => Papers.Where((_, p) => p % cabinets.Count == i).Prepend<object>(c))]);
             guards = new(new List(quest), Needed);
+            counted = new(new List(quest), Counted);
 
             Library = new(Source("BSC_Library"), this);
             works = new("Int Property Session Auto", this);
@@ -343,8 +440,9 @@ public class LibraryScriptTests
             Return.Script["SortedMessage"] = new Text("Sorted");
             scripted[Return.Script] = Return;
             Register = new(Source("BSC_LibraryRegister"), this);
-            Register["Workshop"] = Workshop;
-            foreach (string message in new[] { "Stored", "Sorted", "Nothing", "Busy", "Returned" }) Register[message + "Message"] = new Text(message);
+            Register["Workshop"] = new List(Workshop, Recipes);
+            Register["WorkshopTomes"] = new List([.. Tomes]);
+            foreach (string message in new[] { "Stored", "Brought", "Nothing", "Busy", "Returned" }) Register[message + "Message"] = new Text(message);
             foreach (string page in new[] { "BooksPage", "TomesPage" }) Register[page] = new Text(page);
         }
 
@@ -361,12 +459,16 @@ public class LibraryScriptTests
 
         /// <summary>A quest marks it, and runs.</summary>
         public Item Needed { get; }
+        /// <summary>The same quest looks for it, and marks nothing.</summary>
+        public Item Counted { get; }
         public bool QuestRuns { get; set; } = true;
         public bool Extender { get; set; } = true;
         public Chest Player { get; } = new("Player");
         public Chest Return { get; } = new("Return");
         public Chest Spare { get; } = new("Spare");
         public Chest Workshop { get; } = new("Workshop");
+        public Chest Recipes { get; } = new("Recipes");
+        public Chest[] Tomes { get; } = [new("Alteration"), new("Other tomes")];
         public Papyrus.Instance Library { get; }
         Papyrus.Instance Register { get; }
         public HashSet<Item> Favorites { get; } = [];
@@ -380,11 +482,17 @@ public class LibraryScriptTests
         public int CallsOfEvents { get; private set; }
         public int? CutAt { get; set; }
         public int? LoadAt { get; set; }
+        public (int Call, IReadOnlyList<Item> Items)? ArrivesAt { get; set; }
+        /// <summary>Half seconds that the player still spends in the container, and what he does meanwhile.</summary>
+        public int OpenFor { get; set; }
+        public Action WhileOpen { get; set; }
+        public bool LoadsWithTheSign { get; set; }
+        public bool HasLostFromHisBag { get; private set; }
         public int Shelved => (int)Library["Shelved"];
 
         public Chest VaultOf(Title title) => vaults.Single(v => ((List)v.Script["Titles"]).Items.Contains(title));
 
-        IEnumerable<Chest> Chests => [Player, Return, Spare, Workshop, .. vaults, .. cabinets];
+        IEnumerable<Chest> Chests => [Player, Return, Spare, Workshop, Recipes, .. Tomes, .. vaults, .. cabinets];
 
         public Dictionary<Item, int> Total() => Chests.SelectMany(c => c.Items).GroupBy(i => i.Key).ToDictionary(g => g.Key, g => g.Sum(i => i.Value));
 
@@ -511,6 +619,11 @@ public class LibraryScriptTests
             Calls++;
             if (CutAt == Calls) throw new Cut();
             if (LoadAt == Calls) Load();
+            if (ArrivesAt is { } arrival && arrival.Call == Calls)
+            {
+                foreach (var item in arrival.Items) Return.Add(item, 1);
+                ArrivesAt = null;
+            }
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
@@ -518,16 +631,25 @@ public class LibraryScriptTests
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"):
                     return (int)arguments[0] switch
                     {
-                        0x0F0070 => Library, 0x0F0071 => vaultList, 0x0F0072 => preview, 0x0F0073 => routes, 0x0F0074 => Spare, 0x0F0075 => guards, 0x0F0076 => Return.Script,
+                        0x0F0070 => Library, 0x0F0071 => vaultList, 0x0F0072 => preview, 0x0F0073 => routes, 0x0F0074 => Spare, 0x0F0075 => guards, 0x0F0077 => counted, 0x0F0076 => Return.Script,
                         0x0F0053 => new List(), var id => throw new NotSupportedException($"{id:X6}"),
                     };
                 case (Papyrus.Library { Name: "SKSE" }, "GetPluginVersion"): return Extender ? 6 : -1;
                 case (Papyrus.Library { Name: "PO3_SKSEFunctions" }, "GetQuestItems"): return QuestRuns && Of(arguments[0]).Count(Needed) > 0 ? new object[] { Needed } : [];
                 case (Papyrus.Library { Name: "BSC_Works" }, "Get"): return works;
-                case (Papyrus.Library { Name: "BSC_Progress" }, "Get"): return null;
+                case (Papyrus.Library { Name: "BSC_Progress" }, "Get"): return LoadsWithTheSign ? "the sign" : null;
+                case ("the sign", "Begin" or "Step"): return null;
+                case ("the sign", "Finish"):
+                    LoadsWithTheSign = false;
+                    Load();
+                    return null;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return "BetterSkystoneCastle.esp";
-                case (Papyrus.Library { Name: "Utility" }, "Wait"): return null;
-                case (Papyrus.Library { Name: "UI" }, "IsMenuOpen"): return false;
+                case (Papyrus.Library { Name: "Utility" }, "Wait"):
+                    if (OpenFor == 0) return null;
+                    WhileOpen();
+                    OpenFor--;
+                    return null;
+                case (Papyrus.Library { Name: "UI" }, "IsMenuOpen"): return OpenFor > 0 && (string)arguments[0] == "ContainerMenu";
                 case (Papyrus.Library { Name: "Utility" }, _) when Regex.IsMatch(function, "^Create(Bool|Int|Form)Array$"):
                     return Enumerable.Repeat(arguments.Length > 1 ? arguments[1] : function switch { "CreateBoolArray" => false, "CreateIntArray" => 0, _ => null }, (int)arguments[0]).ToArray();
                 case (List list, "GetSize"): return list.Items.Length;
@@ -555,9 +677,9 @@ public class LibraryScriptTests
                 case (_, "GetContainerForms"): return Of(target).Items.Keys.ToArray<object>();
                 case (_, "GetItemCount"): return Of(target).Count((Item)arguments[0]);
                 case (_, "RemoveItem"):
-                    // The copy that he took from the reading screen goes: nobody receives it.
-                    if (arguments.Length < 4) { if ((Player.Items[(Item)arguments[0]] -= 1) == 0) Player.Items.Remove((Item)arguments[0]); }
-                    else Move((Item)arguments[0], (int)arguments[1], Of(target), Of(arguments[3]));
+                    // Nobody receives it.
+                    HasLostFromHisBag |= arguments.Length < 4 && Of(target) == Player;
+                    Move((Item)arguments[0], (int)arguments[1], Of(target), arguments.Length < 4 ? new("Nowhere") : Of(arguments[3]));
                     return null;
                 case (_, "RemoveAllItems"):
                     foreach (var (item, count) in Of(target).Items.ToList()) Move(item, count, Of(target), Of(arguments[0]));

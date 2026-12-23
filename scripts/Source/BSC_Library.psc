@@ -59,6 +59,11 @@ FormList Function Guards() Global
 	Return Game.GetFormFromFile(0x0F0075, BSC_Hall.PluginName()) as FormList
 EndFunction
 
+; BSC_LibraryCountedQuestItems, made the same way: what a quest looks for on the player, in what people say or in its objectives, without marking it.
+FormList Function Counted() Global
+	Return Game.GetFormFromFile(0x0F0077, BSC_Hall.PluginName()) as FormList
+EndFunction
+
 ; BSC_LibraryDrop
 BSC_LibraryDrop Function Drop() Global
 	Return Game.GetFormFromFile(0x0F0076, BSC_Hall.PluginName()) as BSC_LibraryDrop
@@ -156,83 +161,38 @@ Int Function Begin()
 EndFunction
 
 ; Empties a container: each title that is missing to its shelf, each paper that is missing to its cabinet, every other book to the spare ones. What is no book, belongs to the Deep Armory or
-; is needed by a quest goes to akReturn, or stays when it is None. False while another sorting is at work.
+; is needed by a quest goes to akReturn, or stays when it is None. What comes in meanwhile stays. False while another sorting is at work, or when a load has cut this one.
 Bool Function Sort(ObjectReference akFrom, Actor akReturn)
 	Int Mine = Begin()
 	If Mine == 0
 		Return False
 	EndIf
-	Form[] Inside = akFrom.GetContainerForms()
-	BSC_Progress Sign = BSC_Progress.Get()
-	If Sign
-		Sign.Begin("Great Library", Inside.Length, False)
-	EndIf
+	BSC_Progress Sign = Announce(akFrom.GetNumItems())
 	ReadPlaces()
-	Form[] ForQuests = BSC_QuestItems.HeldBy(akFrom)
-	Form[] Guarded = Guards().ToArray()
-	Form[] Spares = Utility.CreateFormArray(Inside.Length)
-	Int Extra = 0
-	Int Stays = 0
-	Int Index = Inside.Length
-	While Index > 0 && Mine == Turn
-		Index -= 1
-		Form Item = Inside[Index]
-		Int Route = -1
-		If Item
-			Route = Routes.Find(Item)
-		EndIf
-		If Item && (IsRefused(Item, Route) || IsNeeded(Item, ForQuests, Guarded, True))
-			If akReturn
-				Int Copies = akFrom.GetItemCount(Item)
-				akFrom.RemoveItem(Item, Copies, True, akReturn)
-				Refused += Copies
-			Else
-				Stays += 1
-			EndIf
-		ElseIf Item
-			If Route >= 0
-				PutAway(Item, Route, akFrom)
-			EndIf
-			Spares[Extra] = Item
-			Extra += 1
-		EndIf
-		If Sign && Index % 10 == 0
-			Sign.Step(10)
-		EndIf
-	EndWhile
-
-	If Mine == Turn
-		If Stays == 0
-			; What is left are copies in excess and books of other mods: one call for all of them.
-			Spared = akFrom.GetNumItems()
-			If Spared > 0
-				akFrom.RemoveAllItems(Spare(), True, False)
-			EndIf
-		Else
-			SpareEach(akFrom, Spares, Extra, Mine)
-		EndIf
-	EndIf
-	If Mine == Turn
-		Settle()
-		Busy = False
-	EndIf
-	If Sign
-		Sign.Finish()
-	EndIf
-	Return Mine == Turn
+	Empty(akFrom, akReturn, GuardedForms(), Mine, Sign)
+	Return End(Mine, Sign)
 EndFunction
 
-; Something else stays in the container: each book leaves by itself.
-Function SpareEach(ObjectReference akFrom, Form[] akBooks, Int aiCount, Int aiTurn)
-	ObjectReference Chest = Spare()
-	While aiCount > 0 && aiTurn == Turn
-		aiCount -= 1
-		Int Copies = akFrom.GetItemCount(akBooks[aiCount])
-		If Copies > 0
-			akFrom.RemoveItem(akBooks[aiCount], Copies, True, Chest)
-			Spared += 1
-		EndIf
+; What the crafting wing keeps: its books and recipes as Sort does, and from its bookcases of spell tomes one of each title that is missing here. The rest stays there.
+Bool Function SortWorkshop(FormList akBins, FormList akTomes)
+	Int Mine = Begin()
+	If Mine == 0
+		Return False
+	EndIf
+	BSC_Progress Sign = Announce(CountKinds(akBins) + CountKinds(akTomes))
+	ReadPlaces()
+	Form[] Guarded = GuardedForms()
+	Int Index = 0
+	While Index < akBins.GetSize() && Mine == Turn
+		Empty(akBins.GetAt(Index) as ObjectReference, None, Guarded, Mine, Sign)
+		Index += 1
 	EndWhile
+	Index = 0
+	While Index < akTomes.GetSize() && Mine == Turn
+		TakeMissing(akTomes.GetAt(Index) as ObjectReference, None, Guarded, Mine, Sign)
+		Index += 1
+	EndWhile
+	Return End(Mine, Sign)
 EndFunction
 
 ; Takes from the player what is missing here, one of each. What is worn, marked as a favorite or needed by a quest stays with him, and so does every copy in excess.
@@ -242,11 +202,101 @@ Bool Function TakeFrom(Actor akPlayer)
 		Return False
 	EndIf
 	ReadPlaces()
-	Form[] Inside = akPlayer.GetContainerForms()
-	Form[] ForQuests = BSC_QuestItems.HeldBy(akPlayer)
-	Form[] Guarded = Guards().ToArray()
+	TakeMissing(akPlayer, akPlayer, GuardedForms(), Mine, None)
+	Return End(Mine, None)
+EndFunction
+
+Int Function CountKinds(FormList akContainers)
+	Int Sum = 0
+	Int Index = akContainers.GetSize()
+	While Index > 0
+		Index -= 1
+		Sum += (akContainers.GetAt(Index) as ObjectReference).GetNumItems()
+	EndWhile
+	Return Sum
+EndFunction
+
+BSC_Progress Function Announce(Int aiSteps)
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign
+		Sign.Begin("Great Library", aiSteps, False)
+	EndIf
+	Return Sign
+EndFunction
+
+; False when a load has cut the sorting: the game that was loaded has begun another one, or will.
+Bool Function End(Int aiTurn, BSC_Progress akSign)
+	If aiTurn == Turn
+		Settle()
+	EndIf
+	Bool Done = aiTurn == Turn
+	If Done
+		Busy = False
+	EndIf
+	If akSign
+		akSign.Finish()
+	EndIf
+	Return Done
+EndFunction
+
+Function Empty(ObjectReference akFrom, Actor akReturn, Form[] akGuarded, Int aiTurn, BSC_Progress akSign)
+	Form[] Inside = akFrom.GetContainerForms()
+	Form[] ForQuests = BSC_QuestItems.HeldBy(akFrom)
+	Form[] Books = Utility.CreateFormArray(Inside.Length)
+	Int Known = 0
 	Int Index = Inside.Length
-	While Index > 0 && Mine == Turn
+	While Index > 0 && aiTurn == Turn
+		Index -= 1
+		Form Item = Inside[Index]
+		Int Route = -1
+		If Item
+			Route = Routes.Find(Item)
+		EndIf
+		If Item && (IsRefused(Item, Route) || IsNeeded(Item, ForQuests, akGuarded, True))
+			If akReturn
+				Int Copies = akFrom.GetItemCount(Item)
+				akFrom.RemoveItem(Item, Copies, True, akReturn)
+				Refused += Copies
+			EndIf
+		ElseIf Item
+			If Route >= 0
+				PutAway(Item, Route, akFrom)
+			EndIf
+			Books[Known] = Item
+			Known += 1
+		EndIf
+		If akSign && Index % 10 == 0
+			akSign.Step(10)
+		EndIf
+	EndWhile
+	If Known > 0 && aiTurn == Turn
+		SpareRest(akFrom, Books, aiTurn)
+	EndIf
+EndFunction
+
+; Copies in excess and books of other mods. Only what was sorted: what has come since stays.
+Function SpareRest(ObjectReference akFrom, Form[] akBooks, Int aiTurn)
+	ObjectReference Chest = Spare()
+	Form[] Left = akFrom.GetContainerForms()
+	Int Index = Left.Length
+	While Index > 0 && aiTurn == Turn
+		Index -= 1
+		If Left[Index] && akBooks.Find(Left[Index]) >= 0
+			Int Copies = akFrom.GetItemCount(Left[Index])
+			If Copies > 0
+				akFrom.RemoveItem(Left[Index], Copies, True, Chest)
+				Spared += 1
+			EndIf
+		EndIf
+	EndWhile
+EndFunction
+
+; akPlayer is None for a container: nothing there is worn nor a favorite.
+Function TakeMissing(ObjectReference akFrom, Actor akPlayer, Form[] akGuarded, Int aiTurn, BSC_Progress akSign)
+	Form[] Inside = akFrom.GetContainerForms()
+	Form[] ForQuests = BSC_QuestItems.HeldBy(akFrom)
+	Int Index = Inside.Length
+	While Index > 0 && aiTurn == Turn
 		Index -= 1
 		Form Item = Inside[Index]
 		Int Route = -1
@@ -254,18 +304,16 @@ Bool Function TakeFrom(Actor akPlayer)
 			Route = Routes.Find(Item)
 		EndIf
 		If Route >= 0 && IsMissing(Item, Route)
-			If IsNeeded(Item, ForQuests, Guarded, False)
+			If IsNeeded(Item, ForQuests, akGuarded, False)
 				LeftForQuests += 1
-			ElseIf !Game.IsObjectFavorited(Item) && !akPlayer.IsEquipped(Item)
-				PutAway(Item, Route, akPlayer)
+			ElseIf !akPlayer || (!Game.IsObjectFavorited(Item) && !akPlayer.IsEquipped(Item))
+				PutAway(Item, Route, akFrom)
 			EndIf
 		EndIf
+		If akSign && Index % 10 == 0
+			akSign.Step(10)
+		EndIf
 	EndWhile
-	If Mine == Turn
-		Settle()
-		Busy = False
-	EndIf
-	Return Mine == Turn
 EndFunction
 
 ; Not a book, or a book that has its place in the Deep Armory.
@@ -276,7 +324,23 @@ Bool Function IsRefused(Form akItem, Int aiRoute)
 	Return !(akItem as Book)
 EndFunction
 
-; The game is only asked about what a quest may hold.
+; Every book and paper that a quest may need. The game is only asked about those.
+Form[] Function GuardedForms()
+	Form[] Marked = Guards().ToArray()
+	Form[] Looked = Counted().ToArray()
+	Form[] All = Utility.CreateFormArray(Marked.Length + Looked.Length)
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		If Index < Marked.Length
+			All[Index] = Marked[Index]
+		Else
+			All[Index] = Looked[Index - Marked.Length]
+		EndIf
+	EndWhile
+	Return All
+EndFunction
+
 Bool Function IsNeeded(Form akItem, Form[] akForQuests, Form[] akGuarded, Bool abByHand)
 	If akGuarded.Find(akItem) < 0 && !(akForQuests && akForQuests.Find(akItem) >= 0)
 		Return False
@@ -328,11 +392,7 @@ Bool Function ReturnAllTo(Actor akPlayer)
 		Index -= 1
 		(All.GetAt(Index) as ObjectReference).RemoveAllItems(akPlayer, True, True)
 	EndWhile
-	If Mine == Turn
-		Settle()
-		Busy = False
-	EndIf
-	Return True
+	Return End(Mine, None)
 EndFunction
 
 ; For whoever hears that a game was loaded: a sorting that the save has cut stops, and what it left in the book return is sorted again.

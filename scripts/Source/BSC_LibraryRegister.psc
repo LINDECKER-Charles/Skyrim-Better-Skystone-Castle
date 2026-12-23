@@ -1,17 +1,20 @@
 ScriptName BSC_LibraryRegister Extends ObjectReference
 {Register of the Great Library: takes the books that are missing from the player and from the crafting wing, tells how far each section is, and gives everything back.}
 
-ObjectReference Property Workshop Auto
-{Books and Notes, in the crafting wing.}
+FormList Property Workshop Auto
+{Containers of the crafting wing that hold books and papers: the library takes them all.}
+FormList Property WorkshopTomes Auto
+{Its bookcases of spell tomes: the library only takes what it misses, one of each.}
 Message Property Menu Auto
-{Buttons, in order: place what I carry, bring the books of the crafting wing, how many of each, show or hide the missing ones, take everything back, leave.}
+{Buttons, in order: place what I carry, bring the books, recipes and missing tomes of the crafting wing, how many of each, show or hide the missing ones, take everything back, leave.}
 Message Property BooksPage Auto
 {Titles of the sections, without the spell tomes.}
 Message Property TomesPage Auto
 {Spell tomes by school, then the papers of the cabinets.}
 Message Property StoredMessage Auto
 {Numbers: on the shelves, in the cabinets, left for a quest.}
-Message Property SortedMessage Auto
+Message Property BroughtMessage Auto
+{Numbers: on the shelves, in the cabinets, among the spare books.}
 Message Property NothingMessage Auto
 Message Property BusyMessage Auto
 Message Property ReturnedMessage Auto
@@ -44,12 +47,12 @@ Function Handle(Int aiChoice, BSC_Library akLibrary, Actor akPlayer)
 			StoredMessage.Show(akLibrary.Shelved, akLibrary.Filed, akLibrary.LeftForQuests)
 		EndIf
 	ElseIf aiChoice == 1
-		If !akLibrary.Sort(Workshop, None)
+		If !akLibrary.SortWorkshop(Workshop, WorkshopTomes)
 			BusyMessage.Show()
 		ElseIf akLibrary.Shelved + akLibrary.Filed + akLibrary.Spared == 0
 			NothingMessage.Show()
 		Else
-			SortedMessage.Show(akLibrary.Shelved, akLibrary.Filed, akLibrary.Spared, akLibrary.Refused)
+			BroughtMessage.Show(akLibrary.Shelved, akLibrary.Filed, akLibrary.Spared)
 		EndIf
 	ElseIf aiChoice == 2
 		ShowPages(akLibrary)

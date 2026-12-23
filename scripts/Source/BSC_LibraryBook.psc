@@ -33,7 +33,8 @@ State Open
 	EndEvent
 EndState
 
-; Opens a copy of the very book that was put there. Whoever takes that copy from the reading screen gets the real one, and the copy goes.
+; Opens a copy of the very book that was put there. Whoever takes that copy from the reading screen keeps it, and the one of the chest goes in its stead: nothing leaves his bag, where a quest
+; may hold another copy.
 Function Read(Form akRecord, Actor akPlayer)
 	Int Owned = akPlayer.GetItemCount(akRecord)
 	ObjectReference Copy = PlaceAtMe(akRecord)
@@ -44,8 +45,7 @@ Function Read(Form akRecord, Actor akPlayer)
 	EndWhile
 
 	If akPlayer.GetItemCount(akRecord) > Owned
-		akPlayer.RemoveItem(akRecord, 1, True)
-		Vault.RemoveItem(akRecord, 1, True, akPlayer)
+		Vault.RemoveItem(akRecord, 1, True)
 	Else
 		Copy.DisableNoWait()
 		Copy.Delete()
