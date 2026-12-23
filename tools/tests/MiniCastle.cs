@@ -396,7 +396,7 @@ sealed class MiniCastle
         Main.Containers.Add(Bin);
         Main.Containers.Add(new Container(Id(Main, 0x010011), Release) { EditorID = "BSC_BinOneHanded" });
         Main.Containers.Add(new Container(Id(Main, 0x010012), Release) { EditorID = "BSC_BinMisc" });
-        var bins = Main.Containers.Select((bin, i) => Place(Main, Hall, 0x010020 + (uint)i, bin.EditorID + "Ref", bin.FormKey, true).FormKey).ToList();
+        var bins = Main.Containers.Where(b => b.EditorID.StartsWith("BSC_Bin")).Select((bin, i) => Place(Main, Hall, 0x010020 + (uint)i, bin.EditorID + "Ref", bin.FormKey, true).FormKey).ToList();
 
         SortChest = Place(Main, Hall, 0x010030, "BSC_SortChestRef", Bin.FormKey, true);
         SortChest.VirtualMachineAdapter = Scripts.Attach("BSC_SortChest", Numbers("RuleTypes", 41, 41), Numbers("RuleTraits", 1, -1),

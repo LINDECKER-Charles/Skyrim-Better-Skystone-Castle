@@ -1,3 +1,4 @@
+using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -5,16 +6,13 @@ using Noggog;
 
 namespace CastleAudit;
 
-/// <summary>The Terraced Gardens: each part is sold and has its beds, its plan and its place in the harvest; each button of the menus plants what it says.</summary>
+/// <summary>The Terraced Gardens: each part is sold and has its beds, its plan and its place in the harvest; each thing that can be planted gives the crop it comes from.</summary>
 sealed class GardenChecks
 {
-    const string PartScript = "BSC_GardenPart", BedScript = "BSC_GardenBed", CropScript = "BSC_Crop";
+    const string PartScript = "BSC_GardenPart", BedScript = "BSC_GardenBed", CropScript = "BSC_Crop", BagScript = "BSC_GardenBag";
 
-    /// The scripts count the items of a part in arrays of this length.
-    const int MostKinds = 32;
-
-    /// A message box shows no more.
-    const int MostButtons = 10;
+    /// The scripts hold the beds of a part, and what they give, in arrays of this length.
+    const int MostBeds = 32;
 
     /// From the middle of a bed to where someone stands beside it, and between the floor of the one and of the other.
     const float Beside = 150, SameFloor = 45;
@@ -47,41 +45,50 @@ sealed class GardenChecks
 
     void Check()
     {
-        var crops = CheckMenus();
+        int crops = CheckBag();
         var parts = List(plugins, gardens.One("Parts"));
         if (!parts.ToHashSet().SetEquals(Placed(plugins, PartScript).Select(p => p.FormKey)) || parts.Distinct().Count() != parts.Count) report.Problem("the gardener does not go round every part of the gardens once");
-        foreach (var part in parts) CheckPart(part, crops);
+        foreach (var part in parts) CheckPart(part);
 
         int beds = parts.Sum(p => Beds(plugins, plugins.OnlyScript(p)).Count);
         if (beds != Placed(plugins, BedScript).Count()) report.Problem("a bed of the gardens belongs to no part, or to two");
         if (!HouseholdChecks.Staff(plugins).Contains(gardens.One("Gardener"))) report.Problem("nobody can be hired to tend the gardens");
         CheckStore();
-        report.Note($"{beds} beds in {parts.Count} parts of the gardens, {crops.Count} crops");
+        report.Note($"{beds} beds in {parts.Count} parts of the gardens, {crops} crops");
     }
 
     // ---- What can grow
 
-    HashSet<FormKey> CheckMenus()
+    /// <returns>Number of crops.</returns>
+    int CheckBag()
     {
-        var families = List(plugins, gardens.One("Families"));
-        var menus = List(plugins, gardens.One("CropMenus"));
-        CheckButtons(gardens.One("FamilyMenu"), families.Count);
-        if (menus.Count != families.Count) report.Problem("a family of crops has no menu of its own");
-        foreach (var (family, menu) in families.Zip(menus)) CheckButtons(menu, List(plugins, family).Count);
+        var bags = Placed(plugins, BagScript).ToList();
+        if (bags.Count != 1)
+        {
+            report.Problem($"{bags.Count} bags for what is planted in the gardens, not one");
+            return 0;
+        }
+        if (bags[0].FormKey.ID != GardensWriter.BagId) report.Problem($"{bags[0]} is not where the beds look for the bag");
+        if (!plugins.Links.TryResolve<IContainerGetter>(bags[0].Base.FormKey, out var kind)) report.Problem($"{bags[0]} is no container: nothing can be planted");
+        else if (kind.Flags.HasFlag(Container.Flag.Respawns) || kind.Items is { Count: > 0 }) report.Problem($"{kind} does not only hold what the player puts there");
+        if (ThemeContext.IsHidden(bags[0]) || bags[0].EnableParent != null) report.Problem($"{bags[0]} is not always there to be opened");
 
-        var crops = families.SelectMany(f => List(plugins, f)).ToList();
-        if (crops.Distinct().Count() != crops.Count) report.Problem("a crop is on two buttons");
-        foreach (var crop in crops) CheckCrop(crop);
-        foreach (var twice in crops.GroupBy(c => plugins.OnlyScript(c).One("Item")).Where(g => g.Count() > 1)) report.Problem($"two crops give {twice.Key}");
-        return crops.ToHashSet();
+        var bag = bags[0].Script(BagScript);
+        var (items, crops) = (List(plugins, bag.One("Items")), List(plugins, bag.One("Crops")));
+        if (items.Count != crops.Count || items.Zip(crops).Any(p => CropOf(p.Second)?.One("Item") != p.First)) report.Problem("a crop of the gardens does not come from what is planted");
+        if (!crops.ToHashSet().SetEquals(Placed(plugins, CropScript).Select(p => p.FormKey)) || crops.Distinct().Count() != crops.Count) report.Problem("a crop of the gardens cannot be planted, or in two ways");
+        foreach (var twice in items.GroupBy(i => i).Where(g => g.Count() > 1)) report.Problem($"two crops give {twice.Key}");
+        foreach (var crop in crops.Where(c => CropOf(c) != null)) CheckCrop(crop);
+        CheckButtons(bag.One("BedMenu"), 3);
+        return crops.Count;
     }
 
-    /// One button each, then the one that leaves.
-    void CheckButtons(FormKey menu, int choices)
+    IScriptEntryGetter CropOf(FormKey key) => (plugins.Records.GetValueOrDefault(key) as IPlacedObjectGetter)?.Script(CropScript);
+
+    void CheckButtons(FormKey menu, int count)
     {
         var message = (IMessageGetter)plugins.Records[menu];
-        if (message.MenuButtons.Count != choices + 1) report.Problem($"{message} does not have a button for each choice and one to leave");
-        if (message.MenuButtons.Count > MostButtons) report.Problem($"{message} has more buttons than the game shows");
+        if (message.MenuButtons.Count != count) report.Problem($"{message} does not have {count} buttons");
     }
 
     void CheckCrop(FormKey key)
@@ -95,18 +102,17 @@ sealed class GardenChecks
 
     // ---- Where it grows
 
-    void CheckPart(FormKey key, HashSet<FormKey> crops)
+    void CheckPart(FormKey key)
     {
         var part = plugins.OnlyScript(key);
         var beds = List(plugins, part.One("Beds"));
-        if (beds.Count == 0 || beds.Count > MostKinds) report.Problem($"{part.Title()} has {beds.Count} beds");
+        if (beds.Count == 0 || beds.Count > MostBeds) report.Problem($"{part.Title()} has {beds.Count} beds");
         // A part that stands behind the door of another one has no boards of its own to hide its beds.
         bool building = part.Many("Doors").Count == 0;
         foreach (var bed in beds.Select(b => (IPlacedObjectGetter)plugins.Records[b]))
         {
             var script = bed.Script(BedScript);
             if (script?.One("Part") != key || script.One("Gardens") != hub.FormKey) report.Problem($"{bed} is not a bed of {part.Title()}");
-            else if (!crops.Contains(script.One("FirstCrop"))) report.Problem($"{bed}: what grows there first is in no menu");
             var parent = bed.EnableParent;
             if (building ? parent?.Reference.FormKey != part.One("Shown") || parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) : parent != null)
                 report.Problem($"{bed} does not show when {part.Title()} is bought");
@@ -114,7 +120,7 @@ sealed class GardenChecks
 
         var plans = Placed(plugins, "BSC_GardenPlan").Where(p => p.Script("BSC_GardenPlan").One("Part") == key).ToList();
         if (plans.Count != 1 || plans[0].Script("BSC_GardenPlan").One("Gardens") != hub.FormKey) report.Problem($"{part.Title()} does not have one planting plan");
-        else if (((IMessageGetter)plugins.Records[plans[0].Script("BSC_GardenPlan").One("Menu")]).MenuButtons.Count != 4) report.Problem($"{part.Title()}: the menu of its plan does not have 4 buttons");
+        else CheckButtons(plans[0].Script("BSC_GardenPlan").One("Menu"), 4);
     }
 
     void CheckStore()

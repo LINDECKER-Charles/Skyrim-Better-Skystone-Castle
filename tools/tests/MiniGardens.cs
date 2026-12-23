@@ -5,7 +5,7 @@ using Noggog;
 
 namespace CastleTests;
 
-/// <summary>The smallest Terraced Gardens that pass every check: a part behind a door and a part under boards, one bed and one plan each, two families of one crop.</summary>
+/// <summary>The smallest Terraced Gardens that pass every check: a part behind a door and a part under boards, one bed and one plan each, and a bag for two crops.</summary>
 sealed class MiniGardens
 {
     readonly PluginBuilder plugin;
@@ -15,7 +15,12 @@ sealed class MiniGardens
     public PlacedObject Hub { get; }
     public PlacedObject Store { get; }
     public FormList Parts { get; }
-    public FormList Families { get; }
+
+    /// <summary>What is planted goes through it: its base, what grows, and from what.</summary>
+    public PlacedObject Bag { get; }
+    public Container BagKind { get; }
+    public FormList Items { get; }
+    public FormList Planted { get; }
 
     /// <summary>The two parts, their beds and their plans, in the same order.</summary>
     public IReadOnlyList<PlacedObject> Sections { get; }
@@ -32,7 +37,7 @@ sealed class MiniGardens
         Hub = plugin.PlaceHidden(hall, here, "ref:Gardens", "BSC_GardensRef");
         Crops = items.Select(AddCrop).ToList();
         Sections = new[] { AddSection(0), AddSection(1) };
-        Beds = Sections.Select((section, i) => Place("garden:bed" + i, "BSC_GardenBed", Scripts.Of("Gardens", Hub.FormKey), Scripts.Of("Part", section.FormKey), Scripts.Of("FirstCrop", Crops[i].FormKey))).ToList();
+        Beds = Sections.Select((section, i) => Place("garden:bed" + i, "BSC_GardenBed", Scripts.Of("Gardens", Hub.FormKey), Scripts.Of("Part", section.FormKey))).ToList();
         var shown = plugin.PlaceHidden(hall, here, "marker:Gardens1", "BSC_Gardens1Marker", true).FormKey;
         Beds[1].EnableParent = PluginBuilder.Follow(shown);
         AddBoards(1, shown);
@@ -41,16 +46,19 @@ sealed class MiniGardens
         Attach(0, shownFirst, Scripts.Of("Doors", new[] { door }));
         Attach(1, shown);
 
-        var menu = plugin.Message("BSC_MiniPlanMenu", "Beds.", "Plan", "Gather", "Plant", "First", "Leave");
+        var menu = plugin.Message("BSC_MiniPlanMenu", "Beds.", "Plan", "Plant", "Harvest", "Clear", "Leave");
         Plans = Sections.Select((section, i) => Place("garden:plan" + i, "BSC_GardenPlan", Scripts.Of("Gardens", Hub.FormKey), Scripts.Of("Part", section.FormKey), Scripts.Of("Menu", menu),
-            Scripts.Of("NothingMessage", menu), Scripts.Of("PlantedMessage", menu))).ToList();
+            Scripts.Of("NothingMessage", menu))).ToList();
         Store = Place("garden:store", "BSC_GardenStore", Scripts.Of("Gardens", Hub.FormKey));
 
         Parts = List("GardenParts", Sections.Select(s => s.FormKey));
-        Families = List("GardenFamilies", Crops.Select((c, i) => List("GardenFamily" + i, [c.FormKey]).FormKey));
-        Hub.VirtualMachineAdapter = Scripts.Attach("BSC_Gardens", Scripts.Of("Parts", Parts.FormKey), Scripts.Of("Gardener", gardener), Scripts.Of("Store", Store.FormKey),
-            Scripts.Of("FamilyMenu", plugin.Message("BSC_MiniFamilies", "What?", "Gardens", "One", "Two", "Leave")),
-            Scripts.Of("CropMenus", List("GardenMenus", Crops.Select((_, i) => plugin.Message("BSC_MiniFamily" + i, "What?", "Family", "Crop", "Back"))).FormKey), Scripts.Of("Families", Families.FormKey));
+        Hub.VirtualMachineAdapter = Scripts.Attach("BSC_Gardens", Scripts.Of("Parts", Parts.FormKey), Scripts.Of("Gardener", gardener), Scripts.Of("Store", Store.FormKey));
+
+        BagKind = (Container)plugin.Written.Containers[new GoodsFactory(plugin).Chest("MiniBag", "Bed", "thing.nif", PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1))];
+        Bag = plugin.Place(hall, plugin.Fixed("ref:gardens:bag", GardensWriter.BagId), BagKind.FormKey, here, default, 1, "BSC_GardenBagRef", persistent: true);
+        (Items, Planted) = (List("GardenItems", items), List("GardenCrops", Crops.Select(c => c.FormKey)));
+        Bag.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBag", [Scripts.Of("Items", Items.FormKey), Scripts.Of("Crops", Planted.FormKey), Scripts.Of("BedMenu", plugin.Message("BSC_MiniBedMenu", "Planted.", "Bed", "Replant", "Clear", "Leave")),
+            .. new[] { "Planted", "SomeBack", "Refused", "Full", "Cleared" }.Select(m => Scripts.Of(m + "Message", menu))]);
     }
 
     FormList List(string name, IEnumerable<FormKey> items)

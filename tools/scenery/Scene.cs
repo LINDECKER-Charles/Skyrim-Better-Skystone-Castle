@@ -47,7 +47,7 @@ sealed class SceneReader
     readonly ILinkCache links;
     readonly MeshReader meshes;
     readonly IReadOnlyList<ITeleportDestinationGetter> teleports;
-    /// Chests that hold the goods of a merchant: out of sight on purpose.
+    /// Chests that hold the goods of a merchant, the books of the library or what goes into a garden bed: out of sight on purpose.
     readonly IReadOnlySet<FormKey> stocks;
     /// Markers that a purchase shows.
     readonly IReadOnlySet<FormKey> bought;
@@ -76,7 +76,8 @@ sealed class SceneReader
             .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID?.StartsWith("BSC_Unique_") == true && l.EditorID.EndsWith("_Pieces")).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
         stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey)
-            .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID == "BSC_LibraryVaults").SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
+            .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID == "BSC_LibraryVaults").SelectMany(l => l.Items).Select(i => i.FormKey))
+            .Concat(main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_GardenBag") == true).Select(r => r.FormKey)).ToHashSet();
         Themes = main.Count == 1 ? ThemeStates.Read(main[0]) : ThemeStates.Read(new SkyrimMod(ModKey.FromFileName(MainName + ".esp"), SkyrimRelease.SkyrimSE));
         var elements = Themes.Themes.SelectMany(t => t.Elements).ToList();
         ElementMarkers = elements.ToDictionary(e => e.Marker, e => e);
@@ -137,7 +138,7 @@ sealed class SceneReader
     /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
     int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 
-    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants and of the library left out.</summary>
+    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants, of the library and of the gardens left out.</summary>
     /// <param name="state">A new game when left out.</param>
     public IReadOnlyList<IPlacedObjectGetter> Shown(string cell, ThemeState state = null)
     {

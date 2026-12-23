@@ -56,25 +56,54 @@ public class GardenTests
     }
 
     [Fact]
-    public void A_bed_planted_with_what_no_menu_offers()
+    public void Lists_of_what_is_planted_and_of_what_grows_that_are_not_in_the_same_order()
     {
-        Of(Gardens.Beds[0], "FirstCrop").Object.SetTo(Gardens.Store.FormKey);
-        Finds("what grows there first is in no menu");
+        (Gardens.Items.Items[0], Gardens.Items.Items[1]) = (Gardens.Items.Items[1], Gardens.Items.Items[0]);
+        Finds("does not come from what is planted");
     }
 
     [Fact]
-    public void A_menu_short_of_a_button()
+    public void A_crop_that_nothing_plants()
     {
-        ((FormList)castle.Main.FormLists[Gardens.Families.Items[0].FormKey]).Items.Add(Gardens.Crops[1].FormKey);
-        Finds("does not have a button for each choice");
-        Finds("a crop is on two buttons");
+        Gardens.Items.Items.RemoveAt(1);
+        Gardens.Planted.Items.RemoveAt(1);
+        Finds("cannot be planted, or in two ways");
     }
 
     [Fact]
     public void Two_crops_that_give_the_same()
     {
         Of(Gardens.Crops[1], "Item").Object.SetTo(Of(Gardens.Crops[0], "Item").Object.FormKey);
+        Gardens.Items.Items[1] = Gardens.Items.Items[0];
         Finds("two crops give");
+    }
+
+    [Fact]
+    public void A_bag_that_loses_what_a_cut_game_left_there()
+    {
+        Gardens.BagKind.Flags |= Container.Flag.Respawns;
+        Finds("does not only hold what the player puts there");
+    }
+
+    [Fact]
+    public void A_bag_that_is_not_always_there()
+    {
+        Gardens.Bag.MajorRecordFlagsRaw |= 0x800;
+        Finds("is not always there to be opened");
+    }
+
+    [Fact]
+    public void Gardens_without_a_bag()
+    {
+        Gardens.Bag.VirtualMachineAdapter = null;
+        Finds("0 bags for what is planted");
+    }
+
+    [Fact]
+    public void A_bed_whose_menu_lacks_a_button()
+    {
+        castle.Main.Messages[Of(Gardens.Bag, "BedMenu").Object.FormKey].MenuButtons.RemoveAt(0);
+        Finds("does not have 3 buttons");
     }
 
     [Fact]
@@ -147,10 +176,6 @@ public class GardenTests
         Assert.All(Room.Sites, s => Assert.NotEmpty(s.Boards));
     }
 
-    [Fact]
-    public void Each_bed_starts_with_a_crop_of_the_table() =>
-        Assert.All(Room.Beds, b => Assert.Contains(b.Crop, GardenCrops.All.Select(c => c.Key)));
-
     /// The navigation mesh is cut once, around what stands there from the start: a bed must take no more floor than the works it replaces, or it would stand in someone's way.
     [Fact]
     public void A_building_site_stands_where_the_beds_will()
@@ -165,11 +190,10 @@ public class GardenTests
     [Fact]
     public void Every_crop_has_a_name_an_item_and_a_plant_of_its_own()
     {
-        var crops = GardenCrops.All.ToList();
-        Assert.Equal(crops.Count, crops.Select(c => c.Key).Distinct().Count());
-        Assert.Equal(crops.Count, crops.Select(c => c.Item).Distinct().Count());
-        Assert.Equal(crops.Count, crops.Select(c => c.Plant).Distinct().Count());
+        var crops = GardenCrops.All;
+        Assert.Equal(crops.Length, crops.Select(c => c.Key).Distinct().Count());
+        Assert.Equal(crops.Length, crops.Select(c => c.Item).Distinct().Count());
+        Assert.Equal(crops.Length, crops.Select(c => c.Plant).Distinct().Count());
         Assert.All(crops, c => Assert.InRange(c.Yield, 1, 3));
-        Assert.All(GardenCrops.Families, f => Assert.InRange(f.Crops.Length, 1, 9));
     }
 }
