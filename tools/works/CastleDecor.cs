@@ -98,6 +98,9 @@ static class CastleDecor
 
     static string[] Here(params string[] ids) => ids.Select(id => id.Contains(':') ? id : id + Castle).ToArray();
 
+    /// <summary>The rugs that a theme lays in place of Lazz's are flat, at the height of the feet of what stands on them: this much higher, they no longer flicker with those.</summary>
+    public const float RugLift = .3f;
+
     static readonly Kind CarpetKind = new("Carpets", @"\rug", @"\la_rug", @"\la_sovrug", @"\dwerunner", @"\wrcastlerug", @"\wrjorrvaskrrug", @"\sovrug")
     {
         InOurRooms = true,
@@ -352,6 +355,9 @@ static class CastleDecor
             string old = Placed.Base.FormKey.ToString(), now = choices.Length == 0 ? old : choices[Turn % choices.Length];
             return (FormKey.Factory(now), MathF.Round((Placed.Scale ?? 1) * Kind.Ratio(old, now), 3));
         }
+
+        /// <summary>Where its copy in a variant stands: on its own spot, but for a rug (<see cref="RugLift"/>).</summary>
+        public P3Float VariantPosition => Placed.Placement.Position + new P3Float(0, 0, Kind == CarpetKind ? RugLift : 0);
     }
 
     /// <summary>A glow that hangs with a chandelier, and the fixture of that chandelier.</summary>

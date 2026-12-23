@@ -182,7 +182,7 @@ sealed class CastleDecorWriter
         foreach (var piece in In(group))
         {
             var (now, scale) = piece.Piece.Variant(group.Style).Value;
-            plugin.Place(cells[piece.Cell], piece.Piece.VariantKey(group.Style), now, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, scale)
+            plugin.Place(cells[piece.Cell], piece.Piece.VariantKey(group.Style), now, piece.Piece.VariantPosition, piece.Reference.Placement.Rotation, scale)
                 .EnableParent = PluginBuilder.Follow(layer);
         }
         return layers[group] = layer;

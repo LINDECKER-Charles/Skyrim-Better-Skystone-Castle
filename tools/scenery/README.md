@@ -122,11 +122,18 @@ night or glow, and trees as the game's models have them.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
+| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
+| touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
+| its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
 | leaves a gap | A door that does not close its opening: looking past its edges, the eye lands more than 12 units behind its back, or on nothing |
+
+Contact is judged with the shapes that show, in each theme, then in each element alone on the bare castle: what an element rests on must come with it. A flame or a glow (`Free`)
+holds nothing. What holds the others is the castle, its walls dressed again, and the `Room` pieces that stand in a room of ours in every theme. A piece that is meant to
+hang free has a `contact` line in `accepted.json` (see [Defects of texture](#defects-of-texture)), with its measure in units: it is printed as `ACCEPTED`.
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
 What a new game keeps behind the boards of a section only has to be reached once everything is bought.
@@ -186,11 +193,12 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 
 | Field | Values |
 |---|---|
-| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` (see below), `Free` (flame, glow, marker) and `Room` (walls, floors): nothing is checked for these two |
+| `mount` | `Stands` (floor, table, shelf), `Wall` (fixed to a wall by its back or lying on it, needs a front), `Flat` (weapon: lies or hangs on either of its flat sides, `front` is one of them), `Ceiling`, `Hung` and `Span` (see below), `Free` (flame, glow, marker), for which nothing is checked, and `Room` (walls, floors), which must only touch something |
 | `front` | Axis of the model that faces the visitor: `-Y`, `+X`... Left out when every side will do |
 | `up` | Axis that must point up, `+Z` when left out, `null` for what may lie on any side |
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
+| `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
 
 Never guess a line: the check is only worth what was looked at.
 
@@ -231,6 +239,10 @@ On eight rooms of the game (Dragonsreach, Jorrvaskr, the Blue Palace, Castle Dou
 these limits leave 51 lines: 40 flickers, 7 stretches, 3 files that the game itself lacks and one back. Four of the rooms have two lines or fewer; the hall of Volkihar, with its
 rubble and snow laid on the floors, has 28. Going by their measures, the flickers are real ones of the game: hay 0.00 units from its platform, rugs under the feet of the furniture.
 A line is a place to look at, not a proof: draw it before correcting it.
+
+`accepted.json` holds the defects that someone drew and left as they are. The check prints them as `ACCEPTED`, with their reason, and refuses all the others: it exits with 1
+as soon as one `DEFECT` line is left. A line there gives the rule, the EditorIDs of the pieces, all those of the defect, the measure not to go past (times, square units or
+square degrees, those of the `DEFECT` line) and the reason. A full run also names the lines that nothing needs any more.
 
 The check does not see what a script shows, a texture that the player replaced, nor a hard seam between two pieces.
 
