@@ -16,6 +16,8 @@ public class PileMakerTests
 
     const string EastWall = @"meshes\eastwall.nif", WestWall = @"meshes\westwall.nif", Thin = @"meshes\thincloth.nif";
 
+    const string Bunch = @"meshes\plants\hangingsage.nif", Crossbar = @"meshes\crossbarbanner.nif", Panel = @"meshes\panelwall.nif", Pelt = @"meshes\pelt.nif", Thinpost = @"meshes\thinpost.nif", Trophy = @"meshes\trophy.nif", Stones = @"meshes\stonewall.nif";
+
     static readonly Showroom Room = Showroom.Read();
 
     /// <summary>The furniture of the stands, then one model of each kind.</summary>
@@ -45,6 +47,9 @@ public class PileMakerTests
         (Skull, [.. Block(new(-40, -30, 40), new(40, 30, 160)), .. Block(new(-6, -6, 0), new(6, 6, 40))], new(Mount.Hung, null, null)),
         (Crystal, Block(new(-131, -76, -19), new(115, 94, 112)), new(Mount.Stands)),
         (Flame, Block(new(-8, -8, 0), new(8, 8, 20)), new(Mount.Free)),
+        (Bunch, Block(new(-13, -57, -16), new(14, 15, 5)), new(Mount.Hung, null, null)), (Crossbar, [.. Block(new(-110, -10, 0), new(110, 10, 20)), .. Block(new(-60, -4, -62), new(60, 4, 0))], new(Mount.Room)),
+        (Panel, Block(new(-8, -128, 0), new(8, 128, 248)), new(Mount.Room, "-X")),
+        (Pelt, Block(new(-95, -7, -96), new(95, 0, 96)), new(Mount.Wall, "-Y")), (Stones, Block(new(-34, -110, 0), new(34, 110, 280)), new(Mount.Room, "-X")), (Thinpost, Block(new(-20, -20, 0), new(20, 20, 236)), new(Mount.Room)), (Trophy, Block(new(-33, -40, -45), new(33, 0, 45)), new(Mount.Wall, "-Y")),
         (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)),
         (Thin, Block(new(-16, -4, -144), new(16, 0, 112)), new(Mount.Wall, "-Y")), (EastWall, Block(new(128, -112, 0), new(160, 112, 332)), new(Mount.Room, "-X")), (WestWall, Block(new(128, -112, 0), new(160, 112, 332)), new(Mount.Room, "+X")),
     ];
@@ -270,6 +275,44 @@ public class PileMakerTests
     /// <summary>Nothing holds it upright on a floor.</summary>
     [Fact]
     public void Cloth_that_hung_from_a_beam_does_not_stand() => Assert.All(Fill(21, Source(Cloth, 9), Source(Statue)), p => Assert.Equal(Statue, p.Source.Model));
+
+    /// <summary>With its cloth, a beam is no longer thin: it stood beside a desk on that cloth, like a hammock.</summary>
+    [Fact]
+    public void A_beam_with_its_cloth_does_not_stand_beside_a_desk()
+    {
+        Assert.All(Room.Stands.Select((s, i) => (s, i + 1)).Where(s => s.s.Display != Display.Dais), s => Assert.DoesNotContain(Fill(s.Item2, Source(Crossbar, 9), Source(Statue)), p => p.Source.Model == Crossbar));
+        Assert.Contains(Fill(12, Source(Pillar, 9)), p => p.Source.Model == Pillar);
+    }
+
+    /// <summary>Lying on a floor or on a table, they look dropped. A skull does lie there.</summary>
+    [Theory, MemberData(nameof(Sides))]
+    public void Herbs_tied_to_dry_do_not_lie_about(int number) =>
+        Assert.DoesNotContain(Fill(number, Source(Bunch, 9) with { Choice = 0 }, Source(Skull), Source(Statue)), p => p.Source.Model == Bunch);
+
+    /// <summary>The neck of the pelt came out over the rail of the panel.</summary>
+    [Theory, InlineData(21), InlineData(25), InlineData(27)]
+    public void What_hangs_on_a_panel_stays_under_its_rail(int number)
+    {
+        var made = Fill(number, Source(Panel), Source(Pelt, 3));
+        float top = Solid.Bounds(PieceOf(Assert.Single(made, p => p.Source.Model == Panel)).Body).High.Z;
+        var pelts = made.Where(p => p.Source.Model == Pelt).ToList();
+        Assert.NotEmpty(pelts);
+        Assert.All(pelts, p => Assert.True(Solid.Bounds(PieceOf(p).Body).High.Z < top - 10, $"{p} under {top}"));
+    }
+
+    /// <summary>A trophy hung half beside its post. On the wall behind the post, it holds.</summary>
+    [Theory, InlineData(21), InlineData(25), InlineData(27)]
+    public void Nothing_hangs_on_a_post_that_is_thinner(int number)
+    {
+        var stand = Room.Stands[number - 1];
+        var back = Matrix4x4.Transpose(Piece.Rotation(0, 0, stand.Rotation.Z));
+        (Vector3 Low, Vector3 High) Box(PiledPiece p) => Solid.Bounds(PieceOf(p).Body.Select(v => Vector3.Transform(v, back)));
+        var made = Fill(number, Source(Stones), Source(Thinpost, 4), Source(Trophy, 9));
+        var posts = made.Where(p => p.Source.Model == Thinpost).Select(Box).ToList();
+        Assert.Equal(2, posts.Count);
+        foreach (var trophy in made.Where(p => p.Source.Model == Trophy).Select(Box))
+            Assert.DoesNotContain(posts, post => trophy.High.Y < post.High.Y && trophy.Low.X < post.High.X && post.Low.X < trophy.High.X);
+    }
 
     [Fact]
     public void What_the_theme_file_chose_comes_first()
