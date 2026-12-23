@@ -1,6 +1,6 @@
 # Collection patches
 
-The **Skystone Collection Hall** is a new room next to the Display Hall (the weapon room). The room itself is in
+The **Skystone Collection Hall** is the gallery that the guests of the castle visit: an exhibition of arms, then the collections. It takes the place of the Display Hall (the weapon room). The room itself is in
 `BetterSkystoneCastle.esp`. Each supported mod has its own light plugin that brings its furniture, its display pieces, a
 register and a chest: **a player who has the mod enables the patch, and that part of the hall fills up.**
 
@@ -67,19 +67,37 @@ Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 
 ## Layout
 
-A nave leads from the door to the treasury. Four chapels open on each side: **one collection per chapel**, its finest piece
-on a pedestal in the middle, the others on two-step stone plinths along the walls.
+One gallery, no loading screen inside: arms and armor first, then the collections, in rooms that open into each other around a court. Guests come in by
+the stairs of the castle; the armory has its own door in the west wall of the exhibition room. The walls are those of the Snow Elf ruins, as in the
+Forgotten Vale and in the armory next door.
 
-| From the door | West (left) | East (right) |
+| Room, from the door | Shape | What it shows |
 |---|---|---|
-| Chapel 1 | Ducks | Golden eggs |
-| Chapel 2 | Lovecraft library | Dolls |
-| Chapel 3 | Colorful globes, carousel | Colorful jars, bonsai, statuettes |
-| Chapel 4 | Unique Treasures: music, jade, skulls, ships | Unique Treasures: tableware, copper, curiosities |
-| Treasury | Unique Treasures: polearms, plates, dragons | Unique Treasures: blades, plates, figurines, dragons |
+| **Exhibition of arms** | Wide low room, red carpet | What the player chooses: 9 mannequins, 16 weapon racks, 6 plaques, 8 glass cases, by sets, a suit with its arms beside it |
+| Hall of skulls | Short passage | Unique Treasures: skulls, ships |
+| **Court** | Octagon under a round window, a harp on a stepped platform | Unique Treasures: music, jade |
+| South-west | Pool of the temple of Kynareth, ferns | Ducks |
+| South-east | Hay and nests | Golden eggs |
+| West | A child's room | Dolls |
+| East | Blue light | Colorful globes, carousel |
+| North-west | Walls and lecterns of Apocrypha, green light | Lovecraft library |
+| North-east | Bonsai in the middle | Colorful jars, bonsai, statuettes |
+| **Banquet** | North of the court | Unique Treasures: tableware, copper, curiosities |
+| **Treasury** | Up the steps, Auriel at the end, gold on the floor | Unique Treasures: arms, plates, figurines, dragons |
 
-An animated door at the end of the treasury opens on the Skyshard Arcanaeum, a round library of the College of Winterhold in the same cell as the
-hall: no loading screen, always lit. Its war map of Skyrim lies on a table, the Skyshards on it. See [Skyshards](skyshards.md).
+The rooms around the court also open into one another: a visitor walks a full loop without coming back on his steps. The strolling places of the guests are the
+list `strolls` of [`layouts/gallery.json`](../../tools/works/layouts/gallery.json).
+
+The architecture and the exhibition are written by [`GalleryWriter`](../../tools/works/GalleryWriter.cs) from that file: **change the file, not the walls in the
+Creation Kit**. The collections stay in their patches. They were carried from the former hall by whole groups, each one as one block, so that a piece keeps the pose and the
+size that were tuned by hand: [`layouts/regroup.json`](../../tools/works/layouts/regroup.json) and [`tools/regroup.ps1`](../../tools/works/README.md#carrying-the-collections).
+
+### The former rooms
+
+The Display Hall of the castle (`00SkystoneDisplay`) is closed. A new game never sees it. In a save that knew it, its armory door stays open for **one last visit**: when
+the player walks in, everything he left there (containers, racks, mannequins, plaques, cases, what lies on the floor) goes into the *chest of the former rooms*, near the entrance of the
+gallery, and the door gives way to the one of the gallery on his way out. The castle's own exhibits stay. What he had laid on the floor of the former Collection Hall goes into the
+same chest. Scripts: [`BSC_HallMove`](../../scripts/Source/BSC_HallMove.psc), [`BSC_GalleryEntrance`](../../scripts/Source/BSC_GalleryEntrance.psc).
 
 The pedestals and plinths are two statics of the main plugin, `BSC_Pedestal01Bare` (`0F0100`) and `BSC_Pedestal02Bare` (`0F0101`): the trophy
 pedestals of Hearthfire as the game has them, stone panels in a wooden frame. A patch places these, never the ones of `HearthFires.esm`, so no patch
@@ -91,9 +109,8 @@ Each pedestal keeps `BSC_Shell_CollectionHall` (`021438`) as its enable parent: 
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
-Modules are 512 units wide: the nave is one module, a chapel two by two, the treasury three by two.
 
-**Keep the hall away from the origin of its cell.** It stands around (8192, 8192, 8192) on purpose. An invisible
+**Keep the hall away from the origin of its cell.** It stands around (24576, 8192, 8192) on purpose. An invisible
 lightning rune killed the player in the first hall, built at the origin. The likely cause, not yet confirmed in game: the rune
 traps of some plugins stay loaded everywhere, and one of them has the coordinates of that very spot in a cell of its own.
 
@@ -107,7 +124,7 @@ no longer line up.
 
 ## Limits
 
-- The chapels and the glass casts have not been tested in game yet.
+- The gallery, the last visit to the Display Hall and the glass casts have not been tested in game yet.
 - What cannot turn to glass (soil of the jars, fireflies, glows) is hidden, and seven casts (three carousel fish, the Argonian, the dragonfly, the
   torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
@@ -118,7 +135,7 @@ no longer line up.
 - The glass casts, beards and glows that a cast meant to keep turn to glass with the rest.
 - `worldstone.nif` (Skyrim's Unique Treasures) lists one of its shapes twice. Its stone entry is numbered as if it were listed once; if the
   game counts it twice, the entry misses without Papyrus Extender. Not seen in game.
-- A save made inside the previous hall loads outside the new one: the chests bring the player back to the entrance. If they do
+- A save made inside a previous hall loads outside the gallery: the player is brought back to the entrance. If they do
   not, type `coc BSC_CollectionHall` in the console.
 - The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.
 - Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.

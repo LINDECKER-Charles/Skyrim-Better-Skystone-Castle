@@ -26,7 +26,7 @@ dépendant du patch, et casserait les deux. Ne rends jamais `SkystoneCastle.esp`
 3. Accepte les avertissements : la plupart viennent des fichiers du jeu.
 4. Dans **Cell View**, World Space `Interiors`, cherche `BSC_CollectionHall` et double-clique dessus.
 5. La vue peut s'ouvrir sur du vide : la salle est loin de l'origine de sa cellule. Dans la liste à droite de Cell View,
-   double-clique `BSC_HallEntrance` : la caméra y va (*).
+   double-clique `BSC_GalleryEntrance` : la caméra y va (*).
 
 ## Déplacer les objets
 

@@ -1,7 +1,7 @@
 # Castle works
 
-Skystone Castle is **built piece by piece**. At the start the player has the throne room, the armory and the display hall that lead
-to the [Collection Hall](mods/collections.md) and to the [Crafting wing](CRAFTING-WING.md). Everything else is boarded up until it is paid for.
+Skystone Castle is **built piece by piece**. At the start the player has the throne room, the armory, the
+[Collection Hall](mods/collections.md) and the [Crafting wing](CRAFTING-WING.md). Everything else is boarded up until it is paid for.
 
 **Rule of the project: a room exists because it does something.** What was only there to be looked at has a job now, or is closed.
 Who works and lives in the castle, and what each room does, is on its own page: [the household](HOUSEHOLD.md).
@@ -28,7 +28,7 @@ Not tested in game yet.
 
 Price of all the sections: 96,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
 
-**Closed for good**: the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
+**Closed for good**: the Display Hall, whose place the gallery of the Collection Hall takes ([what becomes of its content](mods/collections.md#the-former-rooms)), the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
 Quarters stands where the way to the pool was, and the door of the jail is a plain one behind a grate. No reference of Skystone Castle is deleted, so this can be undone.
 
 ## Merchants of the crafting wing

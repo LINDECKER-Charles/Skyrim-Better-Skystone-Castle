@@ -25,7 +25,7 @@ patch, and break both. Never set `SkystoneCastle.esp` active.
 3. Accept the warnings: most come from the game's own files.
 4. In **Cell View**, World Space `Interiors`, find `BSC_CollectionHall` and double-click it.
 5. The view can open on empty space: the hall stands far from the origin of its cell. In the list on the right of Cell View,
-   double-click `BSC_HallEntrance`: the camera goes there (*).
+   double-click `BSC_GalleryEntrance`: the camera goes there (*).
 
 ## Move things
 
