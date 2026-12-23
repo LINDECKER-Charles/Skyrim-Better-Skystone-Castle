@@ -2,16 +2,16 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-pre--alpha-red) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-0.1.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **Status: pre-alpha.** There is no release. First content: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> **[Download version 0.1.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, the first public version, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
 > what you collected from six mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
-> [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Not tested in game yet. See the [roadmap](docs/ROADMAP.md) and the [go-public checklist](docs/nexus/go-public-checklist.md).
+> [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
 
 ## Permissions notice
 
@@ -38,7 +38,7 @@ If he objects, the project complies.
 
 ## Requirements
 
-- Skyrim Special Edition / Anniversary Edition (developed on 1.7.104).
+- Skyrim Special Edition / Anniversary Edition (developed and played on 1.7.104, no other version tried).
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
@@ -46,6 +46,13 @@ If he objects, the project complies.
 - Optional: [SkyUI](docs/mods/skyui.md), for the configuration menu.
 - Optional: [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), for see-through glass on the empty places of the Collection Hall.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
+
+## Install
+
+1. Install [Skystone Castle SE](https://www.nexusmods.com/skyrimspecialedition/mods/2323) and [SKSE64](docs/mods/skse64.md).
+2. Download `BetterSkystoneCastle-<version>.zip` from the [releases](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases) and install it with your mod
+   manager. Its installer offers a patch only when the mod it is made for is active.
+3. On a save that knows the castle, first read [what closes for good](docs/CASTLE-WORKS.md#sections) and take your things out.
 
 ## Development quick start
 
@@ -92,6 +99,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 - **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin and SirJesto (with Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
 - **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
 - **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet (?: from the name of the mod).
+- Works in the public domain, under CC0 or CC BY 4.0, that some of our models and textures come from: [credits](docs/CREDITS.md).
 - Every mod integrated later is credited here and in [`docs/mods/`](docs/mods/README.md).
 
 Report a security issue privately: see [SECURITY.md](SECURITY.md).
@@ -102,3 +110,5 @@ other third-party mod, which remain their authors' work under their own permissi
 
 <sub>Unofficial fan project, not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. The Elder Scrolls and
 Skyrim are trademarks of their owners.</sub>
+
+<sub>THIS MATERIAL IS NOT MADE, GUARANTEED OR SUPPORTED BY ZENIMAX OR ITS AFFILIATES.</sub>

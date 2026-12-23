@@ -31,7 +31,7 @@ mod is left alone. Logs are in `work\test\logs`.
 | Check | What it catches |
 |---|---|
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
-| `check-repo tests`, `assets tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
+| `check-repo tests`, `assets tests`, `release tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
 | `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections (`tools/audit`) |
 | `containers build` | A [model or a material](../tools/containers/README.md) that cannot be built from its recipe. A texture or a model of the base game that stands in for a missing source is reported as skipped |
 | `stand-ins` | A stand-in that cannot take the place of a missing source: everything is built once more without the works of other authors, into `work\test\stand-ins` |
@@ -47,6 +47,20 @@ mod is left alone. Logs are in `work\test\logs`.
 - The audit replays the sorting rules with a C# copy of `BSC_SortChest`. When the script changes how it chooses a container, change
   `tools/audit/SortingRules.cs` too.
 - **Nothing runs in the game**: menus, payments, merchants, lighting and saves still have to be tested by hand ([roadmap](ROADMAP.md)).
+
+## Release
+
+1. Move what is under `[Unreleased]` of the [changelog](../.github/CHANGELOG.md) to the new version, and re-check each row of the
+   [permissions](nexus/permissions.md) of the mods that this version needs.
+2. On the merged commit, run `.\tools\test.ps1` and `.\tools\scenery.ps1 -Defects`: no failure, no defect.
+3. `.\tools\release.ps1 -Version 0.1.0` builds the commit into `work\release`, never into `work\Data`, and makes the archive: only the models that the plugins use, an installer
+   ([`tools/installer`](../tools/installer/ModuleConfig.xml)) that offers a patch only when its mod is active, the credits, the licence. It takes the names of the Windows account and of the
+   computer out of the compiled scripts, then reads the archive back and refuses anything that is not ours.
+4. Install that archive in a mod manager and load a save.
+5. Push, wait for CI, then tag `v0.1.0` and attach the archive to the GitHub release. The text of the release holds the requirements, the notice of the
+   [Creation Kit licence](nexus/permissions.md#copies-of-game-geometry) and what was not seen in game.
+
+A new patch needs its lines in the installer: `release tests` fails until it has them.
 
 ## Rules
 
