@@ -450,6 +450,8 @@ public class OlderSaveTests
                 case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
                 case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" or "BSC_Uniques" or "BSC_ArmoryMove" or "BSC_Library" }, "Get"): return null;
                 case (Papyrus.Library { Name: "BSC_Showroom" }, "Loaded"): return null; // Of glass alone.
+                case (Papyrus.Library { Name: "BSC_Detail" }, _): return new Papyrus.Instance(Source("BSC_Detail"), this).Call(function, arguments);
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (int)arguments[0] is >= 0x0F00B0 and <= 0x0F00BF: return null; // Before the levels of detail.
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return byNumber[(int)arguments[0]];
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return 0.0;
