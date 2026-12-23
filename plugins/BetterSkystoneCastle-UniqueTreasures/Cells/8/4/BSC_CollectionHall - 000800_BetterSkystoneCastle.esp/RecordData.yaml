@@ -59,7 +59,7 @@ Persistent:
   - Reference: 000DFF:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25118.875, 11097.674, 8288
-    Rotation: 0, 0, 1.9634957
+    Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
   FormKey: 000DFF:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
@@ -408,7 +408,7 @@ Persistent:
   - 0x20000000
   Base: 00085A:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 24133.053, 11997.193, 8400.886
+    Position: 24135.174, 11995.073, 8400.886
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3A:BetterSkystoneCastle-UniqueTreasures.esp
@@ -419,7 +419,7 @@ Persistent:
   - 0x20000000
   Base: 00085C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25077.955, 11937.514, 8385.518
+    Position: 25075.834, 11935.394, 8385.518
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -430,7 +430,7 @@ Persistent:
   - 0x20000000
   Base: 00085E:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25073.04, 11943.701, 8460.115
+    Position: 25070.918, 11941.581, 8460.115
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -441,7 +441,7 @@ Persistent:
   - 0x20000000
   Base: 000860:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25035.938, 11977.986, 8387.194
+    Position: 25033.816, 11975.866, 8387.194
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E40:BetterSkystoneCastle-UniqueTreasures.esp
@@ -452,7 +452,7 @@ Persistent:
   - 0x20000000
   Base: 000862:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 24098.697, 11961.3955, 8408.672
+    Position: 24100.818, 11959.275, 8408.672
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E42:BetterSkystoneCastle-UniqueTreasures.esp
@@ -463,7 +463,7 @@ Persistent:
   - 0x20000000
   Base: 000864:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23968.777, 11827.698, 8447.903
+    Position: 23970.898, 11825.578, 8447.903
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E44:BetterSkystoneCastle-UniqueTreasures.esp
@@ -474,7 +474,7 @@ Persistent:
   - 0x20000000
   Base: 000866:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 24117.31, 11978.529, 8394.533
+    Position: 24119.432, 11976.409, 8394.533
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E46:BetterSkystoneCastle-UniqueTreasures.esp
@@ -485,7 +485,7 @@ Persistent:
   - 0x20000000
   Base: 000868:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25159.436, 11856.554, 8389.822
+    Position: 25157.314, 11854.434, 8389.822
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E48:BetterSkystoneCastle-UniqueTreasures.esp
@@ -496,7 +496,7 @@ Persistent:
   - 0x20000000
   Base: 00086A:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25199.715, 11813.954, 8457.138
+    Position: 25197.594, 11811.834, 8457.138
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E4A:BetterSkystoneCastle-UniqueTreasures.esp
@@ -507,7 +507,7 @@ Persistent:
   - 0x20000000
   Base: 00086C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 24027.387, 11892.15, 8407.147
+    Position: 24029.508, 11890.03, 8407.147
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E4C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -519,7 +519,7 @@ Persistent:
   Base: 00086E:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 24062.15, 11782.147, 8370.379
+    Position: 24035.28, 11809.018, 8370.379
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E4E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -531,7 +531,7 @@ Persistent:
   Base: 000870:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 24134.867, 11853.698, 8376.523
+    Position: 24107.996, 11880.568, 8376.523
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E50:BetterSkystoneCastle-UniqueTreasures.esp
@@ -543,7 +543,7 @@ Persistent:
   Base: 000872:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.09
   Placement:
-    Position: 24180.15, 11898.563, 8374.555
+    Position: 24153.28, 11925.434, 8374.555
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E52:BetterSkystoneCastle-UniqueTreasures.esp
@@ -602,7 +602,7 @@ Persistent:
   - 0x20000000
   Base: 00087C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25103.275, 11913.879, 8456.33
+    Position: 25082.77, 11930.144, 8456.33
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E5C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -696,7 +696,7 @@ Persistent:
   - 0x20000000
   Base: 00088C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11286, 8488.336
+    Position: 23818.756, 11286, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E6C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -707,7 +707,7 @@ Persistent:
   - 0x20000000
   Base: 00088E:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11368, 8488.336
+    Position: 23818.756, 11368, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E6E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -718,7 +718,7 @@ Persistent:
   - 0x20000000
   Base: 000890:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11450, 8488.336
+    Position: 23818.756, 11450, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E70:BetterSkystoneCastle-UniqueTreasures.esp
@@ -729,7 +729,7 @@ Persistent:
   - 0x20000000
   Base: 000892:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11286, 8426.336
+    Position: 23818.756, 11286, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E72:BetterSkystoneCastle-UniqueTreasures.esp
@@ -740,7 +740,7 @@ Persistent:
   - 0x20000000
   Base: 000894:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11368, 8426.336
+    Position: 23818.756, 11368, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E74:BetterSkystoneCastle-UniqueTreasures.esp
@@ -751,7 +751,7 @@ Persistent:
   - 0x20000000
   Base: 000896:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23814.756, 11450, 8426.336
+    Position: 23818.756, 11450, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E76:BetterSkystoneCastle-UniqueTreasures.esp
@@ -762,7 +762,7 @@ Persistent:
   - 0x20000000
   Base: 000898:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25337.244, 11450, 8488.336
+    Position: 25333.244, 11450, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E78:BetterSkystoneCastle-UniqueTreasures.esp
@@ -773,7 +773,7 @@ Persistent:
   - 0x20000000
   Base: 00089A:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25337.244, 11368, 8488.336
+    Position: 25333.244, 11368, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7A:BetterSkystoneCastle-UniqueTreasures.esp
@@ -784,7 +784,7 @@ Persistent:
   - 0x20000000
   Base: 00089C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25337.244, 11286, 8488.336
+    Position: 25333.244, 11286, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -795,7 +795,7 @@ Persistent:
   - 0x20000000
   Base: 00089E:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25337.244, 11450, 8426.336
+    Position: 25333.244, 11450, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -806,7 +806,7 @@ Persistent:
   - 0x20000000
   Base: 0008A0:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25337.244, 11368, 8426.336
+    Position: 25333.244, 11368, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E80:BetterSkystoneCastle-UniqueTreasures.esp
@@ -964,7 +964,7 @@ Persistent:
   - 0x20000000
   Base: 0008BC:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25226.695, 11370.202, 8368.2
+    Position: 25264.695, 11370.202, 8368.2
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000E9C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1159,7 +1159,7 @@ Persistent:
   - 0x20000000
   Base: 0008DE:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25332.729, 11286.006, 8425.671
+    Position: 25328.729, 11286.006, 8425.671
     Rotation: -0.7853982, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000EBE:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1170,7 +1170,7 @@ Persistent:
   - 0x20000000
   Base: 0008E0:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25132.154, 11880.613, 8455.858
+    Position: 25130.033, 11878.493, 8455.858
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000EC0:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1193,7 +1193,7 @@ Persistent:
   Base: 0008E4:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 2
   Placement:
-    Position: 24968.156, 11896.388, 8367.159
+    Position: 24995.027, 11923.258, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000EC4:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1216,7 +1216,7 @@ Persistent:
   Base: 0008E8:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 2
   Placement:
-    Position: 25042.79, 11815.981, 8367.159
+    Position: 25069.66, 11842.852, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000EC8:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1227,7 +1227,7 @@ Persistent:
   - 0x20000000
   Base: 0008EA:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25166.7, 11850.716, 8452.332
+    Position: 25143.365, 11869.809, 8452.332
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000ECA:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1782,7 +1782,7 @@ Persistent:
   - 0x20000000
   Base: 000948:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25196.73, 11819.983, 8387.373
+    Position: 25194.61, 11817.863, 8387.373
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F28:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1793,7 +1793,7 @@ Persistent:
   - 0x20000000
   Base: 00094A:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 24105.422, 11851.655, 8467.565
+    Position: 24063.703, 11893.375, 8451.565
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F2A:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1817,7 +1817,7 @@ Persistent:
   Base: 00094E:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 23925.096, 11364.17, 8369.983
+    Position: 23887.096, 11364.17, 8369.983
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000F2E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1829,7 +1829,7 @@ Persistent:
   Base: 000950:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 25227.35, 11457.474, 8368.919
+    Position: 25265.35, 11457.474, 8368.919
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F30:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1841,7 +1841,7 @@ Persistent:
   Base: 000952:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 25225.082, 11277.27, 8368.949
+    Position: 25263.082, 11277.27, 8368.949
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F32:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1853,7 +1853,7 @@ Persistent:
   Base: 000954:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 23922.393, 11273.701, 8368.21
+    Position: 23884.393, 11273.701, 8368.21
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F34:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1887,7 +1887,7 @@ Persistent:
   Base: 00095A:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 1.3
   Placement:
-    Position: 23924.375, 11457.189, 8368.356
+    Position: 23886.375, 11457.189, 8368.356
     Rotation: 0, 0, 2.181662
 - MutagenObjectType: PlacedObject
   FormKey: 000F3A:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1898,7 +1898,7 @@ Persistent:
   - 0x20000000
   Base: 00095C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25031.2, 11983.503, 8452.916
+    Position: 25029.078, 11981.383, 8452.916
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F3C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1910,7 +1910,7 @@ Persistent:
   Base: 00095E:BetterSkystoneCastle-UniqueTreasures.esp
   Scale: 2
   Placement:
-    Position: 25104.799, 11760.35, 8367.159
+    Position: 25131.67, 11787.22, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000F3E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1921,7 +1921,7 @@ Persistent:
   - 0x20000000
   Base: 000960:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23946.08, 11807.315, 8455.166
+    Position: 23948.201, 11805.195, 8455.166
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F40:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1932,7 +1932,7 @@ Persistent:
   - 0x20000000
   Base: 000962:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25120.709, 11895.074, 8388.707
+    Position: 25118.588, 11892.954, 8388.707
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F42:BetterSkystoneCastle-UniqueTreasures.esp
@@ -1943,7 +1943,7 @@ Persistent:
   - 0x20000000
   Base: 000964:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 23995.934, 11859.653, 8423.414
+    Position: 23998.055, 11857.533, 8423.414
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F44:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2724,7 +2724,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24064.162, 11777.309, 8368
+    Position: 24037.291, 11804.179, 8368
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000B9B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2734,7 +2734,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24064.162, 11777.309, 8328
+    Position: 24037.291, 11804.179, 8328
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000B9C:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2744,7 +2744,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24166.691, 11879.839, 8368
+    Position: 24139.82, 11906.709, 8368
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000B9D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2754,7 +2754,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24166.691, 11879.839, 8328
+    Position: 24139.82, 11906.709, 8328
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000B9E:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2764,7 +2764,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24985.309, 11879.839, 8368
+    Position: 25012.18, 11906.709, 8368
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000B9F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2774,7 +2774,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 24985.309, 11879.839, 8328
+    Position: 25012.18, 11906.709, 8328
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000BA0:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2784,7 +2784,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25087.838, 11777.309, 8368
+    Position: 25114.709, 11804.179, 8368
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000BA1:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2794,7 +2794,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25087.838, 11777.309, 8328
+    Position: 25114.709, 11804.179, 8328
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000BA2:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2804,7 +2804,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23924.65, 11295.5, 8368
+    Position: 23886.65, 11295.5, 8368
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000BA3:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2814,7 +2814,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23924.65, 11295.5, 8328
+    Position: 23886.65, 11295.5, 8328
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000BA4:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2824,7 +2824,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23924.65, 11440.5, 8368
+    Position: 23886.65, 11440.5, 8368
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000BA5:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2834,7 +2834,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23924.65, 11440.5, 8328
+    Position: 23886.65, 11440.5, 8328
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000BA6:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2844,7 +2844,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25227.35, 11440.5, 8368
+    Position: 25265.35, 11440.5, 8368
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000BA7:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2854,7 +2854,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25227.35, 11440.5, 8328
+    Position: 25265.35, 11440.5, 8328
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000BA8:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2864,7 +2864,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25227.35, 11295.5, 8368
+    Position: 25265.35, 11295.5, 8368
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000BA9:BetterSkystoneCastle-UniqueTreasures.esp
@@ -2874,7 +2874,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25227.35, 11295.5, 8328
+    Position: 25265.35, 11295.5, 8328
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000BAA:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3338,7 +3338,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24133.053, 11997.193, 8400.886
+    Position: 24135.174, 11995.073, 8400.886
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3352,7 +3352,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25077.955, 11937.514, 8385.518
+    Position: 25075.834, 11935.394, 8385.518
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3366,7 +3366,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25073.04, 11943.701, 8460.115
+    Position: 25070.918, 11941.581, 8460.115
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E3F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3380,7 +3380,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25035.938, 11977.986, 8387.194
+    Position: 25033.816, 11975.866, 8387.194
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E41:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3394,7 +3394,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24098.697, 11961.3955, 8408.672
+    Position: 24100.818, 11959.275, 8408.672
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E43:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3408,7 +3408,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23968.777, 11827.698, 8447.903
+    Position: 23970.898, 11825.578, 8447.903
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E45:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3422,7 +3422,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24117.31, 11978.529, 8394.533
+    Position: 24119.432, 11976.409, 8394.533
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E47:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3436,7 +3436,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25159.436, 11856.554, 8389.822
+    Position: 25157.314, 11854.434, 8389.822
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E49:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3450,7 +3450,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25199.715, 11813.954, 8457.138
+    Position: 25197.594, 11811.834, 8457.138
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E4B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3464,7 +3464,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24027.387, 11892.15, 8407.147
+    Position: 24029.508, 11890.03, 8407.147
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E4D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3479,7 +3479,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24062.15, 11782.147, 8370.379
+    Position: 24035.28, 11809.018, 8370.379
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E4F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3494,7 +3494,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24134.867, 11853.698, 8376.523
+    Position: 24107.996, 11880.568, 8376.523
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E51:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3509,7 +3509,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24180.15, 11898.563, 8374.555
+    Position: 24153.28, 11925.434, 8374.555
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000E53:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3583,7 +3583,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25103.275, 11913.879, 8456.33
+    Position: 25082.77, 11930.144, 8456.33
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E5D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3701,7 +3701,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11286, 8488.336
+    Position: 23818.756, 11286, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E6D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3715,7 +3715,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11368, 8488.336
+    Position: 23818.756, 11368, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E6F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3729,7 +3729,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11450, 8488.336
+    Position: 23818.756, 11450, 8488.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E71:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3743,7 +3743,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11286, 8426.336
+    Position: 23818.756, 11286, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E73:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3757,7 +3757,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11368, 8426.336
+    Position: 23818.756, 11368, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E75:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3771,7 +3771,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23814.756, 11450, 8426.336
+    Position: 23818.756, 11450, 8426.336
     Rotation: 0.715585, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E77:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3785,7 +3785,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25337.244, 11450, 8488.336
+    Position: 25333.244, 11450, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E79:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3799,7 +3799,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25337.244, 11368, 8488.336
+    Position: 25333.244, 11368, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3813,7 +3813,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25337.244, 11286, 8488.336
+    Position: 25333.244, 11286, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3827,7 +3827,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25337.244, 11450, 8426.336
+    Position: 25333.244, 11450, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E7F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -3841,7 +3841,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25337.244, 11368, 8426.336
+    Position: 25333.244, 11368, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000E81:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4041,7 +4041,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25226.695, 11370.202, 8368.2
+    Position: 25264.695, 11370.202, 8368.2
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000E9D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4287,7 +4287,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25332.729, 11286.006, 8425.671
+    Position: 25328.729, 11286.006, 8425.671
     Rotation: -0.7853982, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000EBF:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4301,7 +4301,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25132.154, 11880.613, 8455.858
+    Position: 25130.033, 11878.493, 8455.858
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000EC1:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4330,7 +4330,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24968.156, 11896.388, 8367.159
+    Position: 24995.027, 11923.258, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000EC5:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4359,7 +4359,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25042.79, 11815.981, 8367.159
+    Position: 25069.66, 11842.852, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000EC9:BetterSkystoneCastle-UniqueTreasures.esp
@@ -4373,7 +4373,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25166.7, 11850.716, 8452.332
+    Position: 25143.365, 11869.809, 8452.332
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000ECB:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5069,7 +5069,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25196.73, 11819.983, 8387.373
+    Position: 25194.61, 11817.863, 8387.373
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F29:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5083,7 +5083,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 24105.422, 11851.655, 8467.565
+    Position: 24063.703, 11893.375, 8451.565
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F2B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5113,7 +5113,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23925.096, 11364.17, 8369.983
+    Position: 23887.096, 11364.17, 8369.983
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 000F2F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5128,7 +5128,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25227.35, 11457.474, 8368.919
+    Position: 25265.35, 11457.474, 8368.919
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F31:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5143,7 +5143,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25225.082, 11277.27, 8368.949
+    Position: 25263.082, 11277.27, 8368.949
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F33:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5158,7 +5158,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23922.393, 11273.701, 8368.21
+    Position: 23884.393, 11273.701, 8368.21
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000F35:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5201,7 +5201,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23924.375, 11457.189, 8368.356
+    Position: 23886.375, 11457.189, 8368.356
     Rotation: 0, 0, 2.181662
 - MutagenObjectType: PlacedObject
   FormKey: 000F3B:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5215,7 +5215,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25031.2, 11983.503, 8452.916
+    Position: 25029.078, 11981.383, 8452.916
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F3D:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5230,7 +5230,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25104.799, 11760.35, 8367.159
+    Position: 25131.67, 11787.22, 8367.159
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000F3F:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5244,7 +5244,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23946.08, 11807.315, 8455.166
+    Position: 23948.201, 11805.195, 8455.166
     Rotation: -1.5707964, -0.7853983, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F41:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5258,7 +5258,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 25120.709, 11895.074, 8388.707
+    Position: 25118.588, 11892.954, 8388.707
     Rotation: -1.5707964, 0.7853981, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000F43:BetterSkystoneCastle-UniqueTreasures.esp
@@ -5272,5 +5272,5 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 23995.934, 11859.653, 8423.414
+    Position: 23998.055, 11857.533, 8423.414
     Rotation: -1.5707964, -0.7853983, 0

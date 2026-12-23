@@ -200,6 +200,7 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 | `lean` | Degrees it may lean, 12 when left out |
 | `gap` | Room that may be left between a wall piece and its wall, 16 when left out: more for a banner that hangs from a post |
 | `hangs` | `true` for a wall piece that may hang from the ceiling instead: moss |
+| `stacks` | `true` for a piece that stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than the rim below it |
 | `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
 
 Never guess a line: the check is only worth what was looked at.

@@ -59,7 +59,7 @@ Persistent:
   - Reference: 000A99:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
     Position: 23500.791, 9583.473, 8192
-    Rotation: 0, 0, 1.9634957
+    Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
   FormKey: 000A99:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 1024

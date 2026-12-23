@@ -59,7 +59,6 @@ Persistent:
   - Reference: 000A01:BetterSkystoneCastle-GoldenEggs.esp
   Placement:
     Position: 26056, 6476.2, 8192
-    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A01:BetterSkystoneCastle-GoldenEggs.esp
   MajorRecordFlagsRaw: 1024

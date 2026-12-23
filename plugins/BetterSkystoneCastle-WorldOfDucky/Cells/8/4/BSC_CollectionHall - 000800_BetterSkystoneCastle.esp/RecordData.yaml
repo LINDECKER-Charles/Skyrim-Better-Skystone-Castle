@@ -59,7 +59,6 @@ Persistent:
   - Reference: 0009F7:BetterSkystoneCastle-WorldOfDucky.esp
   Placement:
     Position: 23012, 6476.2, 8192
-    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0009F7:BetterSkystoneCastle-WorldOfDucky.esp
   MajorRecordFlagsRaw: 1024

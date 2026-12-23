@@ -59,7 +59,7 @@ Persistent:
   - Reference: 0009B8:BetterSkystoneCastle-HearthfireDolls.esp
   Placement:
     Position: 22161.648, 8234, 8192
-    Rotation: 0, 0, 4.7123895
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 0009B8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 1024
