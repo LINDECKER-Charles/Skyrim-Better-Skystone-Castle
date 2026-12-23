@@ -46,6 +46,7 @@ Function Dismiss()
 	BSC_Works.Get().Household.Settle()
 	SetOwned(False)
 	Apply()
+	CountLater()
 EndFunction
 
 ; They leave by themselves afterwards, as their day goes on.

@@ -87,7 +87,18 @@ Event OnUpdate()
 	Apply()
 	If Whole
 		BSC_Tally.ReadAll() ; last: only the menu waits for it
+	Else
+		BSC_Tally.CountOwned()
 	EndIf
+EndEvent
+
+; After a purchase, so that the menu finds the counts ready. In game time: OnUpdate belongs to the passes.
+Function CountSoon()
+	RegisterForSingleUpdateGameTime(0.005) ; about a second
+EndFunction
+
+Event OnUpdateGameTime()
+	BSC_Tally.CountOwned()
 EndEvent
 
 ; What a new version adds may get its script a moment after the load. A purchase without one is left out of the pass, and its door would stay open until the

@@ -33,7 +33,19 @@ Function ReadAll() Global
 	EndIf
 	ReadNames()
 	Beds(BSC_Additions.LaterPurchases())
+	CountOwned()
+EndFunction
+
+; What was bought. Both keep their answer until the next purchase.
+Function CountOwned() Global
 	BSC_Works.Get().CountPurchases()
+	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
+	If Themes
+		BSC_Theme Active = Themes.ThemeNumber(Themes.ActiveTheme())
+		If Active
+			Active.OwnedCount()
+		EndIf
+	EndIf
 EndFunction
 
 Function Read(BSC_CollectionVault akVault) Global

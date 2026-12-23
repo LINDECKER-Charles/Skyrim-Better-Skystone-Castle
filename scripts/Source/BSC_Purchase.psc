@@ -37,6 +37,13 @@ Function SetOwned(Bool abOwned)
 	EndIf
 EndFunction
 
+Function CountLater()
+	BSC_Works Works = BSC_Works.Get()
+	If Works
+		Works.CountSoon()
+	EndIf
+EndFunction
+
 ; Works on the record: what is paid for may still wait for something else.
 Function Toggle()
 	SetOwned(Owned && Owned.GetValueInt() != 1)
@@ -70,6 +77,7 @@ Bool Function Buy()
 
 	SetOwned(True)
 	Apply()
+	CountLater()
 	Return True
 EndFunction
 

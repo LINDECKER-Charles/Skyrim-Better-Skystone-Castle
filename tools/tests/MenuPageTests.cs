@@ -305,13 +305,38 @@ public class MenuPageTests
         foreach (var game in new[] { Counted(), Counted(full: false) }) Assert.InRange(game.Open(page).Frames, 0, 45);
     }
 
-    /// <summary>A purchase starts the counts again, once: the next page has them.</summary>
+    /// <summary>The works count again about a second after a purchase, before the player can be on a page.</summary>
     [Fact]
-    public void A_purchase_is_counted_once()
+    public void A_purchase_is_counted_before_the_menu_opens()
     {
         var game = Counted();
         game.Section("Stables").Call("StartOver");
-        Assert.InRange(game.Open("Overview").Frames, 0, 65);
+        game.Works.Call("OnUpdateGameTime");
+        Assert.InRange(game.Open("Overview").Frames, 0, 45);
+        Assert.Equal("17 of 18", game.ValueOf("Sections built"));
+    }
+
+    /// <summary>Buying asks the works for that count.</summary>
+    [Fact]
+    public void Buying_asks_for_a_new_count()
+    {
+        var game = Counted(full: false);
+        var merchant = (Papyrus.Instance)((object[])game.Works["Merchants"])[0];
+        (merchant["Price"], merchant["Shown"], merchant["Keeper"]) = (0, new MenuGame.Shelf(0), new MenuGame.Shelf(1));
+        Assert.Equal(true, merchant.Call("Buy"));
+        Assert.Equal(1, game.Awaited);
+        game.Works.Call("OnUpdateGameTime");
+        game.Open("Overview");
+        Assert.Equal("1 of 6", game.ValueOf("Merchants hired"));
+    }
+
+    /// <summary>A menu opened within that second counts by itself: it never shows an old number.</summary>
+    [Fact]
+    public void A_menu_opened_right_after_a_purchase_counts_by_itself_once()
+    {
+        var game = Counted();
+        game.Section("Stables").Call("StartOver");
+        game.Open("Overview");
         Assert.Equal("17 of 18", game.ValueOf("Sections built"));
         Assert.InRange(game.Open("Overview").Frames, 0, 45);
         var theme = (Papyrus.Instance)game.Themes[0];

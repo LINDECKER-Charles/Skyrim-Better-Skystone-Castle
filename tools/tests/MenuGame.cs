@@ -83,6 +83,7 @@ sealed class MenuGame : Papyrus.IHost
         Record(0x0F0063, this.sections[Catalog.GreatLibrary]);
         Record(0x0F000A, Bath);
         Record(0x0F00A0, Dev);
+        Record(0x00000F, new Item("Gold"), "Skyrim.esm");
         Record(0x000862, preview);
         Record(0x0F0002, New("BSC_Progress"));
         var service = Record(0x0F0000, New("BSC_TableService"));
@@ -119,6 +120,9 @@ sealed class MenuGame : Papyrus.IHost
     public List<Papyrus.Instance> BookVaults { get; } = [];
     public List<Papyrus.Instance> CollectionVaults { get; } = [];
     public double Now { get; set; } = 10;
+
+    /// <summary>How often the works were asked to count again.</summary>
+    public int Awaited { get; private set; }
 
     /// <summary>Tenths of a second that the scripts of the patches still take to come, on the first load of a save.</summary>
     public int Late { get; set; }
@@ -379,6 +383,8 @@ sealed class MenuGame : Papyrus.IHost
             case (Papyrus.Instance chest, "GetContainerForms"): return chests[chest].Distinct().ToArray<object>();
             case (Papyrus.Instance chest, "GetItemCount"): return chests[chest].Count(i => arguments[0] is List list ? list.Items.Contains(i) : i == arguments[0]);
             case (Papyrus.Instance, "IsDisabled"): return true;
+            case (Papyrus.Instance asker, "RegisterForSingleUpdateGameTime"): if (asker == Works) Awaited++; break;
+            case (Shelf, "EnableNoWait" or "DisableNoWait"): break;
         }
         Changes.Add($"{(target is Papyrus.Instance script ? kinds[script][^1] : target)}.{function}");
         return null;
