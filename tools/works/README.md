@@ -86,6 +86,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
 | `GalleryWriter`, `HallMoveWriter` | The gallery with its exhibition room and its entrance; the closing of the Display Hall: the last visit, the chest of the former rooms and the doors of the armory |
+| `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |

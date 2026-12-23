@@ -102,7 +102,7 @@ static class WorksWriter
         guests.Write();
         var served = plugin.Global("glob:Served", "BSC_MealIsServed");
         var council = plugin.Global("glob:Council", "BSC_CouncilCalled");
-        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council);
+        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council, new GalleryVisits(plugin, office, GalleryWriter.Room.Read(), served, guests.Rooms.Count));
         household.Write();
         guests.WriteRegister(household.Key);
         var services = new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin);

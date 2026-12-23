@@ -37,6 +37,9 @@ sealed class GuestWriter
     /// <summary>Placed actor of each guest, room after room.</summary>
     public List<FormKey> Guests { get; } = new();
 
+    /// <summary>For each of the <see cref="Guests"/>, the place of their room among the <see cref="Rooms"/>.</summary>
+    public List<int> RoomOfGuest { get; } = new();
+
     public void Write()
     {
         for (int i = 0; i < all.Length; i++) Write(all[i], i + 1);
@@ -52,6 +55,7 @@ sealed class GuestWriter
         var at = new P3Float(room.At[0], room.At[1], room.At[2]);
         var guests = room.Guests.Select(g => plugin.PlacePerson(cell, "guest:" + g.Key, "BSC_" + g.Key, npcs.Guest(g).FormKey, at, room.Turn * Geometry.Degree).FormKey).ToList();
         Guests.AddRange(guests);
+        RoomOfGuest.AddRange(guests.Select(_ => number - 1));
 
         string wishes = string.Join("\n\n", room.Guests.Select(g => $"{g.Name}, {g.Trade}\n{Terms(g)}"));
         var menu = plugin.Message("BSC_MenuGuest" + room.Key, "Who gets this room?\n\n" + wishes, room.Title, room.Guests.Select(g => g.Name).Append("Nobody").Append("Leave").ToArray());

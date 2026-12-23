@@ -122,7 +122,7 @@ sealed class HouseholdChecks
             var day = alias.PackageData.Select(p => (IPackageGetter)plugins.Records[p.FormKey]).ToList();
             if (guests.Remove(actor) && (day.Count == 0 || day[^1].Conditions.Count > 0 || day[^1].ScheduleHour >= 0)) report.Problem($"{name} has nothing to do at some hours");
             foreach (var package in day)
-                foreach (var place in Places(package))
+                foreach (var place in Places(package).Concat(VisitChecks.Stops(plugins, package)))
                     if (!plugins.Links.TryResolve<IPlacedGetter>(place, out var marker) || (((ISkyrimMajorRecordGetter)marker).MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0)
                         report.Problem($"{package} leads to {place}, which is not a persistent reference");
         }

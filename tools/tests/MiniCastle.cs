@@ -138,6 +138,7 @@ sealed class MiniCastle
         game.Statics.Add(new Static(FormKey.Factory("000034:Skyrim.esm"), Release) { EditorID = "XMarkerHeading" });
         game.Packages.Add(new Package(PackageFactory.SandboxTemplate, Release) { EditorID = "Sandbox" });
         game.Packages.Add(new Package(PackageFactory.SleepTemplate, Release) { EditorID = "Sleep" });
+        game.Packages.Add(new Package(PackageFactory.PatrolTemplate, Release) { EditorID = "Patrol" });
         var keep = Keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
         AddCastle(keep);
         AddDisplayHall();
