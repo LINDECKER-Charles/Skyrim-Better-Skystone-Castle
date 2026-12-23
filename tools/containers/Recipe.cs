@@ -10,7 +10,8 @@ namespace CastleContainers;
 /// <param name="Collision">Boxes that stop the player and the crosshair: x, y, z of two opposite corners. Left out: one box around the parts.</param>
 /// <param name="Material">What steps and blows sound like.</param>
 /// <param name="Flats">Flat faces, that nothing collides with.</param>
-/// <param name="Ramps">Tilted boxes, for the collision of stairs.</param>
+/// <param name="Ramps">Tilted boxes, for the collision of straight stairs and of railings.</param>
+/// <param name="Flights">Floors that turn as they climb, for the collision of curved stairs.</param>
 /// <param name="Glows">Pictures that give their own light, that nothing collides with.</param>
 /// <param name="Imports">Models from elsewhere, converted.</param>
 /// <param name="Turned">Pieces turned on a lathe.</param>
@@ -20,14 +21,14 @@ namespace CastleContainers;
 sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Collision = null, Material Material = Material.Wood,
     IReadOnlyList<Flat> Flats = null, IReadOnlyList<Glow> Glows = null,
     IReadOnlyList<Import> Imports = null, IReadOnlyList<Turned> Turned = null, int Hulls = 0, IReadOnlyList<Ramp> Ramps = null,
-    IReadOnlyList<Hanging> Hangings = null, IReadOnlyList<Dome> Domes = null)
+    IReadOnlyList<Hanging> Hangings = null, IReadOnlyList<Dome> Domes = null, IReadOnlyList<Flight> Flights = null)
 {
     internal static readonly JsonSerializerOptions Format = new() { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, Converters = { new JsonStringEnumConverter(allowIntegerValues: false) } };
 
     public static Recipe Load(string file)
     {
         var recipe = JsonSerializer.Deserialize<Recipe>(File.ReadAllText(file), Format);
-        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Imports = recipe.Imports ?? [], Turned = recipe.Turned ?? [], Ramps = recipe.Ramps ?? [], Hangings = recipe.Hangings ?? [], Domes = recipe.Domes ?? [] };
+        recipe = recipe with { Parts = recipe.Parts ?? [], Flats = recipe.Flats ?? [], Glows = recipe.Glows ?? [], Imports = recipe.Imports ?? [], Turned = recipe.Turned ?? [], Ramps = recipe.Ramps ?? [], Hangings = recipe.Hangings ?? [], Domes = recipe.Domes ?? [], Flights = recipe.Flights ?? [] };
         if (recipe.Parts.Count + recipe.Flats.Count + recipe.Glows.Count + recipe.Imports.Count + recipe.Turned.Count + recipe.Hangings.Count + recipe.Domes.Count == 0)
             throw new InvalidOperationException($"{file} has no parts, flats, glows, imports, turned pieces, hangings nor domes");
         if (recipe.Hulls is < 0 or > MostHulls) throw new InvalidOperationException($"{file}: \"hulls\" goes from 0 to {MostHulls}");
@@ -51,6 +52,9 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         foreach (var import in recipe.Imports) import.Check(file);
         foreach (var turned in recipe.Turned) turned.Check(file);
         foreach (var ramp in recipe.Ramps) ramp.Check(file);
+        foreach (var flight in recipe.Flights) flight.Check(file);
+        if (recipe.Ramps.SelectMany(a => recipe.Ramps.Where(b => b != a).Select(b => a.LipTo(b))).DefaultIfEmpty().Max() is var lip && lip > Ramp.MostLip)
+            throw new InvalidOperationException(FormattableString.Invariant($"{file}: two ramps meet with a lip of {lip:0.0}, that stops whoever climbs: a curved stair is a \"flight\""));
         foreach (var hanging in recipe.Hangings) hanging.Check(file);
         foreach (var dome in recipe.Domes) dome.Check(file);
         return recipe;
@@ -95,10 +99,66 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 
     public Vector3 Centre => (At(From) + At(To)) / 2 - Axes.Up * Depth / 2;
 
+    /// <summary>What stops the player, in the place of the model: the game gets no box turned on a node of its own.</summary>
+    public List<Vector3> Body
+    {
+        get
+        {
+            var (across, along, up) = Axes;
+            var turn = new Matrix4x4(across.X, across.Y, across.Z, 0, along.X, along.Y, along.Z, 0, up.X, up.Y, up.Z, 0, 0, 0, 0, 1);
+            return Solid.Hull(Solid.Box(-Size / 2, Size / 2).Distinct().Select(p => Vector3.Transform(p, turn) + Centre).ToList()).ToList();
+        }
+    }
+
+    /// <summary>What the foot of the player does not feel, between two ramps that he walks on.</summary>
+    public const float MostLip = 2;
+
+    /// Narrower than this, it is a railing: nobody walks on it.
+    const float Walked = 60;
+
+    /// <summary>How far the ends of another ramp stick out of this one, where they lie on it. 0 when one of the two is a railing.</summary>
+    public float LipTo(Ramp other)
+    {
+        if (Width < Walked || other.Width < Walked) return 0;
+        var (from, way) = (At(From), At(To) - At(From));
+        var level = new Vector2(way.X, way.Y);
+        return new[] { At(other.From), At(other.To) }.SelectMany(end => new[] { end - other.Axes.Across * other.Width / 2, end + other.Axes.Across * other.Width / 2 }).Select(corner =>
+        {
+            var from2 = new Vector2(corner.X - from.X, corner.Y - from.Y);
+            float share = Vector2.Dot(from2, level) / level.LengthSquared(), aside = MathF.Abs(from2.X * level.Y - from2.Y * level.X) / level.Length();
+            return share is < 0 or > 1 || aside > Width / 2 ? 0 : corner.Z - (from.Z + way.Z * share);
+        }).Append(0).Max();
+    }
+
     public void Check(string file)
     {
         if (From is not { Length: 3 } || To is not { Length: 3 } || Width <= 0 || Depth <= 0) throw new InvalidOperationException($"{file}: a ramp needs two points of three numbers, a width and a depth above zero");
         if (From[0] == To[0] && From[1] == To[1]) throw new InvalidOperationException($"{file}: a ramp goes somewhere");
+    }
+}
+
+/// <summary>A floor that turns as it climbs, for stairs along a curve: one solid from each edge to the next, that share it whole. Tilted boxes laid end to end
+/// meet with a lip there, and it stops the player.</summary>
+/// <param name="Edges">From one end to the other: x, y, z of both ends of each edge, the same side first. An edge is level.</param>
+/// <param name="Depth">Under the edges.</param>
+sealed record Flight(float[][] Edges, float Depth)
+{
+    static Vector3 Left(float[] edge) => new(edge[0], edge[1], edge[2]);
+
+    static Vector3 Right(float[] edge) => new(edge[3], edge[4], edge[5]);
+
+    public IEnumerable<List<Vector3>> Bodies => Edges.Zip(Edges.Skip(1), (a, b) =>
+    {
+        Vector3[] top = [Left(a), Right(a), Left(b), Right(b)];
+        return Solid.Hull([.. top, .. top.Select(p => p - Vector3.UnitZ * Depth)]).ToList();
+    });
+
+    public void Check(string file)
+    {
+        if (Edges is not { Length: > 1 } || Edges.Any(e => e is not { Length: 6 } || e[2] != e[5]) || Depth <= 0)
+            throw new InvalidOperationException($"{file}: a flight needs a depth above zero and two edges at least, level, of six numbers each");
+        if (Edges.Zip(Edges.Skip(1), (a, b) => Vector3.Dot(Right(a) - Left(a), Right(b) - Left(b)) <= 0).Any(crossed => crossed))
+            throw new InvalidOperationException($"{file}: the edges of a flight all name the same side first");
     }
 }
 

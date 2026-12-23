@@ -285,6 +285,70 @@ public sealed class ContainersTests : IDisposable
         Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
     }
 
+    /// <summary>Laid end to end along a curve, tilted boxes stick out of each other: whoever climbs stops there.</summary>
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(1, null)]
+    [InlineData(4, "a lip of 4.0")]
+    public void Ramps_that_meet_with_a_lip_are_refused(float lip, string reason)
+    {
+        string file = Path.Combine(folder, "lip.json");
+        string Ramp(float from, float up, float width) => FormattableString.Invariant($$"""{ "from": [0, {{from}}, {{from / 2 + up}}], "to": [0, {{from + 100}}, {{from / 2 + 50 + up}}], "width": {{width}}, "depth": 8 }""");
+        void Write(float width) => File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0] }], "ramps": [{{Ramp(0, 0, 100)}}, {{Ramp(90, lip, width)}}] }""");
+        Write(100);
+        if (reason == null) Recipe.Load(file);
+        else Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+        Write(18); // a railing
+        Recipe.Load(file);
+    }
+
+    /// <summary>A quarter turn in six solids: no foot meets anything from one to the next, and nothing is turned by its node.</summary>
+    [Fact]
+    public void A_flight_climbs_a_curve_without_a_lip()
+    {
+        const int Steps = 6;
+        float[] Edge(int i)
+        {
+            var (sin, cos) = MathF.SinCos(MathF.PI / 2 * i / Steps);
+            return [200 * cos, 200 * sin, 20 * i, 300 * cos, 300 * sin, 20 * i];
+        }
+        var mesh = Written(new(new[] { new Part("table", P(0, 0, 0)) }, [], Flights: [new Flight(Enumerable.Range(0, Steps + 1).Select(Edge).ToArray(), 18)]));
+
+        using (var nif = Read(mesh))
+        {
+            var header = nif.GetHeader();
+            var blocks = Enumerable.Range(0, (int)header.GetNumBlocks()).Select(i => header.GetBlockById((uint)i)).ToList();
+            Assert.Equal(Steps, blocks.OfType<bhkConvexVerticesShape>().Count());
+            Assert.Single(blocks.OfType<bhkRigidBody>());
+            Assert.Empty(blocks.OfType<bhkBoxShape>());
+        }
+        var space = new Space([(0, mesh.Collision)]);
+        foreach (float radius in new[] { 205f, 250f, 295f })
+        {
+            float before = 0;
+            for (float turn = .5f; turn < 89.5f; turn += .25f)
+            {
+                var (sin, cos) = MathF.SinCos(turn * MathF.PI / 180);
+                float height = 500 - space.Cast(new(radius * cos, radius * sin, 500), -Vector3.UnitZ, 1000).Distance;
+                Assert.InRange(height, 120 * turn / 90 - 2, 120 * turn / 90 + 2);
+                Assert.InRange(height - before, 0, 1);
+                before = height;
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData("""{ "edges": [[0, 0, 0, 9, 0, 0]], "depth": 8 }""", "two edges")]
+    [InlineData("""{ "edges": [[0, 0, 0, 9, 0, 1], [0, 9, 4, 9, 9, 4]], "depth": 8 }""", "level")]
+    [InlineData("""{ "edges": [[0, 0, 0, 9, 0, 0], [0, 9, 4, 9, 9, 4]] }""", "a depth")]
+    [InlineData("""{ "edges": [[0, 0, 0, 9, 0, 0], [9, 9, 4, 0, 9, 4]], "depth": 8 }""", "the same side")]
+    public void A_flight_that_nobody_can_climb_is_refused(string flight, string reason)
+    {
+        string file = Path.Combine(folder, "flight.json");
+        File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0] }], "flights": [{{flight}}] }""");
+        Assert.Contains(reason, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+    }
+
     /// The game lights skin by a map of its own directions, that a recipe cannot turn: a suit stands on wood instead, at the place of the skin and lit by its shape.
     [Fact]
     public void The_bare_skin_of_a_suit_is_refused_or_becomes_the_wood_of_a_mannequin()

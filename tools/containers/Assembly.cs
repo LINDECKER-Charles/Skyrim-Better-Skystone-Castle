@@ -7,7 +7,7 @@ namespace CastleContainers;
 /// <param name="Placed">Part, and what takes its model to its place.</param>
 /// <param name="Boxes">Collision, as two opposite corners.</param>
 sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IReadOnlyList<(Vector3 Low, Vector3 High)> Boxes, Material Material,
-    IReadOnlyList<Flat> Flats, IReadOnlyList<Glow> Glows, IReadOnlyList<Ramp> Ramps)
+    IReadOnlyList<Flat> Flats, IReadOnlyList<Glow> Glows, IReadOnlyList<Ramp> Ramps, IReadOnlyList<Flight> Flights)
 {
     public static Assembly Build(Recipe recipe, MeshReader meshes)
     {
@@ -27,7 +27,7 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
         }
         var boxes = recipe.Collision?.Select(b => (new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]))).ToList()
             ?? (below.Count == 0 ? [] : [Solid.Bounds(below.SelectMany(p => p))]);
-        return new(placed, boxes, recipe.Material, recipe.Flats ?? [], recipe.Glows ?? [], recipe.Ramps ?? []);
+        return new(placed, boxes, recipe.Material, recipe.Flats ?? [], recipe.Glows ?? [], recipe.Ramps ?? [], recipe.Flights ?? []);
     }
 
     static IReadOnlyList<Vector3> Body(Part part, MeshReader meshes)

@@ -40,13 +40,9 @@ sealed partial class MeshWriter
     /// <param name="own">What does not come from the game. Null when all of it does.</param>
     public void Write(string name, Assembly assembly, string file, OwnPieces own = null)
     {
-        using var nif = Started(name, assembly.Boxes.Count + assembly.Ramps.Count > 0 || own?.IsSolid == true);
+        using var nif = Started(name, assembly.Boxes.Count + assembly.Ramps.Count + assembly.Flights.Count > 0 || own?.IsSolid == true);
         foreach (var (low, high) in assembly.Boxes) AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, assembly.Material);
-        foreach (var ramp in assembly.Ramps)
-        {
-            var (x, y, z) = ramp.Axes;
-            AddCollision(nif, new() { translation = Of(ramp.Centre), rotation = new Matrix3(x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z) }, ramp.Size, assembly.Material);
-        }
+        if (assembly.Ramps.Select(r => r.Body).Concat(assembly.Flights.SelectMany(f => f.Bodies)).ToList() is { Count: > 0 } slopes) AddHulls(nif, slopes, assembly.Material);
         foreach (var sameModel in assembly.Placed.Where(p => p.Part.Glass == null).GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, Box: string.Join(";", p.Part.Within ?? []))))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
