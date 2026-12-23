@@ -31,11 +31,20 @@ Bool Everything
 ; Counts what comes and goes: a reading that something overtook is made again.
 Int Changes
 
+; Both events matter: a save made inside the library loads the chest without the player walking in. The second one finds nothing left to tell.
+Event OnLoad()
+	Prepare()
+EndEvent
+
 Event OnCellAttach()
+	Prepare()
+EndEvent
+
+Function Prepare()
 	ReturnToSpot()
 	Learn()
 	Refresh(BSC_Library.IsShowingAll(), None)
-EndEvent
+EndFunction
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Changes += 1
