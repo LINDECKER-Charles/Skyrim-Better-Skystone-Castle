@@ -549,7 +549,7 @@ public class ShowroomLayoutTests
     /// <summary>Where the player stood in Autosave3, made in the old showroom, from the origin of the room.</summary>
     static readonly P3Float Autosave = new(0, -394.7f, 0);
 
-    const float SmallestWidth = 256, SmallestDepth = 192, SmallestHeight = 320, Aisle = 160, NearTheDoor = 300, Clear = 40;
+    const float SmallestWidth = 256, SmallestDepth = 192, SmallestHeight = 120, Aisle = 160, LowEnough = 142, NearTheDoor = 340, Clear = 40;
 
     readonly Showroom room = Showroom.Read();
 
@@ -560,35 +560,46 @@ public class ShowroomLayoutTests
         Assert.True(room.Stands.Length >= Themes.Elements);
     }
 
-    /// <summary>The last ten elements dress whole rooms and what lies outside: they get the stages.</summary>
+    /// <summary>The last ten elements dress whole rooms and what lies outside: they get the platforms along the walls.</summary>
     [Fact]
-    public void The_largest_elements_have_the_stages() => Assert.Equal(Enumerable.Range(21, 10).Select(i => $"stand:{i:00}"), room.Stands.Where(s => s.IsStage).Select(s => s.Key));
+    public void The_largest_elements_have_the_platforms()
+    {
+        var platforms = room.Stands.Where(s => s.Display == Display.Dais).Select(s => s.Key).ToList();
+        Assert.Empty(Enumerable.Range(21, 10).Select(i => $"stand:{i:00}").Except(platforms));
+        Assert.All(room.Stands.Where(s => s.Display == Display.Dais), s => Assert.Single(room.Pieces, p => p.Key == "dais:" + s.Key));
+    }
 
-    /// <summary>What fills a booth stands in front of it: the check of the scenery cannot judge its front. A booth is turned like its desk, and
-    /// the ledger lies on the side of the aisle.</summary>
+    /// <summary>One look from the door takes in the whole room: nothing of it but furniture and lamps stands between the walls.</summary>
     [Fact]
-    public void A_booth_opens_on_the_side_of_its_ledger()
+    public void The_room_is_open()
+    {
+        var floors = room.Pieces.Where(p => p.Key.StartsWith("shell:")).ToList();
+        Assert.True(floors.Count <= 26, $"{floors.Count} tiles: the room was twice as large, and too much of a walk");
+        Assert.DoesNotContain(room.Pieces, p => p.Key.StartsWith("booth:") || p.Base.Contains("Booth") || p.Base.Contains("Stage"));
+        Assert.Equal(@"BSC\Showroom\Rack.nif", Assert.Single(room.Pieces.Select(p => p.Base).Where(PluginBuilder.IsMesh))); // The rest is made of the pieces of the game.
+        Assert.All(room.Stands.Where(s => !s.IsOnWall && s.Rack == 0), s => Assert.True(s.Box[5] <= LowEnough, $"{s.Key} hides what is behind it"));
+    }
+
+    /// <summary>The ledger lies towards the visitor, on the furniture that the stand gives it.</summary>
+    [Fact]
+    public void A_ledger_opens_towards_the_way()
     {
         foreach (var stand in room.Stands)
         {
-            if (!stand.IsStage)
-            {
-                var booth = Assert.Single(room.Pieces, p => p.Key == "booth:" + stand.Key);
-                Assert.Equal((stand.At[0], stand.At[1], stand.Desk.Rotation.Z), (booth.At[0], booth.At[1], booth.Rotation.Z));
-            }
-            var towards = Geometry.Rotated(new P3Float(0, -1, 0), stand.Desk.Rotation);
-            var ledger = stand.LedgerAt(default).Position - stand.Desk.Position;
+            var towards = Geometry.Rotated(new P3Float(0, -1, 0), stand.Rotation);
+            var ledger = stand.LedgerAt(default).Position - stand.Position;
             Assert.True(ledger.X * towards.X + ledger.Y * towards.Y > 20, stand.Key);
-            Assert.Equal(stand.Desk.Rotation.Z, stand.LedgerAt(default).Rotation.Z, 0.001f);
+            Assert.Equal(stand.Rotation.Z, stand.LedgerAt(default).Rotation.Z, 0.001f);
+            Assert.True((stand.Furniture.Position - stand.LedgerAt(default).Position with { Z = stand.Furniture.Position.Z }).Magnitude < 80, stand.Key);
         }
     }
 
-    /// <summary>With themes of twenty elements, no empty stage, and no sign that sends the player to one.</summary>
+    /// <summary>With themes of twenty elements, no empty platform, and no sign that sends the player to one.</summary>
     [Fact]
     public void A_stand_without_an_element_is_not_built()
     {
         var part = room.For(20);
-        Assert.Equal((20, 0), (part.Stands.Length, part.Stands.Count(s => s.IsStage)));
+        Assert.Equal(20, part.Stands.Length);
         Assert.DoesNotContain(part.Pieces, p => p.Key.EndsWith(":stand:21"));
         Assert.Equal(room.Pieces.Count(p => p.Key.StartsWith("shell:")), part.Pieces.Count(p => p.Key.StartsWith("shell:")));
         Assert.Equal(room.Signs.Length - 1, part.Signs.Length);
@@ -602,7 +613,7 @@ public class ShowroomLayoutTests
         foreach (var sign in room.Signs)
         {
             var box = Geometry.Footprint.Around(sign.At is [var x, var y, var z] ? new P3Float(x, y, z) : default, Clear, 1);
-            Assert.DoesNotContain(room.Stands, s => s.BoxIn(default).Overlaps(box));
+            Assert.DoesNotContain(room.Stands, s => s.BuiltIn(default).Overlaps(box));
             Assert.False(box.Overlaps(Geometry.Footprint.Around(ShowroomWriter.Arrival, Clear, 1)), sign.Key);
         }
     }
@@ -611,11 +622,11 @@ public class ShowroomLayoutTests
     [Fact]
     public void Nothing_stands_where_a_ledger_is_read()
     {
-        const float Reach = 90, Reader = 60, OverHead = 200;
+        const float Reach = 90, Reader = 60, OverHead = 190;
         var furniture = room.Pieces.Where(p => p.Key.StartsWith("room:")).Concat(room.Signs.Select(s => s.Placed)).Where(p => p.Position.Z < OverHead).ToList();
         foreach (var stand in room.Stands)
         {
-            var (ledger, turn) = (stand.LedgerAt(default).Position, stand.Desk.Rotation);
+            var (ledger, turn) = (stand.LedgerAt(default).Position, stand.Rotation);
             var reader = Geometry.Footprint.Around(new P3Float(ledger.X, ledger.Y, 0) + Geometry.Rotated(new P3Float(0, -Reach, 0), turn), Reader, 1);
             foreach (var piece in furniture) Assert.False(reader.Overlaps(Geometry.Footprint.Around(new(piece.Position.X, piece.Position.Y, 0), 1, 1)), $"{piece.Key} in front of the ledger of {stand.Key}");
         }
@@ -635,13 +646,13 @@ public class ShowroomLayoutTests
     }
 
     /// <summary>Two stands never share room. Stands that face the same way may stand side by side, and two desks may stand back to back;
-    /// any other two leave an aisle between them.</summary>
+    /// any other two leave a way between what stands there: people walk over the rugs before a desk.</summary>
     [Fact]
     public void Stands_stand_apart()
     {
         foreach (var (one, other) in room.Stands.SelectMany((s, i) => room.Stands.Skip(i + 1).Select(o => (s, o))))
         {
-            var (a, b) = (one.BoxIn(default), other.BoxIn(default));
+            var (a, b) = (one.BuiltIn(default), other.BuiltIn(default));
             Assert.False(a.Overlaps(b), $"{one.Key} and {other.Key}");
             bool sideBySide = (one.Turn?[2] ?? 0) == (other.Turn?[2] ?? 0);
             bool backToBack = Facing(one, other) < 0 && Facing(other, one) < 0;
@@ -651,8 +662,8 @@ public class ShowroomLayoutTests
         // Positive when the other stand lies in front of this one.
         static float Facing(Stand one, Stand other)
         {
-            var front = Geometry.Rotated(new P3Float(0, -1, 0), one.Desk.Rotation);
-            var towards = other.Desk.Position - one.Desk.Position;
+            var front = Geometry.Rotated(new P3Float(0, -1, 0), one.Rotation);
+            var towards = other.Position - one.Position;
             return front.X * towards.X + front.Y * towards.Y;
         }
 
@@ -663,8 +674,7 @@ public class ShowroomLayoutTests
     [Fact]
     public void The_lectern_stands_by_the_door_and_the_last_save_on_free_floor()
     {
-        var door = room.Pieces.Single(p => p.Key == "door:inside").Position;
-        Assert.InRange((room.Selector.Position - door).Magnitude, 0, NearTheDoor);
+        Assert.InRange((room.Selector.Position - ShowroomWriter.Arrival).Magnitude, 0, NearTheDoor);
         foreach (var spot in new[] { Autosave, ShowroomWriter.Arrival })
         {
             Assert.True((room.Selector.Position - spot).Magnitude > Clear * 2, $"{spot}");
@@ -794,15 +804,12 @@ public class ThemeWriterTests
     }
 
     [Fact]
-    public void The_stands_show_a_ledger_and_the_sample_of_each_element()
+    public void The_stands_show_a_ledger()
     {
         var ledger = Named("theme:Hunters:showroom:Banners:ledger");
         Assert.Equal("BSC_ThemeHuntersBannersLedgerRef", ledger.EditorID);
         Assert.Equal(States.Themes[0].Showroom, ledger.EnableParent.Reference.FormKey);
         Assert.Equal(themes.Showroom.Stands[0].LedgerAt(themes.Showroom.Origin).Position, ledger.Placement.Position);
-        var sample = Named("theme:Hunters:showroom:Banners:banner");
-        Assert.Equal(themes.Showroom.Origin + new P3Float(-300, 753, 300), sample.Placement.Position);
-        Assert.Equal(Element("Banners").Marker, sample.EnableParent.Reference.FormKey);
     }
 
     /// <summary>The pile is made of what the element shows in the castle: the banner, its post and the rug of the keep.</summary>
@@ -811,7 +818,7 @@ public class ThemeWriterTests
     {
         var pile = OnShow(Element("Banners").Marker);
         Assert.True(pile.Count >= 4);
-        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Post);
+        Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Banner);
         Assert.Contains(pile, p => p.Base.FormKey == MiniThemes.Rug);
         Assert.All(pile, p => Assert.True(themes.Showroom.Stands[0].Holds(new(p.Placement.Position, p.Placement.Position), themes.Showroom.Origin)));
         Assert.NotEmpty(OnShow(Element("Court").Marker));

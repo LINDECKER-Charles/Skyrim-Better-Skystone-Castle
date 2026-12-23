@@ -26,4 +26,5 @@ Event OnPlayerLoadGame()
 		Armory.Loaded()
 	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
+	BSC_Showroom.Loaded()
 EndEvent

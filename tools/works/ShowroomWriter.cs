@@ -5,33 +5,60 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>A stand of the showroom: a desk or a stage, the spot of its ledger, and the box its pile stands in. Each theme shows element
-/// <c>i</c> on stand <c>i</c>. Relative to the origin of the room, like everything in <c>showroom.json</c>.</summary>
-/// <param name="Base">What the stand is built on. The model of a stage, or a desk in front of a booth of <see cref="Showroom.Pieces"/>.</param>
+/// <summary>How a stand shows what it sells: beside a small desk, on a large table, or on a low platform.</summary>
+enum Display { Desk, Table, Dais }
+
+/// <summary>A stand of the showroom: the furniture that bears its ledger, the spot of that ledger, and the box its display stands in. Each theme
+/// shows element <c>i</c> on stand <c>i</c>. Relative to the origin of the room, like everything in <c>showroom.json</c>.</summary>
+/// <param name="Base">What bears the ledger.</param>
+/// <param name="At">Origin of the stand, on the floor. The visitor stands on its negative y side.</param>
 /// <param name="Ledger"><c>[x, y, z, turn]</c>, the turn about z in degrees.</param>
-/// <param name="Box"><c>[x0, y0, z0, x1, y1, z1]</c>: what the pile of the stand fills, up to the panel behind it.</param>
-sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Scale, float[] Ledger, float[] Box)
+/// <param name="Box"><c>[x0, y0, z0, x1, y1, z1]</c>: what the display of the stand fills. It is low in the middle of the room, for one sees the whole
+/// room from its door.</param>
+/// <param name="Desk"><c>[x, y, z, turn]</c> of <paramref name="Base"/> from the origin of the stand. At the origin when left out.</param>
+/// <param name="Back">How far behind the origin what hangs may lean: the wall, or the middle of an island.</param>
+/// <param name="IsOnWall">A wall of the room stands at <paramref name="Back"/>, and bears what hangs.</param>
+/// <param name="Rack">Height of the arms of the rack that bears the lamps over this stand; 0 without one.</param>
+sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Scale, float[] Ledger, float[] Box, Display Display = Display.Desk, float[] Desk = null, float Back = 69, bool IsOnWall = false, float Rack = 0)
 {
     /// <summary>The ledgers of the kinds that were for sale had this size.</summary>
     public const float LedgerScale = .8f;
 
-    public Layout.Piece Desk => new(Key, Base, At, Turn, Scale == 0 ? 1 : Scale);
+    /// <summary>What stands on the floor begins here at the nearest, from the origin of a stand: people walk over the rug beyond.</summary>
+    public const float Front = -140;
 
-    /// <summary>A stage for what is large, with its own panel and roof, rather than a desk in a booth.</summary>
-    public bool IsStage => PluginBuilder.IsMesh(Base);
+    public P3Float Position => new(At[0], At[1], At[2]);
+
+    public P3Float Rotation => Turn == null ? default : new Layout.Piece(Key, Base, At, Turn).Rotation;
+
+    public Layout.Piece Furniture
+    {
+        get
+        {
+            var place = Position + Geometry.Rotated(Desk == null ? default : new P3Float(Desk[0], Desk[1], Desk[2]), Rotation);
+            return new(Key, Base, [place.X, place.Y, place.Z], [0, 0, (Turn?[2] ?? 0) + (Desk?[3] ?? 0)], Scale == 0 ? 1 : Scale);
+        }
+    }
 
     /// <summary>Where a sample of this stand goes: its position from the stand's origin, turned with the stand, its rotation added to the
     /// stand's.</summary>
     public (P3Float Position, P3Float Rotation) Place(Themes.Piece sample, P3Float origin)
     {
-        var turn = Desk.Rotation;
         var local = sample.ToLayout();
-        return (origin + Desk.Position + Geometry.Rotated(local.Position, turn), turn + local.Rotation);
+        return (origin + Position + Geometry.Rotated(local.Position, Rotation), Rotation + local.Rotation);
     }
 
     public (P3Float Position, P3Float Rotation) LedgerAt(P3Float origin) => (origin + new P3Float(Ledger[0], Ledger[1], Ledger[2]), new(0, 0, Ledger[3] * Geometry.Degree));
 
     public Geometry.Footprint BoxIn(P3Float origin) => new(origin + new P3Float(Box[0], Box[1], Box[2]), origin + new P3Float(Box[3], Box[4], Box[5]));
+
+    /// <summary>The box without the strip in front of it, where only rugs lie.</summary>
+    public Geometry.Footprint BuiltIn(P3Float origin)
+    {
+        const float Rugs = 82;
+        var (box, ahead) = (BoxIn(origin), Geometry.Rotated(new P3Float(0, Display == Display.Dais ? 0 : Rugs, 0), Rotation));
+        return new(box.Min + new P3Float(MathF.Max(0, ahead.X), MathF.Max(0, ahead.Y), 0), box.Max + new P3Float(MathF.Min(0, ahead.X), MathF.Min(0, ahead.Y), 0));
+    }
 
     public bool Holds(Geometry.Footprint piece, P3Float origin) => Showroom.Inside(piece, BoxIn(origin));
 
@@ -55,12 +82,27 @@ sealed record ShowroomSign(string Key, string Title, string Text, float[] At, fl
 /// <param name="Dressing">Boxes <c>[x0, y0, z0, x1, y1, z1]</c> that a theme may dress: on the walls above the stands, under the ceiling, and
 /// beside the way in. Never a stand box nor an aisle.</param>
 /// <param name="Signs">Lecterns like the selector, one per part of the room.</param>
-/// <param name="Samples">By theme, then by element: what lies on its stand instead of the samples of the theme file, relative to the stand like them.</param>
-sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null, ShowroomSign[] Signs = null,
-    Dictionary<string, Dictionary<string, Themes.Piece[]>> Samples = null)
+/// <param name="Touches">By theme: what dresses the room while the castle follows it, instead of the dressing of the theme file.</param>
+sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selector, Layout.Piece Book = null, float[][] Dressing = null, ShowroomSign[] Signs = null, Dictionary<string, Layout.Piece[]> Touches = null)
 {
-    /// <returns>Null when the theme file decides.</returns>
-    public IReadOnlyList<Themes.Piece> SamplesOf(string theme, string element) => Samples?.GetValueOrDefault(theme)?.GetValueOrDefault(element);
+    /// <summary>By theme, then by element: what its theme file names as samples.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyDictionary<string, Dictionary<string, Themes.Piece[]>> Samples { get; private init; } = new Dictionary<string, Dictionary<string, Themes.Piece[]>>();
+
+    public IReadOnlyList<Themes.Piece> SamplesOf(string theme, string element) => Samples.GetValueOrDefault(theme)?.GetValueOrDefault(element) ?? [];
+
+    /// <summary>Takes over what the theme files say of the showroom. Their samples tell <see cref="PileWriter"/> what stands best for each element:
+    /// it finds them a place among the rest of the pile. Their dressing, written for a room of another shape, gives way to
+    /// <see cref="Touches"/>.</summary>
+    /// <returns>The themes without their samples, and the room with them.</returns>
+    public (IReadOnlyList<Themes.Theme> Themes, Showroom Room) TakeOver(IReadOnlyList<Themes.Theme> themes)
+    {
+        var samples = themes.ToDictionary(t => t.Key, t => t.Elements.ToDictionary(e => e.Key, e => (e.Sample ?? []).ToArray()));
+        var bare = themes.Select(t => t with { Elements = t.Elements.Select(e => e with { Sample = [] }).ToArray(), Dressing = (Touches?.GetValueOrDefault(t.Key) ?? []).Select(InCell).ToArray() });
+        return (bare.ToList(), this with { Samples = samples });
+    }
+
+    Themes.Piece InCell(Layout.Piece touch) => new(touch.Key, touch.Base, [touch.At[0] + Origin.X, touch.At[1] + Origin.Y, touch.At[2] + Origin.Z], touch.Turn, touch.Scale, touch.Radius);
 
     /// <summary>Away from the origin of the cell, like the other rooms of this mod. The theme files give samples relative to their stand and
     /// dressing in cell coordinates.</summary>
@@ -72,6 +114,7 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
     static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow,
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
     };
 
     public P3Float Origin { get; init; } = Room;
@@ -85,7 +128,7 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
         return Checked(JsonSerializer.Deserialize<Showroom>(file, Options));
     }
 
-    /// <summary>The room with the stands of the first elements only: a stand that no theme fills is not built, nor its booth and its light
+    /// <summary>The room with the stands of the first elements only: a stand that no theme fills is not built, nor its platform and its light
     /// (pieces keyed <c>...:stand:NN</c>), nor the sign that leads to it.</summary>
     public Showroom For(int elements)
     {
@@ -102,9 +145,9 @@ sealed record Showroom(Layout.Piece[] Pieces, Stand[] Stands, Layout.Piece Selec
     {
         if (room?.Pieces == null || room.Stands == null || room.Selector == null) throw new InvalidOperationException("showroom: pieces, stands and a selector are needed");
         foreach (var stand in room.Stands)
-            if (stand.At is not { Length: 3 } || stand.Ledger is not { Length: 4 } || stand.Box is not { Length: 6 } || stand.Box[0] >= stand.Box[3] || stand.Box[1] >= stand.Box[4]
+            if (stand.At is not { Length: 3 } || stand.Desk is not (null or { Length: 4 }) || stand.Ledger is not { Length: 4 } || stand.Box is not { Length: 6 } || stand.Box[0] >= stand.Box[3] || stand.Box[1] >= stand.Box[4]
                 || stand.Box[2] >= stand.Box[5])
-                throw new InvalidOperationException($"showroom: {stand.Key} needs \"at\" [x, y, z], \"ledger\" [x, y, z, turn] and \"box\" [x0, y0, z0, x1, y1, z1]");
+                throw new InvalidOperationException($"showroom: {stand.Key} needs \"at\" [x, y, z], \"desk\" [x, y, z, turn] if any, \"ledger\" [x, y, z, turn] and \"box\" [x0, y0, z0, x1, y1, z1]");
         if ((room.Dressing ?? []).Any(b => b is not { Length: 6 } || b[0] >= b[3] || b[1] >= b[4] || b[2] >= b[5])) throw new InvalidOperationException("showroom: a dressing box is [x0, y0, z0, x1, y1, z1]");
         var signs = room.Signs ?? [];
         if (signs.FirstOrDefault(s => s.At is not { Length: 3 } || string.IsNullOrEmpty(s.Title) || string.IsNullOrEmpty(s.Text)) is { } mute)
@@ -171,7 +214,7 @@ sealed class ShowroomWriter
             var placed = plugin.Place(Cell, Room, piece, Origin, persistent: piece.Key == "door:inside");
             if (piece.Key == "door:inside") door = placed;
         }
-        foreach (var stand in Layout.Stands) plugin.Place(Cell, Room, stand.Desk, Origin);
+        foreach (var stand in Layout.Stands) plugin.Place(Cell, Room, stand.Furniture, Origin);
         if (Layout.Book != null) plugin.Place(Cell, Room, Layout.Book, Origin);
         foreach (var sign in Layout.Signs) Write(sign);
     }
