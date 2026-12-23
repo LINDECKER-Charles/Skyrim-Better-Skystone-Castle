@@ -1,5 +1,5 @@
 {
-  "meshes\\architecture\\sovengarde\\sovbonerib01.nif": { "mount": "Room" },
+  "meshes\\architecture\\sovengarde\\sovbonerib01.nif": { "mount": "Room", "ends": true },
   "meshes\\architecture\\sovengarde\\sovbrazier01.nif": { "mount": "Stands" },
   "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovdrapery01.nif": { "mount": "Ceiling" },
   "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovrugcendl.nif": { "mount": "Wall", "front": "+Z", "up": null },
@@ -57,7 +57,7 @@
   "meshes\\dlc02\\clutter\\dragonbones\\dlc2dragonbonewing_r.nif": { "mount": "Hung", "up": null },
   "meshes\\dungeons\\nordic\\clutter\\norhosmuralwhale01.nif": { "mount": "Wall", "front": "+X" },
   "meshes\\dungeons\\nordic\\ruinsdragonstatue01.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\dungeons\\ship\\questitems\\shipanchorchain01.nif": { "mount": "Ceiling" },
+  "meshes\\dungeons\\ship\\questitems\\shipanchorchain01.nif": { "mount": "Ceiling", "ends": true },
   "meshes\\effects\\ambient\\fxambbeamdustbig00.nif": { "mount": "Free" },
   "meshes\\effects\\ambient\\fxmistlow01halfvisadjust.nif": { "mount": "Free" },
   "meshes\\effects\\ambient\\fxsmokewispslg1x1adjust.nif": { "mount": "Free" }

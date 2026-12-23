@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "GothicLikeStructures/GothicLikeStructures.glb", "skin": "GothicBrick", "scale": 85.3333, "at": [0.0, 0.0, 0.0], "triangles": 58, "only": ["Wall_A_6m"], "without": ["Wall_A_6m-colonly"], "fallback": "dlc01/dungeons/castle/platforms/casplatfree01"}
-  ],
-  "collision": [[-256, -11, 0, 256, 11, 512]],
-  "material": "Stone"
-}

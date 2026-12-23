@@ -545,7 +545,11 @@ sealed class PileMaker
         if (hold == Hold.Crown) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Extent(mesh, q).X).Take(1);
         if (hold == Hold.Pillar && review.Mount is Mount.Hung or Mount.Span) return Quarters.OrderByDescending(q => MathF.Round(Extent(mesh, q).Z)).Take(1);
         // Taken off its chain, it lies as flat as it can.
-        if (review is { Mount: Mount.Hung, FrontAxis: null, UpAxis: null }) return Quarters.Where(q => Down(q) != Vector3.UnitZ).DistinctBy(q => (Down(q), Round(Extent(mesh, q)))).OrderBy(q => MathF.Round(Extent(mesh, q).Z) * (Down(q) == -Vector3.UnitZ ? AsMade : 1));
+        if (review is { Mount: Mount.Hung, FrontAxis: null, UpAxis: null })
+        {
+            var sides = Quarters.Where(q => Down(q) != Vector3.UnitZ).DistinctBy(q => (Down(q), Round(Extent(mesh, q)))).OrderBy(q => MathF.Round(Extent(mesh, q).Z) * (Down(q) == -Vector3.UnitZ ? AsMade : 1)).ToList();
+            return sides.Concat(sides.Select(q => Settled(mesh, q)));
+        }
         if (hold == Hold.Room) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Openness(mesh, q)).Take(1);
         var front = review.FrontAxis;
         var held = Quarters.Where(q => (front is not { } f || Shows(f, q, towards)) && (review.UpAxis is not { } up || Shows(up, q, Vector3.UnitZ)));
@@ -562,6 +566,28 @@ sealed class PileMaker
         }
         // Without a front, and lying on any side: as it is made.
         return held.Take(front == null && review.UpAxis == null ? 1 : 2);
+    }
+
+    /// <summary>The way it comes to rest when it is let go on a floor: rocked a little at a time, as long as its middle gets lower.</summary>
+    static Vector3 Settled(Mesh mesh, Vector3 angles)
+    {
+        var points = mesh.Body.Where((_, i) => i % Math.Max(1, mesh.Body.Count() / 600) == 0).ToList();
+        var middle = points.Aggregate((a, b) => a + b) / points.Count;
+        float best = Height(angles);
+        foreach (float step in new[] { 4 * Geometry.Degree, Geometry.Degree })
+            for (int moves = 0; moves < 20; moves++)
+            {
+                var next = new[] { new Vector3(step, 0, 0), new(-step, 0, 0), new(0, step, 0), new(0, -step, 0) }.Select(t => angles + t).MinBy(Height);
+                if (Height(next) >= best - 0.01f) break;
+                (angles, best) = (next, Height(next));
+            }
+        return angles;
+
+        float Height(Vector3 turned)
+        {
+            var way = Piece.Rotation(turned.X, turned.Y, turned.Z);
+            return Vector3.Transform(middle, way).Z - points.Min(p => Vector3.Transform(p, way).Z);
+        }
     }
 
     /// <summary>Side of a model that is turned to the floor.</summary>

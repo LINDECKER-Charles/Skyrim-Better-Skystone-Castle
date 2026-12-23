@@ -74,6 +74,65 @@ sealed class Space
         return met < 0 ? (float.PositiveInfinity, -1, false) : (best, faces[met].Owner, Vector3.Dot(faces[met].Normal, direction) > 0);
     }
 
+    /// <summary>Adds the owners that have a face near a point.</summary>
+    /// <param name="counts">Owners to look at; the others are looked through.</param>
+    public void Around(Vector3 point, float within, Func<int, bool> counts, ISet<int> met)
+    {
+        under?.Around(point, within, counts, met);
+        added?.Around(point, within, counts, met);
+        Walk(point, () => within, face => { if (counts(face.Owner) && Distance(face, point) <= within) met.Add(face.Owner); });
+    }
+
+    /// <summary>The nearest face to a point.</summary>
+    /// <param name="counts">Owners to look at; the others are looked through.</param>
+    /// <returns>Owner -1 when none is nearer than the limit.</returns>
+    public (float Distance, int Owner) Nearest(Vector3 point, float limit, Func<int, bool> counts)
+    {
+        (float Distance, int Owner) best = (limit, -1);
+        foreach (var space in new[] { under, added })
+            if (space?.Nearest(point, best.Distance, counts) is { Owner: >= 0 } found) best = found;
+        Walk(point, () => best.Distance, face => { if (counts(face.Owner) && Distance(face, point) is var distance && distance < best.Distance) best = (distance, face.Owner); });
+        return best;
+    }
+
+    /// Goes through the faces of the leaves that are nearer to a point than a limit, which may shrink on the way.
+    void Walk(Vector3 point, Func<float> limit, Action<Face> look)
+    {
+        if (faces.Length == 0) return;
+        Span<int> waiting = stackalloc int[64];
+        int count = 0;
+        waiting[count++] = 0;
+        while (count > 0)
+        {
+            int index = waiting[--count];
+            var node = nodes[index];
+            if (Vector3.Distance(Vector3.Clamp(point, node.Low, node.High), point) > limit()) continue;
+            if (node.Count == 0)
+            {
+                waiting[count++] = node.Right;
+                waiting[count++] = index + 1;
+            }
+            else for (int i = node.First; i < node.First + node.Count; i++) look(faces[i]);
+        }
+    }
+
+    /// From a point to a triangle: inside it, straight to its plane, or to the nearest of its sides.
+    static float Distance(in Face face, Vector3 point)
+    {
+        var (normal, a, b, c) = (face.Normal, face.A, face.B, face.C);
+        if (normal.LengthSquared() > 1e-12f && Left(a, b) && Left(b, c) && Left(c, a)) return MathF.Abs(Vector3.Dot(point - a, normal)) / normal.Length();
+        return MathF.Min(Side(a, b), MathF.Min(Side(b, c), Side(c, a)));
+
+        bool Left(Vector3 from, Vector3 to) => Vector3.Dot(Vector3.Cross(to - from, point - from), normal) >= 0;
+
+        float Side(Vector3 from, Vector3 to)
+        {
+            var way = to - from;
+            float length = way.LengthSquared();
+            return Vector3.Distance(point, from + way * (length < 1e-12f ? 0 : Math.Clamp(Vector3.Dot(point - from, way) / length, 0, 1)));
+        }
+    }
+
     int Split(int first, int count)
     {
         var part = faces.AsSpan(first, count);
