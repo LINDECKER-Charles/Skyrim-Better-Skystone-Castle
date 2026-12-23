@@ -1654,7 +1654,7 @@
         {"key": "post0", "base": "065FE3:Skyrim.esm", "at": [-1470.34, -565.0, 466.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25, "cell": "00SkystoneGarden"},
         {"key": "post1", "base": "065FE3:Skyrim.esm", "at": [-1060.34, -565.0, 466.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25, "cell": "00SkystoneGarden"},
         {"key": "post2", "base": "065FE3:Skyrim.esm", "at": [-1470.34, 308.0, 466.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25, "cell": "00SkystoneGarden"},
-        {"key": "post3", "base": "065FE3:Skyrim.esm", "at": [-1060.34, 308.0, 466.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25, "cell": "00SkystoneGarden"},
+        {"key": "post3", "base": "065FE3:Skyrim.esm", "at": [-765.0, 308.0, 466.0], "turn": [0.0, 0.0, 0.0], "scale": 1.25, "cell": "00SkystoneGarden"},
         {"key": "troughW", "base": "068763:Skyrim.esm", "at": [-1540.0, -735.0, 380.0], "turn": [0.0, 0.0, 0.0], "scale": 0.5, "cell": "00SkystoneGarden"},
         {"key": "troughE", "base": "068763:Skyrim.esm", "at": [-994.0, -735.0, 380.0], "turn": [0.0, 0.0, 0.0], "scale": 0.5, "cell": "00SkystoneGarden"},
         {"key": "tower", "base": "055122:Skyrim.esm", "at": [1790.0, 6511.32, -158.0], "turn": [0.0, 0.0, 0.0], "scale": 0.72, "cell": "00SkystoneGuard"},

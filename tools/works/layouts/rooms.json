@@ -256,7 +256,7 @@
     ],
     "markers": [
       {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]},
-      {"key": "terraces:arrival", "base": "000034:Skyrim.esm", "at": [-1011, 340, 447], "turn": [0, 0, 180]}
+      {"key": "terraces:arrival", "base": "000034:Skyrim.esm", "at": [-1011, 382, 431], "turn": [0, 0, 180]}
     ]
   },
   {
