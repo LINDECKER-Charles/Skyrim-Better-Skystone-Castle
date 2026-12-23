@@ -167,10 +167,17 @@ Bool Function Sort(ObjectReference akFrom, Actor akReturn)
 	If Mine == 0
 		Return False
 	EndIf
-	BSC_Progress Sign = Announce(akFrom.GetNumItems())
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign
+		Sign.Begin("Great Library", akFrom.GetNumItems(), False)
+	EndIf
 	ReadPlaces()
 	Empty(akFrom, akReturn, GuardedForms(), Mine, Sign)
-	Return End(Mine, Sign)
+	Bool Done = End(Mine)
+	If Sign
+		Sign.Finish()
+	EndIf
+	Return Done
 EndFunction
 
 ; What the crafting wing keeps: its books and recipes as Sort does, and from its bookcases of spell tomes one of each title that is missing here. The rest stays there.
@@ -179,7 +186,10 @@ Bool Function SortWorkshop(FormList akBins, FormList akTomes)
 	If Mine == 0
 		Return False
 	EndIf
-	BSC_Progress Sign = Announce(CountKinds(akBins) + CountKinds(akTomes))
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Sign
+		Sign.Begin("Great Library", CountKinds(akBins) + CountKinds(akTomes), False)
+	EndIf
 	ReadPlaces()
 	Form[] Guarded = GuardedForms()
 	Int Index = 0
@@ -192,7 +202,11 @@ Bool Function SortWorkshop(FormList akBins, FormList akTomes)
 		TakeMissing(akTomes.GetAt(Index) as ObjectReference, None, Guarded, Mine, Sign)
 		Index += 1
 	EndWhile
-	Return End(Mine, Sign)
+	Bool Done = End(Mine)
+	If Sign
+		Sign.Finish()
+	EndIf
+	Return Done
 EndFunction
 
 ; Takes from the player what is missing here, one of each. What is worn, marked as a favorite or needed by a quest stays with him, and so does every copy in excess.
@@ -203,7 +217,7 @@ Bool Function TakeFrom(Actor akPlayer)
 	EndIf
 	ReadPlaces()
 	TakeMissing(akPlayer, akPlayer, GuardedForms(), Mine, None)
-	Return End(Mine, None)
+	Return End(Mine)
 EndFunction
 
 Int Function CountKinds(FormList akContainers)
@@ -216,25 +230,14 @@ Int Function CountKinds(FormList akContainers)
 	Return Sum
 EndFunction
 
-BSC_Progress Function Announce(Int aiSteps)
-	BSC_Progress Sign = BSC_Progress.Get()
-	If Sign
-		Sign.Begin("Great Library", aiSteps, False)
-	EndIf
-	Return Sign
-EndFunction
-
 ; False when a load has cut the sorting: the game that was loaded has begun another one, or will.
-Bool Function End(Int aiTurn, BSC_Progress akSign)
+Bool Function End(Int aiTurn)
 	If aiTurn == Turn
 		Settle()
 	EndIf
 	Bool Done = aiTurn == Turn
 	If Done
 		Busy = False
-	EndIf
-	If akSign
-		akSign.Finish()
 	EndIf
 	Return Done
 EndFunction
@@ -392,7 +395,7 @@ Bool Function ReturnAllTo(Actor akPlayer)
 		Index -= 1
 		(All.GetAt(Index) as ObjectReference).RemoveAllItems(akPlayer, True, True)
 	EndWhile
-	Return End(Mine, None)
+	Return End(Mine)
 EndFunction
 
 ; For whoever hears that a game was loaded: a sorting that the save has cut stops, and what it left in the book return is sorted again.
