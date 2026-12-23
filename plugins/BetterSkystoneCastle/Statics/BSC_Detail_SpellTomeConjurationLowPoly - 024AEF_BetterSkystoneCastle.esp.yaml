@@ -1,0 +1,8 @@
+FormKey: 024AEF:BetterSkystoneCastle.esp
+EditorID: BSC_Detail_SpellTomeConjurationLowPoly
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Model:
+  File: Clutter\Books\SpellTomeConjurationLowPoly.nif
+Unused: 0x000000

@@ -1,0 +1,8 @@
+FormKey: 0249A4:BetterSkystoneCastle.esp
+EditorID: BSC_Detail_BookSkyrim
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Model:
+  File: Clutter\Books\BookSkyrim.nif
+Unused: 0x000000

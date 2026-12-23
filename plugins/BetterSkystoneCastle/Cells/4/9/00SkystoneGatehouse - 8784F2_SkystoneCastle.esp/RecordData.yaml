@@ -237,6 +237,429 @@ Temporary:
     Position: -190, 2127, 958
     Rotation: 0, 4.712389, 1.5707964
 - MutagenObjectType: PlacedObject
+  FormKey: 024CA8:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1144, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CA9:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1148, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAA:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1152, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAB:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1156, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAC:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1130, 2296, 324
+    Rotation: -0.000487875, 1.877197E-09, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAD:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1130, 2296, 328
+    Rotation: -0.000487875, 1.877197E-09, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAE:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1130, 2296, 332
+    Rotation: -0.000487875, 1.877197E-09, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CAF:BetterSkystoneCastle.esp
+  Base: 024988:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1130, 2296, 336
+    Rotation: -0.000487875, 1.877197E-09, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB0:BetterSkystoneCastle.esp
+  Base: 024991:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1109, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB1:BetterSkystoneCastle.esp
+  Base: 024991:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1113, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB2:BetterSkystoneCastle.esp
+  Base: 024991:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1117, 2296, 334
+    Rotation: -1.6148636, -1.5700241, 0.05235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB3:BetterSkystoneCastle.esp
+  Base: 0B7E3D:Skyrim.esm
+  Scale: 1.3
+  EnableParent:
+    Reference: 024910:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1211, 2270, 254
+    Rotation: 0, 0, 3.926991
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB4:BetterSkystoneCastle.esp
+  Base: 0249A4:BetterSkystoneCastle.esp
+  Scale: 1.2
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1206, 2298, 324
+    Rotation: 0, 0, 3.926991
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB5:BetterSkystoneCastle.esp
+  Base: 0249A6:BetterSkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8, 2297, 340
+    Rotation: 0, 0, 4.974189
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB6:BetterSkystoneCastle.esp
+  Base: 8D3A55:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 47, 1904, 341
+    Rotation: 0, 0, 1.8325957
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB7:BetterSkystoneCastle.esp
+  Base: 8D3A57:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -2, 1908, 324
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB8:BetterSkystoneCastle.esp
+  Base: 8D3A65:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024910:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1250, 2275, 192
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024CB9:BetterSkystoneCastle.esp
+  Base: 8458C9:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1254, 2239, 235
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBA:BetterSkystoneCastle.esp
+  Base: 8D3A6B:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024910:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1053, 2286, 189.70644
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBB:BetterSkystoneCastle.esp
+  Base: 8D3A6D:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02490E:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1050, 2273, 235
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBC:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02492F:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1108.4475, 1918.2113, 254.9114
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBD:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024930:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1259.585, 1902.5802, 253.04037
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBE:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024930:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1259.2279, 1912.3066, 253.04037
+- MutagenObjectType: PlacedObject
+  FormKey: 024CBF:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024930:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1249.643, 1912.7264, 253
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC0:BetterSkystoneCastle.esp
+  Base: 2E1923:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024930:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1250, 1903, 253
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC1:BetterSkystoneCastle.esp
+  Base: 271C2E:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02492F:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 777, 1940, 255
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC2:BetterSkystoneCastle.esp
+  Base: 2E1922:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02492F:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -47, 2295, 340
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC3:BetterSkystoneCastle.esp
+  Base: 271C2E:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02492F:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 361, 1909, 255
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC4:BetterSkystoneCastle.esp
+  Base: 271C2E:SkystoneCastle.esp
+  EnableParent:
+    Reference: 02492F:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 448, 2296, 339
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC5:BetterSkystoneCastle.esp
+  Base: 82C1CC:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 770, 1971, 255
+    Rotation: 0, 0, 4.974189
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC6:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024956:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1130.7479, 1920.733, 254.91139
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC7:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1098, 1912, 255
+    Rotation: 0, 0, 5.759587
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC8:BetterSkystoneCastle.esp
+  Base: 82C1CC:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024956:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1142, 1917, 255
+- MutagenObjectType: PlacedObject
+  FormKey: 024CC9:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024956:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1238, 1906, 253
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCA:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024956:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1226, 1906, 253
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCB:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024956:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1213, 1906, 253
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCC:BetterSkystoneCastle.esp
+  Base: 83B5AB:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1251, 1910, 296
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCD:BetterSkystoneCastle.esp
+  Base: 83B5AC:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1250.7858, 1912.8455, 311.7858
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCE:BetterSkystoneCastle.esp
+  Base: 83B608:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1226, 1909, 296
+    Rotation: 0, 0, 0.5235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CCF:BetterSkystoneCastle.esp
+  Base: 83B608:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1209, 1909, 296
+    Rotation: 0, 0, 0.5235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD0:BetterSkystoneCastle.esp
+  Base: 83B608:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1218, 1907, 301.04095
+    Rotation: 0, 0, 0.2617994
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD1:BetterSkystoneCastle.esp
+  Base: 82C1CF:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 744, 1951, 255
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD2:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -60.21527, 2293.5115, 341.3441
+    Rotation: 0, 0, 0.5235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD3:BetterSkystoneCastle.esp
+  Base: 83B5ED:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -26, 2296, 339
+    Rotation: 0, 0, 5.4977875
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD4:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 352, 1917, 255
+    Rotation: 0, 0, 0.5235988
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD5:BetterSkystoneCastle.esp
+  Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 431, 2298, 339
+    Rotation: 0, 0, 3.6651917
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD6:BetterSkystoneCastle.esp
+  Base: 83B5AB:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024955:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1626.2623, 2223.7354, 270.0075
+- MutagenObjectType: PlacedObject
+  FormKey: 024CD7:BetterSkystoneCastle.esp
+  Base: 024CA6:BetterSkystoneCastle.esp
+  Radius: -69.40674
+  LightData:
+    FadeOffset: 2.9954996
+    ShadowDepthBias: 50
+  EnableParent:
+    Reference: 024906:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 751, 2175, 300
+    Rotation: 0, 0, 1.8325957
+- MutagenObjectType: PlacedObject
   FormKey: 0300D2:BetterSkystoneCastle.esp
   Base: 059A93:Skyrim.esm
   Radius: -312
@@ -1082,6 +1505,48 @@ Temporary:
   Placement:
     Position: 384, 2048, 192
 - MutagenObjectType: PlacedObject
+  FormKey: 878584:SkystoneCastle.esp
+  Base: 07776E:Skyrim.esm
+  EnableParent:
+    Reference: 024907:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 870, 2101, 1128
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 878586:SkystoneCastle.esp
+  Base: 06ED60:Skyrim.esm
+  Emittance: 02A72D:Skyrim.esm
+  EnableParent:
+    Reference: 024905:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 334, 2565, 1259
+    Rotation: 0.78539795, -1.490116E-06, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 878587:SkystoneCastle.esp
+  Base: 06ED60:Skyrim.esm
+  Emittance: 02A72D:Skyrim.esm
+  EnableParent:
+    Reference: 024905:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 430, 2565, 1259
+    Rotation: 0.78539795, -1.490116E-06, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 87858B:SkystoneCastle.esp
+  Base: 059B71:Skyrim.esm
+  Radius: -69.40674
+  LightData:
+    FadeOffset: 2.9954996
+    ShadowDepthBias: 50
+  EnableParent:
+    Reference: 024906:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 751, 2175, 300
+    Rotation: 0, 0, 1.8325957
+- MutagenObjectType: PlacedObject
   FormKey: 87858D:SkystoneCastle.esp
   Base: 882870:SkystoneCastle.esp
   EnableParent:
@@ -1183,6 +1648,26 @@ Temporary:
   Placement:
     Position: -190, 2127, 958
     Rotation: 0, 4.712389, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 88CA93:SkystoneCastle.esp
+  Base: 06ED60:Skyrim.esm
+  Emittance: 02A72D:Skyrim.esm
+  EnableParent:
+    Reference: 024905:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1198, 2500, 1200
+    Rotation: 0.7853982, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 88CA94:SkystoneCastle.esp
+  Base: 06ED60:Skyrim.esm
+  Emittance: 02A72D:Skyrim.esm
+  EnableParent:
+    Reference: 024905:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1102, 2500, 1200
+    Rotation: 0.7853982, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 88CA97:SkystoneCastle.esp
   Base: 00CF0D:Dawnguard.esm

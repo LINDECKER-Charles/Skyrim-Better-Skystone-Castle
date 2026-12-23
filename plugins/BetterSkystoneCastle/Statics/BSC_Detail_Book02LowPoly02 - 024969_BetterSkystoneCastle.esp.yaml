@@ -1,0 +1,8 @@
+FormKey: 024969:BetterSkystoneCastle.esp
+EditorID: BSC_Detail_Book02LowPoly02
+ObjectBounds:
+  First: -12, -16, -4
+  Second: 12, 16, 4
+Model:
+  File: Clutter\Books\Book02LowPoly02.nif
+Unused: 0x000000

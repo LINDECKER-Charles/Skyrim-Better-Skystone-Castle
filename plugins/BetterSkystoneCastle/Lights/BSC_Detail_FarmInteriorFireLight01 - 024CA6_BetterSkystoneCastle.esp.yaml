@@ -1,0 +1,21 @@
+FormKey: 024CA6:BetterSkystoneCastle.esp
+VersionControl: 943626
+EditorID: BSC_Detail_FarmInteriorFireLight01
+FormVersion: 37
+Version2: 4
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 512
+Color: '#00AD6734'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 22.4042
+FlickerPeriod: 0.33333334
+FlickerIntensityAmplitude: 0.4
+FlickerMovementAmplitude: 2
+FadeValue: 1

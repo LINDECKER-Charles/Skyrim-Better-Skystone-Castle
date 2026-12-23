@@ -1,0 +1,8 @@
+FormKey: 0249A0:BetterSkystoneCastle.esp
+EditorID: BSC_Detail_BasicBook03
+ObjectBounds:
+  First: -10, -12, -3
+  Second: 10, 12, 3
+Model:
+  File: Clutter\Books\BasicBook03.nif
+Unused: 0x000000

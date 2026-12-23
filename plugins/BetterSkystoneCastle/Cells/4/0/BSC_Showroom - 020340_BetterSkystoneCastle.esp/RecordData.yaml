@@ -15762,6 +15762,943 @@ Persistent:
   Placement:
     Position: 5664, 14272, 0
 - MutagenObjectType: PlacedObject
+  FormKey: 024905:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DetailUntil1
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024906:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DetailUntil2
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024907:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DetailUntil3
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024908:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_Dormitory
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024909:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_Dormitory
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_Dormitory
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02490F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024910:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024911:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024912:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024913:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024914:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_GuestsEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024915:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_GuestsEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024916:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_GuestsEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024917:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_GuestsWest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024918:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_GuestsWest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024919:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_GuestsWest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_Library
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_Library
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_Library
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8320, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02491F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024920:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024921:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024922:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024923:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_UnderkeepLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024924:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_UnderkeepLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8384, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024925:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_UnderkeepLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024926:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_WarRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024927:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_WarRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024928:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_C_Books_Common_WarRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024929:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Books_Common_SecretCabinet
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Books_Common_SecretCabinet
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_CompanyHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_CompanyHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8448, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02492F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024930:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024931:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024932:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024933:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_GuestsEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024934:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_GuestsEast
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8512, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024935:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024936:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024937:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024938:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024939:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Bottles_Common_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Bottles_Common_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_CraftingWing
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_CraftingWing
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8576, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_DisplayHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_DisplayHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02493F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024940:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024941:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_Greenhouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024942:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_Greenhouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024943:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024944:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8640, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024945:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Plants_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024946:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Plants_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024947:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Pottery_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024948:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Pottery_Common_GardenLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024949:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Pottery_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Pottery_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Built_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Built_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8704, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Built_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Built_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02494F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Built_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024950:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Built_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024951:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Built_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024952:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Built_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024953:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024954:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_DiningHall
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8768, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024955:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024956:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_Gatehouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024957:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024958:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_GuardHouse
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024959:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_Kitchen
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4808, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_PrivateChambers
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4744, 8832, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5192, 8896, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_Stables
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5128, 8896, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 02495F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5064, 8896, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024960:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_ThroneRoom
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5000, 8896, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024961:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_A_Tableware_Common_UnderkeepLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4936, 8896, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024962:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_DetailSet_B_Tableware_Common_UnderkeepLounge
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 4872, 8896, 0
+- MutagenObjectType: PlacedObject
   FormKey: 030000:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_ThemeHuntersShowroomMarker
