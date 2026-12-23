@@ -17221,14 +17221,8 @@ Persistent:
     - Name: BSC_GardenPlan
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: Gardens
-        Object: 02396C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 023C21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingMessage
-        Object: 023C22:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: Part
         Object: 023B6E:BetterSkystoneCastle.esp
@@ -17245,14 +17239,8 @@ Persistent:
     - Name: BSC_GardenPlan
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: Gardens
-        Object: 02396C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 023C21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingMessage
-        Object: 023C22:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: Part
         Object: 023B7F:BetterSkystoneCastle.esp
@@ -17270,14 +17258,8 @@ Persistent:
     - Name: BSC_GardenPlan
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: Gardens
-        Object: 02396C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 023C21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingMessage
-        Object: 023C22:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: Part
         Object: 023BA7:BetterSkystoneCastle.esp
@@ -17294,14 +17276,8 @@ Persistent:
     - Name: BSC_GardenPlan
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: Gardens
-        Object: 02396C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 023C21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingMessage
-        Object: 023C22:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: Part
         Object: 023BCF:BetterSkystoneCastle.esp
@@ -17318,14 +17294,8 @@ Persistent:
     - Name: BSC_GardenPlan
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: Gardens
-        Object: 02396C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Menu
         Object: 023C21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingMessage
-        Object: 023C22:BetterSkystoneCastle.esp
       - MutagenObjectType: ScriptObjectProperty
         Name: Part
         Object: 023BF7:BetterSkystoneCastle.esp
@@ -17341,6 +17311,2937 @@ Persistent:
   Base: 000034:Skyrim.esm
   Placement:
     Position: 8192, 9522, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 024869:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B60:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 8510, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02486A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B60:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 8448, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02486B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B60:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 8386, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02486C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B61:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9022, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02486D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B61:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 8960, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02486E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B61:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 8898, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02486F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B62:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9534, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024870:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B62:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9472, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024871:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B62:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9410, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024872:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B63:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 10046, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024873:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B63:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9984, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024874:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B63:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 9922, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024875:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B64:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 10558, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024876:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B64:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 10496, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024877:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B64:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7107, 10434, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024878:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B65:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 8469, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024879:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B65:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 8407, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02487A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B65:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 8345, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02487B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B66:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9150, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02487C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B66:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9088, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02487D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B66:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9026, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02487E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B67:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9406, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02487F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B67:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9344, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024880:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B67:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 9282, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024881:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B68:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 10484, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024882:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B68:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 10422, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024883:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B68:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7424, 10360, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024884:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B69:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 8694, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024885:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B69:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 8632, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024886:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B69:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 8570, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024887:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 8694, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024888:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 8632, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024889:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 8570, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02488A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 9844, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02488B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 9782, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02488C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 7862, 9720, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02488D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 9844, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02488E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 9782, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02488F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B6C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  Placement:
+    Position: 8522, 9720, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024890:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B75:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8510, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024891:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B75:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8448, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024892:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B75:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8386, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024893:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B76:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9022, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024894:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B76:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8960, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024895:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B76:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8898, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024896:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B77:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9534, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024897:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B77:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9472, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 024898:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B77:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9410, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 024899:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B78:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10046, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02489A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B78:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9984, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02489B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B78:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9922, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02489C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B79:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10558, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02489D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B79:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10496, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 02489E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B79:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10434, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 02489F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 8469, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 8407, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7A:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 8345, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9150, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9088, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7B:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9026, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9406, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9344, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 9282, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 10484, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248A9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 10422, 46
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B7D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023B80:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8960, 10360, 46
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 8510, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 8448, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9C:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 8386, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9022, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248AF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 8960, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9D:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 8898, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9E:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9534, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9E:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9472, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9E:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9410, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9F:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 10046, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9F:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9984, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023B9F:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 9922, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 10558, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 10496, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248B9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7107, 10434, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 8469, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 8407, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 8345, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9150, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9088, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248BF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9026, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9406, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9344, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9282, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 10104, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 10042, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 9980, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 10464, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 10402, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BA5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BA8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7417, 10340, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248C9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8510, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8448, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8386, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9022, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8960, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 8898, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248CF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC6:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9534, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC6:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9472, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC6:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9410, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC7:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10046, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC7:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9984, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC7:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 9922, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC8:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10558, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC8:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10496, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC8:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 9277, 10434, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC9:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 8469, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248D9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC9:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 8407, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BC9:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 8345, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCA:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9150, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCA:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9088, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCA:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9026, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCB:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9406, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248DF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCB:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9344, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCB:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9282, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 10104, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 10042, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 9980, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCD:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 10464, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCD:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 10402, 394
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BCD:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BD0:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8967, 10340, 394
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 11734, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 11672, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248E9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEC:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 11610, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248EA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BED:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 11734, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248EB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BED:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 11672, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248EC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BED:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 11610, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248ED:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEE:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 12024, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248EE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEE:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 11962, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248EF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEE:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 11900, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEF:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8592, 12024, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F1:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEF:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8592, 11962, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F2:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BEF:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8592, 11900, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F3:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 12304, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F4:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 12242, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F5:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF0:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7752, 12180, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F6:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 12304, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 12242, 402
+    Rotation: 0, 0, 3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF1:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8632, 12180, 402
+- MutagenObjectType: PlacedObject
+  FormKey: 0248F9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7820, 12454, 404
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7882, 12454, 404
+    Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF2:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 7944, 12454, 404
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8130, 12454, 404
+    Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 12454, 404
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF3:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8254, 12454, 404
+    Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 0248FF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8440, 12454, 404
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 024900:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8502, 12454, 404
+    Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 024901:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF4:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8564, 12454, 404
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 024902:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8130, 11952, 402
+    Rotation: 0, 0, 4.7123895
+- MutagenObjectType: PlacedObject
+  FormKey: 024903:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8192, 11952, 402
+    Rotation: 0, 0, 1.5707965
+- MutagenObjectType: PlacedObject
+  FormKey: 024904:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_GardenSoil
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bed
+        Object: 023BF5:BetterSkystoneCastle.esp
+  Base: 024868:BetterSkystoneCastle.esp
+  Scale: 0.5
+  EnableParent:
+    Reference: 023BF8:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 8254, 11952, 402
+    Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 0F0090:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024

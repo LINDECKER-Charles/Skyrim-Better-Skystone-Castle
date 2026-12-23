@@ -1,0 +1,13 @@
+FormKey: 024868:BetterSkystoneCastle.esp
+EditorID: BSC_GardenSoil
+ObjectBounds:
+  First: -64, -76, -5
+  Second: 68, 64, 8
+Name:
+  TargetLanguage: English
+  Value: Fertile Soil
+Model:
+  File: _BYOH\Clutter\House Crafting\Soil01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Tend

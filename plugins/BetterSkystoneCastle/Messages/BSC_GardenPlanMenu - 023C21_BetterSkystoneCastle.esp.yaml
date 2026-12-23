@@ -15,9 +15,6 @@ MenuButtons:
     Value: Plant
 - Text:
     TargetLanguage: English
-    Value: Harvest
-- Text:
-    TargetLanguage: English
     Value: Clear
 - Text:
     TargetLanguage: English
