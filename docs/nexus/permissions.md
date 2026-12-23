@@ -126,19 +126,10 @@ flowers).
 
 ### Dwemer Arcanum
 
-Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Dwemer` that the theme places (gears,
-pipes, columns, lamps, domes...) and the textures of its walls and floors. All the works are under CC0 1.0.
-
-| Work | Author | Used for |
-|---|---|---|
-| Lava 002, Marble 006, 009, 012 and 016, Metal 035, 042 B, 046 B, 048 C and 058 C, Metal Plates 002 and 010, Paving Stones 079, Travertine 009 | ambientCG | basalt, onyx, brass, copper, iron, embers, floors |
-| Crystal | iPoly3D | the crystal clusters |
-| Metal Plate 02 | Rob Tuytel | dark plates |
-| Modular Industrial Pipes 01 | Jorge Camacho | the pipes |
-| Rusty Metal Grid | Amal Kumar | green plates |
-
-**Open question before publishing (`?`)**: five models of this theme (`GearHung`, `GearWall`, `GearVault`, `GearAxle` and `EngineAxle`, recipes in
-`assets/meshes/BSC/Dwemer`) hold a copy of the geometry of `dweplatformgear01.nif` (Dragonborn), in our own materials. See the question above.
+Records used: Skyrim.esm, Dawnguard.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: nothing of its own. Every piece of the theme is a record of the game or
+of Skystone Castle, or, for the turning wheels, a record of ours that names the game's own model
+(`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`, Dragonborn, needed by the game's archives and not shipped). No model, no texture and no
+work of another author comes with it.
 
 ## Skyshard Arcanaeum (2026-12-23)
 

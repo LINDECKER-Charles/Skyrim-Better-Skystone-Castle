@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "PolyPizzaCrystal/polypizza-crystal.glb", "skin": "Own", "height": 90, "triangles": 400, "skins": {"Material": "Crystal"}, "fallback": "clutter/ingredients/wispcrystal01"}
-  ],
-  "hulls": 3,
-  "material": "Stone"
-}

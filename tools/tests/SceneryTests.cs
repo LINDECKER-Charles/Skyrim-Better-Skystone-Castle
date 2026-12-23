@@ -20,6 +20,7 @@ public partial class SceneryTests
         [Flame] = new(Mount.Free),
         [Banner] = new(Mount.Wall, "-Y", Gap: 24),
         [Bone] = new(Mount.Hung, Up: null),
+        [Pipe] = new(Mount.Span, Up: null),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -31,6 +32,7 @@ public partial class SceneryTests
         [Flame] = Block(new(-5, -5, 0), new(5, 5, 10)),
         [Banner] = Block(new(-30, -2, -20), new(30, 2, 20)),
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
+        [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 

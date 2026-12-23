@@ -209,6 +209,9 @@ than 24. Held pieces spread from the held `Ceiling` pieces until nothing changes
 below it, taken down: it must touch it over three tenths of its longest side, on both sides of its middle, or it is balanced on a tip. Nothing else is
 checked for its side or its lean, so a `Hung` line usually has `"up": null`; it is checked for overlaps like any piece that is not `Free`.
 
+`Span` is for a pipe or a beam that runs from wall to wall. The room holds it when it runs into a wall along its longest side, or lies against one;
+a held piece of the same enable parent holds it too, as for `Hung`. A held `Span` holds the `Hung` pieces that touch it: a wheel on its shaft.
+
 ## Defects of texture
 
 `-Defects` looks at the shapes themselves, in the textures that their records give them, and prints one `DEFECT` line per defect: the cell, the states that show it,
