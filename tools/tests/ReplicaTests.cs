@@ -66,6 +66,17 @@ public class ReplicaTests
     public void No_quest_holds_a_replica() => Assert.DoesNotContain(Copy.FormKey, List("BSC_UniqueQuestItems").Items.Select(i => i.FormKey));
 
     [Fact]
+    public void The_bench_of_the_castle_has_its_own_lamp()
+    {
+        // The radius that this lamp has by itself: the reference adds its own.
+        const float LampRadius = 256;
+        var set = Replicas.Read();
+        var bench = new Layout.Piece("bench", null, set.Bench.At).Position;
+        var lamp = Assert.Single(set.Dressing, p => p.Base == "02EE05:Skyrim.esm");
+        Assert.True((lamp.Position - bench).Magnitude < LampRadius + (lamp.Radius ?? 0));
+    }
+
+    [Fact]
     public void The_bench_opens_its_own_recipes_only()
     {
         Assert.Equal([new FormKey(main.ModKey, Replicas.KeywordId)], Bench.Keywords.Select(k => k.FormKey));
