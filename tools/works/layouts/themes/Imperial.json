@@ -1576,7 +1576,7 @@
       "key": "ChambersShell",
       "title": "Rooms of the Blue Palace",
       "price": 5000,
-      "text": "Plaster, leaded windows and carved wood in your chambers and in the company hall.",
+      "text": "Carved columns and a patterned floor in your chambers; plaster, leaded windows and carved wood in the company hall.",
       "pieces": [
         {"key": "companyInnWallE11", "cell": "00Skystone", "base": "057038:Skyrim.esm", "at": [6394, 2519, -237], "turn": [0, 0, 90], "scale": 0.82},
         {"key": "companyInnWallE1", "cell": "00Skystone", "base": "060799:Skyrim.esm", "at": [6394, 2519, -14], "turn": [0, 0, 90], "scale": 0.82},
