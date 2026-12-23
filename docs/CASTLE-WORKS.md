@@ -100,22 +100,22 @@ For weaker computers the castle can show fewer small things. There are four leve
   at least a quarter of its small things, and more where a shelf or a crate would look empty: so level 3 shows only a little less than level 2.
 - **What touches goes or stays together**: a row of books, a laid place, a pile. A bookcase, a shelf on a wall, a wine rack or a crate that held
   something keeps a row, a pot its plant and a large dish its food. What stays keeps what carries it.
-- From level 2 on, plants that can be picked in a thinned room go with the others: a copy would give its ingredient twice. The beds of the Terraced Gardens
-  are not concerned.
+- From level 2 on, the few things to pick among Lazz's clutter go with it: two deathbells, two snowberry bushes and two sacks of flour. A copy would give its ingredient
+  twice. The beds of the Terraced Gardens are not concerned.
 
-What there is to draw in the heaviest theme with every element bought, in references / shapes / thousands of triangles. Measured on 2026-12-23; every
+What there is to draw in the heaviest theme with every element bought, in references / shapes / thousands of triangles. Measured on 2026-12-24; every
 replay moves it a little, `tools/scenery.ps1 -Levels` prints it for the plugin at hand.
 
 | Cell | Level 0 | Level 1 | Level 2 | Level 3 | Shapes, triangles saved at level 3 |
 |---|---|---|---|---|---|
-| `00Skystone` | 1,474 / 4,830 / 1,124 | 1,468 / 4,389 / 1,062 | 1,313 / 3,883 / 953 | 1,281 / 3,822 / 938 | 21% / 17% |
-| `00SkystoneDining` | 2,082 / 5,831 / 1,464 | 2,082 / 5,331 / 1,393 | 1,877 / 4,475 / 1,198 | 1,851 / 4,418 / 1,182 | 24% / 19% |
+| `00Skystone` | 1,474 / 4,830 / 1,124 | 1,468 / 4,389 / 1,062 | 1,328 / 3,910 / 959 | 1,304 / 3,863 / 946 | 20% / 16% |
+| `00SkystoneDining` | 2,082 / 5,831 / 1,464 | 2,082 / 5,331 / 1,393 | 1,880 / 4,480 / 1,199 | 1,854 / 4,423 / 1,183 | 24% / 19% |
 | `00SkystoneGuard` | 1,473 / 3,807 / 925 | 1,473 / 3,552 / 889 | 1,318 / 3,062 / 766 | 1,297 / 3,022 / 757 | 21% / 18% |
-| `00SkystoneUnderkeep` | 1,162 / 3,485 / 750 | 1,154 / 3,237 / 715 | 1,139 / 3,116 / 693 | 1,134 / 3,088 / 688 | 11% / 8% |
+| `00SkystoneUnderkeep` | 1,162 / 3,485 / 750 | 1,154 / 3,237 / 715 | 1,138 / 3,107 / 692 | 1,133 / 3,079 / 687 | 12% / 8% |
 | `00SkystoneGarden` | 529 / 1,329 / 289 | 525 / 1,125 / 260 | 498 / 1,060 / 245 | 497 / 1,056 / 245 | 21% / 15% |
 | `00SkystoneStables` | 264 / 786 / 169 | 264 / 676 / 153 | 240 / 575 / 127 | 233 / 544 / 120 | 31% / 29% |
 | `00SkystoneGatehouse` | 167 / 662 / 165 | 163 / 589 / 156 | 142 / 425 / 122 | 132 / 410 / 119 | 38% / 28% |
-| `00SkystoneGateJail` | 126 / 373 / 83 | 122 / 365 / 82 | 94 / 241 / 59 | 91 / 232 / 56 | 38% / 32% |
+| `00SkystoneGateJail` | 126 / 373 / 83 | 122 / 365 / 82 | 96 / 251 / 61 | 92 / 241 / 57 | 35% / 31% |
 | `BSC_CraftingWing` | 412 / 2,432 / 1,013 | 412 / 2,432 / 1,013 | 367 / 1,862 / 887 | 367 / 1,862 / 887 | 23% / 12% |
 | `BSC_VipQuarters` | 329 / 1,387 / 417 | 329 / 1,387 / 417 | 298 / 1,024 / 340 | 288 / 944 / 323 | 32% / 23% |
 | `BSC_CollectionHall` | 2,165 / 7,058 / 3,763 | 2,164 / 7,056 / 3,763 | 2,082 / 6,905 / 3,723 | 2,074 / 6,892 / 3,718 | 2% / 1% |
@@ -124,11 +124,33 @@ replay moves it a little, `tools/scenery.ps1 -Levels` prints it for the plugin a
 
 The other cells change by 1 % at most.
 
+### What helps more than the levels
+
+The levels lighten what the computer has to *draw*. A small graphics card more often runs short of *memory*, which goes to the textures of everything a room shows:
+
+| Room, in its heaviest state | Its textures | The same, none over 1K |
+|---|---|---|
+| Collection Hall, with every patch and full | 3.1 GB | 1.4 GB |
+| Deep Armory, full | 1.9 GB | 0.9 GB |
+| Crafting wing | 1.1 GB | 0.5 GB |
+| Dining Hall | 0.7 GB | 0.4 GB |
+| Great Library, empty | 0.2 GB | 0.1 GB |
+
+- **Install only the collection patches you want.** Left out, More Colorful Collectibles frees about 1 GB in the full hall, Unique Treasures 0.6 GB, Hearthfire Dolls and World
+  of Ducky 0.3 GB each. Choose before you start: a collection taken out in the middle of a game takes its displays with it.
+- **Avoid 4K texture packs**, or bring the textures of your game down to 1K on your own computer.
+- Then choose a level.
+
+These are sizes of files, those of the game and of the mods without any texture pack: no memory was measured in game.
+
 ### Limits of the levels
 
 - **The full collections gain almost nothing.** The Collection Hall, the Great Library and the Deep Armory cost what they cost because of the items on
   display, which no level hides, except for the glass books of the library at level 3. Nothing is done for them yet.
 - The Deep Armory, the Great Library and the Terraced Gardens keep all their decoration. The grounds outside are not thinned.
+- At level 3, a book taken back from the Great Library may leave its glass visible until a game is loaded there.
+- A change of level takes about ten seconds once the menu is closed when everything has been bought, by the count of the instructions of the scripts. The screen may go dark, as for
+  a change of theme.
 - Not tested in game, and **no frame rate was measured**: the table counts what there is to draw, not what a computer gains.
 
 ## Configuration menu

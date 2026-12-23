@@ -1,7 +1,7 @@
 BETTER SKYSTONE CASTLE {version}
 An overhaul of the player home Skystone Castle SE, by Lazz.
 
-FIRST PUBLIC VERSION. Keep a save from before you install it.
+EARLY VERSION, played by its author only. Keep a save from before you install it.
 
 
 YOU NEED
@@ -20,6 +20,13 @@ By hand: copy the content of the folder Core into Data, then from Patches only t
 Load BetterSkystoneCastle.esp after SkystoneCastle.esp, and the patches after BetterSkystoneCastle.esp and the mod they are made for.
 
 The patches for Skyshards and for Golden Egg Treasure Hunt only fit the ESL versions of these two mods.
+
+
+ON A SLOWER COMPUTER
+The castle is large. What helps most, in this order:
+1. Install only the patches of the collections you want. The full Collection Hall is the heaviest room by far.
+2. Avoid 4K texture packs, or bring your textures down to 1K.
+3. Choose one of the four levels of detail: configuration menu, page Settings. Needs SkyUI.
 
 
 ON A SAVE THAT KNOWS SKYSTONE CASTLE

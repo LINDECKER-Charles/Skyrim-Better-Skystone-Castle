@@ -15,7 +15,8 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 ## Releases
 
 - [x] 0.1.0, on GitHub only: the castle as it stands, with the menu that follows its progress ([changelog](../.github/CHANGELOG.md))
-- [ ] 0.2.0: four levels of detail, and what the first players report
+- [x] 0.2.0, on GitHub only: four levels of detail for slower computers
+- [ ] Next: room markers and portals in the Collection Hall, so that the game stops drawing the rooms out of sight. Two rooms are tried in game first
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 
 ## M1 - Utility core

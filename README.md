@@ -2,13 +2,13 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-0.1.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-0.2.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **[Download version 0.1.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, the first public version, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> **[Download version 0.2.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
 > what you collected from six mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
@@ -53,6 +53,14 @@ If he objects, the project complies.
 2. Download `BetterSkystoneCastle-<version>.zip` from the [releases](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases) and install it with your mod
    manager. Its installer offers a patch only when the mod it is made for is active.
 3. On a save that knows the castle, first read [what closes for good](docs/CASTLE-WORKS.md#sections) and take your things out.
+
+### Slower computers
+
+The castle is large. In this order, what helps most ([figures](docs/CASTLE-WORKS.md#what-helps-more-than-the-levels)):
+
+1. Install only the collection patches you want: the full Collection Hall is the heaviest room by far.
+2. Avoid 4K texture packs, or bring your textures down to 1K.
+3. Choose one of the four [levels of detail](docs/CASTLE-WORKS.md#levels-of-detail), on the page *Settings* of the configuration menu. Needs SkyUI.
 
 ## Development quick start
 

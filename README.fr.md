@@ -2,13 +2,13 @@
 
 [English](README.md) | **Français**
 
-![Statut](https://img.shields.io/badge/statut-0.1.0%20pr%C3%A9--version-orange) ![Jeu](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-green)](LICENSE)
+![Statut](https://img.shields.io/badge/statut-0.2.0%20pr%C3%A9--version-orange) ![Jeu](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-green)](LICENSE)
 
 Une couche d'overhaul pour **Skystone Castle SE** de Lazz : en faire la player home la plus *utile* de Skyrim, pas
 seulement la plus belle. Marchands et services, aile d'artisanat complète, stockage lié avec tri automatique, salles de
 collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
 
-> **[Télécharger la version 0.1.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, la première version publique, une pré-version. Dedans : la [salle des collections](docs/mods/collections.md), qui expose
+> **[Télécharger la version 0.2.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, une pré-version. Dedans : la [salle des collections](docs/mods/collections.md), qui expose
 > ce que tu as trouvé dans six mods, la [Grande Bibliothèque](docs/GREAT-LIBRARY.md), trois étages de livres autour de la carte de guerre où se dressent tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un chariot
 > qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. L'essentiel n'a été joué
 > que par son auteur, une partie pas du tout : garde une sauvegarde d'avant. Voir le [changelog](.github/CHANGELOG.md) et la [roadmap](docs/ROADMAP.md).
@@ -53,6 +53,14 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 2. Télécharger `BetterSkystoneCastle-<version>.zip` dans les [releases](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases) et l'installer avec ton
    gestionnaire de mods. Son installateur ne propose un patch que si le mod dont il dépend est actif.
 3. Sur une sauvegarde qui connaît le château, lire d'abord [ce qui ferme pour de bon](docs/CASTLE-WORKS.md#sections) et en sortir tes affaires.
+
+### Ordinateurs modestes
+
+Le château est grand. Dans cet ordre, ce qui aide le plus ([chiffres, en anglais](docs/CASTLE-WORKS.md#what-helps-more-than-the-levels)) :
+
+1. N'installer que les patchs des collections voulues : la salle des collections pleine est de loin la plus lourde.
+2. Éviter les packs de textures 4K, ou ramener ses textures à 1K.
+3. Choisir l'un des quatre [niveaux de détail](docs/CASTLE-WORKS.md#levels-of-detail), à la page *Settings* du menu de configuration. Demande SkyUI.
 
 ## Démarrage développeur
 
