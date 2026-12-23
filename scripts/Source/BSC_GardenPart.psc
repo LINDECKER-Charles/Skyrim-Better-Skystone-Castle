@@ -52,7 +52,9 @@ Int Function CountPlanted()
 	While Index > 0
 		Index -= 1
 		BSC_GardenBed Bed = All[Index] as BSC_GardenBed
-		If Bed && Bed.GetCrop()
+		If !Bed
+			Counted = False ; its script comes a moment after the load
+		ElseIf Bed.GetCrop()
 			Count += 1
 		EndIf
 	EndWhile

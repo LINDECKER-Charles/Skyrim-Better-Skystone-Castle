@@ -232,6 +232,16 @@ public class MenuPageTests
         Assert.DoesNotContain(game.Lines, l => l.Value == "Counting...");
     }
 
+    /// <summary>A patch just added to a save: its chest is there before its script.</summary>
+    [Fact]
+    public void A_patch_whose_script_is_late_is_waited_for()
+    {
+        var game = new MenuGame { Late = 5 };
+        game.Count();
+        game.Open("Collections");
+        Assert.Equal("47 of 47", game.ValueOf("World of Ducky"));
+    }
+
     [Fact]
     public void The_preview_does_not_change_the_counts()
     {

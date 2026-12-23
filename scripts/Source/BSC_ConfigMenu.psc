@@ -297,7 +297,9 @@ EndFunction
 ; ---- Pages of the player
 
 Function ShowPlayerPage(String asPage)
-	If asPage == CastlePage
+	If !BSC_Works.Get()
+		AddGrey(ModName, BSC_MenuPages.NotReady())
+	ElseIf asPage == CastlePage
 		AddHeaderOption("Sections")
 		AddPurchases(BSC_Works.Get().Sections)
 		AddElements(BSC_Additions.LaterPurchases(), 0, 128)

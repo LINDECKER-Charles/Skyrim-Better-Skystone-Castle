@@ -119,6 +119,9 @@ sealed class MenuGame : Papyrus.IHost
     public List<Papyrus.Instance> BookVaults { get; } = [];
     public List<Papyrus.Instance> CollectionVaults { get; } = [];
     public double Now { get; set; } = 10;
+
+    /// <summary>Tenths of a second that the scripts of the patches still take to come, on the first load of a save.</summary>
+    public int Late { get; set; }
     public List<Line> Lines { get; } = [];
     public string Info { get; private set; }
     public string[] Pages => ((object[])Menu["Pages"]).Cast<string>().ToArray();
@@ -320,6 +323,7 @@ sealed class MenuGame : Papyrus.IHost
 
     public object Cast(object value, string type)
     {
+        if (Late > 0 && type.Equals("BSC_CollectionVault", StringComparison.OrdinalIgnoreCase) && CollectionVaults.Contains(value)) return null;
         string[] types = value switch
         {
             Papyrus.Instance script => [.. kinds[script], .. Engine],
@@ -353,6 +357,7 @@ sealed class MenuGame : Papyrus.IHost
             case (Papyrus.Library { Name: "Game" }, "IsPluginInstalled"): return Patches;
             case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return new Follower("Player");
             case (Papyrus.Library { Name: "Utility" }, "GetCurrentGameTime"): return Now;
+            case (Papyrus.Library { Name: "Utility" }, "Wait"): Late--; return null;
             case (Papyrus.Library { Name: "Utility" }, "CreateBoolArray"): return Fill((int)arguments[0], arguments.Length > 1 ? arguments[1] : false);
             case (Papyrus.Library { Name: "Utility" }, "CreateIntArray"): return Fill((int)arguments[0], arguments.Length > 1 ? arguments[1] : 0);
             case (Papyrus.Library { Name: "Math" }, "Ceiling"): return (int)Math.Ceiling(Convert.ToDouble(arguments[0]));

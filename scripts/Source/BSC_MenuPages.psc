@@ -274,8 +274,12 @@ Function Gardens(BSC_ConfigMenu akMenu) Global
 		BSC_GardenPart Part = All[Index] as BSC_GardenPart
 		If Part
 			ShowPart(akMenu, Part)
+			BSC_GardenBed Bed
 			If !Whole
-				Whole = (Part.Beds.GetAt(0) as BSC_GardenBed).Gardens
+				Bed = Part.Beds.GetAt(0) as BSC_GardenBed
+			EndIf
+			If Bed
+				Whole = Bed.Gardens
 			EndIf
 		EndIf
 		Index += 1

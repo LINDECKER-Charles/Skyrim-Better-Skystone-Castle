@@ -4,7 +4,14 @@ then what there is; the first one is below 0 while a chest has not counted yet.}
 
 ; Once after each load, away from any page: some seconds, one thing after the other. What it reads is then kept up to date as it changes.
 Function ReadAll() Global
-	Form[] Patches = FindPatches()
+	Bool[] Installed = FindInstalled()
+	Form[] Patches = FindPatches(Installed)
+	Int Tries = 50
+	While Tries > 0 && !AreThere(Patches, Installed)
+		Tries -= 1
+		Utility.Wait(0.1)
+		Patches = FindPatches(Installed)
+	EndWhile
 	BSC_Works.Get().KeepPatches(Patches)
 	Int Index = Patches.Length
 	While Index > 0
@@ -168,31 +175,56 @@ Int Function MapRank() Global
 	Return 6
 EndFunction
 
-; None stands for a patch that is not installed. Asking the game for a record of a plugin that is not there would write to its log.
-Form[] Function FindPatches() Global
+; Asking the game for a record of a plugin that is not there would write to its log.
+Bool[] Function FindInstalled() Global
+	Bool[] Installed = new Bool[7]
+	Installed[0] = Game.IsPluginInstalled(ColorfulPatch())
+	Installed[1] = Game.IsPluginInstalled(BooksPatch())
+	Installed[2] = Game.IsPluginInstalled(DuckyPatch())
+	Installed[3] = Game.IsPluginInstalled(EggsPatch())
+	Installed[4] = Game.IsPluginInstalled(DollsPatch())
+	Installed[5] = Game.IsPluginInstalled(TreasuresPatch())
+	Installed[MapRank()] = Game.IsPluginInstalled(BSC_SkyshardMap.PatchName())
+	Return Installed
+EndFunction
+
+; None for a patch that is not installed, or whose chest has no script yet.
+Form[] Function FindPatches(Bool[] abInstalled) Global
 	Form[] Found = new Form[7]
-	If Game.IsPluginInstalled(ColorfulPatch())
+	If abInstalled[0]
 		Found[0] = Game.GetFormFromFile(0x000800, ColorfulPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(BooksPatch())
+	If abInstalled[1]
 		Found[1] = Game.GetFormFromFile(0x000800, BooksPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(DuckyPatch())
+	If abInstalled[2]
 		Found[2] = Game.GetFormFromFile(0x000800, DuckyPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(EggsPatch())
+	If abInstalled[3]
 		Found[3] = Game.GetFormFromFile(0x000800, EggsPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(DollsPatch())
+	If abInstalled[4]
 		Found[4] = Game.GetFormFromFile(0x000800, DollsPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(TreasuresPatch())
+	If abInstalled[5]
 		Found[5] = Game.GetFormFromFile(0x000800, TreasuresPatch()) as BSC_CollectionVault
 	EndIf
-	If Game.IsPluginInstalled(BSC_SkyshardMap.PatchName())
+	If abInstalled[MapRank()]
 		Found[MapRank()] = BSC_SkyshardMap.Get()
 	EndIf
 	Return Found
+EndFunction
+
+; What was just added to a save may get its script a moment after the load.
+Bool Function AreThere(Form[] akPatches, Bool[] abInstalled) Global
+	Int Index = akPatches.Length
+	While Index > 0
+		Index -= 1
+		If abInstalled[Index] && !akPatches[Index]
+			Return False
+		EndIf
+	EndWhile
+	Return True
 EndFunction
 
 String[] Function CollectionTitles() Global
