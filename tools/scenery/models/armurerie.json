@@ -87,8 +87,6 @@
   "meshes\\clutter\\ruins\\ruinshelflargehalf01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\ruins\\ruinslargeurnwithstand01.nif": { "mount": "Stands" },
   "meshes\\dlc01\\clutter\\aurielstatue\\sunpedestal.nif": { "mount": "Stands" },
-  "meshes\\dungeons\\dwemer\\pipes\\dwepipegearassemblycw01.nif": { "mount": "Wall", "front": "-Y", "up": null, "gap": 18 },
-  "meshes\\dungeons\\dwemer\\pipes\\dwepipegearassemblyccw01.nif": { "mount": "Wall", "front": "-Y", "up": null, "gap": 18 },
   "meshes\\dungeons\\dwemer\\pipes\\dwepipecap01.nif": { "mount": "Wall", "front": "-X", "up": null },
   "meshes\\dungeons\\dwemer\\door\\dwemerlargedoor01.nif": { "mount": "Stands" },
   "meshes\\architecture\\orclonghouse\\orclonghousepartitionwall01.nif": { "mount": "Wall", "front": "-Y" },
@@ -109,6 +107,5 @@
   "meshes\\architecture\\windhelm\\interiorkits\\gray quarter\\whintwoodwallkitwallshortgq01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\clutter\\dbhood\\dbstainglassframe01.nif": { "mount": "Room" },
   "meshes\\clutter\\dbhood\\dbstainglass01.nif": { "mount": "Wall", "front": "+X" },
-  "meshes\\dlc01\\dungeons\\castle\\lgrooms\\caslgrmfreepillar01.nif": { "mount": "Room" },
-  "meshes\\dungeons\\dwemer\\dwewallsconcesmall01on.nif": { "mount": "Wall", "front": "-X", "up": null }
+  "meshes\\dlc01\\dungeons\\castle\\lgrooms\\caslgrmfreepillar01.nif": { "mount": "Room" }
 }
