@@ -90,7 +90,7 @@ sealed class PlacementCheck
         // Taken off its chain, a bone may also lie on what is below it.
         { Mount: Mount.Hung } => held.Value.Contains(index) || Lies(index, pieces[index])
             ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it, and it does not lie on what is below it",
-        { Mount: Mount.Worn } worn => Lean(pieces[index], worn),
+        { Mount: Mount.Worn } worn => Lean(pieces[index], worn) ?? overlaps.Cut(index, p => reviews[p.Model] is { Mount: Mount.Worn }),
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 

@@ -126,6 +126,7 @@ night or glow, and trees as the game's models have them.
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
+| cut | Seen from the middle of a piece of a suit, more than a fifth of it is behind a wall, a rib or a stand |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair |
 | cannot be used | The model has no collision, or its collision is only on layers that the crosshair goes through |
