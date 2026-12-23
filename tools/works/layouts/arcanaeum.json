@@ -19,7 +19,7 @@
     {"key": "shell:300", "base": "077EE9:Skyrim.esm", "at": [0.0, 0.0, 0.0], "turn": [0, 0, 300]},
     {"key": "way:hall", "base": "003837:Dawnguard.esm", "at": [0.0, -1199.0, 0.0], "turn": [0, 0, 90]},
     {"key": "way:frame:out", "base": "004BAC:Dawnguard.esm", "at": [0.0, -939.0, 0.0], "turn": [0, 0, 90]},
-    {"key": "way:sill", "base": "BSC\\Arcanaeum\\Sill.nif", "at": [0.0, -687.0, 0.0], "turn": [0, 0, 90]},
+    {"key": "way:sill", "base": "BSC\\Arcanaeum\\Sill.nif", "at": [0.0, -687.0, -1.0], "turn": [0, 0, 90]},
     {"key": "table:0", "base": "07724B:Skyrim.esm", "at": [-98.0, -58.0, -48.0]},
     {"key": "table:1", "base": "07724B:Skyrim.esm", "at": [98.0, -58.0, -48.0]},
     {"key": "table:2", "base": "07724B:Skyrim.esm", "at": [-98.0, 58.0, -48.0]},
