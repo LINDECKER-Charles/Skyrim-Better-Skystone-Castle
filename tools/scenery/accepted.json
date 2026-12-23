@@ -1,6 +1,7 @@
 [
   { "rule": "stretch", "pieces": ["MageStatue"], "cell": "00SkystoneArmory", "upTo": 3.2, "why": "A statuette in weathered bronze: the grain is fine at its size, nothing to read on it" },
   { "rule": "skin", "pieces": ["BSC_PlainTemplate"], "cell": "BSC_CollectionHall", "upTo": 1, "why": "Behind the walls of the hall: scripts copy its shader, nobody sees it" },
+  { "rule": "skin", "pieces": ["BSC_PlainTemplate"], "cell": "BSC_DeepArmory", "upTo": 1, "why": "Behind the walls of the room: scripts copy its shader, nobody sees it" },
   { "rule": "stretch", "pieces": ["LA_SS_Planter04Mushrooms", "LA_SS_Planter04Deathbell"], "cell": "BSC_CraftingWing", "upTo": 5.7, "why": "Pots of Lazz at a quarter of their size: the stone reads as fine grain" },
   { "rule": "stretch", "pieces": ["BSC_BinSoulGems"], "cell": "BSC_CraftingWing", "upTo": 6.6, "why": "The game's own Dwemer chest: its fine border is made so" },
   { "rule": "stretch", "pieces": ["BSC_BinTools"], "cell": "BSC_CraftingWing", "upTo": 2.8, "why": "The game's own key holder: its wood grain is fine" },
