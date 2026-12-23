@@ -11,7 +11,7 @@ Not tested in game yet. 1,027,000 triangles with its books, of the 1,450,000 all
 
 The walls are those of the Hall of the Elements of the College of Winterhold: eleven bays with two windows each, and the bay of the entrance. The galleries, the
 stairs and the balcony are ours, in the same stone; their railings are those of the castle's platforms, let 14 into the floor so that one looks over them down to the map. The player climbs the curved stairs on one floor without a lip (`flights` in [their recipes](../tools/containers/README.md)), and
-nothing hangs lower than 140 over a floor where someone walks.
+every storey must stay within reach of someone 140 high, the tallest race of the game: `tools/audit` refuses a library where a ceiling cuts the way up.
 
 | Part | Height | What is there |
 |---|---|---|
