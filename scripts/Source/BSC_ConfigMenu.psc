@@ -106,7 +106,7 @@ Event OnOptionHighlight(Int a_option)
 	ElseIf a_option == PreviewOption
 		SetInfoText("Shows every piece of every collection and lights the whole Skyshard map, owned or not. You receive nothing, and switching it off brings back your real collection. Applied when the menu closes.")
 	ElseIf a_option == ArmoryOption
-		SetInfoText("Only to see it full: show pieces that nobody can take, in every rack, plaque, glass case, shelf and mannequin. What you use yourself shows your things within seconds; what you lay in a flat case stays among them. Off brings back your room. Applied when the menu closes.")
+		SetInfoText("Only to see it full: every place of the unique items shows its piece, owned or not. You receive nothing, and what you placed stays yours. Off brings back your own collection. Applied when the menu closes.")
 	ElseIf a_option == FreeOption
 		SetInfoText("Sections, people and decorations cost 0 gold. What you take while it is on stays yours. To own the castle itself, tick it on the page " + ProgressPage + ".")
 	ElseIf a_option == RefreshOption
@@ -499,7 +499,7 @@ EndFunction
 Function AddPurchase(BSC_Purchase akPurchase)
 	If akPurchase && Listed.Find(akPurchase) < 0 && ListedCount < Listed.Length
 		Listed[ListedCount] = akPurchase
-		ListedOptions[ListedCount] = AddToggleOption(akPurchase.Title, akPurchase.IsOwned())
+		ListedOptions[ListedCount] = AddToggleOption(akPurchase.GetTitle(), akPurchase.IsOwned())
 		ListedCount += 1
 	EndIf
 EndFunction

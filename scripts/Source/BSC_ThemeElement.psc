@@ -13,6 +13,15 @@ FormList Property Replaces Auto
 FormList Property Needs Auto
 {Empty, or the one section that holds everything it brings in.}
 
+; A save keeps the title it first met, and an element may change its name: its offer is a record, always read from the plugin.
+String Function GetTitle()
+	String Current = Offer.GetName()
+	If Current
+		Return Current
+	EndIf
+	Return Title
+EndFunction
+
 ; Offer buttons: 0 buys, 1 tries, 2 leaves. True when the player owns it in the end.
 Bool Function Propose()
 	If IsOwned()
@@ -20,7 +29,7 @@ Bool Function Propose()
 	EndIf
 	BSC_Purchase Missing = FirstMissing()
 	If Missing
-		Debug.MessageBox("First build the " + Missing.Title + ".")
+		Debug.MessageBox("First build the " + Missing.GetTitle() + ".")
 		Return False
 	EndIf
 	Int Choice = Offer.Show(GetPrice())

@@ -18,6 +18,11 @@ Message Property Offer Auto
 Message Property TooPoorMessage Auto
 {Receives the price.}
 
+; For whatever shows it to the player.
+String Function GetTitle()
+	Return Title
+EndFunction
+
 Bool Function IsOwned()
 	Return !Owned || Owned.GetValueInt() == 1
 EndFunction
