@@ -72,3 +72,4 @@ A gardener who is hired finds what has grown since the last harvest, up to the s
 - `tools/audit` (`GardenChecks.cs`) checks the parts, the beds, the menus and the crops against each other, and that every bed and every plan can be reached on foot: a floor that is cut
   off has neither a mesh nor an island, so `tools/navmesh` alone would not tell.
 - The two flights of the great stairs meet on a landing of ours (`landing:*`): the model of the game leaves the place between them empty.
+- The walls of the Snow Elves have no back. An arch of ours (`cave:arch`) faces the grotto and closes the view over the hall; two piers (`terraces:side:*`) close the sides of the door in the old garden.
