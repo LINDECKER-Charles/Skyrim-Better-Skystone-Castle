@@ -221,6 +221,18 @@ public class CastleDecorTests
         Assert.Equal("Heraldry.Posts@KeepWest", decor.Pieces.Single(p => p.Placed == roomPost).Group?.Name);
     }
 
+    /// <summary>Tables stand on the plane where Lazz's rug lies: the feet and another rug there would flicker.</summary>
+    [Fact]
+    public void A_rug_of_a_theme_lies_a_little_higher_and_nothing_else_moves()
+    {
+        var rug = Place(Base(castle, 0x82C1AF, @"lazz\rugs\la_ss_rug.nif"), new(500, 0, 0));
+        var painting = Place(Base(castle, 0x72E820, @"lazz\paintings\a.nif"), new(0, 0, 200));
+        var classifier = new CastleDecor.Classifier(new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (_, _) => "Z");
+        var decor = classifier.Castle("Keep", cell, _ => false);
+        Assert.Equal(new P3Float(500, 0, CastleDecor.RugLift), decor.Pieces.Single(p => p.Placed == rug).VariantPosition);
+        Assert.Equal(new P3Float(0, 0, 200), decor.Pieces.Single(p => p.Placed == painting).VariantPosition);
+    }
+
     [Fact]
     public void A_variant_copy_keeps_the_key_base_and_scale_of_the_style_copies()
     {

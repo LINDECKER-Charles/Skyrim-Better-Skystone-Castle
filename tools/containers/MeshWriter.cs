@@ -45,7 +45,7 @@ sealed partial class MeshWriter
             var (x, y, z) = ramp.Axes;
             AddCollision(nif, new() { translation = Of(ramp.Centre), rotation = new Matrix3(x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z) }, ramp.Size, assembly.Material);
         }
-        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail)))
+        foreach (var sameModel in assembly.Placed.GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin)))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
             var outline = sameModel.Key.Detail < 1 ? new Outline() : null;
@@ -54,6 +54,11 @@ sealed partial class MeshWriter
                 string shapeName = shape.name?.get() ?? "";
                 var places = sameModel.Where(p => Assembly.Keeps(p.Part, shapeName)).Select(p => p.Place).ToList();
                 if (places.Count == 0) continue;
+                if (sameModel.Key.Mannequin && IsSkin(source, shape))
+                {
+                    foreach (var place in places) AddWood(nif, source, shape, place);
+                    continue;
+                }
                 var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline);
                 if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
@@ -176,26 +181,54 @@ sealed partial class MeshWriter
         return copy;
     }
 
+    const string Wood = @"textures\actors\character\manekin\";
+
+    static bool IsSkin(NifFile source, NiShape shape) => shape.GetBlockName() == "BSDynamicTriShape" || source.GetNormalsForShape(shape) is not { Count: > 0 };
+
+    /// <summary>The body of a suit in the wood of a mannequin of the game, whose pictures fit every body and hand. Its grain is the one of the head: the other maps hold
+    /// their own directions too.</summary>
+    void AddWood(NifFile nif, NifFile source, NiShape shape, Matrix4x4 place)
+    {
+        var inModel = MeshReader.Place(source, shape);
+        var faces = new vectorTriangle();
+        shape.GetTriangles(faces);
+        var corners = source.GetVertsForShape(shape).Select(p => inModel.ApplyTransform(p)).Select(p => Vector3.Transform(new Vector3(p.x, p.y, p.z), place)).ToArray();
+        var model = Model.Checked(corners, new Vector3[corners.Length], source.GetUvsForShape(shape).Select(t => new System.Numerics.Vector2(t.u, t.v)).ToArray(), faces.SelectMany(f => new int[] { f.p1, f.p2, f.p3 }).ToArray());
+        var made = AddModel(nif, model);
+        made.name = new NiStringRef($"{shape.name.get()} {nif.GetShapes().Count - 1}");
+        string skin = Path.GetFileNameWithoutExtension(source.GetTexturePathByIndex(shape, 0));
+        string picture = skin.Contains("head", StringComparison.OrdinalIgnoreCase) ? "ManakinMaleHead" : skin.Contains("hand", StringComparison.OrdinalIgnoreCase) ? "ManakinHandM" : "ManakinBodyM";
+        LightPlainly(nif, made, doubleSided: false);
+        nif.SetTextureSlot(made, Texture(Wood + picture + ".dds"), 0);
+        nif.SetTextureSlot(made, Texture(Wood + "ManakinMaleHead_n.dds"), 1);
+    }
+
     /// <summary>A face lit like the walls of the game: specular, casting and receiving shadows, without vertex colours.</summary>
     /// <param name="flat">Gives its textures to all the faces: they make one shape.</param>
     void AddFlat(NifFile nif, Flat flat, IReadOnlyList<Surface> faces)
     {
         var shape = AddSurface(nif, "Flat", faces);
+        var shader = LightPlainly(nif, shape, flat.DoubleSided);
+        nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
+        nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
+        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
+        nif.CalcTangentsForShape(shape);
+    }
+
+    static BSLightingShaderProperty LightPlainly(NifFile nif, NiShape shape, bool doubleSided)
+    {
         var header = nif.GetHeader();
         var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(shape)));
         shader.SetShaderType(PlainShader);
         shader.shaderFlags1 = Specular | ReceiveShadows | CastShadows | ZBufferTest;
-        shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (flat.DoubleSided ? DoubleSided : 0u);
+        shader.shaderFlags2 = ZBufferWrite | EnvMapLightFade | (doubleSided ? DoubleSided : 0u);
         shader.emissiveColor = new nifly.Vector3(0, 0, 0);
         shader.emissiveMultiple = 1;
         shader.alpha = 1;
         shader.glossiness = 80;
         shader.specularColor = new nifly.Vector3(1, 1, 1);
         shader.specularStrength = 1;
-        nif.SetTextureSlot(shape, Texture(flat.ColourPath), 0);
-        nif.SetTextureSlot(shape, Texture(flat.NormalsPath), 1);
-        if (flat.Glass is { } glass) MakeGlass(nif, shape, shader, glass);
-        nif.CalcTangentsForShape(shape);
+        return shader;
     }
 
     /// <summary>The flags of the wayshrine water of the game. The light of its own is black, and multiplied by zero: a shape

@@ -76,8 +76,8 @@ sealed class PluginBuilder
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }
 
-    /// <summary>A record of the masters, or a static of this plugin, even one written after the link caches were made.</summary>
-    public IMajorRecordGetter RecordOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key);
+    /// <summary>A record of the masters, or a static of this plugin, movable or not, even one written after the link caches were made.</summary>
+    public IMajorRecordGetter RecordOf(FormKey key) => masters.TryResolve<ISkyrimMajorRecordGetter>(key, out var known) ? known : mod.Statics.TryGetValue(key) ?? (IMajorRecordGetter)mod.MoveableStatics.TryGetValue(key);
 
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
@@ -317,15 +317,20 @@ sealed class PluginBuilder
     }
 
     /// <summary>Object of the masters, or a mesh that none of them uses as mere scenery. A mesh becomes one static per scope: a theme never
-    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>).</summary>
+    /// leans on a record of another one, so each can change alone. It gets the bounds of its mesh (<see cref="Sizes"/>). One that moves becomes a movable
+    /// static, beside the static that other pieces may use.</summary>
     public FormKey BaseOf(Layout.Piece piece)
     {
         if (!IsMesh(piece.Base)) return piece.Object;
-        string scoped = keys.Prefix + piece.Base;
+        string scoped = $"{keys.Prefix}{(piece.Moves ? "mstt" : "stat")}:{piece.Base}";
         if (statics.TryGetValue(scoped, out var known)) return known;
         string name = Path.GetFileNameWithoutExtension(piece.Base);
-        string editorId = "BSC_Static_" + (keys.Theme is { } theme ? theme + "_" : "") + name;
-        return statics[scoped] = Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = editorId, Model = new Model { File = piece.Base }, ObjectBounds = sizes.Value.Of(piece.Base) ?? new() }).FormKey;
+        string owner = keys.Theme is { } theme ? theme + "_" : "";
+        var model = new Model { File = piece.Base };
+        var bounds = sizes.Value.Of(piece.Base) ?? new();
+        return statics[scoped] = piece.Moves
+            ? Add(new MoveableStatic(Key("mstt:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Moving_{owner}{name}", Model = model, ObjectBounds = bounds, Flags = MoveableStatic.Flag.OnLocalMap }).FormKey
+            : Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Static_{owner}{name}", Model = model, ObjectBounds = bounds }).FormKey;
     }
 
     /// <summary>True for the path of a model rather than a FormKey.</summary>

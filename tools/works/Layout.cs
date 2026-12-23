@@ -13,8 +13,9 @@ static class Layout
     /// <param name="At">Relative to the origin of the room.</param>
     /// <param name="Turn">Around each axis, in degrees.</param>
     /// <param name="Radius">Lights only: added to the one of the light.</param>
+    /// <param name="Moves">For a model given by its path: it moves by a behaviour graph, which a static would never play. It becomes a movable static.</param>
     /// <param name="Fade">Lights only: added to the strength of the light.</param>
-    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, float? Fade = null)
+    public record Piece(string Key, string Base, float[] At, float[] Turn = null, float Scale = 1, float? Radius = null, bool Moves = false, float? Fade = null)
     {
         public FormKey Object => FormKey.Factory(Base);
         public P3Float Position => new(At[0], At[1], At[2]);

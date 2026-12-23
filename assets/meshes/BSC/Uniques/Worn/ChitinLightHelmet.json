@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "dlc02/armor/chitinlight/m/helmet_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-9.6, -12.2, 112.5, 11.5, 10.5, 135.0]]
 }

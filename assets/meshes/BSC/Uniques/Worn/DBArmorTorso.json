@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "armor/dbarmor/dbarmortorso_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "armor/dbarmor/dbarmortorso_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -14.0, 36, 17, 10.6, 112]]
 }

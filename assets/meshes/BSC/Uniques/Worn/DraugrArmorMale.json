@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "armor/draugr/draugrarmormale_1", "at": [0, 0, 0], "own": true, "without": ["HeavyArmorBodyBIG"]}
-  ]
+    {"mesh": "armor/draugr/draugrarmormale_1", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -16.0, 36, 17, 14.1, 112]]
 }

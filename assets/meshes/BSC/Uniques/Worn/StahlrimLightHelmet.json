@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "dlc02/armor/stahlrimlight/m/helmet", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-8.8, -11.4, 115.4, 8.8, 11.8, 145.8]]
 }

@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "clothes/jester/jesterm_1", "at": [0, 0, 0], "own": true}
-  ]
+    {"mesh": "clothes/jester/jesterm_1", "at": [0, 0, 0], "own": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -17.0, 36, 17, 13.1, 112]]
 }

@@ -34,6 +34,7 @@ Models and textures come from the base game and its three expansions, read from 
 | `turn` | Degrees around x, then y, then z. Seen from above, z turns clockwise, as in the Creation Kit |
 | `scale` | 1 when left out |
 | `own` | `true`: the origin of the model goes to `at`, not the middle of its underside. For pieces drawn around one body, such as a suit of armour, and for what hangs from a node of another model |
+| `mannequin` | `true`: the bare skin of a suit is the wood of the mannequins of the game, with their pictures. Without it, a recipe refuses skin, which the game lights in a way that cannot be turned: leave it out with `without` |
 | `detail` | Share of its faces to keep, above 0 and up to 1, for what is only seen from some steps away: `Simplifier.cs` takes out the faces that show least. Its points stay where they are, and the seams of its texture with them, unless its faces are all apart, as on a cut stone. A piece keeps its length, and `Outline.cs` refuses a model that loses more than 12 % of what one sees of it from some side: a handle that comes apart, a hole in a breastplate |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |

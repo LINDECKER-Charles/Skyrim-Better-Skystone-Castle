@@ -1,5 +1,7 @@
 {
   "parts": [
-    {"mesh": "clothes/forswornarmor/forswornarmor_1", "at": [0, 0, 0], "own": true, "without": ["ForswornBodySkin"]}
-  ]
+    {"mesh": "clothes/forswornarmor/forswornarmor_1", "at": [0, 0, 0], "own": true, "mannequin": true},
+    {"mesh": "actors/manekin/manekinhead", "at": [0, 0, 0], "own": true, "mannequin": true}
+  ],
+  "collision": [[-17, -18.9, 36, 17, 15.5, 112]]
 }

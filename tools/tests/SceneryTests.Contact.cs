@@ -10,9 +10,9 @@ namespace CastleTests;
 /// <summary>Every piece touches the castle, or a piece that does; a chain and a rib do at both ends.</summary>
 public partial class SceneryTests
 {
-    const string Chain = @"meshes\chain.nif", Wall = @"meshes\hoarding.nif", Rib = @"meshes\rib.nif";
+    const string Chain = @"meshes\chain.nif", Wall = @"meshes\hoarding.nif", Rib = @"meshes\rib.nif", OnPost = @"meshes\onpost.nif";
 
-    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room), [Rib] = new(Mount.Room, Ends: true) });
+    static readonly Reviews Held = new(new Dictionary<string, Review> { [Shelf] = new(Mount.Stands), [Flame] = new(Mount.Free), [Chain] = new(Mount.Ceiling, Ends: true), [Wall] = new(Mount.Room), [Rib] = new(Mount.Room, Ends: true), [OnPost] = new(Mount.Wall, "-Y", Gap: 24) });
 
     static Piece Block(string model, string id, Vector3 low, Vector3 high, string parent = null) =>
         new(id, Path.GetFileNameWithoutExtension(model), model, Block(low, high), Vector3.Zero, Matrix4x4.Identity, 1, true, false, false, Parent: parent);
@@ -28,6 +28,17 @@ public partial class SceneryTests
     public void A_piece_touches_the_castle(float height, string problem)
     {
         var found = Contacts(Block(Wall, "1", new(0, 0, height), new(200, 20, height + 100)));
+        if (problem == null) Assert.Empty(found);
+        else Assert.Contains(problem, Assert.Single(found));
+    }
+
+    /// A banner hangs from a post: the gap that its line gives is the one that someone drew.
+    [Theory]
+    [InlineData(20, null)]
+    [InlineData(27, "touches nothing: 27 units from wall")]
+    public void A_wall_piece_keeps_the_gap_that_its_line_gives(float height, string problem)
+    {
+        var found = Contacts(Block(OnPost, "1", new(0, 0, height), new(60, 2, height + 100)));
         if (problem == null) Assert.Empty(found);
         else Assert.Contains(problem, Assert.Single(found));
     }

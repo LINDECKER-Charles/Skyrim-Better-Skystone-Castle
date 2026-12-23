@@ -6,6 +6,12 @@ String Function PluginName() Global
 	Return "BetterSkystoneCastle.esp"
 EndFunction
 
+; 00SkystoneExtLocation: the courtyard. The castle, and every room of this mod, is a location inside it.
+Bool Function IsInCastle(Actor akWho) Global
+	Location Castle = Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp") as Location
+	Return Castle && akWho.IsInLocation(Castle)
+EndFunction
+
 ; BSC_PreviewAll
 Bool Function IsPreviewing() Global
 	GlobalVariable PreviewAll = Game.GetFormFromFile(0x000862, PluginName()) as GlobalVariable
