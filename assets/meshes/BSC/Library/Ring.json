@@ -1,0 +1,43 @@
+{
+  "parts": [
+    {"mesh": "architecture/winterhold/winterholdtowerintwall01", "at": [0, 0, 744.0], "own": true, "within": [632.0, -330, -1, 816, 330, 1], "without": ["WinterholdTowerIntWall01:0", "WinterholdTowerIntWall01:1", "WinterholdTowerIntWall01:11"]},
+    {"mesh": "architecture/winterhold/winterholdtowerintwall01", "at": [-330.347, -88.516, -18.0], "own": true, "within": [980, -21, 560, 1118.2, 21, 738.5], "turn": [0, 0, -15], "without": ["WinterholdTowerIntWall01:0", "WinterholdTowerIntWall01:3", "WinterholdTowerIntWall01:4", "WinterholdTowerIntWall01:11"]}
+  ],
+  "flats": [
+    {"corners": [[631.8, -169.34, 743.6], [723.9, -194.0, 743.6], [723.9, 194.0, 743.6], [631.8, 169.34, 743.6]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-2.0219, 0]},
+    {"corners": [[723.9, -194.0, 743.6], [816.0, -218.65, 743.6], [816.0, 218.65, 743.6], [723.9, 194.0, 743.6]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-2.3816, 0]},
+    {"corners": [[606.0, -162.38, 744.0], [632.0, -169.34, 744.0], [632.0, 169.34, 744.0], [606.0, 162.38, 744.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.792, 0]},
+    {"corners": [[606.0, 0.0, 744.0], [606.0, 162.38, 744.0], [606.0, 162.38, 735.0], [606.0, 0.0, 735.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.9431, 0.3887]},
+    {"corners": [[606.0, -162.38, 744.0], [606.0, 0.0, 744.0], [606.0, 0.0, 735.0], [606.0, -162.38, 735.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.3089, 0.3887]},
+    {"corners": [[606.0, 162.38, 735.0], [612.0, 163.98, 735.0], [612.0, -163.98, 735.0], [606.0, -162.38, 735.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [2.4389, 0]},
+    {"corners": [[612.0, -163.98, 735.0], [612.0, 163.98, 735.0], [612.0, 163.98, 716.0], [612.0, -163.98, 716.0]], "texture": "architecture/winterhold/winterholdwall01"},
+    {"corners": [[612.0, 163.98, 716.0], [628.0, 168.27, 716.0], [628.0, -168.27, 716.0], [612.0, -163.98, 716.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [2.4819, 0]},
+    {"corners": [[628.0, -168.27, 716.0], [628.0, 0.0, 716.0], [628.0, 0.0, 720.0], [628.0, -168.27, 720.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.9547, 0.3047]},
+    {"corners": [[628.0, 0.0, 716.0], [628.0, 168.27, 716.0], [628.0, 168.27, 720.0], [628.0, 0.0, 720.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.2973, 0.3047]},
+    {"corners": [[628.0, 168.27, 720.0], [816.0, 218.65, 720.0], [816.0, -218.65, 720.0], [628.0, -168.27, 720.0]], "texture": "architecture/winterhold/winterholdwall01"},
+    {"corners": [[618.22, 154.26, 744.0], [639.47, 159.96, 744.0], [639.47, 159.96, 834.0], [618.22, 154.26, 834.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.9056, 0]},
+    {"corners": [[639.47, 159.96, 744.0], [633.78, 181.21, 744.0], [633.78, 181.21, 834.0], [639.47, 159.96, 834.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0]},
+    {"corners": [[633.78, 181.21, 744.0], [612.53, 175.51, 744.0], [612.53, 175.51, 834.0], [633.78, 181.21, 834.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [3.1576, 0]},
+    {"corners": [[612.53, 175.51, 744.0], [618.22, 154.26, 744.0], [618.22, 154.26, 834.0], [612.53, 175.51, 834.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0]},
+    {"corners": [[615.39, 149.37, 744.0], [644.37, 157.13, 744.0], [644.37, 157.13, 752.0], [615.39, 149.37, 752.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.9056, 0.4219]},
+    {"corners": [[644.37, 157.13, 744.0], [636.61, 186.11, 744.0], [636.61, 186.11, 752.0], [644.37, 157.13, 752.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0.4219]},
+    {"corners": [[636.61, 186.11, 744.0], [607.63, 178.34, 744.0], [607.63, 178.34, 752.0], [636.61, 186.11, 752.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [3.1576, 0.4219]},
+    {"corners": [[607.63, 178.34, 744.0], [615.39, 149.37, 744.0], [615.39, 149.37, 752.0], [607.63, 178.34, 752.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0.4219]},
+    {"corners": [[615.39, 149.37, 752.0], [644.37, 157.13, 752.0], [636.61, 186.11, 752.0], [607.63, 178.34, 752.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.8193, 0.1552]},
+    {"corners": [[616.1, 150.59, 834.0], [643.15, 157.84, 834.0], [643.15, 157.84, 841.0], [616.1, 150.59, 841.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.9056, 0.7715]},
+    {"corners": [[643.15, 157.84, 834.0], [635.9, 184.88, 834.0], [635.9, 184.88, 841.0], [643.15, 157.84, 841.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0.7715]},
+    {"corners": [[635.9, 184.88, 834.0], [608.85, 177.64, 834.0], [608.85, 177.64, 841.0], [635.9, 184.88, 841.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [3.1576, 0.7715]},
+    {"corners": [[608.85, 177.64, 834.0], [616.1, 150.59, 834.0], [616.1, 150.59, 841.0], [608.85, 177.64, 841.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [0.626, 0.7715]},
+    {"corners": [[616.1, 150.59, 841.0], [643.15, 157.84, 841.0], [635.9, 184.88, 841.0], [608.85, 177.64, 841.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [-1.8193, 0.1552]},
+    {"corners": [[608.85, 177.64, 834.0], [635.9, 184.88, 834.0], [643.15, 157.84, 834.0], [616.1, 150.59, 834.0]], "texture": "architecture/winterhold/winterholdfloor02", "offset": [3.0713, 0.1552]}
+  ],
+  "collision": [
+    [608.0, -174.06, 720.0, 649.6, 174.06, 744.0],
+    [649.6, -185.21, 720.0, 691.2, 185.21, 744.0],
+    [691.2, -196.35, 720.0, 732.8, 196.35, 744.0],
+    [732.8, -207.5, 720.0, 774.4, 207.5, 744.0],
+    [774.4, -218.65, 720.0, 816.0, 218.65, 744.0],
+    [615.0, 156.74, 744.0, 637.0, 178.74, 841.0]
+  ],
+  "material": "Stone"
+}
