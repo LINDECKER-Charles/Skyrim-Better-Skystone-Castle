@@ -66,6 +66,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/uniques.json` | Every unique item of the game: its records, its part of the collection, its suit, and how it is held up. `"enabled": false` leaves the whole collection out of a replay |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
+| `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops by family, then the room, its beds, its planting plans and the building site of each part |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
 | `CastleDecorWriter` | Every free piece of Lazz's decoration follows the layer of its group, which starts off; chandeliers and their glows follow the fixtures of their zone, which start on. Reserves the FormIDs of every group, variant copy and fixture, so that a theme never changes the main FormID file |
@@ -82,7 +83,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `DisplayWriter` | Plaques, glass cases and mannequins, linked like the ones of the Display Hall |
 | `Uniques.cs`, `UniquePacker`, `UniqueWriter`, `QuestMarks` | The unique items of the Deep Armory: what each one is, where it stands, its cast, its piece, the chests and the registers, and which quests need it. See [Unique items](../../docs/UNIQUE-ITEMS.md) |
 | `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
-| `DeepArmoryWriter` | Room, door, section and light of the Deep Armory, and the list of what was put up for sale after the first saves |
+| `DeepArmoryWriter` | Room, door, section and light of the Deep Armory |
+| `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops and their menus, the day of the gardener there |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |

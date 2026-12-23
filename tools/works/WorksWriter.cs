@@ -63,6 +63,9 @@ static class WorksWriter
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
         var armory = new DeepArmoryWriter(plugin, keys, wing);
         var later = armory.Write(rooms, sectionWriter);
+        var gardens = new GardensWriter(plugin, wing, GardensWriter.Room.Read())
+            .Write(rooms, sectionWriter, keys.Find("ref:PersonGardener") ?? throw new InvalidOperationException("nobody tends the gardens"), mod.Quests[household]);
+        plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, .. gardens]);
         armory.Collect(masters, Uniques.Read(), Replicas.Read(), room.Models ?? throw new InvalidOperationException("the unique items are placed by the size of their models"));
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
         new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : sections.TryGetValue(section, out var key) ? key

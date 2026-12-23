@@ -241,11 +241,22 @@
     "key": "Garden",
     "cell": "00SkystoneGarden",
     "gone": ["67D1AD:SkystoneCastle.esp", "67D1AE:SkystoneCastle.esp", "67D1B0:SkystoneCastle.esp"],
+    "pieces": [
+      {"key": "terraces:frame", "base": "004BAC:Dawnguard.esm", "at": [-1011, 505, 367], "turn": [0, 0, 90], "scale": 0.5},
+      {"key": "terraces:back", "base": "0056EB:Dawnguard.esm", "at": [-1011, 518, 452], "turn": [270, 0, 0], "scale": 0.33},
+      {"key": "terraces:side:w", "base": "0056EB:Dawnguard.esm", "at": [-1097, 719.8, 578.2], "turn": [0, 90, 0], "scale": 0.8},
+      {"key": "terraces:side:e", "base": "0056EB:Dawnguard.esm", "at": [-925, 719.8, 578.2], "turn": [0, 270, 0], "scale": 0.8}
+    ],
     "uses": [
-      {"key": "harvest", "base": "80DAFA:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.7}
+      {"key": "harvest", "base": "80DAFA:SkystoneCastle.esp", "at": [-1802, -354, 476.6], "scale": 0.7},
+      {"key": "terraces:door", "base": "013FF8:Dawnguard.esm", "at": [-1011, 494, 367], "turn": [0, 0, 90], "scale": 0.5}
+    ],
+    "blocked": [
+      {"key": "terraces:porch", "at": [-1011, 535, 482], "size": [200, 170, 230]}
     ],
     "markers": [
-      {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]}
+      {"key": "garden", "base": "00003B:Skyrim.esm", "at": [-1740, -351, 447]},
+      {"key": "terraces:arrival", "base": "000034:Skyrim.esm", "at": [-1011, 340, 447], "turn": [0, 0, 180]}
     ]
   },
   {

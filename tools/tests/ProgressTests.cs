@@ -110,6 +110,7 @@ public sealed class ProgressTests
     [Theory]
     [InlineData("BSC_Purchase", "IsOwned()", "Shown.IsDisabled()")]
     [InlineData("BSC_Section", "Parent.IsUpToDate()", "Doors[Index].IsActivationBlocked()")]
+    [InlineData("BSC_GardenPart", "Parent.IsUpToDate()", "GetCrop()")]
     [InlineData("BSC_Person", "IsAround()", "Who.IsInFaction(Followers)")]
     public void A_purchase_reads_what_it_applies(string script, params string[] read)
     {

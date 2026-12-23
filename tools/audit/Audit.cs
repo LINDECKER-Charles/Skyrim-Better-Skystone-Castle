@@ -30,6 +30,7 @@ static class Audit
         Check("household", HouseholdChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);
+        Check("Terraced Gardens", (p, r) => GardenChecks.Run(p, draft, r));
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
         Check("displays", DisplayChecks.Run);

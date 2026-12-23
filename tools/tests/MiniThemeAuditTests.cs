@@ -1014,7 +1014,7 @@ public class MiniThemeAuditTests
     // ---- 16. Purchases
 
     [Fact]
-    public void The_elements_are_purchases() => Assert.Contains("7 purchases", themes.Run().Notes);
+    public void The_elements_are_purchases() => Assert.Contains("9 purchases", themes.Run().Notes);
 
     [Fact]
     public void Another_offer_with_a_trial()

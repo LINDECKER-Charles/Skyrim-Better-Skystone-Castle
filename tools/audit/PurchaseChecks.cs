@@ -54,6 +54,8 @@ static class PurchaseChecks
         var marker = script.One("Shown");
         if (!StartsDisabled(plugins, marker)) report.Problem($"{script.Title()} starts built");
         var pieces = plugins.Followers[marker].ToList();
+        var beds = GardenChecks.Beds(plugins, script);
+        pieces.RemoveAll(p => beds.Contains(p.FormKey));
         if (pieces.All(p => p.VirtualMachineAdapter == null)) report.Problem($"{script.Title()} cannot be bought");
         foreach (var piece in pieces)
         {

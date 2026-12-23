@@ -149,7 +149,6 @@ sealed class DeepArmoryWriter
         var section = Catalog.Sections.Single(s => s.Key == Catalog.DeepArmory);
         keys.Pin("ref:Section" + section.Key, SectionId);
         var control = sections.Write(section, outside, rooms.CellOf(Workshop), before.Position, "BSC_DeepArmory");
-        plugin.FormList(keys.Fixed("flst:Later", LaterId), LaterName, [control]);
         Console.WriteLine($"{shaft.Pieces.Length} pieces, {shaft.Storage.Length + shaft.Chests.Length} shelves and chests to fill, {shaft.Racks.Length} racks, {shaft.Plaques.Length} plaques, "
             + $"{shaft.Cases.Length} glass cases, {shaft.Mannequins.Length} mannequins and {shaft.Walls.Length} hidden walls in the Deep Armory");
         return control;
