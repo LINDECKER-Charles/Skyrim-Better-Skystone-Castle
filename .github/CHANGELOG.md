@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+A pre-release, for slower computers. The levels were checked outside the game only: nobody has played with them yet, and no frame rate was measured.
+
+### Added
+
+- **Four levels of detail**, on the page *Settings* of the configuration menu, free and at any time: *High King's Splendor* (everything, as before), *Jarl's Comfort*,
+  *Thane's Measure*, *Hearth and Bread*. The lowest draws about a fifth to a third less in most rooms of the castle. Nothing the player owns, displays or stored is ever
+  hidden, except the glass of the books not yet found in the Great Library, whose places still take them. See [levels of detail](../docs/CASTLE-WORKS.md#levels-of-detail).
+- Advice for slower computers, with the weight of the textures of each large room: see
+  [what helps more than the levels](../docs/CASTLE-WORKS.md#what-helps-more-than-the-levels).
+
+### Known limits
+
+- The levels change almost nothing in the Collection Hall, the Great Library and the Deep Armory: their weight is the items on display.
+
 ## [0.1.0] - 2026-12-23
 
 First public version, a pre-release. It has been played by its author only, on one computer (Skyrim 1.7.104). Seen in game and judged good: the three themes, the Deep Armory,
@@ -49,5 +65,6 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v0.1.0
