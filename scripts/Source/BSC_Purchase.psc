@@ -30,6 +30,17 @@ EndFunction
 Function SetOwned(Bool abOwned)
 	If Owned
 		Owned.SetValueInt(abOwned as Int)
+		BSC_Works Works = BSC_Works.Get()
+		If Works
+			Works.Purchased = Works.Purchased + 1
+		EndIf
+	EndIf
+EndFunction
+
+Function CountLater()
+	BSC_Works Works = BSC_Works.Get()
+	If Works
+		Works.CountSoon()
 	EndIf
 EndFunction
 
@@ -66,6 +77,7 @@ Bool Function Buy()
 
 	SetOwned(True)
 	Apply()
+	CountLater()
 	Return True
 EndFunction
 

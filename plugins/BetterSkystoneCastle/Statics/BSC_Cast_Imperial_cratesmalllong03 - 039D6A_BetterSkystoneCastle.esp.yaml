@@ -1,0 +1,15 @@
+FormKey: 039D6A:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_cratesmalllong03
+ObjectBounds:
+  First: -34, -70, -25
+  Second: 34, 70, 25
+Model:
+  File: clutter\common\cratesmalllong03.nif
+  AlternateTextures:
+  - Name: CrateSmallLong03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: CrateSmallLong03:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

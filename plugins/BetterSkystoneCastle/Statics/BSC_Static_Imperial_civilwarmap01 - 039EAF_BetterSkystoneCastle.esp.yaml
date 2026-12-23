@@ -1,0 +1,8 @@
+FormKey: 039EAF:BetterSkystoneCastle.esp
+EditorID: BSC_Static_Imperial_civilwarmap01
+ObjectBounds:
+  First: -69, -51, 0
+  Second: 69, 51, 6
+Model:
+  File: clutter\civilwar\civilwarmap01.nif
+Unused: 0x000000

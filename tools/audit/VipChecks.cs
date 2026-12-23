@@ -31,6 +31,10 @@ sealed class VipChecks
         if (plaques.Count != spots.Count || nights.Count != spots.Count) report.Problem("the plates or the nights of the VIP Quarters do not line up with the beds");
         else for (int bed = 0; bed < spots.Count; bed++) checks.CheckBed(bed, spots[bed], plaques[bed], nights[bed]);
 
+        // The configuration menu takes the owners by their rank among the aliases, all at once.
+        if (!checks.quest.Aliases.Take(spots.Count).Select(a => (int)a.ID).SequenceEqual(Enumerable.Range(0, spots.Count)))
+            report.Problem("the beds of the VIP Quarters are not the first aliases of their quest, in order: the menu would give them the owners of others");
+
         // The alias after the ones of the beds: the follower that a message is about.
         if (checks.AliasOf(spots.Count) is not { } chosen) report.Problem("the VIP Quarters have no alias for the one they talk about");
         else foreach (var property in new[] { "SentMessage", "LaterMessage" }) checks.CheckText(checks.house.One(property), chosen);

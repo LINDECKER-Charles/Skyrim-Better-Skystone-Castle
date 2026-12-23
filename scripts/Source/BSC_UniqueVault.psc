@@ -34,6 +34,12 @@ Int[] SideChoices
 Int Total
 Int Displayed
 Bool Fresh
+; Replicas that the chest holds, of all those that it has a place for, once they were counted.
+Bool ReplicasKnown
+Int ReplicasHeld
+Int ReplicasInAll
+; Variants, as an array, since the last reading of the chest.
+Form[] Groups
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Parent.OnItemAdded(akBaseItem, aiItemCount, akItemReference, akSourceContainer)
@@ -42,6 +48,7 @@ Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefere
 		Mark(Slot, True)
 		ShowPiece(Slot, True)
 		SayWhich(Slot)
+		NoteReplica(akBaseItem)
 	EndIf
 EndEvent
 
@@ -53,6 +60,7 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 		Mark(Slot, Left)
 		ShowPiece(Slot, Left || ShowsEverything())
 		SayWhich(Slot)
+		NoteReplica(akBaseItem)
 	EndIf
 EndEvent
 
@@ -77,9 +85,17 @@ Int Function FindSlot(Form akRecord)
 	Return Slot
 EndFunction
 
+; The count follows at once, but for an entry of a choice: that one takes a look at the others.
 Function Mark(Int aiSlot, Bool abHeld)
-	If Held && aiSlot < Held.Length
-		Held[aiSlot] = abHeld
+	If !Held || aiSlot >= Held.Length || Held[aiSlot] == abHeld
+		Return
+	EndIf
+	Held[aiSlot] = abHeld
+	If Fresh && Kinds && aiSlot < Kinds.Length && Kinds[aiSlot] <= 0
+		If Kinds[aiSlot] == 0
+			Displayed += 2 * (abHeld as Int) - 1
+		EndIf
+	Else
 		Fresh = False
 	EndIf
 EndFunction
@@ -113,6 +129,28 @@ Function SayWhich(Int aiSlot)
 	If Piece
 		Piece.ShowName()
 	EndIf
+EndFunction
+
+Function NoteReplica(Form akRecord)
+	If ReplicasKnown && Replicas.Find(akRecord) >= 0
+		CountReplicas()
+	EndIf
+EndFunction
+
+Function CountReplicas()
+	Form[] All
+	If Replicas
+		All = Replicas.ToArray()
+	EndIf
+	Int Sum = 0
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		Sum += (GetItemCount(All[Index]) > 0) as Int
+	EndWhile
+	ReplicasHeld = Sum
+	ReplicasInAll = All.Length
+	ReplicasKnown = True
 EndFunction
 
 ; ---- From the player to the chest
@@ -279,6 +317,61 @@ EndFunction
 Int Function CountTotal()
 	LearnKinds()
 	Return Total
+EndFunction
+
+; ---- For the menu, which waits for nothing: what the last count said. Below 0 until there was one.
+
+Int Function KnownHeld()
+	If !Kinds || !Held || Total == 0
+		Return -1
+	EndIf
+	If !Fresh
+		Displayed = Count(True)
+	EndIf
+	Return Displayed
+EndFunction
+
+Int Function KnownTotal()
+	Return Total
+EndFunction
+
+Int Function KnownReplicas()
+	If !ReplicasKnown
+		Return -1
+	EndIf
+	Return ReplicasHeld
+EndFunction
+
+Int Function KnownReplicaTotal()
+	Return ReplicasInAll
+EndFunction
+
+Function ReadChest()
+	Groups = Variants.ToArray()
+	Parent.ReadChest() ; Groups stays: another reading may be at work
+	CountHeld()
+	CountReplicas()
+EndFunction
+
+; As FindSlot, on arrays: Groups gives each group, then its records.
+Int Function EntryOf(Form akRecord, Form[] akAll)
+	Int Entry = akAll.Find(akRecord)
+	If Entry >= 0 || !Groups
+		Return Entry
+	EndIf
+	Int Index = Groups.Find(akRecord)
+	While Index > 0
+		Index -= 1
+		If Groups[Index] as FormList
+			Return akAll.Find(Groups[Index])
+		EndIf
+	EndWhile
+	Return -1
+EndFunction
+
+Function Keep(Bool[] akFound, Int aiSum)
+	Held = akFound
+	Fresh = False
 EndFunction
 
 ; A choice counts for one as soon as one of its sides is complete, whatever the others hold: the count never goes past the total.

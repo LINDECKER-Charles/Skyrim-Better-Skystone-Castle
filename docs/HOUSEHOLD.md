@@ -151,7 +151,7 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 
 ### Undressing in the bath
 
-Stepping into the bath of the Dining Hall takes the clothes of the player off, and leaving it puts the same ones back on. The menu can turn it off (`BSC_BathUndress`).
+Stepping into the bath of the Dining Hall takes the clothes of the player off, and leaving it puts the same ones back on. *Undress in the baths*, on the page Settings of the configuration menu, turns it off (`BSC_BathUndress`).
 
 - Off: head, hair, body, hands, forearms, feet, calves, shield, cloak, backpack. Rings, amulets, circlets, weapons, spells and quivers stay on. Nothing leaves the inventory.
 - Every way out counts: the steps, a door, the map, a spell. [`BSC_Bather`](../scripts/Source/BSC_Bather.psc) does not wait for the water to see the
@@ -222,7 +222,7 @@ back at once.
 - A place to stop that moves after a release needs a new key in the layout: a save keeps a persistent reference where it first met it.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress
-  comes last on the page Staff of the configuration menu, after the people the household already knew.
+  comes last on the page Household of the configuration menu, after the people the household already knew.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The

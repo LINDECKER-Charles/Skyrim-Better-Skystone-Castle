@@ -1,0 +1,12 @@
+FormKey: 031BC0:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_basket02
+ObjectBounds:
+  First: -18, -18, 0
+  Second: 18, 18, 52
+Model:
+  File: clutter\basket02.nif
+  AlternateTextures:
+  - Name: Basket02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000

@@ -108,7 +108,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
@@ -312,4 +312,4 @@ The numbers are those of `SampleRoom` in `SampleRules.cs`; a test holds each of 
    keys that nothing writes any more: never take a line out of them, nor write another record under such a key. In a patch, `tools/build.ps1` sets
    the next FormID past them. The audit (`RetiredChecks`) refuses any record that has one.
 7. A room built again goes into `ShellWriter.Rebuilt`, with a new `Release`.
-8. The developer option *Refresh the decorations* repairs any save whose pieces disagree with their markers.
+8. *Refresh the decorations*, on the page Settings of the configuration menu, repairs any save whose pieces disagree with their markers.

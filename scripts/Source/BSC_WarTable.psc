@@ -27,6 +27,26 @@ Message Property FailureMessage Auto
 Int Destination = -1
 Float BackAt = 0.0
 
+; None in a plugin that does not have it, or while its script is not there yet.
+BSC_WarTable Function Get() Global
+	Return Game.GetFormFromFile(0x020EDE, BSC_Hall.PluginName()) as BSC_WarTable
+EndFunction
+
+; The two below only look: nobody comes back because of them.
+; Rank of the destination in the menu, from 0. Below 0 when nobody is away.
+Int Function GetDestination()
+	Return Destination
+EndFunction
+
+; 0 once the hour has come: the message of the return is on its way.
+Int Function HoursLeft()
+	Float DaysLeft = BackAt - Utility.GetCurrentGameTime()
+	If DaysLeft <= 0.0
+		Return 0
+	EndIf
+	Return Math.Ceiling(DaysLeft * 24.0)
+EndFunction
+
 Function Use()
 	If Destination >= 0
 		Float DaysLeft = BackAt - Utility.GetCurrentGameTime()

@@ -172,7 +172,7 @@
   "meshes\\clutter\\upperclass\\uppertable01.nif": { "mount": "Stands" },
   "meshes\\clutter\\upperclass\\upperwardrobe01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\warhorns\\nordwarhorn.nif": { "mount": "Stands", "up": null },
-  "meshes\\clutter\\weaponrack\\wrplaque01.nif": { "mount": "Wall", "front": "-Y" },
+  "meshes\\clutter\\weaponrack\\wrplaque01.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\clutter\\weaponrack\\wrplaqueshieldtrigger01.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\clutter\\weaponrack\\wrsingle01.nif": { "mount": "Wall", "front": "+Y" },
   "meshes\\clutter\\weaponrack\\wrsingleendcap01.nif": { "mount": "Wall", "front": "+Y" },

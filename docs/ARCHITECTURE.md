@@ -186,7 +186,7 @@ must be in the released archive.
 ([`CASTLE-WORKS.md`](CASTLE-WORKS.md)). A global variable per purchase says whether it is owned, and an idempotent `Apply` works out the rest: enable
 parents, blocked doors, merchants. New records start at FormID `020000`; the Collection Hall is below `010000`, the wing between the two.
 
-**Why.** The owner wants progress that can be edited and undone from the configuration menu. With a single record per purchase,
+**Why.** The owner wants progress that can be edited and undone from the [pages of the developer](CASTLE-WORKS.md#for-the-developer). With a single record per purchase,
 undoing is the same operation as buying, and a state half applied is repaired by applying it again, which also happens when a game is loaded.
 
 **Trade-offs.**

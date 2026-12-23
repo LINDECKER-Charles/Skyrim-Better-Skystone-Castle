@@ -12,6 +12,12 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [ ] Acceptance test run end to end ([`SDK.md`](SDK.md#acceptance-test))
 - [ ] Optional: courtesy notice sent to Lazz ([draft](nexus/permission-request-lazz.md))
 
+## Releases
+
+- [x] 0.1.0, on GitHub only: the castle as it stands, with the menu that follows its progress ([changelog](../.github/CHANGELOG.md))
+- [ ] 0.2.0: four levels of detail, and what the first players report
+- [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
+
 ## M1 - Utility core
 
 | # | Feature | Approach | Effort | Research |
@@ -42,7 +48,9 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [x] Three decoration themes, on a bare castle, bought one by one, switched at will; not tested in game
 - [x] Ten more elements per theme, thirty in all: pieces before the walls of the rooms, light and fog, courtyard and towers
 - [ ] Test in game: pieces of a theme that appear around the player, the frame rate of a complete theme, the towers seen from Whiterun plain and the road
-- [x] Menu: everything free, progress of each purchase, start over as a whole or list by list, purchase of the castle itself
+- [x] Menu of the player: what is built, hired, housed, collected, planted and decorated ([pages](CASTLE-WORKS.md#configuration-menu)); the menu that gives and takes back is for the developer
+- [ ] Test in game: every page of that menu, on a new game and on an older save
+- [ ] Four levels of detail, for smaller computers
 - [x] Loading sign: messages at each quarter, black screen for the large changes around the player; the works only touch what changes
 - [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
@@ -110,7 +118,7 @@ First delivery, brought forward at the owner's request: the **Collection Hall** 
 - [x] Free journeys from the map to the nine capitals
 - [x] Journeys to each found Skyshard, on 108 landings of our own, and a star to come back
 - [ ] Test the arcanaeum in game: places on the map, pointing at crystals and flags, marks of the holds, journeys, landings, way back, a save made in the former observatory
-- [x] Developer switch in the configuration menu: fill the whole hall
+- [x] Developer switch in the configuration menu: fill the whole hall, hidden from the player since 0.1.0
 - [x] One spot per collectible, placed by hand
 - [x] One chapel per collection, glass casts in place of the missing pieces
 - [ ] Test in game: menu, placing and taking a piece, register, reading a book, weapon with an enchantment, lighting

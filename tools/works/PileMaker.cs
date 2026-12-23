@@ -94,6 +94,10 @@ sealed class PileMaker
     /// <summary>The same for a pipe, which stands upright by a wall or crosses over two others, and nowhere else.</summary>
     const float Pipe = 2.5f;
 
+    /// <summary>A bit of room this many times wider than high was made to lie over something. With the cloth that hangs from it, a beam is no longer thin enough for
+    /// <see cref="Beam"/>, and beside a desk it would stand on its cloth.</summary>
+    const float Wide = 2.5f;
+
     /// <summary>Room for a beam over two posts.</summary>
     const float Crown = 40;
 
@@ -106,6 +110,10 @@ sealed class PileMaker
 
     /// <summary>Room between two pieces of a pile, seen as boxes.</summary>
     const float Apart = -2;
+
+    /// <summary>What hangs on a post may go this far past its side, and a cloth keeps this far under the top of a panel, where the rail is. To get
+    /// there, it comes down this much under its place, and no more.</summary>
+    const float Past = 2, UnderRail = 12, Lowered = 24;
 
     enum Hold { Rug, Upright, Wall, Floor, Table, Ceiling, Room, Pillar, Crown }
 
@@ -403,6 +411,8 @@ sealed class PileMaker
         if (hold == Hold.Crown) return isLong || (isBeam && mount is Mount.Hung or Mount.Span);
         if (isLong) return false;
         if (hold == Hold.Floor && size.Z < Lost && MathF.Max(size.X, size.Y) < LostAcross) return false;
+        if (hold is Hold.Floor or Hold.Table && IsBunch(source.Model)) return false;
+        if (hold == Hold.Floor && mount == Mount.Room && MathF.Max(size.X, size.Y) > Wide * size.Z) return false;
         if (mount == Mount.Hung && ((isBeam && hold != Hold.Pillar) || MathF.Min(size.X, size.Y) < Cloth * size.Z)) return false;
         return hold switch
         {
@@ -425,6 +435,9 @@ sealed class PileMaker
 
     /// <summary>A bit of room has walls: a floor alone would only be a slab.</summary>
     const float Walled = 64;
+
+    /// <summary>Herbs and garlic tied to dry from a hook: lying down, they look dropped.</summary>
+    static bool IsBunch(string model) => Path.GetFileName(model).StartsWith("hanging", StringComparison.OrdinalIgnoreCase) && Path.GetFileName(Path.GetDirectoryName(model)).Equals("plants", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>For the bit of room on a dais: a corner tells the most, then a wall.</summary>
     static int Rank(string model)
@@ -494,6 +507,7 @@ sealed class PileMaker
         if (slot.Hold is Hold.Wall or Hold.Upright)
         {
             at.Z = middle.Z - (low.Z + high.Z) / 2;
+            if (RailOver(low + at, high + at) - high.Z is var under && under < at.Z && under + low.Z >= slot.Low.Z - Lowered) at.Z = under;
             at.Y = Face(low + at, high + at) - 0.4f - high.Y;
         }
         if (slot.Hold == Hold.Ceiling) at.Z = slot.High.Z - high.Z;
@@ -510,6 +524,7 @@ sealed class PileMaker
         if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y + Apart }, t.High with { Y = to.Y - Apart }), Apart))) return false;
         // It hangs on a wall, or on a post, and not on what stands before the wall.
         if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar or Hold.Room && !Bears(pieces[i].Model, t.Hold)).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
+        if (slot.Hold is Hold.Wall or Hold.Upright && middle.X != 0 && taken.Any(t => t.Hold is Hold.Floor or Hold.Pillar && IsBeside((from, to), (t.Low, t.High)))) return false;
         if (!isFlat && taken.Any(t => t.Hold is not (Hold.Rug or Hold.Room) && (IsHidden((from, to), slot.Hold, (t.Low, t.High)) || IsHidden((t.Low, t.High), t.Hold, (from, to))))) return false;
 
         var position = Vector3.Transform(at, turn) + origin;
@@ -519,6 +534,15 @@ sealed class PileMaker
         made.Add(new(made.Count + 1, source, position, angles, scale));
         return true;
     }
+
+    /// <summary>A trophy before a post thinner than itself hangs half beside it, on nothing. In the middle of the stand, it may reach from one post to the other.</summary>
+    static bool IsBeside((Vector3 Low, Vector3 High) one, (Vector3 Low, Vector3 High) post) =>
+        one.High.Y <= post.High.Y && Meets(one, (post.Low with { Y = one.Low.Y }, post.High with { Y = one.High.Y }), 0) && (one.Low.X < post.Low.X - Past || one.High.X > post.High.X + Past);
+
+    /// <summary>How high the bit of room behind a cloth lets it hang: its top rail would come through.</summary>
+    float RailOver(Vector3 low, Vector3 high) =>
+        high.Y - low.Y < Cloth * (high.Z - low.Z) && taken.FindIndex(t => t.Hold == Hold.Room) is >= 0 and var i && low.X < taken[i].High.X && high.X > taken[i].Low.X && low.Z < taken[i].High.Z
+            ? taken[i].High.Z - UnderRail : float.PositiveInfinity;
 
     /// <summary>The visitor sees too little of a piece behind another one.</summary>
     static bool IsHidden((Vector3 Low, Vector3 High) one, Hold hold, (Vector3 Low, Vector3 High) by)

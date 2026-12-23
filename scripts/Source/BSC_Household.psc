@@ -83,20 +83,30 @@ Int Function DailyRents()
 		Index -= 1
 		Total += Rooms[Index].Rent()
 	EndWhile
+	Return Raise(Total)
+EndFunction
+
+; The rents of a day, with what the entertainer adds.
+Int Function Raise(Int aiRents)
 	If Entertainer.IsOwned()
-		Total += Total * EntertainerBonus / 100
+		Return aiRents + aiRents * EntertainerBonus / 100
 	EndIf
-	Return Total
+	Return aiRents
 EndFunction
 
 Int Function DailySales()
+	Return Sell(GuestSpending())
+EndFunction
+
+; The part of what the guests would spend in a day that finds a seller.
+Int Function Sell(Int aiSpending)
 	Int Selling = 0
 	Int Index = Caterers.Length
 	While Index > 0
 		Index -= 1
 		Selling += Caterers[Index].IsOwned() as Int
 	EndWhile
-	Return GuestSpending() * Selling / Caterers.Length
+	Return aiSpending * Selling / Caterers.Length
 EndFunction
 
 ; What the guests spend on food and drink in a day, when they find everything they want.

@@ -2,16 +2,16 @@
 
 [English](README.md) | **Français**
 
-![Statut](https://img.shields.io/badge/statut-pr%C3%A9--alpha-red) ![Jeu](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-green)](LICENSE)
+![Statut](https://img.shields.io/badge/statut-0.1.0%20pr%C3%A9--version-orange) ![Jeu](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-green)](LICENSE)
 
 Une couche d'overhaul pour **Skystone Castle SE** de Lazz : en faire la player home la plus *utile* de Skyrim, pas
 seulement la plus belle. Marchands et services, aile d'artisanat complète, stockage lié avec tri automatique, salles de
 collection et d'exposition, et agrégation de mods existants (chacun requis ou patché, jamais embarqué, toujours crédité).
 
-> **Statut : pré-alpha.** Aucune release. Premier contenu : la [salle des collections](docs/mods/collections.md), une nouvelle pièce qui expose
-> ce que tu as trouvé dans six mods, plus un arcanéum où tes Skyshards se dressent sur la carte de guerre, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un coffre
-> qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. Pas encore testé en jeu. Voir la [roadmap](docs/ROADMAP.md)
-> et la [checklist de publication](docs/nexus/go-public-checklist.md).
+> **[Télécharger la version 0.1.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, la première version publique, une pré-version. Dedans : la [salle des collections](docs/mods/collections.md), qui expose
+> ce que tu as trouvé dans six mods, la [Grande Bibliothèque](docs/GREAT-LIBRARY.md), trois étages de livres autour de la carte de guerre où se dressent tes Skyshards, et l'[aile d'artisanat](docs/CRAFTING-WING.md) : six salles, un chariot
+> qui trie tout dans leurs conteneurs et un marchand par salle. Le reste du château se [construit petit à petit](docs/CASTLE-WORKS.md), contre de l'or, et se [peuple](docs/HOUSEHOLD.md) : personnel à embaucher, invités qui paient un loyer, quartier pour vingt suivants, une utilité pour chaque salle. L'essentiel n'a été joué
+> que par son auteur, une partie pas du tout : garde une sauvegarde d'avant. Voir le [changelog](.github/CHANGELOG.md) et la [roadmap](docs/ROADMAP.md).
 
 ## Avis sur les permissions
 
@@ -29,23 +29,30 @@ parallèle. Une notification de courtoisie à l'auteur est rédigée dans
 - **Artisanat** : toutes les stations dans une [aile](docs/CRAFTING-WING.md), leurs matériaux à côté.
 - **Progression** : un château qui commence petit. Le joueur paie chaque section, embauche les marchands et achète les [décorations](docs/CASTLE-WORKS.md).
 - **Thèmes de décoration** : le château commence nu et se [pare](docs/CASTLE-WORKS.md#themes) en Salle des chasseurs de dragons, Cour impériale ou Arcanum dwemer, trente éléments chacun, achetés un à un, jusqu'à la lumière, la brume et les tours à l'extérieur, sur les murs que Lazz a bâtis ; on change de thème à volonté.
-- **Un château qui sert** : aucune salle n'est là pour faire joli. Une [maisonnée](docs/HOUSEHOLD.md) de 30 personnes à embaucher, des invités dans dix chambres, des lits pour vingt suivants,
+- **Un château qui sert** : aucune salle n'est là pour faire joli. Une [maisonnée](docs/HOUSEHOLD.md) de 31 personnes à embaucher, des invités dans dix chambres, des lits pour vingt suivants,
   des repas servis à table, entraînement, étude, expéditions, [jardins en terrasses](docs/TERRACED-GARDENS.md) récoltés chaque jour, une voiture à cheval et un émissaire pour les primes.
-- **Stockage** : un seul coffre qui trie tout dans les conteneurs de chaque salle.
+- **Stockage** : un seul chariot qui trie tout dans les conteneurs de chaque salle.
 - **Collections** : expositions façon musée et patchs pour les mods de collectibles.
 - **Agrégation** : réutiliser les mods existants ; une page par mod dans [`docs/mods/`](docs/mods/README.md).
 - **Confort** : éclairage et décor corrigés, hub de portails, arène, sanctuaires.
 
 ## Prérequis
 
-- Skyrim Special Edition / Anniversary Edition (développé sur 1.7.104).
+- Skyrim Special Edition / Anniversary Edition (développé et joué sur 1.7.104, aucune autre version essayée).
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installé depuis Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Facultatif : les mods exposés dans la salle des collections, chacun avec [son patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), pour le coffre de tri de l'aile d'artisanat et pour le quartier VIP.
-- Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration.
+- [SKSE64](docs/mods/skse64.md), pour le chariot de tri de l'aile d'artisanat et pour le quartier VIP.
+- Facultatif : [SkyUI](docs/mods/skyui.md), pour le menu de configuration, qui suit l'avancement du château et des collections.
 - Facultatif : [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), pour un verre transparent sur les emplacements vides de la salle des collections.
 - Chaque mod intégré est listé dans sa page [`docs/mods/`](docs/mods/README.md) et dans le changelog à son ajout.
+
+## Installation
+
+1. Installer [Skystone Castle SE](https://www.nexusmods.com/skyrimspecialedition/mods/2323) et [SKSE64](docs/mods/skse64.md).
+2. Télécharger `BetterSkystoneCastle-<version>.zip` dans les [releases](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases) et l'installer avec ton
+   gestionnaire de mods. Son installateur ne propose un patch que si le mod dont il dépend est actif.
+3. Sur une sauvegarde qui connaît le château, lire d'abord [ce qui ferme pour de bon](docs/CASTLE-WORKS.md#sections) et en sortir tes affaires.
 
 ## Démarrage développeur
 
@@ -82,6 +89,7 @@ Copy-Item local.settings.example.json local.settings.json   # renseigner vos che
 - **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin et SirJesto (avec Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
 - **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
 - **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet (?: d'après le nom du mod).
+- Œuvres du domaine public, sous CC0 ou CC BY 4.0, d'où viennent certains de nos modèles et textures : [crédits](docs/CREDITS.md).
 - Chaque mod intégré par la suite est crédité ici et dans [`docs/mods/`](docs/mods/README.md).
 
 Signaler une faille en privé : voir [SECURITY.md](SECURITY.md).
@@ -92,3 +100,5 @@ qui restent l'œuvre de leurs auteurs sous leurs propres permissions.
 
 <sub>Projet de fan non officiel, sans lien avec Bethesda Softworks ni ZeniMax Media. The Elder Scrolls et Skyrim sont des
 marques de leurs propriétaires.</sub>
+
+<sub>THIS MATERIAL IS NOT MADE, GUARANTEED OR SUPPORTED BY ZENIMAX OR ITS AFFILIATES.</sub>

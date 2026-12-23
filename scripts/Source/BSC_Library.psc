@@ -21,6 +21,10 @@ Int RoutesSession
 ; For each entry of Routes, whether its cabinet holds it. Read again by each sorting.
 Bool[] InCabinet
 Int PapersFound ; by the last reading of the cabinets
+Int PapersInAll ; that the cabinets have a place for
+; Whether PapersFound still holds, and how often a cabinet has changed: a reading that something overtook does not count.
+Bool PapersKnown
+Int PaperMoves
 ; One sorting at a time. The number changes with each one, and when a game is loaded: a sorting that finds another number stops.
 Int Turn
 Bool Busy
@@ -96,11 +100,16 @@ Function LearnRoutes()
 	Int[] NewOwners = Utility.CreateIntArray(All.Length)
 	Form[] NewPlaces = Utility.CreateFormArray(32)
 	Int Place = -1
+	Int Papers = 0
+	Bool Filing = False
 	Int Index = 0
 	While Index < All.Length
 		If All[Index] as ObjectReference
 			Place += 1
 			NewPlaces[Place] = All[Index]
+			Filing = !(All[Index] as BSC_LibraryVault)
+		ElseIf Filing
+			Papers += 1
 		EndIf
 		NewOwners[Index] = Place
 		Index += 1
@@ -108,6 +117,7 @@ Function LearnRoutes()
 	Owners = NewOwners
 	Places = NewPlaces
 	Routes = All
+	PapersInAll = Papers
 	RoutesSession = Now
 EndFunction
 
@@ -128,6 +138,7 @@ EndFunction
 ; For each entry of Routes, whether its cabinet holds it. Call LearnRoutes first.
 Bool[] Function ReadCabinets()
 	Bool[] Found = Utility.CreateBoolArray(Routes.Length)
+	Int Before = PaperMoves
 	Int Sum = 0
 	Int Place = 0
 	While Place < Places.Length && Places[Place]
@@ -140,7 +151,7 @@ Bool[] Function ReadCabinets()
 				If Inside[Index]
 					Route = Routes.Find(Inside[Index])
 				EndIf
-				If Route >= 0 && Owners[Route] == Place
+				If Route >= 0 && Owners[Route] == Place && !Found[Route]
 					Found[Route] = True
 					Sum += 1
 				EndIf
@@ -149,6 +160,7 @@ Bool[] Function ReadCabinets()
 		Place += 1
 	EndWhile
 	PapersFound = Sum
+	PapersKnown = Before == PaperMoves
 	Return Found
 EndFunction
 
@@ -480,6 +492,66 @@ Int[] Function CountSections()
 		Index += 1
 	EndWhile
 	Return Held
+EndFunction
+
+; The shelves as they last counted, for a page that waits for nothing: the titles held, then all of them, for the whole library first. With abEach, the same follows for
+; each section, in the order of the shelves. None until every chest has counted.
+Int[] Function KnownSections(Bool abEach)
+	Int[] Sums = new Int[64]
+	Form[] All = Vaults().ToArray()
+	Int Next = 2
+	Int Index = 0
+	While Index < All.Length
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
+		If !Vault || !Vault.HeldIn || !Vault.TotalIn || Vault.Reading
+			Return None
+		EndIf
+		Sums[0] = Sums[0] + Vault.HeldCount
+		Sums[1] = Sums[1] + Vault.TotalCount
+		If abEach
+			Int[] Here = Vault.HeldIn
+			Int[] Most = Vault.TotalIn
+			Int Section = 0
+			While Section < Here.Length
+				Sums[Next] = Here[Section]
+				Sums[Next + 1] = Most[Section]
+				Next += 2
+				Section += 1
+			EndWhile
+		EndIf
+		Index += 1
+	EndWhile
+	Return Sums
+EndFunction
+
+; Asked after each load, away from any page: only what has never counted, or not since this version.
+Function ReadShelves()
+	Form[] All = Vaults().ToArray()
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
+		If Vault && (!Vault.HeldIn || !Vault.TotalIn || Vault.Reading) ; a save may have cut a reading short
+			Vault.Learn()
+		EndIf
+	EndWhile
+EndFunction
+
+; For the menu, which waits for nothing: the papers in the cabinets, then all of them. None until they were counted, or after a change.
+Int[] Function KnownPapers()
+	If !PapersKnown
+		Return None
+	EndIf
+	Int[] Sum = new Int[2]
+	Sum[0] = PapersFound
+	Sum[1] = PapersInAll
+	Return Sum
+EndFunction
+
+; A cabinet was filled or emptied.
+Function ForgetPapers()
+	PaperMoves += 1
+	PapersKnown = False
 EndFunction
 
 Int Function CountPapers()

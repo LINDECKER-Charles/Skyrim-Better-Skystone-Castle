@@ -1,0 +1,21 @@
+FormKey: 039EBE:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Imperial_smdbwinsol01
+ObjectBounds:
+  First: -104, 127, -1
+  Second: 105, 157, 225
+Model:
+  File: architecture\solitude\interiors\smdbwinsol01.nif
+  AlternateTextures:
+  - Name: SMdBWinSol01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SMdBWinSol01:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SMdBWinSol01:2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SMdBWinSol01:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+MaxAngle: 90
+Unused: 0x000000

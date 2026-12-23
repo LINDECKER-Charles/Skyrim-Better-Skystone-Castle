@@ -133,27 +133,37 @@ The other cells change by 1 % at most.
 
 ## Configuration menu
 
-Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not meant for a normal game.
+Needs [SkyUI](mods/skyui.md). It tells how far everything is, and where in the castle to go for the rest: point at a line to read it. It gives nothing and takes
+nothing back.
 
-- **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the
-  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place, and *Fill the Great Library* [every book](BOOKS.md#in-game). *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
-- **Castle Progress**: one box per section and merchant, the sections of later versions included, and one line per theme: elements owned, and
-  which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
-  castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and
-  *Take all merchants back* for one list.
-- **Castle Progress**, *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall. The
-  other people do not depend on it. It is a preference: *Start over* leaves it as it is.
-- **Castle Progress**, *Skystone Castle*: the purchase of the castle itself. Ticking it gives the key and the deed and removes the sign; clearing it takes
-  both back from the player and puts the castle on sale again. Only at the gate, where the sign stands: it is greyed out elsewhere.
+| Page | What it shows |
+|---|---|
+| **Overview** | Whether the castle is yours, then one line per progression, *12 of 18*: sections, merchants, people hired, guests staying, followers housed, elements of the theme followed, unique items, replicas, books, papers, collections of other mods, Skyshards, garden beds. Also the expedition under way and the hours left |
+| **Castle** | Each section and each merchant: *Built*, *Hired*, or the price |
+| **Household** | Each person for hire: *Hired*, the price, or the section they wait for. Each guest room and who lives there, and what the guests bring in per day |
+| **VIP Quarters** | The twenty beds, and whose they are. Select a bed to end the stay of its owner |
+| **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
+| **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
+| **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
+| **Settings** | *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+
+What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
+loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
+The counts are what the chests hold, never what a preview shows. A change made in the menu applies when it closes; the line *Changes* says so.
+
+### For the developer
+
+`set BSC_DevMenu to 1` in the console adds the development tools after the pages above, the next time the menu opens; `0` hides them again. The save keeps the
+value. They are not meant for a normal game: gold is never given back.
+
+- **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the [collections](mods/collections.md). *Fill the Deep Armory*
+  shows every unique item at its place, and *Fill the Great Library* every book. A preview gives nothing.
+  Previews and free prices stay on when the switch goes back to 0: switch them off first. While one is on, the page Settings has a line *Left on*, which says how to come back here.
+- **Castle Progress**: one box per section and merchant, and one line per theme. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do
+  it for the whole castle, every element of the themes included (*Start over* also brings the castle back to the first theme). *Skystone Castle* is the purchase of the
+  castle itself, only at the gate, where the sign stands.
 - **Staff**: one box per person for hire. Someone who needs a section comes once it is built: the box stays clear until then, and a second click cancels.
-
-- **VIP Quarters**: whose bed is whose. Select a bed to end the stay of its owner.
-- **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum**: one page per theme. *The castle follows this theme* switches to it;
-  *Elements owned* counts them; *Own the whole theme* and *Take all back* do it for all of them, one box each: the decorations on the right,
-  what changes whole rooms (the elements after the twentieth) on the left.
-
-Changes apply when the menu closes, and the menu says so as soon as an option is clicked: the option itself when it has a text, and the line
-*Changes* of the page. Gold is never given back.
+- **Dev: ...**, one page per theme: *The castle follows this theme* switches to it, *Own the whole theme* and *Take all back* do it for all its elements, one box each.
 
 ### Loading sign
 
@@ -208,7 +218,9 @@ when the player comes in, after each ledger, lectern and change made in the menu
 | [`BSC_WorksOffer`](../scripts/Source/BSC_WorksOffer.psc) | What the player activates: boards and contracts of the wing |
 | [`BSC_Works`](../scripts/Source/BSC_Works.psc), [`BSC_WorksLoader`](../scripts/Source/BSC_WorksLoader.psc) | The quest that lists every purchase. A loaded game applies them all; afterwards, only the ones that do not look as they should, the themes first |
 | [`BSC_Progress`](../scripts/Source/BSC_Progress.psc) | The [loading sign](#loading-sign). `Begin`, `Step`, `Finish`; the calls nest, and share one sign |
-| [`BSC_Additions`](../scripts/Source/BSC_Additions.psc) | Records that came after the first saves, looked up by FormID: the later sections, the switch of the baths |
+| [`BSC_Additions`](../scripts/Source/BSC_Additions.psc) | Records that came after the first saves, looked up by FormID: the later sections, the switch of the baths, the one of the developer's pages |
+| [`BSC_ConfigMenu`](../scripts/Source/BSC_ConfigMenu.psc), [`BSC_MenuPages`](../scripts/Source/BSC_MenuPages.psc) | The configuration menu, and what the pages of the player say |
+| [`BSC_Tally`](../scripts/Source/BSC_Tally.psc) | How far each collection is. Reads every chest once after a game is loaded; each chest then keeps its own count, and a page only adds them up |
 
 Boards and contracts have the marker of their purchase as *enable parent*, with the opposite state. They stand without any
 script having run, and go when the marker is enabled.
@@ -223,6 +235,7 @@ plugin whose rooms have changed.
 | `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`), the Great Library (`0F0063`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
+| `BSC_DevMenu` (`0F00A0`) | 1 while the configuration menu shows the [pages of the developer](#for-the-developer), 0 in the plugin. Looked up by FormID: never renumber it |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
 | `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
 | `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory`, `BSC_GreatLibrary`, `BSC_TerracedGardens` | Cells of the stands, of the beds of the followers, of the Deep Armory, of the Great Library and of the [Terraced Gardens](TERRACED-GARDENS.md#for-the-developer) |
@@ -260,7 +273,7 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
 - **Themes, unverified in the engine**: the SKSE functions `FormList.ToArray` and arrays of more than 128 from `CreateBoolArray` (the
   compiler proves they exist, not how they behave); `OnUpdateGameTime` on a persistent reference in a cell that is not loaded, which ends a
   trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a
-  piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations* in the configuration menu
+  piece whose state the save stored catching up with its marker after a refresh. *Refresh the decorations*, on the page Settings of the configuration menu,
   repairs a castle whose pieces disagree with their markers.
 - **Showroom, unverified in the engine**: up to 200 pieces of glass load with the room before anything is bought: `tools/showroom.ps1`
   prints the count of each theme, and the audit refuses more. Each has
@@ -277,7 +290,7 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
 - The ten kinds of decoration of the version of 2026-12-21 are retired. A save that owned some keeps none of them, and the gold is not given
   back. None of the saves read on 2026-12-22 owned any.
 - **Existing save**: every section locks the first time the save is loaded with this version, the merchants and the people of the castle leave, and the
-  decorations go. Load it in a room that stays open. The configuration menu gives back what the save already had.
+  decorations go. Load it in a room that stays open. The [pages of the developer](#for-the-developer) give back what the save already had.
   Take your things out of the Armory Pool, of the jail and of the armory's alcoves (three chests, a strong box, two satchels, three
   soul gems and an iron helmet) before updating: they are closed for good.
 - The sections entered from outside can be paid for before the castle is bought. The Guard House and the Stables then still

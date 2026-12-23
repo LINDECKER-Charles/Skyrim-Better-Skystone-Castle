@@ -1,0 +1,18 @@
+FormKey: 031BB5:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_wrintchcol02
+ObjectBounds:
+  First: -31, -30, 32
+  Second: 31, 30, 765
+Model:
+  File: architecture\whiterun\wrinteriors\wrjorvaskr\wrintchcol02.nif
+  AlternateTextures:
+  - Name: WRIntCHCol02:10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: WRIntCHCol02:46
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: WRIntCHCol02:57
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+MaxAngle: 90
+Unused: 0x000000

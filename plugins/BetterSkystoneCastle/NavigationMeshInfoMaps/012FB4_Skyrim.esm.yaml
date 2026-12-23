@@ -177,7 +177,7 @@ MapInfos:
     ParentWorldspace: 00003C:Skyrim.esm
     ParentWorldspaceCoord: 5, 33
 - NavigationMesh: 021093:BetterSkystoneCastle.esp
-  Point: 24541.695, 8464.299, 8206.064
+  Point: 24541.695, 8464.299, 8206.061
   LinkedDoors:
   - Unknown: -460622861
     Door: 023625:BetterSkystoneCastle.esp
@@ -338,7 +338,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 001000:BetterSkystoneCastle.esp
 - NavigationMesh: 021094:BetterSkystoneCastle.esp
-  Point: 8154.632, 9284.949, 0.800784
+  Point: 8149.256, 9286.166, 0.7995836
   LinkedDoors:
   - Unknown: -460622861
     Door: 0101F4:BetterSkystoneCastle.esp
@@ -347,7 +347,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 010000:BetterSkystoneCastle.esp
 - NavigationMesh: 021095:BetterSkystoneCastle.esp
-  Point: 8243.8545, 9131.216, 3.5443318
+  Point: 8245.536, 9115.2, 3.4673948
   LinkedDoors:
   - Unknown: -460622861
     Door: 0203F8:BetterSkystoneCastle.esp
@@ -356,7 +356,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 020340:BetterSkystoneCastle.esp
 - NavigationMesh: 021096:BetterSkystoneCastle.esp
-  Point: 8185.4424, 8432.523, 2.762869
+  Point: 8196.645, 8432.025, 2.7454603
   LinkedDoors:
   - Unknown: -460622861
     Door: 020FE2:BetterSkystoneCastle.esp

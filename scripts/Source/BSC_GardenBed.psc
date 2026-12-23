@@ -82,6 +82,7 @@ Bool Function Sow(BSC_Crop akCrop)
 	SownAt = Utility.GetCurrentGameTime()
 	PickedAt = SownAt
 	Sown = akCrop
+	Part.Forget()
 	Refresh()
 	Return True
 EndFunction
@@ -94,6 +95,7 @@ Function Uproot(ObjectReference akTo)
 	Gardens.Keep(Sown, TakeDays(Utility.GetCurrentGameTime(), Gardens.GetMostDays()))
 	akTo.AddItem(Sown.Item, 1, True)
 	Sown = None
+	Part.Forget()
 	Refresh()
 EndFunction
 
