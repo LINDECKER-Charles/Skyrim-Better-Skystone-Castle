@@ -56,11 +56,12 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 0008DF:BetterSkystoneCastle-HearthfireDolls.esp
+  - Reference: 0009B8:BetterSkystoneCastle-HearthfireDolls.esp
   Placement:
-    Position: 9002, 9870, 8192
+    Position: 22161.648, 8234, 8192
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DF:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009B8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_HFD_ChestSpot
   SkyrimMajorRecordFlags:
@@ -68,9 +69,10 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   Placement:
-    Position: 9002, 9870, 8192
+    Position: 22161.648, 8234, 8192
+    Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
-  FormKey: 000902:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009B9:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -79,10 +81,10 @@ Persistent:
   Base: 000810:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.75
   Placement:
-    Position: 9248.41, 9024.981, 8288.383
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22574.238, 8686.019, 8288.383
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000904:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BB:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -91,10 +93,10 @@ Persistent:
   Base: 000812:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 3.2
   Placement:
-    Position: 8967.375, 9471.912, 8285.29
+    Position: 22747.7, 8191.912, 8285.29
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000906:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BD:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -103,10 +105,10 @@ Persistent:
   Base: 000814:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.86
   Placement:
-    Position: 8669.448, 9021.996, 8289.399
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22279.646, 8567.867, 8289.399
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000908:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BF:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -115,10 +117,10 @@ Persistent:
   Base: 000816:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8739.095, 9922.3545, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22230.152, 7865.133, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090A:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C1:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -127,10 +129,10 @@ Persistent:
   Base: 000818:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.08
   Placement:
-    Position: 8648.867, 9835.923, 8251.435
-    Rotation: -1.5707964, 0, 0
+    Position: 22355.068, 7862.4487, 8251.435
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090C:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C3:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -139,10 +141,10 @@ Persistent:
   Base: 00081A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8761.156, 9836.52, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22275.246, 7941.4272, 8252.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090E:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C5:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -151,10 +153,10 @@ Persistent:
   Base: 00081C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9112.754, 9836.805, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22709.895, 7780.1953, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000910:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C7:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -163,10 +165,10 @@ Persistent:
   Base: 00081E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9242.883, 9919.72, 8293.534
-    Rotation: -1.5707964, 0, 0
+    Position: 22579.766, 7697.2803, 8293.534
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000912:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C9:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -175,10 +177,10 @@ Persistent:
   Base: 000820:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.66
   Placement:
-    Position: 9180.023, 9833.782, 8247.551
-    Rotation: -1.5707964, 0, 0
+    Position: 22642.625, 7783.218, 8247.551
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000914:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CB:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -187,10 +189,10 @@ Persistent:
   Base: 000822:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9317.037, 9021.086, 8295.706
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22505.611, 8689.914, 8295.706
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000916:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CD:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -199,10 +201,10 @@ Persistent:
   Base: 000824:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9183, 9109.573, 8253.874
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22639.648, 8601.427, 8253.874
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000918:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CF:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -211,10 +213,10 @@ Persistent:
   Base: 000826:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9111.861, 9108.13, 8255.01
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22710.787, 8602.87, 8255.01
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091A:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D1:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -223,10 +225,10 @@ Persistent:
   Base: 000828:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8803.989, 9018.72, 8295.777
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22182.195, 8475.049, 8295.777
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091C:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D3:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -235,10 +237,10 @@ Persistent:
   Base: 00082A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8732.789, 9020.132, 8292.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22233.541, 8524.396, 8292.544
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091E:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D5:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -247,10 +249,10 @@ Persistent:
   Base: 00082C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8601.027, 9020.945, 8294.178
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22327.285, 8616.991, 8294.178
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000920:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D7:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -259,10 +261,10 @@ Persistent:
   Base: 00082E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8795.031, 9104.01, 8252.996
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22248.84, 8421.074, 8252.996
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000922:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D9:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -271,10 +273,10 @@ Persistent:
   Base: 000830:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8613.404, 9110.389, 8252.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22381.78, 8544.993, 8252.544
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000924:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DB:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -283,10 +285,10 @@ Persistent:
   Base: 000832:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8601.229, 9922.117, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22327.805, 7767.8145, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000926:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DD:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -295,10 +297,10 @@ Persistent:
   Base: 000834:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9318.0625, 9836.694, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22504.586, 7780.3057, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000928:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DF:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -307,10 +309,10 @@ Persistent:
   Base: 000836:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9319.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23333.785, 8617.901, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092A:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E1:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -319,10 +321,10 @@ Persistent:
   Base: 000838:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9250.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23382.574, 8569.111, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092C:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E3:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -331,10 +333,10 @@ Persistent:
   Base: 00083A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9181.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23431.365, 8520.321, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092E:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E5:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -343,10 +345,10 @@ Persistent:
   Base: 00083C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9112.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23480.156, 8471.53, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000930:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E7:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -355,10 +357,10 @@ Persistent:
   Base: 00083E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9831.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23479.902, 7912.2153, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000932:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E9:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -367,10 +369,10 @@ Persistent:
   Base: 000840:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9762.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23431.111, 7863.4253, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000934:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009EB:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -379,10 +381,10 @@ Persistent:
   Base: 000842:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9693.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23382.32, 7814.635, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000936:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009ED:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -391,10 +393,10 @@ Persistent:
   Base: 000844:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9411.995, 9624.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23333.531, 7765.844, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000938:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009EF:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -403,10 +405,10 @@ Persistent:
   Base: 000846:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8670.671, 9923.354, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22277.828, 7816.0435, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00093A:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F1:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -415,10 +417,10 @@ Persistent:
   Base: 000848:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8705.162, 9837.024, 8253.167
-    Rotation: -1.5707964, 0, 0
+    Position: 22314.482, 7901.476, 8253.167
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00093C:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F3:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -427,10 +429,10 @@ Persistent:
   Base: 00084A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9317.9795, 9923.077, 8294.762
-    Rotation: -1.5707964, 0, 0
+    Position: 22504.668, 7693.923, 8294.762
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00093E:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F5:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -439,10 +441,10 @@ Persistent:
   Base: 00084C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.84
   Placement:
-    Position: 9109.829, 9922.663, 8289.215
-    Rotation: -1.5707964, 0, 0
+    Position: 22712.82, 7694.337, 8289.215
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000940:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F7:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -451,10 +453,10 @@ Persistent:
   Base: 00084E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.95
   Placement:
-    Position: 8704.62, 9112.491, 8253.664
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22318.766, 8479.007, 8253.664
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000942:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F9:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -463,10 +465,10 @@ Persistent:
   Base: 000850:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.18
   Placement:
-    Position: 9181.279, 9023.988, 8292.359
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22641.37, 8687.012, 8292.359
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000944:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FB:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -475,10 +477,10 @@ Persistent:
   Base: 000852:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.03
   Placement:
-    Position: 9321.832, 9108.975, 8250.972
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22500.816, 8602.025, 8250.972
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000946:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FD:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -487,10 +489,10 @@ Persistent:
   Base: 000854:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.09
   Placement:
-    Position: 9255.076, 9108.066, 8251.526
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22567.572, 8602.934, 8251.526
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000948:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FF:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -499,10 +501,10 @@ Persistent:
   Base: 000856:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.12
   Placement:
-    Position: 8807.518, 9921.415, 8291.804
-    Rotation: -1.5707964, 0, 0
+    Position: 22182.434, 7914.179, 8291.804
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094A:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A01:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -511,10 +513,10 @@ Persistent:
   Base: 000858:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 8593.545, 9836.413, 8253.402
-    Rotation: -1.5707964, 0, 0
+    Position: 22393.84, 7822.9834, 8253.402
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094C:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A03:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -523,10 +525,10 @@ Persistent:
   Base: 00085A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.01
   Placement:
-    Position: 8815.351, 9834.5625, 8250.787
-    Rotation: -1.5707964, 0, 0
+    Position: 22238.309, 7981.1323, 8250.787
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094E:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A05:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -535,10 +537,10 @@ Persistent:
   Base: 00085C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9173.765, 9924.69, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22648.885, 7692.3096, 8292.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000950:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A07:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -547,10 +549,10 @@ Persistent:
   Base: 00085E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9247.076, 9835.091, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22575.572, 7781.909, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000952:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A09:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -559,10 +561,10 @@ Persistent:
   Base: 000860:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   Placement:
-    Position: 9111.953, 9019.375, 8292.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22710.695, 8691.625, 8292.544
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000954:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A0B:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_HFD_Register
   SkyrimMajorRecordFlags:
@@ -589,8 +591,8 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   Placement:
-    Position: 8922, 9860.078, 8290.915
-    Rotation: -0.50312483, 0, 0
+    Position: 22171.57, 8154, 8290.915
+    Rotation: 0, -0.50312483, -1.5707964
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0008E0:BetterSkystoneCastle-HearthfireDolls.esp
@@ -600,8 +602,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8960, 9472, 8254
-    Rotation: 0, 0, 1.5707964
+    Position: 22740.324, 8192, 8254
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 0008E1:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -610,8 +612,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9027.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 22534.148, 8683.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008E2:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -620,8 +621,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9027.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22534.148, 8683.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E3:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -630,8 +630,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9027.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 22679.148, 8683.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008E4:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -640,8 +639,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9027.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22679.148, 8683.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E5:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -650,8 +648,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9114.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22534.148, 8596.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E6:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -660,8 +657,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9114.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22679.148, 8596.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E7:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -670,8 +666,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9027.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 22207.95, 8488.172, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008E8:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -680,8 +676,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9027.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22207.95, 8488.172, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008E9:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -690,8 +686,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9027.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 22310.479, 8590.702, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EA:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -700,8 +696,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9027.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22310.479, 8590.702, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EB:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -710,8 +706,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9114.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22269.678, 8426.441, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EC:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -720,8 +716,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9114.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 22372.209, 8528.972, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008ED:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -730,7 +726,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9916.35, 8272
+    Position: 22310.479, 7793.298, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008EE:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -739,7 +736,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9916.35, 8232
+    Position: 22310.479, 7793.298, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008EF:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -748,7 +746,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9916.35, 8272
+    Position: 22207.95, 7895.828, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F0:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -757,7 +756,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9916.35, 8232
+    Position: 22207.95, 7895.828, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F1:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -766,7 +766,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 9829.05, 8232
+    Position: 22372.209, 7855.0283, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F2:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -775,7 +776,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 9829.05, 8232
+    Position: 22269.678, 7957.5586, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F3:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -784,7 +786,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9916.35, 8272
+    Position: 22679.148, 7700.6504, 8272
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F4:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -793,7 +796,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9916.35, 8232
+    Position: 22679.148, 7700.6504, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F5:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -802,7 +806,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9916.35, 8272
+    Position: 22534.148, 7700.6504, 8272
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F6:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -811,7 +816,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9916.35, 8232
+    Position: 22534.148, 7700.6504, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F7:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -820,7 +826,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 9829.05, 8232
+    Position: 22679.148, 7787.95, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F8:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -829,7 +836,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 9829.05, 8232
+    Position: 22534.148, 7787.95, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F9:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -838,8 +846,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9288.5, 8272
-    Rotation: 0, 0, 1.5707964
+    Position: 23350.172, 8590.702, 8272
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FA:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -848,8 +856,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9288.5, 8232
-    Rotation: 0, 0, 1.5707964
+    Position: 23350.172, 8590.702, 8232
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FB:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -858,8 +866,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9143.5, 8272
-    Rotation: 0, 0, 1.5707964
+    Position: 23452.701, 8488.172, 8272
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FC:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -868,8 +876,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9143.5, 8232
-    Rotation: 0, 0, 1.5707964
+    Position: 23452.701, 8488.172, 8232
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FD:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -878,8 +886,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9800.5, 8272
-    Rotation: 0, 0, 1.5707964
+    Position: 23452.701, 7895.828, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0008FE:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -888,8 +896,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9800.5, 8232
-    Rotation: 0, 0, 1.5707964
+    Position: 23452.701, 7895.828, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0008FF:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -898,8 +906,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9655.5, 8272
-    Rotation: 0, 0, 1.5707964
+    Position: 23350.172, 7793.298, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000900:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -908,625 +916,626 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9404.35, 9655.5, 8232
-    Rotation: 0, 0, 1.5707964
+    Position: 23350.172, 7793.298, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000901:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 8922, 9865, 8192
+    Position: 22166.648, 8154, 8192
+    Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
-  FormKey: 000903:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BA:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000864:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000902:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009B9:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9248.41, 9024.981, 8288.383
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22574.238, 8686.019, 8288.383
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000905:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BC:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000867:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 3.2
   EnableParent:
-    Reference: 000904:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009BB:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8967.375, 9471.912, 8285.29
+    Position: 22747.7, 8191.912, 8285.29
     Rotation: -1.5707964, 1.5707964, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000907:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009BE:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00086A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.86
   EnableParent:
-    Reference: 000906:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009BD:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8669.448, 9021.996, 8289.399
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22279.646, 8567.867, 8289.399
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000909:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C0:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00086D:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000908:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009BF:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8739.095, 9922.3545, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22230.152, 7865.133, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090B:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C2:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000870:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.08
   EnableParent:
-    Reference: 00090A:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009C1:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8648.867, 9835.923, 8251.435
-    Rotation: -1.5707964, 0, 0
+    Position: 22355.068, 7862.4487, 8251.435
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090D:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C4:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000873:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00090C:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009C3:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8761.156, 9836.52, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22275.246, 7941.4272, 8252.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00090F:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C6:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000876:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00090E:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009C5:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9112.754, 9836.805, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22709.895, 7780.1953, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000911:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009C8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000879:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000910:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009C7:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9242.883, 9919.72, 8293.534
-    Rotation: -1.5707964, 0, 0
+    Position: 22579.766, 7697.2803, 8293.534
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000913:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CA:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00087C:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.66
   EnableParent:
-    Reference: 000912:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009C9:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9180.023, 9833.782, 8247.551
-    Rotation: -1.5707964, 0, 0
+    Position: 22642.625, 7783.218, 8247.551
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000915:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CC:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00087F:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000914:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009CB:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9317.037, 9021.086, 8295.706
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22505.611, 8689.914, 8295.706
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000917:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009CE:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000882:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000916:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009CD:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9183, 9109.573, 8253.874
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22639.648, 8601.427, 8253.874
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000919:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D0:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000885:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000918:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009CF:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9111.861, 9108.13, 8255.01
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22710.787, 8602.87, 8255.01
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091B:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D2:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000888:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00091A:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009D1:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8803.989, 9018.72, 8295.777
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22182.195, 8475.049, 8295.777
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091D:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D4:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00088B:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00091C:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009D3:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8732.789, 9020.132, 8292.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22233.541, 8524.396, 8292.544
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00091F:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D6:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00088E:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00091E:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009D5:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8601.027, 9020.945, 8294.178
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22327.285, 8616.991, 8294.178
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000921:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009D8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000891:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000920:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009D7:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8795.031, 9104.01, 8252.996
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22248.84, 8421.074, 8252.996
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000923:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DA:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000894:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000922:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009D9:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8613.404, 9110.389, 8252.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22381.78, 8544.993, 8252.544
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000925:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DC:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000897:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000924:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009DB:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8601.229, 9922.117, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22327.805, 7767.8145, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000927:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009DE:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00089A:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000926:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009DD:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9318.0625, 9836.694, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22504.586, 7780.3057, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000929:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E0:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00089D:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000928:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009DF:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9319.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23333.785, 8617.901, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092B:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E2:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A0:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00092A:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009E1:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9250.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23382.574, 8569.111, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092D:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E4:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A3:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00092C:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009E3:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9181.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23431.365, 8520.321, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00092F:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E6:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A6:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00092E:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009E5:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9112.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23480.156, 8471.53, 8292.544
+    Rotation: -1.5707964, 0.78539824, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000931:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009E8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008A9:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000930:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009E7:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9831.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23479.902, 7912.2153, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000933:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009EA:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008AC:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000932:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009E9:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9762.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23431.111, 7863.4253, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000935:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009EC:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008AF:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000934:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009EB:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9693.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23382.32, 7814.635, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000937:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009EE:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B2:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000936:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009ED:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.995, 9624.32, 8292.544
-    Rotation: -1.5707964, 1.5707964, 0
+    Position: 23333.531, 7765.844, 8292.544
+    Rotation: 1.5707964, 0.78539807, -3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000939:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F0:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B5:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000938:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009EF:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8670.671, 9923.354, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22277.828, 7816.0435, 8292.544
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00093B:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F2:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008B8:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00093A:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009F1:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8705.162, 9837.024, 8253.167
-    Rotation: -1.5707964, 0, 0
+    Position: 22314.482, 7901.476, 8253.167
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00093D:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F4:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008BB:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00093C:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009F3:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9317.9795, 9923.077, 8294.762
-    Rotation: -1.5707964, 0, 0
+    Position: 22504.668, 7693.923, 8294.762
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 00093F:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F6:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008BE:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.84
   EnableParent:
-    Reference: 00093E:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009F5:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9109.829, 9922.663, 8289.215
-    Rotation: -1.5707964, 0, 0
+    Position: 22712.82, 7694.337, 8289.215
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000941:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009F8:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C1:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 1.95
   EnableParent:
-    Reference: 000940:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009F7:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704.62, 9112.491, 8253.664
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22318.766, 8479.007, 8253.664
+    Rotation: -1.5707964, -0.7853981, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000943:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FA:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C4:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.18
   EnableParent:
-    Reference: 000942:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009F9:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9181.279, 9023.988, 8292.359
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22641.37, 8687.012, 8292.359
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000945:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FC:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008C7:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.03
   EnableParent:
-    Reference: 000944:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009FB:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9321.832, 9108.975, 8250.972
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22500.816, 8602.025, 8250.972
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000947:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 0009FE:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008CA:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.09
   EnableParent:
-    Reference: 000946:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009FD:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9255.076, 9108.066, 8251.526
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22567.572, 8602.934, 8251.526
+    Rotation: -1.5707964, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000949:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A00:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008CD:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.12
   EnableParent:
-    Reference: 000948:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 0009FF:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8807.518, 9921.415, 8291.804
-    Rotation: -1.5707964, 0, 0
+    Position: 22182.434, 7914.179, 8291.804
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094B:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A02:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D0:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00094A:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 000A01:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8593.545, 9836.413, 8253.402
-    Rotation: -1.5707964, 0, 0
+    Position: 22393.84, 7822.9834, 8253.402
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094D:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A04:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D3:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.01
   EnableParent:
-    Reference: 00094C:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 000A03:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8815.351, 9834.5625, 8250.787
-    Rotation: -1.5707964, 0, 0
+    Position: 22238.309, 7981.1323, 8250.787
+    Rotation: 1.5707964, -0.78539807, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 00094F:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A06:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D6:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 00094E:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 000A05:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9173.765, 9924.69, 8292.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22648.885, 7692.3096, 8292.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000951:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A08:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D9:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000950:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 000A07:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9247.076, 9835.091, 8252.544
-    Rotation: -1.5707964, 0, 0
+    Position: 22575.572, 7781.909, 8252.544
+    Rotation: 1.5707964, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000953:BetterSkystoneCastle-HearthfireDolls.esp
+  FormKey: 000A0A:BetterSkystoneCastle-HearthfireDolls.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008DC:BetterSkystoneCastle-HearthfireDolls.esp
   Scale: 2.2
   EnableParent:
-    Reference: 000952:BetterSkystoneCastle-HearthfireDolls.esp
+    Reference: 000A09:BetterSkystoneCastle-HearthfireDolls.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9111.953, 9019.375, 8292.544
-    Rotation: 1.5707964, 1.2246469E-16, 3.1415927
+    Position: 22710.695, 8691.625, 8292.544
+    Rotation: -1.5707964, 0, 0

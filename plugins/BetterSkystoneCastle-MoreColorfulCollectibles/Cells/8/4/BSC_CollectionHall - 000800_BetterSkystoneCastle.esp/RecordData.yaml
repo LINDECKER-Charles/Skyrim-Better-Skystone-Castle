@@ -56,11 +56,12 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 0009F5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  - Reference: 000BCA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Placement:
-    Position: 7466, 10894, 8192
+    Position: 26990.352, 8150, 8192
+    Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
-  FormKey: 0009F5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_MCC_ChestSpot
   SkyrimMajorRecordFlags:
@@ -70,9 +71,10 @@ Persistent:
   LinkedReferences:
   - Reference: 000AFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Placement:
-    Position: 7466, 10894, 8192
+    Position: 26990.352, 8150, 8192
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A3C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -81,10 +83,10 @@ Persistent:
   Base: 000811:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   Placement:
-    Position: 9017.168, 10320.055, 8244.505
-    Rotation: 0, 0, 1.5707964
+    Position: 26155.168, 9638.055, 8233.705
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A3E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -93,10 +95,10 @@ Persistent:
   Base: 000813:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   Placement:
-    Position: 9146.1045, 10496, 8244.482
-    Rotation: 0, 0, 1.5707964
+    Position: 26284.105, 9814, 8233.683
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A40:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -105,10 +107,10 @@ Persistent:
   Base: 000815:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   Placement:
-    Position: 8810.332, 10387.26, 8244.482
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9705.26, 8233.683
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A42:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -117,10 +119,10 @@ Persistent:
   Base: 000817:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   Placement:
-    Position: 9015.867, 10671.914, 8244.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26153.867, 9989.914, 8233.4
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A44:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -129,10 +131,10 @@ Persistent:
   Base: 000819:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   Placement:
-    Position: 8810.332, 10604.74, 8244.2
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9922.74, 8233.4
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A46:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -141,10 +143,10 @@ Persistent:
   Base: 00081B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9411.737, 10352.843, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26392.082, 10267.666, 8236
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A48:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -153,10 +155,10 @@ Persistent:
   Base: 00081D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9410.445, 10237.15, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26472.975, 10184.945, 8236
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -165,10 +167,10 @@ Persistent:
   Base: 00081F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9414.936, 10139.047, 8250.327
-    Rotation: 0, 0, 1.5707964
+    Position: 26545.52, 10118.751, 8236.127
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -177,10 +179,10 @@ Persistent:
   Base: 000821:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9410.934, 10861.651, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26625.934, 9923.651, 8236
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -189,10 +191,10 @@ Persistent:
   Base: 000823:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9414.274, 10754.598, 8250.075
-    Rotation: 0, 0, 1.5707964
+    Position: 26629.273, 9816.598, 8235.875
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A50:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -200,10 +202,10 @@ Persistent:
   - 0x20000000
   Base: 000825:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Placement:
-    Position: 8953.948, 10496.876, 8254.632
-    Rotation: 0, 0, 1.5707964
+    Position: 26091.95, 9814.876, 8254.632
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A52:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -212,10 +214,10 @@ Persistent:
   Base: 000827:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   Placement:
-    Position: 9419.89, 10648.652, 8250.696
-    Rotation: 0, 0, 1.5707964
+    Position: 26634.89, 9710.652, 8236.496
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A54:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -224,9 +226,10 @@ Persistent:
   Base: 000829:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.19
   Placement:
-    Position: 9290.675, 10853.736, 8232.2
+    Position: 26352.602, 9453.792, 8232.2
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A56:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -235,9 +238,10 @@ Persistent:
   Base: 00082B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.19
   Placement:
-    Position: 9332.718, 10853.736, 8232.2
+    Position: 26322.873, 9424.063, 8232.2
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A58:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -246,9 +250,10 @@ Persistent:
   Base: 00082D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.77
   Placement:
-    Position: 9192.905, 10939.994, 8272.037
+    Position: 26482.729, 9461.932, 8272.037
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -257,9 +262,9 @@ Persistent:
   Base: 00082F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7505.735, 10495.607, 8262.338
+    Position: 26493.41, 8191.6074, 8262.338
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BEB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -268,10 +273,10 @@ Persistent:
   Base: 000831:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7343.2563, 10483.286, 8262.338
-    Rotation: 0, 0, 2.9762456
+    Position: 26330.932, 8179.286, 8262.338
+    Rotation: 0, 0, 2.9762454
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -280,10 +285,10 @@ Persistent:
   Base: 000833:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7501.8306, 10524.138, 8262.338
-    Rotation: 0, 0, -1.9014903
+    Position: 26489.506, 8220.138, 8262.338
+    Rotation: 0, 0, 4.3816953
 - MutagenObjectType: PlacedObject
-  FormKey: 000A60:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BEF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -292,10 +297,10 @@ Persistent:
   Base: 000835:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7352.007, 10456.187, 8262.338
-    Rotation: 0, 0, -0.49604094
+    Position: 26339.684, 8152.1865, 8262.338
+    Rotation: 0, 0, 5.7871447
 - MutagenObjectType: PlacedObject
-  FormKey: 000A62:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -304,10 +309,10 @@ Persistent:
   Base: 000837:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7489.464, 10546.617, 8262.338
-    Rotation: 0, 0, -2.2321842
+    Position: 26477.14, 8242.617, 8262.338
+    Rotation: 0, 0, 4.0510015
 - MutagenObjectType: PlacedObject
-  FormKey: 000A64:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -316,10 +321,10 @@ Persistent:
   Base: 000839:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7368.137, 10436.33, 8262.338
-    Rotation: 0, 0, 2.3148577
+    Position: 26355.812, 8132.33, 8262.338
+    Rotation: 0, 0, 2.314858
 - MutagenObjectType: PlacedObject
-  FormKey: 000A66:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -328,10 +333,10 @@ Persistent:
   Base: 00083B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7470.935, 10562.39, 8262.338
-    Rotation: 0, 0, 0.57871443
+    Position: 26458.611, 8258.39, 8262.338
+    Rotation: 0, 0, 0.5787144
 - MutagenObjectType: PlacedObject
-  FormKey: 000A68:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -340,10 +345,10 @@ Persistent:
   Base: 00083D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7391.641, 10420.362, 8262.338
-    Rotation: 0, 0, -1.1574289
+    Position: 26379.316, 8116.3623, 8262.338
+    Rotation: 0, 0, 5.1257567
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -352,10 +357,10 @@ Persistent:
   Base: 00083F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7443.468, 10575.932, 8262.338
-    Rotation: 0, 0, 1.8188168
+    Position: 26431.145, 8271.932, 8262.338
+    Rotation: 0, 0, 1.8188167
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -364,10 +369,10 @@ Persistent:
   Base: 000841:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7417.954, 10413.954, 8262.338
-    Rotation: 0, 0, -1.4881228
+    Position: 26405.629, 8109.954, 8262.338
+    Rotation: 0, 0, 4.7950625
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -376,10 +381,10 @@ Persistent:
   Base: 000843:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7417.4307, 10578.489, 8262.338
-    Rotation: 0, 0, 3.0589192
+    Position: 26405.105, 8274.489, 8262.338
+    Rotation: 0, 0, 3.0589194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A70:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -388,10 +393,10 @@ Persistent:
   Base: 000845:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7443.384, 10416.785, 8262.338
-    Rotation: 0, 0, 1.5845753
+    Position: 26431.059, 8112.785, 8262.338
+    Rotation: 0, 0, 1.5845752
 - MutagenObjectType: PlacedObject
-  FormKey: 000A72:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C01:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -400,10 +405,10 @@ Persistent:
   Base: 000847:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7392.625, 10570.915, 8262.338
-    Rotation: 0, 0, -0.8496998
+    Position: 26380.3, 8266.915, 8262.338
+    Rotation: 0, 0, 5.4334855
 - MutagenObjectType: PlacedObject
-  FormKey: 000A74:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C03:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -412,10 +417,10 @@ Persistent:
   Base: 000849:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7468.0874, 10427.171, 8262.338
-    Rotation: 0, 0, 0.9920819
+    Position: 26455.764, 8123.171, 8262.338
+    Rotation: 0, 0, 0.9920821
 - MutagenObjectType: PlacedObject
-  FormKey: 000A76:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C05:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -424,10 +429,10 @@ Persistent:
   Base: 00084B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7368.4604, 10555.265, 8262.338
-    Rotation: 0, 0, -1.2676601
+    Position: 26356.137, 8251.265, 8262.338
+    Rotation: 0, 0, 5.0155253
 - MutagenObjectType: PlacedObject
-  FormKey: 000A78:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C07:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -436,10 +441,10 @@ Persistent:
   Base: 00084D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7343.424, 10506.771, 8262.338
-    Rotation: 0, 0, -1.4054494
+    Position: 26331.1, 8202.771, 8262.338
+    Rotation: 0, 0, 4.877736
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C09:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -448,10 +453,10 @@ Persistent:
   Base: 00084F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7352.054, 10533.836, 8262.338
-    Rotation: 0, 0, -1.8601536
+    Position: 26339.73, 8229.836, 8262.338
+    Rotation: 0, 0, 4.423032
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -460,10 +465,10 @@ Persistent:
   Base: 000851:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7501.0386, 10469.581, 8262.338
-    Rotation: 0, 0, 0.7670263
+    Position: 26488.715, 8165.581, 8262.338
+    Rotation: 0, 0, 0.7670264
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -472,9 +477,10 @@ Persistent:
   Base: 000853:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9260.364, 10934.111, 8272.198
+    Position: 26430.87, 9418.391, 8272.198
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A80:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -483,10 +489,10 @@ Persistent:
   Base: 000855:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9153.485, 10853.546, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26449.475, 9550.935, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A82:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C11:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -495,10 +501,10 @@ Persistent:
   Base: 000857:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9186.94, 10854.558, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26426.533, 9526.5625, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A84:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C13:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -507,10 +513,10 @@ Persistent:
   Base: 000859:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9218.647, 10852.1045, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26402.379, 9505.877, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A86:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C15:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -519,10 +525,10 @@ Persistent:
   Base: 00085B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9252.225, 10853.8545, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26379.873, 9480.896, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A88:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C17:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -531,10 +537,10 @@ Persistent:
   Base: 00085D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9116.865, 10940.35, 8279.804
-    Rotation: 0, 0, -1.5707964
+    Position: 26536.748, 9515.449, 8279.804
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C19:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -543,10 +549,10 @@ Persistent:
   Base: 00085F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.73, 10752, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26892.73, 7844.6196, 8272.222
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -555,9 +561,10 @@ Persistent:
   Base: 000861:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9323.021, 10939.956, 8271.768
+    Position: 26390.695, 9369.953, 8271.768
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -566,10 +573,10 @@ Persistent:
   Base: 000863:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.5703, 10660, 8272.222
-    Rotation: 0, 0, 1.5707964
+    Position: 26957.896, 7909.5605, 8272.222
+    Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 000A90:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -578,10 +585,10 @@ Persistent:
   Base: 000865:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.65, 10239.92, 8272.222
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26892.73, 8539.494, 8272.222
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A92:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C21:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -590,10 +597,10 @@ Persistent:
   Base: 000867:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7257.388, 10853.05, 8232.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26455.963, 7787.95, 8232.222
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A94:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C23:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -602,10 +609,10 @@ Persistent:
   Base: 000869:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.73, 10844, 8277.097
-    Rotation: 0, 0, -1.5707964
+    Position: 26827.676, 7779.5654, 8277.097
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A96:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C25:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -614,10 +621,10 @@ Persistent:
   Base: 00086B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.73, 10331.986, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26957.773, 8474.337, 8272.222
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A98:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C27:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -626,10 +633,10 @@ Persistent:
   Base: 00086D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 6979.73, 10148.014, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26827.686, 8604.425, 8272.222
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C29:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -638,9 +645,9 @@ Persistent:
   Base: 00086F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7424, 10496.031, 8263.954
+    Position: 26411.676, 8192.031, 8263.954
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -649,10 +656,10 @@ Persistent:
   Base: 000871:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   Placement:
-    Position: 7487.3867, 10444.919, 8262.338
-    Rotation: 0, 0, 1.1849867
+    Position: 26475.062, 8140.919, 8262.338
+    Rotation: 0, 0, 1.1849866
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -661,9 +668,10 @@ Persistent:
   Base: 000873:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7680.5117, 10852.468, 8231.544
+    Position: 25812.344, 7907.067, 8231.544
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -672,9 +680,10 @@ Persistent:
   Base: 000875:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7168.117, 10939.768, 8292.852
+    Position: 26545.234, 7701.2324, 8292.852
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C31:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -683,10 +692,10 @@ Persistent:
   Base: 000877:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7588.5874, 10853.554, 8231.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25876.576, 7841.299, 8231.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C33:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -695,9 +704,10 @@ Persistent:
   Base: 000879:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7259.839, 10939.95, 8272.008
+    Position: 26453.514, 7701.05, 8272.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C35:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -706,9 +716,10 @@ Persistent:
   Base: 00087B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7074.753, 10852.65, 8232.008
+    Position: 26638.6, 7788.3496, 8232.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C37:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -717,9 +728,10 @@ Persistent:
   Base: 00087D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7164.061, 10852.65, 8232.008
+    Position: 26549.291, 7788.3496, 8232.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C39:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -728,10 +740,9 @@ Persistent:
   Base: 00087F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7268.2637, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26445.088, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -740,10 +751,10 @@ Persistent:
   Base: 000881:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7681.2295, 10940.854, 8271.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25749.338, 7845.076, 8271.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -752,10 +763,10 @@ Persistent:
   Base: 000883:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7772.798, 10940.854, 8271.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25684.588, 7909.8247, 8271.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -764,10 +775,9 @@ Persistent:
   Base: 000885:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.18
   Placement:
-    Position: 7056.005, 10139.293, 8231.8125
-    Rotation: 0, 0, 3.1415927
+    Position: 26657.348, 8595.707, 8231.8125
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C41:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -776,9 +786,10 @@ Persistent:
   Base: 000887:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7771.4985, 10853.632, 8231.544
+    Position: 25747.182, 7970.581, 8231.544
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C43:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -787,9 +798,10 @@ Persistent:
   Base: 000889:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7076.456, 10940.854, 8271.544
+    Position: 26636.896, 7700.1465, 8271.544
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C45:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -798,10 +810,10 @@ Persistent:
   Base: 00088B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7705.098, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25733.229, 8521.278, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C47:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -810,10 +822,9 @@ Persistent:
   Base: 00088D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7259.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26453.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C49:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -822,10 +833,9 @@ Persistent:
   Base: 00088F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7167.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26545.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -834,10 +844,9 @@ Persistent:
   Base: 000891:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7075.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26637.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -846,10 +855,10 @@ Persistent:
   Base: 000893:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.11
   Placement:
-    Position: 7642.2544, 10051.973, 8271.836
-    Rotation: 0, 0, 3.1415927
+    Position: 25777.48, 8565.899, 8271.836
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -858,10 +867,10 @@ Persistent:
   Base: 000895:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7578.962, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25822.42, 8610.47, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C51:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -870,10 +879,10 @@ Persistent:
   Base: 000897:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7780.0303, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25680.242, 8468.293, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C53:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -882,10 +891,9 @@ Persistent:
   Base: 000899:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7193.798, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26519.555, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C55:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -894,10 +902,9 @@ Persistent:
   Base: 00089B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7119.333, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26594.02, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C57:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -906,10 +913,10 @@ Persistent:
   Base: 00089D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7588.2437, 10138.95, 8233.079
-    Rotation: 0, 0, 3.1415927
+    Position: 25877.176, 8542.588, 8233.079
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C59:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -918,9 +925,10 @@ Persistent:
   Base: 00089F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7588.4316, 10940.35, 8273.079
+    Position: 25815.312, 7779.8145, 8273.079
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -929,10 +937,10 @@ Persistent:
   Base: 0008A1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7682.133, 10140.1, 8232.008
-    Rotation: 0, 0, 3.1415927
+    Position: 25811.598, 8475.386, 8232.008
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -941,10 +949,10 @@ Persistent:
   Base: 0008A3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   Placement:
-    Position: 7772.285, 10138.95, 8230.928
-    Rotation: 0, 0, 3.1415927
+    Position: 25747.037, 8412.451, 8230.928
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -953,10 +961,10 @@ Persistent:
   Base: 0008A5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9319.429, 10138.95, 8234.588
-    Rotation: 0, 0, -1.5707964
+    Position: 25994.572, 10248.05, 8234.588
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C61:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -965,10 +973,10 @@ Persistent:
   Base: 0008A7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9250.526, 10138.95, 8231.601
-    Rotation: 0, 0, 1.5707964
+    Position: 26063.475, 10248.05, 8231.601
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C63:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -977,10 +985,10 @@ Persistent:
   Base: 0008A9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9307.931, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26006.07, 10335.29, 8274
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C65:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -989,10 +997,10 @@ Persistent:
   Base: 0008AB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9215.792, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26098.209, 10335.29, 8274
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C67:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1001,10 +1009,10 @@ Persistent:
   Base: 0008AD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9181.508, 10139.007, 8233.04
-    Rotation: 0, 0, 1.5707964
+    Position: 26132.492, 10247.993, 8233.04
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C69:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1013,10 +1021,10 @@ Persistent:
   Base: 0008AF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9112.451, 10138.95, 8234.588
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26201.549, 10248.05, 8234.588
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1025,10 +1033,10 @@ Persistent:
   Base: 0008B1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9123.914, 10051.62, 8274.447
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26190.086, 10335.38, 8274.447
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1037,10 +1045,10 @@ Persistent:
   Base: 0008B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8704, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25729.393, 10182.607, 8274
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1049,10 +1057,10 @@ Persistent:
   Base: 0008B5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8600.463, 10853.093, 8234.588
-    Rotation: 0, 0, 3.1415927
+    Position: 25864.262, 9433.838, 8234.588
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C71:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1061,10 +1069,10 @@ Persistent:
   Base: 0008B7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8669.518, 10852.99, 8234.905
-    Rotation: 0, 0, 3.1415927
+    Position: 25815.506, 9482.74, 8234.905
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C73:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1073,10 +1081,10 @@ Persistent:
   Base: 0008B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8611.94, 10051.65, 8274
-    Rotation: 0, 0, -1.5707964
+    Position: 25794.445, 10247.746, 8274
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C75:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1085,10 +1093,10 @@ Persistent:
   Base: 0008BB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8738.529, 10852.99, 8233.377
-    Rotation: 0, 0, 3.1415927
+    Position: 25766.707, 9531.538, 8233.377
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C77:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1097,10 +1105,10 @@ Persistent:
   Base: 0008BD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8612.169, 10940.29, 8274
-    Rotation: 0, 0, 3.1415927
+    Position: 25794.326, 9380.458, 8274
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AEA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C79:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1109,10 +1117,10 @@ Persistent:
   Base: 0008BF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8796, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25664.338, 10117.554, 8274
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AEC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1121,10 +1129,10 @@ Persistent:
   Base: 0008C1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8807.5, 10139.01, 8233.04
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25717.938, 10047.691, 8233.04
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AEE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1133,10 +1141,10 @@ Persistent:
   Base: 0008C3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8738.499, 10139.01, 8233.692
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25766.729, 10096.482, 8233.692
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1145,10 +1153,10 @@ Persistent:
   Base: 0008C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8704.46, 10940.392, 8274.447
-    Rotation: 0, 0, 3.1415927
+    Position: 25728.996, 9445.6455, 8274.447
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C81:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1157,10 +1165,10 @@ Persistent:
   Base: 0008C7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8807.538, 10852.994, 8233.363
-    Rotation: 0, 0, 3.1415927
+    Position: 25717.908, 9580.332, 8233.363
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C83:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1169,10 +1177,10 @@ Persistent:
   Base: 0008C9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8669.477, 10138.895, 8233.04
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25815.453, 10145.37, 8233.04
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C85:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1181,10 +1189,10 @@ Persistent:
   Base: 0008CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.78
   Placement:
-    Position: 8796.343, 10940.291, 8275.151
-    Rotation: 0, 0, 3.1415927
+    Position: 25664.096, 9510.6875, 8275.151
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C87:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1193,10 +1201,10 @@ Persistent:
   Base: 0008CD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 8600.458, 10138.992, 8234.371
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25864.326, 10194.105, 8234.371
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AFA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C89:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
   - 0x400
@@ -1205,10 +1213,10 @@ Persistent:
   Base: 0008CF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   Placement:
-    Position: 9107.941, 10852.99, 8233.04
-    Rotation: 0, 0, 3.1415927
+    Position: 26481.287, 9583.531, 8233.04
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AFC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C8B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_MCC_Register
   SkyrimMajorRecordFlags:
@@ -1235,8 +1243,8 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   Placement:
-    Position: 7386, 10884.078, 8290.915
-    Rotation: -0.50312483, 0, 0
+    Position: 26980.43, 8230, 8290.915
+    Rotation: 0, 0.50312483, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 000AFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 1024
@@ -1468,7 +1476,8 @@ Persistent:
         - :365
   Base: 00003B:Skyrim.esm
   Placement:
-    Position: 7466, 10894, 8192
+    Position: 26990.352, 8150, 8192
+    Rotation: 0, 0, 1.5707965
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0009F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1478,8 +1487,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 26472.852, 8683.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0009F7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1488,8 +1496,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26472.852, 8683.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009F8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1498,8 +1505,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 26617.852, 8683.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0009F9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1508,8 +1514,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26617.852, 8683.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009FA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1518,8 +1523,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26472.852, 8596.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009FB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1528,8 +1532,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26617.852, 8596.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009FC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1538,8 +1541,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 25699.299, 8488.172, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1548,8 +1551,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25699.299, 8488.172, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1558,8 +1561,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 25801.828, 8590.702, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1568,8 +1571,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25801.828, 8590.702, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A00:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1578,8 +1581,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25761.027, 8426.441, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A01:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1588,8 +1591,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25863.559, 8528.972, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A02:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1598,7 +1601,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10940.35, 8272
+    Position: 25801.828, 7793.298, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A03:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1607,7 +1611,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10940.35, 8232
+    Position: 25801.828, 7793.298, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A04:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1616,7 +1621,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10940.35, 8272
+    Position: 25699.299, 7895.828, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A05:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1625,7 +1631,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10940.35, 8232
+    Position: 25699.299, 7895.828, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A06:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1634,7 +1641,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7607.5, 10853.05, 8232
+    Position: 25863.559, 7855.0283, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A07:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1643,7 +1651,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7752.5, 10853.05, 8232
+    Position: 25761.027, 7957.5586, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A08:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1652,7 +1661,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10940.35, 8272
+    Position: 26617.852, 7700.6504, 8272
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A09:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1661,7 +1671,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10940.35, 8232
+    Position: 26617.852, 7700.6504, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1670,7 +1681,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10940.35, 8272
+    Position: 26472.852, 7700.6504, 8272
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1679,7 +1691,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10940.35, 8232
+    Position: 26472.852, 7700.6504, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1688,7 +1701,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7095.5, 10853.05, 8232
+    Position: 26617.852, 7787.95, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1697,7 +1711,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7240.5, 10853.05, 8232
+    Position: 26472.852, 7787.95, 8232
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1706,8 +1721,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10167.5, 8272
-    Rotation: 0, 0, 4.712389
+    Position: 26841.521, 8590.702, 8272
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A0F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1716,8 +1731,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10167.5, 8232
-    Rotation: 0, 0, 4.712389
+    Position: 26841.521, 8590.702, 8232
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A10:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1726,8 +1741,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10312.5, 8272
-    Rotation: 0, 0, 4.712389
+    Position: 26944.053, 8488.172, 8272
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A11:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1736,8 +1751,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10312.5, 8232
-    Rotation: 0, 0, 4.712389
+    Position: 26944.053, 8488.172, 8232
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A12:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1746,8 +1761,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10679.5, 8272
-    Rotation: 0, 0, 4.712389
+    Position: 26944.053, 7895.828, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A13:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1756,8 +1771,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10679.5, 8232
-    Rotation: 0, 0, 4.712389
+    Position: 26944.053, 7895.828, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A14:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1766,8 +1781,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10824.5, 8272
-    Rotation: 0, 0, 4.712389
+    Position: 26841.521, 7793.2974, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A15:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1776,19 +1791,20 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10824.5, 8232
-    Rotation: 0, 0, 4.712389
+    Position: 26841.521, 7793.2974, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A16:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0C29DE:Skyrim.esm
   Scale: 1.75
   Placement:
-    Position: 7424, 10496, 8152
+    Position: 26411.676, 8192, 8152
 - MutagenObjectType: PlacedObject
   FormKey: 000A17:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 7386, 10889, 8192
+    Position: 26985.352, 8230, 8192
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A18:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1797,8 +1813,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8960, 10496, 8254
-    Rotation: 0, 0, 1.5707964
+    Position: 26098, 9814, 8254
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A19:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1807,8 +1823,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8810.332, 10387.26, 8244
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9705.26, 8233.2
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A1A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1817,8 +1833,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9017.168, 10320.055, 8244
-    Rotation: 0, 0, 1.5707964
+    Position: 26155.168, 9638.055, 8233.2
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A1B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1827,8 +1843,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9145, 10496, 8244
-    Rotation: 0, 0, 1.5707964
+    Position: 26283, 9814, 8233.2
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A1C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1837,8 +1853,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9017.168, 10671.945, 8244
-    Rotation: 0, 0, 1.5707964
+    Position: 26155.168, 9989.945, 8233.2
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A1D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1847,8 +1863,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8810.332, 10604.74, 8244
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9922.74, 8233.2
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A1E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1857,8 +1873,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10344, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26395.107, 10258.187, 8235.8
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A1F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1867,8 +1883,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10240, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26468.648, 10184.647, 8235.8
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A20:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1877,8 +1893,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10136, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26542.188, 10111.108, 8235.8
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000A21:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1887,8 +1903,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10856, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26622.176, 9918, 8235.8
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A22:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1897,8 +1913,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10752, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26622.176, 9814, 8235.8
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A23:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0100:BetterSkystoneCastle.esp
@@ -1907,8 +1923,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9407.175, 10648, 8250
-    Rotation: 0, 0, 1.5707964
+    Position: 26622.176, 9710, 8235.8
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000A24:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1917,8 +1933,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 26025.5, 10335.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A25:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1927,8 +1942,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26025.5, 10335.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A26:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1937,8 +1951,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 26170.5, 10335.35, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 000A27:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1947,8 +1960,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26170.5, 10335.35, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A28:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1957,8 +1969,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26025.5, 10248.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A29:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1967,8 +1978,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 26170.5, 10248.05, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000A2A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1977,8 +1987,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 25678.086, 10131.385, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1987,8 +1997,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25678.086, 10131.385, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1997,8 +2007,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10051.65, 8272
-    Rotation: 0, 0, 3.1415927
+    Position: 25780.615, 10233.915, 8272
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2007,8 +2017,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10051.65, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25780.615, 10233.915, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2017,8 +2027,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25739.814, 10069.654, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2027,8 +2037,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10138.95, 8232
-    Rotation: 0, 0, 3.1415927
+    Position: 25842.346, 10172.185, 8232
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A30:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2037,7 +2047,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10940.35, 8272
+    Position: 25780.615, 9394.085, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A31:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2046,7 +2057,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10940.35, 8232
+    Position: 25780.615, 9394.085, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A32:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2055,7 +2067,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10940.35, 8272
+    Position: 25678.086, 9496.615, 8272
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A33:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2064,7 +2077,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10940.35, 8232
+    Position: 25678.086, 9496.615, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A34:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2073,7 +2087,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8631.5, 10853.05, 8232
+    Position: 25842.346, 9455.815, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A35:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2082,7 +2097,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 8776.5, 10853.05, 8232
+    Position: 25739.814, 9558.346, 8232
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A36:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2091,7 +2107,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10940.35, 8272
+    Position: 26517.914, 9496.615, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A37:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2100,7 +2117,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10940.35, 8232
+    Position: 26517.914, 9496.615, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A38:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2109,7 +2127,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10940.35, 8272
+    Position: 26415.385, 9394.085, 8272
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A39:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2118,7 +2137,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10940.35, 8232
+    Position: 26415.385, 9394.085, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A3A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2127,7 +2147,8 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9143.5, 10853.05, 8232
+    Position: 26456.186, 9558.346, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A3B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -2136,1428 +2157,1435 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 9288.5, 10853.05, 8232
+    Position: 26353.654, 9455.815, 8232
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A3D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   EnableParent:
-    Reference: 000A3C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BCB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9017.168, 10320.055, 8244.505
-    Rotation: 0, 0, 1.5707964
+    Position: 26155.168, 9638.055, 8233.705
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A3F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BCE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008D8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   EnableParent:
-    Reference: 000A3E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BCD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9146.1045, 10496, 8244.482
-    Rotation: 0, 0, 1.5707964
+    Position: 26284.105, 9814, 8233.683
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A41:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008DB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   EnableParent:
-    Reference: 000A40:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BCF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8810.332, 10387.26, 8244.482
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9705.26, 8233.683
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A43:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008DE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   EnableParent:
-    Reference: 000A42:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BD1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9015.867, 10671.914, 8244.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26153.867, 9989.914, 8233.4
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A45:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.3
   EnableParent:
-    Reference: 000A44:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BD3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8810.332, 10604.74, 8244.2
-    Rotation: 0, 0, 1.5707964
+    Position: 25948.332, 9922.74, 8233.4
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A47:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A46:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BD5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9411.737, 10352.843, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26392.082, 10267.666, 8236
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A49:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BD8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008E7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A48:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BD7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9410.445, 10237.15, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26472.975, 10184.945, 8236
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008EA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A4A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BD9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9414.936, 10139.047, 8250.327
-    Rotation: 0, 0, 1.5707964
+    Position: 26545.52, 10118.751, 8236.127
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008ED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A4C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BDB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9410.934, 10861.651, 8250.2
-    Rotation: 0, 0, 1.5707964
+    Position: 26625.934, 9923.651, 8236
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A4F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BDE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A4E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BDD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9414.274, 10754.598, 8250.075
-    Rotation: 0, 0, 1.5707964
+    Position: 26629.273, 9816.598, 8235.875
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A51:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   EnableParent:
-    Reference: 000A50:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BDF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8953.948, 10496.876, 8254.632
-    Rotation: 0, 0, 1.5707964
+    Position: 26091.95, 9814.876, 8254.632
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A53:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.15
   EnableParent:
-    Reference: 000A52:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BE1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9419.89, 10648.652, 8250.696
-    Rotation: 0, 0, 1.5707964
+    Position: 26634.89, 9710.652, 8236.496
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A55:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.19
   EnableParent:
-    Reference: 000A54:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BE3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9290.675, 10853.736, 8232.2
+    Position: 26352.602, 9453.792, 8232.2
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A57:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.19
   EnableParent:
-    Reference: 000A56:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BE5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9332.718, 10853.736, 8232.2
+    Position: 26322.873, 9424.063, 8232.2
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A59:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BE8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.77
   EnableParent:
-    Reference: 000A58:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BE7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9192.905, 10939.994, 8272.037
+    Position: 26482.729, 9461.932, 8272.037
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BEA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000902:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A5A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BE9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7505.735, 10495.607, 8262.338
+    Position: 26493.41, 8191.6074, 8262.338
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BEC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000905:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A5C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BEB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7343.2563, 10483.286, 8262.338
-    Rotation: 0, 0, 2.9762456
+    Position: 26330.932, 8179.286, 8262.338
+    Rotation: 0, 0, 2.9762454
 - MutagenObjectType: PlacedObject
-  FormKey: 000A5F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BEE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000908:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A5E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7501.8306, 10524.138, 8262.338
-    Rotation: 0, 0, -1.9014903
+    Position: 26489.506, 8220.138, 8262.338
+    Rotation: 0, 0, 4.3816953
 - MutagenObjectType: PlacedObject
-  FormKey: 000A61:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00090B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A60:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BEF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7352.007, 10456.187, 8262.338
-    Rotation: 0, 0, -0.49604094
+    Position: 26339.684, 8152.1865, 8262.338
+    Rotation: 0, 0, 5.7871447
 - MutagenObjectType: PlacedObject
-  FormKey: 000A63:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00090E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A62:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BF1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7489.464, 10546.617, 8262.338
-    Rotation: 0, 0, -2.2321842
+    Position: 26477.14, 8242.617, 8262.338
+    Rotation: 0, 0, 4.0510015
 - MutagenObjectType: PlacedObject
-  FormKey: 000A65:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000911:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A64:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BF3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7368.137, 10436.33, 8262.338
-    Rotation: 0, 0, 2.3148577
+    Position: 26355.812, 8132.33, 8262.338
+    Rotation: 0, 0, 2.314858
 - MutagenObjectType: PlacedObject
-  FormKey: 000A67:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000914:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A66:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BF5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7470.935, 10562.39, 8262.338
-    Rotation: 0, 0, 0.57871443
+    Position: 26458.611, 8258.39, 8262.338
+    Rotation: 0, 0, 0.5787144
 - MutagenObjectType: PlacedObject
-  FormKey: 000A69:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BF8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000917:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A68:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BF7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7391.641, 10420.362, 8262.338
-    Rotation: 0, 0, -1.1574289
+    Position: 26379.316, 8116.3623, 8262.338
+    Rotation: 0, 0, 5.1257567
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00091A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A6A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BF9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7443.468, 10575.932, 8262.338
-    Rotation: 0, 0, 1.8188168
+    Position: 26431.145, 8271.932, 8262.338
+    Rotation: 0, 0, 1.8188167
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00091D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A6C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BFB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7417.954, 10413.954, 8262.338
-    Rotation: 0, 0, -1.4881228
+    Position: 26405.629, 8109.954, 8262.338
+    Rotation: 0, 0, 4.7950625
 - MutagenObjectType: PlacedObject
-  FormKey: 000A6F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000BFE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000920:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A6E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BFD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7417.4307, 10578.489, 8262.338
-    Rotation: 0, 0, 3.0589192
+    Position: 26405.105, 8274.489, 8262.338
+    Rotation: 0, 0, 3.0589194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A71:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C00:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000923:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A70:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000BFF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7443.384, 10416.785, 8262.338
-    Rotation: 0, 0, 1.5845753
+    Position: 26431.059, 8112.785, 8262.338
+    Rotation: 0, 0, 1.5845752
 - MutagenObjectType: PlacedObject
-  FormKey: 000A73:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C02:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000926:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A72:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C01:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7392.625, 10570.915, 8262.338
-    Rotation: 0, 0, -0.8496998
+    Position: 26380.3, 8266.915, 8262.338
+    Rotation: 0, 0, 5.4334855
 - MutagenObjectType: PlacedObject
-  FormKey: 000A75:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C04:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000929:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A74:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C03:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7468.0874, 10427.171, 8262.338
-    Rotation: 0, 0, 0.9920819
+    Position: 26455.764, 8123.171, 8262.338
+    Rotation: 0, 0, 0.9920821
 - MutagenObjectType: PlacedObject
-  FormKey: 000A77:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C06:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00092C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A76:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C05:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7368.4604, 10555.265, 8262.338
-    Rotation: 0, 0, -1.2676601
+    Position: 26356.137, 8251.265, 8262.338
+    Rotation: 0, 0, 5.0155253
 - MutagenObjectType: PlacedObject
-  FormKey: 000A79:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C08:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00092F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A78:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C07:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7343.424, 10506.771, 8262.338
-    Rotation: 0, 0, -1.4054494
+    Position: 26331.1, 8202.771, 8262.338
+    Rotation: 0, 0, 4.877736
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000932:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A7A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C09:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7352.054, 10533.836, 8262.338
-    Rotation: 0, 0, -1.8601536
+    Position: 26339.73, 8229.836, 8262.338
+    Rotation: 0, 0, 4.423032
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000935:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A7C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C0B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7501.0386, 10469.581, 8262.338
-    Rotation: 0, 0, 0.7670263
+    Position: 26488.715, 8165.581, 8262.338
+    Rotation: 0, 0, 0.7670264
 - MutagenObjectType: PlacedObject
-  FormKey: 000A7F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C0E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000938:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A7E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C0D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9260.364, 10934.111, 8272.198
+    Position: 26430.87, 9418.391, 8272.198
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A81:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C10:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00093B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A80:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C0F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9153.485, 10853.546, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26449.475, 9550.935, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A83:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C12:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00093E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A82:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C11:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9186.94, 10854.558, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26426.533, 9526.5625, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A85:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C14:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000941:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A84:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C13:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9218.647, 10852.1045, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26402.379, 9505.877, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A87:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C16:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000944:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A86:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C15:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9252.225, 10853.8545, 8232.024
-    Rotation: 0, 0, 3.1415927
+    Position: 26379.873, 9480.896, 8232.024
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000A89:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C18:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000947:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A88:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C17:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9116.865, 10940.35, 8279.804
-    Rotation: 0, 0, -1.5707964
+    Position: 26536.748, 9515.449, 8279.804
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00094A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A8A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C19:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.73, 10752, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26892.73, 7844.6196, 8272.222
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00094D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000A8C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C1B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9323.021, 10939.956, 8271.768
+    Position: 26390.695, 9369.953, 8271.768
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A8F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C1E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000950:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A8E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C1D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.5703, 10660, 8272.222
-    Rotation: 0, 0, 1.5707964
+    Position: 26957.896, 7909.5605, 8272.222
+    Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 000A91:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C20:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000953:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A90:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C1F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.65, 10239.92, 8272.222
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26892.73, 8539.494, 8272.222
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A93:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C22:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000956:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A92:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C21:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7257.388, 10853.05, 8232.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26455.963, 7787.95, 8232.222
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000A95:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C24:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000959:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A94:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C23:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.73, 10844, 8277.097
-    Rotation: 0, 0, -1.5707964
+    Position: 26827.676, 7779.5654, 8277.097
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000A97:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C26:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00095C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A96:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C25:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.73, 10331.986, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26957.773, 8474.337, 8272.222
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A99:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C28:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00095F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A98:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C27:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 6979.73, 10148.014, 8272.222
-    Rotation: 0, 0, -1.5707964
+    Position: 26827.686, 8604.425, 8272.222
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000962:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A9A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C29:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7424, 10496.031, 8263.954
+    Position: 26411.676, 8192.031, 8263.954
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000965:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.75
   EnableParent:
-    Reference: 000A9C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C2B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7487.3867, 10444.919, 8262.338
-    Rotation: 0, 0, 1.1849867
+    Position: 26475.062, 8140.919, 8262.338
+    Rotation: 0, 0, 1.1849866
 - MutagenObjectType: PlacedObject
-  FormKey: 000A9F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C2E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000968:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000A9E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C2D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7680.5117, 10852.468, 8231.544
+    Position: 25812.344, 7907.067, 8231.544
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C30:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00096B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AA0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C2F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7168.117, 10939.768, 8292.852
+    Position: 26545.234, 7701.2324, 8292.852
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C32:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00096E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AA2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C31:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7588.5874, 10853.554, 8231.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25876.576, 7841.299, 8231.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C34:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000971:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AA4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C33:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7259.839, 10939.95, 8272.008
+    Position: 26453.514, 7701.05, 8272.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C36:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000974:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AA6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C35:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7074.753, 10852.65, 8232.008
+    Position: 26638.6, 7788.3496, 8232.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AA9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C38:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000977:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AA8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C37:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7164.061, 10852.65, 8232.008
+    Position: 26549.291, 7788.3496, 8232.008
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00097A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AAA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C39:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7268.2637, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26445.088, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00097D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AAC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C3B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7681.2295, 10940.854, 8271.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25749.338, 7845.076, 8271.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AAF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C3E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000980:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AAE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C3D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7772.798, 10940.854, 8271.544
-    Rotation: 0, 0, -1.5707964
+    Position: 25684.588, 7909.8247, 8271.544
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C40:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000983:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.18
   EnableParent:
-    Reference: 000AB0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C3F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7056.005, 10139.293, 8231.8125
-    Rotation: 0, 0, 3.1415927
+    Position: 26657.348, 8595.707, 8231.8125
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C42:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000986:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AB2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C41:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7771.4985, 10853.632, 8231.544
+    Position: 25747.182, 7970.581, 8231.544
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C44:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000989:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AB4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C43:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7076.456, 10940.854, 8271.544
+    Position: 26636.896, 7700.1465, 8271.544
+    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C46:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00098C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AB6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C45:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7705.098, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25733.229, 8521.278, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C48:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00098F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AB8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C47:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7259.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26453.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000992:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000ABA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C49:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7167.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26545.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000995:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000ABC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C4B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7075.496, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26637.855, 8682.768, 8271.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000ABF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C4E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000998:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.11
   EnableParent:
-    Reference: 000ABE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C4D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7642.2544, 10051.973, 8271.836
-    Rotation: 0, 0, 3.1415927
+    Position: 25777.48, 8565.899, 8271.836
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C50:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00099B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AC0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C4F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7578.962, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25822.42, 8610.47, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C52:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 00099E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AC2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C51:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7780.0303, 10052.232, 8271.544
-    Rotation: 0, 0, 3.1415927
+    Position: 25680.242, 8468.293, 8271.544
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C54:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009A1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AC4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C53:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7193.798, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26519.555, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C56:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009A4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AC6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C55:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7119.333, 10139.532, 8231.544
-    Rotation: 0, 0, 3.1415927
+    Position: 26594.02, 8595.468, 8231.544
 - MutagenObjectType: PlacedObject
-  FormKey: 000AC9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C58:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009A7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000AC8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C57:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7588.2437, 10138.95, 8233.079
-    Rotation: 0, 0, 3.1415927
+    Position: 25877.176, 8542.588, 8233.079
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009AA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000ACA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C59:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7588.4316, 10940.35, 8273.079
+    Position: 25815.312, 7779.8145, 8273.079
+    Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009AD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000ACC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C5B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7682.133, 10140.1, 8232.008
-    Rotation: 0, 0, 3.1415927
+    Position: 25811.598, 8475.386, 8232.008
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000ACF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C5E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009B0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 2
   EnableParent:
-    Reference: 000ACE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C5D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7772.285, 10138.95, 8230.928
-    Rotation: 0, 0, 3.1415927
+    Position: 25747.037, 8412.451, 8230.928
+    Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C60:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009B3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AD0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C5F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9319.429, 10138.95, 8234.588
-    Rotation: 0, 0, -1.5707964
+    Position: 25994.572, 10248.05, 8234.588
+    Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C62:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009B6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AD2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C61:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9250.526, 10138.95, 8231.601
-    Rotation: 0, 0, 1.5707964
+    Position: 26063.475, 10248.05, 8231.601
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C64:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009B9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AD4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C63:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9307.931, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26006.07, 10335.29, 8274
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C66:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009BC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AD6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C65:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9215.792, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26098.209, 10335.29, 8274
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000AD9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C68:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009BF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AD8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C67:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9181.508, 10139.007, 8233.04
-    Rotation: 0, 0, 1.5707964
+    Position: 26132.492, 10247.993, 8233.04
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009C2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000ADA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C69:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9112.451, 10138.95, 8234.588
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26201.549, 10248.05, 8234.588
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009C5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000ADC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C6B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9123.914, 10051.62, 8274.447
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 26190.086, 10335.38, 8274.447
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
-  FormKey: 000ADF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C6E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009C8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000ADE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C6D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25729.393, 10182.607, 8274
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C70:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009CB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AE0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C6F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8600.463, 10853.093, 8234.588
-    Rotation: 0, 0, 3.1415927
+    Position: 25864.262, 9433.838, 8234.588
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C72:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009CE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AE2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C71:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8669.518, 10852.99, 8234.905
-    Rotation: 0, 0, 3.1415927
+    Position: 25815.506, 9482.74, 8234.905
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C74:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009D1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AE4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C73:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8611.94, 10051.65, 8274
-    Rotation: 0, 0, -1.5707964
+    Position: 25794.445, 10247.746, 8274
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C76:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009D4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AE6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C75:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8738.529, 10852.99, 8233.377
-    Rotation: 0, 0, 3.1415927
+    Position: 25766.707, 9531.538, 8233.377
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AE9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C78:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009D7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AE8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C77:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8612.169, 10940.29, 8274
-    Rotation: 0, 0, 3.1415927
+    Position: 25794.326, 9380.458, 8274
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AEB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009DA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AEA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C79:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8796, 10051.71, 8274
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25664.338, 10117.554, 8274
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009DD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AEC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C7B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8807.5, 10139.01, 8233.04
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25717.938, 10047.691, 8233.04
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AEF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C7E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009E0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AEE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C7D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8738.499, 10139.01, 8233.692
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25766.729, 10096.482, 8233.692
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C80:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009E3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AF0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C7F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8704.46, 10940.392, 8274.447
-    Rotation: 0, 0, 3.1415927
+    Position: 25728.996, 9445.6455, 8274.447
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C82:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009E6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AF2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C81:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8807.538, 10852.994, 8233.363
-    Rotation: 0, 0, 3.1415927
+    Position: 25717.908, 9580.332, 8233.363
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C84:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009E9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AF4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C83:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8669.477, 10138.895, 8233.04
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25815.453, 10145.37, 8233.04
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C86:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009EC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.78
   EnableParent:
-    Reference: 000AF6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C85:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8796.343, 10940.291, 8275.151
-    Rotation: 0, 0, 3.1415927
+    Position: 25664.096, 9510.6875, 8275.151
+    Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
-  FormKey: 000AF9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C88:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009EF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AF8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C87:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8600.458, 10138.992, 8234.371
-    Rotation: 0, 0, -2.4492937E-16
+    Position: 25864.326, 10194.105, 8234.371
+    Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
-  FormKey: 000AFB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+  FormKey: 000C8A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0009F2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Scale: 1.8
   EnableParent:
-    Reference: 000AFA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+    Reference: 000C89:BetterSkystoneCastle-MoreColorfulCollectibles.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 9107.941, 10852.99, 8233.04
-    Rotation: 0, 0, 3.1415927
+    Position: 26481.287, 9583.531, 8233.04
+    Rotation: 0, 0, 5.497788
