@@ -80,9 +80,8 @@ No file of another mod goes in, and nothing of Skystone Castle: its art is Lazz'
 `tools/package.ps1` ships only the models that a record or a script names, with their textures. A recipe that no theme uses stays in the
 repository, and its work in the credits, without going to the players.
 
-The **CC BY 4.0** licence asks for the credit wherever the mod is shared: the lines of the credits go on the mod page as they are. Of the works
-that the themes use, one is under CC BY 4.0, in the Hall of the Dragon Hunters. The others are under CC0 and ask for nothing; they are
-credited all the same.
+The **CC BY 4.0** licence asks for the credit wherever the mod is shared: the lines of the credits go on the mod page as they are. The works
+that the themes use are all under CC0 and ask for nothing; they are credited all the same.
 
 A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
 read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
@@ -91,19 +90,9 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 
 ### Hall of the Dragon Hunters
 
-Records used: Skyrim.esm, Dragonborn.esm, SkystoneCastle.esp. Shipped: the models of `BSC/Hunters` that the theme places (the antler
-chandelier, the giant's hand, the shield trophy, the bone crowns of the keep and of the towers) and the textures of its walls.
-
-| Work | Author | Licence | Used for |
-|---|---|---|---|
-| [Large_Antler_Chandelier_FBX](https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb) | GetDeadEntertainment | **CC BY 4.0**, credit required | the antler chandelier of the company hall, with its textures; converted and reduced |
-| Leather 033 B, Metal 046 B, Planks 025 A, Roofing Tiles 013 A | ambientCG | CC0 1.0 | leather, iron, planks, roof slates |
-| Dark Paneled Wood | Dimitrios Savva | CC0 1.0 | wood panels |
-| Medieval Wood | Rob Tuytel | CC0 1.0 | sooted and riveted wood |
-| Wooden Gate | Amal Kumar | CC0 1.0 | gate wood |
-
-The bone, braid, slate and timber textures are drawn by [`assets/pictures/hunters.py`](../../assets/pictures/hunters.py), from formulas alone.
-Shapes of the base game copied in the shipped models (`?`, see above): `sovbonehand01` (the hand), `sovbonerib01` (the crowns), `nordherobattleaxe` (the trophy).
+Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. The theme dresses no wall again, places no work of another author
+and ships no model nor texture: its posts, planks, lofts, hearths, hides, trophies and candles are models of the game and of the castle, named by
+their record or their path.
 
 ### Imperial Court
 
