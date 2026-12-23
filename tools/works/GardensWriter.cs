@@ -105,8 +105,11 @@ sealed class GardensWriter
     /// <param name="crops">In the order of <see cref="GardenCrops.All"/>.</param>
     void WriteBag(IReadOnlyList<FormKey> crops)
     {
-        // The model and the box of the planters of Hearthfire.
+        // The model and the box of the planters of Hearthfire, which open without a sound.
         var kind = new GoodsFactory(plugin).Chest("GardenBag", "Garden Bed", @"Markers\Misc\InvisibleCollision01.nif", PluginBuilder.Bounds(-8, -47, 0, 8, 47, 16));
+        var container = (Container)plugin.Written.Containers[kind];
+        container.OpenSound.Clear();
+        container.CloseSound.Clear();
         var bag = plugin.Place(cell, plugin.Fixed("ref:gardens:bag", BagId), kind, Origin + UnderFloor, default, 1, "BSC_GardenBagRef", persistent: true);
         bag.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBag",
             Scripts.Of("Items", plugin.FormList("GardenItems", "BSC_GardenItems", GardenCrops.All.Select(c => FormKey.Factory(c.Item)))),
