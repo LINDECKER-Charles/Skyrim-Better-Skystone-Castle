@@ -62,7 +62,7 @@
     "meshes\\dlc01\\soulcairn\\sc_skeletonhorsehead.nif": {"front": "+X", "up": "+Z"},
     "meshes\\dlc02\\armor\\acolytemasks\\acolytemask_gnd.nif": {"front": "+Z", "up": "-Y"},
     "meshes\\dlc02\\clutter\\dlc2leftclawamethyst.nif": {"front": "-Y", "up": "+Z"},
-    "meshes\\dlc02\\clutter\\dlc2mapsolstheim01.nif": {"scale": 0.6},
+    "meshes\\dlc02\\clutter\\dlc2mapsolstheim01.nif": {"front": "+Z", "up": "+X", "scale": 0.6},
     "meshes\\dlc02\\clutter\\dlc2rightclawamethyst.nif": {"front": "+Y", "up": "+Z"}
   },
   "casts": {
