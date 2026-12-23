@@ -1,4 +1,5 @@
 {
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\casexfreelg01.nif": { "mount": "Room" },
   "meshes\\_byoh\\architecture\\byohhouse\\trophy\\byohbyohmannequinbase01.nif": { "mount": "Stands" },
   "meshes\\bsc\\deep\\shelfarmor.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\deep\\shelfbooks.nif": { "mount": "Stands", "front": "-Y" },
