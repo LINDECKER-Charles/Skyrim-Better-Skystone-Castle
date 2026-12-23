@@ -1,0 +1,15 @@
+FormKey: 031BB8:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_mountedfemaleelk
+ObjectBounds:
+  First: -26, -1, -31
+  Second: 26, 99, 67
+Model:
+  File: clutter\deadanimals\mountedfemaleelk.nif
+  AlternateTextures:
+  - Name: ElkFemaleHead:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: ElkFemaleHead:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+MaxAngle: 90
+Unused: 0x000000

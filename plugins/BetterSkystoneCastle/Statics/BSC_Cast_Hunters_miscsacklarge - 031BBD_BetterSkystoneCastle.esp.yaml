@@ -1,0 +1,12 @@
+FormKey: 031BBD:BetterSkystoneCastle.esp
+EditorID: BSC_Cast_Hunters_miscsacklarge
+ObjectBounds:
+  First: -20, -27, -29
+  Second: 19, 30, 42
+Model:
+  File: clutter\containers\miscsacklarge.nif
+  AlternateTextures:
+  - Name: MiscSackLarge:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+MaxAngle: 90
+Unused: 0x000000
