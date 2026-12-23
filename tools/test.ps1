@@ -12,7 +12,7 @@
     - scenery: pieces turned the right way, held by something, within reach, in every state of the decoration themes (tools/scenery.ps1);
       in BSC_CollectionHall, only the pieces of the themes (-ThemesOnly);
     - textures: each alternate texture of our records gives the number of the shape it names, and glass pieces leave nothing
-      opaque (tools/scenery.ps1 -Textures);
+      opaque; what we place looks like Skyrim (tools/scenery.ps1 -Textures);
     - stand-ins: each model and texture can also be built without the works of other authors (tools/containers.ps1 -WithoutSources);
     - navmesh: people can walk in our rooms as they are now, and through their doors, and the pieces of the themes keep out of their
       way in the castle's cells (tools/navmesh.ps1 -Check);

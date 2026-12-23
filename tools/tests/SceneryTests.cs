@@ -126,6 +126,17 @@ public partial class SceneryTests
         Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, place)).ToList(), Seen).Problems(accepted: accepted));
     }
 
+    [Theory]
+    [InlineData(.3f, true)]
+    [InlineData(2, false)]
+    public void What_replaces_a_floating_piece_may_lie_a_little_higher(float lift, bool isAccepted)
+    {
+        var castle = new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90)) with { IsOurs = false }).ToList(), Seen);
+        var ours = new Vector3(0, 0, 90 + lift);
+        var problems = new PlacementCheck(Room().Append(Piece(Shelf, ours)).ToList(), Seen).Problems(accepted: castle.Accepted(new[] { ours }));
+        Assert.Equal(isAccepted, !problems.Any());
+    }
+
     [Fact]
     public void A_chain_may_end_between_two_blocks_of_a_ceiling()
     {

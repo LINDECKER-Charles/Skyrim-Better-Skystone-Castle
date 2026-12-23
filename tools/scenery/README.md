@@ -11,9 +11,8 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
-| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, and that glass pieces leave nothing opaque (see below) |
+| `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, that glass pieces leave nothing opaque, and that what the themes, the Deep Armory and the showroom place looks like Skyrim (see below) |
 | `tools/scenery.ps1 -Defects -Cell BSC_CraftingWing -State Theme2` | Looks for the defects of texture that a player notices (see [Defects of texture](#defects-of-texture)) |
-| `tools/scenery.ps1 -Shells` | Writes the shapes of `tools/works/layouts/shells.json` again from the models, and lists the walls and floors it does not name |
 | `tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly` | Judges only the pieces of the decoration themes (see below) |
 | `tools/scenery.ps1 -Cell 00Skystone -Dump work/dump -State Theme2` | Writes what a state shows, for the renders (see below) |
 
@@ -35,9 +34,8 @@ of another element floats there. Together, the whole themes and the elements alo
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
 
-The walls that a theme dresses again are not judged: the audit sees to it that each stands exactly where the castle's own does. They hold and
-hide the other pieces, as the walls they stand for. The second copies that the plugin keeps of a few of the castle's walls, to know when they
-stand, are left out.
+The [spare walls](../works/README.md#walls-of-older-saves) that carry the player while an older save loads show in no state. The second ones that the plugin keeps of a
+few of the castle's walls, to know when they stand, are left out.
 
 What takes the place of a piece of the castle, a copy of a style or of a restyle, may hang where that piece hangs in `AsBuilt`, even when
 nothing holds it there.
@@ -84,7 +82,7 @@ are problems:
 and every light. `Tamriel.json` has the ground too: `ground` gives the south-west `corner`, the `step` between two heights and the `heights`, by rows
 from south to north. Each has its id, base, EditorID of the base, model, position, rotation (radians, as the record holds it) and scale; a light
 also its base's colour, radius and flags, and the radius that its reference adds. `skins` lists the shapes that wear another texture than the
-model's, with the files they take: without it, a wall dressed again would be drawn as before. `-Cell` and `-Skip` choose the cells. The renders are made
+model's, with the files they take: without it, a piece in another dress would be drawn as its model is. `-Cell` and `-Skip` choose the cells. The renders are made
 from these files.
 
 ## The outside
@@ -107,8 +105,7 @@ room and the reach of the crosshair mean nothing there; these rules take their p
 | Pieces drawn from afar (`Is Full LOD`) | 20, each at most 6,000 triangles |
 | New lights, those of the bare castle left out | 8, radius at most 1,024, no shadows |
 
-The copies of the walls (`facade`) are not judged nor counted: they stand exactly where the castle's stand, which go when they come. They hold the
-pieces of their theme as the grey walls do. The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
+The castle's own pieces drawn from afar have up to 11,505 triangles each. No limit here was measured in game.
 
 The places to keep clear and the ends of the ways are named in the code (`Places`, `Ends`): one that the plugins no longer have is a problem too. A `NOTE` lists
 the large pieces that rise over the walls without being drawn from afar: right for what is only worth it from near, a mistake on a tower.
@@ -125,7 +122,7 @@ night or glow, and trees as the game's models have them.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
-| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. Told with the distance and the name of that thing |
+| touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room |
@@ -268,6 +265,18 @@ right here and still land on another shape in game. A model found nowhere is lis
 |---|---|
 | shape *n* of *model* is '*a*', not '*b*' | The number points at another shape: renumber the entry from the list printed with it |
 | shape *n* of *model* is missing | The model has fewer shapes than that |
+
+### It stays Skyrim
+
+The same command reads every record of ours that a theme, the Deep Armory or the showroom places (`StyleCheck.cs`), and names who places it.
+
+| Problem | Meaning |
+|---|---|
+| not of Skyrim | A model of ours, or a texture set, names a texture that the archives of the game, its add-ons and Skystone Castle do not have. Use one of theirs, on the shape it was made for. `StyleCheck.Allowed` lists the few that may stay, with the reason |
+| a static keeps it still | The model of a record of ours moves by a behaviour graph, a flag for one: give the piece `"moves": true`. One that should stay still gets a line in `StyleCheck.Still` |
+
+A record of the game placed as it is passes. The candles, the torches and the pipe gears of the game are statics whose model holds its own animation:
+the game places hundreds of them without a script, so they are taken to move there. That has not been watched in game.
 
 ### Glass
 

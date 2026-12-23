@@ -16,10 +16,14 @@ static class TextureCheck
     public static Result Files(ISkyrimModGetter plugin, Func<string, bool> exists)
     {
         var sets = plugin.TextureSets.ToList();
-        var problems = sets.SelectMany(s => new[] { s.Diffuse, s.NormalOrGloss, s.EnvironmentMaskOrSubsurfaceTint, s.GlowOrDetailMap, s.Height, s.Environment, s.Multilayer, s.BacklightMaskOrSpecular }
-            .Where(t => t != null).Select(t => TexturePath(t.GivenPath)).Distinct().Where(t => !exists(t)).Select(t => $"{s.EditorID} ({s.FormKey}): {t} is in no archive nor folder")).ToList();
+        var problems = sets.SelectMany(s => FilesOf(s).Where(t => !exists(t)).Select(t => $"{s.EditorID} ({s.FormKey}): {t} is in no archive nor folder")).ToList();
         return new(sets.Count, [], problems);
     }
+
+    /// <summary>The files that a texture set names, as <see cref="TexturePath"/> writes them.</summary>
+    public static IEnumerable<string> FilesOf(ITextureSetGetter set) =>
+        new[] { set.Diffuse, set.NormalOrGloss, set.EnvironmentMaskOrSubsurfaceTint, set.GlowOrDetailMap, set.Height, set.Environment, set.Multilayer, set.BacklightMaskOrSpecular }
+            .Where(t => t != null).Select(t => TexturePath(t.GivenPath)).Distinct();
 
     /// <summary>A texture as the files are looked up: under textures, in lower case.</summary>
     public static string TexturePath(string texture)
