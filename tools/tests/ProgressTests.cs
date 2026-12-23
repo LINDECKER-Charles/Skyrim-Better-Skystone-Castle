@@ -142,5 +142,5 @@ public sealed class ProgressTests
     /// <summary>Their numbers are fixed: other writers give them, the menu and the works read them.</summary>
     [Fact]
     public void The_records_of_later_versions_are_looked_up_by_their_numbers() =>
-        Assert.Equal([0x0F000Au, 0x0F000Bu], Sources.LookedUpBy("BSC_Additions").Order());
+        Assert.Equal([0x0F000Au, 0x0F000Bu, ConfigMenuWriter.SwitchId], Sources.LookedUpBy("BSC_Additions").Order());
 }

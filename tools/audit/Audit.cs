@@ -16,6 +16,7 @@ static class Audit
         Check("records", (p, r) => RecordChecks.Run(p, draft, r));
         Check("scripts", ScriptChecks.Run);
         Check("menus", MenuChecks.Run);
+        Check("configuration menu", ConfigMenuChecks.Run);
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);

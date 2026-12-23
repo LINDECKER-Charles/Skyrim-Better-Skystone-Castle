@@ -84,6 +84,7 @@ static class WorksWriter
         mod.Quests.Add(CreateQuest(mod, QuestKey(keys),
             Scripts.Entry("BSC_Works", Scripts.Of("Sections", sections.Values), Scripts.Of("Merchants", merchants), Scripts.Of("Household", household),
                 Scripts.Of("Vips", vips.Key), Scripts.Of("FormerSwitch", FormerSwitch), Scripts.Of("AllFree", plugin.AllFree))));
+        ConfigMenuWriter.Write(plugin);
         CheckWorlds(mod);
 
         Console.WriteLine($"{sections.Count + 2 + gardens.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
