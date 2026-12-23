@@ -767,19 +767,19 @@ public class MiniThemeAuditTests
     }
 
     [Fact]
-    public void A_stage_with_a_ceiling_and_nothing_under_it()
+    public void A_platform_with_a_ceiling_and_nothing_under_it()
     {
         var ledger = themes.Dragon.Ledger.Placement.Position;
-        var stage = new Static(themes.ThemeId("Hunters", "stat:Stage"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_Stage", Model = new Model { File = "BSC\\Showroom\\Stage.nif" } };
-        themes.Main.Statics.Add(stage);
-        themes.Place(themes.Showroom, themes.ThemeId("Hunters", "stage"), stage.FormKey, new(ledger.X, ledger.Y, 0)).EnableParent = PluginBuilder.Follow(themes.Hunters.Set.FormKey);
+        var platform = new Static(themes.ThemeId("Hunters", "stat:Platform"), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Static_Platform", Model = new Model { File = StandChecks.DaisModel } };
+        themes.Main.Statics.Add(platform);
+        themes.Place(themes.Showroom, themes.ThemeId("Hunters", "platform"), platform.FormKey, new(ledger.X, ledger.Y, 0)).EnableParent = PluginBuilder.Follow(themes.Hunters.Set.FormKey);
         themes.BonesCast.ObjectBounds = PluginBuilder.Bounds(-5, -5, -10, 5, 5, 0);
         void Hang(float height) { foreach (var piece in themes.Dragon.Pile.Concat(themes.Dragon.Glass)) piece.Placement.Position = new(piece.Placement.Position.X, piece.Placement.Position.Y, height); }
 
         Hang(PileMaker.EyeLevel + 9);
         Assert.DoesNotContain(themes.Problems(), p => p.Contains("looks empty"));
         Hang(PileMaker.EyeLevel + 11);
-        Finds("the stage of Hunters.Dragon looks empty: all of its glass hangs more than 150 above it");
+        Finds("the platform of Hunters.Dragon looks empty: all of its glass hangs more than 150 above it");
     }
 
     [Fact]
