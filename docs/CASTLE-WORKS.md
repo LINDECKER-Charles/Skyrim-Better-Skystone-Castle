@@ -218,8 +218,8 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   whether the pieces are all there when the picture comes back (it waits half a second, plus a hundredth per change, three seconds at most);
   what a save keeps of the black screen, which is taken off at each load in any case. The scripts were run outside the game, on a small machine of our
   own that lets them interrupt each other at random and loads games in the middle: the screen always came back and the castle always ended as owned.
-- Light comes from swapping the castle's own lights for others at the same place, never from new ones: the lighting template and the
-  imagespace of a cell cannot change, so the Dwemer theme keeps the orange flames of the piers.
+- Light comes mostly from swapping the castle's own lights for others at the same place. A theme adds eight at most in a cell. The fog of a
+  room changes with the theme, its lighting template too with powerofthree's Papyrus Extender; its imagespace cannot.
 - The ten kinds of decoration of the version of 2026-12-21 are retired. A save that owned some keeps none of them, and the gold is not given
   back. None of the saves read on 2026-12-22 owned any.
 - **Existing save**: every section locks the first time the save is loaded with this version, the merchants and the people of the castle leave, and the

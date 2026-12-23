@@ -277,7 +277,7 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
 - About 3,400 references of the castle and of our rooms, and about 2,000 walls that an earlier version let a theme hide, are overridden only to get an enable parent. A mod that moves them conflicts with ours.
 - Swapping a theme changes 100 to 300 markers. The controller keeps in the save what it applied last and only touches what changes, but
   the speed of those calls in the engine is not measured.
-- Lights only swap the castle's own for others at the same place, and the imagespace of a cell stays.
+- Lights mostly swap the castle's own for others at the same place, eight new ones at most in a cell, and the imagespace of a cell stays.
 - The themes do not rewrite the navigation meshes of the castle: a piece that stands in the way brings a box of layer `L_NAVCUT` that people walk
   around, and keeps 160 units from doors, beds, workbenches and posts. In the rooms of this mod, the meshes are written again around every theme.
 - What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
