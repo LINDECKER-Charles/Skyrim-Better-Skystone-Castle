@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "GothicLikeStructures/GothicLikeStructures.glb", "skin": "GothicBrick", "skins": {"WallTrim": "GothicDressed"}, "scale": 85.3333, "at": [0.0, 0.0, 0.0], "triangles": 316, "only": ["Ceiling_Vaulted_Hall_C"], "without": ["Ceiling_Vaulted_Hall_C-colonly"], "fallback": "dlc01/dungeons/castle/lghalls/caschaparchfree01"}
-  ],
-  "collision": [[-256, -256, 152, 256, 256, 164]],
-  "material": "Stone"
-}

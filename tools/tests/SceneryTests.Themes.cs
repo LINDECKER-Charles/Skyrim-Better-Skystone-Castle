@@ -68,7 +68,10 @@ public class SceneryThemeTests
         room.Controller();
         var reader = room.Reader();
         Assert.Equal(2, Judge().Count(p => p.Contains("floats")));
-        Assert.Contains("(100, 0, 50)", Assert.Single(Judge(reader.IsThemePiece)));
+        Assert.Equal(2, Judge().Count(p => p.Contains("touches nothing")));
+        var themed = Judge(reader.IsThemePiece);
+        Assert.Equal(2, themed.Count); // It floats, and touches nothing.
+        Assert.All(themed, p => Assert.Contains("(100, 0, 50)", p));
     }
 
     [Fact]

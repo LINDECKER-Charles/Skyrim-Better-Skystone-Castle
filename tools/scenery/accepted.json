@@ -1,0 +1,4 @@
+[
+  { "rule": "stretch", "pieces": ["MageStatue"], "cell": "00SkystoneArmory", "upTo": 3.2, "why": "A statuette in weathered bronze: the grain is fine at its size, nothing to read on it" },
+  { "rule": "skin", "pieces": ["BSC_PlainTemplate"], "cell": "BSC_CollectionHall", "upTo": 1, "why": "Behind the walls of the hall: scripts copy its shader, nobody sees it" }
+]

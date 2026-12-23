@@ -572,25 +572,6 @@
       { "path": "textures/gothic_statue_nor_gl_2k.jpg", "sha256": "e9f75e0ad1c472b439a4cd66f64b3a1d917c01c718fe1ac8ccb24bf839bac41a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_statue/gothic_statue_nor_gl_2k.jpg" }
     ]
   },
-  "GothicLikeStructures": {
-    "title": "Gothic-Like Structures",
-    "author": "loafbrr",
-    "licence": "CC0-1.0",
-    "page": "https://loafbrr.itch.io/gothic-like-structures",
-    "credit": "Gothic-Like Structures by loafbrr (CC0)",
-    "manual": "the site gives no direct link",
-    "files": [
-      { "path": "GothicLikeStructures.glb", "sha256": "e0a6cfd7ac660c2398c09c47918ed737aa8cdc8e80d8d6cb0f46b0ad16a92822" },
-      { "path": "textures/FloorBricks_B/Floor_Brick_B_Ambient Occlusion_1K.png", "sha256": "7f9f57e05b2d216706c59c0a3289cd168412dfc182bfc6cbe3ee2778421baad3" },
-      { "path": "textures/FloorBricks_B/Floor_Brick_B_Diffuse_1K.png", "sha256": "7389709ec91823ef1bead17a646f7acc34a108e463119c38e4ba1a2ab4de9e15" },
-      { "path": "textures/FloorBricks_B/Floor_Brick_B_Normal_1K.png", "sha256": "4284d495be0d2adfdb93e8004fa0c7773d87367991e2c55c2a0bd7c2f8e62fd0" },
-      { "path": "textures/FloorBricks_B/Floor_Brick_B_Roughness_1K.png", "sha256": "0ce3b5c97f01af8b9a5cecc2f296053828a4dd45a6d9d691c9c437b914ac4585" },
-      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Ambient Occlusion_1K.png", "sha256": "43d536b32593a7236524e9487ebff00bd7e99f98c0dc496766bf442828f835eb" },
-      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Diffuse_1K.png", "sha256": "9637e80fc77b05745faab16dee899932456bab3ad94e4846bb251525f01cbaea" },
-      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png", "sha256": "b215851a3c5f518fc895c2d13e1519640823a8dac72948f8b76ef9307eb0a147" },
-      { "path": "textures/Wall_Brick_A/Wall_Brick_A_Roughness_1K.png", "sha256": "0bde2419eaf44aca9f34209c21cd864093d055893a61f4e92784aa9bd5eee500" }
-    ]
-  },
   "horse_statue_01": {
     "title": "Horse Statue 01",
     "author": "Rico Cilliers",

@@ -115,11 +115,11 @@ sealed class BackCheck
             int places = same.Count(s => s.Part >= least);
             if (places < Math.Min(LeastPlaces, eyes.Count)) continue;
             string from = $"from {FlickerCheck.Place(worst.Eye)}, towards {FlickerCheck.Place(worst.At)}, over {worst.Part:0} square degrees; from {places} of {eyes.Count} places";
-            if (same.Key < 0) yield return new("void", $"nothing stands there, {from}", room.Any(w => w.Piece.IsOurs), worst.Part);
+            if (same.Key < 0) yield return new("void", $"nothing stands there, {from}", room.Any(w => w.Piece.IsOurs), worst.Part, worst.Part);
             else
             {
                 var worn = room[same.Key];
-                yield return new("back", $"{worn.Label} is seen from behind, where it has no face, {from}", worn.Piece.IsOurs || GameFiles.IsOurs(worn.Piece.Model), worst.Part);
+                yield return new("back", $"{worn.Label} is seen from behind, where it has no face, {from}", worn.Piece.IsOurs || GameFiles.IsOurs(worn.Piece.Model), worst.Part, worst.Part, worn.Piece);
             }
         }
     }

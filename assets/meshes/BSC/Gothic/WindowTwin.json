@@ -1,7 +1,0 @@
-{
-  "imports": [
-    {"model": "GothicLikeStructures/GothicLikeStructures.glb", "skin": "GothicBrick", "skins": {"StainedGlass": "LeadedAmber", "WallTrim": "GothicDressed"}, "scale": 85.3333, "at": [0.0, 0.0, 0.0], "triangles": 3238, "only": ["Wall_Window_K_A"], "without": ["Wall_Window_K_A-colonly"], "fallback": "dlc01/dungeons/castle/platforms/casplatfree01"}
-  ],
-  "collision": [[-256, -11, 0, 256, 11, 512]],
-  "material": "Stone"
-}

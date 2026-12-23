@@ -214,4 +214,34 @@ public class DefectCheckTests
 
     [Fact]
     public void A_board_is_measured_in_the_room() => Assert.Equal(1 / 400f, TextureScale.Of(Stands(Board(repeat: 200), Vector3.Zero, scale: 2).Corners, Board(repeat: 200).TextureAt).Value.Repeats, 1e-5f);
+
+    [Fact]
+    public void An_accepted_defect_is_refused_again_once_it_grows_or_meets_another_piece()
+    {
+        var worn = Stands(Board(), Vector3.Zero);
+        var other = worn with { Piece = worn.Piece with { Name = "Rug" } };
+        static Defect Of(float measure, params Worn[] on) => new("flicker", "", true, measure, measure, [.. on.Select(w => w.Piece)]);
+        var accepted = new Accepted([new("flicker", ["Board"], 200, "Behind the bed", "Room")]);
+        Assert.NotNull(accepted.For("Room", Of(200, worn, worn)));
+        Assert.Null(accepted.For("Room", Of(201, worn, worn)));
+        Assert.Null(accepted.For("Room", Of(200, worn, other)));
+        Assert.Null(accepted.For("Hall", Of(200, worn, worn)));
+        Assert.Null(accepted.For("Room", Of(200) with { Rule = "void" }));
+    }
+
+    [Fact]
+    public void An_accepted_defect_says_why()
+    {
+        string file = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(file, """[{ "rule": "stretch", "pieces": ["Board"], "upTo": 2 }]""");
+            Assert.Throws<InvalidOperationException>(() => Accepted.Load(file));
+        }
+        finally { File.Delete(file); }
+    }
+
+    [Fact]
+    public void Every_accepted_defect_of_the_castle_can_be_read() =>
+        Assert.Empty(Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json")).Unused.GroupBy(l => (l.Rule, l.Cell, string.Join(',', l.Pieces))).Where(g => g.Count() > 1));
 }

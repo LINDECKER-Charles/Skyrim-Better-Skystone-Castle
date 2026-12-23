@@ -61,6 +61,16 @@ sealed class PlacementCheck
         return asked.AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
     }
 
+    /// <summary>The pieces that touch nothing, among ours: see <see cref="ContactCheck"/>.</summary>
+    /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
+    /// <param name="accepted">Places where a piece may be held by nothing.</param>
+    /// <param name="isFixed">What holds the others: the castle, and the walls of a room of ours.</param>
+    public IReadOnlyList<Defect> Contacts(ISet<string> known, IReadOnlySet<Vector3> accepted, Func<Piece, bool> judged, Func<Piece, bool> isFixed)
+    {
+        var asked = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].IsOurs && !isFixed(pieces[i]) && judged(pieces[i]) && known.Add(pieces[i].Id) && !accepted.Contains(pieces[i].Position)).ToList();
+        return new ContactCheck(pieces, reviews, space, hidden, isFixed).Find(asked).ToList();
+    }
+
     /// <summary>Where the castle itself hangs something that this check would refuse: what takes its place there is no worse.</summary>
     public IReadOnlySet<Vector3> Accepted(IEnumerable<Vector3> places)
     {
@@ -212,7 +222,8 @@ sealed class PlacementCheck
     static List<Vector3> Spread(List<Vector3> points, int most = Samples) =>
         points.Count <= most ? points : Enumerable.Range(0, most).Select(i => points[(int)((long)i * points.Count / most)]).ToList();
 
-    static string Name(Vector3 way)
+    /// <summary>Where a direction of the room points, for people.</summary>
+    public static string Name(Vector3 way)
     {
         var size = Vector3.Abs(way);
         if (size.Z > size.X && size.Z > size.Y) return way.Z > 0 ? "the ceiling" : "the floor";
