@@ -420,6 +420,9 @@ sealed class PileMaker
         };
     }
 
+    /// <summary>A bit of room often brings its own strip of floor: this much over the top of the platform, or both would show in one plane.</summary>
+    public const float OverDais = 1;
+
     /// <summary>A bit of room has walls: a floor alone would only be a slab.</summary>
     const float Walled = 64;
 
@@ -487,7 +490,7 @@ sealed class PileMaker
         // A pillar stands at the edge, and leaves the wall between the two free.
         if (slot.Hold == Hold.Pillar) middle.X = middle.X > 0 ? slot.High.X - (high.X - low.X) / 2 : slot.Low.X + (high.X - low.X) / 2;
         var at = new Vector3(middle.X - (low.X + high.X) / 2, middle.Y - (low.Y + high.Y) / 2, slot.Low.Z - low.Z);
-        if (slot.Hold == Hold.Room) at.Y = slot.High.Y - 0.4f - high.Y;
+        if (slot.Hold == Hold.Room) at = at with { Y = slot.High.Y - 0.4f - high.Y, Z = at.Z + OverDais };
         if (slot.Hold is Hold.Wall or Hold.Upright)
         {
             at.Z = middle.Z - (low.Z + high.Z) / 2;
@@ -503,8 +506,8 @@ sealed class PileMaker
         if (taken.Any(t => !(isFlat || t.Hold is Hold.Rug or Hold.Room) && Meets((from, to), (t.Low, t.High), Apart))) return false;
         // Nor one rug on another: they are too thin for their boxes to tell.
         if (isFlat && taken.Any(t => t.Hold == slot.Hold && Meets((from, to), (t.Low with { Z = from.Z }, t.High with { Z = to.Z }), Apart))) return false;
-        // Two things on a wall are never one before the other.
-        if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), Apart))) return false;
+        // Two things on a wall are never one before the other, and a cloth is thinner than what two boxes may share.
+        if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y + Apart }, t.High with { Y = to.Y - Apart }), Apart))) return false;
         // It hangs on a wall, or on a post, and not on what stands before the wall.
         if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar or Hold.Room && !Bears(pieces[i].Model, t.Hold)).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
         if (!isFlat && taken.Any(t => t.Hold is not (Hold.Rug or Hold.Room) && (IsHidden((from, to), slot.Hold, (t.Low, t.High)) || IsHidden((t.Low, t.High), t.Hold, (from, to))))) return false;
@@ -562,7 +565,8 @@ sealed class PileMaker
             var sides = Quarters.Where(q => Down(q) != Vector3.UnitZ).DistinctBy(q => (Down(q), Round(Extent(mesh, q)))).OrderBy(q => MathF.Round(Extent(mesh, q).Z) * (Down(q) == -Vector3.UnitZ ? AsMade : 1)).ToList();
             return sides.Concat(sides.Select(q => Settled(mesh, q)));
         }
-        if (hold == Hold.Room) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Openness(mesh, q)).Take(1);
+        // A wall made with a single side is reviewed with its front: how open it is does not tell which side has a face.
+        if (hold == Hold.Room) return Quarters.Where(q => q.X == 0 && q.Y == 0 && (review.FrontAxis is not { } face || Shows(face, q, towards))).OrderByDescending(q => Openness(mesh, q)).Take(1);
         var front = review.FrontAxis;
         var held = Quarters.Where(q => (front is not { } f || Shows(f, q, towards)) && (review.UpAxis is not { } up || Shows(up, q, Vector3.UnitZ)));
         if (review.Mount == Mount.Flat && front is { } side) held = Quarters.Where(q => Shows(side, q, towards));

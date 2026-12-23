@@ -14,6 +14,8 @@ public class PileMakerTests
         Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Tusk = @"meshes\tusk.nif", Cloth = @"meshes\cloth.nif", Rack = @"meshes\rack.nif", Bay = @"meshes\bay.nif", Rail = @"meshes\rail.nif", Drape = @"meshes\drape.nif", Beam = @"meshes\beam.nif", Post = @"meshes\post.nif", Pipe = @"meshes\pipe.nif", Bowl = @"meshes\firepot.nif", Crystal = @"meshes\crystal.nif", Chain = @"meshes\chain.nif",
         Skull = @"meshes\skull.nif", Desk = @"meshes\desk.nif", Table = @"meshes\table.nif", EndTable = @"meshes\endtable.nif", Dais = @"meshes\dais.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
 
+    const string EastWall = @"meshes\eastwall.nif", WestWall = @"meshes\westwall.nif", Thin = @"meshes\thincloth.nif";
+
     static readonly Showroom Room = Showroom.Read();
 
     /// <summary>The furniture of the stands, then one model of each kind.</summary>
@@ -44,6 +46,7 @@ public class PileMakerTests
         (Crystal, Block(new(-131, -76, -19), new(115, 94, 112)), new(Mount.Stands)),
         (Flame, Block(new(-8, -8, 0), new(8, 8, 20)), new(Mount.Free)),
         (Floor, Block(new(-4000, -4000, -20), new(4000, 4000, 0)), new(Mount.Room)),
+        (Thin, Block(new(-16, -4, -144), new(16, 0, 112)), new(Mount.Wall, "-Y")), (EastWall, Block(new(128, -112, 0), new(160, 112, 332)), new(Mount.Room, "-X")), (WestWall, Block(new(128, -112, 0), new(160, 112, 332)), new(Mount.Room, "+X")),
     ];
 
     static readonly StandModels Models = MiniModels.Of(Known);
@@ -300,8 +303,9 @@ public class PileMakerTests
     [Fact]
     public void A_single_model_still_fills_its_stand()
     {
-        foreach (var (stand, model) in new[] { (10, Banner), (12, Statue), (16, Cup), (3, Statue) }) Assert.True(Fill(stand, Source(model)).Count >= 4, model);
-        Assert.True(Fill(5, Source(Lamp)).Count >= 3 && Fill(6, Source(Rug, lies: true)).Count >= 3);
+        foreach (var (stand, model) in new[] { (12, Statue), (16, Cup), (3, Statue) }) Assert.True(Fill(stand, Source(model)).Count >= 4, model);
+        // On a wall, one great cloth between two others: a fourth would hang before them.
+        Assert.True(Fill(10, Source(Banner)).Count >= 3 && Fill(5, Source(Lamp)).Count >= 3 && Fill(6, Source(Rug, lies: true)).Count >= 3);
     }
 
     [Fact]
@@ -379,6 +383,34 @@ public class PileMakerTests
         float Far(Vector3 side) => shell.Cast((low + high) / 2, Vector3.TransformNormal(side, turn)).Distance;
         Assert.True(float.IsInfinity(Far(-Vector3.UnitY)) && float.IsInfinity(Far(Vector3.UnitX)));
         Assert.True(Far(Vector3.UnitY) < 300 && Far(-Vector3.UnitX) < 300);
+    }
+
+    /// <summary>One cloth used to hang in small before the great one: thinner than the play between two boxes, it met nothing.</summary>
+    [Fact]
+    public void A_thin_cloth_never_hangs_before_another()
+    {
+        var hung = Fill(2, Source(Thin, 9), Source(Statue)).Where(p => p.Source.Model == Thin).Select(p => Solid.Bounds(PieceOf(p).Body)).ToList();
+        Assert.NotEmpty(hung);
+        Assert.DoesNotContain(hung, one => hung.Any(other => other != one && one.Low.X < other.High.X && other.Low.X < one.High.X && one.Low.Z < other.High.Z && other.Low.Z < one.High.Z));
+    }
+
+    /// <summary>Two walls of one shape that have a face on opposite sides.</summary>
+    [Theory, InlineData(EastWall, -1), InlineData(WestWall, 1)]
+    public void A_wall_with_a_single_side_shows_it(string model, int side)
+    {
+        var stand = Room.Stands[20];
+        var wall = Fill(21, Source(model))[0];
+        var visitor = Vector3.TransformNormal(-Vector3.UnitY, Piece.Rotation(0, 0, stand.Rotation.Z));
+        Assert.Equal(model, wall.Source.Model);
+        Assert.True(Vector3.Dot(Vector3.TransformNormal(side * Vector3.UnitX, Piece.Rotation(wall.Turn.X, wall.Turn.Y, wall.Turn.Z)), visitor) > 0.99f);
+    }
+
+    /// <summary>The floor of the piece and the top of the platform in one plane would flicker.</summary>
+    [Fact]
+    public void A_bit_of_room_stands_clear_of_the_top_of_its_platform()
+    {
+        var (made, dais) = (Fill(21, Source(Corner))[0], Around(Room.Stands[20]).Single(p => p.Model == Dais));
+        Assert.InRange(Solid.Bounds(PieceOf(made).Body).Low.Z - Solid.Bounds(dais.Body).High.Z, PileMaker.OverDais - 0.5f, PileMaker.OverDais + 0.5f);
     }
 
     [Fact]

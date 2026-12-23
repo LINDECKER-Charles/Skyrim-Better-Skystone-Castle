@@ -1,4 +1,6 @@
 {
+  "meshes\\dungeons\\dwemer\\clutter\\dwecluttercolmlarge01.nif": { "mount": "Stands" },
+  "meshes\\dungeons\\dwemer\\clutter\\dweclutterincensebrnr01.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachcrystall01.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachcrystall04.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachcrystall05.nif": { "mount": "Stands" },

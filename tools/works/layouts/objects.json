@@ -56,6 +56,7 @@
     {"key": "TorchDwemer", "id": "0F0146", "like": "0B9F27:Skyrim.esm", "color": [222, 167, 92], "fade": 1.5},
     {"key": "TorchCyanDwemer", "id": "0F0147", "like": "0B9F27:Skyrim.esm", "color": [210, 139, 87], "fade": 1.5},
     {"key": "TorchEmberDwemer", "id": "0F0148", "like": "0B9F27:Skyrim.esm", "color": [226, 140, 63], "fade": 1.6},
-    {"key": "CourtImperial", "id": "0F0149", "like": "0B9F27:Skyrim.esm", "color": [255, 206, 138], "fade": 2.6}
+    {"key": "CourtImperial", "id": "0F0149", "like": "0B9F27:Skyrim.esm", "color": [255, 206, 138], "fade": 2.6},
+    {"key": "LampImperial", "id": "0F0170", "like": "0DA06D:Skyrim.esm", "color": [255, 224, 186], "fade": 1.9}
   ]
 }

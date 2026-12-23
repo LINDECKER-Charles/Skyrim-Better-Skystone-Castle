@@ -58,5 +58,18 @@
   "bsc\\imperial\\waterarch.nif": [-166, -166, 0, 166, 0, 436],
   "bsc\\imperial\\windowtall.nif": [-122, -26, -6, 122, 0, 442],
   "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif": [-512, -512, -29, 512, 512, 29],
-  "landscape\\plants\\blackreachfern02.nif": [-135, -160, -23, 154, 175, 51]
+  "furniture\\noble\\noblebench03.nif": [-53, -38, 0, 53, 16, 110],
+  "furniture\\noble\\noblebench04.nif": [-78, -18, 0, 78, 18, 64],
+  "furniture\\noble\\noblechair02.nif": [-30, -33, 0, 30, 27, 75],
+  "landscape\\plants\\blackreachfern02.nif": [-135, -160, -23, 154, 175, 51],
+  "lazz\\booksets\\bookset02.nif": [-34, -8, 15, 34, 14, 41],
+  "lazz\\booksets\\bookset03.nif": [-35, -9, 15, 35, 15, 43],
+  "lazz\\snowelf\\planters\\seplanter03lavender.nif": [-44, -88, 0, 44, 88, 149],
+  "plants\\florahangingmoss01.nif": [-58, -45, -94, 55, 56, 94],
+  "plants\\florahangingmoss02.nif": [-48, -23, -92, 48, 24, 92],
+  "plants\\florahangingmoss03.nif": [-26, -12, -57, 26, 12, 57],
+  "plants\\floralavender01.nif": [-90, -65, -6, 58, 85, 102],
+  "plants\\hangingelvesear01.nif": [-14, -6, -58, 14, 17, 16],
+  "plants\\hangingfrostmirriam01.nif": [-21, -21, -49, 21, 15, 9],
+  "plants\\hanginggarlicbraid01.nif": [-7, -8, -47, 8, 9, 1]
 }
