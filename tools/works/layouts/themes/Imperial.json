@@ -88,7 +88,7 @@
         {"key": "s2", "base": "0C65BF:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "057034:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "s4", "base": "0CE026:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "0C8CFC:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s5", "base": "05D6E5:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -110,8 +110,8 @@
         {"key": "s1", "base": "0BF9D5:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "s2", "base": "104FEE:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "0C9F4E:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "s4", "base": "0C8CFC:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "0CE026:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s4", "base": "0CE026:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "s5", "base": "0C9F51:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -219,7 +219,8 @@
         {"key": "s1", "base": "0C5698:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "s2", "base": "0C65BF:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "057034:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "s4", "base": "0CE026:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "s4", "base": "0CE026:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "s5", "base": "05D6E5:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -360,7 +361,7 @@
       "price": 2000,
       "text": "Cream candlelight in every wing. The red, blue and green lamps go out.",
       "relight": [
-        {"refs": ["360CEC:SkystoneCastle.esp", "360CED:SkystoneCastle.esp", "360CF3:SkystoneCastle.esp", "360CF4:SkystoneCastle.esp", "360CF5:SkystoneCastle.esp", "360D00:SkystoneCastle.esp", "360D06:SkystoneCastle.esp", "365E26:SkystoneCastle.esp", "365E27:SkystoneCastle.esp", "365E28:SkystoneCastle.esp", "365E29:SkystoneCastle.esp", "365E2A:SkystoneCastle.esp", "365E2B:SkystoneCastle.esp", "365E2C:SkystoneCastle.esp", "365E2D:SkystoneCastle.esp", "365E72:SkystoneCastle.esp", "365E73:SkystoneCastle.esp", "365E74:SkystoneCastle.esp", "365E78:SkystoneCastle.esp", "365E79:SkystoneCastle.esp", "365E7F:SkystoneCastle.esp", "365EFE:SkystoneCastle.esp", "481CE7:SkystoneCastle.esp", "4D7E70:SkystoneCastle.esp", "4F6490:SkystoneCastle.esp", "5DFDC5:SkystoneCastle.esp", "5DFDC7:SkystoneCastle.esp", "854CE1:SkystoneCastle.esp", "854CE7:SkystoneCastle.esp", "8D3A10:SkystoneCastle.esp", "9064C8:SkystoneCastle.esp", "AC4CCF:SkystoneCastle.esp", "AC4D39:SkystoneCastle.esp", "B251A2:SkystoneCastle.esp", "B253D4:SkystoneCastle.esp", "B25417:SkystoneCastle.esp", "B254A5:SkystoneCastle.esp", "B25585:SkystoneCastle.esp", "B256F2:SkystoneCastle.esp", "B257FD:SkystoneCastle.esp", "B2588D:SkystoneCastle.esp", "B258F0:SkystoneCastle.esp", "B25958:SkystoneCastle.esp", "B953F4:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 24},
+        {"refs": ["360CEC:SkystoneCastle.esp", "360CED:SkystoneCastle.esp", "360CF3:SkystoneCastle.esp", "360CF4:SkystoneCastle.esp", "360CF5:SkystoneCastle.esp", "360D00:SkystoneCastle.esp", "360D06:SkystoneCastle.esp", "365E26:SkystoneCastle.esp", "365E27:SkystoneCastle.esp", "365E28:SkystoneCastle.esp", "365E29:SkystoneCastle.esp", "365E2A:SkystoneCastle.esp", "365E2B:SkystoneCastle.esp", "365E2C:SkystoneCastle.esp", "365E2D:SkystoneCastle.esp", "365E72:SkystoneCastle.esp", "365E73:SkystoneCastle.esp", "365E74:SkystoneCastle.esp", "365E78:SkystoneCastle.esp", "365E79:SkystoneCastle.esp", "365E7F:SkystoneCastle.esp", "365EFE:SkystoneCastle.esp", "481CE7:SkystoneCastle.esp", "4D7E70:SkystoneCastle.esp", "5DFDC5:SkystoneCastle.esp", "5DFDC7:SkystoneCastle.esp", "854CE1:SkystoneCastle.esp", "854CE7:SkystoneCastle.esp", "8D3A10:SkystoneCastle.esp", "9064C8:SkystoneCastle.esp", "AC4CCF:SkystoneCastle.esp", "AC4D39:SkystoneCastle.esp", "B251A2:SkystoneCastle.esp", "B253D4:SkystoneCastle.esp", "B25417:SkystoneCastle.esp", "B254A5:SkystoneCastle.esp", "B25585:SkystoneCastle.esp", "B256F2:SkystoneCastle.esp", "B257FD:SkystoneCastle.esp", "B2588D:SkystoneCastle.esp", "B258F0:SkystoneCastle.esp", "B25958:SkystoneCastle.esp", "B953F4:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 24},
         {"refs": ["360CEE:SkystoneCastle.esp", "360CFC:SkystoneCastle.esp", "360CFD:SkystoneCastle.esp", "360CFE:SkystoneCastle.esp", "360CFF:SkystoneCastle.esp", "365E25:SkystoneCastle.esp", "365E37:SkystoneCastle.esp", "365EFD:SkystoneCastle.esp", "365EFF:SkystoneCastle.esp", "3701C1:SkystoneCastle.esp", "3701C2:SkystoneCastle.esp", "4D7E71:SkystoneCastle.esp", "66DE29:SkystoneCastle.esp", "66DE2C:SkystoneCastle.esp", "687438:SkystoneCastle.esp", "687444:SkystoneCastle.esp", "687445:SkystoneCastle.esp", "687448:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 64},
         {"refs": ["360CE5:SkystoneCastle.esp", "360CE7:SkystoneCastle.esp", "4DCF74:SkystoneCastle.esp", "4DCF75:SkystoneCastle.esp", "5DFDC4:SkystoneCastle.esp", "5DFDC6:SkystoneCastle.esp", "B2599C:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 104},
         {"refs": ["365E17:SkystoneCastle.esp", "365E20:SkystoneCastle.esp", "365E21:SkystoneCastle.esp", "365E22:SkystoneCastle.esp", "365E23:SkystoneCastle.esp", "365E32:SkystoneCastle.esp", "5DFDC0:SkystoneCastle.esp", "5DFDC1:SkystoneCastle.esp", "5DFDC2:SkystoneCastle.esp", "5EA040:SkystoneCastle.esp", "5EA041:SkystoneCastle.esp", "5EA042:SkystoneCastle.esp"], "to": "03611F:Skyrim.esm", "radius": 144},
@@ -371,14 +372,13 @@
         {"refs": ["365E7B:SkystoneCastle.esp", "365E7D:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -102},
         {"refs": ["3701B6:SkystoneCastle.esp", "9B2A87:SkystoneCastle.esp", "9B7BFB:SkystoneCastle.esp", "9B7BFC:SkystoneCastle.esp", "9B7BFD:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -66},
         {"refs": ["4F6498:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -62},
+        {"refs": ["4F6490:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -53},
         {"refs": ["3701AA:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -47},
         {"refs": ["365E1A:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -18},
         {"refs": ["365E7E:SkystoneCastle.esp", "ACEF7A:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": -1},
         {"refs": ["94D333:SkystoneCastle.esp", "94D334:SkystoneCastle.esp", "94D335:SkystoneCastle.esp", "94D336:SkystoneCastle.esp", "94D337:SkystoneCastle.esp", "94D338:SkystoneCastle.esp", "95C696:SkystoneCastle.esp", "95C697:SkystoneCastle.esp", "95C698:SkystoneCastle.esp", "95C699:SkystoneCastle.esp", "95C69A:SkystoneCastle.esp", "95C69B:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": 84},
         {"refs": ["365E18:SkystoneCastle.esp", "365E19:SkystoneCastle.esp", "999519:SkystoneCastle.esp", "99951A:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": 124},
-        {"refs": ["9A3738:SkystoneCastle.esp", "9A3739:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": 219},
-        {"base": "03611F:Skyrim.esm", "zones": "CollectionHall", "to": "same", "radius": 0},
-        {"base": "035F62:Skyrim.esm", "zones": "CollectionHall", "to": "same", "radius": 0}
+        {"refs": ["9A3738:SkystoneCastle.esp", "9A3739:SkystoneCastle.esp"], "to": "0CE016:Skyrim.esm", "radius": 219}
       ],
       "hides": ["34C84F:SkystoneCastle.esp", "365E34:SkystoneCastle.esp", "AC4CB5:SkystoneCastle.esp", "365E15:SkystoneCastle.esp", "365E2F:SkystoneCastle.esp", "80DA43:SkystoneCastle.esp", "80DABD:SkystoneCastle.esp", "25D4F1:SkystoneCastle.esp", "2C81E3:SkystoneCastle.esp", "2C81E4:SkystoneCastle.esp", "2C81E5:SkystoneCastle.esp", "3197C1:SkystoneCastle.esp", "3197CD:SkystoneCastle.esp", "3197CE:SkystoneCastle.esp", "3197FA:SkystoneCastle.esp", "365E77:SkystoneCastle.esp", "3896E3:SkystoneCastle.esp", "AC4D0E:SkystoneCastle.esp", "AC4D2A:SkystoneCastle.esp", "AC4D54:SkystoneCastle.esp", "64F6F9:SkystoneCastle.esp", "66DE2F:SkystoneCastle.esp", "687449:SkystoneCastle.esp", "365F2A:SkystoneCastle.esp", "365F2B:SkystoneCastle.esp", "53D622:SkystoneCastle.esp", "53D623:SkystoneCastle.esp", "53D62D:SkystoneCastle.esp", "5899F9:SkystoneCastle.esp", "5DAC91:SkystoneCastle.esp", "5DAC92:SkystoneCastle.esp", "01004B:BetterSkystoneCastle.esp", "010097:BetterSkystoneCastle.esp", "010098:BetterSkystoneCastle.esp", "01029D:BetterSkystoneCastle.esp", "B2FD41:SkystoneCastle.esp", "B2FD44:SkystoneCastle.esp", "398AB8:SkystoneCastle.esp", "365E58:SkystoneCastle.esp", "747FC6:SkystoneCastle.esp", "747FC9:SkystoneCastle.esp", "A31BF1:SkystoneCastle.esp", "A31BF2:SkystoneCastle.esp", "4FB5A1:SkystoneCastle.esp", "365E76:SkystoneCastle.esp", "523DC2:SkystoneCastle.esp", "365F29:SkystoneCastle.esp", "33D530:SkystoneCastle.esp"],
       "pieces": [
@@ -414,7 +414,7 @@
         {"key": "talosLWindow1", "cell": "00SkystoneUnderkeep", "base": "0C65CA:Skyrim.esm", "at": [400, 7935, 120], "turn": [0, 0, 0], "scale": 1, "radius": 260},
         {"key": "talosLWindow2", "cell": "00SkystoneUnderkeep", "base": "0C65CA:Skyrim.esm", "at": [400, 8762, 120], "turn": [0, 0, 0], "scale": 1, "radius": 260},
         {"key": "talosLPale1", "cell": "00SkystoneUnderkeep", "base": "0A56AE:Skyrim.esm", "at": [-1700, 8349, 40], "turn": [0, 0, 0], "scale": 1, "radius": 520},
-        {"key": "warroomLLamp1", "cell": "00SkystoneUnderkeep", "base": "0CE016:Skyrim.esm", "at": [1240, 8353, 170], "turn": [0, 0, 0], "scale": 1, "radius": 44},
+        {"key": "warroomLLamp1", "cell": "00SkystoneUnderkeep", "base": "0CE016:Skyrim.esm", "at": [1240, 8353, 170], "turn": [0, 0, 0], "scale": 1, "radius": 170},
         {"key": "warroomLLamp2", "cell": "00SkystoneUnderkeep", "base": "0CE016:Skyrim.esm", "at": [1690, 8347, 150], "turn": [0, 0, 0], "scale": 1, "radius": 100},
         {"key": "loungeLLamp1", "cell": "00SkystoneUnderkeep", "base": "0CE016:Skyrim.esm", "at": [1300, 9180, 150], "turn": [0, 0, 0], "scale": 1, "radius": 50},
         {"key": "loungeLFire1", "cell": "00SkystoneUnderkeep", "base": "075C32:Skyrim.esm", "at": [1740, 9481, 60], "turn": [0, 0, 0], "scale": 1, "radius": 90},
@@ -546,10 +546,11 @@
       "castle": ["Paintings@*"],
       "sample": [
         {"key": "s1", "base": "clutter\\common\\lute01.nif", "at": [0, 0, 0]},
-        {"key": "s2", "base": "clutter\\common\\drum01.nif", "at": [100, 0, 0]},
+        {"key": "s2", "base": "05D6E5:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "clutter\\common\\flute01.nif", "at": [200, 0, 0]},
-        {"key": "s4", "base": "104FEE:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "0C4D58:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s4", "base": "clutter\\common\\drum01.nif", "at": [300, 0, 0]},
+        {"key": "s5", "base": "104FEE:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "s6", "base": "0C4D58:Skyrim.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -566,9 +567,9 @@
         {"key": "talosTempleCol6", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-912, 9048.5, -377], "turn": [0, 0, 180], "scale": 1},
         {"key": "talosTempleCol7", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-624, 9048.5, -377], "turn": [0, 0, 180], "scale": 1},
         {"key": "talosTempleCol8", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-336, 9048.5, -377], "turn": [0, 0, 180], "scale": 1},
-        {"key": "talosTempleArch1", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-1056, 8649, -377], "turn": [0, 0, 270], "scale": 1},
-        {"key": "talosTempleArch2", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-768, 8649, -377], "turn": [0, 0, 270], "scale": 1},
-        {"key": "talosTempleArch3", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-480, 8649, -377], "turn": [0, 0, 270], "scale": 1},
+        {"key": "talosTempleArch1", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-1056, 8641.3, -377], "turn": [0, 0, 270], "scale": 1.06},
+        {"key": "talosTempleArch2", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-768, 8641.3, -377], "turn": [0, 0, 270], "scale": 1.06},
+        {"key": "talosTempleArch3", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-480, 8641.3, -377], "turn": [0, 0, 270], "scale": 1.06},
         {"key": "talosBannerTall1", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-1200, 8728, -173.4], "turn": [0, 0, 0], "scale": 0.85},
         {"key": "talosBannerTall2", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-912, 8728, -173.4], "turn": [0, 0, 0], "scale": 0.85},
         {"key": "talosBannerTall3", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-624, 8728, -173.4], "turn": [0, 0, 0], "scale": 0.85},
@@ -581,9 +582,9 @@
         {"key": "talosTempleCol14", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-912, 7650.5, -377], "turn": [0, 0, 0], "scale": 1},
         {"key": "talosTempleCol15", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-624, 7650.5, -377], "turn": [0, 0, 0], "scale": 1},
         {"key": "talosTempleCol16", "cell": "00SkystoneUnderkeep", "base": "072001:Skyrim.esm", "at": [-336, 7650.5, -377], "turn": [0, 0, 0], "scale": 1},
-        {"key": "talosTempleArch4", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-1056, 8050, -377], "turn": [0, 0, 90], "scale": 1},
-        {"key": "talosTempleArch5", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-768, 8050, -377], "turn": [0, 0, 90], "scale": 1},
-        {"key": "talosTempleArch6", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-480, 8050, -377], "turn": [0, 0, 90], "scale": 1},
+        {"key": "talosTempleArch4", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-1056, 8057.7, -377], "turn": [0, 0, 90], "scale": 1.06},
+        {"key": "talosTempleArch5", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-768, 8057.7, -377], "turn": [0, 0, 90], "scale": 1.06},
+        {"key": "talosTempleArch6", "cell": "00SkystoneUnderkeep", "base": "072003:Skyrim.esm", "at": [-480, 8057.7, -377], "turn": [0, 0, 90], "scale": 1.06},
         {"key": "talosBannerTall5", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-1200, 7971, -173.4], "turn": [0, 0, 180], "scale": 0.85},
         {"key": "talosBannerTall6", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-912, 7971, -173.4], "turn": [0, 0, 180], "scale": 0.85},
         {"key": "talosBannerTall7", "cell": "00SkystoneUnderkeep", "base": "0C5698:Skyrim.esm", "at": [-624, 7971, -173.4], "turn": [0, 0, 180], "scale": 0.85},
@@ -683,10 +684,10 @@
       ],
       "sample": [
         {"key": "s1", "base": "0C8CFC:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "s2", "base": "09DAA4:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "s3", "base": "plants\\floralavender01.nif", "at": [200, 0, 0]},
+        {"key": "s2", "base": "0C8CFF:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "s3", "base": "0C9F51:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "s4", "base": "0C9F4E:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "0C8CFF:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s5", "base": "plants\\floralavender01.nif", "at": [400, 0, 0]}
       ]
     },
     {
@@ -931,9 +932,12 @@
       "castle": ["Plants@*", "Pottery@*"],
       "except": ["CollectionHall"],
       "sample": [
-        {"key": "s1", "base": "0C8CFC:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "s2", "base": "plants\\floralavender01.nif", "at": [100, 0, 0]},
-        {"key": "s3", "base": "0C9F4E:Skyrim.esm", "at": [200, 0, 0]}
+        {"key": "s1", "base": "plants\\floralavender01.nif", "at": [0, 0, 0]},
+        {"key": "s2", "base": "0C9F4E:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "s3", "base": "clutter\\glazed02potteryjug01.nif", "at": [200, 0, 0]},
+        {"key": "s4", "base": "0CBF3C:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "s5", "base": "clutter\\basket01.nif", "at": [400, 0, 0]},
+        {"key": "s6", "base": "0C8CFC:Skyrim.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -1596,10 +1600,11 @@
       ],
       "sample": [
         {"key": "s1", "base": "06D75B:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "s2", "base": "06ABDF:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "s2", "base": "0CE026:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "05D6E5:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "s4", "base": "104FEE:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "s5", "base": "0C4D58:Skyrim.esm", "at": [400, 0, 0]}
+        {"key": "s5", "base": "0C4D58:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "s6", "base": "0C9F51:Skyrim.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -1823,9 +1828,9 @@
         {"key": "dormFloorBand20", "cell": "00SkystoneUnderkeep", "base": "05EF8F:Skyrim.esm", "at": [1440.5, 7694.1, -8.3], "turn": [0, 0, 0], "scale": 0.9648},
         {"key": "dormFloorBand21", "cell": "00SkystoneUnderkeep", "base": "05EF8F:Skyrim.esm", "at": [1687.5, 7694.1, -8.3], "turn": [0, 0, 0], "scale": 0.9648},
         {"key": "dormFloorBand22", "cell": "00SkystoneUnderkeep", "base": "05EF8F:Skyrim.esm", "at": [1934.5, 7694.1, -8.3], "turn": [0, 0, 0], "scale": 0.9648},
-        {"key": "warroomDArch1", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8111.1, -11.5], "turn": [0, 0, 0], "scale": 0.945},
-        {"key": "warroomDArch2", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8353, -11.5], "turn": [0, 0, 0], "scale": 0.945},
-        {"key": "warroomDArch3", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8594.9, -11.5], "turn": [0, 0, 0], "scale": 0.945},
+        {"key": "warroomDArch1", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8111.1, 1], "turn": [0, 0, 0], "scale": 0.945},
+        {"key": "warroomDArch2", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8353, 1], "turn": [0, 0, 0], "scale": 0.945},
+        {"key": "warroomDArch3", "cell": "00SkystoneUnderkeep", "base": "074933:Skyrim.esm", "at": [791.9, 8594.9, 1], "turn": [0, 0, 0], "scale": 0.945},
         {"key": "warroomDHalf1", "cell": "00SkystoneUnderkeep", "base": "075B33:Skyrim.esm", "at": [928, 8232, -10], "turn": [0, 0, 0], "scale": 0.945},
         {"key": "warroomDHalf2", "cell": "00SkystoneUnderkeep", "base": "075B33:Skyrim.esm", "at": [928, 8232, -10], "turn": [0, 0, 180], "scale": 0.945},
         {"key": "warroomDHalf3", "cell": "00SkystoneUnderkeep", "base": "075B33:Skyrim.esm", "at": [928, 7994.1, -10], "turn": [0, 0, 270], "scale": 0.945},
@@ -1920,7 +1925,8 @@
         {"key": "s1", "base": "0C8CFC:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "s2", "base": "104FEE:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "0C9F51:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "s4", "base": "0C8CFF:Skyrim.esm", "at": [300, 0, 0]}
+        {"key": "s4", "base": "0C9F4E:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "s5", "base": "10C0E3:Skyrim.esm", "at": [400, 0, 0]}
       ]
     },
     {
@@ -2379,7 +2385,7 @@
       ],
       "sample": [
         {"key": "s1", "base": "06C90A:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "s2", "base": "0C8CFF:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "s2", "base": "0C8CFC:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "s3", "base": "104FEE:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "s4", "base": "0C9F51:Skyrim.esm", "at": [300, 0, 0]}
       ]

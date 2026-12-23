@@ -4,5 +4,8 @@
   { "rule": "stretch", "pieces": ["LA_SS_Planter04Mushrooms", "LA_SS_Planter04Deathbell"], "cell": "BSC_CraftingWing", "upTo": 5.7, "why": "Pots of Lazz at a quarter of their size: the stone reads as fine grain" },
   { "rule": "stretch", "pieces": ["BSC_BinSoulGems"], "cell": "BSC_CraftingWing", "upTo": 6.6, "why": "The game's own Dwemer chest: its fine border is made so" },
   { "rule": "stretch", "pieces": ["BSC_BinTools"], "cell": "BSC_CraftingWing", "upTo": 2.8, "why": "The game's own key holder: its wood grain is fine" },
-  { "rule": "stretch", "pieces": ["BSC_BinAmmo"], "cell": "BSC_CraftingWing", "upTo": 4.8, "why": "The game's own quiver: its leather is drawn that large" }
+  { "rule": "stretch", "pieces": ["BSC_BinAmmo"], "cell": "BSC_CraftingWing", "upTo": 4.8, "why": "The game's own quiver: its leather is drawn that large" },
+  { "rule": "flicker", "pieces": ["SMarketStall01"], "cell": "Tamriel", "upTo": 673, "why": "The underside of the game's own stall, whose feet stand in the ground: nobody sees it" },
+  { "rule": "flicker", "pieces": ["SMarketStall02"], "cell": "Tamriel", "upTo": 673, "why": "The underside of the game's own stall, whose feet stand in the ground: nobody sees it" },
+  { "rule": "stretch", "pieces": ["TreeVineMaple01"], "cell": "BSC_Showroom", "upTo": 3.9, "why": "A maple as a young shoot beside the planters of its stand: small leaves, drawn and looked at" }
 ]
