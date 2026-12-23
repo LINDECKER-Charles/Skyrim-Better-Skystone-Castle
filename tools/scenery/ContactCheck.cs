@@ -45,12 +45,15 @@ sealed class ContactCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space sp
         else
         {
             var (gap, name) = Nearest(index, Points(piece.Body, Fine));
-            yield return Of($"touches nothing: {Told(gap, name)}", gap);
+            if (gap > Room(piece)) yield return Of($"touches nothing: {Told(gap, name)}", gap);
         }
 
         Defect Of(string text, float measure) => new(Rule, $"{piece}: {text}", true, measure, measure, piece);
         static string Told(float gap, string name) => float.IsInfinity(gap) ? $"nothing within {Far:0} units" : $"{gap:0} units from {name}";
     }
+
+    /// What may be left around a piece: a banner that hangs from a post has more, once someone drew it and said so.
+    float Room(Piece piece) => reviews[piece.Model] is { Mount: Mount.Wall, Gap: > Review.UsualGap and var reviewed } ? reviewed : Near;
 
     /// Whether others may rest on it: not a flame, a box, nor what the state hides.
     bool Holds(int index) => !hidden.Contains(index) && !pieces[index].IsBox && pieces[index].Body.Count > 0 && reviews[pieces[index].Model] is not { Mount: Mount.Free };

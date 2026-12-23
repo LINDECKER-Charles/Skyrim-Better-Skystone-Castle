@@ -254,7 +254,7 @@ sealed class PileWriter
 
     IModelGetter ModelOf(FormKey key) => Record(key) is IModeledGetter { Model: { } model } record && record is not ILightGetter && !string.IsNullOrEmpty(model.File.GivenPath) ? model : null;
 
-    IMajorRecordGetter Record(FormKey key) => own.TryGetValue(key, out var record) ? record : plugin.Written.Statics.TryGetValue(key) ?? plugin.OfMasters(key);
+    IMajorRecordGetter Record(FormKey key) => own.TryGetValue(key, out var record) ? record : plugin.RecordOf(key);
 
     /// <summary>What the player neither takes, uses nor searches.</summary>
     static bool CanStand(IMajorRecordGetter record) => record is IStaticGetter or IMoveableStaticGetter or ITreeGetter;

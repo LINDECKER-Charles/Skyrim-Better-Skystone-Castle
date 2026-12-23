@@ -43,6 +43,17 @@ public sealed class FormKeyStoreTests : IDisposable
         Assert.Equal(a, next["a"]);
     }
 
+    /// <summary>The walls in the textures of a theme are gone since 2026-12-22, and a save holds many of them as disabled: their keys stay in the files, so that no
+    /// run gives their numbers to anything new.</summary>
+    [Fact]
+    public void The_files_of_the_project_keep_the_numbers_that_are_gone()
+    {
+        var keys = new FormKeyStore(Path.Combine(Repository.Tools, "works", "formkeys.json"), Mod);
+        var known = keys.MainIds.Values.Concat(keys.ThemeIds.Values.SelectMany(t => t.Values)).ToHashSet();
+        Assert.Empty(Retired.Read()[Mod].Except(known));
+        Assert.Equal(873, Retired.Read().Where(p => p.Key != Mod).Sum(p => p.Value.Count));
+    }
+
     [Fact]
     public void The_number_of_a_removed_record_is_not_given_again()
     {

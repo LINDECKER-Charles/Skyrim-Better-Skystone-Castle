@@ -30,8 +30,10 @@ enum Mount
 /// <param name="Lean">Degrees it may lean, for a book on a lectern.</param>
 /// <param name="Gap">Room that may be left behind a wall piece: walls are uneven, and a banner hangs from a post.</param>
 /// <param name="Ends">Both of its ends must touch something, not only one: a chain, a rib.</param>
-sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = 16, bool Ends = false)
+sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false)
 {
+    public const float UsualGap = 16;
+
     public Vector3? FrontAxis => Axis(Front);
     public Vector3? UpAxis => Axis(Up);
 
