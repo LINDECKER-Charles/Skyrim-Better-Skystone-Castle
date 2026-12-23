@@ -266,6 +266,17 @@ public partial class SceneryTests
     [Fact]
     public void A_bone_whose_chain_touches_the_chandelier_hangs() => Assert.Empty(Hanging(HeldChandelier, Hung("000011", Ceiling - 80)));
 
+    /// <summary>Under a shelf: 20 units below the painting, or right under it, and only while the wall holds that painting.</summary>
+    [Theory]
+    [InlineData(Half - 2, 130, true)]
+    [InlineData(Half - 2, 110, false)]
+    [InlineData(0, 130, false)]
+    public void A_bone_under_a_wall_piece_hangs(float wall, float top, bool held)
+    {
+        var problems = Hanging(Piece(Painting, new(0, wall, 150)) with { Id = "000010", Parent = "000100" }, Hung("000011", top) with { Position = new(0, wall - 9, top) });
+        Assert.Equal(held, problems.All(p => !p.Contains("nothing of its own holds it")));
+    }
+
     [Fact]
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
