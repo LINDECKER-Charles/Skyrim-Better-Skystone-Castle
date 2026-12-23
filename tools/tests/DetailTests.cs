@@ -108,6 +108,14 @@ public class DetailTests
         Assert.DoesNotContain(1u, last.Keys);
     }
 
+    /// Its brackets make it as high as a small case, and its top is all there is of it.
+    [Fact]
+    public void A_shelf_on_high_brackets_is_not_left_empty()
+    {
+        var shelf = Piece(20, 0, group: null, goes: false, wide: 60, high: 65, y: -20) with { Holds = true };
+        Assert.DoesNotContain(1u, Last([shelf, Piece(1, 20, z: 65, shapes: 50), .. Enumerable.Range(2, 8).Select(i => Piece((uint)i, 200 * i))]).Keys);
+    }
+
     [Fact]
     public void What_lies_on_top_of_a_case_does_not_fill_it()
     {

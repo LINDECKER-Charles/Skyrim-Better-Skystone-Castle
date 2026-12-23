@@ -5,7 +5,7 @@
   "largest": 90,
   "whole": ["BSC_DeepArmory", "BSC_GreatLibrary", "BSC_TerracedGardens"],
   "stays": ["candle", "sconce", "lamp", "lantern", "brazier", "torch", "fire", "glow", "light", "barset\\", "\\rack", "container", "barrel"],
-  "holders": ["shelf", "crate", "cupboard"],
+  "holders": ["shelf", "crate", "cupboard", "rackcommon", "potterybase", "planter"],
   "air": { "fxambbeam": 1, "fxmist": 3, "scmist": 3, "fxsmoke": 3, "petals": 3 },
   "last": {},
   "lights": ["WRFireLightShadow01", "MarkarthFireLightShad", "FarmInteriorFireLight01"],

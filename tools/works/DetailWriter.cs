@@ -197,7 +197,7 @@ sealed class DetailWriter
             }
             var model = models(piece.Path);
             bool goes = SizeOf(piece) <= rules.Largest && !rules.IsKept(piece.Path);
-            yield return new(piece.Reference.FormKey, BoxOf(piece, model), TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece), RootOf(piece));
+            yield return new(piece.Reference.FormKey, BoxOf(piece, model), TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece), RootOf(piece), rules.IsHolder(piece.Path));
         }
     }
 

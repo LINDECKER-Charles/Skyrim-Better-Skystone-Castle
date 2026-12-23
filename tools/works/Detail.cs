@@ -43,7 +43,7 @@ static class Detail
     /// <param name="Largest">Size from which a piece stays whatever the level: it would be missed.</param>
     /// <param name="Whole">Rooms that keep all their things, apart from their air.</param>
     /// <param name="Stays">Parts of the paths of the models that stay whatever the level.</param>
-    /// <param name="Holders">Parts of the paths of the shelves and crates that are never left empty.</param>
+    /// <param name="Holders">Parts of the paths of the shelves, crates and pots that are never left empty.</param>
     /// <param name="Air">Parts of the paths of dusts and mists, with the level at which they go.</param>
     /// <param name="Last">The last level that shows a layer (<c>Books.Common@Library</c>), a reference or a part of the path of a model: 1 to 3. Decides before
     /// the plan does; what touches the piece goes with it.</param>

@@ -4,7 +4,7 @@ using Noggog;
 namespace CastleWorks;
 
 /// <summary>Which of the small things of a room go when the player asks for less detail. What touches goes or stays together: a row of books, a place
-/// laid at a table, a pile, and so does what stands on one shelf of a case or in one dish. No case, no shelf on a wall and no dish that stays
+/// laid at a table, a pile, and so does what stands on one shelf of a case or in one dish. No case, no shelf on a wall, no pot and no dish that stays
 /// is ever emptied: each case keeps a row, at the same height in all.</summary>
 /// <remarks>Geometry only: it knows nothing of plugins. The same pieces give the same answer, whatever their order.</remarks>
 static class DetailPlan
@@ -40,14 +40,15 @@ static class DetailPlan
     /// <param name="Goes">False for what stays whatever the level.</param>
     /// <param name="Lost">Cannot be copied, so that it goes with its layer from level 2 on: the others make up for it.</param>
     /// <param name="Root">Where a plant grows, which its leaves do not tell: the pot around that place carries it.</param>
-    /// <param name="Holds">Made to hold things, and sad without any: a bookcase, a shelf on a wall, a crate.</param>
+    /// <param name="Holds">Made to hold things, and sad without any: a bookcase, a shelf on a wall, a crate, a pot.</param>
     /// <param name="Last">The last level that shows it when someone decided it, 1 to 3; null to let the plan choose.</param>
     public sealed record Piece(FormKey Key, Geometry.Footprint Box, int Shapes, string Group, bool Goes, int? Last = null, bool Lost = false, P3Float? Root = null, bool Holds = false);
 
     /// <summary>Pieces that touch, and what carries them.</summary>
     /// <param name="InCase">Stands on a shelf, that would be sad without anything, rather than on a table.</param>
     /// <param name="Above">Height above the foot of the carrier.</param>
-    sealed record Pile(IReadOnlyList<Piece> Pieces, string Carrier, bool InCase, float Above)
+    /// <param name="OnTop">Lies on top of a high case: it fills the case only when nothing stands inside.</param>
+    sealed record Pile(IReadOnlyList<Piece> Pieces, string Carrier, bool InCase, float Above, bool OnTop = false)
     {
         public string Key => Pieces[0].Key.ToString();
         public double Cost => (double)Pieces.Sum(p => p.Shapes) / Pieces.Count;
@@ -84,7 +85,7 @@ static class DetailPlan
     }
 
     /// <summary>In a case the shelf at the height of the eyes first, on a table what makes a whole; a thing alone comes last.</summary>
-    static IEnumerable<Pile> InOrder(IEnumerable<Pile> piles) => piles.OrderBy(p => p.InCase ? MathF.Round(MathF.Abs(p.Above - Eye) / Shelf) : 0)
+    static IEnumerable<Pile> InOrder(IEnumerable<Pile> piles) => piles.OrderBy(p => p.OnTop).ThenBy(p => p.InCase ? MathF.Round(MathF.Abs(p.Above - Eye) / Shelf) : 0)
         .ThenBy(p => p.Pieces.Count == 1).ThenBy(p => p.Cost).ThenBy(p => p.Key, StringComparer.Ordinal);
 
     /// <summary>What may go: not what carries something that stays.</summary>
@@ -153,9 +154,8 @@ static class DetailPlan
 
     static bool IsBetween(Geometry.Footprint carrier, Geometry.Footprint box) => box.Min.Z >= carrier.Min.Z - Rest && box.Min.Z <= carrier.Max.Z + Rest;
 
-    static bool IsCaseOf(Piece carrier, Geometry.Footprint box) => carrier.Holds && IsBetween(carrier.Box, box) && !IsOnTop(carrier.Box, box);
+    static bool IsCaseOf(Piece carrier, Geometry.Footprint box) => carrier.Holds && IsBetween(carrier.Box, box);
 
-    /// <summary>On top of a high case, whose shelves are what must not be empty. The top of a shelf on a wall is all there is of it.</summary>
     static bool IsOnTop(Geometry.Footprint carrier, Geometry.Footprint box) => IsUnder(carrier, box) && carrier.Max.Z - carrier.Min.Z > 2 * Shelf;
 
     static bool IsDishOf(Geometry.Footprint carrier, Geometry.Footprint box) =>
@@ -172,7 +172,6 @@ static class DetailPlan
         var carrier = CarrierOf(box, carriers.Where(c => IsUnder(c.Box, box) || IsAround(c.Box, box) || IsCaseOf(c, box)));
         if (carrier == null) return new(members, $"{MathF.Floor(box.Min.X / Square)} {MathF.Floor(box.Min.Y / Square)}", false, 0);
         bool inCase = IsCaseOf(carrier, box) || carrier.Group != null && IsDishOf(carrier.Box, box);
-        // What lies on top of a case does not fill it.
-        return new(members, carrier.Key + (inCase ? "" : " top"), inCase, box.Min.Z - carrier.Box.Min.Z);
+        return new(members, carrier.Key.ToString(), inCase, box.Min.Z - carrier.Box.Min.Z, inCase && IsOnTop(carrier.Box, box));
     }
 }
