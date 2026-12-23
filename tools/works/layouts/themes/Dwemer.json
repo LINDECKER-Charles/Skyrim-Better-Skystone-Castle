@@ -584,8 +584,8 @@
         {"key": "pierS3", "base": "0B879D:Skyrim.esm", "at": [3372, 1130, 345], "turn": [0, 0, 180], "scale": 0.85, "cell": "00Skystone"},
         {"key": "pierN1", "base": "0B879D:Skyrim.esm", "at": [2348, 2378, 345], "turn": [0, 0, 0], "scale": 0.85, "cell": "00Skystone"},
         {"key": "pierN3", "base": "0B879D:Skyrim.esm", "at": [3372, 2378, 345], "turn": [0, 0, 0], "scale": 0.85, "cell": "00Skystone"},
-        {"key": "cabinetStand", "base": "10C1DC:Skyrim.esm", "at": [2842, 9005, -10], "turn": [0, 0, 0], "scale": 1, "cell": "00SkystoneUnderkeep"},
-        {"key": "cabinetHead", "base": "0264FD:Dragonborn.esm", "at": [2842, 9005, 136], "turn": [0, 0, 0], "scale": 0.6, "cell": "00SkystoneUnderkeep"}
+        {"key": "cabinetPedestal", "base": "068762:Skyrim.esm", "at": [2720, 8884, -10], "turn": [0, 0, 180], "scale": 1, "cell": "00SkystoneUnderkeep"},
+        {"key": "cabinetHead", "base": "0264FD:Dragonborn.esm", "at": [2720, 8878, 124], "turn": [0, 0, 0], "scale": 0.6, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
         {"key": "bust", "base": "0B879D:Skyrim.esm", "at": [0, 1.42, 165], "turn": [0, 0, 0], "scale": 0.6}
