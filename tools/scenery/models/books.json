@@ -28,5 +28,14 @@
   "meshes\\bsc\\books\\tomeconjuration.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\books\\tomedestruction.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\books\\tomeillusion.nif": { "mount": "Stands", "up": null },
-  "meshes\\bsc\\books\\tomerestoration.nif": { "mount": "Stands", "up": null }
+  "meshes\\bsc\\books\\tomerestoration.nif": { "mount": "Stands", "up": null },
+  "meshes\\bsc\\containers\\libraryletters.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\librarymaps.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\librarynotes.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\libraryorders.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\librarypapers.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\libraryrecipes.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\libraryreturn.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\libraryspare.nif": { "mount": "Stands", "front": "-Y" },
+  "meshes\\bsc\\containers\\libraryvault.nif": { "mount": "Free", "up": null }
 }

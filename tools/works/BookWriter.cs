@@ -148,9 +148,8 @@ sealed class BookWriter
 
     IReadOnlyDictionary<string, PlacedObject> WriteVaults(GoodsFactory goods, IReadOnlyList<Place> places)
     {
-        // Never seen: the plain chest of a house, as in the Deep Armory.
-        var like = plugin.Find<IContainerGetter>("PlayerHouseChest");
-        var chest = goods.Chest("Library_VaultBase", "Books of the Great Library", like.Model.File.GivenPath, like.ObjectBounds.DeepCopy());
+        // Never seen, under the floor: a single book will do, as long as the game loads something.
+        var chest = goods.Chest("Library_VaultBase", "Books of the Great Library", @"BSC\Containers\LibraryVault.nif", new ObjectBounds { First = new(-10, -12, 0), Second = new(10, 12, 4) });
         return books.Vaults.Select((vault, i) => (vault.Key, Chest: Chest("vault:" + vault.Key, places[i % places.Count], chest, null))).ToDictionary(v => v.Key, v => v.Chest);
     }
 
