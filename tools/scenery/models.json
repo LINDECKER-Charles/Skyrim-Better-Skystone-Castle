@@ -211,7 +211,7 @@
   "meshes\\dlc01\\clutter\\dlc01elderscrollchest.nif": { "mount": "Stands" },
   "meshes\\dlc01\\clutter\\dlc01snowelfchest.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\dlc01\\dungeons\\dwemer\\animated\\dwespecialforge01\\dwespecialforge01.nif": { "mount": "Stands" },
-  "meshes\\dlc02\\clutter\\dlc2mapsolstheim01.nif": { "mount": "Wall", "front": "+Z", "up": "+X" },
+  "meshes\\dlc02\\clutter\\dlc2mapsolstheim01.nif": { "mount": "Wall", "front": "+Z", "up": "+Y" },
   "meshes\\dlc02\\dungeons\\apocrypha\\clutter\\apobookstacksm01.nif": { "mount": "Stands" },
   "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dlc2dweclutterbrazierped02.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\dlc02\\dungeons\\dwemer\\clutter\\dlc2dweclutterfirepot01.nif": { "mount": "Wall", "front": "-Y" },
