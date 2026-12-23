@@ -191,6 +191,26 @@ public class ArcanaeumWriterTests
         Assert.Equal(holds, map.Crystals.Select(c => c.Key.TrimEnd("0123456789".ToCharArray())).Distinct().Order());
     }
 
+    /// They show late in a game, and the check of the scenery reads the main plugin alone: nobody would see them hang in the air.
+    [Fact]
+    public void What_shows_that_a_hold_is_known_stands_on_a_bookcase_of_the_hall()
+    {
+        const string Open = "0C29DB:Skyrim.esm", Glazed = "WinterholdBookCase01.nif";
+        const float Top = 201.8f, HalfWidth = 41, HalfDepth = 14, Foot = 8, Under = 5;
+        var map = ShardMapWriter.Map.Read();
+        var bookcases = LibraryWriter.Room.Read().Pieces.Where(p => p.At[2] == 0 && (p.Base == Open || p.Base.EndsWith(Glazed, StringComparison.Ordinal))).ToList();
+        Assert.All(map.Known.Concat(map.Whole), sign => Assert.True(Holds(sign, -Foot) && Holds(sign, Foot), $"{sign.Key} hangs in the air"));
+
+        // Each side of the foot on a bookcase: a crystal may stand across the joint of two.
+        bool Holds(Layout.Piece sign, float side) => bookcases.Any(b =>
+        {
+            var (sin, cos) = MathF.SinCos((b.Turn?[2] ?? 0) * MathF.PI / 180);
+            var (x, y) = (sign.At[0] - b.At[0], sign.At[1] - b.At[1]);
+            var (across, deep) = (x * cos - y * sin + side, x * sin + y * cos);
+            return MathF.Abs(across) <= HalfWidth * b.Scale + 1 && MathF.Abs(deep) <= HalfDepth * b.Scale - Foot && MathF.Abs(sign.At[2] - Top * b.Scale) <= Under;
+        });
+    }
+
     // ---- A patch as its first version left it: two Skyshards of one hold, in a room of its own
 
     void FillPatch()

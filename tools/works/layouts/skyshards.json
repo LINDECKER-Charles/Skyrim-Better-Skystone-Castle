@@ -111,8 +111,8 @@
     {"key": "TheRift15", "at": [122.93, -57.65, 12.65], "turn": [0, 0, 313.4]}
   ],
   "known": [
-    {"key": "Falkreath:l", "base": "086016:Skyrim.esm", "at": [-916.43, -600.69, 252.2], "turn": [0, 0, 178]},
-    {"key": "Falkreath:r", "base": "086016:Skyrim.esm", "at": [-978.43, -493.31, 252.2], "turn": [0, 0, 302]},
+    {"key": "Falkreath:l", "base": "086016:Skyrim.esm", "at": [-1006.93, -443.94, 252.2], "turn": [0, 0, 178]},
+    {"key": "Falkreath:r", "base": "086016:Skyrim.esm", "at": [-1042.93, -381.59, 252.2], "turn": [0, 0, 302]},
     {"key": "TheReach:l", "base": "086016:Skyrim.esm", "at": [-1094.0, -62.0, 252.2], "turn": [0, 0, 208]},
     {"key": "TheReach:r", "base": "086016:Skyrim.esm", "at": [-1094.0, 62.0, 252.2], "turn": [0, 0, 332]},
     {"key": "Haafingar:l", "base": "086016:Skyrim.esm", "at": [-978.43, 493.31, 252.2], "turn": [0, 0, 238]},
@@ -127,11 +127,11 @@
     {"key": "Winterhold:r", "base": "086016:Skyrim.esm", "at": [978.43, 493.31, 252.2], "turn": [0, 0, 122]},
     {"key": "Eastmarch:l", "base": "086016:Skyrim.esm", "at": [1094.0, 62.0, 252.2], "turn": [0, 0, 28]},
     {"key": "Eastmarch:r", "base": "086016:Skyrim.esm", "at": [1094.0, -62.0, 252.2], "turn": [0, 0, 152]},
-    {"key": "TheRift:l", "base": "086016:Skyrim.esm", "at": [978.43, -493.31, 252.2], "turn": [0, 0, 58]},
-    {"key": "TheRift:r", "base": "086016:Skyrim.esm", "at": [916.43, -600.69, 252.2], "turn": [0, 0, 182]}
+    {"key": "TheRift:l", "base": "086016:Skyrim.esm", "at": [887.93, -650.06, 252.2], "turn": [0, 0, 58]},
+    {"key": "TheRift:r", "base": "086016:Skyrim.esm", "at": [851.93, -712.41, 252.2], "turn": [0, 0, 182]}
   ],
   "whole": [
-    {"key": "Falkreath", "at": [-947.43, -547.0, 254.0], "turn": [0, 0, 60], "scale": 0.55},
+    {"key": "Falkreath", "at": [-1024.93, -412.77, 254.0], "turn": [0, 0, 60], "scale": 0.55},
     {"key": "TheReach", "at": [-1094.0, -0.0, 254.0], "turn": [0, 0, 90], "scale": 0.55},
     {"key": "Haafingar", "at": [-947.43, 547.0, 254.0], "turn": [0, 0, 120], "scale": 0.55},
     {"key": "Hjaalmarch", "at": [-547.0, 947.43, 254.0], "turn": [0, 0, 150], "scale": 0.55},
@@ -139,6 +139,6 @@
     {"key": "ThePale", "at": [547.0, 947.43, 254.0], "turn": [0, 0, 210], "scale": 0.55},
     {"key": "Winterhold", "at": [947.43, 547.0, 254.0], "turn": [0, 0, 240], "scale": 0.55},
     {"key": "Eastmarch", "at": [1094.0, 0.0, 254.0], "turn": [0, 0, 270], "scale": 0.55},
-    {"key": "TheRift", "at": [947.43, -547.0, 254.0], "turn": [0, 0, 300], "scale": 0.55}
+    {"key": "TheRift", "at": [869.93, -681.23, 254.0], "turn": [0, 0, 300], "scale": 0.55}
   ]
 }
