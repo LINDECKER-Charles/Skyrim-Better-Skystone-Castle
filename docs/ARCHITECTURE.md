@@ -268,6 +268,8 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
   adds or restyles only what makes it its own.
 - *FormLists*: a save keeps the value of a script property as it was, so an array that grows in a later version would stay short in old
   saves. A save keeps the property that points to a FormList, never the list: the list grows with the plugin.
+- *Titles and prices*: for the same reason, the price of a delivered purchase is never changed, and the menu reads the name of a theme element from its
+  offer (`GetTitle`), a record that always comes from the plugin.
 - *Blocks*: three themes written by three people, or a fourth theme later, never renumber the records of another, and a record made in
   the Creation Kit inside a block is caught by the audit.
 

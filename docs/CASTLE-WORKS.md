@@ -58,9 +58,9 @@ the three cannot be mistaken for one another.
 
 | Theme | Modelled on | Signature in the throne room | Its thirty elements |
 |---|---|---|---|
-| Hall of the Dragon Hunters | The mead halls, lodges and hunting camps of Skyrim | A wall of planks between carved posts behind the throne, with the skull of a dragon on it | 120,500 gold |
+| Hall of the Dragon Hunters | The mead halls, lodges and hunting camps of Skyrim | A wall of planks between carved posts behind the throne, with the skull of a dragon on it | 123,500 gold |
 | Imperial Court | The palace, the college and the temple of Solitude | A wall of cream plaster, leaded windows and carved columns behind the throne | 122,000 gold |
-| Dwemer Arcanum | Markarth, a city of the Deep Elves | Three brass wheels that turn over the nave, each with a lit chandelier | 119,500 gold |
+| Dwemer Arcanum | Markarth, a city of the Deep Elves | Three brass wheels that turn over the nave, each with a lit chandelier | 123,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
 of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
