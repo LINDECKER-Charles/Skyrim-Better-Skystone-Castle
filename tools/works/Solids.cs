@@ -12,7 +12,7 @@ sealed class Solids
     readonly IReadOnlyDictionary<string, float[]> models;
     readonly HashSet<string> unknown = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <param name="models">By path under meshes, in lower case with backslashes: <c>[x0, y0, z0, x1, y1, z1]</c>, twice for an arch, once for each foot, or null for a model that one walks through.</param>
+    /// <param name="models">By path under meshes, in lower case with backslashes: <c>[x0, y0, z0, x1, y1, z1]</c>, twice for an arch, once for each foot, once more for what hangs over the way beside them, or null for a model that one walks through.</param>
     public Solids(IReadOnlyDictionary<string, float[]> models) => this.models = new Dictionary<string, float[]>(models, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The ones of <c>layouts/solids.json</c>.</summary>
@@ -25,8 +25,8 @@ sealed class Solids
     /// <summary>Models asked for that the file does not name, and that no record gives bounds to: nobody walks around them.</summary>
     public IReadOnlyCollection<string> Unknown => unknown;
 
-    /// <summary>What a piece takes, in its own axes: a box, or one for each foot of an arch. None when one walks through it. A model that the file does not
-    /// name takes the bounds of its record.</summary>
+    /// <summary>What a piece takes, in its own axes: a box, or one for each foot of an arch, then what hangs over the way beside them, which starts higher.
+    /// None when one walks through it. A model that the file does not name takes the bounds of its record.</summary>
     public IReadOnlyList<(P3Float Low, P3Float High)> Of(IMajorRecordGetter piece)
     {
         if (piece is ILightGetter) return [];
