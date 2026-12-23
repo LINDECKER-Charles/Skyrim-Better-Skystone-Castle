@@ -2840,7 +2840,7 @@ Temporary:
     Reference: 02142B:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 512, 1150, 0
+    Position: 700, 1100, 0
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0204BC:BetterSkystoneCastle.esp
