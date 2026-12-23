@@ -11,6 +11,8 @@ using Mutagen.Bethesda.Skyrim;
 //     Writes the patches there, with their rooms described as in the plugin.
 //   supports <folder of the text of the plugins>
 //     Called by tools/supports.ps1: one pedestal under each piece of the collection patches, the same in every theme.
+//   regroup <folder of the text of the plugins>
+//     Called by tools/regroup.ps1: the collections, group by group, in the gallery of the guests.
 //   poses <game Data> <castle plugin> <folder of our built files> <output> [<kind or part of a key>...]
 //     Every unique item as the Deep Armory shows it, hanging then lying, in rows of eight: a list of references to draw, and what each one measures.
 //   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
@@ -21,6 +23,7 @@ const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 try
 {
     if (args[0] == "supports") return Supports.Run(args[1]);
+    if (args[0] == "regroup") return Regroup.Run(args[1]);
     var masters = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm" }
         .Select(name => Path.Combine(args[1], name)).Append(args[2]).Select(Open).ToList();
     return args[0] switch
