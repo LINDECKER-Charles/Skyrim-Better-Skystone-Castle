@@ -52,6 +52,9 @@ that copy keeps it, and the one of the chest is deleted instead: nothing leaves 
 
 ## When something goes wrong
 
+**The register answers at once.** The game runs about a hundred instructions of a script per frame: going through the 618 titles takes seconds. So each chest keeps its own count as books come and
+go, the register only adds seven numbers, and what a sorting has done is checked against the chests once the player has his answer. `The_register_opens_at_once` holds it to ten frames.
+
 An item only ever moves from one container to another; only the copy opened by a reading is made, and one of the two deleted. A sorting that the player cuts short by saving, loading or closing the game leaves the rest in the
 book return, and the next load finishes it. The simulation of `LibraryScriptTests` runs the scripts themselves on random contents, stops them at random calls, and counts every item.
 

@@ -20,6 +20,7 @@ Form[] Places
 Int RoutesSession
 ; For each entry of Routes, whether its cabinet holds it. Read again by each sorting.
 Bool[] InCabinet
+Int PapersFound ; by the last reading of the cabinets
 ; One sorting at a time. The number changes with each one, and when a game is loaded: a sorting that finds another number stops.
 Int Turn
 Bool Busy
@@ -110,17 +111,27 @@ Function LearnRoutes()
 	RoutesSession = Now
 EndFunction
 
-; Reads every chest and every cabinet: a call to the game for each of them, none for what they hold.
+; What is there. The chests know it already, a cabinet is read again: anyone opens it.
 Function ReadPlaces()
 	LearnRoutes()
-	Bool[] Found = Utility.CreateBoolArray(Routes.Length)
 	Int Place = 0
 	While Place < Places.Length && Places[Place]
 		BSC_LibraryVault Vault = Places[Place] as BSC_LibraryVault
 		If Vault
 			Vault.Learn()
-			Vault.Read()
-		Else
+		EndIf
+		Place += 1
+	EndWhile
+	InCabinet = ReadCabinets()
+EndFunction
+
+; For each entry of Routes, whether its cabinet holds it. Call LearnRoutes first.
+Bool[] Function ReadCabinets()
+	Bool[] Found = Utility.CreateBoolArray(Routes.Length)
+	Int Sum = 0
+	Int Place = 0
+	While Place < Places.Length && Places[Place]
+		If !(Places[Place] as BSC_LibraryVault)
 			Form[] Inside = (Places[Place] as ObjectReference).GetContainerForms()
 			Int Index = Inside.Length
 			While Index > 0
@@ -131,12 +142,14 @@ Function ReadPlaces()
 				EndIf
 				If Route >= 0 && Owners[Route] == Place
 					Found[Route] = True
+					Sum += 1
 				EndIf
 			EndWhile
 		EndIf
 		Place += 1
 	EndWhile
-	InCabinet = Found
+	PapersFound = Sum
+	Return Found
 EndFunction
 
 ; ---- Sorting
@@ -378,9 +391,15 @@ Function PutAway(Form akItem, Int aiRoute, ObjectReference akFrom)
 	EndIf
 EndFunction
 
-; The chests have the last word: the books have followed them one by one, this only tells what was missed.
+; The chests have the last word: the books have followed them one by one, this only tells what was missed. Each chest looks by itself, a moment later: a full library takes
+; seconds to read, and the player is waiting for the answer.
 Function Settle()
-	RefreshAll(None)
+	Form[] All = Vaults().ToArray()
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		(All[Index] as BSC_LibraryVault).RegisterForSingleUpdate(0.5)
+	EndWhile
 EndFunction
 
 ; Only what stands on the shelves: the cabinets and the spare books open like any container.
@@ -411,41 +430,50 @@ Function Loaded()
 	EndIf
 EndFunction
 
-; ---- The count
+; ---- The count: each chest keeps its own, so that the register opens at once
 
 Int Function CountHeld()
-	Return Count(True)
+	Return Tally()[0]
 EndFunction
 
 Int Function CountTotal()
-	Return Count(False)
+	Return Tally()[1]
 EndFunction
 
-Int Function Count(Bool abHeld)
-	FormList All = Vaults()
-	Int Sum = 0
-	Int Index = All.GetSize()
+; The titles on the shelves, then all of them.
+Int[] Function Tally()
+	Int[] Sums = new Int[2]
+	Form[] All = Vaults().ToArray()
+	Int Index = All.Length
 	While Index > 0
 		Index -= 1
-		BSC_LibraryVault Vault = All.GetAt(Index) as BSC_LibraryVault
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
 		If Vault
-			Sum += Vault.Count(abHeld, -1)
+			If !Vault.HeldIn
+				Vault.Learn() ; a save made before the chests counted
+			EndIf
+			Sums[0] = Sums[0] + Vault.HeldCount
+			Sums[1] = Sums[1] + Vault.TotalCount
 		EndIf
 	EndWhile
-	Return Sum
+	Return Sums
 EndFunction
 
 ; Titles held in each section, in the order of the shelves.
 Int[] Function CountSections()
 	Int[] Held = Utility.CreateIntArray(32)
-	FormList All = Vaults()
+	Form[] All = Vaults().ToArray()
 	Int Next = 0
 	Int Index = 0
-	While Index < All.GetSize()
-		BSC_LibraryVault Vault = All.GetAt(Index) as BSC_LibraryVault
+	While Index < All.Length
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
+		If !Vault.HeldIn
+			Vault.Learn()
+		EndIf
+		Int[] Here = Vault.HeldIn
 		Int Section = 0
-		While Section < Vault.CountSections()
-			Held[Next] = Vault.Count(True, Section)
+		While Section < Here.Length
+			Held[Next] = Here[Section]
 			Next += 1
 			Section += 1
 		EndWhile
@@ -455,14 +483,9 @@ Int[] Function CountSections()
 EndFunction
 
 Int Function CountPapers()
-	ReadPlaces()
-	Int Sum = 0
-	Int Index = InCabinet.Length
-	While Index > 0
-		Index -= 1
-		Sum += InCabinet[Index] as Int
-	EndWhile
-	Return Sum
+	LearnRoutes()
+	ReadCabinets()
+	Return PapersFound
 EndFunction
 
 ; ---- What the shelves show

@@ -27,7 +27,8 @@ Auto State Ready
 			Return
 		EndIf
 		GoToState("Open")
-		Handle(Menu.Show(Library.CountHeld(), Library.CountTotal()), Library, Player)
+		Int[] Count = Library.Tally()
+		Handle(Menu.Show(Count[0], Count[1]), Library, Player)
 		GoToState("Ready")
 	EndEvent
 EndState

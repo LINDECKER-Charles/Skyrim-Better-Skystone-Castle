@@ -9,6 +9,12 @@ FormList Property Firsts Auto
 FormList Property Uncounted Auto
 {Books on the shelf that do not count in the total: a quest takes them back, or nobody is sure that they can be had.}
 
+; The count of the titles, which the uncounted ones are left out of. It follows the books as they come and go, and is saved with the game: whoever asks reads it and waits for nothing.
+Int Property HeldCount Auto Hidden
+Int Property TotalCount Auto Hidden
+Int[] Property HeldIn Auto Hidden
+{Titles held in each section of this chest. None until the lists were read once.}
+
 ; What Offer answers.
 Int Property Missing = 0 AutoReadOnly Hidden
 Int Property Placed = 1 AutoReadOnly Hidden
@@ -46,12 +52,18 @@ Function Prepare()
 	Refresh(BSC_Library.IsShowingAll(), None)
 EndFunction
 
+; Asked by the library after a sorting.
+Event OnUpdate()
+	Learn()
+	Refresh(Everything, None)
+EndEvent
+
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Changes += 1
 	Learn()
 	Int Title = TitleOf(akBaseItem)
 	If Title >= 0
-		Held[Title] = True
+		Mark(Title, True)
 		Show(Title)
 	EndIf
 EndEvent
@@ -62,7 +74,7 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 	Int Title = TitleOf(akBaseItem)
 	If Title >= 0
 		Bool Left = HeldRecord(Title) as Bool
-		Held[Title] = Left
+		Mark(Title, Left)
 		Show(Title)
 	EndIf
 EndEvent
@@ -71,7 +83,7 @@ EndEvent
 
 Function Learn()
 	Int Now = BSC_Library.Session()
-	If Known && KnownSession == Now
+	If Known && HeldIn && KnownSession == Now
 		Return
 	EndIf
 	Form[] All = Titles.ToArray()
@@ -89,6 +101,7 @@ Function Learn()
 	Int[] NewSections = Utility.CreateIntArray(Size)
 	Bool[] NewCounted = Utility.CreateBoolArray(Size)
 	Int[] NewTold = Utility.CreateIntArray(Size)
+	Int Total = 0
 	Int Title = -1
 	Int Section = -1
 	Index = 0
@@ -101,6 +114,7 @@ Function Learn()
 			EndIf
 			NewSections[Title] = Section
 			NewCounted[Title] = Left.Find(All[Index]) < 0
+			Total += NewCounted[Title] as Int
 		EndIf
 		NewNumbers[Index] = Title
 		Index += 1
@@ -113,6 +127,8 @@ Function Learn()
 	Counted = NewCounted
 	Told = NewTold
 	Held = Utility.CreateBoolArray(Size)
+	HeldIn = Utility.CreateIntArray(Section + 1)
+	TotalCount = Total
 	Known = All
 	KnownSession = Now
 	Read()
@@ -125,18 +141,41 @@ Function Read()
 		Before = Changes
 		Form[] Inside = GetContainerForms()
 		Bool[] Found = Utility.CreateBoolArray(Told.Length)
+		Int[] FoundIn = Utility.CreateIntArray(HeldIn.Length)
+		Int Sum = 0
 		Int Index = Inside.Length
 		While Index > 0
 			Index -= 1
 			Int Title = TitleOf(Inside[Index])
-			If Title >= 0
+			If Title >= 0 && !Found[Title]
 				Found[Title] = True
+				If Counted[Title]
+					Sum += 1
+					Int Section = Sections[Title]
+					FoundIn[Section] = FoundIn[Section] + 1
+				EndIf
 			EndIf
 		EndWhile
 		If Before == Changes
 			Held = Found
+			HeldIn = FoundIn
+			HeldCount = Sum
 		EndIf
 	EndWhile
+EndFunction
+
+; The only other place that writes Held: the count goes with it, without a call in between.
+Function Mark(Int aiTitle, Bool abHeld)
+	If Held[aiTitle] == abHeld
+		Return
+	EndIf
+	Held[aiTitle] = abHeld
+	If Counted[aiTitle]
+		Int Change = 2 * (abHeld as Int) - 1
+		HeldCount += Change
+		Int Section = Sections[aiTitle]
+		HeldIn[Section] = HeldIn[Section] + Change
+	EndIf
 EndFunction
 
 ; The title of a record, or of a book on the shelf. Below 0 when it is not kept here.
@@ -178,7 +217,7 @@ Bool Function Claim(Form akRecord)
 		Return False
 	EndIf
 	Changes += 1
-	Held[Title] = True
+	Mark(Title, True)
 	Return True
 EndFunction
 
@@ -203,6 +242,7 @@ Int Function Offer(ObjectReference akBook, Actor akActor)
 			If BSC_QuestItems.IsNeeded(Record, ForQuests, True)
 				Answer = Needed
 			Else
+				Claim(Record) ; a sorting that starts before the book is heard of must not send another one
 				akActor.RemoveItem(Record, 1, False, Self)
 				Return Placed
 			EndIf
@@ -268,32 +308,4 @@ Bool Function Show(Int aiTitle)
 		Wanted = 1 + ((Everything || Held[aiTitle]) as Int)
 	EndWhile
 	Return True
-EndFunction
-
-; ---- The count
-
-Int Function CountHeld()
-	Return Count(True, -1)
-EndFunction
-
-Int Function CountTotal()
-	Return Count(False, -1)
-EndFunction
-
-; Titles that count, of one section or of all of them.
-Int Function Count(Bool abHeld, Int aiSection)
-	Learn()
-	Int Sum = 0
-	Int Title = Told.Length
-	While Title > 0
-		Title -= 1
-		If Counted[Title] && (!abHeld || Held[Title]) && (aiSection < 0 || Sections[Title] == aiSection)
-			Sum += 1
-		EndIf
-	EndWhile
-	Return Sum
-EndFunction
-
-Int Function CountSections()
-	Return Firsts.GetSize()
 EndFunction

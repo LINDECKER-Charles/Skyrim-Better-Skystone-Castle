@@ -47,8 +47,8 @@ public class LibraryScriptTests
         Assert.InRange(few.Sorting - 3 * 20, 1, 200);
         Assert.InRange(many.Sorting - few.Sorting, 3 * 280, 3 * 280 + 5);
         Assert.InRange(alone.Sorting - 300, 1, 200);
-        // Each book then shows by itself, on the thread of its chest.
-        Assert.InRange(many.Events, 280, 2 * 280);
+        // Each book then shows by itself, on the thread of its chest, and each of the seven chests looks once more at what it holds.
+        Assert.InRange(many.Events, 280, 2 * 280 + 7 * 5);
 
         static (int Sorting, int Events) CallsFor(int books, int copies)
         {
@@ -61,6 +61,53 @@ public class LibraryScriptTests
             events = game.CallsOfEvents - events;
             return (game.Calls - calls - events, events);
         }
+    }
+
+    /// <summary>The library as it is, 618 titles: the register opens before the player notices, however many books are there, and so do the pages of its count.</summary>
+    [Theory, InlineData(0), InlineData(618)]
+    public void The_register_opens_at_once(int books)
+    {
+        var game = new Shelves(titles: 618, papers: 380) { QuestRuns = false };
+        foreach (var item in game.Titles.Select(t => t.Records[0]).Take(books)) game.Return.Add(item, 1);
+        game.WalkIn();
+        game.Return.Script.Call("OnCellAttach"); // the return sorts what it holds, then learns where the rest will go
+        var opening = game.Open();
+        Assert.Equal($"Menu {Math.Max(books - 1, 0)} 617", game.Said[^1]); // one does not count
+        Assert.InRange(opening.Frames, 1, 10);
+
+        var counting = game.Open(button: 2);
+        Assert.StartsWith("TomesPage", game.Said[^1]);
+        Assert.InRange(counting.Frames, 1, 60);
+    }
+
+    /// <summary>What he carries is on its shelf within two seconds, however full the library is.</summary>
+    [Theory, InlineData(0), InlineData(300), InlineData(610)]
+    public void The_register_does_not_make_him_wait_for_its_answer(int books)
+    {
+        var game = new Shelves(titles: 618, papers: 380) { QuestRuns = false };
+        foreach (var item in game.Titles.Select(t => t.Records[0]).Take(books)) game.Return.Add(item, 1);
+        game.WalkIn();
+        game.Drop();
+        game.Return.Script.Call("OnCellAttach");
+        foreach (var item in game.Titles.Select(t => t.Records[0]).Skip(books).Take(5)) game.Player.Add(item, 1);
+        for (int i = 0; i < 150; i++) game.Player.Add(new($"Junk {i}", 90000 + i, IsBook: false), 1);
+        var all = game.Total();
+        var time = game.Open(button: 0);
+        Assert.Equal("Stored 5 0 0", game.Said[^1]);
+        Assert.InRange(time.Frames, 1, 2 * ScriptTime.FramesPerSecond);
+        game.IsWhole(all);
+    }
+
+    /// <summary>A save made before the chests kept their count: they count once, then never again.</summary>
+    [Fact]
+    public void The_register_counts_right_in_an_older_save()
+    {
+        var game = new Shelves { QuestRuns = false };
+        foreach (var title in game.Titles) game.Return.Add(title.Records[0], 1);
+        game.Drop();
+        game.ForgetTheCount();
+        game.Open();
+        Assert.Equal($"Menu {game.Titles.Count - 1} {game.Titles.Count - 1}", game.Said[^1]);
     }
 
     /// <summary>The game is closed in the middle: the rest of that sorting never runs. The next load finishes it.</summary>
@@ -442,6 +489,7 @@ public class LibraryScriptTests
             Register = new(Source("BSC_LibraryRegister"), this);
             Register["Workshop"] = new List(Workshop, Recipes);
             Register["WorkshopTomes"] = new List([.. Tomes]);
+            Register["Menu"] = new Text("Menu");
             foreach (string message in new[] { "Stored", "Brought", "Nothing", "Busy", "Returned" }) Register[message + "Message"] = new Text(message);
             foreach (string page in new[] { "BooksPage", "TomesPage" }) Register[page] = new Text(page);
         }
@@ -506,6 +554,7 @@ public class LibraryScriptTests
                 Assert.InRange(copies, 0, 1);
                 if (settled) Assert.True(title.On == copies > 0, $"book {title.Number} {(title.On ? "shows without being there" : "is there and does not show")}");
             }
+            if (settled) Assert.Equal(Titles.Count(t => t.Counts && t.Records.Any(r => VaultOf(t).Count(r) > 0)), Library.Call("CountHeld"));
             foreach (var cabinet in cabinets) Assert.All(cabinet.Items, i => Assert.Equal(1, i.Value));
             Assert.All(vaults.Concat(cabinets).Append(Spare), c => Assert.DoesNotContain(c.Items.Keys, i => !i.IsBook || i.InMuseum));
         }
@@ -515,6 +564,28 @@ public class LibraryScriptTests
             Return.Script.Call("OnActivate", Player);
             Deliver();
         }
+
+        /// <summary>The player activates the register and presses a button, the last one by default.</summary>
+        /// <returns>What he has waited for.</returns>
+        public ScriptTime Open(int button = 5)
+        {
+            var time = Time = new();
+            Answer = button;
+            Register.Call("OnActivate", Player);
+            Time = null;
+            Deliver();
+            return time;
+        }
+
+        /// <summary>As the script finds its variables in a save made before they existed.</summary>
+        public void ForgetTheCount()
+        {
+            foreach (var vault in vaults) (vault.Script["HeldCount"], vault.Script["TotalCount"], vault.Script["HeldIn"]) = (0, 0, null);
+        }
+
+        ScriptTime Time { get; set; }
+
+        public void Spend(int instructions) => Time?.Ran(instructions);
 
         public void Choose(int button)
         {
@@ -617,6 +688,7 @@ public class LibraryScriptTests
                 return script.Call(function, arguments);
             }
             Calls++;
+            Time?.Asked(function);
             if (CutAt == Calls) throw new Cut();
             if (LoadAt == Calls) Load();
             if (ArrivesAt is { } arrival && arrival.Call == Calls)
@@ -670,6 +742,9 @@ public class LibraryScriptTests
                 case (Copy, "DisableNoWait"): return null;
                 case (Papyrus.Instance, "PlaceAtMe"): return new Copy((Item)arguments[0]);
                 case (Papyrus.Instance, "GetLinkedRef"): return null;
+                case (Papyrus.Instance chest, "RegisterForSingleUpdate") when scripted.TryGetValue(chest, out var asked) && vaults.Contains(asked):
+                    events.Enqueue(() => chest.Call("OnUpdate"));
+                    return null;
                 case (Papyrus.Instance, "BlockActivation" or "GoToState" or "RegisterForSingleUpdate"): return null;
                 case (Papyrus.Instance, "IsRunning" or "Is3DLoaded"): return true;
                 case (_, "IsEquipped"): return Worn.Contains(arguments[0]);
