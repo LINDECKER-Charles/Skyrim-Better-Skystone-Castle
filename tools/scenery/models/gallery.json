@@ -82,5 +82,6 @@
   "meshes\\clutter\\food\\cookedchickenmeat01.nif": { "mount": "Stands" },
   "meshes\\clutter\\food\\grilledpotatoes01.nif": { "mount": "Stands" },
   "meshes\\clutter\\food\\cookedsalmonsteak01.nif": { "mount": "Stands" },
-  "meshes\\clutter\\woodfires\\fireplacewood01off.nif": { "mount": "Stands" }
+  "meshes\\clutter\\woodfires\\fireplacewood01off.nif": { "mount": "Stands" },
+  "meshes\\lazz\\snowelf\\door\\la_seiloaddoor01.nif": { "mount": "Stands", "front": "-X" }
 }
