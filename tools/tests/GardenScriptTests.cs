@@ -550,6 +550,22 @@ public class GardenScriptTests
         Assert.Equal((0, 0), (garden.Player.Items.Count, garden.Store.Items.Count));
     }
 
+    /// <summary>Saved between the last plant that went and the note that nothing stands there: the bed is not taken for one that has grown.</summary>
+    [Fact]
+    public void A_bed_that_was_just_emptied_when_the_game_was_saved_grows_again()
+    {
+        var garden = new Garden();
+        garden.Plant(0, "Wheat");
+        garden.Later(1);
+        garden.Enter();
+        foreach (var sprout in garden.Sprouts.ToList()) garden.Remove(sprout);
+        garden.Beds[0]["Plants"] = null;
+        garden.Later(3);
+        garden.Load();
+        garden.Enter();
+        Assert.Equal(3, garden.Sprouts.Count);
+    }
+
     [Fact]
     public void A_bed_of_an_older_save_is_cleared_and_planted_again()
     {
@@ -748,6 +764,8 @@ public class GardenScriptTests
             plants[plant] = new("plant of " + item, sprouts++, -1) { Shown = true };
             return plant;
         }
+
+        public void Remove(Sprout sprout) => plants.Remove(plants.Single(p => p.Value == sprout).Key);
 
         /// <summary>Time goes by, elsewhere.</summary>
         public void Later(double days) => Days += days;

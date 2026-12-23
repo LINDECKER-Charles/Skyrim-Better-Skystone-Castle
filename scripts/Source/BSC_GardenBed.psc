@@ -140,7 +140,7 @@ Function Show()
 	BSC_Crop Wanted = Sown
 	Float Now = Utility.GetCurrentGameTime()
 	; Something else, or the same planted again, or three days old: whatever was picked grows again. This also takes away the plants of the first version.
-	If Plants && (Standing != Wanted || GrownAt <= SownAt || Now - GrownAt >= RegrowDays)
+	If (Plants || Standing) && (Standing != Wanted || GrownAt <= SownAt || Now - GrownAt >= RegrowDays)
 		Clear()
 	EndIf
 	; Nothing is placed around a bed that is not there: that waits until it shows.
@@ -183,7 +183,10 @@ BSC_GardenSoil[] Function GetSpots()
 EndFunction
 
 Function Clear()
-	Int Index = Plants.Length
+	Int Index = 0
+	If Plants
+		Index = Plants.Length
+	EndIf
 	While Index > 0
 		Index -= 1
 		If Plants[Index]
