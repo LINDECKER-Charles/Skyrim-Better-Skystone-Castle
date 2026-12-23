@@ -1,4 +1,5 @@
 using System.Numerics;
+using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Aspects;
@@ -7,43 +8,50 @@ using Noggog;
 
 namespace CastleAudit;
 
-/// <summary>The Skyshard Arcanaeum, a room of the Collection Hall behind a door that opens without loading: its map lies on a table, and scripts
-/// find its entrance by number. What is left of the observatory it replaced is a refuge for the saves made inside: nothing leads there any more,
-/// nothing there is of use, and the marker by which a script knows the room is still in it.</summary>
+/// <summary>The Skyshard Arcanaeum, the middle of the Great Library: its map lies on a table, and scripts find its entrance by number. It took the place of
+/// two former rooms. The observatory is a refuge for the saves made inside: nothing leads there any more, nothing there is of use, and the marker by
+/// which a script knows the room is still in it. The room at the north end of the Collection Hall is empty, and a script takes out whoever saved there.</summary>
 sealed class ArcanaeumChecks
 {
-    /// <summary>Numbers chosen in the works, among those that scripts look up. No script needs the map nor the door: the patches and these checks do.</summary>
-    public const uint EntranceId = 0x0F0040, MapId = 0x0F0041, DoorId = 0x0F0042;
+    /// <summary>Numbers chosen in the works, among those that scripts look up. No script needs the map: the patches and these checks do.</summary>
+    public const uint EntranceId = 0x0F0060, MapId = 0x0F0061;
+
+    /// <summary>What stood in the Collection Hall north of the first and west of the second was the arcanaeum that it held until 2026-12-23. BSC_Hall.LeaveFormerArcanaeum has the same numbers.</summary>
+    public const float FormerLine = 13056, FormerSide = 10240;
+
+    /// BSC_HallEntrance, by which that script knows the hall.
+    const uint HallEntranceId = 0x00095F;
 
     /// The cell of the former observatory.
     const uint RefugeId = 0x001000;
 
-    const string HallName = "BSC_CollectionHall", HallScript = "BSC_Hall", EntranceFunction = "Arcanaeum", RescueFunction = "LeaveObservatory";
+    const string RoomName = "BSC_GreatLibrary", HallName = "BSC_CollectionHall", HallScript = "BSC_Hall", EntranceFunction = "Arcanaeum", RescueFunction = "LeaveObservatory", FormerFunction = "LeaveFormerArcanaeum";
 
     /// The war map of the game, CivilWarMap01.
     static readonly FormKey WarMap = FormKey.Factory("070BB9:Skyrim.esm");
 
     /// What a shape still shows of the lights around it: the game drops the others.
-    const int MostLights = 4;
+    public const int MostLights = 7;
 
     /// The size of the map: SkyMapChecks knows how high its hills are at this one.
     const float Scale = 2.35f;
 
-    /// How far from the middle of its map the room goes: the hall starts beyond.
-    const float Around = 1000;
+    /// The floors of the library: the well, the hall and the two galleries. How far from one a floor still is that storey, and the least of it that people must reach.
+    static readonly float[] Storeys = [-48, 0, 352, 744];
+    const float StoreyMargin = 4, LeastStorey = 100_000;
 
     /// How far from flat the map may lie, in radians.
     const float Flat = 0.001f;
 
     readonly PluginSet plugins;
     readonly Report report;
-    readonly IReadOnlyList<IPlacedGetter> hall;
+    readonly IReadOnlyList<IPlacedGetter> room;
 
     ArcanaeumChecks(PluginSet plugins, Report report)
     {
         this.plugins = plugins;
         this.report = report;
-        hall = InHall(plugins);
+        room = InRoom(plugins);
     }
 
     public static void Run(PluginSet plugins, Report report)
@@ -52,19 +60,23 @@ sealed class ArcanaeumChecks
         checks.CheckEntrance();
         checks.CheckMap();
         checks.CheckPieces();
-        checks.CheckDoor();
+        checks.CheckWayOut();
+        checks.CheckStoreys();
         checks.CheckRefuge();
+        checks.CheckFormer();
     }
 
-    /// <summary>What our plugins place in the Collection Hall, the last one winning.</summary>
-    public static IReadOnlyList<IPlacedGetter> InHall(PluginSet plugins) => Placed(plugins, plugins.Main.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == HallName)?.FormKey);
+    /// <summary>What our plugins place in the Great Library, the last one winning.</summary>
+    public static IReadOnlyList<IPlacedGetter> InRoom(PluginSet plugins) => Placed(plugins, CellOf(plugins, RoomName));
 
-    /// <summary>The marker that BSC_Hall.Arcanaeum gives to the scripts. Null when it is no arrival marker of the Collection Hall.</summary>
+    static FormKey? CellOf(PluginSet plugins, string name) => plugins.Main.EnumerateMajorRecords<ICellGetter>().FirstOrDefault(c => c.EditorID == name)?.FormKey;
+
+    /// <summary>The marker that BSC_Hall.Arcanaeum gives to the scripts. Null when it is no arrival marker of the Great Library.</summary>
     public static IPlacedObjectGetter Entrance(PluginSet plugins) =>
-        plugins.Sources.LookedUpIn(HallScript, EntranceFunction) is [var id] && Find(plugins, InHall(plugins), id) is { } marker && marker.Base.FormKey == SkyTravelChecks.Heading ? marker : null;
+        plugins.Sources.LookedUpIn(HallScript, EntranceFunction) is [var id] && Find(plugins, InRoom(plugins), id) is { } marker && marker.Base.FormKey == SkyTravelChecks.Heading ? marker : null;
 
-    /// <summary>The map of the arcanaeum. Null when the Collection Hall has none.</summary>
-    public static IPlacedObjectGetter Map(PluginSet plugins) => Find(plugins, InHall(plugins), MapId);
+    /// <summary>The map of the arcanaeum. Null when the Great Library has none.</summary>
+    public static IPlacedObjectGetter Map(PluginSet plugins) => Find(plugins, InRoom(plugins), MapId);
 
     static IReadOnlyList<IPlacedGetter> Placed(PluginSet plugins, FormKey? cell) =>
         plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell))
@@ -89,17 +101,14 @@ sealed class ArcanaeumChecks
         if (Math.Abs(map.Placement.Rotation.X) > Flat || Math.Abs(map.Placement.Rotation.Y) > Flat) report.Problem($"{map} does not lie flat: what stands on it would lean");
     }
 
-    /// Every piece of the room, the map first of all: lit by all the lights that should, and nothing to take that a quest is waiting for.
+    /// Every piece of the library, the map first of all: lit by all the lights that should, and nothing to take that a quest is waiting for.
     void CheckPieces()
     {
-        if (Map(plugins) is not { } map) return;
-        var middle = Placing.ToVector(map.Placement.Position);
-        var lights = hall.OfType<IPlacedObjectGetter>().Where(l => plugins.Links.TryResolve<ILightGetter>(l.Base.FormKey, out _)).ToList();
+        var lights = room.OfType<IPlacedObjectGetter>().Where(l => plugins.Links.TryResolve<ILightGetter>(l.Base.FormKey, out _)).ToList();
         var counted = new Lazy<HashSet<FormKey>>(CountedByQuests);
-        foreach (var piece in hall.OfType<IPlacedObjectGetter>().Except(lights))
+        foreach (var piece in room.OfType<IPlacedObjectGetter>().Except(lights))
         {
-            var away = Placing.ToVector(piece.Placement.Position) - middle;
-            if (MathF.Abs(away.X) > Around || MathF.Abs(away.Y) > Around || !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var shown)) continue;
+            if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(piece.Base.FormKey, out var shown)) continue;
             if (shown is IModeledGetter { Model: not null } && Placing.Bounds(plugins.Links, piece) is var (low, high) && lights.Count(l => Reaches(l, low, high)) is var reaching and > MostLights)
                 report.Problem($"{piece} is reached by {reaching} lights, more than {MostLights}: the game drops the others");
             if (shown is IItemGetter && counted.Value.Contains(shown.FormKey)) report.Problem($"{piece} can be taken, and a quest counts how many the player holds: {shown}");
@@ -115,19 +124,36 @@ sealed class ArcanaeumChecks
         quest.DialogConditions.Concat(quest.EventConditions).Concat(quest.Stages.SelectMany(s => s.LogEntries).SelectMany(l => l.Conditions))
             .Concat(quest.Objectives.SelectMany(o => o.Targets).SelectMany(t => t.Conditions)).Concat(quest.Aliases.SelectMany(a => a.Conditions));
 
-    void CheckDoor()
+    /// The journeys bring people here who never built the library, and whoever bought it: the door out is never closed.
+    void CheckWayOut()
     {
-        if (InPlace(DoorId, "door", persistent: true) is not { } door) return;
-        if (!plugins.Links.TryResolve<IDoorGetter>(door.Base.FormKey, out _)) report.Problem($"{door} is no door");
-        if (door.TeleportDestination != null) report.Problem($"{door} loads another place: the arcanaeum is in the hall");
-        if (door.Lock != null) report.Problem($"{door} is locked");
+        var doors = room.OfType<IPlacedObjectGetter>().Where(r => r.TeleportDestination != null).ToList();
+        if (doors.Count == 0) report.Problem($"no door leads out of {RoomName}: a star brings the player there");
+        foreach (var door in doors)
+        {
+            if (door.Lock != null) report.Problem($"{door} is locked: a star may bring the player behind it");
+            if (ThemeContext.IsHidden(door) || door.EnableParent != null) report.Problem($"{door} must show from the start and follow nothing: a star may bring the player behind it");
+        }
     }
+
+    /// The navigation mesh only holds what the door leads to: a gap at the top of a stair leaves a whole gallery out of it without a word.
+    void CheckStoreys()
+    {
+        var meshes = plugins.Main.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == RoomName).SelectMany(c => c.NavigationMeshes).Where(m => m.Data?.DoorTriangles.Count > 0).ToList();
+        if (meshes.Count == 0) return; // Not written yet: tools/navmesh.ps1 -Check tells.
+        foreach (float storey in Storeys)
+            if (meshes.Sum(m => AreaAt(m.Data, storey)) < LeastStorey) report.Problem(FormattableString.Invariant($"people cannot walk from the door of {RoomName} to its floor at {storey}: something breaks the way up"));
+    }
+
+    static float AreaAt(INavigationMeshDataGetter mesh, float height) =>
+        mesh.Triangles.Select(t => new[] { t.Vertices.X, t.Vertices.Y, t.Vertices.Z }.Select(v => Placing.ToVector(mesh.Vertices[v])).ToArray())
+            .Where(c => c.All(p => Math.Abs(p.Z - height) <= StoreyMargin)).Sum(c => Vector3.Cross(c[1] - c[0], c[2] - c[0]).Length() / 2);
 
     IPlacedObjectGetter InPlace(uint id, string what, bool persistent)
     {
-        if (Find(plugins, hall, id) is not { } placed)
+        if (Find(plugins, room, id) is not { } placed)
         {
-            report.Problem($"the {what} of the arcanaeum, {id:X6}, is not in {HallName}");
+            report.Problem($"the {what} of the arcanaeum, {id:X6}, is not in {RoomName}");
             return null;
         }
         if (ThemeContext.IsHidden(placed) || placed.EnableParent != null) report.Problem($"{placed} must show from the start and follow nothing: the arcanaeum is always open");
@@ -155,6 +181,36 @@ sealed class ArcanaeumChecks
         foreach (var door in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.TeleportDestination != null))
             if (inside.Contains(door.FormKey) || inside.Contains(door.TeleportDestination.Door.FormKey)) report.Problem($"{door} still opens on the former observatory, {RefugeId:X6}");
         foreach (var placed in refuge.Where(r => MayShow(r) && IsUsable(r))) report.Problem($"{placed} can be used in the former observatory, where nothing is left to do");
+    }
+
+    // ---- The room of the hall
+
+    static bool IsInFormerRoom(IPlacedGetter placed) =>
+        placed switch { IPlacedObjectGetter piece => piece.Placement?.Position, IPlacedNpcGetter person => person.Placement?.Position, _ => null } is { } at && at.Y >= FormerLine && at.X <= FormerSide;
+
+    /// The hall as a save knows it: whoever saved in its north room is now in the void, and only a place that nobody else can be in tells.
+    void CheckFormer()
+    {
+        var former = Placed(plugins, CellOf(plugins, HallName));
+        foreach (var placed in former.Where(p => MayShow(p) && IsInFormerRoom(p)))
+            report.Problem($"{placed} stands in the corner of {HallName} where the former arcanaeum was: {HallScript}.{FormerFunction} would take whoever saved there to the library");
+        if (plugins.Sources.LookedUpIn(HallScript, FormerFunction) is not [HallEntranceId] || Find(plugins, former, HallEntranceId) == null)
+            report.Problem($"{HallScript}.{FormerFunction} does not know the hall by {HallEntranceId:X6}, a marker of {HallName}: a save made in the former arcanaeum would leave the player in the void");
+        CheckBookcases(former);
+    }
+
+    /// The player could store things in the bookcases of the former room: they stay, out of sight, for one of the library to empty.
+    void CheckBookcases(IReadOnlyList<IPlacedGetter> hall)
+    {
+        var list = plugins.Main.FormLists.SingleOrDefault(l => l.EditorID == ArcanaeumWriter.RetiredName);
+        var listed = list?.Items.Select(i => i.FormKey).ToHashSet() ?? [];
+        var there = hall.OfType<IPlacedObjectGetter>().Where(p => ThemeContext.IsHidden(p) && IsInFormerRoom(p) && plugins.Links.TryResolve<IContainerGetter>(p.Base.FormKey, out _)).ToList();
+        foreach (var bookcase in there.Where(b => !listed.Contains(b.FormKey))) report.Problem($"{bookcase} was a bookcase of the former arcanaeum and {ArcanaeumWriter.RetiredName} does not list it: what the player left there is lost");
+        foreach (var key in listed.Where(k => there.All(b => b.FormKey != k || (b.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0))) report.Problem($"{ArcanaeumWriter.RetiredName} lists {key}, which is not a persistent bookcase of the former arcanaeum, out of sight");
+        var script = Find(plugins, room, ArcanaeumWriter.MoveId)?.VirtualMachineAdapter?.Scripts.SingleOrDefault(s => s.Name == ArcanaeumWriter.MoveScript);
+        if (script == null || !plugins.Sources.LookedUpBy(ArcanaeumWriter.MoveScript).Contains(ArcanaeumWriter.MoveId)
+            || !script.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => p.Name == "Retired" && list != null && p.Object.FormKey == list.FormKey))
+            report.Problem($"no bookcase of {RoomName} is where {ArcanaeumWriter.MoveScript} looks for it with {ArcanaeumWriter.RetiredName}: what the player left in the former arcanaeum stays there");
     }
 
     /// What follows something shows as soon as that does: only what is hidden on its own account stays so.

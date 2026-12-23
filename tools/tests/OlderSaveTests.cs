@@ -165,6 +165,25 @@ public class OlderSaveTests
         Assert.Equal("BSC_DeepArmory", castle.Room);
     }
 
+    /// <summary>The Skyshard Arcanaeum was the north end of the Collection Hall: whoever saved there goes to the library, where it is now, and only he.</summary>
+    [Theory]
+    [InlineData("BSC_CollectionHall", 8192, 13891, "the library")] // its entrance
+    [InlineData("BSC_CollectionHall", 9300, 14500, "the library")] // its east side
+    [InlineData("BSC_CollectionHall", 8192, 9000, "BSC_CollectionHall")]
+    [InlineData("BSC_CollectionHall", 24576, 14500, "BSC_CollectionHall")]
+    [InlineData("Forge", 8192, 15300, "Forge")]
+    public void Whoever_saved_in_the_former_arcanaeum_finds_the_new_one(string room, float x, float y, string now)
+    {
+        var castle = new Castle(room) { At = [x, y, 8192] };
+        castle.Load();
+        Assert.Equal(now, castle.Room);
+        castle.Pass(60);
+        castle.Enter("BSC_CollectionHall");
+        castle.LoadAgain();
+        Assert.Equal("BSC_CollectionHall", castle.Room);
+        Assert.Equal(1, castle.Emptied);
+    }
+
     /// <summary>The showroom is smaller than it was: he may load in what is now rock, or under the floor. Only the room counts, never the place in it.</summary>
     [Theory]
     [InlineData(-1582, 1860, 0)] // a stand along the former west wall
@@ -252,6 +271,7 @@ public class OlderSaveTests
             {
                 [(int)ShellWriter.ReferenceId] = shells, [(int)Themes.ControllerId] = Controller, [(int)ShellWriter.SparesId] = new List(spares.Values.ToArray<object>()),
                 [(int)ShellWriter.SpareWitnessesId] = Told(spares.Values), [(int)ShellWriter.WaysOutId] = new List(ShellWriter.Rebuilt.SelectMany(r => new object[] { new Door(r), new WayOut(r) }).ToArray()),
+                [0x00095F] = new Door("BSC_CollectionHall"), [(int)ArcanaeumWriter.EntranceId] = new Door("the library"),
             };
             Look();
         }
@@ -270,6 +290,9 @@ public class OlderSaveTests
         static string Source(string script) => File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc"));
 
         public Papyrus.Instance Controller { get; }
+
+        /// <summary>How often the bookcases of the former arcanaeum were emptied.</summary>
+        public int Emptied { get; private set; }
         public string Room { get; private set; }
         public int Theme { get; set; } = 1;
 
@@ -370,6 +393,10 @@ public class OlderSaveTests
                 case (Papyrus.Library { Name: "BSC_ThemeShells" }, "Get"): return shells;
                 case (Papyrus.Library { Name: "BSC_DecorThemes" }, "Get"): return Controller;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return PluginName;
+                case (Papyrus.Library { Name: "BSC_Hall" }, "LeaveFormerArcanaeum"): return new Papyrus.Instance(Source("BSC_Hall"), this).Call(function);
+                case (Papyrus.Library { Name: "BSC_ArcanaeumMove" }, "Get"): return "the bookcase";
+                case ("the bookcase", "Take"): Emptied++; return null;
+                case (Papyrus.Library { Name: "BSC_Travel" }, "MovePartyTo") when arguments[0] is Door to: Room = to.Room; return null;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
                 case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" or "BSC_Uniques" or "BSC_ArmoryMove" }, "Get"): return null;
                 case (Papyrus.Library { Name: "BSC_Showroom" }, "Loaded"): return null; // Of glass alone.

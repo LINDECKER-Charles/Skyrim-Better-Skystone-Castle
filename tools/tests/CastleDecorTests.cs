@@ -119,11 +119,9 @@ public class CastleDecorTests
         using var file = File.OpenRead(Path.Combine(Repository.Tools, "works", "layouts", "rooms.json"));
         var rooms = JsonSerializer.Deserialize<Layout.Room[]>(file, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
         var decor = rooms.SelectMany(r => (r.Pieces ?? []).Select(p => (r.Key, p.Key))).Where(p => CastleDecor.IsRoomDecor(p.Item1, p.Item2)).Select(p => $"{p.Item1}:{p.Item2}");
-        Assert.Equal(new[]
-        {
-            "ArmoryWorkshop:shield:west",
-            "ArmoryWorkshop:post:east", "ArmoryWorkshop:banner:east", "ArmoryWorkshop:shield:east",
-        }, decor);
+        Assert.Equal(new[] { "ArmoryWorkshop:shield:west" }, decor);
+        // The banner over the Great Library names its door: it hangs in every theme.
+        Assert.False(CastleDecor.IsRoomDecor("ArmoryWorkshop", "library:banner"));
         Assert.False(CastleDecor.IsRoomDecor("ArmoryWorkshop", "candle:west:1"));
     }
 

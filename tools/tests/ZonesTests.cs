@@ -12,7 +12,7 @@ public class ZonesTests
     static readonly string[] Interiors =
     {
         "00Skystone", "00SkystoneArmory", "00SkystoneDining", "00SkystoneDisplay", "00SkystoneGarden", "00SkystoneGatehouse", "00SkystoneGateJail", "00SkystoneGuard",
-        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_VipQuarters",
+        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_GreatLibrary", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_VipQuarters",
     };
 
     [Fact]
@@ -35,7 +35,7 @@ public class ZonesTests
         Assert.Empty(Castle.Expand("#Hall").Intersect(Castle.Expand("#Wings")));
         Assert.Equal(new[] { "Courtyard", "Skyline" }, Castle.Expand("#Outside").Order());
         Assert.Equal(themed.Order(), Castle.Expand("#Hall").Concat(Castle.Expand("#Wings")).Concat(Castle.Expand("#Outside")).Order());
-        Assert.Equal(new[] { "Arcanaeum", "ArmoryPool", "GateJail", "ModelStore", "Showroom", "SkyshardRoom", "Wilds" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
+        Assert.Equal(new[] { "ArmoryPool", "GateJail", "GreatLibrary", "ModelStore", "Showroom", "SkyshardRoom", "Wilds" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
     }
 
     [Fact]
@@ -121,8 +121,7 @@ public class ZonesTests
     [InlineData("00SkystoneGarden", -1200, -1000, 0, "Greenhouse")]
     [InlineData("00SkystoneGarden", -1200, 0, 0, "GardenLounge")]
     [InlineData("BSC_CollectionHall", 8192, 8256, 8194, "CollectionHall")] // the entrance of the hall
-    [InlineData("BSC_CollectionHall", 8192, 13000, 8194, "CollectionHall")] // before the door of the arcanaeum
-    [InlineData("BSC_CollectionHall", 8192, 13891, 8194, "Arcanaeum")] // its entrance
+    [InlineData("BSC_GreatLibrary", 8192, 8192, 0, "GreatLibrary")]
     [InlineData("BSC_SkyshardRoom", 0, 0, 0, "SkyshardRoom")]
     [InlineData("BSC_Showroom", 8192, 8192, 0, "Showroom")]
     public void A_place_lies_in_its_zone(string cell, float x, float y, float z, string zone) => Assert.Equal(zone, Castle.Of(cell, new P3Float(x, y, z)));

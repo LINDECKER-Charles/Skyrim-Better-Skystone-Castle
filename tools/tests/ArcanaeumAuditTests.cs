@@ -1,3 +1,4 @@
+extern alias navmesh;
 using System.Text.RegularExpressions;
 using CastleAudit;
 using CastleWorks;
@@ -33,22 +34,48 @@ public sealed class ArcanaeumAuditTests : IDisposable
 
     static void Move(PlacedObject placed, float x, float y, float z) => placed.Placement.Position += new P3Float(x, y, z);
 
+    // ---- The storeys
+
+    /// Square floors at the given heights, in one mesh with a door.
+    void Floors(params float[] heights)
+    {
+        var points = heights.SelectMany(z => new System.Numerics.Vector3[] { new(0, 0, z), new(400, 0, z), new(400, 400, z), new(0, 400, z) }).ToList();
+        var faces = heights.SelectMany((_, i) => new navmesh::CastleNavmesh.Face[] { new(4 * i, 4 * i + 1, 4 * i + 2), new(4 * i, 4 * i + 2, 4 * i + 3) }).ToList();
+        castle.Library.NavigationMeshes.Add(navmesh::CastleNavmesh.MeshRecords.New(new FormKey(castle.Main.ModKey, 0x0008FF), castle.Library.FormKey, new(points, faces, [new(0, castle.SkyDoor.FormKey)])));
+    }
+
+    [Fact]
+    public void People_who_reach_every_storey()
+    {
+        Floors(-48, 0, 352, 744);
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("people cannot walk"));
+    }
+
+    [Theory]
+    [InlineData(352)]
+    [InlineData(744)]
+    public void A_gallery_that_nobody_can_walk_to(float missing)
+    {
+        Floors([.. new float[] { -48, 0, 344, 352, 744 }.Where(z => z != missing)]);
+        Finds($"people cannot walk from the door of BSC_GreatLibrary to its floor at {missing}");
+    }
+
     // ---- The room
 
     [Fact]
     public void An_arcanaeum_without_its_entrance()
     {
-        castle.Hall.Persistent.Remove(castle.Entrance);
-        Finds("the entrance of the arcanaeum, 0F0040, is not in BSC_CollectionHall");
+        castle.Library.Persistent.Remove(castle.Entrance);
+        Finds("the entrance of the arcanaeum, 0F0060, is not in BSC_GreatLibrary");
         Finds("does not bring the player back to the arcanaeum");
     }
 
     [Fact]
     public void An_entrance_in_another_room()
     {
-        castle.Hall.Persistent.Remove(castle.Entrance);
+        castle.Library.Persistent.Remove(castle.Entrance);
         castle.Refuge.Persistent.Add(castle.Entrance);
-        Finds("the entrance of the arcanaeum, 0F0040, is not in BSC_CollectionHall");
+        Finds("the entrance of the arcanaeum, 0F0060, is not in BSC_GreatLibrary");
         Finds("does not bring the player back to the arcanaeum");
     }
 
@@ -70,8 +97,8 @@ public sealed class ArcanaeumAuditTests : IDisposable
     [Fact]
     public void An_entrance_that_the_script_does_not_look_for()
     {
-        FindsWith("0x0F0040", "0x00095F", "BSC_Hall.Arcanaeum does not look for 0F0040");
-        FindsWith("0x0F0040", "0x00095F", "does not bring the player back to the arcanaeum");
+        FindsWith("0x0F0060", "0x00095F", "BSC_Hall.Arcanaeum does not look for 0F0060");
+        FindsWith("0x0F0060", "0x00095F", "does not bring the player back to the arcanaeum");
     }
 
     [Fact]
@@ -85,14 +112,14 @@ public sealed class ArcanaeumAuditTests : IDisposable
     public void A_door_that_follows_something()
     {
         castle.SkyDoor.EnableParent = PluginBuilder.Follow(castle.Piece.FormKey);
-        Finds("must show from the start and follow nothing: the arcanaeum is always open");
+        Finds("must show from the start and follow nothing: a star may bring the player behind it");
     }
 
     [Fact]
     public void An_arcanaeum_without_its_map()
     {
-        castle.Hall.Temporary.Remove(castle.SkyMap);
-        Finds("the map of the arcanaeum, 0F0041, is not in BSC_CollectionHall");
+        castle.Library.Temporary.Remove(castle.SkyMap);
+        Finds("the map of the arcanaeum, 0F0061, is not in BSC_GreatLibrary");
         Finds("does not stand on the map of the arcanaeum");
     }
 
@@ -120,23 +147,23 @@ public sealed class ArcanaeumAuditTests : IDisposable
     [Fact]
     public void Too_many_lights_on_the_map()
     {
-        for (uint id = 0x001020; id < 0x001024; id++) castle.AddMapLight(id);
-        Finds("is reached by 5 lights, more than 4");
+        for (uint id = 0x001020; id < 0x001027; id++) castle.AddMapLight(id);
+        Finds("is reached by 8 lights, more than 7");
     }
 
     [Fact]
     public void A_light_too_short_to_reach_the_map()
     {
-        for (uint id = 0x001020; id < 0x001024; id++) castle.AddMapLight(id).Radius = -200;
+        for (uint id = 0x001020; id < 0x001027; id++) castle.AddMapLight(id).Radius = -200;
         Assert.Empty(themed.Problems());
     }
 
     [Fact]
     public void Too_many_lights_on_another_piece_of_the_room()
     {
-        var wall = castle.AddRoomPiece(0x001028, new P3Float(700, 0, 0));
-        for (uint id = 0x001020; id < 0x001025; id++) castle.AddMapLight(id).Placement.Position = wall.Placement.Position + new P3Float(0, 0, 100);
-        Finds($"{wall} is reached by 5 lights, more than 4");
+        var wall = castle.AddRoomPiece(0x001029, new P3Float(700, 0, 0));
+        for (uint id = 0x001020; id < 0x001028; id++) castle.AddMapLight(id).Placement.Position = wall.Placement.Position + new P3Float(0, 0, 100);
+        Finds($"{wall} is reached by 8 lights, more than 7");
         wall.Placement.Position += new P3Float(0, 0, 2000);
         Assert.Empty(themed.Problems());
     }
@@ -151,33 +178,73 @@ public sealed class ArcanaeumAuditTests : IDisposable
     }
 
     [Fact]
-    public void An_arcanaeum_without_its_door()
+    public void A_library_without_a_way_out()
     {
-        castle.Hall.Persistent.Remove(castle.SkyDoor);
-        Finds("the door of the arcanaeum, 0F0042, is not in BSC_CollectionHall");
-    }
-
-    [Fact]
-    public void A_door_that_opens_on_nothing()
-    {
-        castle.SkyDoor.Base.SetTo(PluginBuilder.Marker);
-        Finds("is no door");
-    }
-
-    [Fact]
-    public void A_door_that_loads()
-    {
-        castle.SkyDoor.TeleportDestination = new TeleportDestination { Position = MiniCastle.Here };
-        castle.SkyDoor.TeleportDestination.Door.SetTo(castle.DoorInside);
-        Finds("loads another place: the arcanaeum is in the hall");
+        castle.Library.Persistent.Remove(castle.SkyDoor);
+        Finds("no door leads out of BSC_GreatLibrary");
     }
 
     [Fact]
     public void A_locked_door()
     {
         castle.SkyDoor.Lock = new LockData();
-        Finds("BSC_ArcanaeumDoor");
-        Finds("is locked");
+        Finds("BSC_GreatLibraryDoorInside");
+        Finds("is locked: a star may bring the player behind it");
+    }
+
+    // ---- The room that it left
+
+    /// <summary>Whoever saved there is in the void: a script tells by the place alone, so nothing else may stand there.</summary>
+    [Fact]
+    public void Something_where_the_former_arcanaeum_was()
+    {
+        var chair = castle.Builder.Place(castle.Hall, "chair", castle.SkyMap.Base.FormKey, new(8192, ArcanaeumChecks.FormerLine + 100, 8192), default);
+        Finds($"{chair} stands in the corner of BSC_CollectionHall where the former arcanaeum was");
+        chair.Placement.Position = new(8192, ArcanaeumChecks.FormerLine - 100, 8192);
+        Assert.Empty(themed.Problems());
+        chair.Placement.Position = new(ArcanaeumChecks.FormerSide + 100, ArcanaeumChecks.FormerLine + 100, 8192);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Fact]
+    public void A_script_that_does_not_know_the_hall() => FindsWith("0x00095F", "0x00095E", "a save made in the former arcanaeum would leave the player in the void");
+
+    [Fact]
+    public void A_former_bookcase_that_nobody_empties()
+    {
+        var other = castle.Builder.Place(castle.Hall, "case", castle.Bin.FormKey, castle.FormerBookcase.Placement.Position, default, persistent: true, disabled: true);
+        Finds($"{other} was a bookcase of the former arcanaeum");
+    }
+
+    [Fact]
+    public void A_former_bookcase_that_is_gone()
+    {
+        castle.Hall.Persistent.Remove(castle.FormerBookcase);
+        Finds("which is not a persistent bookcase of the former arcanaeum");
+    }
+
+    [Fact]
+    public void A_library_without_the_bookcase_that_empties_them()
+    {
+        castle.MovedBookcase.VirtualMachineAdapter = null;
+        Finds("what the player left in the former arcanaeum stays there");
+    }
+
+    [Fact]
+    public void The_script_and_the_audit_draw_the_same_corner() => Assert.Contains($"GetPositionY() < {ArcanaeumChecks.FormerLine:0}.0 || Player.GetPositionX() > {ArcanaeumChecks.FormerSide:0}.0", File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_Hall.psc")));
+
+    /// <summary>The lectern keeps, in a save, the crystals that it found: under its former number it would light those of the former room.</summary>
+    [Theory]
+    [InlineData(0xD30)] // the lectern
+    [InlineData(0xD42)] // a hold that is whole
+    [InlineData(0xD50)] // a crystal
+    [InlineData(0xE2F)] // a splinter
+    [InlineData(0xEC7)] // a great crystal
+    public void A_number_of_the_former_room_that_serves_again(uint id)
+    {
+        castle.ShardRoom.Temporary.Add(new PlacedObject(new FormKey(castle.Patch.ModKey, id), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Again", Placement = new Placement { Position = MiniCastle.Here }, Base = new FormLinkNullable<IPlaceableObjectGetter>(castle.SkyMap.Base.FormKey) });
+        Finds("BSC_Again");
+        Finds("has the number of a piece of the former arcanaeum");
     }
 
     // ---- The refuge
@@ -655,17 +722,17 @@ public sealed class ObservatoryRescueTests
     }
 
     [Theory]
-    [InlineData("the refuge", 0x0F0040, new[] { 0x001009, 0x0F0040 })]
-    [InlineData("elsewhere", null, new[] { 0x001009, 0x0F0040 })]
+    [InlineData("the refuge", 0x0F0060, new[] { 0x001009, 0x0F0060 })]
+    [InlineData("elsewhere", null, new[] { 0x001009, 0x0F0060 })]
     [InlineData("the refuge", null, new[] { 0x001009 })]
-    [InlineData("the refuge", null, new[] { 0x0F0040 })]
+    [InlineData("the refuge", null, new[] { 0x0F0060 })]
     public void Only_a_player_in_the_refuge_is_brought_to_the_arcanaeum(string cell, int? moved, int[] records)
     {
         var game = new Game(cell, records);
         new Papyrus.Instance(Source("BSC_Hall"), game).Call("LeaveObservatory");
         Assert.Equal(moved, game.MovedTo);
         // The one who waits there is fetched from anywhere, as soon as there is somewhere to go.
-        Assert.Equal(records.Length == 2 ? ("the refuge", 0x0F0040) : null, game.Fetched);
+        Assert.Equal(records.Length == 2 ? ("the refuge", 0x0F0060) : null, game.Fetched);
     }
 
     /// The game: who is in the refuge while it is loaded, and who DialogueFollower knows, by name, with the cell where they are.

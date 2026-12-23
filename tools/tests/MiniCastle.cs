@@ -87,6 +87,11 @@ sealed class MiniCastle
     public PlacedObject Entrance { get; private set; }
     public PlacedObject SkyMap { get; private set; }
     public PlacedObject SkyDoor { get; private set; }
+    public Cell Library { get; }
+
+    /// <summary>The bookcase of the library that empties the one of the former arcanaeum, and that one.</summary>
+    public PlacedObject MovedBookcase { get; private set; }
+    public PlacedObject FormerBookcase { get; private set; }
 
     /// <summary>The flag of a capital on the map.</summary>
     public PlacedObject SkyCapital { get; private set; }
@@ -95,7 +100,7 @@ sealed class MiniCastle
     public Cell Refuge { get; private set; }
     public PlacedObject RefugeMarker { get; private set; }
 
-    /// The copy of the hall that the patch places its collection and its crystals in.
+    /// The copy of the library that the patch places its crystals in.
     public Cell ShardRoom { get; private set; }
 
     /// First shard: the crystal its map lights, and what stands for it until then.
@@ -142,6 +147,7 @@ sealed class MiniCastle
         AddCastle(keep);
 
         Hall = AddCell(Main, 0x000800, "BSC_CollectionHall", Cell.Flag.IsInteriorCell);
+        Library = AddCell(Main, 0x000830, "BSC_GreatLibrary", Cell.Flag.IsInteriorCell);
         AddHallDoors(keep);
         // Never saved, so never read: the FormIDs start afresh.
         keys = new FormKeyStore("no such file", Main.ModKey);
@@ -390,9 +396,11 @@ sealed class MiniCastle
 
     void AddCollection()
     {
-        var room = ShardRoom = new Cell(Hall.FormKey, Release) { EditorID = Hall.EditorID, Flags = Hall.Flags };
+        var room = new Cell(Hall.FormKey, Release) { EditorID = Hall.EditorID, Flags = Hall.Flags };
+        ShardRoom = new Cell(Library.FormKey, Release) { EditorID = Library.EditorID, Flags = Library.Flags };
         var sub = new CellSubBlock { GroupType = GroupTypeEnum.InteriorCellSubBlock };
         sub.Cells.Add(room);
+        sub.Cells.Add(ShardRoom);
         var block = new CellBlock { GroupType = GroupTypeEnum.InteriorCellBlock };
         block.SubBlocks.Add(sub);
         Patch.Cells.Records.Add(block);
@@ -598,7 +606,7 @@ sealed class MiniCastle
         return activator;
     }
 
-    // ---- The Skyshard Arcanaeum, in the hall, and the refuge that the observatory became
+    // ---- The Skyshard Arcanaeum, in the library, and the refuge that the observatory became
 
     void AddArcanaeum()
     {
@@ -606,11 +614,18 @@ sealed class MiniCastle
         game.Statics.Add(chart);
         glow = new Light(Id(game, 0x000880), Release) { EditorID = "CandleGlow", Radius = 256 };
         game.Lights.Add(glow);
-        Entrance = Place(Main, Hall, 0x0F0040, "BSC_ArcanaeumEntrance", SkyTravelChecks.Heading, true);
-        SkyMap = Place(Main, Hall, 0x0F0041, "BSC_ArcanaeumMap", chart.FormKey, false);
+        Entrance = Place(Main, Library, 0x0F0060, "BSC_ArcanaeumEntrance", SkyTravelChecks.Heading, true);
+        SkyMap = Place(Main, Library, 0x0F0061, "BSC_ArcanaeumMap", chart.FormKey, false);
         SkyMap.Placement.Position = Here + new P3Float(0, 4000, 11);
         SkyMap.Scale = 2.35f;
-        SkyDoor = Place(Main, Hall, 0x0F0042, "BSC_ArcanaeumDoor", Id(game, 0x000808), true);
+        SkyDoor = AddDoor(Main, Library, 0x000831, "BSC_GreatLibraryDoorInside");
+        Connect(AddDoor(Main, Hall, 0x000832, "BSC_GreatLibraryDoorOutside"), SkyDoor);
+        FormerBookcase = Place(Main, Hall, 0x000833, "BSC_FormerBookcase", Bin.FormKey, true);
+        FormerBookcase.Placement.Position = new(Here.X, ArcanaeumChecks.FormerLine + 500, Here.Z);
+        MovedBookcase = Place(Main, Library, ArcanaeumWriter.MoveId, "BSC_ArcanaeumMoved", Bin.FormKey, true);
+        foreach (var bookcase in new[] { FormerBookcase, MovedBookcase }) bookcase.MajorRecordFlagsRaw |= Disabled;
+        MovedBookcase.VirtualMachineAdapter = Scripts.Attach(ArcanaeumWriter.MoveScript, Scripts.Of("Retired", Builder.FormList("ArcanaeumRetired", ArcanaeumWriter.RetiredName, [FormerBookcase.FormKey])));
+        if (!Hall.Persistent.Any(p => p.FormKey.ID == 0x00095F)) Place(Main, Hall, 0x00095F, "BSC_HallEntrance", SkyTravelChecks.Heading, true);
         AddMapLight(0x001011);
 
         Refuge = AddCell(Main, 0x001000, "BSC_SkyshardRoom", Cell.Flag.IsInteriorCell);
@@ -624,7 +639,7 @@ sealed class MiniCastle
     /// <summary>A light over the map.</summary>
     public PlacedObject AddMapLight(uint id)
     {
-        var light = Place(Main, Hall, id, $"BSC_MapLight{id:X}", glow.FormKey, false);
+        var light = Place(Main, Library, id, $"BSC_MapLight{id:X}", glow.FormKey, false);
         light.Placement.Position = SkyMap.Placement.Position + new P3Float(0, 0, 200);
         return light;
     }
@@ -632,7 +647,7 @@ sealed class MiniCastle
     /// <summary>A wall of the arcanaeum, from the middle of its map.</summary>
     public PlacedObject AddRoomPiece(uint id, P3Float away)
     {
-        var wall = Place(Main, Hall, id, $"BSC_RoomPiece{id:X}", SkyMap.Base.FormKey, false);
+        var wall = Place(Main, Library, id, $"BSC_RoomPiece{id:X}", SkyMap.Base.FormKey, false);
         wall.Placement.Position = SkyMap.Placement.Position + away;
         return wall;
     }
@@ -642,7 +657,7 @@ sealed class MiniCastle
     {
         var book = new Book(Id(game, 0x000881), Release) { EditorID = "RitualBook", Model = new Model { File = "book.nif" }, ObjectBounds = PluginBuilder.Bounds(-5, -5, 0, 5, 5, 2) };
         game.Books.Add(book);
-        var placed = Place(Main, Hall, id, $"BSC_RoomBook{id:X}", book.FormKey, false);
+        var placed = Place(Main, Library, id, $"BSC_RoomBook{id:X}", book.FormKey, false);
         placed.Placement.Position = SkyMap.Placement.Position + new P3Float(0, 0, 20);
         return placed;
     }
@@ -678,7 +693,7 @@ sealed class MiniCastle
         SkyStar.MajorRecordFlagsRaw |= Disabled;
         var gate = Place(castle, castle.EnumerateMajorRecords<Cell>().Single(c => c.EditorID == "Yard"), 0x000924, "Gate", FormKey.Factory("000034:Skyrim.esm"), true);
         var capital = Journey(new Activator(Id(Main, 0x001033), Release) { EditorID = "BSC_SkyCapitalYard", Name = "Yard" }, Main, "BSC_SkyTravel", gate.FormKey);
-        SkyCapital = OnMap(Main, Hall, 0x001034, "BSC_SkyCapitalYardRef", capital.FormKey, -60, 0, false);
+        SkyCapital = OnMap(Main, Library, 0x001034, "BSC_SkyCapitalYardRef", capital.FormKey, -60, 0, false);
     }
 
     Activator Journey(Activator activator, SkyrimMod mod, string script, FormKey destination, params ScriptProperty[] more)

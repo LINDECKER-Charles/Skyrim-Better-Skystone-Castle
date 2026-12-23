@@ -7,26 +7,27 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
 
-/// <summary>The Skyshard Arcanaeum as the works write it: the room and its flags in the main plugin, the crystals in the patch of the Skyshards. The records that a
+/// <summary>The Skyshard Arcanaeum as the works write it: the map and its flags in the main plugin, the crystals in the patch of the Skyshards. The records that a
 /// save or a script knows keep their FormIDs, however many times it is written.</summary>
 public class ArcanaeumWriterTests
 {
     const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
     const int Disabled = 0x800;
 
-    /// Where the anchor of the hall puts the origin of its rooms, and where the arcanaeum is from there.
-    static readonly P3Float Halls = new(8192, 8192, 8192), Middle = ArcanaeumWriter.Room.Read().OriginIn(Halls);
+    /// Middle of the hall of the library.
+    static readonly P3Float Middle = new(8192, 8192, 0);
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
     readonly SkyrimMod main = new(ModKey.FromFileName("BetterSkystoneCastle.esp"), Release);
     readonly SkyrimMod patch = new(ModKey.FromFileName(ShardMapWriter.Patch + ".esp"), Release);
-    readonly Cell hall;
+    readonly Cell library;
 
     public ArcanaeumWriterTests()
     {
         game.Statics.Add(new Static(PluginBuilder.Marker, Release) { EditorID = "XMarker" });
-        hall = AddCell(main, new FormKey(main.ModKey, 0x800), Rooms.Collections.Cell);
-        Place(main, hall, Rooms.Collections.Anchor, null).Placement.Position = Halls + Rooms.Collections.AnchorAt;
+        library = AddCell(main, new FormKey(main.ModKey, 0x800), LibraryWriter.CellName);
+        var map = ArcanaeumWriter.Room.Read().Map;
+        Place(main, library, ArcanaeumWriter.MapId, "BSC_ArcanaeumMap", map.Object).Placement.Position = Middle + map.Position;
         main.Activators.Add(new Activator(new FormKey(main.ModKey, 0x1033), Release) { EditorID = "BSC_SkyCapitalYard", Name = "Yard" });
         FillPatch();
     }
@@ -36,20 +37,23 @@ public class ArcanaeumWriterTests
     static readonly Layout.Piece At = new("somewhere", "00003B:Skyrim.esm", [1, 2, 3]);
 
     static ArcanaeumWriter.Room Small(params string[] flags) =>
-        new([0, 6000, 0], At with { Key = "entrance" }, At with { Key = "door" }, At with { Key = "map", Scale = 2 }, [At with { Key = "shelf" }], flags.Select(f => At with { Key = f, Base = null }).ToArray(), [At with { Key = "light" }]);
+        new(At with { Key = "entrance" }, At with { Key = "map", Scale = 2 }, flags.Select(f => At with { Key = f, Base = null }).ToArray());
 
-    void WriteRoom(ArcanaeumWriter.Room room) =>
-        ArcanaeumWriter.Write(new PluginBuilder(main, new FormKeyStore("no such file", main.ModKey), new ISkyrimModGetter[] { game }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>()), hall, Halls, room);
+    void WriteRoom(ArcanaeumWriter.Room room)
+    {
+        library.Persistent.Clear();
+        ArcanaeumWriter.Write(new PluginBuilder(main, new FormKeyStore("no such file", main.ModKey), new ISkyrimModGetter[] { game }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>()), library, Middle, room);
+    }
 
     [Fact]
     public void What_the_scripts_and_the_audit_look_up_has_its_own_FormID_and_is_always_loaded()
     {
         WriteRoom(Small("Yard"));
-        foreach (var (id, name) in new[] { (0x0F0040u, "BSC_ArcanaeumEntrance"), (0x0F0041u, "BSC_ArcanaeumMap"), (0x0F0042u, "BSC_ArcanaeumDoor") })
+        foreach (var (id, name) in new[] { (0x0F0060u, "BSC_ArcanaeumEntrance"), (0x0F0061u, "BSC_ArcanaeumMap") })
         {
-            var placed = Assert.Single(hall.Persistent, r => r.FormKey == new FormKey(main.ModKey, id));
+            var placed = Assert.Single(library.Persistent, r => r.FormKey == new FormKey(main.ModKey, id));
             Assert.Equal(name, placed.EditorID);
-            Assert.Equal(Halls + new P3Float(1, 6002, 3), placed.Placement.Position);
+            Assert.Equal(Middle + new P3Float(1, 2, 3), placed.Placement.Position);
         }
     }
 
@@ -57,7 +61,7 @@ public class ArcanaeumWriterTests
     public void The_flag_of_a_capital_takes_the_journey_that_the_plugin_already_has()
     {
         WriteRoom(Small("Yard"));
-        var flag = Assert.Single(hall.Persistent.Concat(hall.Temporary).OfType<PlacedObject>(), r => r.EditorID == "BSC_SkyCapitalYardRef");
+        var flag = Assert.Single(library.Persistent.Concat(library.Temporary).OfType<PlacedObject>(), r => r.EditorID == "BSC_SkyCapitalYardRef");
         Assert.Equal(new FormKey(main.ModKey, 0x1033), flag.Base.FormKey);
     }
 
@@ -78,7 +82,7 @@ public class ArcanaeumWriterTests
     {
         Assert.True(ShardMapWriter.Furnish(patch, main, TwoShards));
         var room = Assert.Single(patch.EnumerateMajorRecords<Cell>());
-        Assert.Equal(hall.FormKey, room.FormKey);
+        Assert.Equal(library.FormKey, room.FormKey);
         var lights = Items("Lights").Select(k => (PlacedObject)room.Persistent.Single(r => r.FormKey == k)).ToList();
         Assert.Equal(new[] { "BSC_SKY_LitYard01", "BSC_SKY_LitYard02" }, lights.Select(l => l.EditorID));
         for (int i = 0; i < lights.Count; i++)
@@ -118,6 +122,31 @@ public class ArcanaeumWriterTests
         Assert.Equal(places, Written().Places);
 
         (List<string> Records, List<P3Float> Places) Written() => (patch.EnumerateMajorRecords().Select(r => $"{r.FormKey} {r.EditorID}").ToList(), patch.EnumerateMajorRecords<PlacedObject>().Select(p => p.Placement.Position).ToList());
+    }
+
+    /// <summary>Under the numbers that a save knows, and out of sight: the player may have left things there.</summary>
+    [Fact]
+    public void The_bookcases_of_the_former_room_stay_out_of_sight()
+    {
+        var hall = AddCell(main, new FormKey(main.ModKey, 0x801), Rooms.Collections.Cell);
+        var room = ArcanaeumWriter.Room.Read();
+        var keys = new FormKeyStore(Path.Combine(Repository.Tools, "works", "formkeys.json"), main.ModKey);
+        ArcanaeumWriter.Retire(new PluginBuilder(main, keys, new ISkyrimModGetter[] { main }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>()), hall, default, library, Middle, room);
+        Assert.Equal(33, hall.Persistent.Count);
+        Assert.All(hall.Persistent, c => Assert.InRange(c.FormKey.ID, 139387u, 139437u));
+        Assert.All(hall.Persistent, c => Assert.Equal((int)PluginBuilder.DisabledFlag, c.MajorRecordFlagsRaw & (int)PluginBuilder.DisabledFlag));
+    }
+
+    /// <summary>A light patch has no number after FFF, and those of the former room, which a save knows, never serve again.</summary>
+    [Fact]
+    public void The_whole_map_fits_under_the_last_number_and_takes_none_of_the_former_room()
+    {
+        var map = ShardMapWriter.Map.Read();
+        ShardMapWriter.Furnish(patch, main, TwoShards);
+        Assert.DoesNotContain(patch.EnumerateMajorRecords<IPlacedGetter>(), p => ShardMapWriter.WasInTheHall(p.FormKey.ID));
+        Assert.InRange(patch.ModHeader.Stats.NextFormID, 0u, 0xFFFu);
+        Assert.All(patch.EnumerateMajorRecords<IPlacedGetter>(), p => Assert.True(p.FormKey.ID < patch.ModHeader.Stats.NextFormID));
+        Assert.InRange(map.Crystals.Length, 1, ShardMapWriter.Most);
     }
 
     [Fact]
@@ -161,10 +190,6 @@ public class ArcanaeumWriterTests
         Assert.Equal(holds, map.Known.Select(k => k.Key.Split(':')[0]).Distinct().Order());
         Assert.Equal(holds, map.Crystals.Select(c => c.Key.TrimEnd("0123456789".ToCharArray())).Distinct().Order());
     }
-
-    /// The game draws few lights on one mesh, and each is one more for the hall.
-    [Fact]
-    public void The_room_has_eight_lights_at_most() => Assert.InRange(ArcanaeumWriter.Room.Read().Lights.Length, 1, 8);
 
     // ---- A patch as its first version left it: two Skyshards of one hold, in a room of its own
 

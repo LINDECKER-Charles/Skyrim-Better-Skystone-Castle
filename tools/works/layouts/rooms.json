@@ -298,11 +298,11 @@
       {"key": "tile:middle", "base": "010187:Dawnguard.esm", "at": [0, 1024, 0]},
       {"key": "tile:east", "base": "01018F:Dawnguard.esm", "at": [512, 1024, 0]},
       {"key": "shield:west", "base": "817D54:SkystoneCastle.esp", "at": [-512, 1219, 470], "turn": [90, 0, 180], "scale": 1.6},
-      {"key": "post:east", "base": "10967C:Skyrim.esm", "at": [512, 1225, 264], "turn": [0, 0, 180]},
-      {"key": "banner:east", "base": "812C43:SkystoneCastle.esp", "at": [512, 1229, 264], "turn": [0, 0, 270]},
-      {"key": "shield:east", "base": "817D55:SkystoneCastle.esp", "at": [512, 1250, 312], "turn": [90, 0, 180], "scale": 1.6},
-      {"key": "candle:east:1", "base": "07EA40:Skyrim.esm", "at": [372, 1248, 218], "turn": [0, 0, 270]},
-      {"key": "candle:east:2", "base": "07EA40:Skyrim.esm", "at": [652, 1248, 218], "turn": [0, 0, 270]},
+      {"key": "library:wall", "base": "000805:Dawnguard.esm", "at": [512, 1244, 0]},
+      {"key": "library:post", "base": "10967C:Skyrim.esm", "at": [512, 1245, 590], "turn": [0, 0, 180]},
+      {"key": "library:banner", "base": "109676:Skyrim.esm", "at": [512, 1249, 590], "turn": [0, 0, 270]},
+      {"key": "library:lectern", "base": "0F4B4B:Skyrim.esm", "at": [668, 1168, 0]},
+      {"key": "library:lamp", "base": "0CE026:Skyrim.esm", "at": [362, 1160, 0]},
       {"key": "deep:wall", "base": "000805:Dawnguard.esm", "at": [-512, 1244, 0]},
       {"key": "deep:gargoyle:east", "base": "013B85:Dawnguard.esm", "at": [-365, 1130, 0], "turn": [0, 0, 180]},
       {"key": "door:wall", "base": "000805:Dawnguard.esm", "at": [0, 1244, 0]},
@@ -317,10 +317,12 @@
       {"key": "light:east", "base": "A5A6EF:SkystoneCastle.esp", "at": [512, 1120, 300], "radius": -312}
     ],
     "uses": [
-      {"key": "deep:door", "base": "013B83:Dawnguard.esm", "at": [-512, 1240, 0]}
+      {"key": "deep:door", "base": "013B83:Dawnguard.esm", "at": [-512, 1240, 0]},
+      {"key": "library:door", "base": "013B83:Dawnguard.esm", "at": [512, 1240, 0]}
     ],
     "markers": [
-      {"key": "deep:arrival", "base": "000034:Skyrim.esm", "at": [-512, 1100, 2], "turn": [0, 0, 180]}
+      {"key": "deep:arrival", "base": "000034:Skyrim.esm", "at": [-512, 1100, 2], "turn": [0, 0, 180]},
+      {"key": "library:arrival", "base": "000034:Skyrim.esm", "at": [512, 1100, 2], "turn": [0, 0, 180]}
     ],
     "blocked": [
       {"key": "west", "at": [-512, 1504, 150], "size": [448, 576, 300]},

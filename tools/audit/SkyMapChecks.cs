@@ -1,4 +1,5 @@
 using System.Numerics;
+using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -34,7 +35,7 @@ sealed class SkyMapChecks
     {
         this.plugins = plugins;
         this.report = report;
-        hall = ArcanaeumChecks.InHall(plugins).OfType<IPlacedObjectGetter>().ToList();
+        hall = ArcanaeumChecks.InRoom(plugins).OfType<IPlacedObjectGetter>().ToList();
         map = ArcanaeumChecks.Map(plugins);
         if (map != null) plugins.Links.TryResolve(map.Base.FormKey, out chart);
     }
@@ -52,7 +53,18 @@ sealed class SkyMapChecks
             if (lights.Count == 0) continue;
             checks.CheckLights(mod, lights, flags);
             checks.CheckZones(mod);
+            checks.CheckNumbers(mod);
         }
+    }
+
+    // ---- What a save knows
+
+    /// A save keeps the place of a reference that it knows, and what the script of the lectern found: a number of the arcanaeum that the Collection Hall held
+    /// would bring its piece back there.
+    void CheckNumbers(ISkyrimModGetter mod)
+    {
+        foreach (var placed in mod.EnumerateMajorRecords<IPlacedGetter>().Where(p => p.FormKey.ModKey == mod.ModKey && ShardMapWriter.WasInTheHall(p.FormKey.ID)))
+            report.Problem($"{placed} has the number of a piece of the former arcanaeum: a save would put it back in the Collection Hall");
     }
 
     // ---- The map
