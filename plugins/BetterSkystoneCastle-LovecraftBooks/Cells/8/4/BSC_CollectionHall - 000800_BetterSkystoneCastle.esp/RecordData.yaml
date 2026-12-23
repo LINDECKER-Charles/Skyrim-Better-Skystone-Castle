@@ -58,7 +58,8 @@ Persistent:
   LinkedReferences:
   - Reference: 000A99:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
-    Position: 23766, 9950, 8192
+    Position: 23500.791, 9583.473, 8192
+    Rotation: 0, 0, 1.9634957
 - MutagenObjectType: PlacedObject
   FormKey: 000A99:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 1024
@@ -68,7 +69,8 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   Placement:
-    Position: 23766, 9950, 8192
+    Position: 23500.791, 9583.473, 8192
+    Rotation: 0, 0, 1.9634957
 - MutagenObjectType: PlacedObject
   FormKey: 000A9A:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 536873984
@@ -969,7 +971,8 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   Placement:
-    Position: 23686, 9945, 8282.6
+    Position: 23526.787, 9659.297, 8282.6
+    Rotation: 0, 0, 1.9634957
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000981:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1313,7 +1316,8 @@ Temporary:
   FormKey: 0009A5:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 026C97:Dragonborn.esm
   Placement:
-    Position: 23686, 9945, 8192
+    Position: 23526.787, 9659.297, 8192
+    Rotation: 0, 0, 1.9634957
 - MutagenObjectType: PlacedObject
   FormKey: 000A9B:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 536870912
