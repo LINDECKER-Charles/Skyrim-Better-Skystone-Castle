@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Better Skystone Castle</moduleName>
+  <requiredInstallFiles>
+    <folder source="Core" destination="" priority="0"/>
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Patches for the mods you have">
+      <optionalFileGroups order="Explicit">
+        <group name="Collections on display" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="More Colorful Collectibles">
+              <description>96 pieces on display in the Collection Hall.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-MoreColorfulCollectibles.esp" destination="BetterSkystoneCastle-MoreColorfulCollectibles.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="MoreColorfulSceneryJars.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="HP Lovecraft Books">
+              <description>73 books on display in the Collection Hall.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-LovecraftBooks.esp" destination="BetterSkystoneCastle-LovecraftBooks.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="lovecraftbooks.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="World of Ducky">
+              <description>47 pieces on display in the Collection Hall.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-WorldOfDucky.esp" destination="BetterSkystoneCastle-WorldOfDucky.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="World of Ducky.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Additional Hearthfire Dolls">
+              <description>41 dolls on display in the Collection Hall.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-HearthfireDolls.esp" destination="BetterSkystoneCastle-HearthfireDolls.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="AdditionalHearthfireDolls.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Skyrim's Unique Treasures">
+              <description>162 pieces on display in the Collection Hall.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-UniqueTreasures.esp" destination="BetterSkystoneCastle-UniqueTreasures.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="SkyrimsUniqueTreasures.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Golden Egg Treasure Hunt (ESL version only)">
+              <description>50 eggs on display in the Collection Hall.
+
+ONLY for the ESL version of the plugin ("Golden Egg Treasure Hunt SSE - ESL"). With the original plugin it points to the wrong objects: leave it out.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-GoldenEggs.esp" destination="BetterSkystoneCastle-GoldenEggs.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="Golden Egg Treasure Hunt.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Optional"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Skyshards (ESL version only)">
+              <description>The 108 Skyshards on the war map of the Great Library, and journeys to the ones you found.
+
+ONLY for the ESL version of the plugin ("Skyshards - Tweaks and ESLed", Nexus 115820). With the original plugin it points to the wrong objects: leave it out.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-Skyshards.esp" destination="BetterSkystoneCastle-Skyshards.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="Skyshards.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Optional"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Compatibility" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Diziet's Player Home Bath Undressing">
+              <description>Nobody undresses any more in the pools of the castle that this mod has drained or closed.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-BathUndressing.esp" destination="BetterSkystoneCastle-BathUndressing.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="dz_undress_common.esp" state="Active"/>
+                        <fileDependency file="dz_skystone.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

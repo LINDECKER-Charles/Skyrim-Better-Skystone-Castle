@@ -90,6 +90,7 @@ $steps = @(
     New-ScriptStep 'check-repo' (Join-Path $PSScriptRoot 'check-repo.ps1')
     New-ScriptStep 'check-repo tests' (Join-Path $PSScriptRoot 'tests\check-repo.tests.ps1')
     New-ScriptStep 'assets tests' (Join-Path $PSScriptRoot 'tests\assets.tests.ps1')
+    New-ScriptStep 'release tests' (Join-Path $PSScriptRoot 'tests\release.tests.ps1')
     @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
 )
 if (-not $WithoutGame) {
