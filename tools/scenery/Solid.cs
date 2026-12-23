@@ -54,6 +54,55 @@ static class Solid
         }
     }
 
+    /// <summary>What people step over, the height that they need under an arch, the height from which a piece is in nobody's way, and the least
+    /// width between the feet of an arch.</summary>
+    public const float Step = 24, Head = 150, High = 250, Passage = 90;
+
+    /// <summary>What people walk around: the bounds of a body, or those of each foot when they pass under it. What they step over, the sill of an
+    /// arch or the floor that comes with a wall, takes no room, nor does what is higher than <see cref="High"/>, a vault.</summary>
+    /// <param name="corners">Triangles, three corners each.</param>
+    public static IReadOnlyList<(Vector3 Low, Vector3 High)> Feet(IReadOnlyList<Vector3> corners)
+    {
+        var (low, high) = Bounds(corners);
+        var standing = Enumerable.Range(0, corners.Count / 3).Select(i => Cut(Cut([corners[3 * i], corners[3 * i + 1], corners[3 * i + 2]], low.Z + Step, -1), low.Z + High, 1)).Where(t => t.Count > 0).ToList();
+        if (standing.Count == 0) return [(low, high)];
+        var met = standing.Select(t => Cut(t, low.Z + Head, 1)).Where(t => t.Count > 0).ToList();
+        if (high.Z - low.Z > Head)
+            foreach (var along in new Func<Vector3, float>[] { p => p.X, p => p.Y })
+            {
+                float reached = float.NaN; // Nothing yet: the first triangle opens no gap.
+                foreach (var next in met.OrderBy(t => t.Min(along)))
+                {
+                    float from = next.Min(along);
+                    if (from - reached >= Passage) return [Foot(met.Where(t => t.Min(along) < from)), Foot(met.Where(t => t.Min(along) >= from))];
+                    reached = float.IsNaN(reached) ? next.Max(along) : MathF.Max(reached, next.Max(along));
+                }
+            }
+        return [Foot(standing)];
+
+        (Vector3, Vector3) Foot(IEnumerable<List<Vector3>> part)
+        {
+            var (least, most) = Bounds(part.SelectMany(t => t));
+            return (least with { Z = low.Z }, most with { Z = high.Z });
+        }
+    }
+
+    /// <summary>The part of a flat shape that lies on one side of a height.</summary>
+    /// <param name="shape">Its corners, in order.</param>
+    /// <param name="side">1 for what lies under it, -1 for what lies above.</param>
+    static List<Vector3> Cut(IReadOnlyList<Vector3> shape, float height, int side)
+    {
+        var kept = new List<Vector3>();
+        for (int i = 0; i < shape.Count; i++)
+        {
+            var (here, next) = (shape[i], shape[(i + 1) % shape.Count]);
+            bool isKept = (height - here.Z) * side >= 0;
+            if (isKept) kept.Add(here);
+            if (isKept != (height - next.Z) * side >= 0) kept.Add(Vector3.Lerp(here, next, (height - here.Z) / (next.Z - here.Z)));
+        }
+        return kept;
+    }
+
     public static (Vector3 Low, Vector3 High) Bounds(IEnumerable<Vector3> points)
     {
         Vector3 low = new(float.MaxValue), high = new(float.MinValue);
