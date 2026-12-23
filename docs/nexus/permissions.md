@@ -64,8 +64,8 @@ in [`../research/features.md`](../research/features.md) with `?` permissions: ad
 The three [decoration themes](../CASTLE-WORKS.md#themes) place records of the game, of its DLC and of Skystone Castle, reached through the
 plugin's masters (Skyrim, Update, Dawnguard, HearthFires, Dragonborn, SkystoneCastle): nothing of those is shipped.
 
-They ship **no model and no texture of their own**, and no work of another author. The records of ours that they place, such as lights and the
-turning wheels, name models of the game by their path, read from the player's own game.
+They ship **no model and no texture of their own**, and no work of another author. The records of ours that they place are lights copied from
+the game's own, and the turning wheels, which name a model of the game by its path, read from the player's own game.
 
 A Nexus resource may later enrich a theme only through an optional patch, `BetterSkystoneCastle-Theme<Mod>.esp`, once its permissions are
 read and recorded here and on a page of `docs/mods/`. Resources looked at so far, none used: Dragon Cliff Manor SE (SSE 11583; read by the
