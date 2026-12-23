@@ -90,11 +90,9 @@ research of 2026-12-22, permissions not quoted here, re-check before any use), R
 
 ### Hall of the Dragon Hunters
 
-Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. The theme dresses no wall again and places no work of another author:
-its timber, bones, trophies, shields, braziers and hides are models of the game, named by their record or their path. Shipped: three models of
-`BSC/Hunters` that put pieces of the game together (the shield trophy, the bone crowns of the keep and of the towers), with the textures of the game.
-
-Shapes of the base game copied in these models (`?`, see above): `sovbonerib01` (the crowns), `wrintshield01` and `nordherobattleaxe` (the trophy).
+Records used: Skyrim.esm, HearthFires.esm, Dragonborn.esm, SkystoneCastle.esp. The theme dresses no wall again, places no work of another author
+and ships no model nor texture: its posts, planks, lofts, hearths, hides, trophies and candles are models of the game and of the castle, named by
+their record or their path.
 
 ### Imperial Court
 
