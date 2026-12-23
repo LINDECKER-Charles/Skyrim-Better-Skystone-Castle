@@ -12,10 +12,12 @@ Message Property ChosenMessage Auto
 
 Int Function OwnedCount()
 	Int Count = 0
-	Int Index = Elements.GetSize()
+	; At once: each GetAt would wait for a frame, and the lectern asks for the three themes before it opens.
+	Form[] All = Elements.ToArray()
+	Int Index = All.Length
 	While Index > 0
 		Index -= 1
-		BSC_ThemeElement Element = Elements.GetAt(Index) as BSC_ThemeElement
+		BSC_ThemeElement Element = All[Index] as BSC_ThemeElement
 		If Element && Element.IsOwned()
 			Count += 1
 		EndIf

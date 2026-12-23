@@ -58,7 +58,11 @@ Int Function Count(Bool abHeld)
 		Index -= 1
 		BSC_UniqueVault Vault = All.GetAt(Index) as BSC_UniqueVault
 		If Vault
-			Sum += Vault.Count(abHeld)
+			If abHeld
+				Sum += Vault.CountHeld()
+			Else
+				Sum += Vault.CountTotal()
+			EndIf
 		EndIf
 	EndWhile
 	Return Sum

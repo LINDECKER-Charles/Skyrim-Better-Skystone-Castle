@@ -30,6 +30,10 @@ Int KindsSession
 ; For each side, how many entries it holds, and which choice it belongs to. There is no side 0.
 Int[] SideSizes
 Int[] SideChoices
+; What the register tells as it opens. The total is known with Kinds; the other one is counted again only when Held has changed since.
+Int Total
+Int Displayed
+Bool Fresh
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
 	Parent.OnItemAdded(akBaseItem, aiItemCount, akItemReference, akSourceContainer)
@@ -75,6 +79,7 @@ EndFunction
 Function Mark(Int aiSlot, Bool abHeld)
 	If Held && aiSlot < Held.Length
 		Held[aiSlot] = abHeld
+		Fresh = False
 	EndIf
 EndFunction
 
@@ -253,6 +258,7 @@ Bool[] Function FindWanted(BSC_Progress akSign)
 		EndIf
 	EndWhile
 	Held = Found
+	Fresh = False
 	If ShowsEverything()
 		Return Utility.CreateBoolArray(Found.Length, True)
 	EndIf
@@ -262,18 +268,24 @@ EndFunction
 ; ---- The count: it calls the game for the choices and the pieces left out only, once each time a game is loaded
 
 Int Function CountHeld()
-	Return Count(True)
+	LearnKinds()
+	If !Fresh
+		Displayed = Count(True)
+	EndIf
+	Return Displayed
 EndFunction
 
 Int Function CountTotal()
-	Return Count(False)
+	LearnKinds()
+	Return Total
 EndFunction
 
 ; A choice counts for one as soon as one of its sides is complete, whatever the others hold: the count never goes past the total.
+; Call LearnKinds first.
 Int Function Count(Bool abHeld)
-	LearnKinds()
 	Int Counted = 0
 	Int[] Lacking = Utility.CreateIntArray(SideSizes.Length)
+	Fresh = abHeld ; nothing below calls the game: what changes later says so
 	Int Index = SideSizes.Length
 	While Index > 0
 		Index -= 1
@@ -308,7 +320,7 @@ EndFunction
 Function LearnKinds()
 	Int Now = CurrentSession()
 	Int Size = GetCollectionSize()
-	If Kinds && Kinds.Length == Size && KindsSession == Now
+	If Kinds && Kinds.Length == Size && Total > 0 && KindsSession == Now
 		Return
 	EndIf
 	Int[] Learned = Utility.CreateIntArray(Size)
@@ -338,6 +350,7 @@ Function LearnKinds()
 	SideSizes = Sizes
 	SideChoices = Owners
 	Kinds = Learned
+	Total = Count(False)
 	KindsSession = Now
 EndFunction
 
