@@ -167,7 +167,7 @@ has holes only if its own model already does. Brass and polished marble need suc
 | Import field | Meaning |
 |---|---|
 | `model` | `"<source>/<file>"` of `assets/sources.json` |
-| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\<Folder>\<Name>.dds` for `meshes\<Folder>\<Name>.nif`, such as `textures\BSC\Showroom\Rack.dds` for `meshes\BSC\Showroom\Rack.nif` |
+| `skin` | Material that it wears. One without `colour` keeps the pictures of the model, written next to it: `textures\<Folder>\<Name>.dds` for `meshes\<Folder>\<Name>.nif` |
 | `fallback` | Model of the base game that stands in at the same place, as high, when the source is missing: path under `meshes`, without the extension |
 | `skins` | Other materials for some of its own, by the start of their name: `{ "glass": "Crystal" }` |
 | `only`, `without` | Nodes to take; nodes and materials to leave out. By the start of their name: a file may hold a whole kit |

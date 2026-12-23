@@ -133,7 +133,7 @@ night or glow, and trees as the game's models have them.
 | leaves a gap | A door that does not close its opening: looking past its edges, the eye lands more than 12 units behind its back, or on nothing |
 
 Contact is judged with the shapes that show, in each theme, then in each element alone on the bare castle: what an element rests on must come with it. A flame or a glow (`Free`)
-holds nothing. What holds the others is the castle, its walls dressed again, and the `Room` pieces that stand in a room of ours in every theme. A piece that is meant to
+holds nothing. What holds the others is the castle and the `Room` pieces that stand in a room of ours in every theme. A piece that is meant to
 hang free has a `contact` line in `accepted.json` (see [Defects of texture](#defects-of-texture)), with its measure in units: it is printed as `ACCEPTED`.
 
 The walk uses the collision of the models, not their looks, with the size, the step height and the reach of the player. Doors count as open.
