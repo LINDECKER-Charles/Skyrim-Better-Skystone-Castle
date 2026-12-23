@@ -30,7 +30,7 @@ static class SolidFile
             if (mesh.Parts.Count == 0 && mesh.Collision.Count == 0) lost.Add(path);
             else
             {
-                measured[path[@"meshes\".Length..]] = BoundsOf(mesh.Collision);
+                measured[path[@"meshes\".Length..]] = FeetOf(mesh.Collision);
                 if (written == piece) sizes[path[@"meshes\".Length..]] = BoundsOf(mesh.Parts.Count > 0 ? mesh.Parts.SelectMany(p => p.Corners).ToList() : mesh.Collision);
             }
         }
@@ -42,6 +42,9 @@ static class SolidFile
 
     static void Write(string file, SortedDictionary<string, int[]> models) =>
         File.WriteAllText(file, models.Count == 0 ? "{}\n" : "{\n" + string.Join(",\n", models.Select(m => $"  {JsonSerializer.Serialize(m.Key)}: {(m.Value == null ? "null" : $"[{string.Join(", ", m.Value)}]")}")) + "\n}\n");
+
+    /// <summary>The bounds of a collision, or those of each foot of an arch, one after the other.</summary>
+    public static int[] FeetOf(IReadOnlyList<Vector3> collision) => collision.Count == 0 ? null : [.. Solid.Feet(collision).SelectMany(f => BoundsOf([f.Low, f.High]))];
 
     /// Rounded outwards. Null without a corner.
     static int[] BoundsOf(IReadOnlyList<Vector3> corners)
