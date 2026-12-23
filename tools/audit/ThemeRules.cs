@@ -21,7 +21,13 @@ sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, s
     };
 
     /// <summary>What a save may hold as hidden: <see cref="CastleWorks.Delivered"/>, or what a test gives.</summary>
-    public IReadOnlyDictionary<string, Mutagen.Bethesda.Plugins.FormKey[]> Delivered { get; init; } = CastleWorks.Delivered.Read();
+    public IReadOnlyList<CastleWorks.Delivered.Group> Delivered { get; init; } = CastleWorks.Delivered.Read();
+
+    /// <summary>Numbers of references that are gone, by plugin: <see cref="CastleWorks.Retired"/>, or what a test gives.</summary>
+    public IReadOnlyDictionary<Mutagen.Bethesda.Plugins.ModKey, IReadOnlySet<uint>> Retired { get; init; } = CastleWorks.Retired.Read();
+
+    /// <summary>The plugins are a draft of the works, which <c>tools/supports.ps1</c> has not followed yet.</summary>
+    public bool Draft { get; init; }
 
     /// <summary>What an element still misses, or null.</summary>
     public string PendingOf(string theme, string element) => Pending.TryGetValue($"{theme}.{element}", out var what) ? what : null;

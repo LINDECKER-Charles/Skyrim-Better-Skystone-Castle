@@ -17,14 +17,15 @@ FormList Property StartsOn Auto
 {The markers of Markers that the plugin starts on. A marker this script has never applied is still in that state.}
 Message Property TryingMessage Auto
 Float Property TrialHours = 2.0 AutoReadOnly
-Int Property Version = 4 AutoReadOnly
-{Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once.}
+Int Property Release = 4 AutoReadOnly
+{Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once. Not named Version as it was before:
+a save made in the middle of a change of walls still runs the former code, which would read the new number and set Refreshed without its work done.}
 
 ; Variables of an instance that a save already holds keep their saved values: none of them may rely on its initial value but Refreshed,
 ; whose instance only exists from this version on.
 BSC_ThemeElement Trying
 Float TrialEnds
-Int Refreshed = 4 ; that of Version: a new instance finds the markers as the plugin starts them, and has nothing to repair
+Int Refreshed = 4 ; that of Release: a new instance finds the markers as the plugin starts them, and has nothing to repair
 Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
@@ -56,10 +57,11 @@ Function Loaded()
 	Busy = False
 	Again = False
 	Run += 1
-	BSC_ThemeShells Shells = BSC_ThemeShells.Get()
-	If Shells && Refreshed < Version
-		Shells.LeaveDeepArmory()
-	EndIf
+EndFunction
+
+; Whether this save comes from a version whose rooms or markers were not those of now, and has not been brought up to date yet.
+Bool Function IsBehind()
+	Return Refreshed < Release
 EndFunction
 
 Function Update()
@@ -86,7 +88,7 @@ Function Update()
 	MarkElements(All, Elements, Wanted, False) ; then what they hide: hiding wins
 
 	Bool[] Was = States(All)
-	Bool Cycling = Refreshed < Version
+	Bool Cycling = Refreshed < Release
 	Int Steps = CountChanges(Was, Wanted)
 	BSC_Progress Sign = BSC_Progress.Get()
 	If Cycling
@@ -118,9 +120,9 @@ Function Switch(Form[] All, Bool[] Was, Bool[] Wanted, BSC_Progress akSign)
 	Toggle(All, Was, Wanted, True, akSign)
 	Applied = All
 	AppliedOn = Wanted
-	If Refreshed < Version
+	If Refreshed < Release
 		Refresh(All, Wanted, akSign)
-		Refreshed = Version
+		Refreshed = Release
 	EndIf
 	BSC_Atmosphere Atmosphere = BSC_Atmosphere.Get()
 	If Atmosphere

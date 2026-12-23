@@ -23,10 +23,10 @@ sealed class MiniThemeAudit
     const int Persistent = 0x400, Disabled = 0x800;
 
     /// <summary>Two themes of two elements, nothing pending.</summary>
-    public static readonly ThemeRules Rules = new(2, 2, new Dictionary<string, string>()) { Delivered = new Dictionary<string, FormKey[]>() };
+    public static readonly ThemeRules Rules = new(2, 2, new Dictionary<string, string>()) { Delivered = [], Retired = new Dictionary<ModKey, IReadOnlySet<uint>>() };
 
     /// <summary>What older saves may hold as hidden: nothing, until a test adds walls.</summary>
-    public Dictionary<string, FormKey[]> Delivered { get; } = [];
+    public List<Delivered.Group> Delivered { get; } = [];
 
     /// <summary>The throne room and the axis of its nave, as <c>zones.json</c> cuts <c>00Skystone</c>.</summary>
     public static readonly P3Float Throne = new(2000, 800, 0), Nave = new(2000, 1750, 400);
@@ -92,7 +92,7 @@ sealed class MiniThemeAudit
     public FormList ShellWitnesses { get; }
     public FormList Spares { get; }
     public FormList SpareWitnesses { get; }
-    public FormList WayOut { get; }
+    public FormList WaysOut { get; }
 
     /// <summary>What turns the piles of the showroom to glass: its controller, the lists of its markers, and the sign of a trial.</summary>
     public PlacedObject Glazier { get; }
@@ -223,7 +223,7 @@ sealed class MiniThemeAudit
         ShellWitnesses = MainList("BSC_ShellWitnesses");
         Spares = MainList("BSC_Spares", ShellWriter.SparesId);
         SpareWitnesses = MainList("BSC_SpareWitnesses", ShellWriter.SpareWitnessesId);
-        WayOut = MainList("BSC_DeepArmoryWay", ShellWriter.WayOutId);
+        WaysOut = MainList("BSC_WaysOut", ShellWriter.WaysOutId);
         Shells.VirtualMachineAdapter = Scripts.Attach(ShellWriter.Script, Scripts.Of("Markers", ShellMarkers.FormKey), Scripts.Of("Witnesses", ShellWitnesses.FormKey));
         // By its real writer, with a room that a theme fills with fog.
         new AirWriter(Castle.Builder, _ => keepOverride, new ISkyrimModGetter[] { Castle.Plugins[0], Castle.Plugins[1] }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), (Castle.Hall, MiniCastle.Here))
@@ -292,7 +292,7 @@ sealed class MiniThemeAudit
         Fill(spareTold, spare.FormKey);
         foreach (var (list, item) in new[] { (ShellMarkers, marker.FormKey), (Spares, spareMarker.FormKey), (ShellWitnesses, told.FormKey), (SpareWitnesses, spareTold.FormKey) })
             list.Items.Add(item.ToLink<ISkyrimMajorRecordGetter>());
-        Delivered["Shell@" + zone] = [original.FormKey];
+        Delivered.Add(new(marker.EditorID, marker.FormKey.ID, [original.FormKey]));
         return new(original, marker, witness, spare, spareMarker, told, spareTold);
     }
 

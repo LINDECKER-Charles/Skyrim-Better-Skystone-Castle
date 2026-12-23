@@ -11,7 +11,7 @@ public class OlderSaveTests
     const double Never = double.PositiveInfinity;
 
     /// <summary>Every zone whose walls a theme could hide, the room that was built again left out: his latest saves are in the forge and in the display hall.</summary>
-    public static readonly string[] Zones = Delivered.Read().Keys.Where(k => k.StartsWith("Shell@")).Select(k => Delivered.Parse(k).Zone).Where(z => z != Catalog.DeepArmory).ToArray();
+    public static readonly string[] Zones = Delivered.Read().Where(g => g.Fixture?.Part == CastleDecor.FixturePart.Shell).Select(g => g.Fixture.Value.Zone).Where(z => z != Catalog.DeepArmory).ToArray();
 
     public static TheoryData<string> EveryZone => new(Zones);
 
@@ -119,6 +119,21 @@ public class OlderSaveTests
         Assert.Equal(what switch { "theme" => [Castle.OtherRug], "refresh" => [Castle.Rug], _ => [] }, castle.Decoration);
     }
 
+    /// <summary>A theme had put out the lights of a room, or hidden one thing of it, and does not any more: they come back, and what the save holds of each is mended, even
+    /// though the save was made while the version before was changing the walls.</summary>
+    [Fact]
+    public void What_no_theme_hides_any_more_shows_again()
+    {
+        var castle = new Castle("Forge");
+        Assert.False(castle.Lamps.On);
+        castle.Load();
+        castle.Pass(60);
+        Assert.True(castle.Lamps is { On: true, Mended: true });
+        castle.Theme = 2;
+        castle.Controller.Call("Apply");
+        Assert.True(castle.Lamps.On);
+    }
+
     /// <summary>In a new game no wall was ever off: the spare ones go at once, wherever they are.</summary>
     [Fact]
     public void A_new_game_has_no_spare_walls()
@@ -133,23 +148,43 @@ public class OlderSaveTests
         Assert.All(Zones, z => Assert.True(castle.Walls(z).On));
     }
 
-    /// <summary>The room was built again around whoever saved in it: he leaves it, once, on the first load.</summary>
+    /// <summary>The room was built again around whoever saved in it: he leaves it before any other thing is done, once, on the first load.</summary>
     [Theory]
-    [InlineData("DeepArmory", true)]
+    [InlineData("BSC_DeepArmory", true)]
+    [InlineData("BSC_Showroom", true)]
     [InlineData("Forge", false)]
-    public void Whoever_saved_in_the_deep_armory_leaves_it(string room, bool leaves)
+    public void Whoever_saved_in_a_rebuilt_room_leaves_it_first(string room, bool leaves)
     {
         var castle = new Castle(room);
         castle.Load();
-        Assert.Equal(leaves ? Castle.Outside : room, castle.Room);
-        castle.Enter(Catalog.DeepArmory);
+        Assert.Equal(leaves ? "out of " + room : room, castle.Room);
+        Assert.Equal(leaves ? 0 : null, castle.TurnedBeforeLeaving);
+        castle.Pass(60);
+        castle.Enter("BSC_DeepArmory");
         castle.LoadAgain();
-        Assert.Equal(Catalog.DeepArmory, castle.Room);
+        Assert.Equal("BSC_DeepArmory", castle.Room);
+    }
+
+    /// <summary>Rooms that he has not visited yet keep their spare walls; away from the castle, the script only asks where he is.</summary>
+    [Fact]
+    public void Away_from_the_castle_nothing_is_looked_at()
+    {
+        var castle = new Castle("Forge");
+        castle.Load();
+        castle.Pass(60);
+        castle.Enter(Castle.Away);
+        castle.Looks = 0;
+        castle.Pass(120);
+        Assert.Equal(0, castle.Looks);
+        castle.Enter("ThroneRoom");
+        castle.Pass(60);
+        Assert.False(castle.Fell);
+        Assert.False(castle.Spare("ThroneRoom").On);
     }
 
     sealed class Castle : Papyrus.IHost
     {
-        public const string Rug = "Rug", OtherRug = "The rug of another theme", Outside = "the wing";
+        public const string Rug = "Rug", OtherRug = "The rug of another theme", Away = "Whiterun";
         const string PluginName = "BetterSkystoneCastle.esp";
 
         sealed record List(params object[] Items);
@@ -157,11 +192,15 @@ public class OlderSaveTests
         {
             public bool On { get; set; }
             public double Since { get; set; } = double.NegativeInfinity;
+
+            /// <summary>Turned on with the call that waits: what follows it catches up with it.</summary>
+            public bool Mended { get; set; }
         }
         sealed record Wall(Marker Marker);
-        sealed record Door;
+        sealed record Door(string Room);
+        sealed record WayOut(string Room);
 
-        static readonly object Player = "the player", ThemeGlobal = "the theme", WayOut = "the way out", Showroom = "a set";
+        static readonly object Player = "the player", ThemeGlobal = "the theme", Showroom = "a set";
 
         readonly Dictionary<string, Marker> walls, spares;
         readonly Marker rug = new(Rug, null, false) { On = true }, other = new(OtherRug, null, false);
@@ -178,16 +217,17 @@ public class OlderSaveTests
             shells["Markers"] = new List(walls.Values.ToArray<object>());
             shells["Witnesses"] = Told(Zones.Select(z => walls[z]));
             Controller = new(Source("BSC_DecorThemes"), this);
-            Controller["Markers"] = new List(rug, other);
-            Controller["Fixtures"] = Controller["IdleLayers"] = Controller["StartsOn"] = new List();
+            Controller["Markers"] = new List(rug, other, Lamps);
+            Controller["Fixtures"] = Controller["StartsOn"] = new List(Lamps);
+            Controller["IdleLayers"] = new List();
             Controller["Theme"] = ThemeGlobal;
             Controller["Themes"] = new List(ThemeOf(rug), ThemeOf(other));
-            if (isNew) rug.On = false;
+            if (isNew) (rug.On, Lamps.On) = (false, true);
             else
             {
                 // As the version before leaves them: the markers of the copies are gone from the plugin, hence None; and it was at work when the game was saved.
-                Controller["Applied"] = walls.Values.Cast<object>().Append(null).Append(rug).Append(null).ToArray();
-                Controller["AppliedOn"] = walls.Values.Select(_ => (object)false).Append(true).Append(true).Append(true).ToArray();
+                Controller["Applied"] = walls.Values.Cast<object>().Append(null).Append(rug).Append(null).Append(Lamps).ToArray();
+                Controller["AppliedOn"] = walls.Values.Select(_ => (object)false).Append(true).Append(true).Append(true).Append(false).ToArray();
                 Controller["Refreshed"] = 3;
                 Controller["Busy"] = true;
             }
@@ -195,7 +235,7 @@ public class OlderSaveTests
             byNumber = new()
             {
                 [(int)ShellWriter.ReferenceId] = shells, [(int)Themes.ControllerId] = Controller, [(int)ShellWriter.SparesId] = new List(spares.Values.ToArray<object>()),
-                [(int)ShellWriter.SpareWitnessesId] = Told(spares.Values), [(int)ShellWriter.WayOutId] = new List(new Door(), WayOut),
+                [(int)ShellWriter.SpareWitnessesId] = Told(spares.Values), [(int)ShellWriter.WaysOutId] = new List(ShellWriter.Rebuilt.SelectMany(r => new object[] { new Door(r), new WayOut(r) }).ToArray()),
             };
             Look();
         }
@@ -228,8 +268,18 @@ public class OlderSaveTests
         /// <summary>When <c>BSC_ThemeShells</c> looks again.</summary>
         public double? Due { get; private set; }
         public bool Fell { get; private set; }
+
+        /// <summary>Pieces whose model was asked for.</summary>
+        public int Looks { get; set; }
+
+        /// <summary>Markers turned on or off before he was moved; null while he was not.</summary>
+        public int? TurnedBeforeLeaving { get; private set; }
+        int turns;
         public HashSet<string> TurnedOff { get; } = [];
         public IEnumerable<string> Decoration => new[] { rug, other }.Where(m => m.On).Select(m => m.Name);
+
+        /// <summary>The lights of a room that the version before had put out.</summary>
+        public Marker Lamps { get; } = new("Lamps", null, false);
 
         public Marker Walls(string zone) => walls[zone];
         public Marker Spare(string zone) => spares[zone];
@@ -281,7 +331,9 @@ public class OlderSaveTests
 
         void Turn(Marker marker, bool on, bool waits)
         {
+            turns++;
             if (!on) TurnedOff.Add(marker.Name);
+            else if (waits && !marker.On) marker.Mended = true;
             if (marker.On != on)
             {
                 (marker.On, marker.Since) = (on, Now);
@@ -296,7 +348,9 @@ public class OlderSaveTests
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "BSC_ThemeShells" }, "Get"): return shells;
+                case (Papyrus.Library { Name: "BSC_DecorThemes" }, "Get"): return Controller;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return PluginName;
+                case (Papyrus.Library { Name: "BSC_Hall" }, "IsInCastle"): return Room != Away;
                 case (Papyrus.Library { Name: "BSC_Progress" or "BSC_ArmoryDemo" or "BSC_Atmosphere" }, "Get"): return null;
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return byNumber[(int)arguments[0]];
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
@@ -313,15 +367,15 @@ public class OlderSaveTests
                 case (Papyrus.Instance, "IsOwned"): return Owned;
                 case (string, "GetValueInt") when target == ThemeGlobal: return Theme;
                 case (string, "GetParentCell") when target == Player: return Room;
-                case (string, "MoveTo") when target == Player && arguments[0] == WayOut: Room = Outside; return null;
-                case (Door, "GetParentCell"): return Catalog.DeepArmory;
+                case (string, "MoveTo") when target == Player && arguments[0] is WayOut way: (Room, TurnedBeforeLeaving) = ("out of " + way.Room, turns); return null;
+                case (Door door, "GetParentCell"): return door.Room;
                 case (List list, "GetSize"): return list.Items.Length;
                 case (List list, "GetAt"): return list.Items.ElementAtOrDefault((int)arguments[0]);
                 case (List list, "ToArray"): return list.Items.ToArray();
                 case (Marker marker, "IsDisabled"): return !marker.On;
                 case (Marker marker, "EnableNoWait" or "DisableNoWait"): Turn(marker, function == "EnableNoWait", false); return null;
                 case (Marker marker, "Enable" or "Disable"): Turn(marker, function == "Enable", true); return null;
-                case (Wall wall, "Is3DLoaded"): return HasModel(wall.Marker);
+                case (Wall wall, "Is3DLoaded"): Looks++; return HasModel(wall.Marker);
                 default: throw new NotSupportedException($"{target}.{function}");
             }
         }

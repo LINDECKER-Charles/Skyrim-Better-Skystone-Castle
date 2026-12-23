@@ -146,8 +146,15 @@ gives each reference a marker that is on:
 - A script is too late for whoever stands on such a floor. So each wall has a **spare** one, the same static on the same spot, behind `BSC_Spare_<Zone>`:
   no save knows this marker, and the plugin starts it on. The floor is there with the room, before any script. Once pieces of both sets have their
   model around the player, the script turns the spare ones of that room off. A new game turns them all off at once.
-- Lights and things that no theme relights or hides any more follow `BSC_Kept_<Zone>`, a fixture that no element replaces.
-- The Deep Armory was built again: it has no spare walls. A player who saved in it is moved outside its door, once (`BSC_DecorThemes.Version` 4).
+- Lights and things that no theme relights or hides any more keep their `BSC_Lights_<Zone>` or `BSC_Hidden_<Zone>_<FormID>` marker, a fixture that no
+  element replaces, hence on. A theme that relights part of a zone shows its other delivered lights as they are.
+- The pedestals of the collections, in the patches, keep `BSC_Shell_CollectionHall`: `tools/supports.ps1` sees to it.
+- The Deep Armory and the showroom were built again. A player who saved in one is moved outside its door on the first load, before anything else
+  (`ShellWriter.Rebuilt`, `BSC_DecorThemes.Release` 4). The Deep Armory has no spare walls.
+
+A reference whose marker was off when the game was saved holds a disabled state of **its own** there. Cut from that marker, or given to another, it stays
+hidden for ever. So `delivered.json` lists whatever followed a marker of a theme, layers and patches included, and the audit refuses any that still
+exists and no longer follows that very marker.
 
 The audit (`ThemeShellChecks`) checks all of it against the plugin, and `OlderSaveTests` plays the real scripts on such saves. **Never** build a version
 without these markers, nor take a line out of `delivered.json`: a save would keep a room without its floor.
@@ -217,8 +224,13 @@ pillar and furniture. What is too large is shown as a model of itself. Two piece
 
 1. Never rename a theme key or an element key once delivered. A renamed key gets new FormIDs, and saves lose the element.
 2. Never change a theme's `number`.
-3. A version that moves pieces from one marker to another raises `BSC_DecorThemes.Version`. Examples: a zone redrawn, a group carried
+3. A version that moves pieces from one marker to another raises `BSC_DecorThemes.Release`. Examples: a zone redrawn, a group carried
    differently, a fixture split. Every save then cycles every marker once, on its first load, and children whose state was stored catch up.
 4. Anything that may grow goes into a FormList: elements, carries, replaces, needs, markers. Never into an array property.
 5. A new script variable never relies on its initial value in an existing instance.
-6. The developer option *Refresh the decorations* repairs any save whose pieces disagree with their markers.
+6. The FormIDs of what is gone, the walls in the textures of a theme and the 873 themed copies of the pedestals, are never given to anything new: a save
+   would hide it. `layouts/retired.json` lists them. In the main plugin, `FormKeyStore` counts on from the highest number of its files, which keep the
+   keys that nothing writes any more: never take a line out of them, nor write another record under such a key. In a patch, `tools/build.ps1` sets
+   the next FormID past them. The audit (`RetiredChecks`) refuses any record that has one.
+7. A room built again goes into `ShellWriter.Rebuilt`, with a new `Release`.
+8. The developer option *Refresh the decorations* repairs any save whose pieces disagree with their markers.

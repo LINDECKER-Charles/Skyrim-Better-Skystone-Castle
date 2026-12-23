@@ -171,12 +171,13 @@ public class SupportsTests
     [Fact]
     public void A_draft_of_the_works_may_undress_the_hall_before_the_pedestals()
     {
+        const string Gone = "030400:BetterSkystoneCastle.esp";
         var shown = new Shown();
-        const string Gone = "030D68:BetterSkystoneCastle.esp";
-        shown.Pedestal.EnableParent = PluginBuilder.Follow(FormKey.Factory(Gone));
+        var copy = shown.Another(dressed: true);
+        copy.EnableParent = PluginBuilder.Follow(FormKey.Factory(Gone));
         Assert.Contains(shown.Links(draft: false), p => p.EndsWith($"{Gone} does not exist"));
         Assert.DoesNotContain(shown.Links(draft: true), p => p.Contains(Gone));
-        shown.Pedestal.Base.SetTo(PluginBuilder.Marker);
+        copy.Base.SetTo(PluginBuilder.Marker);
         Assert.Contains(shown.Links(draft: true), p => p.EndsWith($"{Gone} does not exist"));
     }
 

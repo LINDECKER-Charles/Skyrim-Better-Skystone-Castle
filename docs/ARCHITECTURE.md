@@ -279,7 +279,7 @@ property. Each theme takes its FormIDs from a block of its own (`030000 + (n - 1
 - The themes do not rewrite the navigation meshes of the castle: a piece that stands in the way brings a box of layer `L_NAVCUT` that people walk
   around, and keeps 160 units from doors, beds, workbenches and posts. In the rooms of this mod, the meshes are written again around every theme.
 - What may change is fixed for later versions in [`tools/works`](../tools/works/README.md#rules-for-every-later-version): no key is ever
-  renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Version` so that every save cycles its markers once.
+  renamed, and a version that moves pieces between markers raises `BSC_DecorThemes.Release` so that every save cycles its markers once.
 
 **The walls stay Lazz's (2026-12-22, second decision).** The first version of the last ten elements put copies of the walls, floors and ceilings in other
 textures over the castle's own, inside and outside. Played, it no longer looked like Skystone Castle: the copies are gone, and a theme only adds pieces.

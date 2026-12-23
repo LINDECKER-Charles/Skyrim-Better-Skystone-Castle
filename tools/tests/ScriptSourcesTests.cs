@@ -126,13 +126,13 @@ public sealed class ThemeScriptTests
         var shells = Text(ThemeStates.ShellScript);
         Assert.Equal(["DisableNoWait", "DisableNoWait", "Disable"], Regex.Matches(Regex.Replace(shells, ";[^\r\n]*", ""), @"\.(Disable\w*)\(").Select(m => m.Groups[1].Value));
         Assert.Matches(new Regex(@"Extra\.GetAt\(Index\) as ObjectReference\)\.DisableNoWait\(\)[\s\S]+akSpare\.DisableNoWait\(\)[\s\S]+Marker\.Disable\(\)\s+Marker\.Enable\(\)\s"), shells);
-        Assert.Equal(["Get", "Loaded", "Stand"], Regex.Matches(Text(ThemeStates.ControllerScript), @"\bBSC_ThemeShells\.(\w+)\(|\bShells\.(\w+)\(").Select(m => (m.Groups[1].Value + m.Groups[2].Value).Replace("LeaveDeepArmory", "Loaded")).Distinct().Order());
+        Assert.Equal(["Get", "Stand"], Regex.Matches(Text(ThemeStates.ControllerScript), @"\bBSC_ThemeShells\.(\w+)\(|\bShells\.(\w+)\(").Select(m => m.Groups[1].Value + m.Groups[2].Value).Distinct().Order());
     }
 
     /// <summary>Before anything else is done with a loaded game.</summary>
     [Fact]
     public void The_walls_stand_again_first() =>
-        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
+        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsBehind\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
 
     static string Body(string function) =>
         Regex.Match(Text(ThemeStates.ControllerScript), $@"^[^;\r\n]*\bFunction {function}\([^\n]*\n(.*?)^EndFunction", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;
@@ -147,7 +147,7 @@ public sealed class ThemeScriptTests
     public void A_new_controller_starts_at_the_version_of_the_script()
     {
         var controller = Text(ThemeStates.ControllerScript);
-        Assert.Equal(Regex.Match(controller, @"^Int Property Version = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
+        Assert.Equal(Regex.Match(controller, @"^Int Property Release = (\d+)", RegexOptions.Multiline).Groups[1].Value, Regex.Match(controller, @"^Int Refreshed = (\d+)", RegexOptions.Multiline).Groups[1].Value);
     }
 
     /// <summary>The pages of the configuration menu are literals that must equal the titles of the theme files, in order.</summary>
