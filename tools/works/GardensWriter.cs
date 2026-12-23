@@ -6,10 +6,13 @@ using Noggog;
 namespace CastleWorks;
 
 /// <summary>The Terraced Gardens: a hall of two floors behind the garden of the castle, with a grotto at its end. It is bought in five parts, and
-/// each one brings beds where the player chooses what grows.</summary>
+/// each one brings bare beds, where the player plants what he carries.</summary>
 sealed class GardensWriter
 {
     public const string CellName = "BSC_TerracedGardens", Title = "Terraced Gardens";
+
+    /// <summary>The container that what is planted goes through. <c>BSC_GardenBag.Get</c> looks it up.</summary>
+    public const uint BagId = 0x0F0090;
 
     const string Castle = "Garden", Door = "terraces:door", Arrival = "terraces:arrival";
 
@@ -18,6 +21,9 @@ sealed class GardensWriter
 
     /// Away from the origin of the cell, like the other rooms of this mod.
     static readonly P3Float Origin = new(8192, 8192, 0);
+
+    /// Under the floor of the hall: nobody sees the bag, but it is in the room of whoever opens it, as the planters of Hearthfire are.
+    static readonly P3Float UnderFloor = new(0, 1500, -200);
 
     /// <param name="Arrival">Where the player arrives, in front of the door.</param>
     /// <param name="Pieces">What stands there from the start. The door that leads out is <c>door:inside</c>.</param>
@@ -33,8 +39,7 @@ sealed class GardensWriter
     /// <param name="Part">1 to 5.</param>
     public sealed record Plan(int Part, Layout.Piece Place);
 
-    /// <param name="Crop">What grows there when the part is bought.</param>
-    public sealed record Bed(int Part, string Crop, Layout.Piece Place);
+    public sealed record Bed(int Part, Layout.Piece Place);
 
     /// <param name="Boards">Planks that carry the offer.</param>
     /// <param name="Works">Stone, timber and tools.</param>
@@ -76,8 +81,9 @@ sealed class GardensWriter
 
         var crops = WriteCrops();
         var bed = plugin.Activator("gardenbed", "BSC_GardenBed", "Garden Bed", "Tend", room.Beds[0].Place.Object);
-        var parts = Catalog.Terraces.Select((key, index) => WritePart(index + 1, key, bed, crops, sections, outside, rooms.CellOf(Castle), before.Position)).ToList();
-        WriteStore(parts, gardener, crops);
+        var parts = Catalog.Terraces.Select((key, index) => WritePart(index + 1, key, bed, sections, outside, rooms.CellOf(Castle), before.Position)).ToList();
+        WriteStore(parts, gardener);
+        WriteBag(crops);
         WritePlans(parts);
         SendGardener(household);
         Console.WriteLine($"{room.Beds.Length} beds in {parts.Count} parts and {crops.Count} crops in the Terraced Gardens");
@@ -86,67 +92,77 @@ sealed class GardensWriter
 
     // ---- Crops
 
-    /// Each crop is a reference that the lists of the menus hold: what a save already knows of the gardens does not have to change for a new one.
-    Dictionary<string, FormKey> WriteCrops() => GardenCrops.All.ToDictionary(c => c.Key, crop =>
+    /// Each crop is a reference that a list holds: what a save already knows of the gardens does not have to change for a new one.
+    IReadOnlyList<FormKey> WriteCrops() => GardenCrops.All.Select(crop =>
     {
         var plant = plugin.Activator("gardenplant:" + crop.Key, "BSC_GardenPlant" + crop.Key, crop.Name, "Tend", FormKey.Factory(crop.Plant));
         ((Mutagen.Bethesda.Skyrim.Activator)plugin.Written.Activators[plant]).VirtualMachineAdapter = Scripts.Attach("BSC_GardenPlant");
         var placed = plugin.PlaceHidden(cell, Origin, "ref:Crop" + crop.Key, $"BSC_Crop{crop.Key}Ref");
         placed.VirtualMachineAdapter = Scripts.Attach("BSC_Crop", Scripts.Of("Item", FormKey.Factory(crop.Item)), Scripts.Of("Yield", crop.Yield), Scripts.Of("Plant", plant), Scripts.Of("Size", crop.Size));
         return placed.FormKey;
-    });
+    }).ToList();
+
+    /// <param name="crops">In the order of <see cref="GardenCrops.All"/>.</param>
+    void WriteBag(IReadOnlyList<FormKey> crops)
+    {
+        // The model and the box of the planters of Hearthfire.
+        var kind = new GoodsFactory(plugin).Chest("GardenBag", "Garden Bed", @"Markers\Misc\InvisibleCollision01.nif", PluginBuilder.Bounds(-8, -47, 0, 8, 47, 16));
+        var bag = plugin.Place(cell, plugin.Fixed("ref:gardens:bag", BagId), kind, Origin + UnderFloor, default, 1, "BSC_GardenBagRef", persistent: true);
+        bag.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBag",
+            Scripts.Of("Items", plugin.FormList("GardenItems", "BSC_GardenItems", GardenCrops.All.Select(c => FormKey.Factory(c.Item)))),
+            Scripts.Of("Crops", plugin.FormList("GardenCrops", "BSC_GardenCrops", crops)),
+            Scripts.Of("PlantedMessage", plugin.Message("BSC_GardenPlanted", "Planted. The first harvest is for tomorrow.")),
+            Scripts.Of("SomeBackMessage", plugin.Message("BSC_GardenSomeBack", "Beds planted: %.0f. I have the rest back.")),
+            Scripts.Of("RefusedMessage", plugin.Message("BSC_GardenRefused", "Nothing new to plant there. I have it all back.")),
+            Scripts.Of("FullMessage", plugin.Message("BSC_GardenFull", "Every bed is planted already.")),
+            Scripts.Of("BedMenu", plugin.Message("BSC_GardenBedMenu", "This bed is planted.", "Garden Bed", "Replant", "Clear", "Leave")),
+            Scripts.Of("ClearedMessage", plugin.Message("BSC_GardenCleared", "Cleared. I have back what was planted.")));
+    }
 
     // ---- Parts
 
-    Part WritePart(int number, string key, FormKey bed, IReadOnlyDictionary<string, FormKey> crops, SectionWriter sections, PlacedObject door, Cell castle, P3Float side)
+    Part WritePart(int number, string key, FormKey bed, SectionWriter sections, PlacedObject door, Cell castle, P3Float side)
     {
         var section = Catalog.Sections.Single(s => s.Key == key);
-        var beds = room.Beds.Where(b => b.Part == number).Select(b => (b.Crop, Placed: plugin.Place(cell, "gardens", b.Place, Origin, bed, persistent: true))).ToList();
-        var list = Scripts.Of("Beds", plugin.FormList("Beds" + key, $"BSC_{key}Beds", beds.Select(b => b.Placed.FormKey)));
+        var beds = room.Beds.Where(b => b.Part == number).Select(b => plugin.Place(cell, "gardens", b.Place, Origin, bed, persistent: true)).ToList();
+        var list = Scripts.Of("Beds", plugin.FormList("Beds" + key, $"BSC_{key}Beds", beds.Select(b => b.FormKey)));
 
         Part part;
         if (room.Sites.SingleOrDefault(s => s.Part == number) is { } site)
         {
             var (control, marker) = sections.Write(section, cell, Origin, site.Boards, "BSC_GardenPart", list);
-            foreach (var (_, placed) in beds) placed.EnableParent = PluginBuilder.Follow(marker);
+            foreach (var placed in beds) placed.EnableParent = PluginBuilder.Follow(marker);
             foreach (var piece in site.Works) plugin.Place(cell, "gardens:works", piece, Origin).EnableParent = PluginBuilder.Follow(marker, opposite: true);
             part = new(control, marker);
         }
         else part = new(sections.Write(section, door, castle, side, "BSC_GardenPart", list), null);
 
-        foreach (var (crop, placed) in beds)
-            placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBed", Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", part.Control), Scripts.Of("FirstCrop", crops[crop]), Scripts.Of("Height", Soil));
+        foreach (var placed in beds)
+            placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBed", Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", part.Control), Scripts.Of("Height", Soil));
         return part;
     }
 
     // ---- What the parts share
 
-    void WriteStore(IReadOnlyList<Part> parts, FormKey gardener, IReadOnlyDictionary<string, FormKey> crops)
+    void WriteStore(IReadOnlyList<Part> parts, FormKey gardener)
     {
         var chest = new GoodsFactory(plugin).Chest("HarvestStore", "Harvest Store", room.Store.Base, PluginBuilder.Bounds(-66, -47, 0, 61, 34, 62));
         var store = plugin.Place(cell, "gardens", room.Store, Origin, chest, persistent: true);
         store.VirtualMachineAdapter = Scripts.Attach("BSC_GardenStore", Scripts.Of("Gardens", gardens.FormKey));
 
-        const string question = "What should grow here?";
         gardens.VirtualMachineAdapter = Scripts.Attach("BSC_Gardens",
             Scripts.Of("Parts", plugin.FormList("GardenParts", "BSC_GardenParts", parts.Select(p => p.Control))),
-            Scripts.Of("Gardener", gardener), Scripts.Of("Store", store.FormKey),
-            Scripts.Of("FamilyMenu", plugin.Message("BSC_GardenFamilies", question, Title, [.. GardenCrops.Families.Select(f => f.Name), "Leave it"])),
-            Scripts.Of("CropMenus", plugin.FormList("GardenMenus", "BSC_GardenMenus",
-                GardenCrops.Families.Select(f => plugin.Message("BSC_GardenFamily" + f.Key, question, f.Name, [.. f.Crops.Select(c => c.Name), "Back"])).ToList())),
-            Scripts.Of("Families", plugin.FormList("GardenFamilies", "BSC_GardenFamilyLists",
-                GardenCrops.Families.Select(f => plugin.FormList("Garden" + f.Key, "BSC_GardenCrops" + f.Key, f.Crops.Select(c => crops[c.Key]))).ToList())));
+            Scripts.Of("Gardener", gardener), Scripts.Of("Store", store.FormKey));
     }
 
     void WritePlans(IReadOnlyList<Part> parts)
     {
         var plan = plugin.Activator("gardenplan", "BSC_GardenPlan", "Planting Plan", "Read", room.Plans[0].Place.Object);
-        var menu = plugin.Message("BSC_GardenPlanMenu", "Every bed of this part of the gardens.", "Planting Plan", "Gather the harvest", "Plant the same crop everywhere", "Plant the first selection again", "Leave");
+        var menu = plugin.Message("BSC_GardenPlanMenu", "Every bed of this part of the gardens.", "Planting Plan", "Plant", "Harvest", "Clear", "Leave");
         var nothing = plugin.Message("BSC_GardenNothingRipe", "Nothing is ripe yet.");
-        var planted = plugin.Message("BSC_GardenPlanted", "The beds are planted. The first harvest is for tomorrow.");
         foreach (var (part, place) in room.Plans)
             plugin.Place(cell, "gardens", place, Origin, plan, persistent: true).VirtualMachineAdapter = Scripts.Attach("BSC_GardenPlan",
-                Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", parts[part - 1].Control), Scripts.Of("Menu", menu), Scripts.Of("NothingMessage", nothing), Scripts.Of("PlantedMessage", planted));
+                Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", parts[part - 1].Control), Scripts.Of("Menu", menu), Scripts.Of("NothingMessage", nothing));
     }
 
     /// The night comes first, then the day here once there is something to tend. The only way goes through the private chambers and the garden.

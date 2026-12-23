@@ -69,7 +69,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/deliveredbooks.json` | Which chest of the Great Library holds each book and paper, once delivered. **A delivered title never changes chest**: a save holds its books there, and no script would look for them. The list only grows; add the records of a new title to it by hand, the audit names them |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
-| `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops by family, then the room, its beds, its planting plans and the building site of each part |
+| `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops, then the room, its beds, its planting plans and the building site of each part |
 | `layouts/gallery.json` | The gallery of the Collection Hall: its walls, its dressing, the racks, plaques, cases and mannequins, its two doors and the places where guests stroll |
 | `layouts/regroup.json`, `layouts/retired.json` | How the collections were carried to the gallery, and the FormIDs that no record may use again: see [Carrying the collections](#carrying-the-collections) |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
@@ -89,7 +89,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Uniques.cs`, `UniquePacker`, `UniqueWriter`, `QuestMarks` | The unique items of the Deep Armory: what each one is, where it stands, its cast, its piece, the chests and the registers, and which quests need it. See [Unique items](../../docs/UNIQUE-ITEMS.md) |
 | `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory |
-| `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops and their menus, the day of the gardener there |
+| `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops, the bag that they are planted from, the day of the gardener there |
 | `GalleryWriter`, `HallMoveWriter` | The gallery with its exhibition room and its entrance; the closing of the Display Hall: the last visit, the chest of the former rooms and the doors of the armory |
 | `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |

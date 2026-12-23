@@ -68,13 +68,13 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] [Deep Armory](DEEP-ARMORY.md): two storeys under the armory, built from pieces of the game and of Skystone Castle, with a place for every unique item of the game
 - [x] [Unique items](UNIQUE-ITEMS.md): a place in the Deep Armory for each of the 335 of the base game and its three expansions; *Fill the Deep Armory* previews them all
 - [x] [Replicas](REPLICAS.md): a workbench in the Deep Armory copies the 13 unique items that a quest takes back, once it has taken them
-- [x] [Terraced Gardens](TERRACED-GARDENS.md): two floors and a grotto behind the garden, bought in five parts, 52 beds where the player chooses among 40 crops
+- [x] [Terraced Gardens](TERRACED-GARDENS.md): two floors and a grotto behind the garden, bought in five parts, 52 bare beds where the player plants any of 40 crops from the inventory
 - [x] Navigation meshes of the six rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Replica Workbench, with nothing lost, after each quest, and with the replica on display
 - [ ] Test in game: Deep Armory, coming from the earlier room (the chest by the stair holds what was left there), its frame rate, its stairs, a jump over the balustrade, its light on every wall, its followers
 - [ ] Test in game: unique items, each kind placed and taken back, a tempered one, one of several levels, one that a quest still needs, a suit at once, the count, the preview, the time the glass takes on entering
-- [ ] Test in game: Terraced Gardens, each part bought in turn (scaffolds gone, beds planted), a bed changed, a whole part planted, two weeks away with and without the gardener, the gardener on the stairs, the frame rate
+- [ ] Test in game: Terraced Gardens, each part bought in turn (scaffolds gone, beds bare), a bed planted, changed and cleared, a whole part planted at once with something that does not grow in the bag, the beds that the version of 2026-12-23 planted, two weeks away with and without the gardener, the gardener on the stairs, the frame rate
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence
 - [ ] Test in game: war council, guest register, waitresses (a seated player talking to her, the plate coming back)
 - [ ] Test in game: followers of the base game, of Nether's Follower Framework and with a system of their own, sent to the VIP Quarters
