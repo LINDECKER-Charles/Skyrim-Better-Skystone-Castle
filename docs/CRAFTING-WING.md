@@ -53,7 +53,7 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
 - **Switched off**: forge, anvil, grindstone, smelter, tanning rack, wood chopping block, armor workbench, arcane enchanter,
   alchemy lab, their two lights, and the ingots, crate and sword around them. They are initially disabled, never deleted:
   clearing the flag in the Creation Kit brings a station back, once the decor in its place is moved.
-- **In their place**: a dragon skull, crossed weapons and a dagger desk on the west side; a war table and maps on the east side.
+- **In their place**: weapons on display, a weapon barrel and a dagger desk on the west side; a war table and maps on the east side.
 - **The three alcoves are walled up** (room `ArmoryWorkshop` of `tools/works/layouts/rooms.json`): closed wall tiles of the same
   kit, the door of the wing in the middle, the one of the [Deep Armory](DEEP-ARMORY.md) in the west alcove, the red banners, posts
   and shields of the Dining Hall's north wall in the east one, and the mage and Talos statues. Always shown, whatever the decorations bought. What stood in the alcoves follows the marker of
