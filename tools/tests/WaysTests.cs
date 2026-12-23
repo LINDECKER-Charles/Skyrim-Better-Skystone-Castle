@@ -27,7 +27,8 @@ public class WaysTests
         room.NavigationMeshes.Add(Floor(new(0, 0, 0), new(1000, 0, 0), new(1000, 1000, 0)));
         castle.Cells.Records.Add(new CellBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellBlock, SubBlocks = { new CellSubBlock { BlockNumber = 0, GroupType = GroupTypeEnum.InteriorCellSubBlock, Cells = { room } } } });
         builder = new(main, new FormKeyStore("no such file", main.ModKey), new ISkyrimModGetter[] { game, castle }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(), Zones.Parse("""{"zones": [{"key": "Room", "cell": "00Room"}]}"""),
-            new Solids(new Dictionary<string, float[]> { [@"clutter\column.nif"] = [-20, -20, 0, 20, 20, 200], [@"clutter\cloth.nif"] = null, [@"bsc\boiler.nif"] = [-50, -50, 0, 50, 50, 250], [@"bsc\arch.nif"] = [-120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300] }));
+            new Solids(new Dictionary<string, float[]> { [@"clutter\column.nif"] = [-20, -20, 0, 20, 20, 200], [@"clutter\cloth.nif"] = null, [@"bsc\boiler.nif"] = [-50, -50, 0, 50, 50, 250], [@"bsc\arch.nif"] = [-120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300, -79, -10, 200, 79, 10, 300],
+                [@"bsc\vault.nif"] = [-20, -20, 0, 20, 20, 400, -80, -20, 260, 80, 20, 400] }));
         marker = builder.Place(Home, "marker", PluginBuilder.Marker, default, default, persistent: true, disabled: true).FormKey;
     }
 
@@ -107,6 +108,18 @@ public class WaysTests
         var boxes = main.EnumerateMajorRecords<IPlacedObjectGetter>().Where(p => p.CollisionLayer == (uint)BoxLayer.Path).OrderBy(p => p.Placement.Position.X).ToList();
         Assert.Equal([600f, 800f], boxes.Select(b => b.Placement.Position.X));
         Assert.All(boxes, b => Assert.Equal((40 + 32, marker), ((int)b.Primitive.Bounds.X, b.EnableParent.Reference.FormKey)));
+    }
+
+    /// <summary>Placed smaller than its model, an arch or a vault comes down to those who pass.</summary>
+    [Theory]
+    [InlineData("Arch", 1, 2)]
+    [InlineData("Arch", .7f, 3)]
+    [InlineData("Vault", 1, 1)]
+    [InlineData("Vault", .9f, 2)]
+    public void What_a_small_scale_brings_down_is_walked_around(string model, float scale, int boxes)
+    {
+        Place("piece", builder.BaseOf(new("piece", $@"BSC\{model}.nif", [0, 0, 0])), new(700, 300, 0), default, scale);
+        Assert.Equal(boxes, builder.CutWays().Inside);
     }
 
     [Fact]
