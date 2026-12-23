@@ -19,7 +19,7 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
 - **Three decoration themes** on a castle that starts bare: Hall of the Dragon Hunters, Imperial Court, Dwemer Arcanum. Thirty elements each, bought one by one in the showroom,
   each on trial before it is paid. The player switches theme at will.
 - **Crafting wing**: six rooms, and a cart that sorts what the player carries into 40 containers, each showing what it holds. See [crafting wing](../docs/CRAFTING-WING.md).
-- **Household**: 30 people to hire, 30 guests for ten rooms who pay rent, meals at the table, a bath, study, training, a carriage, an envoy for the bounties, expeditions,
+- **Household**: 31 people to hire, 30 guests for ten rooms who pay rent, meals at the table, a bath, study, training, a carriage, an envoy for the bounties, expeditions,
   a war council. See [household](../docs/HOUSEHOLD.md).
 - **VIP Quarters**: twenty beds for the followers of any mod, sent there from anywhere.
 - **Deep Armory**: a museum on two storeys with a place for each of the 335 unique items of the game and its expansions, and a workbench for the replicas of the 13 that a
