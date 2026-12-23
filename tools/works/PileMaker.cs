@@ -56,7 +56,10 @@ sealed class PileMaker
     public const float EyeLevel = 150;
 
     /// <summary>No model gets so small that nobody would know it: the towers of a skyline stand on a dais like toys.</summary>
-    const float Smallest = 0.02f, Step = 0.02f;
+    const float Smallest = 0.02f;
+
+    /// <summary>Scales are multiples of this.</summary>
+    public const float Step = 0.02f;
 
     /// <summary>Nor any smaller than this, or than this share of its size when it is small.</summary>
     const float Toy = 80, Readable = 0.4f;
@@ -313,8 +316,10 @@ sealed class PileMaker
     /// <param name="spare">What to show when it brings only smoke, dust or glows, which no glass can show, or only a ceiling: the lamps of the theme.</param>
     /// <param name="elsewhere">Skins that the other themes show on this stand, or this theme on the stands before it: what else the element brings comes first, so
     /// that the stands differ.</param>
-    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null, IReadOnlySet<string> elsewhere = null)
+    /// <param name="limit">Pieces at most, whatever the kind of the stand.</param>
+    public IReadOnlyList<PiledPiece> Fill(IReadOnlyList<PileSource> sources, IReadOnlyList<PileSource> spare = null, IReadOnlySet<string> elsewhere = null, int limit = int.MaxValue)
     {
+        this.limit = limit;
         seen = elsewhere ?? new HashSet<string>();
         Fill(sources);
         bool isSeen = sources.All(s => models.Reviews[s.Model] != null);
@@ -334,6 +339,7 @@ sealed class PileMaker
     }
 
     IReadOnlySet<string> seen = new HashSet<string>();
+    int limit;
 
     void Fill(IReadOnlyList<PileSource> sources)
     {
@@ -354,14 +360,11 @@ sealed class PileMaker
     }
 
     List<PileSource> Good(IReadOnlyList<PileSource> sources) =>
-        sources.Where(s => WhyNot(s.Model) == null).OrderBy(s => s.Choice).ThenByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
-
-    /// <summary>Why a model never goes on a stand, null when it may.</summary>
-    public string WhyNot(string model) =>
-        models.Reviews[model] == null ? "no line in tools/scenery/models" : models.Meshes[model].Parts.Count == 0 ? "nothing to see in it" : models.CastOf(model) == null ? "cannot be glass" : null;
+        sources.Where(s => models.WhyNot(s.Model) == null).OrderBy(s => s.Choice).ThenByDescending(Weight).ThenBy(s => s.Skin, StringComparer.Ordinal).ToList();
 
     void Fill(IReadOnlyList<PileSource> good, int copies, int most)
     {
+        most = Math.Min(most, limit);
         // Bowls and candelabra look the same from one stand to the next: a single one, beside what tells the element.
         bool hasElse = good.Count(s => !s.IsLamp && !IsLid(s)) >= Solids - 1;
         int Most(PileSource source, Slot slot) => source.IsLamp || IsLid(source) ? hasElse ? 1 : Solids : slot.Hold == Hold.Crown ? copies + 1 : copies;
