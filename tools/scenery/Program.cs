@@ -75,6 +75,7 @@ static class SceneryProgram
         var (plugins, versions) = SplitVersions(args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         var layers = CollisionLayers.Read(mods);
         var states = state == "*" ? reader.Themes.Thinned.ToList() : [ThemeState.Parse(state)];
         if (states.Count == 0) throw new InvalidOperationException("the plugin has no level of detail");
@@ -82,7 +83,7 @@ static class SceneryProgram
         int problems = 0;
         foreach (string cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
-            var found = new LevelJudge(reader, cell, layers).Problems(states, budget);
+            var found = new LevelJudge(reader, cell, reviews, layers).Problems(states, budget);
             foreach (string problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
             Console.WriteLine($"{cell}: {found.Count} problem(s)");
             problems += found.Count;

@@ -11,7 +11,7 @@ public partial class SceneryTests
     static IReadOnlyList<string> Loosened(Piece[] whole, params Piece[] thinned)
     {
         var room = Room().Select((p, i) => p with { Id = $"wall{i}" }).ToList();
-        var placed = new PlacementCheck([.. room, .. whole], Reviews.None);
+        var placed = new PlacementCheck([.. room, .. whole], Seen);
         return placed.Loosened(placed.With([.. room, .. thinned]));
     }
 
@@ -30,6 +30,17 @@ public partial class SceneryTests
     {
         var table = Block(Shelf, "table", new(0, 0, 8), new(100, 100, 70)) with { Position = new(4, 0, 0) };
         Assert.Empty(Loosened([table, Bowl], table));
+    }
+
+    /// The banner hangs 10 units from its wall and brushes a stack of books. In the middle of the room, that stack is all it has.
+    [Theory]
+    [InlineData(Half - 12, 0)]
+    [InlineData(0, 1)]
+    public void A_banner_is_held_by_its_wall_and_not_by_the_books_under_it(float y, int problems)
+    {
+        var banner = Piece(Banner, new(0, y, 100));
+        var books = Block(Shelf, "books", new(-10, y - 4, 60), new(10, y + 4, 80)) with { Position = new(7, 0, 0) };
+        Assert.Equal(problems, Loosened([books, banner], banner).Count);
     }
 
     [Fact]

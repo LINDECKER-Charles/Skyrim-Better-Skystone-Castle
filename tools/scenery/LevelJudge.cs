@@ -2,7 +2,7 @@ namespace CastleScenery;
 
 /// <summary>Judges one cell at the levels of detail, each against the same state with everything in it.</summary>
 /// <remarks>The state without its level is judged by <see cref="CellJudge"/>. A copy stands where its original stands, which <c>tools/audit</c> checks: here only what goes matters.</remarks>
-sealed class LevelJudge(SceneReader reader, string cell, CollisionLayers layers)
+sealed class LevelJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers)
 {
     readonly Dictionary<ThemeState, IReadOnlyList<Piece>> rooms = new();
 
@@ -19,7 +19,7 @@ sealed class LevelJudge(SceneReader reader, string cell, CollisionLayers layers)
             if (levels.All(s => IsSame(whole, Read(s)))) continue;
             var arrivals = cell == Outside.World ? [] : reader.Arrivals(cell);
             var known = cell == Outside.World ? [] : new ReachCheck(whole, layers: layers).Problems(arrivals).ToHashSet();
-            var placed = new PlacementCheck(whole, Reviews.None);
+            var placed = new PlacementCheck(whole, reviews);
             foreach (var level in levels)
             {
                 var room = Read(level);

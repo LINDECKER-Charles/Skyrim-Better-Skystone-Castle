@@ -99,6 +99,9 @@ sealed class PlacementCheck
     /// <summary>Whether the ceiling or the wall that a piece is made for holds it.</summary>
     bool IsHeld(int index) => reviews[pieces[index].Model] is var review && Gap(index, pieces[index], review, review.FrontAxis is { } axis ? pieces[index].Direction(axis) : null) == null;
 
+    /// <summary>Whether it is made for a wall or a ceiling, that holds it.</summary>
+    bool IsHung(int index) => reviews[pieces[index].Model] is { Mount: Mount.Wall or Mount.Ceiling } && IsHeld(index);
+
     string Problem(int index, Piece piece, Review review)
     {
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
@@ -131,14 +134,15 @@ sealed class PlacementCheck
 
     /// <summary>What this room holds and the same one with less in it no longer does, whoever placed it: a level of detail took the table from under the bowl. A copy is
     /// compared with the piece on whose spot it stands.</summary>
-    /// <remarks>Only what reached as low as the piece may have held it: a book holds nothing of its table. Dust, mist and leaves hold nothing at all.</remarks>
+    /// <remarks>Only what reached as low as the piece may have held it: a book holds nothing of its table. Dust, mist and leaves hold nothing at all. A pelt whose wall
+    /// is still behind it only brushed the books under it.</remarks>
     /// <param name="thinned">Made from this one, by <see cref="With"/>.</param>
     public IReadOnlyList<string> Loosened(PlacementCheck thinned)
     {
         var spots = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i)).ToLookup(i => pieces[i].Position);
         var still = Enumerable.Range(0, thinned.pieces.Count).Where(i => !thinned.hidden.Contains(i)).Select(i => thinned.pieces[i].Position).ToHashSet();
         var gone = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].Body.Count > 0 && !still.Contains(pieces[i].Position) && !Airy.Any(pieces[i].Model.Contains)).Select(i => Solid.Bounds(pieces[i].Body)).ToList();
-        return Enumerable.Range(0, thinned.pieces.Count).AsParallel().AsOrdered().Where(i => !thinned.hidden.Contains(i) && !thinned.pieces[i].IsBox && thinned.pieces[i].Body.Count > 0 && IsNear(thinned.pieces[i]))
+        return Enumerable.Range(0, thinned.pieces.Count).AsParallel().AsOrdered().Where(i => !thinned.hidden.Contains(i) && !thinned.pieces[i].IsBox && thinned.pieces[i].Body.Count > 0 && IsNear(thinned.pieces[i]) && !thinned.IsHung(i))
             .Where(i => spots[thinned.pieces[i].Position].Any(was => (Rests(was) && !thinned.Rests(i)) || (Touches(was) && !thinned.Touches(i))))
             .Select(i => $"{thinned.pieces[i]}: nothing holds it any more").ToList();
 
