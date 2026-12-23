@@ -12,7 +12,7 @@ public class ZonesTests
     static readonly string[] Interiors =
     {
         "00Skystone", "00SkystoneArmory", "00SkystoneDining", "00SkystoneDisplay", "00SkystoneGarden", "00SkystoneGatehouse", "00SkystoneGateJail", "00SkystoneGuard",
-        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_VipQuarters",
+        "00SkystoneStables", "00SkystoneUnderkeep", "00SkystoneX", "BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_SkyshardRoom", "BSC_TerracedGardens", "BSC_VipQuarters",
     };
 
     [Fact]
@@ -35,7 +35,7 @@ public class ZonesTests
         Assert.Empty(Castle.Expand("#Hall").Intersect(Castle.Expand("#Wings")));
         Assert.Equal(new[] { "Courtyard", "Skyline" }, Castle.Expand("#Outside").Order());
         Assert.Equal(themed.Order(), Castle.Expand("#Hall").Concat(Castle.Expand("#Wings")).Concat(Castle.Expand("#Outside")).Order());
-        Assert.Equal(new[] { "Arcanaeum", "ArmoryPool", "GateJail", "ModelStore", "Showroom", "SkyshardRoom", "Wilds" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
+        Assert.Equal(new[] { "Arcanaeum", "ArmoryPool", "GateJail", "ModelStore", "Showroom", "SkyshardRoom", "TerracedGardens", "Wilds" }, Castle.All.Where(z => !z.Themed).Select(z => z.Key).Order());
     }
 
     [Fact]

@@ -67,6 +67,7 @@ sealed class MiniCastle
     public MiniHousehold Household { get; private set; }
     public MiniCouncil Council { get; private set; }
     public MiniVips Vips { get; private set; }
+    public MiniGardens Gardens { get; private set; }
     public MiniBath Bath { get; private set; }
     public PlacedObject Section { get; private set; }
     public PlacedObject SectionMarker { get; private set; }
@@ -354,8 +355,9 @@ sealed class MiniCastle
         Household = new MiniHousehold(Builder, Hall, Here, Id(game, 0x000809), Id(game, 0x00080A), Id(game, 0x000804), Section.FormKey);
         Council = new MiniCouncil(Builder, Hall, Here, Household);
         Vips = new MiniVips(Builder, Hall, Here, Household.Quest.FormKey);
+        Gardens = new MiniGardens(Builder, Hall, Here, Household.CookHired.FormKey, DoorInside.FormKey, Gravel, Id(game, 0x000805));
         Works = new Quest(works, Release) { EditorID = "BSC_WorksQuest", VirtualMachineAdapter = new QuestAdapter() };
-        Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }),
+        Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }.Concat(Gardens.Sections.Select(s => s.FormKey))),
             Scripts.Of("Household", Household.Quest.FormKey), Scripts.Of("Vips", Vips.Quest.FormKey), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
     }

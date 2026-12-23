@@ -15,7 +15,7 @@ namespace CastleWorks;
 sealed class CastleDecorWriter
 {
     /// <summary>Rooms of this mod whose navigation meshes may grow to several records.</summary>
-    static readonly string[] MeshedRooms = ["BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_VipQuarters"];
+    static readonly string[] MeshedRooms = ["BSC_CollectionHall", "BSC_CraftingWing", "BSC_DeepArmory", "BSC_Showroom", "BSC_TerracedGardens", "BSC_VipQuarters"];
     const int MostMeshes = 4;
 
     readonly PluginBuilder plugin;

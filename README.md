@@ -30,7 +30,7 @@ If he objects, the project complies.
 - **Progress**: a castle that starts small. The player pays for each section, hires the merchants and buys the [decorations](docs/CASTLE-WORKS.md).
 - **Decoration themes**: the castle starts bare and is [dressed](docs/CASTLE-WORKS.md#themes) as the Hall of the Dragon Hunters, the Imperial Court or the Dwemer Arcanum, thirty elements each, bought one by one, down to the light, the fog and the towers outside, on the walls that Lazz built; switch theme at will.
 - **A castle that works**: no room is only there to be looked at. A [household](docs/HOUSEHOLD.md) of 30 people to hire, guests in ten rooms, beds for twenty followers, meals served at
-  the table, training, study, expeditions, harvests, a carriage and an envoy for the bounties.
+  the table, training, study, expeditions, [terraced gardens](docs/TERRACED-GARDENS.md) that are harvested every day, a carriage and an envoy for the bounties.
 - **Storage**: one cart that sorts everything into the containers of each room. Each container shows what it holds.
 - **Collections**: museum-style displays and patches for collectible mods.
 - **Aggregation**: reuse existing mods instead of reinventing them; one page per mod in [`docs/mods/`](docs/mods/README.md).

@@ -52,30 +52,47 @@ sealed class SectionWriter
     public FormKey Write(Catalog.Section section, PlacedObject door, Cell cell, P3Float side, string script, params ScriptProperty[] properties) =>
         Write(section, script, [new Opening(door.FormKey.ToString(), door, cell, side)], properties);
 
+    /// <summary>Section of a room that is already open: planks stand where its furniture will, and nothing closes the way.</summary>
+    /// <param name="boards">The planks, relative to <paramref name="origin"/>.</param>
+    /// <returns>The purchase, and the marker that shows once it is paid for.</returns>
+    public (FormKey Control, FormKey Marker) Write(Catalog.Section section, Cell cell, P3Float origin, IReadOnlyList<Layout.Piece> boards, string script, params ScriptProperty[] properties)
+    {
+        var (control, shown) = Control(section, script, properties);
+        PlaceBoards(section, control, shown, boards.Select(b => (cell, origin + b.Position, b.Rotation, b.Scale)));
+        return (control, shown);
+    }
+
     FormKey Write(Catalog.Section section, string script, IReadOnlyList<Opening> openings, params ScriptProperty[] more)
+    {
+        var loading = openings.Where(o => o.Door.TeleportDestination != null).Select(o => o.Door.FormKey).ToList();
+        var (control, shown) = Control(section, script, loading.Count > 0 ? more.Append(Scripts.Of("Doors", loading)) : more);
+        foreach (var inner in openings.Where(o => o.Door.TeleportDestination == null)) Block(inner, section.Key, shown);
+        PlaceBoards(section, control, shown, openings.SelectMany(o => Boards(o).Select(b => (o.Cell, b.Position, b.Rotation, b.Scale))));
+        return control;
+    }
+
+    (FormKey Control, FormKey Shown) Control(Catalog.Section section, string script, IEnumerable<ScriptProperty> more)
     {
         string key = "Section" + section.Key;
         var control = plugin.PlaceHidden(office, officeOrigin, "ref:" + key, $"BSC_{key}Ref");
         var shown = plugin.PlaceHidden(office, officeOrigin, "marker:" + key, $"BSC_{key}Marker", true).FormKey;
+        control.VirtualMachineAdapter = Scripts.Attach(script,
+            [.. plugin.Priced(key, section.Title, section.Price, section.Text, "Build it", "Not now"), Scripts.Of("Shown", shown), .. more]);
+        return (control.FormKey, shown);
+    }
 
-        var properties = plugin.Priced(key, section.Title, section.Price, section.Text, "Build it", "Not now").Append(Scripts.Of("Shown", shown)).Concat(more);
-        var loading = openings.Where(o => o.Door.TeleportDestination != null).Select(o => o.Door.FormKey).ToList();
-        if (loading.Count > 0) properties = properties.Append(Scripts.Of("Doors", loading));
-        control.VirtualMachineAdapter = Scripts.Attach(script, properties.ToArray());
-
+    void PlaceBoards(Catalog.Section section, FormKey control, FormKey shown, IEnumerable<(Cell Cell, P3Float Position, P3Float Rotation, float Scale)> places)
+    {
         var boards = plugin.Activator("boards:" + section.Key, "BSC_Boards" + section.Key, section.Title, "Build",
             @"Dungeons\Mines\Clutter\MineWoodplanks04.nif", PluginBuilder.Bounds(-4, -125, -66, 4, 125, 79));
-        foreach (var inner in openings.Where(o => o.Door.TeleportDestination == null)) Block(inner, section.Key, shown);
         int count = 0;
-        foreach (var opening in openings)
-            foreach (var (position, rotation, scale) in Boards(opening))
-            {
-                bool outside = !opening.Cell.Flags.HasFlag(Cell.Flag.IsInteriorCell);
-                var board = plugin.Place(opening.Cell, $"boards:{section.Key}:{++count}", boards, position, rotation, scale, persistent: outside);
-                board.EnableParent = PluginBuilder.Follow(shown, opposite: true);
-                board.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", control.FormKey));
-            }
-        return control.FormKey;
+        foreach (var (cell, position, rotation, scale) in places)
+        {
+            bool outside = !cell.Flags.HasFlag(Cell.Flag.IsInteriorCell);
+            var board = plugin.Place(cell, $"boards:{section.Key}:{++count}", boards, position, rotation, scale, persistent: outside);
+            board.EnableParent = PluginBuilder.Follow(shown, opposite: true);
+            board.VirtualMachineAdapter = Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", control));
+        }
     }
 
     /// An inner door loads no cell: nothing there would stop the people of the castle.

@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Castle works**: twelve sections of the castle are boarded up until they are paid for, and the merchants of the wing are hired. Not tested in game yet.
 - **Showroom**: one room that sells the elements of the decoration themes. Each stand shows a pile that sums up its element, in see-through glass until
   it is bought, for real afterwards; the element on trial is signalled. One open room, for the thirty elements of a theme. Not tested in game yet.
+- **Terraced Gardens**: a hall of two floors with a grotto, behind the garden, bought in five parts. The player chooses among forty crops for its 52 beds, one by one or a part at a
+  time, and the gardener brings two weeks of harvests to a store. Not tested in game yet.
 - **Household**: every room of the castle does something. Not tested in game yet.
   - Company Hall, in the former baths under the throne room: 30 people to hire (guards, staff, adventurers), for a price paid once, with accounts and a strongbox.
   - Ten guest rooms, 30 guests to choose from: they pay rent, buy food and drink, tip or not, leave gifts, sleep in their bed, come to the table and walk around.

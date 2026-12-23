@@ -20,7 +20,7 @@ to hire. **The price is paid once: nobody asks for wages.** Activate the page ag
 | Librarian, court wizard | 800, 1,000 | Sell books and magic. The librarian also helps to study |
 | Blacksmith, canteen keeper | 1,000, 500 | Sell their goods |
 | Baker, barmaid | 500 each | Sell their goods. Each of them brings in half of what the guests can spend in a day |
-| Gardener, stable hand | 600, 500 | Fill the basket of the Garden, keep the carriage ready |
+| Gardener, stable hand | 600, 500 | Fill the basket of the Garden and tend the [Terraced Gardens](TERRACED-GARDENS.md), keep the carriage ready |
 | Housecarl | 1,500 | Follows the player when asked |
 | 8 adventurers | 1,000 to 2,500 | Follow the player when asked, or go on expeditions |
 
@@ -115,6 +115,7 @@ The people of the castle cannot have one: they have a bed already.
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
 | War room of the Underkeep | [Call the adventurers](#war-council) to sit around the war table | Adventurers | Free |
 | Garden | A basket of one of six kinds of produce | Gardener | Free, once a day |
+| [Terraced Gardens](TERRACED-GARDENS.md) | Fifty-two beds of forty crops to choose from, brought to the Harvest Store | Gardener; without one, picked by hand | Free, every day, up to 14 days kept |
 | Stables | Travel to one of nine holds | Stable hand | 50 gold |
 | Gatehouse | Settle the bounty of any hold | Envoy | The bounty and 100 gold |
 | Private Chambers | Beds and storage for the player, the spouse and the children | | |

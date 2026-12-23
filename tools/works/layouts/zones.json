@@ -36,6 +36,7 @@
     {"key": "DeepArmory", "cell": "BSC_DeepArmory", "section": "DeepArmory"},
     {"key": "Showroom", "cell": "BSC_Showroom", "themed": false},
     {"key": "SkyshardRoom", "cell": "BSC_SkyshardRoom", "themed": false},
+    {"key": "TerracedGardens", "cell": "BSC_TerracedGardens", "themed": false},
     {"key": "Skyline", "cell": "Tamriel", "far": true, "boxes": [
       [-15400, -24640, -4530, -8000, -23300, -1000], [-14000, -29000, -4200, -10200, -26500, -1000], [-9700, -29000, -4300, -7600, -24640, -1000], [-16600, -29000, -4500, -14600, -24640, -1000],
       [-14600, -26300, -4450, -13000, -25100, -1000], [-11200, -26300, -4450, -9700, -25100, -1000],
