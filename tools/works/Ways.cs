@@ -47,26 +47,33 @@ sealed class Ways
     /// <summary>Remembers a piece placed in a room.</summary>
     public void Add(PluginBuilder builder, string name, Cell room, PlacedObject piece) => placed.Add(new(builder, name, room, room.FormKey, piece));
 
-    /// <summary>Lays a box under each piece that stands in the way. It follows the marker of the piece: the way is open again when the piece goes.</summary>
+    /// <summary>Lays a box under each piece that stands in the way, or under each foot of an arch. It follows the marker of the piece: the way is open again when the piece goes.</summary>
     /// <returns>Number of boxes, inside and outside.</returns>
     public (int Inside, int Outside) Cut()
     {
         var count = (Inside: 0, Outside: 0);
         foreach (var piece in placed.ToList()) // A box laid outside is placed like any piece.
-            if (Cut(piece))
-            {
-                if (piece.Home == null) count.Outside++;
-                else count.Inside++;
-            }
+        {
+            int boxes = Cut(piece);
+            if (piece.Home == null) count.Outside += boxes;
+            else count.Inside += boxes;
+        }
         placed.Clear();
         return count;
     }
 
-    bool Cut(Standing standing)
+    int Cut(Standing standing)
+    {
+        var floor = FloorOf(standing.Floor);
+        if (floor.Count == 0 || baseOf(standing.Piece.Base.FormKey) is not { } record) return 0;
+        return solids.Value.Of(record).Select((part, i) => Cut(standing, floor, part.Low, part.High, "way:" + standing.Name + (i == 0 ? "" : $":{i + 1}"))).Count(laid => laid);
+    }
+
+    /// <param name="low">With <paramref name="high"/>, the corners of the piece or of one foot of it, in its own axes.</param>
+    /// <param name="name">Of the box.</param>
+    static bool Cut(Standing standing, IReadOnlyList<P3Float[]> floor, P3Float low, P3Float high, string name)
     {
         var piece = standing.Piece;
-        var floor = FloorOf(standing.Floor);
-        if (floor.Count == 0 || baseOf(piece.Base.FormKey) is not { } record || solids.Value.Of(record) is not var (low, high)) return false;
         var (at, turn, scale) = (piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1);
         // Upright, the box turns with the piece; leaning, it holds what people meet of it, and not what goes over their heads.
         if (turn.X != 0 || turn.Y != 0)
@@ -85,7 +92,7 @@ sealed class Ways
         var (bottom, top) = (at.Z + low.Z * scale, at.Z + high.Z * scale);
         bottom = Math.Min(bottom, under.Min(t => t.Min(p => p.Z))) - (standing.Home == null ? UnderOutside : UnderInside);
         var middle = at + Geometry.Rotated(new P3Float(low.X + high.X, low.Y + high.Y, 0) * (scale / 2), turn);
-        var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), "way:" + standing.Name, new(middle.X, middle.Y, (bottom + top) / 2),
+        var cut = standing.Builder.Block(standing.Home ?? standing.Builder.CellOf(Exterior.PersistentCell), name, new(middle.X, middle.Y, (bottom + top) / 2),
             new((high.X - low.X) * scale + 2 * Beside, (high.Y - low.Y) * scale + 2 * Beside, top - bottom), turn.Z);
         if (piece.EnableParent != null) cut.EnableParent = PluginBuilder.Follow(piece.EnableParent.Reference.FormKey);
         return true;

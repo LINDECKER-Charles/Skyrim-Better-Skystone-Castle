@@ -8,7 +8,8 @@ namespace CastleNavmesh;
 /// them walk around (<c>CastleWorks.Ways</c>). The boxes themselves leave room to pass and to stand.</summary>
 /// <remarks>
 /// A piece enters the way when its collision lies in the column above a walkable triangle, between <see cref="Low"/> and <see cref="High"/>
-/// above it. Pieces without collision pass, and so does what stays lower, a rug. Lazz's own pieces, shown through the layers, are not judged.
+/// above it. Pieces without collision pass, and so does what stays lower, a rug. An arch only has to leave <see cref="Solid.Head"/> free
+/// between its feet. Lazz's own pieces, shown through the layers, are not judged.
 /// <para>Some of Lazz's pieces already stand in that band, the castle as he built it. A restyle copy of one of them passes, whatever its
 /// model; so does a piece whose origin lies within <see cref="Anchor"/> units of the origin of one of them and whose collision stays inside
 /// its column: a banner on Lazz's banner post, a head in a niche of a pier. A new piece at the very place of one of Lazz's is no restyle: it
@@ -17,7 +18,7 @@ namespace CastleNavmesh;
 static class ClearanceCheck
 {
     /// <summary>The band above a walkable triangle that the pieces of the themes keep out of, and how near an anchor stands.</summary>
-    public const float Low = 22, High = 250, Anchor = 16;
+    public const float Low = 22, High = Solid.High, Anchor = 16;
     /// <summary>Room that the boxes leave around a door, a bed, a workbench or someone's post, and the width that the ways between the doors keep.</summary>
     public const float Room = 160;
     /// Distance between the points looked at on a triangle, and the margin of a column.
@@ -78,16 +79,17 @@ static class ClearanceCheck
     {
         var (low, high) = Solid.Bounds(piece.Collision);
         var body = new Space([(0, piece.Collision)]);
+        float headroom = Solid.Feet(piece.Collision).Count > 1 ? Solid.Head : High;
         foreach (var floor in floors)
             for (int face = 0; face < floor.Faces.Count; face++)
             {
                 var (a, b, c) = (floor.Points[floor.Faces[face].A], floor.Points[floor.Faces[face].B], floor.Points[floor.Faces[face].C]);
                 var (faceLow, faceHigh) = (Vector3.Min(a, Vector3.Min(b, c)), Vector3.Max(a, Vector3.Max(b, c)));
                 if (faceHigh.X < low.X || faceLow.X > high.X || faceHigh.Y < low.Y || faceLow.Y > high.Y) continue;
-                if (high.Z < faceLow.Z + Low || low.Z > faceHigh.Z + High) continue;
+                if (high.Z < faceLow.Z + Low || low.Z > faceHigh.Z + headroom) continue;
                 foreach (var (x, y) in Points(Vector2.Max(new(faceLow.X, faceLow.Y), new(low.X, low.Y)), Vector2.Min(new(faceHigh.X, faceHigh.Y), new(high.X, high.Y))))
                     if (floor.Height(face, new(x, y, 0)) is { } ground && cuts?.Any(c => c.Holds(new(x, y, ground + 1))) != true
-                        && (body.Cast(new(x, y, ground + Low), Vector3.UnitZ, High - Low).Owner >= 0 || IsInside(body, new(x, y, ground + (Low + High) / 2))))
+                        && (body.Cast(new(x, y, ground + Low), Vector3.UnitZ, headroom - Low).Owner >= 0 || IsInside(body, new(x, y, ground + (Low + headroom) / 2))))
                         return true;
             }
         return false;

@@ -6,6 +6,28 @@ namespace CastleTests;
 /// <summary>One room with a floor, four walls and a ceiling. Each test places one piece in it, well or badly.</summary>
 public partial class SceneryTests
 {
+    /// <summary>People walk under an arch, and not under a table: too low.</summary>
+    [Theory]
+    [InlineData(300, new[] { -120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300 })]
+    [InlineData(100, new[] { -120, -10, 0, 120, 10, 100 })]
+    public void The_feet_of_an_arch_are_measured_apart(float height, int[] expected)
+    {
+        var corners = new[]
+        {
+            Solid.Box(new(-120, -10, 0), new(-80, 10, height)), Solid.Box(new(80, -10, 0), new(120, 10, height)), Solid.Box(new(-120, -10, height - 40), new(120, 10, height)),
+            Solid.Box(new(-120, -10, 0), new(120, 10, 2)), // The sill, which people step over.
+        }.SelectMany(b => b).ToList();
+        Assert.Equal(expected, SolidFile.FeetOf(corners));
+    }
+
+    /// <summary>Some walls of the game come with a piece of floor, on which people walk, or of vault.</summary>
+    [Fact]
+    public void The_floor_and_the_vault_that_come_with_a_wall_take_no_room()
+    {
+        var corners = Solid.Box(new(-100, 0, -2), new(100, 150, 0)).Concat(Solid.Box(new(-100, 140, 0), new(100, 150, 300))).Concat(Solid.Box(new(-100, 20, 300), new(100, 150, 400))).ToList();
+        Assert.Equal([-100, 140, -2, 100, 150, 400], SolidFile.FeetOf(corners));
+    }
+
     const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
