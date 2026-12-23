@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "armor/draugr/draugrgauntletsmale_1", "at": [0, 0, 0], "own": true, "without": ["HeavyArmorSkinHand"]}
+  ]
+}

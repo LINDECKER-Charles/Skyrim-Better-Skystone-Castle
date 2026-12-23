@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "clutter/chopping block/axe01", "at": [0, 0, 0], "own": true}
+  ]
+}

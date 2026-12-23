@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "weapons/maceofmolagbal/testmaceofmolagbal", "at": [0, 0, 0], "own": true, "without": ["Scb"]}
+  ]
+}

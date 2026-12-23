@@ -24,7 +24,7 @@ Not tested in game yet.
 | Stables | 3,000 | Carriage to the nine holds | Outside |
 | Gatehouse | 2,500 | Settle a bounty in any hold | Outside |
 | VIP Quarters | 6,000 | [Beds for twenty followers](HOUSEHOLD.md#vip-quarters), sent there from anywhere | East end of the armory, where the way to the pool was |
-| Deep Armory | 20,000 | [Three storeys of racks and shelves](DEEP-ARMORY.md) under the armory | Back wall of the armory, left of the door of the crafting wing |
+| Deep Armory | 20,000 | [A museum on two storeys](DEEP-ARMORY.md) under the armory, for the unique items of the game | Back wall of the armory, left of the door of the crafting wing |
 
 Price of all the sections: 96,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
 
@@ -84,7 +84,7 @@ to buy from another theme, switch to it first.
 Needs [SkyUI](mods/skyui.md). Its pages are development tools: they are not meant for a normal game.
 
 - **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the
-  [collections](mods/collections.md). *Fill the Deep Armory* shows that room [full of show pieces](DEEP-ARMORY.md#seen-full). *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
+  [collections](mods/collections.md). *Fill the Deep Armory* shows [every unique item](UNIQUE-ITEMS.md#in-game) at its place. *Refresh the decorations* sets every piece of the themes back to what is owned and followed.
 - **Castle Progress**: one box per section and merchant, the sections of later versions included, and one line per theme: elements owned, and
   which theme the castle follows. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do it for the whole
   castle, every element of the themes included (*Start over* also brings the castle back to the first theme), *Take all sections back* and

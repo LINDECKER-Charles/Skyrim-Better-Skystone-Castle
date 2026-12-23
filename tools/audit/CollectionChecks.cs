@@ -12,7 +12,7 @@ static class CollectionChecks
     const int HeldInPlace = 0x20000000;
 
     /// Casts with the mesh of a sibling, in the same jar, globe or stand: the figure of their own piece has no vertex normals or an effect shader,
-    /// and would stay opaque, or be missing once hidden.
+    /// and would stay opaque, or be missing once hidden. The ghostly arms of the draugr are an effect from end to end: the plain ones stand for them.
     static readonly IReadOnlyDictionary<string, string> Siblings = new Dictionary<string, string>
     {
         ["BSC_MCC_RLGArgJarQ01Spot"] = @"RLG\DraugrinJarClutter.nif",
@@ -22,10 +22,19 @@ static class CollectionChecks
         ["BSC_MCC_RLGdragonflySnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
         ["BSC_MCC_RLGTorchSnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
         ["BSC_SUT_aaauniqueLoveBugInJarSpot"] = @"UniqueTreasures\jar\pinkgloflyinjar.nif",
+        ["BSC_Unique_DrainbloodBattleaxeSpot"] = @"BSC\Uniques\Arms\Draugrbattleaxe.nif",
+        ["BSC_Unique_DrainheartSwordSpot"] = @"BSC\Uniques\Arms\Draugrsword.nif",
+        ["BSC_Unique_DrainspellBowSpot"] = @"weapons\draugr\draugrbowskinned.nif",
+        ["BSC_Unique_GhostbladeSpot"] = @"BSC\Uniques\Arms\Draugrsword.nif",
     };
 
     /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.
     const int MostShards = 128;
+
+    /// <summary>The script of an empty place: the one of the collections, or the one of the unique items, which extends it.</summary>
+    public static readonly IReadOnlyList<string> SpotScripts = ["BSC_CollectionSpot", "BSC_UniqueSpot"];
+
+    public static IScriptEntryGetter SpotScript(this IHaveVirtualMachineAdapterGetter record) => SpotScripts.Select(s => record.Script(s)).FirstOrDefault(s => s != null);
 
     public static void Run(PluginSet plugins, Report report)
     {
@@ -69,7 +78,7 @@ static class CollectionChecks
     static void CheckSpot(PluginSet plugins, string where, IPlacedObjectGetter piece, IActivatorGetter shown, IPlacedObjectGetter spot, Report report)
     {
         var cast = plugins.Links.Resolve<IActivatorGetter>(spot.Base.FormKey);
-        var given = cast.Script("BSC_CollectionSpot");
+        var given = cast.SpotScript();
         var wanted = shown.Script("BSC_CollectionPiece");
         if (given == null || given.One("Item") != wanted?.One("Item") || given.One("Vault") != wanted?.One("Vault")) report.Problem($"{where}: {spot} takes another item, or fills another chest");
         if (cast.Name?.String != shown.Name?.String) report.Problem($"{where}: {spot} has another name than its piece");

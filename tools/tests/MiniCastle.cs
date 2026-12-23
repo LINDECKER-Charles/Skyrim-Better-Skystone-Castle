@@ -23,6 +23,8 @@ sealed class MiniCastle
     /// Far enough from the origin of the cell.
     public static readonly P3Float Here = new(8192, 8192, 0);
 
+    public static readonly FormKey RockQuest = FormKey.Factory("00080B:Skyrim.esm");
+
     public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "OneHanded"), ("MagicSword", "EnchantedWeapons"), ("Rock", "Misc") };
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
@@ -189,15 +191,24 @@ sealed class MiniCastle
 
     void AddItems()
     {
-        game.Weapons.Add(new Weapon(Id(game, 0x000801), Release) { EditorID = "Sword" });
-        var magic = new Weapon(Id(game, 0x000802), Release) { EditorID = "MagicSword" };
+        game.Weapons.Add(new Weapon(Id(game, 0x000801), Release) { EditorID = "Sword", Model = new() { File = "sword.nif" } });
+        var magic = new Weapon(Id(game, 0x000802), Release) { EditorID = "MagicSword", Model = new() { File = "sword.nif" } };
         var spark = new ObjectEffect(Id(game, 0x000803), Release) { EditorID = "Spark" };
         game.ObjectEffects.Add(spark);
         magic.ObjectEffect.SetTo(spark);
         game.Weapons.Add(magic);
-        game.MiscItems.Add(new MiscItem(Id(game, 0x000804), Release) { EditorID = "Rock" });
-        game.MiscItems.Add(new MiscItem(Id(game, 0x000805), Release) { EditorID = "Duck" });
+        game.MiscItems.Add(new MiscItem(Id(game, 0x000804), Release) { EditorID = "Rock", Model = new() { File = "rock.nif" } });
+        game.MiscItems.Add(new MiscItem(Id(game, 0x000805), Release) { EditorID = "Duck", Model = new() { File = "duck.nif" } });
+        // A quest that holds the rock while it runs.
+        var search = new Quest(RockQuest, Release) { EditorID = "Search" };
+        var held = new QuestAlias { Flags = QuestAlias.Flag.QuestObject, CreateReferenceToObject = new() };
+        held.CreateReferenceToObject.Object.SetTo(Id(game, 0x000804));
+        search.Aliases.Add(held);
+        game.Quests.Add(search);
+        game.Containers.Add(new Container(Id(game, 0x00080C), Release) { EditorID = "PlayerHouseChest", Model = new() { File = "chest.nif" }, ObjectBounds = PluginBuilder.Bounds(-30, -20, 0, 30, 20, 40) });
         game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });
+        // A chest that opens and closes.
+        foreach (uint sound in new[] { 0x03C86Du, 0x03C870u }) game.SoundDescriptors.Add(new SoundDescriptor(Id(game, sound), Release) { EditorID = $"Chest{sound:X6}" });
         game.Keywords.Add(new Keyword(Id(game, 0x000807), Release) { EditorID = "Restores" });
         game.Doors.Add(new Door(Id(game, 0x000808), Release) { EditorID = "OakDoor" });
         game.Npcs.Add(new Npc(Id(game, 0x000809), Release) { EditorID = "Nord", Name = MiniHousehold.GuestName });

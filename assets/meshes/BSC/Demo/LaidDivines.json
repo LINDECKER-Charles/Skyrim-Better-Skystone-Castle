@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/amuletsandrings/talos/talosamuletgo", "at": [-42.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.3},
-    {"mesh": "armor/amuletsandrings/mara/maraamuletgo", "at": [-14.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.3},
-    {"mesh": "armor/amuletsandrings/akatosh/akatoshamuletgo", "at": [14.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.35},
-    {"mesh": "armor/amuletsandrings/dibella/dibellaamuletgo", "at": [42.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.3}
-  ]
-}

@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "dlc01/armor/ivory/m/bootsivory_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.21},
-    {"mesh": "dlc01/armor/ivory/m/gauntletsivory_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.06},
-    {"mesh": "dlc01/armor/ivory/m/cuirassivory_1", "at": [0.0, 0.0, 0.0], "without": ["BodyIvoryArmor"], "own": true, "detail": 0.07},
-    {"mesh": "dlc01/armor/ivory/m/crownivory", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.3}
-  ]
-}

@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "dlc01/weapons/hunter axe/magichunteraxe", "at": [0, 0, 0], "own": true, "without": ["Scb"]}
+  ]
+}

@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/ebony/ebonybattleaxe", "at": [0.0, 5.35, 83.45], "turn": [90, 0, 0], "own": true, "detail": 0.4}
-  ]
-}

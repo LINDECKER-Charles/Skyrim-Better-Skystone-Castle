@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/dragonscale/dragonscalebootsm_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.17},
-    {"mesh": "armor/dragonscale/dragonscaleglovesm_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.05},
-    {"mesh": "armor/dragonscale/dragonscalearmorm_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.11},
-    {"mesh": "armor/dragonscale/dragonscalehelmetm_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.17}
-  ]
-}

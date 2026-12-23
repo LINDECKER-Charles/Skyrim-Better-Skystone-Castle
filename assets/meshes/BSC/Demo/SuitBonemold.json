@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "dlc02/armor/bonemold/m/boots_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.21},
-    {"mesh": "dlc02/armor/bonemold/m/gauntlets_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.08},
-    {"mesh": "dlc02/armor/bonemold/m/cuirass_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.06},
-    {"mesh": "dlc02/armor/bonemold/m/helmet_1", "at": [0.0, 0.0, 0.0], "own": true, "detail": 0.13}
-  ]
-}

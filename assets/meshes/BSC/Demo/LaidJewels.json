@@ -1,9 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "armor/amuletsandrings/goldamuletgemsgo", "at": [-40.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.21},
-    {"mesh": "armor/amuletsandrings/silveramuletgemsgo", "at": [40.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.21},
-    {"mesh": "armor/amuletsandrings/arkay/arkayamuletgo", "at": [-14.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.6},
-    {"mesh": "armor/amuletsandrings/kynareth/kynarethamuletgo", "at": [14.0, -3.0, 3.0], "turn": [0, 0, 0], "scale": 2, "detail": 0.27}
-  ]
-}

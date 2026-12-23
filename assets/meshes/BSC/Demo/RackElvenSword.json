@@ -1,6 +1,0 @@
-{
-  "collision": [],
-  "parts": [
-    {"mesh": "weapons/elven/elvensword", "at": [0.0, 4.64, 112.0], "turn": [-90, 0, 0], "without": ["Scb"], "own": true, "detail": 0.4}
-  ]
-}

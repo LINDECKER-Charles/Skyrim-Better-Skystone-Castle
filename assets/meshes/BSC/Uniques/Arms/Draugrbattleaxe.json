@@ -1,0 +1,5 @@
+{
+  "parts": [
+    {"mesh": "weapons/draugr/draugrbattleaxe", "at": [0, 0, 0], "own": true}
+  ]
+}
