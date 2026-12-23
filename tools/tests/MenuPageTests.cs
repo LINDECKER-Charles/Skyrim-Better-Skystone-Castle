@@ -68,7 +68,7 @@ public class MenuPageTests
             foreach (string todo in new[] { "OnOptionSelect", "OnOptionDefault", "OnOptionHighlight" })
             {
                 game.Open(page);
-                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
+                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Level of detail" or "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
                 int first = 256 * (1 + Array.IndexOf(game.Pages, page));
                 foreach (int option in Enumerable.Range(first, 128).Except(todo == "OnOptionSelect" ? allowed : []))
                 {
@@ -128,15 +128,35 @@ public class MenuPageTests
     }
 
     [Fact]
-    public void The_settings_are_the_baths_and_the_repair()
+    public void The_settings_are_the_detail_the_baths_and_the_repair()
     {
         var game = Counted();
         game.Open("Settings");
-        Assert.Equal(["Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
+        Assert.Equal(["Level of detail", "Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
         game.Select("Undress in the baths");
         Assert.Equal(0, game.Bath.Value);
         game.Select("Refresh the decorations");
         Assert.Contains("BSC_Works.RegisterForSingleUpdate", game.Changes);
+    }
+
+    /// <summary>A click goes down one level, and from the lowest back to everything. The castle is only asked to follow: the menu is open.</summary>
+    [Fact]
+    public void The_level_of_detail_turns_and_the_castle_follows_later()
+    {
+        var game = Counted();
+        game.Open("Settings");
+        Assert.Equal("High King's Splendor (full)", game.ValueOf("Level of detail"));
+        foreach (var (level, name) in new[] { (1, "Jarl's Comfort (high)"), (2, "Thane's Measure (medium)"), (3, "Hearth and Bread (low)"), (0, "High King's Splendor (full)") })
+        {
+            game.Changes.Clear();
+            game.Select("Level of detail");
+            Assert.Equal(level, game.Detail.Value);
+            Assert.All(game.Changes, c => Assert.True(c.EndsWith("Setting.SetValueInt") || c == "BSC_Works.RegisterForSingleUpdate", c));
+            Assert.Contains("BSC_Works.RegisterForSingleUpdate", game.Changes);
+            game.Open("Settings");
+            Assert.Equal(name, game.ValueOf("Level of detail"));
+            Assert.Equal("When the menu closes", game.ValueOf("Changes"));
+        }
     }
 
     [Fact]

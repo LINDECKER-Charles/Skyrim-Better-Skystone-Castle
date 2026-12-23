@@ -48,7 +48,7 @@ EndFunction
 ; For the line at the foot of the menu.
 String Function Describe(Int aiLevel) Global
 	If aiLevel == 1
-		Return "The big books of the decoration become simpler ones, with fewer different covers, and the great beams of dust go. Nothing you own changes."
+		Return "The big books of the decoration become simpler ones with the same covers, and the great beams of dust go. Nothing you own changes."
 	ElseIf aiLevel == 2
 		Return "Half of the clutter goes: books, bottles, dishes, pots and plants. A few fires cast no shadow any more. Nothing you own changes."
 	ElseIf aiLevel == 3

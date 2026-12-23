@@ -84,15 +84,15 @@ to buy from another theme, switch to it first.
 
 ## Levels of detail
 
-For weaker computers the castle can show fewer small things. There are four levels. The choice is free, can be changed at any time, and works in the bare
-castle as in every theme.
+For weaker computers the castle can show fewer small things. There are four levels, chosen on the page *Settings* of the
+[configuration menu](#configuration-menu). The choice is free, can be changed at any time, and works in the bare castle as in every theme.
 
 | Level | What it shows |
 |---|---|
 | 0, *High King's Splendor* | Everything. This is the castle as it is without levels, to the piece, and what a new game starts with |
 | 1, *Jarl's Comfort* | The same things. The heaviest books of the shelves are swapped for lighter models of the game with the same cover, and the broad beams of dust go |
 | 2, *Thane's Measure* | About half of the small things of the shelves and tables. Five fire lights give the same light without casting shadows |
-| 3, *Hearth and Bread* | About a quarter of them. The mists go, and in the Great Library the glass of the books not yet found |
+| 3, *Hearth and Bread* | About a quarter of them. The mists go, and in the Great Library the glass of the books not yet found, with powerofthree's Papyrus Extender |
 
 - **What never changes**: people, walls, furniture, workbenches, containers and what they show, weapon racks and what they hold, items to take, the pieces of the
   themes, carpets, banners, paintings, candles, chandeliers, and the number of lights.
@@ -145,7 +145,7 @@ nothing back.
 | **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
-| **Settings** | *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
 What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
 loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
