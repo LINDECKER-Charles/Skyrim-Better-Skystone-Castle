@@ -188,16 +188,22 @@ sealed class DetailWriter
             string group = thinned.GetValueOrDefault(piece) ?? (free.Contains(piece) ? cell : null);
             if (group == null)
             {
-                if (Geometry.BoxOf(piece.Reference.Base.FormKey, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, piece.Reference.Scale ?? 1, cache) is { } bounds)
-                    yield return new(piece.Reference.FormKey, bounds, 0, null, false);
+                // The bounds of some records are empty: the model first.
+                if (piece.Path != null && models(piece.Path) is { Shapes: > 0 } seen)
+                    yield return new(piece.Reference.FormKey, BoxOf(piece, seen), 0, null, false, Root: RootOf(piece), Holds: rules.IsHolder(piece.Path));
+                else if (Geometry.BoxOf(piece.Reference.Base.FormKey, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, piece.Reference.Scale ?? 1, cache) is { } bounds)
+                    yield return new(piece.Reference.FormKey, bounds, 0, null, false, Root: RootOf(piece), Holds: rules.IsHolder(piece.Path));
                 continue;
             }
             var model = models(piece.Path);
-            var box = Geometry.BoxOf(model.Low, model.High, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, piece.Reference.Scale ?? 1);
             bool goes = SizeOf(piece) <= rules.Largest && !rules.IsKept(piece.Path);
-            yield return new(piece.Reference.FormKey, box, TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece));
+            yield return new(piece.Reference.FormKey, BoxOf(piece, model), TwinOf(piece) is { } twin ? models(twin.Model).Shapes : model.Shapes, group, goes, rules.LastOf(group, piece.Reference.FormKey, piece.Path), Lost: !MayBeCopied(piece), RootOf(piece));
         }
     }
+
+    static Geometry.Footprint BoxOf(Placed piece, Look model) => Geometry.BoxOf(model.Low, model.High, piece.Reference.Placement.Position, piece.Reference.Placement.Rotation, piece.Reference.Scale ?? 1);
+
+    static P3Float? RootOf(Placed piece) => piece.Base is ITreeGetter or IFloraGetter || piece.Path?.Contains(@"\plants\", StringComparison.OrdinalIgnoreCase) == true ? piece.Reference.Placement.Position : null;
 
     float SizeOf(Placed piece)
     {

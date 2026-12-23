@@ -16,7 +16,7 @@ sealed class MiniLevels
 
     /// <summary>Half of the clutter at level 2, a quarter at level 3.</summary>
     static readonly Detail.Rules Rules = Detail.Rules.Parse("""
-        { "shares": { "2": 0.5, "3": 0.25 }, "kinds": ["Books", "Tableware"], "least": 10, "largest": 90, "whole": [], "stays": ["candle"], "air": { "fxambbeam": 1 }, "last": {},
+        { "shares": { "2": 0.5, "3": 0.25 }, "kinds": ["Books", "Tableware"], "least": 10, "largest": 90, "whole": [], "stays": ["candle"], "holders": [], "air": { "fxambbeam": 1 }, "last": {},
           "lights": ["FireShadow"], "twins": { "big\\book.nif": ["Clutter\\Small.nif", 0.5] } }
         """);
 

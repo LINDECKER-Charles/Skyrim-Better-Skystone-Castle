@@ -43,12 +43,13 @@ static class Detail
     /// <param name="Largest">Size from which a piece stays whatever the level: it would be missed.</param>
     /// <param name="Whole">Rooms that keep all their things, apart from their air.</param>
     /// <param name="Stays">Parts of the paths of the models that stay whatever the level.</param>
+    /// <param name="Holders">Parts of the paths of the shelves and crates that are never left empty.</param>
     /// <param name="Air">Parts of the paths of dusts and mists, with the level at which they go.</param>
     /// <param name="Last">The last level that shows a layer (<c>Books.Common@Library</c>), a reference or a part of the path of a model: 1 to 3. Decides before
     /// the plan does; what touches the piece goes with it.</param>
     /// <param name="Lights">EditorIDs of the lights that cast shadows and get a twin that casts none.</param>
     /// <param name="Twins">By the end of the path of a model, the one that stands for it from level 1 on, and its scale beside it.</param>
-    public sealed record Rules(Dictionary<int, double> Shares, string[] Kinds, int Least, float Largest, string[] Whole, string[] Stays, Dictionary<string, int> Air, Dictionary<string, int> Last,
+    public sealed record Rules(Dictionary<int, double> Shares, string[] Kinds, int Least, float Largest, string[] Whole, string[] Stays, string[] Holders, Dictionary<string, int> Air, Dictionary<string, int> Last,
         string[] Lights, Dictionary<string, JsonElement[]> Twins)
     {
         static readonly JsonSerializerOptions Options = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };
@@ -74,6 +75,8 @@ static class Detail
             ? (twin[0].GetString(), twin[1].GetSingle()) : null;
 
         public bool IsKept(string model) => Stays.Any(Clean(model).Contains);
+
+        public bool IsHolder(string model) => Holders.Any(Clean(model).Contains);
 
         /// <summary>The level at which a dust or a mist goes; null for anything else.</summary>
         public int? AirOf(string model) => Air.FirstOrDefault(a => Clean(model).Contains(@"effects\") && Clean(model).Contains(a.Key)) is { Key: not null } air ? air.Value : null;

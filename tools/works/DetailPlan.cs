@@ -4,7 +4,8 @@ using Noggog;
 namespace CastleWorks;
 
 /// <summary>Which of the small things of a room go when the player asks for less detail. What touches goes or stays together: a row of books, a place
-/// laid at a table, a pile. A bookcase is never emptied while its neighbour is full: each one keeps a row, on the same shelf in every case.</summary>
+/// laid at a table, a pile, and so does what stands on one shelf of a case or in one dish. No case, no shelf on a wall and no dish that stays
+/// is ever emptied: each case keeps a row, at the same height in all.</summary>
 /// <remarks>Geometry only: it knows nothing of plugins. The same pieces give the same answer, whatever their order.</remarks>
 static class DetailPlan
 {
@@ -23,6 +24,12 @@ static class DetailPlan
     /// <summary>A case is at least this high above what stands in it, and the height of one of its shelves.</summary>
     const float Shelf = 24;
 
+    /// <summary>A dish, a basket or a tray is no wider, and lower than a shelf is high.</summary>
+    const float Dish = 130;
+
+    /// <summary>How many times the room of its carrier a thing may take.</summary>
+    const float Wider = 4;
+
     /// <summary>Height above the foot of a case that people look at first.</summary>
     const float Eye = 80;
 
@@ -32,11 +39,13 @@ static class DetailPlan
     /// <param name="Group">What must keep its share: a layer, or the free pieces of a room. Null for what only carries.</param>
     /// <param name="Goes">False for what stays whatever the level.</param>
     /// <param name="Lost">Cannot be copied, so that it goes with its layer from level 2 on: the others make up for it.</param>
+    /// <param name="Root">Where a plant grows, which its leaves do not tell: the pot around that place carries it.</param>
+    /// <param name="Holds">Made to hold things, and sad without any: a bookcase, a shelf on a wall, a crate.</param>
     /// <param name="Last">The last level that shows it when someone decided it, 1 to 3; null to let the plan choose.</param>
-    public sealed record Piece(FormKey Key, Geometry.Footprint Box, int Shapes, string Group, bool Goes, int? Last = null, bool Lost = false);
+    public sealed record Piece(FormKey Key, Geometry.Footprint Box, int Shapes, string Group, bool Goes, int? Last = null, bool Lost = false, P3Float? Root = null, bool Holds = false);
 
     /// <summary>Pieces that touch, and what carries them.</summary>
-    /// <param name="InCase">Stands inside its carrier, on a shelf, rather than on top of it.</param>
+    /// <param name="InCase">Stands on a shelf, that would be sad without anything, rather than on a table.</param>
     /// <param name="Above">Height above the foot of the carrier.</param>
     sealed record Pile(IReadOnlyList<Piece> Pieces, string Carrier, bool InCase, float Above)
     {
@@ -86,12 +95,16 @@ static class DetailPlan
         while (changed)
         {
             var staying = pieces.Where(p => !goes.Contains(p.Key)).ToList();
-            changed = goes.RemoveWhere(k => pieces.First(p => p.Key == k) is var piece && staying.Any(s => LiesOn(s.Box, piece.Box))) > 0;
+            changed = goes.RemoveWhere(k => pieces.First(p => p.Key == k) is var piece && staying.Any(s => LiesOn(s.Box, piece.Box) || s.Root is { } root && GrowsIn(root, piece.Box))) > 0;
         }
         return goes;
     }
 
-    static bool LiesOn(Geometry.Footprint one, Geometry.Footprint other) => Covers(other, one) && MathF.Abs(one.Min.Z - other.Max.Z) <= 2 * Touch;
+    /// <summary>A skull lies on a book, a little sunk into it, or on the lowest books of a row: anywhere between its foot and its top. But a tray does not
+    /// lie on the roll in its middle.</summary>
+    static bool LiesOn(Geometry.Footprint one, Geometry.Footprint other) => Covers(other, one) && Floor(one) <= Wider * Floor(other) && one.Min.Z >= other.Min.Z - Rest && one.Min.Z <= other.Max.Z + 2 * Touch;
+
+    static bool GrowsIn(P3Float root, Geometry.Footprint pot) => root.X > pot.Min.X && root.X < pot.Max.X && root.Y > pot.Min.Y && root.Y < pot.Max.Y && root.Z > pot.Min.Z - Rest && root.Z < pot.Max.Z + Rest;
 
     /// <summary>True when the middle of a box lies over another one, seen from above.</summary>
     static bool Covers(Geometry.Footprint under, Geometry.Footprint box)
@@ -104,33 +117,62 @@ static class DetailPlan
     {
         var loose = pieces.Where(p => goes.Contains(p.Key)).ToList();
         var carriers = pieces.Where(p => !goes.Contains(p.Key) && p.Box.Max.X - p.Box.Min.X <= Widest && p.Box.Max.Y - p.Box.Min.Y <= Widest).ToList();
+        var cases = loose.ToDictionary(p => p.Key, p => CarrierOf(p.Box, carriers.Where(c => IsCaseOf(c, p.Box)))?.Key);
+        var dishes = loose.ToDictionary(p => p.Key, p => CarrierOf(p.Box, carriers.Where(c => IsDishOf(c.Box, p.Box)))?.Key);
         var margin = new P3Float(Touch, Touch, Touch);
         var piles = new List<Pile>();
         while (loose.Count > 0)
         {
-            var members = new List<Piece> { loose[0] };
-            loose.RemoveAt(0);
+            // From the lowest up, so that a row starts at its board.
+            var first = loose.MinBy(p => p.Box.Min.Z);
+            var members = new List<Piece> { first };
+            loose.Remove(first);
             for (int i = 0; i < members.Count; i++)
             {
-                var around = new Geometry.Footprint(members[i].Box.Min - margin, members[i].Box.Max + margin);
-                members.AddRange(loose.Where(p => around.Overlaps(p.Box)));
+                var one = members[i];
+                var around = new Geometry.Footprint(one.Box.Min - margin, one.Box.Max + margin);
+                members.AddRange(loose.Where(p => AreInOne(dishes, one, p) || (AreInOne(cases, one, p) ? AreLevel(first, p) || around.Overlaps(p.Box) && AreLevel(one, p) : around.Overlaps(p.Box))));
                 loose.RemoveAll(members.Contains);
             }
             piles.Add(PileOf(members.OrderBy(p => p.Key.ToString(), StringComparer.Ordinal).ToList(), carriers));
         }
         return piles;
+
+        static bool AreInOne(IReadOnlyDictionary<FormKey, FormKey?> carriers, Piece one, Piece other) => carriers[one.Key] is { } held && held == carriers[other.Key];
+
+        // The books of a full shelf reach the board above, and the row that stands on it: touching is not enough.
+        static bool AreLevel(Piece one, Piece other) => MathF.Abs(one.Box.Min.Z - other.Box.Min.Z) < Shelf;
     }
+
+    /// <summary>The smallest that has the box over it or in it.</summary>
+    static Piece CarrierOf(Geometry.Footprint box, IEnumerable<Piece> carriers) => carriers.Where(c => Covers(c.Box, box)).OrderBy(c => Size(c.Box)).FirstOrDefault();
+
+    static bool IsUnder(Geometry.Footprint carrier, Geometry.Footprint box) => MathF.Abs(box.Min.Z - carrier.Max.Z) <= Rest;
+
+    static bool IsAround(Geometry.Footprint carrier, Geometry.Footprint box) => carrier.Min.Z < box.Min.Z + Rest && carrier.Max.Z > box.Min.Z + Shelf;
+
+    static bool IsBetween(Geometry.Footprint carrier, Geometry.Footprint box) => box.Min.Z >= carrier.Min.Z - Rest && box.Min.Z <= carrier.Max.Z + Rest;
+
+    static bool IsCaseOf(Piece carrier, Geometry.Footprint box) => carrier.Holds && IsBetween(carrier.Box, box) && !IsOnTop(carrier.Box, box);
+
+    /// <summary>On top of a high case, whose shelves are what must not be empty. The top of a shelf on a wall is all there is of it.</summary>
+    static bool IsOnTop(Geometry.Footprint carrier, Geometry.Footprint box) => IsUnder(carrier, box) && carrier.Max.Z - carrier.Min.Z > 2 * Shelf;
+
+    static bool IsDishOf(Geometry.Footprint carrier, Geometry.Footprint box) =>
+        carrier.Max.X - carrier.Min.X <= Dish && carrier.Max.Y - carrier.Min.Y <= Dish && carrier.Max.Z - carrier.Min.Z < Shelf && IsBetween(carrier, box);
+
+    static float Floor(Geometry.Footprint b) => (b.Max.X - b.Min.X) * (b.Max.Y - b.Min.Y);
+
+    static float Size(Geometry.Footprint b) => Floor(b) * (b.Max.Z - b.Min.Z);
 
     static Pile PileOf(IReadOnlyList<Piece> members, IReadOnlyList<Piece> carriers)
     {
         var box = new Geometry.Footprint(new(members.Min(p => p.Box.Min.X), members.Min(p => p.Box.Min.Y), members.Min(p => p.Box.Min.Z)),
             new(members.Max(p => p.Box.Max.X), members.Max(p => p.Box.Max.Y), members.Max(p => p.Box.Max.Z)));
-        var carrier = carriers.Where(c => Covers(c.Box, box) && (IsUnder(c.Box) || IsAround(c.Box))).OrderBy(c => Size(c.Box)).FirstOrDefault();
-        return carrier == null ? new(members, $"{MathF.Floor(box.Min.X / Square)} {MathF.Floor(box.Min.Y / Square)}", false, 0)
-            : new(members, carrier.Key.ToString(), IsAround(carrier.Box), box.Min.Z - carrier.Box.Min.Z);
-
-        bool IsUnder(Geometry.Footprint other) => MathF.Abs(box.Min.Z - other.Max.Z) <= Rest;
-        bool IsAround(Geometry.Footprint other) => other.Min.Z < box.Min.Z + Rest && other.Max.Z > box.Min.Z + Shelf;
-        static float Size(Geometry.Footprint b) => (b.Max.X - b.Min.X) * (b.Max.Y - b.Min.Y) * (b.Max.Z - b.Min.Z);
+        var carrier = CarrierOf(box, carriers.Where(c => IsUnder(c.Box, box) || IsAround(c.Box, box) || IsCaseOf(c, box)));
+        if (carrier == null) return new(members, $"{MathF.Floor(box.Min.X / Square)} {MathF.Floor(box.Min.Y / Square)}", false, 0);
+        bool inCase = IsCaseOf(carrier, box) || carrier.Group != null && IsDishOf(carrier.Box, box);
+        // What lies on top of a case does not fill it.
+        return new(members, carrier.Key + (inCase ? "" : " top"), inCase, box.Min.Z - carrier.Box.Min.Z);
     }
 }

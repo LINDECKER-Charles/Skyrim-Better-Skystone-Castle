@@ -33,20 +33,86 @@ public class DetailTests
         Assert.True(last.Keys.All(k => k <= 4) || last.Keys.All(k => k > 4));
     }
 
+    /// On it, sunk into it, or among a row.
+    [Theory]
+    [InlineData(10)]
+    [InlineData(4)]
+    [InlineData(-5)]
+    public void What_carries_something_that_stays_stays(float height) =>
+        Assert.DoesNotContain(1u, Last(Piece(1, 0), Piece(9, 2, z: height, group: null, goes: false, wide: 4), Piece(2, 40), Piece(3, 80), Piece(4, 120)).Keys);
+
+    /// Its leaves hang lower than its pot, and beside it.
     [Fact]
-    public void What_carries_something_that_stays_stays() =>
-        Assert.DoesNotContain(1u, Last(Piece(1, 0), Piece(9, 2, z: 10, group: null, goes: false, wide: 4), Piece(2, 40), Piece(3, 80), Piece(4, 120)).Keys);
+    public void The_pot_of_a_plant_that_stays_stays() =>
+        Assert.DoesNotContain(1u, Last(Piece(1, 0), Piece(9, 7, z: -20, group: null, goes: false, wide: 120, high: 90) with { Root = new(5, 5, 8) }, Piece(2, 200), Piece(3, 240), Piece(4, 280)).Keys);
 
     [Fact]
     public void A_case_is_never_emptied()
     {
         // Two cases of the same size, five shelves each, one pile a shelf; the second one is dearer.
-        DetailPlan.Piece Case(uint id, float x) => Piece(id, x, group: null, goes: false, wide: 60, high: 200, y: -20);
+        DetailPlan.Piece Case(uint id, float x) => Piece(id, x, group: null, goes: false, wide: 60, high: 200, y: -20) with { Holds = true };
         var books = Enumerable.Range(0, 10).Select(i => Piece((uint)i + 1, i < 5 ? 20 : 120, z: 10 + 35 * (i % 5), shapes: i < 5 ? 1 : 9)).ToArray();
         var last = Last([Case(20, 0), Case(21, 100), .. books]);
         // The shelf nearest the eyes, in both.
         Assert.DoesNotContain(3u, last.Keys);
         Assert.DoesNotContain(8u, last.Keys);
+    }
+
+    /// Books as high as their shelf: the rows touch, and each goes by itself.
+    [Fact]
+    public void The_shelves_of_a_full_case_are_not_one_pile()
+    {
+        var shelves = Enumerable.Range(0, 4).Select(i => Piece((uint)i + 1, 20, z: 5 + 35 * i, high: 35)).ToArray();
+        Assert.Equal([1u, 2u, 4u], Last([Piece(20, 0, group: null, goes: false, wide: 60, high: 200, y: -20) with { Holds = true }, .. shelves]).Keys.Order());
+    }
+
+    [Fact]
+    public void A_shelf_keeps_its_whole_row()
+    {
+        // Six bottles that do not touch, on two shelves.
+        var bottles = Enumerable.Range(0, 6).Select(i => Piece((uint)i + 1, 5 + 20 * (i % 3), z: i < 3 ? 10 : 80)).ToArray();
+        Assert.Equal([1u, 2u, 3u], Last([Piece(20, 0, group: null, goes: false, wide: 70, high: 150, y: -20) with { Holds = true }, .. bottles]).Keys.Order());
+    }
+
+    [Fact]
+    public void A_shelf_on_a_wall_is_not_left_empty()
+    {
+        var wall = Piece(20, 0, group: null, goes: false, wide: 60, high: 20, y: -20) with { Holds = true };
+        // Dearer than all the others, which is what makes it go first.
+        var last = Last([wall, Piece(1, 20, z: 20, shapes: 50), .. Enumerable.Range(2, 8).Select(i => Piece((uint)i, 200 * i))]);
+        Assert.DoesNotContain(1u, last.Keys);
+        Assert.Contains(1u, Last([wall with { Holds = false }, Piece(1, 20, z: 20, shapes: 50), .. Enumerable.Range(2, 8).Select(i => Piece((uint)i, 200 * i))]).Keys);
+    }
+
+    [Fact]
+    public void A_dish_goes_with_all_it_holds_or_stays_full()
+    {
+        var dish = Piece(20, 0, group: null, goes: false, wide: 80, high: 5, y: -30);
+        var last = Last([dish, .. Enumerable.Range(0, 3).Select(i => Piece((uint)i + 1, 5 + 25 * i, z: 2)), Piece(9, 300), Piece(10, 400), Piece(11, 500)]);
+        Assert.Contains(last.Keys.Count(k => k <= 3), new[] { 0, 3 });
+    }
+
+    /// The tray is too large to go: the roll in its middle does not hold it, and goes with the others.
+    [Fact]
+    public void A_tray_does_not_lie_on_its_roll()
+    {
+        var last = Last([Piece(20, 0, group: null, goes: false, wide: 95, high: 5, y: -45), Piece(1, 42, z: 3, y: -3, shapes: 9), Piece(2, 300), Piece(3, 400), Piece(4, 500)]);
+        Assert.Contains(1u, last.Keys);
+    }
+
+    /// Too large to go, but a part of the tableware: a bare tray on a table looks forgotten.
+    [Fact]
+    public void A_tray_that_stays_is_not_left_empty()
+    {
+        var last = Last([Piece(20, 0, goes: false, wide: 95, high: 5, y: -45), Piece(1, 42, z: 3, y: -3, shapes: 9), Piece(2, 300), Piece(3, 400), Piece(4, 500)]);
+        Assert.DoesNotContain(1u, last.Keys);
+    }
+
+    [Fact]
+    public void What_lies_on_top_of_a_case_does_not_fill_it()
+    {
+        var last = Last([Piece(20, 0, group: null, goes: false, wide: 60, high: 100, y: -20) with { Holds = true }, Piece(1, 20, z: 100), Piece(2, 20, z: 60, shapes: 9), Piece(3, 300), Piece(4, 400), Piece(5, 500), Piece(6, 600)]);
+        Assert.DoesNotContain(2u, last.Keys);
     }
 
     [Fact]
@@ -107,7 +173,7 @@ public class DetailTests
     [InlineData("""{ "2": 0.2, "3": 0.25 }""", "{}", "a share for the level 2")]
     [InlineData("""{ "2": 0.5, "3": 0.25 }""", """{ "a": 4 }""", "a is given a level that is not 1 to 3")]
     public void Wrong_rules_are_refused(string shares, string last, string text) => Assert.Contains(text, Assert.Throws<InvalidOperationException>(() => Detail.Rules.Parse(
-        $$"""{ "shares": {{shares}}, "kinds": [], "least": 1, "largest": 9, "whole": [], "stays": [], "air": {}, "last": {{last}}, "lights": [], "twins": {} }""")).Message);
+        $$"""{ "shares": {{shares}}, "kinds": [], "least": 1, "largest": 9, "whole": [], "stays": [], "holders": [], "air": {}, "last": {{last}}, "lights": [], "twins": {} }""")).Message);
 
     // ---- The states
 
