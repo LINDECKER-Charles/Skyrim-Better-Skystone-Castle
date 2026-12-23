@@ -49,7 +49,7 @@
   flags. After moving one by hand, look at it in the Creation Kit: feet on the land or on a static without enable parent; room for the body, and for the
   star 130 units away, 35 degrees to the right; no hole on the way to the star; no drop of more than 250 units within 120, unless there is no other place.
 - The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
-- *Fill the hall* of the configuration menu lights every crystal; only those in the list of absorbed Skyshards travel.
+- *Fill the Collection Hall*, a [developer's option](../CASTLE-WORKS.md#for-the-developer), lights every crystal; only those in the list of absorbed Skyshards travel.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
 - The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones and its text by FormID (`BSC_SKY_Zones`,
   `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.

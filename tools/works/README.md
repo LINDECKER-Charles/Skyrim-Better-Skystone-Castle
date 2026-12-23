@@ -310,4 +310,4 @@ The numbers are those of `SampleRoom` in `SampleRules.cs`; a test holds each of 
    keys that nothing writes any more: never take a line out of them, nor write another record under such a key. In a patch, `tools/build.ps1` sets
    the next FormID past them. The audit (`RetiredChecks`) refuses any record that has one.
 7. A room built again goes into `ShellWriter.Rebuilt`, with a new `Release`.
-8. The developer option *Refresh the decorations* repairs any save whose pieces disagree with their markers.
+8. *Refresh the decorations*, on the page Settings of the configuration menu, repairs any save whose pieces disagree with their markers.

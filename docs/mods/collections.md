@@ -24,8 +24,9 @@ register and a chest: **a player who has the mod enables the patch, and that par
 - **A displayed piece**: activate it to take it back, its cast returns. A book opens instead.
 - The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
 - **Take everything back before removing a patch**: its chest disappears with it.
-- **Fill the whole hall at once** to judge the layout: Mod Configuration → Better Skystone Castle → *Fill the Collection
-  Hall*. It previews every collection and lights every Skyshard of the arcanaeum. Needs [SkyUI](skyui.md).
+- **How far each collection is**: Mod Configuration → Better Skystone Castle → *Collections*. Needs [SkyUI](skyui.md).
+- For the developer, *Fill the Collection Hall* previews every collection at once and lights every Skyshard of the arcanaeum, to judge the layout:
+  [how to show it](../CASTLE-WORKS.md#for-the-developer).
 
 ## How it works
 
