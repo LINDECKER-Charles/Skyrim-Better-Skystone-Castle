@@ -11,8 +11,8 @@ static class BlockChecks
     public static void Run(PluginSet plugins, ThemeRules rules, Report report)
     {
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        // The statics and lights that the patches and the themes name have chosen numbers too.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).ToHashSet();
+        // The statics and lights that the patches and the themes name have chosen numbers too, and so does the workshop of the replicas.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Concat(Replicas.Ids(Replicas.Read())).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;

@@ -100,12 +100,15 @@ sealed class DeepArmoryWriter
         cell.ImageSpace.SetTo(hall.ImageSpace.FormKey);
     }
 
-    /// <summary>Shows the unique items in the bays of the room.</summary>
-    public void Collect(IReadOnlyList<ISkyrimModGetter> masters, Uniques.Catalogue catalogue, StandModels models)
+    /// <summary>Shows the unique items in the bays of the room, and gives it the workbench of the ones that a quest takes back.</summary>
+    /// <param name="catalogue">With the replicas (<see cref="Replicas.Add"/>).</param>
+    public void Collect(IReadOnlyList<ISkyrimModGetter> masters, Uniques.Catalogue catalogue, Replicas.Set replicas, StandModels models)
     {
-        var known = catalogue.Items.ToLookup(i => i.QuestItem, i => i.Forms).SelectMany(g => g.SelectMany(f => f).Select(f => (Form: f, Marked: g.Key))).ToDictionary(f => f.Form, f => f.Marked);
+        // A replica belongs to no quest, whatever its original does.
+        var known = catalogue.Items.SelectMany(i => i.Forms.Select(f => (Form: f, Marked: i.QuestItem && f != i.Copy))).ToDictionary(f => f.Form, f => f.Marked);
         var marks = new QuestMarks(masters, known.Keys.ToHashSet());
-        new UniqueWriter(plugin, cell, Origin, catalogue, models, form => marks.Of(form, known[form])).Write(shaft);
+        var chests = new UniqueWriter(plugin, cell, Origin, catalogue, models, form => marks.Of(form, known[form])).Write(shaft);
+        if (catalogue.Enabled) new ReplicaWriter(plugin, cell, Origin, replicas, catalogue).Write(chests);
     }
 
     /// <summary>Writes the room and puts it up for sale.</summary>

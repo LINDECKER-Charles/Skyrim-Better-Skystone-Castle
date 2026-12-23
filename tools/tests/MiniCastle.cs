@@ -23,7 +23,10 @@ sealed class MiniCastle
     /// Far enough from the origin of the cell.
     public static readonly P3Float Here = new(8192, 8192, 0);
 
-    public static readonly FormKey RockQuest = FormKey.Factory("00080B:Skyrim.esm");
+    public static readonly FormKey RockQuest = FormKey.Factory("00080B:Skyrim.esm"), OtherQuest = FormKey.Factory("00080D:Skyrim.esm");
+
+    /// <summary>What replicas are made of, the bench they are made at, and a crown with a power.</summary>
+    public static readonly FormKey Gravel = FormKey.Factory("00080E:Skyrim.esm"), Bench = FormKey.Factory("00080F:Skyrim.esm"), Crown = FormKey.Factory("000810:Skyrim.esm");
 
     public static readonly (string Item, string Bin)[] Sorted = { ("Sword", "OneHanded"), ("MagicSword", "EnchantedWeapons"), ("Rock", "Misc") };
 
@@ -195,11 +198,32 @@ sealed class MiniCastle
         game.Weapons.Add(magic);
         game.MiscItems.Add(new MiscItem(Id(game, 0x000804), Release) { EditorID = "Rock", Model = new() { File = "rock.nif" } });
         game.MiscItems.Add(new MiscItem(Id(game, 0x000805), Release) { EditorID = "Duck", Model = new() { File = "duck.nif" } });
+        game.Keywords.Add(new Keyword(Id(game, 0x0914E9), Release) { EditorID = "VendorItemClutter" });
+        game.MiscItems.Add(new MiscItem(Gravel, Release) { EditorID = "Gravel", Value = 5 });
+        var carpenter = new Keyword(Id(game, 0x000811), Release) { EditorID = "BuildsHouses" };
+        game.Keywords.Add(carpenter);
+        game.Furniture.Add(new Furniture(Bench, Release)
+        {
+            EditorID = "CarpentersBench", Model = new() { File = "bench.nif" }, Keywords = [carpenter.ToLink<IKeywordGetter>()], VirtualMachineAdapter = Scripts.Attach("BuildsHouse"),
+            WorkbenchData = new() { BenchType = WorkbenchData.Type.CreateObject },
+        });
+        var house = new ConstructibleObject(Id(game, 0x000812), Release) { EditorID = "HouseRecipe" };
+        house.WorkbenchKeyword.SetTo(carpenter);
+        game.ConstructibleObjects.Add(house);
+        var crown = new Armor(Crown, Release) { EditorID = "Crown", Value = 5000, ArmorRating = 23, WorldModel = new GenderedItem<ArmorModel>(new() { Model = new() { File = "crown.nif" } }, null) };
+        crown.ObjectEffect.SetTo(spark);
+        game.Armors.Add(crown);
         // A quest that holds the rock while it runs.
         var search = new Quest(RockQuest, Release) { EditorID = "Search" };
         var held = new QuestAlias { Flags = QuestAlias.Flag.QuestObject, CreateReferenceToObject = new() };
         held.CreateReferenceToObject.Object.SetTo(Id(game, 0x000804));
         search.Aliases.Add(held);
+        // The one that takes it back, and another that does the same.
+        foreach (var taker in new[] { search, new Quest(OtherQuest, Release) { EditorID = "OtherSearch" } })
+        {
+            foreach (ushort stage in new ushort[] { 10, 20 }) taker.Stages.Add(new QuestStage { Index = stage });
+            if (taker != search) game.Quests.Add(taker);
+        }
         game.Quests.Add(search);
         game.Containers.Add(new Container(Id(game, 0x00080C), Release) { EditorID = "PlayerHouseChest", Model = new() { File = "chest.nif" }, ObjectBounds = PluginBuilder.Bounds(-30, -20, 0, 30, 20, 40) });
         game.SoundDescriptors.Add(new SoundDescriptor(Id(game, 0x000806), Release) { EditorID = "Gulp" });

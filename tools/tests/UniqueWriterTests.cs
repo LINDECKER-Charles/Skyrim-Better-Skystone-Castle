@@ -145,14 +145,18 @@ static class MiniUniques
     static readonly StandModels Models = MiniModels.Of(("sword.nif", [.. Solid.Box(new(-5, -40, -2), new(5, 40, 2))], null), ("rock.nif", [.. Solid.Box(new(-6, -6, 0), new(6, 6, 9))], null),
         ("duck.nif", [.. Solid.Box(new(-8, -4, 0), new(8, 4, 12))], null));
 
-    public static void Write(MiniCastle castle, bool enabled = true, int walls = 1)
+    /// <summary>What the Collection Hall has, made by hand in the real plugin.</summary>
+    public static void AddMessages(MiniCastle castle)
     {
-        // What the Collection Hall has, made by hand in the real plugin.
         uint id = 0x001100;
         foreach (string name in new[] { "Stored", "Nothing", "Returned", "NotOwned", "NotCarried" })
             castle.Main.Messages.Add(new Message(new(castle.Main.ModKey, id++), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Collection" + name, Description = name });
         castle.Main.Activators.Add(new Activator(new(castle.Main.ModKey, id), SkyrimRelease.SkyrimSE) { EditorID = "BSC_CollectionRegister", Model = new() { File = "register.nif" } });
+    }
 
+    public static void Write(MiniCastle castle, bool enabled = true, int walls = 1)
+    {
+        AddMessages(castle);
         var look = new Uniques.Look("+Z", "-Y");
         var catalogue = new Uniques.Catalogue(enabled, [new("men", "Men")], new() { ["sword"] = new(look, new("+X", "+Z"), ["wall"]), ["other"] = new(null, new("+Y", "+Z"), ["case"]) }, new(),
         [

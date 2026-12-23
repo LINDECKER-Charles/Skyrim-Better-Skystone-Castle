@@ -87,14 +87,16 @@ static class Uniques
     /// <param name="Optional">The player only keeps it by leaving a quest unfinished: it does not count.</param>
     /// <param name="QuestItem">Held for a quest while it runs.</param>
     /// <param name="Warning">What the empty place says about it, when the player could lose it by using it.</param>
+    /// <param name="Replica">Never in the file: the copy that the player can make once a quest took the item, the last of its records (<see cref="Replicas.Add"/>).</param>
     public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Origin, string Stratum, int Tier, string Set = null, string Mesh = null,
-        string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null)
+        string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null, string Replica = null, string ReplicaName = null)
     {
         /// <summary>What must be there together for a choice to be made: the suit, or the item alone.</summary>
         public string SideOf => Side ?? Set ?? Key;
 
         public IEnumerable<FormKey> Forms => Records.Select(r => FormKey.Factory(r));
         public FormKey Shown => FormKey.Factory(Shows);
+        public FormKey? Copy => Replica == null ? null : FormKey.Factory(Replica);
 
         /// <summary>Drawn around a body, as the other pieces of its suit.</summary>
         public bool Worn => Mesh?.Contains(@"\Worn\", StringComparison.OrdinalIgnoreCase) == true;
@@ -103,7 +105,8 @@ static class Uniques
     /// <summary>Pieces shown together, on one plinth.</summary>
     public static IEnumerable<IGrouping<string, Item>> Suits(IEnumerable<Item> items) => items.Where(i => i.Worn).GroupBy(i => i.Set);
 
-    public static Catalogue Read() => Layout.Read<Catalogue>("uniques").Checked();
+    /// <summary>The items of the file, with their replicas.</summary>
+    public static Catalogue Read() => Layout.Read<Catalogue>("uniques").Checked().Add(Replicas.Read(), ModKey.FromFileName("BetterSkystoneCastle.esp"));
 }
 
 /// <summary>Which way a model is turned, whatever the angles that say so.</summary>
