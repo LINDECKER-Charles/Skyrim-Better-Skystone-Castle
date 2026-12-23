@@ -92,9 +92,16 @@ public class ArmoryMoveAuditTests
     {
         var items = List(ArmoryMoveWriter.KeptName).Items;
         var chest = (PlacedObject)Of(items[0].FormKey);
+        var spot = items[1].FormKey;
         items.RemoveAt(1);
         items.RemoveAt(0);
         chest.VirtualMachineAdapter = Scripts.Attach(UniqueChecks.VaultScript);
+        chest.LinkedReferences.Clear();
+        Finds("has no marker in BSC_ArmoryKept");
+
+        var link = new LinkedReferences();
+        link.Reference.SetTo(spot);
+        chest.LinkedReferences.Add(link);
         Assert.DoesNotContain(Problems(ArmoryMoveChecks.Run), p => p.Contains("has no marker"));
     }
 
