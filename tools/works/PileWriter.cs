@@ -102,7 +102,11 @@ sealed class PileWriter
         {
             int rank = theme.Elements.ToList().FindIndex(e => e.Key == Lamps);
             if (rank < 0 || rank >= Stands.Count) return [];
-            return SourcesOf(PiecesOf(theme.Elements[rank])) is { Count: > 0 } own ? own : SourcesOf(SamplesOf(scope, theme.Key, Lamps));
+            var own = SourcesOf(PiecesOf(theme.Elements[rank]));
+            // And the chandeliers: what the stands with free posts sell.
+            var hung = Enumerable.Range(0, Math.Min(theme.Elements.Count, Stands.Count)).Where(i => Stands[i].Rack > 0 && !Stands[i].IsOnWall)
+                .SelectMany(i => SourcesOf([.. PiecesOf(theme.Elements[i]), .. SamplesOf(scope, theme.Key, theme.Elements[i].Key)])).Where(s => models.Reviews[s.Model] is { Mount: Mount.Ceiling });
+            return (own.Count > 0 ? own : SourcesOf(SamplesOf(scope, theme.Key, Lamps))).Concat(hung).DistinctBy(s => s.Skin).ToList();
         }
     }
 

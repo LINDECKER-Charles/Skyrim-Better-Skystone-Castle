@@ -200,10 +200,14 @@ The room is open, so the place of a stand decides what it can show:
 
 - **What hangs needs a wall of the room.** The smooth part of the wall between two piers bears banners, trophies and paintings. A stand in
   the middle has none: keep the elements that hang on the numbers of the walls.
-- **Lamps hang from one rack** of posts and beam, over stands 5 and 8. Elsewhere, what hangs from a ceiling is not shown.
+- **What hangs from a ceiling** shows on 5 and 8, under a rack of posts and beam, and on 14, under a rail of the wall. Nowhere else. When the
+  element of one of them brings nothing of the kind, a chandelier of the theme hangs there.
+- **A pipe or a beam** stands upright by two on the platforms against a wall, and crosses over two posts of the same height. It never lies about.
 - **Nothing in the middle is taller than about 130**, the rack apart: one sees the whole room from its door.
 - **Nothing small lies on the floor**: a cup, a book or a candlestick goes on the furniture or is not shown.
 - What leans, a tusk or a rib, goes by two, tops together, as an arch.
+- One brazier, fire pot or candelabra is enough as soon as the element brings two other models: every theme has them everywhere, and the stands would
+  look alike.
 
 And for every stand:
 
@@ -211,10 +215,10 @@ And for every stand:
   piled: an element whose stand looks poor most often lacks reviews, and the run names the models it could not use.
 - A model that has no shape left as glass is not piled either. A lit lamp whose flames cannot turn to glass gives way to its unlit twin when
   the game has one.
-- A `sample` of the theme file names what stands best for the element: it counts double, and `PileMaker` finds its place. Its own position
-  only tells which flame or light (one per stand) burns over which sample: they follow each piece that looks like it.
+- The `sample` list of the theme file names what tells the element: it goes first, in the order of the list, and `PileMaker` finds the places. Name
+  four to six different solid models, the most telling first; a shell needs a tall one, a wall piece and furniture. The position of a sample only tells which flame or light (one per stand) burns over which sample: they follow each piece that looks like it.
 - The `dressing` of the theme files was written for a room of another shape and is not placed any more: `touches` of `layouts/showroom.json` takes its place.
-- What the other themes already show on a stand comes last there, and beside a desk what an element brings less than once in fifty pieces is left out.
+- What the other themes already show on a stand, or the theme on the stands before it, comes last there, unless it is a sample. And beside a desk what an element brings less than once in fifty pieces is left out.
 - Nothing stands between the ledger and the visitor, a rug apart.
 - An element of rugs alone shows some of them upright, on a stand that has a wall.
 - An element that brings only smoke, dust or glows has nothing that glass can show, and one whose pieces all hang from
@@ -224,10 +228,10 @@ And for every stand:
 
 | Stand | Shown on | x | y (the visitor stands on the negative side) | z |
 |---|---|---|---|---|
-| 2, 6, 10, 11, 14, 15, 17 | a wall, over a wide desk | -174 to 174 | -222 to 69, the wall at 69 | 0 to 340, what hangs from 84 to 236 |
-| 1, 21 to 25, 27 | a platform against a wall | -172 to 172 | -302 to 69, the wall at 69 | 10 to 340, what hangs from 96 to 236 |
-| 3, 7, 26, 28, 29, 30 | a low platform in the middle | -152 to 152 | -262 to 41 | 10 to 142 |
-| 4, 5, 8, 9, 12, 13 | the floor around a desk | -174 to 174 | -222 to 69 | 0 to 132; 5 and 8 up to the rack, 254 |
+| 2, 6, 10, 11, 13, 14, 15 | a wall, over a wide desk | -174 to 174 | -222 to 69, the wall at 69 | 0 to 340; what hangs from 84 to 236, up to 326 when it is tall. 14 has a rail at 232 |
+| 1, 21 to 25, 27 | a platform against a wall | -172 to 172 | -226 to 69, the wall at 69 | 10 to 340; what hangs from 96 to 236, up to 326 when it is tall |
+| 3, 7, 26, 28, 29, 30 | a low platform in the middle | -152 to 152 | -262 to 40 | 10 to 142 |
+| 4, 5, 8, 9, 12, 17 | the floor around a desk | -174 to 174 | -222 to 69 | 0 to 132; 5 and 8 up to the rack, 254 |
 | 16, 18, 19, 20 | a table and two end tables | -174 to 174 | -222 to 69 | 0 to 132; the tops are at 64 |
 
 ### Rules for every later version

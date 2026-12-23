@@ -79,14 +79,24 @@ sealed class PileMaker
     /// <summary>Cloth that hangs from a beam is this thin, as a share of its height: nothing holds it upright on a floor, and it does not lie there.</summary>
     const float Cloth = 0.2f;
 
+    /// <summary>A chain is this thin, as a share of its height: it holds a lamp, and shows nothing without it.</summary>
+    const float Chain = 0.2f;
+
     /// <summary>A beam is this many times longer than it is thick. It crowns two posts, or is not shown: on the floor, it would look dropped.</summary>
     const float Beam = 4;
+
+    /// <summary>The same for a pipe, which stands upright by a wall or crosses over two others, and nowhere else.</summary>
+    const float Pipe = 2.5f;
 
     /// <summary>Room for a beam over two posts.</summary>
     const float Crown = 40;
 
-    /// <summary>Ways to lay down what hung on a chain, the flattest first.</summary>
-    const int LaidTurns = 8;
+    /// <summary>What hung on a chain is laid on any side but its top, the flattest first. The side it was made to stand on wins over one that is a little flatter: a
+    /// skull rests on its jaw.</summary>
+    const float AsMade = 0.6f;
+
+    /// <summary>Thinner than this, as a share of its width, what is taken down lies like a lid: one of them tells enough.</summary>
+    const float Lid = 0.3f;
 
     /// <summary>Room between two pieces of a pile, seen as boxes.</summary>
     const float Apart = -2;
@@ -349,8 +359,8 @@ sealed class PileMaker
     void Fill(IReadOnlyList<PileSource> good, int copies, int most)
     {
         // Bowls and candelabra look the same from one stand to the next: a single one, beside what tells the element.
-        bool hasElse = good.Count(s => !s.IsLamp) >= Solids - 1;
-        int Most(PileSource source, Slot slot) => source.IsLamp ? hasElse ? 1 : Solids : slot.Hold == Hold.Crown ? copies + 1 : copies;
+        bool hasElse = good.Count(s => !s.IsLamp && !IsLid(s)) >= Solids - 1;
+        int Most(PileSource source, Slot slot) => source.IsLamp || IsLid(source) ? hasElse ? 1 : Solids : slot.Hold == Hold.Crown ? copies + 1 : copies;
         bool isAllRugs = good.Count > 0 && good.All(s => Fits(s, Hold.Rug)); // Shown upright as well, or only the floor would show them.
         foreach (var slot in Slots())
         {
@@ -362,7 +372,7 @@ sealed class PileMaker
             {
                 // Alone on its side, a piece would unbalance the stand: the other side takes the same one, at the same size, or something else.
                 bool isPut = Put(source, slot);
-                if (slot.IsPair && pieces.Count < most && (!source.IsLamp || used.GetValueOrDefault(source.Skin) < Most(source, slot))) isPut |= Put(source, slot.Twin, isPut ? made[^1].Scale : null);
+                if (slot.IsPair && pieces.Count < most && (!(source.IsLamp || IsLid(source)) || used.GetValueOrDefault(source.Skin) < Most(source, slot))) isPut |= Put(source, slot.Twin, isPut ? made[^1].Scale : null);
                 if (isPut || ++tries >= Tries) break;
             }
         }
@@ -381,9 +391,9 @@ sealed class PileMaker
         var mount = review.Mount;
         var (low, high) = Solid.Bounds(models.Meshes[source.Model].Body);
         var size = high - low;
-        bool isBeam = mount is Mount.Hung or Mount.Ceiling && MathF.Max(size.X, size.Y) > Beam * MathF.Max(MathF.Min(size.X, size.Y), size.Z);
+        bool isBeam = mount is Mount.Hung or Mount.Span or Mount.Ceiling && MathF.Max(size.X, size.Y) > (mount == Mount.Span ? Pipe : Beam) * MathF.Max(MathF.Min(size.X, size.Y), size.Z);
         bool isLong = mount == Mount.Room && MathF.Max(size.X, size.Y) > Beam * MathF.Max(MathF.Min(size.X, size.Y), size.Z);
-        if (hold == Hold.Crown) return isLong || (isBeam && mount == Mount.Hung);
+        if (hold == Hold.Crown) return isLong || (isBeam && mount is Mount.Hung or Mount.Span);
         if (isLong) return false;
         if (hold == Hold.Floor && size.Z < Lost && MathF.Max(size.X, size.Y) < LostAcross) return false;
         if (mount == Mount.Hung && ((isBeam && hold != Hold.Pillar) || MathF.Min(size.X, size.Y) < Cloth * size.Z)) return false;
@@ -391,11 +401,13 @@ sealed class PileMaker
         {
             Hold.Rug or Hold.Upright => source.Lies && mount == Mount.Wall,
             Hold.Wall => mount == Mount.Flat || (mount == Mount.Wall && !source.Lies),
-            Hold.Ceiling => mount == Mount.Ceiling,
+            // A chain alone would end in the air.
+            Hold.Ceiling => mount == Mount.Ceiling && MathF.Max(size.X, size.Y) > Chain * size.Z,
             Hold.Room => mount == Mount.Room && !IsPillar(source) && size.Z >= Walled,
             // A beam is a post as well, once upright.
-            Hold.Pillar => (mount is Mount.Room or Mount.Stands && IsPillar(source)) || (isBeam && mount == Mount.Hung && review.UpAxis == null),
+            Hold.Pillar => (mount is Mount.Room or Mount.Stands && IsPillar(source)) || (isBeam && mount is Mount.Hung or Mount.Span && review.UpAxis == null),
             Hold.Table => mount is Mount.Stands or Mount.Hung && Size(source) < (stand.Display == Display.Table ? 200 : 90),
+            _ when mount == Mount.Span => false,
             // A desk has no corner of a room beside it: a pillar, an arch or the rib of a dragon stands on its floor, in small.
             _ => mount is Mount.Stands or Mount.Hung || (!isDais && mount == Mount.Room),
         };
@@ -409,6 +421,13 @@ sealed class PileMaker
     {
         string name = Path.GetFileName(source.Model);
         return name.Contains("cor") && !name.Contains("corridor") ? 0 : name.Contains("wall") && !name.Contains("wallex") ? 1 : 2;
+    }
+
+    bool IsLid(PileSource source)
+    {
+        var (low, high) = Solid.Bounds(models.Meshes[source.Model].Body);
+        float[] sides = [high.X - low.X, high.Y - low.Y, high.Z - low.Z];
+        return models.Reviews[source.Model] is { Mount: Mount.Hung, UpAxis: null } && sides.Min() < Lid * sides.Order().ElementAt(1);
     }
 
     bool IsPillar(PileSource source)
@@ -524,9 +543,9 @@ sealed class PileMaker
         if (hold == Hold.Upright)
             return Quarters.Where(q => Shows(review.FrontAxis ?? Vector3.UnitZ, q, towards)).OrderByDescending(q => MathF.Round(Extent(mesh, q).Z)).Take(1);
         if (hold == Hold.Crown) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Extent(mesh, q).X).Take(1);
-        if (hold == Hold.Pillar && review.Mount == Mount.Hung) return Quarters.OrderByDescending(q => MathF.Round(Extent(mesh, q).Z)).Take(1);
+        if (hold == Hold.Pillar && review.Mount is Mount.Hung or Mount.Span) return Quarters.OrderByDescending(q => MathF.Round(Extent(mesh, q).Z)).Take(1);
         // Taken off its chain, it lies as flat as it can.
-        if (review is { Mount: Mount.Hung, FrontAxis: null, UpAxis: null }) return Quarters.OrderBy(q => MathF.Round(Extent(mesh, q).Z)).Take(LaidTurns);
+        if (review is { Mount: Mount.Hung, FrontAxis: null, UpAxis: null }) return Quarters.Where(q => Down(q) != Vector3.UnitZ).DistinctBy(q => (Down(q), Round(Extent(mesh, q)))).OrderBy(q => MathF.Round(Extent(mesh, q).Z) * (Down(q) == -Vector3.UnitZ ? AsMade : 1));
         if (hold == Hold.Room) return Quarters.Where(q => q.X == 0 && q.Y == 0).OrderByDescending(q => Openness(mesh, q)).Take(1);
         var front = review.FrontAxis;
         var held = Quarters.Where(q => (front is not { } f || Shows(f, q, towards)) && (review.UpAxis is not { } up || Shows(up, q, Vector3.UnitZ)));
@@ -544,6 +563,16 @@ sealed class PileMaker
         // Without a front, and lying on any side: as it is made.
         return held.Take(front == null && review.UpAxis == null ? 1 : 2);
     }
+
+    /// <summary>Side of a model that is turned to the floor.</summary>
+    static Vector3 Down(Vector3 angles)
+    {
+        Matrix4x4.Invert(Piece.Rotation(angles.X, angles.Y, angles.Z), out var undone);
+        var side = Vector3.Transform(-Vector3.UnitZ, undone);
+        return Round(side);
+    }
+
+    static Vector3 Round(Vector3 v) => new(MathF.Round(v.X), MathF.Round(v.Y), MathF.Round(v.Z));
 
     Vector3 Extent(Mesh mesh, Vector3 angles)
     {

@@ -11,7 +11,7 @@ namespace CastleTests;
 public class PileMakerTests
 {
     const string Banner = @"meshes\banner.nif", Statue = @"meshes\statue.nif", Lamp = @"meshes\lamp.nif", Rug = @"meshes\rug.nif", Cup = @"meshes\cup.nif", Unseen = @"meshes\unseen.nif",
-        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Tusk = @"meshes\tusk.nif", Cloth = @"meshes\cloth.nif", Rack = @"meshes\rack.nif", Bay = @"meshes\bay.nif", Rail = @"meshes\rail.nif", Drape = @"meshes\drape.nif", Beam = @"meshes\beam.nif", Post = @"meshes\post.nif",
+        Corner = @"meshes\roomcorner.nif", Wall = @"meshes\roomwall.nif", Pillar = @"meshes\pillar.nif", Slab = @"meshes\slab.nif", Flame = @"meshes\flame.nif", Tower = @"meshes\tower.nif", Tusk = @"meshes\tusk.nif", Cloth = @"meshes\cloth.nif", Rack = @"meshes\rack.nif", Bay = @"meshes\bay.nif", Rail = @"meshes\rail.nif", Drape = @"meshes\drape.nif", Beam = @"meshes\beam.nif", Post = @"meshes\post.nif", Pipe = @"meshes\pipe.nif", Bowl = @"meshes\firepot.nif", Chain = @"meshes\chain.nif",
         Skull = @"meshes\skull.nif", Desk = @"meshes\desk.nif", Table = @"meshes\table.nif", EndTable = @"meshes\endtable.nif", Dais = @"meshes\dais.nif", Ledger = @"meshes\ledger.nif", Floor = @"meshes\floor.nif";
 
     static readonly Showroom Room = Showroom.Read();
@@ -35,6 +35,7 @@ public class PileMakerTests
         (EndTable, Block(new(-20, -20, 0), new(20, 20, 63.5f)), new(Mount.Stands)),
         (Dais, Block(new(-186, -186, -40), new(186, 186, 0)), new(Mount.Room)),
         (Rail, MiniSupports.Rail, new(Mount.Room)), (Drape, Block(new(-400, -50, -280), new(400, 50, 0)), new(Mount.Ceiling)), (Beam, Block(new(-128, -16, -16), new(128, 16, 16)), new(Mount.Hung)), (Post, Block(new(-22, -22, 0), new(22, 22, 441)), new(Mount.Stands)),
+        (Chain, Block(new(-6, -6, -200), new(6, 6, 0)), new(Mount.Ceiling)), (Pipe, Block(new(-192, -55, -55), new(577, 55, 55)), new(Mount.Span, null, null)), (Bowl, Block(new(-30, -30, 0), new(30, 30, 70)), new(Mount.Stands)),
         (Rack, MiniSupports.Rack, new(Mount.Stands)), (Bay, MiniSupports.Bay, new(Mount.Room)),
         (Ledger, Block(new(-20, -14, 0), new(20, 14, 6)), new(Mount.Stands)),
         (Skull, [.. Block(new(-40, -30, 40), new(40, 30, 160)), .. Block(new(-6, -6, 0), new(6, 6, 40))], new(Mount.Hung, null, null)),
@@ -186,6 +187,47 @@ public class PileMakerTests
         Assert.True(PieceOf(Assert.Single(made, p => p.Source.Model == Beam)).Position.Z > 200);
         Assert.Empty(Problems(Filled(21, made)));
         Assert.DoesNotContain(Fill(12, Source(Beam, 9), Source(Statue)), p => p.Source.Model == Beam);
+    }
+
+    /// <summary>A pipe stands upright by the wall, and never lies about.</summary>
+    [Fact]
+    public void Pipes_stand_by_the_wall_in_pairs()
+    {
+        var made = Fill(21, Source(Pipe, 18), Source(Statue));
+        Assert.Equal(2, made.Count(p => p.Source.Model == Pipe && Solid.Bounds(PieceOf(p).Body) is var (low, high) && high.Z - low.Z > 200));
+        Assert.Empty(Problems(Filled(21, made)));
+        Assert.DoesNotContain(Fill(12, Source(Pipe, 18), Source(Statue)), p => p.Source.Model == Pipe);
+    }
+
+    /// <summary>The lamp that it bears in the castle is another piece.</summary>
+    [Fact]
+    public void A_chain_does_not_end_in_the_air() => Assert.All(Fill(5, Source(Chain, 40), Source(Lamp), Source(Statue)), p => Assert.NotEqual(Chain, p.Source.Model));
+
+    /// <summary>Every theme has bowls and candelabra: the stands would all look the same.</summary>
+    [Fact]
+    public void One_bowl_is_enough_beside_what_tells_the_element()
+    {
+        var bowl = Source(Bowl, 30) with { Choice = 0 };
+        Assert.Single(Fill(12, bowl, Source(Statue), Source(Tusk), Source(Cup)), p => p.Source.Model == Bowl);
+        Assert.True(Fill(12, bowl).Count(p => p.Source.Model == Bowl) >= 3);
+    }
+
+    /// <summary>What hangs in the middle keeps one on each side.</summary>
+    [Fact]
+    public void A_wall_is_filled_evenly()
+    {
+        var made = Fill(11, Source(Banner, 9)).Where(p => p.Source.Model == Banner).ToList();
+        Assert.True(made.Count >= 3);
+        Assert.Equal(0, made.Sum(p => p.Position.Y - Room.Origin.Y - Room.Stands[10].Position.Y), 1f);
+    }
+
+    /// <summary>An element that only lights the lamps of the castle again hangs those of its theme: the posts would hold nothing.</summary>
+    [Fact]
+    public void The_arms_of_a_rack_are_never_bare()
+    {
+        var made = On(8).Fill([Source(Statue, 4), Source(Tusk), Source(Cup), Source(Skull)], [Source(Lamp, 3)]);
+        Assert.Contains(made, p => p.Source.Model == Lamp);
+        Assert.Empty(Problems(Filled(8, made)));
     }
 
     /// <summary>A sconce of the room that hangs badly is for the audit to tell, not a reason to leave the stand beside it empty.</summary>
