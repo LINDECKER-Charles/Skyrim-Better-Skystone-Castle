@@ -5878,6 +5878,9 @@ Temporary:
     Rotation: 0, 0, 5.2359877
 - MutagenObjectType: PlacedObject
   FormKey: 024DBF:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 65536
+  SkyrimMajorRecordFlags:
+  - 0x10000
   Base: 024DBE:BetterSkystoneCastle.esp
   Radius: 244
   LightData:
@@ -5893,6 +5896,9 @@ Temporary:
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 024DC0:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 65536
+  SkyrimMajorRecordFlags:
+  - 0x10000
   Base: 024DBE:BetterSkystoneCastle.esp
   Radius: 127.82129
   LightData:
