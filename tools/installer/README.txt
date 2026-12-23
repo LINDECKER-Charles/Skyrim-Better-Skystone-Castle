@@ -5,7 +5,7 @@ FIRST PUBLIC VERSION. Keep a save from before you install it.
 
 
 YOU NEED
-- Skyrim Special Edition or Anniversary Edition, 1.6.1130 or later (made on 1.7.104), with Dawnguard, Hearthfire and Dragonborn.
+- Skyrim Special Edition or Anniversary Edition, with Dawnguard, Hearthfire and Dragonborn. Made and played on 1.7.104, no other version was tried.
 - Skystone Castle SE, by Lazz: https://www.nexusmods.com/skyrimspecialedition/mods/2323
 - SKSE64, for your version of the game: https://skse.silverlock.org
 
