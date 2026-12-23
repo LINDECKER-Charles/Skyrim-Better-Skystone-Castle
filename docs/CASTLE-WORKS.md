@@ -89,16 +89,17 @@ nothing back.
 
 | Page | What it shows |
 |---|---|
-| **Overview** | Whether the castle is yours, then one line per progression, *12 of 18*: sections, merchants, people hired, guests staying, followers housed, elements of the theme followed, unique items, replicas, books, collections of other mods, Skyshards, garden beds. Also the expedition under way and the hours left |
+| **Overview** | Whether the castle is yours, then one line per progression, *12 of 18*: sections, merchants, people hired, guests staying, followers housed, elements of the theme followed, unique items, replicas, books, papers, collections of other mods, Skyshards, garden beds. Also the expedition under way and the hours left |
 | **Castle** | Each section and each merchant: *Built*, *Hired*, or the price |
 | **Household** | Each person for hire: *Hired*, the price, or the section they wait for. Each guest room and who lives there, and what the guests bring in per day |
 | **VIP Quarters** | The twenty beds, and whose they are. Select a bed to end the stay of its owner |
-| **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
+| **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
 | **Settings** | *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
-What is not there yet is greyed out: *Not built yet*, *Mod not installed*. *Counting...* shows for some seconds after a game is loaded, while the chests are read.
+What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
+loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
 The counts are what the chests hold, never what a preview shows. A change made in the menu applies when it closes; the line *Changes* says so.
 
 ### For the developer
@@ -107,7 +108,8 @@ The counts are what the chests hold, never what a preview shows. A change made i
 value. They are not meant for a normal game: gold is never given back.
 
 - **Developer**: *Everything is free* sets every price to 0. *Fill the Collection Hall* is described with the [collections](mods/collections.md). *Fill the Deep Armory*
-  shows every unique item at its place, and *Fill the Great Library* every book. A preview gives nothing, and stays on when the switch goes back to 0: switch it off first.
+  shows every unique item at its place, and *Fill the Great Library* every book. A preview gives nothing.
+  Previews and free prices stay on when the switch goes back to 0: switch them off first. While one is on, the page Settings has a line *Left on*, which says how to come back here.
 - **Castle Progress**: one box per section and merchant, and one line per theme. Ticking a box gives it, clearing it takes it back. *Own everything* and *Start over* do
   it for the whole castle, every element of the themes included (*Start over* also brings the castle back to the first theme). *Skystone Castle* is the purchase of the
   castle itself, only at the gate, where the sign stands.

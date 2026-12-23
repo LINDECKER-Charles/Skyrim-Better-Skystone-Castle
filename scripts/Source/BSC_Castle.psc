@@ -17,13 +17,14 @@ Form Function GetDeed() Global
 	Return Game.GetFormFromFile(0x7992BB, "SkystoneCastle.esp")
 EndFunction
 
-; Away from the gate, the key tells.
+; Away from the gate, the key or the deed tells.
 Bool Function IsOwned() Global
 	ObjectReference Sign = FindSign()
 	If Sign
 		Return Sign.IsDisabled()
 	EndIf
-	Return Game.GetPlayer().GetItemCount(GetHouseKey()) > 0
+	Actor Player = Game.GetPlayer()
+	Return Player.GetItemCount(GetHouseKey()) > 0 || Player.GetItemCount(GetDeed()) > 0
 EndFunction
 
 ; Called from a menu: nothing here may wait for the game to be unpaused.

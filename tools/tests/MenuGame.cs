@@ -14,7 +14,7 @@ sealed class MenuGame : Papyrus.IHost
     public sealed record Follower(string Name);
     public sealed record Shelf(int Number);
 
-    public sealed class List(IEnumerable<object> items) { public object[] Items { get; } = items.ToArray(); }
+    public sealed class List(IEnumerable<object> items) { public object[] Items { get; set; } = items.ToArray(); }
     sealed class Bed { public Follower Owner; }
     sealed record Text(string Name);
 
@@ -32,6 +32,9 @@ sealed class MenuGame : Papyrus.IHost
     readonly Dictionary<object, List<Item>> chests = new(ReferenceEqualityComparer.Instance);
     readonly Setting free = new(0), theme = new(1), preview = new(0), previewUniques = new(0), previewBooks = new(0);
     readonly List absorbed;
+    Item[] shards;
+    readonly Item key = new("Key of the castle"), deed = new("Deed of the castle");
+    (Func<object, string, bool> When, Action Do)? meanwhile;
     readonly Bed[] beds = Enumerable.Range(0, 21).Select(_ => new Bed()).ToArray();
     int cursor, step, number;
     ScriptTime time;
@@ -73,7 +76,8 @@ sealed class MenuGame : Papyrus.IHost
         vips["Plaques"] = Enumerable.Range(0, 20).Select(i => new Text("Plate")).ToArray<object>();
         if (full) for (int bed = 0; bed < 20; bed++) beds[bed].Owner = new($"Follower {bed + 1}");
 
-        Works = Record(0x02033E, New("BSC_Works"));
+        // What it does to the rooms is not played here: OnUpdate goes on after it.
+        Works = Record(0x02033E, New("BSC_Works", "Function Apply()\nEverything = False\nEndFunction"));
         Works["Sections"] = this.sections.Where(s => !later.Contains(s.Key)).Select(s => s.Value).ToArray<object>();
         Works["Merchants"] = Catalog.Merchants.Select(m => Purchase("BSC_Merchant", m.Title, m.Price, owned)).ToArray<object>();
         (Works["Household"], Works["Vips"], Works["AllFree"], Works["Session"]) = (household, vips, free, 1);
@@ -90,8 +94,11 @@ sealed class MenuGame : Papyrus.IHost
         service["Staff"] = new object[] { people.Values.Last() };
         Table = Record(0x020EDE, New("BSC_WarTable"));
         Table["Destination"] = -1;
-        records[("SkystoneCastle.esp", 0x7992BC)] = new Item("Key of the castle");
+        records[("SkystoneCastle.esp", 0x7992BC)] = key;
+        records[("SkystoneCastle.esp", 0x7992BB)] = deed;
         records[("SkystoneCastle.esp", 0x7992C1)] = null;
+        foreach (int room in new[] { 0x001009, 0x0F0060, 0x0F0082 }) Record<object>(room, null); // where a save may have left the player
+        Carried = [key, deed];
 
         AddThemes(owned);
         AddGardens(full);
@@ -121,6 +128,17 @@ sealed class MenuGame : Papyrus.IHost
     public List<Papyrus.Instance> CollectionVaults { get; } = [];
     public double Now { get; set; } = 10;
 
+    /// <summary>What the player carries of the castle: its key, its deed, or neither.</summary>
+    public List<Item> Carried { get; }
+
+    public Setting Free => free;
+    public Setting[] Previews => [preview, previewUniques, previewBooks];
+    public Papyrus.Instance Cabinet { get; private set; }
+    public Papyrus.Instance Library { get; private set; }
+    public List Routes { get; private set; }
+    public Papyrus.Instance Person(int number) => (Papyrus.Instance)((object[])((Papyrus.Instance)Works["Household"])["Staff"])[number];
+    public static object Say(string message) => new Text(message);
+
     /// <summary>How often the works were asked to count again.</summary>
     public int Awaited { get; private set; }
 
@@ -135,7 +153,19 @@ sealed class MenuGame : Papyrus.IHost
 
     public Papyrus.Instance Section(string key) => sections[key];
     public Follower OwnerOf(int bed) => beds[bed].Owner;
-    public void Free(int bed) => beds[bed].Owner = null;
+    public void Leave(int bed) => beds[bed].Owner = null;
+    public void Absorb(int shard) => absorbed.Items = [.. absorbed.Items, shards[shard]];
+
+    /// <summary>Another script runs whole, once, while a first one waits for the answer to a call: the function, or the type of a cast.</summary>
+    public void Meanwhile(Func<object, string, bool> when, Action todo) => meanwhile = (when, todo);
+
+    object Answered(object target, string asked, object answer)
+    {
+        if (meanwhile is not { } other || !other.When(target, asked)) return answer;
+        meanwhile = null;
+        other.Do();
+        return answer;
+    }
 
     // ---- What the player does
 
@@ -170,8 +200,14 @@ sealed class MenuGame : Papyrus.IHost
         return Info;
     }
 
-    /// <summary>What <c>BSC_Works.OnUpdate</c> does last, once a game is loaded.</summary>
-    public void Count() => Library("BSC_Tally").Call("ReadAll");
+    /// <summary>A game is loaded, and the second that the works wait for has gone by: they count.</summary>
+    public void Count()
+    {
+        LoadGame();
+        Works.Call("OnUpdate");
+    }
+
+    public void LoadGame() => Works.Call("Loaded");
 
     public void Put(Papyrus.Instance chest, Item item)
     {
@@ -197,11 +233,12 @@ sealed class MenuGame : Papyrus.IHost
                 : Sources[script] = Regex.Replace(File.ReadAllText(path).ReplaceLineEndings("\n"), @"^(?:Auto )?State \w+\n.*?^EndState$", "", RegexOptions.Multiline | RegexOptions.Singleline);
     }
 
-    Papyrus.Instance New(string script)
+    /// <param name="instead">Functions that take the place of those of the script.</param>
+    Papyrus.Instance New(string script, string instead = null)
     {
         var chain = new List<string>();
         for (string next = script; next.StartsWith("BSC_", StringComparison.Ordinal); next = Regex.Match(Source(next), @"^ScriptName \w+ Extends (\w+)", RegexOptions.IgnoreCase).Groups[1].Value) chain.Insert(0, next);
-        var made = new Papyrus.Instance(chain.Select(s => Source(s)).ToArray(), this);
+        var made = new Papyrus.Instance([.. chain.Select(s => Source(s)), .. instead == null ? Array.Empty<string>() : [instead]], this);
         kinds[made] = [.. chain];
         return made;
     }
@@ -275,7 +312,7 @@ sealed class MenuGame : Papyrus.IHost
 
     void AddBooks(bool full)
     {
-        Record(0x0F0070, New("BSC_Library"));
+        Library = Record(0x0F0070, New("BSC_Library"));
         Record(0x0F0072, previewBooks);
         int[] sizes = [80, 55, 28, 60, 24, 86, 63, 110, 17, 24, 26, 17, 28];
         int[][] ofVault = [[0, 1], [2, 3], [4, 5], [6], [7], [8, 9], [10, 11, 12]];
@@ -289,6 +326,17 @@ sealed class MenuGame : Papyrus.IHost
             BookVaults.Add(vault);
         }
         Record(0x0F0071, new List(BookVaults));
+        // The books of the Deep Armory, a chest of the shelves, then the cabinets, each with its records.
+        object[] routes = [new Item("Shown elsewhere"), BookVaults[0], .. chests[BookVaults[0]].Take(3)];
+        foreach (int size in new[] { 93, 85, 82, 43, 30, 13 })
+        {
+            var cabinet = New("BSC_LibraryChest");
+            var papers = Items($"Paper {size}", size).ToArray();
+            chests[cabinet] = full ? [.. papers, new Item("Quill")] : [];
+            routes = [.. routes, cabinet, .. papers];
+            Cabinet = cabinet;
+        }
+        Routes = Record(0x0F0073, new List(routes));
     }
 
     void AddCollections(bool full)
@@ -306,7 +354,7 @@ sealed class MenuGame : Papyrus.IHost
     List AddShards(bool full)
     {
         const string Plugin = "BetterSkystoneCastle-Skyshards.esp";
-        var shards = Items("Skyshard", 108).ToArray();
+        shards = Items("Skyshard", 108).ToArray();
         var found = new List(full ? shards.Append(new Item("Skyshard of another land")) : []);
         var map = Record(0x000EC8, New("BSC_SkyshardMap"), Plugin);
         (map["Shards"], map["AbsorbedShards"]) = (new List(shards), found);
@@ -325,7 +373,9 @@ sealed class MenuGame : Papyrus.IHost
 
     public void Spend(int instructions) => time?.Ran(instructions);
 
-    public object Cast(object value, string type)
+    public object Cast(object value, string type) => Answered(value, type, Is(value, type));
+
+    object Is(object value, string type)
     {
         if (Late > 0 && type.Equals("BSC_CollectionVault", StringComparison.OrdinalIgnoreCase) && CollectionVaults.Contains(value)) return null;
         string[] types = value switch
@@ -342,7 +392,7 @@ sealed class MenuGame : Papyrus.IHost
         return types.Contains(type, StringComparer.OrdinalIgnoreCase) ? value : null;
     }
 
-    Papyrus.Instance Library(string name)
+    Papyrus.Instance Script(string name)
     {
         if (!libraries.TryGetValue(name, out var script)) kinds[libraries[name] = script = new(Source(name), this)] = [name];
         return script;
@@ -350,9 +400,11 @@ sealed class MenuGame : Papyrus.IHost
 
     static object[] Fill(int count, object with) => Enumerable.Repeat(with, count).ToArray();
 
-    public object Call(object target, string function, object[] arguments)
+    public object Call(object target, string function, object[] arguments) => Answered(target, function, Answer(target, function, arguments));
+
+    object Answer(object target, string function, object[] arguments)
     {
-        if (target is Papyrus.Library { Name: var own } && own.StartsWith("BSC_", StringComparison.Ordinal)) return Library(own).Call(function, arguments);
+        if (target is Papyrus.Library { Name: var own } && own.StartsWith("BSC_", StringComparison.Ordinal)) return Script(own).Call(function, arguments);
         if (target == Menu) return OfMenu(function, arguments);
         time?.Asked(function);
         switch (target, function)
@@ -364,6 +416,7 @@ sealed class MenuGame : Papyrus.IHost
             case (Papyrus.Library { Name: "Utility" }, "Wait"): Late--; return null;
             case (Papyrus.Library { Name: "Utility" }, "CreateBoolArray"): return Fill((int)arguments[0], arguments.Length > 1 ? arguments[1] : false);
             case (Papyrus.Library { Name: "Utility" }, "CreateIntArray"): return Fill((int)arguments[0], arguments.Length > 1 ? arguments[1] : 0);
+            case (Papyrus.Library { Name: "Utility" }, "CreateFormArray"): return Fill((int)arguments[0], null);
             case (Papyrus.Library { Name: "Math" }, "Ceiling"): return (int)Math.Ceiling(Convert.ToDouble(arguments[0]));
             case (Papyrus.Library { Name: "Math" }, "Floor"): return (int)Math.Floor(Convert.ToDouble(arguments[0]));
             case (List list, "ToArray"): return list.Items.ToArray();
@@ -374,7 +427,8 @@ sealed class MenuGame : Papyrus.IHost
             case (Setting setting, "SetValueInt"): setting.Value = (int)arguments[0]; break;
             case (Text text, "GetName"): return text.Name;
             case (Follower who, "GetDisplayName"): return who.Name;
-            case (Follower { Name: "Player" }, "GetItemCount"): return 1;
+            case (Follower { Name: "Player" }, "GetItemCount"): return arguments[0] == key || arguments[0] == deed ? Carried.Count(i => i == arguments[0]) : 1;
+            case (Text, "Show"): return 0; // the first answer
             case (Follower, "IsDead"): return false;
             case (Papyrus.Instance, "GetAliases"): return beds.ToArray<object>();
             case (Papyrus.Instance, "GetAlias"): return beds[(int)arguments[0]];

@@ -38,7 +38,7 @@ Bool Fresh
 Bool ReplicasKnown
 Int ReplicasHeld
 Int ReplicasInAll
-; Variants, as an array, during a reading of the chest.
+; Variants, as an array, since the last reading of the chest.
 Form[] Groups
 
 Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
@@ -348,8 +348,7 @@ EndFunction
 
 Function ReadChest()
 	Groups = Variants.ToArray()
-	Parent.ReadChest()
-	Groups = None
+	Parent.ReadChest() ; Groups stays: another reading may be at work
 	CountHeld()
 	CountReplicas()
 EndFunction

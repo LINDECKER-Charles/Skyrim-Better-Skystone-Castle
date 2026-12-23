@@ -30,6 +30,7 @@ Function ReadAll() Global
 	BSC_Library Library = BSC_Library.Get()
 	If Library
 		Library.ReadShelves()
+		Library.CountPapers()
 	EndIf
 	ReadNames()
 	Beds(BSC_Additions.LaterPurchases())
@@ -190,12 +191,11 @@ EndFunction
 ; Asking the game for a record of a plugin that is not there would write to its log.
 Bool[] Function FindInstalled() Global
 	Bool[] Installed = new Bool[7]
-	Installed[0] = Game.IsPluginInstalled(ColorfulPatch())
-	Installed[1] = Game.IsPluginInstalled(BooksPatch())
-	Installed[2] = Game.IsPluginInstalled(DuckyPatch())
-	Installed[3] = Game.IsPluginInstalled(EggsPatch())
-	Installed[4] = Game.IsPluginInstalled(DollsPatch())
-	Installed[5] = Game.IsPluginInstalled(TreasuresPatch())
+	Int Index = MapRank()
+	While Index > 0
+		Index -= 1
+		Installed[Index] = Game.IsPluginInstalled(PatchOf(Index))
+	EndWhile
 	Installed[MapRank()] = Game.IsPluginInstalled(BSC_SkyshardMap.PatchName())
 	Return Installed
 EndFunction
@@ -237,6 +237,18 @@ Bool Function AreThere(Form[] akPatches, Bool[] abInstalled) Global
 		EndIf
 	EndWhile
 	Return True
+EndFunction
+
+; By the same number as CollectionTitles.
+String Function PatchOf(Int aiNumber) Global
+	String[] Names = new String[6]
+	Names[0] = ColorfulPatch()
+	Names[1] = BooksPatch()
+	Names[2] = DuckyPatch()
+	Names[3] = EggsPatch()
+	Names[4] = DollsPatch()
+	Names[5] = TreasuresPatch()
+	Return Names[aiNumber]
 EndFunction
 
 String[] Function CollectionTitles() Global

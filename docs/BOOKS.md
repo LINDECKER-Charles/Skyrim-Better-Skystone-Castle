@@ -17,7 +17,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   - *Place my books*: one of each missing title that I carry, never what is worn, marked as a favorite or needed by a quest.
   - *Fetch from the wing*: all of *Books and Notes* and of the recipes of the [crafting wing](CRAFTING-WING.md), and from its bookcases of spell tomes only one of each title that is missing here.
   - *Count*: how many of each section. *Show or hide the missing*: their glass. *Take all back*: every book of the shelves.
-- **Total**: Mod Configuration, *Overview*, and by section on the page *Collections*.
+- **Total**: Mod Configuration, *Overview*, and by section on the page *Collections*; the papers have a line of their own on both.
 
 ## What counts
 

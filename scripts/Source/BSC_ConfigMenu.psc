@@ -333,6 +333,12 @@ Function ShowSettings()
 	AddHeaderOption("Repair")
 	RefreshOption = AddAction("Refresh the decorations")
 	AddStatus()
+	String Left = BSC_MenuPages.LeftOn(Self)
+	If Left
+		AddEmptyOption()
+		AddHeaderOption("For testing")
+		AddLine("Left on", Left, BSC_MenuPages.AboutLeftOn())
+	EndIf
 EndFunction
 
 ; A line that only tells something. asAbout is told while it is selected.

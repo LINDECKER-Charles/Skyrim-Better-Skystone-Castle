@@ -10,7 +10,7 @@ Function Overview(BSC_ConfigMenu akMenu) Global
 	Int[] Bought = Works.CountPurchases()
 
 	akMenu.AddHeaderOption("Castle")
-	AddDeed(akMenu)
+	AddDeed(akMenu, Works)
 	AddSum(akMenu, "Sections built", Pair(Bought, 0), "Boards stand across the doors of what is not built: activate them to build it. The page Castle tells where each section is.")
 	AddSum(akMenu, "Merchants hired", Pair(Bought, 1), "In the crafting wing. A contract lies on each empty counter: activate it to hire.")
 	akMenu.AddEmptyOption()
@@ -26,6 +26,7 @@ Function Overview(BSC_ConfigMenu akMenu) Global
 	akMenu.AddHeaderOption("Collections")
 	AddArmory(akMenu)
 	AddBooks(akMenu, Shelves(False))
+	AddPapers(akMenu)
 	Form[] Patches = Works.KnownPatches()
 	AddCollections(akMenu, Patches)
 	AddShards(akMenu, Patches)
@@ -34,12 +35,25 @@ Function Overview(BSC_ConfigMenu akMenu) Global
 	AddSum(akMenu, "Beds planted", BSC_Tally.Beds(BSC_Additions.LaterPurchases()), "Activate a bare bed to plant it, or a planting plan to plant a whole part. The page Gardens tells how many beds of each part are planted.")
 EndFunction
 
-Function AddDeed(BSC_ConfigMenu akMenu) Global
-	If BSC_Castle.IsOwned()
+Function AddDeed(BSC_ConfigMenu akMenu, BSC_Works akWorks) Global
+	If BSC_Castle.IsOwned() || (!BSC_Castle.FindSign() && IsLivedIn(akWorks))
 		akMenu.AddLine("Skystone Castle", "Yours", "The castle is yours. The sections still closed are built one by one, from the boards across their doors.")
 	Else
-		akMenu.AddLine("Skystone Castle", "Not yours yet", "It is bought from the sign at its door, outside.")
+		akMenu.AddLine("Skystone Castle", "Not yours yet", "It is bought from the sign at its door, outside. If you left its key and its deed in a chest, carry one of them.")
 	EndIf
+EndFunction
+
+; The key and the deed may lie in a chest. Only the owner reaches the boards inside; those outside can be paid for before the castle is bought.
+Bool Function IsLivedIn(BSC_Works akWorks) Global
+	Int Index = akWorks.Sections.Length
+	While Index > 0
+		Index -= 1
+		BSC_Purchase Section = akWorks.Sections[Index]
+		If Section.IsOwned() && WhereIs(Section.GetTitle()) != OnItsDoor()
+			Return True
+		EndIf
+	EndWhile
+	Return False
 EndFunction
 
 Function AddHousehold(BSC_ConfigMenu akMenu, BSC_Works akWorks) Global
@@ -168,6 +182,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	akMenu.AddHeaderOption("Great Library")
 	Int[] Books = Shelves(True)
 	AddBooks(akMenu, Books)
+	AddPapers(akMenu)
 	If Books
 		String[] Titles = ShelfTitles()
 		Index = 0
@@ -192,7 +207,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 		ElseIf Vault
 			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry, and shows what is missing.")
 		Else
-			akMenu.AddGrey(Names[Index], NotInstalled())
+			AddMissingPatch(akMenu, Names[Index], BSC_Tally.PatchOf(Index))
 		EndIf
 		Index += 1
 	EndWhile
@@ -229,6 +244,14 @@ Function AddBooks(BSC_ConfigMenu akMenu, Int[] aiShelves) Global
 	EndIf
 EndFunction
 
+Function AddPapers(BSC_ConfigMenu akMenu) Global
+	If IsLibraryBuilt()
+		AddSum(akMenu, "Papers", BSC_Library.Get().KnownPapers(), "Letters, notes, recipes and maps, in the six cabinets of the Great Library. Its book return files them for you.")
+	Else
+		akMenu.AddGrey("Papers", NotBuilt())
+	EndIf
+EndFunction
+
 ; akPatches is what BSC_Works.KnownPatches answers.
 Function AddCollections(BSC_ConfigMenu akMenu, Form[] akPatches) Global
 	If !akPatches
@@ -237,7 +260,7 @@ Function AddCollections(BSC_ConfigMenu akMenu, Form[] akPatches) Global
 	EndIf
 	Int[] Sum = BSC_Tally.Collections(akPatches)
 	If Sum[0] == 0 && Sum[1] == 0
-		akMenu.AddGrey("Collections of other mods", NotInstalled())
+		akMenu.AddLine("Collections of other mods", NotInstalled(), "Each mod of the Collection Hall has a patch of its own, in the installer of Better Skystone Castle. The page Collections names them.")
 	Else
 		AddSum(akMenu, "Collections of other mods", Sum, "On display in the Collection Hall. The page Collections has one line for each mod.")
 	EndIf
@@ -251,7 +274,7 @@ Int[] Function AddShards(BSC_ConfigMenu akMenu, Form[] akPatches) Global
 	EndIf
 	BSC_SkyshardMap Chart = akPatches[BSC_Tally.MapRank()] as BSC_SkyshardMap
 	If !Chart
-		akMenu.AddGrey("Skyshards", NotInstalled())
+		AddMissingPatch(akMenu, "Skyshards", BSC_SkyshardMap.PatchName())
 		Return None
 	EndIf
 	Int[] Found = Chart.CountHolds()
@@ -307,6 +330,26 @@ Function ShowPart(BSC_ConfigMenu akMenu, BSC_GardenPart akPart) Global
 	EndIf
 EndFunction
 
+; ---- Settings
+
+; What an option of the developer still changes: it may have been left on before those pages were hidden. Empty when nothing is.
+String Function LeftOn(BSC_ConfigMenu akMenu) Global
+	Bool Free = BSC_Works.Get().AllFree.GetValueInt() == 1
+	Bool Preview = akMenu.IsPreviewing() || BSC_Uniques.IsPreviewing() || BSC_Library.IsPreviewing()
+	If Free && Preview
+		Return "Free prices, previews"
+	ElseIf Free
+		Return "Free prices"
+	ElseIf Preview
+		Return "Previews"
+	EndIf
+	Return ""
+EndFunction
+
+String Function AboutLeftOn() Global
+	Return "Prices read 0, or rooms show what you do not own. To switch it off: close this menu, type set BSC_DevMenu to 1 in the console, then open the page Developer. Set it back to 0 afterwards."
+EndFunction
+
 ; ---- Purchases
 
 ; What a page says of a purchase: that it is there, what it waits for, or its price.
@@ -348,7 +391,23 @@ String Function AboutPerson(BSC_Person akPerson) Global
 	ElseIf akPerson.Quarters && !akPerson.Quarters.IsOwned()
 		Return "Works or sleeps in a section that is not built. First build the " + akPerson.Quarters.GetTitle() + "."
 	EndIf
+	BSC_Purchase Hall = CompanyHall()
+	If Hall && !Hall.IsOwned()
+		Return "People are hired from the notice boards of the Company Hall. First build the Company Hall."
+	EndIf
 	Return "To hire, activate the page of this person on the notice boards of the Company Hall. The price is paid once."
+EndFunction
+
+BSC_Purchase Function CompanyHall() Global
+	BSC_Purchase[] Sections = BSC_Works.Get().Sections
+	Int Index = Sections.Length
+	While Index > 0
+		Index -= 1
+		If Sections[Index].GetTitle() == "Company Hall"
+			Return Sections[Index]
+		EndIf
+	EndWhile
+	Return None
 EndFunction
 
 String Function AboutElement(BSC_ThemeElement akElement) Global
@@ -377,7 +436,7 @@ String Function WhereIs(String asSection) Global
 	ElseIf asSection == "Garden"
 		Return "in the corridor of the Private Chambers"
 	ElseIf asSection == "Guard House" || asSection == "Stables" || asSection == "Gatehouse"
-		Return "outside, on its door"
+		Return OnItsDoor()
 	ElseIf asSection == "VIP Quarters"
 		Return "east end of the armory"
 	ElseIf asSection == "Deep Armory"
@@ -388,6 +447,10 @@ String Function WhereIs(String asSection) Global
 		Return "elven door on the north side of the Garden"
 	EndIf
 	Return "on its building site, in the Terraced Gardens"
+EndFunction
+
+String Function OnItsDoor() Global
+	Return "outside, on its door"
 EndFunction
 
 ; ---- What several pages ask
@@ -433,7 +496,7 @@ Function AddSum(BSC_ConfigMenu akMenu, String asText, Int[] aiSum, String asAbou
 EndFunction
 
 Function AddCounting(BSC_ConfigMenu akMenu, String asText) Global
-	akMenu.AddLine(asText, "Counting...", "The castle counts what it holds for a few seconds after a game is loaded. Come back to this page in a moment.")
+	akMenu.AddLine(asText, "Counting...", "The castle counts what it holds for a few seconds after a game is loaded. Time stands still while this menu is open: close the menu for a few seconds, then come back.")
 EndFunction
 
 ; One of the numbers that go by two.
@@ -449,7 +512,12 @@ String Function NotBuilt() Global
 EndFunction
 
 String Function NotInstalled() Global
-	Return "Mod not installed"
+	Return "Patch not installed"
+EndFunction
+
+; Not greyed out: SkyUI would not tell which patch.
+Function AddMissingPatch(BSC_ConfigMenu akMenu, String asText, String asPatch) Global
+	akMenu.AddLine(asText, NotInstalled(), "It needs its mod, and the patch " + asPatch + ". Run the installer of Better Skystone Castle again: it offers the patch while that mod is active.")
 EndFunction
 
 ; A reference that this version has just added to an older save may not have its script yet.

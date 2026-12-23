@@ -31,6 +31,10 @@ Function Resume()
 	Library.LearnRoutes()
 EndFunction
 
+; It files the papers, and keeps none.
+Function Changed()
+EndFunction
+
 Function WaitUntilClosed()
 	While UI.IsMenuOpen("ContainerMenu")
 		Utility.Wait(0.5)
