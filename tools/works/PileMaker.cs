@@ -506,8 +506,8 @@ sealed class PileMaker
         if (taken.Any(t => !(isFlat || t.Hold is Hold.Rug or Hold.Room) && Meets((from, to), (t.Low, t.High), Apart))) return false;
         // Nor one rug on another: they are too thin for their boxes to tell.
         if (isFlat && taken.Any(t => t.Hold == slot.Hold && Meets((from, to), (t.Low with { Z = from.Z }, t.High with { Z = to.Z }), Apart))) return false;
-        // Two things on a wall are never one before the other.
-        if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), Apart))) return false;
+        // Two things on a wall are never one before the other, and a cloth is thinner than what two boxes may share.
+        if (slot.Hold is Hold.Wall && taken.Any(t => t.Hold is Hold.Wall or Hold.Upright && Meets((from, to), (t.Low with { Y = from.Y + Apart }, t.High with { Y = to.Y - Apart }), Apart))) return false;
         // It hangs on a wall, or on a post, and not on what stands before the wall.
         if (slot.Hold is Hold.Wall or Hold.Upright && taken.Where((t, i) => t.Hold is Hold.Floor or Hold.Pillar or Hold.Room && !Bears(pieces[i].Model, t.Hold)).Any(t => to.Y <= t.High.Y && Meets((from, to), (t.Low with { Y = from.Y }, t.High with { Y = to.Y }), 0))) return false;
         if (!isFlat && taken.Any(t => t.Hold is not (Hold.Rug or Hold.Room) && (IsHidden((from, to), slot.Hold, (t.Low, t.High)) || IsHidden((t.Low, t.High), t.Hold, (from, to))))) return false;
