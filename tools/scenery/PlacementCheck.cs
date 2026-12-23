@@ -90,6 +90,7 @@ sealed class PlacementCheck
         // Taken off its chain, a bone may also lie on what is below it.
         { Mount: Mount.Hung } => held.Value.Contains(index) || Lies(index, pieces[index])
             ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it, and it does not lie on what is below it",
+        { Mount: Mount.Worn } worn => Lean(pieces[index], worn) ?? overlaps.Cut(index, p => reviews[p.Model] is { Mount: Mount.Worn }),
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
@@ -100,13 +101,16 @@ sealed class PlacementCheck
     {
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
-        if (!lies && review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180)) return $"leans: its top points to {Name(piece.Direction(up))}";
+        if (!lies && Lean(piece, review) is { } leans) return leans;
         if (Gap(index, piece, review, front) is { } gap)
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
         // A piece on a wall has its back to that wall, or it would hang in the air.
         return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker
             ? $"shows its back: its front points to {Name(facing)}, against {blocker.Name}" : null;
     }
+
+    static string Lean(Piece piece, Review review) =>
+        review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180) ? $"leans: its top points to {Name(piece.Direction(up))}" : null;
 
     /// Room between a piece and what should hold it. Null when it is held.
     float? Gap(int index, Piece piece, Review review, Vector3? front)

@@ -60,5 +60,6 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall. A new lamp is worth its place only if the pieces around it have room for it.
+- Lights: the game draws a limited number of lights on one piece of wall. No piece of this room meets more than 7 of its 26 lamps. To brighten a dark corner, raise
+  `fade`, the strength of a lamp, before its radius.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.
