@@ -457,7 +457,6 @@
         {"key": "elemSwag16", "cell": "00Skystone", "base": "078028:Skyrim.esm", "at": [3677, 2421, 452], "scale": 0.6}
       ],
       "sample": [
-        {"key": "swag", "base": "078028:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "post", "base": "077FE8:Skyrim.esm", "at": [100, 0, 0]},
         {"key": "strip", "base": "078020:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "herbs", "base": "05AD5A:Skyrim.esm", "at": [300, 0, 0]},
