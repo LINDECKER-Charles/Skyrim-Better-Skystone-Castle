@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "armor/nightingale/m/cowl_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-10.3, -12.8, 112.5, 10.4, 12.5, 133.8]]
 }

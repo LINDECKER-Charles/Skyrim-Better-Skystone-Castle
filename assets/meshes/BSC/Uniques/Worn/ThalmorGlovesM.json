@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "clothes/thalmor/thalmorglovesm_1", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-33.3, -10.0, 59.4, -18.5, 11.5, 90.8], [18.4, -10.0, 59.4, 33.3, 11.5, 90.8]]
 }

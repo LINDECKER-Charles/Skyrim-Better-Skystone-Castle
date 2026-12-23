@@ -1,5 +1,0 @@
-{
-  "parts": [
-    {"mesh": "clothes/archmage/m/archmagerobesm_1", "at": [0, 0, 0], "own": true, "without": ["robes_skin"]}
-  ]
-}

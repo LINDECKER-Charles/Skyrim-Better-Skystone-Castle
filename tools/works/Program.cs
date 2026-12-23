@@ -77,7 +77,7 @@ static int Poses(List<ISkyrimModGetter> masters, string ours, string output, str
     var catalogue = Uniques.Read();
     var writer = UniqueWriter.ToLook(masters, catalogue, models);
     var entries = new List<object>();
-    foreach (var item in catalogue.Items.Where(i => i.Set != null)) 
+    foreach (var item in catalogue.Items.Where(i => i.Set != null || i.Family is "cuirass" or "robe"))
         if (writer.WornModel(item)?.File.GivenPath is { } worn) Console.WriteLine($"WORN {item.Key} {worn} | {string.Join(", ", models.Shapes(CastleScenery.GameFiles.ModelPath(worn)) ?? [])}");
     foreach (var item in catalogue.Items.Where(i => only.Length == 0 || only.Any(o => i.Family == o || i.Key.Contains(o))))
         foreach (var hold in Enum.GetValues<Uniques.Hold>())

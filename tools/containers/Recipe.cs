@@ -99,7 +99,9 @@ sealed record Ramp(float[] From, float[] To, float Width, float Depth)
 /// <param name="Skins">Materials of assets/materials, by the colour texture they take the place of: its name without folder nor extension.</param>
 /// <param name="Own">Its own origin goes to <paramref name="At"/>, not the middle of its underside: pieces drawn around one body, or what a node holds.</param>
 /// <param name="Detail">Share of its faces to keep, for what is only seen from some steps away.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1)
+/// <param name="Mannequin">The skin that a suit leaves bare is the wood of the mannequins of the game. A recipe cannot turn skin as it is: the game lights it by a map of
+/// its own directions, and shapes a head after each face.</param>
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
