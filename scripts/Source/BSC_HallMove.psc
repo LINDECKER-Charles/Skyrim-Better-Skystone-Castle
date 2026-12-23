@@ -1,13 +1,7 @@
-ScriptName BSC_HallMove Extends ObjectReference
-{Closes the Display Hall of the castle, that the gallery of the guests replaces. In a new game it is closed from the start. In a save of an earlier version, its
-door in the armory opens on it one last time: whatever the player left there goes into the chest at the entrance of the gallery while he looks around, then the
-same door leads to the gallery for good. It stands in the Display Hall: the game only tells what a room holds while the player is in it.}
-
-ObjectReference Property Chest Auto
-{In the gallery, shown once it holds something.}
-
-Bool Done
-Bool Busy
+ScriptName BSC_HallMove Extends BSC_LastVisit
+{Closes the Display Hall of the castle, that the gallery of the guests replaces. Its door in the armory stays open for one last visit, during which whatever the
+player left there goes to the entrance of the gallery, then the same door leads to the gallery for good. The plugin starts with the hall open: only a new game,
+where nobody can have been there, closes it unseen. It stands in the Display Hall.}
 
 BSC_HallMove Function Get() Global
 	Return Game.GetFormFromFile(0x0F0080, BSC_Hall.PluginName()) as BSC_HallMove
@@ -18,64 +12,100 @@ ObjectReference Function Passage() Global
 	Return Game.GetFormFromFile(0x0F0081, BSC_Hall.PluginName()) as ObjectReference
 EndFunction
 
-; For a save that knew the Display Hall. Needs no script on any reference: those that such a save has just met may not have theirs yet.
-Function Reopen() Global
-	ObjectReference Open = Passage()
-	If Open
-		Open.Enable()
-		Debug.Notification("The door of the armory opens on the Display Hall one last time: what I left there will be carried to the gallery.")
+; BSC_DisplayHallVisit: the old door of the stairs, where the other door of the hall leads, is only there while the player is inside.
+ObjectReference Function OtherWayOut() Global
+	Return Game.GetFormFromFile(0x0F0083, BSC_Hall.PluginName()) as ObjectReference
+EndFunction
+
+; Also the first time that a save meets this version.
+Event OnInit()
+	If IsNewGame()
+		Done = True
+		SetWays(False)
+	Else
+		Loaded()
+	EndIf
+EndEvent
+
+; The first minutes of the first day, at the first level, without the key of the castle. In doubt, no: an empty hall closes after one visit.
+Bool Function IsNewGame()
+	Return Utility.GetCurrentGameTime() < 1.5 && Game.GetRealHoursPassed() < 0.05 && Game.GetPlayer().GetLevel() == 1 && !BSC_Castle.IsOwned()
+EndFunction
+
+; For whoever hears that a game was loaded: a save made inside sends no OnCellAttach.
+Function Loaded()
+	SetWays(IsHere())
+	If IsHere()
+		RegisterForSingleUpdate(1.0)
 	EndIf
 EndFunction
 
 Event OnCellAttach()
-	Move()
+	SetWays(True)
+	Begin()
 EndEvent
 
-; For whoever hears that a game was loaded: a save made inside sends no OnCellAttach.
-Function Loaded()
-	Busy = False
-	If Game.GetPlayer().GetParentCell() == GetParentCell()
-		Move()
-	EndIf
-EndFunction
+Event OnCellDetach()
+	Left = True
+	SetWays(False)
+EndEvent
 
-Function Move()
-	If Done || Busy || !Chest
-		Return
-	EndIf
-	Busy = True
-	; The scripts of the game hang the weapons and dress the mannequins again on each arrival: they go first.
-	Utility.Wait(2.0)
-	Cell Room = GetParentCell()
-	If Room.IsAttached()
-		EmptyChests(Room)
-		Undress(Room)
-		TakeDown(Room)
-		Gather(Room, Chest, Self, 0.0)
-		; He may have left meanwhile, and the room no longer counts what it holds: the next visit takes the rest.
-		Done = Room.IsAttached()
-	EndIf
-	Busy = False
-	Show(Chest)
-	If Done
-		Passage().Disable()
-		If Chest.GetNumItems() > 0
-			Debug.Notification("What the Display Hall held is in the chest at the entrance of the gallery. The hall is closed.")
-		Else
-			Debug.Notification("The Display Hall is empty and closed: the gallery takes its place.")
+; Whoever is inside finds both doors open, whatever brought him there. They only change behind him.
+Function SetWays(Bool abInside)
+	If abInside
+		Passage().Enable()
+		OtherWayOut().Enable()
+	Else
+		OtherWayOut().Disable()
+		If Done
+			Passage().Disable()
 		EndIf
 	EndIf
 EndFunction
 
-Function Show(ObjectReference akChest) Global
-	If akChest.GetNumItems() > 0
-		akChest.Enable()
+Function Tell()
+	If !Done
+		If !Left
+			Debug.Notification("Something in the Display Hall cannot be carried: the hall stays open until I take it myself.")
+		EndIf
+	ElseIf Laid > 0 || Chest.GetNumItems() > 0
+		Debug.Notification("What the Display Hall held is at the entrance of the gallery, in the chest and beside it. The hall closes behind me.")
+	Else
+		Debug.Notification("The Display Hall is empty: it closes behind me, and the gallery takes its place.")
 	EndIf
 EndFunction
 
-Function EmptyChests(Cell akRoom)
-	Int Index = akRoom.GetNumRefs(28)
+Function Carry(Cell akRoom, Int aiVisit)
+	EmptyChests(akRoom, aiVisit)
+	Undress(akRoom, aiVisit)
+	TakeDown(akRoom, aiVisit)
+	Gather(akRoom, aiVisit)
+	SendPeople(akRoom, aiVisit)
+EndFunction
+
+Int Function CountRest(Cell akRoom)
+	Return CountLoose(akRoom) + CountFull(akRoom, 28, False) + CountFull(akRoom, 43, True)
+EndFunction
+
+; Containers, or mannequins, that still hold something.
+Int Function CountFull(Cell akRoom, Int aiKind, Bool abMannequins)
+	Int Count = 0
+	Int Index = akRoom.GetNumRefs(aiKind)
 	While Index > 0
+		Index -= 1
+		ObjectReference Holder = akRoom.GetNthRef(Index, aiKind)
+		If Holder && Holder.GetNumItems() > 0
+			If !abMannequins || Holder as MannequinActivatorSCRIPT
+				Count += 1
+			EndIf
+		EndIf
+	EndWhile
+	Return Count
+EndFunction
+
+Function EmptyChests(Cell akRoom, Int aiVisit)
+	Int Index = akRoom.GetNumRefs(28)
+	While Index > 0 && GoesOn(aiVisit)
 		Index -= 1
 		ObjectReference Box = akRoom.GetNthRef(Index, 28)
 		If Box && Box.GetNumItems() > 0
@@ -85,9 +115,9 @@ Function EmptyChests(Cell akRoom)
 EndFunction
 
 ; What a mannequin remembers would be made anew the next time it dresses.
-Function Undress(Cell akRoom)
+Function Undress(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(43)
-	While Index > 0
+	While Index > 0 && GoesOn(aiVisit)
 		Index -= 1
 		MannequinActivatorSCRIPT Body = akRoom.GetNthRef(Index, 43) as MannequinActivatorSCRIPT
 		If Body
@@ -108,9 +138,9 @@ EndFunction
 
 ; The stands of the castle and of the game destroy what is set on them, and only remember that they show it. Each gives back one of what it stands for.
 ; What hangs on a rack is a thing of its own: Gather picks it up.
-Function TakeDown(Cell akRoom)
+Function TakeDown(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(24)
-	While Index > 0
+	While Index > 0 && GoesOn(aiVisit)
 		Index -= 1
 		TakeFrom(akRoom.GetNthRef(Index, 24))
 	EndWhile
@@ -147,7 +177,17 @@ Function TakeFrom(ObjectReference akStand)
 		Try(akStand, OfPriest.myMask)
 	ElseIf OfKonahrik && OfKonahrik.placed
 		OfKonahrik.placed = False
-		Chest.AddItem(OfKonahrik.ArmorDragonPriestMaskUltraHelmet, 1, True)
+		TakeKonahrik(OfKonahrik.ArmorDragonPriestMaskUltraHelmet)
+	EndIf
+EndFunction
+
+; The unofficial patch keeps the mask in a chest of its own, where the game destroys it. Asked for by number, as that patch does: without it, None.
+Function TakeKonahrik(Form akMask)
+	ObjectReference Kept = Game.GetFormFromFile(0x03B9F3, "unofficial skyrim special edition patch.esp") as ObjectReference
+	If Kept && Kept.GetItemCount(akMask) > 0
+		Kept.RemoveItem(akMask, 1, True, Chest)
+	Else
+		Chest.AddItem(akMask, 1, True)
 	EndIf
 EndFunction
 
@@ -177,21 +217,42 @@ Form Function MaskOf(LA_DBMaskHolderScript akStand)
 	Return akStand.DLC2MKMiraakMask3H
 EndFunction
 
-; A bust does not tell whether it wears its mask. The chest offers it one: a bust that had none takes it, one that had its own hands that over.
+; A bust does not tell whether it wears its mask. The chest offers it one: a bust that had none takes it, one that had its own hands that over. With the
+; unofficial patch, a bust that has no chest of that patch destroys what it should hand over: it says nothing, then takes the mask that is offered again. The
+; chest is put right by the count: one mask more than before if the bust wore one, as many otherwise.
 Function Try(ObjectReference akBust, Form akMask)
 	If !akMask
 		Return
 	EndIf
+	Int Before = Chest.GetItemCount(akMask)
+	Int Wanted = Before
 	Chest.AddItem(akMask, 1, True)
+	Int After = Ask(akBust, akMask)
+	If After > Before + 1
+		Wanted = Before + 1
+	ElseIf After == Before + 1
+		After = Ask(akBust, akMask)
+		If After == Before + 1
+			Unsure += 1 ; it does not answer at all: the hall stays open
+		Else
+			Wanted = Before + 1
+		EndIf
+	EndIf
+	If After <= Before
+		After = Ask(akBust, akMask) ; it wears the one that was offered
+	EndIf
+	If After > Wanted
+		Chest.RemoveItem(akMask, After - Wanted, True)
+	ElseIf After < Wanted
+		Chest.AddItem(akMask, Wanted - After, True)
+	EndIf
+EndFunction
+
+; How many the chest holds once the bust has answered.
+Int Function Ask(ObjectReference akBust, Form akMask)
 	Int Before = Chest.GetItemCount(akMask)
 	akBust.Activate(Chest)
-	Int After = CountOnceChanged(akMask, Before)
-	If After < Before
-		akBust.Activate(Chest)
-		CountOnceChanged(akMask, After)
-	EndIf
-	; The one that was offered never existed. Nobody answered: the chest still holds it.
-	Chest.RemoveItem(akMask, 1, True)
+	Return CountOnceChanged(akMask, Before)
 EndFunction
 
 Int Function CountOnceChanged(Form akItem, Int aiCount)
@@ -201,46 +262,4 @@ Int Function CountOnceChanged(Form akItem, Int aiCount)
 		Utility.Wait(0.1)
 	EndWhile
 	Return Chest.GetItemCount(akItem)
-EndFunction
-
-; What lies on the floor, on a table or on a rack and was not there from the start goes into the chest. Followers left in the room come to a place of the
-; caller. Only what is further than afBeyond from that place: the gallery shares its cell with the floors of the former Collection Hall.
-Function Gather(Cell akRoom, ObjectReference akChest, ObjectReference akPlace, Float afBeyond) Global
-	Collect(akRoom, 41, akChest, akPlace, afBeyond) ; weapons
-	Collect(akRoom, 26, akChest, akPlace, afBeyond) ; armor and jewels
-	Collect(akRoom, 42, akChest, akPlace, afBeyond) ; ammunition
-	Collect(akRoom, 32, akChest, akPlace, afBeyond) ; miscellaneous
-	Collect(akRoom, 27, akChest, akPlace, afBeyond) ; books
-	Collect(akRoom, 46, akChest, akPlace, afBeyond) ; potions and food
-	Collect(akRoom, 30, akChest, akPlace, afBeyond) ; ingredients
-	Collect(akRoom, 52, akChest, akPlace, afBeyond) ; soul gems
-	Collect(akRoom, 45, akChest, akPlace, afBeyond) ; keys
-	Collect(akRoom, 23, akChest, akPlace, afBeyond) ; scrolls
-	Collect(akRoom, 31, akChest, akPlace, afBeyond) ; torches
-	Int Index = akRoom.GetNumRefs(43)
-	While Index > 0
-		Index -= 1
-		Actor Who = akRoom.GetNthRef(Index, 43) as Actor
-		If Who && Who.IsPlayerTeammate() && (afBeyond <= 0.0 || Who.GetDistance(akPlace) > afBeyond)
-			Who.MoveTo(akPlace)
-		EndIf
-	EndWhile
-EndFunction
-
-Function Collect(Cell akRoom, Int aiType, ObjectReference akChest, ObjectReference akPlace, Float afBeyond) Global
-	Int Index = akRoom.GetNumRefs(aiType)
-	While Index > 0
-		Index -= 1
-		ObjectReference Piece = akRoom.GetNthRef(Index, aiType)
-		If Piece && !Piece.IsDisabled() && WasBrought(Piece, akPlace) && (afBeyond <= 0.0 || Piece.GetDistance(akPlace) > afBeyond)
-			akChest.AddItem(Piece, 1, True)
-		EndIf
-	EndWhile
-EndFunction
-
-; False for the scenery: placed by the castle, by this mod, or by a light plugin (FE), which are never told apart. The first two digits of a number say which
-; plugin it comes from. A thing made during the game starts with FF, and one that belongs elsewhere was carried here.
-Bool Function WasBrought(ObjectReference akPiece, ObjectReference akOurs) Global
-	Int Origin = akPiece.GetFormID() / 0x1000000
-	Return Origin != -1 && Origin != akOurs.GetFormID() / 0x1000000 && Origin != Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp").GetFormID() / 0x1000000
 EndFunction

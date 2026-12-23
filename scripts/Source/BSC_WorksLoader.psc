@@ -10,9 +10,6 @@ Event OnPlayerLoadGame()
 		If Themes && Themes.IsBehind()
 			Shells.LeaveRebuiltRooms()
 		EndIf
-		If Themes && Themes.IsOlderThan(5)
-			BSC_HallMove.Reopen()
-		EndIf
 		Shells.Stand()
 	EndIf
 	; A save made behind a black screen gets its picture back.

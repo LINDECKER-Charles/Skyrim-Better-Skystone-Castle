@@ -64,11 +64,6 @@ Bool Function IsBehind()
 	Return Refreshed < Release
 EndFunction
 
-; Whether it comes from before that number of Release.
-Bool Function IsOlderThan(Int aiRelease)
-	Return Refreshed < aiRelease
-EndFunction
-
 Function Update()
 	If !Markers || Markers.GetSize() == 0 || !Themes
 		Return
