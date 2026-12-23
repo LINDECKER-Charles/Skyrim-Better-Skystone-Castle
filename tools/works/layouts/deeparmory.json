@@ -88,7 +88,7 @@
     {"key": "entry:plinth:w:end", "base": "0008CA:Dawnguard.esm", "at": [-256, -2561, -256], "turn": [0, 0, 180]},
     {"key": "entry:plinth:e:end", "base": "0008CA:Dawnguard.esm", "at": [256, -2561, -256], "turn": [0, 0, 270]},
     {"key": "stair:0", "base": "0028A8:Dawnguard.esm", "at": [0, -1691, -244], "turn": [0, 0, 180]},
-    {"key": "stair:1", "base": "0028A8:Dawnguard.esm", "at": [0, -1431, -488], "turn": [0, 0, 180]},
+    {"key": "stair:1", "base": "0028A8:Dawnguard.esm", "at": [0, -1443, -488], "turn": [0, 0, 180], "scale": 1.02},
     {"key": "stair:back", "base": "0008CB:Dawnguard.esm", "at": [0, -1580.0, -50], "scale": 0.75},
     {"key": "stair:side:w", "base": "0008CB:Dawnguard.esm", "at": [-23.8, -1689, -234], "turn": [0, 0, 90], "scale": 0.51},
     {"key": "stair:side:e", "base": "0008CB:Dawnguard.esm", "at": [23.8, -1689, -234], "turn": [0, 0, 270], "scale": 0.51},
