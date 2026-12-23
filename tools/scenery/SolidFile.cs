@@ -43,8 +43,14 @@ static class SolidFile
     static void Write(string file, SortedDictionary<string, int[]> models) =>
         File.WriteAllText(file, models.Count == 0 ? "{}\n" : "{\n" + string.Join(",\n", models.Select(m => $"  {JsonSerializer.Serialize(m.Key)}: {(m.Value == null ? "null" : $"[{string.Join(", ", m.Value)}]")}")) + "\n}\n");
 
-    /// <summary>The bounds of a collision, or those of each foot of an arch, one after the other.</summary>
-    public static int[] FeetOf(IReadOnlyList<Vector3> collision) => collision.Count == 0 ? null : [.. Solid.Feet(collision).SelectMany(f => BoundsOf([f.Low, f.High]))];
+    /// <summary>The bounds of a collision, or those of each foot of an arch, one after the other. Last, when there is one, what hangs over the way beside
+    /// them: it starts higher than they do.</summary>
+    public static int[] FeetOf(IReadOnlyList<Vector3> collision)
+    {
+        if (collision.Count == 0) return null;
+        var feet = Solid.Feet(collision);
+        return [.. feet.Concat(Solid.Overhead(collision, feet) is { } above ? [above] : []).SelectMany(f => BoundsOf([f.Low, f.High]))];
+    }
 
     /// Rounded outwards. Null without a corner.
     static int[] BoundsOf(IReadOnlyList<Vector3> corners)

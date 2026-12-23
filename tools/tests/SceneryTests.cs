@@ -8,7 +8,7 @@ public partial class SceneryTests
 {
     /// <summary>People walk under an arch, and not under a table: too low.</summary>
     [Theory]
-    [InlineData(300, new[] { -120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300 })]
+    [InlineData(300, new[] { -120, -10, 0, -80, 10, 300, 80, -10, 0, 120, 10, 300, -79, -10, 260, 79, 10, 300 })]
     [InlineData(100, new[] { -120, -10, 0, 120, 10, 100 })]
     public void The_feet_of_an_arch_are_measured_apart(float height, int[] expected)
     {
@@ -25,7 +25,15 @@ public partial class SceneryTests
     public void The_floor_and_the_vault_that_come_with_a_wall_take_no_room()
     {
         var corners = Solid.Box(new(-100, 0, -2), new(100, 150, 0)).Concat(Solid.Box(new(-100, 140, 0), new(100, 150, 300))).Concat(Solid.Box(new(-100, 20, 300), new(100, 150, 400))).ToList();
-        Assert.Equal([-100, 140, -2, 100, 150, 400], SolidFile.FeetOf(corners));
+        Assert.Equal([-100, 140, -2, 100, 150, 400, -100, 20, 300, 100, 139, 400], SolidFile.FeetOf(corners));
+    }
+
+    /// <summary>The collision of some blocks of the game is a front and a back, without ends: nobody passes between them.</summary>
+    [Fact]
+    public void Two_faces_of_a_block_are_no_feet()
+    {
+        var corners = Solid.Box(new(-128, -52, 0), new(129, -50, 200)).Concat(Solid.Box(new(-128, 50, 0), new(129, 52, 200))).ToList();
+        Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
     }
 
     const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif";

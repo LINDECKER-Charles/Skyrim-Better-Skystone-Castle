@@ -21,8 +21,8 @@ sealed class Ways
     /// How far a piece may reach over the edge of the walkable floor: in a fire pit that people already walk around, a box would only widen the pit.
     const float Brush = 5;
 
-    /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang.
-    const float Headroom = 250;
+    /// The height over the floor from which <c>tools/navmesh</c> lets a piece hang, and the top of an arch.
+    const float Headroom = 250, Arch = 150;
 
     readonly ILinkCache masters;
     readonly Func<FormKey, IMajorRecordGetter> baseOf;
@@ -66,7 +66,22 @@ sealed class Ways
     {
         var floor = FloorOf(standing.Floor);
         if (floor.Count == 0 || baseOf(standing.Piece.Base.FormKey) is not { } record) return 0;
-        return solids.Value.Of(record).Select((part, i) => Cut(standing, floor, part.Low, part.High, "way:" + standing.Name + (i == 0 ? "" : $":{i + 1}"))).Count(laid => laid);
+        var parts = solids.Value.Of(record);
+        if (parts.Count == 0) return 0;
+        var feet = parts.Where(p => p.Low.Z <= parts[0].Low.Z).ToList();
+        // Leaning, no foot stands under what it holds: one box, over the whole of it.
+        if (standing.Piece.Placement.Rotation is { X: not 0 } or { Y: not 0 }) feet = [Around(parts.SelectMany(p => new[] { p.Low, p.High }).ToList())];
+        else feet.AddRange(parts.Except(feet).Where(p => IsLow(standing.Piece, floor, p, feet[0].Low.Z, feet.Count > 1 ? Arch : Headroom)).Select(p => (p.Low with { Z = feet[0].Low.Z }, p.High)).ToList());
+        return feet.Select((part, i) => Cut(standing, floor, part.Low, part.High, "way:" + standing.Name + (i == 0 ? "" : $":{i + 1}"))).Count(laid => laid);
+    }
+
+    /// <summary>Whether a part that hangs over the way leaves less than some headroom: people walk around what is under it too.</summary>
+    /// <param name="foot">Height of the foot of the piece, in its own axes.</param>
+    static bool IsLow(PlacedObject piece, IReadOnlyList<P3Float[]> floor, (P3Float Low, P3Float High) part, float foot, float headroom)
+    {
+        var (at, scale) = (piece.Placement.Position, piece.Scale ?? 1);
+        var under = Meeting(floor, at, piece.Placement.Rotation, (part.Low with { Z = foot }) * scale, part.High * scale).ToList();
+        return under.Count > 0 && at.Z + part.Low.Z * scale < under.Max(t => t.Max(p => p.Z)) + headroom;
     }
 
     /// <param name="low">With <paramref name="high"/>, the corners of the piece or of one foot of it, in its own axes.</param>
