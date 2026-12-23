@@ -18,6 +18,10 @@ Int Listed = -1
 Bool[] Found
 Int Handled = 0
 
+; What CountHolds answers, and the size of AbsorbedShards that it was worked out from.
+Int[] Sums
+Int SumsOf
+
 ; What the crystals must show. A pass reads it as it goes, so two passes that cross set the same state.
 Bool Previewing = False
 ; A pass stops as soon as a newer one starts: the newest covers every crystal.
@@ -107,6 +111,57 @@ Function Mark(Bool[] akFound, Form akShard)
 	If Index >= 0 && Index < Count
 		akFound[Index] = True
 	EndIf
+EndFunction
+
+; BSC_SKY_MapStand. The patch must be there.
+BSC_SkyshardMap Function Get() Global
+	Return Game.GetFormFromFile(0x000EC8, PatchName()) as BSC_SkyshardMap
+EndFunction
+
+; For the menu: the Skyshards found, then all of them, for the whole map first, then for each hold in the order of Zones. Read from the list of Skyshards itself, since
+; Found waits for the player to come near the map. Read again only when that list has grown.
+Int[] Function CountHolds()
+	If !Sums || SumsOf != AbsorbedShards.GetSize()
+		ReadHolds()
+	EndIf
+	Return Sums
+EndFunction
+
+Function ReadHolds()
+	Int[] Read = new Int[32]
+	Form[] All = Shards.ToArray()
+	Form[] Holds = Zones().ToArray()
+	Form[] Mine
+	Int Absorbed = AbsorbedShards.GetSize()
+	If Absorbed > 0
+		Mine = AbsorbedShards.ToArray()
+	EndIf
+	Int Index = Holds.Length
+	While Index > 0
+		BSC_SkyZone Zone = Holds[Index - 1] as BSC_SkyZone
+		If Zone
+			Read[2 * Index] = CountFound(Zone.Members, All, Mine)
+			Read[2 * Index + 1] = Zone.Members.Length
+			Read[0] = Read[0] + Read[2 * Index]
+			Read[1] = Read[1] + Read[2 * Index + 1]
+		EndIf
+		Index -= 1
+	EndWhile
+	Sums = Read
+	SumsOf = Absorbed
+EndFunction
+
+Int Function CountFound(Int[] aiMembers, Form[] akAll, Form[] akMine)
+	If !akMine
+		Return 0
+	EndIf
+	Int Part = 0
+	Int Index = aiMembers.Length
+	While Index > 0
+		Index -= 1
+		Part += (akMine.Find(akAll[aiMembers[Index]]) >= 0) as Int
+	EndWhile
+	Return Part
 EndFunction
 
 String Function PatchName() Global

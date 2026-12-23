@@ -787,7 +787,7 @@ public sealed class ObservatoryRescueTests
     public void The_works_look_for_the_player_first()
     {
         string works = Source("BSC_Works");
-        Assert.Matches(new Regex(@"Event OnUpdate\(\)\s+BSC_Hall\.LeaveObservatory\(\)\s+(;[^\n]*\s+)*BSC_Hall\.BringPlayerBack\(\)\s+If Everything\s+AwaitAdditions\(\)\s+EndIf\s+Apply\(\)"), works);
+        Assert.Matches(new Regex(@"Event OnUpdate\(\)\s+BSC_Hall\.LeaveObservatory\(\)\s+(;[^\n]*\s+)*BSC_Hall\.BringPlayerBack\(\)\s+Bool Whole = Everything\s+If Whole\s+AwaitAdditions\(\)\s+EndIf\s+Apply\(\)"), works);
         Assert.Matches(new Regex(@"Event OnInit\(\)[^E]+Everything = True\s+RegisterForSingleUpdate\("), works);
         Assert.Matches(new Regex(@"Function Loaded\(\)(?:(?!EndFunction)[\s\S])+RegisterForSingleUpdate\("), works);
     }

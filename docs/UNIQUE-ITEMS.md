@@ -13,7 +13,7 @@ Not tested in game yet.
 - **Register** of each part: place every piece I carry, take everything back, show the missing pieces, and how many are there. *Place every piece* leaves what is worn,
   marked as a favorite or needed by a quest.
 - **Suits** stand whole. Each piece can be placed by itself, and pointed at by itself; the foot of the suit places or takes back all of them.
-- **Total**: Mod Configuration, *Castle Progress*. *Fill the Deep Armory*, under *Developer*, previews every place and gives nothing.
+- **Total**: Mod Configuration, *Overview*, and by part on the page *Collections*.
 
 ## What counts
 

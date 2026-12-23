@@ -25,6 +25,50 @@ Bool Asked      ; the player waits for the next pass: it says how far it is
 ; Number of times a game was loaded: what a script remembers of the state of a room only holds within one of them.
 Int Property Session = 0 Auto Hidden
 
+; What the patches of the other mods add, as BSC_Tally.FindPatches answers: looked for once each time a game is loaded, since asking for a plugin takes a frame.
+Form[] Patches
+Int PatchesSession
+
+; Goes up each time a purchase is written, so that a count of them only starts again after one.
+Int Property Purchased Auto Hidden
+; What CountPurchases answers, and Purchased at that time.
+Int[] Bought
+Int BoughtAt
+
+; None while they have not been looked for since the game was loaded.
+Form[] Function KnownPatches()
+	If PatchesSession != Session
+		Return None
+	EndIf
+	Return Patches
+EndFunction
+
+Function KeepPatches(Form[] akPatches)
+	Patches = akPatches
+	PatchesSession = Session
+	Bought = None ; a new version may have more to sell
+EndFunction
+
+; What the player owns, then what there is: the sections, the merchants, then the people for hire.
+Int[] Function CountPurchases()
+	Int Now = Purchased
+	If Bought && BoughtAt == Now
+		Return Bought
+	EndIf
+	Int[] Sums = new Int[6]
+	BSC_Tally.JoinOwned(Sums, 0, Sections, None)
+	BSC_Tally.JoinListed(Sums, 0, BSC_Additions.LaterPurchases())
+	BSC_Tally.JoinOwned(Sums, 2, Merchants, None)
+	BSC_Tally.JoinOwned(Sums, 4, Household.Staff, None)
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		BSC_Tally.JoinOwned(Sums, 4, Service.Staff, Household.Staff)
+	EndIf
+	Bought = Sums
+	BoughtAt = Now
+	Return Sums
+EndFunction
+
 ; References of a plugin that has just been added to a save may not have their scripts yet: the first pass waits.
 Event OnInit()
 	Everything = True
@@ -36,10 +80,25 @@ Event OnUpdate()
 	BSC_Hall.LeaveObservatory()
 	; The chests of the hall do it as they load, but a save made inside may not say that they do.
 	BSC_Hall.BringPlayerBack()
-	If Everything
+	Bool Whole = Everything
+	If Whole
 		AwaitAdditions()
 	EndIf
 	Apply()
+	If Whole
+		BSC_Tally.ReadAll() ; last: only the menu waits for it
+	Else
+		BSC_Tally.CountOwned()
+	EndIf
+EndEvent
+
+; After a purchase, so that the menu finds the counts ready. In game time: OnUpdate belongs to the passes.
+Function CountSoon()
+	RegisterForSingleUpdateGameTime(0.005) ; about a second
+EndFunction
+
+Event OnUpdateGameTime()
+	BSC_Tally.CountOwned()
 EndEvent
 
 ; What a new version adds may get its script a moment after the load. A purchase without one is left out of the pass, and its door would stay open until the

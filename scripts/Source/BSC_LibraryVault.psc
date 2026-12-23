@@ -14,6 +14,10 @@ Int Property HeldCount Auto Hidden
 Int Property TotalCount Auto Hidden
 Int[] Property HeldIn Auto Hidden
 {Titles held in each section of this chest. None until the lists were read once.}
+Int[] Property TotalIn Auto Hidden
+{Titles that count in each section of this chest. None until this version has read the lists.}
+Bool Property Reading Auto Hidden
+{True while HeldIn starts again from nothing.}
 
 ; What Offer answers.
 Int Property Missing = 0 AutoReadOnly Hidden
@@ -83,7 +87,7 @@ EndEvent
 
 Function Learn()
 	Int Now = BSC_Library.Session()
-	If Known && HeldIn && KnownSession == Now
+	If Known && HeldIn && TotalIn && KnownSession == Now
 		Return
 	EndIf
 	Form[] All = Titles.ToArray()
@@ -101,6 +105,7 @@ Function Learn()
 	Int[] NewSections = Utility.CreateIntArray(Size)
 	Bool[] NewCounted = Utility.CreateBoolArray(Size)
 	Int[] NewTold = Utility.CreateIntArray(Size)
+	Int[] NewTotals = Utility.CreateIntArray(Starts.Length)
 	Int Total = 0
 	Int Title = -1
 	Int Section = -1
@@ -114,13 +119,17 @@ Function Learn()
 			EndIf
 			NewSections[Title] = Section
 			NewCounted[Title] = Left.Find(All[Index]) < 0
-			Total += NewCounted[Title] as Int
+			If NewCounted[Title]
+				Total += 1
+				NewTotals[Section] = NewTotals[Section] + 1
+			EndIf
 		EndIf
 		NewNumbers[Index] = Title
 		Index += 1
 	EndWhile
 	NewHeads[Size] = All.Length
 
+	Reading = True
 	Numbers = NewNumbers
 	Heads = NewHeads
 	Sections = NewSections
@@ -128,10 +137,12 @@ Function Learn()
 	Told = NewTold
 	Held = Utility.CreateBoolArray(Size)
 	HeldIn = Utility.CreateIntArray(Section + 1)
+	TotalIn = NewTotals
 	TotalCount = Total
 	Known = All
 	KnownSession = Now
 	Read()
+	Reading = False
 EndFunction
 
 ; Which titles the chest really holds, in one call.

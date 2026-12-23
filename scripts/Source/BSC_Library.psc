@@ -482,6 +482,49 @@ Int[] Function CountSections()
 	Return Held
 EndFunction
 
+; The shelves as they last counted, for a page that waits for nothing: the titles held, then all of them, for the whole library first. With abEach, the same follows for
+; each section, in the order of the shelves. None until every chest has counted.
+Int[] Function KnownSections(Bool abEach)
+	Int[] Sums = new Int[64]
+	Form[] All = Vaults().ToArray()
+	Int Next = 2
+	Int Index = 0
+	While Index < All.Length
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
+		If !Vault || !Vault.HeldIn || !Vault.TotalIn || Vault.Reading
+			Return None
+		EndIf
+		Sums[0] = Sums[0] + Vault.HeldCount
+		Sums[1] = Sums[1] + Vault.TotalCount
+		If abEach
+			Int[] Here = Vault.HeldIn
+			Int[] Most = Vault.TotalIn
+			Int Section = 0
+			While Section < Here.Length
+				Sums[Next] = Here[Section]
+				Sums[Next + 1] = Most[Section]
+				Next += 2
+				Section += 1
+			EndWhile
+		EndIf
+		Index += 1
+	EndWhile
+	Return Sums
+EndFunction
+
+; Asked after each load, away from any page: only what has never counted, or not since this version.
+Function ReadShelves()
+	Form[] All = Vaults().ToArray()
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
+		If Vault && (!Vault.HeldIn || !Vault.TotalIn)
+			Vault.Learn()
+		EndIf
+	EndWhile
+EndFunction
+
 Int Function CountPapers()
 	LearnRoutes()
 	ReadCabinets()

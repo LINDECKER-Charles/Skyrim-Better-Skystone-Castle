@@ -389,6 +389,7 @@ sealed class MiniCastle
         Works.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Works", Scripts.Of("Sections", new[] { Section.FormKey, Vips.Section.FormKey }.Concat(Gardens.Sections.Select(s => s.FormKey))),
             Scripts.Of("Household", Household.Quest.FormKey), Scripts.Of("Vips", Vips.Quest.FormKey), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
+        ConfigMenuWriter.Write(Builder);
     }
 
     PlacedObject PlaceNew(string name, string title, bool persistent) =>
