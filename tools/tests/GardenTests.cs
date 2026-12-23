@@ -99,6 +99,16 @@ public class GardenTests
         Finds("0 bags for what is planted");
     }
 
+    /// The beds look for the bag by its number: another one, or something that does not open, takes nothing.
+    [Fact]
+    public void A_bag_that_the_beds_do_not_find()
+    {
+        Gardens.Store.VirtualMachineAdapter.Scripts.Add(Gardens.Bag.VirtualMachineAdapter.Scripts[0]);
+        Gardens.Bag.VirtualMachineAdapter = null;
+        Finds("is not where the beds look for the bag");
+        Finds("is no container: nothing can be planted");
+    }
+
     [Fact]
     public void A_bed_whose_menu_lacks_a_button()
     {
