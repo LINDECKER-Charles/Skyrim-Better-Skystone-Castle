@@ -304,11 +304,11 @@
       ],
       "sample": [
         {"key": "dwechandelier", "base": "0E769A:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "dwefloorlantern", "base": "0E72C8:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "ruinspot", "base": "0B1B74:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "dweclutterincensebrnr", "base": "08D5FB:Skyrim.esm", "at": [400, 0, 0]},
-        {"key": "ruinspot5", "base": "0B1B72:Skyrim.esm", "at": [500, 0, 0]}
+        {"key": "dwecivwarwallendpost", "base": "08CC94:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "dwefloorlantern", "base": "0E72C8:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "ruinspot", "base": "0B1B74:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "dweclutterincensebrnr", "base": "08D5FB:Skyrim.esm", "at": [500, 0, 0]}
       ],
       "hides": ["257F8B:SkystoneCastle.esp", "4F6491:SkystoneCastle.esp", "257F8D:SkystoneCastle.esp", "4F6497:SkystoneCastle.esp", "AC4D3B:SkystoneCastle.esp", "AC4D50:SkystoneCastle.esp", "64F6F9:SkystoneCastle.esp", "66DE2F:SkystoneCastle.esp", "687449:SkystoneCastle.esp", "66DE25:SkystoneCastle.esp", "53D622:SkystoneCastle.esp", "53D623:SkystoneCastle.esp", "53D62D:SkystoneCastle.esp", "5DAC91:SkystoneCastle.esp", "5DAC92:SkystoneCastle.esp", "365F2A:SkystoneCastle.esp", "365F2B:SkystoneCastle.esp", "5899F9:SkystoneCastle.esp", "523DC2:SkystoneCastle.esp", "523DCA:SkystoneCastle.esp", "523DC9:SkystoneCastle.esp", "523E37:SkystoneCastle.esp", "5DAC99:SkystoneCastle.esp", "1B9A2D:SkystoneCastle.esp", "1B9A86:SkystoneCastle.esp", "1B9A8C:SkystoneCastle.esp", "87859E:SkystoneCastle.esp", "8FC2C4:SkystoneCastle.esp", "8FC2C5:SkystoneCastle.esp", "878598:SkystoneCastle.esp", "87859A:SkystoneCastle.esp", "88CA98:SkystoneCastle.esp", "878599:SkystoneCastle.esp", "010097:BetterSkystoneCastle.esp", "010098:BetterSkystoneCastle.esp", "010028:BetterSkystoneCastle.esp", "01004F:BetterSkystoneCastle.esp", "0100B5:BetterSkystoneCastle.esp", "0100CF:BetterSkystoneCastle.esp", "0100FF:BetterSkystoneCastle.esp", "010146:BetterSkystoneCastle.esp", "010148:BetterSkystoneCastle.esp", "01014A:BetterSkystoneCastle.esp", "01014C:BetterSkystoneCastle.esp", "01002C:BetterSkystoneCastle.esp", "01002E:BetterSkystoneCastle.esp", "010053:BetterSkystoneCastle.esp", "010055:BetterSkystoneCastle.esp", "01009C:BetterSkystoneCastle.esp", "01009E:BetterSkystoneCastle.esp", "0100B7:BetterSkystoneCastle.esp", "0100B9:BetterSkystoneCastle.esp", "0100D1:BetterSkystoneCastle.esp", "0100D3:BetterSkystoneCastle.esp", "010103:BetterSkystoneCastle.esp", "010105:BetterSkystoneCastle.esp", "01023E:BetterSkystoneCastle.esp", "01023F:BetterSkystoneCastle.esp", "010230:BetterSkystoneCastle.esp", "01029D:BetterSkystoneCastle.esp", "02103E:BetterSkystoneCastle.esp", "021040:BetterSkystoneCastle.esp", "021042:BetterSkystoneCastle.esp", "021044:BetterSkystoneCastle.esp", "021046:BetterSkystoneCastle.esp", "021048:BetterSkystoneCastle.esp", "02104A:BetterSkystoneCastle.esp", "020F23:BetterSkystoneCastle.esp", "020F31:BetterSkystoneCastle.esp", "020F47:BetterSkystoneCastle.esp", "020F55:BetterSkystoneCastle.esp", "020F6B:BetterSkystoneCastle.esp", "020F79:BetterSkystoneCastle.esp", "020F8F:BetterSkystoneCastle.esp", "020F9D:BetterSkystoneCastle.esp", "02103F:BetterSkystoneCastle.esp", "021041:BetterSkystoneCastle.esp", "021043:BetterSkystoneCastle.esp", "021045:BetterSkystoneCastle.esp", "021047:BetterSkystoneCastle.esp", "021049:BetterSkystoneCastle.esp", "02104B:BetterSkystoneCastle.esp"]
     },
@@ -409,7 +409,7 @@
         {"key": "dorm1", "base": "01ED8C:Skyrim.esm", "at": [1250.0, 7460.11, -8.72], "turn": [0.0, 0.0, 90.0], "scale": 1.05, "cell": "00SkystoneUnderkeep"},
         {"key": "dorm2", "base": "01EDD3:Skyrim.esm", "at": [1520.0, 7462.89, -8.72], "turn": [0.0, 0.0, 90.0], "scale": 1.05, "cell": "00SkystoneUnderkeep"},
         {"key": "louHearth", "base": "0954A4:Skyrim.esm", "at": [1650.0, 9470.0, -9.5], "turn": [0.0, 0.0, 0.0], "scale": 1.15, "cell": "00SkystoneUnderkeep"},
-        {"key": "lou0", "base": "01ED8C:Skyrim.esm", "at": [760.0, 9219.39, -8.7], "turn": [0.0, 0.0, 90.0], "scale": 1, "cell": "00SkystoneUnderkeep"},
+        {"key": "lou0", "base": "01ED8C:Skyrim.esm", "at": [760.0, 9178.39, -8.7], "turn": [0.0, 0.0, 90.0], "scale": 1, "cell": "00SkystoneUnderkeep"},
         {"key": "lou1", "base": "01EDD3:Skyrim.esm", "at": [927.96, 9010.0, -8.7], "turn": [0.0, 0.0, 0.0], "scale": 1, "cell": "00SkystoneUnderkeep"},
         {"key": "tem0", "base": "01EDD3:Skyrim.esm", "at": [-1140.0, 8343.3, -376.98], "turn": [0.0, 0.0, 90.0], "scale": 1.25, "cell": "00SkystoneUnderkeep"},
         {"key": "tem1", "base": "01ED8C:Skyrim.esm", "at": [-810.0, 8339.99, -376.98], "turn": [0.0, 0.0, 90.0], "scale": 1.25, "cell": "00SkystoneUnderkeep"},
@@ -698,8 +698,8 @@
       ],
       "sample": [
         {"key": "dwepipegearassembly", "base": "08E815:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "dwepipeend", "base": "05FBCA:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "spherecenturi", "base": "0EC19B:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "spherecenturi", "base": "0EC19B:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "staticspidercenturi", "base": "07E00B:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
         {"key": "dweichorbarrel", "base": "0ACE9E:Skyrim.esm", "at": [400, 0, 0]}
       ]
@@ -1286,12 +1286,12 @@
         {"key": "poolBowl", "base": "068796:Skyrim.esm", "at": [0.0, -2960.0, -184.18], "turn": [0.0, 0.0, 0.0], "scale": 1.15, "cell": "00SkystoneDining"}
       ],
       "sample": [
-        {"key": "dwermlgcolumn", "base": "051544:Skyrim.esm", "at": [0, 0, 0]},
-        {"key": "wallmountedelkmale", "base": "03F94E:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [200, 0, 0]},
-        {"key": "ruinspot", "base": "0B1B73:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "dlc2dwestatuebustcenturi", "base": "0264FD:Dragonborn.esm", "at": [400, 0, 0]},
-        {"key": "ruinspot5", "base": "0B1B71:Skyrim.esm", "at": [500, 0, 0]}
+        {"key": "dwewall", "base": "05CDEF:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "dwermlgcolumn", "base": "051544:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "wallmountedelkmale", "base": "03F94E:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "ruinspot", "base": "0B1B73:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "dlc2dwestatuebustcenturi", "base": "0264FD:Dragonborn.esm", "at": [500, 0, 0]}
       ]
     },
     {
@@ -1488,7 +1488,9 @@
         {"key": "tableS10", "base": "0B1B75:Skyrim.esm", "at": [1633.0, 7920.0, 37.49], "turn": [0.0, 0.0, 0.0], "scale": 1.2, "cell": "00SkystoneUnderkeep"},
         {"key": "tableS11", "base": "08D5FB:Skyrim.esm", "at": [1687.0, 7920.0, 37.94], "turn": [0.0, 0.0, 30.0], "scale": 0.6, "cell": "00SkystoneUnderkeep"},
         {"key": "tableS12", "base": "0ACE9E:Skyrim.esm", "at": [1735.0, 7919.97, 37.5], "turn": [0.0, 0.0, 60.0], "scale": 0.45, "cell": "00SkystoneUnderkeep"},
-        {"key": "dormCornerFoot", "base": "058602:Skyrim.esm", "at": [806.0, 7366.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"},
+        {"key": "dormCornerFoot", "base": "058602:Skyrim.esm", "at": [804.0, 7355.0, -30.0], "turn": [0.0, 0.0, 0.0], "scale": 0.6, "cell": "00SkystoneUnderkeep"},
+        {"key": "dormCorner", "base": "0BAD24:Skyrim.esm", "at": [801.0, 7347.0, 84.18], "turn": [0.0, 0.0, 90.0], "scale": 0.92, "cell": "00SkystoneUnderkeep"},
+        {"key": "dormCornerTop", "base": "0BAD24:Skyrim.esm", "at": [803.0, 7352.0, 145.09], "turn": [0.0, 0.0, 90.0], "scale": 0.86, "cell": "00SkystoneUnderkeep"},
         {"key": "dormPost0Foot", "base": "058602:Skyrim.esm", "at": [554.0, 7596.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"},
         {"key": "dormPost1Foot", "base": "058602:Skyrim.esm", "at": [554.0, 7390.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"},
         {"key": "dormPier0", "base": "05CDF3:Skyrim.esm", "at": [1044.0, 7813.0, -10.0], "turn": [0.0, 0.0, 0.0], "scale": 0.226, "cell": "00SkystoneUnderkeep"},
@@ -1507,8 +1509,7 @@
         {"key": "louPillar2", "base": "05CDF3:Skyrim.esm", "at": [1052.0, 9558.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.43, "cell": "00SkystoneUnderkeep"},
         {"key": "louPost0Foot", "base": "058602:Skyrim.esm", "at": [554.0, 9120.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"},
         {"key": "louPost1Foot", "base": "058602:Skyrim.esm", "at": [554.0, 9326.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.36, "cell": "00SkystoneUnderkeep"},
-        {"key": "louPost2Foot", "base": "058602:Skyrim.esm", "at": [802.0, 9331.0, -11.0], "turn": [0.0, 0.0, 0.0], "scale": 0.46, "cell": "00SkystoneUnderkeep"},
-        {"key": "louPost2Head", "base": "058602:Skyrim.esm", "at": [802.0, 9331.0, 214.0], "turn": [180.0, 0.0, 0.0], "scale": 0.46, "cell": "00SkystoneUnderkeep"}
+        {"key": "louCorner", "base": "0BAD24:Skyrim.esm", "at": [801.0, 9337.0, 109.91], "turn": [0.0, 0.0, 0.0], "scale": 1.17, "cell": "00SkystoneUnderkeep"}
       ],
       "sample": [
         {"key": "dwewallcap", "base": "05CDF3:Skyrim.esm", "at": [0, 0, 0]},
@@ -1784,10 +1785,10 @@
       "sample": [
         {"key": "dwefloorlantern", "base": "0E72C8:Skyrim.esm", "at": [0, 0, 0]},
         {"key": "dweclutterpedestal", "base": "068762:Skyrim.esm", "at": [100, 0, 0]},
-        {"key": "dwefurniturebench", "base": "028395:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "mrkblockstatuea", "base": "0BAD21:Skyrim.esm", "at": [200, 0, 0]},
         {"key": "ruinspot", "base": "0B1B71:Skyrim.esm", "at": [300, 0, 0]},
-        {"key": "ruinspot4", "base": "0B1B75:Skyrim.esm", "at": [400, 0, 0]},
-        {"key": "mrkblockstatuea", "base": "0BAD21:Skyrim.esm", "at": [500, 0, 0]}
+        {"key": "ruinspot4", "base": "0B1B73:Skyrim.esm", "at": [400, 0, 0]},
+        {"key": "ruinspot5", "base": "0B1B75:Skyrim.esm", "at": [500, 0, 0]}
       ]
     }
   ]
