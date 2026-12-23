@@ -75,7 +75,6 @@
   "bsc\\imperial\\waterarch.nif": [-166, -166, 0, 166, 0, 46],
   "bsc\\imperial\\windowtall.nif": null,
   "clutter\\blackreach\\blackreachcrystall04.nif": [-134, -132, -47, 88, 155, 374],
-  "clutter\\blackreach\\blackreachcrystall05.nif": [-126, -191, -89, 126, 170, 188],
   "clutter\\blackreach\\blackreachcrystalm01.nif": [-131, -76, -19, 115, 94, 112],
   "clutter\\blackreach\\blackreachgiantmushanim04.nif": [-112, -220, 4, 185, 71, 548],
   "clutter\\blackreach\\blackreachgiantmushroom02.nif": [-138, -137, 0, 138, 145, 543],
@@ -152,9 +151,6 @@
   "dungeons\\dwemer\\pipes\\dwepipe3way01.nif": [-87, -63, -63, 87, 63, 192],
   "dungeons\\dwemer\\pipes\\dwepipeboiler02.nif": [-95, -95, 0, 95, 95, 384],
   "dungeons\\dwemer\\pipes\\dwepipeend01.nif": [-12, -68, -68, 17, 69, 69],
-  "dungeons\\dwemer\\pipes\\dwepipegearassemblyccw01.nif": [-81, -59, -16, 81, 59, 72],
-  "dungeons\\dwemer\\pipes\\dwepipegearassemblycw01.nif": [-81, -59, -16, 81, 59, 72],
-  "dungeons\\dwemer\\platforms\\dweplatmid01.nif": [-128, -128, 64, 129, 128, 64],
   "dungeons\\nordic\\clutter\\norhosmuralbear01.nif": [0, -163, -2, 26, 162, 186],
   "dungeons\\nordic\\clutter\\norhosmuraldragon01.nif": [0, -163, -2, 26, 162, 186],
   "dungeons\\nordic\\clutter\\norhosmuralhawk01.nif": [0, -163, -2, 26, 162, 186],
@@ -176,5 +172,8 @@
   "effects\\moteeffect01.nif": [-16, -16, -16, 16, 16, 16],
   "landscape\\plants\\blackreachfern02.nif": null,
   "landscape\\trees\\wrtempletreesapling01.nif": [-267, -246, -25, 235, 239, 487],
+  "lazz\\darkfox127 resources\\rugs\\k13ran64\\la_rugblueendl.nif": [-121, 0, 0, 121, 150, 2],
+  "lazz\\darkfox127 resources\\rugs\\k13ran64\\la_rugblueendr.nif": [-130, -150, 0, 121, 0, 2],
+  "lazz\\darkfox127 resources\\rugs\\k13ran64\\la_rugbluemid.nif": [-120, -128, 0, 120, 128, 2],
   "lazz\\planters\\planterglazedferns2.nif": [-24, -24, 0, 24, 24, 50]
 }
