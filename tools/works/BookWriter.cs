@@ -13,7 +13,7 @@ namespace CastleWorks;
 sealed class BookWriter
 {
     /// <summary>Scripts look all of these up by number.</summary>
-    public const uint QuestId = 0x0F0070, VaultsId = 0x0F0071, PreviewId = 0x0F0072, RoutesId = 0x0F0073, SpareId = 0x0F0074, GuardsId = 0x0F0075, DropId = 0x0F0076;
+    public const uint QuestId = 0x0F0070, VaultsId = 0x0F0071, PreviewId = 0x0F0072, RoutesId = 0x0F0073, SpareId = 0x0F0074, GuardsId = 0x0F0075, DropId = 0x0F0076, CountedId = 0x0F0077;
 
     /// <summary>The register tells so many sections on each of its two pages.</summary>
     public const int FirstPage = 8, SecondPage = 5;
@@ -21,8 +21,10 @@ sealed class BookWriter
     /// <summary>What <c>BSC_Library</c> keeps room for.</summary>
     const int MostPlaces = 32;
 
-    /// <summary>Container of the crafting wing, made by hand.</summary>
-    const string Workshop = "BSC_BinBooks", Register = "BSC_CollectionRegister";
+    /// <summary>Containers of the crafting wing, made by hand: what the library empties, and those of which it only takes what it misses.</summary>
+    static readonly string[] Workshop = ["BSC_BinBooks", "BSC_BinRecipes"], WorkshopTomes = [.. new[] { "Alteration", "Conjuration", "Destruction", "Illusion", "Restoration", "Other" }.Select(s => "BSC_BinTomes" + s)];
+
+    const string Register = "BSC_CollectionRegister";
 
     /// <param name="Key">Unique in the room: it gives the FormID.</param>
     /// <param name="Kind">drop, spare, archive, register or vault.</param>
@@ -34,6 +36,7 @@ sealed class BookWriter
     readonly P3Float origin;
     readonly StandModels models;
     readonly Books.Catalogue books;
+    readonly Dictionary<string, FormKey> keepsakes = new();
 
     BookWriter(PluginBuilder plugin, Cell cell, P3Float origin, Books.Catalogue books, StandModels models) =>
         (this.plugin, this.cell, this.origin, this.books, this.models) = (plugin, cell, origin, books, models);
@@ -52,17 +55,19 @@ sealed class BookWriter
     {
         if (books.Sections.Length != FirstPage + SecondPage || books.Vaults.Length + books.Archives.Length > MostPlaces)
             throw new InvalidOperationException($"the register and its script tell {FirstPage + SecondPage} sections and {MostPlaces} containers: change them with the catalogue");
-        var placed = BookPacker.Fill(shelves, books.Items.Select(VolumeOf).ToList()).ToDictionary(p => p.Volume.Book.Key);
+        var filled = BookPacker.Fill(shelves, books.Items.Select(VolumeOf).ToList(), (books.Keepsakes ?? []).Select(k => KeepsakeOf(k.Key, k.Value)).ToList(), (books.Free ?? []).ToHashSet());
+        var placed = filled.Books.ToDictionary(p => p.Volume.Book.Key);
         var goods = new GoodsFactory(plugin);
         var vaults = WriteVaults(goods, Of(places, "vault", 1));
         foreach (var vault in books.Vaults) Fill(vault, vaults[vault.Key], placed);
 
+        foreach (var kept in filled.Keepsakes) Write(kept);
         var archives = Of(places, "archive", books.Archives.Length);
         var cabinets = books.Archives.Select((archive, i) => (archive.Key, At: Chest("archive:" + archive.Key, archives[i], Box(goods, archive.Key, archive.Title), "BSC_LibraryChest"))).ToDictionary(a => a.Key, a => a.At);
         Chest("spare", Of(places, "spare", 1)[0], Box(goods, "spare", "Spare Books"), "BSC_LibraryChest", SpareId);
         var sorted = Say("Sorted", "%.0f on the shelves, %.0f in the cabinets, %.0f among the spare books, %.0f handed back.");
         Chest("drop", Of(places, "drop", 1)[0], Box(goods, "return", "Book Return"), "BSC_LibraryDrop", DropId, Scripts.Of("SortedMessage", sorted));
-        WriteRegister(Of(places, "register", 1)[0], sorted);
+        WriteRegister(Of(places, "register", 1)[0]);
 
         plugin.FormList(plugin.Fixed("flst:LibraryVaults", VaultsId), "BSC_LibraryVaults", books.Vaults.Select(v => vaults[v.Key].FormKey));
         plugin.Global(plugin.Fixed("glob:LibraryPreview", PreviewId), "BSC_LibraryPreview");
@@ -78,7 +83,7 @@ sealed class BookWriter
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Library"));
         plugin.Add(quest);
         Console.WriteLine($"{books.Items.Length} books in {books.Sections.Length} sections, {placed.Values.Count(p => p.Way == BookPacker.Way.Cover)} with their cover out, {placed.Values.Count(p => p.Way == BookPacker.Way.Spine)} "
-            + $"with their spine out, {placed.Values.Count(p => p.Way == BookPacker.Way.Pile)} in piles; {books.Notes.Length} papers in {books.Archives.Length} cabinets");
+            + $"with their spine out, {placed.Values.Count(p => p.Way == BookPacker.Way.Pile)} in piles; {filled.Keepsakes.Count} keepsakes; {books.Notes.Length} papers in {books.Archives.Length} cabinets");
     }
 
     static IReadOnlyList<Place> Of(IReadOnlyList<Place> places, string kind, int least)
@@ -93,6 +98,24 @@ sealed class BookWriter
     {
         var (low, high) = Solid.Bounds(models.Meshes[GameFiles.ModelPath(ModelOf(book))].Body);
         return new(book, low, high);
+    }
+
+    static string KeepsakeFile(string model) => $@"BSC\Books\{model}.nif";
+
+    BookPacker.Keepsake KeepsakeOf(string model, float facing)
+    {
+        var (low, high) = Solid.Bounds(models.Meshes[GameFiles.ModelPath(KeepsakeFile(model))].Body);
+        return new(model, low, high, facing);
+    }
+
+    void Write(BookPacker.Kept kept)
+    {
+        var (shown, at, turn) = (kept.Keepsake, origin + new P3Float(kept.At.X, kept.At.Y, kept.At.Z), Poses.Angles(kept.Turn));
+        if (!keepsakes.TryGetValue(shown.Model, out var form)) keepsakes[shown.Model] = form = plugin.Add(new Static(plugin.Key("stat:keepsake:" + shown.Model), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "BSC_Library_" + shown.Model, Model = new Model { File = KeepsakeFile(shown.Model) }, ObjectBounds = BoundsOf(shown.Low, shown.High),
+        }).FormKey;
+        plugin.Place(cell, "keepsake:" + kept.Key, form, at, new P3Float(turn.X, turn.Y, turn.Z));
     }
 
     string ModelOf(Books.Book book) => (plugin.OfMasters(book.Shown) as IBookGetter ?? throw new InvalidOperationException($"{book.Key}: {book.Shown} is no book of the game")).Model is { AlternateTextures: not { Count: > 0 } } model
@@ -119,7 +142,7 @@ sealed class BookWriter
         var twin = books.Models.TryGetValue(model, out var known) ? known : throw new InvalidOperationException($"{book.Key}: books.json has no copy of {model}");
         // Whoever opens it learns its spell and uses it up: the spell tomes, and the last state of Power of the Elements.
         bool closed = book.Forms.Any(f => plugin.OfMasters(f) is IBookGetter { Teaches: IBookSpellGetter { Spell.IsNull: false } });
-        var bounds = BoundsOf(placed.Volume.At(1));
+        var bounds = BoundsOf(placed.Volume.At(1).Low, placed.Volume.At(1).High);
         var solid = Activator("book:" + book.Key, id, book.Title, closed ? "Take" : "Read", twin.SolidFile, bounds);
         solid.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryBook", Scripts.Of("Vault", vault), Scripts.Of("IsTome", closed),
             Scripts.Of("TomeMenu", Say("Tome", "Whoever opens a spell tome learns its spell, and the tome is gone: it stays closed on its shelf.", "Spell Tome", "Take it", "Leave it")),
@@ -136,11 +159,12 @@ sealed class BookWriter
         return real.FormKey;
     }
 
-    static ObjectBounds BoundsOf(BookPacker.Volume volume) => PluginBuilder.Bounds((short)MathF.Floor(volume.Low.X), (short)MathF.Floor(volume.Low.Y), (short)MathF.Floor(volume.Low.Z),
-        (short)MathF.Ceiling(volume.High.X), (short)MathF.Ceiling(volume.High.Y), (short)MathF.Ceiling(volume.High.Z));
+    static ObjectBounds BoundsOf(Vector3 low, Vector3 high) => PluginBuilder.Bounds((short)MathF.Floor(low.X), (short)MathF.Floor(low.Y), (short)MathF.Floor(low.Z),
+        (short)MathF.Ceiling(high.X), (short)MathF.Ceiling(high.Y), (short)MathF.Ceiling(high.Z));
 
     FormKey NotCarried(Books.Book book) =>
-        book.Doubt != null ? Say("Doubt", "I do not carry it. Nobody is known to have found this one: it does not count in the total.")
+        book.Single ? Say("Single", "I do not carry it. There is only one in the game, and whoever learned its spell has used it up: it does not count in the total.")
+        : book.Doubt != null ? Say("Doubt", "I do not carry it. Nobody is known to have found this one: it does not count in the total.")
         : book.Uncounted ? Say("Uncounted", "I do not carry it. A quest takes this one back: it does not count in the total.")
         : Say("NotCarried", "I do not carry this book.");
 
@@ -187,28 +211,31 @@ sealed class BookWriter
 
     // ---- The register
 
-    void WriteRegister(Place place, FormKey sorted)
+    void WriteRegister(Place place)
     {
         var register = plugin.Place(cell, "library", new Layout.Piece("register", null, place.At, place.Turn), origin, Named<IActivatorGetter>(Register), persistent: true);
         register.EditorID = "BSC_LibraryRegister";
         var (first, second) = (books.Sections.Take(FirstPage), books.Sections.Skip(FirstPage));
-        register.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryRegister", Scripts.Of("Workshop", Bin()), Scripts.Of("SortedMessage", sorted),
+        register.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryRegister", Scripts.Of("Workshop", Bins("Workshop", Workshop)), Scripts.Of("WorkshopTomes", Bins("WorkshopTomes", WorkshopTomes)),
             Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nLeave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.",
-                "Great Library", "Place what I carry", "Bring the books of the crafting wing", "How many of each", "Show or hide the missing ones", "Take every book back", "Leave")),
+                "Great Library", "Place what I carry", "Bring books, recipes and missing tomes of the crafting wing", "How many of each", "Show or hide the missing ones", "Take every book back", "Leave")),
             Scripts.Of("BooksPage", Say("BooksPage", Lines(first), "Great Library", "Next")),
-            Scripts.Of("TomesPage", Say("TomesPage", Lines(second) + $"\n\nPapers in the cabinets: %.0f of {books.Notes.Length}", "Great Library", "Close")),
+            Scripts.Of("TomesPage", Say("TomesPage", Lines(second) + "\n\nPapers in the cabinets: %.0f", "Great Library", "Close")),
             Scripts.Of("StoredMessage", Say("Stored", "%.0f on the shelves, %.0f in the cabinets, %.0f stay with me: a quest still needs them.")),
+            Scripts.Of("BroughtMessage", Say("Brought", "From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.\n\nThe spell tomes that the library has already stay in their bookcases, over there.")),
             Scripts.Of("NothingMessage", Say("Nothing", "Nothing there that the library still misses.")), Scripts.Of("BusyMessage", Say("Busy", "The library is still putting books away.")),
             Scripts.Of("ReturnedMessage", Say("Returned", "I have every book of the shelves with me.")));
     }
 
     string Lines(IEnumerable<Books.Section> sections) => string.Join("\n", sections.Select(s => $"{s.Title}: %.0f of {books.Items.Count(b => b.Section == s.Key && !b.Uncounted)}"));
 
-    /// <summary>Where the crafting wing keeps its books.</summary>
-    FormKey Bin()
+    /// <summary>Containers of the crafting wing, where they stand.</summary>
+    FormKey Bins(string name, IEnumerable<string> bins) => plugin.FormList("Library" + name, "BSC_Library" + name, bins.Select(Bin));
+
+    FormKey Bin(string name)
     {
-        var bin = Named<IContainerGetter>(Workshop);
-        return plugin.Records.OfType<IPlacedObjectGetter>().FirstOrDefault(p => p.Base.FormKey == bin && (p.MajorRecordFlagsRaw & PluginBuilder.PersistentFlag) != 0)?.FormKey ?? throw new InvalidOperationException($"{Workshop} stands nowhere");
+        var bin = Named<IContainerGetter>(name);
+        return plugin.Records.OfType<IPlacedObjectGetter>().FirstOrDefault(p => p.Base.FormKey == bin && (p.MajorRecordFlagsRaw & PluginBuilder.PersistentFlag) != 0)?.FormKey ?? throw new InvalidOperationException($"{name} stands nowhere");
     }
 
     // ---- What everything shares
@@ -220,6 +247,8 @@ sealed class BookWriter
         var marks = new QuestMarks(masters, forms.ToHashSet());
         // A book that no quest names stays free, even if the catalogue leaves it out of the count.
         QuestMarks.WriteGuards(plugin, plugin.Fixed("flst:LibraryGuards", GuardsId), "Library", forms, form => marks.Of(form, uncounted.Contains(form)) is { Count: > 0 } quests ? quests : null);
+        var counted = QuestMarks.Counted(masters, forms.ToHashSet());
+        QuestMarks.WriteGuards(plugin, plugin.Fixed("flst:LibraryCounted", CountedId), "LibraryCounted", forms, form => counted.Contains(form) ? counted[form].ToList() : null);
     }
 
     readonly Dictionary<string, FormKey> messages = new();

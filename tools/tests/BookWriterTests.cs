@@ -19,6 +19,7 @@ public class BookWriterTests
     {
         main = themed.Castle.Main;
         MiniBooks.Write(themed.Castle);
+        themed.DeliveredBooks = MiniBooks.Delivered;
     }
 
     IReadOnlyList<string> Problems() => themed.Problems();
@@ -72,6 +73,31 @@ public class BookWriterTests
         Assert.Equal([MiniBooks.Record(2)], List("BSC_LibraryQuestItems").Items.Skip(1).Select(i => i.FormKey));
         List("BSC_LibraryQuestItems").Items.Clear();
         Finds("the register would take it");
+    }
+
+    /// <summary>A line is only said to who carries it. What is said to someone else, or to who does not have it, keeps nothing on the player.</summary>
+    [Fact]
+    public void What_a_quest_looks_for_is_guarded_by_it()
+    {
+        var guarded = List("BSC_LibraryCountedQuestItems").Items.Select(i => i.FormKey).ToList();
+        Assert.Equal([MiniBooks.Record(3), MiniBooks.Letter], guarded.Skip(1));
+        Assert.Equal([MiniCastle.OtherQuest], main.FormLists.Single(l => l.FormKey == guarded[0]).Items.Select(i => i.FormKey));
+        List("BSC_LibraryCountedQuestItems").Items.RemoveAt(1);
+        Finds($"{MiniBooks.Record(3)} is looked for on the player by {MiniCastle.OtherQuest}");
+    }
+
+    /// <summary>What a save holds in a chest would lie there for ever.</summary>
+    [Fact]
+    public void A_delivered_book_that_changes_chest()
+    {
+        var moved = MiniBooks.Delivered.ToDictionary(d => d.Key, d => d.Value.Where(r => r != MiniBooks.Record(0)).ToArray());
+        moved["vault:two"] = [.. moved["vault:two"], MiniBooks.Record(0)];
+        themed.DeliveredBooks = moved;
+        Finds($"{MiniBooks.Record(0)} was delivered in BSC_Library_VaultTwoChest, and goes to BSC_Library_VaultOneChest now");
+        moved["vault:two"] = [.. moved["vault:two"], MiniBooks.Record(99)];
+        Finds($"{MiniBooks.Record(99)} was delivered in BSC_Library_VaultTwoChest, and goes to no place now");
+        themed.DeliveredBooks = MiniBooks.Delivered.Where(d => d.Key != "archive:letters").ToDictionary();
+        Finds($"{MiniBooks.Letter} goes to BSC_Library_ArchiveLettersChest, and deliveredbooks.json does not say so");
     }
 
     [Fact]
@@ -187,17 +213,32 @@ public class BookWriterTests
     }
 
     [Fact]
+    public void A_keepsake_in_front_of_a_book()
+    {
+        var keepsake = main.EnumerateMajorRecords<PlacedObject>().First(p => p.Base.FormKey == main.Statics.Single(s => s.EditorID == "BSC_Library_KeepsakeSkull").FormKey);
+        keepsake.Placement.Position = Shelved("BSC_Library_Book1").Placement.Position;
+        Finds("BSC_Library_Book1 and BSC_Library_KeepsakeSkull stand in each other");
+    }
+
+    [Fact]
     public void A_register_that_tells_other_numbers()
     {
         var page = main.Messages.Single(m => m.EditorID == "BSC_LibraryBooksPage");
         page.Description = page.Description.String.Replace("of 1", "of 7");
         Finds("the register speaks of 7");
+        var last = main.Messages.Single(m => m.EditorID == "BSC_LibraryTomesPage");
+        last.Description = last.Description.String[..last.Description.String.IndexOf("Papers")];
+        Finds("the last page of the register tells its sections, then the papers");
     }
 
     [Fact]
     public void A_register_that_does_not_know_the_crafting_wing()
     {
-        MiniCastle.Give(Placed("BSC_LibraryRegister"), "Workshop", MiniBooks.Record(0));
+        List("BSC_LibraryWorkshopTomes").Items.RemoveAt(5);
+        Finds("the register does not look at BSC_BinTomesOther");
+        List("BSC_LibraryWorkshopTomes").Items.Add(MiniBooks.Record(0).ToLink<ISkyrimMajorRecordGetter>());
+        Finds($"the register looks for books in {MiniBooks.Record(0)}");
+        List("BSC_LibraryWorkshop").Items.Clear();
         Finds("the register brings nothing from the crafting wing");
         Placed("BSC_LibraryRegister").VirtualMachineAdapter = null;
         Finds("the library has 0 registers");
@@ -238,8 +279,33 @@ static class MiniBooks
         // A quest holds the third book while it runs.
         var held = new QuestAlias { Flags = QuestAlias.Flag.QuestObject, CreateReferenceToObject = new() };
         held.CreateReferenceToObject.Object.SetTo(Record(2));
-        game.Quests.Single(q => q.FormKey == MiniCastle.OtherQuest).Aliases.Add(held);
+        var quest = game.Quests.Single(q => q.FormKey == MiniCastle.OtherQuest);
+        quest.Aliases.Add(held);
+        // It also asks for two of them, and marks neither.
+        var topic = new DialogTopic(new(game.ModKey, 0x000B40), SkyrimRelease.SkyrimSE) { Quest = quest.ToNullableLink<IQuestGetter>() };
+        var player = FormKey.Factory("000014:Skyrim.esm");
+        Say(Record(3), CompareOperator.GreaterThanOrEqualTo, 1, Condition.RunOnType.Reference, player);
+        Say(Letter, CompareOperator.GreaterThan, 0, Condition.RunOnType.Target, FormKey.Null);
+        Say(Record(4), CompareOperator.EqualTo, 0, Condition.RunOnType.Reference, player);
+        Say(Record(5), CompareOperator.EqualTo, 1, Condition.RunOnType.Subject, FormKey.Null);
+        game.DialogTopics.Add(topic);
+
+        void Say(FormKey item, CompareOperator how, float count, Condition.RunOnType who, FormKey whom)
+        {
+            var data = new GetItemCountConditionData { RunOnType = who };
+            data.ItemOrList.Link.SetTo(item);
+            data.Reference.SetTo(whom);
+            var line = new DialogResponses(new(game.ModKey, 0x000B41 + (uint)topic.Responses.Count), SkyrimRelease.SkyrimSE);
+            line.Conditions.Add(new ConditionFloat { CompareOperator = how, ComparisonValue = count, Data = data });
+            topic.Responses.Add(line);
+        }
     }
+
+    /// <summary>What a save of this library holds, chest by chest.</summary>
+    public static IReadOnlyDictionary<string, FormKey[]> Delivered => new Dictionary<string, FormKey[]>
+    {
+        ["vault:one"] = [.. Enumerable.Range(0, 9).Select(Record), Second], ["vault:two"] = [.. Enumerable.Range(9, 5).Select(Record)], ["archive:letters"] = [Letter, Note],
+    };
 
     public static void Write(MiniCastle castle, bool enabled = true, int sections = 13)
     {
@@ -247,18 +313,21 @@ static class MiniBooks
         MiniUniques.Write(castle);
         castle.Main.FormLists.Single(l => l.EditorID == "BSC_UniqueRecords_Blade").Items.Add(Unique.ToLink<ISkyrimMajorRecordGetter>());
         castle.Main.FormLists.Single(l => l.EditorID == "BSC_Unique_men_Variants").Items.Insert(3, Unique.ToLink<ISkyrimMajorRecordGetter>());
-        var bin = new Container(new(castle.Main.ModKey, 0x001180), SkyrimRelease.SkyrimSE) { EditorID = "BSC_BinBooks", Name = "Books", Model = new() { File = "chest.nif" } };
-        castle.Main.Containers.Add(bin);
-        castle.Builder.Place(castle.Hall, "test:bin", bin.FormKey, MiniCastle.Here + new P3Float(0, -900, 0), default, editorId: "BSC_TestBin", persistent: true);
+        foreach (var (name, i) in new[] { "Books", "Recipes", "TomesAlteration", "TomesConjuration", "TomesDestruction", "TomesIllusion", "TomesRestoration", "TomesOther" }.Select((n, i) => (n, i)))
+        {
+            var bin = new Container(new(castle.Main.ModKey, 0x001180 + (uint)i), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Bin" + name, Name = name, Model = new() { File = "chest.nif" } };
+            castle.Main.Containers.Add(bin);
+            castle.Builder.Place(castle.Hall, "test:bin:" + name, bin.FormKey, MiniCastle.Here + new P3Float(200 * i, -900, 0), default, editorId: $"BSC_Test{name}", persistent: true);
+        }
 
         // The first section has two books, the last one is a spell tome.
         var books = Enumerable.Range(0, 14).Select(i => new Books.Book($"book{(i == 13 ? 12 : i == 12 ? 13 : i)}", $"Title {i}", $"s{Math.Max(0, i - 1)}", i == 0 ? [Record(0).ToString(), Second.ToString()] : [Record(i).ToString()],
             Uncounted: i == 1, Doubt: i == 1 ? "Seen nowhere." : null)).ToArray();
         var catalogue = new Books.Catalogue(enabled, new() { ["book0.nif"] = new("Solid0", "Glass0") }, [new("one", "One"), new("two", "Two")],
             [.. Enumerable.Range(0, sections).Select(i => new Books.Section($"s{i}", $"Section {i}", i < 8 ? "one" : "two"))], [new("letters", "Letters")], books,
-            [new("letters", "A letter", Letter.ToString()), new("letters", "A note", Note.ToString())]);
+            [new("letters", "A letter", Letter.ToString()), new("letters", "A note", Note.ToString())], new() { ["KeepsakeSkull"] = 0 });
         if (sections == 13) catalogue.Checked([Unique]);
-        var models = MiniModels.Of([("book0.nif", Volume, null), .. new[] { "Letters", "Spare", "Return" }.Select(n => ($@"BSC\Containers\Library{n}.nif", Case, (Review)null))]);
+        var models = MiniModels.Of([("book0.nif", Volume, null), (@"BSC\Books\KeepsakeSkull.nif", [.. Solid.Box(new(-7, -9, 0), new(7, 9, 15))], null), .. new[] { "Letters", "Spare", "Return" }.Select(n => ($@"BSC\Containers\Library{n}.nif", Case, (Review)null))]);
         var shelves = Enumerable.Range(0, 13).Select(i => new BookPacker.Shelf($"b{i}", $"b{i}", 0, [200 * i, 1500, 40], null, 85, 50, 27)).ToList();
         BookWriter.Write(castle.Builder, castle.Hall, MiniCastle.Here, shelves,
             [new("vault", "vault", [0, 0, -400], null), new("a", "archive", [600, 0, 0], null), new("spare", "spare", [800, 0, 0], null), new("drop", "drop", [1000, 0, 0], null), new("desk", "register", [1200, 0, 60], null)],

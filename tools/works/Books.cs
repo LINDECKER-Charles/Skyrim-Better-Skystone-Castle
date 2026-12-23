@@ -11,7 +11,10 @@ static class Books
     /// <param name="Sections">In the order of the shelves.</param>
     /// <param name="Archives">The cabinets of what is no book: letters, notes, recipes, maps.</param>
     /// <param name="Items">In the order of the shelves: section by section, the volumes of a series side by side.</param>
-    public sealed record Catalogue(bool Enabled, Dictionary<string, Twin> Models, Drawer[] Vaults, Section[] Sections, Drawer[] Archives, Book[] Items, Note[] Notes)
+    /// <param name="Keepsakes">Trinkets that hold the books upright where a gap stays: models of assets/meshes/BSC/Books, and the degrees that turn their front to the reader.</param>
+    /// <param name="Free">Bookcases of the room without a book: the others are fuller for it. They hold keepsakes alone.</param>
+    public sealed record Catalogue(bool Enabled, Dictionary<string, Twin> Models, Drawer[] Vaults, Section[] Sections, Drawer[] Archives, Book[] Items, Note[] Notes,
+        Dictionary<string, float> Keepsakes = null, string[] Free = null)
     {
         /// <summary>Everything wrong with the file at once.</summary>
         /// <param name="elsewhere">Records that have a place in another room.</param>
@@ -30,6 +33,7 @@ static class Books
                 if (book.Records is not { Length: > 0 }) wrong.Add($"{book.Key} has no record");
                 if (!sections.ContainsKey(book.Section)) wrong.Add($"{book.Key} is in {book.Section}, which is no section");
                 if (book.Doubt != null && !book.Uncounted) wrong.Add($"nobody is sure that {book.Key} can be had: it must not count");
+                if (book.Single && book.Doubt == null) wrong.Add($"{book.Key} may be used up for good: say how in its doubt");
             }
             foreach (var same in Items.GroupBy(b => b.Title).Where(g => g.Count() > 1)) wrong.Add($"{string.Join(" and ", same.Select(b => b.Key))} are both called {same.Key}: nobody could tell them apart");
             foreach (var note in Notes.Where(n => !archives.Contains(n.Archive))) wrong.Add($"{note.Name} is filed under {note.Archive}, which is no cabinet");
@@ -75,8 +79,9 @@ static class Books
     /// <param name="Level">Spell tomes only: 1 for a novice, 5 for a master.</param>
     /// <param name="Uncounted">A quest takes it back, or nobody is sure that it can be had: it has a place, and does not count.</param>
     /// <param name="Doubt">Why nobody is sure.</param>
+    /// <param name="Single">The game has one copy, and whoever opens it learns its spell and uses it up: a player who did would never complete the total.</param>
     public sealed record Book(string Key, string Name, string Section, string[] Records, string Place = null, string Series = null, int Volume = 0, string Skill = null, int Level = 0,
-        bool Uncounted = false, string Doubt = null)
+        bool Uncounted = false, string Doubt = null, bool Single = false)
     {
         /// <summary>What the crosshair says.</summary>
         public string Title => Place == null ? Name : $"{Name} ({Place})";
@@ -91,12 +96,16 @@ static class Books
         public FormKey Form => FormKey.Factory(Record);
     }
 
+    /// <summary><c>layouts/deliveredbooks.json</c>: by chest or cabinet, the records that the library of a save may hold there. A record that moved to another one would be there without any script
+    /// to find it: the list only grows.</summary>
+    public static IReadOnlyDictionary<string, FormKey[]> Delivered() => Layout.Read<Dictionary<string, string[]>>("deliveredbooks").ToDictionary(d => d.Key, d => d.Value.Select(r => FormKey.Factory(r)).ToArray());
+
     /// <summary>The file, held against the unique items of the Deep Armory.</summary>
     public static Catalogue Read(Uniques.Catalogue uniques) => Layout.Read<File>("books").Whole.Checked(uniques.Items.SelectMany(i => i.Forms));
 
     /// The books of the file are under a name of their own.
-    sealed record File(bool Enabled, Dictionary<string, Twin> Models, Drawer[] Vaults, Section[] Sections, Drawer[] Archives, Book[] Books, Note[] Notes)
+    sealed record File(bool Enabled, Dictionary<string, Twin> Models, Drawer[] Vaults, Section[] Sections, Drawer[] Archives, Book[] Books, Note[] Notes, Dictionary<string, float> Keepsakes, string[] Free)
     {
-        public Catalogue Whole => new(Enabled, new(Models, StringComparer.OrdinalIgnoreCase), Vaults, Sections, Archives, Books, Notes);
+        public Catalogue Whole => new(Enabled, new(Models, StringComparer.OrdinalIgnoreCase), Vaults, Sections, Archives, Books, Notes, Keepsakes, Free);
     }
 }

@@ -64,6 +64,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/showroom.json` | The showroom: one open room, its 30 stands (what bears the ledger, its spot, the box of the pile, the wall or the rack that holds what hangs), the lecterns that tell where they are, the one that chooses the theme, and, by theme, what dresses the room (`touches`). A stand past the last element of the themes is not built |
 | `layouts/vip.json` | Pieces of the VIP Quarters |
 | `layouts/uniques.json` | Every unique item of the game: its records, its part of the collection, its suit, and how it is held up. `"enabled": false` leaves the whole collection out of a replay |
+| `Books.cs`, `BookPacker.cs`, `BookWriter.cs`, `layouts/books.json` | The books of the Great Library: the catalogue, their places on the boards, their records (see [its page](../../docs/BOOKS.md)) |
+| `layouts/deliveredbooks.json` | Which chest of the Great Library holds each book and paper, once delivered. **A delivered title never changes chest**: a save holds its books there, and no script would look for them. The list only grows; add the records of a new title to it by hand, the audit names them |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |

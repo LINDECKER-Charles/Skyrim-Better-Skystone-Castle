@@ -3,8 +3,8 @@ using CastleScenery;
 
 namespace CastleWorks;
 
-/// <summary>Puts the books on the boards of the Great Library, as in a library that someone loves: covers towards the reader, leaning against the back of the bookcase, long
-/// series spine to spine, and here and there a small pile.</summary>
+/// <summary>Puts the books on the boards of the Great Library, as in a library that someone loves: full boards, where covers lean on the back of the bookcase between runs of spines and small
+/// piles, and a keepsake holds the books where a gap stays.</summary>
 static class BookPacker
 {
     /// <summary>One board of a bookcase, as <c>library.json</c> gives it.</summary>
@@ -37,84 +37,78 @@ static class BookPacker
     /// <param name="Turn">Of the model.</param>
     public sealed record Placed(Volume Volume, Shelf Shelf, Way Way, Vector3 At, Matrix4x4 Turn);
 
-    /// <summary>What stays together on a board.</summary>
-    sealed record Block(Way Way, IReadOnlyList<Volume> Volumes)
+    /// <summary>A trinket that keeps the books upright. It belongs to no list: nobody can take it.</summary>
+    /// <param name="Facing">Degrees that turn its front to the reader.</param>
+    public sealed record Keepsake(string Model, Vector3 Low, Vector3 High, float Facing = 0)
     {
-        public float Width => Way switch { Way.Spine => Volumes.Sum(v => v.Size.Z + Leaf), Way.Pile => Volumes.Max(v => v.Size.Y) + 2, _ => Volumes[0].Size.X };
+        public Vector3 Size => Facing % 180 == 0 ? High - Low : new(High.Y - Low.Y, High.X - Low.X, High.Z - Low.Z);
+    }
+
+    /// <param name="Key">Its board, and its number on it.</param>
+    public sealed record Kept(string Key, Keepsake Keepsake, Shelf Shelf, Vector3 At, Matrix4x4 Turn);
+
+    public sealed record Filled(IReadOnlyList<Placed> Books, IReadOnlyList<Kept> Keepsakes);
+
+    /// <summary>What stays together on a board.</summary>
+    sealed record Block(Way Way, IReadOnlyList<Volume> Volumes, Keepsake Keepsake = null)
+    {
+        public bool IsRun => Keepsake == null && Way == Way.Spine;
+
+        public float Width => Keepsake != null ? Keepsake.Size.X + 1 : BooksWidth;
+        float BooksWidth => Way switch { Way.Spine => Volumes.Sum(v => v.Size.Z + Leaf), Way.Pile => Volumes.Max(v => v.Size.Y) + 2, _ => Volumes[0].Size.X };
         public float Height => Way switch { Way.Pile => Volumes.Sum(v => v.Size.Z + Leaf), _ => Volumes.Max(v => v.Size.Y) + 1 };
         public float Depth => Way switch { Way.Spine or Way.Pile => DepthOf(Volumes), _ => 16 };
 
         public static float DepthOf(IEnumerable<Volume> volumes) => volumes.Max(v => v.Size.X) + 2;
     }
 
-    /// <param name="Scale">Of the books. Never less than life size: they must be easy to point at.</param>
-    /// <param name="Spines">Series of this many volumes at least turn their spines.</param>
-    /// <param name="Piles">One small pile for this many books that stand alone.</param>
-    sealed record Manner(float Scale, int Spines, int Piles);
+    /// <summary>Of the books, the largest first: a section takes the first one that fits on its boards. Never less than life size: they must be easy to point at.</summary>
+    static readonly float[] Scales = [1.25f, 1.2f, 1.15f, 1.1f, 1.05f, 1];
 
-    /// The roomiest first: a section takes the first one that fits on its boards.
-    static readonly Manner[] Manners = [new(1.25f, 4, 15), new(1.2f, 4, 15), new(1.15f, 4, 15), new(1.1f, 4, 15), new(1.05f, 3, 12), new(1, 3, 12), new(1, 2, 9), new(1, 2, 5)];
+    /// <summary>Between two books that touch, between two blocks at least, and at each end of a board.</summary>
+    const float Leaf = .15f, Gap = 1.6f, End = 1.5f;
 
-    /// <summary>Between two books that touch, between two covers, and at each end of a board.</summary>
-    const float Leaf = .15f, Gap = 3, End = 2;
+    /// <summary>Series of this many volumes at least always turn their spines, all together.</summary>
+    const int LongSeries = 4;
 
-    const int PileOf = 3;
+    const int LeastRun = 2, MostRun = 6, LeastPile = 3, MostPile = 4;
+
+    /// <summary>What a board would like to have besides its covers, from one to the next: no two neighbours look alike.</summary>
+    static readonly Way[] Rota = [Way.Spine, Way.Pile, Way.Spine, Way.Spine, Way.Pile];
 
     /// <summary>Gives every book its place.</summary>
     /// <param name="volumes">In the order of the catalogue.</param>
-    public static IReadOnlyList<Placed> Fill(IReadOnlyList<Shelf> shelves, IReadOnlyList<Volume> volumes)
+    /// <param name="keepsakes">What may stand where a gap stays.</param>
+    /// <param name="free">Bookcases that hold keepsakes alone.</param>
+    public static Filled Fill(IReadOnlyList<Shelf> shelves, IReadOnlyList<Volume> volumes, IReadOnlyList<Keepsake> keepsakes = null, IReadOnlySet<string> free = null)
     {
-        if (volumes.Count == 0) return [];
+        var (placed, kept) = (new List<Placed>(), new List<Kept>());
+        keepsakes ??= [];
+        if (volumes.Count == 0) return new(placed, kept);
         // One reads a bookcase from its top.
-        var bays = shelves.GroupBy(s => s.Bay).Select(g => (IReadOnlyList<Shelf>)g.OrderByDescending(s => s.Level).ToList()).ToList();
+        var bays = shelves.Where(s => free?.Contains(s.Bay) != true).GroupBy(s => s.Bay).Select(g => (IReadOnlyList<Shelf>)g.OrderByDescending(s => s.Level).ToList()).ToList();
         var sections = volumes.GroupBy(v => v.Book.Section).Select(g => (IReadOnlyList<Volume>)g.ToList()).ToList();
-        float depth = shelves.Min(s => s.Depth);
-        var needs = sections.Select(s => Blocks(s, Manners[0], depth).Sum(b => b.Width + Gap)).ToList();
-        var placed = new List<Placed>();
+        var needs = sections.Select(Need).ToList();
         int first = 0, section = 0;
         foreach (var storey in Storeys(bays, needs))
         {
             foreach (var (books, count) in sections.Skip(section).Take(storey.Sections).Zip(Shares(needs.GetRange(section, storey.Sections), storey.Bays)))
             {
                 var boards = bays.Skip(first).Take(count).SelectMany(b => b).ToList();
-                var loads = Manners.Select(manner => Spread(Blocks(books, manner, depth), boards)).FirstOrDefault(l => l != null)
+                var loads = Scales.Select(scale => Spread([.. books.Select(v => v.At(scale))], boards)).FirstOrDefault(l => l != null)
                     ?? throw new InvalidOperationException($"{books[0].Book.Section} has {books.Count} books for {boards.Sum(b => b.Width):0} units of board: they do not fit, even in piles and with their spines out");
-                foreach (var (board, load) in boards.Zip(loads)) placed.AddRange(Lay(board, load));
+                foreach (var (board, load) in boards.Zip(loads)) Lay(board, Held(board, load, keepsakes), placed, kept);
                 first += count;
             }
             section += storey.Sections;
         }
-        return placed;
+        foreach (var board in shelves.Where(s => free?.Contains(s.Bay) == true)) Lay(board, Shown(board, keepsakes), placed, kept);
+        return new(placed, kept);
     }
 
-    /// <summary>A run of books, cut into what stays together: the long series, then a pile from time to time.</summary>
-    /// <param name="depth">Of the boards: what is too deep for them turns its cover.</param>
-    static IReadOnlyList<Block> Blocks(IReadOnlyList<Volume> natural, Manner manner, float depth)
-    {
-        var section = natural.Select(v => v.At(manner.Scale)).ToList();
-        var blocks = new List<Block>();
-        int alone = 0;
-        for (int i = 0; i < section.Count;)
-        {
-            var series = section[i].Book.Series is { } name ? section.Skip(i).TakeWhile(v => v.Book.Series == name).ToList() : null;
-            if (series?.Count >= manner.Spines && !series.Any(v => v.IsThin) && Block.DepthOf(series) <= depth)
-            {
-                blocks.Add(new(Way.Spine, series));
-                i += series.Count;
-                continue;
-            }
-            var pile = section.Skip(i).Take(PileOf).ToList();
-            if (++alone >= manner.Piles && pile.Count == PileOf && !pile.Any(v => v.IsThin || v.Book.Series != null) && Block.DepthOf(pile) <= depth)
-            {
-                // The largest at the bottom.
-                blocks.Add(new(Way.Pile, pile.OrderByDescending(v => v.Size.Y).ToList()));
-                (alone, i) = (0, i + PileOf);
-                continue;
-            }
-            blocks.Add(new(Way.Cover, [section[i++]]));
-        }
-        return blocks;
-    }
+    /// <summary>Length of board that a section would like: a little more than half of its books with their cover out.</summary>
+    static float Need(IReadOnlyList<Volume> section) => section.GroupBy(v => v.Book.Series ?? v.Book.Key)
+        .Sum(series => series.Sum(v => v.IsThin ? v.Size.X + Gap : series.Count() >= LongSeries ? v.Size.Z : .6f * (v.Size.X + Gap) + .4f * v.Size.Z));
 
     /// <summary>How many sections go to each storey, so that none is crowded while another is bare.</summary>
     static IReadOnlyList<(int Bays, int Sections)> Storeys(IReadOnlyList<IReadOnlyList<Shelf>> bays, IReadOnlyList<float> needs)
@@ -152,47 +146,151 @@ static class BookPacker
         return shares;
     }
 
-    /// <summary>Which blocks go to which board, in their order and as evenly as they can. Null when they do not fit.</summary>
-    static IReadOnlyList<IReadOnlyList<Block>> Spread(IReadOnlyList<Block> blocks, IReadOnlyList<Shelf> boards)
+    /// <summary>Which books go to which board, in their order, and how they stand there: the boards as full as they can, each with something else than covers. Null when they do not fit.</summary>
+    static IReadOnlyList<IReadOnlyList<Block>> Spread(IReadOnlyList<Volume> books, IReadOnlyList<Shelf> boards)
     {
-        float even = blocks.Sum(b => b.Width + Gap) / boards.Count;
-        // The least crowded way to put the first n blocks on the boards so far, and how many of them the last board takes.
-        var (best, last) = (new float[boards.Count + 1, blocks.Count + 1], new int[boards.Count + 1, blocks.Count + 1]);
-        for (int n = 1; n <= blocks.Count; n++) best[0, n] = float.PositiveInfinity;
-        for (int b = 1; b <= boards.Count; b++)
-            for (int n = 0; n <= blocks.Count; n++)
+        var known = new Dictionary<(int, Way, float, float, float), IReadOnlyList<(float Cost, IReadOnlyList<Block> Blocks)>>();
+        // The best way to put the first n books on the boards so far, and what the last board holds then.
+        var (best, last) = (new float[boards.Count + 1, books.Count + 1], new IReadOnlyList<Block>[boards.Count + 1, books.Count + 1]);
+        for (int b = 0; b <= boards.Count; b++) for (int n = 0; n <= books.Count; n++) best[b, n] = float.PositiveInfinity;
+        best[0, 0] = 0;
+        for (int b = 0; b < boards.Count; b++)
+            for (int n = 0; n <= books.Count; n++)
             {
-                best[b, n] = float.PositiveInfinity;
-                float load = 0;
-                for (int taken = 0; taken <= n; taken++)
+                if (float.IsInfinity(best[b, n])) continue;
+                var (board, wish) = (boards[b], Rota[b % Rota.Length]);
+                if (!known.TryGetValue((n, wish, board.Width, board.Height, board.Depth), out var ways)) known[(n, wish, board.Width, board.Height, board.Depth)] = ways = Ways(books, n, board, wish);
+                for (int taken = 0; taken < ways.Count; taken++)
+                    if (ways[taken].Blocks != null && best[b, n] + ways[taken].Cost < best[b + 1, n + taken]) (best[b + 1, n + taken], last[b + 1, n + taken]) = (best[b, n] + ways[taken].Cost, ways[taken].Blocks);
+            }
+        if (float.IsInfinity(best[boards.Count, books.Count])) return null;
+        var loads = new IReadOnlyList<Block>[boards.Count];
+        for (int b = boards.Count, n = books.Count; b > 0; b--) n -= (loads[b - 1] = last[b, n]).Sum(block => block.Volumes.Count);
+        return loads;
+    }
+
+    /// <summary>The best way to put 0, 1, 2... books on one board, from a given one on.</summary>
+    static IReadOnlyList<(float Cost, IReadOnlyList<Block> Blocks)> Ways(IReadOnlyList<Volume> books, int from, Shelf board, Way wish)
+    {
+        const float Bare = 40, Small = 9, Wide = 28;
+        var (ways, blocks) = (new List<(float Cost, IReadOnlyList<Block> Blocks)> { (Bare, []) }, new List<Block>());
+        Go(from, board.Width - 2 * End);
+        return ways;
+
+        void Go(int at, float left)
+        {
+            if (at > from)
+            {
+                while (ways.Count <= at - from) ways.Add((float.PositiveInfinity, null));
+                float cost = Cost(left);
+                if (cost < ways[at - from].Cost) ways[at - from] = (cost, blocks.ToList());
+            }
+            foreach (var block in Next(at))
+            {
+                float rest = left - block.Width - (blocks.Count > 0 ? Gap : 0);
+                if (rest < 0 || block.Height > board.Height || block.Depth > board.Depth) continue;
+                blocks.Add(block);
+                Go(at + block.Volumes.Count, rest);
+                blocks.RemoveAt(blocks.Count - 1);
+            }
+        }
+
+        IEnumerable<Block> Next(int at)
+        {
+            if (at == books.Count) yield break;
+            int series = SeriesFrom(at);
+            if (series >= LongSeries && StartsSeries(at))
+            {
+                var run = new Block(Way.Spine, [.. books.Skip(at).Take(series)]);
+                if (!run.Volumes.Any(v => v.IsThin) && run.Width <= board.Width - 2 * End && run.Depth <= board.Depth)
                 {
-                    if (taken > 0)
-                    {
-                        var block = blocks[n - taken];
-                        load += block.Width + Gap;
-                        if (load - Gap > boards[b - 1].Width - 2 * End || block.Height > boards[b - 1].Height || block.Depth > boards[b - 1].Depth) break;
-                    }
-                    float cost = best[b - 1, n - taken] + (load - even) * (load - even);
-                    if (cost < best[b, n]) (best[b, n], last[b, n]) = (cost, taken);
+                    yield return run;
+                    yield break;
                 }
             }
-        if (float.IsInfinity(best[boards.Count, blocks.Count])) return null;
-        var loads = new IReadOnlyList<Block>[boards.Count];
-        for (int b = boards.Count, n = blocks.Count; b > 0; n -= last[b, n], b--) loads[b - 1] = blocks.Skip(n - last[b, n]).Take(last[b, n]).ToList();
-        return loads;
+            yield return new(Way.Cover, [books[at]]);
+            if (!StartsSeries(at)) yield break;
+            var before = blocks.Count > 0 ? blocks[^1] : null;
+            for (int count = LeastRun; count <= MostRun && at + count <= books.Count && !books[at + count - 1].IsThin; count++)
+            {
+                if (books.Skip(at).Take(count).Any(v => v.IsThin) || at + count < books.Count && !StartsSeries(at + count)) continue;
+                var volumes = books.Skip(at).Take(count).ToList();
+                if (volumes.GroupBy(v => v.Book.Series).Any(g => g.Key != null && g.Count() >= LongSeries)) continue;
+                if (before?.IsRun != true) yield return new(Way.Spine, volumes);
+                // The largest at the bottom.
+                if (count is >= LeastPile and <= MostPile && blocks.All(b => b.Way != Way.Pile)) yield return new(Way.Pile, [.. volumes.OrderByDescending(v => v.Size.Y)]);
+            }
+        }
+
+        bool StartsSeries(int at) => books[at].Book.Series == null || at == 0 || books[at - 1].Book.Series != books[at].Book.Series;
+
+        int SeriesFrom(int at) => books[at].Book.Series is { } name ? books.Skip(at).TakeWhile(v => v.Book.Series == name).Count() : 1;
+
+        // Air costs the most, then a board with no cover, or with nothing else.
+        float Cost(float left)
+        {
+            // One keepsake fills a gap that is wide enough, two of them hardly do.
+            float air = left < Small ? left * left / Small / Small : .7f + (left - Small) * .04f + MathF.Max(0, left - Wide) * .3f, covers = blocks.Count(b => b.Way == Way.Cover);
+            float cost = air + (covers == 0 ? 1.5f : 0) + (blocks.Sum(b => b.Volumes.Count) < 3 ? .8f : 0) + (blocks.All(b => b.Way != wish) ? .7f : 0) + (covers == blocks.Count ? 2 : 0);
+            foreach (var block in blocks.Where(b => b.Way != Way.Cover && b.Volumes[0].Book.Series == null)) cost += .14f * block.Volumes.Count;
+            return cost + Hash(string.Join(' ', blocks.Select(b => $"{b.Way}{b.Volumes[0].Book.Key}"))) % 100 * .002f;
+        }
     }
 
     // ---- On one board
 
-    static IEnumerable<Placed> Lay(Shelf board, IReadOnlyList<Block> blocks)
+    /// <summary>Puts a keepsake where a gap would stay: against the spines, that would fall over without it, or at one end.</summary>
+    static IReadOnlyList<Block> Held(Shelf board, IReadOnlyList<Block> blocks, IReadOnlyList<Keepsake> keepsakes)
     {
-        // What is left goes between the blocks and at both ends, evenly.
-        float gap = (board.Width - blocks.Sum(b => b.Width)) / (blocks.Count + 1), x = -board.Width / 2 + gap;
+        var all = blocks.ToList();
+        for (int n = 0; n < 2; n++)
+        {
+            // Some air stays around each block.
+            float left = board.Width - 2 * End - all.Sum(b => b.Width + Gap) - Gap;
+            if (Choose(board, n, left, keepsakes, all) is not { } chosen) break;
+            uint side = Hash(board.Key + n) % 2;
+            int run = all.FindIndex(b => b.IsRun);
+            all.Insert(run >= 0 && n == 0 ? run + (run == 0 ? 0 : run == all.Count - 1 ? 1 : (int)side) : side == 0 ? 0 : all.Count, new(Way.Cover, [], chosen));
+        }
+        return all;
+    }
+
+    /// <summary>A board of keepsakes alone.</summary>
+    static IReadOnlyList<Block> Shown(Shelf board, IReadOnlyList<Keepsake> keepsakes)
+    {
+        const float Air = 9;
+        var all = new List<Block>();
+        while (Choose(board, all.Count, board.Width - all.Sum(b => b.Width + Air) - 2 * Air, keepsakes, all) is { } chosen) all.Add(new(Way.Cover, [], chosen));
+        return all;
+    }
+
+    /// <summary>One of the largest that go in, always the same one, and none twice on a board.</summary>
+    static Keepsake Choose(Shelf board, int number, float width, IReadOnlyList<Keepsake> keepsakes, IReadOnlyList<Block> there)
+    {
+        var fit = keepsakes.Where(k => k.Size.X + 1 <= width && k.Size.Y + 2 <= board.Depth && k.Size.Z < board.Height && there.All(b => b.Keepsake != k)).OrderByDescending(k => k.Size.X).ToList();
+        fit = fit.Where(k => k.Size.X >= fit[0].Size.X * .6f).ToList();
+        return fit.Count == 0 ? null : fit[(int)(Hash($"{board.Key}/{number}") % fit.Count)];
+    }
+
+    static void Lay(Shelf board, IReadOnlyList<Block> blocks, List<Placed> books, List<Kept> kept)
+    {
+        // What is left goes between the blocks, and at both ends.
+        float gap = (board.Width - 2 * End - blocks.Sum(b => b.Width)) / (blocks.Count + 1), x = -board.Width / 2 + End + gap;
+        int number = 0;
         foreach (var block in blocks)
         {
-            foreach (var placed in block.Way switch { Way.Spine => Spines(board, block, x), Way.Pile => Pile(board, block, x), _ => [Cover(board, block.Volumes[0], x)] }) yield return placed;
+            if (block.Keepsake is { } keepsake) kept.Add(Stand(board, keepsake, $"{board.Key}:{number++}", x));
+            else books.AddRange(block.Way switch { Way.Spine => Spines(board, block, x), Way.Pile => Pile(board, block, x), _ => [Cover(board, block.Volumes[0], x)] });
             x += block.Width + gap;
         }
+    }
+
+    static Kept Stand(Shelf board, Keepsake keepsake, string key, float x)
+    {
+        var turn = Matrix4x4.CreateRotationZ(keepsake.Facing * Geometry.Degree);
+        var (low, high) = Solid.Bounds(Corners(keepsake.Low, keepsake.High).Select(c => Vector3.Transform(c, turn)));
+        var at = new Vector3(x + .5f - low.X, -board.Depth / 2 - (low.Y + high.Y) / 2, -low.Z);
+        return new(key, keepsake, board, board.Place + Vector3.Transform(at, board.Pose), turn * board.Pose);
     }
 
     /// <summary>It leans on the back of the bookcase: far back on the low boards, that one looks down on, and hardly on the high ones.</summary>
@@ -227,11 +325,9 @@ static class BookPacker
     }
 
     /// <summary>Nobody lines up books with a ruler: each has a turn of its own, always the same.</summary>
-    static Matrix4x4 Yaw(Volume volume, float most)
-    {
-        uint hash = volume.Book.Key.Aggregate(2166136261u, (sum, letter) => (sum ^ letter) * 16777619);
-        return Matrix4x4.CreateRotationZ((hash % 1000 / 499.5f - 1) * most * Geometry.Degree);
-    }
+    static Matrix4x4 Yaw(Volume volume, float most) => Matrix4x4.CreateRotationZ((Hash(volume.Book.Key) % 1000 / 499.5f - 1) * most * Geometry.Degree);
+
+    static uint Hash(string text) => text.Aggregate(2166136261u, (sum, letter) => (sum ^ letter) * 16777619);
 
     /// <param name="move">What brings the turned model to its place on the board, from its bounds.</param>
     static Placed Put(Shelf board, Volume volume, Way way, Matrix4x4 turn, Func<Vector3, Vector3, Vector3> move)

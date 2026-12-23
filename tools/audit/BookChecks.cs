@@ -12,10 +12,10 @@ namespace CastleAudit;
 sealed class BookChecks
 {
     const string VaultScript = "BSC_LibraryVault", BookScript = "BSC_LibraryBook", PlaceScript = "BSC_LibraryPlace", ChestScript = "BSC_LibraryChest", RegisterScript = "BSC_LibraryRegister";
-    const string Vaults = "BSC_LibraryVaults", Routes = "BSC_LibraryRoutes", Guards = "BSC_LibraryQuestItems";
+    const string Vaults = "BSC_LibraryVaults", Routes = "BSC_LibraryRoutes", Guards = "BSC_LibraryQuestItems", Counted = "BSC_LibraryCountedQuestItems";
 
     /// What BSC_Library looks up by number, and the name of the record that must be there.
-    static readonly string[] LookedUp = ["BSC_LibraryQuest", Vaults, "BSC_LibraryPreview", Routes, "BSC_Library_SpareChest", Guards, "BSC_Library_DropChest"];
+    static readonly string[] LookedUp = ["BSC_LibraryQuest", Vaults, "BSC_LibraryPreview", Routes, "BSC_Library_SpareChest", Guards, "BSC_Library_DropChest", Counted];
 
     /// <summary>The models of the shelves, and of their glass, that shows as it is: only those can take a place.</summary>
     const string Solid = @"BSC\Books\", Glass = @"BSC\Books\Glass";
@@ -29,14 +29,15 @@ sealed class BookChecks
 
     BookChecks(PluginSet plugins, Report report) => (this.plugins, this.report) = (plugins, report);
 
-    public static void Run(PluginSet plugins, Report report)
+    /// <param name="delivered">As <see cref="CastleWorks.Books.Delivered"/>.</param>
+    public static void Run(PluginSet plugins, Report report, IReadOnlyDictionary<string, FormKey[]> delivered)
     {
         // A plugin without the books.
         if (!plugins.Main.Quests.Any(q => q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_Library") == true)) return;
-        new BookChecks(plugins, report).Run();
+        new BookChecks(plugins, report).Run(delivered);
     }
 
-    void Run()
+    void Run(IReadOnlyDictionary<string, FormKey[]> delivered)
     {
         var there = plugins.Sources.LookedUpBy("BSC_Library").Select(id => plugins.Records.GetValueOrDefault(new FormKey(plugins.Main.ModKey, id))?.EditorID).ToHashSet();
         foreach (string name in LookedUp.Where(n => !there.Contains(n))) report.Problem($"{name} is not where BSC_Library looks for it");
@@ -49,10 +50,13 @@ sealed class BookChecks
         var shelved = new List<IPlacedObjectGetter>();
         foreach (var key in listed.Where(chests.ContainsKey)) CheckVault(chests[key], glass, shelved);
         foreach (var stray in glass.Where(g => shelved.All(s => s.FormKey != g.Key))) report.Problem($"{stray.First().Reference.FormKey} is the glass of {stray.Key}, which stands on no shelf");
-        CheckOverlaps(shelved);
+        // What holds the books upright stands on the same boards.
+        CheckOverlaps([.. shelved, .. placed.Where(r => KeepsakeOf(r) != null)]);
         CheckRoutes(placed);
         CheckRegister(placed);
         GuardChecks.Run(plugins, Guards, owners.Keys, report);
+        CheckCounted();
+        CheckDelivered(delivered);
         report.Note($"  {titles} titles in {sections.Count} sections, {uncountedTitles} of them out of the count, and {papers} papers");
     }
 
@@ -130,19 +134,24 @@ sealed class BookChecks
 
     static bool IsModel(IActivatorGetter shown, string folder) => shown?.Model?.File.GivenPath.StartsWith(folder, StringComparison.OrdinalIgnoreCase) == true;
 
+    IStaticGetter KeepsakeOf(IPlacedObjectGetter reference) =>
+        plugins.Links.TryResolve<IStaticGetter>(reference.Base.FormKey, out var shown) && shown.Model?.File.GivenPath.StartsWith(Solid, StringComparison.OrdinalIgnoreCase) == true ? shown : null;
+
+    string NameOf(IPlacedObjectGetter reference) => BaseOf(reference)?.EditorID ?? KeepsakeOf(reference)?.EditorID;
+
     IActivatorGetter BaseOf(IPlacedObjectGetter reference) => plugins.Links.TryResolve<IActivatorGetter>(reference.Base.FormKey, out var shown) ? shown : null;
 
-    /// <summary>Two books that share a place: the crosshair would find one of them at random.</summary>
-    void CheckOverlaps(IReadOnlyList<IPlacedObjectGetter> books)
+    /// <summary>Two books that share a place: the crosshair would find one of them at random. A keepsake would hide one.</summary>
+    void CheckOverlaps(IReadOnlyList<IPlacedObjectGetter> things)
     {
         const float Cell = 64;
-        var boxes = books.Select(b => (Book: b, Box: BoxOf(b))).Where(b => b.Box != null).ToList();
+        var boxes = things.Select(b => (Book: b, Box: BoxOf(b))).Where(b => b.Box != null).ToList();
         var near = boxes.ToLookup(b => Key(b.Box.Centre));
         foreach (var (book, box) in boxes)
         {
             var (x, y, z) = Key(box.Centre);
             foreach (var other in from dx in new[] { -1, 0, 1 } from dy in new[] { -1, 0, 1 } from dz in new[] { -1, 0, 1 } from n in near[(x + dx, y + dy, z + dz)] select n)
-                if (other.Book.FormKey.ID > book.FormKey.ID && box.Meets(other.Box)) report.Problem($"{BaseOf(book).EditorID} and {BaseOf(other.Book).EditorID} stand in each other");
+                if (other.Book.FormKey.ID > book.FormKey.ID && box.Meets(other.Box)) report.Problem($"{NameOf(book)} and {NameOf(other.Book)} stand in each other");
         }
 
         static (int, int, int) Key(Vector3 at) => ((int)MathF.Floor(at.X / Cell), (int)MathF.Floor(at.Y / Cell), (int)MathF.Floor(at.Z / Cell));
@@ -151,7 +160,7 @@ sealed class BookChecks
     /// <summary>The bounds of a record are whole numbers, rounded outwards: the box is one unit smaller on each side, and touching is not meeting.</summary>
     Box BoxOf(IPlacedObjectGetter reference)
     {
-        if (BaseOf(reference)?.ObjectBounds is not { } bounds || reference.Placement is not { } placement) return null;
+        if ((BaseOf(reference)?.ObjectBounds ?? KeepsakeOf(reference)?.ObjectBounds) is not { } bounds || reference.Placement is not { } placement) return null;
         float scale = reference.Scale ?? 1;
         Vector3 low = new(bounds.First.X + 1, bounds.First.Y + 1, bounds.First.Z + 1), high = new(bounds.Second.X - 1, bounds.Second.Y - 1, bounds.Second.Z - 1);
         if (low.X >= high.X || low.Y >= high.Y) return null;
@@ -203,6 +212,32 @@ sealed class BookChecks
         foreach (var record in owners.Keys.Where(museum.Contains)) report.Problem($"{record} has a place in the Deep Armory, and another one in {owners[record]}");
     }
 
+    /// <summary>Papyrus Extender does not tell of these either: nothing marks them.</summary>
+    void CheckCounted()
+    {
+        var guards = new Dictionary<FormKey, IReadOnlyList<FormKey>>();
+        IReadOnlyList<FormKey> quests = [];
+        foreach (var entry in ListOf(Counted))
+            if (plugins.Links.TryResolve<IFormListGetter>(entry, out _)) quests = ListOf(entry);
+            else guards[entry] = quests;
+        foreach (var asked in CastleWorks.QuestMarks.Counted(plugins.Masters, owners.Keys.ToHashSet()))
+            foreach (var quest in asked.Where(q => guards.GetValueOrDefault(asked.Key)?.Contains(q) != true))
+                report.Problem($"{asked.Key} is looked for on the player by {quest} while it runs, and {Counted} does not say so: the register would take it");
+    }
+
+    /// <summary>A save keeps what its chests hold: a record that has another chest now would lie in the old one, and nothing would find it.</summary>
+    void CheckDelivered(IReadOnlyDictionary<string, FormKey[]> delivered)
+    {
+        foreach (var (chest, records) in delivered)
+        {
+            string name = $"BSC_Library_{string.Concat(chest.Split(':', '-').Select(w => char.ToUpperInvariant(w[0]) + w[1..]))}Chest";
+            foreach (var record in records.Where(r => owners.GetValueOrDefault(r) != name))
+                report.Problem($"{record} was delivered in {name}, and goes to {owners.GetValueOrDefault(record) ?? "no place"} now: a save that holds it there would lose sight of it");
+        }
+        var known = delivered.Values.SelectMany(r => r).ToHashSet();
+        foreach (var added in owners.Where(o => !known.Contains(o.Key))) report.Problem($"{added.Key} goes to {added.Value}, and deliveredbooks.json does not say so: once delivered, it stays there");
+    }
+
     // ---- What the register says
 
     void CheckRegister(IReadOnlyList<IPlacedObjectGetter> placed)
@@ -213,13 +248,29 @@ sealed class BookChecks
             report.Problem($"the library has {registers.Count} registers");
             return;
         }
-        if (!plugins.Links.TryResolve<IPlacedObjectGetter>(registers[0].One("Workshop"), out var bin) || !plugins.Links.TryResolve<IContainerGetter>(bin.Base.FormKey, out _) || (bin.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0)
-            report.Problem("the register brings nothing from the crafting wing: its Workshop is no container that stays loaded");
+        CheckWorkshop(registers[0], placed);
         // The numbers of BSC_LibraryRegister.ShowPages: eight sections, then the others with the papers.
         var told = new[] { "BooksPage", "TomesPage" }.SelectMany(page => plugins.Links.TryResolve<IMessageGetter>(registers[0].One(page), out var message)
             ? Regex.Matches(message.Description?.String ?? "", @"%\.0f of (\d+)").Select(m => int.Parse(m.Groups[1].Value)) : []).ToList();
-        var counted = sections.Append(papers).ToList();
+        var counted = sections;
+        if (plugins.Links.TryResolve<IMessageGetter>(registers[0].One("TomesPage"), out var last) && Regex.Matches(last.Description?.String ?? "", @"%\.0f").Count != sections.Count - BooksPageSections + 1)
+            report.Problem("the last page of the register tells its sections, then the papers of the cabinets");
         if (!told.SequenceEqual(counted)) report.Problem($"the register speaks of {string.Join(", ", told)} titles by section, and the chests count {string.Join(", ", counted)}");
+    }
+
+    const int BooksPageSections = CastleWorks.BookWriter.FirstPage;
+
+    /// <summary>Each container of the crafting wing that holds books, papers or tomes, in one of the two lists, and nothing that the game may unload.</summary>
+    void CheckWorkshop(IScriptEntryGetter register, IReadOnlyList<IPlacedObjectGetter> placed)
+    {
+        var (emptied, tomes) = (ListOf(register.One("Workshop")), ListOf(register.One("WorkshopTomes")));
+        if (emptied.Count == 0) report.Problem("the register brings nothing from the crafting wing: its Workshop is empty");
+        foreach (var bin in emptied.Concat(tomes))
+            if (!plugins.Links.TryResolve<IPlacedObjectGetter>(bin, out var there) || !plugins.Links.TryResolve<IContainerGetter>(there.Base.FormKey, out _) || (there.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) == 0)
+                report.Problem($"the register looks for books in {bin}, which is no container that stays loaded");
+        foreach (var bin in placed.Where(p => !tomes.Contains(p.FormKey)))
+            if (plugins.Links.TryResolve<IContainerGetter>(bin.Base.FormKey, out var kind) && kind.EditorID?.StartsWith("BSC_BinTomes") == true) report.Problem($"the register does not look at {kind.EditorID}, a bookcase of spell tomes");
+        foreach (var bin in emptied.Intersect(tomes)) report.Problem($"the register both empties {bin} and leaves its tomes there");
     }
 
     IReadOnlyList<FormKey> ListOf(string name) => ListOf(plugins.Main.FormLists.SingleOrDefault(l => l.EditorID == name)?.FormKey ?? FormKey.Null);
