@@ -327,7 +327,11 @@
       "relight": [],
       "pieces": [],
       "sample": [
-        {"key": "swag", "base": "0E9D65:Skyrim.esm", "at": [0, 30, 343.3], "turn": [0, 0, 90], "scale": 0.16}
+        {"key": "swag", "base": "078028:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "post", "base": "077FE8:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "strip", "base": "078020:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "herbs", "base": "05AD5A:Skyrim.esm", "at": [300, 0, 0]},
+        {"key": "bench", "base": "furniture\\noble\\noblebench02.nif", "at": [400, 0, 0]}
       ]
     },
     {
@@ -926,8 +930,11 @@
         {"key": "barrHornW7", "cell": "00SkystoneGuard", "base": "01F248:Skyrim.esm", "at": [3215.3, 6016, 235], "turn": [0, 0, 90]}
       ],
       "sample": [
-        {"key": "elk", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophyelk01.nif", "at": [-110, -90, 12], "turn": [0, 0, 290], "scale": 0.9},
-        {"key": "wolf", "base": "_byoh\\architecture\\byohhouse\\trophy\\byohhousetrophywolfgrey01.nif", "at": [120, -110, 10], "turn": [0, 0, 250], "scale": 0.9}
+        {"key": "horn", "base": "01F249:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hide", "base": "0E2414:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "hay", "base": "clutter\\hay\\haybale01.nif", "at": [200, 0, 0]},
+        {"key": "barrel", "base": "clutter\\barrel02.nif", "at": [300, 0, 0]},
+        {"key": "fur", "base": "05C015:Skyrim.esm", "at": [400, 0, 0]}
       ],
       "hides": ["53D622:SkystoneCastle.esp", "53D623:SkystoneCastle.esp", "53D62D:SkystoneCastle.esp"]
     },
@@ -980,10 +987,10 @@
       "text": "A claw of tusks holds a fire over the fountain. Mammoth skulls flank the door of the keep, with tanning racks below them.",
       "pieces": [],
       "sample": [
-        {"key": "rib", "base": "0BBB1A:Skyrim.esm", "at": [-75, -130, 10], "scale": 0.2},
-        {"key": "ribEast", "base": "0BBB1A:Skyrim.esm", "at": [75, -130, 10], "turn": [0, 0, 180], "scale": 0.2},
-        {"key": "ribBack", "base": "0BBB1A:Skyrim.esm", "at": [0, -60, 10], "turn": [0, 0, 90], "scale": 0.2},
-        {"key": "flame", "base": "0CD823:Skyrim.esm", "at": [0, -130, 50], "scale": 0.35}
+        {"key": "lamp", "base": "1097E7:Skyrim.esm", "at": [0, 0, 0]},
+        {"key": "hide", "base": "0E2414:Skyrim.esm", "at": [100, 0, 0]},
+        {"key": "pole", "base": "01769A:Skyrim.esm", "at": [200, 0, 0]},
+        {"key": "logs", "base": "10ACC2:Skyrim.esm", "at": [300, 0, 0]}
       ]
     },
     {
