@@ -95,7 +95,7 @@
   "meshes\\dlc01\\furniture\\snowelf\\sebench01.nif": { "mount": "Stands" },
   "meshes\\dlc01\\furniture\\snowelf\\setable01.nif": { "mount": "Stands" },
   "meshes\\architecture\\solitude\\clutter\\thalmorsbanner01.nif": { "mount": "Wall", "front": "-Y", "gap": 40 },
-  "meshes\\architecture\\solitude\\clutter\\thalmorsbanner01rod.nif": { "mount": "Flat", "front": "-Y" },
+  "meshes\\architecture\\solitude\\clutter\\thalmorsbanner01rod.nif": { "mount": "Flat", "front": "-Y", "gap": 40 },
   "meshes\\dlc01\\dungeons\\castle\\lghalls\\casexfreesmdoor01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\dlc01\\dungeons\\castle\\animated\\maingate\\casextmaintowergate01.nif": { "mount": "Wall", "front": "-Y" },
   "meshes\\dlc01\\clutter\\vampirecoffin\\vampirecoffin02.nif": { "mount": "Stands", "front": "-Y" },
