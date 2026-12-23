@@ -71,7 +71,7 @@ sealed class PileMaker
     const float Lost = 45, LostAcross = 110;
 
     /// <summary>Share of a piece that another one may hide from the visitor: of what hangs, and of what stands.</summary>
-    const float Hung = 0.35f, Stood = 0.6f;
+    const float Hung = 0.2f, Stood = 0.6f;
 
     /// <summary>A tusk, a rib: its top is this far from its foot, as a share of its width. Two of them make an arch.</summary>
     const float Leaning = 0.15f;
@@ -163,13 +163,10 @@ sealed class PileMaker
             else yield return At(Hold.Floor, -58, -84, top, 58, depth, high, true);
             yield return Pair(Hold.Floor, 62, -96, top, side, depth, stand.IsOnWall ? high - Crown : high, true);
             if (Lintel() is { } beam) yield return beam;
-            // One great thing that lies there.
+            // One great thing that stands there, when it hides nothing of the wall, or else that lies there.
+            if (stand.IsOnWall) yield return At(Hold.Floor, -60, -84, top, 60, depth, high, true);
             yield return At(Hold.Floor, -116, -88, top, 116, depth, WallLow + 10, true) with { Across = 150 };
-            if (stand.IsOnWall)
-            {
-                yield return At(Hold.Floor, -60, -84, top, 60, depth, high, true);
-                yield return At(Hold.Floor, -60, -84, top, 60, depth, WallLow + 10, true);
-            }
+            if (stand.IsOnWall) yield return At(Hold.Floor, -60, -84, top, 60, depth, WallLow + 10, true);
             yield return Pair(Hold.Floor, 60, Edge(-165, -190), top, side - 8, Edge(-90, -102), 120, true);
             yield return At(Hold.Floor, -56, front + 8, top, 56, Edge(-104, -140), 74, true);
             if (!stand.IsOnWall) yield return At(Hold.Floor, 64, front + 4, top, side, -194, 74, true);
