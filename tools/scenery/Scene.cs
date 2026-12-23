@@ -75,7 +75,8 @@ sealed class SceneReader
         bought = scripts.OfType<IScriptObjectPropertyGetter>().Where(p => Showing.Contains(p.Name)).Select(p => p.Object.FormKey)
             .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID?.StartsWith("BSC_Unique_") == true && l.EditorID.EndsWith("_Pieces")).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
-        stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).ToHashSet();
+        stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey)
+            .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID == "BSC_LibraryVaults").SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
         Themes = main.Count == 1 ? ThemeStates.Read(main[0]) : ThemeStates.Read(new SkyrimMod(ModKey.FromFileName(MainName + ".esp"), SkyrimRelease.SkyrimSE));
         var elements = Themes.Themes.SelectMany(t => t.Elements).ToList();
         ElementMarkers = elements.ToDictionary(e => e.Marker, e => e);
@@ -136,7 +137,7 @@ sealed class SceneReader
     /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
     int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 
-    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants left out.</summary>
+    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants and of the library left out.</summary>
     /// <param name="state">A new game when left out.</param>
     public IReadOnlyList<IPlacedObjectGetter> Shown(string cell, ThemeState state = null)
     {
