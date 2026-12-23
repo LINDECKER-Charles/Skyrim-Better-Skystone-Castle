@@ -543,26 +543,6 @@
       { "path": "textures/tex_u1_v1_baseColor.jpeg", "sha256": "1edc66aba85f4eacd3cac4d9910d44bb90bab68ac33955f7768f5081f1796a23" }
     ]
   },
-  "lantern_chandelier_01": {
-    "title": "Lantern Chandelier 01",
-    "author": "Kirill Sannikov",
-    "licence": "CC0-1.0",
-    "page": "https://polyhaven.com/a/lantern_chandelier_01",
-    "credit": "\"Lantern Chandelier 01\" by Kirill Sannikov, Poly Haven (CC0)",
-    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
-    "note": "Its glass is see-through: leave lantern_chandelier_01_glass out. Not looked at for lettering.",
-    "files": [
-      { "path": "lantern_chandelier_01.bin", "sha256": "2431ab40b0c336600ba58c3144b6cb257370245a5096938363aa4b796aaa5cee" },
-      { "path": "lantern_chandelier_01_2k.gltf", "sha256": "d83a359f4182b83b37e93511b3c147576f4e78452e9cc7081a98f9542d81ba21" },
-      { "path": "textures/lantern_chandelier_01_arm_2k.jpg", "sha256": "52a2acce1fe57028ad872e0971178fd1ccce752ca42f6c096ceadd07b8f3f329" },
-      { "path": "textures/lantern_chandelier_01_diff_2k.jpg", "sha256": "536ba05a51ba5f2ba8aecdfd7ff91b72089e4ca7a1b098a0a769d2e8d5340fb3" },
-      { "path": "textures/lantern_chandelier_01_glass_alpha_2k.jpg", "sha256": "3565ff818483f8d828db2db49fb90c8cfe8614f6f059299fbfbaa4b13d5e27b1" },
-      { "path": "textures/lantern_chandelier_01_glass_arm_2k.jpg", "sha256": "36b8d312e806490b4e5bdbba250bfc675bfdf0e508771b19d3b278e93b6d93c9" },
-      { "path": "textures/lantern_chandelier_01_glass_diff_2k.jpg", "sha256": "bd78a4e30768391ab5d21d11496e4db291db71ca37b221b1b19631b6e30d736e" },
-      { "path": "textures/lantern_chandelier_01_glass_nor_gl_2k.jpg", "sha256": "518b3c954ec13f1fdd6b675774277a917f84de3c2e1d798864f9c8fba61e674b" },
-      { "path": "textures/lantern_chandelier_01_nor_gl_2k.jpg", "sha256": "b9fa279cdc42f74b30d6f17463f3d1aad7edfda54d4be9a1a4019f6e86d8c243" }
-    ]
-  },
   "large_castle_door": {
     "title": "Large Castle Door",
     "author": "Tina",
@@ -980,42 +960,6 @@
       { "path": "MetalWalkway014_2K-JPG_Displacement.jpg", "sha256": "cd4efa85187d57b1f66d3390336c71ea4d77e527c6fa35b934864d62568a1701" }
     ]
   },
-  "modular_industrial_pipes_01": {
-    "title": "Modular Industrial Pipes 01",
-    "author": "Jorge Camacho",
-    "licence": "CC0-1.0",
-    "page": "https://polyhaven.com/a/modular_industrial_pipes_01",
-    "credit": "\"Modular Industrial Pipes 01\" by Jorge Camacho, Poly Haven (CC0)",
-    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
-    "files": [
-      { "path": "modular_industrial_pipes_01.bin", "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin" },
-      { "path": "modular_industrial_pipes_01_2k.gltf", "sha256": "cfa5b78079a89be885bfffadd9e3d82980c455c1a41a72aea6a01f9b3ace75b1", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_2k.gltf" },
-      { "path": "textures/modular_industrial_pipes_01_group01_arm_2k.jpg", "sha256": "13474d35bd64ccbffaee7cf15b6c889294a45c924a8da37b24dbb13924b5f9ee", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_2k.jpg" },
-      { "path": "textures/modular_industrial_pipes_01_group01_diff_2k.jpg", "sha256": "310a12247dfbbcaacafa1106e6b7cfc4b68c4d2674b6464b2e8199a21c3f5ed7", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_2k.jpg" },
-      { "path": "textures/modular_industrial_pipes_01_group01_nor_gl_2k.jpg", "sha256": "6ef90f868c2224d9f7de8d9639601c4dd915dc8c51144db0526e9ab940f2b9c4", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_2k.jpg" },
-      { "path": "textures/modular_industrial_pipes_01_group02_arm_2k.jpg", "sha256": "b114cf8d9ef958cbabd9f1cf5f4a0b33b8301d2aa7b4600a4e3f346c5d7b5be3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_2k.jpg" },
-      { "path": "textures/modular_industrial_pipes_01_group02_diff_2k.jpg", "sha256": "89c4de4912204e62bb238cb626a3ddad3ba128799ecb834edf1086d7afc62966", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_2k.jpg" },
-      { "path": "textures/modular_industrial_pipes_01_group02_nor_gl_2k.jpg", "sha256": "c9ec4ba0df837c7684f2c42adb9722c4ecb9284db7a5dd3190af90da3d89c5e0", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_2k.jpg" }
-    ]
-  },
-  "modular_pipes": {
-    "title": "Modular Pipes",
-    "author": "Kuutti Siitonen",
-    "licence": "CC0-1.0",
-    "page": "https://polyhaven.com/a/modular_pipes",
-    "credit": "\"Modular Pipes\" by Kuutti Siitonen, Poly Haven (CC0)",
-    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
-    "files": [
-      { "path": "modular_pipes.bin", "sha256": "7ebd9cd06e30f55ec78cc5cf2b89a45907ef919c36817e26f1d0544c6c7d54eb", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_pipes/modular_pipes.bin" },
-      { "path": "modular_pipes_2k.gltf", "sha256": "8209e7c2e8f07f77d5b417769af536c94a4562c972cfc8c7baaf788a5a54bf82", "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_pipes/modular_pipes_2k.gltf" },
-      { "path": "textures/modular_pipes_metal_arm_2k.jpg", "sha256": "86f932c63810afc4d1e38ceecfb1cf08d2b8ec327a7fe8361a42151ef4710b13", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_arm_2k.jpg" },
-      { "path": "textures/modular_pipes_metal_diff_2k.jpg", "sha256": "0ce1f55e57b2b3fe4788803e6e0a85bab2edf5c5d99bdbfba8ddda162af21dc6", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_diff_2k.jpg" },
-      { "path": "textures/modular_pipes_metal_nor_gl_2k.jpg", "sha256": "ba68b12fb886d99580adaee364db93db91a2de5a35046d26d2c07a7710b3ca73", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_metal_nor_gl_2k.jpg" },
-      { "path": "textures/modular_pipes_pvc_arm_2k.jpg", "sha256": "7c1091dd1d1fc88e4f499635f27dd8dcdf58684bb7d7b98efc8369d916520e9a", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_arm_2k.jpg" },
-      { "path": "textures/modular_pipes_pvc_diff_2k.jpg", "sha256": "9c271b97d7f840b2789423147e74df27c362c4e7c7da7b81c4d21bff2450a9d3", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_diff_2k.jpg" },
-      { "path": "textures/modular_pipes_pvc_nor_gl_2k.jpg", "sha256": "9242f374bbd72b237c1705414b7da2ec2f54494771e9ba3d1df1153df14820be", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_pipes/modular_pipes_pvc_nor_gl_2k.jpg" }
-    ]
-  },
   "old_mosaic_floor": {
     "title": "Old Mosaic Floor",
     "author": "Amal Kumar",
@@ -1084,19 +1028,6 @@
       { "path": "textures/ornate_mirror_01_arm_2k.jpg", "sha256": "b31fd8f34a6727e52e7e7cbd3a4c224d0e5608661bc5313b6045c84ef0604a09", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_arm_2k.jpg" },
       { "path": "textures/ornate_mirror_01_diff_2k.jpg", "sha256": "941ce78d41bb678101c9b510bbb4eeb8ad57fffb1402eed9b56284bab9d7a950", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_diff_2k.jpg" },
       { "path": "textures/ornate_mirror_01_nor_gl_2k.jpg", "sha256": "2379fbc3a500cb788999d2e5b54f3ec8b1ca46cc5061f8409413a5807216e5b8", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ornate_mirror_01/ornate_mirror_01_nor_gl_2k.jpg" }
-    ]
-  },
-  "overhead_crane": {
-    "title": "Overhead Crane",
-    "author": "Timothy3D",
-    "licence": "CC0-1.0",
-    "page": "https://polyhaven.com/a/overhead_crane",
-    "credit": "\"Overhead Crane\" by Timothy3D, Poly Haven (CC0)",
-    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
-    "note": "The shapes only, in a material of ours: its texture carries the plate of a brand.",
-    "files": [
-      { "path": "overhead_crane.bin", "sha256": "6fcbc59c9b2e563c08206d0d3ff2560872e7697991c33997eecf882315ef9b47" },
-      { "path": "overhead_crane_2k.gltf", "sha256": "d5d963f2cf54006a9931e9d68274c1135c0528e2f5f832009b188f7d0d617c71" }
     ]
   },
   "patterned_brick_wall_03": {
@@ -1175,17 +1106,6 @@
       { "path": "Planks025A_2K-JPG_Metalness.jpg", "sha256": "ef3a094b25a12476ff451aa0c1fec482d53375c897af83ac9644fe4b1aa02dae" },
       { "path": "Planks025A_2K-JPG_AmbientOcclusion.jpg", "sha256": "6116a70de31f83fa670d748efeb885cf1b3b136d2ac40592fd38fcc19afc804f" },
       { "path": "Planks025A_2K-JPG_Displacement.jpg", "sha256": "e75fdcdf96b3aad64c7fd2620ccbd1ba3fe4ed6595d81ed94cd743cafaed5e99" }
-    ]
-  },
-  "PolyPizzaCrystal": {
-    "title": "Crystal",
-    "author": "iPoly3D",
-    "licence": "CC0-1.0",
-    "page": "https://poly.pizza/m/WzWPKHFMkL",
-    "credit": "\"Crystal\" by iPoly3D, Poly Pizza (CC0)",
-    "manual": "its page gives no lasting link",
-    "files": [
-      { "path": "polypizza-crystal.glb", "sha256": "1229e8e24ed4e3cc011bdf2e1750765ec282743b09f12a10f170e175eb04ed74" }
     ]
   },
   "quatrefoil_jacquard_fabric": {
@@ -1450,22 +1370,6 @@
       { "path": "textures/vintage_grandfather_clock_01_arm_2k.jpg", "sha256": "a1e8a24a439cc98fde64549ff4b70ac4ac99ca7c2d827a353914fb350d57ad11", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_arm_2k.jpg" },
       { "path": "textures/vintage_grandfather_clock_01_diff_2k.jpg", "sha256": "568aa20873f72f7a3fd57e90cdf756e6ddd32f1e7e2d2e91656600d7070d34ba", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_diff_2k.jpg" },
       { "path": "textures/vintage_grandfather_clock_01_nor_gl_2k.jpg", "sha256": "1562948ddb6dd0cc505d0e04aa0798a97e481c92595c85073739e0269f3ac162", "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_nor_gl_2k.jpg" }
-    ]
-  },
-  "vintage_microscope": {
-    "title": "Vintage Microscope",
-    "author": "Luis José Fernández Rodríguez",
-    "licence": "CC0-1.0",
-    "page": "https://polyhaven.com/a/vintage_microscope",
-    "credit": "\"Vintage Microscope\" by Luis José Fernández Rodríguez, Poly Haven (CC0)",
-    "manual": "the terms of the site ask a program to name itself, and this script gives no name",
-    "note": "Its glass is see-through: leave vintage_microscope_glass out.",
-    "files": [
-      { "path": "vintage_microscope.bin", "sha256": "b4f906ab5fe5ba71f12dc174064ab54a7417ea89740a1c1d2247d220e7c265db" },
-      { "path": "vintage_microscope_2k.gltf", "sha256": "e18ed013ab9b50e3879cfe9c0001c05f580eba40ac5255facd241f114c717163" },
-      { "path": "textures/vintage_microscope_arm_2k.jpg", "sha256": "53d28f1c3b48c9ecf0f7eca257ee6c2757cc9e4d2b182b97487a13f9677ec89d" },
-      { "path": "textures/vintage_microscope_diff_2k.jpg", "sha256": "ff5440bdeb88c7002924bda265e6df71b3c8db4d331251e5ca5e77b526747de0" },
-      { "path": "textures/vintage_microscope_nor_gl_2k.jpg", "sha256": "412dedf6fc596d75eb50d9601c6e3018499f793ca8bc43147a64c5af8d0962ae" }
     ]
   },
   "wine_barrel_01": {

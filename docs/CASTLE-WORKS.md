@@ -60,7 +60,7 @@ room, so that the three cannot be mistaken for one another.
 |---|---|---|
 | Hall of the Dragon Hunters | The bones of a dragon hang on chains under the vault | 123,500 gold |
 | Imperial Court | Three great chandeliers, a canopy of Imperial banners, two marble Dibellas at the throne | 122,000 gold |
-| Dwemer Arcanum | A brass gear as wide as the nave, with Dwemer lamps around it | 123,500 gold |
+| Dwemer Arcanum | Three brass wheels turn in carved shafts over the nave, between the stone piers of Understone Keep | 119,500 gold |
 
 Elements are sold in the **showroom**. Its door is in the north alcove of the entrance corridor, before the throne room. It shows the catalogue
 of the theme the castle follows: one stand per element, with a ledger and a pile that sums up what the element brings, made of its own pieces.
