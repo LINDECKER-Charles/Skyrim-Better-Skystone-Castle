@@ -165,12 +165,13 @@ public class OlderSaveTests
         Assert.Equal("BSC_DeepArmory", castle.Room);
     }
 
-    /// <summary>The Skyshard Arcanaeum was the north end of the Collection Hall: whoever saved there goes to the library, where it is now, and only he.</summary>
+    /// <summary>The Skyshard Arcanaeum was the north end of the Collection Hall: whoever saved there goes to the library, where it is now, and only he. Anyone else in
+    /// that cell leaves by the door of the gallery.</summary>
     [Theory]
     [InlineData("BSC_CollectionHall", 8192, 13891, "the library")] // its entrance
     [InlineData("BSC_CollectionHall", 9300, 14500, "the library")] // its east side
-    [InlineData("BSC_CollectionHall", 8192, 9000, "BSC_CollectionHall")]
-    [InlineData("BSC_CollectionHall", 24576, 14500, "BSC_CollectionHall")]
+    [InlineData("BSC_CollectionHall", 8192, 9000, "out of BSC_CollectionHall")] // the rest of that hall was built again elsewhere in its cell
+    [InlineData("BSC_CollectionHall", 24576, 14500, "out of BSC_CollectionHall")]
     [InlineData("Forge", 8192, 15300, "Forge")]
     public void Whoever_saved_in_the_former_arcanaeum_finds_the_new_one(string room, float x, float y, string now)
     {
