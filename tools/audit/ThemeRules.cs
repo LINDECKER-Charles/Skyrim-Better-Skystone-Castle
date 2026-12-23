@@ -23,6 +23,12 @@ sealed record ThemeRules(int Themes, int Elements, IReadOnlyDictionary<string, s
     /// <summary>What a save may hold as hidden: <see cref="CastleWorks.Delivered"/>, or what a test gives.</summary>
     public IReadOnlyList<CastleWorks.Delivered.Group> Delivered { get; init; } = CastleWorks.Delivered.Read();
 
+    /// <summary>What a save made at a low level of detail may hold as hidden: <see cref="CastleWorks.Detail.Delivered"/>, or what a test gives.</summary>
+    public IReadOnlyDictionary<Mutagen.Bethesda.Plugins.FormKey, int> DeliveredDetail { get; init; } = CastleWorks.Detail.Delivered();
+
+    /// <summary>The rules of the levels of detail.</summary>
+    public CastleWorks.Detail.Rules Detail { get; init; } = CastleWorks.Detail.Rules.Read();
+
     /// <summary>Numbers of references that are gone, by plugin: <see cref="CastleWorks.Retired"/>, or what a test gives.</summary>
     public IReadOnlyDictionary<Mutagen.Bethesda.Plugins.ModKey, IReadOnlySet<uint>> Retired { get; init; } = CastleWorks.Retired.Read();
 

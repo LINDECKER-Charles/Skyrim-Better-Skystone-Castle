@@ -1,0 +1,33 @@
+{
+  "shares": { "2": 0.5, "3": 0.25 },
+  "kinds": ["Books", "Bottles", "Tableware", "Pottery", "Plants"],
+  "least": 30,
+  "largest": 90,
+  "whole": ["BSC_DeepArmory", "BSC_GreatLibrary", "BSC_TerracedGardens"],
+  "stays": ["candle", "sconce", "lamp", "lantern", "brazier", "torch", "fire", "glow", "light", "barset\\", "\\rack", "container", "barrel"],
+  "air": { "fxambbeam": 1, "fxmist": 3, "scmist": 3, "fxsmoke": 3, "petals": 3 },
+  "last": {},
+  "lights": ["WRFireLightShadow01", "MarkarthFireLightShad", "FarmInteriorFireLight01"],
+  "twins": {
+    "book02\\character assets\\book02.nif": ["Clutter\\Books\\BasicBook01.nif", 1],
+    "book02\\character assets\\book03.nif": ["Clutter\\Books\\BasicBook03.nif", 1],
+    "book02\\character assets\\book03a.nif": ["Clutter\\Books\\BasicBook03a.nif", 1],
+    "book02\\character assets\\book04.nif": ["Clutter\\Books\\BasicBook04.nif", 1],
+    "book02\\character assets\\book04a.nif": ["Clutter\\Books\\BasicBook04a.nif", 1],
+    "book02\\character assets\\book05.nif": ["Clutter\\Books\\BasicBook05.nif", 1],
+    "book02\\character assets\\book05a.nif": ["Clutter\\Books\\BasicBook05a.nif", 1],
+    "book02\\character assets\\book06.nif": ["Clutter\\Books\\BasicBook06.nif", 1],
+    "book02\\character assets\\book06a.nif": ["Clutter\\Books\\BasicBook06a.nif", 1],
+    "book02\\character assets\\book07.nif": ["Clutter\\Books\\BasicBook07.nif", 1],
+    "book02\\character assets\\book07a.nif": ["Clutter\\Books\\BasicBook07a.nif", 1],
+    "book02\\character assets\\book02large01.nif": ["Clutter\\Books\\Book02LowPoly.nif", 0.78],
+    "book02\\character assets\\book02large02.nif": ["Clutter\\Books\\Book02LowPoly02.nif", 0.78],
+    "book02\\character assets\\book02mg03.nif": ["Clutter\\Books\\Book02MG03LowPoly.nif", 1],
+    "book02\\character assets\\bookskyrim01.nif": ["Clutter\\Books\\BookSkyrim.nif", 1],
+    "book02\\character assets\\spelltomealteration.nif": ["Clutter\\Books\\SpellTomeAlterationLowPoly.nif", 1],
+    "book02\\character assets\\spelltomeconjuration.nif": ["Clutter\\Books\\SpellTomeConjurationLowPoly.nif", 1],
+    "book02\\character assets\\spelltomedestruction.nif": ["Clutter\\Books\\SpellTomeDestructionLowPoly.nif", 1],
+    "book02\\character assets\\spelltomeillusion.nif": ["Clutter\\Books\\SpellTomeIllusionLowPoly.nif", 1],
+    "book02\\character assets\\spelltomerestoration.nif": ["Clutter\\Books\\SpellTomeRestorationLowPoly.nif", 1]
+  }
+}

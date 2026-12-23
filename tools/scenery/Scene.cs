@@ -270,5 +270,5 @@ sealed class SceneReader
 /// with, is <see cref="ThemeState.Bare"/>. Goes once no plugin has the <c>Styles</c> of <c>BSC_DecorKind</c>.</summary>
 sealed record LegacyStyle(int Number) : ThemeState
 {
-    public override string ToString() => $"Style{Number}";
+    protected override string Name => $"Style{Number}";
 }

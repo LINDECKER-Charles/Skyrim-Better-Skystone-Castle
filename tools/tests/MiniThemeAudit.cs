@@ -28,6 +28,10 @@ sealed class MiniThemeAudit
     /// <summary>What older saves may hold as hidden: nothing, until a test adds walls.</summary>
     public List<Delivered.Group> Delivered { get; } = [];
     public IReadOnlyDictionary<string, FormKey[]> DeliveredBooks { get; set; } = new Dictionary<string, FormKey[]>();
+    public IReadOnlyDictionary<FormKey, int> DeliveredDetail { get; set; } = new Dictionary<FormKey, int>();
+
+    /// <summary>The rules of the levels of detail: the real ones, unless a test has its own.</summary>
+    public Detail.Rules Detail { get; set; } = CastleWorks.Detail.Rules.Read();
 
     /// <summary>The throne room and the axis of its nave, as <c>zones.json</c> cuts <c>00Skystone</c>.</summary>
     public static readonly P3Float Throne = new(2000, 800, 0), Nave = new(2000, 1750, 400);
@@ -314,7 +318,7 @@ sealed class MiniThemeAudit
     /// <summary>What the audit finds, with the rules of two themes of two elements.</summary>
     public IReadOnlyList<string> Problems(string scripts = null) => Run(scripts).Problems;
 
-    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules with { Delivered = Delivered, DeliveredBooks = DeliveredBooks }, losses: Losses);
+    public Report Run(string scripts = null) => Audit.Run(Set(scripts), MiniCastle.Sorted, Rules with { Delivered = Delivered, DeliveredBooks = DeliveredBooks, Detail = Detail, DeliveredDetail = DeliveredDetail }, losses: Losses);
 
     /// <summary>What the quests of this small game take back: nothing, unless a test says so.</summary>
     public IReadOnlyList<ReplicaChecks.Loss> Losses { get; set; } = [];
@@ -344,6 +348,13 @@ sealed class MiniThemeAudit
     public void RemoveKey(string theme, string key) => themeKeys[theme].Remove($"theme:{theme}:{key}");
 
     public void AddMainKey(string key, uint id) => mainKeys[key] = id;
+
+    /// <summary>Gives a record another key, in the main file.</summary>
+    public void ChangeMainKey(uint id, string key)
+    {
+        foreach (string old in mainKeys.Where(k => k.Value == id).Select(k => k.Key).ToList()) mainKeys.Remove(old);
+        mainKeys[key] = id;
+    }
 
     /// <summary>Adds a key to the file of a theme as it is written, without the theme's prefix.</summary>
     public void AddRawKey(string theme, string key, uint id) => themeKeys[theme][key] = id;

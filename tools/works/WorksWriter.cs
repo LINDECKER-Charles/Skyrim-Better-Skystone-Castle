@@ -77,7 +77,7 @@ static class WorksWriter
         plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, library.Control, .. gardens]);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
         new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : section == Catalog.GreatLibrary ? library.Control : sections.TryGetValue(section, out var key) ? key
-            : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller);
+            : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller, levels: new DetailWriter(plugin, cache, castle, patches, (showroom.Cell, showroom.Origin), path => DetailWriter.Look.Of(room.Models.Meshes[CastleScenery.GameFiles.ModelPath(path)])));
         var ways = plugin.CutWays();
         rooms.CheckUses();
 
