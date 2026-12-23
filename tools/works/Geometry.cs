@@ -36,9 +36,16 @@ static class Geometry
     public static Footprint? BoxOf(IObjectBoundedGetter piece, P3Float position, P3Float rotation, float scale)
     {
         if (piece.ObjectBounds is not { } bounds || (bounds.First == P3Int16.Origin && bounds.Second == P3Int16.Origin)) return null;
-        var corners = (from x in new[] { bounds.First.X, bounds.Second.X }
-                       from y in new[] { bounds.First.Y, bounds.Second.Y }
-                       from z in new[] { bounds.First.Z, bounds.Second.Z }
+        return BoxOf(new(bounds.First.X, bounds.First.Y, bounds.First.Z), new(bounds.Second.X, bounds.Second.Y, bounds.Second.Z), position, rotation, scale);
+    }
+
+    /// <inheritdoc cref="BoxOf(FormKey, P3Float, P3Float, float, ILinkCache)"/>
+    /// <param name="low">Lowest corner of the object, in its own axes, and <paramref name="high"/> the highest.</param>
+    public static Footprint BoxOf(P3Float low, P3Float high, P3Float position, P3Float rotation, float scale)
+    {
+        var corners = (from x in new[] { low.X, high.X }
+                       from y in new[] { low.Y, high.Y }
+                       from z in new[] { low.Z, high.Z }
                        select position + Rotated(new P3Float(x, y, z) * scale, rotation)).ToList();
         return new(new(corners.Min(c => c.X), corners.Min(c => c.Y), corners.Min(c => c.Z)), new(corners.Max(c => c.X), corners.Max(c => c.Y), corners.Max(c => c.Z)));
     }

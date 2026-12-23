@@ -36,6 +36,7 @@ mod is left alone. Logs are in `work\test\logs`.
 | `containers build` | A [model or a material](../tools/containers/README.md) that cannot be built from its recipe. A texture or a model of the base game that stands in for a missing source is reported as skipped |
 | `stand-ins` | A stand-in that cannot take the place of a missing source: everything is built once more without the works of other authors, into `work\test\stand-ins` |
 | `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
+| `levels of detail` | A [level of detail](CASTLE-WORKS.md#levels-of-detail) that leaves something floating or out of reach, costs more than the one before, or puts out a light ([details](../tools/scenery/README.md#levels-of-detail)) |
 | `textures` | An alternate texture whose number points at another shape than the one it names, in the model of the collection mod ([details](../tools/scenery/README.md#alternate-textures)). A model that no installed mod ships is reported as skipped |
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
 | `navmesh` | People can walk in the rooms of this mod as they are now, and through their doors ([details](../tools/navmesh/README.md)). Fails when furniture moved since the meshes were written: run `tools/navmesh.ps1`, then `tools/sync.ps1` |

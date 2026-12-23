@@ -183,10 +183,13 @@ sealed class PluginBuilder
         return list.FormKey;
     }
 
-    public FormKey Message(string editorId, string text, string title = null, params string[] buttons)
+    public FormKey Message(string editorId, string text, string title = null, params string[] buttons) => Message(keys["msg:" + editorId], editorId, text, title, buttons);
+
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey Message(FormKey key, string editorId, string text, string title = null, params string[] buttons)
     {
         if (buttons.Length > 10) throw new InvalidOperationException($"{editorId}: a message box holds 10 buttons at most");
-        var message = new Message(keys["msg:" + editorId], SkyrimRelease.SkyrimSE)
+        var message = new Message(key, SkyrimRelease.SkyrimSE)
         {
             EditorID = editorId, Description = text, Name = title, INAM = new byte[4],
         };

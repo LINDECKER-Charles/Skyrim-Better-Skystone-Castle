@@ -6,38 +6,60 @@ namespace CastleScenery;
 
 /// <summary>A state of the decoration themes that the checks judge, or that a render shows.</summary>
 /// <remarks>Text forms, as <c>-State</c> takes them: <c>NewGame</c>, <c>Bare</c>, <c>AsBuilt</c>, <c>Theme1</c>..<c>Theme3</c>,
-/// <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>.</remarks>
+/// <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>. Any of them at a lower level of detail, 1 to 3, with <c>@&lt;level&gt;</c>
+/// behind it: <c>Theme1@3</c>.</remarks>
 abstract record ThemeState
 {
+    /// <summary>The level of detail that shows the least.</summary>
+    public const int LowestLevel = 3;
+
+    const char LevelMark = '@';
+
+    /// <summary>Level of detail: 0, the castle as it is, to <see cref="LowestLevel"/>.</summary>
+    public int Level { get; init; }
+
+    /// <summary>The state without its level.</summary>
+    protected abstract string Name { get; }
+
+    public sealed override string ToString() => Level == 0 ? Name : $"{Name}{LevelMark}{Level}";
+
     /// <summary>As the plugin starts: theme 1, nothing owned, the other purchases as the plugin starts them.</summary>
-    public sealed record NewGame : ThemeState { public override string ToString() => nameof(NewGame); }
+    public sealed record NewGame : ThemeState { protected override string Name => nameof(NewGame); }
 
     /// <summary>Every other purchase bought, no element: the fixtures and showroom set 1 only.</summary>
-    public sealed record Bare : ThemeState { public override string ToString() => nameof(Bare); }
+    public sealed record Bare : ThemeState { protected override string Name => nameof(Bare); }
 
     /// <summary>Lazz's castle as he built it, for reference only: the fixtures and every layer of originals.</summary>
-    public sealed record AsBuilt : ThemeState { public override string ToString() => nameof(AsBuilt); }
+    public sealed record AsBuilt : ThemeState { protected override string Name => nameof(AsBuilt); }
 
     /// <summary>Theme <paramref name="Number"/> active, its 20 elements owned.</summary>
-    public sealed record Theme(int Number) : ThemeState { public override string ToString() => $"Theme{Number}"; }
+    public sealed record Theme(int Number) : ThemeState { protected override string Name => $"Theme{Number}"; }
 
     /// <summary>Theme <paramref name="Number"/> active, only <paramref name="Element"/> owned.</summary>
-    public sealed record Alone(int Number, string Element) : ThemeState { public override string ToString() => $"Alone:{Number}:{Element}"; }
+    public sealed record Alone(int Number, string Element) : ThemeState { protected override string Name => $"Alone:{Number}:{Element}"; }
 
     /// <summary>Theme <paramref name="Number"/> active, those elements owned: the fill sequences of the renders.</summary>
     public sealed record Owned(int Number, IReadOnlyList<string> Elements) : ThemeState
     {
-        public override string ToString() => $"Owned:{Number}:{string.Join(",", Elements)}";
+        protected override string Name => $"Owned:{Number}:{string.Join(",", Elements)}";
 
-        public bool Equals(Owned other) => other != null && Number == other.Number && Elements.SequenceEqual(other.Elements);
+        public bool Equals(Owned other) => other != null && Level == other.Level && Number == other.Number && Elements.SequenceEqual(other.Elements);
 
-        public override int GetHashCode() => HashCode.Combine(Number, Elements.Count);
+        public override int GetHashCode() => HashCode.Combine(Level, Number, Elements.Count);
     }
 
     /// <summary>The other purchases are all bought, rather than as the plugin starts them.</summary>
     public bool OthersBought => this is not NewGame;
 
     public static ThemeState Parse(string text)
+    {
+        int mark = text?.LastIndexOf(LevelMark) ?? -1;
+        if (mark < 0) return Whole(text);
+        return int.TryParse(text[(mark + 1)..], out int level) && level is >= 0 and <= LowestLevel ? Whole(text[..mark]) with { Level = level }
+            : throw new InvalidOperationException($"\"{text}\": a level of detail is 0 to {LowestLevel}");
+    }
+
+    static ThemeState Whole(string text)
     {
         var parts = (text ?? "").Split(':');
         return parts switch
@@ -48,7 +70,7 @@ abstract record ThemeState
             [var theme] when theme.StartsWith(nameof(Theme), StringComparison.Ordinal) && int.TryParse(theme[nameof(Theme).Length..], out int n) && n > 0 => new Theme(n),
             [nameof(Alone), var n, var element] when int.TryParse(n, out int number) && number > 0 && element.Length > 0 => new Alone(number, element),
             [nameof(Owned), var n, var elements] when int.TryParse(n, out int number) && number > 0 && elements.Length > 0 => new Owned(number, elements.Split(',')),
-            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..."),
+            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..., with @<level> behind it for less detail"),
         };
     }
 }
@@ -64,6 +86,8 @@ abstract record ThemeState
 /// none: they only carry the player while an older save loads (<c>CastleWorks.ShellWriter</c>).
 /// The rule, with <c>t</c> the active theme: an element marker is on when its element is effective; a layer when an effective element of
 /// <c>t</c> carries it; a fixture unless an effective element of <c>t</c> replaces it, hiding winning; showroom set <c>k</c> when <c>k == t</c>.
+/// Then the level of detail (<see cref="Levels"/>), read from the lists that <c>CastleWorks.DetailWriter</c> writes: a layer that is thinned gives way to its sets of copies,
+/// and each marker of what goes is on until its level.
 /// </remarks>
 sealed class ThemeStates
 {
@@ -90,6 +114,48 @@ sealed class ThemeStates
 
     /// <param name="Part"><c>Built</c>, <c>Common</c>, <c>Lights</c>, or <c>Hidden</c> for one thing alone.</param>
     public sealed record Fixture(string Part, string Zone);
+
+    /// <summary>The lists of the levels of detail, that go side by side. Empty in a plugin without levels: every level then shows the same.</summary>
+    /// <param name="Layers">The layers that are thinned. The first ones, as many as <paramref name="Rest"/>, are those whose books have a lighter twin: from level 1 on, their
+    /// copies take their place.</param>
+    /// <param name="Until">What goes at levels 1, 2 and 3.</param>
+    /// <param name="First">Copies that every level shows, for each layer.</param>
+    /// <param name="Half">Copies that level 3 no longer shows.</param>
+    /// <param name="Rest">Copies that level 1 only shows.</param>
+    public sealed record Detail(IReadOnlyList<FormKey> Layers, IReadOnlyList<FormKey> Until, IReadOnlyList<FormKey> First, IReadOnlyList<FormKey> Half, IReadOnlyList<FormKey> Rest)
+    {
+        public static readonly Detail None = new([], [], [], [], []);
+
+        /// <summary>EditorIDs of the lists, in the same order.</summary>
+        public static readonly string[] Lists = ["BSC_DetailLayers", "BSC_DetailAlways", "BSC_DetailA", "BSC_DetailB", "BSC_DetailC"];
+
+        /// <summary>The markers that only a level decides.</summary>
+        public IEnumerable<FormKey> Markers => Until.Concat(First).Concat(Half).Concat(Rest);
+
+        public static Detail Read(IReadOnlyDictionary<string, IReadOnlyList<FormKey>> lists)
+        {
+            var found = Lists.Select(l => lists.GetValueOrDefault(l)).ToList();
+            if (found.All(l => l == null)) return None;
+            if (found.IndexOf(null) is >= 0 and var missing) throw new InvalidOperationException($"the levels of detail have no {Lists[missing]}");
+            if (found[1].Count != ThemeState.LowestLevel || found[2].Count != found[0].Count || found[3].Count != found[0].Count || found[4].Count > found[0].Count)
+                throw new InvalidOperationException("the lists of the levels of detail do not go side by side");
+            return new(found[0], found[1], found[2], found[3], found[4]);
+        }
+
+        /// <summary>Applies a level to what a state wants of the layers.</summary>
+        public void Apply(IDictionary<FormKey, bool> wanted, int level)
+        {
+            for (int i = 0; i < Until.Count; i++) wanted[Until[i]] = level <= i;
+            for (int i = 0; i < Layers.Count; i++)
+            {
+                bool shown = wanted.TryGetValue(Layers[i], out bool on) && on, thinned = shown && (level > 1 || level == 1 && i < Rest.Count);
+                wanted[First[i]] = thinned;
+                wanted[Half[i]] = thinned && level < 3;
+                if (i < Rest.Count) wanted[Rest[i]] = thinned && level == 1;
+                if (thinned) wanted[Layers[i]] = false;
+            }
+        }
+    }
 
     ThemeStates(FormKey? controller, IReadOnlyList<Theme> themes, IReadOnlyDictionary<FormKey, Layer> layers, IReadOnlyDictionary<FormKey, Fixture> fixtures,
         IReadOnlyDictionary<FormKey, string> walls, IReadOnlyDictionary<FormKey, string> spares)
@@ -126,7 +192,10 @@ sealed class ThemeStates
     /// <summary>What tells <see cref="ShellScript"/> that the walls of a marker stand: a second one of some walls, on the very same spot.</summary>
     public IReadOnlySet<FormKey> Witnesses { get; private init; } = new HashSet<FormKey>();
 
-    /// <summary>Every marker that a state decides: showroom sets, element markers, layers, fixtures and walls.</summary>
+    /// <summary>The levels of detail.</summary>
+    public Detail Levels { get; private init; } = Detail.None;
+
+    /// <summary>Every marker that the themes decide: showroom sets, element markers, layers, fixtures and walls. Those of <see cref="Levels"/> are not among them.</summary>
     public IReadOnlySet<FormKey> Markers { get; }
 
     /// <summary>States that the scenery judges in every cell: <c>NewGame</c>, <c>Bare</c>, then each theme with all its elements.</summary>
@@ -170,14 +239,20 @@ sealed class ThemeStates
         {
             Witnesses = placed.Select(p => ScriptOf(p, ShellScript)).Where(s => s != null).SelectMany(s => List(lists, s, "Witnesses"))
                 .SelectMany(l => lists.TryGetValue(l, out var pieces) ? pieces : []).ToHashSet(),
+            Levels = Detail.Read(main.FormLists.Where(l => l.EditorID != null).GroupBy(l => l.EditorID).ToDictionary(g => g.Key, g => lists[g.First().FormKey])),
         };
     }
 
-    /// <summary>On or off, for every marker of <see cref="Markers"/>.</summary>
+    /// <summary>The states of <see cref="Judged"/> that a level of detail thins: everything bought with no element at the lowest level, then each theme with all its elements at each
+    /// level. None without levels.</summary>
+    public IEnumerable<ThemeState> Thinned => Levels == Detail.None ? [] : new ThemeState[] { new ThemeState.Bare { Level = ThemeState.LowestLevel } }
+        .Concat(Themes.SelectMany(t => Enumerable.Range(1, ThemeState.LowestLevel).Select(level => new ThemeState.Theme(t.Number) { Level = level })));
+
+    /// <summary>On or off, for every marker of <see cref="Markers"/> and of <see cref="Levels"/>.</summary>
     public IReadOnlyDictionary<FormKey, bool> Of(ThemeState state)
     {
         if (!HasThemes) return new Dictionary<FormKey, bool>();
-        return state switch
+        var wanted = state switch
         {
             ThemeState.NewGame or ThemeState.Bare => Wanted(1, _ => false),
             ThemeState.AsBuilt => AsBuilt(),
@@ -186,6 +261,8 @@ sealed class ThemeStates
             ThemeState.Owned { Number: var n, Elements: var keys } => Wanted(n, e => keys.Select(k => Find(n, k).Key).Contains(e.Key)),
             _ => throw new InvalidOperationException($"no rule for {state}"),
         };
+        Levels.Apply(wanted, state.Level);
+        return wanted;
     }
 
     /// <summary>The markers that a state shows.</summary>

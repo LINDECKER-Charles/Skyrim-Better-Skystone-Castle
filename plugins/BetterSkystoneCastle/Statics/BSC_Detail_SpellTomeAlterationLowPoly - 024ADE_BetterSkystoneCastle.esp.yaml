@@ -1,0 +1,8 @@
+FormKey: 024ADE:BetterSkystoneCastle.esp
+EditorID: BSC_Detail_SpellTomeAlterationLowPoly
+ObjectBounds:
+  First: -10, -12, -2
+  Second: 10, 12, 3
+Model:
+  File: Clutter\Books\SpellTomeAlterationLowPoly.nif
+Unused: 0x000000

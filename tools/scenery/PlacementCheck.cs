@@ -99,6 +99,9 @@ sealed class PlacementCheck
     /// <summary>Whether the ceiling or the wall that a piece is made for holds it.</summary>
     bool IsHeld(int index) => reviews[pieces[index].Model] is var review && Gap(index, pieces[index], review, review.FrontAxis is { } axis ? pieces[index].Direction(axis) : null) == null;
 
+    /// <summary>Whether it is made for a wall or a ceiling, that holds it.</summary>
+    bool IsHung(int index) => reviews[pieces[index].Model] is { Mount: Mount.Wall or Mount.Ceiling } && IsHeld(index);
+
     string Problem(int index, Piece piece, Review review)
     {
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
@@ -127,6 +130,46 @@ sealed class PlacementCheck
         };
         float gap = sides.Min(side => Gap(index, piece, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
         return gap <= allowed || (review.Stacks && IsStacked(index, piece)) || (review.Hangs && Gap(index, piece, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
+    }
+
+    /// <summary>What this room holds and the same one with less in it no longer does, whoever placed it: a level of detail took the table from under the bowl. A copy is
+    /// compared with the piece on whose spot it stands.</summary>
+    /// <remarks>Only what reached as low as the piece may have held it: a book holds nothing of its table. Dust, mist and leaves hold nothing at all. A pelt whose wall
+    /// is still behind it only brushed the books under it.</remarks>
+    /// <param name="thinned">Made from this one, by <see cref="With"/>.</param>
+    public IReadOnlyList<string> Loosened(PlacementCheck thinned)
+    {
+        var spots = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i)).ToLookup(i => pieces[i].Position);
+        var still = Enumerable.Range(0, thinned.pieces.Count).Where(i => !thinned.hidden.Contains(i)).Select(i => thinned.pieces[i].Position).ToHashSet();
+        var gone = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].Body.Count > 0 && !still.Contains(pieces[i].Position) && !Airy.Any(pieces[i].Model.Contains)).Select(i => Solid.Bounds(pieces[i].Body)).ToList();
+        return Enumerable.Range(0, thinned.pieces.Count).AsParallel().AsOrdered().Where(i => !thinned.hidden.Contains(i) && !thinned.pieces[i].IsBox && thinned.pieces[i].Body.Count > 0 && IsNear(thinned.pieces[i]) && !thinned.IsHung(i))
+            .Where(i => spots[thinned.pieces[i].Position].Any(was => (Rests(was) && !thinned.Rests(i)) || (Touches(was) && !thinned.Touches(i))))
+            .Select(i => $"{thinned.pieces[i]}: nothing holds it any more").ToList();
+
+        bool IsNear(Piece piece)
+        {
+            var (low, high) = Solid.Bounds(piece.Body);
+            var margin = new Vector3(Beside);
+            return gone.Any(g => g.Low.Z <= low.Z + RestingGap && Vector3.Max(low - margin, g.Low) is var from && Vector3.Min(high + margin, g.High) is var to && from.X <= to.X && from.Y <= to.Y && from.Z <= to.Z);
+        }
+    }
+
+    static readonly string[] Airy = [@"\effects\", @"\plants\"];
+
+    /// <summary>How close a piece that goes was to the ones it may have held.</summary>
+    const float Beside = 6;
+
+    bool Rests(int index) => Gap(index, pieces[index], -Vector3.UnitZ, FootHeld, Sunk) <= RestingGap || Lies(index, pieces[index]);
+
+    bool Touches(int index)
+    {
+        var met = new HashSet<int>();
+        foreach (var point in Solid.Points(pieces[index].Body))
+        {
+            space.Around(point, Beside, other => other != index && !pieces[other].IsBox, met);
+            if (met.Count > 0) return true;
+        }
+        return false;
     }
 
     /// Whether the piece stands on another one of its model, in the same place and turned the same way.

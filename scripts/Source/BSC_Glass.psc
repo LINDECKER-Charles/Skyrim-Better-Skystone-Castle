@@ -58,3 +58,28 @@ Function Hide(ObjectReference akPiece, String asShape) Global
 		PO3_SKSEFunctions.ToggleChildNode(akPiece, asShape, True)
 	EndIf
 EndFunction
+
+; The glass of a place of the Great Library, see-through by itself: the one shape of its model, which each of them names alike. The rest of the model stays, with
+; what the crosshair meets.
+Function ShowBook(ObjectReference akPlace, Bool abShown) Global
+	If IsSupported() && akPlace.Is3DLoaded()
+		PO3_SKSEFunctions.ToggleChildNode(akPlace, "Glass 0", !abShown)
+	EndIf
+EndFunction
+
+; Has every place of the Great Library look at the level of detail. akVisitor is in the room: nothing lists the places, only the room knows them.
+Function AskPlaces(ObjectReference akVisitor) Global
+	If !IsSupported()
+		Return
+	EndIf
+	; Activators, as far as the room goes.
+	ObjectReference[] All = PO3_SKSEFunctions.FindAllReferencesOfFormType(akVisitor, 24, 30000.0)
+	Int Index = All.Length
+	While Index > 0
+		Index -= 1
+		BSC_LibraryPlace Place = All[Index] as BSC_LibraryPlace
+		If Place
+			Place.RegisterForSingleUpdate(0.1)
+		EndIf
+	EndWhile
+EndFunction

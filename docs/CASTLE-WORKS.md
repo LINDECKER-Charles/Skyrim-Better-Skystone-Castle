@@ -82,6 +82,55 @@ What was bought of a theme stays owned when the castle follows another one. An e
 not yet built asks for those sections first: *First build the East Guest Rooms.* The showroom holds only the ledgers of the theme followed:
 to buy from another theme, switch to it first.
 
+## Levels of detail
+
+For weaker computers the castle can show fewer small things. There are four levels, chosen on the page *Settings* of the
+[configuration menu](#configuration-menu). The choice is free, can be changed at any time, and works in the bare castle as in every theme.
+
+| Level | What it shows |
+|---|---|
+| 0, *High King's Splendor* | Everything. This is the castle as it is without levels, to the piece, and what a new game starts with |
+| 1, *Jarl's Comfort* | The same things. The heaviest books of the shelves are swapped for lighter models of the game with the same cover, and the broad beams of dust go |
+| 2, *Thane's Measure* | A little more than half of the small things of the shelves and tables. Five fire lights give the same light without casting shadows |
+| 3, *Hearth and Bread* | About half of them. The mists go, and in the Great Library the glass of the books not yet found, with powerofthree's Papyrus Extender |
+
+- **What never changes**: people, walls, furniture, workbenches, containers and what they show, weapon racks and what they hold, items to take, the pieces of the
+  themes, carpets, banners, paintings, candles, chandeliers, and the number of lights.
+- Only Lazz's books, bottles, tableware, pottery and plants are thinned, in the rooms where that is worth it. Every element that was bought keeps
+  at least a quarter of its small things, and more where a shelf or a crate would look empty: so level 3 shows only a little less than level 2.
+- **What touches goes or stays together**: a row of books, a laid place, a pile. A bookcase, a shelf on a wall, a wine rack or a crate that held
+  something keeps a row, a pot its plant and a large dish its food. What stays keeps what carries it.
+- From level 2 on, plants that can be picked in a thinned room go with the others: a copy would give its ingredient twice. The beds of the Terraced Gardens
+  are not concerned.
+
+What there is to draw in the heaviest theme with every element bought, in references / shapes / thousands of triangles. Measured on 2026-12-23; every
+replay moves it a little, `tools/scenery.ps1 -Levels` prints it for the plugin at hand.
+
+| Cell | Level 0 | Level 1 | Level 2 | Level 3 | Shapes, triangles saved at level 3 |
+|---|---|---|---|---|---|
+| `00Skystone` | 1,474 / 4,830 / 1,124 | 1,468 / 4,389 / 1,062 | 1,313 / 3,883 / 953 | 1,281 / 3,822 / 938 | 21% / 17% |
+| `00SkystoneDining` | 2,082 / 5,831 / 1,464 | 2,082 / 5,331 / 1,393 | 1,877 / 4,475 / 1,198 | 1,851 / 4,418 / 1,182 | 24% / 19% |
+| `00SkystoneGuard` | 1,473 / 3,807 / 925 | 1,473 / 3,552 / 889 | 1,318 / 3,062 / 766 | 1,297 / 3,022 / 757 | 21% / 18% |
+| `00SkystoneUnderkeep` | 1,162 / 3,485 / 750 | 1,154 / 3,237 / 715 | 1,139 / 3,116 / 693 | 1,134 / 3,088 / 688 | 11% / 8% |
+| `00SkystoneGarden` | 529 / 1,329 / 289 | 525 / 1,125 / 260 | 498 / 1,060 / 245 | 497 / 1,056 / 245 | 21% / 15% |
+| `00SkystoneStables` | 264 / 786 / 169 | 264 / 676 / 153 | 240 / 575 / 127 | 233 / 544 / 120 | 31% / 29% |
+| `00SkystoneGatehouse` | 167 / 662 / 165 | 163 / 589 / 156 | 142 / 425 / 122 | 132 / 410 / 119 | 38% / 28% |
+| `00SkystoneGateJail` | 126 / 373 / 83 | 122 / 365 / 82 | 94 / 241 / 59 | 91 / 232 / 56 | 38% / 32% |
+| `BSC_CraftingWing` | 412 / 2,432 / 1,013 | 412 / 2,432 / 1,013 | 367 / 1,862 / 887 | 367 / 1,862 / 887 | 23% / 12% |
+| `BSC_VipQuarters` | 329 / 1,387 / 417 | 329 / 1,387 / 417 | 298 / 1,024 / 340 | 288 / 944 / 323 | 32% / 23% |
+| `BSC_CollectionHall` | 2,165 / 7,058 / 3,763 | 2,164 / 7,056 / 3,763 | 2,082 / 6,905 / 3,723 | 2,074 / 6,892 / 3,718 | 2% / 1% |
+| `BSC_GreatLibrary` | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 1,187 / 2,142 / 1,027 | 0% / 0% |
+| `BSC_DeepArmory` | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 815 / 2,056 / 1,014 | 0% / 0% |
+
+The other cells change by 1 % at most.
+
+### Limits of the levels
+
+- **The full collections gain almost nothing.** The Collection Hall, the Great Library and the Deep Armory cost what they cost because of the items on
+  display, which no level hides, except for the glass books of the library at level 3. Nothing is done for them yet.
+- The Deep Armory, the Great Library and the Terraced Gardens keep all their decoration. The grounds outside are not thinned.
+- Not tested in game, and **no frame rate was measured**: the table counts what there is to draw, not what a computer gains.
+
 ## Configuration menu
 
 Needs [SkyUI](mods/skyui.md). It tells how far everything is, and where in the castle to go for the rest: point at a line to read it. It gives nothing and takes
@@ -96,7 +145,7 @@ nothing back.
 | **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
-| **Settings** | *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
 What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
 loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
@@ -192,6 +241,8 @@ plugin whose rooms have changed.
 | `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory`, `BSC_GreatLibrary`, `BSC_TerracedGardens` | Cells of the stands, of the beds of the followers, of the Deep Armory, of the Great Library and of the [Terraced Gardens](TERRACED-GARDENS.md#for-the-developer) |
 | `BSC_DecorThemesRef` (`0F0001`), `BSC_DecorTheme` | The controller, looked up by FormID: never renumber it. The theme followed, 1 to 3 |
 | `BSC_Themes`, `BSC_ThemeMarkers`, `BSC_ThemeFixtures`, `BSC_ThemeIdleMarkers`, `BSC_ThemeStartsOn` | Lists of the controller: the themes, every marker it applies, the fixtures among them, the layers no element carries, and the markers that start on |
+| `BSC_DetailLevel` (`0F00B0`), `BSC_DetailLayers` (`0F00B1`), `BSC_DetailAlways` (`0F00B2`), `BSC_DetailA`, `BSC_DetailB`, `BSC_DetailC` (`0F00B3` to `0F00B5`), `BSC_DetailNoExtender` (`0F00B6`) | The [levels of detail](#levels-of-detail), looked up by FormID: never renumber them. The level, 0 to 3; the layers that are thinned, those with books first; the markers of what goes at levels 1, 2 and 3; and, side by side with the layers, the markers of the copies shown up to level 3, up to level 2, and at level 1 only (layers with books). The message of the level that needs powerofthree's Papyrus Extender |
+| `BSC_DetailSet_...`, `BSC_DetailUntil...` | Markers of the copies that take the place of a layer, and of what no layer holds. All of them are in `BSC_ThemeMarkers` |
 | `BSC_Layer_...`, `BSC_Fixture_...`, `BSC_Lights_...` | Layers and fixtures of Lazz's decoration |
 | `BSC_Hidden_<Zone>_<FormID>` | Marker of one thing of the bare castle that some element hides: a fire, an emblem |
 | `BSC_Shell_<Zone>`, `BSC_Spare_<Zone>` | Markers of the castle's own walls in a zone, and of the spare ones on the same spots |

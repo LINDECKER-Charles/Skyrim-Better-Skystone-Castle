@@ -45,6 +45,7 @@ Int StatusOption
 Int BathOption
 Int ArmoryOption
 Int LibraryOption
+Int LevelOption
 ; Number of the theme on the page, 0 on the other pages.
 Int PageTheme
 ; Whether the page is one of the developer's. Nothing is given nor taken on another one.
@@ -106,6 +107,8 @@ Event OnOptionHighlight(Int a_option)
 		SetInfoText("Large changes start when the menu closes. Messages then say how far they are. Around you, in the castle, the screen may go dark for some seconds: the game goes on, stay where you are.")
 	ElseIf a_option == BathOption
 		SetInfoText("Ticked: you undress when you step into the bath of the Dining Hall, and dress again when you leave it. Clear it to keep your clothes on. The other people of the castle undress in its baths either way.")
+	ElseIf a_option == LevelOption
+		SetInfoText(BSC_Detail.Describe(BSC_Detail.Level()))
 	ElseIf a_option == RefreshOption
 		SetInfoText("Turns every decoration of the themes off and on again once, so that a piece that shows when it should not, or the reverse, catches up. Runs when the menu closes, and is the longest of all.")
 	ElseIf BedOf(a_option) >= 0
@@ -124,6 +127,8 @@ Event OnOptionSelect(Int a_option)
 		SetTextOptionValue(StatusOption, StatusText())
 	ElseIf a_option == BathOption
 		ToggleBath()
+	ElseIf a_option == LevelOption
+		TurnLevel()
 	ElseIf a_option == RefreshOption
 		RequestRefresh()
 	ElseIf BedOf(a_option) >= 0
@@ -198,6 +203,7 @@ Function ForgetOptions()
 	BathOption = -1
 	ArmoryOption = -1
 	LibraryOption = -1
+	LevelOption = -1
 	PageTheme = 0
 	About = new String[128]
 	Listed = new BSC_Purchase[128]
@@ -327,6 +333,9 @@ Function ShowPlayerPage(String asPage)
 EndFunction
 
 Function ShowSettings()
+	AddHeaderOption("For slower computers")
+	LevelOption = AddTextOption("Level of detail", BSC_Detail.Name(BSC_Detail.Level()))
+	AddEmptyOption()
 	AddHeaderOption("Customs of the castle")
 	ShowBath()
 	AddEmptyOption()
@@ -635,6 +644,15 @@ Function ToggleBath()
 		Undress.SetValueInt(Undresses as Int)
 		SetToggleOptionValue(BathOption, Undresses)
 	EndIf
+EndFunction
+
+; Each click goes to the next level, and from the lowest back to everything. The castle follows once, when the menu closes.
+Function TurnLevel()
+	BSC_Detail.SetLevel((BSC_Detail.Level() + 1) % 4)
+	BSC_Works.Get().ApplySoon()
+	SetTextOptionValue(LevelOption, BSC_Detail.Name(BSC_Detail.Level()))
+	SetInfoText(BSC_Detail.Describe(BSC_Detail.Level()))
+	TellWaiting()
 EndFunction
 
 ; A save made before the service at the tables keeps the staff it had then: the waitress is only known to the service.

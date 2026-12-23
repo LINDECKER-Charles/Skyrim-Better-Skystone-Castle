@@ -9,6 +9,7 @@ Checks how the pieces of our rooms are placed, from the built plugins and the mo
 | `tools/scenery.ps1 -Cell Tamriel` | Checks what stands outside, around the castle (see below) |
 | `tools/scenery.ps1 -Skip BSC_CollectionHall` | Checks every cell but one |
 | `tools/scenery.ps1 -View theme2.png -State Theme2` | Draws the outside in a state, from the plain, the road, the gate, the courtyard and above (see below) |
+| `tools/scenery.ps1 -Levels` | Judges the [levels of detail](#levels-of-detail), and prints what each one shows |
 | `tools/scenery.ps1 -Sheet models.txt -Picture models.png` | Draws models from their six sides, to find out which one is the front, and prints their collision layers |
 | `tools/scenery.ps1 -Solids` | Writes `tools/works/layouts/solids.json` again: the room that each piece of the theme files takes, from the collision of its model, and `sizes.json`, the bounds of the models named by their path |
 | `tools/scenery.ps1 -Textures` | Checks the alternate textures of our records, that the files of our texture sets are there, that glass pieces leave nothing opaque, and that what the themes, the Deep Armory and the showroom place looks like Skyrim (see below) |
@@ -42,6 +43,24 @@ nothing holds it there. The same spot is within half a unit of height: the rugs 
 
 A plugin made before the themes (the decoration kinds and their `Styles`) has no state of the themes: it is judged as a new game, then with
 everything bought in each of its styles, as before. That reading goes once no plugin has a `BSC_DecorKind` with styles.
+
+### Levels of detail
+
+`@1` to `@3` behind a state shows it at a lower [level of detail](../../docs/CASTLE-WORKS.md#levels-of-detail): `Theme1@3`. `-Dump`, `-View` and `-Defects` take it
+too, and `-Defects -State Levels` looks at every state below. Without `@`, a state shows everything, and the plain check judges that alone.
+
+`-Levels` judges `Bare@3` and each theme at levels 1 to 3, each against the same state with everything in it:
+
+| Problem | Meaning |
+|---|---|
+| nothing holds it any more | A piece, ours or the castle's, stood on or touched something that the level took away. What floated already is not told again |
+| out of reach, cannot be used | As in the plain check, when it was in reach at level 0 |
+| it was not there at level *n* | A level only takes away: a copy must stand where a piece of the level before stood |
+| level *n* costs more than level *n - 1* | More references, shapes, triangles or shadows |
+| level *n* has *x* lights, and level *n - 1* *y* | A light that casts shadows gives way to one that casts none, never to the dark |
+
+`level <cell> <state>:` lines give the references, shapes, triangles and lights of the four levels. They count what the room holds, not what the game draws from one
+place, and say nothing of a frame rate.
 
 ### Only the themes
 

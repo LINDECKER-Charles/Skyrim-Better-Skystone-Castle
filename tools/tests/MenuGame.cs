@@ -87,6 +87,7 @@ sealed class MenuGame : Papyrus.IHost
         Record(0x0F0063, this.sections[Catalog.GreatLibrary]);
         Record(0x0F000A, Bath);
         Record(0x0F00A0, Dev);
+        Record(0x0F00B0, Detail);
         Record(0x00000F, new Item("Gold"), "Skyrim.esm");
         Record(0x000862, preview);
         Record(0x0F0002, New("BSC_Progress"));
@@ -120,6 +121,7 @@ sealed class MenuGame : Papyrus.IHost
     public object[] Themes { get; private set; }
     public Setting Dev { get; } = new(0);
     public Setting Bath { get; } = new(1);
+    public Setting Detail { get; } = new(0);
     public bool Patches { get; }
     public Papyrus.Instance Table { get; }
     public Papyrus.Instance[] Rooms { get; }

@@ -1,0 +1,21 @@
+FormKey: 024DBE:BetterSkystoneCastle.esp
+VersionControl: 943626
+EditorID: BSC_Detail_MarkarthFireLightShad
+FormVersion: 37
+Version2: 3
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 256
+Color: '#00CF985A'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 7.8949
+FlickerPeriod: 0.33333334
+FlickerIntensityAmplitude: 0.4
+FlickerMovementAmplitude: 3.5
+FadeValue: 2
