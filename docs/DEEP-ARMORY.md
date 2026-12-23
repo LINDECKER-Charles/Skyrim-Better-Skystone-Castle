@@ -20,6 +20,7 @@ The collection is cut in six parts, called strata in the code: `men`, `nord`, `e
 and a chest.
 
 - **Storage**: 22 shelves and chests that keep what is put in them; the chests are sorted by kind and show it. Whatever looks like a container opens.
+- **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back. See [Replicas](REPLICAS.md).
 - **Racks**: 14 places for a weapon, the ones of the game for a player's house.
 - **Mannequins**: 4, for the player's own suits. The unique suits stand on plinths and are no mannequins.
 - **The two old halls stay** as they are: nothing in them moves.
@@ -45,6 +46,7 @@ over it lands on the floor of the hall, 360 units below, and walks back up. The 
 | Dressing of each part, bays and desks | `tools/works/layouts/deeparmory/gallery.json`, `hall.json`, `sanctum.json` |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
 | Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. The room keeps only the shelves of `assets/meshes/BSC/Deep`, which show what they hold |
+| Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
 A **bay** is a free volume for the slots: `kind` (`wall`, `case`, `shelf`, `niche`, `pedestal`, `stand`), `stratum`, `size` along its own axes, `from` (its lowest
