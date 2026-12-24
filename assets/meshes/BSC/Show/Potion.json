@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\potions\\potionhealthextreme", "at": [0, 0, -12.7], "scale": 0.8}
+  ],
+  "collision": []
+}

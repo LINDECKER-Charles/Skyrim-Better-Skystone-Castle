@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor\\steel\\shield", "at": [0, 0, -19.6], "turn": [75, 0, 0], "scale": 0.8}
+  ],
+  "collision": []
+}

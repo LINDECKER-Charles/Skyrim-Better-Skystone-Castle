@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\books\\basicbook06", "at": [0, 0, -12.6], "turn": [70, 0, 0], "scale": 1.1}
+  ],
+  "collision": []
+}

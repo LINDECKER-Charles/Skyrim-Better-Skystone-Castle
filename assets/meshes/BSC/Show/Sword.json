@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "weapons\\steel\\steelsword", "at": [0, 0, -35.9], "turn": [60, 0, 0]}
+  ],
+  "collision": []
+}

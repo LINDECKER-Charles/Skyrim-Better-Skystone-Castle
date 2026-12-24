@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "weapons\\staff02\\staff02", "at": [0, 0, -39.5], "turn": [60, 0, 0], "scale": 0.7}
+  ],
+  "collision": []
+}

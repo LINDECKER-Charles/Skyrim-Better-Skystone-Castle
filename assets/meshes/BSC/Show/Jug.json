@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\silver\\silverjug01", "at": [0, 0, -16.8], "scale": 0.8}
+  ],
+  "collision": []
+}

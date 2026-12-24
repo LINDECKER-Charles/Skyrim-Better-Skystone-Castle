@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\quest\\barenziahsjewelrybox", "at": [0, 0, -8.8], "scale": 1.4}
+  ],
+  "collision": []
+}

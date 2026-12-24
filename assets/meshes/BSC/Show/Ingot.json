@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "dungeons\\mines\\ore\\ingotgold", "at": [0, 0, -6.7], "turn": [25, 0, 0], "scale": 1.6}
+  ],
+  "collision": []
+}

@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\gemstones\\ruby", "at": [0, 0, -9.2], "turn": [55, 0, 0], "scale": 3.2}
+  ],
+  "collision": []
+}
