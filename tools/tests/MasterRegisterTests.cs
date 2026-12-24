@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using CastleAudit;
 using CastleWorks;
+using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleTests;
 
@@ -412,6 +414,19 @@ public class MasterRegisterPlaceTests
         Assert.InRange(away.Z, 97, 101);
     }
 
+    /// Worked out for each lectern, and written by hand for these two.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Every_book_lies_the_same_way(bool armory)
+    {
+        var (lectern, book) = armory ? (Armory.Register.Lectern, Armory.Register.Book) : (Hall.Register.Lectern, Hall.Register.Book);
+        var (position, rotation, scale) = Lectern.Book(lectern.Position, lectern.Rotation.Z, lectern.Scale);
+        Assert.InRange((position - book.Position).Magnitude, 0, .1f);
+        Assert.Equal(book.Scale, scale, 3);
+        Assert.All(new[] { rotation.X - book.Rotation.X, rotation.Y - book.Rotation.Y, rotation.Z - book.Rotation.Z }, a => Assert.InRange(MathF.Abs(MathF.IEEERemainder(a, 2 * MathF.PI)), 0, .01f));
+    }
+
     static float Apart(float one, float other) => MathF.Abs(MathF.IEEERemainder(one - other, 2 * MathF.PI)) / Geometry.Degree;
 }
 
@@ -439,6 +454,94 @@ public class HallRegisterAuditTests
         Assert.Equal(["0 registers of a whole room carry BSC_CollectionMaster, not one"], Problems());
         MiniUniques.Register.Write(castle.Builder, castle.Hall, "gallery", MiniCastle.Here, GalleryWriter.RegisterName, "Register", "collection", "Nothing", "BSC_CollectionMaster");
         Assert.Empty(Problems());
+    }
+}
+
+/// <summary>The register of one part of the armory, in a save of 0.2.0 that has it on the floor: the scripts and the records of this version, played together.</summary>
+public class SectionRegisterOlderSaveTests
+{
+    [Fact]
+    public void It_goes_up_on_its_lectern_and_still_opens()
+    {
+        var castle = new MiniCastle();
+        MiniUniques.Write(castle);
+        var placed = castle.Main.EnumerateMajorRecords<PlacedObject>().ToList();
+        var (book, stand) = (placed.Single(p => p.EditorID == "BSC_Unique_men_Register"), placed.Single(p => p.EditorID == "BSC_Unique_men_RegisterStand"));
+        var spot = placed.Single(p => p.FormKey == book.LinkedReferences.Single().Reference.FormKey);
+        var save = new Save(spot.Placement) { At = stand.Placement.Position, Turn = stand.Placement.Rotation };
+
+        save.Book(book.VirtualMachineAdapter.Scripts.Select(s => s.Name)).Load();
+        Assert.Equal((book.Placement.Position, book.Placement.Rotation), (save.At, save.Turn));
+        Assert.InRange(save.At.Z - stand.Placement.Position.Z, 80, 90);
+
+        save.Touch(stand.VirtualMachineAdapter.Scripts.Single().Name);
+        save.Touch(null);
+        Assert.Equal(["Menu 3 of 55", "Menu 3 of 55"], save.Shown);
+
+        int moves = save.Moves;
+        save.Load(); // it is where it should be: nothing moves again
+        Assert.Equal((1, 1), (moves, save.Moves));
+    }
+
+    /// <summary>The book as the save has it. Its scripts are those of the record; each event goes to all of them, as in the game.</summary>
+    sealed class Save(Placement spot) : Papyrus.IHost
+    {
+        const string Player = "Player", Spot = "Spot", Menu = "Menu", Chest = "Chest";
+
+        readonly List<Papyrus.Instance> scripts = [];
+
+        public P3Float At { get; set; }
+        public P3Float Turn { get; set; }
+        public int Moves { get; private set; }
+        public List<string> Shown { get; } = [];
+
+        public Save Book(IEnumerable<string> names)
+        {
+            foreach (string name in names)
+            {
+                var script = new Papyrus.Instance(name == "BSC_UniqueLedger" ? [Ledger("BSC_CollectionLedger"), Ledger(name)] : [Ledger(name)], this);
+                if (name == "BSC_UniqueLedger") (script["Vault"], script["Menu"]) = (Chest, Menu);
+                scripts.Add(script);
+            }
+            return this;
+        }
+
+        public void Load() => Send("OnLoad");
+
+        /// <summary>The player activates the lectern of that script, or the book itself.</summary>
+        public void Touch(string stand)
+        {
+            if (stand == null) Send("OnActivate", Player);
+            else new Papyrus.Instance([Ledger(stand)], this) { ["Register"] = this }.Call("OnActivate", Player);
+        }
+
+        void Send(string name, params object[] arguments)
+        {
+            foreach (var script in scripts) script.Call(name, arguments);
+        }
+
+        // The harness has no states: that of a register that is not at work.
+        static string Ledger(string script) => Regex.Replace(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")).ReplaceLineEndings("\n"), @"^State Busy\n.*?^EndState$", "", RegexOptions.Multiline | RegexOptions.Singleline);
+
+        public object Call(object target, string function, object[] arguments)
+        {
+            switch (target, function)
+            {
+                case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
+                case (Papyrus.Library { Name: "Math" }, "abs" or "Abs"): return Math.Abs(Convert.ToDouble(arguments[0]));
+                case (Papyrus.Instance, "GetLinkedRef"): return Spot;
+                case (Papyrus.Instance, "GetDistance"): return (double)(At - spot.Position).Magnitude;
+                case (Papyrus.Instance, "GetAngleZ"): return (double)(Turn.Z / Geometry.Degree);
+                case (Spot, "GetAngleZ"): return (double)(spot.Rotation.Z / Geometry.Degree);
+                case (Papyrus.Instance, "MoveTo"): (At, Turn, Moves) = (spot.Position, spot.Rotation, Moves + 1); return null;
+                case (Papyrus.Instance, "GoToState" or "OnLoad" or "OnActivate"): return null; // the scripts that do not handle an event
+                case (Save, "Activate"): Send("OnActivate", arguments[0]); return null;
+                case (Chest, "CountHeld"): return 3;
+                case (Chest, "CountTotal"): return 55;
+                case (Menu, "Show"): Shown.Add($"Menu {arguments[0]} of {arguments[1]}"); return 3; // leave
+                default: throw new NotSupportedException($"{target}.{function}");
+            }
+        }
     }
 }
 

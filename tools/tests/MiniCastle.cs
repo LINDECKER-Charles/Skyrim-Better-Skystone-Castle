@@ -238,7 +238,6 @@ sealed class MiniCastle
         game.MiscItems.Add(new MiscItem(Id(game, 0x000804), Release) { EditorID = "Rock", Model = new() { File = "rock.nif" } });
         game.MiscItems.Add(new MiscItem(Id(game, 0x000805), Release) { EditorID = "Duck", Model = new() { File = "duck.nif" } });
         game.MiscItems.Add(new MiscItem(Id(game, 0x000813), Release) { EditorID = "WoodenDuck", Model = new() { File = "duck.nif" } });
-        game.Statics.Add(new Static(Id(game, 0x000814), Release) { EditorID = "Lectern", Model = new() { File = "lectern.nif" }, ObjectBounds = PluginBuilder.Bounds(-37, -17, 0, 37, 17, 109) });
         game.Keywords.Add(new Keyword(Id(game, 0x0914E9), Release) { EditorID = "VendorItemClutter" });
         game.MiscItems.Add(new MiscItem(Gravel, Release) { EditorID = "Gravel", Value = 5 });
         var carpenter = new Keyword(Id(game, 0x000811), Release) { EditorID = "BuildsHouses" };

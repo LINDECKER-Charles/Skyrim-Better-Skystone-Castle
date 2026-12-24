@@ -54,7 +54,7 @@ sealed class DeepArmoryWriter
     /// <param name="Spots">Fixed places, in the axes of the bay.</param>
     public record Bay(string Key, string Kind, string Stratum, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null);
 
-    /// <summary>Where the register of a stratum stands, and the chest that goes with it.</summary>
+    /// <summary>Where the register of a stratum stands, on its <see cref="Lectern"/>, and the chest that goes with it.</summary>
     public record Desk(string Stratum, Spot Register, Spot Chest);
 
     public record Spot(float[] At, float[] Turn = null);
