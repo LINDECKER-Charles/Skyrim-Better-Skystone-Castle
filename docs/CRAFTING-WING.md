@@ -29,7 +29,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 ## In game
 
 - **Sorting cart**: in the middle of the hub, it can be walked around. Sorting starts when it is closed, and a message gives the number of
-  items. The cart cannot be opened while it works.
+  items. The cart cannot be opened while it works. While it does, [a few goods rise out of the heap](#what-shows-while-it-sorts).
 - **Containers** show what they hold, so that nobody has to read their name: swords in a basket, red potions on a shelf, a rack of
   staves, crates of ore. They are ordinary containers with no respawn flag, and can be filled and emptied by hand. What they show is
   only their look: it does not change with the content.
@@ -80,6 +80,20 @@ and a rule, not a script change.
 **Gear enchanted by the player** shares its base item with plain gear. The script takes out each plain piece to look for an
 enchantment, which is slower. The property `InspectGear` turns this off.
 
+## What shows while it sorts
+
+A sack, a sword, an ingot, a potion, a pelt and a shield rise from the cart one after another, turn around it in a gleam of golden sparks and fade, each with the noise it makes when it is picked up. A soft chime
+tells that the sorting is over. None of it stops the player: nothing collides, nothing can be taken, no key is locked and no message is covered.
+
+[`BSC_SortShow`](../scripts/Source/BSC_SortShow.psc) runs it, and the other places that sort have theirs: the book return of the Great Library, and the registers at the entrance of the Collection Hall and of the
+Deep Armory. The script of the place calls `BSC_SortShow.Play(<place>)` when it begins and `BSC_SortShow.End(<place>)` when it is done; both return at once, and the sorting never waits for the show.
+
+- **Duration**: at least two seconds, and eleven at most if `End` never comes; the last goods then take three more to fade. A long sorting calls `Play` again as it goes, which makes the show last with it.
+- **It takes care of itself**: nothing starts unless the player is in the room, and leaving the room puts all the goods away. A show saved halfway goes on and ends once the save is loaded.
+- **[Levels of detail](CASTLE-WORKS.md#levels-of-detail)**: half of the goods at level 2, the noises alone at level 3. At rest the goods are disabled and cost nothing.
+- **To add a place**: a number in `BSC_SortShow`, and its line in `tools/works/SortShowWriter.cs`: what the goods come out of, how far they swing, which ones. The audit wants a show over each place that sorts.
+- **The goods** are recipes in `assets/meshes/BSC/Show`, made of models of the base game, without collision.
+
 ## The models of the containers
 
 The base game has no basket of swords and no shelf of red potions. Each container is a recipe in `assets/containers`: models of the base game, each at
@@ -91,6 +105,7 @@ away from the sorting chest.
 
 ## Limits
 
+- The show of the sorting was never seen in game: its script was only simulated, and its goods drawn.
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
@@ -115,6 +130,7 @@ A container stands on an `XMarkerHeading` it is linked to. A save keeps a contai
 |---|---|
 | `BSC_CraftingWing` | The cell, with the lighting of the armory |
 | `BSC_SortChestRef` | The sorting cart and its rules |
+| `BSC_ShowCart`, `BSC_ShowCart_<Good>` | What runs the show over the cart, `0F0340`, and its goods, initially disabled |
 | `BSC_Bin<Kind>`, `BSC_Bin<Kind>Ref` | A container and its placed reference |
 | `BSC_HubFloor` | Floor and ceiling of the middle of the hub |
 | `BSC_Sort<Kind>` | Form lists used as filters |
