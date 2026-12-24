@@ -46,7 +46,8 @@ public class LibraryScriptTests
         var (few, many, alone) = (CallsFor(20, 3), CallsFor(300, 3), CallsFor(300, 1));
         // The two copies in excess leave together: how many there are, then the move.
         Assert.InRange(few.Sorting - 3 * 20, 1, 200);
-        Assert.InRange(many.Sorting - few.Sorting, 3 * 280, 3 * 280 + 5);
+        // Besides, the show of the sorting is asked for again every forty moves: two calls.
+        Assert.InRange(many.Sorting - few.Sorting, 3 * 280, 3 * 280 + 5 + 2 * (2 * 280 / 40));
         Assert.InRange(alone.Sorting - 300, 1, 200);
         // Each book then shows by itself, on the thread of its chest, and each of the seven chests looks once more at what it holds.
         Assert.InRange(many.Events, 280, 2 * 280 + 7 * 5);
@@ -342,7 +343,7 @@ public class LibraryScriptTests
         if (closed) game.Load();
         else Assert.Equal("The sorting was cut short: the other books are still with me.", game.Said[^1]);
         game.IsWhole(all);
-        Assert.Equal(game.Show.Count(s => s == "Play"), game.Show.Count(s => s == "End"));
+        Assert.Equal(game.Shows.Count(s => s == "Play"), game.Shows.Count(s => s == "End"));
         game.Choose("Place all my books");
         game.IsWhole(all);
         Assert.All(game.Player.Items.Keys, i => Assert.True(!i.IsBook || i.InMuseum || i == game.Tome));
@@ -362,7 +363,7 @@ public class LibraryScriptTests
         Assert.Equal([false], answered);
         game.IsWhole(all);
         Assert.StartsWith("Books and papers put away", game.Said[^1]);
-        Assert.Equal(["Play", "End"], game.Show);
+        Assert.Equal(["Play", "End"], game.Shows);
     }
 
     /// <summary>The script of a save of 0.2.0 has none of the new variables, and its register no property for the second menu.</summary>
@@ -436,13 +437,25 @@ public class LibraryScriptTests
         Assert.Empty(game.Show);
         game.Return.Add(game.Titles[0].Records[0], 2);
         game.Drop();
-        Assert.Equal(["Play", "End"], game.Show);
+        Assert.Equal(["Play", "End"], game.Shows);
         game.Player.Add(game.Titles[3].Records[0], 2);
         game.Choose("Only the missing ones");
         game.Choose("Place all my books");
         game.Workshop.Add(game.Unknown, 1);
         game.Choose("Fetch from the wing");
-        Assert.Equal(Enumerable.Repeat(new[] { "Play", "End" }, 4).SelectMany(s => s), game.Show);
+        Assert.Equal(Enumerable.Repeat(new[] { "Play", "End" }, 4).SelectMany(s => s), game.Shows);
+    }
+
+    /// <summary>The show stops by itself after eleven seconds: a long sorting asks for it again well before that.</summary>
+    [Fact]
+    public void The_show_lasts_as_long_as_the_sorting()
+    {
+        var game = new Shelves(titles: 280) { QuestRuns = false };
+        foreach (var title in game.Titles.Take(200)) game.Player.Add(title.Records[0], 1);
+        game.Open();
+        game.Choose("Place all my books");
+        Assert.InRange(game.Show.Count(s => s == "Play"), 5, 20);
+        Assert.Equal(["Play", "End"], game.Shows);
     }
 
     [Fact]
@@ -784,6 +797,8 @@ public class LibraryScriptTests
         public (int Call, Action Does)? Meanwhile { get; set; }
         /// <summary>What the show of the sorting was told, in order.</summary>
         public List<string> Show { get; } = [];
+        /// <summary>The same, a show that is asked for again as it goes being one.</summary>
+        public IEnumerable<string> Shows => Show.Where((s, i) => i == 0 || s != Show[i - 1]);
         /// <summary>Half seconds that the player still spends in the container, and what he does meanwhile.</summary>
         public int OpenFor { get; set; }
         public Action WhileOpen { get; set; }
@@ -852,7 +867,7 @@ public class LibraryScriptTests
         /// <summary>As the script finds its variables in a save of 0.2.0, whose shelves were counted.</summary>
         public void ComeFromAnEarlierVersion()
         {
-            (Library["Collected"], Library["CollectedSession"], Library["Playing"]) = (null, 0, false);
+            (Library["Collected"], Library["CollectedSession"], Library["Shown"]) = (null, 0, 0);
             foreach (string left in new[] { "LeftAsFavorites", "LeftForDisplay", "LeftToRead", "LeftUnknown" }) Library[left] = 0;
         }
 

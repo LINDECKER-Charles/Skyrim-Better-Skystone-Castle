@@ -40,7 +40,7 @@ Int PaperMoves
 Int Turn
 Bool Busy
 Bool ShowingMissing
-Bool Playing ; the show of the sorting was begun, and not ended
+Int Shown ; moves since the show of the sorting began, 0 when it was not begun, or was ended
 Bool Asked ; the menu asked for a change that is not made yet
 Bool Wanted
 
@@ -418,17 +418,18 @@ Bool Function End(Int aiTurn)
 	Return Done
 EndFunction
 
-; What the player sees and hears of it, at the book return. A load ends it with the sorting that it cuts.
+; What the player sees and hears of it, at the book return. A load ends it with the sorting that it cuts. The show ends by itself after a while: a large bag asks for it
+; again as it goes.
 Function PlayShow()
-	If !Playing
-		Playing = True
+	If Shown % 40 == 0
 		BSC_SortShow.Play(BSC_SortShow.BookReturn())
 	EndIf
+	Shown += 1
 EndFunction
 
 Function EndShow()
-	If Playing
-		Playing = False
+	If Shown > 0
+		Shown = 0
 		BSC_SortShow.End(BSC_SortShow.BookReturn())
 	EndIf
 EndFunction

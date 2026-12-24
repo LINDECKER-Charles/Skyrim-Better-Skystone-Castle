@@ -10,6 +10,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 
 - **Book return**, beside the desk: drop everything into it and close it. Each title that is missing goes to its shelf, each paper to its cabinet. Copies in excess and the books of other
   mods go to the **Spare Books**, to take away and sell. What is no book, is shown in the Deep Armory or in the [Collection Hall](mods/collections.md), or is still needed by a quest comes back to the player.
+  While it sorts, books rise from it one after another and fade (see [what shows while it sorts](CRAFTING-WING.md#what-shows-while-it-sorts)).
 - **An empty place** shows the book in glass. Activate it while carrying the book: *Place*.
 - **A book on its shelf** opens when it is activated. Taking it from the reading screen takes it off the shelf.
 - **Spell tomes stay closed**: opening one learns its spell and destroys it. They ask *Take it* or *Leave it* instead. So does the last state of *Power of the Elements*, for the same reason.
