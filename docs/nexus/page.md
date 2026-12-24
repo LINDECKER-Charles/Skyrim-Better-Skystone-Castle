@@ -2,7 +2,7 @@
 
 What the page holds, for version 0.2.0. The description is in [`page.bbcode`](page.bbcode).
 
-**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, except the archive and the video.
+**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, archive included, except the video.
 
 The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. The pictures come from `tools/visuals`.
 
@@ -158,7 +158,7 @@ The video is blocked in Russia and Belarus only, without a strike on the channel
 
 ## Before the page goes public
 
-1. Upload the archive, with the values of [File](#file).
+1. Check that the virus scan of the archive is over.
 2. Open the page as a draft and read it whole: pictures, links, marks left in the text.
 3. Answer the question of YouTube on altered content, make the video public, or unlisted, and put it on the page.
 4. Publish, then link the page from the README and from the GitHub release.
