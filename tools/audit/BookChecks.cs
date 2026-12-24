@@ -249,6 +249,9 @@ sealed class BookChecks
             return;
         }
         CheckWorkshop(registers[0], placed);
+        CheckButtons(registers[0].One("Menu"), "Menu", CastleWorks.BookWriter.MenuButtons);
+        CheckButtons(new FormKey(plugins.Main.ModKey, CastleWorks.BookWriter.MoreId), "MoreMenu", CastleWorks.BookWriter.MoreButtons);
+        if (!plugins.Sources.LookedUpBy(RegisterScript).Contains(CastleWorks.BookWriter.MoreId)) report.Problem($"{RegisterScript} does not look for its second menu at {CastleWorks.BookWriter.MoreId:X6}");
         // The numbers of BSC_LibraryRegister.ShowPages: eight sections, then the others with the papers.
         var told = new[] { "BooksPage", "TomesPage" }.SelectMany(page => plugins.Links.TryResolve<IMessageGetter>(registers[0].One(page), out var message)
             ? Regex.Matches(message.Description?.String ?? "", @"%\.0f of (\d+)").Select(m => int.Parse(m.Groups[1].Value)) : []).ToList();
@@ -256,6 +259,13 @@ sealed class BookChecks
         if (plugins.Links.TryResolve<IMessageGetter>(registers[0].One("TomesPage"), out var last) && Regex.Matches(last.Description?.String ?? "", @"%\.0f").Count != sections.Count - BooksPageSections + 1)
             report.Problem("the last page of the register tells its sections, then the papers of the cabinets");
         if (!told.SequenceEqual(counted)) report.Problem($"the register speaks of {string.Join(", ", told)} titles by section, and the chests count {string.Join(", ", counted)}");
+    }
+
+    /// <summary>The script only knows the number of a button: another order would take every book back from whoever wanted to place his.</summary>
+    void CheckButtons(FormKey key, string name, string[] expected)
+    {
+        var buttons = plugins.Links.TryResolve<IMessageGetter>(key, out var menu) ? menu.MenuButtons.Select(b => b.Text?.String).ToList() : [];
+        if (!buttons.SequenceEqual(expected)) report.Problem($"{RegisterScript}.{name} shows {string.Join(" | ", buttons.DefaultIfEmpty("no button"))}, and the script answers to {string.Join(" | ", expected)}");
     }
 
     const int BooksPageSections = CastleWorks.BookWriter.FirstPage;
