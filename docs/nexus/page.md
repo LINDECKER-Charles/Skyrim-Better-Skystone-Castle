@@ -81,6 +81,9 @@ Still to add: screenshots taken in the game.
 
 ## Permissions and credits
 
+**Proposed, not decided by the owner yet**: the choices are those of Skyshards Quest Markers, by the same author. Until then the ledger only asked for no upload elsewhere, no conversion, credit for
+modification and assets, and "ask me" for AI.
+
 | Field | Value |
 |---|---|
 | Assets of other authors | Yes: some textures and models are made from CC0 works, and some models copy shapes of the game ([ledger](permissions.md#copies-of-game-geometry)) |
@@ -104,12 +107,12 @@ Still to add: screenshots taken in the game.
 
 > Lazz: Skystone Castle SE (nexusmods.com/skyrimspecialedition/mods/2323), the castle this mod is built on.
 > Mods on display, all optional and not included: Skyrim's Unique Treasures (clintmich, Icecreamassassin, SirJesto), More Colorful Collectibles (Mentha), HP Lovecraft Books (stabtown, DanielKelly1978), Golden Egg Treasure Hunt SSE
-> (Kahjiit Raj, fiskin1), World of Ducky (treboy, dae), Additional Hearthfire Dolls (Kelretu), Skyshards (Deadmano), Skyshards - Tweaks and ESLed (WhereDeadAngelsLie).
+> (Kahjiit Raj, fiskin1), World of Ducky (treboy, dae), Additional Hearthfire Dolls (Kelretu), Skyshards (Deadmano), Skyshards - Tweaks and ESLed (WhereDeadAngelsLie), Golden Egg Treasure Hunt SSE - ESL FLAGGED (uploaded by quasart).
 > diziet: Player Home Bath Undressing, for which a patch is made, after the scripts of psychoslaphead.
 > SKSE team, SkyUI team, powerofthree.
 > Created using Lava 002, Leather 033 B, Marble 012, Metal 048 A and Metal 048 C from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.
 
-The choices are those of Skyshards Quest Markers, by the same author. The GPL of the repository lets anyone share its files again, whatever the page says: "not allowed" there covers the archive, whose models hold copies of shapes of the game.
+The GPL of the repository lets anyone share its files again, whatever the page says: "not allowed" there covers the archive, whose models hold copies of shapes of the game.
 
 ## Video
 
