@@ -22,7 +22,7 @@ The pictures, the thumbnail, the video and the archive are not in this repositor
 Paste `page.bbcode` once the pictures are uploaded, after replacing its marks:
 
 - `{{01_cover}}` and the others: `[img]address of that picture on Nexus[/img]`;
-- `{{video}}`: `[youtube]identifier of the video[/youtube]`, once the video can be seen by everyone. Until then, remove the line.
+- `{{video}}`: `[youtube]a7gKfRH4v9w[/youtube]`, once the video can be seen by everyone. Until then, remove the line.
 
 ## Requirements
 
@@ -120,6 +120,7 @@ YouTube, private until the page is public: its last screen invites to download t
 
 | Field | Value |
 |---|---|
+| Address | https://youtu.be/a7gKfRH4v9w, uploaded as private on 2026-12-24 |
 | File | `trailer_v8.mp4`, 2 min 34 s |
 | Title | Better Skystone Castle - Skyrim SE Mod Trailer |
 | Thumbnail | `youtube_thumbnail.jpg` |
@@ -149,9 +150,14 @@ YouTube, private until the page is public: its last screen invites to download t
 
 Add the address of the Nexus page as the third line once it exists.
 
+**Copyright check of YouTube, 2026-12-24**: one claim on the sound, from 2:01 to 2:21, by WMG for Cloud 9 Recordings: "Dragonborn (Original Mix)", Headhunterz. The film plays the main theme of the game there (`mus_maintheme.xwm`).
+The video is blocked in Russia and Belarus only, without a strike on the channel. The claim was not disputed.
+
+**To be answered by the owner**: the question of YouTube on altered content, left empty.
+
 ## Before the page goes public
 
 1. Answer the content disclosure.
 2. Open the page as a draft and read it whole: pictures, links, marks left in the text.
-3. Make the video public, or unlisted, and put it on the page.
+3. Answer the question of YouTube on altered content, make the video public, or unlisted, and put it on the page.
 4. Publish, then link the page from the README and from the GitHub release.
