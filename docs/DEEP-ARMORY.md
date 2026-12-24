@@ -17,7 +17,7 @@ Not tested in game yet. The room it replaces was a shaft three storeys deep.
 | Sanctum | -482 | Three steps down, through the great arch: the Daedric artifacts, the dragon priests, the Elder Scrolls and the black books |
 
 The collection is cut in six parts, called strata in the code: `men`, `nord`, `elves`, `night`, `dragon`, `daedra`. Each one has its bays and a desk, with a register
-and a chest.
+and a chest. The **Register of the Whole Armory**, on the lectern before the stair, serves the six at once.
 
 - **Storage**: 22 shelves and chests that keep what is put in them; the chests are sorted by kind and show it. Whatever looks like a container opens.
 - **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back. See [Replicas](REPLICAS.md).
@@ -43,6 +43,7 @@ over it lands on the floor of the hall, 360 units below, and walks back up. The 
 | What | Where |
 |---|---|
 | Shell, stairs, armorer's room, containers, racks, mannequins | `tools/works/layouts/deeparmory.json`, from the origin of the room (8192, 8192, 0) |
+| Lectern and book of the register of the whole room | `register` in `tools/works/layouts/deeparmory.json`, `MasterRegister` |
 | Dressing of each part, bays and desks | `tools/works/layouts/deeparmory/gallery.json`, `hall.json`, `sanctum.json` |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
 | Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. The room keeps only the shelves of `assets/meshes/BSC/Deep`, which show what they hold |

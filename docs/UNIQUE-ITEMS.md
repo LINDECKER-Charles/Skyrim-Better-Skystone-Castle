@@ -10,6 +10,8 @@ Not tested in game yet.
 
 - **An empty place** shows a glass cast of what is missing. Activate it while carrying the item: *Place Dawnbreaker*. Activate the piece to take it back; a book opens instead.
 - **What was placed is what comes back**, tempered and enchanted as it was. An item that exists in several levels has one place, and any level fills it.
+- **Register of the Whole Armory**, on the lectern between the door and the stair: *Place everything I carry* fills the places of all six parts at once, then says how many went where and what stayed.
+  It also tells how far each part is, and shows or hides every missing piece.
 - **Register** of each part: place every piece I carry, take everything back, show the missing pieces, and how many are there. *Place every piece* leaves what is worn,
   marked as a favorite or needed by a quest.
 - **Suits** stand whole. Each piece can be placed by itself, and pointed at by itself; the foot of the suit places or takes back all of them.
@@ -39,9 +41,12 @@ By hand, the item of a completed quest may go: some quests, as the one of the At
 | Places | The bays of the [room](DEEP-ARMORY.md#how-it-is-made). `UniquePacker` shares them out, and the replay stops with a list when something has none |
 | Records | `UniqueWriter` |
 | Models without blood nor scabbard, and the suits as they are worn: wood of the game's mannequins where they leave skin bare, one collision box per piece | `assets/meshes/BSC/Uniques`: recipes that copy the models of the game at build time |
-| Scripts | `BSC_UniqueVault` (a chest, the only source of truth), `BSC_UniqueSpot`, `BSC_UniqueLedger`, `BSC_UniqueSuit`, `BSC_ReplicaPiece`, `BSC_Uniques`, `BSC_QuestItems` |
+| Scripts | `BSC_UniqueVault` (a chest, the only source of truth), `BSC_UniqueSpot`, `BSC_UniqueLedger`, `BSC_UniqueMaster` (the whole room), `BSC_UniqueSuit`, `BSC_ReplicaPiece`, `BSC_Uniques`, `BSC_QuestItems` |
 
 `"optional": true` leaves an item out of the total; nothing uses it since the replicas exist. `"enabled": false` in `uniques.json` leaves the whole collection out of a replay. **Empty every chest before**: they go with it.
+
+`BSC_UniqueEveryRecord` lists every record that has a place, all parts together: the register of the whole room asks it whether the player carries any. The audit rule
+`registers of a whole room` compares it with the chests.
 
 Looked up by FormID, never renumber: `0F0050` quest, `0F0051` chests, `0F0052` preview, `0F0053` quests that need an item, `0F0054` and `0F0055` templates of the glass.
 The audit rule `unique items` holds the lists together, and `tools/scenery.ps1` checks that each cast can be glass.
