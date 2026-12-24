@@ -17,6 +17,9 @@ sealed class UniqueWriter
     /// <summary>Scripts look all of these up by number.</summary>
     public const uint QuestId = 0x0F0050, VaultsId = 0x0F0051, PreviewId = 0x0F0052, GuardsId = 0x0F0053, PlainId = 0x0F0054, GlassId = 0x0F0055;
 
+    /// <summary>Start of the EditorIDs of the register that serves the six parts, and the list of all the records that they have a place for.</summary>
+    public const string RegisterName = "BSC_ArmoryRegister", EveryRecord = "BSC_UniqueEveryRecord";
+
     /// <summary>Don't Havok Settle: a piece stays where it hangs, whatever its model weighs.</summary>
     const int HeldInPlace = 0x20000000;
 
@@ -63,6 +66,8 @@ sealed class UniqueWriter
                 shown.Placed.Where(p => p.Item.Stratum == stratum.Key).ToList()));
 
         plugin.FormList(plugin.Fixed("flst:Uniques", VaultsId), "BSC_UniqueVaults", vaults.Values);
+        shaft.Register?.Write(plugin, cell, "unique", origin, RegisterName, "Register of the Whole Armory", "part", "I carry nothing that has a place in this armory.", "BSC_UniqueMaster",
+            Scripts.Of("Records", plugin.FormList("UniqueEveryRecord", EveryRecord, items.SelectMany(i => i.Forms).Distinct())));
         plugin.Global(plugin.Fixed("glob:UniquePreview", PreviewId), "BSC_UniquePreview");
         QuestMarks.WriteGuards(plugin, plugin.Fixed("flst:UniqueGuards", GuardsId), "Unique", items.SelectMany(i => i.Forms), marks);
         var quest = new Quest(plugin.Fixed("uniques", QuestId), SkyrimRelease.SkyrimSE)

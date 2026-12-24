@@ -15,6 +15,9 @@ sealed class GalleryWriter
 
     public const string Script = "BSC_GalleryEntrance";
 
+    /// <summary>Start of the EditorIDs of the register that serves every collection.</summary>
+    public const string RegisterName = "BSC_HallRegister";
+
     /// <summary>The doors inside. The first one, towards the stairs, is the way out of a save made before the gallery.</summary>
     public static readonly string StairsDoor = ShellWriter.DoorOf(Rooms.Collections.Cell);
     public const string ArmoryDoor = "BSC_GalleryArmoryDoorInside";
@@ -33,8 +36,9 @@ sealed class GalleryWriter
     /// <param name="Decor">Chandeliers and lamps, that a decoration theme may change (<see cref="CastleDecorWriter"/>).</param>
     /// <param name="Strolls">Where a guest stops to look at something.</param>
     /// <param name="MoveChest">For what the player left in the rooms that are gone.</param>
+    /// <param name="Register">For all the collections at once, in sight of both doors.</param>
     public record Room(float[] Origin, Layout.Piece Arrival, Layout.Piece Armory, Layout.Piece[] Pieces, Layout.Piece[] Decor, Layout.Piece[] Racks, Layout.Piece[] Plaques, Layout.Piece[] Cases,
-        Layout.Piece[] Mannequins, Stop[] Strolls, Layout.Piece MoveChest)
+        Layout.Piece[] Mannequins, Stop[] Strolls, Layout.Piece MoveChest, MasterRegister Register)
     {
         public static Room Read() => Layout.Read<Room>("gallery");
 
@@ -77,6 +81,8 @@ sealed class GalleryWriter
         foreach (var plaque in room.Plaques) displays.Plaque(plaque);
         foreach (var glass in room.Cases) displays.Case(glass);
         foreach (var mannequin in room.Mannequins) displays.Stand(mannequin);
+
+        room.Register.Write(plugin, cell, Prefix, Origin, RegisterName, "Register of the Whole Hall", "collection", "I carry nothing that has a place in this hall.", "BSC_CollectionMaster");
 
         var move = new HallMoveWriter(plugin, keys);
         var chest = move.WriteChest(cell, Origin, room.MoveChest);

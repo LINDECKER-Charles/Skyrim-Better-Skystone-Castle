@@ -37,8 +37,9 @@ sealed class DeepArmoryWriter
     /// <param name="Mannequins">Mannequins the player dresses, by the place of their base.</param>
     /// <param name="MoveChest">Where <see cref="ArmoryMoveWriter"/> puts what the player left in the retired holders.</param>
     /// <param name="Retired">Holders of the earlier room that this one has not. A save may still have the things of the player in them.</param>
+    /// <param name="Register">For the six parts of the collection at once, where the player arrives.</param>
     public record Shaft(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Storage, Chest[] Chests, Layout.Piece[] Racks, Layout.Piece[] Plaques,
-        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls, Layout.Piece MoveChest = null, Holders Retired = null, Bay[] Bays = null, Desk[] Desks = null, float[] Glass = null);
+        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls, Layout.Piece MoveChest = null, Holders Retired = null, Bay[] Bays = null, Desk[] Desks = null, float[] Glass = null, MasterRegister Register = null);
 
     /// <summary>The dressing of one part of the room, in a file of its own under <c>layouts/deeparmory</c>.</summary>
     public record Part(Layout.Piece[] Pieces, Bay[] Bays, Desk[] Desks);

@@ -315,7 +315,7 @@ static class MiniBooks
     {
         // The Deep Armory shows a book, in the place of the blade.
         MiniUniques.Write(castle);
-        castle.Main.FormLists.Single(l => l.EditorID == "BSC_UniqueRecords_Blade").Items.Add(Unique.ToLink<ISkyrimMajorRecordGetter>());
+        foreach (string list in new[] { "BSC_UniqueRecords_Blade", UniqueWriter.EveryRecord }) castle.Main.FormLists.Single(l => l.EditorID == list).Items.Add(Unique.ToLink<ISkyrimMajorRecordGetter>());
         castle.Main.FormLists.Single(l => l.EditorID == "BSC_Unique_men_Variants").Items.Insert(3, Unique.ToLink<ISkyrimMajorRecordGetter>());
         foreach (var (name, i) in new[] { "Books", "Recipes", "TomesAlteration", "TomesConjuration", "TomesDestruction", "TomesIllusion", "TomesRestoration", "TomesOther" }.Select((n, i) => (n, i)))
         {

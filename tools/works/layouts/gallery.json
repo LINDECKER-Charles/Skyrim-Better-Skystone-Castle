@@ -776,8 +776,6 @@
     {"key": "dressA:corner2:planter", "base": "A0416A:SkystoneCastle.esp", "at": [641.0, -2886.0, 0.0], "turn": [0, 0, 135], "scale": 0.62},
     {"key": "dressA:corner3:standard", "base": "0BBCE8:Skyrim.esm", "at": [-684.0, -2929.0, 0.0], "turn": [0, 0, 225], "scale": 1.1},
     {"key": "dressA:corner3:planter", "base": "A0416A:SkystoneCastle.esp", "at": [-641.0, -2886.0, 0.0], "turn": [0, 0, 225], "scale": 0.62},
-    {"key": "dressA:lectern:7", "base": "0F4B4B:Skyrim.esm", "at": [152.0, -2900.0, 0.0], "turn": [0, 0, 180]},
-    {"key": "dressA:book", "base": "A04152:SkystoneCastle.esp", "at": [152.0, -2897.6, 101.2], "turn": [30, 0, 180], "scale": 0.85},
     {"key": "dressA:barrel-1:4", "base": "84FB0D:SkystoneCastle.esp", "at": [669.0, -2103.0, 0.0], "turn": [0, 0, 40]},
     {"key": "dressA:barrel1:4", "base": "84FB0D:SkystoneCastle.esp", "at": [669.0, -2387.0, 0.0], "turn": [0, 0, 140]},
     {"key": "dressA:hall:carpet:s", "base": "0E9D7E:Skyrim.esm", "at": [0.0, -1210.4, 0.3], "scale": 0.8},
@@ -1433,5 +1431,9 @@
     {"key": "treasury:auriel", "at": [0.0, 3276.0, 96], "turn": 0.0},
     {"key": "treasury:plates", "at": [-430.0, 3146.0, 96], "turn": 270.0}
   ],
-  "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-150, -2892, 0], "turn": [0, 0, 0]}
+  "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-150, -2892, 0], "turn": [0, 0, 0]},
+  "register": {
+    "lectern": {"key": "register:lectern", "base": "0F4B4B:Skyrim.esm", "at": [112, -2357, 0], "turn": [0, 0, 315]},
+    "book": {"key": "register:book", "at": [115.48, -2360.48, 98.92], "turn": [338.736, 340.066, 318.779], "scale": 0.95}
+  }
 }
