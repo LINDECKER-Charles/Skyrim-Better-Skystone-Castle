@@ -301,7 +301,9 @@ public class LibraryScriptTests
     {
         var game = new Shelves { KnowsTheSpell = knows };
         game.Player.Add(game.Tome, 1);
+        game.Player.Add(game.Lesson, 3);
         game.Choose("Place all my books");
+        Assert.Equal((true, 2), (game.Lesson.Title.On, game.Spare.Count(game.Lesson)));
         Assert.Equal((knows ? 0 : 1, knows ? 1 : 0), (game.Player.Count(game.Tome), game.Spare.Count(game.Tome)));
         Assert.Empty(game.Opened);
     }
@@ -745,6 +747,8 @@ public class LibraryScriptTests
         public Item Unknown { get; }
         /// <summary>Unknown to the library too, and it teaches a spell.</summary>
         public Item Tome { get; }
+        /// <summary>A spell tome that has its place on a shelf.</summary>
+        public Item Lesson => Titles[10].Records[0];
         public Item Sword { get; }
 
         /// <summary>A quest marks it, and runs.</summary>
@@ -993,7 +997,7 @@ public class LibraryScriptTests
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] != "BetterSkystoneCastle.esp":
                     Assert.True(HasPatch, "a record of a plugin that is not there writes to the log of the game");
                     return patch;
-                case (Item item, "GetSpell"): return item == Tome ? "a spell" : null;
+                case (Item item, "GetSpell"): return item == Tome || item == Lesson ? "a spell" : null;
                 case (Chest, "HasSpell"): return KnowsTheSpell;
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Game" }, "IsObjectFavorited"): return Favorites.Contains(arguments[0]);
