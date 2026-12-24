@@ -83,6 +83,9 @@ sealed class VipGame : Papyrus.IHost
     readonly List<Action> waiting = [];
     bool interrupting;
 
+    readonly Thing crowd = new("where the player stands");
+    Person[] around = [];
+
     /// <summary>Tenths of a second that scripts waited with nothing else going on.</summary>
     public int Waited { get; private set; }
 
@@ -129,6 +132,13 @@ sealed class VipGame : Papyrus.IHost
     {
         inFront = target;
         sending.Call("OnEffectStart", Player, Player);
+    }
+
+    /// <summary>The second button of the power, with these people around.</summary>
+    public void SendAll(params Person[] here)
+    {
+        around = here;
+        Quarters.Call("SendEveryone");
     }
 
     /// <summary>A game is loaded: the works apply every section.</summary>
@@ -191,6 +201,9 @@ sealed class VipGame : Papyrus.IHost
             case (Slot slot, "GetReference"): return slot.Who;
             case (Slot slot, "ForceRefTo"): slot.Who = (Person)arguments[0]; return null;
             case (Slot slot, "Clear"): slot.Who = null; return null;
+            case (Thing thing, "GetNumRefs") when thing == crowd: return around.Length;
+            case (Thing thing, "GetNthRef") when thing == crowd: return around[(int)arguments[0]];
+            case (Papyrus.Instance quest, "GetNumAliases") when quest == following: return 0;
             case (Thing thing, "GetName"): return thing.Name;
             case (Thing thing, "Show"): Said.Add(thing.Name); Named.Add(Chosen); return 1;
             case (Thing, "ShowName"): return null;
@@ -215,6 +228,7 @@ sealed class VipGame : Papyrus.IHost
             case "IsInFaction": return Equals(arguments[0], candidates) ? who.Candidate : Equals(arguments[0], residents) ? who.Resident : Equals(arguments[0], imported) && who.Imported;
             case "MoveTo": who.Place = ((Thing)arguments[0]).Name; return null;
             case "MoveToMyEditorLocation": who.Place = "home"; return null;
+            case "GetParentCell" when who == Player: return crowd;
             case "GetParentCell": return who.Place.StartsWith("bed ", StringComparison.Ordinal) ? Quarters["Room"] : null;
             case "GetCurrentPackage": return who.Teammate ? null : Quarters["Stay"];
             case "EvaluatePackage": return null;

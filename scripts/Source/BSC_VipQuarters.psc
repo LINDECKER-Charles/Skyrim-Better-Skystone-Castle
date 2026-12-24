@@ -52,17 +52,9 @@ Function Send(Actor akWho)
 		Return
 	EndIf
 
-	; One at a time: two sendings at once would share the alias that the messages name, the one that the framework dismisses, and the first free bed. A spell in
-	; each hand hits the same one twice: once is enough. The wait has an end, should a call be lost.
-	Int Tries = 50
-	While Leaving && Tries > 0
-		If Leaving == akWho
-			Return
-		EndIf
-		Utility.Wait(0.1)
-		Tries -= 1
-	EndWhile
-	Leaving = akWho
+	If !BeginSending(akWho)
+		Return
+	EndIf
 
 	; The alias after the ones of the beds: the follower that a message is about.
 	OwnerOf(Spots.Length).ForceRefTo(akWho)
@@ -71,7 +63,29 @@ Function Send(Actor akWho)
 		Answer = FindAnswer(GiveBed(akWho))
 	EndIf
 	Answer.Show()
-	Leaving = None
+	EndSending(akWho)
+EndFunction
+
+; One at a time: two sendings at once would share the alias that the messages name, the one that the framework dismisses, and the first free bed. A spell in each hand
+; hits the same one twice: once is enough. The wait has an end, should a call be lost.
+Bool Function BeginSending(Actor akWho)
+	Int Tries = 50
+	While Leaving && Tries > 0
+		If Leaving == akWho
+			Return False
+		EndIf
+		Utility.Wait(0.1)
+		Tries -= 1
+	EndWhile
+	Leaving = akWho
+	Return True
+EndFunction
+
+; Another one may have stopped waiting for this one.
+Function EndSending(Actor akWho)
+	If Leaving == akWho
+		Leaving = None
+	EndIf
 EndFunction
 
 Message Function FindAnswer(Int aiResult)
@@ -105,8 +119,11 @@ Bool Function IsAnimal(Actor akWho)
 	Return akWho.HasKeyword(Game.GetFormFromFile(0x013798, "Skyrim.esm") as Keyword)
 EndFunction
 
-; Only the followers who stand in the same place as the player.
+; Only the followers who stand in the same place as the player, whose name stands for theirs while they leave.
 Function SendEveryone()
+	If !BeginSending(Game.GetPlayer())
+		Return
+	EndIf
 	; Listed first: the ones who leave are no longer in the cell.
 	Actor[] Followers = new Actor[64]
 	Int Count = 0
@@ -142,6 +159,7 @@ Function SendEveryone()
 		Waiting += (Result == Later) as Int
 		NoBedLeft = NoBedLeft || Result == Full
 	EndWhile
+	EndSending(Game.GetPlayer())
 	EveryoneMessage.Show(Gone, Waiting)
 	If NoBedLeft
 		FullMessage.Show()

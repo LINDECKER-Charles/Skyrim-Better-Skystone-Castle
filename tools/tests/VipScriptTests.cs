@@ -219,6 +219,34 @@ public class VipScriptTests
         Assert.True(three.Teammate);
     }
 
+    /// <summary>The spell lands on someone while everyone is being sent: nobody gets two beds, and no bed gets two people.</summary>
+    [Theory, InlineData("IsPlayerTeammate"), InlineData("ForceRefTo"), InlineData("DismissFollower"), InlineData("MoveTo")]
+    public void The_spell_waits_until_everyone_is_sent(string during)
+    {
+        var game = new VipGame(framework: true);
+        var (one, two, three) = (game.Follow("One"), game.Follow("Two"), game.Follow("Three"));
+        game.Meanwhile = (during, () => game.Cast(three));
+        game.SendAll(one, two);
+        Assert.Null(game.Meanwhile);
+        game.Cast(three);
+        Assert.Equal([one, two, three], game.Owners.Where(o => o != null).OrderBy(o => o.Name.Length).ThenBy(o => Array.IndexOf([one, two, three], o)));
+        Assert.Equal(3, game.Dismissed.Distinct().Count());
+        Assert.Equal(3, game.Dismissed.Count);
+    }
+
+    /// <summary>One that took more than the five seconds does not free the one that stopped waiting for it.</summary>
+    [Fact]
+    public void A_late_end_leaves_the_next_one_alone()
+    {
+        var game = new VipGame();
+        var (slow, next) = (game.Meet("Slow"), game.Meet("Next"));
+        game.Quarters["Leaving"] = next;
+        game.Quarters.Call("EndSending", slow);
+        Assert.Same(next, game.Quarters["Leaving"]);
+        game.Quarters.Call("EndSending", next);
+        Assert.Null(game.Quarters["Leaving"]);
+    }
+
     /// <summary>A sending that never ended, with no load since: the next one waits five seconds, then goes on.</summary>
     [Fact]
     public void A_lost_call_only_delays_the_others()
