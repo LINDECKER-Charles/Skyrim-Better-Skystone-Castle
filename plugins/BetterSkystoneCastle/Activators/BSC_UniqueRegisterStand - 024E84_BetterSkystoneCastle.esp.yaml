@@ -1,0 +1,13 @@
+FormKey: 024E84:BetterSkystoneCastle.esp
+EditorID: BSC_UniqueRegisterStand
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: Collection Register
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

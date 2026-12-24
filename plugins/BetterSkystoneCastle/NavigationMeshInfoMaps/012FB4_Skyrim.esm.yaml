@@ -365,7 +365,7 @@ MapInfos:
     MutagenObjectType: NavigationMapInfoCellParent
     ParentCell: 020F04:BetterSkystoneCastle.esp
 - NavigationMesh: 021A05:BetterSkystoneCastle.esp
-  Point: 8086.944, 6732.105, 0.036740914
+  Point: 8091.537, 6722.166, 0.035995428
   LinkedDoors:
   - Unknown: -460622861
     Door: 021732:BetterSkystoneCastle.esp
