@@ -676,7 +676,7 @@ Int[] Function CountSections()
 EndFunction
 
 ; The shelves as they last counted, for a page that waits for nothing: the titles held, then all of them, for the whole library first. With abEach, the same follows for
-; each section, in the order of the shelves. None until every chest has counted.
+; each section, in the order of the shelves. BSC_Tally.NotCounted() until every chest has counted.
 Int[] Function KnownSections(Bool abEach)
 	Int[] Sums = new Int[64]
 	Form[] All = Vaults().ToArray()
@@ -685,7 +685,7 @@ Int[] Function KnownSections(Bool abEach)
 	While Index < All.Length
 		BSC_LibraryVault Vault = All[Index] as BSC_LibraryVault
 		If !Vault || !Vault.HeldIn || !Vault.TotalIn || Vault.Reading
-			Return None
+			Return BSC_Tally.NotCounted()
 		EndIf
 		Sums[0] = Sums[0] + Vault.HeldCount
 		Sums[1] = Sums[1] + Vault.TotalCount
@@ -718,10 +718,10 @@ Function ReadShelves()
 	EndWhile
 EndFunction
 
-; For the menu, which waits for nothing: the papers in the cabinets, then all of them. None until they were counted, or after a change.
+; For the menu, which waits for nothing: the papers in the cabinets, then all of them. BSC_Tally.NotCounted() until they were counted, or after a change.
 Int[] Function KnownPapers()
 	If !PapersKnown
-		Return None
+		Return BSC_Tally.NotCounted()
 	EndIf
 	Int[] Sum = new Int[2]
 	Sum[0] = PapersFound

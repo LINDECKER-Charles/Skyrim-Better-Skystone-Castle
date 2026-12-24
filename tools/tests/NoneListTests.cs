@@ -54,8 +54,6 @@ public class NoneListTests
     [Fact]
     public void The_line_is_the_one_of_the_file() => Assert.Equal(9, Assert.Single(Find("{A comment|of two lines}|Function A()|Bought = None|EndFunction")).Line);
 
-    /// <summary>The two that remain belong to the Great Library, and the audit names them. No other may come.</summary>
     [Fact]
-    public void Our_scripts_write_none() =>
-        Assert.DoesNotContain(new ScriptSources(Repository.Scripts).NoneLists, p => p.Script != "BSC_Library" || p.Function is not ("KnownSections" or "KnownPapers"));
+    public void Our_scripts_write_none() => Assert.Empty(new ScriptSources(Repository.Scripts).NoneLists);
 }

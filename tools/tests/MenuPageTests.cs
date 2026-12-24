@@ -460,7 +460,7 @@ public class MenuPageTests
         var paper = game.Routes.Items.OfType<MenuGame.Item>().Last();
         game.Meanwhile((target, asked) => target == game.Cabinet && asked == "GetContainerForms", () => game.Put(game.Cabinet, paper));
         library.Call("CountPapers");
-        Assert.Null(library.Call("KnownPapers"));
+        Assert.Equal([-1, 0], (object[])library.Call("KnownPapers"));
         library.Call("CountPapers");
         Assert.Equal([1, 346], (object[])library.Call("KnownPapers"));
     }
