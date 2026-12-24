@@ -30,8 +30,8 @@ static class SortShowWriter
         // Under the banner, whose foot hangs 203 high against the wall.
         new("BookReturn", BookReturnId, "BSC_Library_DropChest", new(0, -8, 88), new(0, -40, 92), 26, 80, ["Book07", "Scroll", "Book03", "Book05", "Book01", "Book06"]),
         // Out of the pages of an open book.
-        new("CollectionHall", CollectionHallId, "BSC_HallRegisterRef", new(0, 0, 14), new(0, 0, 14), 28, 85, ["JewelBox", "SoulGem", "Jug", "Circlet", "Ingot", "Ruby"]),
-        new("DeepArmory", DeepArmoryId, "BSC_ArmoryRegisterRef", new(0, 0, 14), new(0, 0, 14), 28, 85, ["Sword", "Circlet", "Shield", "Staff", "JewelBox", "SoulGem"]),
+        new("CollectionHall", CollectionHallId, "BSC_HallRegisterRef", new(0, 0, 14), new(0, 0, 14), 36, 90, ["JewelBox", "SoulGem", "Jug", "Circlet", "Ingot", "Ruby"]),
+        new("DeepArmory", DeepArmoryId, "BSC_ArmoryRegisterRef", new(0, 0, 14), new(0, 0, 14), 36, 90, ["Sword", "Circlet", "Shield", "Staff", "JewelBox", "SoulGem"]),
     ];
 
     static readonly FormKey Any = Game(0x014115), Weapon = Game(0x014116), Armour = Game(0x032876), Cloth = Game(0x0334A8), Bottle = Game(0x035227), Coins = Game(0x0334AA), Small = Game(0x035225),
