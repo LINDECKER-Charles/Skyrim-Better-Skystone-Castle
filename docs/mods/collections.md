@@ -19,7 +19,11 @@ register and a chest: **a player who has the mod enables the patch, and that par
 - **Every collectible has its own spot**, marked by a glass cast of the piece itself. Activate it while carrying the piece:
   *Place Bee Snowglobe*. The cast gives way to the real thing. The glass is see-through with
   [powerofthree's Papyrus Extender](papyrus-extender.md), opaque without it.
-- **Register** (book on a lectern): place every piece I carry at once, take everything back, show or hide the missing pieces.
+- **Register of the Whole Hall**, on the lectern in sight of both doors: *Place everything I carry* puts one of each piece on display, whatever its collection, then says how many went where
+  and what stayed. It also tells how far each collection is, and shows or hides every missing piece at once. Without any patch it names the mods that this hall is for.
+- **Register** of each collection (book on a lectern): place every piece I carry at once, take everything back, show or hide the missing pieces.
+- **Nothing is taken that the player uses**: what he wears, marked as a favorite, or needs for a quest stays with him, and both registers say how many. That a quest of another mod needs a
+  piece can only be told with [Papyrus Extender](papyrus-extender.md); a piece placed by hand always goes.
 - **Chest** next to it: whatever is inside is on display. It can also be filled by hand.
 - **A displayed piece**: activate it to take it back, its cast returns. A book opens instead.
 - The room starts empty: it shows what the player really collected. "Show the missing pieces" is a preview and gives nothing.
@@ -50,6 +54,12 @@ stay invisible. Without Papyrus Extender the textures of the cast are what the p
 
 The switch of the developer's preview is one global variable of the main plugin, `BSC_PreviewAll`, read by every chest and by the map. They sign up
 in the form list `BSC_Exhibits` when the player enters the hall, so the main plugin does not depend on any patch.
+
+The register of the whole hall ([`BSC_CollectionMaster`](../../scripts/Source/BSC_CollectionMaster.psc)) finds the chests by the patches that are installed, never by a property. It reads the inventory
+once, and hands it to each chest that has a place for something: `StoreAmong` compares it with the two lists of the chest, `Items` and what is inside, instead of asking the game about each piece.
+Its menu opens in 3 frames and it takes 10 more to say that there is nothing to place; 300 stacks, 60 of which are collectibles, take about 7 seconds under the loading sign (`MasterRegisterTests`).
+Whatever stops it, each thing is either with the player or in its chest. No item has a place in both this hall and the [Deep Armory](../DEEP-ARMORY.md): the audit rule `registers of a whole room` checks it,
+so neither register takes what the other room waits for.
 
 A chest remembers what it last told each piece, until a game is loaded: only the pieces that change are touched, and a refresh reads the chest
 item by item instead of asking for every collectible.

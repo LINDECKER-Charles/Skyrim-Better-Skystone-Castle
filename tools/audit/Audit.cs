@@ -20,6 +20,7 @@ static class Audit
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
+        Check("registers of a whole room", MasterRegisterChecks.Run);
         Check("books", (set, report) => BookChecks.Run(set, report, themes.DeliveredBooks));
         Check("replicas", (p, r) => ReplicaChecks.Run(p, losses ?? ReplicaChecks.Game, r));
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));

@@ -24,6 +24,14 @@ Int KeptCount
 ; Counts what comes and goes: a reading that something overtook is made again.
 Int Moves
 
+; What the last call of StoreFrom or StoreAmong left to the actor, by the reason why.
+Int Property LeftForQuests Auto Hidden
+{Pieces that a quest still needs.}
+Int Property LeftInUse Auto Hidden
+{Pieces that he wears, or marked as favorites.}
+Int Property LeftOver Auto Hidden
+{Pieces whose place is taken already.}
+
 ; Both events matter: a save made inside the hall loads the chest without the player walking in.
 Event OnLoad()
 	Prepare()
@@ -151,23 +159,72 @@ Bool Function Store(Form akItem, Actor akActor)
 	Return True
 EndFunction
 
-; Moves one of each collectible still missing from the collection. Equipped items stay on the actor.
+; Moves one of each collectible still missing from the collection. What the actor wears, marked as a favorite or needs for a quest stays with him.
 Int Function StoreFrom(Actor akActor)
+	ForgetLeft()
 	If akActor.GetItemCount(Items) == 0
 		Return 0
 	EndIf
+	Return StoreAmong(akActor.GetContainerForms(), akActor, BSC_QuestItems.HeldBy(akActor), None)
+EndFunction
 
+; The same for these records only, all of them carried by the actor: what the chest holds and what the actor has are read once, whatever the size of the collection.
+; akForQuests is what BSC_QuestItems.HeldBy answered. akSign may be None: otherwise it is open, and each record that has a place here is one step.
+Int Function StoreAmong(Form[] akRecords, Actor akActor, Form[] akForQuests, BSC_Progress akSign)
+	ForgetLeft()
+	If !akRecords
+		Return 0
+	EndIf
+	Form[] All = Items.ToArray()
+	Form[] Inside = GetContainerForms() ; nothing at all for an empty chest
 	Int Stored = 0
-	Int Index = Items.GetSize()
+	Int Done = 0
+	Int Index = akRecords.Length
 	While Index > 0
 		Index -= 1
-		Form Item = Items.GetAt(Index)
-		If Item && akActor.GetItemCount(Item) > 0 && GetItemCount(Item) == 0 && !akActor.IsEquipped(Item)
-			akActor.RemoveItem(Item, 1, True, Self)
-			Stored += 1
+		Form Item = akRecords[Index]
+		If Item && All.Find(Item) >= 0
+			If Inside && Inside.Find(Item) >= 0
+				LeftOver += 1
+			ElseIf akForQuests && akForQuests.Find(Item) >= 0 ; the quests of other mods: only that mark tells
+				LeftForQuests += 1
+			ElseIf Game.IsObjectFavorited(Item) || (CanBeWorn(Item) && akActor.IsEquipped(Item))
+				LeftInUse += 1
+			Else
+				akActor.RemoveItem(Item, 1, True, Self)
+				Stored += 1
+			EndIf
+			Done += 1
+			TellStep(akSign, Done)
 		EndIf
 	EndWhile
 	Return Stored
+EndFunction
+
+; Without a sign the work is that of one collection, which has no show either.
+Function TellStep(BSC_Progress akSign, Int aiDone)
+	If akSign
+		akSign.Step()
+		If aiDone % 40 == 0
+			BSC_SortShow.Play(ShowPlace()) ; it ends by itself after a while: a large sorting asks for it again as it goes
+		EndIf
+	EndIf
+EndFunction
+
+; The show of the room that the chest is in.
+Int Function ShowPlace()
+	Return BSC_SortShow.CollectionHall()
+EndFunction
+
+; Most collectibles cannot: asking the actor about each one would take a frame.
+Bool Function CanBeWorn(Form akItem)
+	Return akItem as Armor || akItem as Weapon || akItem as Ammo || akItem as Light
+EndFunction
+
+Function ForgetLeft()
+	LeftForQuests = 0
+	LeftInUse = 0
+	LeftOver = 0
 EndFunction
 
 Function ReturnAllTo(Actor akActor)
@@ -186,9 +243,18 @@ EndFunction
 
 ; Shows or hides the pieces the player has not collected yet, to preview or rearrange the room.
 Bool Function ToggleMissing()
-	ShowingMissing = !ShowingMissing
+	ShowMissing(!IsShowingMissing())
 	Refresh()
+	Return IsShowingMissing()
+EndFunction
+
+Bool Function IsShowingMissing()
 	Return ShowingMissing
+EndFunction
+
+; Only takes note of it: the pieces follow with the next refresh.
+Function ShowMissing(Bool abShown)
+	ShowingMissing = abShown
 EndFunction
 
 ; For what the player asked: says how far it is.

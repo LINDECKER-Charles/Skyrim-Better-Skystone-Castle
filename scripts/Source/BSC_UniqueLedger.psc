@@ -18,12 +18,9 @@ State Ready
 	EndEvent
 EndState
 
-Function Handle(Int aiChoice, Actor akPlayer)
-	Parent.Handle(aiChoice, akPlayer)
-	If aiChoice == 0
-		Int Left = (Vault as BSC_UniqueVault).LeftForQuests
-		If Left > 0
-			LeftMessage.Show(Left)
-		EndIf
+Function TellLeft()
+	If Vault.LeftForQuests > 0
+		LeftMessage.Show(Vault.LeftForQuests)
 	EndIf
+	TellInUse()
 EndFunction

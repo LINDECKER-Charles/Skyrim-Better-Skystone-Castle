@@ -35,10 +35,25 @@ Function Handle(Int aiChoice, Actor akPlayer)
 		Else
 			NothingToStoreMessage.Show()
 		EndIf
+		TellLeft()
 	ElseIf aiChoice == 1
 		Vault.ReturnAllTo(akPlayer)
 		ReturnedMessage.Show()
 	ElseIf aiChoice == 2
 		Vault.ToggleMissing()
+	EndIf
+EndFunction
+
+; What was carried for an empty place, and stayed.
+Function TellLeft()
+	If Vault.LeftForQuests > 0
+		Debug.Notification("Still with me, a quest needs them: " + Vault.LeftForQuests)
+	EndIf
+	TellInUse()
+EndFunction
+
+Function TellInUse()
+	If Vault.LeftInUse > 0
+		Debug.Notification("Still with me, worn or marked as favorites: " + Vault.LeftInUse)
 	EndIf
 EndFunction

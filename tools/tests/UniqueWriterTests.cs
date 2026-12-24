@@ -109,6 +109,49 @@ public class UniqueWriterTests
     }
 
     [Fact]
+    public void A_room_without_its_general_register()
+    {
+        Placed("BSC_ArmoryRegisterRef").VirtualMachineAdapter = null;
+        Finds("0 registers of a whole room carry BSC_UniqueMaster");
+    }
+
+    [Fact]
+    public void A_general_register_whose_lectern_opens_nothing()
+    {
+        Placed("BSC_ArmoryRegisterStandRef").VirtualMachineAdapter = null;
+        Finds("BSC_ArmoryRegisterRef has 0 lecterns that open it");
+    }
+
+    [Fact]
+    public void A_general_register_with_a_button_that_its_script_does_not_know()
+    {
+        main.Messages.Single(m => m.EditorID == "BSC_ArmoryRegisterMenu").MenuButtons.RemoveAt(1);
+        Finds("does not have the 4 buttons");
+    }
+
+    [Fact]
+    public void An_item_that_the_general_register_does_not_know()
+    {
+        Assert.Equal([MiniUniques.Sword, MiniUniques.MagicSword, MiniUniques.Rock, MiniUniques.Duck], List("BSC_UniqueEveryRecord").Items.Select(i => i.FormKey));
+        List("BSC_UniqueEveryRecord").Items.RemoveAt(1);
+        Finds($"BSC_ArmoryRegisterRef does not know {MiniUniques.MagicSword}");
+    }
+
+    [Fact]
+    public void An_item_that_the_general_register_would_look_for_in_vain()
+    {
+        List("BSC_UniqueEveryRecord").Items.Add(MiniCastle.Gravel.ToLink<ISkyrimMajorRecordGetter>());
+        Finds($"BSC_ArmoryRegisterRef looks for {MiniCastle.Gravel}, which has no place");
+    }
+
+    [Fact]
+    public void An_item_that_both_rooms_would_take()
+    {
+        themed.Castle.Items.Items[0] = MiniUniques.Rock.ToLink<ISkyrimMajorRecordGetter>();
+        Finds($"{MiniUniques.Rock} has a place in the Deep Armory and in");
+    }
+
+    [Fact]
     public void A_record_that_the_scripts_would_not_find()
     {
         List("BSC_UniqueQuestItems").EditorID = "BSC_Else";
@@ -140,10 +183,13 @@ public class UniqueWriterTests
 /// <summary>Three items of the small game in a room of the small castle: a blade of two versions, a stone that a quest marks, a duck that does not count, and a choice between two of them.</summary>
 static class MiniUniques
 {
-    public static readonly FormKey Sword = FormKey.Factory("000801:Skyrim.esm"), MagicSword = FormKey.Factory("000802:Skyrim.esm"), Rock = FormKey.Factory("000804:Skyrim.esm"), Duck = FormKey.Factory("000805:Skyrim.esm");
+    public static readonly FormKey Sword = FormKey.Factory("000801:Skyrim.esm"), MagicSword = FormKey.Factory("000802:Skyrim.esm"), Rock = FormKey.Factory("000804:Skyrim.esm"), Duck = FormKey.Factory("000813:Skyrim.esm");
 
     static readonly StandModels Models = MiniModels.Of(("sword.nif", [.. Solid.Box(new(-5, -40, -2), new(5, 40, 2))], null), ("rock.nif", [.. Solid.Box(new(-6, -6, 0), new(6, 6, 9))], null),
         ("duck.nif", [.. Solid.Box(new(-8, -4, 0), new(8, 4, 12))], null));
+
+    /// <summary>The register of a whole room.</summary>
+    public static MasterRegister Register { get; } = new(new("register:lectern", "000814:Skyrim.esm", [200, 200, 0]), new("register:book", null, [200, 200, 99]));
 
     /// <summary>What the Collection Hall has, made by hand in the real plugin.</summary>
     public static void AddMessages(MiniCastle castle)
@@ -162,11 +208,11 @@ static class MiniUniques
         [
             new("blade", "Blade", ["000801:Skyrim.esm", "000802:Skyrim.esm"], "000802:Skyrim.esm", "sword", "men", "men", 2, Pair: "either"),
             new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, Pair: "either", QuestItem: true),
-            new("duck", "Duck", ["000805:Skyrim.esm"], "000805:Skyrim.esm", "other", "men", "men", 3, Optional: true),
+            new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true),
         ]).Checked();
         var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300],
             Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "men", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "men", [0, 900, 80], [100, 40, 40])],
-            Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))]);
+            Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))], Register: Register);
         new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == Rock ? [MiniCastle.RockQuest] : null).Write(room);
     }
 }

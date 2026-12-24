@@ -401,5 +401,9 @@
     0,
     -2700,
     -300
-  ]
+  ],
+  "register": {
+    "lectern": {"key": "register:lectern", "base": "0F4B4B:Skyrim.esm", "at": [140, -1955, 0], "turn": [0, 0, 33]},
+    "book": {"key": "register:book", "at": [137.32, -1959.13, 98.92], "turn": [335.223, 15.225, 29.637], "scale": 0.95}
+  }
 }

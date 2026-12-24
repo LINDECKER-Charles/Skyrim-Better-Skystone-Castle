@@ -456,7 +456,7 @@ public class DeepArmoryLayoutTests
 
     IEnumerable<(string Key, P3Float At, float Height)> Used => new[]
     {
-        (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80),
+        (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80), ([shaft.Register.Book], 0),
     }.SelectMany(u => u.Pieces.Select(p => (p.Key, p.Position, u.Height))).Concat(shaft.Bays.Select(b => (b.Key, new P3Float(b.At[0], b.At[1], b.At[2]), b.From + b.Size[2] / 2)));
 
     [Fact]

@@ -600,6 +600,8 @@ public sealed class UniqueScriptTests
                 case (List list, "GetSize"): return list.Items.Length;
                 case (List list, "GetAt"): return list.Items.ElementAtOrDefault((int)arguments[0]);
                 case (List list, "Find"): return Array.IndexOf(list.Items, arguments[0]);
+                case (List list, "ToArray"): return list.Items.ToArray();
+                case (_, "GetContainerForms"): return Of(target).Select(t => t.Form).Distinct().ToArray<object>();
                 case (Mission mission, "IsRunning"): return mission.Runs;
                 case (Mission mission, "IsCompleted"): return mission.Done;
                 case (Setting, "GetValueInt"): return Previewing ? 1 : 0;

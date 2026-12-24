@@ -98,7 +98,7 @@ public class ReplicaTests
     [Theory]
     [InlineData("goose", 0, "000801:Skyrim.esm", "goose is not a unique item")]
     [InlineData("rock", 16, "00080E:Skyrim.esm", "no FormID is kept for number 16")]
-    [InlineData("rock", 0, "000805:Skyrim.esm", "rock would use up 000805:Skyrim.esm, a unique item")]
+    [InlineData("rock", 0, "000813:Skyrim.esm", "rock would use up 000813:Skyrim.esm, a unique item")]
     [InlineData("duck", 0, "00080E:Skyrim.esm", "duck has a replica, and still does not count")]
     public void A_replica_that_cannot_be(string of, int number, string material, string refusal)
     {
@@ -128,7 +128,7 @@ public class ReplicaTests
     [Fact]
     public void An_item_that_a_quest_takes_without_a_replica()
     {
-        themed.Losses = [.. MiniReplicas.Losses, new("000805:Skyrim.esm", "00080B:Skyrim.esm", 20)];
+        themed.Losses = [.. MiniReplicas.Losses, new("000813:Skyrim.esm", "00080B:Skyrim.esm", 20)];
         Finds("Duck is taken back by a quest, and has no replica");
     }
 
@@ -196,7 +196,7 @@ public class ReplicaTests
 
     [Theory]
     [InlineData("000804:Skyrim.esm")]
-    [InlineData("000805:Skyrim.esm")]
+    [InlineData("000813:Skyrim.esm")]
     public void A_recipe_that_uses_up_a_unique_item(string material)
     {
         Recipe.Items[0].Item.Item.SetTo(FormKey.Factory(material));
@@ -313,7 +313,7 @@ static class MiniReplicas
     [
         new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, QuestItem: true),
         new("crown", "Crown", ["000810:Skyrim.esm"], "000810:Skyrim.esm", "other", "men", "men", 2),
-        new("duck", "Duck", ["000805:Skyrim.esm"], "000805:Skyrim.esm", "other", "men", "men", 3, Optional: true),
+        new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true),
     ]).Checked();
 
     public static void Write(MiniCastle castle, bool enabled = true, Replicas.Set set = null)
@@ -321,7 +321,7 @@ static class MiniReplicas
         MiniUniques.AddMessages(castle);
         set ??= Set;
         var catalogue = Catalogue(enabled).Add(set, castle.Main.ModKey);
-        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "men", [0, 900, 80], [140, 40, 40])], Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))]);
+        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "men", [0, 900, 80], [140, 40, 40])], Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))], Register: MiniUniques.Register);
         var chests = new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == MiniUniques.Rock ? [MiniCastle.RockQuest] : null).Write(room);
         if (enabled) new ReplicaWriter(castle.Builder, castle.Hall, MiniCastle.Here, set, catalogue).Write(chests);
     }
