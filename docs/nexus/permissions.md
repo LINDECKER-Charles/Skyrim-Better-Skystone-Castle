@@ -115,7 +115,7 @@ hold a copy of a part of the game's geometry, in its own textures: see [the open
 | `Gallery...`, `Ring...`, `Balcony` | `winterholdtowerintwall01.nif` (Skyrim) | paving, arches and ribs of the galleries; the rest is drawn by us |
 | `ShardSpot` | `soulgempiece02.nif` (Skyrim) | the dull splinter of a Skyshard still to be found |
 
-`Stairs...`, `Flight...` and `Recess` are drawn by us alone, in the textures of the kit. The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the
+`Stairs...`, `Flight...` and `Recess` are drawn by us alone, in the textures of the kit, and the golden Skyshards (`GoldShard`, `Gold<Hold>`) in the gold of the game: no part of the model of the Skyshards mod is in them. The crystal of a found Skyshard is no copy: it is the model of the Skyshards mod, read from the
 player's own files.
 
 ## Nexus settings for a future page
