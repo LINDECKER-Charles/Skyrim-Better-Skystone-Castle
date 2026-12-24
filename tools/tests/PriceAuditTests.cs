@@ -108,7 +108,7 @@ public class PriceAuditTests
     [Fact]
     public void A_sign_whose_author_changed_the_price()
     {
-        MiniCastle.Property<ScriptIntProperty>(castle.Sign, "Cost").Data = 45000;
+        MiniCastle.Property<ScriptIntProperty>(castle.Sign, "cost").Data = 45000;
         Finds("does not ask for 60000");
     }
 

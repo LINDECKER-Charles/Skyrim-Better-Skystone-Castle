@@ -58,7 +58,8 @@ static class PriceChecks
         if (sign?.Script(SignScript) is not { } sale) report.Problem($"{plugins.Castle.ModKey} has no {Sign} with {SignScript}: the price of the castle cannot follow the level");
         else
         {
-            if (sale.Number("Cost") != SignPrice) report.Problem($"{sign} does not ask for {SignPrice}: change BSC_Castle.BasePrice and the questions of the levels");
+            // Its plugin does not write the name as its script does: the game does not mind.
+            if (sale.Properties.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name.Equals("Cost", StringComparison.OrdinalIgnoreCase))?.Data != SignPrice) report.Problem($"{sign} does not ask for {SignPrice}: change BSC_Castle.BasePrice and the questions of the levels");
             if (!plugins.Sources.Lookups.Contains((Finder, sale.One("MainMenu")))) report.Problem($"{sign} does not ask the question that {Finder} knows");
         }
 

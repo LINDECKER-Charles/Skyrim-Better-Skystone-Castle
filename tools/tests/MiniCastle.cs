@@ -348,7 +348,7 @@ sealed class MiniCastle
         castle.Keys.Add(new Key(Id(castle, 0x7992BC), Release) { EditorID = "HouseKey" });
         castle.Messages.Add(new Message(Id(castle, 0x7992BD), Release) { EditorID = "SaleQuestion", Description = "Buy it?" });
         Sign = Place(castle, yard, 0x7992C1, "SaleSign", Id(game, 0x000808), false);
-        Sign.VirtualMachineAdapter = Scripts.Attach("LA_ForSale", Scripts.Of("Cost", 60000), Scripts.Of("MainMenu", Id(castle, 0x7992BD)));
+        Sign.VirtualMachineAdapter = Scripts.Attach("LA_ForSale", Scripts.Of("cost", 60000), Scripts.Of("MainMenu", Id(castle, 0x7992BD)));
     }
 
     void AddHallDoors(Cell keep)
