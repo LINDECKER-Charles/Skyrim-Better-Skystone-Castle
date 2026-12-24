@@ -5,7 +5,7 @@
 | Author | powerofthree (powerof3) |
 | Nexus | SSE 22854 - https://www.nexusmods.com/skyrimspecialedition/mods/22854 |
 | Version | 6.5.2 (checked 2026-12-21); `SetShaderType` read in its source at tags 6.5.2 (`81e4c6b`) and 6.5.3 (`14b76e1`), the same code (2026-12-22) |
-| Permissions | ? : the README of the [source repository](https://github.com/powerof3/PapyrusExtenderSSE) says MIT, its LICENSE file is the GPL 3.0 (read on 2026-12-21); Nexus page: ?; [ledger](../nexus/permissions.md) |
+| Permissions | Upload, modification and conversion allowed with credit; asset use allowed without; forks and AI use require permission; not to be bundled (checked 2026-12-24). The README of the [source repository](https://github.com/powerof3/PapyrusExtenderSSE) says MIT, its LICENSE file is the GPL 3.0 (read on 2026-12-21); [ledger](../nexus/permissions.md) |
 | Role | Optional runtime dependency (with SKSE64 and Address Library): the glass of the empty places, and the surest way to tell what a quest still needs |
 | What we use | `PO3_SKSEFunctions.SetShaderType` and `ToggleChildNode`, called by [`BSC_Glass`](../../scripts/Source/BSC_Glass.psc), `FindAllReferencesOfFormType`, called there too, to find the places for the books of the Great Library at the lowest [level of detail](../CASTLE-WORKS.md#levels-of-detail), and `GetQuestItems` (5.3.0 and later), called by [`BSC_QuestItems`](../../scripts/Source/BSC_QuestItems.psc). Nothing of its files is shipped |
 | Patch strategy | Require only. `scripts/Stubs/PO3_SKSEFunctions.psc` declares them; it is written for this repository, imported by the compiler and never compiled itself |
