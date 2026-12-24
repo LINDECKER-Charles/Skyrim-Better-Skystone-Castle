@@ -7,6 +7,6 @@ BSC_VipQuarters Property House Auto
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	; A follower can learn the spells of the player.
 	If akTarget && akCaster == Game.GetPlayer()
-		House.SendAimed(akTarget)
+		House.Send(akTarget)
 	EndIf
 EndEvent

@@ -104,28 +104,32 @@ public class VipScriptTests
     [InlineData("dead", "0F0301")]
     [InlineData("summoned", "0F0302")]
     [InlineData("animal", "0F0303")]
-    [InlineData("housed", "0F0304")]
     [InlineData("guest", Resident)]
     [InlineData("stranger", Refused)]
     [InlineData("child", Refused)]
     [InlineData("friend who would not follow", Refused)]
     public void Anyone_else_is_left_alone_and_the_player_is_told_why(string kind, string answer)
     {
+        LeavesAlone(kind, answer, (game, target) => game.Cast(target));
+        LeavesAlone(kind, answer, (game, target) => game.UsePower(target));
+    }
+
+    static void LeavesAlone(string kind, string answer, Action<VipGame, VipGame.Person> send)
+    {
         var game = new VipGame(framework: true);
         var companion = game.Follow("Companion");
-        var target = kind switch { "dead" or "summoned" or "animal" or "child" => game.Follow("Target"), _ => game.Meet("Target") };
+        var target = kind switch { "dead" or "summoned" or "child" => game.Follow("Target"), _ => game.Meet("Target") };
         switch (kind)
         {
             case "dead": target.Dead = true; break;
             case "summoned": target.Commanded = true; break;
-            case "animal": target.Animal = true; break;
+            case "animal": (target.Animal, target.Candidate, target.Rank) = (true, true, 3); break; // a dog dismissed before
             case "child": target.Child = true; break;
-            case "housed": game.House(target, 1); break;
             case "guest": target.Resident = true; break;
             case "friend who would not follow": target.Rank = 4; break;
         }
         var (following, owners) = (target.Teammate, game.Owners);
-        game.Cast(target);
+        send(game, target);
         Assert.Equal([answer], game.Said);
         Assert.Equal("road", target.Place);
         Assert.Equal(following, target.Teammate);
@@ -146,16 +150,40 @@ public class VipScriptTests
         Assert.True(one.Teammate);
     }
 
-    /// <summary>The power still takes the dog along, as the page of the household says.</summary>
-    [Fact]
-    public void The_power_sends_an_animal()
+    /// <summary>A dog on the road is a companion like another. The game keeps its animal apart: dismissing its follower instead would send the wrong one away.</summary>
+    [Theory, InlineData(false, false), InlineData(false, true), InlineData(true, false), InlineData(true, true)]
+    public void An_animal_that_follows_leaves_like_anyone_else(bool framework, bool power)
+    {
+        var game = new VipGame(framework);
+        var (person, dog) = (game.Follow("Person"), game.Follow("Dog", animal: true));
+        if (power) game.UsePower(dog);
+        else game.Cast(dog);
+        Assert.Equal([Sent], game.Said);
+        Assert.Equal([dog], game.Named);
+        Assert.Equal([dog], game.Dismissed);
+        Assert.False(dog.Teammate);
+        Assert.Equal("bed 0", dog.Place);
+        Assert.Same(dog, game.OwnerOf(0));
+        Assert.True(person.Teammate && person.Place == "road");
+    }
+
+    /// <summary>Someone who has a bed and does not follow is sent back to it, from wherever they are: a dog dismissed before like the others.</summary>
+    [Theory, InlineData(false, false), InlineData(false, true), InlineData(true, false), InlineData(true, true)]
+    public void Whoever_has_a_bed_is_sent_back_to_it(bool animal, bool power)
     {
         var game = new VipGame(framework: true);
-        var dog = game.Follow("Dog");
-        dog.Animal = true;
-        game.UsePower(dog);
+        var companion = game.Follow("Companion");
+        var target = game.Meet("Target");
+        target.Animal = animal;
+        game.House(target, 1);
+        if (power) game.UsePower(target);
+        else game.Cast(target);
         Assert.Equal([Sent], game.Said);
-        Assert.Equal("bed 0", dog.Place);
+        Assert.Equal("bed 1", target.Place);
+        Assert.Same(target, game.OwnerOf(1));
+        Assert.Null(game.OwnerOf(0));
+        Assert.Empty(game.Dismissed);
+        Assert.True(companion.Teammate);
     }
 
     // ---- Twice at once, and by others
@@ -197,7 +225,7 @@ public class VipScriptTests
     {
         var game = new VipGame();
         var one = game.Follow("One");
-        game.Quarters["Aimed"] = game.Meet("Lost");
+        game.Quarters["Leaving"] = game.Meet("Lost");
         game.Cast(one);
         Assert.Equal([Sent], game.Said);
         Assert.Equal(50, game.Waited);
@@ -209,7 +237,7 @@ public class VipScriptTests
     {
         var game = new VipGame();
         var one = game.Follow("One");
-        game.Quarters["Aimed"] = one;
+        game.Quarters["Leaving"] = one;
         game.Load();
         game.Said.Clear();
         game.Cast(one);

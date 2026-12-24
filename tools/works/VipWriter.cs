@@ -29,7 +29,7 @@ sealed class VipWriter
     static readonly FormKey AtAnAlly = FormKey.Factory("04DEE8:Skyrim.esm");
 
     /// What the scripts look up. Never change once delivered.
-    const uint AimedSpellId = 0x0F0300, DeadId = 0x0F0301, SummonedId = 0x0F0302, AnimalId = 0x0F0303, HousedId = 0x0F0304;
+    const uint AimedSpellId = 0x0F0300, DeadId = 0x0F0301, SummonedId = 0x0F0302, AnimalId = 0x0F0303;
 
     readonly PluginBuilder plugin;
     readonly Cell cell;
@@ -219,8 +219,7 @@ sealed class VipWriter
 
         TellAimed(DeadId, "BSC_VipDead", "<Alias=Chosen> is dead: no bed can help.");
         TellAimed(SummonedId, "BSC_VipSummoned", "<Alias=Chosen> only obeys a spell, and will vanish with it: this is nobody to house.");
-        TellAimed(AnimalId, "BSC_VipAnimal", "<Alias=Chosen> does not understand this spell. The power, or the register of the room, sends animals.");
-        TellAimed(HousedId, "BSC_VipHoused", "<Alias=Chosen> has a bed in the VIP Quarters already.");
+        TellAimed(AnimalId, "BSC_VipAnimal", "<Alias=Chosen> does not follow me: only the animals that travel with me have a place in the VIP Quarters.");
     }
 
     void TellAimed(uint id, string editorId, string text) => plugin.MessageAbout(plugin.Fixed("msg:" + editorId, id), Key, "Chosen", editorId, text);

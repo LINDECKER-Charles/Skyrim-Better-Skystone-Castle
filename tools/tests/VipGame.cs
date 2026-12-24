@@ -36,7 +36,7 @@ sealed class VipGame : Papyrus.IHost
     readonly Slot[] beds = [.. Enumerable.Range(0, Beds + 1).Select(i => new Slot("Vip" + i))];
     readonly Slot speaker = new("followerSpeaker"), first = new("Follower"), animal = new("Animal");
     readonly List<Person> slots = [];
-    readonly Thing controller = new("Controller"), imported = new("Imported"), candidates = new("Candidates"), residents = new("Residents");
+    readonly Thing controller = new("Controller"), imported = new("Imported"), candidates = new("Candidates"), residents = new("Residents"), animals = new("ActorTypeAnimal");
     readonly Papyrus.Instance section, aiming, sending, following;
     readonly Dictionary<string, Papyrus.Instance> libraries = [];
     Person inFront;
@@ -100,15 +100,16 @@ sealed class VipGame : Papyrus.IHost
         slots.Add(who);
     }
 
-    public Person Follow(string name) => Follow(new Person(name));
+    public Person Follow(string name, bool animal = false) => Follow(new Person(name) { Animal = animal });
 
-    /// <summary>Recruited with the words of the game: into a slot of the framework, or as the one follower that the game knows.</summary>
+    /// <summary>Recruited with the words of the game: into a slot of the framework, or as the one follower, or the one animal, that the game knows.</summary>
     public Person Follow(Person who)
     {
         (who.Teammate, who.Place) = (true, "road");
         if (framework) slots.Add(who);
-        else if (first.Who == null) first.Who = who;
-        else throw new InvalidOperationException("the game knows one follower");
+        else if (who.Animal && animal.Who == null) animal.Who = who;
+        else if (!who.Animal && first.Who == null) first.Who = who;
+        else throw new InvalidOperationException("the game knows one follower and one animal");
         return who;
     }
 
@@ -194,6 +195,7 @@ sealed class VipGame : Papyrus.IHost
             case (Thing thing, "Show"): Said.Add(thing.Name); Named.Add(Chosen); return 1;
             case (Thing, "ShowName"): return null;
             case (Papyrus.Instance quest, "DismissFollower") when quest == following: Dismiss((int)arguments[1]); return null;
+            case (Papyrus.Instance quest, "DismissAnimal") when quest == following: DismissAnimal(); return null;
             case (Person who, _): return Answer(who, function, arguments);
         }
         throw new NotSupportedException($"{function} of {target}");
@@ -207,7 +209,8 @@ sealed class VipGame : Papyrus.IHost
             case "IsCommandedActor": return who.Commanded;
             case "IsChild": return who.Child;
             case "IsPlayerTeammate": return who.Teammate;
-            case "HasKeywordString": return who.Animal && (string)arguments[0] == "ActorTypeAnimal";
+            case "HasKeyword": return who.Animal && Equals(arguments[0], animals);
+            case "SetPlayerTeammate": who.Teammate = (bool)arguments[0]; return null;
             case "GetRelationshipRank": return who.Rank;
             case "IsInFaction": return Equals(arguments[0], candidates) ? who.Candidate : Equals(arguments[0], residents) ? who.Resident : Equals(arguments[0], imported) && who.Imported;
             case "MoveTo": who.Place = ((Thing)arguments[0]).Name; return null;
@@ -234,10 +237,19 @@ sealed class VipGame : Papyrus.IHost
     {
         (Framework, 0x016EB1) => imported,
         (Framework, 0x00434F) => controller,
+        ("Skyrim.esm", 0x013798) => animals,
         ("BetterSkystoneCastle.esp", 0x0F0300) => HasAimed ? Aimed : null,
-        ("BetterSkystoneCastle.esp", >= 0x0F0301 and <= 0x0F0304) => new Thing(id.ToString("X6")),
+        ("BetterSkystoneCastle.esp", >= 0x0F0301 and <= 0x0F0303) => new Thing(id.ToString("X6")),
         _ => throw new KeyNotFoundException($"{id:X6} of {plugin}"),
     };
+
+    /// The game empties the alias of its animal, and leaves it the mark of a follower.
+    void DismissAnimal()
+    {
+        if (framework) throw new NotSupportedException("the framework puts off the dismissal of an animal");
+        Dismissed.Add(animal.Who);
+        animal.Who = null;
+    }
 
     /// The framework takes the one in the alias, if they are in a slot, and empties the alias. The game takes the one it knows. A line to say puts it off.
     void Dismiss(int line)

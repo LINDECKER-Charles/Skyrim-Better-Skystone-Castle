@@ -38,12 +38,12 @@ Int Property Refused = 2 AutoReadOnly Hidden
 Int Property Resident = 3 AutoReadOnly Hidden
 Int Property Full = 4 AutoReadOnly Hidden
 
-; The one the aimed spell is dealing with.
-Actor Aimed
+; The one who is being sent.
+Actor Leaving
 
 ; ---- Sending
 
-; The one the player looks at, or everyone around when there is nobody in front of them.
+; The one that the aimed spell has hit, or that the player looks at when he uses the power: both take the same people. Everyone around when there is nobody.
 Function Send(Actor akWho)
 	If !akWho
 		If NobodyMessage.Show() == 0
@@ -52,58 +52,57 @@ Function Send(Actor akWho)
 		Return
 	EndIf
 
-	; The alias after the ones of the beds: the follower that a message is about.
-	OwnerOf(Spots.Length).ForceRefTo(akWho)
-	Int Result = GiveBed(akWho)
-	If Result == Sent
-		SentMessage.Show()
-	ElseIf Result == Later
-		LaterMessage.Show()
-	ElseIf Result == Resident
-		ResidentMessage.Show()
-	ElseIf Result == Full
-		FullMessage.Show()
-	Else
-		RefusedMessage.Show()
-	EndIf
-EndFunction
-
-; The one that the aimed spell has hit. It says why it leaves someone alone, where the power only says who may come.
-Function SendAimed(Actor akWho)
 	; One at a time: two sendings at once would share the alias that the messages name, the one that the framework dismisses, and the first free bed. A spell in
 	; each hand hits the same one twice: once is enough. The wait has an end, should a call be lost.
 	Int Tries = 50
-	While Aimed && Tries > 0
-		If Aimed == akWho
+	While Leaving && Tries > 0
+		If Leaving == akWho
 			Return
 		EndIf
 		Utility.Wait(0.1)
 		Tries -= 1
 	EndWhile
-	Aimed = akWho
-	Message Reason = FindReason(akWho)
-	If Reason
-		OwnerOf(Spots.Length).ForceRefTo(akWho)
-		Reason.Show()
-	Else
-		Send(akWho)
+	Leaving = akWho
+
+	; The alias after the ones of the beds: the follower that a message is about.
+	OwnerOf(Spots.Length).ForceRefTo(akWho)
+	Message Answer = FindReason(akWho)
+	If !Answer
+		Answer = FindAnswer(GiveBed(akWho))
 	EndIf
-	Aimed = None
+	Answer.Show()
+	Leaving = None
 EndFunction
 
-; What keeps the aimed spell from sending them, None when nothing does: Send still has its own rules. The messages are looked up by FormID, since a save
-; made before them leaves a new property empty.
+Message Function FindAnswer(Int aiResult)
+	If aiResult == Sent
+		Return SentMessage
+	ElseIf aiResult == Later
+		Return LaterMessage
+	ElseIf aiResult == Resident
+		Return ResidentMessage
+	ElseIf aiResult == Full
+		Return FullMessage
+	EndIf
+	Return RefusedMessage
+EndFunction
+
+; Why someone stays where they are, when there is more to say than GiveBed does; None otherwise. The messages are looked up by FormID, since a save made before
+; them leaves a new property empty.
 Message Function FindReason(Actor akWho)
 	If akWho.IsDead()
 		Return Game.GetFormFromFile(0x0F0301, BSC_Hall.PluginName()) as Message
 	ElseIf akWho.IsCommandedActor()
 		Return Game.GetFormFromFile(0x0F0302, BSC_Hall.PluginName()) as Message
-	ElseIf akWho.HasKeywordString("ActorTypeAnimal")
+	ElseIf !akWho.IsPlayerTeammate() && IsAnimal(akWho) && FindBed(akWho) < 0
 		Return Game.GetFormFromFile(0x0F0303, BSC_Hall.PluginName()) as Message
-	ElseIf !akWho.IsPlayerTeammate() && FindBed(akWho) >= 0
-		Return Game.GetFormFromFile(0x0F0304, BSC_Hall.PluginName()) as Message
 	EndIf
 	Return None
+EndFunction
+
+; ActorTypeAnimal: the race bears it, not the actor.
+Bool Function IsAnimal(Actor akWho)
+	Return akWho.HasKeyword(Game.GetFormFromFile(0x013798, "Skyrim.esm") as Keyword)
 EndFunction
 
 ; Only the followers who stand in the same place as the player.
@@ -313,8 +312,8 @@ Function Apply(Bool abBuilt)
 		Start()
 	EndIf
 
-	; A call that a save has lost would leave this one out of reach of the spell.
-	Aimed = None
+	; A call that a save has lost would keep this one from being sent.
+	Leaving = None
 	Actor Player = Game.GetPlayer()
 	Teach(Player, abBuilt)
 	If abBuilt

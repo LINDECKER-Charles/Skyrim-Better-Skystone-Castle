@@ -55,7 +55,7 @@ sealed class MiniVips
         (Aimed, AimedEffect) = AddSending(plugin.Fixed("spel:VipAimed", 0x0F0300), plugin.Key("mgef:VipAimed"), "BSC_VipAiming", SpellType.Spell, TargetType.Aimed);
         Projectile = plugin.Add(new Projectile(plugin.Key("proj:VipAimed"), Release) { EditorID = "BSC_VipAimedProjectile", SoundLevel = (uint)SoundLevel.Silent });
         AimedEffect.Projectile.SetTo(Projectile);
-        foreach (var (id, reason) in new[] { (0x0F0301u, "BSC_VipDead"), (0x0F0302u, "BSC_VipSummoned"), (0x0F0303u, "BSC_VipAnimal"), (0x0F0304u, "BSC_VipHoused") })
+        foreach (var (id, reason) in new[] { (0x0F0301u, "BSC_VipDead"), (0x0F0302u, "BSC_VipSummoned"), (0x0F0303u, "BSC_VipAnimal") })
             plugin.MessageAbout(plugin.Fixed("msg:" + reason, id), Quest.FormKey, "Chosen", reason, "<Alias=Chosen> stays.");
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_VipQuarters", Scripts.Of("Spots", spots), Scripts.Of("Plaques", plaques), Scripts.Of("Nights", nights), Scripts.Of("Stay", Stay.FormKey),
             Scripts.Of("Room", hall.FormKey), Scripts.Of("Sending", Power.FormKey), Scripts.Of("FollowerQuest", followers), Scripts.Of("Candidates", faction.FormKey), Scripts.Of("Residents", faction.FormKey),

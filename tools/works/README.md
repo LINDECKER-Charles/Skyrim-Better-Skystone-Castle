@@ -108,7 +108,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0304` (`VipWriter`). `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0303` (`VipWriter`). `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
