@@ -1,0 +1,8 @@
+FormKey: 0F0302:BetterSkystoneCastle.esp
+EditorID: BSC_VipSummoned
+Description:
+  TargetLanguage: English
+  Value: '<Alias=Chosen> only obeys a spell, and will vanish with it: this is nobody to house.'
+INAM: 0x00000000
+Quest: 020F05:BetterSkystoneCastle.esp
+DisplayTime: 2

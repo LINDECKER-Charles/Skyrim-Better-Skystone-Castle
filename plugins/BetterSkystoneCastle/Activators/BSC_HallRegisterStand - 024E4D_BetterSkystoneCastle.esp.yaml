@@ -1,0 +1,13 @@
+FormKey: 024E4D:BetterSkystoneCastle.esp
+EditorID: BSC_HallRegisterStand
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: Register of the Whole Hall
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

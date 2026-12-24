@@ -1,0 +1,13 @@
+FormKey: 024E48:BetterSkystoneCastle.esp
+EditorID: BSC_HallRegister
+ObjectBounds:
+  First: -31, -20, -3
+  Second: 31, 20, 3
+Name:
+  TargetLanguage: English
+  Value: Register of the Whole Hall
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

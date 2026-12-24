@@ -6,7 +6,10 @@ Description:
     %.0f of %.0f titles stand on their shelves.
 
 
-    Leave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.
+    All my books: the missing ones go to their places, the others to the spare books, to take away and sell. Favorites and what a quest needs stay with me.
+
+
+    Only the missing ones: I keep my duplicates.
 
 
     The crafting wing sends its books, its recipes and the spell tomes that are missing here.
@@ -19,19 +22,16 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Place my books
+    Value: Place all my books
+- Text:
+    TargetLanguage: English
+    Value: Only the missing ones
 - Text:
     TargetLanguage: English
     Value: Fetch from the wing
 - Text:
     TargetLanguage: English
-    Value: Count
-- Text:
-    TargetLanguage: English
-    Value: Show or hide the missing
-- Text:
-    TargetLanguage: English
-    Value: Take all back
+    Value: More...
 - Text:
     TargetLanguage: English
     Value: Leave

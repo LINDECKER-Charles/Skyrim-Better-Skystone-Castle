@@ -1,0 +1,14 @@
+FormKey: 024E61:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceHide
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -21, -11, -9
+  Second: 21, 11, 9
+Model:
+  File: BSC\Show\Hide.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

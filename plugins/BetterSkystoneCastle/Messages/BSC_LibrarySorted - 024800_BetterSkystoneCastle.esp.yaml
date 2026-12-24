@@ -2,6 +2,6 @@ FormKey: 024800:BetterSkystoneCastle.esp
 EditorID: BSC_LibrarySorted
 Description:
   TargetLanguage: English
-  Value: '%.0f on the shelves, %.0f in the cabinets, %.0f among the spare books, %.0f handed back.'
+  Value: 'Shelves: %.0f, cabinets: %.0f, spare books: %.0f, handed back: %.0f.'
 INAM: 0x00000000
 DisplayTime: 2

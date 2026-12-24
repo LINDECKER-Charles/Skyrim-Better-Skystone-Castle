@@ -1,0 +1,8 @@
+FormKey: 0F0303:BetterSkystoneCastle.esp
+EditorID: BSC_VipAnimal
+Description:
+  TargetLanguage: English
+  Value: '<Alias=Chosen> does not follow me: only the animals that travel with me have a place in the VIP Quarters.'
+INAM: 0x00000000
+Quest: 020F05:BetterSkystoneCastle.esp
+DisplayTime: 2

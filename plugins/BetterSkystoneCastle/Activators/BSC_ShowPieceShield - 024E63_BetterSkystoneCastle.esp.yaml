@@ -1,0 +1,14 @@
+FormKey: 024E63:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceShield
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -21, -7, -20
+  Second: 21, 7, 20
+Model:
+  File: BSC\Show\Shield.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

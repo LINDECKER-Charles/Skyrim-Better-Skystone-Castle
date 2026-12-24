@@ -1,0 +1,14 @@
+FormKey: 024E6D:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceBook01
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -11, -7, -13
+  Second: 11, 7, 13
+Model:
+  File: BSC\Show\Book01.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

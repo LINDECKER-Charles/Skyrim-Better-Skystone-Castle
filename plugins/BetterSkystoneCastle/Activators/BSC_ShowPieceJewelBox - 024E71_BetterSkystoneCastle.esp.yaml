@@ -1,0 +1,14 @@
+FormKey: 024E71:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceJewelBox
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -10, -11, -9
+  Second: 10, 11, 9
+Model:
+  File: BSC\Show\JewelBox.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction
