@@ -24,11 +24,13 @@ sealed class ScriptSources
         Patches = Directory.Exists(plugins) ? Directory.GetDirectories(plugins).Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
         var names = new Dictionary<(string, string), string>();
         var named = new List<(string Script, string Owner, string Function, uint Id, string Type)>();
+        var texts = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var file in Directory.GetFiles(folder, "*.psc"))
         {
             var text = File.ReadAllText(file);
             var header = Regex.Match(text, @"^\s*scriptname\s+(\w+)(?:\s+extends\s+(\w+))?", Options);
             parents[header.Groups[1].Value] = header.Groups[2].Value;
+            texts[header.Groups[1].Value] = text;
             properties[header.Groups[1].Value] = Regex.Matches(text, @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)([^\r\n]*)", Options)
                 .Where(m => !Regex.IsMatch(m.Groups[3].Value, "ReadOnly|Hidden", RegexOptions.IgnoreCase))
                 .ToDictionary(m => m.Groups[2].Value, m => m.Groups[1].Value, StringComparer.OrdinalIgnoreCase);
@@ -49,11 +51,16 @@ sealed class ScriptSources
         foreach (var (script, owner, function, id, type) in named)
             if (names.TryGetValue(Named(owner, function), out var plugin)) optional.Add((script, new FormKey(ModKey.FromFileName(plugin), id), type));
 
+        NoneLists = CastleAudit.NoneLists.Find(texts);
+
         // BSC_Hall names the main plugin without naming itself.
         static List<uint> InMain(string text) => Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*(?:BSC_Hall\.)?PluginName\(\)\)", Options).Select(m => Convert.ToUInt32(m.Groups[1].Value, 16)).ToList();
 
         static (string, string) Named(string script, string function) => (script.ToLowerInvariant(), function.ToLowerInvariant());
     }
+
+    /// <summary>Where a source writes None for an array (<see cref="CastleAudit.NoneLists"/>).</summary>
+    public IReadOnlyList<NoneLists.Place> NoneLists { get; }
 
     /// <summary>Names of the plugins that the repository makes, whether the audit reads them or not. Null for scripts that are in no repository.</summary>
     public IReadOnlySet<string> Patches { get; }

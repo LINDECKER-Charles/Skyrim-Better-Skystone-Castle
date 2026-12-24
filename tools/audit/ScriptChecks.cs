@@ -32,7 +32,18 @@ sealed class ScriptChecks
         foreach (var (script, record) in plugins.Sources.Lookups.Where(l => !plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(l.Record, out _)))
             report.Problem($"{script} looks up {record}, which does not exist");
         checks.CheckOptional();
+        checks.CheckLists();
         report.Note($"properties left to their default: {string.Join(", ", checks.defaults)}");
+    }
+
+    /// <summary>The menu does without what these answer then, and nothing else reads them. To take out once they answer a list.</summary>
+    static readonly HashSet<(string, string)> Excused = [("BSC_Library", "KnownSections"), ("BSC_Library", "KnownPapers")];
+
+    void CheckLists()
+    {
+        foreach (var place in plugins.Sources.NoneLists)
+            if (Excused.Contains((place.Script, place.Function))) report.Note($"{place} writes None for a list: the game logs an error");
+            else report.Problem($"{place} writes None for a list: the game refuses it, and may refuse the next list too");
     }
 
     /// The mods that our scripts can do without, our own patches among them, when they are here to be read. A patch of ours that is absent is one we have.
