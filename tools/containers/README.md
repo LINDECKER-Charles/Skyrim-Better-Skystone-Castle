@@ -268,6 +268,13 @@ drawn by the effect shader of the game. The crystal hides what is behind it. The
 game (`Sky\SovngardeSky.nif`): added to what is behind (4109), never written in the depths of the room. Its box is on layer 15 (`L_NONCOLLIDABLE`), that of the flowers of the game: the player points at it and
 walks through.
 
+## The golden Skyshards
+
+`Shards/GoldShards.cs` makes, without any recipe, `meshes\BSC\Arcanaeum\GoldShard.nif`, the large crystal of a finished hold, and one `Gold<Hold>.nif` for each hold: a golden
+bunch wherever the map has one of its Skyshards. The places come from `tools/works/layouts/skyshards.json`, that the plugin is written from, and the origin of these models is
+the middle of the map. The shape is drawn here, in textures of the game (`clutter\gold01`, `cubemaps\bronze_e`); it is opaque, shines by itself, and has no collision nor animation. It
+must hide the crystal of the Skyshards mod, which stays inside: after a change of `Bunch`, look at both together from every side.
+
 ## What the tool does to the models
 
 - Copies of the same model become one shape: a shelf of forty books costs the game about as much as one book. So do the faces, and the turned pieces, of one

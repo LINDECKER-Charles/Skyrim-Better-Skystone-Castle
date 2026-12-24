@@ -1,5 +1,6 @@
 using System.Numerics;
 using CastleContainers.Lights;
+using CastleContainers.Shards;
 using CastleScenery;
 using nifly;
 using Vector3 = System.Numerics.Vector3;
@@ -78,6 +79,27 @@ sealed partial class MeshWriter
         var (low, high) = model.Box;
         AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, Material.Stone, NonCollidable);
         foreach (var light in model.Shapes) AddLight(nif, light);
+        Save(nif, file);
+    }
+
+    /// <summary>Writes a stone that shines by itself, in the textures of the base game. Nothing collides with it: the crosshair goes through.</summary>
+    public void Write(string name, Model model, GemLook look, string file)
+    {
+        using var nif = Started(name, false);
+        foreach (var piece in model.Pieces(MostOfEach))
+        {
+            var shape = AddModel(nif, piece);
+            var shader = LightPlainly(nif, shape, doubleSided: false);
+            shader.SetShaderType(ReflectingShader);
+            shader.shaderFlags1 = Specular | EnvironmentMapping | ReceiveShadows | OwnEmit | RemappableTextures | ZBufferTest;
+            shader.environmentMapScale = 1;
+            shader.emissiveColor = Of(look.Light);
+            shader.emissiveMultiple = look.Strength;
+            shader.specularColor = Of(look.Highlight);
+            nif.SetTextureSlot(shape, Texture(TexturePath.Of(look.Texture)), 0);
+            nif.SetTextureSlot(shape, Texture(TexturePath.Of(look.Texture + "_n")), 1);
+            nif.SetTextureSlot(shape, Texture(TexturePath.Of(look.Reflection)), ReflectionSlot);
+        }
         Save(nif, file);
     }
 

@@ -110,6 +110,23 @@ public class ArcanaeumWriterTests
         Assert.Single(room.Temporary.OfType<PlacedObject>(), r => r.EnableParent?.Reference.FormKey == whole);
     }
 
+    /// <summary>The list has the number that the script of the map looks up, on numbers that no version had used.</summary>
+    [Fact]
+    public void The_crystals_of_a_hold_have_their_gold_hidden_in_the_middle_of_the_map()
+    {
+        ShardMapWriter.Furnish(patch, main, TwoShards);
+        var room = patch.EnumerateMajorRecords<Cell>().Single();
+        Assert.Equal(0xFE1u, patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Golds").FormKey.ID);
+        var gold = (PlacedObject)room.Persistent.Single(r => r.FormKey == Assert.Single(Items("Golds")));
+        Assert.Equal((Id(0xFEB), "BSC_SKY_GoldYard", Middle, Disabled), (gold.FormKey, gold.EditorID, gold.Placement.Position, gold.MajorRecordFlagsRaw & Disabled));
+        Assert.Null(gold.EnableParent);
+        var shown = Assert.Single(patch.Statics);
+        Assert.Equal((gold.Base.FormKey, Id(0xFE2), @"BSC\Arcanaeum\GoldYard.nif"), (shown.FormKey, shown.FormKey, shown.Model.File.GivenPath));
+        Assert.Equal((new P3Int16(-6, -6, 9), new P3Int16(26, 6, 22)), (shown.ObjectBounds.First, shown.ObjectBounds.Second));
+        Assert.Equal(ShardMapWriter.LargeGold, Assert.Single(patch.MoveableStatics).Model.File.GivenPath);
+        Assert.Contains("gold", patch.Messages.Single(m => m.EditorID == "BSC_SKY_Guide").Description.String);
+    }
+
     [Fact]
     public void Written_again_it_is_the_same_and_the_journeys_keep_their_FormIDs()
     {
@@ -154,7 +171,7 @@ public class ArcanaeumWriterTests
     {
         ShardMapWriter.Furnish(patch, main, TwoShards);
         Assert.DoesNotContain(patch.EnumerateMajorRecords<Cell>(), c => c.EditorID == "BSC_SkyshardRoom");
-        Assert.Empty(patch.Statics);
+        Assert.DoesNotContain(patch.Statics, s => s.EditorID == "BSC_SKY_Star");
         Assert.DoesNotContain(patch.Messages, m => (m.Name?.String + m.Description?.String).Contains("bservatory") || m.Description?.String?.Contains("stars can") == true);
     }
 

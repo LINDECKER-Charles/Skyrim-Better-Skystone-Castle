@@ -1,4 +1,5 @@
 using CastleContainers.Lights;
+using CastleContainers.Shards;
 using CastleScenery;
 
 namespace CastleContainers;
@@ -46,6 +47,7 @@ static class ContainersProgram
                 Console.WriteLine($"built {built}");
             });
         progress.Try(Path.Combine(assets, "WayBack"), () => WayBack.Write(writer, data, built => Console.WriteLine($"built {built}")));
+        progress.Try(Path.Combine(assets, "GoldShards"), () => GoldShards.Write(writer, GoldShards.Layout(assets), data, built => Console.WriteLine($"built {built}")));
         store.Clean();
         return progress.Finish() ? 0 : 1;
     }
