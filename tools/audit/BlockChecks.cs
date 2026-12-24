@@ -12,8 +12,8 @@ static class BlockChecks
     {
         var workshop = Replicas.Ids(Replicas.Read()).ToHashSet();
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
-        // The statics and lights that the patches and the themes name have chosen numbers too, and so has the map of the arcanaeum. DetailChecks sees to those of the levels of detail.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(LibraryWriter.SectionId).Concat(Detail.Ids).ToHashSet();
+        // The statics and lights that the patches and the themes name have chosen numbers too, and so has the map of the arcanaeum. DetailChecks sees to those of the levels of detail, SortShowChecks to those that the callers of a show name.
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(LibraryWriter.SectionId).Concat(Detail.Ids).Concat(SortShowWriter.Places.Select(p => p.Id)).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;

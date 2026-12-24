@@ -324,8 +324,11 @@ sealed class MiniThemeAudit
     public IReadOnlyList<ReplicaChecks.Loss> Losses { get; set; } = [];
 
     /// <param name="withKeys">False for the audit without the FormID files.</param>
-    public PluginSet Set(string scripts = null, bool withKeys = true) =>
-        new(Castle.Plugins.Take(2).ToList(), Castle.Plugins.Skip(2).ToList(), new ScriptSources(scripts ?? MiniThemeScripts.Folder), withKeys ? Keys : null);
+    public PluginSet Set(string scripts = null, bool withKeys = true)
+    {
+        Castle.AddShows();
+        return new(Castle.Plugins.Take(2).ToList(), Castle.Plugins.Skip(2).ToList(), new ScriptSources(scripts ?? MiniThemeScripts.Folder), withKeys ? Keys : null);
+    }
 
     public KeyFiles Keys => new(mainKeys, themeKeys.ToDictionary(t => t.Key, t => (IReadOnlyDictionary<string, uint>)t.Value));
 

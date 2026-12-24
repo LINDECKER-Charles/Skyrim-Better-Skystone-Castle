@@ -141,6 +141,7 @@ sealed class ScriptChecks
         "quest" => target is IQuestGetter,
         "sounddescriptor" => target is ISoundDescriptorGetter,
         "sound" => target is ISoundMarkerGetter,
+        "effectshader" => target is IEffectShaderGetter,
         "actor" => target is IPlacedNpcGetter,
         "objectreference" => target is IPlacedGetter,
         "form" => true,

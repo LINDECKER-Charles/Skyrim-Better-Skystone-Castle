@@ -140,6 +140,8 @@ sealed class MiniCastle
     public MiniCastle()
     {
         AddItems();
+        foreach (var sound in SortShowWriter.Borrowed.Where(b => b != SortShowWriter.Gleam)) game.SoundMarkers.Add(new SoundMarker(sound, Release) { EditorID = $"Sound{sound.ID:X6}" });
+        game.EffectShaders.Add(new EffectShader(SortShowWriter.Gleam, Release) { EditorID = "Gleam" });
         AddLayers();
         // Before the builder reads the masters: the themes, when added, find their bases there.
         MiniThemes.AddBases(game, castle);
@@ -173,6 +175,7 @@ sealed class MiniCastle
         AddPage();
         AddVendor();
         Progress = ProgressWriter.Write(Main, keys);
+        AddShows();
     }
 
     /// <summary>Loading sign of the works, by its real writer.</summary>
@@ -195,8 +198,21 @@ sealed class MiniCastle
 
     public Activator Base(string name) => Patch.Activators.Single(a => a.EditorID == name);
 
-    public PluginSet Set(string scripts = null) =>
-        new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(scripts ?? Repository.Scripts));
+    public PluginSet Set(string scripts = null)
+    {
+        AddShows();
+        return new(new ISkyrimModGetter[] { game, castle }, new ISkyrimModGetter[] { Main, Patch }, new ScriptSources(scripts ?? Repository.Scripts));
+    }
+
+    /// <summary>The works write the shows of the sortings last: a test that adds a place that sorts gets its show too. Once only, so that a test may break it.</summary>
+    public void AddShows()
+    {
+        var sorting = Main.EnumerateMajorRecords<IPlacedObjectGetter>().Select(p => p.EditorID).ToHashSet();
+        var places = SortShowWriter.Places.Where(p => sorting.Contains(p.Source) && shown.Add(p.Key)).ToList();
+        SortShowWriter.Write(Builder, _ => new([new MeshPart("Good", [new(-9, -9, -9), new(9, 9, 9), new(9, -9, 9)], [], [], "", false, false)], []), places);
+    }
+
+    readonly HashSet<string> shown = [];
 
     public static T Property<T>(IHaveVirtualMachineAdapter record, string name) where T : ScriptProperty =>
         record.VirtualMachineAdapter.Scripts.Single().Properties.OfType<T>().Single(p => p.Name == name);
