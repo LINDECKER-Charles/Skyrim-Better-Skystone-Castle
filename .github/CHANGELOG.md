@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+A pre-release that answers what its author asked for after playing: fewer steps to put things away, a companion chosen by aiming, and prices to one's taste. All of it was checked
+outside the game only: nobody has played with it yet.
+
+### Added
+
+- **Place everything at once.** A register at the entrance of the Collection Hall and another at the entrance of the Deep Armory put every piece you carry in its place, whatever
+  its section, then tell what went where. What you wear, your favorites and what a quest needs stay with you. They also tell how far each collection is, and show or hide all
+  the missing pieces of the room. The registers of the sections stay. See [collections](../docs/mods/collections.md) and [Deep Armory](../docs/DEEP-ARMORY.md).
+- **Place all my books**, at the register of the Great Library: missing titles go to their shelves, papers to their cabinets, the rest to the spare books, and it tells what stayed
+  with you and why. Its menu is now two short rows, the everyday choices first. See [books](../docs/BOOKS.md).
+- **Send One Companion to the VIP Quarters**, a spell: aim it at a companion, near or far, and only that one leaves. It costs no magicka, and nobody around takes notice. Whoever has the VIP Quarters learns it when
+  the game loads. The power stays, for those who stand close and to send everyone. See [VIP Quarters](../docs/HOUSEHOLD.md#vip-quarters).
+- **Golden Skyshards**: once every Skyshard of a hold is found, its crystals turn to gold on the map of the Skyshard Arcanaeum. See [Skyshards](../docs/mods/skyshards.md).
+- **Price level**, on the page *Settings* of the configuration menu: *Low* costs a quarter, *Medium* half, *Very high* double. *High* is the price of the versions before, and stays the
+  default. The sign that sells the castle follows. See [prices](../docs/CASTLE-WORKS.md#levels-of-prices).
+- **Sorting shows.** Goods rise from the sorting cart, turn in golden sparks and fade, each with its own noise, and a chime tells that everything is in its place. The book return
+  and the two new registers have theirs. Fewer goods, or noises only, on the lower levels of detail. See [crafting wing](../docs/CRAFTING-WING.md#what-shows-while-it-sorts).
+
+### Changed
+
+- The register of each collection leaves your favorites and, with powerofthree's Papyrus Extender, what a quest needs with you, and says how many stayed.
+- The book return gives back the books that belong to an installed collection, such as those of HP Lovecraft Books, instead of putting them among the spare books.
+- The count of spare books tells copies, not titles.
+
+### Fixed
+
+- The registers of the six parts of the Deep Armory no longer lie on the floor: each one has its lectern, in existing saves too.
+- The page *Overview* of the configuration menu could show *People hired* as 0 of 0.
+- Several errors that the scripts wrote to the Papyrus log after a game was loaded.
+- Two companions sent to the VIP Quarters in quick succession no longer get in each other's way.
+
+### Known limits
+
+- With a price level other than *High* and a castle that is not bought yet, set the level back to *High* beside the sign before you remove this mod: the sign would sell nothing.
+- Meals, drinks, lessons and trips keep their prices at every level.
+
 ## [0.2.0] - 2026-12-24
 
 A pre-release, for slower computers. The levels were checked outside the game only: nobody has played with them yet, and no frame rate was measured.
@@ -65,6 +103,7 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v0.1.0

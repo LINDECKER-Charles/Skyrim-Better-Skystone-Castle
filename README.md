@@ -2,13 +2,13 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-0.2.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-0.3.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **[Download version 0.2.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> **[Download version 0.3.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
 > what you collected from six mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
@@ -42,7 +42,7 @@ If he objects, the project complies.
 - **Skystone Castle SE** ([Nexus 2323](https://www.nexusmods.com/skyrimspecialedition/mods/2323)), installed from Nexus.
 - Dawnguard, Hearthfire, Dragonborn.
 - Optional: the mods shown in the Collection Hall, each with [its own patch](docs/mods/collections.md).
-- [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing, for the VIP Quarters, and to empty the Display Hall of a save that knew it.
+- [SKSE64](docs/mods/skse64.md), for the sorting cart of the crafting wing, for the VIP Quarters, for the registers of the museums and of the library, and to empty the Display Hall of a save that knew it.
 - Optional: [SkyUI](docs/mods/skyui.md), for the configuration menu, which tells how far the castle and its collections are.
 - Optional: [powerofthree's Papyrus Extender](docs/mods/papyrus-extender.md), for see-through glass on the empty places of the Collection Hall.
 - Each integrated mod is listed in its [`docs/mods/`](docs/mods/README.md) page and the changelog when it is added.
