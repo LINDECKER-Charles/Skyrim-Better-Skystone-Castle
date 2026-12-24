@@ -3,16 +3,17 @@ using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace CastleAudit;
 
 /// <summary>What stands on the map of the Skyshard Arcanaeum: the flag of each capital and, from a Skyshard patch, one crystal per Skyshard,
 /// far enough from one another to be pointed at. The script of the map lights the crystals of its Lights list only: they start hidden, and
 /// each has a dull twin that shows in its place until then. The bookcases of a hold follow its two markers, whose script knows which Skyshards
-/// are its own.</summary>
+/// are its own, and the map shows its crystals in gold once it has them all.</summary>
 sealed class SkyMapChecks
 {
-    const string ZoneScript = "BSC_SkyZone", MissingScript = "BSC_MissingShard", Lit = "_Lit";
+    const string ZoneScript = "BSC_SkyZone", MissingScript = "BSC_MissingShard", MapScript = "BSC_SkyshardMap", Lit = "_Lit", Known = "_Known";
 
     /// How far below the paper, and above it, the foot of a crystal or of a flag may be. The highest crest of the relief, at the scale of the map, is at 12.5.
     const float Under = 1, Above = 13;
@@ -22,6 +23,9 @@ sealed class SkyMapChecks
 
     /// Between a crystal and its twin.
     const float SamePlace = 0.01f;
+
+    /// What the bounds of the golden crystals may differ from the crystals they stand around: they are whole numbers.
+    const float Rounding = 1.01f;
 
     const int Disabled = 0x800;
 
@@ -53,6 +57,7 @@ sealed class SkyMapChecks
             if (lights.Count == 0) continue;
             checks.CheckLights(mod, lights, flags);
             checks.CheckZones(mod);
+            checks.CheckGolds(mod);
             checks.CheckNumbers(mod);
         }
     }
@@ -152,7 +157,6 @@ sealed class SkyMapChecks
     /// <summary>Every zone of the BSC_&lt;TAG&gt;_Zones list shows something in the room, and each Skyshard counts in one of them.</summary>
     void CheckZones(ISkyrimModGetter mod)
     {
-        const string Known = "_Known";
         var lists = mod.FormLists.Where(l => l.EditorID != null).ToDictionary(l => l.EditorID);
         foreach (var (name, zones) in lists.Where(l => l.Key.EndsWith("_Zones")))
         {
@@ -181,6 +185,43 @@ sealed class SkyMapChecks
                 if (counted[i] != 1) report.Problem($"{lights[i]} counts in {counted[i]} zones of {name}, not in one");
             report.Note($"  {name}: {zones.Items.Count} holds");
         }
+    }
+
+    /// <summary>The BSC_&lt;TAG&gt;_Golds list, in the order of the zones: the script of the map takes one by its place in the other. No enable parent shows a hold in gold, only the script does.</summary>
+    void CheckGolds(ISkyrimModGetter mod)
+    {
+        var lists = mod.FormLists.Where(l => l.EditorID != null).ToDictionary(l => l.EditorID);
+        foreach (var (name, zones) in lists.Where(l => l.Key.EndsWith("_Zones")))
+        {
+            string named = name.Replace("_Zones", "_Golds");
+            if (!lists.TryGetValue(named, out var golds))
+            {
+                report.Problem($"{mod.ModKey} has no {named}: a hold that is whole would never turn to gold");
+                continue;
+            }
+            if (!plugins.Sources.OptionalLookups.Any(l => l.Script == MapScript && l.Record.ID == golds.FormKey.ID)) report.Problem($"{golds} is not where {MapScript} looks for it");
+            if (golds.Items.Count != zones.Items.Count) report.Problem($"{name} has {zones.Items.Count} entries, {named} has {golds.Items.Count}");
+            var lights = lists[name.Replace("_Zones", "_Lights")].Items.Select(i => plugins.Links.Resolve<IPlacedObjectGetter>(i.FormKey)).ToLookup(l => HoldOf(l.EditorID));
+            foreach (var (zone, gold) in zones.Items.Zip(golds.Items, (z, g) => (plugins.Links.Resolve<IPlacedObjectGetter>(z.FormKey), plugins.Links.Resolve<IPlacedObjectGetter>(g.FormKey))))
+                CheckGold(gold, zone.EditorID?.Split(Known).Last(), lights);
+        }
+    }
+
+    void CheckGold(IPlacedObjectGetter gold, string hold, ILookup<string, IPlacedObjectGetter> lights)
+    {
+        if (gold.EditorID?.Split("_Gold").Last() != hold) report.Problem($"{gold} stands where the gold of {hold} is looked for");
+        if (!StartsHidden(gold)) report.Problem($"{gold} must be persistent, start hidden and follow nothing: only the map shows it");
+        if (!plugins.Links.TryResolve<IStaticGetter>(gold.Base.FormKey, out var shown) || shown.ObjectBounds is not { } bounds)
+        {
+            report.Problem($"{gold} shows no static: nothing else is sure not to come between the player and the crystals");
+            return;
+        }
+        if (shown.Model?.File.GivenPath.Equals(ShardMapWriter.GoldModel(hold), StringComparison.OrdinalIgnoreCase) != true) report.Problem($"{gold} shows {shown.Model?.File.GivenPath}, not the crystals of {hold}");
+        if ((gold.Scale ?? 1) != 1 || gold.Placement.Rotation != default || hall.All(r => r.FormKey != gold.FormKey)) report.Problem($"{gold} must stand in the arcanaeum as it was made: neither turned nor resized");
+        var around = ShardMapWriter.GoldBoundsAround(lights[hold ?? ""].Select(l => l.Placement.Position - gold.Placement.Position));
+        if (Off(around.First, bounds.First) || Off(around.Second, bounds.Second)) report.Problem($"{gold} is not around the crystals of {hold}: some would stay violet");
+
+        static bool Off(P3Int16 one, P3Int16 other) => Math.Max(Math.Abs(one.X - other.X), Math.Max(Math.Abs(one.Y - other.Y), Math.Abs(one.Z - other.Z))) > Rounding;
     }
 
     void CheckMarker(IPlacedObjectGetter marker)

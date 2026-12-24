@@ -117,6 +117,9 @@ sealed class MiniCastle
     public PlacedObject ShardZone { get; private set; }
     public PlacedObject ShardWhole { get; private set; }
 
+    /// <summary>The golden crystals of the hold.</summary>
+    public PlacedObject ShardGold { get; private set; }
+
     /// <summary>The candlestick of <see cref="ShardZone"/>.</summary>
     public PlacedObject ShardZoneLight { get; private set; }
 
@@ -537,7 +540,21 @@ sealed class MiniCastle
         var zones = new FormList(Id(Patch, 0x000815), Release) { EditorID = "BSC_SKY_Zones" };
         zones.Items.Add(known.FormKey.ToLink<ISkyrimMajorRecordGetter>());
         Patch.FormLists.Add(zones);
+
+        var shape = new Static(Id(Patch, 0x000816), Release) { EditorID = "BSC_SKY_GoldShardsYard", Model = new Model { File = ShardMapWriter.GoldModel("Yard") } };
+        Patch.Statics.Add(shape);
+        ShardGold = Place(Patch, ShardRoom, 0x000863, "BSC_SKY_GoldYard", shape.FormKey, true);
+        ShardGold.Placement.Position = SkyMap.Placement.Position;
+        ShardGold.MajorRecordFlagsRaw |= Disabled;
+        var golds = new FormList(Id(Patch, 0x000FE1), Release) { EditorID = "BSC_SKY_Golds" };
+        golds.Items.Add(ShardGold.FormKey.ToLink<ISkyrimMajorRecordGetter>());
+        Patch.FormLists.Add(golds);
+        FitGold();
     }
+
+    /// <summary>Makes the gold of the hold again where its crystals are now, as the works do.</summary>
+    public void FitGold() => Patch.Statics.Single(s => s.FormKey == ShardGold.Base.FormKey).ObjectBounds =
+        ShardMapWriter.GoldBoundsAround(ShardRoom.Persistent.Where(r => r.EditorID?.StartsWith("BSC_SKY_LitYard") == true).Select(r => r.Placement.Position - SkyMap.Placement.Position));
 
     /// <summary>A hidden marker with a piece that follows it.</summary>
     PlacedObject ZoneMarker(uint id, string name, Static piece, out PlacedObject shown)

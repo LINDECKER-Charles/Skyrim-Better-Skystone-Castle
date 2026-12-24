@@ -311,6 +311,7 @@ public sealed class ArcanaeumAuditTests : IDisposable
     {
         Move(castle.ShardLight, 129, 0, 0);
         Move(castle.ShardMissing, 129, 0, 0);
+        castle.FitGold();
         Assert.Empty(themed.Problems());
         Move(castle.ShardLight, 1, 0, 0);
         Finds("does not stand on the map of the arcanaeum");
@@ -334,6 +335,7 @@ public sealed class ArcanaeumAuditTests : IDisposable
     {
         Move(castle.ShardLight, 0, 0, moved);
         Move(castle.ShardMissing, 0, 0, moved);
+        castle.FitGold();
         if (stands) Assert.Empty(themed.Problems());
         else Finds("does not stand on the map of the arcanaeum");
     }
@@ -350,6 +352,7 @@ public sealed class ArcanaeumAuditTests : IDisposable
     public void Two_crystals_too_close()
     {
         foreach (var placed in new[] { castle.ShardLight, castle.ShardMissing }) Move(placed, 22.4f, 0, 0);
+        castle.FitGold();
         Assert.Empty(themed.Problems());
         foreach (var placed in new[] { castle.ShardLight, castle.ShardMissing }) Move(placed, 0.2f, 0, 5);
         Finds("is 7.4 away from");
@@ -510,6 +513,82 @@ public sealed class ArcanaeumAuditTests : IDisposable
     {
         castle.ShardZone.VirtualMachineAdapter = null;
         Finds("has no BSC_SkyZone");
+    }
+
+    [Fact]
+    public void Gold_that_no_list_gives()
+    {
+        castle.Patch.FormLists.Remove(castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Golds"));
+        Finds("has no BSC_SKY_Golds");
+    }
+
+    [Fact]
+    public void Gold_under_a_number_that_the_map_does_not_look_up()
+    {
+        var golds = castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Golds");
+        castle.Patch.FormLists.Remove(golds);
+        var moved = new FormList(new FormKey(castle.Patch.ModKey, 0xFE0), SkyrimRelease.SkyrimSE) { EditorID = "BSC_SKY_Golds" };
+        moved.Items.AddRange(golds.Items);
+        castle.Patch.FormLists.Add(moved);
+        Finds("is not where BSC_SkyshardMap looks for it");
+    }
+
+    [Fact]
+    public void A_hold_without_its_gold()
+    {
+        castle.Patch.FormLists.Single(l => l.EditorID == "BSC_SKY_Golds").Items.Clear();
+        Finds("BSC_SKY_Zones has 1 entries, BSC_SKY_Golds has 0");
+    }
+
+    [Fact]
+    public void The_gold_of_another_hold()
+    {
+        castle.ShardGold.EditorID = "BSC_SKY_GoldGarden";
+        Finds("stands where the gold of Yard is looked for");
+    }
+
+    [Fact]
+    public void Gold_that_shows_from_the_start()
+    {
+        castle.ShardGold.MajorRecordFlagsRaw &= ~0x800;
+        Finds("only the map shows it");
+    }
+
+    /// <summary>A save whose hold was whole already has that marker on: what follows it now would never show.</summary>
+    [Fact]
+    public void Gold_that_follows_the_marker_of_the_hold()
+    {
+        castle.ShardGold.EnableParent = PluginBuilder.Follow(castle.ShardWhole.FormKey);
+        Finds("only the map shows it");
+    }
+
+    [Fact]
+    public void Gold_with_the_crystals_of_another_hold()
+    {
+        castle.Patch.Statics.Single(s => s.FormKey == castle.ShardGold.Base.FormKey).Model.File = ShardMapWriter.GoldModel("Garden");
+        Finds("not the crystals of Yard");
+    }
+
+    [Fact]
+    public void Gold_that_is_no_static()
+    {
+        castle.ShardGold.Base.SetTo(castle.ShardLight.Base.FormKey);
+        Finds("shows no static");
+    }
+
+    [Theory, InlineData(true), InlineData(false)]
+    public void Gold_turned_or_resized(bool turned)
+    {
+        if (turned) castle.ShardGold.Placement.Rotation = new(0, 0, .1f);
+        else castle.ShardGold.Scale = 1.1f;
+        Finds("neither turned nor resized");
+    }
+
+    [Theory, InlineData(3, 0, 0), InlineData(0, -3, 0), InlineData(0, 0, 3)]
+    public void Gold_beside_its_crystals(float x, float y, float z)
+    {
+        Move(castle.ShardGold, x, y, z);
+        Finds("some would stay violet");
     }
 
     [Fact]
