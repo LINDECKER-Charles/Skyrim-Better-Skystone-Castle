@@ -235,6 +235,23 @@ public class BookWriterTests
         Finds("the last page of the register tells its sections, then the papers");
     }
 
+    /// <summary>The script only hears the number of the button.</summary>
+    [Theory, InlineData("BSC_LibraryMenu", "Menu"), InlineData("BSC_LibraryMore", "MoreMenu")]
+    public void A_register_whose_buttons_moved(string record, string menu)
+    {
+        var buttons = main.Messages.Single(m => m.EditorID == record).MenuButtons;
+        Assert.Equal("Leave", buttons[^1].Text.String);
+        buttons.Reverse(0, 2);
+        Finds($"BSC_LibraryRegister.{menu} shows ");
+        buttons.Clear();
+        Finds($"BSC_LibraryRegister.{menu} shows no button");
+    }
+
+    /// <summary>In a corner of the screen, for two seconds: what is longer needs a box.</summary>
+    [Fact]
+    public void What_the_library_says_in_passing_is_short() =>
+        Assert.All(main.Messages.Where(m => m.EditorID.StartsWith("BSC_Library") && m.MenuButtons.Count == 0), m => Assert.InRange(m.Description.String.Length, 1, 130));
+
     [Fact]
     public void A_register_that_does_not_know_the_crafting_wing()
     {

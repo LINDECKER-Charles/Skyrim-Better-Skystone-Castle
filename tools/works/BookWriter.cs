@@ -13,7 +13,11 @@ namespace CastleWorks;
 sealed class BookWriter
 {
     /// <summary>Scripts look all of these up by number.</summary>
-    public const uint QuestId = 0x0F0070, VaultsId = 0x0F0071, PreviewId = 0x0F0072, RoutesId = 0x0F0073, SpareId = 0x0F0074, GuardsId = 0x0F0075, DropId = 0x0F0076, CountedId = 0x0F0077;
+    public const uint QuestId = 0x0F0070, VaultsId = 0x0F0071, PreviewId = 0x0F0072, RoutesId = 0x0F0073, SpareId = 0x0F0074, GuardsId = 0x0F0075, DropId = 0x0F0076, CountedId = 0x0F0077, MoreId = 0x0F0310;
+
+    /// <summary>The two rows of the register, in the order of the numbers of <c>BSC_LibraryRegister</c>: what is done each day first. The last button always leaves.</summary>
+    public static readonly string[] MenuButtons = ["Place all my books", "Only the missing ones", "Fetch from the wing", "More...", "Leave"],
+        MoreButtons = ["Count the titles", "Show or hide the missing", "Take all back", "Back", "Leave"];
 
     /// <summary>The register tells so many sections on each of its two pages.</summary>
     public const int FirstPage = 8, SecondPage = 5;
@@ -65,7 +69,8 @@ sealed class BookWriter
         var archives = Of(places, "archive", books.Archives.Length);
         var cabinets = books.Archives.Select((archive, i) => (archive.Key, At: Chest("archive:" + archive.Key, archives[i], Box(goods, archive.Key, archive.Title), "BSC_LibraryChest"))).ToDictionary(a => a.Key, a => a.At);
         Chest("spare", Of(places, "spare", 1)[0], Box(goods, "spare", "Spare Books"), "BSC_LibraryChest", SpareId);
-        var sorted = Say("Sorted", "%.0f on the shelves, %.0f in the cabinets, %.0f among the spare books, %.0f handed back.");
+        // In a corner of the screen, for two seconds: short.
+        var sorted = Say("Sorted", "Shelves: %.0f, cabinets: %.0f, spare books: %.0f, handed back: %.0f.");
         Chest("drop", Of(places, "drop", 1)[0], Box(goods, "return", "Book Return"), "BSC_LibraryDrop", DropId, Scripts.Of("SortedMessage", sorted));
         WriteRegister(Of(places, "register", 1)[0]);
 
@@ -217,15 +222,16 @@ sealed class BookWriter
         register.EditorID = "BSC_LibraryRegister";
         var (first, second) = (books.Sections.Take(FirstPage), books.Sections.Skip(FirstPage));
         register.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryRegister", Scripts.Of("Workshop", Bins("Workshop", Workshop)), Scripts.Of("WorkshopTomes", Bins("WorkshopTomes", WorkshopTomes)),
-            Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nLeave your books in the return beside this desk: they find their place by themselves. What the library has already goes to the spare books, to take away and sell.\n\n" +
-                "The crafting wing sends its books, its recipes and the spell tomes that are missing here.",
-                "Great Library", "Place my books", "Fetch from the wing", "Count", "Show or hide the missing", "Take all back", "Leave")),
+            Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nAll my books: the missing ones go to their places, the others to the spare books, to take away and sell. Favorites and what a quest needs stay with me.\n\n" +
+                "Only the missing ones: I keep my duplicates.\n\nThe crafting wing sends its books, its recipes and the spell tomes that are missing here.", "Great Library", MenuButtons)),
             Scripts.Of("BooksPage", Say("BooksPage", Lines(first), "Great Library", "Next")),
             Scripts.Of("TomesPage", Say("TomesPage", Lines(second) + "\n\nPapers in the cabinets: %.0f", "Great Library", "Close")),
-            Scripts.Of("StoredMessage", Say("Stored", "%.0f on the shelves, %.0f in the cabinets, %.0f stay with me: a quest still needs them.")),
-            Scripts.Of("BroughtMessage", Say("Brought", "From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.\n\nThe spell tomes that the library has already stay in their bookcases, over there.")),
+            Scripts.Of("StoredMessage", Say("Stored", "Shelves: %.0f, cabinets: %.0f, kept for a quest: %.0f.")),
+            Scripts.Of("BroughtMessage", Say("Brought", "From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.\n\nThe spell tomes that the library has already stay in their bookcases, over there.", "Great Library", "Close")),
             Scripts.Of("NothingMessage", Say("Nothing", "Nothing there that the library still misses.")), Scripts.Of("BusyMessage", Say("Busy", "The library is still putting books away.")),
             Scripts.Of("ReturnedMessage", Say("Returned", "I have every book of the shelves with me.")));
+        plugin.Message(plugin.Fixed("msg:LibraryMore", MoreId), "BSC_LibraryMore", "Show or hide the missing: their places in glass, to see the shelves as they are.\n\nTake all back: every book of the shelves comes with me. The cabinets and the spare books open like any chest.",
+            "Great Library", MoreButtons);
     }
 
     string Lines(IEnumerable<Books.Section> sections) => string.Join("\n", sections.Select(s => $"{s.Title}: %.0f of {books.Items.Count(b => b.Section == s.Key && !b.Uncounted)}"));
