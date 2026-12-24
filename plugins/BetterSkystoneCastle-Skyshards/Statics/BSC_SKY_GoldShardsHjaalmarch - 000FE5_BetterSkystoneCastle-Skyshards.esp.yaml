@@ -1,0 +1,8 @@
+FormKey: 000FE5:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GoldShardsHjaalmarch
+ObjectBounds:
+  First: -82, 15, 10
+  Second: 0, 78, 23
+Model:
+  File: BSC\Arcanaeum\GoldHjaalmarch.nif
+Unused: 0x000000

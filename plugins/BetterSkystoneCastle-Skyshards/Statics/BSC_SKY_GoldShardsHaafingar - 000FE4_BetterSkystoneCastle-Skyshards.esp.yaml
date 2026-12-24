@@ -1,0 +1,8 @@
+FormKey: 000FE4:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GoldShardsHaafingar
+ObjectBounds:
+  First: -124, 58, 10
+  Second: -51, 109, 23
+Model:
+  File: BSC\Arcanaeum\GoldHaafingar.nif
+Unused: 0x000000

@@ -7,5 +7,13 @@ Description:
 
 
     The spell tomes that the library has already stay in their bookcases, over there.
+Name:
+  TargetLanguage: English
+  Value: Great Library
 INAM: 0x00000000
-DisplayTime: 2
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Close

@@ -1,7 +1,7 @@
 FormKey: 000D43:BetterSkystoneCastle-Skyshards.esp
 EditorID: BSC_SKY_LargeShard
 ObjectBounds:
-  First: -30, -24, -9
-  Second: 27, 18, 70
+  First: -36, -30, -9
+  Second: 33, 24, 75
 Model:
-  File: Deadmano\Skyshards\Skyshard.nif
+  File: BSC\Arcanaeum\GoldShard.nif

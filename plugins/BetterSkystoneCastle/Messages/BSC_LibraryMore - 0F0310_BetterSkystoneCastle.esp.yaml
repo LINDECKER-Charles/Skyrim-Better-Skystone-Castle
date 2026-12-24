@@ -1,0 +1,31 @@
+FormKey: 0F0310:BetterSkystoneCastle.esp
+EditorID: BSC_LibraryMore
+Description:
+  TargetLanguage: English
+  Value: >-
+    Show or hide the missing: their places in glass, to see the shelves as they are.
+
+
+    Take all back: every book of the shelves comes with me. The cabinets and the spare books open like any chest.
+Name:
+  TargetLanguage: English
+  Value: Great Library
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Count the titles
+- Text:
+    TargetLanguage: English
+    Value: Show or hide the missing
+- Text:
+    TargetLanguage: English
+    Value: Take all back
+- Text:
+    TargetLanguage: English
+    Value: Back
+- Text:
+    TargetLanguage: English
+    Value: Leave

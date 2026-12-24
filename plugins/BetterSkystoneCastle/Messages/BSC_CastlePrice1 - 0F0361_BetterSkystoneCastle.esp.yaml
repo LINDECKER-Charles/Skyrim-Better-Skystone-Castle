@@ -1,0 +1,22 @@
+FormKey: 0F0361:BetterSkystoneCastle.esp
+EditorID: BSC_CastlePrice1
+Description:
+  TargetLanguage: English
+  Value: >-
+    This castle is for sale, with its key and its deed.
+
+
+    Price: 120,000 gold.
+Name:
+  TargetLanguage: English
+  Value: Skystone Castle
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Buy the castle
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -561,6 +561,15 @@ Temporary:
   Placement:
     Position: -11598, -24712, -6497
 - MutagenObjectType: PlacedObject
+  FormKey: 024E83:BetterSkystoneCastle.esp
+  EditorID: BSC_SignPrice
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SignPrice
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -11957, -26838, -4928
+- MutagenObjectType: PlacedObject
   FormKey: 030F61:BetterSkystoneCastle.esp
   Base: 0BBAE5:Skyrim.esm
   Radius: -256

@@ -1,0 +1,14 @@
+FormKey: 024E59:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceSack
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -6, -10, -15
+  Second: 6, 10, 15
+Model:
+  File: BSC\Show\Sack.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

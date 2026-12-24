@@ -1,0 +1,28 @@
+FormKey: 024E4A:BetterSkystoneCastle.esp
+EditorID: BSC_HallRegisterMenu
+Description:
+  TargetLanguage: English
+  Value: >-
+    What I carry finds its place by itself, one of each piece.
+
+
+    What I wear, my favorites and what a quest still needs stay with me.
+Name:
+  TargetLanguage: English
+  Value: Register of the Whole Hall
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place everything I carry
+- Text:
+    TargetLanguage: English
+    Value: How far each collection is
+- Text:
+    TargetLanguage: English
+    Value: Show or hide the missing pieces
+- Text:
+    TargetLanguage: English
+    Value: Leave

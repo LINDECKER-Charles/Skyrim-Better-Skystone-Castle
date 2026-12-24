@@ -1,0 +1,8 @@
+FormKey: 000FE7:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_GoldShardsThePale
+ObjectBounds:
+  First: -19, 2, 10
+  Second: 63, 76, 23
+Model:
+  File: BSC\Arcanaeum\GoldThePale.nif
+Unused: 0x000000

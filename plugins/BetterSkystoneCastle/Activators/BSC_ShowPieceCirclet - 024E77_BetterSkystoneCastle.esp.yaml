@@ -1,0 +1,14 @@
+FormKey: 024E77:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceCirclet
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -11, -14, -8
+  Second: 11, 14, 8
+Model:
+  File: BSC\Show\Circlet.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

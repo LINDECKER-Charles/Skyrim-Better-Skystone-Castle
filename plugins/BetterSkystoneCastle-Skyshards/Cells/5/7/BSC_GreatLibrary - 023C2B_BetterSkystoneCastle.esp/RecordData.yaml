@@ -1732,6 +1732,96 @@ Persistent:
   Placement:
     Position: 8178.8, 8203.67, 12.65
     Rotation: 0, 0, 4.6355944
+- MutagenObjectType: PlacedObject
+  FormKey: 000FEB:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldFalkreath
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE2:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FEC:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldTheReach
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE3:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FED:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldHaafingar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE4:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FEE:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldHjaalmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE5:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FEF:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldWhiterun
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE6:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FF0:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldThePale
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE7:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FF1:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldWinterhold
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE8:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FF2:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldEastmarch
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE9:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000FF3:BetterSkystoneCastle-Skyshards.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_SKY_GoldTheRift
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FEA:BetterSkystoneCastle-Skyshards.esp
+  Placement:
+    Position: 8192, 8192, 0
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000F50:BetterSkystoneCastle-Skyshards.esp

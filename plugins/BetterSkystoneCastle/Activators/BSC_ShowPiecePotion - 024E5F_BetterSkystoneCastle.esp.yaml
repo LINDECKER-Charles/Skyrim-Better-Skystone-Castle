@@ -1,0 +1,14 @@
+FormKey: 024E5F:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPiecePotion
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -7, -8, -13
+  Second: 7, 8, 13
+Model:
+  File: BSC\Show\Potion.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

@@ -13098,6 +13098,124 @@ Persistent:
   Placement:
     Position: 9216, 10752, 0
     Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024E5A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Sack
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E59:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 024E5C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Sword
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E5B:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 024E5E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Ingot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E5D:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 024E60:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Potion
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E5F:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 024E62:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Hide
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E61:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 024E64:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: BSC_ShowCart_Shield
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 024E63:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8192, 8960, 98.4
+- MutagenObjectType: PlacedObject
+  FormKey: 0F0340:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ShowCart
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_SortShow
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Chime
+        Object: 1098A6:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Gleam
+        Object: 10CDC9:Skyrim.esm
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Goods
+        Objects:
+        - Name: ''
+          Object: 024E5A:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 024E5C:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 024E5E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 024E60:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 024E62:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 024E64:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Noises
+        Objects:
+        - Name: ''
+          Object: 014115:Skyrim.esm
+        - Name: ''
+          Object: 014116:Skyrim.esm
+        - Name: ''
+          Object: 0334AA:Skyrim.esm
+        - Name: ''
+          Object: 035227:Skyrim.esm
+        - Name: ''
+          Object: 0334A8:Skyrim.esm
+        - Name: ''
+          Object: 032876:Skyrim.esm
+      - MutagenObjectType: ScriptFloatProperty
+        Name: Reach
+        Data: 36
+      - MutagenObjectType: ScriptFloatProperty
+        Name: Rise
+        Data: 110
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Source
+        Object: 0101BD:BetterSkystoneCastle.esp
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 8192, 8960, 98.4
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 010001:BetterSkystoneCastle.esp

@@ -1,0 +1,14 @@
+FormKey: 024E75:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceJug
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -13, -11, -17
+  Second: 13, 11, 17
+Model:
+  File: BSC\Show\Jug.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction

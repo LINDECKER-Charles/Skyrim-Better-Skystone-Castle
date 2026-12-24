@@ -867,7 +867,7 @@ public class LibraryScriptTests
         /// <summary>As the script finds its variables in a save of 0.2.0, whose shelves were counted.</summary>
         public void ComeFromAnEarlierVersion()
         {
-            (Library["Collected"], Library["CollectedSession"], Library["Shown"]) = (null, 0, 0);
+            (Library["Collected"], Library["CollectedSession"], Library["ShowMoves"]) = (null, 0, 0);
             foreach (string left in new[] { "LeftAsFavorites", "LeftForDisplay", "LeftToRead", "LeftUnknown" }) Library[left] = 0;
         }
 

@@ -1,0 +1,14 @@
+FormKey: 024E5B:BetterSkystoneCastle.esp
+MajorRecordFlagsRaw: 1049088
+EditorID: BSC_ShowPieceSword
+SkyrimMajorRecordFlags:
+- 0x200
+- 0x100000
+ObjectBounds:
+  First: -9, -22, -36
+  Second: 9, 22, 36
+Model:
+  File: BSC\Show\Sword.nif
+MajorFlags:
+- HiddenFromLocalMap
+- IgnoreObjectInteraction
