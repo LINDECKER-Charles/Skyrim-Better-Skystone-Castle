@@ -30,6 +30,7 @@ He chooses what he drops in the book return. *Place all my books* goes through h
 | What a quest needs, favorites, what is worn | As everywhere in the castle |
 | Books of the Deep Armory, and of the [collections](mods/collections.md) that are installed | They have a place there. The book return hands them back too |
 | Spell tomes of other mods whose spell he does not know | The spare books are there to be sold, and nothing else would keep this one |
+| The deed of the castle | It is no reading, and the spare books are there to be sold. The book return hands it back too |
 | Without [Papyrus Extender](mods/papyrus-extender.md): books of other mods | Nothing tells whether a quest marks them. The book return takes them |
 
 Every other copy goes: notes, letters, recipes, maps and journals are filed as in the book return. A spell tome of the game goes to its shelf, closed, read or not, and its duplicates to the spare books: the one of

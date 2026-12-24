@@ -303,11 +303,12 @@ Bool Function TakeAllFrom(Actor akPlayer)
 	; Hundreds of things that are no books, it may be: they are left out before the game is asked anything.
 	Form[] Inside = akPlayer.GetContainerForms()
 	Form[] Books = Utility.CreateFormArray(Inside.Length + 1)
+	Form Deed = BSC_Castle.GetDeed()
 	Int Known = 0
 	Int Index = Inside.Length
 	While Index > 0
 		Index -= 1
-		If Inside[Index] as Book
+		If Inside[Index] as Book && Inside[Index] != Deed
 			Books[Known] = Inside[Index]
 			Known += 1
 		EndIf
@@ -348,6 +349,7 @@ Function TakeBooks(Actor akPlayer, Form[] akBooks, Int aiKnown, Int aiTurn, BSC_
 				Copies -= 1
 			EndIf
 			If Copies > 0
+				PlayShow()
 				akPlayer.RemoveItem(Item, Copies, True, Chest)
 				Spared += Copies
 			EndIf
@@ -515,9 +517,9 @@ Function TakeMissing(ObjectReference akFrom, Actor akPlayer, Form[] akGuarded, I
 	EndWhile
 EndFunction
 
-; Not a book, or a book that has its place elsewhere.
+; Not a book, or a book that has its place elsewhere. The deed of the castle is one for the game, but no reading: among the spare books, it would be sold.
 Bool Function IsRefused(Form akItem, Int aiRoute)
-	Return IsShownElsewhere(akItem, aiRoute) || (aiRoute < 0 && !(akItem as Book))
+	Return IsShownElsewhere(akItem, aiRoute) || (aiRoute < 0 && (!(akItem as Book) || akItem == BSC_Castle.GetDeed()))
 EndFunction
 
 ; In the Deep Armory, or in the Collection Hall by a collection of another mod. Call LearnRoutes first.

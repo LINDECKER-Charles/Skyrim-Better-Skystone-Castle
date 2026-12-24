@@ -309,6 +309,21 @@ public class LibraryScriptTests
         Assert.Empty(game.Opened);
     }
 
+    /// <summary>The game takes the deed of the castle for a book. Sold with the spare books, it would no longer tell whose castle this is.</summary>
+    [Fact]
+    public void The_deed_of_the_castle_is_no_book_to_give()
+    {
+        var game = new Shelves();
+        game.Player.Add(game.Deed, 1);
+        game.Player.Add(game.Unknown, 1);
+        game.Choose("Place all my books");
+        Assert.Equal((1, 0, 1), (game.Player.Count(game.Deed), game.Spare.Count(game.Deed), game.Spare.Count(game.Unknown)));
+        game.Player.Items.Clear();
+        game.Return.Add(game.Deed, 1);
+        game.Drop();
+        Assert.Equal((1, 0), (game.Player.Count(game.Deed), game.Spare.Count(game.Deed)));
+    }
+
     /// <summary>What a collection of another mod shows does not go among the spare books, neither from his bag nor from the return, nor from the crafting wing. Without the patch, it is a book like any other.</summary>
     [Theory, InlineData(true), InlineData(false)]
     public void A_book_of_a_collection_is_for_the_hall(bool installed)
@@ -758,6 +773,8 @@ public class LibraryScriptTests
         /// <summary>The Collection Hall shows it, by the patch of another mod.</summary>
         public Item Displayed { get; }
         public Item Unknown { get; }
+        /// <summary>What the sign of the castle gives to who buys it.</summary>
+        public Item Deed { get; } = new("Castle Deed", 20022);
         /// <summary>Unknown to the library too, and it teaches a spell.</summary>
         public Item Tome { get; }
         /// <summary>A spell tome that has its place on a shelf.</summary>
@@ -1009,6 +1026,9 @@ public class LibraryScriptTests
                     return null;
                 case (Papyrus.Library { Name: "Debug" }, "MessageBox" or "Notification"): Said.Add((string)arguments[0]); return null;
                 case (Papyrus.Library { Name: "Game" }, "IsPluginInstalled"): return HasPatch && (string)arguments[0] == "BetterSkystoneCastle-LovecraftBooks.esp";
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] == "SkystoneCastle.esp":
+                    Assert.Equal(0x7992BB, arguments[0]);
+                    return Deed;
                 case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] != "BetterSkystoneCastle.esp":
                     Assert.True(HasPatch, "a record of a plugin that is not there writes to the log of the game");
                     return patch;
