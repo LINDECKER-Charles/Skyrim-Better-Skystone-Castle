@@ -9,15 +9,30 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 ## In game
 
 - **Book return**, beside the desk: drop everything into it and close it. Each title that is missing goes to its shelf, each paper to its cabinet. Copies in excess and the books of other
-  mods go to the **Spare Books**, to take away and sell. What is no book, belongs in the Deep Armory or is still needed by a quest comes back to the player.
+  mods go to the **Spare Books**, to take away and sell. What is no book, is shown in the Deep Armory or in the [Collection Hall](mods/collections.md), or is still needed by a quest comes back to the player.
 - **An empty place** shows the book in glass. Activate it while carrying the book: *Place*.
 - **A book on its shelf** opens when it is activated. Taking it from the reading screen takes it off the shelf.
 - **Spell tomes stay closed**: opening one learns its spell and destroys it. They ask *Take it* or *Leave it* instead. So does the last state of *Power of the Elements*, for the same reason.
 - **Register**, on the desk:
-  - *Place my books*: one of each missing title that I carry, never what is worn, marked as a favorite or needed by a quest.
-  - *Fetch from the wing*: all of *Books and Notes* and of the recipes of the [crafting wing](CRAFTING-WING.md), and from its bookcases of spell tomes only one of each title that is missing here.
-  - *Count*: how many of each section. *Show or hide the missing*: their glass. *Take all back*: every book of the shelves.
+  - *Place all my books*: every book and paper that I carry, sorted as the book return does. [What stays with me](#what-stays-with-the-player) is told at the end, with the reasons.
+  - *Only the missing ones*: one of each missing title that I carry; I keep my duplicates. Never what is worn, marked as a favorite or needed by a quest.
+  - *Fetch from the wing*: all of *Books and Notes* and of the recipes of the [crafting wing](CRAFTING-WING.md), and from its bookcases of spell tomes only one of each title that is missing here. What another room shows stays there.
+  - *More...*: *Count the titles*, by section. *Show or hide the missing*: their glass. *Take all back*: every book of the shelves.
 - **Total**: Mod Configuration, *Overview*, and by section on the page *Collections*; the papers have a line of their own on both.
+
+### What stays with the player
+
+He chooses what he drops in the book return. *Place all my books* goes through his whole bag instead, so it leaves him more:
+
+| Left in the bag | Why |
+|---|---|
+| What a quest needs, favorites, what is worn | As everywhere in the castle |
+| Books of the Deep Armory, and of the [collections](mods/collections.md) that are installed | They have a place there. The book return hands them back too |
+| Spell tomes of other mods whose spell he does not know | The spare books are there to be sold, and nothing else would keep this one |
+| Without [Papyrus Extender](mods/papyrus-extender.md): books of other mods | Nothing tells whether a quest marks them. The book return takes them |
+
+Every other copy goes: notes, letters, recipes, maps and journals are filed as in the book return. A spell tome of the game goes to its shelf, closed, read or not, and its duplicates to the spare books: the one of
+the shelf can be taken back. Nothing is ever opened, so no spell is learned.
 
 ## What counts
 
@@ -55,6 +70,10 @@ that copy keeps it, and the one of the chest is deleted instead: nothing leaves 
 **The register answers at once.** The game runs about a hundred instructions of a script per frame: going through the 618 titles takes seconds. So each chest keeps its own count as books come and
 go, the register only adds seven numbers, and what a sorting has done is checked against the chests once the player has his answer. `The_register_opens_at_once` holds it to ten frames.
 
+**A bag of three hundred things** costs one question to the game, then five for each kind of book: is it a favorite, is it worn, how many, one to the shelf, the others to the spare books. What is no book costs none. In the
+simulation: half a second without a book, 7 seconds with 60 titles in three copies each, 32 with 300, at 60 frames a second and behind the loading sign (an estimate). `A_full_bag_does_not_take_for_ever` holds it.
+When a load cuts it, the rest is still in the bag: press again.
+
 An item only ever moves from one container to another; only the copy opened by a reading is made, and one of the two deleted. A sorting that the player cuts short by saving, loading or closing the game leaves the rest in the
 book return, and the next load finishes it. The simulation of `LibraryScriptTests` runs the scripts themselves on random contents, stops them at random calls, and counts every item.
 
@@ -80,13 +99,15 @@ loading sign (an estimate).
 The FormIDs of a book come from its `key`: never change it. `"enabled": false` in `books.json` leaves the books out of a replay. **Empty the shelves before**: the chests go with them.
 
 Looked up by FormID, never renumber: `0F0070` quest, `0F0071` chests, `0F0072` preview, `0F0073` where each book goes, `0F0074` spare books, `0F0075` quests that need a book,
-`0F0076` book return, `0F0077` quests that look for a book without marking it. A record that was delivered in a chest never moves to another: `layouts/deliveredbooks.json` says which, chest by
-chest, and only grows. The audit rule `books` checks that, holds the lists together, checks that no two books stand in each other, and that the register tells the numbers of the shelves.
+`0F0076` book return, `0F0077` quests that look for a book without marking it, `0F0310` second menu of the register. A record that was delivered in a chest never moves to another: `layouts/deliveredbooks.json` says which, chest by
+chest, and only grows. The audit rule `books` checks that, holds the lists together, checks that no two books stand in each other, that the register tells the numbers of the shelves, and that its buttons are those that
+its script answers to: `BookWriter.MenuButtons` and `MoreButtons`, which the tests press by name.
 
 ## Not proven in game
 
 - The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room and its glass books are 1,027,000 triangles, of the 1,450,000 allowed.
 - The time of a sorting.
+- Whether a quest of another mod looks for a book on the player without marking it: only those of the game are known (`0F0077`). Such a book goes to the spare ones, and waits there.
 - That a stolen, enchanted or renamed copy keeps its owner, enchantment and name when a script moves it. The scripts do nothing to change them.
 - That a skill book teaches once, whichever copy is read: the game is known to mark the record, and nothing here depends on it.
 - Whether `GetContainerForms` lists an item whose count fell to zero. The scripts do not depend on it for what they move, but a shelf could show a book that is gone until the next visit.
