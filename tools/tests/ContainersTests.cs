@@ -588,6 +588,24 @@ public sealed class ContainersTests : IDisposable
         List<Vector3> Corners(string model) => meshes[model].Parts.SelectMany(p => p.Corners).ToList();
     }
 
+    /// <summary>The gold is turned by the builder of the models, the crystal inside by the game: the other way round, the crystal would stick out of it.</summary>
+    [Fact]
+    public void The_gold_is_turned_as_the_game_turns_the_crystal_inside()
+    {
+        var crystals = ShardMapWriter.Map.Read().Crystals;
+        Assert.Contains(crystals, c => MathF.Abs(MathF.Sin(c.Rotation.Z)) > .5f);
+        foreach (var (hold, places) in GoldShards.Places(GoldShards.Layout(Assets)))
+        {
+            var own = crystals.Where(c => c.Key.TrimEnd("0123456789".ToCharArray()) == hold).ToList();
+            Assert.Equal(own.Count, places.Count);
+            foreach (var (crystal, place) in own.Zip(places))
+            {
+                var corner = new Vector3(28, -13, 48);
+                AssertNear(Vector3.Transform(corner * ShardMapWriter.OnMap, CastleAudit.Placing.Turning(crystal.Rotation)) + CastleAudit.Placing.ToVector(crystal.Position), Vector3.Transform(corner, place));
+            }
+        }
+    }
+
     /// <summary>Opaque, lit by itself and without a clock: nothing of the violet crystal inside shows through, and nothing has to run for the hold to look finished.</summary>
     [Fact]
     public void The_gold_is_opaque_shines_by_itself_and_never_moves()
