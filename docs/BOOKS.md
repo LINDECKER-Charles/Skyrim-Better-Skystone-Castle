@@ -32,7 +32,7 @@ He chooses what he drops in the book return. *Place all my books* goes through h
 | Without [Papyrus Extender](mods/papyrus-extender.md): books of other mods | Nothing tells whether a quest marks them. The book return takes them |
 
 Every other copy goes: notes, letters, recipes, maps and journals are filed as in the book return. A spell tome of the game goes to its shelf, closed, read or not, and its duplicates to the spare books: the one of
-the shelf can be taken back. Nothing is ever opened, so no spell is learned.
+the shelf can be taken back. Nothing is ever opened, so no spell is learned. A treasure map can go: in the scripts of the game, its chest appears once the player has received the map, and does not ask for it again.
 
 ## What counts
 
