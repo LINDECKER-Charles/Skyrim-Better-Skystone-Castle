@@ -115,7 +115,7 @@ Event OnOptionHighlight(Int a_option)
 	ElseIf a_option == RefreshOption
 		SetInfoText("Turns every decoration of the themes off and on again once, so that a piece that shows when it should not, or the reverse, catches up. Runs when the menu closes, and is the longest of all.")
 	ElseIf BedOf(a_option) >= 0
-		SetInfoText("Followers who have a bed in the VIP Quarters. Send them with the power of the same name, or with the register of the room. Select one to end their stay.")
+		SetInfoText("Followers who have a bed in the VIP Quarters. Send one with the spell Send One Companion to the VIP Quarters, several with the power, or use the register of the room. Select one to end their stay.")
 	ElseIf Developing
 		TellDeveloper(a_option)
 	ElseIf FindPurchase(a_option)

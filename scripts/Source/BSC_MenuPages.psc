@@ -240,7 +240,7 @@ EndFunction
 ; aiShelves is what Shelves answers.
 Function AddBooks(BSC_ConfigMenu akMenu, Int[] aiShelves) Global
 	If IsLibraryBuilt()
-		AddSum(akMenu, "Books", aiShelves, "On the shelves of the Great Library. Drop your books into the book return beside its desk: each one goes to its place.")
+		AddSum(akMenu, "Books", aiShelves, "On the shelves of the Great Library. Its register takes all the books you carry, and the book return beside its desk sorts what you drop: each one goes to its place.")
 	Else
 		akMenu.AddGrey("Books", NotBuilt())
 	EndIf
