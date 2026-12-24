@@ -44,6 +44,8 @@ outside the game only: nobody has played with it yet.
 
 - With a price level other than *High* and a castle that is not bought yet, set the level back to *High* beside the sign before you remove this mod: the sign would sell nothing.
 - Meals, drinks, lessons and trips keep their prices at every level.
+- With several copies of a piece in your bag, the progress bar of a sorting ends before it is full. A piece that leaves your bag while a register works may be counted as put away.
+- The first visit to the map of the Skyshard Arcanaeum may tell again that a hold is finished.
 
 ## [0.2.0] - 2026-12-24
 
