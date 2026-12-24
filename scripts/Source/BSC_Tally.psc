@@ -79,6 +79,18 @@ Int[] Function Of(BSC_CollectionVault akVault) Global
 	Return Sum
 EndFunction
 
+; False for a sum that is not counted yet, whichever way it says so.
+Bool Function IsKnown(Int[] aiSum) Global
+	Return aiSum && aiSum[0] >= 0
+EndFunction
+
+; The sum of what is not counted yet. A list, where the scripts once answered None: the game cannot cast that into one.
+Int[] Function NotCounted() Global
+	Int[] Sum = new Int[2]
+	Sum[0] = -1
+	Return Sum
+EndFunction
+
 ; Once below 0, it stays there: part of a count is not a count.
 Function Join(Int[] akSum, Int aiHeld, Int aiTotal) Global
 	If aiHeld < 0
@@ -129,23 +141,32 @@ Int[] Function Collections(Form[] akPatches) Global
 	Return Sum
 EndFunction
 
-; Purchases, without those that another list holds, or None. aiPlace is where the two numbers start in akSums.
-Function JoinOwned(Int[] akSums, Int aiPlace, BSC_Purchase[] akPurchases, BSC_Purchase[] akBefore) Global
-	Int Held = 0
-	Int All = 0
+; Purchases. aiPlace is where the two numbers start in akSums.
+Function JoinOwned(Int[] akSums, Int aiPlace, BSC_Purchase[] akPurchases) Global
 	Int Index = akPurchases.Length
 	While Index > 0
 		Index -= 1
-		BSC_Purchase Purchase = akPurchases[Index]
-		If Purchase && (!akBefore || akBefore.Find(Purchase) < 0)
-			All += 1
-			If Purchase.IsOwned()
-				Held += 1
-			EndIf
+		JoinOne(akSums, aiPlace, akPurchases[Index])
+	EndWhile
+EndFunction
+
+; The same, without the purchases that an earlier list holds.
+Function JoinOthers(Int[] akSums, Int aiPlace, BSC_Purchase[] akPurchases, BSC_Purchase[] akBefore) Global
+	Int Index = akPurchases.Length
+	While Index > 0
+		Index -= 1
+		If akBefore.Find(akPurchases[Index]) < 0
+			JoinOne(akSums, aiPlace, akPurchases[Index])
 		EndIf
 	EndWhile
-	akSums[aiPlace] = akSums[aiPlace] + Held
-	akSums[aiPlace + 1] = akSums[aiPlace + 1] + All
+EndFunction
+
+; Nothing for a purchase that is not there yet.
+Function JoinOne(Int[] akSums, Int aiPlace, BSC_Purchase akPurchase) Global
+	If akPurchase
+		akSums[aiPlace] = akSums[aiPlace] + (akPurchase.IsOwned() as Int)
+		akSums[aiPlace + 1] = akSums[aiPlace + 1] + 1
+	EndIf
 EndFunction
 
 Function JoinListed(Int[] akSums, Int aiPlace, FormList akPurchases) Global
@@ -156,11 +177,7 @@ Function JoinListed(Int[] akSums, Int aiPlace, FormList akPurchases) Global
 	Int Index = All.Length
 	While Index > 0
 		Index -= 1
-		BSC_Purchase Purchase = All[Index] as BSC_Purchase
-		If Purchase
-			akSums[aiPlace] = akSums[aiPlace] + (Purchase.IsOwned() as Int)
-			akSums[aiPlace + 1] = akSums[aiPlace + 1] + 1
-		EndIf
+		JoinOne(akSums, aiPlace, All[Index] as BSC_Purchase)
 	EndWhile
 EndFunction
 

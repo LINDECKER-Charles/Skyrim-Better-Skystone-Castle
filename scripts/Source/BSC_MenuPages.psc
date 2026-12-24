@@ -27,9 +27,12 @@ Function Overview(BSC_ConfigMenu akMenu) Global
 	AddArmory(akMenu)
 	AddBooks(akMenu, Shelves(False))
 	AddPapers(akMenu)
-	Form[] Patches = Works.KnownPatches()
-	AddCollections(akMenu, Patches)
-	AddShards(akMenu, Patches)
+	If Works.KnowsPatches()
+		AddCollections(akMenu, Works.KnownPatches())
+	Else
+		AddCounting(akMenu, "Collections of other mods")
+	EndIf
+	AddShards(akMenu, Works)
 	akMenu.AddEmptyOption()
 	akMenu.AddHeaderOption("Terraced Gardens")
 	AddSum(akMenu, "Beds planted", BSC_Tally.Beds(BSC_Additions.LaterPurchases()), "Activate a bare bed to plant it, or a planting plan to plant a whole part. The page Gardens tells how many beds of each part are planted.")
@@ -183,7 +186,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	Int[] Books = Shelves(True)
 	AddBooks(akMenu, Books)
 	AddPapers(akMenu)
-	If Books
+	If BSC_Tally.IsKnown(Books)
 		String[] Titles = ShelfTitles()
 		Index = 0
 		While Index < Titles.Length
@@ -196,13 +199,12 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	akMenu.AddHeaderOption("Collection Hall")
 	String[] Names = BSC_Tally.CollectionTitles()
 	Index = 0
-	Form[] Patches = BSC_Works.Get().KnownPatches()
+	BSC_Works Works = BSC_Works.Get()
+	Bool Known = Works.KnowsPatches()
+	Form[] Patches = Works.KnownPatches()
 	While Index < Names.Length
-		BSC_CollectionVault Vault = None
-		If Patches
-			Vault = Patches[Index] as BSC_CollectionVault
-		EndIf
-		If !Patches
+		BSC_CollectionVault Vault = Patches[Index] as BSC_CollectionVault
+		If !Known
 			AddCounting(akMenu, Names[Index])
 		ElseIf Vault
 			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry, and shows what is missing.")
@@ -213,8 +215,8 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	EndWhile
 	akMenu.AddEmptyOption()
 	akMenu.AddHeaderOption("Skyshard Arcanaeum")
-	Int[] Found = AddShards(akMenu, Patches)
-	If Found
+	Int[] Found = AddShards(akMenu, Works)
+	If BSC_Tally.IsKnown(Found)
 		String[] Holds = HoldTitles()
 		Index = 0
 		While Index < Holds.Length
@@ -252,12 +254,8 @@ Function AddPapers(BSC_ConfigMenu akMenu) Global
 	EndIf
 EndFunction
 
-; akPatches is what BSC_Works.KnownPatches answers.
+; akPatches is what BSC_Works.KnownPatches answers, once it knows them.
 Function AddCollections(BSC_ConfigMenu akMenu, Form[] akPatches) Global
-	If !akPatches
-		AddCounting(akMenu, "Collections of other mods")
-		Return
-	EndIf
 	Int[] Sum = BSC_Tally.Collections(akPatches)
 	If Sum[0] == 0 && Sum[1] == 0
 		akMenu.AddLine("Collections of other mods", NotInstalled(), "Each mod of the Collection Hall has a patch of its own, in the installer of Better Skystone Castle. The page Collections names them.")
@@ -266,16 +264,17 @@ Function AddCollections(BSC_ConfigMenu akMenu, Form[] akPatches) Global
 	EndIf
 EndFunction
 
-; Answers what BSC_SkyshardMap.CountHolds does, or None without the mod.
-Int[] Function AddShards(BSC_ConfigMenu akMenu, Form[] akPatches) Global
-	If !akPatches
+; Answers what BSC_SkyshardMap.CountHolds does, or a sum that is not counted without the mod.
+Int[] Function AddShards(BSC_ConfigMenu akMenu, BSC_Works akWorks) Global
+	If !akWorks.KnowsPatches()
 		AddCounting(akMenu, "Skyshards")
-		Return None
+		Return BSC_Tally.NotCounted()
 	EndIf
-	BSC_SkyshardMap Chart = akPatches[BSC_Tally.MapRank()] as BSC_SkyshardMap
+	Form[] Patches = akWorks.KnownPatches()
+	BSC_SkyshardMap Chart = Patches[BSC_Tally.MapRank()] as BSC_SkyshardMap
 	If !Chart
 		AddMissingPatch(akMenu, "Skyshards", BSC_SkyshardMap.PatchName())
-		Return None
+		Return BSC_Tally.NotCounted()
 	EndIf
 	Int[] Found = Chart.CountHolds()
 	AddSum(akMenu, "Skyshards", Found, "The map of the Skyshard Arcanaeum, in the middle of the Great Library, lights each Skyshard that you have absorbed. Its lectern explains it.")
@@ -287,7 +286,7 @@ EndFunction
 Function Gardens(BSC_ConfigMenu akMenu) Global
 	akMenu.AddHeaderOption("Beds planted")
 	FormList Later = BSC_Additions.LaterPurchases()
-	Form[] All
+	Form[] All = new Form[1] ; with nothing in it, should the list not be there
 	If Later
 		All = Later.ToArray()
 	EndIf
@@ -465,12 +464,15 @@ Bool Function IsLibraryBuilt() Global
 	Return Library && Library.IsBuilt()
 EndFunction
 
-; What BSC_Library.KnownSections answers, or None too when the library is not built.
+; What BSC_Library.KnownSections answers, or a sum of two numbers that is not counted: while the library is not built, or before every shelf has counted.
 Int[] Function Shelves(Bool abEach) Global
-	If !IsLibraryBuilt()
-		Return None
+	If IsLibraryBuilt()
+		Int[] Known = BSC_Library.Get().KnownSections(abEach)
+		If BSC_Tally.IsKnown(Known)
+			Return Known
+		EndIf
 	EndIf
-	Return BSC_Library.Get().KnownSections(abEach)
+	Return BSC_Tally.NotCounted()
 EndFunction
 
 Bool Function HasVipRoom(BSC_Works akWorks) Global
@@ -486,9 +488,9 @@ EndFunction
 
 ; ---- Lines
 
-; aiSum starts with what the player has, then what there is. None, or below 0: not counted yet.
+; aiSum starts with what the player has, then what there is. Below 0, or None from a script that answers so: not counted yet.
 Function AddSum(BSC_ConfigMenu akMenu, String asText, Int[] aiSum, String asAbout) Global
-	If !aiSum || aiSum[0] < 0
+	If !BSC_Tally.IsKnown(aiSum)
 		AddCounting(akMenu, asText)
 	Else
 		akMenu.AddLine(asText, aiSum[0] + " of " + aiSum[1], asAbout)
