@@ -130,6 +130,29 @@ public class UniqueWriterTests
     }
 
     [Fact]
+    public void A_register_without_its_lectern()
+    {
+        MiniCastle.Give(Placed("BSC_Unique_men_RegisterStand"), "Register", Placed("BSC_ArmoryRegisterRef").FormKey);
+        Finds("BSC_Unique_men_Register has 0 lecterns that open it");
+    }
+
+    /// <summary>As in 0.2.0.</summary>
+    [Fact]
+    public void A_register_on_the_floor()
+    {
+        var register = Placed("BSC_Unique_men_Register");
+        register.Placement.Position = Placed("BSC_Unique_men_RegisterStand").Placement.Position;
+        Finds("BSC_Unique_men_Register does not lie on its lectern");
+    }
+
+    [Fact]
+    public void A_register_that_an_older_save_would_leave_on_the_floor()
+    {
+        Placed("BSC_Unique_men_Register").VirtualMachineAdapter.Scripts.RemoveAll(s => s.Name == "BSC_Fixture");
+        Finds("BSC_Unique_men_Register stays where a save of 0.2.0 has it");
+    }
+
+    [Fact]
     public void An_item_that_the_general_register_does_not_know()
     {
         Assert.Equal([MiniUniques.Sword, MiniUniques.MagicSword, MiniUniques.Rock, MiniUniques.Duck], List("BSC_UniqueEveryRecord").Items.Select(i => i.FormKey));
@@ -189,7 +212,7 @@ static class MiniUniques
         ("duck.nif", [.. Solid.Box(new(-8, -4, 0), new(8, 4, 12))], null));
 
     /// <summary>The register of a whole room.</summary>
-    public static MasterRegister Register { get; } = new(new("register:lectern", "000814:Skyrim.esm", [200, 200, 0]), new("register:book", null, [200, 200, 99]));
+    public static MasterRegister Register { get; } = new(new("register:lectern", Lectern.Model.ToString(), [200, 200, 0]), new("register:book", null, [200, 200, 99]));
 
     /// <summary>What the Collection Hall has, made by hand in the real plugin.</summary>
     public static void AddMessages(MiniCastle castle)

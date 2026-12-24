@@ -6,10 +6,11 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleAudit;
 
 /// <summary>The register that serves a whole room: one in the Collection Hall and one in the Deep Armory, each opened from its lectern too. The register of the armory asks one list whether the
-/// player carries anything for its chests: what is missing there would never be placed. And no record has a place in both rooms, so that neither takes what the other waits for.</summary>
+/// player carries anything for its chests: what is missing there would never be placed. And no record has a place in both rooms, so that neither takes what the other waits for.
+/// The registers of the six parts of the armory have a lectern too, a smaller one: 0.2.0 had them on the floor.</summary>
 static class MasterRegisterChecks
 {
-    const string Hall = "BSC_CollectionMaster", Armory = "BSC_UniqueMaster", Stand = "BSC_RegisterStand";
+    const string Hall = "BSC_CollectionMaster", Armory = "BSC_UniqueMaster", Stand = "BSC_RegisterStand", Part = "BSC_UniqueLedger", Fixture = "BSC_Fixture";
 
     /// Of the menu, in the order that the script knows.
     const int Buttons = 4;
@@ -18,6 +19,12 @@ static class MasterRegisterChecks
     {
         var placed = plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).ToList();
         if (placed.Any(p => p.EditorID == GalleryWriter.Script)) CheckOne(plugins, placed, Hall, report);
+
+        foreach (var part in placed.Where(p => p.Script(Part) != null))
+        {
+            CheckStand(placed, part, report);
+            if (part.Script(Fixture) == null) report.Problem($"{part.EditorID} stays where a save of 0.2.0 has it, on the floor: it needs {Fixture}");
+        }
 
         var unique = placed.Select(p => p.Script(UniqueChecks.VaultScript)).Where(s => s != null).SelectMany(s => ListOf(plugins, s.One("Items")))
             .SelectMany(i => plugins.Links.TryResolve<IFormListGetter>(i, out var versions) ? versions.Items.Select(v => v.FormKey) : [i]).ToHashSet();
@@ -42,10 +49,22 @@ static class MasterRegisterChecks
             return null;
         }
         var register = registers[0];
-        int stands = placed.Count(p => p.Script(Stand)?.One("Register") == register.FormKey);
-        if (stands != 1) report.Problem($"{register.EditorID} has {stands} lecterns that open it");
+        CheckStand(placed, register, report);
         if (!plugins.Links.TryResolve<IMessageGetter>(register.Script(script).One("Menu"), out var menu) || menu.MenuButtons.Count != Buttons) report.Problem($"the menu of {register.EditorID} does not have the {Buttons} buttons that {script} knows");
         return register;
+    }
+
+    static void CheckStand(IReadOnlyList<IPlacedObjectGetter> placed, IPlacedObjectGetter register, Report report)
+    {
+        var stands = placed.Where(p => p.Script(Stand)?.One("Register") == register.FormKey).ToList();
+        if (stands.Count != 1)
+        {
+            report.Problem($"{register.EditorID} has {stands.Count} lecterns that open it");
+            return;
+        }
+        var away = register.Placement.Position - stands[0].Placement.Position;
+        float scale = stands[0].Scale ?? 1;
+        if (MathF.Abs(away.X) > 10 || MathF.Abs(away.Y) > 10 || away.Z < 95 * scale || away.Z > 103 * scale) report.Problem($"{register.EditorID} does not lie on its lectern: it is {away} from its foot");
     }
 
     static IReadOnlyList<FormKey> ListOf(PluginSet plugins, FormKey key) => plugins.Links.TryResolve<IFormListGetter>(key, out var list) ? list.Items.Select(i => i.FormKey).ToList() : [];

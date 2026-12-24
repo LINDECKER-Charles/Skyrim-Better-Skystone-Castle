@@ -24,6 +24,11 @@ sealed class UniqueWriter
     const int HeldInPlace = 0x20000000;
 
     /// <summary>Records of the glass and of the registers of the Collection Hall, made by hand.</summary>
+    /// The lectern of the whole room is the larger one.
+    const float StandScale = .85f;
+
+    FormKey? stand;
+
     const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Stone = "BSC_CastStone", Clear = "BSC_CastClear", Register = "BSC_CollectionRegister";
 
     static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
@@ -150,15 +155,27 @@ sealed class UniqueWriter
         Link(vault, spot);
         if (hidden.Count > 0) Link(spot, HiddenShapes(stratum, hidden));
 
-        var register = plugin.Place(cell, "unique", new Layout.Piece("register:" + stratum.Key, null, desk.Register.At, desk.Register.Turn), origin, Named(Register), persistent: true);
-        register.EditorID = name + "_Register";
+        var lectern = plugin.Place(cell, "unique", new Layout.Piece("lectern:" + stratum.Key, null, desk.Register.At, desk.Register.Turn, StandScale), origin, StandBase());
+        var (position, rotation, scale) = Lectern.Book(lectern.Placement.Position, lectern.Placement.Rotation.Z, StandScale);
+        var register = plugin.Place(cell, "unique:register:" + stratum.Key, Named(Register), position, rotation, scale, name + "_Register", persistent: true);
         register.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueLedger", Scripts.Of("Vault", vault.FormKey), Scripts.Of("LeftMessage", Say("Left", "%.0f pieces stay with me: a quest still needs them.")),
             Scripts.Of("Menu", plugin.Message(name + "_Menu", "%.0f of %.0f pieces are on display here.\n\nWhatever is in the chest beside this register is on display.", stratum.Title,
                 "Place every piece I carry", "Take everything back", "Show or hide the missing pieces", "Leave")),
             Scripts.Of("StoredMessage", Named("BSC_CollectionStored")), Scripts.Of("NothingToStoreMessage", Named("BSC_CollectionNothing")), Scripts.Of("ReturnedMessage", Named("BSC_CollectionReturned")));
+        // 0.2.0 had it on the floor.
+        plugin.Fix(cell, register, "unique:registerspot:" + stratum.Key);
+        lectern.EditorID = name + "_RegisterStand";
+        lectern.VirtualMachineAdapter = Scripts.Attach("BSC_RegisterStand", Scripts.Of("Register", register.FormKey));
 
         foreach (var suit in pieces.Where(p => p.Item.Worn).GroupBy(p => p.Item.Set).Where(s => s.Count() > 1)) WriteSuit(suit.Key, suit.ToList(), entries, vault.FormKey);
         return vault.FormKey;
+    }
+
+    /// <summary>What the six lecterns look like and are called: as the book that lies on them.</summary>
+    FormKey StandBase()
+    {
+        var book = plugin.Records.OfType<IActivatorGetter>().Single(a => a.EditorID == Register);
+        return stand ??= plugin.Activator("UniqueRegisterStand", "BSC_UniqueRegisterStand", book.Name?.String, book.ActivateTextOverride?.String, Lectern.Model);
     }
 
     /// <summary>The record of an item, or the list of all its versions.</summary>

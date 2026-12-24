@@ -16,8 +16,8 @@ Not tested in game yet. The room it replaces was a shaft three storeys deep.
 | Armorer's room | -360 | Under the gallery, on both sides of the stair: what the player keeps for daily use |
 | Sanctum | -482 | Three steps down, through the great arch: the Daedric artifacts, the dragon priests, the Elder Scrolls and the black books |
 
-The collection is cut in six parts, called strata in the code: `men`, `nord`, `elves`, `night`, `dragon`, `daedra`. Each one has its bays and a desk, with a register
-and a chest. The **Register of the Whole Armory**, on the lectern before the stair, serves the six at once.
+The collection is cut in six parts, called strata in the code: `men`, `nord`, `elves`, `night`, `dragon`, `daedra`. Each one has its bays and a desk: a register
+on a small lectern, and a chest. The **Register of the Whole Armory**, on the larger lectern before the stair, serves the six at once.
 
 - **Storage**: 22 shelves and chests that keep what is put in them; the chests are sorted by kind and show it. Whatever looks like a container opens.
 - **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back. See [Replicas](REPLICAS.md).
@@ -45,6 +45,7 @@ over it lands on the floor of the hall, 360 units below, and walks back up. The 
 | Shell, stairs, armorer's room, containers, racks, mannequins | `tools/works/layouts/deeparmory.json`, from the origin of the room (8192, 8192, 0) |
 | Lectern and book of the register of the whole room | `register` in `tools/works/layouts/deeparmory.json`, `MasterRegister` |
 | Dressing of each part, bays and desks | `tools/works/layouts/deeparmory/gallery.json`, `hall.json`, `sanctum.json` |
+| Lecterns of the six parts | `desks` gives where each one stands, `Lectern` how the book lies on it. 0.2.0 had the books on the floor: `BSC_Fixture` lifts those of an older save |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
 | Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. The room keeps only the shelves of `assets/meshes/BSC/Deep`, which show what they hold |
 | Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
