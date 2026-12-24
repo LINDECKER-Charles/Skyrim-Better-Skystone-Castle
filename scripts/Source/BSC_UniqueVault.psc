@@ -16,9 +16,8 @@ FormList Property Choices Auto
 Int Property Missing = 0 AutoReadOnly Hidden
 Int Property Placed = 1 AutoReadOnly Hidden
 Int Property Needed = 2 AutoReadOnly Hidden
-
-Int Property LeftForQuests Auto Hidden
-{Pieces that the last call of StoreFrom or StoreListed left to the actor because a quest still needs them.}
+Int Property InUse = 3 AutoReadOnly Hidden
+{Worn, or marked as a favorite. Never an answer to something asked for by hand.}
 
 ; None of these relies on an initial value.
 Bool ShowingAll
@@ -177,33 +176,73 @@ EndFunction
 
 ; Everything the actor carries, except what is worn, marked as a favorite or still needed by a quest.
 Int Function StoreFrom(Actor akActor)
-	Return StoreMany(Items, akActor, False)
+	Return StoreAmong(akActor.GetContainerForms(), akActor, BSC_QuestItems.HeldBy(akActor), None)
+EndFunction
+
+; Several of these records may be those of one entry: it is looked at once.
+Int Function StoreAmong(Form[] akRecords, Actor akActor, Form[] akForQuests, BSC_Progress akSign)
+	ForgetLeft()
+	If !akRecords
+		Return 0
+	EndIf
+	Form[] All = Items.ToArray()
+	Groups = Variants.ToArray()
+	Bool[] Seen = Utility.CreateBoolArray(All.Length)
+	Int Stored = 0
+	Int Done = 0
+	Int Index = akRecords.Length
+	While Index > 0
+		Index -= 1
+		Int Entry = -1
+		If akRecords[Index]
+			Entry = EntryOf(akRecords[Index], All)
+		EndIf
+		If Entry >= 0 && !Seen[Entry]
+			Seen[Entry] = True
+			Stored += PlaceOrLeave(All[Entry], akActor, akForQuests, False) as Int
+		EndIf
+		If Entry >= 0
+			Done += 1
+			TellStep(akSign, Done)
+		EndIf
+	EndWhile
+	Return Stored
+EndFunction
+
+Int Function ShowPlace()
+	Return BSC_SortShow.DeepArmory()
 EndFunction
 
 ; The entries of a list, asked for by hand: a suit.
 Int Function StoreListed(FormList akEntries, Actor akActor)
-	Return StoreMany(akEntries, akActor, True)
-EndFunction
-
-Int Function StoreMany(FormList akEntries, Actor akActor, Bool abByHand)
+	ForgetLeft()
 	Form[] ForQuests = BSC_QuestItems.HeldBy(akActor)
 	Int Stored = 0
-	Int Left = 0
 	Int Index = akEntries.GetSize()
 	While Index > 0
 		Index -= 1
 		Form Entry = akEntries.GetAt(Index)
-		If Entry && akActor.GetItemCount(Entry) > 0 && (GetItemCount(Entry) == 0 || ReplicaIn(Entry))
-			Int Answer = Take(Entry, akActor, ForQuests, abByHand, True)
-			If Answer == Placed
-				Stored += 1
-			ElseIf Answer == Needed
-				Left += 1
-			EndIf
+		If Entry && akActor.GetItemCount(Entry) > 0
+			Stored += PlaceOrLeave(Entry, akActor, ForQuests, True) as Int
 		EndIf
 	EndWhile
-	LeftForQuests = Left
 	Return Stored
+EndFunction
+
+; An entry of which the actor carries something. Counts what stays with him, by the reason why.
+Bool Function PlaceOrLeave(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand)
+	Int Answer = Missing
+	If GetItemCount(akEntry) == 0 || ReplicaIn(akEntry)
+		Answer = Take(akEntry, akActor, akForQuests, abByHand, True)
+	EndIf
+	If Answer == Needed
+		LeftForQuests += 1
+	ElseIf Answer == InUse
+		LeftInUse += 1
+	ElseIf Answer == Missing
+		LeftOver += 1 ; the original is there, or he only has a replica of what a replica shows
+	EndIf
+	Return Answer == Placed
 EndFunction
 
 ; Moves the first record of the entry that may go, the original before its replica. Where a replica is on display, only the original may take its place:
@@ -232,6 +271,8 @@ Int Function Take(Form akEntry, Actor akActor, Form[] akForQuests, Bool abByHand
 					RemoveItem(Copy, 1, abSilent, akActor)
 				EndIf
 				Return Placed
+			ElseIf Answer == Missing
+				Answer = InUse
 			EndIf
 		EndIf
 		Index += 1
@@ -268,10 +309,12 @@ EndFunction
 
 ; ---- What the room shows
 
-Bool Function ToggleMissing()
-	ShowingAll = !ShowingAll
-	Refresh()
+Bool Function IsShowingMissing()
 	Return ShowingAll
+EndFunction
+
+Function ShowMissing(Bool abShown)
+	ShowingAll = abShown
 EndFunction
 
 Bool Function ShowsEverything()
