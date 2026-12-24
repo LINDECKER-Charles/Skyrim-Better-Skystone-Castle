@@ -56,7 +56,8 @@ Brought forward at the owner's request: the castle is [built piece by piece](CAS
 - [ ] Test in game: the loading sign (time of a theme switch, messages over the black screen, save and load behind it, door during it)
 - [ ] Test in game: boards, payment, doors, merchants, decorations, menu on a new game and on an existing save
 - [x] Rework the sections one by one: every room does something, the others are closed
-- [ ] Decide on the price of the castle itself (60,000 gold, unchanged)
+- [x] Four [levels of prices](CASTLE-WORKS.md#levels-of-prices), the castle itself included, for games without treasure mods or with a harder economy
+- [ ] Test in game: the price level of the menu, and the sign at the gate asking for the price of the level
 - [x] Tie the inhabitants of the castle to the sections they live in
 - [x] Pages, guest keys and meal plates clicked through an invisible activator; the audit refuses a click box without a model
 - [x] The player undresses in the bath and is dressed again on leaving it; nobody undresses in the drained pools, with or without Diziet's mod
