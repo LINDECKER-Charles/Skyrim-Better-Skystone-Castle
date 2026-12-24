@@ -8,7 +8,8 @@
     assets/materials/X.json becomes textures\BSC\X.dds with its maps. What comes from other authors is gathered first, by tools/assets.ps1:
     a line FALLBACK names each texture or model of the base game that stands in for a source that is missing. Do not publish such a build:
     BSC-DO-NOT-PUBLISH.txt lies in its folder, until a build has them all. A line HEAVY names a model that keeps far more triangles than its recipe asks for.
-    It also makes the star that brings the player back from a journey: meshes\BSC\Sky\WayBack.nif and its picture.
+    It also makes the star that brings the player back from a journey: meshes\BSC\Sky\WayBack.nif and its picture,
+    and the golden crystals of the holds whose Skyshards are all found: meshes\BSC\Arcanaeum\Gold*.nif.
     Called by tools/build.ps1. See tools/containers/README.md.
 
 .PARAMETER DataPath

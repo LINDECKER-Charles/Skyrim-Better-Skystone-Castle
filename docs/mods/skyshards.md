@@ -19,7 +19,8 @@
 - On a table, the parchment war map of the game (321 x 236 units). The Skyshards stand on it.
 - 108 Skyshards. A missing one is a dull shard, *Look for Skyshard near Secunda's Kiss*; a found one is the lit crystal of the Skyshards mod.
 - A hold has three states. *Unknown*, none of its Skyshards found. *Known*, one at least: two silver candlesticks stand on the bookcases
-  under the banner of that hold, on the ground floor. *Whole*, all of them: one large Skyshard stands on top of them.
+  under the banner of that hold, on the ground floor. *Whole*, all of them: its crystals turn to **gold** on the map, and one large golden Skyshard stands between
+  the candlesticks. If the map had shown that hold unfinished before, a line on the screen says so, once, the next time the player comes to it.
 - **Travel**: the flag of a capital, on the crests of the map, or *Travel to Skyshard near Riverside Shack* on the crystal of a found Skyshard,
   takes the player there, for free, after a question that names the place: crystals stand close together. It is refused in a fight or with too
   heavy a load, with the same code as the carriage of the stables (`BSC_Travel`).
@@ -33,7 +34,13 @@
 - **The crystal is the mod's, the rest is the game's.** The lit crystal is the model of the Skyshards mod itself: our records name its path, the
   game reads it from the player's own copy of the mod, which the patch requires, and nothing of it is shipped. The room and its furniture only use
   models of the base game and its DLC, plus the dull splinter, cut from a game shape at build time
-  ([`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)).
+  ([`ShardSpot.json`](../../assets/meshes/BSC/Arcanaeum/ShardSpot.json)), and the golden crystals, drawn by us in the gold of the game.
+- **Gold is drawn around the crystal, never on it.** The model of the mod is not changed, retextured nor copied. The build makes one model for each hold
+  (`BSC\Arcanaeum\Gold<Hold>.nif`, see [`GoldShards.cs`](../../tools/containers/Shards/GoldShards.cs)) with an opaque golden bunch, a little larger, around each of its crystals. Nothing collides
+  with it: the player still points at the crystal inside to travel. No effect shader: nothing outside the game can show that one covers the violet, nor that it is still there after a load.
+- `BSC_SkyshardMap` shows the gold of a hold by its place in `BSC_SKY_Golds`, with no enable parent: in a save where the hold was already whole, its marker is on, and what
+  follows it now might never show. Such a save gets its gold at the first visit, without the line on the screen.
+- After a change of the places on the map, build again: the golden models read the same layout as the plugin.
 - The table, the map and the flags are in `BetterSkystoneCastle.esp`; the Skyshards, the marks of the holds and the lectern are in the patch.
   Without this patch the library has its map and its journeys to the capitals, and no Skyshard.
 - **Places on the map.** The war map of the game is not to scale: each Skyshard is placed by a smooth deformation (thin-plate spline) fitted on 16
@@ -49,10 +56,10 @@
   flags. After moving one by hand, look at it in the Creation Kit: feet on the land or on a static without enable parent; room for the body, and for the
   star 130 units away, 35 degrees to the right; no hole on the way to the star; no drop of more than 250 units within 120, unless there is no other place.
 - The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
-- *Fill the Collection Hall*, a [developer's option](../CASTLE-WORKS.md#for-the-developer), lights every crystal; only those in the list of absorbed Skyshards travel.
+- *Fill the Collection Hall*, a [developer's option](../CASTLE-WORKS.md#for-the-developer), lights every crystal and shows every hold in gold; only the Skyshards in the list of absorbed ones travel. Without it, the map shows again what is found.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.
 - The map only reads the list in which Skyshards records the absorbed ones. `BSC_SkyshardMap` finds the zones and its text by FormID (`BSC_SKY_Zones`,
-  `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
+  `BSC_SKY_Golds`, `BSC_SKY_Guide`), not by a property: a map that a save already holds would not receive a new one. Each zone (`BSC_SkyZone`) knows its own Skyshards.
 - `BSC_SkyshardMap` keeps its crystals in a Papyrus array: a map holds 128 Skyshards at most, and the audit refuses more.
 - Masters of the patch: `Skyrim.esm`, `SkystoneCastle.esp`, `BetterSkystoneCastle.esp`, `Skyshards.esp`.
 - A save made inside the former Skyshard Observatory, or in the arcanaeum that the Collection Hall held until 2026-12-23, brings the player beside the map of the library when it is loaded.
@@ -60,6 +67,6 @@
 - The patch gives a new FormID to everything that stands on the map: a save would put a piece with a number of the former room back in the Collection Hall. The audit refuses those
   numbers: `D30` to `D42`, `D50` to `E2F`, `EA0` to `EC7`.
 - Not seen in game yet. Unchecked: the places of the Skyshards on the map, pointing at a crystal or a flag among its neighbours, the
-  marks of the holds, every journey and landing, the star of the way back, the followers (`Game.FastTravel` brings them on the way out,
+  marks of the holds, their gold, every journey and landing, the star of the way back, the followers (`Game.FastTravel` brings them on the way out,
   `BSC_Travel.MovePartyTo` on the way back).
 - The author asks not to extract the BSA of the mod: this patch does not need it.

@@ -7,8 +7,8 @@ using Activator = Mutagen.Bethesda.Skyrim.Activator;
 namespace CastleWorks;
 
 /// <summary>What the patch of the Skyshards adds to the arcanaeum: a crystal for each Skyshard on the map, dull until it is found, the lectern that counts them, and
-/// what the bookcases of a hold show once it is known, then whole. Every record it writes has a FormID of its own block, given by the place of its Skyshard in
-/// <c>BSC_SKY_Shards</c>: writing it again changes nothing.</summary>
+/// what the bookcases of a hold show once it is known, then whole, with its crystals in gold on the map. Every record it writes has a FormID of its own block, given by
+/// the place of its Skyshard in <c>BSC_SKY_Shards</c>: writing it again changes nothing.</summary>
 /// <remarks>The records that a save or the scripts know stay as they are: the lists, the journeys, their landings, the messages.</remarks>
 static class ShardMapWriter
 {
@@ -20,7 +20,10 @@ static class ShardMapWriter
 
     /// The objects keep their numbers. Those of the references, D30 to D42, D50 to E2F and EA0 to EC7, stood in the arcanaeum of the Collection Hall:
     /// a save remembers them there, so the ones of the Great Library are new. A light patch has no number after FFF.
-    const uint LargeId = First + 19, MissingId = 0xE30, StandId = 0xEC8, KnownId = StandId + 1, WholeId = KnownId + 9, LitId = 0xEE0, SpotId = 0xF50, CandleId = 0xFC0, StandingId = 0xFD8, Next = 0xFE8;
+    const uint LargeId = First + 19, MissingId = 0xE30, StandId = 0xEC8, KnownId = StandId + 1, WholeId = KnownId + 9, LitId = 0xEE0, SpotId = 0xF50, CandleId = 0xFC0, StandingId = 0xFD8;
+
+    /// The golden crystals came with 0.3.0, on numbers that nothing had ever used: the list of them, which BSC_SkyshardMap looks up, then a model and a reference for each hold.
+    const uint GoldsId = 0xFE1, GoldModelId = GoldsId + 1, GoldId = GoldModelId + MostHolds, Next = GoldId + MostHolds;
 
     /// <summary>Numbers of the references that stood in the arcanaeum of the Collection Hall. They never serve again.</summary>
     public static bool WasInTheHall(uint id) => id is >= First and < LargeId or >= 0xD50 and < MissingId or >= 0xEA0 and < StandId;
@@ -34,18 +37,41 @@ static class ShardMapWriter
     /// <summary>The crystal of the Skyshards mod, read from the player's own copy: the patch requires that mod.</summary>
     const string Crystal = @"Deadmano\Skyshards\Skyshard.nif";
 
+    /// <summary>The golden crystals: ours, made by tools/containers (<c>GoldShards</c>) from the same layout. One model holds all those of a hold, where they stand on the map, since
+    /// the patch has no room for one record more for each; the other is the large one of the bookcases.</summary>
+    public const string LargeGold = @"BSC\Arcanaeum\GoldShard.nif";
+
+    /// <param name="hold">As in the names of the patch: <c>TheReach</c>.</param>
+    public static string GoldModel(string hold) => $@"BSC\Arcanaeum\Gold{hold}.nif";
+
+    /// <summary>Bounds of the large golden crystal. Its underside is that of the other, which stood there before.</summary>
+    static readonly ObjectBounds GoldBounds = PluginBuilder.Bounds(-36, -30, -9, 33, 24, 75);
+
+    /// <summary>Bounds of the golden crystals that stand at these places of the map. A crystal turns any way around: its furthest corner counts every way.</summary>
+    public static ObjectBounds GoldBoundsAround(IEnumerable<P3Float> crystals)
+    {
+        const float Side = 40 * OnMap, Foot = 18 * OnMap, Top = 75 * OnMap;
+        var places = crystals.ToList();
+        if (places.Count == 0) return new ObjectBounds();
+        return new ObjectBounds
+        {
+            First = new((short)MathF.Floor(places.Min(p => p.X) - Side), (short)MathF.Floor(places.Min(p => p.Y) - Side), (short)MathF.Floor(places.Min(p => p.Z) - Foot)),
+            Second = new((short)MathF.Ceiling(places.Max(p => p.X) + Side), (short)MathF.Ceiling(places.Max(p => p.Y) + Side), (short)MathF.Ceiling(places.Max(p => p.Z) + Top)),
+        };
+    }
+
     /// <summary>Bounds of that crystal, as its own mod gives them.</summary>
     static readonly ObjectBounds CrystalBounds = PluginBuilder.Bounds(-30, -24, -9, 27, 18, 70);
 
     /// <summary>Size of a crystal on the map: 7 units wide, where neighbours stand 8 apart.</summary>
-    const float OnMap = .13f;
+    public const float OnMap = .13f;
 
     const string Lectern = @"Furniture\Noble\NobleLectern01.nif", Splinter = @"BSC\Arcanaeum\ShardSpot.nif";
 
     /// <param name="Stand">The lectern.</param>
     /// <param name="Crystals">By hold and number, as in the names of the patch: <c>Whiterun01</c>.</param>
     /// <param name="Known">Shown from the first Skyshard of a hold on: <c>&lt;Hold&gt;:&lt;side&gt;</c>.</param>
-    /// <param name="Whole">A large crystal, by hold, once all are found.</param>
+    /// <param name="Whole">A large golden crystal, by hold, once all are found.</param>
     public record Map(Layout.Piece Stand, Layout.Piece[] Crystals, Layout.Piece[] Known, Layout.Piece[] Whole)
     {
         public static Map Read() => Layout.Read<Map>("skyshards");
@@ -100,7 +126,7 @@ static class ShardMapWriter
             for (int i = 0; i < names.Count; i++) PlaceCrystal(i, names[i], spots[names[i]]);
             Fill(lights, names.Select((_, i) => Key(LitId, i)));
 
-            var large = new MoveableStatic(Key(LargeId, 0), SkyrimRelease.SkyrimSE) { EditorID = Prefix + "LargeShard", Model = new Model { File = Crystal }, ObjectBounds = CrystalBounds.DeepCopy() };
+            var large = new MoveableStatic(Key(LargeId, 0), SkyrimRelease.SkyrimSE) { EditorID = Prefix + "LargeShard", Model = new Model { File = LargeGold }, ObjectBounds = GoldBounds.DeepCopy() };
             patch.MoveableStatics.Add(large);
             PlaceHolds(map, members, large.FormKey);
 
@@ -149,7 +175,7 @@ static class ShardMapWriter
 
         void PlaceHolds(Map map, IReadOnlyDictionary<string, int[]> members, FormKey large)
         {
-            var known = new List<FormKey>();
+            var (known, golds) = (new List<FormKey>(), new List<FormKey>());
             for (int i = 0; i < map.Whole.Length; i++)
             {
                 string hold = map.Whole[i].Key;
@@ -160,8 +186,12 @@ static class ShardMapWriter
                 for (int k = 0; k < map.Known.Length; k++)
                     if (map.Known[k].Key.Split(':')[0] == hold) Place(CandleId, map.Known[k].Object, map.Known[k], null, false, k).EnableParent = PluginBuilder.Follow(marker.FormKey);
                 known.Add(marker.FormKey);
+                golds.Add(PlaceGold(i, hold, map.Crystals.Where(c => c.Key.TrimEnd(Digits) == hold).ToList()));
             }
             Fill(zones, known);
+            var list = patch.FormLists.SingleOrDefault(l => l.FormKey == Key(GoldsId, 0));
+            if (list == null) patch.FormLists.Add(list = new FormList(Key(GoldsId, 0), SkyrimRelease.SkyrimSE) { EditorID = Prefix + "Golds" });
+            Fill(list, golds);
 
             PlacedObject Marker(uint first, int index, string name)
             {
@@ -169,6 +199,21 @@ static class ShardMapWriter
                 marker.MajorRecordFlagsRaw |= (int)Disabled;
                 return marker;
             }
+        }
+
+        /// <summary>The crystals of a hold in gold, around those that stand on the map: one piece, whose origin is the middle of the map. A script shows it, and no enable parent: a save
+        /// where the hold was already whole has its marker on, and would never turn it on again.</summary>
+        FormKey PlaceGold(int index, string hold, IReadOnlyList<Layout.Piece> crystals)
+        {
+            var gold = new Static(Key(GoldModelId, index), SkyrimRelease.SkyrimSE)
+            {
+                EditorID = Prefix + "GoldShards" + hold, Model = new Model { File = GoldModel(hold) },
+                ObjectBounds = GoldBoundsAround(crystals.Select(c => c.Position)),
+            };
+            patch.Statics.Add(gold);
+            var placed = Place(GoldId, gold.FormKey, new Layout.Piece(hold, null, [0, 0, 0]), Prefix + "Gold" + hold, true, index);
+            placed.MajorRecordFlagsRaw |= (int)Disabled;
+            return placed.FormKey;
         }
 
         /// <summary>The words of the room: its name, and a map that carries the player where the stars did.</summary>
@@ -180,13 +225,15 @@ static class ShardMapWriter
             Message("NotFound").Description = "I have not found this Skyshard yet: the map does not know the way.";
             Message("Guide").Description = "%.0f of %.0f Skyshards found.\n\n"
                 + "On the map, a dull splinter marks a Skyshard still to be found, and a bright crystal one that I have. The bookcases stand for the nine holds: two candlesticks stand on top once one of "
-                + "its Skyshards is found, and a great crystal between them once all are.\n\n"
+                + "its Skyshards is found.\n\n"
+                + "Find every Skyshard of a hold, and all its crystals turn to gold on the map, with a great golden one between its candlesticks.\n\n"
                 + "The map also carries travelers, for free, unless they are in a fight or carry too much: choose the flag of a capital, or the crystal of a Skyshard I have found. A star then waits where I land, to bring me back here.";
         }
 
         // ---- The records
 
         const uint Disabled = 0x800;
+        static readonly char[] Digits = "0123456789".ToCharArray();
 
         /// <summary>Takes out what this writer wrote before, and the lights of the former observatory.</summary>
         void Clear()

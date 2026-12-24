@@ -178,7 +178,27 @@ FormList Function Zones() Global
 	Return Game.GetFormFromFile(0x000BDC, PatchName()) as FormList
 EndFunction
 
-; The holds first: nine zones, two calls each. Then the crystals to show, so that the map fills up as fast as the game enables them; then
+; BSC_SKY_Golds, in the order of Zones: the golden crystals of each hold, one reference for all of them. None in a patch that does not have it.
+FormList Function Golds() Global
+	Return Game.GetFormFromFile(0x000FE1, PatchName()) as FormList
+EndFunction
+
+; In the order of Zones. Those of the menu are the same, but without SkyUI the menu does not load.
+String Function HoldTitle(Int aiHold) Global
+	String[] Titles = new String[9]
+	Titles[0] = "Falkreath"
+	Titles[1] = "The Reach"
+	Titles[2] = "Haafingar"
+	Titles[3] = "Hjaalmarch"
+	Titles[4] = "Whiterun"
+	Titles[5] = "The Pale"
+	Titles[6] = "Winterhold"
+	Titles[7] = "Eastmarch"
+	Titles[8] = "The Rift"
+	Return Titles[aiHold]
+EndFunction
+
+; The holds first: nine zones, a few calls each. Then the crystals to show, so that the map fills up as fast as the game enables them; then
 ; all the others are hidden, even those already hidden, so that a pass cut short leaves nothing behind.
 Function Show()
 	Generation += 1
@@ -205,12 +225,16 @@ Function ShowZones(Int aiMine)
 	If !Holds
 		Return
 	EndIf
+	FormList Golden = Golds()
 	Int Index = Holds.GetSize()
 	While Index > 0 && aiMine == Generation
 		Index -= 1
 		BSC_SkyZone Zone = Holds.GetAt(Index) as BSC_SkyZone
 		If Zone
 			Zone.Show(Found, Previewing)
+			If Golden && Zone.ShowGold(Golden.GetAt(Index) as ObjectReference, Previewing)
+				Debug.Notification(HoldTitle(Index) + ": every Skyshard is found. Its crystals turn to gold.")
+			EndIf
 		EndIf
 	EndWhile
 EndFunction

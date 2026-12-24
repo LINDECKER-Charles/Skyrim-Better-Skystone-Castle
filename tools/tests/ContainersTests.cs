@@ -1,7 +1,9 @@
 using System.Numerics;
 using CastleContainers;
 using CastleContainers.Lights;
+using CastleContainers.Shards;
 using CastleScenery;
+using CastleWorks;
 using nifly;
 using Vector2 = System.Numerics.Vector2;
 using Vector3 = System.Numerics.Vector3;
@@ -549,6 +551,84 @@ public sealed class ContainersTests : IDisposable
     [Fact]
     public void Someone_has_looked_at_the_star_of_the_way_back() =>
         Assert.NotNull(Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"))[WayBack.Model.ToLowerInvariant()]);
+
+    // ---- The golden Skyshards
+
+    void WriteGold()
+    {
+        WriteTexture(@"textures\clutter\gold01.dds", @"textures\clutter\gold01_n.dds", @"textures\cubemaps\bronze_e.dds");
+        GoldShards.Write(new MeshWriter(files), GoldShards.Layout(Assets), folder, _ => { });
+    }
+
+    /// <summary>One bunch around each crystal of the hold, where the works stand it on the map, and nothing that the player could hit in its place.</summary>
+    [Fact]
+    public void The_gold_of_a_hold_stands_around_each_of_its_crystals_and_stops_nothing()
+    {
+        WriteGold();
+        Assert.Equal(ShardMapWriter.OnMap, GoldShards.OnMap);
+        Assert.Equal(@"meshes\" + ShardMapWriter.LargeGold, GoldShards.Large);
+        var one = Corners(GoldShards.Large);
+        var map = ShardMapWriter.Map.Read();
+        foreach (var hold in map.Whole.Select(w => w.Key))
+        {
+            Assert.Equal(@"meshes\" + ShardMapWriter.GoldModel(hold), GoldShards.ModelOf(hold));
+            var crystals = map.Crystals.Where(c => c.Key.TrimEnd("0123456789".ToCharArray()) == hold).ToList();
+            var (low, high) = Solid.Bounds(Corners(GoldShards.ModelOf(hold)));
+            var bounds = ShardMapWriter.GoldBoundsAround(crystals.Select(c => c.Position));
+            Assert.Equal(one.Count * crystals.Count, Corners(GoldShards.ModelOf(hold)).Count);
+            Assert.True(low.X >= bounds.First.X && low.Y >= bounds.First.Y && low.Z >= bounds.First.Z && high.X <= bounds.Second.X && high.Y <= bounds.Second.Y && high.Z <= bounds.Second.Z, $"{hold}: {low} {high}");
+            var corners = Corners(GoldShards.ModelOf(hold)).Select(p => new Vector2(p.X, p.Y)).ToList();
+            Assert.All(crystals, c => Assert.InRange(corners.Count(p => Vector2.Distance(p, new(c.At[0], c.At[1])) < 40 * GoldShards.OnMap), one.Count, int.MaxValue));
+        }
+        // It stands on a bookcase: nothing of it goes through the top.
+        Assert.InRange(Solid.Bounds(one).Low.Z, -9, -8.9f);
+        Assert.All(one.Where(p => p.Z < 0), p => Assert.True(MathF.Abs(p.Y) * map.Whole[0].Scale < 17.5f, $"{p} hangs over the edge of the bookcase"));
+        foreach (string model in map.Whole.Select(w => GoldShards.ModelOf(w.Key)).Append(GoldShards.Large)) Assert.Empty(meshes[model].UsedLayers);
+
+        List<Vector3> Corners(string model) => meshes[model].Parts.SelectMany(p => p.Corners).ToList();
+    }
+
+    /// <summary>The gold is turned by the builder of the models, the crystal inside by the game: the other way round, the crystal would stick out of it.</summary>
+    [Fact]
+    public void The_gold_is_turned_as_the_game_turns_the_crystal_inside()
+    {
+        var crystals = ShardMapWriter.Map.Read().Crystals;
+        Assert.Contains(crystals, c => MathF.Abs(MathF.Sin(c.Rotation.Z)) > .5f);
+        foreach (var (hold, places) in GoldShards.Places(GoldShards.Layout(Assets)))
+        {
+            var own = crystals.Where(c => c.Key.TrimEnd("0123456789".ToCharArray()) == hold).ToList();
+            Assert.Equal(own.Count, places.Count);
+            foreach (var (crystal, place) in own.Zip(places))
+            {
+                var corner = new Vector3(28, -13, 48);
+                AssertNear(Vector3.Transform(corner * ShardMapWriter.OnMap, CastleAudit.Placing.Turning(crystal.Rotation)) + CastleAudit.Placing.ToVector(crystal.Position), Vector3.Transform(corner, place));
+            }
+        }
+    }
+
+    /// <summary>Opaque, lit by itself and without a clock: nothing of the violet crystal inside shows through, and nothing has to run for the hold to look finished.</summary>
+    [Fact]
+    public void The_gold_is_opaque_shines_by_itself_and_never_moves()
+    {
+        WriteGold();
+        using var nif = new NifFile(new vectoruchar(File.ReadAllBytes(Path.Combine(folder, GoldShards.Large))));
+        var header = nif.GetHeader();
+        var shape = Assert.Single(nif.GetShapes());
+        Assert.Null(nif.GetAlphaProperty(shape));
+        var shader = Assert.IsType<BSLightingShaderProperty>(header.GetBlockById(header.GetBlockID(nif.GetShader(shape))));
+        Assert.True(shader.emissiveMultiple >= 1);
+        Assert.True(shader.emissiveColor.x > 2 * shader.emissiveColor.z, "that light is not gold");
+        Assert.All(Enumerable.Range(0, (int)header.GetNumBlocks()), i => Assert.DoesNotContain("Controller", header.GetBlockTypeStringById((uint)i)));
+        // From the game itself, never from the repository nor from the Skyshards mod.
+        Assert.All(Enumerable.Range(0, 9).Select(i => nif.GetTexturePathByIndex(shape, (uint)i)).Where(t => t.Length > 0), t => Assert.True(files.Has(t), t));
+    }
+
+    [Fact]
+    public void Someone_has_looked_at_the_golden_Skyshards()
+    {
+        var reviews = Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"));
+        Assert.All(ShardMapWriter.Map.Read().Whole.Select(w => GoldShards.ModelOf(w.Key)).Append(GoldShards.Large), m => Assert.NotNull(reviews[m.ToLowerInvariant()]));
+    }
 
     [Fact]
     public void A_picture_reads_back_as_it_was_painted()

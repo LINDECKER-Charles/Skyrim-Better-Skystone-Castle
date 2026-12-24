@@ -111,7 +111,7 @@ public class AuditTests
     /// The patch of the Skyshards is not among the plugins of these tests: only its name can be checked.
     [Theory]
     [InlineData("BetterSkystoneCastle-Skyshards.esp", 0)]
-    [InlineData("BetterSkystoneCastle-Skyshard.esp", 3)]
+    [InlineData("BetterSkystoneCastle-Skyshard.esp", 4)]
     public void A_patch_of_ours_with_a_misspelled_name(string name, int problems)
     {
         string root = Directory.CreateTempSubdirectory("bsc-patch-").FullName, scripts = Path.Combine(root, "scripts", "Source");
