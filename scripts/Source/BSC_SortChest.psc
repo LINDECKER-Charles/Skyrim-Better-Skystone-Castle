@@ -53,7 +53,11 @@ Auto State Ready
 		GoToState("Sorting")
 		WaitUntilClosed()
 		BlockActivation(True)
+		If GetNumItems() > 0
+			BSC_SortShow.Play(BSC_SortShow.Cart())
+		EndIf
 		Int Moved = StoreAll(Self)
+		BSC_SortShow.End(BSC_SortShow.Cart())
 		BlockActivation(False)
 		Report(Moved)
 		GoToState("Ready")
@@ -86,6 +90,10 @@ Int Function StoreAll(ObjectReference akSource)
 	Int Moved = 0
 	Int Index = akSource.GetNumItems()
 	While Index > 0
+		; The show ends by itself after a while: a large heap asks for it again as it goes.
+		If Index % 40 == 0
+			BSC_SortShow.Play(BSC_SortShow.Cart())
+		EndIf
 		Index -= 1
 		Form Item = akSource.GetNthForm(Index)
 		If Item

@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "armor\\circlets\\circlet2_go", "at": [0, 0, -8.0], "turn": [20, 0, 0], "scale": 1.6}
+  ],
+  "collision": []
+}

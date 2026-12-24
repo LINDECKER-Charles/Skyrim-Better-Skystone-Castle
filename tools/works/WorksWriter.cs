@@ -73,6 +73,8 @@ static class WorksWriter
         ArcanaeumWriter.Write(plugin, library.Cell, library.Origin, arcanaeum);
         ArcanaeumWriter.Retire(plugin, hall, Rooms.Collections.OriginIn(hall), library.Cell, library.Origin, arcanaeum);
         BookWriter.Write(plugin, library.Cell, library.Origin, library.Layout.Shelves, library.Layout.Places, Books.Read(uniques), uniques.Items.SelectMany(i => i.Forms), room.Models, masters);
+        // After every place that sorts: the show stands over it.
+        SortShowWriter.Write(plugin, path => room.Models.Meshes[CastleScenery.GameFiles.ModelPath(path)]);
         // Read by the save as it goes: a new purchase comes last.
         plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, library.Control, .. gardens]);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);

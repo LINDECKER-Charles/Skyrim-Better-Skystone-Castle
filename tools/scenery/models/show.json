@@ -1,0 +1,20 @@
+{
+  "meshes\\bsc\\show\\book01.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\book03.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\book05.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\book06.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\book07.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\circlet.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\hide.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\ingot.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\jewelbox.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\jug.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\potion.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\ruby.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\sack.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\scroll.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\shield.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\soulgem.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\staff.nif": { "mount": "Free" },
+  "meshes\\bsc\\show\\sword.nif": { "mount": "Free" }
+}

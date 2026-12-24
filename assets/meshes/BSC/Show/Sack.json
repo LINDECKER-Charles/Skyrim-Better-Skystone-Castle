@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\containers\\miscsack02large", "at": [0, 0, -14.4], "scale": 0.6}
+  ],
+  "collision": []
+}

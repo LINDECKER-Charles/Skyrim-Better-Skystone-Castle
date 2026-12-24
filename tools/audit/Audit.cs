@@ -24,6 +24,7 @@ static class Audit
         Check("replicas", (p, r) => ReplicaChecks.Run(p, losses ?? ReplicaChecks.Game, r));
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
+        Check("show of the sorting", SortShowChecks.Run);
         Check("purchases", PurchaseChecks.Run);
         Check("prices", PriceChecks.Run);
         Check("loading sign", ProgressChecks.Run);

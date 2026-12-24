@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "clutter\\common\\leatherhide", "at": [0, 0, -8.8], "turn": [40, 0, 0], "scale": 1.5}
+  ],
+  "collision": []
+}
