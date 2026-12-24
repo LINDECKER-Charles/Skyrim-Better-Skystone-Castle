@@ -30,7 +30,7 @@ What the shelves show and how books are sorted: [Books](BOOKS.md).
 ## The Skyshard Arcanaeum
 
 It was a room at the north end of the Collection Hall until 2026-12-23. The map, the flags of the capitals, the journeys, the lectern and the marks of the holds are
-the same, see [Skyshards](mods/skyshards.md). In the library, the marks of a hold stand on the bookcases of the bay that has its banner.
+the same, see [Skyshards](mods/skyshards.md). Once all the Skyshards of a hold are found, its crystals turn to gold on the map. In the library, the marks of a hold stand on the bookcases of the bay that has its banner.
 
 The star of the way back brings the player beside the map, even if the library was never built: the door leads out to the armory.
 

@@ -220,7 +220,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 		String[] Holds = HoldTitles()
 		Index = 0
 		While Index < Holds.Length
-			AddSum(akMenu, Holds[Index], Pair(Found, Index + 1), "Skyshards found in this hold. The map of the Skyshard Arcanaeum, in the middle of the Great Library, shows where the others are.")
+			AddSum(akMenu, Holds[Index], Pair(Found, Index + 1), "Skyshards found in this hold. The map of the Skyshard Arcanaeum, in the middle of the Great Library, shows where the others are, and turns a finished hold to gold.")
 			Index += 1
 		EndWhile
 	EndIf
