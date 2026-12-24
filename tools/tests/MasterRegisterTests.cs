@@ -45,6 +45,8 @@ public class MasterRegisterTests
             if (line.StartsWith("Play", StringComparison.Ordinal)) waited = 0;
             else if (line == "Step") longest = Math.Max(longest, ++waited);
         Assert.InRange(longest, 30, 40);
+        // Seven seconds at most: the harness only gives the least that the game needs.
+        Assert.InRange(room.Shows.Zip(room.Shows.Skip(1), (one, next) => next - one).Max(), 1, 7 * ScriptTime.FramesPerSecond);
         Assert.Single(room.Log.Where(l => l.StartsWith("Play", StringComparison.Ordinal)).Distinct());
         Assert.Equal("End " + room.Log.First(l => l.StartsWith("Play", StringComparison.Ordinal))[5..], room.Log.Last(l => l.StartsWith("End", StringComparison.Ordinal)));
     }
@@ -320,6 +322,34 @@ public class MasterRegisterTests
         Assert.InRange(room.Use(3).Frames, 0, 5);
     }
 
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    public void The_other_buttons_answer_soon(bool armory, bool known)
+    {
+        var room = new Room(armory, known: known);
+        room.Carry([.. Room.Junk(300), .. room.Of(0, 40)]);
+        for (int v = 0; v < 6; v++) room.Chests[v].AddRange(room.Of(v, 40)); // no chest has counted since the load
+        Assert.InRange(room.Use(1).Frames, 0, 5 * ScriptTime.FramesPerSecond); // a chest that never counted: later the count is kept, in the save too
+        Assert.InRange(room.Use(1).Frames, 0, 20);
+        Assert.InRange(room.Use(2).Frames, 0, 25 * ScriptTime.FramesPerSecond); // every piece of the room, under the loading sign
+    }
+
+    /// The register of one collection reads the whole bag too.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_register_of_one_collection_is_no_slower_for_a_full_bag(bool armory)
+    {
+        var room = new Room(armory);
+        room.Carry(Room.Junk(300));
+        int nothing = room.Section(1).Frames;
+        room.Carry(room.Of(1, 10));
+        Assert.InRange(nothing, 0, 2 * ScriptTime.FramesPerSecond);
+        Assert.InRange(room.Section(1).Frames, 0, 4 * ScriptTime.FramesPerSecond);
+    }
+
     /// 300 stacks, 60 of which go: the player empties his bag after a long journey. He sees the show meanwhile.
     [Theory]
     [InlineData(false)]
@@ -485,6 +515,9 @@ sealed class Room : Papyrus.IHost
     public List<string> Log { get; } = [];
     public string Report { get; private set; }
 
+    /// <summary>When the show was asked for, then let go, in frames.</summary>
+    public List<int> Shows { get; } = [];
+
     /// <summary>What happens once, right after the first call of a function.</summary>
     public (string Function, Action Do)? Meanwhile { get; set; }
 
@@ -515,12 +548,15 @@ sealed class Room : Papyrus.IHost
     ScriptTime spent;
 
     /// <summary>First button of the register of one collection.</summary>
-    public void Section(int vault)
+    public ScriptTime Section(int vault)
     {
         var ledger = new Papyrus.Instance(armory ? [Source("BSC_CollectionLedger"), Source("BSC_UniqueLedger")] : [Source("BSC_CollectionLedger")], this);
         (ledger["Vault"], ledger["StoredMessage"], ledger["NothingToStoreMessage"]) = (Vaults[vault], new Text("Stored"), new Text("Nothing"));
         if (armory) ledger["LeftMessage"] = new Text("Left");
+        time = new();
         ledger.Call("Handle", 0, Player);
+        (spent, time) = (time, null);
+        return spent;
     }
 
     object Patch(int number) => number < 6 && installed.Contains(number) && !armory ? Vaults[number] : null;
@@ -573,7 +609,7 @@ sealed class Room : Papyrus.IHost
     {
         switch (target, function)
         {
-            case (Papyrus.Library { Name: "BSC_SortShow" }, "Play" or "End"): Log.Add($"{function} {arguments[0]}"); return null;
+            case (Papyrus.Library { Name: "BSC_SortShow" }, "Play" or "End"): Log.Add($"{function} {arguments[0]}"); if (time != null) Shows.Add(time.Frames); return null;
             case (Papyrus.Library library, _) when library.Name.StartsWith("BSC_", StringComparison.Ordinal):
                 if (!libraries.TryGetValue(library.Name, out var script)) libraries[library.Name] = script = new(Source(library.Name), this);
                 return script.Call(function, arguments);
