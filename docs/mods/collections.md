@@ -57,7 +57,8 @@ in the form list `BSC_Exhibits` when the player enters the hall, so the main plu
 
 The register of the whole hall ([`BSC_CollectionMaster`](../../scripts/Source/BSC_CollectionMaster.psc)) finds the chests by the patches that are installed, never by a property. It reads the inventory
 once, and hands it to each chest that has a place for something: `StoreAmong` compares it with the two lists of the chest, `Items` and what is inside, instead of asking the game about each piece.
-Its menu opens in 3 frames and it takes 10 more to say that there is nothing to place; 300 stacks, 60 of which are collectibles, take about 7 seconds under the loading sign (`MasterRegisterTests`).
+Its menu opens in 3 frames and it takes 10 more to say that there is nothing to place; 300 stacks, 60 of which are collectibles, take about 7 seconds under the loading sign, and up to 11 in the Deep Armory
+(`MasterRegisterTests`: the least that the game needs, at 60 frames per second and with no other script at work).
 Whatever stops it, each thing is either with the player or in its chest. No item has a place in both this hall and the [Deep Armory](../DEEP-ARMORY.md): the audit rule `registers of a whole room` checks it,
 so neither register takes what the other room waits for.
 
