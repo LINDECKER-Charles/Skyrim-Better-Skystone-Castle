@@ -4,13 +4,21 @@ in a plugin without the books.
 An item is in one container at every moment: it only ever moves by RemoveItem or RemoveAllItems from one to the next, and nothing is made or destroyed. Whatever stops a sorting,
 the rest stays where it was.}
 
-; What the last sorting did.
+; What the last sorting did, in copies.
 Int Property Shelved Auto Hidden
 Int Property Filed Auto Hidden
 Int Property Spared Auto Hidden
-{Titles, not copies: those move all at once.}
 Int Property Refused Auto Hidden
 Int Property LeftForQuests Auto Hidden
+; Why the others stayed with the player, when he gave all his books. Copies too: with those above, they add up to what he carried.
+Int Property LeftAsFavorites Auto Hidden
+{Those that he wears too.}
+Int Property LeftForDisplay Auto Hidden
+{Those that the Deep Armory or the Collection Hall shows.}
+Int Property LeftToRead Auto Hidden
+{Spell tomes of other mods, whose spell he has not learned.}
+Int Property LeftUnknown Auto Hidden
+{Books of other mods, when nothing tells whether a quest needs them.}
 
 ; None of these relies on an initial value.
 ; BSC_LibraryRoutes, as an array; for each of its entries the number of the container that it goes to, below 0 for what is shown elsewhere; and those containers.
@@ -18,6 +26,9 @@ Form[] Routes
 Int[] Owners
 Form[] Places
 Int RoutesSession
+; Books that the collections of other mods show in the Collection Hall, and an empty entry: never an empty array.
+Form[] Collected
+Int CollectedSession
 ; For each entry of Routes, whether its cabinet holds it. Read again by each sorting.
 Bool[] InCabinet
 Int PapersFound ; by the last reading of the cabinets
@@ -29,6 +40,7 @@ Int PaperMoves
 Int Turn
 Bool Busy
 Bool ShowingMissing
+Bool Playing ; the show of the sorting was begun, and not ended
 Bool Asked ; the menu asked for a change that is not made yet
 Bool Wanted
 
@@ -93,6 +105,7 @@ EndFunction
 
 Function LearnRoutes()
 	Int Now = Session()
+	LearnCollected(Now)
 	If Routes && RoutesSession == Now
 		Return
 	EndIf
@@ -119,6 +132,47 @@ Function LearnRoutes()
 	Routes = All
 	PapersInAll = Papers
 	RoutesSession = Now
+EndFunction
+
+; The lists of the patches that are installed. One whose chest has no script yet, just after a load, is looked for again the next time.
+Function LearnCollected(Int aiSession)
+	If Collected && CollectedSession == aiSession
+		Return
+	EndIf
+	Bool[] Installed = BSC_Tally.FindInstalled()
+	Form[] Patches = BSC_Tally.FindPatches(Installed)
+	Int Size = 1
+	Int Index = BSC_Tally.MapRank()
+	While Index > 0
+		Index -= 1
+		BSC_CollectionVault Sized = Patches[Index] as BSC_CollectionVault
+		If Sized
+			Size += Sized.Items.GetSize()
+		EndIf
+	EndWhile
+	Form[] Found = Utility.CreateFormArray(Size)
+	Int Next = 0
+	Index = BSC_Tally.MapRank()
+	While Index > 0
+		Index -= 1
+		BSC_CollectionVault Vault = Patches[Index] as BSC_CollectionVault
+		If Vault
+			Form[] Shown = Vault.Items.ToArray()
+			Int Entry = Shown.Length
+			While Entry > 0
+				Entry -= 1
+				If Shown[Entry] as Book
+					Found[Next] = Shown[Entry]
+					Next += 1
+				EndIf
+			EndWhile
+		EndIf
+	EndWhile
+	Collected = Found
+	CollectedSession = -1
+	If BSC_Tally.AreThere(Patches, Installed)
+		CollectedSession = aiSession
+	EndIf
 EndFunction
 
 ; What is there. The chests know it already, a cabinet is read again: anyone opens it.
@@ -182,11 +236,15 @@ Int Function Begin()
 	Spared = 0
 	Refused = 0
 	LeftForQuests = 0
+	LeftAsFavorites = 0
+	LeftForDisplay = 0
+	LeftToRead = 0
+	LeftUnknown = 0
 	Return Turn
 EndFunction
 
-; Empties a container: each title that is missing to its shelf, each paper that is missing to its cabinet, every other book to the spare ones. What is no book, belongs to the Deep Armory or
-; is needed by a quest goes to akReturn, or stays when it is None. What comes in meanwhile stays. False while another sorting is at work, or when a load has cut this one.
+; Empties a container: each title that is missing to its shelf, each paper that is missing to its cabinet, every other book to the spare ones. What is no book, is shown in the Deep Armory or
+; in the Collection Hall, or is needed by a quest goes to akReturn, or stays when it is None. What comes in meanwhile stays. False while another sorting is at work, or when a load has cut this one.
 Bool Function Sort(ObjectReference akFrom, Actor akReturn)
 	Int Mine = Begin()
 	If Mine == 0
@@ -196,6 +254,7 @@ Bool Function Sort(ObjectReference akFrom, Actor akReturn)
 	If Sign
 		Sign.Begin("Great Library", akFrom.GetNumItems(), False)
 	EndIf
+	PlayShow()
 	ReadPlaces()
 	Empty(akFrom, akReturn, GuardedForms(), Mine, Sign)
 	Bool Done = End(Mine)
@@ -234,6 +293,95 @@ Bool Function SortWorkshop(FormList akBins, FormList akTomes)
 	Return Done
 EndFunction
 
+; Every book and paper that the player carries, copies in excess and books of other mods included: to the shelves, to the cabinets, then to the spare books. He did not choose them one by one,
+; as he does at the book return: what he may miss stays with him, and the numbers above say why. A load that cuts this leaves the rest in his bag, where nothing takes it up again.
+Bool Function TakeAllFrom(Actor akPlayer)
+	Int Mine = Begin()
+	If Mine == 0
+		Return False
+	EndIf
+	; Hundreds of things that are no books, it may be: they are left out before the game is asked anything.
+	Form[] Inside = akPlayer.GetContainerForms()
+	Form[] Books = Utility.CreateFormArray(Inside.Length + 1)
+	Int Known = 0
+	Int Index = Inside.Length
+	While Index > 0
+		Index -= 1
+		If Inside[Index] as Book
+			Books[Known] = Inside[Index]
+			Known += 1
+		EndIf
+	EndWhile
+
+	BSC_Progress Sign = BSC_Progress.Get()
+	If Known == 0
+		Sign = None
+	EndIf
+	If Sign
+		Sign.Begin("Great Library", 2 * Known, False) ; each book takes the time of two steps elsewhere
+	EndIf
+	If Known > 0
+		PlayShow()
+		ReadPlaces()
+		TakeBooks(akPlayer, Books, Known, Mine, Sign)
+	EndIf
+	Bool Done = End(Mine)
+	If Sign
+		Sign.Finish()
+	EndIf
+	Return Done
+EndFunction
+
+Function TakeBooks(Actor akPlayer, Form[] akBooks, Int aiKnown, Int aiTurn, BSC_Progress akSign)
+	Form[] ForQuests = BSC_QuestItems.HeldBy(akPlayer)
+	Form[] Guarded = GuardedForms()
+	Bool CanTell = BSC_QuestItems.CanTell()
+	ObjectReference Chest = Spare()
+	Int Index = aiKnown
+	While Index > 0 && aiTurn == Turn
+		Index -= 1
+		Form Item = akBooks[Index]
+		Int Route = Routes.Find(Item)
+		Int Copies = akPlayer.GetItemCount(Item)
+		If Copies > 0 && !Stays(Item, Route, Copies, akPlayer, ForQuests, Guarded, CanTell) && aiTurn == Turn
+			If Route >= 0 && PutAway(Item, Route, akPlayer)
+				Copies -= 1
+			EndIf
+			If Copies > 0
+				akPlayer.RemoveItem(Item, Copies, True, Chest)
+				Spared += Copies
+			EndIf
+		EndIf
+		If akSign && Index % 10 == 0
+			akSign.Step(20)
+		EndIf
+	EndWhile
+EndFunction
+
+; Whether the player keeps a book when he gives them all, every copy of it: nothing tells them apart. What the game is not asked about comes first.
+Bool Function Stays(Form akBook, Int aiRoute, Int aiCopies, Actor akPlayer, Form[] akForQuests, Form[] akGuarded, Bool abCanTell)
+	If IsShownElsewhere(akBook, aiRoute)
+		LeftForDisplay += aiCopies
+	ElseIf IsNeeded(akBook, akForQuests, akGuarded, False)
+		LeftForQuests += aiCopies
+	ElseIf aiRoute < 0 && !abCanTell
+		LeftUnknown += aiCopies
+	ElseIf aiRoute < 0 && IsToRead(akBook as Book, akPlayer)
+		LeftToRead += aiCopies
+	ElseIf Game.IsObjectFavorited(akBook) || akPlayer.IsEquipped(akBook)
+		LeftAsFavorites += aiCopies
+	Else
+		Return False
+	EndIf
+	Return True
+EndFunction
+
+; The spare books are there to be sold, and nothing else would hold this tome: the shelves keep one of each that the library knows.
+Bool Function IsToRead(Book akBook, Actor akPlayer)
+	Spell Taught = akBook.GetSpell()
+	Return Taught && !akPlayer.HasSpell(Taught)
+EndFunction
+
 ; Takes from the player what is missing here, one of each. What is worn, marked as a favorite or needed by a quest stays with him, and so does every copy in excess.
 Bool Function TakeFrom(Actor akPlayer)
 	Int Mine = Begin()
@@ -264,7 +412,25 @@ Bool Function End(Int aiTurn)
 	If Done
 		Busy = False
 	EndIf
+	If !Busy ; one that was cut leaves the show to the sorting that came after it
+		EndShow()
+	EndIf
 	Return Done
+EndFunction
+
+; What the player sees and hears of it, at the book return. A load ends it with the sorting that it cuts.
+Function PlayShow()
+	If !Playing
+		Playing = True
+		BSC_SortShow.Play(BSC_SortShow.BookReturn())
+	EndIf
+EndFunction
+
+Function EndShow()
+	If Playing
+		Playing = False
+		BSC_SortShow.End(BSC_SortShow.BookReturn())
+	EndIf
 EndFunction
 
 Function Empty(ObjectReference akFrom, Actor akReturn, Form[] akGuarded, Int aiTurn, BSC_Progress akSign)
@@ -298,12 +464,12 @@ Function Empty(ObjectReference akFrom, Actor akReturn, Form[] akGuarded, Int aiT
 		EndIf
 	EndWhile
 	If Known > 0 && aiTurn == Turn
-		SpareRest(akFrom, Books, aiTurn)
+		SpareRest(akFrom, Books, aiTurn, akSign)
 	EndIf
 EndFunction
 
 ; Copies in excess and books of other mods. Only what was sorted: what has come since stays.
-Function SpareRest(ObjectReference akFrom, Form[] akBooks, Int aiTurn)
+Function SpareRest(ObjectReference akFrom, Form[] akBooks, Int aiTurn, BSC_Progress akSign)
 	ObjectReference Chest = Spare()
 	Form[] Left = akFrom.GetContainerForms()
 	Int Index = Left.Length
@@ -312,9 +478,13 @@ Function SpareRest(ObjectReference akFrom, Form[] akBooks, Int aiTurn)
 		If Left[Index] && akBooks.Find(Left[Index]) >= 0
 			Int Copies = akFrom.GetItemCount(Left[Index])
 			If Copies > 0
+				PlayShow()
 				akFrom.RemoveItem(Left[Index], Copies, True, Chest)
-				Spared += 1
+				Spared += Copies
 			EndIf
+		EndIf
+		If akSign && Index % 10 == 0
+			akSign.Step(0) ; hundreds of copies may last longer than a sign waits for news
 		EndIf
 	EndWhile
 EndFunction
@@ -344,12 +514,17 @@ Function TakeMissing(ObjectReference akFrom, Actor akPlayer, Form[] akGuarded, I
 	EndWhile
 EndFunction
 
-; Not a book, or a book that has its place in the Deep Armory.
+; Not a book, or a book that has its place elsewhere.
 Bool Function IsRefused(Form akItem, Int aiRoute)
+	Return IsShownElsewhere(akItem, aiRoute) || (aiRoute < 0 && !(akItem as Book))
+EndFunction
+
+; In the Deep Armory, or in the Collection Hall by a collection of another mod. Call LearnRoutes first.
+Bool Function IsShownElsewhere(Form akItem, Int aiRoute)
 	If aiRoute >= 0
 		Return Owners[aiRoute] < 0
 	EndIf
-	Return !(akItem as Book)
+	Return Collected.Find(akItem) >= 0
 EndFunction
 
 ; Every book and paper that a quest may need. The game is only asked about those.
@@ -387,20 +562,25 @@ Bool Function IsMissing(Form akItem, Int aiRoute)
 	Return !InCabinet[aiRoute]
 EndFunction
 
-; One copy to the shelf or to the cabinet, when it is missing there.
-Function PutAway(Form akItem, Int aiRoute, ObjectReference akFrom)
+; One copy to the shelf or to the cabinet, when it is missing there: True when it went.
+Bool Function PutAway(Form akItem, Int aiRoute, ObjectReference akFrom)
 	ObjectReference Chest = Places[Owners[aiRoute]] as ObjectReference
 	BSC_LibraryVault Vault = Chest as BSC_LibraryVault
 	If Vault
 		If Vault.Claim(akItem)
+			PlayShow()
 			akFrom.RemoveItem(akItem, 1, True, Chest)
 			Shelved += 1
+			Return True
 		EndIf
 	ElseIf !InCabinet[aiRoute]
 		InCabinet[aiRoute] = True
+		PlayShow()
 		akFrom.RemoveItem(akItem, 1, True, Chest)
 		Filed += 1
+		Return True
 	EndIf
+	Return False
 EndFunction
 
 ; The chests have the last word: the books have followed them one by one, this only tells what was missed. Each chest looks by itself, a moment later: a full library takes
@@ -433,6 +613,7 @@ EndFunction
 Function Loaded()
 	Turn += 1
 	Busy = False
+	EndShow()
 	BSC_LibraryDrop Box = Drop()
 	If Box
 		Box.RegisterForSingleUpdate(2.0)
