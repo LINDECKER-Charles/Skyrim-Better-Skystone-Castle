@@ -93,12 +93,16 @@ In gold per day: rent, food and drink, largest tip.
 
 Twenty beds behind the armory, for the followers of the player. **They stay for free**, whichever mod they come from, and twenty is the most.
 Followers who are scattered all over Skyrim end up in one place. The room needs [SKSE64](mods/skse64.md), as the sorting cart does: without it, no follower is found.
-There are three ways to send them there, once the section is built:
+There are four ways to send them there, once the section is built:
 
-- the lesser power **Send to the VIP Quarters**, from anywhere: it sends the follower the player looks at. With nobody in front of the player, it offers to
-  send all the followers who stand around;
+- the spell **Send One Companion to the VIP Quarters**, held in a hand: aim it at a companion, near or far, in a fight or not. Whoever it hits leaves, alone. It costs
+  no magicka, makes no noise and angers nobody;
+- the lesser power **Send to the VIP Quarters**, from anywhere: it sends the follower within reach that the player looks at. With nobody in front of the
+  player, it offers to send all the followers who stand around;
 - the **register** near the door of the room: it gives a bed to every follower who came along;
 - the **plate** over each bed, which bears the name of its owner: it sends for them, or ends their stay.
+
+The player has the spell and the power as long as the room is built. A save made before the spell existed learns it the next time it is loaded.
 
 Whoever has a bed keeps it. They sleep there at night, live in the room by day, leave with the player when asked, and go back by themselves each time they part ways.
 The people of the castle cannot have one: they have a bed already.
@@ -109,6 +113,9 @@ The people of the castle cannot have one: they have a bed already.
 | Follows the player in a way of their own, like some followers with their own quest | Gets a bed, and goes there once the player has parted ways with them |
 | Does not follow the player at the moment, but would | Arrives at once |
 | Anyone else | Is refused |
+
+The spell and the power take the same companions, the animals that travel with the player among them. They leave everyone else alone, and say why: the dead, what was summoned or
+raised, the people of the castle and its guests, strangers, and animals that do not follow the player. Whoever has a bed already, an animal too, is sent back to it.
 
 ## Accounts
 
@@ -181,7 +188,7 @@ back at once.
 | [`BSC_GuestRegister`](../scripts/Source/BSC_GuestRegister.psc) | Guest register: reads the rooms of the household, writes nothing. Its names, trades and gifts come from `layouts/guests.json` |
 | [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts, strongbox and sideboard of gifts |
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
-| [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power and the section |
+| [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipAiming`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power, the aimed spell and the section |
 | `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
 | [`BSC_Council`](../scripts/Source/BSC_Council.psc) | The flag of the war council. A global calls the adventurers: a package of theirs, before all the others, waits for it |
 | [`BSC_TableService`](../scripts/Source/BSC_TableService.psc), [`BSC_Waitress`](../scripts/Source/BSC_Waitress.psc), [`BSC_Diner`](../scripts/Source/BSC_Diner.psc) | The quest of the service at the tables, whose aliases are the two waitresses and the player |
@@ -226,5 +233,9 @@ back at once.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The
-  [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent with the power or the register, it comes either way.
+  [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent while it still travels with the player, with the spell, the power or the register, it comes
+  either way.
+- VIP Quarters: an animal gets a bed like anyone else. What it does there at night, when the others lie down, was not looked at in game.
+- VIP Quarters: not tried in game yet: whether the aimed spell answers on a dead body. It is cast like Courage, the spell of the base game made for allies, whose look and sounds it has. A shot that
+  hits nobody says nothing.
 - A follower mod can take the housecarl and the adventurers along. They stay out of the expeditions as long as it marks them as teammates.

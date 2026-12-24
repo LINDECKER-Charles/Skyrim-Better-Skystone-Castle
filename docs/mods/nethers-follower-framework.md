@@ -16,6 +16,10 @@
 ## Notes
 
 - Why it matters: the framework replaces `DialogueFollowerScript`. Its `DismissFollower` lets go of whoever is in `followerSpeaker`, not of the follower that the
-  base game knows. Asked the usual way, it would dismiss the last follower the player talked to.
+  base game knows. Asked the usual way, it would dismiss the last follower the player talked to, or nobody.
+- **Who leaves** (checked again on 2026-12-24, version 2.8.6b): the one put in `followerSpeaker`, whichever slot they are in, and at once, since the VIP Quarters ask for no spoken line.
+  The framework looks for that person among its slots; it never takes the first one instead. Someone who is in none of them, such as Serana when she was not imported, stays with the
+  player, and so does everyone else.
+- Without the framework, the VIP Quarters only ask the game to dismiss its follower, or its animal, when that is the one they were asked to send.
 - Read in the scripts of the installed version, not in its documentation: check it again after an update of the framework.
 - A home given to a follower by the framework itself runs on a quest of a higher priority (98) than the VIP Quarters (55): that home wins.
