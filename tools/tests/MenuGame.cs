@@ -33,7 +33,7 @@ sealed class MenuGame : Papyrus.IHost
     readonly Setting free = new(0), theme = new(1), preview = new(0), previewUniques = new(0), previewBooks = new(0);
     readonly List absorbed;
     Item[] shards;
-    readonly Item key = new("Key of the castle"), deed = new("Deed of the castle");
+    readonly Item gold = new("Gold"), key = new("Key of the castle"), deed = new("Deed of the castle");
     (Func<object, string, bool> When, Action Do)? meanwhile;
     readonly Bed[] beds = Enumerable.Range(0, 21).Select(_ => new Bed()).ToArray();
     int cursor, step, number;
@@ -88,7 +88,9 @@ sealed class MenuGame : Papyrus.IHost
         Record(0x0F000A, Bath);
         Record(0x0F00A0, Dev);
         Record(0x0F00B0, Detail);
-        Record(0x00000F, new Item("Gold"), "Skyrim.esm");
+        Record(0x0F0360, Prices);
+        foreach (int level in new[] { 1, 2, 3 }) Record(0x0F0360 + level, new Text($"Question {level}"));
+        Record(0x00000F, gold, "Skyrim.esm");
         Record(0x000862, preview);
         Record(0x0F0002, New("BSC_Progress"));
         var service = Record(0x0F0000, New("BSC_TableService"));
@@ -97,6 +99,7 @@ sealed class MenuGame : Papyrus.IHost
         Table["Destination"] = -1;
         records[("SkystoneCastle.esp", 0x7992BC)] = key;
         records[("SkystoneCastle.esp", 0x7992BB)] = deed;
+        records[("SkystoneCastle.esp", 0x7992BD)] = OwnQuestion;
         records[("SkystoneCastle.esp", 0x7992C1)] = null;
         foreach (int room in new[] { 0x001009, 0x0F0060, 0x0F0082 }) Record<object>(room, null); // where a save may have left the player
         Carried = [key, deed];
@@ -122,6 +125,36 @@ sealed class MenuGame : Papyrus.IHost
     public Setting Dev { get; } = new(0);
     public Setting Bath { get; } = new(1);
     public Setting Detail { get; } = new(0);
+    public Setting Prices { get; } = new(0);
+
+    /// <summary>What the player has in gold, the messages that were shown with the numbers they received, and the sign that sells the castle.</summary>
+    public int Gold { get; set; } = 1;
+    public List<(string Message, object[] Numbers)> Shown { get; } = [];
+    public Papyrus.Instance Sign { get; private set; }
+    public bool SignIsGone { get; set; }
+    public object OwnQuestion { get; } = new Text("Question 0");
+
+    /// <summary>The player comes to the gate: the sign is there to be found, and what stands by it wakes up.</summary>
+    public void ComeToTheGate()
+    {
+        if (Sign == null)
+        {
+            kinds[Sign = new(Source("LA_ForSale", "Stubs"), this)] = ["LA_ForSale"];
+            (Sign["Cost"], Sign["MainMenu"]) = (60000, OwnQuestion);
+        }
+        records[("SkystoneCastle.esp", 0x7992C1)] = Sign;
+        var place = New("BSC_SignPrice");
+        place.Call("OnCellAttach");
+        place.Call("OnUpdate");
+    }
+
+    public void LeaveTheGate() => records[("SkystoneCastle.esp", 0x7992C1)] = null;
+
+    /// <summary>The records that this version brings for the prices are not there.</summary>
+    public void ForgetPrices()
+    {
+        for (int id = 0x0F0360; id <= 0x0F0363; id++) Record<object>(id, null);
+    }
     public bool Patches { get; }
     public Papyrus.Instance Table { get; }
     public Papyrus.Instance[] Rooms { get; }
@@ -388,7 +421,8 @@ sealed class MenuGame : Papyrus.IHost
             Follower => ["Actor", "ObjectReference"],
             Shelf => ["ObjectReference"],
             Bed => ["ReferenceAlias"],
-            Item or Text => [],
+            Text => ["Message"],
+            Item => ["MiscObject"],
             _ => throw new NotSupportedException($"{value} as {type}"),
         };
         return types.Contains(type, StringComparer.OrdinalIgnoreCase) ? value : null;
@@ -429,8 +463,9 @@ sealed class MenuGame : Papyrus.IHost
             case (Setting setting, "SetValueInt"): setting.Value = (int)arguments[0]; break;
             case (Text text, "GetName"): return text.Name;
             case (Follower who, "GetDisplayName"): return who.Name;
-            case (Follower { Name: "Player" }, "GetItemCount"): return arguments[0] == key || arguments[0] == deed ? Carried.Count(i => i == arguments[0]) : 1;
-            case (Text, "Show"): return 0; // the first answer
+            case (Follower { Name: "Player" }, "GetItemCount"): return arguments[0] == key || arguments[0] == deed ? Carried.Count(i => i == arguments[0]) : arguments[0] == gold ? Gold : 1;
+            case (Follower { Name: "Player" }, "RemoveItem") when arguments[0] == gold: Gold -= (int)arguments[1]; break;
+            case (Text asked, "Show"): Shown.Add((asked.Name, arguments)); return 0; // the first answer
             case (Follower, "IsDead"): return false;
             case (Papyrus.Instance, "GetAliases"): return beds.ToArray<object>();
             case (Papyrus.Instance, "GetAlias"): return beds[(int)arguments[0]];
@@ -438,6 +473,7 @@ sealed class MenuGame : Papyrus.IHost
             case (Bed bed, "Clear"): bed.Owner = null; break;
             case (Papyrus.Instance chest, "GetContainerForms"): return chests[chest].Distinct().ToArray<object>();
             case (Papyrus.Instance chest, "GetItemCount"): return chests[chest].Count(i => arguments[0] is List list ? list.Items.Contains(i) : i == arguments[0]);
+            case (Papyrus.Instance sign, "IsDisabled") when sign == Sign: return SignIsGone;
             case (Papyrus.Instance, "IsDisabled"): return true;
             case (Papyrus.Instance asker, "RegisterForSingleUpdateGameTime"): if (asker == Works) Awaited++; break;
             case (Shelf, "EnableNoWait" or "DisableNoWait"): break;
