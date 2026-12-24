@@ -33,7 +33,7 @@ Int Function BasePrice() Global
 	Return 60000
 EndFunction
 
-; LA_SS_ForSaleMenu, the question of the sign. Its price is written in full.
+; LA_SS_ForSaleMessage, the question of the sign. Its price is written in full.
 Message Function OwnQuestion() Global
 	Return Game.GetFormFromFile(0x7992BD, "SkystoneCastle.esp") as Message
 EndFunction

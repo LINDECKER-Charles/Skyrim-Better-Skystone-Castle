@@ -207,7 +207,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 		If !Known
 			AddCounting(akMenu, Names[Index])
 		ElseIf Vault
-			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry, and shows what is missing.")
+			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry for it, and shows what is missing. The Register of the Whole Hall does it for all the collections at once.")
 		Else
 			AddMissingPatch(akMenu, Names[Index], BSC_Tally.PatchOf(Index))
 		EndIf

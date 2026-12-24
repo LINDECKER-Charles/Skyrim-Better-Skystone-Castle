@@ -223,14 +223,14 @@ sealed class BookWriter
         var (first, second) = (books.Sections.Take(FirstPage), books.Sections.Skip(FirstPage));
         register.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryRegister", Scripts.Of("Workshop", Bins("Workshop", Workshop)), Scripts.Of("WorkshopTomes", Bins("WorkshopTomes", WorkshopTomes)),
             Scripts.Of("Menu", Say("Menu", "%.0f of %.0f titles stand on their shelves.\n\nAll my books: the missing ones go to their places, the others to the spare books, to take away and sell. Favorites and what a quest needs stay with me.\n\n" +
-                "Only the missing ones: I keep my duplicates.\n\nThe crafting wing sends its books, its recipes and the spell tomes that are missing here.", "Great Library", MenuButtons)),
+                "Only the missing ones: I keep my duplicates.\n\nFetch from the wing: the crafting wing sends its books, its recipes and the spell tomes that are missing here.", "Great Library", MenuButtons)),
             Scripts.Of("BooksPage", Say("BooksPage", Lines(first), "Great Library", "Next")),
             Scripts.Of("TomesPage", Say("TomesPage", Lines(second) + "\n\nPapers in the cabinets: %.0f", "Great Library", "Close")),
             Scripts.Of("StoredMessage", Say("Stored", "Shelves: %.0f, cabinets: %.0f, kept for a quest: %.0f.")),
             Scripts.Of("BroughtMessage", Say("Brought", "From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.\n\nThe spell tomes that the library has already stay in their bookcases, over there.", "Great Library", "Close")),
             Scripts.Of("NothingMessage", Say("Nothing", "Nothing there that the library still misses.")), Scripts.Of("BusyMessage", Say("Busy", "The library is still putting books away.")),
             Scripts.Of("ReturnedMessage", Say("Returned", "I have every book of the shelves with me.")));
-        plugin.Message(plugin.Fixed("msg:LibraryMore", MoreId), "BSC_LibraryMore", "Show or hide the missing: their places in glass, to see the shelves as they are.\n\nTake all back: every book of the shelves comes with me. The cabinets and the spare books open like any chest.",
+        plugin.Message(plugin.Fixed("msg:LibraryMore", MoreId), "BSC_LibraryMore", "Show or hide the missing: the books I do not have yet appear in their places, to see the shelves full. It gives me nothing.\n\nTake all back: every book of the shelves comes with me. The cabinets and the spare books open like any chest.",
             "Great Library", MoreButtons);
     }
 

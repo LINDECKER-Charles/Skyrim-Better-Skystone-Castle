@@ -226,7 +226,7 @@ static class ShardMapWriter
             Message("Guide").Description = "%.0f of %.0f Skyshards found.\n\n"
                 + "On the map, a dull splinter marks a Skyshard still to be found, and a bright crystal one that I have. The bookcases stand for the nine holds: two candlesticks stand on top once one of "
                 + "its Skyshards is found.\n\n"
-                + "Find every Skyshard of a hold, and all its crystals turn to gold on the map, with a great golden one between its candlesticks.\n\n"
+                + "Once I have found every Skyshard of a hold, all its crystals turn to gold on the map, and a great golden one stands between its candlesticks.\n\n"
                 + "The map also carries travelers, for free, unless they are in a fight or carry too much: choose the flag of a capital, or the crystal of a Skyshard I have found. A star then waits where I land, to bring me back here.";
         }
 

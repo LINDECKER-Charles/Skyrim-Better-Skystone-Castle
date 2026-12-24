@@ -218,7 +218,7 @@ sealed class VipWriter
         spell.Effects.Add(lasting);
 
         TellAimed(DeadId, "BSC_VipDead", "<Alias=Chosen> is dead: no bed can help.");
-        TellAimed(SummonedId, "BSC_VipSummoned", "<Alias=Chosen> only obeys a spell, and will vanish with it: this is nobody to house.");
+        TellAimed(SummonedId, "BSC_VipSummoned", "<Alias=Chosen> only obeys a spell, and will vanish with it: no bed is needed.");
         TellAimed(AnimalId, "BSC_VipAnimal", "<Alias=Chosen> does not follow me: only the animals that travel with me have a place in the VIP Quarters.");
     }
 
