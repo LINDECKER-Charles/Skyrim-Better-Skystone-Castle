@@ -25,8 +25,8 @@ public class WorksRemoverTests
     public void The_rest_of_the_plugin_stays()
     {
         var others = Others();
-        // The copy of this cell of the castle only holds a box of the works.
-        Assert.True(others.Remove(castle.Bath.Cell));
+        // The copies of these cells of the castle only hold a box of the works, and what stands by the sign.
+        Assert.True(others.Remove(castle.Bath.Cell) && others.Remove(castle.Yard.FormKey));
         WorksRemover.Remove(castle.Main);
         Assert.Equal(others, Others());
         Assert.NotEmpty(others);
