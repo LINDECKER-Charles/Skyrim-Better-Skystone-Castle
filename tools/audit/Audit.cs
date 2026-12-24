@@ -25,6 +25,7 @@ static class Audit
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("purchases", PurchaseChecks.Run);
+        Check("prices", PriceChecks.Run);
         Check("loading sign", ProgressChecks.Run);
         Check("move into the new Deep Armory", ArmoryMoveChecks.Run);
         Check("move into the gallery", HallMoveChecks.Run);

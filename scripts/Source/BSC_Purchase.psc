@@ -5,7 +5,7 @@ so undoing a purchase is a matter of writing the global back.}
 String Property Title Auto
 {Name shown in the configuration menu.}
 Int Property Price Auto
-{In gold.}
+{In gold, at the prices as made. GetPrice tells what is asked.}
 GlobalVariable Property Owned Auto
 {1 once paid for. Left empty for what comes for free.}
 GlobalVariable Property AllFree Auto
@@ -49,11 +49,12 @@ Function Toggle()
 	SetOwned(Owned && Owned.GetValueInt() != 1)
 EndFunction
 
+; What is asked for now, at the level that the player chose. Whoever tells or takes the price asks here.
 Int Function GetPrice()
 	If AllFree.GetValueInt() == 1
 		Return 0
 	EndIf
-	Return Price
+	Return BSC_PriceLevel.Scale(Price)
 EndFunction
 
 ; True when the player owns it in the end, whether it was paid for now or before.

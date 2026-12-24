@@ -68,7 +68,7 @@ public class MenuPageTests
             foreach (string todo in new[] { "OnOptionSelect", "OnOptionDefault", "OnOptionHighlight" })
             {
                 game.Open(page);
-                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Level of detail" or "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
+                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Level of detail" or "Price level" or "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
                 int first = 256 * (1 + Array.IndexOf(game.Pages, page));
                 foreach (int option in Enumerable.Range(first, 128).Except(todo == "OnOptionSelect" ? allowed : []))
                 {
@@ -128,11 +128,11 @@ public class MenuPageTests
     }
 
     [Fact]
-    public void The_settings_are_the_detail_the_baths_and_the_repair()
+    public void The_settings_are_the_detail_the_prices_the_baths_and_the_repair()
     {
         var game = Counted();
         game.Open("Settings");
-        Assert.Equal(["Level of detail", "Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
+        Assert.Equal(["Level of detail", "Price level", "Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
         game.Select("Undress in the baths");
         Assert.Equal(0, game.Bath.Value);
         game.Select("Refresh the decorations");
@@ -157,6 +157,49 @@ public class MenuPageTests
             Assert.Equal(name, game.ValueOf("Level of detail"));
             Assert.Equal("When the menu closes", game.ValueOf("Changes"));
         }
+    }
+
+    /// <summary>One click is one step dearer. The prices of the pages follow at once, and nothing waits for the menu to close.</summary>
+    [Fact]
+    public void The_level_of_the_prices_turns_and_the_pages_follow_at_once()
+    {
+        var game = Counted(full: false);
+        game.Open("Settings");
+        Assert.Equal("High (as made)", game.ValueOf("Price level"));
+        foreach (var (level, name, hall, merchant) in new[] { (1, "Very high (double)", 30000, 6000), (2, "Low (a quarter)", 3750, 750), (3, "Medium (half)", 7500, 1500), (0, "High (as made)", 15000, 3000) })
+        {
+            game.Open("Settings");
+            game.Changes.Clear();
+            game.Select("Price level");
+            Assert.Equal(level, game.Prices.Value);
+            Assert.Contains($"the Dining Hall is {hall} gold", game.Info);
+            Assert.All(game.Changes, c => Assert.EndsWith("Setting.SetValueInt", c));
+            game.Open("Settings");
+            Assert.Equal((name, "None"), (game.ValueOf("Price level"), game.ValueOf("Changes")));
+            Assert.InRange(game.Tell(game.Lines.Single(l => l.Text == "Price level")).Length, 1, 220);
+            game.Open("Castle");
+            Assert.Equal($"{hall} gold", game.ValueOf("Dining Hall"));
+            Assert.Equal($"{merchant} gold", game.ValueOf(Catalog.Merchants[0].Title));
+        }
+    }
+
+    [Theory, MemberData(nameof(PlayerPages))]
+    public void A_page_opens_at_once_whatever_the_prices(string page)
+    {
+        var game = Counted(full: false);
+        game.Prices.Value = 2;
+        Assert.InRange(game.Open(page).Frames, 0, 45);
+    }
+
+    /// <summary>The people of a save where the menu told 0 of 0, and the same count once more after the next load.</summary>
+    [Fact]
+    public void A_count_that_an_earlier_version_kept_wrong_is_made_again()
+    {
+        var game = Counted();
+        game.Works["Bought"] = new object[] { 18, 18, 6, 6, 0, 0 };
+        game.LoadGame();
+        game.Open("Overview");
+        Assert.Equal($"{People.All.Count()} of {People.All.Count()}", game.ValueOf("People hired"));
     }
 
     [Fact]

@@ -197,7 +197,8 @@ Function Clear()
 			Plants[Index] = None
 		EndIf
 	EndWhile
-	Plants = None
+	ObjectReference[] Nothing ; an empty list: the game cannot cast a None written here into one
+	Plants = Nothing
 	Standing = None
 EndFunction
 

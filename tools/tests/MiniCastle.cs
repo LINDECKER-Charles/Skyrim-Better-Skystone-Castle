@@ -316,7 +316,7 @@ sealed class MiniCastle
         castle.Packages.Add(PackageFactory.Sandbox(Habit, "CellarHabit", PackageArea.NearEditorLocation(500), conditions: PackageCondition.NotFollowing()));
         Bath = new MiniBath(castle, AddCell(castle, 0x000906, "Baths", Cell.Flag.IsInteriorCell), Here);
         AddWorld();
-        AddSale(yard);
+        AddSale(Yard = yard);
     }
 
     void AddWorld()
@@ -334,13 +334,21 @@ sealed class MiniCastle
         castle.Worldspaces.Add(world);
     }
 
+    /// <summary>The one that sells the castle.</summary>
+    public PlacedObject Sign { get; private set; }
+
+    /// <summary>The cell of the castle where it stands.</summary>
+    public Cell Yard { get; private set; }
+
     /// What BSC_Castle looks up by FormID.
     void AddSale(Cell yard)
     {
         Deed = new Book(Id(castle, 0x7992BB), Release) { EditorID = "Deed" };
         castle.Books.Add(Deed);
         castle.Keys.Add(new Key(Id(castle, 0x7992BC), Release) { EditorID = "HouseKey" });
-        Place(castle, yard, 0x7992C1, "SaleSign", Id(game, 0x000808), false);
+        castle.Messages.Add(new Message(Id(castle, 0x7992BD), Release) { EditorID = "SaleQuestion", Description = "Buy it?" });
+        Sign = Place(castle, yard, 0x7992C1, "SaleSign", Id(game, 0x000808), false);
+        Sign.VirtualMachineAdapter = Scripts.Attach("LA_ForSale", Scripts.Of("cost", 60000), Scripts.Of("MainMenu", Id(castle, 0x7992BD)));
     }
 
     void AddHallDoors(Cell keep)
@@ -390,6 +398,7 @@ sealed class MiniCastle
             Scripts.Of("Household", Household.Quest.FormKey), Scripts.Of("Vips", Vips.Quest.FormKey), Scripts.Of("AllFree", Builder.AllFree)));
         Main.Quests.Add(Works);
         ConfigMenuWriter.Write(Builder);
+        PriceWriter.Write(Builder, Builder.CellOf(Yard.FormKey), Here);
     }
 
     PlacedObject PlaceNew(string name, string title, bool persistent) =>

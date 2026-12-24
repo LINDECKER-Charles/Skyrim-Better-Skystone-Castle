@@ -29,7 +29,8 @@ Not tested in game yet.
 | Kitchen Garden | 5,000 | Opens the [Terraced Gardens](TERRACED-GARDENS.md): thirteen bare beds to plant from the inventory, with real plants to pick | Elven door on the north side of the Garden |
 | Meadow Garden, Herb Gallery, Far Lands Gallery, Mushroom Grotto | 6,500, 8,000, 9,500, 12,000 | Nine or ten more beds each | On their building site in the Terraced Gardens |
 
-Price of all the sections: 152,500 gold. The price of the castle itself (60,000 gold, the sign at its door) is the one of Skystone Castle. It did not change.
+Price of all the sections: 152,500 gold. The castle itself costs 60,000 gold, at the sign by its door: that is the price of Skystone Castle.
+All the prices of this page are the ones as made. The [level of prices](#levels-of-prices) makes them dearer or cheaper.
 
 **Closed for good**: the Display Hall, whose place the gallery of the Collection Hall takes ([what becomes of its content](mods/collections.md#the-former-rooms)), the pool behind the armory with its cave, the three alcoves of the armory's old workshop, and the jail. Nothing in them was of any use. The door of the VIP
 Quarters stands where the way to the pool was, and the door of the jail is a plain one behind a grate. No reference of Skystone Castle is deleted, so this can be undone.
@@ -81,6 +82,37 @@ Lecterns tell which stands are where.
 What was bought of a theme stays owned when the castle follows another one. An element whose pieces all stand behind the boards of sections
 not yet built asks for those sections first: *First build the East Guest Rooms.* The showroom holds only the ledgers of the theme followed:
 to buy from another theme, switch to it first.
+
+## Levels of prices
+
+The prices were made for a game with treasure mods. For a harder or a poorer game, *Price level*, on the page *Settings* of the
+[configuration menu](#configuration-menu), has four levels. Each click is one step dearer, and the dearest comes back to the cheapest.
+A new game and an older save start on *High*, the prices as made.
+
+| In gold | *Low* (a quarter) | *Medium* (half) | *High* (as made) | *Very high* (double) |
+|---|---|---|---|---|
+| The castle itself | 15,000 | 30,000 | 60,000 | 120,000 |
+| The 18 sections | 38,175 | 76,250 | 152,500 | 305,000 |
+| The 6 merchants | 3,000 | 6,000 | 12,000 | 24,000 |
+| The 31 people for hire | 6,800 | 13,575 | 27,150 | 54,300 |
+| Hall of the Dragon Hunters | 30,900 | 61,750 | 123,500 | 247,000 |
+| Imperial Court | 30,525 | 61,000 | 122,000 | 244,000 |
+| Dwemer Arcanum | 30,900 | 61,750 | 123,500 | 247,000 |
+| **Everything** | 155,300 | 310,325 | 620,650 | 1,241,300 |
+
+One theme is enough to dress the castle: with the castle itself, a whole one costs about 94,000 gold at the lowest level, and 375,000 as made.
+
+- **What follows the level**: the castle itself, the sections, the merchants, the people for hire and the elements of the themes. Offers, refusals, contracts and the
+  pages of the menu tell the new price at once.
+- **What does not**: meals, drinks, lessons, carriage, the envoy's fee, and what the guests pay. They come back day after day, and are set on what the game
+  itself asks for such things: a cheaper castle would make the guests richer, and a dearer one would make a bowl of soup absurd.
+- **Nothing already bought changes, and no gold is given back**, at any level: ending a contract refunds nothing, so there is nothing to gain by
+  hiring at one level and dismissing at another. The message only tells what hiring again would cost now.
+- Prices are rounded: to 5 gold below 100, to 25 below 1,000, to 50 above. Nothing is ever free: for that, see [the developer](#for-the-developer).
+
+**The sign that sells the castle** belongs to Skystone Castle, and its question has the price written in full. Nothing of that plugin is changed. When the
+player comes to the gate, our script gives the sign its price and a question with the same number. At the level *High* it is the author's own question again. If another mod gave the sign another
+price or another question, that one stays. See the [limits](#limits).
 
 ## Levels of detail
 
@@ -167,7 +199,7 @@ nothing back.
 | **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
-| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Price level*: each click goes to the next of the [four levels](#levels-of-prices); the prices follow at once, and nothing already bought changes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
 What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
 loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
@@ -227,7 +259,9 @@ when the player comes in, after each ledger, lectern and change made in the menu
 
 | Script | Role |
 |---|---|
-| [`BSC_Purchase`](../scripts/Source/BSC_Purchase.psc) | Price, offer, payment, and the marker that shows what was bought |
+| [`BSC_Purchase`](../scripts/Source/BSC_Purchase.psc) | Price, offer, payment, and the marker that shows what was bought. `GetPrice` is the only one that reads the price |
+| [`BSC_PriceLevel`](../scripts/Source/BSC_PriceLevel.psc) | The [level of prices](#levels-of-prices), and what a price becomes at each |
+| [`BSC_Castle`](../scripts/Source/BSC_Castle.psc), [`BSC_SignPrice`](../scripts/Source/BSC_SignPrice.psc) | The purchase of the castle itself: what its sign does, and what it asks for. The second one stands by the sign and looks again on each arrival |
 | [`BSC_Section`](../scripts/Source/BSC_Section.psc), [`BSC_VipSection`](../scripts/Source/BSC_VipSection.psc) | A purchase that also blocks the doors that load the section. The second one also opens the VIP Quarters to the followers |
 | [`BSC_Merchant`](../scripts/Source/BSC_Merchant.psc) | A purchase that also brings in a merchant |
 | [`BSC_DecorThemes`](../scripts/Source/BSC_DecorThemes.psc) | The controller of the themes: which theme the castle follows, the trial, and every marker of the decoration |
@@ -258,6 +292,8 @@ plugin whose rooms have changed.
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`), the Great Library (`0F0063`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
 | `BSC_DevMenu` (`0F00A0`) | 1 while the configuration menu shows the [pages of the developer](#for-the-developer), 0 in the plugin. Looked up by FormID: never renumber it |
+| `BSC_PriceLevel` (`0F0360`), `BSC_CastlePrice1` to `BSC_CastlePrice3` (`0F0361` to `0F0363`) | The [level of prices](#levels-of-prices): 0 as made, 1 very high, 2 low, 3 medium. The question of the sign at the levels 1 to 3, with its price in its text. Looked up by FormID: never renumber them |
+| `BSC_SignPrice` | Stands by the sign that sells the castle, and wakes with it |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |
 | `BSC_ShowroomRef` (`0F0007`), `BSC_ShowroomCasts`, `BSC_ShowroomSpots`, `BSC_ShowroomTrialRef` | What shows the glass of the showroom, looked up by FormID: never renumber it. Its glass markers, theme by theme in stand order, the place of the sign at each stand, and that sign |
 | `BSC_Showroom`, `BSC_VipQuarters`, `BSC_DeepArmory`, `BSC_GreatLibrary`, `BSC_TerracedGardens` | Cells of the stands, of the beds of the followers, of the Deep Armory, of the Great Library and of the [Terraced Gardens](TERRACED-GARDENS.md#for-the-developer) |
@@ -292,6 +328,9 @@ and a replay writes them again. **To change a price, a text or a piece**: edit t
   section left closed, how every piece is placed (floating, leaning, showing its back, sunk into another) in a new game, in the bare castle,
   in each theme and with each element alone, that the pieces of the themes stay out of the way of the people of the castle, and what each
   cell costs in references, triangles and lights.
+- **Sign of the castle, unverified in the engine**: the sign taking the price and the question that our script gives it, and the marker beside it waking when the player
+  arrives. The price is right about a second after the place loads. Before removing this mod from a save, choose the level *High* while standing at the gate:
+  otherwise a castle that is not bought yet keeps a sign without a question, that sells nothing.
 - **Themes, unverified in the engine**: the SKSE functions `FormList.ToArray` and arrays of more than 128 from `CreateBoolArray` (the
   compiler proves they exist, not how they behave); `OnUpdateGameTime` on a persistent reference in a cell that is not loaded, which ends a
   trial (it also ends at the next `Apply`, at the latest when a game is loaded); `Message.Show` with three numbers, on the lectern; a

@@ -35,18 +35,23 @@ Int Property Purchased Auto Hidden
 Int[] Bought
 Int BoughtAt
 
-; None while they have not been looked for since the game was loaded.
+; False while they have not been looked for since the game was loaded.
+Bool Function KnowsPatches()
+	Return PatchesSession == Session && Patches
+EndFunction
+
+; Nothing in any place until KnowsPatches: a list, never None. The compiler turns a None written where a list goes into a cast that the game refuses.
 Form[] Function KnownPatches()
-	If PatchesSession != Session
-		Return None
+	If KnowsPatches()
+		Return Patches
 	EndIf
-	Return Patches
+	Return new Form[7]
 EndFunction
 
 Function KeepPatches(Form[] akPatches)
 	Patches = akPatches
 	PatchesSession = Session
-	Bought = None ; a new version may have more to sell
+	BoughtAt = -1 ; a new version may have more to sell
 EndFunction
 
 ; What the player owns, then what there is: the sections, the merchants, then the people for hire.
@@ -56,13 +61,13 @@ Int[] Function CountPurchases()
 		Return Bought
 	EndIf
 	Int[] Sums = new Int[6]
-	BSC_Tally.JoinOwned(Sums, 0, Sections, None)
+	BSC_Tally.JoinOwned(Sums, 0, Sections)
 	BSC_Tally.JoinListed(Sums, 0, BSC_Additions.LaterPurchases())
-	BSC_Tally.JoinOwned(Sums, 2, Merchants, None)
-	BSC_Tally.JoinOwned(Sums, 4, Household.Staff, None)
+	BSC_Tally.JoinOwned(Sums, 2, Merchants)
+	BSC_Tally.JoinOwned(Sums, 4, Household.Staff)
 	BSC_TableService Service = BSC_TableService.Get()
 	If Service
-		BSC_Tally.JoinOwned(Sums, 4, Service.Staff, Household.Staff)
+		BSC_Tally.JoinOthers(Sums, 4, Service.Staff, Household.Staff)
 	EndIf
 	Bought = Sums
 	BoughtAt = Now
@@ -100,7 +105,7 @@ EndFunction
 Event OnUpdateGameTime()
 	BSC_Tally.CountOwned()
 	BSC_Library Library = BSC_Library.Get()
-	If Library && !Library.KnownPapers()
+	If Library && !BSC_Tally.IsKnown(Library.KnownPapers())
 		Library.CountPapers()
 	EndIf
 EndEvent
@@ -141,6 +146,7 @@ Function Loaded()
 	Again = False
 	Everything = True
 	Session += 1
+	BoughtAt = -1 ; what an earlier version counted may be wrong
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.Loaded()
