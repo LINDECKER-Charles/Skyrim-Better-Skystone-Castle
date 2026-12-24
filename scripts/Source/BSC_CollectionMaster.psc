@@ -59,12 +59,8 @@ EndFunction
 ; The chests of the room, None for one that is not there. By the same number as Titles.
 Form[] Function Chests()
 	BSC_Works Works = BSC_Works.Get()
-	Form[] Known
-	If Works
-		Known = Works.KnownPatches()
-	EndIf
-	If Known
-		Return Known
+	If Works && Works.KnowsPatches()
+		Return Works.KnownPatches()
 	EndIf
 	Return BSC_Tally.FindPatches(BSC_Tally.FindInstalled()) ; the first seconds after a load
 EndFunction
