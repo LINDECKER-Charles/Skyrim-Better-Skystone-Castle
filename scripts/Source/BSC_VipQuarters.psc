@@ -38,6 +38,9 @@ Int Property Refused = 2 AutoReadOnly Hidden
 Int Property Resident = 3 AutoReadOnly Hidden
 Int Property Full = 4 AutoReadOnly Hidden
 
+; The one the aimed spell is dealing with.
+Actor Aimed
+
 ; ---- Sending
 
 ; The one the player looks at, or everyone around when there is nobody in front of them.
@@ -63,6 +66,44 @@ Function Send(Actor akWho)
 	Else
 		RefusedMessage.Show()
 	EndIf
+EndFunction
+
+; The one that the aimed spell has hit. It says why it leaves someone alone, where the power only says who may come.
+Function SendAimed(Actor akWho)
+	; One at a time: two sendings at once would share the alias that the messages name, the one that the framework dismisses, and the first free bed. A spell in
+	; each hand hits the same one twice: once is enough. The wait has an end, should a call be lost.
+	Int Tries = 50
+	While Aimed && Tries > 0
+		If Aimed == akWho
+			Return
+		EndIf
+		Utility.Wait(0.1)
+		Tries -= 1
+	EndWhile
+	Aimed = akWho
+	Message Reason = FindReason(akWho)
+	If Reason
+		OwnerOf(Spots.Length).ForceRefTo(akWho)
+		Reason.Show()
+	Else
+		Send(akWho)
+	EndIf
+	Aimed = None
+EndFunction
+
+; What keeps the aimed spell from sending them, None when nothing does: Send still has its own rules. The messages are looked up by FormID, since a save
+; made before them leaves a new property empty.
+Message Function FindReason(Actor akWho)
+	If akWho.IsDead()
+		Return Game.GetFormFromFile(0x0F0301, BSC_Hall.PluginName()) as Message
+	ElseIf akWho.IsCommandedActor()
+		Return Game.GetFormFromFile(0x0F0302, BSC_Hall.PluginName()) as Message
+	ElseIf akWho.HasKeywordString("ActorTypeAnimal")
+		Return Game.GetFormFromFile(0x0F0303, BSC_Hall.PluginName()) as Message
+	ElseIf !akWho.IsPlayerTeammate() && FindBed(akWho) >= 0
+		Return Game.GetFormFromFile(0x0F0304, BSC_Hall.PluginName()) as Message
+	EndIf
+	Return None
 EndFunction
 
 ; Only the followers who stand in the same place as the player.
@@ -219,13 +260,10 @@ EndFunction
 
 ; The first free one for None. Below 0 when there is none.
 Int Function FindBed(Actor akWho)
-	Int Index = 0
-	While Index < Spots.Length
-		If FindOwner(Index) == akWho
-			Return Index
-		EndIf
-		Index += 1
-	EndWhile
+	Int Bed = GetOwners().Find(akWho)
+	If Bed < Spots.Length
+		Return Bed
+	EndIf
 	Return -1
 EndFunction
 
@@ -275,7 +313,10 @@ Function Apply(Bool abBuilt)
 		Start()
 	EndIf
 
+	; A call that a save has lost would leave this one out of reach of the spell.
+	Aimed = None
 	Actor Player = Game.GetPlayer()
+	Teach(Player, abBuilt)
 	If abBuilt
 		If !Player.HasSpell(Sending)
 			Player.AddSpell(Sending)
@@ -284,6 +325,28 @@ Function Apply(Bool abBuilt)
 		Player.RemoveSpell(Sending)
 		Empty()
 	EndIf
+EndFunction
+
+; BSC_VipAimedSpell comes and goes with the power. The room is applied each time a game is loaded: a save made before the spell learns it there, once.
+Function Teach(Actor akPlayer, Bool abBuilt)
+	Spell Lesson = Game.GetFormFromFile(0x0F0300, BSC_Hall.PluginName()) as Spell
+	If !Lesson || akPlayer.HasSpell(Lesson) == abBuilt
+		Return
+	ElseIf abBuilt
+		akPlayer.AddSpell(Lesson, False)
+		Debug.Notification("I learned a spell: " + Lesson.GetName() + ".")
+		Return
+	EndIf
+
+	; Out of both hands first: a spell still in one of them would send people to a closed room.
+	Int Hand = 2
+	While Hand > 0
+		Hand -= 1
+		If akPlayer.GetEquippedSpell(Hand) == Lesson
+			akPlayer.UnequipSpell(Lesson, Hand)
+		EndIf
+	EndWhile
+	akPlayer.RemoveSpell(Lesson)
 EndFunction
 
 ; The room is taken back: nobody may stay behind its boards.
