@@ -96,7 +96,7 @@ Followers who are scattered all over Skyrim end up in one place. The room needs 
 There are four ways to send them there, once the section is built:
 
 - the spell **Send One Companion to the VIP Quarters**, held in a hand: aim it at a companion, near or far, in a fight or not. Whoever it hits leaves, alone. It costs
-  no magicka, makes no noise and angers nobody;
+  no magicka, nobody around hears it, and it angers nobody;
 - the lesser power **Send to the VIP Quarters**, from anywhere: it sends the follower within reach that the player looks at. With nobody in front of the
   player, it offers to send all the followers who stand around;
 - the **register** near the door of the room: it gives a bed to every follower who came along;

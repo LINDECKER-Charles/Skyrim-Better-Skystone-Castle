@@ -18,7 +18,7 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   - *Place all my books*: every book and paper that I carry, sorted as the book return does. [What stays with me](#what-stays-with-the-player) is told at the end, with the reasons.
   - *Only the missing ones*: one of each missing title that I carry; I keep my duplicates. Never what is worn, marked as a favorite or needed by a quest.
   - *Fetch from the wing*: all of *Books and Notes* and of the recipes of the [crafting wing](CRAFTING-WING.md), and from its bookcases of spell tomes only one of each title that is missing here. What another room shows stays there.
-  - *More...*: *Count the titles*, by section. *Show or hide the missing*: their glass. *Take all back*: every book of the shelves.
+  - *More...*: *Count the titles*, by section. *Show or hide the missing*: the books themselves instead of their glass, a preview that gives nothing. *Take all back*: every book of the shelves.
 - **Total**: Mod Configuration, *Overview*, and by section on the page *Collections*; the papers have a line of their own on both.
 
 ### What stays with the player
