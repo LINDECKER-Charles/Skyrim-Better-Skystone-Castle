@@ -14,11 +14,20 @@ sealed class MiniVips
     readonly PluginBuilder plugin;
     readonly Cell hall;
     readonly P3Float here;
+    readonly FormKey hand;
 
     public Quest Quest { get; }
     public PlacedObject Section { get; }
     public Package Stay { get; }
     public IReadOnlyList<PlacedObject> Beds { get; }
+
+    public Spell Power { get; }
+
+    /// <summary>The spell that sends whoever it hits, and what it needs.</summary>
+    public Spell Aimed { get; }
+    public Projectile Projectile { get; }
+    public MagicEffect PowerEffect { get; }
+    public MagicEffect AimedEffect { get; }
 
     /// <summary>Alias of whoever has the first bed.</summary>
     public QuestAlias Owner => Quest.Aliases[0];
@@ -41,9 +50,15 @@ sealed class MiniVips
         var plaques = Beds.Select((_, i) => AddPlaque(i)).ToList();
 
         var told = plugin.Message("BSC_VipTold", "Well.");
-        var power = plugin.Add(new Spell(plugin.Key("spel:VipSending"), Release) { EditorID = "BSC_VipSendingPower", Name = "Send" });
+        hand = plugin.Add(new EquipType(plugin.Key("equp:Hand"), Release) { EditorID = "BSC_Hand" }).FormKey;
+        (Power, PowerEffect) = AddSending(plugin.Key("spel:VipSending"), plugin.Key("mgef:VipSending"), "BSC_VipSending", SpellType.LesserPower, TargetType.Self);
+        (Aimed, AimedEffect) = AddSending(plugin.Fixed("spel:VipAimed", 0x0F0300), plugin.Key("mgef:VipAimed"), "BSC_VipAiming", SpellType.Spell, TargetType.Aimed);
+        Projectile = plugin.Add(new Projectile(plugin.Key("proj:VipAimed"), Release) { EditorID = "BSC_VipAimedProjectile", SoundLevel = (uint)SoundLevel.Silent });
+        AimedEffect.Projectile.SetTo(Projectile);
+        foreach (var (id, reason) in new[] { (0x0F0301u, "BSC_VipDead"), (0x0F0302u, "BSC_VipSummoned"), (0x0F0303u, "BSC_VipAnimal"), (0x0F0304u, "BSC_VipHoused") })
+            plugin.MessageAbout(plugin.Fixed("msg:" + reason, id), Quest.FormKey, "Chosen", reason, "<Alias=Chosen> stays.");
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_VipQuarters", Scripts.Of("Spots", spots), Scripts.Of("Plaques", plaques), Scripts.Of("Nights", nights), Scripts.Of("Stay", Stay.FormKey),
-            Scripts.Of("Room", hall.FormKey), Scripts.Of("Sending", power.FormKey), Scripts.Of("FollowerQuest", followers), Scripts.Of("Candidates", faction.FormKey), Scripts.Of("Residents", faction.FormKey),
+            Scripts.Of("Room", hall.FormKey), Scripts.Of("Sending", Power.FormKey), Scripts.Of("FollowerQuest", followers), Scripts.Of("Candidates", faction.FormKey), Scripts.Of("Residents", faction.FormKey),
             Scripts.Of("SentMessage", plugin.MessageAbout(Quest.FormKey, "Chosen", "BSC_VipSent", "<Alias=Chosen> left.")),
             Scripts.Of("LaterMessage", plugin.MessageAbout(Quest.FormKey, "Chosen", "BSC_VipLater", "<Alias=Chosen> will leave.")), Scripts.Of("RefusedMessage", told)));
         Section = AddSection(office);
@@ -55,6 +70,24 @@ sealed class MiniVips
     /// <summary>Sends a package somewhere else.</summary>
     public void Lead(Package package, FormKey place) =>
         package.Data.Values.OfType<PackageDataLocation>().Select(d => d.Location.Target).OfType<LocationTarget>().Single().Link.SetTo(place);
+
+    (Spell, MagicEffect) AddSending(FormKey key, FormKey effectKey, string script, SpellType type, TargetType target)
+    {
+        var effect = plugin.Add(new MagicEffect(effectKey, Release)
+        {
+            EditorID = script + "Effect", Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script), CastType = CastType.FireAndForget, TargetType = target,
+            CastingSoundLevel = SoundLevel.Silent, Flags = MagicEffect.Flag.Painless, VirtualMachineAdapter = Scripts.Attach(script, Scripts.Of("House", Quest.FormKey)),
+        });
+        var spell = plugin.Add(new Spell(key, Release)
+        {
+            EditorID = script + "Spell", Name = script, Type = type, CastType = CastType.FireAndForget, TargetType = target, Flags = SpellDataFlag.ManualCostCalc | SpellDataFlag.NoAbsorbOrReflect,
+        });
+        spell.EquipmentType.SetTo(hand);
+        var lasting = new Effect { Data = new EffectData { Duration = 1 } };
+        lasting.BaseEffect.SetTo(effect);
+        spell.Effects.Add(lasting);
+        return (spell, effect);
+    }
 
     FormKey AddOwner(int bed, Package night, Faction faction)
     {

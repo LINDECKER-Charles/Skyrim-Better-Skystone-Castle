@@ -25,6 +25,12 @@ sealed class VipWriter
     /// Slot of the shouts and powers, and what the menu shows for a power.
     static readonly FormKey VoiceSlot = FormKey.Factory("025BEE:Skyrim.esm"), PowerInMenu = FormKey.Factory("0435A5:Skyrim.esm");
 
+    /// Courage: a spell of the game made to be cast at an ally. It gives its delivery, its look and its sounds to ours.
+    static readonly FormKey AtAnAlly = FormKey.Factory("04DEE8:Skyrim.esm");
+
+    /// What the scripts look up. Never change once delivered.
+    const uint AimedSpellId = 0x0F0300, DeadId = 0x0F0301, SummonedId = 0x0F0302, AnimalId = 0x0F0303, HousedId = 0x0F0304;
+
     readonly PluginBuilder plugin;
     readonly Cell cell;
     readonly Quest quest;
@@ -64,6 +70,7 @@ sealed class VipWriter
         AddAlias("Chosen");
         AddRegister();
         AddQuestScript(stay, nights, AddPower());
+        AddAimedSpell();
         Console.WriteLine($"{Beds} beds for the followers");
         return control;
     }
@@ -117,7 +124,7 @@ sealed class VipWriter
         Scripts.AttachToAlias(quest, alias.ID, "BSC_VipGuest");
 
         placed["plaque:" + number].VirtualMachineAdapter = Scripts.Attach("BSC_VipPlaque", Scripts.Of("House", Key), Scripts.Of("Bed", bed), Scripts.Of("FreeName", FreeName(number)),
-            Scripts.Of("FreeMessage", Tell("BSC_VipBedIsFree", "Nobody has this bed. I can send a follower here with a power, or with the register near the door.")),
+            Scripts.Of("FreeMessage", Tell("BSC_VipBedIsFree", "Nobody has this bed. I can send a follower here with a spell, with a power, or with the register near the door.")),
             Scripts.Of("Menu", About(name, "BSC_MenuVip" + number, $"This is the bed of <Alias={name}>.", $"Bed {number}", "Send for them", "End their stay", "Leave")),
             Scripts.Of("FollowingMessage", Tell("BSC_VipIsFollowing", "They are on the road with me. They will come back here once we part ways.")));
         return night;
@@ -142,14 +149,14 @@ sealed class VipWriter
         plugin.Message("BSC_MenuVipRegister", "Beds taken: %.0f of %.0f.\n\nWhoever has a bed here lives in this room while they do not follow me, and comes back to it each time we part ways. The plate of a bed ends the stay of its owner.",
             "Register of the VIP Quarters", "Give a bed to my followers here", "Leave")));
 
-    // ---- The power
+    // ---- The power, and the spell
 
     FormKey AddPower()
     {
         const string name = "Send to the VIP Quarters";
         var effect = plugin.Add(new MagicEffect(plugin.Key("mgef:VipSending"), SkyrimRelease.SkyrimSE)
         {
-            EditorID = "BSC_VipSendingEffect", Name = name, Description = "The follower in front of me goes to the VIP Quarters of Skystone Castle. With nobody in front of me, all my followers who stand around do.",
+            EditorID = "BSC_VipSendingEffect", Name = name, Description = "The follower in front of me, within reach, goes to the VIP Quarters of Skystone Castle. With nobody in front of me, all my followers who stand around can go.",
             Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script), CastType = CastType.FireAndForget, TargetType = TargetType.Self,
             Flags = MagicEffect.Flag.NoMagnitude | MagicEffect.Flag.NoArea | MagicEffect.Flag.NoHitEffect,
             VirtualMachineAdapter = Scripts.Attach("BSC_VipSending", Scripts.Of("House", Key)),
@@ -167,6 +174,56 @@ sealed class VipWriter
         power.Effects.Add(lasting);
         return power.FormKey;
     }
+
+    /// <summary>The spell that sends the one it hits, from as far as a spell goes. It costs nothing, like the power: it is a service of the castle, not a skill to train. Nobody hears it nor
+    /// takes offence. The scripts find it by its FormID: the quest of a save made before it has no property for it.</summary>
+    void AddAimedSpell()
+    {
+        const string name = "Send One Companion to the VIP Quarters";
+        var model = plugin.Find<ISpellGetter>(AtAnAlly);
+        var look = plugin.Find<IMagicEffectGetter>(model.Effects[0].BaseEffect.FormKey);
+
+        // The one of the game makes a noise where it lands.
+        var projectile = (Projectile)plugin.Find<IProjectileGetter>(look.Projectile.FormKey).Duplicate(plugin.Key("proj:VipAimed"));
+        projectile.EditorID = "BSC_VipAimedProjectile";
+        projectile.SoundLevel = (uint)SoundLevel.Silent;
+        plugin.Add(projectile);
+
+        // No condition: whoever cannot go is told why by the script. NoDeathDispel is there for the dead: not checked in game.
+        var effect = plugin.Add(new MagicEffect(plugin.Key("mgef:VipAimed"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "BSC_VipAimedEffect", Name = name, Description = "The companion I hit goes to the VIP Quarters of Skystone Castle, from near or far. All the others stay with me.",
+            Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script), CastType = look.CastType, TargetType = look.TargetType, CastingSoundLevel = SoundLevel.Silent,
+            MagicSkill = look.MagicSkill, SpellmakingCastingTime = look.SpellmakingCastingTime, DualCastScale = look.DualCastScale, Sounds = new(look.Sounds.Select(s => s.DeepCopy())),
+            Flags = MagicEffect.Flag.NoMagnitude | MagicEffect.Flag.NoArea | MagicEffect.Flag.NoHitEffect | MagicEffect.Flag.NoHitEvent | MagicEffect.Flag.NoRecast | MagicEffect.Flag.Painless
+                | MagicEffect.Flag.NoDeathDispel,
+            VirtualMachineAdapter = Scripts.Attach("BSC_VipAiming", Scripts.Of("House", Key)),
+        });
+        effect.Projectile.SetTo(projectile);
+        effect.CastingArt.SetTo(look.CastingArt);
+        effect.CastingLight.SetTo(look.CastingLight);
+        effect.ImpactData.SetTo(look.ImpactData);
+        effect.MenuDisplayObject.SetTo(look.MenuDisplayObject);
+
+        var spell = plugin.Add(new Spell(plugin.Fixed("spel:VipAimed", AimedSpellId), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "BSC_VipAimedSpell", Name = name, Type = SpellType.Spell, CastType = model.CastType, TargetType = model.TargetType, ChargeTime = model.ChargeTime, ObjectBounds = new ObjectBounds(),
+            // A companion who absorbs or turns back spells must not keep this one from working.
+            Flags = SpellDataFlag.ManualCostCalc | SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect | SpellDataFlag.NoDualCastModification,
+        });
+        spell.EquipmentType.SetTo(model.EquipmentType);
+        spell.MenuDisplayObject.SetTo(model.MenuDisplayObject);
+        var lasting = new Effect { Data = new EffectData { Duration = 1 } };
+        lasting.BaseEffect.SetTo(effect);
+        spell.Effects.Add(lasting);
+
+        TellAimed(DeadId, "BSC_VipDead", "<Alias=Chosen> is dead: no bed can help.");
+        TellAimed(SummonedId, "BSC_VipSummoned", "<Alias=Chosen> only obeys a spell, and will vanish with it: this is nobody to house.");
+        TellAimed(AnimalId, "BSC_VipAnimal", "<Alias=Chosen> does not understand this spell. The power, or the register of the room, sends animals.");
+        TellAimed(HousedId, "BSC_VipHoused", "<Alias=Chosen> has a bed in the VIP Quarters already.");
+    }
+
+    void TellAimed(uint id, string editorId, string text) => plugin.MessageAbout(plugin.Fixed("msg:" + editorId, id), Key, "Chosen", editorId, text);
 
     // ---- The quest
 

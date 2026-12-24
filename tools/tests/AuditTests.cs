@@ -1013,6 +1013,55 @@ public class AuditTests
         Finds("bed 1 of the VIP Quarters: its menu does not have 3 buttons");
     }
 
+    /// <summary>What goes wrong with a spell shows nowhere in game: it leaves the hand, and nothing happens, or the companion takes offence.</summary>
+    [Theory]
+    [InlineData("gone", "the aimed spell of the VIP Quarters is not there")]
+    [InlineData("power gone", "the power of the VIP Quarters is not there")]
+    [InlineData("on the player", "the aimed spell of the VIP Quarters is not cast the way it should be")]
+    [InlineData("two deliveries", "the aimed spell of the VIP Quarters is not cast the way it should be")]
+    [InlineData("power aimed", "the power of the VIP Quarters is not cast the way it should be")]
+    [InlineData("no script", "the aimed spell of the VIP Quarters does not run BSC_VipAiming")]
+    [InlineData("power without script", "the power of the VIP Quarters does not run BSC_VipSending")]
+    [InlineData("too short", "the aimed spell of the VIP Quarters ends before its script answers")]
+    [InlineData("hostile", "the aimed spell of the VIP Quarters is hostile")]
+    [InlineData("power hostile", "the power of the VIP Quarters is hostile")]
+    [InlineData("painful", "the aimed spell of the VIP Quarters angers whoever it hits")]
+    [InlineData("no projectile", "the aimed spell of the VIP Quarters has no projectile")]
+    [InlineData("loud", "the aimed spell of the VIP Quarters makes a noise")]
+    [InlineData("no hand", "the aimed spell of the VIP Quarters fits in no hand")]
+    [InlineData("dear", "the aimed spell of the VIP Quarters costs magicka")]
+    [InlineData("absorbed", "the aimed spell of the VIP Quarters can be absorbed")]
+    [InlineData("conditions", "the aimed spell of the VIP Quarters has conditions")]
+    [InlineData("same name", "the aimed spell of the VIP Quarters has the name of the power")]
+    [InlineData("silent refusal", "the aimed spell of the VIP Quarters has nothing to say with 0F0303")]
+    public void A_sending_that_does_not_work(string defect, string expected)
+    {
+        var (vips, main) = (castle.Vips, castle.Main);
+        switch (defect)
+        {
+            case "gone": main.Spells.Remove(vips.Aimed.FormKey); break;
+            case "power gone": vips.Power.Effects.Clear(); break;
+            case "on the player": vips.Aimed.TargetType = vips.AimedEffect.TargetType = TargetType.Self; break;
+            case "two deliveries": vips.AimedEffect.TargetType = TargetType.TargetActor; break;
+            case "power aimed": vips.Power.TargetType = TargetType.Aimed; break;
+            case "no script": vips.AimedEffect.VirtualMachineAdapter.Scripts.Clear(); break;
+            case "power without script": vips.PowerEffect.VirtualMachineAdapter = null; break;
+            case "too short": vips.Aimed.Effects[0].Data.Duration = 0; break;
+            case "hostile": vips.AimedEffect.Flags |= MagicEffect.Flag.Hostile; break;
+            case "power hostile": vips.PowerEffect.Flags |= MagicEffect.Flag.Detrimental; break;
+            case "painful": vips.AimedEffect.Flags = 0; break;
+            case "no projectile": vips.AimedEffect.Projectile.Clear(); break;
+            case "loud": vips.Projectile.SoundLevel = (uint)SoundLevel.Loud; break;
+            case "no hand": vips.Aimed.EquipmentType.Clear(); break;
+            case "dear": vips.Aimed.BaseCost = 40; break;
+            case "absorbed": vips.Aimed.Flags = SpellDataFlag.ManualCostCalc; break;
+            case "conditions": vips.AimedEffect.Conditions.Add(PackageCondition.NotFollowing()); break;
+            case "same name": vips.Aimed.Name = vips.Power.Name; break;
+            case "silent refusal": main.Messages.Remove(new FormKey(main.ModKey, 0x0F0303)); break;
+        }
+        Finds(expected);
+    }
+
     [Fact]
     public void Quarters_that_no_section_opens()
     {

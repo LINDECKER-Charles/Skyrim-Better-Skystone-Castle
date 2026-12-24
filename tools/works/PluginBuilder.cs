@@ -201,10 +201,15 @@ sealed class PluginBuilder
     }
 
     /// <summary>Message whose text names an alias of a quest.</summary>
-    public FormKey MessageAbout(FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons)
+    public FormKey MessageAbout(FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons) =>
+        MessageAbout(keys["msg:" + editorId], quest, alias, editorId, text, title, buttons);
+
+    /// <inheritdoc cref="MessageAbout(FormKey, string, string, string, string, string[])"/>
+    /// <param name="key">A FormID already asked for: one that a script looks up (<see cref="Fixed"/>).</param>
+    public FormKey MessageAbout(FormKey key, FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons)
     {
         if (!text.Contains($"<Alias={alias}>")) throw new InvalidOperationException($"{editorId} does not name {alias}");
-        var key = Message(editorId, text, title, buttons);
+        Message(key, editorId, text, title, buttons);
         mod.Messages[key].Quest.SetTo(quest);
         return key;
     }
