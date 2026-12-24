@@ -1,6 +1,8 @@
 # The Nexus page, field by field
 
-What to enter when the page is created, for version 0.2.0. The description is in [`page.bbcode`](page.bbcode).
+What the page holds, for version 0.2.0. The description is in [`page.bbcode`](page.bbcode).
+
+**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, except the archive and the video.
 
 The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. The pictures come from `tools/visuals`.
 
@@ -14,8 +16,8 @@ The pictures, the thumbnail, the video and the archive are not in this repositor
 | Author | The name of the account that uploads |
 | Language | English |
 | Summary | Turns Skystone Castle SE into a home you rebuild and run: 18 sections to build, 3 decoration themes, staff and paying guests, a sorting crafting wing, a museum, a library and gardens. Requires Skystone Castle SE by Lazz. Early release. |
-| Tags | Locations - Player-Owned, Locations - Buildings, Quality of Life, Compatibility Patch, DLC: Dawnguard, DLC: Hearthfire, DLC: Dragonborn |
-| Content disclosure | **To be answered by the owner.** Mandatory for new mods, see the [rules](https://www.nexusmods.com/news/15654) |
+| Tags | Locations - Player-Owned, Locations - Buildings, Quality of Life, Compatibility Patch. The form has no tag for the expansions |
+| Content disclosure | Answered on the page by the owner's choice on 2026-12-24. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
 
 ## Description
 
@@ -33,7 +35,7 @@ Paste `page.bbcode` once the pictures are uploaded, after replacing its marks:
 | SkyUI | 12604 | Optional: configuration menu |
 | powerofthree's Papyrus Extender | 22854 | Optional: see-through glass on the empty places |
 
-DLC: Dawnguard, Hearthfire, Dragonborn. The mods on display are named in the description only: a player must not believe that they are needed.
+Entered as "Mod requirements". The list of official DLC of the form does not name Dawnguard, Hearthfire and Dragonborn: the description does. The mods on display are named in the description only: a player must not believe that they are needed.
 
 ## File
 
@@ -81,8 +83,7 @@ Still to add: screenshots taken in the game.
 
 ## Permissions and credits
 
-**Proposed, not decided by the owner yet**: the choices are those of Skyshards Quest Markers, by the same author. Until then the ledger only asked for no upload elsewhere, no conversion, credit for
-modification and assets, and "ask me" for AI.
+Accepted by the owner on 2026-12-24: the choices are those of Skyshards Quest Markers, by the same author.
 
 | Field | Value |
 |---|---|
@@ -157,7 +158,7 @@ The video is blocked in Russia and Belarus only, without a strike on the channel
 
 ## Before the page goes public
 
-1. Answer the content disclosure.
+1. Upload the archive, with the values of [File](#file).
 2. Open the page as a draft and read it whole: pictures, links, marks left in the text.
 3. Answer the question of YouTube on altered content, make the video public, or unlisted, and put it on the page.
 4. Publish, then link the page from the README and from the GitHub release.
