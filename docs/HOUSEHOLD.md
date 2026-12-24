@@ -114,8 +114,8 @@ The people of the castle cannot have one: they have a bed already.
 | Does not follow the player at the moment, but would | Arrives at once |
 | Anyone else | Is refused |
 
-The spell leaves alone whoever it should not have hit, and says why: the dead, what was summoned or raised, the people of the castle and its guests, whoever has a bed already
-and does not follow the player, and strangers. It leaves animals alone too: the power and the register send them.
+The spell and the power take the same companions, the animals that travel with the player among them. They leave everyone else alone, and say why: the dead, what was summoned or
+raised, the people of the castle and its guests, strangers, and animals that do not follow the player. Whoever has a bed already, an animal too, is sent back to it.
 
 ## Accounts
 
@@ -233,7 +233,9 @@ back at once.
 - VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
   Followers who come and go in a way of their own are never dismissed for the player.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The
-  [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent with the power or the register, it comes either way.
+  [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent while it still travels with the player, with the spell, the power or the register, it comes
+  either way.
+- VIP Quarters: an animal gets a bed like anyone else. What it does there at night, when the others lie down, was not looked at in game.
 - VIP Quarters: not tried in game yet: whether the aimed spell answers on a dead body. It is cast like Courage, the spell of the base game made for allies, whose look and sounds it has. A shot that
   hits nobody says nothing.
 - A follower mod can take the housecarl and the adventurers along. They stay out of the expeditions as long as it marks them as teammates.
