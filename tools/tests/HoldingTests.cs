@@ -58,12 +58,14 @@ public class HoldingTests
     static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
     /// <summary>What the audit says of the castle as <paramref name="change"/> leaves it, over the one it was before.</summary>
-    IReadOnlyList<string> Since(System.Action change, params Published.Exception[] exceptions)
+    IReadOnlyList<string> Since(System.Action change, params Published.Exception[] exceptions) => Since(change, false, exceptions);
+
+    IReadOnlyList<string> Since(System.Action change, bool draft, Published.Exception[] exceptions)
     {
         var before = HoldingsReader.Read(castle.Set());
         change();
         var report = new Report();
-        HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, exceptions), report);
+        HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, exceptions), report, draft);
         return report.Problems;
     }
 
@@ -246,6 +248,17 @@ public class HoldingTests
     [Fact]
     public void A_shelf_on_a_storey_without_a_mesh() => Finds("is out of reach", () => shelf.Placement.Position += new P3Float(0, 0, -360));
 
+    /// <summary>The works write their draft before its meshes: they judge what it holds, and leave the ways to the audit that comes after the meshes.</summary>
+    [Fact]
+    public void A_draft_is_not_asked_who_walks_where()
+    {
+        Assert.Empty(Since(castle.Hall.NavigationMeshes.Clear, true, []));
+        castle.Hall.NavigationMeshes.Add(floor);
+        Assert.Contains(Since(castle.Hall.NavigationMeshes.Clear), p => p.Contains("is out of reach"));
+        castle.Hall.NavigationMeshes.Add(floor);
+        Assert.Contains(Since(() => castle.Hall.Persistent.Remove(shelf), true, []), p => p.Contains("is gone, with what the player put in it"));
+    }
+
     [Fact]
     public void An_array_that_grows() => Finds("RuleBins changed from 2 records to 3 records", () =>
     {
@@ -282,25 +295,6 @@ public class HoldingTests
 
     [Fact]
     public void A_floor_that_goes_elsewhere() => Finds("of its former floor", () => floor.Data.Vertices.SetTo(Floor(MiniCastle.Here + new P3Float(0, 0, -600)).Data.Vertices));
-
-    /// <summary>tools/works.ps1 audits its draft before the navigation meshes are written: no floor is there yet, and nothing else may slip through.</summary>
-    [Fact]
-    public void A_draft_without_its_floors()
-    {
-        Assert.Empty(Draft(() => castle.Hall.NavigationMeshes.Clear(), out string notes));
-        Assert.Contains("wait for the navigation meshes", notes);
-        Assert.Contains(Draft(() => castle.Hall.EncounterZone.Clear(), out _), p => p.Contains("resets"));
-
-        IReadOnlyList<string> Draft(System.Action change, out string notes)
-        {
-            var before = HoldingsReader.Read(castle.Set());
-            change();
-            var report = new Report();
-            HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, []), report, draft: true);
-            notes = string.Join("\n", report.Notes);
-            return report.Problems;
-        }
-    }
 
     [Fact]
     public void A_plugin_that_is_gone()
