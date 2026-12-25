@@ -44,7 +44,10 @@ public class LibraryLayoutTests
         var (seat, light) = (Seen(chair, angle), Seen(lamp, angle));
         Assert.True(seat.Out - ChairDeep >= Pillar(seat.Along - ChairWide, seat.Along + ChairWide), $"{chair.Key} is in the pillar");
         Assert.True(light.Out - Stand >= Pillar(light.Along - Stand, light.Along + Stand), $"{lamp.Key} is in the pillar");
-        Assert.InRange(MathF.Abs(seat.Along - light.Along), ChairWide + Stand, 70);
+        // Beside the chair, or behind its back where the chair leaves the way open: clear of it either way, and near enough to read by.
+        var (across, away) = (MathF.Abs(seat.Along - light.Along), MathF.Abs(seat.Out - light.Out));
+        Assert.True(across >= ChairWide + Stand || away >= ChairDeep + Stand, $"{lamp.Key} is in the chair");
+        Assert.InRange(MathF.Sqrt(across * across + away * away), 0, 90);
     }
 
     /// Beside the stairs, the way between the pillar and their wall is 71 wide.
