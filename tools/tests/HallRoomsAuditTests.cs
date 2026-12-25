@@ -275,6 +275,15 @@ public class HallRoomsAuditTests
         Sees("has nowhere to go at 10:00");
     }
 
+    [Fact]
+    public void A_visit_that_waits_for_a_global_out_of_the_list_of_the_hall()
+    {
+        Assert.DoesNotContain(Problems(GatheringChecks.Run), p => p.Contains("which no script sets"));
+        var other = castle.Builder.Global("glob:elsewhere", "BSC_HallShows_elsewhere", 1);
+        hall.Visit.Conditions.Add(PackageCondition.GlobalIs(other, 1));
+        Assert.Contains(Problems(GatheringChecks.Run), p => p.Contains("which no script sets"));
+    }
+
     // ---- What the other checks make of a pair
 
     /// <summary>For the levels of detail and the themes, what stands in a room still belongs to its layer.</summary>
