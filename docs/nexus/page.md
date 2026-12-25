@@ -2,7 +2,7 @@
 
 What the page holds, for version 0.2.0. The description is in [`page.bbcode`](page.bbcode).
 
-**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, archive included, except the video.
+**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, archive included, except the video. The credits of the three mods of 0.4.0 were added on 2026-12-25: at that release, move them to the mods on display.
 
 The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. The pictures come from `tools/visuals`.
 
@@ -109,6 +109,7 @@ Accepted by the owner on 2026-12-24: the choices are those of Skyshards Quest Ma
 > Lazz: Skystone Castle SE (nexusmods.com/skyrimspecialedition/mods/2323), the castle this mod is built on.
 > Mods on display, all optional and not included: Skyrim's Unique Treasures (clintmich, Icecreamassassin, SirJesto), More Colorful Collectibles (Mentha), HP Lovecraft Books (stabtown, DanielKelly1978), Golden Egg Treasure Hunt SSE
 > (Kahjiit Raj, fiskin1), World of Ducky (treboy, dae), Additional Hearthfire Dolls (Kelretu), Skyshards (Deadmano), Skyshards - Tweaks and ESLed (WhereDeadAngelsLie), Golden Egg Treasure Hunt SSE - ESL FLAGGED (uploaded by quasart).
+> In the making for version 0.4.0, optional and not included: Legacy of the Dragonborn BadGremlins Collection (BadGremlin), Immersive Stolen Goods (Skyward), 100 Demon Skulls (dwelker91).
 > diziet: Player Home Bath Undressing, for which a patch is made, after the scripts of psychoslaphead.
 > SKSE team, SkyUI team, powerofthree.
 > Created using Lava 002, Leather 033 B, Marble 012, Metal 048 A and Metal 048 C from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.
