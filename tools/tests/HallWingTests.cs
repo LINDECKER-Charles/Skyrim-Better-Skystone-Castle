@@ -44,10 +44,9 @@ public class HallWingTests
     public void What_the_gallery_has_is_in_its_zone_and_the_wing_in_the_other()
     {
         Assert.All(Wing.Pieces, p => Assert.True(Holds(Zone("wing"), p.At), p.Key));
-        var pieces = Gallery.Pieces.Concat(Gallery.Decor).Concat(Gallery.Racks).Concat(Gallery.Plaques).Concat(Gallery.Cases).Concat(Gallery.Mannequins)
-            // The grid of the floor goes further than the walls: nobody sees those tiles.
-            .Where(p => !p.Key.StartsWith("floor:", StringComparison.Ordinal));
-        Assert.All(pieces, p => Assert.True(Holds(Zone("hall"), p.At), p.Key));
+        var pieces = Gallery.Pieces.Concat(Gallery.Decor).Concat(Gallery.Racks).Concat(Gallery.Plaques).Concat(Gallery.Cases).Concat(Gallery.Mannequins);
+        // The grid of the floor was there before the wing, and goes under it.
+        Assert.All(pieces, p => Assert.True(Holds(Zone("hall"), p.At) || p.Key.StartsWith("floor:", StringComparison.Ordinal) && Holds(Zone("wing"), p.At), p.Key));
     }
 
     [Theory]
@@ -113,7 +112,15 @@ public class HallWingTests
 
     [Fact]
     public void A_piece_on_the_portal() =>
-        Assert.Contains(Problems(change: placed => placed.Single(p => p.Base.FormKey.ID == 0x804).Placement.Position = MiniCastle.Here + new Noggog.P3Float(-200, 100, 0)), p => p.Contains("both sides of a portal"));
+        Assert.Contains(Problems(change: placed => placed.Single(p => p.Base.FormKey.ID == 0x804).Placement.Position = MiniCastle.Here + new Noggog.P3Float(-200, 160, 0)), p => p.Contains("both sides of a portal"));
+
+    [Fact]
+    public void The_arch_around_the_portal() =>
+        Assert.Empty(Problems(change: placed => placed.Single(p => p.Base.FormKey.ID == 0x804).Placement.Position = MiniCastle.Here + new Noggog.P3Float(-200, 100, 0)));
+
+    [Fact]
+    public void A_model_kept_far_from_the_rooms() =>
+        Assert.Empty(Problems(change: placed => placed.Single(p => p.Base.FormKey.ID == 0x804).Placement.Position = MiniCastle.Here + new Noggog.P3Float(20000, 0, 0)));
 
     [Fact]
     public void A_portal_away_from_the_edge() =>

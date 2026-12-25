@@ -17,6 +17,9 @@ static class ZoneChecks
     /// Boxes that share a face, and a portal on that face.
     const float Near = .5f;
 
+    /// Further than this from every room, nobody comes: the models that scripts copy, and the ring of the former arcanaeum.
+    const float Aside = 8192;
+
     /// <summary>One group of rooms that count as one.</summary>
     sealed record Room(IPlacedObjectGetter Marker, P3Float Low, P3Float High)
     {
@@ -42,12 +45,12 @@ static class ZoneChecks
             int groups = Group(cell, rooms, report);
             foreach (var portal in portals) CheckPortal(cell, rooms, portal, report);
             int drawn = 0;
-            foreach (var piece in placed.Where(IsDrawn))
+            foreach (var piece in placed.Where(p => IsDrawn(p) && rooms.Values.Any(r => r.Holds(p.Placement.Position, Aside))))
             {
                 drawn++;
                 var around = rooms.Values.Where(r => r.Holds(piece.Placement.Position)).Select(r => r.Group).ToHashSet();
                 if (around.Count == 0) report.Problem($"{cell.EditorID}: {piece} at {piece.Placement.Position} stands in no room marker: the game never draws it from inside");
-                else if (around.Count > 1) report.Problem($"{cell.EditorID}: {piece} at {piece.Placement.Position} stands on both sides of a portal");
+                else if (around.Count > 1 && !portals.Any(p => IsFrame(piece, p))) report.Problem($"{cell.EditorID}: {piece} at {piece.Placement.Position} stands on both sides of a portal");
             }
             report.Note($"{cell.EditorID}: {drawn} pieces in {rooms.Count} room markers, {groups} that the player sees apart, and {portals.Count} portals");
         }
@@ -113,6 +116,13 @@ static class ZoneChecks
         foreach (var room in new[] { from, to })
             if (!room.Holds(at - half, Near) || !room.Holds(at + half, Near))
                 report.Problem($"{name} is not on the edge of {room.Marker}: one would see the other side through a wall, or not through the opening");
+    }
+
+    /// <summary>The arch around a portal belongs to both sides.</summary>
+    static bool IsFrame(IPlacedObjectGetter piece, IPlacedObjectGetter portal)
+    {
+        var away = piece.Placement.Position - portal.Placement.Position;
+        return Math.Abs(away.X) < Near && Math.Abs(away.Y) < Near;
     }
 
     static bool IsDrawn(IPlacedObjectGetter piece) =>
