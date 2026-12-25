@@ -131,7 +131,7 @@ public class HallMoveAuditTests
 }
 
 /// <summary>The move itself, played on the text of the real scripts, with the stands of the castle and of the game as they behave.</summary>
-public class HallMoveTests
+public partial class HallMoveTests
 {
     [Fact]
     public void Everything_left_in_the_display_hall_reaches_the_chest()
@@ -666,6 +666,9 @@ public class HallMoveTests
         bool attached = true;
         (string Function, Action Then) interruption;
 
+        /// <summary>The script dies there, as one that a loaded game did not bring back: the calls that are left, this one not made. None: it goes on.</summary>
+        public int CutAt { get; set; }
+
         /// <summary>Something that happens during the sweep, once, after the first call of a function.</summary>
         public void After(string function, Action then) => interruption = (function, then);
 
@@ -758,6 +761,7 @@ public class HallMoveTests
 
         public object Call(object target, string function, object[] arguments)
         {
+            if (CutAt > 0 && --CutAt == 0) throw new Cut();
             var answer = Answer(target, function, arguments);
             Frames++;
             if (interruption.Function != function) return answer;
