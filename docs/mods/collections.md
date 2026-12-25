@@ -92,7 +92,7 @@ Forgotten Vale and in the armory next door.
 | South-east | Hay and nests | Golden eggs |
 | West | A child's room | Dolls |
 | East | Blue light | Colorful globes, carousel |
-| North-west | Walls and lecterns of Apocrypha, green light | Lovecraft library |
+| North-west | Walls of Apocrypha, green light | Lovecraft library |
 | North-east | Bonsai in the middle | Colorful jars, bonsai, statuettes |
 | **Banquet** | North of the court | Unique Treasures: tableware, copper, curiosities |
 | **Treasury** | Up the steps, Auriel at the end, gold on the floor | Unique Treasures: arms, plates, figurines, dragons |
@@ -132,6 +132,12 @@ are missing. They are the same in every decoration theme. Until 2026-12-22 each 
 in the plugin, and nothing places them any more. `tools/supports.ps1` takes such copies out of the text of the patches, and `tools/test.ps1` reports any that is left.
 Each pedestal keeps `BSC_Shell_CollectionHall` (`021438`) as its enable parent: a save made under a theme holds it as disabled, and only that marker shows it again.
 **After adding a pedestal in the Creation Kit, synchronize the patch, then run `tools/supports.ps1`**, which gives it the marker.
+The same tool closes up two long pedestals that stand side by side, until their flat tops touch: their edges are bevelled, and the piece in the middle of the pair stood
+over the groove. The audit rule `pedestals` finds a pair that is open.
+
+The register of a collection lies on `NobleLectern01`, at the place and turn that [`Lectern.Book`](../../tools/works/Lectern.cs) gives for it: the audit rule
+`registers on their lectern` refuses any other lectern under it. A register is persistent: once it moves, it needs a marker and `BSC_Fixture`, as the one of the Lovecraft
+library, which 0.3.0 had flat on the pointed top of a lectern of Apocrypha.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
