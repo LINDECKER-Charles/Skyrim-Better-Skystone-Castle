@@ -5,7 +5,9 @@ namespace CastleScenery;
 /// Placement is judged as a new game, with everything bought and no element, then with each theme whole, a piece once: two themes may use one
 /// place, two elements of a theme may not. Then each element alone on the bare castle, with its own pieces judged again: a piece that rests on
 /// the piece of another element floats there. The bare castle is sorted once; each element only adds its pieces and hides the fixtures it
-/// replaces. Reach is judged as a new game against the bare castle, then in each theme. Contact is judged with the placement, in the same states.
+/// replaces. Then what only the player's progress shows, a book, a crystal, a contract: with everything found, then what is wrong there once more
+/// without the rest, since two such things may never show together. Reach is judged as a new game against the bare castle, then in each theme. Contact is
+/// judged with the placement, in the same states.
 /// </remarks>
 sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null, Accepted leftAsIs = null)
 {
@@ -23,6 +25,9 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
 
     /// <summary>Our pieces judged that an element shows.</summary>
     public int ThemePieces { get; private set; }
+
+    /// <summary>Our pieces judged that only the player's progress shows.</summary>
+    public int ProgressPieces { get; private set; }
 
     public IReadOnlyList<string> Problems()
     {
@@ -50,37 +55,58 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             .Where(a => a.Room.Any(p => p.IsOurs && !p.IsBox && a.Own.Contains(p.Parent))).ToList();
         asBuilt = Read(new ThemeState.AsBuilt());
         // What takes the place of a piece of the castle may hang where it hangs: the copies of the styles and of the restyles.
-        var replacing = states.Skip(2).Select(s => rooms[s]).Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position);
+        var everything = cell == Outside.World ? [] : Read(new ThemeState.Found());
+        var replacing = states.Skip(2).Select(s => rooms[s]).Concat(alone.Select(a => a.Room)).Append(everything).SelectMany(r => r).Where(p => p.IsOurs).Select(p => p.Position);
         var accepted = CheckOf(asBuilt).Accepted(replacing);
 
-        var touching = new HashSet<string>();
-        foreach (var state in states)
-        {
-            found.UnionWith(CheckOf(rooms[state]).Problems(Known, accepted, IsJudged));
-            Contacts(CheckOf(rooms[state]), touching, IsJudged);
-        }
+        var (touching, steady) = (new HashSet<string>(), new HashSet<string>());
+        foreach (var state in states) Take(Judge(CheckOf(rooms[state]), _ => true, Known, touching, steady));
         var onBare = CheckOf(bare);
         foreach (var (element, own, room) in alone)
         {
-            var check = onBare.With(room);
-            found.UnionWith(check.Problems(new HashSet<string>(), accepted, p => own.Contains(p.Parent) && IsJudged(p)));
-            Contacts(check, new HashSet<string>(), p => own.Contains(p.Parent) && IsJudged(p));
+            Take(Judge(onBare.With(room), p => own.Contains(p.Parent), [], [], []));
         }
+
+        Progress();
 
         var known = Known;
         ThemePieces = rooms.Values.Concat(alone.Select(a => a.Room)).SelectMany(r => r).Where(p => known.Contains(p.Id) && reader.IsThemePiece(p)).Select(p => p.Id).Distinct().Count();
         return found.ToList();
 
-        void Contacts(PlacementCheck check, ISet<string> known, Func<Piece, bool> judged)
+        // Judged with everything found, so that a meal may rest on its tray. What fails there has to fail with its own family alone too: two dishes of one
+        // table never show together.
+        void Progress()
         {
-            foreach (var defect in check.Contacts(known, accepted, judged, IsFixed))
-                if (leftAsIs?.For(cell, defect) is { } line) AcceptedContacts.Add($"{defect.Text} ({line.Why})");
+            var late = everything.Where(p => p.IsOurs && !p.IsBox && !Known.Contains(p.Id) && !steady.Contains(p.Id)).Select(p => p.Id).ToHashSet();
+            if (late.Count == 0) return;
+            var doubtful = Judge(onBare.With(everything), p => late.Contains(p.Id), [], [], []).SelectMany(d => d.On).Select(p => p.Id).ToHashSet();
+            foreach (var family in everything.Where(p => doubtful.Contains(p.Id)).GroupBy(reader.ShownBy))
+            {
+                var ids = family.Select(p => p.Id).ToHashSet();
+                Take(Judge(onBare.With(Read(new ThemeState.Found(family.Key))), p => ids.Contains(p.Id), [], [], []));
+            }
+            ProgressPieces = late.Count;
+            Known.UnionWith(everything.Where(p => late.Contains(p.Id) && IsJudged(p)).Select(p => p.Id));
+        }
+
+        // The pieces that are left out of the judgement may not reach over an edge either: that asks nothing of their models.
+        IReadOnlyList<Defect> Judge(PlacementCheck check, Func<Piece, bool> some, HashSet<string> known, HashSet<string> touching, HashSet<string> steady) =>
+        [
+            .. check.Defects(known, accepted, p => some(p) && IsJudged(p)),
+            .. check.Contacts(touching, accepted, p => some(p) && IsJudged(p), IsFixed),
+            .. judged == null ? [] : check.Defects(steady, accepted, p => some(p) && !IsJudged(p), onlyUnsteady: true),
+        ];
+
+        void Take(IEnumerable<Defect> defects)
+        {
+            foreach (var defect in defects)
+                if (leftAsIs?.For(cell, defect) is { } line) LeftAsIs.Add($"{defect.Text} ({line.Why})");
                 else found.Add(defect.Text);
         }
     }
 
-    /// <summary>The pieces that touch nothing and were left as they are, each with the reason.</summary>
-    public HashSet<string> AcceptedContacts { get; } = new();
+    /// <summary>What someone looked at and left as it is, each with the reason.</summary>
+    public HashSet<string> LeftAsIs { get; } = new();
 
     /// The castle and the walls of a room of ours. The walls that an element adds have to hold to these.
     bool IsFixed(Piece piece) => !piece.IsOurs || (!reader.IsThemePiece(piece) && reviews[piece.Model] is { Mount: Mount.Room });

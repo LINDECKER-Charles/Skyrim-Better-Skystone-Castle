@@ -19,11 +19,22 @@ sealed class PlacementCheck
     /// What lies on something touches it over this part of its length at least, on both sides of its middle: less, and it is balanced on a tip.
     const float Laid = 0.3f;
     const int LaidSamples = 600;
+    /// The largest piece that stands on furniture, along the floor and upwards: larger is furniture itself.
+    const float Wide = 140, Tall = 160;
+    /// What is longer than this holds, and cuts, as a floor or a wall does, whatever its mount.
+    const float Ground = 420;
+
+    /// What breaks the rules that a mount asks for, which nothing accepts, and a wall, an arch or a vault through a small piece.
+    const string Rule = "placement", ThroughRule = "through";
+
+    /// <summary>The rules of the rooms that a line of <c>accepted.json</c> may name.</summary>
+    public static readonly IReadOnlySet<string> Accepting = new HashSet<string> { ContactCheck.Rule, EdgeCheck.Rule, ThroughRule };
 
     readonly Reviews reviews;
     readonly IReadOnlyList<Piece> pieces;
     readonly Space space;
     readonly OverlapCheck overlaps;
+    readonly EdgeCheck edges;
     /// Pieces that a state made from another one hides.
     readonly IReadOnlySet<int> hidden;
     readonly Lazy<IReadOnlySet<int>> held;
@@ -35,6 +46,7 @@ sealed class PlacementCheck
     {
         (this.pieces, this.reviews, this.space, this.overlaps, this.hidden) = (pieces, reviews, space, overlaps, hidden);
         held = new(() => new Hanging(this).Held());
+        edges = new(pieces, space, overlaps, IsGround);
     }
 
     /// <summary>The same room in another state: some of its pieces hidden, others added. The triangles of this one are not sorted again.</summary>
@@ -53,12 +65,18 @@ sealed class PlacementCheck
     /// <param name="known">Pieces that were already checked. Those of this room are added to it.</param>
     /// <param name="accepted">Places where a piece may be held by nothing.</param>
     /// <param name="judged">The pieces to judge, among ours. All of them when left out.</param>
-    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null, Func<Piece, bool> judged = null)
+    public IEnumerable<string> Problems(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null, Func<Piece, bool> judged = null) =>
+        Defects(known, accepted, judged).Select(d => d.Text).ToList();
+
+    /// <summary>The same, with the rule that each one breaks and its measure, for <see cref="CastleScenery.Accepted"/>.</summary>
+    /// <param name="onlyUnsteady">Only looks for small pieces over the edge of what holds them, or with a wall through them: that needs no review.</param>
+    public IReadOnlyList<Defect> Defects(ISet<string> known = null, IReadOnlySet<Vector3> accepted = null, Func<Piece, bool> judged = null, bool onlyUnsteady = false)
     {
         var asked = Enumerable.Range(0, pieces.Count).Where(i => !hidden.Contains(i) && pieces[i].IsOurs && !pieces[i].IsBox && judged?.Invoke(pieces[i]) != false
             && known?.Add(pieces[i].Id) != false && accepted?.Contains(pieces[i].Position) != true).ToList();
+        if (onlyUnsteady) return asked.AsParallel().AsOrdered().Select(Unsteady).Where(p => p != null).ToList();
         if (asked.Any(i => reviews[pieces[i].Model] is { Mount: Mount.Hung or Mount.Span })) _ = held.Value; // Worked out once, before the pieces are judged side by side.
-        return asked.AsParallel().AsOrdered().Select(i => Problem(i) is { } problem ? $"{pieces[i]}: {problem}" : null).Where(p => p != null).ToList();
+        return asked.AsParallel().AsOrdered().Select(Problem).Where(p => p != null).ToList();
     }
 
     /// <summary>The pieces that touch nothing, among ours: see <see cref="ContactCheck"/>.</summary>
@@ -83,7 +101,24 @@ sealed class PlacementCheck
             .Where(p => p.Taken.Count > 0 && Problem(p.Index) != null).SelectMany(p => p.Taken).ToHashSet();
     }
 
-    string Problem(int index) => reviews[pieces[index].Model] switch
+    Defect Problem(int index) => Misplaced(index) is { } wrong ? Of(index, Rule, wrong, 0) : Unsteady(index);
+
+    /// <summary>A small piece that stands, or that nobody has looked at, over the edge of what holds it or with a wall through it.</summary>
+    Defect Unsteady(int index)
+    {
+        if (reviews[pieces[index].Model] is { Mount: not Mount.Stands } || !IsSmall(pieces[index])) return null;
+        if (edges.Problem(index) is { } over) return Of(index, EdgeCheck.Rule, over.ToString(), over.Out);
+        // The faces of a wall or an arch close nothing: nothing is ever inside them.
+        return overlaps.Cut(index, p => !IsGround(p)) is { } cut ? Of(index, ThroughRule, $"run through: {cut}", cut.Behind) : null;
+    }
+
+    Defect Of(int index, string rule, string text, float measure) => new(rule, $"{pieces[index]}: {text}", true, measure, measure, pieces[index]);
+
+    static bool IsSmall(Piece piece) => Solid.Bounds(piece.Body) is var (low, high) && MathF.Max(high.X - low.X, high.Y - low.Y) <= Wide && high.Z - low.Z <= Tall;
+
+    bool IsGround(Piece piece) => reviews[piece.Model] is { Mount: Mount.Room } || Solid.Bounds(piece.Body) is var (low, high) && MathF.Max(high.X - low.X, high.Y - low.Y) > Ground;
+
+    string Misplaced(int index) => reviews[pieces[index].Model] switch
     {
         null => $"nobody has looked at {pieces[index].Model} yet",
         { Mount: Mount.Free or Mount.Room } => null,
@@ -92,7 +127,7 @@ sealed class PlacementCheck
             ? overlaps.Problem(index) : "hangs in the air: nothing of its own holds it, and it does not lie on what is below it",
         { Mount: Mount.Span } => held.Value.Contains(index) || Lies(index, pieces[index])
             ? overlaps.Problem(index) : "hangs in the air: no wall holds it, nor a piece of its own that a wall holds",
-        { Mount: Mount.Worn } worn => Lean(pieces[index], worn) ?? overlaps.Cut(index, p => reviews[p.Model] is { Mount: Mount.Worn }),
+        { Mount: Mount.Worn } worn => Lean(pieces[index], worn) ?? (overlaps.Cut(index, p => reviews[p.Model] is { Mount: Mount.Worn }) is { } cut ? $"cut: {cut}" : null),
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 

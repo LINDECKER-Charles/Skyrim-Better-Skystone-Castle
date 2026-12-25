@@ -61,20 +61,27 @@ sealed class OverlapCheck
         return Vector3.Clamp(point, low, high) == point && IsInside(point, pieces[other]);
     }
 
+    /// <param name="Behind">Share of the piece that is behind the faces of the other.</param>
+    public sealed record Cutting(float Behind, Piece By)
+    {
+        public override string ToString() => $"{Behind:0%} of it is behind {By}";
+    }
+
     /// <summary>Tells what cuts through a piece: seen from its middle, a good part of it is behind the faces of another one. That also finds the walls and
     /// ribs, whose faces close nothing. Null when it is whole.</summary>
     /// <param name="isFellow">Pieces that may lie in it.</param>
-    public string Cut(int index, Func<Piece, bool> isFellow)
+    public Cutting Cut(int index, Func<Piece, bool> isFellow)
     {
         var (low, high) = bounds[index];
-        var middle = (low + high) / 2;
+        // A little aside: a sheet that goes right through the middle would be met at no distance.
+        var middle = (low + high) / 2 + new Vector3(.13f, .17f, .11f);
         var points = Solid.Points(pieces[index].Body).ToList();
         var some = Enumerable.Range(0, Math.Min(Samples, points.Count)).Select(i => points[i * points.Count / Math.Min(Samples, points.Count)] - middle).Where(p => p.Length() > Skin).ToList();
         for (int other = 0; other < pieces.Count; other++)
         {
             if (other == index || hidden.Contains(other) || !Touch(bounds[index], bounds[other]) || !isSolid(pieces[other]) || isFellow(pieces[other])) continue;
             int behind = some.Count(p => Shape(pieces[other]).Cast(middle, Vector3.Normalize(p)).Distance < p.Length() - Skin);
-            if (behind > Allowed * some.Count) return $"cut: {(float)behind / some.Count:0%} of it is behind {pieces[other]}";
+            if (behind > Allowed * some.Count) return new((float)behind / some.Count, pieces[other]);
         }
         return null;
     }

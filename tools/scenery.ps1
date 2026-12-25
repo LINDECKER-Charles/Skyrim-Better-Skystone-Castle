@@ -17,7 +17,7 @@
 
 .PARAMETER ThemesOnly
     Judges only the pieces that an element of the decoration themes shows: its own, and those of the layers it carries. The others are
-    read, as what holds them, but not judged; nor are the doors sealed. For a room whose own models do not all have a line yet.
+    read, as what holds them, and only judged for reaching over an edge or having a wall through them; nor are the doors sealed. For a room whose own models do not all have a line yet.
 
 .PARAMETER Dump
     Folder where to write, instead of checking, what -State shows in each cell: one JSON file per cell, for the renders.
@@ -28,7 +28,7 @@
 
 .PARAMETER State
     The state of the decoration themes that -Dump writes or -View draws: NewGame, Bare, AsBuilt, Theme1..Theme3, Alone:<n>:<Element> or
-    Owned:<n>:<Element1>,<Element2>... With @1, @2 or @3 behind it, at that level of detail: Theme1@3.
+    Owned:<n>:<Element1>,<Element2>..., Found or Found:<FormID>:<plugin> (what the player finds). With @1, @2 or @3 behind it, at that level of detail: Theme1@3.
     -Defects also takes Levels: every state that -Levels judges.
 
 .PARAMETER Levels

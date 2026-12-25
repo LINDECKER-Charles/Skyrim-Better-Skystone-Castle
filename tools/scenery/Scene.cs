@@ -85,11 +85,45 @@ sealed class SceneReader
         themeParents = Parents(ElementMarkers.Keys.Concat(Carried));
         followers = new(() => main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.EnableParent != null)
             .ToLookup(r => r.EnableParent.Reference.FormKey));
+        progress = new(ReadProgress);
     }
 
     readonly Lazy<ILookup<FormKey, IPlacedObjectGetter>> followers;
 
     readonly IReadOnlySet<string> themeParents;
+
+    readonly Lazy<IReadOnlySet<FormKey>> progress;
+
+    /// Script property that names what a sorting show throws from one chest to another.
+    const string Flying = "Goods";
+
+    /// <summary>The references of our plugins that start hidden and that the player's progress shows: a book to find, a crystal to light, the contract of
+    /// someone to hire, or the marker that such things follow. A script or a form list names each of them: what nothing names was given up in some version,
+    /// and stays hidden. What the themes and the levels of detail decide is not among them, nor what flies through the room, the goods of a sorting show.</summary>
+    public IReadOnlySet<FormKey> Progress => progress.Value;
+
+    IReadOnlySet<FormKey> ReadProgress()
+    {
+        var ours = mods.Where(m => m.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal)).ToList();
+        var adapters = ours.SelectMany(m => m.EnumerateMajorRecords()).OfType<IHaveVirtualMachineAdapterGetter>().Select(r => r.VirtualMachineAdapter).Where(a => a != null).ToList();
+        var named = adapters.SelectMany(a => a.EnumerateFormLinks()).Select(l => l.FormKey).Concat(ours.SelectMany(m => m.FormLists).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
+        named.ExceptWith(adapters.SelectMany(a => a.Scripts).SelectMany(s => s.Properties).OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == Flying)
+            .SelectMany(p => p.Objects).Select(o => o.Object.FormKey));
+        var decided = Themes.Of(new ThemeState.Bare());
+        return ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => (r.MajorRecordFlagsRaw & StartsDisabled) != 0 && IsOurs(r))
+            .Select(r => r.FormKey).Where(k => named.Contains(k) && !decided.ContainsKey(k)).ToHashSet();
+    }
+
+    /// <summary>What of <see cref="Progress"/> shows a piece: the piece itself, or the marker that it follows in the end. Null when nothing does.</summary>
+    public FormKey? ShownBy(Piece piece)
+    {
+        for (var key = FormKey.Factory(piece.Id); ; )
+        {
+            if (Progress.Contains(key)) return key;
+            if (!links.TryResolve<IPlacedObjectGetter>(key, out var reference) || reference.EnableParent is not { } parent) return null;
+            key = parent.Reference.FormKey;
+        }
+    }
 
     /// <summary>The decoration themes of the main plugin; none in a plugin made before them.</summary>
     public ThemeStates Themes { get; }
@@ -156,6 +190,7 @@ sealed class SceneReader
         {
             if (themes.TryGetValue(reference.FormKey, out bool on)) return on;
             if (shown?.Contains(reference.FormKey) == true) return true;
+            if (state is ThemeState.Found found && Progress.Contains(reference.FormKey)) return found.Only == null || found.Only == reference.FormKey;
             if (hidden?.Contains(reference.FormKey) == true || (reference.MajorRecordFlagsRaw & StartsDisabled) != 0) return false;
             if (reference.EnableParent is not { } parent || !links.TryResolve<IPlacedObjectGetter>(parent.Reference.FormKey, out var leader)) return true;
             return IsShown(leader) != parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
