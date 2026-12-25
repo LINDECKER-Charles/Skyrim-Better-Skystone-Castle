@@ -298,6 +298,7 @@ sealed class StudyShelves : Papyrus.IHost
         foreach (var copy in shelf.Standing) copy.Blocked = true;
         yield return 2;
         shelf.Trigger.State = "IgnoreBooks";
+        yield return 10; // no menu opens faster than this, and no hand moves a book before it has
         foreach (var (item, count) in given)
         {
             int most = Math.Min(count, Player.Count(item));

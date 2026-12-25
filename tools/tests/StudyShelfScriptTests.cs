@@ -309,6 +309,49 @@ public class StudyShelfScriptTests
         }
     }
 
+    /// <summary>What stands on a slot may be another book than the one written down there. He puts that very title back while the shelf empties: it stays.</summary>
+    [Theory, MemberData(nameof(Seeds))]
+    public void A_book_that_he_puts_back_under_its_old_copy_stays(int seed, bool patched)
+    {
+        var random = new Random(seed);
+        var game = new StudyShelves(seed, patched, shelves: 1, hands: 1);
+        var shelf = game.Shelves[0];
+        for (int slot = 0; slot < 11; slot++)
+        {
+            shelf.Inside.Add(game.Known[slot], 1);
+            shelf.Write(slot, game.Known[slot]);
+            game.Stand(shelf, slot, game.Known[(slot + 1) % 11]);
+        }
+        shelf.Amount = 11;
+        var his = game.Known[random.Next(11)];
+        game.Player.Add(his, 1);
+        var all = game.Total();
+        game.Begin(Empty);
+        game.Until(game.Now + random.Next(20, 60));
+        game.Use(shelf, new() { [his] = 1 }, 0);
+        game.Settle();
+        Same(all, game.Total());
+        Assert.Empty(game.Problems());
+    }
+
+    /// <summary>He opens the shelf while its books are being placed, and takes one: those that stood then are given back to him, whichever was taken.</summary>
+    [Theory, MemberData(nameof(ManySeeds))]
+    public void A_shelf_that_he_opens_half_filled_gives_its_books(int seed, bool patched)
+    {
+        var random = new Random(seed);
+        var game = new StudyShelves(seed, patched, shelves: 1, hands: 1);
+        foreach (var item in game.Known.Take(30)) game.Spare.Add(item, 1);
+        var his = game.Known[30];
+        game.Player.Add(his, 1);
+        var all = game.Total();
+        int standing = random.Next(1, 11);
+        game.Begin(Fill);
+        while (game.IsBusy && game.Shelves[0].Standing.Count() < standing) game.Until(game.Now + 1);
+        game.Use(game.Shelves[0], seed % 2 == 0 ? [] : new() { [his] = 1 }, 1);
+        game.Settle();
+        IsWhole(game, all);
+    }
+
     /// <summary>The library as it is: 80 shelves, 880 places. The menu does not wait, and the player sees the first book within a second.</summary>
     [Theory]
     [InlineData(100, false), InlineData(400, false), InlineData(880, false)]
