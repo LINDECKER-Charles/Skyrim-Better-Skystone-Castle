@@ -283,6 +283,25 @@ public class HoldingTests
     [Fact]
     public void A_floor_that_goes_elsewhere() => Finds("of its former floor", () => floor.Data.Vertices.SetTo(Floor(MiniCastle.Here + new P3Float(0, 0, -600)).Data.Vertices));
 
+    /// <summary>tools/works.ps1 audits its draft before the navigation meshes are written: no floor is there yet, and nothing else may slip through.</summary>
+    [Fact]
+    public void A_draft_without_its_floors()
+    {
+        Assert.Empty(Draft(() => castle.Hall.NavigationMeshes.Clear(), out string notes));
+        Assert.Contains("wait for the navigation meshes", notes);
+        Assert.Contains(Draft(() => castle.Hall.EncounterZone.Clear(), out _), p => p.Contains("resets"));
+
+        IReadOnlyList<string> Draft(System.Action change, out string notes)
+        {
+            var before = HoldingsReader.Read(castle.Set());
+            change();
+            var report = new Report();
+            HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, []), report, draft: true);
+            notes = string.Join("\n", report.Notes);
+            return report.Problems;
+        }
+    }
+
     [Fact]
     public void A_plugin_that_is_gone()
     {

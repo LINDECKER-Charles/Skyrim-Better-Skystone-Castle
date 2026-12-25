@@ -51,7 +51,7 @@ static class Audit
         Check("room markers", ZoneChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
-        if (published != null) Check("things of the player since the published versions", (p, r) => HoldingChecks.Run(p, published, r));
+        if (published != null) Check("things of the player since the published versions", (p, r) => HoldingChecks.Run(p, published, r, draft));
         Check("counters", CounterChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);

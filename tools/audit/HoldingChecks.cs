@@ -23,7 +23,8 @@ static class HoldingChecks
     /// Units: what BSC_Fixture and the chests let pass.
     const float Near = 1;
 
-    public static void Run(PluginSet plugins, Published published, Report report)
+    /// <param name="draft">The works were just written, and tools/navmesh.ps1 lays the floors after this: whether he still gets to a place is only judged once they are there.</param>
+    public static void Run(PluginSet plugins, Published published, Report report, bool draft = false)
     {
         if (published.Versions.Count == 0) return;
         var now = HoldingsReader.Read(plugins, out var reach);
@@ -31,6 +32,7 @@ static class HoldingChecks
         // A save may hold what the castle's own containers and stands had before this mod touched them.
         var castle = HoldingsReader.OfCastle(plugins);
         var told = new HashSet<string>();
+        int unjudged = 0;
         foreach (var (version, before) in published.Versions)
         {
             var ours = before.Holders.Keys.Select(PluginOf).ToHashSet();
@@ -49,6 +51,11 @@ static class HoldingChecks
             void Tell(string what, string text, string rule = null)
             {
                 if (rule != null && excuses.Covers(rule, what, before)) return;
+                if (draft && (rule is OutOfReach or Floor))
+                {
+                    unjudged++;
+                    return;
+                }
                 if (told.Add(text)) report.Problem($"since {version}: {text}");
             }
 
@@ -123,6 +130,7 @@ static class HoldingChecks
             }
         }
         excuses.CheckUsed();
+        if (unjudged > 0) report.Note($"{unjudged} place(s) and floor(s) wait for the navigation meshes: whether he still gets there is judged after tools/navmesh.ps1");
         report.Note($"{published.Versions.Count} published version(s) compared: {published.Versions.Values.Last().Holders.Count} holders, {published.Exceptions.Count} exception(s); "
             + $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: nothing here tells whether he still reaches those");
 
