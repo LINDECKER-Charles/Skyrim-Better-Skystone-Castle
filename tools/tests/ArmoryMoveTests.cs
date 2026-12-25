@@ -131,6 +131,38 @@ public class ArmoryMoveAuditTests
 /// <summary>The move itself, played on the text of the real script: whatever the earlier room held is in the chest or in a holder that stays, once.</summary>
 public class ArmoryMoveTests
 {
+    sealed class Cut : Exception;
+
+    /// <summary>It dies at each of its calls in turn: every thing is still where it was, or in the chest.</summary>
+    [Fact]
+    public void Stopped_at_any_call_it_destroys_nothing()
+    {
+        var whole = Furnished();
+        whole.Move.Call("OnCellAttach");
+        var everything = Held(whole);
+        Assert.Equal(6, everything.Count);
+        for (int call = 1; call <= whole.Calls; call++)
+        {
+            var game = Furnished();
+            game.CutAt = call;
+            Assert.Throws<Cut>(() => game.Move.Call("OnCellAttach"));
+            Assert.Equal(everything, Held(game));
+        }
+
+        static Game Furnished()
+        {
+            var game = new Game();
+            game.OldShelf.Items.AddRange(["gold", "potion"]);
+            game.OldBody.Items.Add("cuirass");
+            game.OldBody.Script["ArmorSlot01"] = "cuirass";
+            game.NewRack.Script["PlayersDroppedWeapon"] = game.Drop(41, "axe");
+            game.Drop(27, "book");
+            return game;
+        }
+
+        static List<string> Held(Game game) => new[] { game.Chest, game.OldShelf, game.OldBody, game.NewShelf, game.NewBody }.Concat(game.Loose).SelectMany(t => t.Items).Order(StringComparer.Ordinal).ToList();
+    }
+
     [Fact]
     public void Everything_left_in_the_earlier_room_reaches_the_chest()
     {
@@ -278,6 +310,9 @@ public class ArmoryMoveTests
         public bool Attached { get; set; } = true;
         /// <summary>How many pieces are picked up before the player is gone; none: he stays.</summary>
         public int LeavesAfter { get; init; }
+        public int Calls { get; private set; }
+        /// <summary>The script dies at that call; none: it goes on.</summary>
+        public int CutAt { get; set; }
 
         /// <summary>A reference made by the game has a number of its own, that starts with FF.</summary>
         public Thing Drop(int type, string item)
@@ -299,6 +334,7 @@ public class ArmoryMoveTests
 
         public object Call(object target, string function, object[] arguments)
         {
+            if (++Calls == CutAt) throw new Cut();
             if (target is Papyrus.Instance scripted && new[] { OldBody, NewBody, NewRack }.FirstOrDefault(t => t.Script == scripted) is { } owner) target = owner;
             switch (target, function)
             {

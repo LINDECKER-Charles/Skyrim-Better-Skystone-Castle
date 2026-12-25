@@ -70,7 +70,8 @@ static class HoldingChecks
                     if (!(was.Holds ?? []).SequenceEqual(holder.Holds ?? [])) Tell(key, $"{name}: its base holds something else than before ({string.Join(", ", was.Holds ?? [])}): a save only keeps the difference");
                     if (holder.Hidden && !was.Hidden) Tell(key, $"{name} starts out of sight: what the player put in it stays there", Hidden);
                     if (holder.Follows != was.Follows) Tell(key, $"{name} followed {was.Follows ?? "nothing"} and follows {holder.Follows ?? "nothing"}: a save knows the state of the first one only", Follows);
-                    if (was.Within == true && holder.Within != true && !holder.Hidden) Tell(key, $"{name} is out of reach at {Text(holder.At)}: nobody walks near it any more", OutOfReach);
+                    // Without a mesh before, only one that now leaves it aside says something.
+                    if ((was.Within == true && holder.Within != true || was.Within == null && holder.Within == false) && !holder.Hidden) Tell(key, $"{name} is out of reach at {Text(holder.At)}: nobody walks near it any more", OutOfReach);
                     if (was.Stays && Apart(was.At, holder.At) > Near && !ComesBack(key, holder)) Tell(key, $"{name} moved from {Text(was.At)} to {Text(holder.At)}, and nothing brings the one of a save there", Moved);
                 }
             }
@@ -123,7 +124,7 @@ static class HoldingChecks
         }
         excuses.CheckUsed();
         report.Note($"{published.Versions.Count} published version(s) compared: {published.Versions.Values.Last().Holders.Count} holders, {published.Exceptions.Count} exception(s); "
-            + $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: tools/scenery.ps1 judges those");
+            + $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: nothing here tells whether he still reaches those");
 
         bool ComesBack(string key, Holdings.Holder holder)
         {

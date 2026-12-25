@@ -234,6 +234,14 @@ public class HoldingTests
         Assert.Empty(Since(() => castle.SortChest.VirtualMachineAdapter.Scripts[0].Properties.Remove(former)));
     }
 
+    /// <summary>No mesh said anything of it; the one of the room made anew leaves it aside.</summary>
+    [Fact]
+    public void A_shelf_that_a_new_floor_leaves_aside()
+    {
+        castle.Hall.NavigationMeshes.Clear();
+        Finds("is out of reach", () => castle.Hall.NavigationMeshes.Add(Floor(MiniCastle.Here + new P3Float(2000, 0, 0))));
+    }
+
     /// <summary>Another storey, that the mesh leaves out: nothing says that he reaches it.</summary>
     [Fact]
     public void A_shelf_on_a_storey_without_a_mesh() => Finds("is out of reach", () => shelf.Placement.Position += new P3Float(0, 0, -360));
