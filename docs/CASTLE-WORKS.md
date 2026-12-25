@@ -15,7 +15,7 @@ Not tested in game yet.
 | Section | Price | What it is for | Boards stand |
 |---|---|---|---|
 | Company Hall | 4,000 | Hire people, invite guests, keep the accounts | Middle door of the east wall of the throne room |
-| Dining Hall | 15,000 | Order meals, take a bath, study in the library | South door of the throne room |
+| Dining Hall | 15,000 | Order meals, take a bath, study in the library, [fill its shelves](BOOKS.md#the-shelves-beside-the-dining-hall) with spare books | South door of the throne room |
 | West Guest Rooms, East Guest Rooms | 4,000 each | Five guests each, who pay rent, eat, drink and leave gifts | Both sides of the baths of the Dining Hall |
 | Private Chambers | 12,000 | Beds and storage for the player and the children | North-east and south-east doors of the throne room, garden door on the garden side |
 | Underkeep | 10,000 | Send adventurers on expeditions, six beds | Trapdoor of the throne room |
