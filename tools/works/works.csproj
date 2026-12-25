@@ -13,6 +13,9 @@
     <!-- One file per decoration theme, read together by Themes.ReadAll. -->
     <EmbeddedResource Include="layouts\themes\*.json" LogicalName="themes/%(Filename)%(Extension)" />
     <EmbeddedResource Include="layouts\deeparmory\*.json" LogicalName="deeparmory/%(Filename)%(Extension)" />
+    <!-- One of each per collection patch: what its mod holds (Collectibles), then where each piece stands (CollectionLayout). -->
+    <EmbeddedResource Include="layouts\collectibles\*.json" LogicalName="collectibles/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="layouts\collections\*.json" LogicalName="collections/%(Filename)%(Extension)" />
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <!-- Reads the models, to pile them on the stands of the showroom. Not for the audit, which has the theme states on its own. -->
     <ProjectReference Include="..\scenery\scenery.csproj" PrivateAssets="all" />

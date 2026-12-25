@@ -35,9 +35,9 @@ Int Property Purchased Auto Hidden
 Int[] Bought
 Int BoughtAt
 
-; False while they have not been looked for since the game was loaded.
+; False while they have not been looked for since the game was loaded. The list of a save made with an older version may be shorter: it is not known either.
 Bool Function KnowsPatches()
-	Return PatchesSession == Session && Patches
+	Return PatchesSession == Session && Patches && Patches.Length == BSC_Tally.Ranks()
 EndFunction
 
 ; Nothing in any place until KnowsPatches: a list, never None. The compiler turns a None written where a list goes into a cast that the game refuses.
@@ -45,7 +45,7 @@ Form[] Function KnownPatches()
 	If KnowsPatches()
 		Return Patches
 	EndIf
-	Return new Form[7]
+	Return new Form[10]
 EndFunction
 
 Function KeepPatches(Form[] akPatches)
