@@ -125,6 +125,65 @@ ONLY for the ESL version of the plugin ("Golden Egg Treasure Hunt SSE - ESL"). W
                 </dependencyType>
               </typeDescriptor>
             </plugin>
+            <plugin name="BadGremlins Collection">
+              <description>78 pieces on display: jars, trophy heads, fish, fairies in their lanterns and the Fairy Map.
+
+For BGCollectables.esp, the file that merges the four parts of the mod. The four separate plugins are not supported.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-BadGremlins.esp" destination="BetterSkystoneCastle-BadGremlins.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="BGCollectables.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Immersive Stolen Goods">
+              <description>33 treasures on display.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-StolenGoods.esp" destination="BetterSkystoneCastle-StolenGoods.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="ImmersiveStolenGoods.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="100 Demon Skulls">
+              <description>100 skulls on display.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-DemonSkulls.esp" destination="BetterSkystoneCastle-DemonSkulls.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="DW_Skulls.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
             <plugin name="Skyshards (ESL version only)">
               <description>The 108 Skyshards on the war map of the Great Library, and journeys to the ones you found.
 
