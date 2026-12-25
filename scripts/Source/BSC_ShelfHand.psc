@@ -116,7 +116,7 @@ EndFunction
 Function LetGo()
 	PlaceBooks()
 	Int Tries = 5
-	While Tries > 0 && IsBlocked() ; he may open it again while we look
+	While Tries > 0 && (IsBlocked() || PlaceBooks()) ; he may open it again while we look, and nothing is blocked where nothing stood: what he put there tells it then
 		Utility.Wait(1.0) ; that script sets the triggers once more, a quarter of a second after he closes the shelf
 		Shelf.UnBlockActivate()
 		Mend(True)
@@ -124,6 +124,9 @@ Function LetGo()
 		Steps += 1
 		Tries -= 1
 	EndWhile
+	If Touched
+		Shelf.CurrentBookAmount = CountBooks() ; its script loses count of what comes and goes at once
+	EndIf
 	Shelf.GoToState("")
 EndFunction
 
