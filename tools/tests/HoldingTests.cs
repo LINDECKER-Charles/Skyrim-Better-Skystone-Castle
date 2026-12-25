@@ -58,12 +58,14 @@ public class HoldingTests
     static readonly FormKey Rock = FormKey.Factory("000804:Skyrim.esm");
 
     /// <summary>What the audit says of the castle as <paramref name="change"/> leaves it, over the one it was before.</summary>
-    IReadOnlyList<string> Since(System.Action change, params Published.Exception[] exceptions)
+    IReadOnlyList<string> Since(System.Action change, params Published.Exception[] exceptions) => Since(change, false, exceptions);
+
+    IReadOnlyList<string> Since(System.Action change, bool draft, Published.Exception[] exceptions)
     {
         var before = HoldingsReader.Read(castle.Set());
         change();
         var report = new Report();
-        HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, exceptions), report);
+        HoldingChecks.Run(castle.Set(), new(new Dictionary<string, Holdings> { ["1.0"] = before }, exceptions), report, draft);
         return report.Problems;
     }
 
@@ -245,6 +247,17 @@ public class HoldingTests
     /// <summary>Another storey, that the mesh leaves out: nothing says that he reaches it.</summary>
     [Fact]
     public void A_shelf_on_a_storey_without_a_mesh() => Finds("is out of reach", () => shelf.Placement.Position += new P3Float(0, 0, -360));
+
+    /// <summary>The works write their draft before its meshes: they judge what it holds, and leave the ways to the audit that comes after the meshes.</summary>
+    [Fact]
+    public void A_draft_is_not_asked_who_walks_where()
+    {
+        Assert.Empty(Since(castle.Hall.NavigationMeshes.Clear, true, []));
+        castle.Hall.NavigationMeshes.Add(floor);
+        Assert.Contains(Since(castle.Hall.NavigationMeshes.Clear), p => p.Contains("is out of reach"));
+        castle.Hall.NavigationMeshes.Add(floor);
+        Assert.Contains(Since(() => castle.Hall.Persistent.Remove(shelf), true, []), p => p.Contains("is gone, with what the player put in it"));
+    }
 
     [Fact]
     public void An_array_that_grows() => Finds("RuleBins changed from 2 records to 3 records", () =>

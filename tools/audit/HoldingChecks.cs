@@ -23,7 +23,8 @@ static class HoldingChecks
     /// Units: what BSC_Fixture and the chests let pass.
     const float Near = 1;
 
-    public static void Run(PluginSet plugins, Published published, Report report)
+    /// <param name="draft">The navigation meshes are written after these plugins: who walks where is not looked at.</param>
+    public static void Run(PluginSet plugins, Published published, Report report, bool draft = false)
     {
         if (published.Versions.Count == 0) return;
         var now = HoldingsReader.Read(plugins, out var reach);
@@ -71,7 +72,7 @@ static class HoldingChecks
                     if (holder.Hidden && !was.Hidden) Tell(key, $"{name} starts out of sight: what the player put in it stays there", Hidden);
                     if (holder.Follows != was.Follows) Tell(key, $"{name} followed {was.Follows ?? "nothing"} and follows {holder.Follows ?? "nothing"}: a save knows the state of the first one only", Follows);
                     // Without a mesh before, only one that now leaves it aside says something.
-                    if ((was.Within == true && holder.Within != true || was.Within == null && holder.Within == false) && !holder.Hidden) Tell(key, $"{name} is out of reach at {Text(holder.At)}: nobody walks near it any more", OutOfReach);
+                    if (!draft && (was.Within == true && holder.Within != true || was.Within == null && holder.Within == false) && !holder.Hidden) Tell(key, $"{name} is out of reach at {Text(holder.At)}: nobody walks near it any more", OutOfReach);
                     if (was.Stays && Apart(was.At, holder.At) > Near && !ComesBack(key, holder)) Tell(key, $"{name} moved from {Text(was.At)} to {Text(holder.At)}, and nothing brings the one of a save there", Moved);
                 }
             }
@@ -116,15 +117,17 @@ static class HoldingChecks
                     }
                     if (room.Resets && !was.Resets) Tell(cell, $"{was.Name} resets: the game would take away what the player laid there");
                     if (room.Ways == 0 && was.Ways > 0) Tell(cell, $"no door leads to {was.Name} any more");
+                    if (draft) continue;
                     var key = FormKey.Factory(cell);
                     var lost = was.Floor.Chunk(3).Where(p => reach(key, new Vector3(p[0] * HoldingsReader.Square, p[1] * HoldingsReader.Square, p[2])) != true).ToList();
                     if (lost.Count > 0) Tell(cell, $"{was.Name}: what the player laid down is out of reach on {lost.Count} of {was.Floor.Length / 3} squares of its former floor, as at {Text([lost[0][0] * HoldingsReader.Square, lost[0][1] * HoldingsReader.Square, lost[0][2]])}", Floor);
                 }
             }
         }
-        excuses.CheckUsed();
+        excuses.CheckUsed(draft ? [OutOfReach, Floor] : []);
         report.Note($"{published.Versions.Count} published version(s) compared: {published.Versions.Values.Last().Holders.Count} holders, {published.Exceptions.Count} exception(s); "
-            + $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: nothing here tells whether he still reaches those");
+            + (draft ? "a draft without its navigation meshes: who walks where is only judged once they are written"
+                : $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: nothing here tells whether he still reaches those"));
 
         bool ComesBack(string key, Holdings.Holder holder)
         {
@@ -196,9 +199,10 @@ static class HoldingChecks
             return false;
         }
 
-        public void CheckUsed()
+        /// <param name="aside">The rules that were not looked at.</param>
+        public void CheckUsed(string[] aside)
         {
-            foreach (var (excuse, _) in valid.Where(v => !used.Contains(v.Excuse))) report.Problem($"exception \"{excuse.Rule}\" of {excuse.Script}: it excuses nothing");
+            foreach (var (excuse, _) in valid.Where(v => !used.Contains(v.Excuse) && !aside.Contains(v.Excuse.Rule))) report.Problem($"exception \"{excuse.Rule}\" of {excuse.Script}: it excuses nothing");
         }
     }
 }
