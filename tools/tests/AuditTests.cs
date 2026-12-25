@@ -3,6 +3,7 @@ using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
@@ -1200,6 +1201,51 @@ public class AuditTests
         castle.Builder.Fix(castle.Hall, castle.Page, "box:page:spot");
         castle.Page.LinkedReferences.Clear();
         Finds("BSC_Fixture without a linked reference");
+    }
+
+    // ---- Counters
+
+    [Fact]
+    public void A_contract_on_its_counter_beside_the_register()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(20, 0, 60));
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("counter") || p.Contains("lies on the register"));
+    }
+
+    /// <summary>Version 0.3.0: half of each contract hung over the edge.</summary>
+    [Fact]
+    public void A_contract_over_the_edge_of_its_counter()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(20, -25, 60));
+        Finds("does not lie wholly on a counter");
+    }
+
+    [Fact]
+    public void A_register_over_the_edge_of_its_counter()
+    {
+        SetCounter(register: new(-30, -20, 63), contract: new(20, 0, 60));
+        Finds("does not lie wholly on a counter");
+    }
+
+    [Fact]
+    public void A_contract_on_the_register()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(5, 0, 60));
+        Finds("the contract of a merchant, lies on the register");
+    }
+
+    /// A counter 160 long, 60 deep and 60 high, in the hall.
+    void SetCounter(P3Float register, P3Float contract)
+    {
+        var plugin = castle.Builder;
+        var here = new P3Float(5000, 5000, 0);
+        FormKey Thing(string name, ObjectBounds bounds) => plugin.Activator("counter:" + name, "BSC_Test" + name, name, "Use", @"Clutter\Books\Book01.nif", bounds);
+        var merchant = plugin.PlaceHidden(castle.Hall, here, "ref:MerchantTest", "BSC_MerchantTestRef");
+        merchant.VirtualMachineAdapter = Scripts.Attach("BSC_Merchant");
+        plugin.Place(castle.Hall, "counter", Thing("Counter", PluginBuilder.Bounds(-80, -30, 0, 80, 30, 60)), here, default);
+        plugin.Place(castle.Hall, "counter:register", Thing("Register", PluginBuilder.Bounds(-31, -20, -3, 31, 20, 3)), here + register, default).VirtualMachineAdapter = Scripts.Attach("BSC_StewardRegister");
+        plugin.Place(castle.Hall, "counter:contract", Thing("Contract", PluginBuilder.Bounds(-9, -14, 0, 9, 14, 4)), here + contract, default).VirtualMachineAdapter =
+            Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", merchant.FormKey));
     }
 
     // ---- Vendors

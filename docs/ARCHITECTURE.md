@@ -246,7 +246,7 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
   counts them hour by hour, a double bed for two). A new sleeper goes where a reserved bed is free, or comes with a new bed.
 - No check covers the spot where the war council makes the adventurers arrive: the scenery check leaves markers out, and the audit only knows the
   bounds of a record, an axis-aligned box that the floors, walls and rugs of every room also fill. The spot was drawn by hand on the navigation mesh, and
-  a check of its own, which would have to tell those apart as `tools/works/FreeSpace` does, is left for later.
+  a check of its own, which would have to tell those apart, is left for later.
 - Service at the tables: a quest of its own (priority 35, over the household), because its aliases carry scripts. `BSC_Works` finds it by a FormID chosen in
   the code, from `0F0000` up, a range that `tools/works` keeps for the records that scripts look up. The waitresses block their activation, as some
   people of the base game do: talking to them opens a menu, and ordering goes through the order book, so the kitchen keeps one set of rules.
