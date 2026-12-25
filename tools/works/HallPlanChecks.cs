@@ -16,6 +16,9 @@ static class HallPlanChecks
     /// <summary>How far from the entrance marker the script of the gallery looks for the player: <c>BSC_GalleryEntrance.Reach</c>.</summary>
     public const float Reach = 8000;
 
+    /// <summary>Between two pieces on one support.</summary>
+    const float Apart = 8;
+
     /// <summary>What two outlines may share before it counts: the figures of the plan are rounded.</summary>
     const float Rounding = 1;
 
@@ -89,10 +92,10 @@ static class HallPlanChecks
         var supports = room.Supports ?? [];
         int places = room.CentrePieces + supports.Sum(s => s.Count * s.Holds);
         if (places < room.Pieces) yield return $"{room.Key}: {room.Pieces} pieces for {places} places";
-        foreach (var support in supports.Where(s => s.Widest * s.Enlarge > s.Length / s.Holds)) yield return $"{room.Key}: {support.Holds} pieces do not fit on one support";
-        // Two supports against each side, beside the columns, but for the side of the doorway.
+        foreach (var support in supports.Where(s => s.Widest * s.Enlarge + Apart > s.Length / s.Holds || s.Deepest * s.Enlarge > s.Depth)) yield return $"{room.Key}: {support.Holds} pieces do not fit on one support";
+        // Two supports against each side, beside the columns, but for the side of the doorway. A row in front has room for one: the sides get shorter towards the middle.
         int sides = room.Outline.Length * (room.Levels?.Heights.Length ?? 1) - 1;
-        if (supports.Sum(s => s.Count) > sides * 2) yield return $"{room.Key}: more supports than its walls take";
+        if (supports.Where((s, row) => s.Count > sides * (row == 0 ? 2 : 1)).Any()) yield return $"{room.Key}: more supports than its walls take";
     }
 
     static IEnumerable<string> Walk(HallPlan.Room room)

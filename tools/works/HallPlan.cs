@@ -58,9 +58,10 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <summary>What carries the pieces along the walls.</summary>
     /// <param name="Length">Along the wall, at the scale it is placed.</param>
     /// <param name="Holds">Pieces on each.</param>
-    /// <param name="Widest">The widest piece as its mod made it, enlarged <paramref name="Enlarge"/> times. None: not measured yet.</param>
-    /// <param name="Top">Height of its top over the floor.</param>
-    public sealed record Support(string Base, float Length, int Count, int Holds, float Top, float? Widest = null, float Enlarge = 1);
+    /// <param name="Top">Height of its top over the floor. A lower one stands in front of a higher one.</param>
+    /// <param name="Widest">The long side of the largest piece, seen from above, as its mod made it: it lies along the support, enlarged <paramref name="Enlarge"/> times.</param>
+    /// <param name="Deepest">The largest short side of a piece.</param>
+    public sealed record Support(string Base, float Length, float Depth, int Count, int Holds, float Top, float Widest, float Deepest, float Enlarge = 1);
 
     /// <param name="Heights">Of each floor over the one of the room. All but the first are rings around the well.</param>
     public sealed record Levels(float[] Heights, float Slab, float[][] Well);
@@ -73,7 +74,8 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Turn">From the first room to the second: degrees, clockwise from north.</param>
     /// <param name="Depth">Between the inner faces.</param>
     /// <param name="Pieces">The arches of <c>gallery.json</c> that make it. What a new doorway needs is not written yet.</param>
-    public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null);
+    /// <param name="Wall">The panel of <c>gallery.json</c> that a new doorway goes through. It becomes the one that closes it, and keeps its FormID.</param>
+    public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null, string Wall = null);
 
     public static HallPlan Read() => Layout.Read<HallPlan>("hallrooms");
 
@@ -126,7 +128,17 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
         var (side, panel) = SideOf(doorway, this[room]) ?? throw new InvalidOperationException($"{doorway.Key}: no side of {room} faces it");
         var (x, y) = this[room].Inside.Outward(side);
         float half = PanelThickness / 2 * panel.Scale;
-        return new($"hall:wall:{doorway.Key}:{room}", Panel, [panel.X + x * half, panel.Y + y * half, this[room].Floor + PanelFoot * panel.Scale], [0, 0, TurnOf(x, y)], panel.Scale);
+        return new(doorway.Wall != null && doorway.Rooms[0] == room ? doorway.Wall : $"hall:wall:{doorway.Key}:{room}", Panel, [panel.X + x * half, panel.Y + y * half, this[room].Floor + PanelFoot * panel.Scale], [0, 0, TurnOf(x, y)], panel.Scale);
+    }
+
+    /// <summary>The room that a tile of the floor or of the ceiling shows with: of those that it reaches into, the one that shows whenever another does. None for a tile that always shows.</summary>
+    /// <param name="half">Half of its side.</param>
+    public string RoomOfTile(float x, float y, float half)
+    {
+        var tile = new Outline([[x - half, y + half], [x + half, y + half], [x + half, y - half], [x - half, y - half]]);
+        var rooms = Rooms.Where(r => tile.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
+        if (rooms.Count == 0 || rooms.Any(AlwaysShown.Contains)) return null;
+        return rooms.FirstOrDefault(first => rooms.All(r => r == first || IsBehind(r, first)));
     }
 
     /// <summary>The panel of a room where a doorway goes through; none when they do not meet.</summary>

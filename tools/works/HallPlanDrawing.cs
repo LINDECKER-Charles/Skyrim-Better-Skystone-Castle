@@ -98,17 +98,17 @@ sealed class HallPlanDrawing
     void Furnish(HallPlan.Room room)
     {
         if (room.Supports is not { } supports) return;
-        int left = supports.Sum(s => s.Count);
         if (room.Levels == null)
-            foreach (int side in Enumerable.Range(0, room.Outline.Length))
+            for (int row = 0; row < supports.Count; row++)
             {
-                if (Entered(room, side)) continue;
-                foreach (int half in new[] { -1, 1 })
-                    if (left-- > 0) Against(room, side, half * 108);
+                int left = supports[row].Count;
+                foreach (int side in Enumerable.Range(0, room.Outline.Length).Where(s => !Entered(room, s)))
+                    foreach (int half in row == 0 ? new[] { -1, 1 } : [0])
+                        if (left-- > 0) Against(room, side, half * 108, 42 + row * 87);
             }
         if (room.Levels is { } levels)
         {
-            foreach (int side in Enumerable.Range(0, room.Outline.Length).Where(s => !Entered(room, s))) Against(room, side, 0);
+            foreach (int side in Enumerable.Range(0, room.Outline.Length).Where(s => !Entered(room, s))) Against(room, side, 0, 42);
             Polygon(new(levels.Well), "#ffffff", $" stroke=\"{Wall}\" stroke-width=\"2\"");
             foreach (var flight in room.Flights) Stairs(flight);
         }
@@ -118,10 +118,10 @@ sealed class HallPlanDrawing
 
     bool Entered(HallPlan.Room room, int side) => plan.Doorways.Any(d => d.Rooms.Contains(room.Key) && HallPlan.SideOf(d, room)?.Side == side);
 
-    void Against(HallPlan.Room room, int side, float along)
+    void Against(HallPlan.Room room, int side, float along, float from)
     {
         var ((a, b), (x, y)) = (room.Inside.Side(side), room.Inside.Outward(side));
-        Bar((a.X + b.X) / 2 - x * 42 - y * along, (a.Y + b.Y) / 2 - y * 42 + x * along, MathF.Atan2(x, y) * 180 / MathF.PI, 200, 50, Shelf);
+        Bar((a.X + b.X) / 2 - x * from - y * along, (a.Y + b.Y) / 2 - y * from + x * along, MathF.Atan2(x, y) * 180 / MathF.PI, 200, 50, Shelf);
     }
 
     void Stairs(HallPlan.Flight flight)
@@ -139,14 +139,13 @@ sealed class HallPlanDrawing
         float x = X(room.Outline.Average(c => c[0])), y = Y(room.Outline.Average(c => c[1])), size = 15;
         if (room.Levels != null) y = Y(room.Outside.Corners.Min(c => c.Y)) + 20; // its middle is full of stairs
         else if (room.Key == "passage") (x, size) = (X(room.Outside.Corners.Max(c => c.X)) + 44, 14);
-        else if (room.Centre > 0) y += room.Centre * Scale + 30;
         bool isShown = shown.Contains(room.Key);
         var lines = Wrapped(room.Label, room.Levels != null || room.Outline.Length == 4 ? 30 : 17);
         int named = lines.Count;
         if (!isShown) lines.Add("(ne se montre pas)");
         else if (room.Pieces > 0) lines.Add($"{room.Pieces} pièces");
         else if (room.Patch != null && !patches.Contains(room.Patch)) lines.Add("(vide, on y passe)");
-        float first = y - (room.Levels != null ? 0 : (lines.Count - 1) * size * 0.6f) + (room.Centre > 0 ? size : 0);
+        float first = room.Levels != null ? y : room.Centre > 0 && isShown ? y + room.Centre * Scale + size + 4 : y - (lines.Count - 1) * size * 0.6f;
         for (int i = 0; i < lines.Count; i++) Write(x, first + i * size * 1.2f, lines[i], size, i < named && isShown, "middle", !isShown ? "#7c8794" : room.New ? New : Text);
     }
 

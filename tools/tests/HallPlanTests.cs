@@ -72,6 +72,18 @@ public class HallPlanTests
     public void Nothing_of_the_gallery_stands_where_the_new_rooms_go() => Assert.Equal(["dressA:axe-1:10", "dressA:axe1:10"], Gallery.Pieces
         .Where(p => !p.Key.StartsWith("floor:", StringComparison.Ordinal) && Plan.Rooms.Any(r => r.New && r.Outside.Depth(p.At[0], p.At[1]) > 0)).Select(p => p.Key).Order(StringComparer.Ordinal));
 
+    [Fact]
+    public void Five_numbers_tell_a_script_which_room_a_thing_lies_in()
+    {
+        foreach (var room in Plan.Rooms)
+        {
+            var (inside, place) = (room.Inside, room.Inside.Where);
+            for (float x = place.X - place.HalfX - 50; x < place.X + place.HalfX + 50; x += 13)
+                for (float y = place.Y - place.HalfY - 50; y < place.Y + place.HalfY + 50; y += 13)
+                    if (MathF.Abs(inside.Depth(x, y)) > 1) Assert.Equal(inside.Depth(x, y) > 0, place.Holds(x, y));
+        }
+    }
+
     // ---- What a set of patches shows
 
     [Theory]
@@ -139,6 +151,23 @@ public class HallPlanTests
         for (int axis = 0; axis < 3; axis++) Assert.Equal(wall.At[axis], closing.At[axis], 1f);
         Assert.Equal(wall.Turn[2], closing.Turn[2]);
         Assert.Equal(wall.Scale, closing.Scale, 0.002f);
+        Assert.Equal(wall.Key, closing.Key); // the same record: a version that is published never loses one
+    }
+
+    /// <summary>The floor is one grid, and a tile reaches into two rooms at times: it must not go with the wrong one.</summary>
+    [Fact]
+    public void No_room_that_shows_misses_a_tile()
+    {
+        var tiles = Gallery.Pieces.Where(p => p.Base is "0056EB:Dawnguard.esm" or "0056EA:Dawnguard.esm" or "00F3EF:Dawnguard.esm").ToList();
+        Assert.True(tiles.Count > 200);
+        foreach (var tile in tiles)
+        {
+            float half = 256 * tile.Scale;
+            string owner = Plan.RoomOfTile(tile.At[0], tile.At[1], half);
+            var square = new Outline([[tile.At[0] - half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] - half], [tile.At[0] - half, tile.At[1] - half]]);
+            var under = Plan.Rooms.Where(r => square.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
+            foreach (var shown in EverySet().Select(Plan.Shown).Where(s => under.Any(s.Contains))) Assert.True(owner == null || shown.Contains(owner), $"{tile.Key} goes with {owner}");
+        }
     }
 
     // ---- What the checks find
@@ -178,6 +207,9 @@ public class HallPlanTests
 
     [Fact]
     public void Too_many_pieces_are_found() => Finds("100 pieces for 96 places", With("skullTower", r => r with { Supports = r.Supports.Select(s => s with { Count = 24 }).ToList() }));
+
+    [Fact]
+    public void Pieces_that_touch_are_found() => Finds("do not fit on one support", With("gremlinsJars", r => r with { Supports = r.Supports.Select(s => s with { Holds = 4 }).ToList() }));
 
     [Fact]
     public void Shelves_that_leave_no_way_are_found() => Finds("to walk on its upper floors", With("skullTower", r => r with { Shelf = 120 }));

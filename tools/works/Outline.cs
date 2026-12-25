@@ -26,6 +26,24 @@ sealed class Outline(float[][] corners)
 
     public bool IsConvex => Enumerable.Range(0, Corners.Count).All(side => Corners.All(c => Beyond(side, c) < 0.5f));
 
+    /// <summary>The five numbers by which a script tells whether a thing lies in it: enough for a rectangle, and for an octagon whose corners are cut at 45 degrees.</summary>
+    /// <param name="Sum">The most that the distances from the middle, one along each axis, add up to.</param>
+    public readonly record struct Place(float X, float Y, float HalfX, float HalfY, float Sum)
+    {
+        public bool Holds(float x, float y) => MathF.Abs(x - X) <= HalfX && MathF.Abs(y - Y) <= HalfY && MathF.Abs(x - X) + MathF.Abs(y - Y) <= Sum;
+    }
+
+    /// <inheritdoc cref="Place"/>
+    public Place Where
+    {
+        get
+        {
+            var (west, east, south, north) = (Corners.Min(c => c.X), Corners.Max(c => c.X), Corners.Min(c => c.Y), Corners.Max(c => c.Y));
+            var (x, y) = ((west + east) / 2, (south + north) / 2);
+            return new(x, y, (east - west) / 2, (north - south) / 2, Corners.Max(c => MathF.Abs(c.X - x) + MathF.Abs(c.Y - y)));
+        }
+    }
+
     /// <summary>Pushes each side out.</summary>
     public Outline Grown(Func<int, float> by)
     {
