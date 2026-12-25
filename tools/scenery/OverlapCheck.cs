@@ -11,6 +11,8 @@ sealed class OverlapCheck
     /// What rests on a rough or soft surface goes this deep into it, and nobody sees it.
     const float Skin = 1.5f;
     const int Samples = 48;
+    /// How much a face looks up, at least, to bear what stands on it: a slope of one in one.
+    const float Floor = .7f;
     static readonly Vector3[] Ways = { Vector3.UnitX, -Vector3.UnitX, Vector3.UnitY, -Vector3.UnitY, Vector3.UnitZ, -Vector3.UnitZ };
 
     readonly IReadOnlyList<Piece> pieces;
@@ -70,7 +72,9 @@ sealed class OverlapCheck
     /// <summary>Tells what cuts through a piece: seen from its middle, a good part of it is behind the faces of another one. That also finds the walls and
     /// ribs, whose faces close nothing. Null when it is whole.</summary>
     /// <param name="isFellow">Pieces that may lie in it.</param>
-    public Cutting Cut(int index, Func<Piece, bool> isFellow)
+    /// <param name="isRooted">What of the piece lies under a floor that its middle stands above is not behind it: a plinth goes down into the paving, a barrel into a
+    /// slope. How deep it may go is for <see cref="PlacementCheck"/> to tell.</param>
+    public Cutting Cut(int index, Func<Piece, bool> isFellow, bool isRooted = false)
     {
         var (low, high) = bounds[index];
         // A little aside: a sheet that goes right through the middle would be met at no distance.
@@ -80,7 +84,7 @@ sealed class OverlapCheck
         for (int other = 0; other < pieces.Count; other++)
         {
             if (other == index || hidden.Contains(other) || !Touch(bounds[index], bounds[other]) || !isSolid(pieces[other]) || isFellow(pieces[other])) continue;
-            int behind = some.Count(p => Shape(pieces[other]).Cast(middle, Vector3.Normalize(p)).Distance < p.Length() - Skin);
+            int behind = some.Count(p => Shape(pieces[other]).Cast(middle, Vector3.Normalize(p)) is var hit && hit.Distance < p.Length() - Skin && !(isRooted && !hit.IsBehind && hit.Normal.Z >= Floor));
             if (behind > Allowed * some.Count) return new((float)behind / some.Count, pieces[other]);
         }
         return null;

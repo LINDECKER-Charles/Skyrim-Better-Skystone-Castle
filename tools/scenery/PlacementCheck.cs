@@ -21,6 +21,10 @@ sealed class PlacementCheck
     const int LaidSamples = 600;
     /// The largest piece that stands on furniture, along the floor and upwards: larger is furniture itself.
     const float Wide = 140, Tall = 160;
+    /// How well a seat looks at what is read from it, within 45 degrees, and the share of its height that is only its back.
+    const float Faces = .7f, Rest = .25f;
+    /// How steep a top may be and still bear something, as how much it looks up; and how many degrees a piece may lean over it.
+    const float Steepest = .95f, Along = 3;
     /// What is longer than this holds, and cuts, as a floor or a wall does, whatever its mount.
     const float Ground = 420;
 
@@ -40,7 +44,7 @@ sealed class PlacementCheck
     readonly Lazy<IReadOnlySet<int>> held;
 
     public PlacementCheck(IReadOnlyList<Piece> pieces, Reviews reviews)
-        : this(pieces, reviews, new(pieces.Select((p, i) => (i, p.Body))), new(pieces, p => !p.IsBox && reviews[p.Model] is not { Mount: Mount.Free }), new HashSet<int>()) { }
+        : this(pieces, reviews, new(pieces.Select((p, i) => (i, p.Body))), new(pieces, p => !p.IsBox && p.Mesh.HasBody && reviews[p.Model] is not { Mount: Mount.Free }), new HashSet<int>()) { }
 
     PlacementCheck(IReadOnlyList<Piece> pieces, Reviews reviews, Space space, OverlapCheck overlaps, IReadOnlySet<int> hidden)
     {
@@ -107,12 +111,13 @@ sealed class PlacementCheck
     Defect Unsteady(int index)
     {
         if (reviews[pieces[index].Model] is { Mount: not Mount.Stands } || !IsSmall(pieces[index])) return null;
-        if (edges.Problem(index) is { } over) return Of(index, EdgeCheck.Rule, over.ToString(), over.Out);
-        // The faces of a wall or an arch close nothing: nothing is ever inside them.
-        return overlaps.Cut(index, p => !IsGround(p)) is { } cut ? Of(index, ThroughRule, $"run through: {cut}", cut.Behind) : null;
+        if (edges.Problem(index) is { } over) return Of(index, EdgeCheck.Rule, over.ToString(), over.Out, over.On);
+        // The faces of a wall or an arch close nothing: nothing is ever inside them. Grass, however wide its patch is, bends around what stands in it.
+        return overlaps.Cut(index, p => !IsGround(p) || p.Mesh.IsLeaves, isRooted: true) is { } cut ? Of(index, ThroughRule, $"run through: {cut}", cut.Behind, cut.By) : null;
     }
 
-    Defect Of(int index, string rule, string text, float measure) => new(rule, $"{pieces[index]}: {text}", true, measure, measure, pieces[index]);
+    /// <param name="with">What it reaches over or meets: a line of <c>accepted.json</c> has to name it too.</param>
+    Defect Of(int index, string rule, string text, float measure, params Piece[] with) => new(rule, $"{pieces[index]}: {text}", true, measure, measure, [pieces[index], .. with]);
 
     static bool IsSmall(Piece piece) => Solid.Bounds(piece.Body) is var (low, high) && MathF.Max(high.X - low.X, high.Y - low.Y) <= Wide && high.Z - low.Z <= Tall;
 
@@ -141,7 +146,7 @@ sealed class PlacementCheck
     {
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
-        if (!lies && Lean(piece, review) is { } leans) return leans;
+        if (!lies && Lean(piece, review) is { } leans && !(review.Mount == Mount.Stands && FollowsSlope(index, piece, review))) return leans;
         if (Gap(index, piece, review, front) is { } gap && !(review.Mount == Mount.Ceiling && held.Value.Contains(index)))
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
         // A piece on a wall has its back to that wall, or it would hang in the air.
@@ -151,6 +156,15 @@ sealed class PlacementCheck
 
     static string Lean(Piece piece, Review review) =>
         review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180) ? $"leans: its top points to {Name(piece.Direction(up))}" : null;
+
+    /// Whether a piece leans because what it stands on does: a relic on the sloping top of its plinth. A top as steep as a wall holds nothing.
+    bool FollowsSlope(int index, Piece piece, Review review)
+    {
+        var (up, (low, high)) = (piece.Direction(review.UpAxis.Value), Solid.Bounds(piece.Body));
+        var middle = (low + high) / 2;
+        return space.Cast(middle, -up, float.PositiveInfinity, index) is { Owner: >= 0, IsBehind: false } under && under.Normal.Z >= Steepest
+            && under.Distance <= Solid.Points(piece.Body).Max(p => Vector3.Dot(p - middle, -up)) + RestingGap && Vector3.Dot(under.Normal, up) >= MathF.Cos(Along * MathF.PI / 180);
+    }
 
     /// Room between a piece and what should hold it. Null when it is held.
     float? Gap(int index, Piece piece, Review review, Vector3? front)
@@ -254,7 +268,18 @@ sealed class PlacementCheck
         var (low, high) = Solid.Bounds(piece.Body);
         var centre = (low + high) / 2;
         var (ahead, blocker) = Open(front);
-        return ahead < Clearance && Open(-front).Room > ahead ? pieces[blocker] : null;
+        return ahead < Clearance && !IsReader(pieces[blocker]) && Open(-front).Room > ahead ? pieces[blocker] : null;
+
+        // Whoever sits before a register or a plate looks at it, when the back of the seat is on its far side. A stool has no back, and tells nothing.
+        bool IsReader(Piece seat)
+        {
+            if (!seat.IsSeat) return false;
+            var (foot, top) = Solid.Bounds(seat.Body);
+            var middle = (foot + top) / 2;
+            var back = Solid.Points(seat.Body).Where(p => p.Z > top.Z - Rest * (top.Z - foot.Z)).Aggregate(Vector3.Zero, (sum, p) => sum + Level(Vector3.Normalize(p - middle)));
+            return back.Length() > 0 && Vector3.Dot(Vector3.Normalize(back), Vector3.Normalize(Level(centre - middle))) <= -Faces;
+        }
+        static Vector3 Level(Vector3 way) => new(way.X, way.Y, 0);
 
         (float Room, int Blocker) Open(Vector3 way)
         {

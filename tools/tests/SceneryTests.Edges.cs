@@ -53,6 +53,13 @@ public partial class SceneryTests
         Assert.Null(OnDesk(Askew(25)));
     }
 
+    /// The grid is as wide as the piece is long: how far a narrow one reaches is measured, not counted in its steps.
+    [Theory]
+    [InlineData(2.8f, null)]
+    [InlineData(3.4f, "up to 3.4 units past ")]
+    public void The_reach_is_no_step_of_the_grid(float reach, string problem) =>
+        Told(problem, OnDesk(Lying(Block(new(-55, -4.75f, 0), new(55, 4.75f, 4)), new(0, 35.25f + reach, 80))));
+
     /// Over the lid of a chest, a step or the book below, nobody sees a void: a book lies on a smaller one.
     [Theory]
     [InlineData(8, null)]
@@ -138,6 +145,101 @@ public partial class SceneryTests
         var sheet = Lying(new([new MeshPart("arch", [new(x, -60, 0), new(x, 60, 0), new(x, 0, 200)], new Vector2[3], new Vector3[3], "", true, false)], []), Vector3.Zero, model: isWall ? Floor : Book) with { Id = "000053", IsOurs = false };
         var crystal = Lying(Block(new(-10, -10, 0), new(10, 10, 40)), Vector3.Zero);
         Told(problem, new PlacementCheck(Room().Append(sheet).Append(crystal).ToList(), Laid).Problems().SingleOrDefault());
+    }
+
+    /// A single face through the middle of the room, seen from the side its normal points to.
+    static Piece Sheet(Vector3 a, Vector3 b, Vector3 c, string model = Floor, bool isGlow = false, params MeshPart[] others) =>
+        Lying(new([new MeshPart("sheet", [a, b, c], new Vector2[3], new Vector3[3], "", false, isGlow), .. others], []), Vector3.Zero, model: model) with { Id = "000053", IsOurs = false };
+
+    /// A beam of dust in the light of a window is drawn, and never touched.
+    [Fact]
+    public void A_light_cuts_nothing()
+    {
+        string Through(bool isGlow, params MeshPart[] others) => new PlacementCheck(Room().Append(Sheet(new(0, -60, 0), new(0, 60, 0), new(0, 0, 200), isGlow: isGlow, others: others))
+            .Append(Lying(Block(new(-10, -10, 0), new(10, 10, 40)), Vector3.Zero)).ToList(), Laid).Problems().SingleOrDefault();
+        var glass = new MeshPart("glass", [new(0, -60, 0), new(0, 60, 0), new(0, 0, 200)], new Vector2[3], new Vector3[3], "", false, false);
+        Assert.Null(Through(true));
+        Assert.Contains("run through: ", Through(false));
+        Assert.Contains("run through: ", Through(true, glass));
+    }
+
+    /// A plinth goes down into the paving, a barrel into the slope of a yard. A face as steep as a wall is a wall, and what is mostly under the floor is not on it.
+    [Theory]
+    [InlineData(12, 0, null)]
+    [InlineData(12, 35, null)]
+    [InlineData(12, 60, "run through: ")]
+    [InlineData(26, 0, "run through: ")]
+    public void What_a_floor_hides_is_rooted_in_it(float height, float slope, string problem)
+    {
+        float rise = 100 * MathF.Tan(Radians(slope));
+        var floor = Sheet(new(-100, -100, height - rise), new(100, -100, height + rise), new(0, 200, height));
+        Told(problem, new PlacementCheck(Room().Append(floor).Append(Lying(Block(new(-10, -10, 0), new(10, 10, 40)), Vector3.Zero)).ToList(), Laid).Problems().SingleOrDefault());
+    }
+
+    /// The earth of a bed goes under its rim, whose model has no underside. A shelf over the edge hides nothing, nor does a rim far above or a note that lies on the book.
+    [Theory]
+    [InlineData(90, true, 40, null)]
+    [InlineData(90, false, 40, "reaches over the edge")]
+    [InlineData(110, true, 40, "reaches over the edge")]
+    [InlineData(87, true, 86, "reaches over the edge")]
+    public void What_lies_under_the_skin_of_another_piece_is_not_in_the_void(float height, bool looksUp, float foot, string problem)
+    {
+        var side = new MeshPart("side", [new(255, -200, foot), new(255, 200, foot), new(255, 0, height)], new Vector2[3], new Vector3[3], "", false, false);
+        var (a, b, c) = (new Vector3(55, -200, height), new Vector3(255, 0, height), new Vector3(55, 200, height));
+        Told(problem, OnDesk(Lying(Register, new(48.6f, 0, 80)), looksUp ? Sheet(a, b, c, Book, others: side) : Sheet(a, c, b, Book, others: side)));
+    }
+
+    /// A flower in a globe of glass hangs over its pedestal by the height of the base, and over the frame of the pedestal by a little less.
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(30, true)]
+    public void The_void_begins_under_what_is_beneath_the_piece(float step, bool isOver)
+    {
+        var frame = Fixed(new(60, -40, 0), new(140, 40, 80 - step)) with { Id = "000051", Name = "frame" };
+        Piece[] pieces = [Desk, frame, Lying(Block(new(-10, -10, 0), new(10, 10, 20)), new(60, 0, 91.5f))];
+        var edges = new EdgeCheck(pieces, new(pieces.Select((p, i) => (i, p.Body))), new(pieces, _ => true), _ => false);
+        Assert.Equal(isOver, edges.Problem(2) != null);
+    }
+
+    /// The leaves of a shrub hang over its pot on every side; its stem is in the pot.
+    [Theory]
+    [InlineData(50, true, null)]
+    [InlineData(50, false, "reaches over the edge")]
+    [InlineData(66, true, "reaches over the edge")]
+    public void Leaves_hang_over_the_edge_and_their_stem_does_not(float x, bool isLeaf, string problem)
+    {
+        var block = Block(new(-20, -20, 0), new(20, 20, 30));
+        var shrub = new Mesh([block.Parts[0] with { IsLeaf = isLeaf }], block.Collision);
+        Told(problem, OnDesk(Lying(shrub, new(x, 0, 80))));
+    }
+
+    /// A relic lies on the sloping top of its plinth.
+    [Theory]
+    [InlineData(12.2f, 12.2f, null)]
+    [InlineData(12.2f, 18, "leans")]
+    [InlineData(0, 14, "leans")]
+    [InlineData(30, 30, "leans")] // A top as steep as that holds nothing.
+    public void A_piece_leans_as_its_support_does(float support, float piece, string problem)
+    {
+        var reviews = new Reviews(new Dictionary<string, Review> { [Book] = new(Mount.Stands) });
+        var plinth = Fixed(new(-60, -60, 0), new(60, 60, 80)) with { Id = "000050", Name = "plinth", Turn = CastleScenery.Piece.Rotation(0, Radians(support), 0) };
+        var relic = Lying(Block(new(-10, -10, 0), new(10, 10, 20)), Vector3.Zero, piece) with { Position = Vector3.Transform(new(0, 0, 80), plinth.Turn) };
+        Told(problem, new PlacementCheck([plinth, relic], reviews).Problems().SingleOrDefault());
+    }
+
+    /// A register faces whoever sits before it to read it; a seat turned away, or a crate, is in its way.
+    [Theory]
+    [InlineData(true, 0, null)]
+    [InlineData(true, 180, "shows its back")]
+    [InlineData(false, 0, "shows its back")]
+    public void A_seat_that_looks_at_a_piece_is_not_in_its_way(bool isSeat, float turn, string problem)
+    {
+        var reviews = new Reviews(new Dictionary<string, Review> { [Book] = new(Mount.Stands, "-Y") });
+        var chair = Fixed(Vector3.Zero, Vector3.One) with
+        {
+            Id = "000054", Name = "chair", Mesh = Blocks((new(-20, -20, 0), new(20, 20, 40)), (new(-20, -20, 40), new(20, -16, 110))), Position = new(0, -65, 0), IsSeat = isSeat, Turn = CastleScenery.Piece.Rotation(0, 0, Radians(turn)),
+        };
+        Told(problem, new PlacementCheck([.. Room(), Desk, chair, Lying(Register, new(0, -10, 80))], reviews).Problems().SingleOrDefault());
     }
 }
 
@@ -230,6 +332,21 @@ public class SceneryProgressTests
         var problems = Judge(_ => false).Problems;
         Assert.Equal(2, problems.Count);
         Assert.All(new[] { over, found }, p => Assert.Contains(problems, t => t.Contains("reaches over the edge") && t.Contains(p.ToString())));
+    }
+
+    /// The holders of an earlier room are emptied out of sight, and the sign of a trial is carried to its stand: neither shows where it stands.
+    [Theory]
+    [InlineData("Retired", 0)]
+    [InlineData("TrialSign", 0)]
+    [InlineData("Pieces", 1)]
+    public void What_never_shows_where_it_stands_is_not_judged(string property, int expected)
+    {
+        var hidden = room.Place(vase, new(200, 0, 40), disabled: true);
+        var value = property == "TrialSign" ? hidden : room.List("BSC_Named", [hidden]);
+        room.Place(PluginBuilder.Marker, Vector3.Zero, scripts: Scripts.Attach("BSC_Mover", Scripts.Of(property, value)));
+        var (problems, found) = Judge();
+        Assert.Equal(expected, found);
+        Assert.Equal(expected > 0, problems.Any(p => p.Contains("floats")));
     }
 
     /// Goods thrown from one chest to another fly.

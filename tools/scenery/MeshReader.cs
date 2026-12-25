@@ -7,6 +7,7 @@ namespace CastleScenery;
 sealed class MeshReader
 {
     const uint Hidden = 1;
+    const uint Swaying = 1 << 29;
     const ushort Blended = 1, Tested = 0x200;
     readonly GameFiles files;
     readonly Dictionary<string, Mesh> known = new();
@@ -69,7 +70,7 @@ sealed class MeshReader
         return new(shape.name?.get() ?? "", order.Select(i => placed[i]).ToArray(),
             order.Select(i => uvs != null && i < uvs.Count ? new System.Numerics.Vector2(uvs[i].u, uvs[i].v) : default).ToArray(),
             order.Select(i => tints != null && i < tints.Count ? new System.Numerics.Vector3(tints[i].r, tints[i].g, tints[i].b) : System.Numerics.Vector3.One).ToArray(),
-            TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha));
+            TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha), IsLeaf(nif, shape));
     }
 
     /// <summary>Colours of the points of a shape. Null when it has none.</summary>
@@ -83,6 +84,8 @@ sealed class MeshReader
 
     /// Added to the picture instead of covering it: destination blend factor "one".
     static bool IsGlow(NiAlphaProperty alpha) => alpha != null && (alpha.flags & Blended) != 0 && ((alpha.flags >> 5) & 15) == 0;
+
+    static bool IsLeaf(NifFile nif, NiShape shape) => nif.GetHeader().GetBlockById(shape.ShaderPropertyRef().index) is BSLightingShaderProperty lit && (lit.shaderFlags2 & Swaying) != 0;
 
     static string TexturePath(string written)
     {
