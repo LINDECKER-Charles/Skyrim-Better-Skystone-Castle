@@ -171,6 +171,14 @@ public class HallPlanTests
         Assert.Equal(wall.Key, closing.Key); // the same record: a version that is published never loses one
     }
 
+    /// <summary>The east wall of the court is at 768, and this tile starts at 782: its edge shows under the foot of the wall.</summary>
+    [Fact]
+    public void A_tile_under_the_wall_of_the_court_never_goes()
+    {
+        Assert.Null(Plan.RoomOfTile(1038, 285, 256));
+        Assert.Equal("east", Plan.RoomOfTile(1550, 285, 256));
+    }
+
     /// <summary>The floor is one grid, and a tile reaches into two rooms at times: it must not go with the wrong one.</summary>
     [Fact]
     public void No_room_that_shows_misses_a_tile()
@@ -182,7 +190,7 @@ public class HallPlanTests
             float half = 256 * tile.Scale;
             string owner = Plan.RoomOfTile(tile.At[0], tile.At[1], half);
             var square = new Outline([[tile.At[0] - half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] - half], [tile.At[0] - half, tile.At[1] - half]]);
-            var under = Plan.Rooms.Where(r => square.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
+            var under = Plan.Rooms.Where(r => square.Overlap(r.Outside) > 1).Select(r => r.Key).ToList();
             foreach (var shown in EverySet().Select(Plan.Shown).Where(s => under.Any(s.Contains))) Assert.True(owner == null || shown.Contains(owner), $"{tile.Key} goes with {owner}");
         }
     }

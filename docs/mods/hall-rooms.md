@@ -83,7 +83,7 @@ again, 340 up for 920 along, 20 degrees. Whoever arrives walks a quarter of the 
    What hangs there is copied from a wall of the same room (`walls` in `hallrooms.json`: the panel it looks like, and its pieces): cloth, ivy, boards, a picture.
    For the doorway of the exhibition it **is** the panel that stands there, `exhibition:wall10` (`0234D2`): the same record gains a parent. It is not replaced. A doorway between neighbours that are not parent and child closes on both sides at once. Its arch goes: no niche is left.
 7. **The floor is one grid of tiles, not one floor for each room.** Tiles go under the walls: `floor:1:-2` has its middle in the connecting room and its edge in the exhibition. `HallPlan.RoomOfTile` says which room a tile goes
-   with: none when it reaches into a room that never closes, otherwise the room nearest to the doors among those it reaches into. Today 39 tiles reach into more than one room or into one that never closes. No ceiling reaches into two rooms.
+   with: none when it reaches into a room that never closes, otherwise the room nearest to the doors among those it reaches into. A tile that only reaches under a wall counts as reaching into the room: the foot of a wall is a little behind its face, and the floor shows there. No ceiling reaches into two rooms.
    The tiles that lie under no room keep showing, as they do today: nobody sees them.
 8. **The columns of a corner belong to the room that they stand in.** Two rooms that share one keep it with the parent.
 

@@ -165,12 +165,13 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
         return new(doorway.Wall != null && doorway.Rooms[0] == room ? doorway.Wall : $"hall:wall:{doorway.Key}:{room}", Panel, [panel.X + x * half, panel.Y + y * half, this[room].Floor + PanelFoot * panel.Scale], [0, 0, TurnOf(x, y)], panel.Scale);
     }
 
-    /// <summary>The room that a tile of the floor or of the ceiling shows with: of those that it reaches into, the one that shows whenever another does. None when no room does, or for a tile that always shows.</summary>
+    /// <summary>The room that a tile of the floor or of the ceiling shows with: of those that it reaches into, the one that shows whenever another does. None when no room does, or for a tile that always shows.
+    /// Reaching under the walls counts: their foot is a little behind their face, and the floor shows there.</summary>
     /// <param name="half">Half of its side.</param>
     public string RoomOfTile(float x, float y, float half)
     {
         var tile = new Outline([[x - half, y + half], [x + half, y + half], [x + half, y - half], [x - half, y - half]]);
-        var rooms = Rooms.Where(r => tile.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
+        var rooms = Rooms.Where(r => tile.Overlap(r.Outside) > 1).Select(r => r.Key).ToList();
         if (rooms.Count == 0 || rooms.Any(AlwaysShown.Contains)) return null;
         return rooms.FirstOrDefault(first => rooms.All(r => NeverWithout(r, first)));
     }
