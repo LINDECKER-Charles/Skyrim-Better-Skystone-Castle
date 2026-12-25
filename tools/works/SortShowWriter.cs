@@ -1,6 +1,8 @@
 using CastleScenery;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;
+using Mutagen.Bethesda.Skyrim.Assets;
 using Noggog;
 using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
@@ -37,8 +39,25 @@ static class SortShowWriter
     static readonly FormKey Any = Game(0x014115), Weapon = Game(0x014116), Armour = Game(0x032876), Cloth = Game(0x0334A8), Bottle = Game(0x035227), Coins = Game(0x0334AA), Small = Game(0x035225),
         Book = Game(0x036C0F), Pages = Game(0x07EA3F);
 
-    /// <summary>QSTYngolLightMotesSD, the small lights of the barrow of Yngol: soft, heard around the place only, and without the rumble of the spells.</summary>
-    static readonly FormKey Chime = Game(0x1098A6);
+    /// <summary>From the number of a place to the number of the sound that ends its show, which the script looks up.</summary>
+    public const uint ToClosing = 0x10;
+
+    /// <summary>What closes once everything is put away. The files are those of the game; its own descriptors slam a crate ten decibels above the goods, and play the book in the head of
+    /// the player rather than on the desk.</summary>
+    /// <param name="Like">Descriptor of the game it is copied from.</param>
+    /// <param name="Files">In <c>Data\Sound\FX</c>: the game picks one.</param>
+    /// <param name="Quieter">Decibels taken off the files. Both come out about as loud as the loudest of the goods.</param>
+    sealed record Closing(string Key, FormKey Like, string[] Files, float Quieter);
+
+    static readonly Closing Lid = new("Lid", Game(0x03C876), [@"DRSc\Crate\Close\DRSc_Crate_Close_01.wav", @"DRSc\Crate\Close\DRSc_Crate_Close_02.wav"], 12);
+    static readonly Closing Cover = new("Cover", Game(0x07EA3B), [@"ITM\Book\Close\ITM_Book_Close_01.wav", @"ITM\Book\Close\ITM_Book_Close_02.wav"], 0);
+
+    /// <summary>SOMMono01400_verb: heard from where it is, up to twenty steps away, with the echo of the room.</summary>
+    public static readonly FormKey Around = Game(0x0D78B4);
+
+    static Closing Ends(Place place) => place.Id == CartId ? Lid : Cover;
+
+    public static uint ClosingId(Place place) => place.Id + ToClosing;
 
     /// <summary>HealCircleFXS: a few golden sparks, the lightest of the healing spells, without a sound of its own.</summary>
     public static readonly FormKey Gleam = Game(0x10CDC9);
@@ -50,8 +69,11 @@ static class SortShowWriter
         ["JewelBox"] = Coins, ["Jug"] = Bottle, ["Scroll"] = Pages, ["Book01"] = Book, ["Book03"] = Book, ["Book05"] = Pages, ["Book06"] = Pages, ["Book07"] = Book,
     };
 
-    /// <summary>What the shows take from the game.</summary>
-    public static IEnumerable<FormKey> Borrowed => Noises.Values.Append(Chime).Append(Gleam).Distinct();
+    /// <summary>What the shows take from the game: the noises of the goods, and the descriptors that what closes is copied from.</summary>
+    public static IEnumerable<FormKey> Taken => Noises.Values.Distinct();
+
+    /// <inheritdoc cref="Taken"/>
+    public static IEnumerable<FormKey> Copied => [Lid.Like, Cover.Like];
 
     static FormKey Game(uint id) => new(ModKey.FromFileName("Skyrim.esm"), id);
 
@@ -84,9 +106,22 @@ static class SortShowWriter
                 return plugin.Place(cell, $"ref:show:{place.Key}:{good}", piece, At(place.From), default, editorId: $"BSC_Show{place.Key}_{good}", persistent: true, disabled: true).FormKey;
             }).ToList();
             var marker = plugin.Place(cell, plugin.Fixed("show:" + place.Key, place.Id), PluginBuilder.Heading, At(place.Around), default, editorId: "BSC_Show" + place.Key, persistent: true);
-            marker.VirtualMachineAdapter = Scripts.Attach(Script, Scripts.Of("Goods", goods), Scripts.Of("Noises", place.Goods.Select(g => Noises[g])), Scripts.Of("Chime", Chime), Scripts.Of("Gleam", Gleam),
+            marker.VirtualMachineAdapter = Scripts.Attach(Script, Scripts.Of("Goods", goods), Scripts.Of("Noises", place.Goods.Select(g => Noises[g])), Scripts.Of("Gleam", Gleam),
                 Scripts.Of("Source", source.FormKey), Scripts.Of("Reach", place.Reach), Scripts.Of("Rise", place.Rise));
+            plugin.Add(new SoundMarker(plugin.Fixed("show:closing:" + place.Key, ClosingId(place)), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Show{place.Key}_Closing", SoundDescriptor = new FormLinkNullable<ISoundDescriptorGetter>(HeardAs(plugin, Ends(place))) });
         }
+    }
+
+    static FormKey HeardAs(PluginBuilder plugin, Closing closing)
+    {
+        string name = "BSC_Closing" + closing.Key;
+        if (plugin.Written.SoundDescriptors.FirstOrDefault(s => s.EditorID == name) is { } written) return written.FormKey;
+        var sound = plugin.Find<ISoundDescriptorGetter>(closing.Like).Duplicate(plugin.Key("sndr:closing:" + closing.Key));
+        sound.EditorID = name;
+        sound.OutputModel.SetTo(Around);
+        sound.StaticAttenuation = closing.Quieter;
+        sound.SoundFiles.SetTo(closing.Files.Select(f => new AssetLink<SkyrimSoundAssetType>(@"Sound\FX\" + f)));
+        return plugin.Add(sound).FormKey;
     }
 
     static FormKey BaseOf(PluginBuilder plugin, string good, Mesh model)

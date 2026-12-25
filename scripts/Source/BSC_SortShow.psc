@@ -7,8 +7,6 @@ ObjectReference[] Property Goods Auto
 {What rises, in this order. Disabled, and at rest, outside of a show.}
 Sound[] Property Noises Auto
 {The noise of each one as it leaves, in the same order.}
-Sound Property Chime Auto
-{Once, when the sorting is over.}
 EffectShader Property Gleam Auto
 {Around each one while it rises.}
 ObjectReference Property Source Auto
@@ -26,11 +24,15 @@ Int Property Most = 22 AutoReadOnly Hidden
 {Steps after which no more goods leave when nobody says that the sorting is over: everything is gone before 15 seconds.}
 Int Property Lap = 10 AutoReadOnly Hidden
 {Steps before the same thing leaves again. It needs seven: five to rise, two to fade.}
+Int Property Flight = 5 AutoReadOnly Hidden
+{Steps that something takes to rise. It fades then.}
 
 ; None of these relies on an initial value.
 Bool Asked       ; the sorting goes on
-Bool Rang
+Bool Rang        ; what holds the goods is heard closing
+Int Here         ; which place this is, as Play was told. Zero in a show that an older version began
 Int Step         ; since the show began, 0 when there is none
+Int Went         ; when the last of the goods left
 Int Lasted       ; since it was last asked for
 Bool Coming      ; the next step is on its way, or at work
 Float Heard      ; when it was last asked for, or came
@@ -65,7 +67,7 @@ EndFunction
 Function Play(Int aiPlace) Global
 	BSC_SortShow Show = Game.GetFormFromFile(aiPlace, BSC_Hall.PluginName()) as BSC_SortShow
 	If Show
-		Show.Ask()
+		Show.Ask(aiPlace)
 	EndIf
 EndFunction
 
@@ -79,7 +81,8 @@ EndFunction
 
 ; The show goes on by itself, in OnUpdate: whoever sorts does not wait for it. A step that is asked for again is put off, so that this is done once; and once more when
 ; none has come for a while, for a show that lost its own. The clock starts again when a game is loaded.
-Function Ask()
+Function Ask(Int aiPlace)
+	Here = aiPlace
 	Asked = True
 	Rang = False
 	Lasted = 0
@@ -121,22 +124,34 @@ Event OnUpdate()
 	Bool Goes = Lasted <= Most && (Asked || Lasted <= Fewest)
 	Bool Flies = Advance(Mine)
 	If Goes && Mine == Turn
+		Went = Step
 		Leave((Step - 1) % Lap, Mine)
-	ElseIf !Asked && !Rang && Mine == Turn
+	ElseIf !Asked && !Rang && Mine == Turn && Step - Went >= Flight
 		Rang = True
-		Chime.Play(Source)
+		Close()
 	EndIf
 
 	Float Pause = GetPause(Utility.GetCurrentRealTime() - Since)
 	If Mine != Turn
 		Return
-	ElseIf Goes || Flies
+	ElseIf Goes || Flies || (!Asked && !Rang)
 		RegisterForSingleUpdate(Pause)
 	Else
 		Step = 0
 		Coming = False
 	EndIf
 EndEvent
+
+; The lid of the cart, or the cover of a register: heard once, when the last of the goods fades. Looked up by number, because a save keeps the sound that an older version
+; had given to this marker.
+Function Close()
+	If Here
+		Sound Closing = Game.GetFormFromFile(Here + 0x10, BSC_Hall.PluginName()) as Sound
+		If Closing
+			Closing.Play(Source)
+		EndIf
+	EndIf
+EndFunction
 
 ; What is left of a step once the game has answered. Its clock starts again when a game is loaded.
 Float Function GetPause(Float afSpent)
@@ -207,7 +222,7 @@ Function Carry(Int aiIndex, Int aiAge)
 		Gleam.Play(Good, 1.5)
 	ElseIf aiAge == 3 && Good.Is3DLoaded()
 		Send(Good, aiIndex * 60.0 + 120.0, 1.0, 280.0, GetSpeed(Reach * 1.41, Rise * 0.55, 1.5))
-	ElseIf aiAge == 5
+	ElseIf aiAge == Flight
 		Good.DisableNoWait(True)
 	ElseIf aiAge >= 7
 		Left[aiIndex] = 0

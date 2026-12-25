@@ -17,7 +17,7 @@ public class SortShowScriptTests
         double over = stage.RunToTheEnd();
         Assert.InRange(over, 2, sorting + 6);
         Assert.True(stage.Shown >= 4);
-        Assert.Equal(1, stage.Chimes);
+        Assert.Equal(1, stage.Closings);
         stage.IsAtRest();
     }
 
@@ -47,6 +47,50 @@ public class SortShowScriptTests
         Assert.Equal(0, stage.Pauses);
     }
 
+    /// <summary>The lid does not fall on what still rises, and does not wait for long after it either.</summary>
+    [Theory, InlineData(0.0), InlineData(0.4), InlineData(3.0), InlineData(8.0)]
+    public void It_closes_when_the_last_of_the_goods_fades(double sorting)
+    {
+        var stage = new Stage();
+        stage.Play();
+        stage.Run(sorting);
+        stage.End();
+        while (stage.Closings == 0 && stage.Next != null) stage.Run(0.01);
+        Assert.Equal((1, 0), (stage.Closings, stage.Rising));
+        Assert.Contains(stage.Goods, g => g.Fading);
+        stage.RunToTheEnd();
+        Assert.Equal(1, stage.Closings);
+        stage.IsAtRest();
+    }
+
+    /// <summary>Saved halfway with version 0.3.0, which did not write down which place it was: it ends without a sound, and the next one has it.</summary>
+    [Fact]
+    public void A_show_that_an_older_version_began()
+    {
+        var stage = new Stage();
+        stage.Play();
+        stage.Run(1);
+        stage.Show["Here"] = 0;
+        stage.End();
+        stage.RunToTheEnd();
+        Assert.Equal(0, stage.Closings);
+        stage.IsAtRest();
+        stage.Play();
+        stage.End();
+        stage.RunToTheEnd();
+        Assert.Equal(1, stage.Closings);
+    }
+
+    [Fact]
+    public void Without_its_sound_it_still_ends()
+    {
+        var stage = new Stage { IsMute = true };
+        stage.Play();
+        stage.End();
+        stage.RunToTheEnd();
+        stage.IsAtRest();
+    }
+
     /// <summary>The sorting was cut by a script error: nobody says that it is over.</summary>
     [Fact]
     public void It_stops_by_itself()
@@ -54,7 +98,7 @@ public class SortShowScriptTests
         var stage = new Stage();
         stage.Play();
         Assert.InRange(stage.RunToTheEnd(), 10, 15);
-        Assert.Equal(0, stage.Chimes);
+        Assert.Equal(0, stage.Closings);
         stage.IsAtRest();
         stage.End();
         Assert.Null(stage.Next);
@@ -62,7 +106,7 @@ public class SortShowScriptTests
         stage.Play();
         stage.End();
         stage.RunToTheEnd();
-        Assert.Equal(1, stage.Chimes);
+        Assert.Equal(1, stage.Closings);
     }
 
     [Fact]
@@ -73,7 +117,7 @@ public class SortShowScriptTests
         Assert.Contains(stage.Goods, g => g.On);
         stage.End();
         Assert.InRange(stage.RunToTheEnd(), 30, 36);
-        Assert.Equal(1, stage.Chimes);
+        Assert.Equal(1, stage.Closings);
         stage.IsAtRest();
     }
 
@@ -130,7 +174,7 @@ public class SortShowScriptTests
             stage.Play();
             stage.End();
             stage.RunToTheEnd();
-            Assert.Equal(1, stage.Chimes);
+            Assert.Equal(1, stage.Closings);
             stage.IsAtRest();
         }
     }
@@ -199,7 +243,7 @@ public class SortShowScriptTests
         stage.RunToTheEnd();
         Assert.Equal(goods, stage.Goods.Count(g => g.WasOn));
         Assert.True(stage.Noises >= 3);
-        Assert.Equal(1, stage.Chimes);
+        Assert.Equal(1, stage.Closings);
         stage.IsAtRest();
     }
 
@@ -233,7 +277,7 @@ public class SortShowScriptTests
         var stage = new Stage();
         stage.Sort();
         stage.RunToTheEnd();
-        Assert.Equal((0, 0, 0), (stage.Shown, stage.Noises, stage.Chimes));
+        Assert.Equal((0, 0, 0), (stage.Shown, stage.Noises, stage.Closings));
     }
 
     /// <summary>What the show adds to a sorting: next to nothing, because everything it does runs on its own thread.</summary>
@@ -283,7 +327,7 @@ sealed class Stage : Papyrus.IHost
     static readonly string ShowText = Read("BSC_SortShow"), ChestText = Read("BSC_SortChest");
 
     readonly Papyrus.Instance chest;
-    readonly object room = new Thing("Room"), away = new Thing("Away"), player = new Thing("Player"), noise = new Thing("Noise"), chime = new Thing("Chime"), gleam = new Thing("Gleam"),
+    readonly object room = new Thing("Room"), away = new Thing("Away"), player = new Thing("Player"), noise = new Thing("Noise"), closing = new Thing("Closing"), gleam = new Thing("Gleam"),
         source = new Thing("Source"), message = new Thing("Message");
     int calls, step;
 
@@ -293,7 +337,7 @@ sealed class Stage : Papyrus.IHost
         Goods = Enumerable.Range(0, 6).Select(i => new Good(i)).ToArray();
         Show["Goods"] = Goods.ToArray<object>();
         Show["Noises"] = Goods.Select(_ => noise).ToArray();
-        (Show["Chime"], Show["Gleam"], Show["Source"], Show["Reach"], Show["Rise"]) = (chime, gleam, source, 34.0, 110.0);
+        (Show["Gleam"], Show["Source"], Show["Reach"], Show["Rise"]) = (gleam, source, 34.0, 110.0);
         chest = new([Regex.Replace(ChestText, @"State Sorting.*?EndState", "", RegexOptions.Singleline),
             "Int Function Store(Form akItem, ObjectReference akSource)\nakSource.RemoveItem(akItem)\nReturn 1\nEndFunction"], this);
         (chest["SortedMessage"], chest["UnsortedMessage"]) = (message, message);
@@ -316,7 +360,13 @@ sealed class Stage : Papyrus.IHost
     public double? Next { get; set; }
     public int Shown { get; private set; }
     public int Noises { get; private set; }
-    public int Chimes { get; private set; }
+    public int Closings { get; private set; }
+
+    /// <summary>What was still on its way up when it closed.</summary>
+    public int Rising { get; private set; }
+
+    /// <summary>Without the sound of version 0.3.1.</summary>
+    public bool IsMute { get; set; }
 
     /// <summary>Times that something stopped on its way up.</summary>
     public int Pauses { get; private set; }
@@ -427,7 +477,7 @@ sealed class Stage : Papyrus.IHost
             (Papyrus.Library { Name: "Math" }, "Cos") => Math.Cos((double)arguments[0] * Math.PI / 180),
             (Papyrus.Library { Name: "Math" }, "Sin") => Math.Sin((double)arguments[0] * Math.PI / 180),
             (Papyrus.Library { Name: "Math" }, "Sqrt") => Math.Sqrt((double)arguments[0]),
-            (Papyrus.Library { Name: "Game" }, "GetFormFromFile") => IsMissing ? null : (int)arguments[0] == 0x0F0340 ? Show : throw new NotSupportedException($"{arguments[0]:X}"),
+            (Papyrus.Library { Name: "Game" }, "GetFormFromFile") => IsMissing ? null : (int)arguments[0] switch { 0x0F0340 => Show, 0x0F0350 => IsMute ? null : closing, _ => throw new NotSupportedException($"{arguments[0]:X}") },
             (Papyrus.Library { Name: "Game" }, "GetPlayer") => player,
             (Papyrus.Library { Name: "Utility" }, "GetCurrentRealTime") => Now,
             (Papyrus.Library { Name: "Utility" }, "Wait") => null,
@@ -443,7 +493,7 @@ sealed class Stage : Papyrus.IHost
             (Papyrus.Instance, "UnregisterForUpdate") => Next = null,
             (Thing { Name: "Player" }, "GetParentCell") => PlayerIsHere ? room : away,
             (Thing { Name: "Noise" }, "Play") => Heard(ref arguments[0], () => Noises++),
-            (Thing { Name: "Chime" }, "Play") => Heard(ref arguments[0], () => Chimes++),
+            (Thing { Name: "Closing" }, "Play") => Heard(ref arguments[0], () => (Closings, Rising) = (Closings + 1, Goods.Count(g => g.On && !g.Fading))),
             (Thing { Name: "Gleam" }, "Play") => arguments[1] is > 0.0 ? null : throw new InvalidOperationException("a gleam without an end"),
             (Thing { Name: "Message" }, "Show") => Logged("Report"),
             (Good good, _) => Handle(good, function, arguments),

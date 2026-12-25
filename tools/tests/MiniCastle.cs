@@ -143,7 +143,9 @@ sealed class MiniCastle
     public MiniCastle()
     {
         AddItems();
-        foreach (var sound in SortShowWriter.Borrowed.Where(b => b != SortShowWriter.Gleam)) game.SoundMarkers.Add(new SoundMarker(sound, Release) { EditorID = $"Sound{sound.ID:X6}" });
+        foreach (var sound in SortShowWriter.Taken) game.SoundMarkers.Add(new SoundMarker(sound, Release) { EditorID = $"Sound{sound.ID:X6}" });
+        foreach (var sound in SortShowWriter.Copied) game.SoundDescriptors.Add(new SoundDescriptor(sound, Release) { EditorID = $"Sound{sound.ID:X6}" });
+        game.SoundOutputModels.Add(new SoundOutputModel(SortShowWriter.Around, Release) { EditorID = "Around" });
         game.EffectShaders.Add(new EffectShader(SortShowWriter.Gleam, Release) { EditorID = "Gleam" });
         AddLayers();
         // Before the builder reads the masters: the themes, when added, find their bases there.

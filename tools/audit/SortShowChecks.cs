@@ -24,8 +24,9 @@ static class SortShowChecks
         var placed = plugins.Records.Values.OfType<IPlacedObjectGetter>().ToList();
         var shown = new HashSet<FormKey>();
         int shows = 0;
-        foreach (var (function, id, name) in SortShowWriter.Places.Select(p => (p.Key, p.Id, p.Source)))
+        foreach (var place in SortShowWriter.Places)
         {
+            var (function, id, name) = (place.Key, place.Id, place.Source);
             var source = placed.SingleOrDefault(p => p.EditorID == name);
             var marker = placed.SingleOrDefault(p => p.FormKey.ID == id);
             if (source == null && marker == null) continue;
@@ -36,6 +37,7 @@ static class SortShowChecks
             {
                 shows++;
                 CheckGoods(plugins, marker, show, homes, shown, report);
+                CheckClosing(plugins, marker, new(plugins.Main.ModKey, SortShowWriter.ClosingId(place)), report);
             }
         }
 
@@ -43,6 +45,13 @@ static class SortShowChecks
         foreach (var stray in placed.Where(p => BaseOf(plugins, p)?.Model?.File.GivenPath.StartsWith(Folder, StringComparison.OrdinalIgnoreCase) == true && !shown.Contains(p.FormKey)))
             report.Problem($"{stray} is made for a show that does not have it");
         report.Note($"{shows} shows while the castle sorts, {shown.Count} goods");
+    }
+
+    /// <summary>The script finds the sound by its number, and says nothing when there is none.</summary>
+    static void CheckClosing(PluginSet plugins, IPlacedObjectGetter marker, FormKey closing, Report report)
+    {
+        if (!plugins.Records.TryGetValue(closing, out var record) || record is not ISoundMarkerGetter sound) report.Problem($"{marker} ends in silence: {closing.ID:X6} is no sound");
+        else if (!plugins.Links.TryResolve<ISoundDescriptorGetter>(sound.SoundDescriptor.FormKey, out var heard) || heard.SoundFiles.Count == 0) report.Problem($"{marker} ends in silence: {sound} has no file");
     }
 
     static void CheckGoods(PluginSet plugins, IPlacedObjectGetter marker, IScriptEntryGetter show, IReadOnlyDictionary<FormKey, FormKey> homes, HashSet<FormKey> shown, Report report)

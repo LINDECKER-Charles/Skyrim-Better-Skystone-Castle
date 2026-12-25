@@ -26,6 +26,43 @@ public class SortShowAuditTests
         Assert.DoesNotContain(castle.Problems(), p => p.Contains("BSC_Show"));
     }
 
+    /// <summary>The lid of the cart, heard from the cart. The script looks for it by number.</summary>
+    [Fact]
+    public void The_cart_closes_at_the_end()
+    {
+        var closing = castle.Main.SoundMarkers.Single(s => s.FormKey.ID == Marker.FormKey.ID + SortShowWriter.ToClosing);
+        var heard = castle.Main.SoundDescriptors[closing.SoundDescriptor.FormKey];
+        Assert.All(heard.SoundFiles, f => Assert.Contains("Crate_Close", f.GivenPath));
+        Assert.Equal(2, heard.SoundFiles.Count);
+        Assert.Equal(SortShowWriter.Around, heard.OutputModel.FormKey);
+    }
+
+    /// <summary>The registers and the book return share one sound: each has a number of its own, to be found by.</summary>
+    [Fact]
+    public void A_register_closes_like_a_book()
+    {
+        castle.Builder.Place(castle.Hall, "test:register", castle.Boards.Base.FormKey, MiniCastle.Here, default, editorId: "BSC_HallRegisterRef", persistent: true);
+        castle.Builder.Place(castle.Hall, "test:armory", castle.Boards.Base.FormKey, MiniCastle.Here, default, editorId: "BSC_ArmoryRegisterRef", persistent: true);
+        Assert.DoesNotContain(castle.Problems(), p => p.Contains("BSC_Show"));
+        var closings = castle.Main.SoundMarkers.Where(s => s.FormKey.ID is SortShowWriter.CollectionHallId + SortShowWriter.ToClosing or SortShowWriter.DeepArmoryId + SortShowWriter.ToClosing).ToList();
+        Assert.Equal(2, closings.Count);
+        Assert.All(castle.Main.SoundDescriptors[closings.Select(s => s.SoundDescriptor.FormKey).Distinct().Single()].SoundFiles, f => Assert.Contains("Book_Close", f.GivenPath));
+    }
+
+    [Fact]
+    public void A_show_that_ends_in_silence()
+    {
+        castle.Main.SoundMarkers.Remove(castle.Main.SoundMarkers.Single(s => s.EditorID == "BSC_ShowCart_Closing").FormKey);
+        Finds("ends in silence: 0F0350 is no sound");
+    }
+
+    [Fact]
+    public void A_closing_without_a_file()
+    {
+        castle.Main.SoundDescriptors.Single(s => s.EditorID == "BSC_ClosingLid").SoundFiles.Clear();
+        Finds("has no file");
+    }
+
     /// <summary>A register comes with a later version: its show follows without anything to change.</summary>
     [Fact]
     public void A_register_gets_its_show_once_it_is_there()

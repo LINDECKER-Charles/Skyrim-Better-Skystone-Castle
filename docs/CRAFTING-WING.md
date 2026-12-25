@@ -82,8 +82,8 @@ enchantment, which is slower. The property `InspectGear` turns this off.
 
 ## What shows while it sorts
 
-A sack, a sword, an ingot, a potion, a pelt and a shield rise from the cart one after another, turn around it in a gleam of golden sparks and fade, each with the noise it makes when it is picked up. A soft chime
-tells that the sorting is over. None of it stops the player: nothing collides, nothing can be taken, no key is locked and no message is covered.
+A sack, a sword, an ingot, a potion, a pelt and a shield rise from the cart one after another, turn around it in a gleam of golden sparks and fade, each with the noise it makes when it is picked up. When the
+last one is gone the lid of the cart falls shut: the sorting is over. The registers and the book return close like a book. None of it stops the player: nothing collides, nothing can be taken, no key is locked and no message is covered.
 
 [`BSC_SortShow`](../scripts/Source/BSC_SortShow.psc) runs it, and the other places that sort have theirs: the book return of the Great Library, and the registers at the entrance of the Collection Hall and of the
 Deep Armory. The script of the place calls `BSC_SortShow.Play(<place>)` when it begins and `BSC_SortShow.End(<place>)` when it is done; both return at once, and the sorting never waits for the show.
@@ -91,7 +91,8 @@ Deep Armory. The script of the place calls `BSC_SortShow.Play(<place>)` when it 
 - **Duration**: at least two seconds, and eleven at most if `End` never comes; the last goods then take three more to fade. A long sorting calls `Play` again as it goes, which makes the show last with it.
 - **It takes care of itself**: nothing starts unless the player is in the room, and leaving the room puts all the goods away. A show saved halfway goes on and ends once the save is loaded.
 - **[Levels of detail](CASTLE-WORKS.md#levels-of-detail)**: half of the goods at level 2, the noises alone at level 3. At rest the goods are disabled and cost nothing.
-- **To add a place**: a number in `BSC_SortShow`, and its line in `tools/works/SortShowWriter.cs`: what the goods come out of, how far they swing, which ones. The audit wants a show over each place that sorts.
+- **To add a place**: a number in `BSC_SortShow`, and its line in `tools/works/SortShowWriter.cs`: what the goods come out of, how far they swing, which ones, and what closes at the end
+  (`Ends`). The audit wants a show over each place that sorts, and a sound at its end.
 - **The goods** are recipes in `assets/meshes/BSC/Show`, made of models of the base game, without collision.
 
 ## The models of the containers
@@ -131,6 +132,7 @@ A container stands on an `XMarkerHeading` it is linked to. A save keeps a contai
 | `BSC_CraftingWing` | The cell, with the lighting of the armory |
 | `BSC_SortChestRef` | The sorting cart and its rules |
 | `BSC_ShowCart`, `BSC_ShowCart_<Good>` | What runs the show over the cart, `0F0340`, and its goods, initially disabled |
+| `BSC_ShowCart_Closing`, `BSC_ClosingLid`, `BSC_ClosingCover` | The sound that ends a show, whose number is the one of the place plus `10` (`0F0350` for the cart), and the two that they play |
 | `BSC_Bin<Kind>`, `BSC_Bin<Kind>Ref` | A container and its placed reference |
 | `BSC_HubFloor` | Floor and ceiling of the middle of the hub |
 | `BSC_Sort<Kind>` | Form lists used as filters |
