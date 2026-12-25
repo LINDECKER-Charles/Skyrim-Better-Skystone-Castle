@@ -20,9 +20,6 @@ sealed class UniqueWriter
     /// <summary>Start of the EditorIDs of the register that serves the six parts, and the list of all the records that they have a place for.</summary>
     public const string RegisterName = "BSC_ArmoryRegister", EveryRecord = "BSC_UniqueEveryRecord";
 
-    /// <summary>Don't Havok Settle: a piece stays where it hangs, whatever its model weighs.</summary>
-    const int HeldInPlace = 0x20000000;
-
     /// <summary>Records of the glass and of the registers of the Collection Hall, made by hand.</summary>
     /// The lectern of the whole room is the larger one.
     const float StandScale = .85f;
@@ -32,9 +29,7 @@ sealed class UniqueWriter
     /// Bays that changed place since an earlier version.
     IReadOnlySet<string> moved;
 
-    const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Stone = "BSC_CastStone", Clear = "BSC_CastClear", Register = "BSC_CollectionRegister";
-
-    static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
+    const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Register = Exhibits.Register;
 
     readonly PluginBuilder plugin;
     readonly Cell cell;
@@ -155,9 +150,8 @@ sealed class UniqueWriter
             Scripts.Of("Replicas", plugin.FormList("UniqueReplicas:" + stratum.Key, name + "_Replicas", pieces.Where(p => p.Item.Copy != null).Select(p => p.Item.Copy.Value))),
             Scripts.Of("Choices", plugin.FormList("UniqueChoices:" + stratum.Key, name + "_Choices", choices)));
         // As in the Collection Hall: a save keeps the chest where it first met it, and the marker says where it stands now.
-        var spot = plugin.Place(cell, "unique:chestspot:" + stratum.Key, Heading, vault.Placement.Position, vault.Placement.Rotation, editorId: name + "_ChestSpot", persistent: true);
-        Link(vault, spot);
-        if (hidden.Count > 0) Link(spot, HiddenShapes(stratum, hidden));
+        var spot = Exhibits.ChestSpot(plugin, cell, "unique:chestspot:" + stratum.Key, name + "_ChestSpot", vault);
+        if (hidden.Count > 0) Exhibits.Hide(plugin.PlaceHidden(cell, origin, Exhibits.HidingKey("unique:hidden:" + stratum.Key, hidden), name + "_HiddenShapes"), spot, hidden);
 
         var lectern = plugin.Place(cell, "unique", new Layout.Piece("lectern:" + stratum.Key, null, desk.Register.At, desk.Register.Turn, StandScale), origin, StandBase());
         var (position, rotation, scale) = Lectern.Book(lectern.Placement.Position, lectern.Placement.Rotation.Z, StandScale);
@@ -208,12 +202,9 @@ sealed class UniqueWriter
 
         var at = origin + new P3Float(placed.At.X, placed.At.Y, placed.At.Z);
         var turn = Poses.Angles(placed.Turn) is var a ? new P3Float(a.X, a.Y, a.Z) : default;
-        var real = plugin.Place(cell, "unique:ref:" + item.Key, piece.FormKey, at, turn, placed.Scale, persistent: true, disabled: true);
-        real.MajorRecordFlagsRaw |= HeldInPlace;
+        var real = Exhibits.ShowPiece(plugin, cell, "unique:ref:" + item.Key, piece.FormKey, at, turn, placed.Scale);
         if (moved) plugin.Fix(cell, real, "unique:fixture:" + item.Key);
-        var empty = plugin.Place(cell, "unique:spot:" + item.Key, cast.FormKey, at, turn, placed.Scale);
-        empty.MajorRecordFlagsRaw |= HeldInPlace;
-        empty.EnableParent = PluginBuilder.Follow(real.FormKey, opposite: true);
+        Exhibits.ShowCast(plugin, cell, "unique:spot:" + item.Key, cast.FormKey, real);
         return real.FormKey;
     }
 
@@ -253,11 +244,7 @@ sealed class UniqueWriter
         model.AlternateTextures = new();
         for (int i = 0; i < shapes.Count; i++)
             if (skins.FirstOrDefault(s => shapes[i][..Math.Max(0, shapes[i].LastIndexOf(' '))] == s.Name) is { } skin)
-            {
-                var dressed = new AlternateTexture { Name = shapes[i], Index = i };
-                dressed.NewTexture.SetTo(skin.NewTexture.FormKey);
-                model.AlternateTextures.Add(dressed);
-            }
+                model.AlternateTextures.Add(Exhibits.Skin(shapes[i], i, skin.NewTexture.FormKey));
         if (model.AlternateTextures.Count == 0) throw new InvalidOperationException($"{item.Key}: {path} has none of the shapes {string.Join(", ", skins.Select(s => s.Name))} that the item dresses");
         return model;
     }
@@ -278,35 +265,20 @@ sealed class UniqueWriter
         hidden = GlassShapes.After(nodes, []).Opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var left = GlassShapes.After(nodes, hidden);
         if (left.Opaque.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} cannot be glass, {string.Join(", ", left.Opaque.Select(s => $"'{s.Name}' ({s.Opaque})"))} would show");
-        var model = new Model { File = path[@"meshes\".Length..], AlternateTextures = new() };
-        for (int i = 0; i < shapes.Count; i++)
-        {
-            var texture = new AlternateTexture { Name = shapes[i], Index = i };
-            texture.NewTexture.SetTo(Named(hidden.Contains(shapes[i], StringComparer.OrdinalIgnoreCase) ? Clear : Stone));
-            model.AlternateTextures.Add(texture);
-        }
-        return model;
+        var gone = hidden;
+        return Exhibits.Cast(path[@"meshes\".Length..], shapes.Select(s => (s, (FormKey?)Named(gone.Contains(s, StringComparer.OrdinalIgnoreCase) ? Exhibits.Clear : Exhibits.Stone))).ToList());
     }
 
     ObjectBounds BoundsOf(string path)
     {
         var (low, high) = Solid.Bounds(models.Meshes[path].Body);
-        return PluginBuilder.Bounds((short)MathF.Floor(low.X), (short)MathF.Floor(low.Y), (short)MathF.Floor(low.Z), (short)MathF.Ceiling(high.X), (short)MathF.Ceiling(high.Y), (short)MathF.Ceiling(high.Z));
+        return Exhibits.Around(low, high);
     }
 
     // ---- What everything shares
 
-    /// <summary>A save keeps the lists of the marker that it first met: new lists come on a new marker.</summary>
-    PlacedObject HiddenShapes(Uniques.Stratum stratum, IReadOnlyList<(FormKey Cast, string Shape)> hidden)
-    {
-        uint hash = hidden.SelectMany(h => $"{h.Cast}{h.Shape}").Aggregate(2166136261u, (sum, letter) => (sum ^ letter) * 16777619);
-        var marker = plugin.PlaceHidden(cell, origin, $"unique:hidden:{stratum.Key}:{hash:x8}", $"BSC_Unique_{stratum.Key}_HiddenShapes");
-        marker.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", hidden.Select(h => h.Cast)), Scripts.Of("Shapes", hidden.Select(h => h.Shape)));
-        return marker;
-    }
-
     void Template(string name, string editorId, uint id, P3Float at) =>
-        plugin.Place(cell, plugin.Fixed("ref:" + editorId, id), Named(name), at, default, 1, editorId, persistent: true).MajorRecordFlagsRaw |= HeldInPlace;
+        plugin.Place(cell, plugin.Fixed("ref:" + editorId, id), Named(name), at, default, 1, editorId, persistent: true).MajorRecordFlagsRaw |= Exhibits.HeldInPlace;
 
     FormKey NotCarried(Uniques.Item item) =>
         item.Warning != null ? Say(Clean(item.Key), "I do not carry it. " + item.Warning)
@@ -328,11 +300,4 @@ sealed class UniqueWriter
         plugin.Add(new Mutagen.Bethesda.Skyrim.Activator(plugin.Key("acti:" + key), SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = name, ActivateTextOverride = verb, Model = model, ObjectBounds = bounds });
 
     static string Clean(string key) => string.Concat(key.Split('-').Select(w => w.Length == 0 ? "" : char.ToUpperInvariant(w[0]) + w[1..]));
-
-    static void Link(PlacedObject from, PlacedObject to)
-    {
-        var link = new LinkedReferences();
-        link.Reference.SetTo(to);
-        from.LinkedReferences.Add(link);
-    }
 }

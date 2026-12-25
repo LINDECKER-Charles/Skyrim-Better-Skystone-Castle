@@ -48,16 +48,33 @@ static class PatchCells
                 continue;
             }
             var known = patch.ModHeader.MasterReferences.Select(m => m.Master).ToList();
-            patch.WriteToBinary(output, new BinaryWriteParameters
-            {
-                MastersListOrdering = new MastersListOrderingByLoadOrder(masters.Concat(known).Append(main.ModKey).Distinct()),
-                NextFormID = NextFormIDOption.NoCheck,
-            });
+            Save(patch, masters.Concat(known).Append(main.ModKey), output);
             var lost = known.Except(MastersOf(output)).ToList();
             if (lost.Count > 0) throw new InvalidOperationException($"{patch.ModKey} would lose the master(s) {string.Join(", ", lost)}");
             if (changed.Count > 0) Console.WriteLine($"{patch.ModKey}: {changed.Count} room(s) as in the main plugin: {string.Join(", ", changed.Select(c => c.EditorID ?? c.FormKey.ToString()))}");
         }
     }
+
+    /// <summary>Writes the collections that have a layout (<see cref="CollectionWriter"/>) into the same folder, with their FormIDs.</summary>
+    /// <param name="before">The game, the castle, then our main plugin.</param>
+    /// <param name="keys">Folder of their FormIDs, one file for each.</param>
+    public static void WriteCollections(IEnumerable<(CollectionLayout Layout, Collectibles Mod)> collections, IReadOnlyList<ISkyrimModGetter> before, string keys, string folder)
+    {
+        foreach (var (layout, mod) in collections)
+        {
+            var own = FormKeyStore.OfPatch(Path.Combine(keys, layout.Patch + ".json"), ModKey.FromFileName(layout.Plugin));
+            var patch = CollectionWriter.Write(layout, mod, before, own);
+            Save(patch, before.Select(m => m.ModKey).Append(ModKey.FromFileName(mod.Plugin)), Path.Combine(folder, layout.Plugin));
+            own.Save();
+            Console.WriteLine($"{layout.Plugin}: {layout.Pieces.Length} pieces of {mod.Plugin}, {own.Unused.Count} FormIDs no longer used, next {own.NextFormID:X6}");
+        }
+    }
+
+    static void Save(SkyrimMod patch, IEnumerable<ModKey> order, string output) => patch.WriteToBinary(output, new BinaryWriteParameters
+    {
+        MastersListOrdering = new MastersListOrderingByLoadOrder(order.Distinct()),
+        NextFormID = NextFormIDOption.NoCheck,
+    });
 
     static List<ModKey> MastersOf(string file)
     {

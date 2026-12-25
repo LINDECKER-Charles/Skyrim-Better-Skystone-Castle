@@ -151,6 +151,13 @@ function Set-NextFormId {
         $path = Join-Path $data $patch.Name
         if (Test-Path -LiteralPath $path) { Write-NextFormId $path ([Convert]::ToUInt32(($patch.Value -split '[ -]')[-1], 16) + 1) }
     }
+
+    foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $works 'formkeys\patches') -Filter '*.json' -File -ErrorAction SilentlyContinue)) {
+        $path = Join-Path $data "BetterSkystoneCastle-$($file.BaseName).esp"
+        $keys = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+        $last = ($keys.PSObject.Properties | ForEach-Object { $_.Value } | Measure-Object -Maximum).Maximum
+        if (Test-Path -LiteralPath $path) { Write-NextFormId $path ([uint32]$last + 1) }
+    }
 }
 
 # Raises the next FormID of a plugin, and never lowers that of a patch: what is above the retired numbers may be its own newer records.

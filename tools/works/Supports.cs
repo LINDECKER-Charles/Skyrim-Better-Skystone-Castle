@@ -21,6 +21,9 @@ static partial class Supports
     /// <summary>Static of the long pedestal.</summary>
     public const string Long = "0F0101:" + Main + ".esp";
 
+    /// <summary>Static of the square one.</summary>
+    public const string Square = "0F0100:" + Main + ".esp";
+
     /// <summary>What <see cref="Alone"/> did.</summary>
     /// <param name="Text">With LF, whatever the text given had.</param>
     /// <param name="Removed">Copies taken out.</param>

@@ -291,6 +291,46 @@ public sealed class FormKeyStoreTests : IDisposable
         Assert.Equal(0x048000u, new FormKeyStore(file, Mod).NextFormID);
     }
 
+    // ---- The patches that the works write
+
+    static readonly ModKey Patch = ModKey.FromFileName("BetterSkystoneCastle-Skulls.esp");
+    string PatchFile => Path.Combine(folder, FormKeyStore.Folder, FormKeyStore.Patches, "Skulls.json");
+
+    [Fact]
+    public void A_patch_counts_from_the_first_number_of_a_light_plugin()
+    {
+        var keys = FormKeyStore.OfPatch(PatchFile, Patch);
+        Assert.Equal(new FormKey(Patch, 0x800), keys.Fixed("chest", 0x800));
+        Assert.Equal(new FormKey(Patch, 0x801), keys["piece"]);
+        Assert.Equal(0x802u, keys.NextFormID);
+        keys.Save();
+        var next = FormKeyStore.OfPatch(PatchFile, Patch);
+        Assert.Equal((0x802u, 0x801u), (next["other"].ID, next["piece"].ID));
+        Assert.Equal(["chest"], next.Unused);
+    }
+
+    [Fact]
+    public void A_patch_stops_at_the_last_number_of_a_light_plugin()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(PatchFile));
+        File.WriteAllText(PatchFile, """{"last": 4095}""");
+        Assert.Throws<InvalidOperationException>(() => FormKeyStore.OfPatch(PatchFile, Patch)["one more"]);
+        File.WriteAllText(PatchFile, """{"beyond": 4096}""");
+        Assert.Throws<InvalidOperationException>(() => FormKeyStore.OfPatch(PatchFile, Patch));
+        File.WriteAllText(PatchFile, """{"one": 2049, "two": 2049}""");
+        Assert.Throws<InvalidOperationException>(() => FormKeyStore.OfPatch(PatchFile, Patch));
+    }
+
+    /// <summary>Their folder lies among the files of the themes, and is none of them.</summary>
+    [Fact]
+    public void The_main_store_leaves_the_patches_alone()
+    {
+        var patch = FormKeyStore.OfPatch(PatchFile, Patch);
+        _ = patch["piece"];
+        patch.Save();
+        Assert.Empty(new FormKeyStore(file, Mod).Unused);
+    }
+
     [Fact]
     public void The_versioned_files_give_each_number_once_and_keep_to_their_blocks()
     {

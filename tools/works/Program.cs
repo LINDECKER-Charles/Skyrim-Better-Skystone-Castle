@@ -7,8 +7,9 @@ using Mutagen.Bethesda.Skyrim;
 // Called by tools/works.ps1.
 //   apply <game Data> <castle plugin> <plugin> <output> <FormKeys file> [--replace]
 //     The FormKeys of the themes are read from and written to the folder formkeys next to that file.
-//   patches <game Data> <castle plugin> <plugin> <output folder> <patch>...
-//     Writes the patches there, with their rooms described as in the plugin.
+//   patches <game Data> <castle plugin> <plugin> <output folder> <folder of the FormKeys of the patches> <patch>... [--replace]
+//     Writes the patches there, with their rooms described as in the plugin. A collection that has a layout (layouts/collections) is written from it when it is not among
+//     the patches yet, or with --replace.
 //   supports <folder of the text of the plugins>
 //     Called by tools/supports.ps1: one pedestal under each piece of the collection patches, the same in every theme.
 //   regroup <folder of the text of the plugins>
@@ -23,6 +24,8 @@ using Mutagen.Bethesda.Skyrim;
 //     Called by tools/scenery.ps1: the rooms of the hall that may close and that show with these patches, by commas, as a state of the scenery names them.
 //   detail <plugin>
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
+//   collectibles <output> <plugin of a collection mod> <plugins whose models it uses, the game first>... [--versions <other copies of the plugin, whose files are read last>...] [--detail]
+//     What the pieces of the mod are, to keep in layouts/collectibles: see docs/mods/collections.md.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
@@ -44,6 +47,7 @@ try
         Console.WriteLine(open.Count == 0 ? "none" : string.Join(',', open));
         return 0;
     }
+    if (args[0] == "collectibles") return Measure(args[1], args[2], args[3..]);
     if (args[0] == "detail")
     {
         Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(Detail.Published(Open(args[1])).OrderBy(p => p.Key.ToString(), StringComparer.Ordinal).ToDictionary(p => p.Key.ToString(), p => p.Value),
@@ -56,7 +60,7 @@ try
     {
         "apply" => Apply(masters, args[3], args[4], args[5], args.Contains("--replace"), MeshIndex.Lazily([args[1], .. new[] { args[2], args[3] }.Select(p => Path.GetDirectoryName(Path.GetFullPath(p)))]),
             StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), Path.GetDirectoryName(Path.GetFullPath(args[3])))),
-        "patches" => Patches(masters, args[3], args[4], args[5..]),
+        "patches" => Patches(masters, args[3], args[4], args[5], args[6..].Where(a => a != "--replace").ToArray(), args.Contains("--replace")),
         "poses" => Poses(masters, args[3], args[4], args[5..], StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
         "bays" => Bays(masters, args[4], args.ElementAtOrDefault(5), StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
         "compare" => Compare(masters, args[3], args[4]),
@@ -70,6 +74,24 @@ catch (InvalidOperationException problem)
 }
 
 static ISkyrimModGetter Open(string file) => SkyrimMod.CreateFromBinaryOverlay(file, Release);
+
+static int Measure(string output, string plugin, string[] rest)
+{
+    var others = rest.TakeWhile(a => a != "--versions" && a != "--detail");
+    var files = new CastleScenery.GameFiles(others.Append(plugin), fallbacks: rest.SkipWhile(a => a != "--versions").Skip(1).Where(a => a != "--detail"));
+    var mod = Open(plugin);
+    var found = Collectibles.Measure(mod, files);
+    if (rest.Contains("--detail"))
+        foreach (var model in found.Items.GroupBy(i => i.Mesh, StringComparer.OrdinalIgnoreCase))
+        {
+            var first = model.First();
+            Console.WriteLine($"{first.Id} {first.EditorId} \"{first.Name}\" {first.Mesh} {first.Size.X:0.#} x {first.Size.Y:0.#} x {first.Size.Z:0.#} from {first.Bottom.Z:0.##}{(first.Loose ? " NO COLLISION" : "")} [{string.Join(", ", first.Moves ?? [])}] {model.Count()} item(s)");
+            foreach (string line in Collectibles.Detail(files.Read(CastleScenery.GameFiles.ModelPath(first.Mesh)))) Console.WriteLine("  " + line);
+        }
+    File.WriteAllText(output, found.Text());
+    Console.WriteLine($"{mod.ModKey}: {found.Items.Length} pieces on {found.Items.Select(i => i.Mesh.ToLowerInvariant()).Distinct().Count()} models");
+    return 0;
+}
 
 /// <param name="meshExists">The models a theme may name by path: those of the game's Data, of the castle's folder, and ours, built next to the plugin.</param>
 /// <param name="models">The same models, with ours: they fill the stands of the showroom.</param>
@@ -144,9 +166,12 @@ static int Bays(List<ISkyrimModGetter> masters, string output, string file, Stan
     static float[] Turned(System.Numerics.Vector3 angles) => [angles.X, angles.Y, angles.Z];
 }
 
-static int Patches(List<ISkyrimModGetter> masters, string plugin, string folder, string[] patches)
+static int Patches(List<ISkyrimModGetter> masters, string plugin, string folder, string keys, string[] patches, bool replace)
 {
-    PatchCells.Write(patches, masters[^1], Open(plugin), masters.Select(m => m.ModKey).ToList(), folder);
+    var main = Open(plugin);
+    var written = CollectionLayout.ReadAll().Where(c => replace || !patches.Any(p => string.Equals(Path.GetFileName(p), c.Plugin, StringComparison.OrdinalIgnoreCase))).ToList();
+    PatchCells.Write(patches.Where(p => !written.Any(c => string.Equals(Path.GetFileName(p), c.Plugin, StringComparison.OrdinalIgnoreCase))), masters[^1], main, masters.Select(m => m.ModKey).ToList(), folder);
+    PatchCells.WriteCollections(written.Select(c => (c, Collectibles.Read(c.Patch))), [.. masters, main], keys, folder);
     return 0;
 }
 
