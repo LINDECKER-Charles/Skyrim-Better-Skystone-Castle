@@ -26,6 +26,8 @@ of the merchants are left out. Each room is looked at in the states of the decor
 | `Bare` | all bought | the same |
 | `Theme1`..`Theme3` | all bought | the 30 elements of the theme, the layers they carry, the fixtures they leave, the theme's set |
 | `Alone:<n>:<Element>` | all bought | that element on the bare castle |
+| `Found` | all bought | the same, with everything that the player finds, collects or hires |
+| `Found:<FormID>:<plugin>` | all bought | the same, with only what that reference or marker shows |
 | `AsBuilt` | all bought | the fixtures and every layer of Lazz's originals: a reference, never judged |
 | `Owned:<n>:<E1>,<E2>` | all bought | those elements of the theme: for the renders only |
 
@@ -34,6 +36,13 @@ not. Then each element that has a piece in the room is judged alone on the bare 
 of another element floats there. Together, the whole themes and the elements alone cover any part of a theme that the player owns. The bare
 castle is sorted once per room; each element only adds its pieces and hides the fixtures it replaces. Reach is judged as a new game against the
 bare castle, then in each theme.
+
+What only the player's progress shows, a book found, a crystal lit, the contract of someone to hire, is in none of these states. It is judged
+in `Found`, that shows it all at once: a meal rests on its tray there. The cast, the mark or the page that gives way follows it with the opposite flag, so that they
+never show together. Two things that take turns, two dishes of one table, have no such flag: what is wrong in `Found` is looked at again
+with its own marker alone, and refused only when it is wrong there too. What is seen this way is a reference of ours, a patch included, that starts hidden and that a
+script or a form list names: what nothing names was given up in some version, and never comes back. The goods that fly in a sorting show are left
+out, and two things of different markers that run into each other are not told. Reach is not judged in `Found`.
 
 The [spare walls](../works/README.md#walls-of-older-saves) that carry the player while an older save loads show in no state. The second ones that the plugin keeps of a
 few of the castle's walls, to know when they stand, are left out.
@@ -65,7 +74,8 @@ place, and say nothing of a frame rate.
 ### Only the themes
 
 `-ThemesOnly` judges only the pieces that an element shows: its own, and those of the layers it carries. The rest of the room is read, as what
-holds them, but not judged, and the doors are not sealed. `tools/test.ps1` judges the Collection Hall so, until its own models have their lines.
+holds them, and only judged for what [reaches over an edge](#over-the-edge) or is run through, which asks nothing of a model: a piece whose model has no line counts as one
+that stands. The doors are not sealed. `tools/test.ps1` judges the Collection Hall so, until its own models have their lines.
 
 ### The themes are judged at all
 
@@ -141,6 +151,8 @@ night or glow, and trees as the game's models have them.
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
+| reaches over the edge | A small piece (at most 140 wide and 160 high) that stands or lies on furniture: 8 % of its foot or more is in the void, 3 units or more past the edge, with a drop of more than 12 units under it. See [Over the edge](#over-the-edge) |
+| run through | More than a fifth of a small piece that stands, seen from its middle, is behind a face of a wall, an arch or a vault: a `Room` piece, or anything longer than 420 units |
 | touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
@@ -160,6 +172,19 @@ What a new game keeps behind the boards of a section only has to be reached once
 
 "The player cannot come near it" without anything in the way means an invisible wall: draw the floor and the walls with `-Sheet`, the last column is their
 collision. `DIntRCenter01` of the base game is such a block.
+
+### Over the edge
+
+"Floats" lets a piece stand as soon as a fifth of its foot rests on something: feet are hollow and floors are rough. A register that hangs a fifth of
+its width over its desk passes there. `EdgeCheck.cs` looks at the underside from below, on a grid of 24 points along the longest side:
+
+- the foot is the part of the underside that is at most 3 units, or 6 % of the height, above the lowest point. The arms of a candlestick, the belly of a pot, the back of a
+  chair and the raised side of a leaning book are above it: they may reach out;
+- a point of the foot is held when something is less than 12 units under it. The book below, a step or the lid of a chest are no void;
+- a piece that a floor holds is not judged: a `Room` piece, or anything longer than 420 units. A floor ends where the room does.
+
+Weapons (`Flat`) and what hangs are not judged. A copy that stands where a piece of the castle reaches over an edge may do the same. What was
+looked at and is right has a line in `accepted.json`, with the rule `edge` and its reach in units, or `through` and the share that is behind.
 
 ### The crosshair
 

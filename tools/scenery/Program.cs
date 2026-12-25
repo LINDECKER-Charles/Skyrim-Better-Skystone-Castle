@@ -52,8 +52,8 @@ static class SceneryProgram
             var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null, accepted);
             var cellProblems = judge.Problems();
             foreach (var problem in cellProblems) Console.WriteLine($"PROBLEM {cell}: {problem}");
-            foreach (string left in judge.AcceptedContacts) Console.WriteLine($"ACCEPTED {cell}: {left}");
-            Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, {cellProblems.Count} problem(s)");
+            foreach (string left in judge.LeftAsIs) Console.WriteLine($"ACCEPTED {cell}: {left}");
+            Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, pieces found by the player: {judge.ProgressPieces}, {cellProblems.Count} problem(s)");
             problems += cellProblems.Count;
             if (!themesOnly) judge.Count(budget);
         }
@@ -103,7 +103,7 @@ static class SceneryProgram
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
         var shown = ThemeState.Parse(state);
-        if (!reader.Themes.HasThemes && shown is not (ThemeState.NewGame or ThemeState.Bare or ThemeState.AsBuilt))
+        if (!reader.Themes.HasThemes && shown is not (ThemeState.NewGame or ThemeState.Bare or ThemeState.AsBuilt or ThemeState.Found))
             throw new InvalidOperationException($"the plugin has no decoration themes: {shown} cannot be shown");
         _ = reader.Themes.Of(shown); // An unknown theme or element fails here, before anything is written.
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
@@ -196,7 +196,7 @@ static class SceneryProgram
             total += found.Count;
         }
         if (cells == "*" && state == "*")
-            foreach (var line in accepted.Unused.Where(l => l.Rule != ContactCheck.Rule)) Console.WriteLine($"NOT NEEDED any more in accepted.json: {line.Rule} of {string.Join(", ", line.Pieces)}");
+            foreach (var line in accepted.Unused.Where(l => !PlacementCheck.Accepting.Contains(l.Rule))) Console.WriteLine($"NOT NEEDED any more in accepted.json: {line.Rule} of {string.Join(", ", line.Pieces)}");
         Console.WriteLine($"defects: {total}");
         return total == 0 ? 0 : 1;
     }

@@ -6,7 +6,7 @@ namespace CastleScenery;
 
 /// <summary>A state of the decoration themes that the checks judge, or that a render shows.</summary>
 /// <remarks>Text forms, as <c>-State</c> takes them: <c>NewGame</c>, <c>Bare</c>, <c>AsBuilt</c>, <c>Theme1</c>..<c>Theme3</c>,
-/// <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>. Any of them at a lower level of detail, 1 to 3, with <c>@&lt;level&gt;</c>
+/// <c>Found</c>, <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>. Any of them at a lower level of detail, 1 to 3, with <c>@&lt;level&gt;</c>
 /// behind it: <c>Theme1@3</c>.</remarks>
 abstract record ThemeState
 {
@@ -31,6 +31,10 @@ abstract record ThemeState
 
     /// <summary>Lazz's castle as he built it, for reference only: the fixtures and every layer of originals.</summary>
     public sealed record AsBuilt : ThemeState { protected override string Name => nameof(AsBuilt); }
+
+    /// <summary>The bare castle, with what the player finds, collects or hires: see <see cref="SceneReader.Progress"/>.</summary>
+    /// <param name="Only">The one thing that shows. Everything at once when null, even what a game never shows together.</param>
+    public sealed record Found(FormKey? Only = null) : ThemeState { protected override string Name => Only is { } key ? $"{nameof(Found)}:{key}" : nameof(Found); }
 
     /// <summary>Theme <paramref name="Number"/> active, its 20 elements owned.</summary>
     public sealed record Theme(int Number) : ThemeState { protected override string Name => $"Theme{Number}"; }
@@ -67,10 +71,12 @@ abstract record ThemeState
             [nameof(NewGame)] => new NewGame(),
             [nameof(Bare)] => new Bare(),
             [nameof(AsBuilt)] => new AsBuilt(),
+            [nameof(Found)] => new Found(),
+            [nameof(Found), var id, var plugin] when FormKey.TryFactory($"{id}:{plugin}", out var only) => new Found(only),
             [var theme] when theme.StartsWith(nameof(Theme), StringComparison.Ordinal) && int.TryParse(theme[nameof(Theme).Length..], out int n) && n > 0 => new Theme(n),
             [nameof(Alone), var n, var element] when int.TryParse(n, out int number) && number > 0 && element.Length > 0 => new Alone(number, element),
             [nameof(Owned), var n, var elements] when int.TryParse(n, out int number) && number > 0 && elements.Length > 0 => new Owned(number, elements.Split(',')),
-            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..., with @<level> behind it for less detail"),
+            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Found, Found:<FormKey>, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..., with @<level> behind it for less detail"),
         };
     }
 }
@@ -254,7 +260,7 @@ sealed class ThemeStates
         if (!HasThemes) return new Dictionary<FormKey, bool>();
         var wanted = state switch
         {
-            ThemeState.NewGame or ThemeState.Bare => Wanted(1, _ => false),
+            ThemeState.NewGame or ThemeState.Bare or ThemeState.Found => Wanted(1, _ => false),
             ThemeState.AsBuilt => AsBuilt(),
             ThemeState.Theme { Number: var n } => Wanted(n, _ => true),
             ThemeState.Alone { Number: var n, Element: var key } => Wanted(n, e => e.Key == Find(n, key).Key),

@@ -72,7 +72,7 @@ sealed class ThemedRoom
         return light.FormKey;
     }
 
-    public FormKey Place(FormKey item, Vector3 at, FormKey? parent = null, string editorId = null, VirtualMachineAdapter scripts = null, bool disabled = false, float? radius = null)
+    public FormKey Place(FormKey item, Vector3 at, FormKey? parent = null, string editorId = null, VirtualMachineAdapter scripts = null, bool disabled = false, float? radius = null, bool opposite = false)
     {
         var placed = new PlacedObject(new FormKey(Mod.ModKey, next++), Release)
         {
@@ -80,6 +80,7 @@ sealed class ThemedRoom
         };
         placed.Base.SetTo(item);
         if (parent is { } leader) placed.EnableParent = new EnableParent { Reference = leader.ToLink<IPlacedGetter>() };
+        if (opposite) placed.EnableParent.Flags = EnableParent.Flag.SetEnableStateToOppositeOfParent;
         if (disabled) placed.MajorRecordFlagsRaw |= Disabled;
         if (editorId != null) placed.MajorRecordFlagsRaw |= Persistent;
         (editorId != null ? cell.Persistent : cell.Temporary).Add(placed);
@@ -122,7 +123,7 @@ sealed class ThemedRoom
 
     public void Controller(string script = ThemeStates.ControllerScript) => Place(PluginBuilder.Marker, Vector3.Zero, editorId: "BSC_DecorThemesRef", scripts: Scripts.Attach(script));
 
-    FormKey List(string editorId, IEnumerable<FormKey> items)
+    public FormKey List(string editorId, IEnumerable<FormKey> items)
     {
         var list = new FormList(new FormKey(Mod.ModKey, next++), Release) { EditorID = editorId };
         list.Items.AddRange(items.Select(i => i.ToLink<ISkyrimMajorRecordGetter>()));
