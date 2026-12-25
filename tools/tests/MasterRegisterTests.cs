@@ -655,6 +655,10 @@ sealed class Room : Papyrus.IHost
     /// <summary>What happens once, right after the first call of a function.</summary>
     public (string Function, Action Do)? Meanwhile { get; set; }
 
+    /// <summary>What happens before each call of the game, by its number since the room was made. It may throw: the script dies there.</summary>
+    public Action<int> Before { get; set; }
+    public int Calls { get; private set; }
+
     public static Item[] Junk(int count) => Enumerable.Range(0, count).Select(i => new Item($"Junk {i}")).ToArray();
 
     /// <summary>The first items of a chest, without its item of several records.</summary>
@@ -683,6 +687,9 @@ sealed class Room : Papyrus.IHost
     }
 
     ScriptTime spent;
+
+    /// <summary>A sweep that goes on with the list of chests it had, as one that a save stopped halfway.</summary>
+    public void Resume(int ranks) => Master.Call("Sweep", Player, Enumerable.Range(0, ranks).Select(rank => rank == MapRank ? null : Patch(rank < MapRank ? rank : rank - 1)).ToArray(), null);
 
     /// <summary>First button of the register of one collection.</summary>
     public ScriptTime Section(int vault)
@@ -734,6 +741,7 @@ sealed class Room : Papyrus.IHost
     public object Call(object target, string function, object[] arguments)
     {
         if (target is not Papyrus.Library { Name: var name } || !name.StartsWith("BSC_", StringComparison.Ordinal)) if (!telling && target is not Sign) time?.Asked(function);
+        Before?.Invoke(++Calls);
         var answer = Answer(target, function, arguments);
         if (Meanwhile is { } other && other.Function == function)
         {
