@@ -157,7 +157,7 @@
   ],
   "chests": [
     {"key": "books:0:n:-1536", "kind": "Books", "name": "Bookshelf", "model": "BSC\\Deep\\ShelfBooks.nif", "bounds": [-126, -33, 0, 126, 23, 446], "at": [965.1, -2163.0, -360], "turn": [0, 0, 90], "scale": 0.56},
-    {"key": "chest:1:OneHanded", "kind": "OneHanded", "name": "One-Handed Weapons", "model": "BSC\\Containers\\OneHanded.nif", "bounds": [-39, -38, 0, 39, 42, 105], "at": [-918.0, -2275.0, -360], "turn": [0, 0, 180], "moved": true},
+    {"key": "chest:1:OneHanded", "kind": "OneHanded", "name": "One-Handed Weapons", "model": "BSC\\Containers\\OneHanded.nif", "bounds": [-39, -38, 0, 39, 42, 105], "at": [-901.0, -2255.0, -360], "turn": [0, 0, 180], "moved": true},
     {"key": "chest:1:TwoHanded", "kind": "TwoHanded", "name": "Two-Handed Weapons", "model": "BSC\\Containers\\TwoHanded.nif", "bounds": [-31, -32, 0, 31, 34, 137], "at": [-829.0, -2275.0, -360], "turn": [0, 0, 180], "moved": true},
     {"key": "chest:1:Bows", "kind": "Bows", "name": "Bows and Crossbows", "model": "BSC\\Containers\\Bows.nif", "bounds": [-56, -32, 0, 56, 32, 155], "at": [-734.0, -2275.0, -360], "turn": [0, 0, 180], "moved": true},
     {"key": "chest:1:Ammo", "kind": "Ammo", "name": "Arrows and Bolts", "model": "BSC\\Containers\\Ammo.nif", "bounds": [-47, -42, 0, 45, 33, 83], "at": [-627.0, -2275.0, -360], "turn": [0, 0, 180], "moved": true},
