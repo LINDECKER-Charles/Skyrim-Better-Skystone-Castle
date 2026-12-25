@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The sorting shows end without the chime.** Once the last of the goods has faded, a crate falls shut at the sorting cart, and a book closes at the registers and at the book
+  return. See [crafting wing](../docs/CRAFTING-WING.md#what-shows-while-it-sorts).
+
+### Fixed
+
+- The register of the Great Library lies wholly on its desk and faces the chair, in existing saves too.
+- The large golden Skyshards of the Great Library no longer sink into the arches: each stands between its two candlesticks, to the right of the banner of its hold.
+- The chairs and candle stands of the Great Library no longer stand inside the pillars.
+- The merchants' registers in the crafting wing lie wholly on their counters, in existing saves too. The contract on an empty counter lies flat beside the register and faces you, and
+  the quills, the bowl of soul gems and the bread basket no longer hang over the edge.
+- A row of books, a bread basket and a pie in the crafting wing sit properly on their shelf or table, and the guest register in the Companions' hall fits on its table.
+
 ## [0.3.0] - 2026-12-24
 
 A pre-release that answers what its author asked for after playing: fewer steps to put things away, a companion chosen by aiming, and prices to one's taste. All of it was checked
