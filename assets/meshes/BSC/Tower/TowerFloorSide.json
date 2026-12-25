@@ -1,0 +1,7 @@
+{
+  "flats": [
+    {"corners": [[-124.26, 300.0, 0.0], [124.26, 300.0, 0.0], [136.69, 330.0, 0.0], [-136.69, 330.0, 0.0]], "texture": "dlc01/dungeons/castle/castlewallstone01", "tile": 256.0},
+    {"corners": [[-136.69, 330.0, 0.0], [136.69, 330.0, 0.0], [311.49, 752.0, 0.0], [-311.49, 752.0, 0.0]], "texture": "dlc01/dungeons/castle/castlefloorstone01", "tile": 256.0}
+  ],
+  "material": "Stone"
+}
