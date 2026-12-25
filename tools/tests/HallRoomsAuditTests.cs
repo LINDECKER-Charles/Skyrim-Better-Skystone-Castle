@@ -240,13 +240,40 @@ public class HallRoomsAuditTests
         foreach (var doorway in hall.Plan.ClosingDoorways.Where(d => !hall.Plan.IsNew(d)))
             foreach (string room in hall.Plan.Faces(doorway))
             {
-                var wall = hall.Piece(HallRoomsWriter.WallKey + doorway.Key + ":" + room);
+                string key = hall.Plan.Closing(doorway, room).Key;
+                var wall = hall.Piece(key == doorway.Wall ? "gallery:" + key : key);
                 Move(wall, 10, 0);
                 Finds($"{doorway.Key}: no wall closes it on the side of {room}");
                 Move(wall, -10, 0);
             }
         Assert.Empty(Problems());
     }
+
+    /// <summary>The wall of honour was there before the doorway: it comes back whole when the doorway closes, and is not hung twice.</summary>
+    [Fact]
+    public void A_wall_that_was_there_before_its_doorway_comes_back_with_what_hangs_on_it()
+    {
+        var doorway = hall.Plan.ClosingDoorways.Single(d => d.Wall != null);
+        var marker = hall.Placed("BSC_HallDoorway_exhibition_connecting").FormKey;
+        Assert.All(doorway.Walls["exhibition"].With.Prepend(doorway.Wall), key =>
+        {
+            var piece = hall.Piece("gallery:" + key);
+            Assert.Equal(marker, piece.EnableParent?.Reference.FormKey);
+            Assert.True(piece.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent));
+            Assert.Equal(0, piece.MajorRecordFlagsRaw & 0x800);
+        });
+        Assert.Null(castle.Keys.Find("hall:wall:exhibitionWest:exhibition"));
+    }
+
+    /// <summary>What tells the game which rooms to draw shows with none of them.</summary>
+    [Fact]
+    public void A_room_marker_and_a_portal_follow_nothing() => Assert.All([HallWingWriter.RoomMarker, HallWingWriter.PortalMarker], marker =>
+    {
+        hall.Things["west"].Base.SetTo(marker);
+        Assert.True(HallRoomsWriter.IsMarker(hall.Things["west"]));
+        hall.Things["west"].EnableParent = null;
+        Assert.Empty(Problems());
+    });
 
     [Fact]
     public void A_wall_that_shows_while_the_doorway_is_open()

@@ -34,7 +34,10 @@ sealed class MiniHall
         var writer = new HallRoomsWriter(plugin, castle.Keys, cell, gallery, Plan);
         (On, Off) = (plugin.PlaceHidden(cell, MiniCastle.Here, "marker:hall on", "BSC_HallOn"), plugin.PlaceHidden(cell, MiniCastle.Here, "marker:hall off", "BSC_HallOff", true));
         var parts = Plan.ClosingDoorways.Where(d => !Plan.IsNew(d)).SelectMany(d => d.Pieces).ToHashSet();
-        foreach (var piece in gallery.Pieces.Where(p => parts.Contains(p.Key))) plugin.Place(cell, "gallery:" + piece.Key, FormKey.Factory(piece.Base), MiniCastle.Here + piece.Position, piece.Rotation, piece.Scale);
+        // The wall that a later doorway goes through was there before it.
+        foreach (var doorway in Plan.ClosingDoorways.Where(d => d.Wall != null)) parts.UnionWith([doorway.Wall, .. doorway.Walls[doorway.Rooms[0]].With]);
+        foreach (var (prefix, piece) in gallery.Pieces.Select(p => ("gallery:", p)).Concat(HallWingWriter.Plan.Read().Pieces.Select(p => ("wing:", p))).Where(p => parts.Contains(p.p.Key)))
+            plugin.Place(cell, prefix + piece.Key, plugin.BaseOf(piece), MiniCastle.Here + piece.Position, piece.Rotation, piece.Scale);
         Things = Closable.ToDictionary(r => r.Key, r => Put("thing", r, null));
         Layered = Closable.ToDictionary(r => r.Key, r => Put("layered", r, On));
         foreach (var room in Closable) Put("hidden", room, Off);

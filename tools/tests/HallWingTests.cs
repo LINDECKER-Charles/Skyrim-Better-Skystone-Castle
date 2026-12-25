@@ -13,6 +13,9 @@ public class HallWingTests
     static readonly HallPlan Plan = HallPlan.Read();
     static readonly GalleryWriter.Room Gallery = GalleryWriter.Room.Read();
 
+    static readonly IReadOnlyList<string> OfTheWing = Plan.Rooms.Where(r => r.Key == "connecting" || r.Parent == "connecting").Select(r => r.Key).ToList();
+    static readonly IReadOnlyList<HallPlan.Doorway> Doorways = Plan.Doorways.Where(d => d.Rooms.Any(OfTheWing.Contains)).ToList();
+
     // ---- The layout
 
     static bool Holds(HallWingWriter.Zone zone, float[] at) =>
@@ -23,7 +26,7 @@ public class HallWingTests
     [Fact]
     public void Every_piece_goes_with_a_room_or_a_doorway_of_the_plan()
     {
-        var known = Plan.Rooms.Where(r => r.New).Select(r => r.Key).Concat(Plan.Doorways.Where(d => d.Rooms.Any(r => Plan[r].New)).Select(d => d.Key)).ToHashSet();
+        var known = OfTheWing.Concat(Doorways.Select(d => d.Key)).ToHashSet();
         Assert.All(Wing.Pieces, p => Assert.Contains(p.Key.Split(':')[0], known));
         Assert.Equal(known.Order(), Wing.Pieces.Select(p => p.Key.Split(':')[0]).Distinct().Order());
         Assert.Equal(Wing.Pieces.Length, Wing.Pieces.Select(p => p.Key).Distinct().Count());
@@ -32,7 +35,7 @@ public class HallWingTests
     [Fact]
     public void Each_doorway_has_its_arch_where_the_plan_puts_it()
     {
-        foreach (var doorway in Plan.Doorways.Where(d => d.Rooms.Any(r => Plan[r].New)))
+        foreach (var doorway in Doorways)
         {
             var arch = Wing.Pieces.Single(p => p.Key == doorway.Key + ":arch");
             Assert.Equal((doorway.At[0], doorway.At[1], doorway.Scale), (arch.At[0], arch.At[1], arch.Scale));
@@ -48,6 +51,14 @@ public class HallWingTests
         // The grid of the floor was there before the wing, and goes under it.
         Assert.All(pieces, p => Assert.True(Holds(Zone("hall"), p.At) || p.Key.StartsWith("floor:", StringComparison.Ordinal) && Holds(Zone("wing"), p.At), p.Key));
     }
+
+    /// <summary>What a piece is named after says the same as where it stands: the game shows it with that room. A tile goes with the room that it reaches into, an arch with its doorway.</summary>
+    [Fact]
+    public void Each_piece_shows_with_the_room_it_is_named_after() => Assert.All(Wing.Pieces.Where(p => !p.Key.Contains(":floor") && !p.Key.Contains(":arch")), p =>
+    {
+        string owner = p.Key.Split(':')[0], room = Plan.RoomAt(p.At[0], p.At[1]);
+        Assert.True(room == owner, $"{p.Key} stands in {room}");
+    });
 
     [Theory]
     [InlineData("BadGremlins", "gremlins")]
@@ -68,7 +79,6 @@ public class HallWingTests
         var keys = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Tools, "works", "formkeys.json"))).RootElement;
         Assert.Equal((0x23947, 0x23948, 0x23949, 0x2394A), (Key("base:"), Key("marker:"), Key("box:"), Key("")));
         Assert.Equal(new[] { "stand:10" }, Gallery.MovedStands);
-        Assert.Equal("dressA:skull", Gallery.Walled["exhibitionWest"][^1]);
 
         int Key(string part) => keys.GetProperty($"gallery:{part}stand:10").GetInt32();
     }

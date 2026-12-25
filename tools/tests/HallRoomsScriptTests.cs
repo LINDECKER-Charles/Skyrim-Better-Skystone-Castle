@@ -9,9 +9,6 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
 
     static readonly HallPlan Plan = HallPlan.Read();
 
-    /// <summary>The same plan once everything it draws is built: the script knows its tables already.</summary>
-    static HallPlan Built => Plan with { Rooms = Plan.Rooms.Select(r => r with { New = false }).ToList() };
-
     static IEnumerable<HashSet<string>> EverySet => Enumerable.Range(0, 1 << Plan.Patches.Count).Select(set => Plan.Patches.Where((_, i) => (set >> i & 1) == 1).ToHashSet());
 
     static MiniDetail Castle(HallPlan plan, IEnumerable<string> patches, int seed = 1, bool isOlderSave = false, Func<string, string, string> edit = null)
@@ -21,8 +18,8 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
         return game;
     }
 
-    [Theory, InlineData(false), InlineData(true)]
-    public void Every_set_of_patches_shows_its_rooms(bool whole) => Sets(whole ? Built : Plan);
+    [Fact]
+    public void Every_set_of_patches_shows_its_rooms() => Sets(Plan);
 
     static void Sets(HallPlan plan, Func<string, string, string> edit = null)
     {
@@ -47,7 +44,7 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
     static void Play(int seed, Func<string, string, string> edit = null)
     {
         var random = new Random(seed);
-        var game = Castle(seed % 3 == 0 ? Built : Plan, Plan.Patches.Where(_ => random.Next(2) == 0), seed, seed % 2 == 0, edit);
+        var game = Castle(Plan, Plan.Patches.Where(_ => random.Next(2) == 0), seed, seed % 2 == 0, edit);
         game.Load();
         Look(game);
         for (int i = 0; i < 40; i++)
@@ -161,7 +158,7 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
         {
             int Longest(Func<string, string, string> edit)
             {
-                var game = Castle(Built, patches, edit: edit);
+                var game = Castle(Plan, patches, edit: edit);
                 game.Load();
                 return game.Stacks.Where(s => s.Name == "the walls").Max(s => s.Time.Frames);
             }
@@ -200,7 +197,7 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
         }
         Action run = check switch
         {
-            "sets" => () => Sets(Built, Edit),
+            "sets" => () => Sets(Plan, Edit),
             "stay" => () => Stay(Edit),
             "play" => () => { for (int seed = 1; seed <= 60; seed++) Play(seed, Edit); },
             "older" => () => { for (int seed = 1; seed <= 60; seed++) Older(seed, Edit); },
@@ -217,7 +214,7 @@ public class HallRoomsScriptTests(Xunit.Abstractions.ITestOutputHelper output)
     [Fact]
     public void What_lies_behind_a_wall_is_told_by_its_place()
     {
-        var plan = Built;
+        var plan = Plan;
         var game = Castle(plan, []);
         game.Load();
         game.Walls.Call("Greet");

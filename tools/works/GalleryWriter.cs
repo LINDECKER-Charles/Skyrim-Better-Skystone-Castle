@@ -35,12 +35,11 @@ sealed class GalleryWriter
     /// <param name="Armory">In front of the door to the armory.</param>
     /// <param name="Decor">Chandeliers and lamps, that a decoration theme may change (<see cref="CastleDecorWriter"/>).</param>
     /// <param name="MovedStands">Mannequins that an earlier version had elsewhere, by their key.</param>
-    /// <param name="Walled">By doorway (<c>hallrooms.json</c>), the pieces that show only while it is a wall. They start hidden: every room starts open.</param>
     /// <param name="Strolls">Where a guest stops to look at something.</param>
     /// <param name="MoveChest">For what the player left in the rooms that are gone.</param>
     /// <param name="Register">For all the collections at once, in sight of both doors.</param>
     public record Room(float[] Origin, Layout.Piece Arrival, Layout.Piece Armory, Layout.Piece[] Pieces, Layout.Piece[] Decor, Layout.Piece[] Racks, Layout.Piece[] Plaques, Layout.Piece[] Cases,
-        Layout.Piece[] Mannequins, string[] MovedStands, IReadOnlyDictionary<string, string[]> Walled, Stop[] Strolls, Layout.Piece MoveChest, MasterRegister Register)
+        Layout.Piece[] Mannequins, string[] MovedStands, Stop[] Strolls, Layout.Piece MoveChest, MasterRegister Register)
     {
         public static Room Read() => Layout.Read<Room>("gallery");
 
@@ -75,13 +74,10 @@ sealed class GalleryWriter
     public void Write(RoomWriter rooms)
     {
         var doors = new Dictionary<string, PlacedObject>();
-        var walled = room.Walled.Values.SelectMany(keys => keys).ToHashSet();
-        if (walled.Except(room.Pieces.Select(p => p.Key)).FirstOrDefault() is { } unknown) throw new InvalidOperationException($"the gallery has no piece {unknown} to hide with a doorway");
         foreach (var piece in room.Pieces)
         {
             bool isDoor = piece.Key is StairsKey or ArmoryKey;
             var placed = plugin.Place(cell, Prefix, piece, Origin, persistent: isDoor);
-            if (walled.Contains(piece.Key)) placed.MajorRecordFlagsRaw |= (int)PluginBuilder.DisabledFlag;
             if (isDoor) doors.Add(piece.Key, placed);
         }
         var displays = new DisplayWriter(plugin, rooms, cell, Prefix, Origin);
