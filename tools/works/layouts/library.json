@@ -539,7 +539,7 @@
   "places": [
     {"key": "drop", "kind": "drop", "at": [208, -1249.5, 0], "turn": [0, 0, 0]},
     {"key": "spare", "kind": "spare", "at": [-208, -1249.5, 0], "turn": [0, 0, 0]},
-    {"key": "register", "kind": "register", "at": [-188, -1470, 63.6], "turn": [0, 0, 90]},
+    {"key": "register", "kind": "register", "at": [-199, -1440, 65], "turn": [0, 0, 270]},
     {"key": "archive:w:0", "kind": "archive", "at": [-318.5, -1341.0, 0], "turn": [0, 0, 270]},
     {"key": "archive:w:1", "kind": "archive", "at": [-350, -1439.5, 0], "turn": [0, 0, 270]},
     {"key": "archive:w:2", "kind": "archive", "at": [-318.5, -1538.0, 0], "turn": [0, 0, 270]},

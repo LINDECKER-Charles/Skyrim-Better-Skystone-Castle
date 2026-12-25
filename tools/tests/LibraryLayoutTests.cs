@@ -59,4 +59,34 @@ public class LibraryLayoutTests
             Assert.True(across > 0 && MathF.Sqrt(across * across + ahead * ahead) >= Way, $"{floor}: the chair closes the way beside the stairs");
         }
     }
+
+    [Fact]
+    public void The_register_lies_on_its_desk_and_reads_from_the_chair()
+    {
+        const float Left = -80.5f, Right = 83.2f, Front = -49.2f, Back = 12.5f, HalfWide = 30.6f, HalfDeep = 19.4f, Margin = 2;
+        var (desk, register) = (Piece("desk"), Room.Places.Single(p => p.Kind == "register"));
+        var (x, y) = Into(desk, register.At);
+        Assert.Equal(0, (register.Turn[2] - desk.Turn[2]) % 180);
+        Assert.InRange(x, Left + HalfWide + Margin, Right - HalfWide - Margin);
+        Assert.InRange(y, Front + HalfDeep + Margin, Back - HalfDeep - Margin);
+
+        // One reads it from its -Y.
+        var chair = Piece("desk:chair");
+        var (sin, cos) = MathF.SinCos(register.Turn[2] * MathF.PI / 180);
+        Assert.True((chair.At[0] - register.At[0]) * -sin + (chair.At[1] - register.At[1]) * -cos > 0, "the register turns its back to the chair");
+
+        foreach (var other in Room.Pieces.Where(p => p.Key.StartsWith("desk:book", StringComparison.Ordinal) || p.Key == "desk:candle"))
+        {
+            const float Around = 16;
+            var there = Into(desk, other.At);
+            Assert.True(MathF.Abs(there.X - x) >= HalfWide + 10 || MathF.Abs(there.Y - y) >= HalfDeep + Around, $"{other.Key} lies on the register");
+        }
+
+        static (float X, float Y) Into(Layout.Piece frame, float[] at)
+        {
+            var (sin, cos) = MathF.SinCos(frame.Turn[2] * MathF.PI / 180);
+            var (x, y) = (at[0] - frame.At[0], at[1] - frame.At[1]);
+            return (x * cos - y * sin, x * sin + y * cos);
+        }
+    }
 }
