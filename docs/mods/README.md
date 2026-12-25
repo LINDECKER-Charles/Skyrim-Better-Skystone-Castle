@@ -17,6 +17,9 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | Kelretu | Collection patch `BetterSkystoneCastle-HearthfireDolls.esp` | integrated |
 | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | clintmich, Icecreamassassin, SirJesto | Collection patch `BetterSkystoneCastle-UniqueTreasures.esp` | integrated |
 | [Skyshards](skyshards.md) | Deadmano | Collection patch `BetterSkystoneCastle-Skyshards.esp` | integrated |
+| [BadGremlins Collection](badgremlins-collection.md) | BadGremlin | Collection patch `BetterSkystoneCastle-BadGremlins.esp` | in development, not published |
+| [Immersive Stolen Goods](immersive-stolen-goods.md) | Skyward | Collection patch `BetterSkystoneCastle-StolenGoods.esp` | in development, not published |
+| [100 Demon Skulls](100-demon-skulls.md) | dwelker91 | Collection patch `BetterSkystoneCastle-DemonSkulls.esp` | in development, not published |
 | [Diziet's Player Home Bath Undressing](diziet-bath-undressing.md) | Diziet (?) | Patch `BetterSkystoneCastle-BathUndressing.esp`: nobody undresses in the drained pools | integrated |
 | [SKSE64](skse64.md) | SKSE team | Required by the [crafting wing](../CRAFTING-WING.md), by the [VIP Quarters](../HOUSEHOLD.md#vip-quarters) and by SkyUI | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
