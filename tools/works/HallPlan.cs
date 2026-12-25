@@ -1,0 +1,148 @@
+namespace CastleWorks;
+
+/// <summary>The rooms of the Collection Hall and what joins them, from <c>hallrooms.json</c>, and the rule that says which ones a game shows: see docs/mods/hall-rooms.md.</summary>
+/// <param name="Entrances">Where one comes into the hall from the castle.</param>
+/// <param name="Rooms">Each one after its parent.</param>
+sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList<HallPlan.Room> Rooms, IReadOnlyList<HallPlan.Doorway> Doorways)
+{
+    /// <summary>Side of the wall panel <c>SERuinsRmWallFree01</c>, its thickness, and where its foot and its top are from the origin.</summary>
+    public const float PanelWidth = 576, PanelThickness = 136, PanelFoot = 384, PanelTop = 432;
+
+    /// <summary>The same for the arch <c>SERuinsArchwayFree01</c>, whose opening is <see cref="ArchOpening"/> wide at the foot.</summary>
+    public const float ArchWidth = 690, ArchDepth = 232, ArchOpening = 256;
+
+    /// <summary>Half of the column that stands in each corner of a room. It hides a piece of wall as narrow.</summary>
+    public const float Column = 125;
+
+    public const string Panel = "005E64:Dawnguard.esm", WindowPanel = "005E75:Dawnguard.esm", Arch = "01607B:Dawnguard.esm";
+
+    public sealed record Entrance(string Key, string Room, float[] At);
+
+    /// <param name="Label">Its name on the drawing, in French.</param>
+    /// <param name="Patch">What follows <c>BetterSkystoneCastle-</c> in the name of the plugin. None for a room that only leads to others.</param>
+    /// <param name="Parent">The room that one comes through. None for the root.</param>
+    /// <param name="New">Not built yet. Such a room hangs on one that belongs to no patch.</param>
+    /// <param name="Outline">Its inner faces, a convex polygon, clockwise.</param>
+    /// <param name="Bays">The width of the wall panels along each side, in the order of the outline. An empty list, or none at all: a single one. Panels wider than their side go into the walls beside it.</param>
+    /// <param name="Wall">Scale of its panels when it is not the one of their width.</param>
+    /// <param name="Pieces">How many pieces of the collection it shows.</param>
+    /// <param name="Shelf">How far the supports along the walls come into the room.</param>
+    /// <param name="Centre">Radius of what stands in the middle, with <paramref name="CentrePieces"/> of its own.</param>
+    public sealed record Room(string Key, string Label, float[][] Outline, float Height, float Floor = 0, string Patch = null, string Parent = null, bool New = false, float[][] Bays = null, float? Wall = null,
+        int Pieces = 0, IReadOnlyList<Support> Supports = null, float Shelf = 0, float Centre = 0, int CentrePieces = 0, Levels Levels = null, IReadOnlyList<Flight> Flights = null)
+    {
+        public Outline Inside => new(Outline);
+
+        /// <summary>The panels of a side: middle of each on the inner face, and its scale.</summary>
+        public IEnumerable<(float X, float Y, float Width, float Scale)> Panels(int side)
+        {
+            var (a, b) = Inside.Side(side);
+            float length = Inside.Length(side);
+            float[] widths = Bays is { } bays && bays[side].Length > 0 ? bays[side] : [length];
+            float done = (length - widths.Sum()) / 2;
+            foreach (float width in widths)
+            {
+                float t = (done + width / 2) / length;
+                yield return (a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, width, Wall ?? width / PanelWidth);
+                done += width;
+            }
+        }
+
+        /// <summary>With its walls.</summary>
+        public Outline Outside => Inside.Grown(side => PanelThickness * Panels(side).Max(p => p.Scale));
+
+        /// <summary>From under its floor to above its ceiling.</summary>
+        public (float From, float To) Span => (Floor - 64, Floor + Height + 64);
+    }
+
+    /// <summary>What carries the pieces along the walls.</summary>
+    /// <param name="Length">Along the wall, at the scale it is placed.</param>
+    /// <param name="Holds">Pieces on each.</param>
+    /// <param name="Widest">The widest piece as its mod made it, enlarged <paramref name="Enlarge"/> times. None: not measured yet.</param>
+    /// <param name="Top">Height of its top over the floor.</param>
+    public sealed record Support(string Base, float Length, int Count, int Holds, float Top, float? Widest = null, float Enlarge = 1);
+
+    /// <param name="Heights">Of each floor over the one of the room. All but the first are rings around the well.</param>
+    public sealed record Levels(float[] Heights, float Slab, float[][] Well);
+
+    /// <summary>A straight flight of stairs across the well.</summary>
+    public sealed record Flight(int From, int To, float[] Foot, float[] Head, float Width, float Thickness);
+
+    /// <param name="Rooms">The two rooms, the parent first when one is the parent of the other.</param>
+    /// <param name="At">Halfway between their inner faces.</param>
+    /// <param name="Turn">From the first room to the second: degrees, clockwise from north.</param>
+    /// <param name="Depth">Between the inner faces.</param>
+    /// <param name="Pieces">The arches of <c>gallery.json</c> that make it. What a new doorway needs is not written yet.</param>
+    public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null);
+
+    public static HallPlan Read() => Layout.Read<HallPlan>("hallrooms");
+
+    public Room this[string key] => Rooms.FirstOrDefault(r => r.Key == key) ?? throw new KeyNotFoundException($"the hall has no room {key}");
+
+    /// <summary>The patches that have a room.</summary>
+    public IReadOnlyList<string> Patches => Rooms.Select(r => r.Patch).Where(p => p != null).Distinct().ToList();
+
+    /// <summary>What never closes: the rooms that one comes into, and those on the way to the court.</summary>
+    public static readonly IReadOnlySet<string> AlwaysShown = new HashSet<string> { "exhibition", "passage", "court" };
+
+    /// <summary>A room shows when its patch is installed, or when a room behind it shows.</summary>
+    public IReadOnlySet<string> Shown(IReadOnlySet<string> patches)
+    {
+        var shown = new HashSet<string>(AlwaysShown);
+        foreach (var room in Rooms.Reverse())
+        {
+            if (room.Patch != null && patches.Contains(room.Patch)) shown.Add(room.Key);
+            if (room.Parent != null && shown.Contains(room.Key)) shown.Add(room.Parent);
+        }
+        return shown;
+    }
+
+    /// <summary>A doorway is a wall unless both of its rooms show.</summary>
+    public static bool IsOpen(Doorway doorway, IReadOnlySet<string> shown) => doorway.Rooms.All(shown.Contains);
+
+    /// <summary>The rooms that one can walk to from a door.</summary>
+    public IReadOnlySet<string> Reached(string entrance, IReadOnlySet<string> shown)
+    {
+        var reached = new HashSet<string> { Entrances.First(e => e.Key == entrance).Room };
+        for (int before = 0; before != reached.Count;)
+        {
+            before = reached.Count;
+            foreach (var doorway in Doorways.Where(d => IsOpen(d, shown) && d.Rooms.Any(reached.Contains))) reached.UnionWith(doorway.Rooms);
+        }
+        return reached;
+    }
+
+    /// <summary>The rooms whose side of a doorway can be seen while it is a wall: those that may show without the room on the other side.</summary>
+    public IEnumerable<string> Faces(Doorway doorway) => doorway.Rooms.Where(room => Other(doorway, room) is var other && !AlwaysShown.Contains(other) && !IsBehind(room, other));
+
+    /// <summary>One comes to a room through another, however far.</summary>
+    bool IsBehind(string room, string other) => this[room].Parent is { } parent && (parent == other || IsBehind(parent, other));
+
+    static string Other(Doorway doorway, string room) => doorway.Rooms[doorway.Rooms[0] == room ? 1 : 0];
+
+    /// <summary>The wall that stands in a doorway, on the side of a room: the panel that this side would have had without it.</summary>
+    public Layout.Piece Closing(Doorway doorway, string room)
+    {
+        var (side, panel) = SideOf(doorway, this[room]) ?? throw new InvalidOperationException($"{doorway.Key}: no side of {room} faces it");
+        var (x, y) = this[room].Inside.Outward(side);
+        float half = PanelThickness / 2 * panel.Scale;
+        return new($"hall:wall:{doorway.Key}:{room}", Panel, [panel.X + x * half, panel.Y + y * half, this[room].Floor + PanelFoot * panel.Scale], [0, 0, TurnOf(x, y)], panel.Scale);
+    }
+
+    /// <summary>The panel of a room where a doorway goes through; none when they do not meet.</summary>
+    public static (int Side, (float X, float Y, float Width, float Scale) Panel)? SideOf(Doorway doorway, Room room)
+    {
+        float sign = doorway.Rooms[0] == room.Key ? -1 : 1, angle = doorway.Turn * MathF.PI / 180, reach = sign * doorway.Depth / 2;
+        float x = doorway.At[0] + MathF.Sin(angle) * reach, y = doorway.At[1] + MathF.Cos(angle) * reach;
+        for (int side = 0; side < room.Outline.Length; side++)
+        {
+            var (outX, outY) = room.Inside.Outward(side);
+            if (outX * MathF.Sin(angle) * -sign + outY * MathF.Cos(angle) * -sign < 0.999f) continue;
+            foreach (var panel in room.Panels(side))
+                if (MathF.Abs(panel.X - x) < 1 && MathF.Abs(panel.Y - y) < 1) return (side, panel);
+        }
+        return null;
+    }
+
+    static float TurnOf(float x, float y) => (MathF.Round(MathF.Atan2(x, y) * 180 / MathF.PI, 1) + 360) % 360;
+}

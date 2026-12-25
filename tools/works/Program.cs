@@ -17,6 +17,8 @@ using Mutagen.Bethesda.Skyrim;
 //     Every unique item as the Deep Armory shows it, hanging then lying, in rows of eight: a list of references to draw, and what each one measures.
 //   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
 //     What each bay of the Deep Armory holds and what has no place, without a replay. The list of references to draw shows every second piece as its cast.
+//   plan <folder>
+//     Draws the rooms of the Collection Hall there, with every collection patch, with a single one and with none (layouts/hallrooms.json).
 //   detail <plugin>
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
@@ -26,6 +28,11 @@ try
 {
     if (args[0] == "supports") return Supports.Run(args[1]);
     if (args[0] == "regroup") return Regroup.Run(args[1]);
+    if (args[0] == "plan")
+    {
+        HallPlanDrawing.Write(HallPlan.Read(), args[1]);
+        return 0;
+    }
     if (args[0] == "detail")
     {
         Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(Detail.Published(Open(args[1])).OrderBy(p => p.Key.ToString(), StringComparer.Ordinal).ToDictionary(p => p.Key.ToString(), p => p.Value),

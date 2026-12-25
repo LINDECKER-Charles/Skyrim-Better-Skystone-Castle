@@ -1,0 +1,45 @@
+{
+  "entrances": [
+    {"key": "stairs", "room": "exhibition", "at": [0, -3081]},
+    {"key": "armory", "room": "exhibition", "at": [836, -2245]}
+  ],
+  "rooms": [
+    {"key": "exhibition", "label": "Salle d'exposition", "outline": [[-777, -1468], [777, -1468], [777, -3022], [-777, -3022]], "floor": 0, "height": 700, "bays": [[518, 518, 518], [518, 518, 518], [518, 518, 518], [518, 518, 518]]},
+    {"key": "passage", "label": "Passage", "parent": "exhibition", "outline": [[-280, -982], [280, -982], [280, -1282], [-280, -1282]], "floor": 0, "height": 620, "wall": 0.9},
+    {"key": "court", "label": "Cour", "parent": "passage", "outline": [[-318.1, 768], [318.1, 768], [768, 318.1], [768, -318.1], [318.1, -768], [-318.1, -768], [-768, -318.1], [-768, 318.1]], "floor": 0, "height": 831},
+    {"key": "banquet", "label": "Banquet", "patch": "UniqueTreasures", "parent": "court", "outline": [[-265.1, 2262], [265.1, 2262], [640, 1887.1], [640, 1356.9], [265.1, 982], [-265.1, 982], [-640, 1356.9], [-640, 1887.1]], "floor": 0, "height": 760},
+    {"key": "treasury", "label": "Trésor", "patch": "UniqueTreasures", "parent": "banquet", "outline": [[-289.9, 3876], [289.9, 3876], [700, 3465.9], [700, 2886.1], [289.9, 2476], [-289.9, 2476], [-700, 2886.1], [-700, 3465.9]], "floor": 96, "height": 831},
+    {"key": "west", "label": "Poupées", "patch": "HearthfireDolls", "parent": "court", "outline": [[-2193.0, 540], [-1298.3, 540], [-982, 223.7], [-982, -223.7], [-1298.3, -540], [-2193.0, -540], [-2509.4, -223.7], [-2509.4, 223.7]], "floor": 0, "height": 660, "bays": [[447.4, 447.3], [], [], [], [447.4, 447.3], [], [], []]},
+    {"key": "east", "label": "Globes", "patch": "MoreColorfulCollectibles", "parent": "court", "outline": [[1298.3, 540], [2193.0, 540], [2509.4, 223.7], [2509.4, -223.7], [2193.0, -540], [1298.3, -540], [982, -223.7], [982, 223.7]], "floor": 0, "height": 660, "bays": [[447.4, 447.3], [], [], [], [447.4, 447.3], [], [], []]},
+    {"key": "northwest", "label": "Livres de Lovecraft", "patch": "LovecraftBooks", "parent": "west", "outline": [[-1758.1, 2192], [-1285.9, 2192], [-952, 1858.1], [-952, 1385.9], [-1285.9, 1052], [-1758.1, 1052], [-2092, 1385.9], [-2092, 1858.1]], "floor": 0, "height": 640},
+    {"key": "northeast", "label": "Bocaux et bonsaïs", "patch": "MoreColorfulCollectibles", "parent": "east", "outline": [[1285.9, 2192], [1758.1, 2192], [2092, 1858.1], [2092, 1385.9], [1758.1, 1052], [1285.9, 1052], [952, 1385.9], [952, 1858.1]], "floor": 0, "height": 680},
+    {"key": "southwest", "label": "Canards", "patch": "WorldOfDucky", "parent": "west", "outline": [[-1754.0, -690.8], [-1290.0, -690.8], [-962, -1018.8], [-962, -1482.8], [-1290.0, -1810.8], [-1754.0, -1810.8], [-2082, -1482.8], [-2082, -1018.8]], "floor": 0, "height": 680},
+    {"key": "southeast", "label": "Œufs", "patch": "GoldenEggs", "parent": "east", "outline": [[1290.0, -690.8], [1754.0, -690.8], [2082, -1018.8], [2082, -1482.8], [1754.0, -1810.8], [1290.0, -1810.8], [962, -1482.8], [962, -1018.8]], "floor": 0, "height": 680},
+    {"key": "connecting", "label": "Galerie de liaison", "parent": "exhibition", "new": true, "outline": [[-3337, -2035], [-951, -2035], [-951, -2455], [-3337, -2455]], "floor": 0, "height": 620, "bays": [[100, 464, 448, 448, 464, 462], [464], [462, 464, 448, 448, 464, 100], [464]], "shelf": 70},
+    {"key": "gremlinsJars", "label": "BadGremlins : bocaux et fées", "patch": "BadGremlins", "parent": "connecting", "new": true, "outline": [[-1877.0, -2611], [-1413.0, -2611], [-1085, -2939.0], [-1085, -3403.0], [-1413.0, -3731], [-1877.0, -3731], [-2205, -3403.0], [-2205, -2939.0]], "floor": 0, "height": 680, "pieces": 49, "supports": [{"base": "0F0101:BetterSkystoneCastle.esp", "length": 210, "count": 14, "holds": 4, "widest": 30.4, "enlarge": 1.7, "top": 80}], "shelf": 70, "centre": 0},
+    {"key": "gremlinsFish", "label": "BadGremlins : poissons, trophées, carte", "patch": "BadGremlins", "parent": "connecting", "new": true, "outline": [[-3237.0, -2611], [-2773.0, -2611], [-2445, -2939.0], [-2445, -3403.0], [-2773.0, -3731], [-3237.0, -3731], [-3565, -3403.0], [-3565, -2939.0]], "floor": 0, "height": 680, "pieces": 29, "supports": [{"base": "0F0101:BetterSkystoneCastle.esp", "length": 210, "count": 10, "holds": 3, "widest": 31.8, "enlarge": 1.8, "top": 80}], "shelf": 70, "centre": 100, "centrePieces": 1},
+    {"key": "stolenGoods", "label": "Objets volés", "patch": "StolenGoods", "parent": "connecting", "new": true, "outline": [[-3237.0, -759], [-2773.0, -759], [-2445, -1087.0], [-2445, -1551.0], [-2773.0, -1879], [-3237.0, -1879], [-3565, -1551.0], [-3565, -1087.0]], "floor": 0, "height": 680, "pieces": 33, "supports": [{"base": "0F0101:BetterSkystoneCastle.esp", "length": 210, "count": 12, "holds": 3, "widest": 63.2, "enlarge": 1.1, "top": 80}], "shelf": 70, "centre": 200, "centrePieces": 2},
+    {"key": "skullTower", "label": "Tour des crânes", "patch": "DemonSkulls", "parent": "connecting", "new": true, "outline": [[-4521.9, -1545], [-3942.1, -1545], [-3532, -1955.1], [-3532, -2534.9], [-3942.1, -2945], [-4521.9, -2945], [-4932, -2534.9], [-4932, -1955.1]], "floor": 0, "height": 1360, "pieces": 100, "supports": [{"base": "0F0101:BetterSkystoneCastle.esp", "length": 210, "count": 25, "holds": 4, "widest": 16.8, "enlarge": 1.5, "top": 80}], "shelf": 70, "centre": 0,
+      "levels": {"heights": [0, 340, 680, 1020], "slab": 24, "well": [[-4422.5, -1785], [-4041.5, -1785], [-3772, -2054.5], [-3772, -2435.5], [-4041.5, -2705], [-4422.5, -2705], [-4692, -2435.5], [-4692, -2054.5]]},
+      "flights": [{"from": 0, "to": 1, "foot": [-4232, -1785], "head": [-4232, -2705], "width": 170, "thickness": 30}, {"from": 1, "to": 2, "foot": [-4692, -2245], "head": [-3772, -2245], "width": 170, "thickness": 30}, {"from": 2, "to": 3, "foot": [-4232, -1785], "head": [-4232, -2705], "width": 170, "thickness": 30}]}
+  ],
+  "doorways": [
+    {"key": "exhibitionPassage", "rooms": ["exhibition", "passage"], "at": [0, -1375], "turn": 0, "scale": 0.8, "width": 205, "depth": 186, "pieces": ["southhall:arch"]},
+    {"key": "passageCourt", "rooms": ["passage", "court"], "at": [0, -875], "turn": 0, "scale": 0.922, "width": 236, "depth": 214, "pieces": ["rotunda:arch4"]},
+    {"key": "courtBanquet", "rooms": ["court", "banquet"], "at": [0, 875], "turn": 0, "scale": 0.922, "width": 236, "depth": 214, "pieces": ["rotunda:arch0"]},
+    {"key": "courtEast", "rooms": ["court", "east"], "at": [875, 0], "turn": 90, "scale": 0.922, "width": 236, "depth": 214, "pieces": ["rotunda:arch2"]},
+    {"key": "courtWest", "rooms": ["court", "west"], "at": [-875, 0], "turn": 270, "scale": 0.922, "width": 236, "depth": 214, "pieces": ["rotunda:arch6"]},
+    {"key": "banquetTreasury", "rooms": ["banquet", "treasury"], "at": [0, 2369], "turn": 0, "scale": 0.768, "width": 197, "depth": 214, "pieces": ["banquet:arch0"]},
+    {"key": "banquetEast", "rooms": ["banquet", "northeast"], "at": [796, 1622], "turn": 90, "scale": 0.65, "width": 166, "depth": 312, "pieces": ["banquet:arch2", "northeast:arch6"]},
+    {"key": "banquetWest", "rooms": ["banquet", "northwest"], "at": [-796, 1622], "turn": 270, "scale": 0.65, "width": 166, "depth": 312, "pieces": ["banquet:arch6", "northwest:arch2"]},
+    {"key": "westNorth", "rooms": ["west", "northwest"], "at": [-1522, 796], "turn": 0, "scale": 0.65, "width": 166, "depth": 512, "pieces": ["west:arch1", "nwvault", "northwest:arch4"]},
+    {"key": "westSouth", "rooms": ["west", "southwest"], "at": [-1522, -615.4], "turn": 180, "scale": 0.65, "width": 166, "depth": 150.8, "pieces": ["west:arch5"]},
+    {"key": "eastNorth", "rooms": ["east", "northeast"], "at": [1522, 796], "turn": 0, "scale": 0.65, "width": 166, "depth": 512, "pieces": ["east:arch0", "nevault", "northeast:arch4"]},
+    {"key": "eastSouth", "rooms": ["east", "southeast"], "at": [1522, -615.4], "turn": 180, "scale": 0.65, "width": 166, "depth": 150.8, "pieces": ["east:arch6"]},
+    {"key": "exhibitionWest", "rooms": ["exhibition", "connecting"], "at": [-864, -2245], "turn": 270, "scale": 0.75, "width": 192, "depth": 174},
+    {"key": "connectingJars", "rooms": ["connecting", "gremlinsJars"], "at": [-1645, -2533], "turn": 180, "scale": 0.672, "width": 172, "depth": 156},
+    {"key": "connectingFish", "rooms": ["connecting", "gremlinsFish"], "at": [-3005, -2533], "turn": 180, "scale": 0.672, "width": 172, "depth": 156},
+    {"key": "connectingStolen", "rooms": ["connecting", "stolenGoods"], "at": [-3005, -1957], "turn": 0, "scale": 0.672, "width": 172, "depth": 156},
+    {"key": "connectingTower", "rooms": ["connecting", "skullTower"], "at": [-3434.5, -2245], "turn": 270, "scale": 0.84, "width": 215, "depth": 195}
+  ]
+}
