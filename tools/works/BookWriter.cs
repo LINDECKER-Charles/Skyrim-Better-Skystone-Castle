@@ -230,6 +230,8 @@ sealed class BookWriter
             Scripts.Of("BroughtMessage", Say("Brought", "From the crafting wing: %.0f on the shelves, %.0f in the cabinets, %.0f among the spare books.\n\nThe spell tomes that the library has already stay in their bookcases, over there.", "Great Library", "Close")),
             Scripts.Of("NothingMessage", Say("Nothing", "Nothing there that the library still misses.")), Scripts.Of("BusyMessage", Say("Busy", "The library is still putting books away.")),
             Scripts.Of("ReturnedMessage", Say("Returned", "I have every book of the shelves with me.")));
+        // 0.3.0 had it over the edge of the desk, with its back to the chair.
+        plugin.Fix(cell, register, "library:spot:register");
         plugin.Message(plugin.Fixed("msg:LibraryMore", MoreId), "BSC_LibraryMore", "Show or hide the missing: the books I do not have yet appear in their places, to see the shelves full. It gives me nothing.\n\nTake all back: every book of the shelves comes with me. The cabinets and the spare books open like any chest.",
             "Great Library", MoreButtons);
     }

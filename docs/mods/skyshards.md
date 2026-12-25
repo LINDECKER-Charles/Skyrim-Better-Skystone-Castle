@@ -19,7 +19,7 @@
 - On a table, the parchment war map of the game (321 x 236 units). The Skyshards stand on it.
 - 108 Skyshards. A missing one is a dull shard, *Look for Skyshard near Secunda's Kiss*; a found one is the lit crystal of the Skyshards mod.
 - A hold has three states. *Unknown*, none of its Skyshards found. *Known*, one at least: two silver candlesticks stand on the bookcases
-  under the banner of that hold, on the ground floor. *Whole*, all of them: its crystals turn to **gold** on the map, and one large golden Skyshard stands between
+  to the right of the banner of that hold, on the ground floor, clear of the arch that comes down behind it. *Whole*, all of them: its crystals turn to **gold** on the map, and one large golden Skyshard stands between
   the candlesticks. If the map had shown that hold unfinished before, a line on the screen says so, once, the next time the player comes to it.
 - **Travel**: the flag of a capital, on the crests of the map, or *Travel to Skyshard near Riverside Shack* on the crystal of a found Skyshard,
   takes the player there, for free, after a question that names the place: crystals stand close together. It is refused in a fight or with too

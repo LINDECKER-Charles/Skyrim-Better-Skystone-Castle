@@ -41,6 +41,18 @@ public class BookWriterTests
         Assert.DoesNotContain(off.Castle.Main.EnumerateMajorRecords(), r => r.EditorID?.StartsWith("BSC_Library") == true);
     }
 
+    /// A save made with 0.3.0 has it over the edge of its desk.
+    [Fact]
+    public void An_older_save_gets_the_register_back_on_its_desk()
+    {
+        var register = Placed("BSC_LibraryRegister");
+        Assert.Equal(new[] { "BSC_LibraryRegister", "BSC_Fixture" }, register.VirtualMachineAdapter.Scripts.Select(s => s.Name));
+        var link = Assert.Single(register.LinkedReferences);
+        Assert.True(link.KeywordOrReference.IsNull);
+        var spot = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.FormKey == link.Reference.FormKey);
+        Assert.Equal((register.Placement.Position, register.Placement.Rotation), (spot.Placement.Position, spot.Placement.Rotation));
+    }
+
     [Fact]
     public void Each_title_is_followed_by_its_versions()
     {

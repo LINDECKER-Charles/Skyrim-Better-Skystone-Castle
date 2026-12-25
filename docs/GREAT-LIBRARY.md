@@ -17,7 +17,7 @@ every storey must stay within reach of someone 140 high, the tallest race of the
 |---|---|---|
 | Reception | 0 | Behind the door: the desk with the register, which takes all the books that the player carries, the book return, the bookcase of what is left over, the archives in the walls |
 | Well | -48 | The Skyshard Arcanaeum: the war map on its table, the lectern, an astrolabe, four reading tables under the great chandelier |
-| Hall | 0 | Nine bays around the well. Seven are a wall of four bookcases: a pair for the books, between two of the College with their glass doors shut. In the two others a desk takes the place of the pair: a scribe's, a map maker's. A seat and a lamp behind each pillar. Under the gallery, the banner of a hold |
+| Hall | 0 | Nine bays around the well. Seven are a wall of four bookcases: a pair for the books, between two of the College with their glass doors shut. In the two others a desk takes the place of the pair: a scribe's, a map maker's. Against each pillar, a seat with a lamp beside it. Under the gallery, the banner of a hold |
 | Gallery | 352 | Two stairs beside the entrance lead up to it. Nine more bays, with the desks of an anatomist and of a scholar of the Dwemer; bookcases beside the head of the stairs, and a corner to talk over the entrance |
 | Top gallery | 744 | Two flights rise from the balcony of the north, along the wall of the well. Six bookcases for the spell tomes between glazed ones, a lectern under each round window, a seat at both ends |
 
