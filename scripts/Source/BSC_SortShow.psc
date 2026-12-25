@@ -124,7 +124,6 @@ Event OnUpdate()
 	Bool Goes = Lasted <= Most && (Asked || Lasted <= Fewest)
 	Bool Flies = Advance(Mine)
 	If Goes && Mine == Turn
-		Went = Step
 		Leave((Step - 1) % Lap, Mine)
 	ElseIf !Asked && !Rang && Mine == Turn && Step - Went >= Flight
 		Rang = True
@@ -187,6 +186,7 @@ Function Leave(Int aiIndex, Int aiTurn)
 	If Level >= 2 && aiIndex % 2 == 1
 		Return
 	EndIf
+	Went = Step
 	If Level < 3 && Left[aiIndex] == 0
 		ObjectReference Good = Goods[aiIndex]
 		Good.MoveToMyEditorLocation()

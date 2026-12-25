@@ -83,7 +83,7 @@ enchantment, which is slower. The property `InspectGear` turns this off.
 ## What shows while it sorts
 
 A sack, a sword, an ingot, a potion, a pelt and a shield rise from the cart one after another, turn around it in a gleam of golden sparks and fade, each with the noise it makes when it is picked up. When the
-last one is gone the lid of the cart falls shut: the sorting is over. The registers and the book return close like a book. None of it stops the player: nothing collides, nothing can be taken, no key is locked and no message is covered.
+last one is gone a crate falls shut: the sorting is over. The registers and the book return close like a book. None of it stops the player: nothing collides, nothing can be taken, no key is locked and no message is covered.
 
 [`BSC_SortShow`](../scripts/Source/BSC_SortShow.psc) runs it, and the other places that sort have theirs: the book return of the Great Library, and the registers at the entrance of the Collection Hall and of the
 Deep Armory. The script of the place calls `BSC_SortShow.Play(<place>)` when it begins and `BSC_SortShow.End(<place>)` when it is done; both return at once, and the sorting never waits for the show.

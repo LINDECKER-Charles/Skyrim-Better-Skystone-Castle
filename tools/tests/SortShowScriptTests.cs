@@ -47,20 +47,27 @@ public class SortShowScriptTests
         Assert.Equal(0, stage.Pauses);
     }
 
-    /// <summary>The lid does not fall on what still rises, and does not wait for long after it either.</summary>
-    [Theory, InlineData(0.0), InlineData(0.4), InlineData(3.0), InlineData(8.0)]
-    public void It_closes_when_the_last_of_the_goods_fades(double sorting)
+    /// <summary>The lid does not fall on what still rises, and does not wait after it either: the goods leave six at a time, with a pause before the first one goes again.</summary>
+    [Theory, InlineData(0), InlineData(1), InlineData(2), InlineData(3)]
+    public void It_closes_when_the_last_of_the_goods_fades(int level)
     {
-        var stage = new Stage();
-        stage.Play();
-        stage.Run(sorting);
-        stage.End();
-        while (stage.Closings == 0 && stage.Next != null) stage.Run(0.01);
-        Assert.Equal((1, 0), (stage.Closings, stage.Rising));
-        Assert.Contains(stage.Goods, g => g.Fading);
-        stage.RunToTheEnd();
-        Assert.Equal(1, stage.Closings);
-        stage.IsAtRest();
+        for (double sorting = 0; sorting < 11; sorting += 0.17)
+        {
+            var stage = new Stage { Level = level };
+            stage.Play();
+            stage.Run(sorting);
+            stage.End();
+            double said = stage.Now;
+            while (stage.Closings == 0 && stage.Next != null) stage.Run(0.01);
+            Assert.Equal((1, 0), (stage.Closings, stage.Rising));
+            double faded = stage.Goods.Max(g => g.Hidden);
+            // On the slowest computers nothing rises: the noises alone, and the time that the last one would have taken.
+            if (level < 3) Assert.True(faded > 0 && stage.Now - Math.Max(said, faded) < 0.55, $"{sorting:0.00} s of sorting: it closes {stage.Now - Math.Max(said, faded):0.00} s late");
+            else Assert.InRange(stage.Now - said, 0, 2.6 + 2);
+            stage.RunToTheEnd();
+            Assert.Equal(1, stage.Closings);
+            stage.IsAtRest();
+        }
     }
 
     /// <summary>Saved halfway with version 0.3.0, which did not write down which place it was: it ends without a sound, and the next one has it.</summary>
