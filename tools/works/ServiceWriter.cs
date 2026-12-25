@@ -67,7 +67,7 @@ sealed class ServiceWriter
         var dishes = Services.Dishes.Select(d => Hidden("Dish" + d.Key)).ToList();
         var menu = Menu("Kitchen", $"What should the chef cook?\n\nFeast, {Price("Feast")} gold: health, magicka and stamina +40. Stew, {Price("Stew")}: stamina +40, and it comes back faster. Pie, {Price("Pie")}: carry weight +50. " +
             $"Soups, {Price("PotatoSoup")}: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls, {Price("SweetRolls")}: magicka +40. Tart, {Price("Tart")}: health +40.\n\n" +
-            "Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.",
+            "Served at once in the Dining Hall, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.",
             "Order Book", Services.Dishes.Select(d => d.Button ?? d.Name));
         var kitchen = Place(new("DiningHall", "orders", "Order Book", "Read", "BSC_Kitchen")
             {
@@ -75,8 +75,7 @@ sealed class ServiceWriter
             },
             Scripts.Of("Household", household), Scripts.Of("Menu", menu), Scripts.Of("Prices", Services.Dishes.Select(d => d.Price)), Scripts.Of("Dishes", dishes), Scripts.Of("Laid", laid), Scripts.Of("Served", served),
             Scripts.Of("Meals", Services.Dishes.Select(d => goods.Potion("Meal" + d.Key, d.Name, d.Benefits, Plate(d.Plates[0])))), Scripts.Of("TooPoorMessage", tooPoor),
-            Scripts.Of("OrderedMessage", plugin.Message("BSC_MealOrdered", "The chef gets to work.")),
-            Scripts.Of("ServedMessage", plugin.Message("BSC_MealServed", "The meal is served in the Dining Hall.")),
+            Scripts.Of("ServedMessage", plugin.Message("BSC_MealServed", "The meal is served in the Dining Hall. I can eat at any plate.")),
             Scripts.Of("EatenMessage", plugin.Message("BSC_MealEaten", "That was a good meal.")),
             Scripts.Of("AlreadyEatenMessage", plugin.Message("BSC_MealAlreadyEaten", "I have had enough.")),
             Scripts.Of("ColdMessage", plugin.Message("BSC_MealCold", "The meal went cold, and the table was cleared.")));

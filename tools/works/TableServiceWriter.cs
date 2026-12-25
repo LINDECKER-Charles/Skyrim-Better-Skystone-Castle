@@ -97,7 +97,7 @@ sealed class TableServiceWriter
         return
         [
             Scripts.Of("Kitchen", kitchen),
-            Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What can I bring you?\n\nA meal is ordered from the chef, and served at the table half an hour later.", "Waitress",
+            Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What can I bring you?\n\nThe chef serves a meal at the table as soon as I order it.", "Waitress",
                 "Order a meal", "Bring my plate", "Something to drink", "Leave")),
             Scripts.Of("NothingServedMessage", plugin.Message("BSC_WaitressNothingServed", "No meal is on the table yet.")),
             Scripts.Of("DrinkMenu", plugin.Message("BSC_MenuWaitressDrinks", "What will it be?", "Waitress",

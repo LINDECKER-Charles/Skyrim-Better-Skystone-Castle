@@ -37,8 +37,7 @@ Auto State Ready
 		EndIf
 
 		GoToState("Busy")
-		Serve()
-		(GetOwningQuest() as BSC_TableService).Call(False)
+		Serve(GetOwningQuest() as BSC_TableService)
 		GoToState("Ready")
 	EndEvent
 EndState
@@ -48,15 +47,19 @@ State Busy
 	EndEvent
 EndState
 
-Function Serve()
+; She leaves once this is done, but before an order: the chef serves at once, and the meal on the table calls her back.
+Function Serve(BSC_TableService akService)
 	Int Choice = Menu.Show()
 	If Choice == 0
+		akService.Call(False)
 		Kitchen.Activate(Game.GetPlayer())
+		Return
 	ElseIf Choice == 1
 		BringPlate()
 	ElseIf Choice == 2
 		SellDrink()
 	EndIf
+	akService.Call(False)
 EndFunction
 
 ; Wherever the player sits: the meal is the one on the table.

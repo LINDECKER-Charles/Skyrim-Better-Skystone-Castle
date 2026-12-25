@@ -37,7 +37,7 @@ EndFunction
 ; Asked by the kitchen: a meal ordered at the table is brought to the player who still sits there.
 ; Seated alone is not enough: leaving the seat by travelling from the map does not get up.
 Function MealLaid()
-	If Seated && Game.GetPlayer().GetSitState() == 2
+	If Seated && Game.GetPlayer().GetSitState() == 3 ; 2 is on the way to the seat
 		Call(True)
 	EndIf
 EndFunction
