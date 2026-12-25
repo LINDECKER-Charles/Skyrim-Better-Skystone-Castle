@@ -4,7 +4,7 @@ The [Deep Armory](DEEP-ARMORY.md) has a place of its own for each unique item of
 Built from the records and the models of the player's own game: no mod is needed, and none of its files are shipped. The items of other mods stay in the
 [Collection Hall](mods/collections.md).
 
-Not tested in game yet.
+Not tested in game yet. The planned room shows them by section instead of by part: [which item goes where](ARMORY-SECTIONS.md), [the plan](ARMORY-PLAN.md).
 
 ## In game
 
@@ -51,5 +51,5 @@ By hand, the item of a completed quest may go: some quests, as the one of the At
 Looked up by FormID, never renumber: `0F0050` quest, `0F0051` chests, `0F0052` preview, `0F0053` quests that need an item, `0F0054` and `0F0055` templates of the glass.
 The audit rule `unique items` holds the lists together, and `tools/scenery.ps1` checks that each cast can be glass.
 
-To look at the collection without a replay: `works poses` (every item as it is held) and `works bays` (what each bay holds), described in
+To look at the collection without a replay: `works poses` (every item as it is held), `works bays` (what each bay holds) and `works plan` (the same for the planned room), described in
 [`Program.cs`](../tools/works/Program.cs).
