@@ -4,7 +4,7 @@ using Hold = CastleWorks.Uniques.Hold;
 
 namespace CastleWorks;
 
-/// <summary>Fills the places that the room gives with the unique items of their part of the collection: a suit on each stand, the great relics alone in the niches, arms in even
+/// <summary>Fills the places that the room gives with the unique items of their section: a suit on each stand, the great relics alone in the niches, arms in even
 /// rows on the walls, small things in rows in the cases.</summary>
 sealed class UniquePacker
 {
@@ -60,7 +60,7 @@ sealed class UniquePacker
     /// <summary>What takes one place: an item, or a suit.</summary>
     /// <param name="Hangs">How it hangs on a wall. Null when it does not.</param>
     /// <param name="Lies">How it stands or lies.</param>
-    public sealed record Lot(string Key, string Stratum, int Tier, string[] Prefers, IReadOnlyList<Shown> Hangs, IReadOnlyList<Shown> Lies)
+    public sealed record Lot(string Key, string Section, int Tier, string[] Prefers, IReadOnlyList<Shown> Hangs, IReadOnlyList<Shown> Lies)
     {
         public IReadOnlyList<Shown> Pieces => Hangs ?? Lies;
         public bool IsSuit => Pieces[0].Item.Worn;
@@ -86,7 +86,7 @@ sealed class UniquePacker
     /// <param name="lots">In the order of the catalogue: among equals, the first one gets the best place.</param>
     public static Result Fill(IReadOnlyList<DeepArmoryWriter.Bay> bays, IReadOnlyList<Lot> lots)
     {
-        var parts = lots.GroupBy(l => l.Stratum).Select(part => Loads.Select(load => new UniquePacker().Fill(bays.Where(b => b.Stratum == part.Key).Select(b => new Bay(b)).ToList(), part.ToList(), load))
+        var parts = lots.GroupBy(l => l.Section).Select(part => Loads.Select(load => new UniquePacker().Fill(bays.Where(b => b.Section == part.Key).Select(b => new Bay(b)).ToList(), part.ToList(), load))
             .Aggregate((best, next) => best.left.Count <= next.left.Count ? best : next)).ToList();
         return new(parts.SelectMany(p => p.placed).ToList(), parts.SelectMany(p => p.left).ToList());
     }

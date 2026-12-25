@@ -66,6 +66,45 @@ public class UniqueWriterTests
         Assert.Contains("blade (wall", refused.Message);
     }
 
+    // ---- The registers of the sections
+
+    FormList SectionList(string end) => main.FormLists.First(l => l.EditorID.StartsWith("BSC_Section_", StringComparison.Ordinal) && l.EditorID.EndsWith(end, StringComparison.Ordinal));
+
+    [Fact]
+    public void A_section_that_forgets_one_of_its_pieces()
+    {
+        SectionList("_men").Items.RemoveAt(0);
+        Finds("belongs to no section");
+    }
+
+    [Fact]
+    public void A_section_that_claims_what_the_chest_does_not_take()
+    {
+        SectionList("_men").Items.Add(FormKey.Factory("0000FF:Skyrim.esm").ToLink<ISkyrimMajorRecordGetter>());
+        Finds("which does not take it");
+    }
+
+    [Fact]
+    public void A_section_whose_register_never_empties_the_bag_of_a_piece()
+    {
+        SectionList("_Records").Items.Clear();
+        Finds("its Records do not hold it");
+    }
+
+    [Fact]
+    public void A_section_with_a_chest_and_no_part()
+    {
+        SectionList("_Parts").Items.RemoveAt(0);
+        Finds("not one part for each");
+    }
+
+    [Fact]
+    public void A_register_that_the_entrance_does_not_know()
+    {
+        List("BSC_UniqueSections").Items.Clear();
+        Finds("does not list exactly");
+    }
+
     [Fact]
     public void A_version_that_no_place_holds()
     {
@@ -249,13 +288,13 @@ static class MiniUniques
         var look = new Uniques.Look("+Z", "-Y");
         var catalogue = new Uniques.Catalogue(enabled, [new("men", "Men")], new() { ["sword"] = new(look, new("+X", "+Z"), ["wall"]), ["other"] = new(null, new("+Y", "+Z"), ["case"]) }, new(),
         [
-            new("blade", "Blade", ["000801:Skyrim.esm", "000802:Skyrim.esm"], "000802:Skyrim.esm", "sword", "men", "men", 2, Pair: "either"),
-            new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, Pair: "either", QuestItem: true),
-            new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true),
-        ]).Checked();
+            new("blade", "Blade", ["000801:Skyrim.esm", "000802:Skyrim.esm"], "000802:Skyrim.esm", "sword", "men", "men", 2, Pair: "either", Theme: "war"),
+            new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, Pair: "either", QuestItem: true, Theme: "war"),
+            new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true, Theme: "war"),
+        ], Themes: [new("war", "The War")]).Checked();
         var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300],
-            Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "men", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "men", [0, 900, 80], [100, 40, 40], Moved: true)],
-            Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))], Register: Register);
+            Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "war", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "war", [0, 900, 80], [100, 40, 40], Moved: 2)],
+            Desks: [new("war", [400, 400, 0])], Coffers: [new("men", [500, 400, 0], Moved: 2)], Register: Register);
         new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == Rock ? [MiniCastle.RockQuest] : null).Write(room);
     }
 }

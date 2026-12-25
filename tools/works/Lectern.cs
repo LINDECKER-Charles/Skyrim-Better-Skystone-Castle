@@ -9,6 +9,9 @@ static class Lectern
     /// <summary>NobleLectern01.</summary>
     public static readonly FormKey Model = FormKey.Factory("0F4B4B:Skyrim.esm");
 
+    /// <summary>Of the lecterns that serve a part of a room: the one of the whole room is the larger one.</summary>
+    public const float SmallScale = .85f;
+
     const float Lean = 28.827f * Geometry.Degree, Ahead = 4.922f, Height = 98.92f;
 
     /// Between the pegs, and short of the ledge.

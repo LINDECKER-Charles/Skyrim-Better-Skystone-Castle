@@ -311,17 +311,17 @@ static class MiniReplicas
 
     public static Uniques.Catalogue Catalogue(bool enabled) => new Uniques.Catalogue(enabled, [new("men", "Men")], new() { ["other"] = new(null, new("+Y", "+Z"), ["case"]) }, new(),
     [
-        new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, QuestItem: true),
-        new("crown", "Crown", ["000810:Skyrim.esm"], "000810:Skyrim.esm", "other", "men", "men", 2),
-        new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true),
-    ]).Checked();
+        new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, QuestItem: true, Theme: "war"),
+        new("crown", "Crown", ["000810:Skyrim.esm"], "000810:Skyrim.esm", "other", "men", "men", 2, Theme: "war"),
+        new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true, Theme: "war"),
+    ], Themes: [new("war", "The War")]).Checked();
 
     public static void Write(MiniCastle castle, bool enabled = true, Replicas.Set set = null)
     {
         MiniUniques.AddMessages(castle);
         set ??= Set;
         var catalogue = Catalogue(enabled).Add(set, castle.Main.ModKey);
-        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "men", [0, 900, 80], [140, 40, 40])], Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))], Register: MiniUniques.Register);
+        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "war", [0, 900, 80], [140, 40, 40])], Desks: [new("war", [400, 400, 0])], Coffers: [new("men", [500, 400, 0])], Register: MiniUniques.Register);
         var chests = new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == MiniUniques.Rock ? [MiniCastle.RockQuest] : null).Write(room);
         if (enabled) new ReplicaWriter(castle.Builder, castle.Hall, MiniCastle.Here, set, catalogue).Write(chests);
     }

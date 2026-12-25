@@ -449,14 +449,14 @@ public class CatalogTests
 /// <summary>The room of <c>deeparmory.json</c> and its dressing. The walk itself is checked on the navigation mesh.</summary>
 public class DeepArmoryLayoutTests
 {
-    /// The edge of the gallery, in the axes of the room: the two long sides, the side of the door, and the stair in its middle.
-    const float EdgeX = 500, EdgeSouth = -1807, EdgeNorth = -283, HalfStair = 192, Pillar = 72, Step = 16;
+    /// Along the edge of the shaft.
+    const float Step = 16, Pillar = 72, NorthWall = 200;
 
     readonly DeepArmoryWriter.Shaft shaft = DeepArmoryWriter.Read();
 
     IEnumerable<(string Key, P3Float At, float Height)> Used => new[]
     {
-        (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80), ([shaft.Register.Book], 0),
+        (Pieces: shaft.Storage, Height: 170f), (shaft.Chests.Select(c => c.Piece).ToArray(), 80), (shaft.Racks, 0), (shaft.Plaques, 0), (shaft.Cases, 40), (shaft.Mannequins, 80), ([shaft.Register.Book], 0), (shaft.Desks.Select(d => new Layout.Piece(d.Section, null, d.At)).ToArray(), 84), (shaft.Coffers.Select(c => new Layout.Piece(c.Stratum, null, c.At)).ToArray(), 40),
     }.SelectMany(u => u.Pieces.Select(p => (p.Key, p.Position, u.Height))).Concat(shaft.Bays.Select(b => (b.Key, new P3Float(b.At[0], b.At[1], b.At[2]), b.From + b.Size[2] / 2)));
 
     [Fact]
@@ -512,34 +512,53 @@ public class DeepArmoryLayoutTests
     public void A_kind_of_chest_has_one_name_and_one_model() =>
         Assert.All(shaft.Chests.Concat(shaft.Retired.Chests).GroupBy(c => c.Kind), kind => Assert.Single(kind.Select(c => (c.Name, c.Model, string.Join(' ', c.Bounds))).Distinct()));
 
-    /// <summary>Every step along the edge of the gallery is behind a railing or a pillar, but for the stair.</summary>
+    /// <summary>Every step along the edge of the shaft, on each storey, is behind an invisible wall or a pillar, but for the head of a stair and where a slab goes on over the void. And each of these walls
+    /// stands on a railing.</summary>
     [Fact]
-    public void Nobody_falls_off_the_gallery()
+    public void Nobody_falls_down_the_shaft()
     {
-        var lengths = new Dictionary<string, float> { ["007C59:Dawnguard.esm"] = 64, ["007C5A:Dawnguard.esm"] = 128, ["007C5B:Dawnguard.esm"] = 256, ["007C5C:Dawnguard.esm"] = 512 };
-        var rails = shaft.Pieces.Where(p => lengths.ContainsKey(p.Base) && p.At[2] == 0)
-            .Select(p => (From: p.Position, To: p.Position + Geometry.Rotated(new P3Float(lengths[p.Base], 0, 0), p.Rotation))).ToList();
+        var plan = ArmoryPlan.Read();
         var pillars = shaft.Pieces.Where(p => p.Key.StartsWith("pillar:")).Select(p => p.Position).ToList();
-        var edge = Steps(EdgeSouth, EdgeNorth).SelectMany(y => new[] { new P3Float(-EdgeX, y, 0), new P3Float(EdgeX, y, 0) })
-            .Concat(Steps(-EdgeX, EdgeX).Where(x => MathF.Abs(x) > HalfStair).Select(x => new P3Float(x, EdgeSouth, 0)));
-        Assert.Empty(edge.Where(at => !rails.Any(r => Beside(r, at)) && !pillars.Any(p => MathF.Abs(p.X - at.X) < Pillar && MathF.Abs(p.Y - at.Y) < Pillar)));
+        var slabs = shaft.Pieces.Where(p => p.Key.StartsWith("landing:") || p.Key.StartsWith("bridge:")).ToList();
+        var open = plan.Voids.SelectMany(v => EdgeOf(v).Where(at => !shaft.Walls.Any(w => Beside(w, at)) && !pillars.Any(p => MathF.Abs(p.X - at.X) < Pillar && MathF.Abs(p.Y - at.Y) < Pillar)
+            && !slabs.Any(s => MathF.Abs(s.At[2] - at.Z) < 4 && MathF.Max(MathF.Abs(s.At[0] - at.X), MathF.Abs(s.At[1] - at.Y)) <= SlabSizes[s.Base] / 2 * s.Scale) && !plan.Flights.Any(f => f.At[2] == at.Z && MathF.Abs(at.Y - f.At[1]) < Step && MathF.Abs(at.X - f.At[0]) <= f.Wide / 2)));
+        Assert.Empty(open.Select(at => $"{at}"));
 
-        static IEnumerable<float> Steps(float from, float to)
+        var rails = shaft.Pieces.Where(p => RailLengths.ContainsKey(p.Base)).Select(p => (p.Position, End: p.Position + Geometry.Rotated(new P3Float(RailLengths[p.Base] * p.Scale, 0, 0), p.Rotation))).ToList();
+        Assert.Empty(shaft.Walls.Where(w => !rails.Any(r => MathF.Abs(r.Position.Z - (w.At[2] - w.Size[2] / 2)) < 2 && Beside(w, (r.Position + r.End) * .5f))).Select(w => w.Key));
+
+        // From one wall of pillars to the next: the last void ends at the wall of the room.
+        IEnumerable<P3Float> EdgeOf(ArmoryPlan.Void hole)
         {
-            for (float at = from; at <= to; at += Step) yield return at;
+            float[] box = hole.Box;
+            float floor = plan.Storeys.Select(s => s.Floor).Where(f => f > box[2]).Min();
+            for (float x = box[0]; x <= box[3]; x += Step) foreach (float y in new[] { box[1], box[4] }.Where(y => y < NorthWall)) yield return new(x, y, floor);
+            for (float y = box[1]; y <= box[4]; y += Step) foreach (float x in new[] { box[0], box[3] }) yield return new(x, y, floor);
         }
 
-        static bool Beside((P3Float From, P3Float To) rail, P3Float at) =>
-            at.X >= MathF.Min(rail.From.X, rail.To.X) - Step && at.X <= MathF.Max(rail.From.X, rail.To.X) + Step && at.Y >= MathF.Min(rail.From.Y, rail.To.Y) - Step && at.Y <= MathF.Max(rail.From.Y, rail.To.Y) + Step;
+        static bool Beside(Layout.Box wall, P3Float at) => MathF.Abs(at.X - wall.At[0]) <= wall.Size[0] / 2 + Step && MathF.Abs(at.Y - wall.At[1]) <= wall.Size[1] / 2 + Step && MathF.Abs(at.Z - wall.At[2]) <= wall.Size[2] / 2 + 2;
     }
 
-    /// <summary>What stands in front of a bay hides it, or keeps the hand of the visitor away.</summary>
+    static readonly Dictionary<string, float> SlabSizes = new() { ["0028A5:Dawnguard.esm"] = 512, ["0028A6:Dawnguard.esm"] = 256 };
+
+    static readonly Dictionary<string, float> RailLengths = new() { ["007C59:Dawnguard.esm"] = 64, ["007C5A:Dawnguard.esm"] = 128, ["007C5B:Dawnguard.esm"] = 256, ["007C5C:Dawnguard.esm"] = 512 };
+
     [Fact]
-    public void A_bay_belongs_to_a_stratum_and_has_a_size()
+    public void A_bay_has_a_kind_a_size_and_a_section_with_a_register()
     {
-        string[] kinds = ["wall", "case", "niche", "stand", "pedestal", "shelf"], strata = ["men", "nord", "elves", "night", "dragon", "daedra"];
-        Assert.All(shaft.Bays, b => Assert.True(kinds.Contains(b.Kind) && strata.Contains(b.Stratum) && b.Size.Length == 3 && b.Size.All(s => s > 0), b.Key));
-        Assert.Equal(shaft.Bays.Select(b => b.Stratum).Distinct().Order(StringComparer.Ordinal), shaft.Desks.Select(d => d.Stratum).Order(StringComparer.Ordinal));
+        string[] kinds = ["wall", "case", "niche", "stand", "pedestal", "shelf"];
+        Assert.All(shaft.Bays, b => Assert.True(kinds.Contains(b.Kind) && b.Size.Length == 3 && b.Size.All(s => s > 0), b.Key));
+        Assert.Equal(shaft.Bays.Select(b => b.Section).Distinct().Order(StringComparer.Ordinal), shaft.Desks.Select(d => d.Section).Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>A save keeps a marker, too, where it first met it: whatever stands elsewhere than in the version before takes one that this version never had.</summary>
+    [Fact]
+    public void What_moved_follows_a_marker_that_no_save_knows()
+    {
+        var markers = shaft.Chests.Where(c => c.Moved > 1).Select(c => DeepArmoryWriter.MarkerOf("deep:fixture:" + c.Key, c.Moved)).Concat(shaft.Coffers.Select(c => DeepArmoryWriter.MarkerOf("unique:chestspot:" + c.Stratum, c.Moved)))
+            .Concat(shaft.Bays.Select(b => DeepArmoryWriter.MarkerOf("unique:fixture:" + b.Key, b.Moved))).ToList();
+        Assert.All(markers, m => Assert.EndsWith(":2", m));
+        Assert.Equal(["unique:fixture:x", "unique:fixture:x", "unique:fixture:x:2"], new[] { 0, 1, 2 }.Select(n => DeepArmoryWriter.MarkerOf("unique:fixture:x", n)));
     }
 }
 

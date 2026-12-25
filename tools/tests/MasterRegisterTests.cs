@@ -339,7 +339,120 @@ public class MasterRegisterTests
         Assert.Equal(each.Bag.Select(i => i.Name).Order(), all.Bag.Select(i => i.Name).Order());
     }
 
+    // ---- The sections of the Deep Armory
+
+    [Fact]
+    public void A_section_takes_what_it_shows_and_leaves_the_rest()
+    {
+        var room = new Room(armory: true);
+        room.Carry([.. room.Of(0, 8), .. room.Of(3, 8), .. Room.Junk(5)]);
+        room.Use(0, section: 1);
+        Assert.Equal([2, 0, 0, 2, 0, 0], room.Chests.Select(c => c.Count));
+        Assert.Equal(17, room.Bag.Count);
+        Assert.Equal("4 new pieces are on display.", room.Report); // no word of the chests
+
+        room.Use(2, section: 1);
+        Assert.StartsWith("Section 1: 4 of ", room.Report);
+    }
+
+    [Fact]
+    public void A_section_gives_back_what_it_shows_alone()
+    {
+        var room = new Room(armory: true);
+        room.Carry([.. room.Of(0, 8), .. room.Of(3, 8)]);
+        room.Use(0);
+        Assert.Empty(room.Bag);
+        room.Use(1, section: 1);
+        Assert.Equal([room.Of(0, 8)[1], room.Of(0, 8)[5], room.Of(3, 8)[1], room.Of(3, 8)[5]], room.Bag.Order());
+        Assert.Equal(12, room.Chests.Sum(c => c.Count));
+        Assert.Equal("Returned", room.Log[^1]);
+    }
+
+    [Fact]
+    public void A_section_leaves_what_is_worn_or_needed()
+    {
+        var room = new Room(armory: true);
+        var mine = room.Of(2, 13);
+        room.Carry(mine[0], mine[4], mine[8], mine[12]);
+        room.Worn.Add(mine[0]);
+        room.Marked.Add(mine[4]);
+        room.Use(0, section: 0);
+        Assert.Equal([mine[0], mine[4]], room.Bag);
+        Assert.EndsWith("Still with me:\\n1 that a quest needs\\n1 worn or marked as favorites", room.Report);
+    }
+
+    [Fact]
+    public void The_register_of_the_entrance_tells_how_far_each_section_is()
+    {
+        var room = new Room(armory: true);
+        room.Carry([.. room.Of(0, 8), .. room.Of(3, 5)]);
+        room.Use(0);
+        room.Use(1);
+        string[] lines = room.Report.Split("\\n", StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal($"Deep Armory: 13 of {Enumerable.Range(0, room.Vaults.Length).Sum(room.Size)} pieces on display.", lines[0]);
+        Assert.Equal([4, 3, 3, 3], lines[1..].Select(l => int.Parse(Regex.Match(l, @": (\d+) of").Groups[1].Value)));
+        Assert.Equal(Enumerable.Range(0, room.Vaults.Length).Sum(room.Size), lines[1..].Sum(l => int.Parse(Regex.Match(l, @"of (\d+)").Groups[1].Value)));
+    }
+
+    /// <summary>A choice counts for one, once a side is complete, and what is left out never counts: the sections add up to what the chests say.</summary>
+    [Theory]
+    [InlineData(new int[0])]
+    [InlineData(new[] { 0 })]
+    [InlineData(new[] { 0, 4 })]
+    [InlineData(new[] { 8 })]
+    [InlineData(new[] { 0, 4, 8, 12 })]
+    public void The_sections_count_a_choice_as_the_chest_does(int[] held)
+    {
+        var room = new Room(armory: true);
+        var mine = room.Of(1, 13);
+        room.Choose(1, [mine[0], mine[4]], [mine[8]], mine[12]);
+        room.Chests[1].AddRange(held.Select(i => mine[i]));
+        room.Vaults[1].Call("ReadChest");
+        var parts = room.Sections.Select(s => (object[])s.Call("Count")).ToList();
+        Assert.Equal((int)room.Vaults[1].Call("CountHeld"), parts.Sum(p => (int)p[0]));
+        Assert.Equal(Enumerable.Range(0, room.Vaults.Length).Sum(v => (int)room.Vaults[v].Call("CountTotal")), parts.Sum(p => (int)p[1]));
+        Assert.Equal(held.Contains(8) || held.Contains(4) ? 1 : 0, (int)((object[])room.Sections[0].Call("Count"))[0]);
+    }
+
+    /// The game dies, or is saved, in the middle: each thing is with the player or in its chest.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void A_section_that_stops_anywhere_loses_nothing(int button)
+    {
+        Room Filled()
+        {
+            var room = new Room(armory: true);
+            room.Carry([.. room.Of(0, 8), .. room.Of(3, 8)]);
+            if (button == 1) room.Use(0);
+            return room;
+        }
+        var whole = Filled();
+        int before = whole.Calls;
+        whole.Use(button, section: 1);
+        for (int cut = 1; cut <= whole.Calls - before; cut++)
+        {
+            var room = Filled();
+            room.Before = call => { if (call == before + cut) throw new OperationCanceledException(); };
+            Assert.Throws<OperationCanceledException>(() => room.Use(button, section: 1));
+            Assert.Equal(16, room.Bag.Concat(room.Chests.SelectMany(c => c)).Distinct().Count());
+        }
+    }
+
     // ---- How long it takes
+
+    [Fact]
+    public void The_menu_of_a_section_opens_at_once_and_its_buttons_answer_soon()
+    {
+        var room = new Room(armory: true);
+        room.Carry([.. Room.Junk(300), .. room.Of(0, 40)]);
+        for (int v = 1; v < room.Vaults.Length; v++) room.Chests[v].AddRange(room.Of(v, 40));
+        Assert.InRange(room.Use(3, section: 0).Frames, 0, 5);
+        Assert.InRange(room.Use(0, section: 0).Frames, 0, 6 * ScriptTime.FramesPerSecond);
+        room.Use(2, section: 0); // no chest had counted yet
+        Assert.InRange(room.Use(2, section: 0).Frames, 0, 2 * ScriptTime.FramesPerSecond);
+        Assert.InRange(room.Use(1, section: 0).Frames, 0, 15 * ScriptTime.FramesPerSecond);
+    }
 
     [Theory]
     [InlineData(false)]
@@ -360,8 +473,9 @@ public class MasterRegisterTests
         var room = new Room(armory, known: known);
         room.Carry([.. Room.Junk(300), .. room.Of(0, 40)]);
         for (int v = 0; v < room.Vaults.Length; v++) room.Chests[v].AddRange(room.Of(v, 40)); // no chest has counted since the load
-        Assert.InRange(room.Use(1).Frames, 0, 5 * ScriptTime.FramesPerSecond); // a chest that never counted: later the count is kept, in the save too
-        Assert.InRange(room.Use(1).Frames, 0, 20);
+        foreach (var section in room.Sections) section.Call("OnCellAttach"); // as he comes in
+        Assert.InRange(room.Use(1).Frames, 0, (armory ? 6 : 5) * ScriptTime.FramesPerSecond); // chests that never counted, before Prepare did: later the count is kept, in the save too
+        Assert.InRange(room.Use(1).Frames, 0, armory ? 2 * ScriptTime.FramesPerSecond : 20); // by section, the armory counts what its chests know
         Assert.InRange(room.Use(2).Frames, 0, 25 * ScriptTime.FramesPerSecond); // every piece of the room, under the loading sign
     }
 
@@ -630,6 +744,16 @@ sealed class Room : Papyrus.IHost
 
         Master = new(armory ? [Source("BSC_CollectionMaster"), Source("BSC_UniqueMaster")] : [Source("BSC_CollectionMaster")], this);
         if (armory) Master["Records"] = new List(items.SelectMany(i => i));
+        // Each one shows a part of every chest, as those of the room do.
+        if (armory) Sections = [.. Enumerable.Range(0, SectionCount).Select(s =>
+        {
+            var parts = Vaults.Select(v => new List(((List)v["Items"]).Items.Where((_, i) => i % SectionCount == s))).ToList();
+            return new Papyrus.Instance([Source("BSC_CollectionMaster"), Source("BSC_UniqueMaster"), Source("BSC_SectionRegister")], this)
+            {
+                ["Holders"] = vaultList, ["Parts"] = new List(parts), ["Records"] = new List(parts.SelectMany(p => p.Items).SelectMany(i => i is List levels ? levels.Items : [i])),
+                ["Menu"] = new Text("Menu"), ["NothingMessage"] = new Text("Nothing"), ["BusyMessage"] = new Text("Busy"), ["ReturnedMessage"] = new Text("Returned"),
+            };
+        })];
         (Master["Menu"], Master["NothingMessage"], Master["BusyMessage"]) = (new Text("Menu"), new Text("Nothing"), new Text("Busy"));
     }
 
@@ -637,7 +761,11 @@ sealed class Room : Papyrus.IHost
         Regex.Replace(File.ReadAllText(Path.Combine(Repository.Scripts, script + ".psc")).ReplaceLineEndings("\n"), @"^(?:Auto )?State \w+\n.*?^EndState$", "", RegexOptions.Multiline | RegexOptions.Singleline);
 
     public string Player => "Player";
+    public const int SectionCount = 4;
+
     public Papyrus.Instance Master { get; }
+    /// <summary>The registers of the sections of the Deep Armory.</summary>
+    public Papyrus.Instance[] Sections { get; } = [];
     public Papyrus.Instance[] Vaults { get; }
     public List<Item> Bag { get; } = [];
     public IReadOnlyList<List<Item>> Chests => Vaults.Select(v => chests[v]).ToList();
@@ -670,18 +798,22 @@ sealed class Room : Papyrus.IHost
     public void Carry(params Item[] all) => Bag.AddRange(all);
     public int Shown(int vault) => ((List)Vaults[vault]["Pieces"]).Items.Cast<Piece>().Count(p => p.On);
     public int Size(int vault) => ((List)Vaults[vault]["Pieces"]).Items.Length;
+    /// <summary>A quest gives one side or the other, and one more thing does not count.</summary>
+    public void Choose(int vault, Item[] first, Item[] second, Item apart) =>
+        (Vaults[vault]["Choices"], Vaults[vault]["Uncounted"]) = (new List([new List([new List(first), new List(second)])]), new List([apart]));
     public void Load() => works["Session"] = (int)works["Session"] + 1;
 
     /// <summary>What a version before 0.4.0 left in the save, on the numbers of this load: seven patches, the map last.</summary>
     public void KeepSeven() => works.Call("KeepPatches", [Enumerable.Range(0, 7).Select(rank => rank == MapRank ? null : Patch(rank)).ToArray()]);
 
     /// <summary>The player activates the register and takes that button.</summary>
-    public ScriptTime Use(int choice)
+    /// <param name="section">The one of a section, instead of the one of the entrance.</param>
+    public ScriptTime Use(int choice, int? section = null)
     {
         Choice = choice;
         Log.Clear();
         time = new();
-        try { Master.Call("OnActivate", Player); }
+        try { (section is { } s ? Sections[s] : Master).Call("OnActivate", Player); }
         finally { spent = time; time = null; }
         return spent;
     }
@@ -733,6 +865,7 @@ sealed class Room : Papyrus.IHost
         "bsc_works" => value == works ? value : null,
         "bsc_collectionvault" => Vaults.Contains(value) ? value : null,
         "bsc_uniquevault" => armory && Vaults.Contains(value) ? value : null,
+        "bsc_sectionregister" => Sections.Contains(value) ? value : null,
         "bsc_skyshardmap" or "bsc_replicapiece" => null,
         "objectreference" => value as Piece ?? (Vaults.Contains(value) ? value : null),
         _ => throw new NotSupportedException($"{value} as {type}"),
@@ -787,6 +920,8 @@ sealed class Room : Papyrus.IHost
             case (Papyrus.Instance register, "Activate"): return register.Call("OnActivate", arguments[0]);
             case (Papyrus.Instance, "Is3DLoaded"): return true;
             case (Papyrus.Instance, "GetLinkedRef"): return null;
+            case (Papyrus.Instance register, "GetBaseObject"): return new Text($"Section {Array.IndexOf(Sections, register)}");
+            case (Text text, "GetName"): return text.Name;
             case (Papyrus.Instance chest, "GetNumItems"): return chests[chest].Distinct().Count();
             case (Papyrus.Instance chest, "GetNthForm"): return chests[chest].Distinct().ElementAtOrDefault((int)arguments[0]);
             case (string, "IsEquipped"): return Worn.Contains(arguments[0]);
@@ -810,6 +945,7 @@ sealed class Room : Papyrus.IHost
             0x000862 or 0x0F0052 => new Setting("Preview"),
             0x0F0002 => new Sign(),
             0x0F0051 => vaultList,
+            0x0F03B0 => new List(Sections),
             0x0F0053 => new List([]),
             0x0F0075 or 0x0F0077 => null,
             _ => throw new NotSupportedException($"{id:X6}"),

@@ -19,7 +19,7 @@ using Mutagen.Bethesda.Skyrim;
 //   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
 //     What each bay of the Deep Armory holds and what has no place, without a replay. The list of references to draw shows every second piece as its cast.
 //   armoryplan <game Data> <castle plugin> <folder of our built files> <output>
-//     Whether the planned Deep Armory (layouts/armoryplan.json) has a place of the right kind for every item, in its section. The output is what each place would show.
+//     Whether the Deep Armory has a place of the right kind for every item, in its section (layouts/armoryplan.json). The output is what each place would show.
 //   plan <folder>
 //     Draws the rooms of the Collection Hall there, with every collection patch, with a single one and with none (layouts/hallrooms.json).
 //   detail <plugin>
@@ -151,7 +151,7 @@ static int Bays(List<ISkyrimModGetter> masters, string output, string file, Stan
         skins = i % 2 == 0 ? null : models.Shapes(catalogue.CastOf(p.Model)).Select((_, shape) => new { shape, diffuse = @"effects\icespellbacklight.dds" }).ToArray(),
     })));
     foreach (var bay in bays)
-        Console.WriteLine($"{bay.Key} ({bay.Stratum}, {bay.Kind}): {string.Join(", ", plan.Placed.Where(p => p.Bay == bay.Key).Select(p => p.Item.Key))}");
+        Console.WriteLine($"{bay.Key} ({bay.Section}, {bay.Kind}): {string.Join(", ", plan.Placed.Where(p => p.Bay == bay.Key).Select(p => p.Item.Key))}");
     Console.WriteLine(plan.Left.Count == 0 ? $"{plan.Placed.Count} items, all placed" : UniqueWriter.Missing(plan.Left));
     return 0;
 
@@ -160,16 +160,16 @@ static int Bays(List<ISkyrimModGetter> masters, string output, string file, Stan
 
 static int ArmoryRoom(List<ISkyrimModGetter> masters, string output, StandModels models)
 {
-    var (plan, catalogue) = (ArmoryPlan.Read(), Uniques.Read());
-    var items = catalogue.Items.Select(i => i with { Stratum = i.Theme }).ToList();
-    var filled = UniqueWriter.ToLook(masters, catalogue, models).Plan(plan.ToFill, items);
-    var problems = ArmoryPlan.Problems(plan, catalogue).Concat(ArmoryPlan.Misplaced(plan, filled.Placed.Select(p => new ArmoryPlan.Shown(p.Item.Key, p.Item.Theme, p.At)))).ToList();
+    var (plan, room, catalogue) = (ArmoryPlan.Read(), DeepArmoryWriter.Read(), Uniques.Read());
+    var items = catalogue.Items;
+    var filled = UniqueWriter.ToLook(masters, catalogue, models).Plan(room.Bays, items);
+    var problems = ArmoryPlan.Problems(plan, room, catalogue).Concat(ArmoryPlan.Misplaced(plan, filled.Placed.Select(p => new ArmoryPlan.Shown(p.Item.Key, p.Item.Theme, p.At)))).ToList();
     if (filled.Left.Count > 0) problems.Add(UniqueWriter.Missing(filled.Left));
 
-    var kinds = plan.Bays.Select(b => b.Kind).Distinct().Order().ToList();
+    var kinds = room.Bays.Select(b => b.Kind).Distinct().Order().ToList();
     foreach (var section in plan.Sections)
     {
-        var bays = plan.Bays.Where(b => b.Section == section.Key).ToDictionary(b => b.Key);
+        var bays = room.Bays.Where(b => b.Section == section.Key).ToDictionary(b => b.Key);
         var shown = filled.Placed.Where(p => bays.ContainsKey(p.Bay)).ToList();
         Console.WriteLine($"{section.Key}: {shown.Count} of {items.Count(i => i.Theme == section.Key)} items | {string.Join(", ", kinds.Select(k => (Kind: k, Of: bays.Values.Where(b => b.Kind == k).ToList())).Where(k => k.Of.Count > 0)
             .Select(k => $"{shown.Count(p => bays[p.Bay].Kind == k.Kind)} on {k.Of.Count} {k.Kind}"))}");
@@ -180,7 +180,7 @@ static int ArmoryRoom(List<ISkyrimModGetter> masters, string output, StandModels
         key = p.p.Item.Key, theme = p.p.Item.Theme, bay = p.p.Bay, model = p.p.Model, at = new[] { p.p.At.X, p.p.At.Y, p.p.At.Z }, turn = new[] { p.Turn.X, p.Turn.Y, p.Turn.Z }, scale = p.p.Scale,
     })));
     foreach (string problem in problems) Console.WriteLine("PROBLEM " + problem);
-    Console.WriteLine($"plan: {filled.Placed.Count} of {items.Count} items placed on {plan.Bays.Length} places, {problems.Count} problem(s)");
+    Console.WriteLine($"plan: {filled.Placed.Count} of {items.Length} items placed on {room.Bays.Length} places, {problems.Count} problem(s)");
     return problems.Count == 0 ? 0 : 1;
 }
 

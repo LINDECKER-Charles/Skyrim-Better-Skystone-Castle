@@ -6,8 +6,7 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleAudit;
 
 /// <summary>Each unique item is shown in the section of its theme: the blade of the Nightingales with the Thieves Guild, never beside the banners of the war.</summary>
-/// <remarks>The sections are those of the plan (<see cref="ArmoryPlan"/>). As long as its <c>built</c> is false the plugin holds the room of the strata, which was never made for that: the rule says
-/// how many items it would refuse, and refuses none. It asks to be switched on as soon as there is none left, so that it cannot stay off by oversight.</remarks>
+/// <remarks>The sections are those of the plan (<see cref="ArmoryPlan"/>).</remarks>
 static class SectionChecks
 {
     const string Room = "BSC_DeepArmory", PieceScript = "BSC_CollectionPiece";
@@ -22,13 +21,8 @@ static class SectionChecks
     {
         if (shown.Count == 0) return;
         var misplaced = ArmoryPlan.Misplaced(plan, shown);
-        if (plan.Built)
-        {
-            foreach (string item in misplaced) report.Problem(item);
-            report.Note($"  {shown.Count - misplaced.Count} of {shown.Count} unique items are in their section");
-        }
-        else if (misplaced.Count == 0) report.Problem("every unique item is in its section: the room is rebuilt, so \"built\" must be true in armoryplan.json");
-        else report.Note($"  OFF: sections of the Deep Armory. The room is not rebuilt yet; the rule would refuse {misplaced.Count} of its {shown.Count} unique items (\"built\" in armoryplan.json)");
+        foreach (string item in misplaced) report.Problem(item);
+        report.Note($"  {shown.Count - misplaced.Count} of {shown.Count} unique items are in their section");
     }
 
     static IReadOnlyList<ArmoryPlan.Shown> ShownIn(PluginSet plugins, Uniques.Catalogue catalogue)

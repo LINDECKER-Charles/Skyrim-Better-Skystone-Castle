@@ -72,7 +72,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `StudyShelvesWriter.cs` | The lectern of the library beside the Dining Hall, that [fills the shelves of the castle](../../docs/BOOKS.md#the-shelves-beside-the-dining-hall) with spare books: written after the books. It stands at the use `shelves` of `rooms.json`. The shelves are not overridden: a list reaches them. `0F0370` to `0F037F` are its own, `0F0370` to `0F0373` in use |
 | `layouts/deliveredbooks.json` | Which chest of the Great Library holds each book and paper, once delivered. **A delivered title never changes chest**: a save holds its books there, and no script would look for them. The list only grows; add the records of a new title to it by hand, the audit names them |
 | `layouts/replicas.json` | The Replica Workbench of the Deep Armory, and for each unique item that a quest takes back: the quests and stages that take it, and what its replica is made of |
-| `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
+| `layouts/deeparmory.json`, `layouts/deeparmory/*.json` | The Deep Armory: its shell, the shelves, chests, racks and mannequins that the player fills; then, one file per storey, its dressing, the places of the unique items and the registers of the sections |
+| `ArmoryPlan.cs`, `layouts/armoryplan.json` | Its storeys, sections, voids and flights, for the tests and the audit |
 | `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops, then the room, its beds, its planting plans and the building site of each part |
 | `layouts/gallery.json` | The gallery of the Collection Hall: its walls, its dressing, the racks, plaques, cases and mannequins, its two doors and the places where guests stroll |
 | `layouts/hallrooms.json` | The rooms of the Collection Hall, their patch and what joins them, read and checked by `HallPlan`: [which ones show](../../docs/mods/hall-rooms.md). `works plan <folder>` draws it |
@@ -97,6 +98,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `Uniques.cs`, `UniquePacker`, `UniqueWriter`, `QuestMarks` | The unique items of the Deep Armory: what each one is, where it stands, its cast, its piece, the chests and the registers, and which quests need it. See [Unique items](../../docs/UNIQUE-ITEMS.md) |
 | `Replicas.cs`, `ReplicaWriter` | The bench, the replicas and their recipes. See [Replicas](../../docs/REPLICAS.md) |
 | `DeepArmoryWriter` | Room, door, section and light of the Deep Armory |
+| `SectionRegisterWriter` | The register of each section of the Deep Armory. Their list is `0F03B0` |
+| `ShaftMoveWriter` | What lays by the door whatever lay about in the Deep Armory of 0.3: `0F03B1` |
 | `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops, the bag that they are planted from, the day of the gardener there |
 | `GalleryWriter`, `HallMoveWriter` | The gallery with its exhibition room and its entrance; the closing of the Display Hall: the last visit, the chest of the former rooms and the doors of the armory |
 | `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop |
@@ -114,7 +117,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0303` (`VipWriter`). `0F0380` to `0F039F` are kept for the rooms and doorways of the Collection Hall ([which is which](../../docs/mods/hall-rooms.md#the-script)), `0F03A0` to `0F03AF` for its new collections. `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0303` (`VipWriter`). `0F0380` to `0F039F` are kept for the rooms and doorways of the Collection Hall ([which is which](../../docs/mods/hall-rooms.md#the-script)), `0F03A0` to `0F03AF` for its new collections. `0F03B0` and `0F03B1` are of the Deep Armory (`SectionRegisterWriter`, `ShaftMoveWriter`). `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each

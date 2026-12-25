@@ -84,6 +84,8 @@ sealed class RoomWriter
 
     static string Name(string room, string key) => $"{room}:{key}";
 
+    public static bool IsRack(FormKey piece) => RackHandles.ContainsKey(piece) || RackHandles.ContainsValue(piece);
+
     /// <summary>A weapon rack that the player fills: its support, and what they activate.</summary>
     /// <param name="origin">Where the room of the layout stands in the cell.</param>
     public void PlaceRack(Cell cell, string room, Layout.Piece rack, P3Float origin)

@@ -10,8 +10,10 @@ using Hold = CastleWorks.Uniques.Hold;
 
 namespace CastleWorks;
 
-/// <summary>The collection of the Deep Armory: for each unique item, a glass cast of it and the piece itself, which show in turn; for each part of the collection, its chest and
-/// its register; and what the scripts look up. Scripts: <c>BSC_Unique*</c>, <c>BSC_QuestItems</c>.</summary>
+/// <summary>The collection of the Deep Armory: for each unique item, a glass cast of it and the piece itself, which show in turn, in the section of its theme; for each people that
+/// the items come from, their chest; and what the scripts look up. Scripts: <c>BSC_Unique*</c>, <c>BSC_QuestItems</c>. The registers of the sections are written by
+/// <see cref="SectionRegisterWriter"/>.</summary>
+/// <remarks>What a chest holds never changes: a save knows the chests, and the sections of the room do not matter to it.</remarks>
 sealed class UniqueWriter
 {
     /// <summary>Scripts look all of these up by number.</summary>
@@ -20,15 +22,15 @@ sealed class UniqueWriter
     /// <summary>Start of the EditorIDs of the register that serves the six parts, and the list of all the records that they have a place for.</summary>
     public const string RegisterName = "BSC_ArmoryRegister", EveryRecord = "BSC_UniqueEveryRecord";
 
-    /// <summary>Records of the glass and of the registers of the Collection Hall, made by hand.</summary>
-    /// The lectern of the whole room is the larger one.
-    const float StandScale = .85f;
-
     FormKey? stand;
 
-    /// Bays that changed place since an earlier version.
-    IReadOnlySet<string> moved;
+    /// How many times what stands in each bay changed place.
+    IReadOnlyDictionary<string, int> moved;
 
+    /// What stands for each item in its chest.
+    readonly Dictionary<string, FormKey> entries = new();
+
+    /// <summary>Records of the glass and of the registers of the Collection Hall, made by hand.</summary>
     const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Register = Exhibits.Register;
 
     readonly PluginBuilder plugin;
@@ -56,18 +58,21 @@ sealed class UniqueWriter
     /// <returns>The chest of each part of the collection.</returns>
     public IReadOnlyDictionary<string, FormKey> Write(DeepArmoryWriter.Shaft shaft)
     {
-        var (bays, desks, glass) = (shaft.Bays, shaft.Desks, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
+        var (bays, glass) = (shaft.Bays, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
         var items = catalogue.Enabled ? catalogue.Items : [];
         var shown = Plan(bays, items);
-        moved = bays.Where(b => b.Moved).Select(b => b.Key).ToHashSet();
+        moved = bays.ToDictionary(b => b.Key, b => b.Moved);
         if (shown.Left.Count > 0) throw new InvalidOperationException(Missing(shown.Left));
 
         Template(Plain, "BSC_UniquePlainRef", PlainId, origin + glass);
         Template(Glass, "BSC_UniqueGlassRef", GlassId, origin + glass + new P3Float(160, 0, 0));
         var vaults = new Dictionary<string, FormKey>();
         foreach (var stratum in catalogue.Strata.Where(s => items.Any(i => i.Stratum == s.Key)))
-            vaults.Add(stratum.Key, Write(stratum, desks.SingleOrDefault(d => d.Stratum == stratum.Key) ?? throw new InvalidOperationException($"the room has no register for {stratum.Key}"),
-                shown.Placed.Where(p => p.Item.Stratum == stratum.Key).ToList()));
+            vaults.Add(stratum.Key, Write(stratum, shaft.Coffers.SingleOrDefault(c => c.Stratum == stratum.Key) ?? throw new InvalidOperationException($"the room has no place for the chest of {stratum.Key}"),
+                FormerRegister + new P3Float(Apart * vaults.Count, 0, 0), shown.Placed.Where(p => p.Item.Stratum == stratum.Key).ToList()));
+        var sections = catalogue.Themes.Select(t => (Theme: t, Items: (IReadOnlyList<Uniques.Item>)items.Where(i => i.Theme == t.Key).ToList())).Where(s => s.Items.Count > 0)
+            .Select(s => (s.Theme, shaft.Desks.SingleOrDefault(d => d.Section == s.Theme.Key) ?? throw new InvalidOperationException($"the section {s.Theme.Key} has no register"), s.Items)).ToList();
+        new SectionRegisterWriter(plugin, cell, origin).Write(RegisterBook, sections, vaults, entries, Named("BSC_CollectionReturned"));
 
         plugin.FormList(plugin.Fixed("flst:Uniques", VaultsId), "BSC_UniqueVaults", vaults.Values);
         shaft.Register?.Write(plugin, cell, "unique", origin, RegisterName, "Register of the Whole Armory", "part", "I carry nothing that has a place in this armory.", "BSC_UniqueMaster",
@@ -81,7 +86,7 @@ sealed class UniqueWriter
         };
         quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Uniques"));
         plugin.Add(quest);
-        Console.WriteLine($"{items.Length} unique items in {vaults.Count} parts, {Uniques.Suits(items).Count()} suits, {shown.Placed.Select(p => p.Bay).Distinct().Count()} of {bays.Length} places used");
+        Console.WriteLine($"{items.Length} unique items in {sections.Count} sections and {vaults.Count} chests, {Uniques.Suits(items).Count()} suits, {shown.Placed.Select(p => p.Bay).Distinct().Count()} of {bays.Length} places used");
         return vaults;
     }
 
@@ -92,8 +97,8 @@ sealed class UniqueWriter
 
     IReadOnlyList<UniquePacker.Lot> LotsOf(IReadOnlyList<Uniques.Item> items)
     {
-        var suits = Uniques.Suits(items).Select(s => new UniquePacker.Lot("suit:" + s.Key, s.First().Stratum, s.Min(i => i.Tier), ["stand"], null, s.Select(i => ShownAs(i, Hold.Lies)).ToList()));
-        return suits.Concat(items.Where(i => !i.Worn).Select(i => new UniquePacker.Lot(i.Key, i.Stratum, i.Tier, catalogue.Families[i.Family].Prefers, Alone(i, Hold.Hangs), Alone(i, Hold.Lies)))).ToList();
+        var suits = Uniques.Suits(items).Select(s => new UniquePacker.Lot("suit:" + s.Key, s.First().Theme, s.Min(i => i.Tier), ["stand"], null, s.Select(i => ShownAs(i, Hold.Lies)).ToList()));
+        return suits.Concat(items.Where(i => !i.Worn).Select(i => new UniquePacker.Lot(i.Key, i.Theme, i.Tier, catalogue.Families[i.Family].Prefers, Alone(i, Hold.Hangs), Alone(i, Hold.Lies)))).ToList();
 
         IReadOnlyList<UniquePacker.Shown> Alone(Uniques.Item item, Hold hold) => ShownAs(item, hold) is { } shown ? [shown] : null;
     }
@@ -119,69 +124,75 @@ sealed class UniqueWriter
         _ => null,
     } ?? throw new InvalidOperationException($"{item.Key}: {item.Shows} has no model");
 
-    public static string Missing(IReadOnlyList<UniquePacker.Lot> left) => "the Deep Armory has no place left for:\n  " + string.Join("\n  ", left.GroupBy(l => l.Stratum).Select(g =>
+    public static string Missing(IReadOnlyList<UniquePacker.Lot> left) => "the Deep Armory has no place left for:\n  " + string.Join("\n  ", left.GroupBy(l => l.Section).Select(g =>
         $"{g.Key}: {string.Join(", ", g.Select(l => { var size = l.Pieces.Select(p => p.High).Aggregate(Vector3.Max) - l.Pieces.Select(p => p.Low).Aggregate(Vector3.Min); return $"{l.Key} ({string.Join(" or ", l.Prefers)}, {size.X:0} x {size.Y:0} x {size.Z:0})"; }))}"));
 
-    // ---- One part of the collection
+    // ---- One chest of the collection
 
-    FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Desk desk, IReadOnlyList<UniquePacker.Placed> shown)
+    /// The six registers of the versions before 0.4.0 served one chest each. A save knows them: they stay in the plugin, out of the room and out of sight, beside the holders that are retired.
+    static readonly P3Float FormerRegister = new(-3600, 1200, -2400);
+    const float Apart = 160;
+
+    /// Of the marker that takes them there.
+    const int Retired = 2;
+
+    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78);
+    const string CofferModel = @"BSC\Containers\Spoils.nif";
+
+    /// <param name="former">Where its former register is put away.</param>
+    FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Coffer coffer, P3Float former, IReadOnlyList<UniquePacker.Placed> shown)
     {
         string name = $"BSC_Unique_{stratum.Key}";
         var goods = new GoodsFactory(plugin);
-        var like = plugin.Find<IContainerGetter>("PlayerHouseChest");
-        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", like.Model.File.GivenPath, like.ObjectBounds.DeepCopy());
-        var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, desk.Chest.At, desk.Chest.Turn), origin, chest, persistent: true);
+        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel, CofferBounds);
+        var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, coffer.At, coffer.Turn), origin, chest, persistent: true);
         vault.EditorID = name + "_Chest";
 
         // The order of the catalogue: that of the places in the room may change with it.
         var pieces = shown.OrderBy(p => Array.IndexOf(catalogue.Items, p.Item)).ToList();
-        var entries = pieces.ToDictionary(p => p.Item.Key, p => EntryOf(p.Item));
+        foreach (var piece in pieces) entries.Add(piece.Item.Key, EntryOf(piece.Item));
         var hidden = new List<(FormKey Cast, string Shape)>();
-        var made = pieces.Select(p => Write(p, entries[p.Item.Key], vault.FormKey, hidden, moved.Contains(p.Bay))).ToList();
+        var made = pieces.Select(p => Write(p, entries[p.Item.Key], vault.FormKey, hidden)).ToList();
 
         var choices = pieces.Where(p => p.Item.Pair != null).GroupBy(p => p.Item.Pair)
             .Select(pair => plugin.FormList("UniqueChoice:" + pair.Key, $"BSC_UniqueChoice_{Clean(pair.Key)}", pair.GroupBy(p => p.Item.SideOf)
                 .Select(side => plugin.FormList($"UniqueSide:{pair.Key}:{side.Key}", $"BSC_UniqueSide_{Clean(pair.Key)}_{Clean(side.Key)}", side.Select(p => entries[p.Item.Key]))))).ToList();
         vault.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueVault",
-            Scripts.Of("Items", plugin.FormList("UniqueItems:" + stratum.Key, name + "_Items", entries.Values)),
+            Scripts.Of("Items", plugin.FormList("UniqueItems:" + stratum.Key, name + "_Items", pieces.Select(p => entries[p.Item.Key]))),
             Scripts.Of("Pieces", plugin.FormList("UniquePieces:" + stratum.Key, name + "_Pieces", made)),
             Scripts.Of("Variants", plugin.FormList("UniqueVariants:" + stratum.Key, name + "_Variants", pieces.Where(p => p.Item.Records.Length > 1).SelectMany(p => p.Item.Forms.Prepend(entries[p.Item.Key])))),
             Scripts.Of("Uncounted", plugin.FormList("UniqueUncounted:" + stratum.Key, name + "_Uncounted", pieces.Where(p => p.Item.Optional).Select(p => entries[p.Item.Key]))),
             Scripts.Of("Replicas", plugin.FormList("UniqueReplicas:" + stratum.Key, name + "_Replicas", pieces.Where(p => p.Item.Copy != null).Select(p => p.Item.Copy.Value))),
             Scripts.Of("Choices", plugin.FormList("UniqueChoices:" + stratum.Key, name + "_Choices", choices)));
         // As in the Collection Hall: a save keeps the chest where it first met it, and the marker says where it stands now.
-        var spot = Exhibits.ChestSpot(plugin, cell, "unique:chestspot:" + stratum.Key, name + "_ChestSpot", vault);
+        var spot = Exhibits.ChestSpot(plugin, cell, DeepArmoryWriter.MarkerOf("unique:chestspot:" + stratum.Key, coffer.Moved), name + "_ChestSpot", vault);
         if (hidden.Count > 0) Exhibits.Hide(plugin.PlaceHidden(cell, origin, Exhibits.HidingKey("unique:hidden:" + stratum.Key, hidden), name + "_HiddenShapes"), spot, hidden);
 
-        var lectern = plugin.Place(cell, "unique", new Layout.Piece("lectern:" + stratum.Key, null, desk.Register.At, desk.Register.Turn, StandScale), origin, StandBase());
-        var (position, rotation, scale) = Lectern.Book(lectern.Placement.Position, lectern.Placement.Rotation.Z, StandScale);
-        var register = plugin.Place(cell, "unique:register:" + stratum.Key, Named(Register), position, rotation, scale, name + "_Register", persistent: true);
+        var lectern = plugin.Place(cell, "unique:lectern:" + stratum.Key, StandBase(), origin + former, default, Lectern.SmallScale, name + "_RegisterStand", disabled: true);
+        var (position, rotation, scale) = Lectern.Book(lectern.Placement.Position, lectern.Placement.Rotation.Z, Lectern.SmallScale);
+        var register = plugin.Place(cell, "unique:register:" + stratum.Key, Named(Register), position, rotation, scale, name + "_Register", persistent: true, disabled: true);
         register.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueLedger", Scripts.Of("Vault", vault.FormKey), Scripts.Of("LeftMessage", Say("Left", "%.0f pieces stay with me: a quest still needs them.")),
             Scripts.Of("Menu", plugin.Message(name + "_Menu", "%.0f of %.0f pieces are on display here.\n\nWhatever is in the chest beside this register is on display.", stratum.Title,
                 "Place every piece I carry", "Take everything back", "Show or hide the missing pieces", "Leave")),
             Scripts.Of("StoredMessage", Named("BSC_CollectionStored")), Scripts.Of("NothingToStoreMessage", Named("BSC_CollectionNothing")), Scripts.Of("ReturnedMessage", Named("BSC_CollectionReturned")));
-        // 0.2.0 had it on the floor.
-        plugin.Fix(cell, register, "unique:registerspot:" + stratum.Key);
-        lectern.EditorID = name + "_RegisterStand";
+        // An earlier version showed it: a save keeps it there until the marker takes it away.
+        plugin.Fix(cell, register, DeepArmoryWriter.MarkerOf("unique:registerspot:" + stratum.Key, Retired));
         lectern.VirtualMachineAdapter = Scripts.Attach("BSC_RegisterStand", Scripts.Of("Register", register.FormKey));
 
-        foreach (var suit in pieces.Where(p => p.Item.Worn).GroupBy(p => p.Item.Set).Where(s => s.Count() > 1)) WriteSuit(suit.Key, suit.ToList(), entries, vault.FormKey);
+        foreach (var suit in pieces.Where(p => p.Item.Worn).GroupBy(p => p.Item.Set).Where(s => s.Count() > 1)) WriteSuit(suit.Key, suit.ToList(), vault.FormKey);
         return vault.FormKey;
     }
 
-    /// <summary>What the six lecterns look like and are called: as the book that lies on them.</summary>
-    FormKey StandBase()
-    {
-        var book = plugin.Records.OfType<IActivatorGetter>().Single(a => a.EditorID == Register);
-        return stand ??= plugin.Activator("UniqueRegisterStand", "BSC_UniqueRegisterStand", book.Name?.String, book.ActivateTextOverride?.String, Lectern.Model);
-    }
+    IActivatorGetter RegisterBook => plugin.Records.OfType<IActivatorGetter>().Single(a => a.EditorID == Register);
+
+    /// <summary>What the lecterns of the former registers look like and are called: as the book that lies on them.</summary>
+    FormKey StandBase() => stand ??= plugin.Activator("UniqueRegisterStand", "BSC_UniqueRegisterStand", RegisterBook.Name?.String, RegisterBook.ActivateTextOverride?.String, Lectern.Model);
 
     /// <summary>The record of an item, or the list of all its versions.</summary>
     FormKey EntryOf(Uniques.Item item) => item.Records.Length == 1 ? item.Forms.Single() : plugin.FormList("Unique:" + item.Key, "BSC_UniqueRecords_" + Clean(item.Key), item.Forms);
 
     /// <returns>The piece itself, hidden until the chest holds it.</returns>
-    /// <param name="moved">An earlier version had it elsewhere.</param>
-    FormKey Write(UniquePacker.Placed placed, FormKey entry, FormKey vault, List<(FormKey, string)> hidden, bool moved)
+    FormKey Write(UniquePacker.Placed placed, FormKey entry, FormKey vault, List<(FormKey, string)> hidden)
     {
         var item = placed.Item;
         string id = "BSC_Unique_" + Clean(item.Key);
@@ -203,12 +214,18 @@ sealed class UniqueWriter
         var at = origin + new P3Float(placed.At.X, placed.At.Y, placed.At.Z);
         var turn = Poses.Angles(placed.Turn) is var a ? new P3Float(a.X, a.Y, a.Z) : default;
         var real = Exhibits.ShowPiece(plugin, cell, "unique:ref:" + item.Key, piece.FormKey, at, turn, placed.Scale);
-        if (moved) plugin.Fix(cell, real, "unique:fixture:" + item.Key);
+        Follow(real, "unique:fixture:" + item.Key, placed.Bay);
         Exhibits.ShowCast(plugin, cell, "unique:spot:" + item.Key, cast.FormKey, real);
         return real.FormKey;
     }
 
-    void WriteSuit(string set, IReadOnlyList<UniquePacker.Placed> pieces, IReadOnlyDictionary<string, FormKey> entries, FormKey vault)
+    /// <summary>A save brings along what an earlier version had elsewhere.</summary>
+    void Follow(PlacedObject shown, string marker, string bay)
+    {
+        if (moved[bay] > 0) plugin.Fix(cell, shown, DeepArmoryWriter.MarkerOf(marker, moved[bay]));
+    }
+
+    void WriteSuit(string set, IReadOnlyList<UniquePacker.Placed> pieces, FormKey vault)
     {
         // At the feet of the suit, on the side of the visitor: a click target that shows nothing.
         var feet = pieces[0];
@@ -219,6 +236,7 @@ sealed class UniqueWriter
         placed.VirtualMachineAdapter = Scripts.Attach("BSC_UniqueSuit", Scripts.Of("Vault", vault), Scripts.Of("Suit", plugin.FormList("UniqueSuit:" + set, "BSC_UniqueSuit_" + Clean(set) + "_List", pieces.Select(p => entries[p.Item.Key]))),
             Scripts.Of("Menu", Say("Suit", "This suit can be placed piece by piece, or as a whole.", "Place what I carry", "Take the suit back", "Leave")),
             Scripts.Of("NothingMessage", Named("BSC_CollectionNothing")), Scripts.Of("NeededMessage", Say("SuitNeeded", "A quest still needs a piece of this suit: it stays with me.")));
+        Follow(placed, "unique:suitspot:" + set, feet.Bay);
     }
 
     /// Before the feet of a suit, and under them: the front of the plinth that it stands on.

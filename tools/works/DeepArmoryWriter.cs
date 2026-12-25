@@ -1,12 +1,14 @@
 using System.Drawing;
+using System.Numerics;
+using CastleScenery;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>The Deep Armory: a vaulted hall under the armory with a gallery around it, side chapels, and a sanctum a few steps lower. A
-/// section to build, bought after the castle was delivered: the quest of a save does not list it, so it goes in <see cref="LaterId"/>.</summary>
+/// <summary>The Deep Armory: storeys that go down around a shaft under the armory, each part of the collection in a place of its own (<see cref="ArmoryPlan"/>), and the rooms
+/// of the Princes at the bottom. A section to build, bought after the castle was delivered: the quest of a save does not list it, so it goes in <see cref="LaterId"/>.</summary>
 sealed class DeepArmoryWriter
 {
     /// <summary>The section, and the list of the purchases added since the first delivery: scripts look both up by number.</summary>
@@ -36,17 +38,21 @@ sealed class DeepArmoryWriter
     /// <param name="Cases">Glass cases: for a weapon, a dagger, or what is laid in them.</param>
     /// <param name="Mannequins">Mannequins the player dresses, by the place of their base.</param>
     /// <param name="MoveChest">Where <see cref="ArmoryMoveWriter"/> puts what the player left in the retired holders.</param>
+    /// <param name="Laid">Where <see cref="ShaftMoveWriter"/> lays what the player left lying about: the south-west corner of a free floor.</param>
     /// <param name="Retired">Holders of the earlier room that this one has not. A save may still have the things of the player in them.</param>
-    /// <param name="Register">For the six parts of the collection at once, where the player arrives.</param>
+    /// <param name="Desks">The register of each section of the room.</param>
+    /// <param name="Coffers">The chests of the collection, one for each people that its items come from.</param>
+    /// <param name="Register">For the whole collection at once, where the player arrives.</param>
     public record Shaft(Layout.Piece Arrival, Layout.Piece[] Pieces, Layout.Piece[] Storage, Chest[] Chests, Layout.Piece[] Racks, Layout.Piece[] Plaques,
-        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls, Layout.Piece MoveChest = null, Holders Retired = null, Bay[] Bays = null, Desk[] Desks = null, float[] Glass = null, MasterRegister Register = null);
+        Layout.Piece[] Cases, Layout.Piece[] Mannequins, Layout.Box[] Walls, Layout.Piece MoveChest = null, Holders Retired = null, Bay[] Bays = null, Desk[] Desks = null, Coffer[] Coffers = null,
+        float[] Glass = null, MasterRegister Register = null, Layout.Piece Laid = null);
 
-    /// <summary>The dressing of one part of the room, in a file of its own under <c>layouts/deeparmory</c>.</summary>
+    /// <summary>The dressing of one storey, in a file of its own under <c>layouts/deeparmory</c>.</summary>
     public record Part(Layout.Piece[] Pieces, Bay[] Bays, Desk[] Desks);
 
     /// <summary>A finished piece of furniture, or a stretch of wall, with free room for things on show. Its own +Y goes into the wall, whoever looks stands at -Y.</summary>
     /// <param name="Kind">wall, case, niche, stand, pedestal or shelf.</param>
-    /// <param name="Stratum">People that the things on show come from: men, nord, elves, night, dragon or daedra.</param>
+    /// <param name="Section">What the things on show are about: a theme of the catalogue.</param>
     /// <param name="At">Middle of the back edge: at floor level for a wall, a niche or a stand, on the surface for the others.</param>
     /// <param name="Size">Width, depth, height.</param>
     /// <param name="From">Walls only: height above the floor where the usable area starts.</param>
@@ -54,14 +60,29 @@ sealed class DeepArmoryWriter
     /// <param name="Spots">Fixed places, in the axes of the bay.</param>
     /// <param name="Lean">Degrees by which the surface comes down towards the visitor, about its back edge: the top of a lectern. What stands there leans with it.</param>
     /// <param name="Scale">Of what stands there, beside its own: a stand smaller than what it shows.</param>
-    /// <param name="Moved">What stands there was elsewhere in an earlier version: a save needs a marker to follow (<see cref="PluginBuilder.Fix"/>).</param>
-    public record Bay(string Key, string Kind, string Stratum, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null,
-        float Lean = 0, float Scale = 1, bool Moved = false);
+    /// <param name="Moved">How many times what stands there changed place since it was published (<see cref="MarkerOf"/>).</param>
+    public record Bay(string Key, string Kind, string Section, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null,
+        float Lean = 0, float Scale = 1, int Moved = 0)
+    {
+        /// <summary>The four corners that it covers, seen from above. What hangs needs no floor.</summary>
+        public Vector2[] Corners => new[] { (-.5f, 0f), (.5f, 0f), (.5f, -1f), (-.5f, -1f) }.Select(c => Vector3.Transform(new(c.Item1 * Size[0], c.Item2 * Size[1], 0), Piece.Rotation(0, 0, (Turn?[2] ?? 0) * Geometry.Degree)))
+            .Select(p => new Vector2(p.X + At[0], p.Y + At[1])).ToArray();
 
-    /// <summary>Where the register of a stratum stands, on its <see cref="Lectern"/>, and the chest that goes with it.</summary>
-    public record Desk(string Stratum, Spot Register, Spot Chest);
+        public float Low => At[2] + From;
+        public float High => At[2] + From + Size[2];
+    }
 
-    public record Spot(float[] At, float[] Turn = null);
+    /// <summary>Where the register of a section stands, on its <see cref="Lectern"/>.</summary>
+    public record Desk(string Section, float[] At, float[] Turn = null);
+
+    /// <summary>The chest of the items that come from one people, whatever section they are shown in. It always held the same ones, and it always will.</summary>
+    /// <param name="Moved">See <see cref="MarkerOf"/>.</param>
+    public record Coffer(string Stratum, float[] At, float[] Turn = null, int Moved = 0);
+
+    /// <summary>Name of the marker that a save follows to the place of today (<see cref="PluginBuilder.Fix"/>). A save keeps a marker, too, where it first met it: each move
+    /// takes a new one.</summary>
+    /// <param name="moved">How many times the place changed since it was published. The first marker has the bare name.</param>
+    public static string MarkerOf(string name, int moved) => moved > 1 ? $"{name}:{moved}" : name;
 
     /// <summary>The room and its dressing.</summary>
     public static Shaft Read()
@@ -77,8 +98,8 @@ sealed class DeepArmoryWriter
     /// <param name="Kind">Name of its record. Chests of a kind share it, each with its own content.</param>
     /// <param name="Model">Built by tools/containers.</param>
     /// <param name="Bounds">Of the model: two opposite corners.</param>
-    /// <param name="Moved">It was elsewhere in an earlier version: a save needs a marker to follow (<see cref="PluginBuilder.Fix"/>).</param>
-    public record Chest(string Key, string Kind, string Name, string Model, short[] Bounds, float[] At, float[] Turn = null, float Scale = 1, bool Moved = false)
+    /// <param name="Moved">How many times it changed place since it was published (<see cref="MarkerOf"/>).</param>
+    public record Chest(string Key, string Kind, string Name, string Model, short[] Bounds, float[] At, float[] Turn = null, float Scale = 1, int Moved = 0)
     {
         public ObjectBounds Box => PluginBuilder.Bounds(Bounds[0], Bounds[1], Bounds[2], Bounds[3], Bounds[4], Bounds[5]);
         public Layout.Piece Piece => new(Key, Model, At, Turn, Scale);
@@ -143,6 +164,7 @@ sealed class DeepArmoryWriter
             foreach (var glass in shaft.Retired.Cases) displays.RackOf(glass);
         });
         new ArmoryMoveWriter(plugin, keys, cell).Write(retired, kept, Origin, shaft.Arrival, shaft.MoveChest);
+        new ShaftMoveWriter(plugin, keys, cell).Write(kept.OfType<PlacedObject>().Where(p => RoomWriter.IsRack(p.Base.FormKey)), Origin, shaft.Arrival, shaft.Laid);
         foreach (var wall in shaft.Walls) plugin.Wall(cell, "deep:wall:" + wall.Key, Origin + wall.Middle, wall.Extent);
 
         inside.EditorID = "BSC_DeepArmoryDoorInside";
@@ -166,7 +188,7 @@ sealed class DeepArmoryWriter
             {
                 var placed = plugin.Place(cell, "deep", chest.Piece, Origin, chests[chest.Kind], persistent: true);
                 // ArmoryMoveWriter moves each holder once, in a save that comes from the earlier room: this follows any later change.
-                if (chest.Moved) plugin.Fix(cell, placed, "deep:fixture:" + chest.Key);
+                if (chest.Moved > 0) plugin.Fix(cell, placed, MarkerOf("deep:fixture:" + chest.Key, chest.Moved));
             }
             foreach (var rack in holders.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
             foreach (var plaque in holders.Plaques) displays.Plaque(plaque);

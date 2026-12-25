@@ -22,6 +22,7 @@ static class Audit
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
         Check("sections of the Deep Armory", SectionChecks.Run);
+        Check("registers of the sections", SectionRegisterChecks.Run);
         Check("registers of a whole room", MasterRegisterChecks.Run);
         Check("registers on their lectern", RegisterChecks.Run);
         Check("books", (set, report) => BookChecks.Run(set, report, themes.DeliveredBooks));
@@ -34,6 +35,7 @@ static class Audit
         Check("prices", PriceChecks.Run);
         Check("loading sign", ProgressChecks.Run);
         Check("move into the new Deep Armory", ArmoryMoveChecks.Run);
+        Check("move around the shaft", ShaftMoveChecks.Run);
         Check("move into the gallery", HallMoveChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
