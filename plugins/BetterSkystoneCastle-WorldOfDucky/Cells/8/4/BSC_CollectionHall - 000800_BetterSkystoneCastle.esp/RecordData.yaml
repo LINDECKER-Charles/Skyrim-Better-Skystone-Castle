@@ -738,7 +738,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23364.314, 7354.045, 8272
+    Position: 23366.977, 7351.1, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00090B:BetterSkystoneCastle-WorldOfDucky.esp
@@ -748,7 +748,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23364.314, 7354.045, 8232
+    Position: 23366.977, 7351.1, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00090C:BetterSkystoneCastle-WorldOfDucky.esp
@@ -758,7 +758,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23466.846, 7251.514, 8272
+    Position: 23464.183, 7254.459, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00090D:BetterSkystoneCastle-WorldOfDucky.esp
@@ -768,7 +768,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23466.846, 7251.514, 8232
+    Position: 23464.183, 7254.459, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00090E:BetterSkystoneCastle-WorldOfDucky.esp
@@ -778,7 +778,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23302.584, 7292.314, 8232
+    Position: 23305.247, 7289.369, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00090F:BetterSkystoneCastle-WorldOfDucky.esp
@@ -788,7 +788,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23405.115, 7189.7837, 8232
+    Position: 23402.452, 7192.729, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000910:BetterSkystoneCastle-WorldOfDucky.esp
@@ -798,7 +798,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22641.154, 7251.514, 8272
+    Position: 22644.1, 7254.177, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000911:BetterSkystoneCastle-WorldOfDucky.esp
@@ -808,7 +808,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22641.154, 7251.514, 8232
+    Position: 22644.1, 7254.177, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000912:BetterSkystoneCastle-WorldOfDucky.esp
@@ -818,7 +818,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22743.686, 7354.045, 8272
+    Position: 22740.74, 7351.382, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000913:BetterSkystoneCastle-WorldOfDucky.esp
@@ -828,7 +828,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22743.686, 7354.045, 8232
+    Position: 22740.74, 7351.382, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000914:BetterSkystoneCastle-WorldOfDucky.esp
@@ -838,7 +838,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22702.885, 7189.7837, 8232
+    Position: 22705.83, 7192.446, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000915:BetterSkystoneCastle-WorldOfDucky.esp
@@ -848,7 +848,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22805.416, 7292.314, 8232
+    Position: 22802.471, 7289.652, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000916:BetterSkystoneCastle-WorldOfDucky.esp
@@ -858,7 +858,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22542.65, 6868.7, 8272
+    Position: 22542.85, 6872.665, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000917:BetterSkystoneCastle-WorldOfDucky.esp
@@ -868,7 +868,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22542.65, 6868.7, 8232
+    Position: 22542.85, 6872.665, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000918:BetterSkystoneCastle-WorldOfDucky.esp
@@ -878,7 +878,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22542.65, 7013.7, 8272
+    Position: 22542.45, 7009.735, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000919:BetterSkystoneCastle-WorldOfDucky.esp
@@ -888,7 +888,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22542.65, 7013.7, 8232
+    Position: 22542.45, 7009.735, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00091A:BetterSkystoneCastle-WorldOfDucky.esp
@@ -898,7 +898,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22629.95, 6868.7, 8232
+    Position: 22630.15, 6872.665, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00091B:BetterSkystoneCastle-WorldOfDucky.esp
@@ -908,7 +908,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22629.95, 7013.7, 8232
+    Position: 22629.75, 7009.735, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00091C:BetterSkystoneCastle-WorldOfDucky.esp
@@ -918,7 +918,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22743.686, 6528.3555, 8272
+    Position: 22741.024, 6531.3, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00091D:BetterSkystoneCastle-WorldOfDucky.esp
@@ -928,7 +928,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22743.686, 6528.3555, 8232
+    Position: 22741.024, 6531.3, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00091E:BetterSkystoneCastle-WorldOfDucky.esp
@@ -938,7 +938,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22641.156, 6630.8857, 8272
+    Position: 22643.818, 6627.941, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00091F:BetterSkystoneCastle-WorldOfDucky.esp
@@ -948,7 +948,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22641.156, 6630.8857, 8232
+    Position: 22643.818, 6627.941, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000920:BetterSkystoneCastle-WorldOfDucky.esp
@@ -958,7 +958,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22805.416, 6590.086, 8232
+    Position: 22802.753, 6593.031, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000921:BetterSkystoneCastle-WorldOfDucky.esp
@@ -968,7 +968,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22702.885, 6692.616, 8232
+    Position: 22705.548, 6689.671, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000922:BetterSkystoneCastle-WorldOfDucky.esp
@@ -978,7 +978,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23565.35, 7013.7, 8272
+    Position: 23565.15, 7009.735, 8272
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000923:BetterSkystoneCastle-WorldOfDucky.esp
@@ -988,7 +988,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23565.35, 7013.7, 8232
+    Position: 23565.15, 7009.735, 8232
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000924:BetterSkystoneCastle-WorldOfDucky.esp
@@ -998,7 +998,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23565.35, 6868.7, 8272
+    Position: 23565.55, 6872.665, 8272
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000925:BetterSkystoneCastle-WorldOfDucky.esp
@@ -1008,7 +1008,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23565.35, 6868.7, 8232
+    Position: 23565.55, 6872.665, 8232
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000926:BetterSkystoneCastle-WorldOfDucky.esp
@@ -1018,7 +1018,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23466.846, 6630.8857, 8272
+    Position: 23463.9, 6628.223, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000927:BetterSkystoneCastle-WorldOfDucky.esp
@@ -1028,7 +1028,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23466.846, 6630.8857, 8232
+    Position: 23463.9, 6628.223, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000928:BetterSkystoneCastle-WorldOfDucky.esp
@@ -1038,7 +1038,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23364.314, 6528.355, 8272
+    Position: 23367.26, 6531.017, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000929:BetterSkystoneCastle-WorldOfDucky.esp
@@ -1048,7 +1048,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23364.314, 6528.355, 8232
+    Position: 23367.26, 6531.017, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 00092A:BetterSkystoneCastle-WorldOfDucky.esp

@@ -719,7 +719,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26408.314, 7354.045, 8272
+    Position: 26410.977, 7351.1, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000919:BetterSkystoneCastle-GoldenEggs.esp
@@ -729,7 +729,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26408.314, 7354.045, 8232
+    Position: 26410.977, 7351.1, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00091A:BetterSkystoneCastle-GoldenEggs.esp
@@ -739,7 +739,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26510.846, 7251.514, 8272
+    Position: 26508.183, 7254.459, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00091B:BetterSkystoneCastle-GoldenEggs.esp
@@ -749,7 +749,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26510.846, 7251.514, 8232
+    Position: 26508.183, 7254.459, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00091C:BetterSkystoneCastle-GoldenEggs.esp
@@ -759,7 +759,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26346.584, 7292.314, 8232
+    Position: 26349.247, 7289.369, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00091D:BetterSkystoneCastle-GoldenEggs.esp
@@ -769,7 +769,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26449.115, 7189.7837, 8232
+    Position: 26446.452, 7192.729, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00091E:BetterSkystoneCastle-GoldenEggs.esp
@@ -779,7 +779,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25685.154, 7251.514, 8272
+    Position: 25688.1, 7254.177, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 00091F:BetterSkystoneCastle-GoldenEggs.esp
@@ -789,7 +789,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25685.154, 7251.514, 8232
+    Position: 25688.1, 7254.177, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000920:BetterSkystoneCastle-GoldenEggs.esp
@@ -799,7 +799,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25787.686, 7354.045, 8272
+    Position: 25784.74, 7351.382, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000921:BetterSkystoneCastle-GoldenEggs.esp
@@ -809,7 +809,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25787.686, 7354.045, 8232
+    Position: 25784.74, 7351.382, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000922:BetterSkystoneCastle-GoldenEggs.esp
@@ -819,7 +819,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25746.885, 7189.7837, 8232
+    Position: 25749.83, 7192.446, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000923:BetterSkystoneCastle-GoldenEggs.esp
@@ -829,7 +829,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25849.416, 7292.314, 8232
+    Position: 25846.471, 7289.652, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000924:BetterSkystoneCastle-GoldenEggs.esp
@@ -839,7 +839,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25586.65, 6868.7, 8272
+    Position: 25586.85, 6872.665, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000925:BetterSkystoneCastle-GoldenEggs.esp
@@ -849,7 +849,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25586.65, 6868.7, 8232
+    Position: 25586.85, 6872.665, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000926:BetterSkystoneCastle-GoldenEggs.esp
@@ -859,7 +859,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25586.65, 7013.7, 8272
+    Position: 25586.45, 7009.735, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000927:BetterSkystoneCastle-GoldenEggs.esp
@@ -869,7 +869,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25586.65, 7013.7, 8232
+    Position: 25586.45, 7009.735, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000928:BetterSkystoneCastle-GoldenEggs.esp
@@ -879,7 +879,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25673.95, 6868.7, 8232
+    Position: 25674.15, 6872.665, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000929:BetterSkystoneCastle-GoldenEggs.esp
@@ -889,7 +889,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25673.95, 7013.7, 8232
+    Position: 25673.75, 7009.735, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00092A:BetterSkystoneCastle-GoldenEggs.esp
@@ -899,7 +899,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25787.686, 6528.3555, 8272
+    Position: 25785.024, 6531.3, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00092B:BetterSkystoneCastle-GoldenEggs.esp
@@ -909,7 +909,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25787.686, 6528.3555, 8232
+    Position: 25785.024, 6531.3, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00092C:BetterSkystoneCastle-GoldenEggs.esp
@@ -919,7 +919,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25685.156, 6630.8857, 8272
+    Position: 25687.818, 6627.941, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00092D:BetterSkystoneCastle-GoldenEggs.esp
@@ -929,7 +929,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25685.156, 6630.8857, 8232
+    Position: 25687.818, 6627.941, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00092E:BetterSkystoneCastle-GoldenEggs.esp
@@ -939,7 +939,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25849.416, 6590.086, 8232
+    Position: 25846.753, 6593.031, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 00092F:BetterSkystoneCastle-GoldenEggs.esp
@@ -949,7 +949,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25746.885, 6692.616, 8232
+    Position: 25749.548, 6689.671, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000930:BetterSkystoneCastle-GoldenEggs.esp
@@ -959,7 +959,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26609.35, 7013.7, 8272
+    Position: 26609.15, 7009.735, 8272
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000931:BetterSkystoneCastle-GoldenEggs.esp
@@ -969,7 +969,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26609.35, 7013.7, 8232
+    Position: 26609.15, 7009.735, 8232
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000932:BetterSkystoneCastle-GoldenEggs.esp
@@ -979,7 +979,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26609.35, 6868.7, 8272
+    Position: 26609.55, 6872.665, 8272
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000933:BetterSkystoneCastle-GoldenEggs.esp
@@ -989,7 +989,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26609.35, 6868.7, 8232
+    Position: 26609.55, 6872.665, 8232
     Rotation: 0, 0, 1.5707965
 - MutagenObjectType: PlacedObject
   FormKey: 000934:BetterSkystoneCastle-GoldenEggs.esp
@@ -999,7 +999,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26510.844, 6630.8857, 8272
+    Position: 26507.899, 6628.224, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000935:BetterSkystoneCastle-GoldenEggs.esp
@@ -1009,7 +1009,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26510.844, 6630.8857, 8232
+    Position: 26507.899, 6628.224, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000936:BetterSkystoneCastle-GoldenEggs.esp
@@ -1019,7 +1019,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26408.314, 6528.3555, 8272
+    Position: 26411.259, 6531.018, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000937:BetterSkystoneCastle-GoldenEggs.esp
@@ -1029,7 +1029,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26408.314, 6528.3555, 8232
+    Position: 26411.259, 6531.018, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000938:BetterSkystoneCastle-GoldenEggs.esp
