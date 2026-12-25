@@ -90,6 +90,37 @@ public sealed class ThemeScriptTests
             Sources.PropertiesOf(script).Select(p => (p.Key, p.Value)).OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase));
 
     /// <summary>A save keeps a property's value as it was: what may grow lives in a FormList.</summary>
+    /// <summary>The compiler of the game refuses it, and the tests that play the scripts do not notice.</summary>
+    [Fact]
+    public void No_variable_of_a_function_has_the_name_of_one_of_its_script()
+    {
+        Assert.Equal(["Here", "Player", "akShelf"], Shadowed("ScriptName A\nInt Here ; where\nActor Property Player Auto\nForm akShelf\nInt Other\nFunction F(Form akShelf, Int aiMine)\n\tCell here = None\n\tActor[] Player = None\n\tInt Mine\n"
+            + "\tReturn Other\nEndFunction\n").Order(StringComparer.Ordinal));
+        Assert.Empty(Directory.GetFiles(Repository.Scripts, "*.psc").SelectMany(file => Shadowed(File.ReadAllText(file)).Select(name => $"{Path.GetFileName(file)}: {name}")));
+    }
+
+    static IEnumerable<string> Shadowed(string source)
+    {
+        const string Declared = @"^(?!Return\b|Function\b|Event\b)\w+(?:\[\])?\s+(?:Property\s+)?(\w+)\s*(?:=(?!=).*|\bAuto\b.*|\bAutoReadOnly\b.*|\bConditional\b.*)?$";
+        var (own, used, inside) = (new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase), new List<string>(), false);
+        foreach (string line in Regex.Replace(source, @"\{[^}]*\}", "").Split('\n').Select(l => Regex.Replace(l, ";.*$", "").Trim()))
+        {
+            if (Regex.Match(line, @"^(?:\w+(?:\[\])?\s+)?(?:Function|Event)\s+\w+\s*\((.*)\)(.*)$", RegexOptions.IgnoreCase) is { Success: true } opening)
+            {
+                inside = !Regex.IsMatch(opening.Groups[2].Value, @"\bnative\b", RegexOptions.IgnoreCase);
+                used.AddRange(Regex.Matches(opening.Groups[1].Value, @"(?:^|,)\s*\S+\s+(\w+)").Select(m => m.Groups[1].Value));
+            }
+            else if (Regex.IsMatch(line, "^End(Function|Event)$", RegexOptions.IgnoreCase)) inside = false;
+            else if (Regex.IsMatch(line, @"^(ScriptName|Import|(Auto\s+)?State|EndState|If|ElseIf|While)\b", RegexOptions.IgnoreCase)) continue;
+            else if (Regex.Match(line, Declared, RegexOptions.IgnoreCase) is { Success: true } variable)
+            {
+                if (inside) used.Add(variable.Groups[1].Value);
+                else own[variable.Groups[1].Value] = variable.Groups[1].Value;
+            }
+        }
+        return used.Where(own.ContainsKey).Select(name => own[name]).Distinct();
+    }
+
     [Fact]
     public void No_theme_script_has_an_array_property()
     {
