@@ -20,16 +20,19 @@ sealed class HallRooms
     public readonly record struct Pair(FormKey Layer, int Room);
 
     /// <summary>None: a plugin made before the rooms closed.</summary>
-    public static readonly HallRooms None = new(null, [], [], new Dictionary<FormKey, Pair>());
+    public static readonly HallRooms None = new(null, [], [], [], new Dictionary<FormKey, Pair>());
 
-    HallRooms(FormKey? reference, IReadOnlyList<(FormKey, string)> rooms, IReadOnlyList<(FormKey, string, string)> doorways, IReadOnlyDictionary<FormKey, Pair> pairs) =>
-        (Reference, Rooms, Doorways, Pairs, open) = (reference, rooms, doorways, pairs, new(() => Markers.ToHashSet()));
+    HallRooms(FormKey? reference, IReadOnlyList<(FormKey, string)> rooms, IReadOnlyList<FormKey> shows, IReadOnlyList<(FormKey, string, string)> doorways, IReadOnlyDictionary<FormKey, Pair> pairs) =>
+        (Reference, Rooms, Shows, Doorways, Pairs, open) = (reference, rooms, shows, doorways, pairs, new(() => Markers.ToHashSet()));
 
     /// <summary>What carries the script.</summary>
     public FormKey? Reference { get; }
 
     /// <summary>Marker and key of each room that may close.</summary>
     public IReadOnlyList<(FormKey Marker, string Key)> Rooms { get; }
+
+    /// <summary>Beside each room, the global that is 1 while it shows: the packages of those who go there wait for it.</summary>
+    public IReadOnlyList<FormKey> Shows { get; }
 
     /// <summary>Marker of each doorway that may close, and the keys of its two rooms: one that never closes is not in <see cref="Rooms"/>.</summary>
     public IReadOnlyList<(FormKey Marker, string One, string Other)> Doorways { get; }
@@ -77,8 +80,8 @@ sealed class HallRooms
         var rooms = List("Rooms").Select(m => (m, Named(m, RoomStart))).ToList();
         var doorways = List("Doorways").Select(m => (Marker: m, Ends: Named(m, DoorwayStart).Split('_')))
             .Select(d => d.Ends.Length == 2 ? (d.Marker, d.Ends[0], d.Ends[1]) : throw new InvalidOperationException($"{names[d.Marker]} does not name two rooms")).ToList();
-        var (layers, markers) = (List("Layers"), List("Pairs"));
-        if (layers.Count != rooms.Count || markers.Count != rooms.Count) throw new InvalidOperationException($"the lists of {Script} do not go side by side");
+        var (shows, layers, markers) = (List("Visited"), List("Layers"), List("Pairs"));
+        if (shows.Count != rooms.Count || layers.Count != rooms.Count || markers.Count != rooms.Count) throw new InvalidOperationException($"the lists of {Script} do not go side by side");
         var pairs = new Dictionary<FormKey, Pair>();
         for (int room = 0; room < rooms.Count; room++)
         {
@@ -87,7 +90,7 @@ sealed class HallRooms
             for (int i = 0; i < of.Count; i++)
                 if (!pairs.TryAdd(own[i], new(of[i], room))) throw new InvalidOperationException($"{names.GetValueOrDefault(own[i], own[i].ToString())} stands for two layers of the rooms of the hall");
         }
-        return new(carriers[0].Reference.FormKey, rooms, doorways, pairs);
+        return new(carriers[0].Reference.FormKey, rooms, shows, doorways, pairs);
 
         IReadOnlyList<FormKey> List(string property) => Items(carriers[0].Script.Properties.OfType<IScriptObjectPropertyGetter>().FirstOrDefault(p => p.Name == property)?.Object.FormKey
             ?? throw new InvalidOperationException($"{Script} has no property {property}"));

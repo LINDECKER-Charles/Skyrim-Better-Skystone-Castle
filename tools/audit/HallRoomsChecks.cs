@@ -62,9 +62,7 @@ static class HallRoomsChecks
         var script = reference.Script(HallRooms.Script);
         foreach (var (property, id) in new[] { ("Rooms", HallRoomsWriter.RoomsId), ("Doorways", HallRoomsWriter.DoorwaysId), ("Visited", HallRoomsWriter.VisitedId) })
             if (script.One(property).ID != id) report.Problem($"{property} of {HallRooms.Script} is {script.One(property)}, not {id:X6}");
-        var globals = (plugins.Records.GetValueOrDefault(script.One("Visited")) as IFormListGetter)?.Items.Select(i => plugins.Records.GetValueOrDefault(i.FormKey)).ToList() ?? [];
-        if (globals.Count != hall.Rooms.Count) report.Problem($"{globals.Count} globals tell which of the {hall.Rooms.Count} rooms show");
-        foreach (var global in globals.Where(g => g is not IGlobalShortGetter { Data: 1 })) report.Problem($"{global} does not start at 1: the guests would keep away from a room that shows until the script has run");
+        foreach (var global in hall.Shows.Select(g => plugins.Records.GetValueOrDefault(g)).Where(g => g is not IGlobalShortGetter { Data: 1 })) report.Problem($"{global} does not start at 1: the guests would keep away from a room that shows until the script has run");
         if (plugins.Records.GetValueOrDefault(script.One("Chest")) is not IPlacedObjectGetter) report.Problem($"{reference} has no chest: what lies behind a wall would stay there");
     }
 

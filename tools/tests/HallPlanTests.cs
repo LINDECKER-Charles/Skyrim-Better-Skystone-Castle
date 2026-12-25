@@ -209,6 +209,19 @@ public class HallPlanTests
         Finds("so none can close it", Plan with { Doorways = Plan.Doorways.Select(d => d.Key == "connectingStolen" ? d with { At = [d.At[0] + 100, d.At[1]] } : d).ToList() });
 
     [Fact]
+    public void A_wall_that_looks_like_nothing_is_found() =>
+        Finds("westSouth: nothing says what its wall looks like in west", Plan with { Doorways = Plan.Doorways.Select(d => d.Key == "westSouth" ? d with { Walls = null } : d).ToList() });
+
+    /// The numbers of the script are places in these lists.
+    [Fact]
+    public void A_built_room_after_one_to_come_is_found()
+    {
+        var late = With("banquet", r => r with { New = true });
+        Finds("a room that is built comes after one that is not", late);
+        Finds("a doorway that is built comes after one that is not", late);
+    }
+
+    [Fact]
     public void A_narrow_doorway_is_found() => Finds("two people need", Plan with { Doorways = Plan.Doorways.Select(d => d with { Width = 120 }).ToList() });
 
     [Fact]

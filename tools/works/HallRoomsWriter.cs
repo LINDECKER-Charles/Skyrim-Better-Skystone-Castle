@@ -165,7 +165,7 @@ sealed class HallRoomsWriter
             var wall = plan.Closing(doorway, room);
             Behind(plugin.Place(cell, keys[wall.Key], FormKey.Factory(like.Base), gallery.OriginInCell + wall.Position, wall.Rotation, wall.Scale));
             foreach (string name in look.With ?? [])
-                foreach (var piece in gallery.Pieces.Where(p => p.Key == name || p.Key.StartsWith(name + ":", StringComparison.Ordinal)).DefaultIfEmpty(Piece(name)))
+                foreach (var piece in Hung(name))
                 {
                     var (at, rotation) = Regroup.Carry(piece.Position, piece.Rotation, like.Position, wall.Position, wall.Rotation.Z - like.Rotation.Z);
                     Behind(plugin.Place(cell, $"{DressKey}{doorway.Key}:{room}:{piece.Key}", plugin.BaseOf(piece), gallery.OriginInCell + at, rotation, piece.Scale));
@@ -180,6 +180,8 @@ sealed class HallRoomsWriter
             piece.EnableParent = PluginBuilder.Follow(marker, opposite: true);
             count++;
         }
+
+        IReadOnlyList<Layout.Piece> Hung(string name) => gallery.Pieces.Where(p => p.Key == name || p.Key.StartsWith(name + ":", StringComparison.Ordinal)).ToList() is { Count: > 0 } pieces ? pieces : [Piece(name)];
 
         Layout.Piece Piece(string key) => gallery.Pieces.FirstOrDefault(p => p.Key == key) ?? throw new InvalidOperationException($"hall: the gallery has no {key} for the wall of {doorway.Key}");
     }
