@@ -379,16 +379,17 @@ public class MasterRegisterTests
         Assert.InRange(room.Section(1).Frames, 0, 4 * ScriptTime.FramesPerSecond);
     }
 
-    /// 300 stacks, 60 of which go: the player empties his bag after a long journey. He sees the show meanwhile.
+    /// 300 stacks, ten of which go in each chest: the player empties his bag after a long journey. He sees the show meanwhile.
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void Three_hundred_stacks_take_a_few_seconds(bool armory)
     {
         var room = new Room(armory);
-        room.Carry([.. Room.Junk(240), .. Enumerable.Range(0, room.Vaults.Length).SelectMany(v => room.Of(v, 10)).Take(60)]);
+        int pieces = 10 * room.Vaults.Length;
+        room.Carry([.. Room.Junk(300 - pieces), .. Enumerable.Range(0, room.Vaults.Length).SelectMany(v => room.Of(v, 10))]);
         var time = room.Use(0);
-        Assert.Equal(60, room.Chests.Sum(c => c.Count));
+        Assert.Equal(pieces, room.Chests.Sum(c => c.Count));
         Assert.InRange(time.Frames, 0, (armory ? 12 : 8) * ScriptTime.FramesPerSecond);
         Assert.Contains(room.Log, l => l.StartsWith("Step", StringComparison.Ordinal)); // the sign lives on
     }
