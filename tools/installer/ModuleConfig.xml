@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
   <moduleName>Better Skystone Castle</moduleName>
+  <moduleImage path="fomod/images/banner.jpg"/>
   <requiredInstallFiles>
     <folder source="Core" destination="" priority="0"/>
   </requiredInstallFiles>
@@ -227,6 +228,25 @@ ONLY for the ESL version of the plugin ("Skyshards - Tweaks and ESLed", Nexus 11
                     </pattern>
                   </patterns>
                 </dependencyType>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Thank you">
+      <optionalFileGroups order="Explicit">
+        <group name="Thank you" type="SelectAll">
+          <plugins order="Explicit">
+            <plugin name="Thank you for installing Better Skystone Castle">
+              <description>Thank you for installing Better Skystone Castle.
+
+It stands on Skystone Castle SE, by Lazz: without that castle, there would be nothing here.
+
+A bug report or an endorsement helps the mod a lot.</description>
+              <image path="fomod/images/banner.jpg"/>
+              <typeDescriptor>
+                <type name="Required"/>
               </typeDescriptor>
             </plugin>
           </plugins>

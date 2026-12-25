@@ -57,7 +57,7 @@ mod is left alone. Logs are in `work\test\logs`.
 3. Write in `tools/works/layouts/delivereddetail.json` what `dotnet tools/works/bin/Release/net9.0/works.dll detail work/Data/BetterSkystoneCastle.esp` prints, and commit it. It only grows:
    saves made at a low level of detail hold these pieces as hidden. The next step refuses a list that is out of date.
 4. `.\tools\release.ps1 -Version 0.1.0` builds the commit into `work\release`, never into `work\Data`, and makes the archive: only the models that the plugins use, an installer
-   ([`tools/installer`](../tools/installer/ModuleConfig.xml)) that offers a patch only when its mod is active, the credits, the licence. It takes the names of the Windows account and of the
+   ([`tools/installer`](../tools/installer/ModuleConfig.xml)) that offers a patch only when its mod is active and ends on a page of thanks with the banner (`tools/installer/images`), the credits, the licence. It takes the names of the Windows account and of the
    computer out of the compiled scripts, then reads the archive back and refuses anything that is not ours.
 5. Install that archive in a mod manager and load a save.
 6. Push, wait for CI, then tag `v0.1.0` and attach the archive to the GitHub release. The text of the release holds the requirements, the notice of the
