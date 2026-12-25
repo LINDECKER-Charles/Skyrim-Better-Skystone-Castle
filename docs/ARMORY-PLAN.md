@@ -15,7 +15,7 @@ The room that is meant to replace the [present one](DEEP-ARMORY.md): a shaft of 
 
 - Footprint 2048 x 2560 (alcoves: 2560 wide), then the sanctum: one bay of 512 longer than the present hall, and two storeys more.
 - The void is 1000 wide and 1360 to 2050 long. From the balcony in front of the door one sees the skeleton at the bottom, and a corner of each storey.
-- Three straight flights of 360, two of the kit's stairs each, at three quarters: twenty steps of 18. At full size they are 24 high, more than `tools/navmesh` climbs (22): the great stair of the present room has no navigation mesh for that reason, so followers have no path down. From the door: storey -1 in 3 s, -2 in 6 s, -3 in 9 s, the end of the
+- Three straight flights of 360, two of the kit's stairs each, at three quarters: twenty steps of 18. At full size they are 24 high, more than `tools/navmesh` climbs (22): the great stair of the present room has no navigation mesh for that reason, so followers have no path down. Computed, not timed, from the door: storey -1 in 3 s, -2 in 6 s, -3 in 9 s, the end of the
   apse in about 15 s at a run (370 units a second, `NPC_Default_MT`); the present room takes about 9 s.
 - Rails on every edge, and an invisible box over each: jumping is no way down. Under the void is the floor of the last storey, never the void of the world.
 
@@ -38,7 +38,7 @@ A and B are drawings, not modelled: their numbers are estimates.
 
 - `works plan` fills the places with the real packer, each section as if it were a part of the collection: **335 of 335 items placed on 177 places**, each on a kind of support that its family accepts, and none outside its section.
 - `ArmoryPlanTests`: no two places overlap, none leaves its section, stands over the void or in a stair, sections never overlap, a stair leads to each storey, each section has one register, each chest has a place.
-- The plan was drafted in a copy of the plugin, which nothing ships, and went through the checks of a real room: `tools/scenery.ps1 -Defects` finds no hole in the shell. The walk down is **not proven yet**: on the last draft measured, `tools/navmesh` covers storeys 0 and -1 and stops there, with 0 problems reported, because the slabs that close the stairs from below come within a few units of the steps. They were lowered since, and the measure is to be taken again, storey by storey.
+- The plan was drafted in a copy of the plugin, which nothing ships, and went through the checks of a real room: `tools/scenery.ps1 -Defects` finds no hole in the shell. The walk down is **not proven yet**: on the last draft measured, `tools/navmesh` covers storeys 0 and -1, then stops at the foot of the second flight, on its last step, and reports 0 problems all the same. The cause is not known: the first flight is built alike and passes. The slabs under the stairs were lowered since, without a new measure. It has to be taken storey by storey, and settled before the shell is built.
 - The shell is made of pieces of the castle kit of Dawnguard and of one recipe of ours, `VaultOverVoid`: the vault of the kit without its floor (`without`), which `tools/containers` builds today.
 - **Not proven:** the look of each section. The draft has 195 remarks of `tools/scenery.ps1`, most of them flags and boards a few units off a wall, and models that nobody has looked at yet: the lanes that dress the room take them to 0. One place, Shiv, was out of reach and was moved since. Followers on the stairs are to be tried in the game.
 
