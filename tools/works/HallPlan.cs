@@ -86,7 +86,16 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Wall">The panel of <c>gallery.json</c> that a new doorway goes through. It becomes the one that closes it, and keeps its FormID.</param>
     /// <param name="Walls">What the wall that closes it looks like, by the room that one sees it from.</param>
     public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null, string Wall = null,
-        IReadOnlyDictionary<string, Look> Walls = null);
+        IReadOnlyDictionary<string, Look> Walls = null)
+    {
+        /// <summary>Whether a point is in its passage.</summary>
+        public bool Holds(float x, float y)
+        {
+            var (sin, cos) = MathF.SinCos(Turn * MathF.PI / 180);
+            float east = x - At[0], north = y - At[1];
+            return MathF.Abs(east * cos - north * sin) <= Width / 2 && MathF.Abs(east * sin + north * cos) <= Depth / 2;
+        }
+    }
 
     /// <summary>How the wall that closes a doorway looks from a room: as another one of that room.</summary>
     /// <param name="Like">A panel of the walls of the room, in <c>gallery.json</c>.</param>
@@ -174,6 +183,16 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
         var rooms = Rooms.Where(r => tile.Overlap(r.Outside) > 1).Select(r => r.Key).ToList();
         if (rooms.Count == 0 || rooms.Any(AlwaysShown.Contains)) return null;
         return rooms.FirstOrDefault(first => rooms.All(r => NeverWithout(r, first)));
+    }
+
+    /// A piece further than this from every room belongs to none: the walls are 150 thick at most.
+    const float Farthest = 200;
+
+    /// <summary>The room that what stands at a point belongs to: the nearest that is built. None past its walls and what is behind them.</summary>
+    public string RoomAt(float x, float y)
+    {
+        var nearest = Rooms.Where(r => !r.New).MaxBy(r => r.Inside.Depth(x, y));
+        return nearest.Inside.Depth(x, y) < -Farthest ? null : nearest.Key;
     }
 
     /// <summary>The panel of a room where a doorway goes through; none when they do not meet.</summary>

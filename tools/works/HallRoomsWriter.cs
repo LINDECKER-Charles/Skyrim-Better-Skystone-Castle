@@ -30,9 +30,6 @@ sealed class HallRoomsWriter
     static readonly HashSet<string> Tiles = ["0056EB:Dawnguard.esm", "0056EA:Dawnguard.esm", "00F3EF:Dawnguard.esm"];
     const float HalfTile = 256;
 
-    /// <summary>A piece further than this from every room belongs to none: the walls are 150 thick at most.</summary>
-    const float Farthest = 200;
-
     const string GalleryPrefix = "gallery:";
     const int MarkersInRow = 8;
 
@@ -126,13 +123,7 @@ sealed class HallRoomsWriter
     string RoomOf(PlacedObject piece)
     {
         var at = piece.Placement.Position - gallery.OriginInCell;
-        string room;
-        if (Tiles.Contains(piece.Base.FormKey.ToString())) room = plan.RoomOfTile(at.X, at.Y, HalfTile * (piece.Scale ?? 1));
-        else
-        {
-            var nearest = plan.Rooms.Where(r => !r.New).MaxBy(r => r.Inside.Depth(at.X, at.Y));
-            room = nearest.Inside.Depth(at.X, at.Y) < -Farthest ? null : nearest.Key;
-        }
+        string room = Tiles.Contains(piece.Base.FormKey.ToString()) ? plan.RoomOfTile(at.X, at.Y, HalfTile * (piece.Scale ?? 1)) : plan.RoomAt(at.X, at.Y);
         return room != null && visited.ContainsKey(room) ? room : null;
     }
 

@@ -146,6 +146,55 @@ public class HallRoomsAuditTests
         Finds("2 markers stand for");
     }
 
+    // ---- What the player fills
+
+    /// The collection of the dolls, and what it places in the hall: a chest that shows what it holds, or a plain one.
+    IReadOnlyList<string> WithChest(string patch, P3Float at, string script = "BSC_CollectionVault")
+    {
+        var plugin = new SkyrimMod(ModKey.FromFileName($"BetterSkystoneCastle-{patch}.esp"), SkyrimRelease.SkyrimSE);
+        var box = new Container(new FormKey(plugin.ModKey, 0x801), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_ChestBase" };
+        plugin.Containers.Add(box);
+        var chest = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_Chest", Placement = new Placement { Position = at }, VirtualMachineAdapter = script == null ? null : Scripts.Attach(script) };
+        chest.Base.SetTo(box);
+        var cell = MiniCastle.AddCell(plugin, new Cell(castle.Hall.FormKey, SkyrimRelease.SkyrimSE) { EditorID = castle.Hall.EditorID, Flags = castle.Hall.Flags });
+        cell.Persistent.Add(chest);
+        var small = castle.Set();
+        var report = new Report();
+        HallRoomsChecks.Run(new PluginSet(small.Masters, [.. small.Ours, plugin], small.Sources), report);
+        return report.Problems;
+    }
+
+    /// The passage between the dolls and Lovecraft, further from both rooms than anything that belongs to one.
+    static P3Float DeepPassage => MiniCastle.Here + new P3Float(-1522, 796, 0);
+
+    [Fact]
+    public void The_chest_of_a_collection_stands_in_its_own_room() => Assert.Empty(WithChest("HearthfireDolls", hall.MiddleOf("west")));
+
+    [Fact]
+    public void Any_chest_may_stand_where_nothing_closes() => Assert.Empty(WithChest("HearthfireDolls", hall.MiddleOf("court"), null));
+
+    [Theory]
+    [InlineData("HearthfireDolls", "east", "BSC_CollectionVault")] // of another collection
+    [InlineData("HearthfireDolls", "west", null)]                  // shows nothing: no register gives back what is in it
+    public void A_chest_that_a_wall_would_hide(string patch, string room, string script) =>
+        Assert.Contains(WithChest(patch, hall.MiddleOf(room), script), p => p.Contains("a container of BetterSkystoneCastle-") && p.Contains($"stands in the room {room}"));
+
+    [Fact]
+    public void A_chest_in_a_doorway_that_closes() => Assert.Contains(WithChest("HearthfireDolls", DeepPassage), p => p.Contains("stands in the doorway westNorth"));
+
+    [Theory]
+    [InlineData("WeaponRackActivateSCRIPT")]
+    [InlineData("MannequinActivatorSCRIPT")]
+    [InlineData("LA_MaskBust")]
+    [InlineData("BSC_CollectionVault", "BSC_SortChestRef")] // even one that shows what it holds: the main plugin never goes
+    public void A_stand_of_the_main_plugin_in_a_room_that_closes(string script, string like = null)
+    {
+        var thing = hall.Things["west"];
+        thing.VirtualMachineAdapter = Scripts.Attach(script);
+        if (like != null) thing.Base.SetTo(hall.Placed(like).Base.FormKey);
+        Finds("stands in the room west: what the player puts there would stay behind a wall");
+    }
+
     // ---- What stands in the rooms
 
     [Fact]

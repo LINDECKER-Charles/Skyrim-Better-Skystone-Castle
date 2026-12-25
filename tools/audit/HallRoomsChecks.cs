@@ -8,7 +8,7 @@ using Noggog;
 namespace CastleAudit;
 
 /// <summary>The rooms of the Collection Hall that show with their patch: everything in one goes with it, each doorway that is a wall has a panel on every side that one can see and keeps
-/// people out, and the script finds the markers in the order of its tables. The geometry is the one of <c>hallrooms.json</c>: see docs/mods/hall-rooms.md.</summary>
+/// people out, the script finds the markers in the order of its tables, and nothing that the player fills is left behind a wall. The geometry is the one of <c>hallrooms.json</c>: see docs/mods/hall-rooms.md.</summary>
 static class HallRoomsChecks
 {
     const string Gallery = "BSC_CollectionHall";
@@ -18,6 +18,9 @@ static class HallRoomsChecks
 
     /// <summary>L_NAVCUT.</summary>
     const uint NavCut = 49;
+
+    /// <summary>What the name of a patch starts with, and the script of the chest of a collection.</summary>
+    const string PatchPrefix = "BetterSkystoneCastle-", Vault = "BSC_CollectionVault";
 
     const float SameSpot = .5f, SameTurn = .001f, SameScale = .001f;
 
@@ -43,6 +46,7 @@ static class HallRoomsChecks
         var placed = cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>().Where(p => p.Placement != null).ToList();
         CheckRooms(report, hall, plan, placed, reference.Placement.Position);
         CheckWalls(report, hall, plan, placed, reference.Placement.Position);
+        CheckHolders(plugins, report, hall, plan, cell.FormKey, reference.Placement.Position);
         report.Note($"{hall.Rooms.Count} rooms and {hall.Doorways.Count} doorways of the hall may close, {hall.Pairs.Count} pairs of a layer and a room");
     }
 
@@ -103,6 +107,23 @@ static class HallRoomsChecks
             if (stands != null && hall.Rooms.All(r => r.Key != stands)) stands = null;
             if (follows != stands) report.Problem($"{piece} at {at.X:0}, {at.Y:0} {(stands == null ? "is in a part of the hall that never closes" : $"is in the room {stands}")} and {(follows == null ? "does not go with it" : $"goes with the room {follows}")}");
         }
+    }
+
+    /// <summary>Nothing brings out what is in a chest or on a stand of a room that closes: only the chest of a collection may stand there, in a room of its own patch, for it goes with that patch and never
+    /// without. Whatever the plugin that places it.</summary>
+    static void CheckHolders(PluginSet plugins, Report report, HallRooms hall, HallPlan plan, FormKey cell, P3Float origin)
+    {
+        foreach (var plugin in plugins.Ours)
+            foreach (var piece in plugin.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).Where(p => p.Placement != null && !p.IsDeleted))
+            {
+                if (Holders.KindOf(plugins, piece) is not { } kind) continue;
+                var at = piece.Placement.Position - origin;
+                string where = plan.Doorways.FirstOrDefault(d => hall.Doorways.Any(h => h.One == d.Rooms[0] && h.Other == d.Rooms[1]) && d.Holds(at.X, at.Y))?.Key, room = plan.RoomAt(at.X, at.Y);
+                if (where == null && hall.Rooms.All(r => r.Key != room)) continue;
+                if (where == null && plan[room].Patch is { } patch && plugin.ModKey.Name == PatchPrefix + patch && piece is IPlacedObjectGetter { VirtualMachineAdapter: { } adapter }
+                    && adapter.Scripts.Any(s => plugins.Sources.Extends(s.Name, Vault))) continue;
+                report.Problem($"{piece}, a {kind} of {plugin.ModKey}, stands in {(where == null ? $"the room {room}" : $"the doorway {where}")}: what the player puts there would stay behind a wall");
+            }
     }
 
     static void CheckWalls(Report report, HallRooms hall, HallPlan plan, IReadOnlyList<IPlacedObjectGetter> placed, P3Float origin)
