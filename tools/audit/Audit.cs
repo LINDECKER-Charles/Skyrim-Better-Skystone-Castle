@@ -20,6 +20,7 @@ static class Audit
         Check("collections", CollectionChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
+        Check("sections of the Deep Armory", SectionChecks.Run);
         Check("registers of a whole room", MasterRegisterChecks.Run);
         Check("registers on their lectern", RegisterChecks.Run);
         Check("books", (set, report) => BookChecks.Run(set, report, themes.DeliveredBooks));

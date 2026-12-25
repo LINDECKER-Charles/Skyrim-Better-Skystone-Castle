@@ -17,6 +17,8 @@ using Mutagen.Bethesda.Skyrim;
 //     Every unique item as the Deep Armory shows it, hanging then lying, in rows of eight: a list of references to draw, and what each one measures.
 //   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
 //     What each bay of the Deep Armory holds and what has no place, without a replay. The list of references to draw shows every second piece as its cast.
+//   plan <game Data> <castle plugin> <folder of our built files> <output>
+//     Whether the planned Deep Armory (layouts/armoryplan.json) has a place of the right kind for every item, in its section. The output is what each place would show.
 //   detail <plugin>
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
@@ -41,6 +43,7 @@ try
         "patches" => Patches(masters, args[3], args[4], args[5..]),
         "poses" => Poses(masters, args[3], args[4], args[5..], StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
         "bays" => Bays(masters, args[4], args.ElementAtOrDefault(5), StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
+        "plan" => Plan(masters, args[4], StandModels.Of(masters.Select(m => m.ModKey == masters[^1].ModKey ? args[2] : Path.Combine(args[1], m.ModKey.FileName)), args[3])),
         "compare" => Compare(masters, args[3], args[4]),
         _ => throw new ArgumentException($"unknown command {args[0]}"),
     };
@@ -124,6 +127,32 @@ static int Bays(List<ISkyrimModGetter> masters, string output, string file, Stan
     return 0;
 
     static float[] Turned(System.Numerics.Vector3 angles) => [angles.X, angles.Y, angles.Z];
+}
+
+static int Plan(List<ISkyrimModGetter> masters, string output, StandModels models)
+{
+    var (plan, catalogue) = (ArmoryPlan.Read(), Uniques.Read());
+    var items = catalogue.Items.Select(i => i with { Stratum = i.Theme }).ToList();
+    var filled = UniqueWriter.ToLook(masters, catalogue, models).Plan(plan.ToFill, items);
+    var problems = ArmoryPlan.Problems(plan, catalogue).Concat(ArmoryPlan.Misplaced(plan, filled.Placed.Select(p => new ArmoryPlan.Shown(p.Item.Key, p.Item.Theme, p.At)))).ToList();
+    if (filled.Left.Count > 0) problems.Add(UniqueWriter.Missing(filled.Left));
+
+    var kinds = plan.Bays.Select(b => b.Kind).Distinct().Order().ToList();
+    foreach (var section in plan.Sections)
+    {
+        var bays = plan.Bays.Where(b => b.Section == section.Key).ToDictionary(b => b.Key);
+        var shown = filled.Placed.Where(p => bays.ContainsKey(p.Bay)).ToList();
+        Console.WriteLine($"{section.Key}: {shown.Count} of {items.Count(i => i.Theme == section.Key)} items | {string.Join(", ", kinds.Select(k => (Kind: k, Of: bays.Values.Where(b => b.Kind == k).ToList())).Where(k => k.Of.Count > 0)
+            .Select(k => $"{shown.Count(p => bays[p.Bay].Kind == k.Kind)} on {k.Of.Count} {k.Kind}"))}");
+        foreach (var bay in bays.Values) Console.WriteLine($"    {bay.Key} ({bay.Kind}): {string.Join(", ", shown.Where(p => p.Bay == bay.Key).Select(p => p.Item.Key))}");
+    }
+    File.WriteAllText(output, System.Text.Json.JsonSerializer.Serialize(filled.Placed.Select(p => (p, Turn: CastleWorks.Poses.Angles(p.Turn))).Select(p => new
+    {
+        key = p.p.Item.Key, theme = p.p.Item.Theme, bay = p.p.Bay, model = p.p.Model, at = new[] { p.p.At.X, p.p.At.Y, p.p.At.Z }, turn = new[] { p.Turn.X, p.Turn.Y, p.Turn.Z }, scale = p.p.Scale,
+    })));
+    foreach (string problem in problems) Console.WriteLine("PROBLEM " + problem);
+    Console.WriteLine($"plan: {filled.Placed.Count} of {items.Count} items placed on {plan.Bays.Length} places, {problems.Count} problem(s)");
+    return problems.Count == 0 ? 0 : 1;
 }
 
 static int Patches(List<ISkyrimModGetter> masters, string plugin, string folder, string[] patches)
