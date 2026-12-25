@@ -63,5 +63,5 @@ that blinks as he crosses the doorway; a lamp that goes out there. Lights with t
 ## The suit of honour
 
 The mannequin of the bay moved to the middle of the exhibition, to make room for the doorway. `02394A`, its marker `023948`, its box `023949` and its base `023947` keep their FormIDs: what it wears stays on it. A save keeps persistent references where they
-were, so the mannequin and its box are linked to markers that no save knows (`movedStands` in `gallery.json`) and `BSC_Fixture` brings them there. The box has no model and never loads: the script also listens to its cell.
+were, so the mannequin and its box are linked to markers that no save knows (`movedStands` in `gallery.json`) and `BSC_FixtureBody` and `BSC_Fixture` bring them there. The box has no model and never loads: the script also listens to its cell.
 What hung in the bay is listed under `walled`: it starts hidden, and shows while the doorway is a wall.
