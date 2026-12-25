@@ -13,11 +13,14 @@ A pre-release that answers the first session played with 0.3.0. The fixes were c
 
 ### Changed
 
+- **Meals are served at once.** A dish that is ordered from the order book or from a waitress is on the table right away, and no longer half an hour later. The rest stays: three hours
+  on the table, eight hours between two orders, the same prices.
 - **The sorting shows end without the chime.** Once the last of the goods has faded, a crate falls shut at the sorting cart, and a book closes at the registers and at the book
   return. See [crafting wing](../docs/CRAFTING-WING.md#what-shows-while-it-sorts).
 
 ### Fixed
 
+- The waitress who took an order comes back with the plate while the player still sits at the table.
 - The register of the Great Library lies wholly on its desk and faces the chair, in existing saves too.
 - The large golden Skyshards of the Great Library no longer sink into the arches: each stands between its two candlesticks, to the right of the banner of its hold.
 - The chairs and candle stands of the Great Library no longer stand inside the pillars.
