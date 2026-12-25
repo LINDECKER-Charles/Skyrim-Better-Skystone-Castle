@@ -312,6 +312,54 @@ public class NavmeshFloorTests
     }
 }
 
+/// <summary>Two storeys, 360 apart, with a load door on the upper one, a flight of stairs between them and a chest on each.</summary>
+public class StoreyCheckTests
+{
+    const float Storey = 360, Tread = 20;
+    static readonly FormKey Cell = FormKey.Factory("000800:Ours.esp"), Door = FormKey.Factory("000801:Ours.esp"), Other = FormKey.Factory("000803:Ours.esp");
+    static readonly StoreyCheck.Thing Above = new("the chest above", new(300, -100, 0)), Below = new("the chest below", new(300, 500, -Storey)), OnTheWall = new("the sword below", new(-380, 500, -Storey + 200));
+
+    [Fact]
+    public void Both_storeys_are_walked_to_over_the_stairs() => Assert.Empty(Problems(steps: 20));
+
+    /// <summary>What the mesh had wrong, nothing else told: it is whole, only shorter.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(10)]
+    public void A_storey_that_nobody_can_walk_to_is_refused(int steps)
+    {
+        var floor = Assert.Single(Meshes(steps));
+        Assert.True(floor.Points.Min(p => p.Z) > -Storey / 2);
+        Assert.Contains("2 thing(s) to use at height -360 to -160: the chest below at 300, 500, the sword below at -380, 500", Assert.Single(Problems(steps)));
+    }
+
+    /// <summary>Someone who stands there makes an island of the storey: they walk, nobody comes.</summary>
+    [Fact]
+    public void An_island_is_no_way_to_a_storey()
+    {
+        var clerk = new Stander("clerk", new(0, 700, -Storey), true);
+        Assert.Equal(2, Meshes(0, clerk).Count);
+        Assert.Single(StoreyCheck.Problems(Meshes(0, clerk), [Above, Below]));
+    }
+
+    [Fact]
+    public void Each_storey_is_named_by_itself() =>
+        Assert.Equal(2, StoreyCheck.Problems(Meshes(0), [Above, Below, new("a chest at the bottom", new(300, 500, -2 * Storey))]).Count);
+
+    [Fact]
+    public void A_room_without_a_mesh_has_no_way_to_anything() => Assert.Contains("2 thing(s)", Assert.Single(StoreyCheck.Problems([], [Above, new("another chest", new(0, -100, 0))])));
+
+    static IReadOnlyList<string> Problems(int steps) => StoreyCheck.Problems(Meshes(steps), [Above, Below, OnTheWall]);
+
+    static IReadOnlyList<Shape> Meshes(int steps, params Stander[] standers)
+    {
+        var entrance = new Doorway(Door, Cell, new(0, -300, 0), Other);
+        var shell = Solid.Box(new(-400, -400, -20), new(400, 0, 0)).Concat(Solid.Box(new(-400, 0, -Storey - 20), new(400, 800, -Storey))).ToList();
+        for (int i = 0; i < steps; i++) shell.AddRange(Solid.Box(new(-150, i * Tread, -Storey), new(150, (i + 1) * Tread, -(i + 1) * Storey / steps)));
+        return Patches.Keep(FloorMesh.Build(new("room", Cell, shell, [], [entrance], standers)), [entrance], standers);
+    }
+}
+
 /// <summary>The pieces of the themes: in our rooms, the floor goes round them in any theme; in the castle's, they keep out of the way of the
 /// people who walk on its own meshes.</summary>
 public class ClearanceTests

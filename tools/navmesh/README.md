@@ -49,6 +49,10 @@ Problems of the rooms, for which nothing is written:
 | `was changed by hand, its doors are left as they are` | Our copy of a mesh of the castle is more than the castle's with a bridge. |
 | `stands outside` | A load door of ours in a worldspace: to be linked in the Creation Kit. |
 | `is too large for one navigation mesh` | More than 32767 points or triangles in a cell. |
+| `nobody can walk from a door to N thing(s) to use at height ...` | A chest, a register, a workbench or a display of ours has no floor within 200 that is joined to a load door: a storey, or a part of one, is cut off. |
+
+The last one is `StoreyCheck`, which `-Check` runs too. A floor that no door leads to is left out of the mesh, and what remains has nothing wrong: only what stands on the missing
+floor tells. Look at the last step before it with `-Picture`: a step above 22, or a gap.
 
 Problems of a plugin (`-Check`):
 

@@ -43,7 +43,7 @@ static class NavmeshProgram
     static int Apply(string gameData, string castleFile, string ours, string input, string output, string keyFile, string[] others)
     {
         var (mod, writer, order) = Generate(gameData, castleFile, ours, input, keyFile, others);
-        if (Report(writer.Problems) > 0) return 1;
+        if (Report([.. writer.Problems, .. StoreyCheck.Run(mod, writer.Rooms)]) > 0) return 1;
         mod.WriteToBinary(output, new BinaryWriteParameters { MastersListOrdering = new MastersListOrderingByLoadOrder(order), NextFormID = NextFormIDOption.NoCheck });
         writer.Keys.Save();
         Console.WriteLine("navmesh: written");
@@ -57,6 +57,7 @@ static class NavmeshProgram
         var problems = writer.Problems.ToList();
         problems.AddRange(Clearance(mod, writer.Castle, writer.Rooms, writer.Keys));
         problems.AddRange(VisitCheck.Run(mod, writer.Castle, writer.Rooms));
+        problems.AddRange(StoreyCheck.Run(mod, writer.Rooms));
         var (was, now) = (Records(SkyrimMod.CreateFromBinary(plugin, Release)), Records(mod));
         problems.AddRange(now.Keys.Except(was.Keys).Select(k => $"{k} is missing"));
         problems.AddRange(was.Keys.Except(now.Keys).Select(k => $"{k} should no longer be there"));
