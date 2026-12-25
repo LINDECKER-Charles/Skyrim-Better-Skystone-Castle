@@ -376,7 +376,7 @@ sealed class MenuGame : Papyrus.IHost
 
     void AddCollections(bool full)
     {
-        foreach (var (patch, size) in new[] { ("MoreColorfulCollectibles", 96), ("LovecraftBooks", 73), ("WorldOfDucky", 47), ("GoldenEggs", 50), ("HearthfireDolls", 41), ("UniqueTreasures", 162) })
+        foreach (var (patch, size) in new[] { ("MoreColorfulCollectibles", 96), ("LovecraftBooks", 73), ("WorldOfDucky", 47), ("GoldenEggs", 50), ("HearthfireDolls", 41), ("UniqueTreasures", 162), ("BadGremlins", 78), ("StolenGoods", 33), ("DemonSkulls", 100) })
         {
             var vault = Record(0x000800, New("BSC_CollectionVault"), $"BetterSkystoneCastle-{patch}.esp");
             var items = Items(patch, size).ToArray();

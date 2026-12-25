@@ -9,7 +9,8 @@ namespace CastleTests;
 /// <summary>The registers at the entrance of the Collection Hall and of the Deep Armory, on the text of the real scripts, with chests as large as the ones of the plugins.</summary>
 public class MasterRegisterTests
 {
-    static readonly string[] Titles = ["More Colorful Collectibles", "HP Lovecraft Books", "World of Ducky", "Golden Egg Treasure Hunt", "Additional Hearthfire Dolls", "Skyrim's Unique Treasures"];
+    static readonly string[] Titles = ["More Colorful Collectibles", "HP Lovecraft Books", "World of Ducky", "Golden Egg Treasure Hunt", "Additional Hearthfire Dolls", "Skyrim's Unique Treasures",
+        "BadGremlins Collection", "Immersive Stolen Goods", "100 Demon Skulls"];
 
     [Fact]
     public void Everything_carried_goes_to_its_collection()
@@ -19,9 +20,9 @@ public class MasterRegisterTests
         room.Use(0);
 
         Assert.Equal(["Cheese"], room.Bag.Select(i => i.Name));
-        Assert.Equal([3, 0, 5, 0, 0, 1], room.Chests.Select(c => c.Count));
+        Assert.Equal([3, 0, 5, 0, 0, 1, 0, 0, 0], room.Chests.Select(c => c.Count));
         Assert.Equal("9 new pieces are on display.\\n\\nMore Colorful Collectibles: 3\\nWorld of Ducky: 5\\nSkyrim's Unique Treasures: 1", room.Report);
-        Assert.All(Enumerable.Range(0, 6), v => Assert.Equal(room.Chests[v].Count, room.Shown(v)));
+        Assert.All(Enumerable.Range(0, room.Vaults.Length), v => Assert.Equal(room.Chests[v].Count, room.Shown(v)));
     }
 
     [Fact]
@@ -145,6 +146,32 @@ public class MasterRegisterTests
         Assert.Equal("Collection Hall: 3 of 114 pieces on display.\\n\\nHP Lovecraft Books: 2 of 73\\nAdditional Hearthfire Dolls: 1 of 41", room.Report);
     }
 
+    /// <summary>What came after the map of the Skyshards, which is no chest.</summary>
+    [Fact]
+    public void The_collections_of_the_reading_room_count_like_the_others()
+    {
+        var room = new Room();
+        room.Carry(room.Of(6, 3), room.Of(7, 2), room.Of(8, 100));
+        room.Use(0);
+        Assert.Equal([0, 0, 0, 0, 0, 0, 3, 2, 100], room.Chests.Select(c => c.Count));
+        Assert.Equal("105 new pieces are on display.\\n\\nBadGremlins Collection: 3\\nImmersive Stolen Goods: 2\\n100 Demon Skulls: 100", room.Report);
+        room.Use(1);
+        Assert.StartsWith("Collection Hall: 105 of 680 pieces on display.", room.Report);
+    }
+
+    /// <summary>A save made before 0.4.0 holds a list of seven patches: it must not hide the three that came after.</summary>
+    [Fact]
+    public void The_list_of_an_earlier_version_hides_no_collection()
+    {
+        var room = new Room();
+        room.KeepSeven();
+        room.Carry(room.Of(0, 1), room.Of(6, 2), room.Of(8, 4));
+        room.Use(0);
+        Assert.Equal([1, 0, 0, 0, 0, 0, 2, 0, 4], room.Chests.Select(c => c.Count));
+        room.Use(1);
+        Assert.StartsWith("Collection Hall: 7 of 680 pieces on display.", room.Report);
+    }
+
     /// The first seconds after a load: the works have not looked for the patches yet, and no chest has counted.
     [Fact]
     public void Right_after_a_load_it_finds_the_chests_by_itself()
@@ -241,9 +268,9 @@ public class MasterRegisterTests
         room.Vaults[4].Call("ToggleMissing"); // one of them alone, by its own register
 
         room.Use(2);
-        Assert.All(Enumerable.Range(0, 6), v => Assert.Equal(room.Size(v), room.Shown(v)));
+        Assert.All(Enumerable.Range(0, room.Vaults.Length), v => Assert.Equal(room.Size(v), room.Shown(v)));
         room.Use(2);
-        Assert.Equal([2, 0, 0, 0, 0, 0], Enumerable.Range(0, 6).Select(room.Shown));
+        Assert.Equal([2, .. new int[room.Vaults.Length - 1]], Enumerable.Range(0, room.Vaults.Length).Select(room.Shown));
         Assert.Equal(2, room.Chests[0].Count);
     }
 
@@ -256,7 +283,7 @@ public class MasterRegisterTests
         var room = new Room(armory) { Preview = 1 };
         room.Use(2);
         Assert.Equal(0, room.Preview);
-        Assert.All(Enumerable.Range(0, 6), v => Assert.Equal(0, room.Shown(v)));
+        Assert.All(Enumerable.Range(0, room.Vaults.Length), v => Assert.Equal(0, room.Shown(v)));
     }
 
     // ---- The Deep Armory
@@ -300,14 +327,14 @@ public class MasterRegisterTests
         var (all, each) = (new Room(armory), new Room(armory));
         foreach (var room in new[] { all, each })
         {
-            var mixed = Enumerable.Range(0, 6).SelectMany(v => room.Of(v, 12)).ToArray();
+            var mixed = Enumerable.Range(0, room.Vaults.Length).SelectMany(v => room.Of(v, 12)).ToArray();
             room.Carry([.. mixed, .. mixed.Where((_, i) => i % 5 == 0), .. Room.Junk(20)]);
-            if (armory) for (int v = 0; v < 6; v++) room.Carry(room.Levels(v).Replica, room.Levels(v).Other);
+            if (armory) for (int v = 0; v < room.Vaults.Length; v++) room.Carry(room.Levels(v).Replica, room.Levels(v).Other);
             room.Worn.UnionWith(mixed.Where((item, i) => item.IsArmor && i % 3 == 0));
             room.Marked.UnionWith(mixed.Where((_, i) => i % 11 == 0));
         }
         all.Use(0);
-        for (int v = 0; v < 6; v++) each.Section(v);
+        for (int v = 0; v < each.Vaults.Length; v++) each.Section(v);
         Assert.Equal(each.Chests.Select(c => string.Join(',', c.Select(i => i.Name).Order())), all.Chests.Select(c => string.Join(',', c.Select(i => i.Name).Order())));
         Assert.Equal(each.Bag.Select(i => i.Name).Order(), all.Bag.Select(i => i.Name).Order());
     }
@@ -332,7 +359,7 @@ public class MasterRegisterTests
     {
         var room = new Room(armory, known: known);
         room.Carry([.. Room.Junk(300), .. room.Of(0, 40)]);
-        for (int v = 0; v < 6; v++) room.Chests[v].AddRange(room.Of(v, 40)); // no chest has counted since the load
+        for (int v = 0; v < room.Vaults.Length; v++) room.Chests[v].AddRange(room.Of(v, 40)); // no chest has counted since the load
         Assert.InRange(room.Use(1).Frames, 0, 5 * ScriptTime.FramesPerSecond); // a chest that never counted: later the count is kept, in the save too
         Assert.InRange(room.Use(1).Frames, 0, 20);
         Assert.InRange(room.Use(2).Frames, 0, 25 * ScriptTime.FramesPerSecond); // every piece of the room, under the loading sign
@@ -352,16 +379,17 @@ public class MasterRegisterTests
         Assert.InRange(room.Section(1).Frames, 0, 4 * ScriptTime.FramesPerSecond);
     }
 
-    /// 300 stacks, 60 of which go: the player empties his bag after a long journey. He sees the show meanwhile.
+    /// 300 stacks, ten of which go in each chest: the player empties his bag after a long journey. He sees the show meanwhile.
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void Three_hundred_stacks_take_a_few_seconds(bool armory)
     {
         var room = new Room(armory);
-        room.Carry([.. Room.Junk(240), .. Enumerable.Range(0, 6).SelectMany(v => room.Of(v, 10))]);
+        int pieces = 10 * room.Vaults.Length;
+        room.Carry([.. Room.Junk(300 - pieces), .. Enumerable.Range(0, room.Vaults.Length).SelectMany(v => room.Of(v, 10))]);
         var time = room.Use(0);
-        Assert.Equal(60, room.Chests.Sum(c => c.Count));
+        Assert.Equal(pieces, room.Chests.Sum(c => c.Count));
         Assert.InRange(time.Frames, 0, (armory ? 12 : 8) * ScriptTime.FramesPerSecond);
         Assert.Contains(room.Log, l => l.StartsWith("Step", StringComparison.Ordinal)); // the sign lives on
     }
@@ -370,7 +398,7 @@ public class MasterRegisterTests
     public void The_same_300_stacks_all_with_a_place()
     {
         var room = new Room();
-        room.Carry([.. Enumerable.Range(0, 6).SelectMany(v => room.Of(v, 50)).Take(300)]);
+        room.Carry([.. Enumerable.Range(0, room.Vaults.Length).SelectMany(v => room.Of(v, 50)).Take(300)]);
         int carried = room.Bag.Count;
         var time = room.Use(0);
         Assert.Equal(carried, room.Chests.Sum(c => c.Count));
@@ -545,7 +573,7 @@ public class SectionRegisterOlderSaveTests
     }
 }
 
-/// <summary>One of the two rooms: its six chests, what the player carries, and its register.</summary>
+/// <summary>One of the two rooms: its chests, nine in the hall and six in the armory, what the player carries, and its register.</summary>
 sealed class Room : Papyrus.IHost
 {
     /// <param name="IsArmor">Only some of the things on show can be worn.</param>
@@ -556,8 +584,11 @@ sealed class Room : Papyrus.IHost
     sealed record Setting(string Name);
     sealed record Sign;
 
-    static readonly int[] HallSizes = [96, 73, 47, 50, 41, 162], ArmorySizes = [60, 55, 55, 55, 55, 55];
-    static readonly string[] Patches = ["MoreColorfulCollectibles", "LovecraftBooks", "WorldOfDucky", "GoldenEggs", "HearthfireDolls", "UniqueTreasures"];
+    static readonly int[] HallSizes = [96, 73, 47, 50, 41, 162, 78, 33, 100], ArmorySizes = [60, 55, 55, 55, 55, 55];
+    static readonly string[] Patches = ["MoreColorfulCollectibles", "LovecraftBooks", "WorldOfDucky", "GoldenEggs", "HearthfireDolls", "UniqueTreasures", "BadGremlins", "StolenGoods", "DemonSkulls"];
+
+    /// <summary>Of the Skyshards, among the patches: the chests after it are one further than in <see cref="Patches"/>.</summary>
+    const int MapRank = 6, Ranks = 10;
 
     readonly bool armory;
     readonly int[] installed;
@@ -573,7 +604,7 @@ sealed class Room : Papyrus.IHost
     /// <param name="known">The works have looked for them since the load.</param>
     public Room(bool armory = false, int[] installed = null, bool known = true)
     {
-        (this.armory, this.installed) = (armory, installed ?? [0, 1, 2, 3, 4, 5]);
+        (this.armory, this.installed) = (armory, installed ?? [.. Enumerable.Range(0, Patches.Length)]);
         works = new(Source("BSC_Works"), this);
         works["Session"] = 1;
         var sizes = armory ? ArmorySizes : HallSizes;
@@ -595,7 +626,7 @@ sealed class Room : Papyrus.IHost
             return vault;
         }).ToArray();
         vaultList = new(Vaults);
-        if (known) works.Call("KeepPatches", [Enumerable.Range(0, 7).Select(Patch).ToArray()]);
+        if (known) works.Call("KeepPatches", [Enumerable.Range(0, Ranks).Select(rank => rank == MapRank ? null : Patch(rank < MapRank ? rank : rank - 1)).ToArray()]);
 
         Master = new(armory ? [Source("BSC_CollectionMaster"), Source("BSC_UniqueMaster")] : [Source("BSC_CollectionMaster")], this);
         if (armory) Master["Records"] = new List(items.SelectMany(i => i));
@@ -637,6 +668,9 @@ sealed class Room : Papyrus.IHost
     public int Size(int vault) => ((List)Vaults[vault]["Pieces"]).Items.Length;
     public void Load() => works["Session"] = (int)works["Session"] + 1;
 
+    /// <summary>What a version before 0.4.0 left in the save, on the numbers of this load: seven patches, the map last.</summary>
+    public void KeepSeven() => works.Call("KeepPatches", [Enumerable.Range(0, 7).Select(rank => rank == MapRank ? null : Patch(rank)).ToArray()]);
+
     /// <summary>The player activates the register and takes that button.</summary>
     public ScriptTime Use(int choice)
     {
@@ -662,7 +696,8 @@ sealed class Room : Papyrus.IHost
         return spent;
     }
 
-    object Patch(int number) => number < 6 && installed.Contains(number) && !armory ? Vaults[number] : null;
+    /// <param name="number">Of the chest, not its rank. Below 0: none.</param>
+    object Patch(int number) => number >= 0 && installed.Contains(number) && !armory ? Vaults[number] : null;
 
     List<Item> Held(object holder) => holder is Papyrus.Instance vault ? chests[vault] : Bag;
 

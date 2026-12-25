@@ -142,7 +142,7 @@ Function LearnCollected(Int aiSession)
 	Bool[] Installed = BSC_Tally.FindInstalled()
 	Form[] Patches = BSC_Tally.FindPatches(Installed)
 	Int Size = 1
-	Int Index = BSC_Tally.MapRank()
+	Int Index = Patches.Length
 	While Index > 0
 		Index -= 1
 		BSC_CollectionVault Sized = Patches[Index] as BSC_CollectionVault
@@ -152,7 +152,7 @@ Function LearnCollected(Int aiSession)
 	EndWhile
 	Form[] Found = Utility.CreateFormArray(Size)
 	Int Next = 0
-	Index = BSC_Tally.MapRank()
+	Index = Patches.Length
 	While Index > 0
 		Index -= 1
 		BSC_CollectionVault Vault = Patches[Index] as BSC_CollectionVault

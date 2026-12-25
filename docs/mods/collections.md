@@ -12,6 +12,9 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-GoldenEggs.esp` | [Golden Egg Treasure Hunt](golden-egg-treasure-hunt.md), ESL version | 50 |
 | `BetterSkystoneCastle-HearthfireDolls.esp` | [Additional Hearthfire Dolls](additional-hearthfire-dolls.md) | 41 |
 | `BetterSkystoneCastle-UniqueTreasures.esp` | [Skyrim's Unique Treasures](skyrims-unique-treasures.md) | 162 |
+| `BetterSkystoneCastle-BadGremlins.esp` | [BadGremlins Collection](badgremlins-collection.md), ESL version | 78 |
+| `BetterSkystoneCastle-StolenGoods.esp` | [Immersive Stolen Goods](immersive-stolen-goods.md) | 33 |
+| `BetterSkystoneCastle-DemonSkulls.esp` | [100 Demon Skulls](100-demon-skulls.md) | 100 |
 | `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum, in the [Great Library](../GREAT-LIBRARY.md) |
 
 ## In game
@@ -77,6 +80,36 @@ Records of a patch, `<TAG>` being its prefix (`WOD` for the ducks):
 | `BSC_<TAG>_Chest`, `BSC_<TAG>_Register` | Placed chest and register |
 | `BSC_<TAG>_ChestSpot` | Marker linked to the chest: the chest moves to it when the player enters |
 | `BSC_<TAG>_<item>`, `BSC_<TAG>_<item>Spot` | Two activators per collectible: the piece and its empty spot |
+
+### Patches written from a layout
+
+The first patches were made in the Creation Kit. From 0.4.0 on, a new one is written as a whole by [`tools/works`](../../tools/works/README.md), out of two files that carry its name:
+
+- **`tools/works/layouts/collectibles/<Patch>.json`, what the pieces are**: for each item its name, the path of its model, the size of that model, its shapes and what each one is for the cast, the textures that
+  the item puts on them, whether it moves. It holds numbers and paths only, and is measured, never typed:
+
+  ```
+  dotnet run --project tools/works -c Release -- collectibles tools/works/layouts/collectibles/<Patch>.json <plugin of the mod> <game Data>\Skyrim.esm <the other masters>... [--versions <another copy of the plugin, whose folder has the archives>] [--detail]
+  ```
+- **`tools/works/layouts/collections/<Patch>.json`, where they go**, from the origin of the rooms of `gallery.json`:
+
+  ```json
+  {
+    "patch": "DemonSkulls", "tag": "DSK", "title": "100 Demon Skulls",
+    "chest": {"at": [2900, 300, 0], "turn": 180},
+    "lectern": {"at": [3000, 300, 0], "turn": 90},
+    "supports": [{"key": "pedestal:0", "base": "0F0100:BetterSkystoneCastle.esp", "at": [3200, 300, 0], "turn": [0, 0, 180]}],
+    "pieces": [{"item": "000D62", "at": [3200, 300, 60], "turn": 180, "scale": 1.2}]
+  }
+  ```
+
+`at` is where the middle of the foot of a piece rests, the top of its pedestal: the writer works out the rest from the size of the model. With `"hangs": true`, it is where the middle of its top hangs from.
+Every item of the mod has one place, or the works refuse the file. The FormIDs are kept in `tools/works/formkeys/patches/<Patch>.json`, so the order of the pieces may change. A piece that a published version had elsewhere takes
+`"moved": true`: a save would keep it there. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
+
+A cast wears `BSC_CastStone` on its solid shapes and its gems, and `BSC_CastClear` on what goes: plants and insects cut out by their texture, additive glows, and the shapes that no script turns to glass, which it hides by name
+too. The wall of a jar, a globe or a bottle, an additive shape with a black diffuse, keeps its own look. Coloured water and bubbles are glows: nothing in a model tells one from the other. A skull wears the textures of its own item, for a hundred of them are one model: the audit rule `collections` refuses a piece that does not look
+like its item.
 
 ## Layout
 
@@ -159,7 +192,7 @@ no longer line up.
 
 - The gallery, the last visit to the Display Hall and the glass casts have not been tested in game yet.
 - What cannot turn to glass (soil of the jars, fireflies, glows) is hidden, and seven casts (three carousel fish, the Argonian, the dragonfly, the
-  torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah.
+  torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah. So does one in two lanterns of BadGremlins, *Fairy 02* and *Fairy 06*: it shares its name with another shape, and only the first of a name is found.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
   the glass, never the blending of a shape. Every shape becomes one-sided. Not seen in game yet.
 - The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the

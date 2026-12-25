@@ -130,10 +130,10 @@ EndFunction
 ; Of all the collections of other mods that are installed.
 Int[] Function Collections(Form[] akPatches) Global
 	Int[] Sum = new Int[2]
-	Int Index = MapRank()
+	Int Index = akPatches.Length
 	While Index > 0
 		Index -= 1
-		BSC_CollectionVault Vault = akPatches[Index] as BSC_CollectionVault
+		BSC_CollectionVault Vault = akPatches[Index] as BSC_CollectionVault ; None for the map
 		If Vault
 			Join(Sum, Vault.KnownHeld(), Vault.KnownTotal())
 		EndIf
@@ -199,27 +199,33 @@ Int[] Function Beds(FormList akPurchases) Global
 	Return Sum
 EndFunction
 
-; ---- The patches of other mods: the chests of the collections in the order of the menu, then the map of the Skyshards. Each patch gives its chest the same number.
+; ---- The patches of other mods, by their rank: the chests of the collections in the order of the menu, and among them the map of the Skyshards. Each patch gives its chest the
+; same number. A rank never changes hands: a script that a save stopped halfway may still hold the list of an older version. What is new goes to the end.
 
 Int Function MapRank() Global
 	Return 6
 EndFunction
 
+; How many there are, the map included: the length of every list by rank.
+Int Function Ranks() Global
+	Return 10
+EndFunction
+
 ; Asking the game for a record of a plugin that is not there would write to its log.
 Bool[] Function FindInstalled() Global
-	Bool[] Installed = new Bool[7]
-	Int Index = MapRank()
+	String[] Names = PatchNames()
+	Bool[] Installed = new Bool[10]
+	Int Index = Installed.Length
 	While Index > 0
 		Index -= 1
-		Installed[Index] = Game.IsPluginInstalled(PatchOf(Index))
+		Installed[Index] = Game.IsPluginInstalled(Names[Index])
 	EndWhile
-	Installed[MapRank()] = Game.IsPluginInstalled(BSC_SkyshardMap.PatchName())
 	Return Installed
 EndFunction
 
 ; None for a patch that is not installed, or whose chest has no script yet.
 Form[] Function FindPatches(Bool[] abInstalled) Global
-	Form[] Found = new Form[7]
+	Form[] Found = new Form[10]
 	If abInstalled[0]
 		Found[0] = Game.GetFormFromFile(0x000800, ColorfulPatch()) as BSC_CollectionVault
 	EndIf
@@ -241,6 +247,15 @@ Form[] Function FindPatches(Bool[] abInstalled) Global
 	If abInstalled[MapRank()]
 		Found[MapRank()] = BSC_SkyshardMap.Get()
 	EndIf
+	If abInstalled[7]
+		Found[7] = Game.GetFormFromFile(0x000800, GremlinsPatch()) as BSC_CollectionVault
+	EndIf
+	If abInstalled[8]
+		Found[8] = Game.GetFormFromFile(0x000800, StolenPatch()) as BSC_CollectionVault
+	EndIf
+	If abInstalled[9]
+		Found[9] = Game.GetFormFromFile(0x000800, SkullsPatch()) as BSC_CollectionVault
+	EndIf
 	Return Found
 EndFunction
 
@@ -256,26 +271,35 @@ Bool Function AreThere(Form[] akPatches, Bool[] abInstalled) Global
 	Return True
 EndFunction
 
-; By the same number as CollectionTitles.
-String Function PatchOf(Int aiNumber) Global
-	String[] Names = new String[6]
+; By rank, as CollectionTitles.
+String[] Function PatchNames() Global
+	String[] Names = new String[10]
 	Names[0] = ColorfulPatch()
 	Names[1] = BooksPatch()
 	Names[2] = DuckyPatch()
 	Names[3] = EggsPatch()
 	Names[4] = DollsPatch()
 	Names[5] = TreasuresPatch()
-	Return Names[aiNumber]
+	Names[6] = BSC_SkyshardMap.PatchName() ; MapRank
+	Names[7] = GremlinsPatch()
+	Names[8] = StolenPatch()
+	Names[9] = SkullsPatch()
+	Return Names
 EndFunction
 
+; A list of the collections leaves MapRank out: the map is no chest of the hall.
 String[] Function CollectionTitles() Global
-	String[] Titles = new String[6]
+	String[] Titles = new String[10]
 	Titles[0] = "More Colorful Collectibles"
 	Titles[1] = "HP Lovecraft Books"
 	Titles[2] = "World of Ducky"
 	Titles[3] = "Golden Egg Treasure Hunt"
 	Titles[4] = "Additional Hearthfire Dolls"
 	Titles[5] = "Skyrim's Unique Treasures"
+	Titles[6] = "Skyshards"
+	Titles[7] = "BadGremlins Collection"
+	Titles[8] = "Immersive Stolen Goods"
+	Titles[9] = "100 Demon Skulls"
 	Return Titles
 EndFunction
 
@@ -301,4 +325,16 @@ EndFunction
 
 String Function TreasuresPatch() Global
 	Return "BetterSkystoneCastle-UniqueTreasures.esp"
+EndFunction
+
+String Function GremlinsPatch() Global
+	Return "BetterSkystoneCastle-BadGremlins.esp"
+EndFunction
+
+String Function StolenPatch() Global
+	Return "BetterSkystoneCastle-StolenGoods.esp"
+EndFunction
+
+String Function SkullsPatch() Global
+	Return "BetterSkystoneCastle-DemonSkulls.esp"
 EndFunction
