@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/lgrooms/caslgrmmid01", "at": [0, 0, -662], "own": true, "within": [-256.5, -256.5, 600, 256.5, 256.5, 900]}
+  ],
+  "collision": [
+    [-256, -256, 234, 256, 256, 260]
+  ],
+  "material": "Stone"
+}
