@@ -284,7 +284,7 @@ sealed class PileWriter
     {
         var (position, rotation) = stand.LedgerAt(showroom.Origin);
         string path = GameFiles.ModelPath(ledgerModel.Value);
-        return new("ledger", "Ledger", path, models.Meshes[path], PileMaker.From(position), Piece.Rotation(0, 0, rotation.Z), Stand.LedgerScale, true, true, false);
+        return new("ledger", "Ledger", path, models.Meshes[path], PileMaker.From(position), Piece.Rotation(0, 0, rotation.Z), stand.LedgerScale, true, true, false);
     }
 
     // ---- Bases

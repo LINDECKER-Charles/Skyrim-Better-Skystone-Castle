@@ -79,7 +79,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         {
             var late = everything.Where(p => p.IsOurs && !p.IsBox && !Known.Contains(p.Id) && !steady.Contains(p.Id)).Select(p => p.Id).ToHashSet();
             if (late.Count == 0) return;
-            var doubtful = Judge(onBare.With(everything), p => late.Contains(p.Id), [], [], []).SelectMany(d => d.On).Select(p => p.Id).ToHashSet();
+            var doubtful = Judge(onBare.With(everything), p => late.Contains(p.Id), [], [], []).SelectMany(d => d.On).Select(p => p.Id).Where(late.Contains).ToHashSet();
             foreach (var family in everything.Where(p => doubtful.Contains(p.Id)).GroupBy(reader.ShownBy))
             {
                 var ids = family.Select(p => p.Id).ToHashSet();

@@ -41,8 +41,9 @@ What only the player's progress shows, a book found, a crystal lit, the contract
 in `Found`, that shows it all at once: a meal rests on its tray there. The cast, the mark or the page that gives way follows it with the opposite flag, so that they
 never show together. Two things that take turns, two dishes of one table, have no such flag: what is wrong in `Found` is looked at again
 with its own marker alone, and refused only when it is wrong there too. What is seen this way is a reference of ours, a patch included, that starts hidden and that a
-script or a form list names: what nothing names was given up in some version, and never comes back. The goods that fly in a sorting show are left
-out, and two things of different markers that run into each other are not told. Reach is not judged in `Found`.
+script or a form list names: what nothing names was given up in some version, and never comes back. What a script never shows where the plugin has it is left
+out, told by the name of the property that holds it: the `Goods` that fly in a sorting show, the `Retired` holders of an earlier room and the `TrialSign` of the showroom. Two
+things of different markers that run into each other are not told. Reach is not judged in `Found`.
 
 The [spare walls](../works/README.md#walls-of-older-saves) that carry the player while an older save loads show in no state. The second ones that the plugin keeps of a
 few of the castle's walls, to know when they stand, are left out.
@@ -147,16 +148,16 @@ night or glow, and trees as the game's models have them.
 | Problem | Meaning |
 |---|---|
 | nobody has looked at *model* yet | The model has no line in `models.json`, nor in a file of `models/` |
-| leans | Its top does not point up |
+| leans | Its top does not point up. A piece may lean as the top that it stands on does, to 3 degrees, when that top slopes less than 18 degrees: a relic on its plinth |
 | hangs in the air | A wall piece without a wall behind its back, or a hanging one without a ceiling |
 | hangs in the air: nothing of its own holds it, and it does not lie on what is below it | A `Hung` piece that touches nothing of its own marker that the ceiling holds, in the end |
 | floats | Less than a fifth of its foot rests on something |
-| reaches over the edge | A small piece (at most 140 wide and 160 high) that stands or lies on furniture: 8 % of its foot or more is in the void, 3 units or more past the edge, with a drop of more than 12 units under it. See [Over the edge](#over-the-edge) |
-| run through | More than a fifth of a small piece that stands, seen from its middle, is behind a face of a wall, an arch or a vault: a `Room` piece, or anything longer than 420 units |
+| reaches over the edge | A small piece (at most 140 wide and 160 high) that stands or lies on furniture: 8 % of its foot or more is in the void, 3 units or more past the edge, with a drop of more than 12 units there. See [Over the edge](#over-the-edge) |
+| run through | More than a fifth of a small piece that stands, seen from its middle, is behind a face of a wall, an arch or a vault: a `Room` piece, or anything longer than 420 units. See [Run through](#run-through) |
 | touches nothing | More than 6 units lie between its shapes and the nearest thing, whatever its mount: also a `Room` piece that a theme or a room of ours adds. A `Wall` piece whose line gives a `gap` above 16 may keep that gap. Told with the distance and the name of that thing |
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
-| shows its back | Its front is against something while its back faces the room |
+| shows its back | Its front is against something while its back faces the room. A seat whose back is on the far side is no such thing: someone sits there to read the piece |
 | cut | Seen from the middle of a piece of a suit, more than a fifth of it is behind a wall, a rib or a stand |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair. A room without a door passes only when nothing in it is to be used |
@@ -180,11 +181,26 @@ its width over its desk passes there. `EdgeCheck.cs` looks at the underside from
 
 - the foot is the part of the underside that is at most 3 units, or 6 % of the height, above the lowest point. The arms of a candlestick, the belly of a pot, the back of a
   chair and the raised side of a leaning book are above it: they may reach out;
-- a point of the foot is held when something is less than 12 units under it. The book below, a step or the lid of a chest are no void;
+- a point of the foot is held when something is less than 12 units under it. The book below, a step or the lid of a chest are no void. A piece that is above everything, like the
+  flower in a globe whose glass is no body, is not in the void for that: the 12 units are counted from what is nearest under it. How far the foot goes past the edge is then
+  measured, not counted in points of the grid;
+- it is held too when it lies inside another piece, right under its skin: the earth of a bed goes under the rim. That piece has to go down past the foot: a note on a book
+  holds nothing;
+- a plant that is nothing but leaves (the game makes them move in the wind) hangs over its pot on every side: only its stem, where its origin is, has to be held;
 - a piece that a floor holds is not judged: a `Room` piece, or anything longer than 420 units. A floor ends where the room does.
 
 Weapons (`Flat`) and what hangs are not judged. A copy that stands where a piece of the castle reaches over an edge may do the same. What was
-looked at and is right has a line in `accepted.json`, with the rule `edge` and its reach in units, or `through` and the share that is behind.
+looked at and is right has a line in `accepted.json`, with the rule `edge` and its reach in units, or `through` and the share that is behind. The line names both the piece and
+what it reaches over or meets: the same piece anywhere else is still refused.
+
+### Run through
+
+`OverlapCheck.Cut` looks at a small piece from its middle: what is behind a face of a wall, an arch or a vault is cut off by it. Three things cut nothing:
+
+- a floor under the middle of the piece, met from above: a plinth goes down into the paving, a barrel into the slope of a yard, a sack into the earth of a cave. A face that is
+  steeper than 45 degrees is a wall. How deep a piece may sink is the business of "sunk";
+- a light: a beam of dust, a glow or a flame, whose model has no other part;
+- a patch of grass or leaves, however wide.
 
 ### The crosshair
 

@@ -150,7 +150,7 @@ sealed class ThemeWriter
     {
         var (at, turn) = stand.LedgerAt(showroom.Origin);
         var book = scope.Activator("ledger:" + element.Key, id + "Ledger", element.Title, "Consult", LedgerModel, PluginBuilder.Bounds(-20, -14, 0, 20, 14, 6));
-        var ledger = scope.Place(showroom.Cell, $"showroom:{element.Key}:ledger", book, at, turn, Stand.LedgerScale, id + "LedgerRef");
+        var ledger = scope.Place(showroom.Cell, $"showroom:{element.Key}:ledger", book, at, turn, stand.LedgerScale, id + "LedgerRef");
         ledger.VirtualMachineAdapter = Scripts.Attach(StandScript, Scripts.Of("Element", reference), Scripts.Of("AlreadyOwned", alreadyOwned),
             Scripts.Of("ChangedMessage", showroom.Changed));
         Follow(ledger, set);

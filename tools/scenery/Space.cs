@@ -36,8 +36,9 @@ sealed class Space
 
     /// <summary>First face on the way.</summary>
     /// <param name="ignored">Owner to look through.</param>
-    /// <returns>Infinity when nothing is met before the limit. IsBehind tells that the face looks the other way, as seen from inside a piece.</returns>
-    public (float Distance, int Owner, bool IsBehind) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
+    /// <returns>Infinity when nothing is met before the limit. IsBehind tells that the face looks the other way, as seen from inside a piece. Normal is where the
+    /// face that is met looks, of length 1.</returns>
+    public (float Distance, int Owner, bool IsBehind, Vector3 Normal) Cast(Vector3 from, Vector3 direction, float limit = float.PositiveInfinity, int ignored = -1)
     {
         if (under != null)
         {
@@ -48,11 +49,11 @@ sealed class Space
         return Cast(from, direction, limit, ignored, null);
     }
 
-    (float Distance, int Owner, bool IsBehind) Cast(Vector3 from, Vector3 direction, float limit, int ignored, IReadOnlySet<int> skipped)
+    (float Distance, int Owner, bool IsBehind, Vector3 Normal) Cast(Vector3 from, Vector3 direction, float limit, int ignored, IReadOnlySet<int> skipped)
     {
         if (under != null) throw new InvalidOperationException("a space made from another one is cast through its own Cast");
         (float best, int met) = (limit, -1);
-        if (faces.Length == 0) return (float.PositiveInfinity, -1, false);
+        if (faces.Length == 0) return (float.PositiveInfinity, -1, false, default);
         var inverse = new Vector3(1 / direction.X, 1 / direction.Y, 1 / direction.Z);
         Span<int> waiting = stackalloc int[64];
         int count = 0;
@@ -71,7 +72,9 @@ sealed class Space
             for (int i = node.First; i < node.First + node.Count; i++)
                 if (faces[i].Owner != ignored && skipped?.Contains(faces[i].Owner) != true && Meet(faces[i], from, direction) is var distance && distance < best) (best, met) = (distance, i);
         }
-        return met < 0 ? (float.PositiveInfinity, -1, false) : (best, faces[met].Owner, Vector3.Dot(faces[met].Normal, direction) > 0);
+        if (met < 0) return (float.PositiveInfinity, -1, false, default);
+        var normal = faces[met].Normal;
+        return (best, faces[met].Owner, Vector3.Dot(normal, direction) > 0, Vector3.Normalize(normal));
     }
 
     /// <summary>Adds the owners that have a face near a point.</summary>

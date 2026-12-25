@@ -14,7 +14,8 @@ namespace CastleScenery;
 /// <param name="IsBox">An activator that nothing shows, only its collision: without a model, that the Creation Kit draws as a box, or with an
 /// invisible one, such as the click trigger of the weapon plaques. It has no front.</param>
 /// <param name="Parent">The reference that shows and hides it, its enable parent; null when nothing does.</param>
-sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false, string Parent = null)
+/// <param name="IsSeat">People sit on it.</param>
+sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false, string Parent = null, bool IsSeat = false)
 {
     IReadOnlyList<Vector3> body, collision;
 
@@ -94,12 +95,13 @@ sealed class SceneReader
 
     readonly Lazy<IReadOnlySet<FormKey>> progress;
 
-    /// Script property that names what a sorting show throws from one chest to another.
-    const string Flying = "Goods";
+    /// Script properties that name what never shows where the plugin has it: what a sorting show throws from one chest to another, the holders of an earlier room that are
+    /// emptied out of sight, and the sign that is carried to a stand before it shows.
+    static readonly string[] Elsewhere = ["Goods", "Retired", "TrialSign"];
 
     /// <summary>The references of our plugins that start hidden and that the player's progress shows: a book to find, a crystal to light, the contract of
     /// someone to hire, or the marker that such things follow. A script or a form list names each of them: what nothing names was given up in some version,
-    /// and stays hidden. What the themes and the levels of detail decide is not among them, nor what flies through the room, the goods of a sorting show.</summary>
+    /// and stays hidden. What the themes and the levels of detail decide is not among them, nor what never shows where it stands: see <see cref="Elsewhere"/>.</summary>
     public IReadOnlySet<FormKey> Progress => progress.Value;
 
     IReadOnlySet<FormKey> ReadProgress()
@@ -107,8 +109,9 @@ sealed class SceneReader
         var ours = mods.Where(m => m.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal)).ToList();
         var adapters = ours.SelectMany(m => m.EnumerateMajorRecords()).OfType<IHaveVirtualMachineAdapterGetter>().Select(r => r.VirtualMachineAdapter).Where(a => a != null).ToList();
         var named = adapters.SelectMany(a => a.EnumerateFormLinks()).Select(l => l.FormKey).Concat(ours.SelectMany(m => m.FormLists).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
-        named.ExceptWith(adapters.SelectMany(a => a.Scripts).SelectMany(s => s.Properties).OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == Flying)
-            .SelectMany(p => p.Objects).Select(o => o.Object.FormKey));
+        var elsewhere = adapters.SelectMany(a => a.Scripts).SelectMany(s => s.Properties).Where(p => Elsewhere.Contains(p.Name))
+            .SelectMany(p => p is IScriptObjectListPropertyGetter list ? list.Objects.Select(o => o.Object.FormKey) : p is IScriptObjectPropertyGetter one ? [one.Object.FormKey] : []).ToHashSet();
+        named.ExceptWith(elsewhere.Concat(ours.SelectMany(m => m.FormLists).Where(l => elsewhere.Contains(l.FormKey)).SelectMany(l => l.Items).Select(i => i.FormKey)));
         var decided = Themes.Of(new ThemeState.Bare());
         return ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => (r.MajorRecordFlagsRaw & StartsDisabled) != 0 && IsOurs(r))
             .Select(r => r.FormKey).Where(k => named.Contains(k) && !decided.ContainsKey(k)).ToHashSet();
@@ -269,11 +272,13 @@ sealed class SceneReader
                         reference.Scale ?? 1, isOurs, !string.IsNullOrEmpty(invisible.Name?.String), false, true)
                     : Unreadable(reference, invisible, isOurs, path);
 
-        return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, IsUsed(item), item is IDoorGetter);
+        return new(reference.FormKey.ToString(), item.EditorID ?? item.FormKey.ToString(), path, mesh, new(at.X, at.Y, at.Z), Piece.Rotation(turn.X, turn.Y, turn.Z), reference.Scale ?? 1, isOurs, IsUsed(item), item is IDoorGetter, IsSeat: IsSeat(item));
     }
 
     /// The game keeps its sheets of water among the activators: nobody clicks them.
     internal static bool IsUsed(ISkyrimMajorRecordGetter item) => item is IContainerGetter or IDoorGetter or IActivatorGetter { WaterType.IsNull: true } or IFurnitureGetter or IBookGetter;
+
+    static bool IsSeat(ISkyrimMajorRecordGetter item) => item is IFurnitureGetter { Markers: { } places } && places.Any(p => p.EntryPoints?.Type == Furniture.AnimationType.Sit);
 
     /// <summary>An activator of ours that the player should use, but that has nothing the crosshair could meet: no model and no box, a model
     /// that is missing, or an invisible one without collision. Read without any collision, so that the reach check reports it instead of
