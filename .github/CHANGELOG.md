@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The installer ends on a page of thanks with the banner of the mod. Its one box is ticked and cannot be unticked.
+
 ## [0.3.1] - 2026-12-25
 
 A pre-release that answers the first session played with 0.3.0. The fixes were checked outside the game only.
