@@ -22,6 +22,10 @@ Four rooms and a gallery behind the west wall of the exhibition, for BadGremlins
 | `skullTower` | Castle Volkihar | 25 ledges on four floors, four skulls on each |
 
 The look is the same with the three themes of decoration. The crates, the barrels and the ledges are the room's own: without its patch, the room does not show.
+Nothing in the wing opens: a barrel, the safe and the strongbox are mere scenery, for [no container may stand in a room that closes](hall-rooms.md#nobody-and-nothing-of-the-players-stays-behind-a-wall). The suit of honour is in the exhibition, which never does.
+
+**A room without its patch.** Its doorway is a wall like the one beside it: a sideboard under two candles for the jars and the Stolen Goods, a bench under a window for the fish, with two planters for the tower. With none of the three patches, the gallery is gone too
+and the wall of honour is back in the exhibition.
 
 **The tower.** Its middle is (-4232, -2245), its walls at 700, the edge of the well at 460. The ground is one middle and one side laid eight times, so that no piece counts more than seven lamps. Each floor above is one ring sector laid eight times, with its railing and its bracket; `TowerRingGap` leaves 204 for a flight. Railings are 96 high and
 solid. A flight has 20 steps of 17 by 46 and is a slope for whoever walks. Under the first half of the lowest one the stone is full: nobody can crawl in and stay there. The vault is a crop of the one of the castle.
@@ -64,4 +68,4 @@ that blinks as he crosses the doorway; a lamp that goes out there. Lights with t
 
 The mannequin of the bay moved to the middle of the exhibition, to make room for the doorway. `02394A`, its marker `023948`, its box `023949` and its base `023947` keep their FormIDs: what it wears stays on it. A save keeps persistent references where they
 were, so the mannequin and its box are linked to markers that no save knows (`movedStands` in `gallery.json`) and `BSC_FixtureBody` and `BSC_Fixture` bring them there. The box has no model and never loads: the script also listens to its cell.
-What hung in the bay is listed under `walled`: it starts hidden, and shows while the doorway is a wall.
+What hung in the bay follows the doorway, the other way round (`walls` of `exhibitionWest` in `hallrooms.json`): it shows while the doorway is a wall.
