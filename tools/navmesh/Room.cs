@@ -27,7 +27,7 @@ sealed class RoomReader
     /// What is as thin as a rug, or as wide as a piece of a room, is part of the floor. A plinth or a heap of ore is not, however low.
     const float Thin = 8, Wide = 200;
     /// Models of the game that stay part of the floor when a room has them smaller than they were made: steps, and the rim of a pool. Never a platform nor a statue, which serve as plinths then.
-    static readonly string[] Tiles = ["stairs", "poolcor", "poolmid"];
+    static readonly string[] Tiles = ["stairs", "casplatstair", "poolcor", "poolmid"];
     static readonly FormKey Mannequin = FormKey.Factory("089A85:Skyrim.esm");
     /// Half as wide as someone who stands still, and as high.
     static readonly Vector3 Body = new(20, 20, 120);
