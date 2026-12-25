@@ -18,14 +18,7 @@ sealed class HoldingsReader
 
     const int Persistent = 0x400, StartsDisabled = 0x800;
 
-    /// <summary>Scripts of the game and of the castle that remember what was put on a stand.</summary>
-    static readonly string[] Stands =
-    [
-        "WeaponRackActivateSCRIPT", "WeaponRackTriggerSCRIPT", "PlayerBookShelfTriggerSCRIPT", "LA_ArmorHolderScript", "LA_WeaponHolderScript", "LA_GemHolderScript", "LA_DragonClawHolderScript",
-        "LA_DBMaskHolderScript", "LA_BookHolderScript", "LA_ScrollScript", "LA_MaskBust", "dunLabyrinthianMaskBustSCRIPT", "dunLabyrinthianUltraMaskBustSCRIPT",
-    ];
-
-    const string Mannequin = "MannequinActivatorSCRIPT", Ours = "BSC_";
+    const string Ours = "BSC_";
 
     /// <summary>Scripts that only show what others hold, or that the plugin alone decides: nothing is lost with one of them. A script that is not here is held to its place.</summary>
     static readonly HashSet<string> OnlyShow =
@@ -103,19 +96,13 @@ sealed class HoldingsReader
             var (piece, cell) = found;
             FormKey kind = piece switch { IPlacedObjectGetter o => o.Base.FormKey, IPlacedNpcGetter n => n.Base.FormKey, _ => FormKey.Null };
             plugins.Links.TryResolve<IContainerGetter>(kind, out var box);
-            string name = box != null ? "container" : KindOf(piece, kind);
+            string name = CastleAudit.Holders.KindOf(plugins, piece);
             if (name == null) continue;
             var at = Placing.ToVector(piece.Placement.Position);
             yield return new(key.ToString(), new(name, kind.ToString(), cell.FormKey.ToString(), [MathF.Round(at.X, 1), MathF.Round(at.Y, 1), MathF.Round(at.Z, 1)],
                 Has(piece, Persistent), IsHidden(piece), FollowOf(piece), box?.Flags.HasFlag(Container.Flag.Respawns) == true, IsWithin(cell.FormKey, at),
                 box?.Items is { Count: > 0 } items ? items.Select(i => $"{i.Item.Item.FormKey} {i.Item.Count}").Order(StringComparer.Ordinal).ToArray() : null));
         }
-    }
-
-    string KindOf(IPlacedGetter piece, FormKey kind)
-    {
-        var scripts = ScriptsOf(piece, kind).Select(s => s.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return scripts.Contains(Mannequin) ? Mannequin : Stands.FirstOrDefault(scripts.Contains);
     }
 
     IEnumerable<IScriptEntryGetter> ScriptsOf(IPlacedGetter piece, FormKey kind)
