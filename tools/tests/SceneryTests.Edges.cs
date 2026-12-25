@@ -60,6 +60,17 @@ public partial class SceneryTests
     public void The_reach_is_no_step_of_the_grid(float reach, string problem) =>
         Told(problem, OnDesk(Lying(Block(new(-55, -4.75f, 0), new(55, 4.75f, 4)), new(0, 35.25f + reach, 80))));
 
+    /// What was looked at is one piece on one support: the same piece over the edge of another is refused.
+    [Fact]
+    public void A_line_that_accepts_a_reach_names_the_support_too()
+    {
+        var found = Assert.Single(new PlacementCheck(Room().Append(Desk).Append(Lying(Register, new(57, 0, 80))).ToList(), Laid).Defects());
+        Assert.Equal(2, found.On.Length);
+        Accepted Naming(params string[] names) => new([new(EdgeCheck.Rule, names, 100, "Seen")]);
+        Assert.NotNull(Naming(found.On[0].Name, "desk").For("Cell", found));
+        Assert.Null(Naming(found.On[0].Name).For("Cell", found));
+    }
+
     /// Over the lid of a chest, a step or the book below, nobody sees a void: a book lies on a smaller one.
     [Theory]
     [InlineData(8, null)]

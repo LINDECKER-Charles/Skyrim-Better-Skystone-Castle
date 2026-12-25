@@ -63,7 +63,7 @@ sealed class EdgeCheck(IReadOnlyList<Piece> pieces, Space space, OverlapCheck ov
         if (over.Count == 0 || held.Count == 0 || held.Count + over.Count < Fewest) return null;
         var on = pieces[held.CountBy(h => h.Owner).MaxBy(h => h.Value).Key];
         if (isGround(on) || (piece.Mesh.IsLeaves && IsHeld(new(piece.Position.X, piece.Position.Y)))) return null;
-        float reach = over.Max(o => Reached(o.At));
+        float reach = over.Max(o => PastEdge(o.At, held.MinBy(h => Vector2.Distance(h.At, o.At)).At));
         return new((float)over.Count / (held.Count + over.Count), reach, over.Select(o => o.Below).Order().ElementAt(over.Count / 2), on);
 
         // Seen from behind, the face is the underside of what the piece is sunk into.
@@ -71,13 +71,6 @@ sealed class EdgeCheck(IReadOnlyList<Piece> pieces, Space space, OverlapCheck ov
         {
             var under = space.Cast(at with { Z = at.Z + inside }, -Vector3.UnitZ, float.PositiveInfinity, index);
             return (at, under.Distance - inside, under.Owner, (under.Owner >= 0 && under.IsBehind) || IsInside(at));
-        }
-
-        // By the shortest way. The edge may run askew over the grid: the nearest point that is held is not always straight across it.
-        float Reached(Vector2 off)
-        {
-            float nearest = held.Min(h => Vector2.Distance(h.At, off));
-            return held.Where(h => Vector2.Distance(h.At, off) <= nearest + 2 * step).Min(h => PastEdge(off, h.At));
         }
 
         // The edge is somewhere between two points of the grid, and the foot goes on past the last one: as much as the grid is wide, for a piece that is wide.
