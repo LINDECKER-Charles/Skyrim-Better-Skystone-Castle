@@ -20,8 +20,10 @@ sealed class ScriptSources
     /// <param name="folder">scripts/Source of the repository, which has the sources of the plugins too.</param>
     public ScriptSources(string folder)
     {
-        string plugins = Path.Combine(folder, "..", "..", "plugins");
-        Patches = Directory.Exists(plugins) ? Directory.GetDirectories(plugins).Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
+        string plugins = Path.Combine(folder, "..", "..", "plugins"), measured = Path.Combine(folder, "..", "..", "tools", "works", "layouts", "collectibles");
+        // Those that tools/works writes are ours from the day their mod was measured, before the text of the plugin is there.
+        var written = Directory.Exists(measured) ? Directory.GetFiles(measured, "*.json").Select(f => "BetterSkystoneCastle-" + Path.GetFileNameWithoutExtension(f)) : [];
+        Patches = Directory.Exists(plugins) ? Directory.GetDirectories(plugins).Select(Path.GetFileName).Concat(written).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
         var names = new Dictionary<(string, string), string>();
         var named = new List<(string Script, string Owner, string Function, uint Id, string Type)>();
         var texts = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
