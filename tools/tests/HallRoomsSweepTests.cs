@@ -3,7 +3,7 @@ using CastleWorks;
 namespace CastleTests;
 
 /// <summary>Nobody, and nothing of the player's, stays behind a wall of the Collection Hall: played on the text of the real scripts.</summary>
-public class HallRoomsSweepTests
+public partial class HallRoomsSweepTests
 {
     const string Script = "BSC_HallRooms";
 
@@ -107,6 +107,8 @@ public class HallRoomsSweepTests
         { "again", "Closed += (!abOn) as Int", "Closed = 1" },
         { "again", "\tDone = False\n\tBegin()", "\tBegin()" },
         { "inside", "\tIf IsAttachedHere()\n\t\tSweep() ;", "\tIf False\n\t\tSweep() ;" },
+        { "cut", "\tDone = False\n\tBegin()\n\tIf Done\n\t\tSwept = What", "\tSwept = What\n\tDone = False\n\tBegin()\n\tIf Done\n\t\tSwept = What" },
+        { "cut", "; Between what the former hall and", TakesFirst + "; Between what the former hall and" },
     };
 
     [Theory, MemberData(nameof(Broken))]
@@ -117,7 +119,7 @@ public class HallRoomsSweepTests
             Assert.Contains(rule, text);
             return text.Replace(rule, broken);
         }
-        Action<Func<string, string>> run = check switch { "left" => Left, "people" => People, "interrupted" => Interrupted, "again" => Again, "inside" => Inside, _ => throw new ArgumentException(check) };
+        Action<Func<string, string>> run = check switch { "left" => Left, "people" => People, "interrupted" => Interrupted, "again" => Again, "inside" => Inside, "cut" => Cuts, _ => throw new ArgumentException(check) };
         var failure = Record.Exception(() => run(Edit));
         Assert.True(failure != null, "nothing noticed");
         Assert.False(failure is Xunit.Sdk.ContainsException, "the rule is not written that way any more");
@@ -130,6 +132,9 @@ public class HallRoomsSweepTests
         public int Id => id;
         public (double X, double Y) At { get; set; } = at;
         public object MovedTo { get; set; }
+
+        /// <summary>A script took it out of the world and has not put it back.</summary>
+        public bool Gone { get; set; }
     }
 
     sealed class Game : Papyrus.IHost
@@ -152,6 +157,13 @@ public class HallRoomsSweepTests
             (script["Rooms"], script["Visited"]) = (Markers(plan.Closable.Count(r => !r.New)), Markers(plan.Closable.Count(r => !r.New)));
             script["Doorways"] = Markers(plan.ClosingDoorways.Count(d => !plan.IsNew(d)));
         }
+
+        /// <summary>Everything that was laid down, with where it is now.</summary>
+        public IReadOnlyList<Thing> Things => things;
+
+        /// <summary>What the script asked of the game so far, and the question at which it dies. 0: never.</summary>
+        public int Asked { get; private set; }
+        public int CutAt { get; set; }
 
         public string Entrance => "the entrance";
         public bool IsHere { get; set; }
@@ -200,6 +212,7 @@ public class HallRoomsSweepTests
 
         public object Call(object target, string function, object[] arguments)
         {
+            if (++Asked == CutAt) throw new Cut();
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "SKSE" }, "GetVersion"): return 2;
@@ -229,7 +242,8 @@ public class HallRoomsSweepTests
                 case (Hall, "GetNthRef"): return OfType(arguments[1]).ElementAtOrDefault((int)arguments[0]);
                 case (Chest, "GetNumItems"): return 0;
                 case (Thing thing, "GetFormID"): return thing.Id;
-                case (Thing, "IsDisabled"): return false;
+                case (Thing thing, "IsDisabled"): return thing.Gone;
+                case (Thing thing, "Disable" or "Enable"): thing.Gone = function[0] == 'D'; return null;
                 case (Thing, "SetMotionType"): return null;
                 case (Thing thing, "GetPositionX"): return thing.At.X + 1000;
                 case (Thing thing, "GetPositionY"): return thing.At.Y + 1000;
