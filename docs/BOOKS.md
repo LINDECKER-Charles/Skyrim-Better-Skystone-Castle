@@ -67,6 +67,40 @@ that copy keeps it, and the one of the chest is deleted instead: nothing leaves 
 - **Skill books** teach their skill the first time that they are read, as anywhere else. The game keeps that on the record: neither the copy nor a second reading gives more.
 - **13 books start something when read**, by a script of their quest: *Lost Legends*, *Boethiah's Proving*, *The Aetherium Wars* and others. They do so from the shelf too, as they would from the bag.
 
+## The shelves beside the Dining Hall
+
+The library of the Dining Hall has 80 empty shelves of the castle, with room for 880 books. The **Bookshelf Register**, on the lectern beside the reading desk, fills them with the
+**Spare Books** of the Great Library:
+
+- *Fill the shelves*: one copy of each title first, then the second ones, from the bookcase nearest to the lectern. The books that the player put there himself stay where they are.
+- *Send them all back*: **every** book of these shelves joins the spare ones, his own too: a shelf does not know who filled it. The menu says so.
+
+The menu tells how many spare books and how many free places there are. Papers stay in the chest, since a sheet has no back to show; so do the deed of the castle and what a quest needs. The shelves
+are still those of the game: open one to add or take books, or take a book that stands there.
+
+The player may walk away: the shelf at hand is finished, and the rest waits until he asks again.
+
+**No book is lost** in the simulation. A book leaves its chest in one move and what stands on the shelf is only a copy, made after the move and taken off after the way back. When a job is cut short, a watch takes up the shelf
+that was left, and each shelf is checked against what it really holds before it is filled. `StudyShelfScriptTests` runs the scripts with the shelves of the game and with those of the unofficial patch, cuts them at random
+moments, opens shelves and takes books meanwhile, and counts every book.
+
+The shelves of the game have one trap: a copy that goes while its shelf still holds that title takes the book with it, to nowhere, unless the triggers of the shelf sleep. The script of the shelf puts them to sleep while the
+player has it open, and `BSC_ShelfHand` never touches them: waking them then loses the whole shelf. It asks the shelf itself, not its list, before it takes a copy off, and when he opened a shelf meanwhile it lets that end
+before it leaves. One thing is taken for granted: that nobody puts a book on a shelf within a sixth of a second of opening it. The script of the shelf may still be answering for a copy of that title that has just gone.
+
+**Time**: in the simulation, at 60 frames a second, the first books stand after 0.8 seconds.
+
+| Books | Fill | Send back |
+|---|---|---|
+| 100 | 3 s | 3 s |
+| 400 | 6 s | 8 s |
+| 880 | 14 s | 15 s |
+
+Eight scripts share the shelves, since the game answers a script about once per frame. That it answers eight of them in the same frame is what these numbers take for granted: with one at a time,
+880 books would take a minute and a half.
+
+**Weight**: each book that stands there is one more object that the save keeps, about 100 bytes: some 90 KB for 880 (an estimate, not measured). The room already has 5,831 objects. Sending the books back removes them.
+
 ## When something goes wrong
 
 **The register answers at once.** The game runs about a hundred instructions of a script per frame: going through the 618 titles takes seconds. So each chest keeps its own count as books come and
@@ -97,18 +131,22 @@ loading sign (an estimate).
 | Books that stay where they are put, and their glass | `assets/meshes/BSC/Books`: recipes that copy the models of the game at build time. The glass keeps the relief of its book, with outlines stronger than its faces, and is see-through by itself: no script, no Papyrus Extender |
 | Cabinets, book return, spare books | `assets/containers/Library*.json` |
 | Scripts | `BSC_LibraryVault` (about a hundred titles each, the only source of truth), `BSC_LibraryBook`, `BSC_LibraryPlace`, `BSC_LibraryDrop`, `BSC_LibraryRegister`, `BSC_LibraryChest`, `BSC_Library` |
+| Shelves beside the Dining Hall | `StudyShelvesWriter`. Scripts: `BSC_StudyRegister` (the menu), `BSC_StudyShelves` (which shelf and which book come next), `BSC_ShelfHand` (one shelf at a time) |
 
 The FormIDs of a book come from its `key`: never change it. `"enabled": false` in `books.json` leaves the books out of a replay. **Empty the shelves before**: the chests go with them.
 
 Looked up by FormID, never renumber: `0F0070` quest, `0F0071` chests, `0F0072` preview, `0F0073` where each book goes, `0F0074` spare books, `0F0075` quests that need a book,
-`0F0076` book return, `0F0077` quests that look for a book without marking it, `0F0310` second menu of the register. A record that was delivered in a chest never moves to another: `layouts/deliveredbooks.json` says which, chest by
+`0F0076` book return, `0F0077` quests that look for a book without marking it, `0F0310` second menu of the register. For the shelves beside the Dining Hall, `0F0370` what leads the work,
+`0F0371` the shelves in the order that they fill, `0F0372` those who fill them, `0F0373` the books without the papers; `0F0374` to `0F037F` are kept for them. A record that was delivered in a chest never moves to another: `layouts/deliveredbooks.json` says which, chest by
 chest, and only grows. The audit rule `books` checks that, holds the lists together, checks that no two books stand in each other, that the register tells the numbers of the shelves, and that its buttons are those that
 its script answers to: `BookWriter.MenuButtons` and `MoreButtons`, which the tests press by name.
+The rule `shelves of the study` holds the lists of the shelves beside the Dining Hall to what the castle has there.
 
 ## Not proven in game
 
 - The look of some 600 pieces of glass side by side, seen through one another, and what they cost to draw. The room and its glass books are 1,027,000 triangles, of the 1,450,000 allowed.
-- The time of a sorting.
+- The time of a sorting, and of filling the shelves beside the Dining Hall.
+- That the books stand well on those shelves: the game places them itself, as when the player fills a shelf, and a thick one may touch its neighbour.
 - Whether a quest of another mod looks for a book on the player without marking it: only those of the game are known (`0F0077`). Such a book goes to the spare ones, and waits there.
 - That a stolen, enchanted or renamed copy keeps its owner, enchantment and name when a script moves it. The scripts do nothing to change them.
 - That a skill book teaches once, whichever copy is read: the game is known to mark the record, and nothing here depends on it.

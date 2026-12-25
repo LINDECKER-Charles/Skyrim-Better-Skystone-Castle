@@ -42,7 +42,7 @@ $folder = Join-Path $layout.Root "work\release\$Version-$commit"
 if (Test-Path -LiteralPath $folder) { throw "$folder is there already: this commit was packed before. Move it away first." }
 $package = Join-Path $folder 'package'
 $content = Join-Path $folder 'content'
-New-Item -ItemType Directory -Force -Path $content, (Join-Path $content 'Patches'), (Join-Path $content 'fomod') | Out-Null
+New-Item -ItemType Directory -Force -Path $content, (Join-Path $content 'Patches') | Out-Null
 
 $data = if ($DataPath) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DataPath) } else { Join-Path $folder 'build' }
 if (-not $DataPath) { & (Join-Path $PSScriptRoot 'build.ps1') -OutputPath $data }
@@ -56,11 +56,7 @@ Get-ChildItem -LiteralPath $package -File -Filter 'BetterSkystoneCastle-*.esp' |
 Move-Item -LiteralPath $package -Destination (Join-Path $content 'Core')
 Get-ChildItem -LiteralPath (Join-Path $content 'Core\Scripts') -File -Filter '*.pex' | ForEach-Object { Clear-ScriptIdentity $_.FullName }
 
-$utf8 = New-Object Text.UTF8Encoding $false
-foreach ($file in @{ 'info.xml' = 'fomod\info.xml'; 'ModuleConfig.xml' = 'fomod\ModuleConfig.xml'; 'README.txt' = 'README.txt' }.GetEnumerator()) {
-    $text = [IO.File]::ReadAllText((Join-Path $installer $file.Key)).Replace('{version}', $Version)
-    [IO.File]::WriteAllText((Join-Path $content $file.Value), $text, $utf8)
-}
+Copy-InstallerFiles -Installer $installer -Content $content -Version $Version
 Copy-Item -LiteralPath (Join-Path $layout.Root 'LICENSE'), (Join-Path $layout.Root 'docs\CREDITS.md') -Destination $content
 
 $archive = Join-Path $folder "BetterSkystoneCastle-$Version.zip"

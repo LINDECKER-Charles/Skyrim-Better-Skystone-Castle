@@ -29,6 +29,7 @@ static class Audit
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("show of the sorting", SortShowChecks.Run);
+        Check("shelves of the study", StudyShelfChecks.Run);
         Check("purchases", PurchaseChecks.Run);
         Check("prices", PriceChecks.Run);
         Check("loading sign", ProgressChecks.Run);

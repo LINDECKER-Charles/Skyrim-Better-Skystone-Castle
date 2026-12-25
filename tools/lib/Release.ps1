@@ -46,7 +46,21 @@ function Get-DetailProblems {
     }
 }
 
-# A player who ticks a patch without its mod cannot start the game. One message per plugin that the installer forgets, installs twice or offers without asking for its masters.
+# What the archive takes from tools/installer: the texts with the version written in them, and the pictures as they are.
+function Copy-InstallerFiles {
+    param([Parameter(Mandatory)] [string] $Installer, [Parameter(Mandatory)] [string] $Content, [Parameter(Mandatory)] [string] $Version)
+    $images = Join-Path $Content 'fomod\images'
+    New-Item -ItemType Directory -Force -Path $images | Out-Null
+    $utf8 = New-Object Text.UTF8Encoding $false
+    foreach ($file in @{ 'info.xml' = 'fomod\info.xml'; 'ModuleConfig.xml' = 'fomod\ModuleConfig.xml'; 'README.txt' = 'README.txt' }.GetEnumerator()) {
+        $text = [IO.File]::ReadAllText((Join-Path $Installer $file.Key)).Replace('{version}', $Version)
+        [IO.File]::WriteAllText((Join-Path $Content $file.Value), $text, $utf8)
+    }
+    Get-ChildItem -LiteralPath (Join-Path $Installer 'images') -File | Copy-Item -Destination $images
+}
+
+# A player who ticks a patch without its mod cannot start the game. One message per plugin that the installer forgets, installs twice or offers without asking for its masters,
+# and per option that installs nothing without being a box that the player can only read.
 function Get-InstallerProblems {
     param([Parameter(Mandatory)] [string] $ConfigPath, [Parameter(Mandatory)] [string] $PluginsDir)
     $main = 'BetterSkystoneCastle.esp'
@@ -54,7 +68,11 @@ function Get-InstallerProblems {
     $config.Load($ConfigPath)
     $offered = @{}
     foreach ($plugin in @($config.SelectNodes('//plugin'))) {
-        foreach ($file in @($plugin.SelectNodes('files/file'))) {
+        $files = @($plugin.SelectNodes('files/file'))
+        if ($files.Count -eq 0 -and -not ($plugin.SelectSingleNode("typeDescriptor/type[@name='Required']") -and $plugin.SelectSingleNode("ancestor::group[@type='SelectAll']"))) {
+            "$($plugin.GetAttribute('name')): installs nothing, and only a Required option of a SelectAll group may"
+        }
+        foreach ($file in $files) {
             $name = Split-Path -Leaf $file.source
             if ($offered.ContainsKey($name)) { "${name}: offered twice" }
             if ($file.destination -ne $name) { "${name}: installed as '$($file.destination)'" }
@@ -93,6 +111,22 @@ function New-ReleaseArchive {
     finally { $archive.Dispose() }
 }
 
+# The installer shows a picture only if its path is the one of an entry, to the letter and to the case.
+function Get-PictureProblems {
+    param([Parameter(Mandatory)] [IO.Compression.ZipArchive] $Archive)
+    $pictures = @($Archive.Entries | ForEach-Object { $_.FullName } | Where-Object { $_ -like 'fomod/images/*' })
+    $named = @()
+    $entry = $Archive.GetEntry('fomod/ModuleConfig.xml')
+    if ($entry) {
+        $config = New-Object Xml.XmlDocument
+        $stream = $entry.Open()
+        try { $config.Load($stream) } finally { $stream.Dispose() }
+        $named = @($config.SelectNodes('//moduleImage | //image') | ForEach-Object { $_.GetAttribute('path') } | Sort-Object -Unique -CaseSensitive)
+    }
+    $named | Where-Object { $pictures -cnotcontains $_ } | ForEach-Object { "${_}: named by the installer, and not in the archive under this path" }
+    $pictures | Where-Object { $named -cnotcontains $_ } | ForEach-Object { "${_}: a picture that the installer does not name" }
+}
+
 # Reads the archive back: one message for each thing that must not be published.
 function Get-ArchiveProblems {
     param([Parameter(Mandatory)] [string] $Path)
@@ -101,7 +135,7 @@ function Get-ArchiveProblems {
     $archive = [IO.Compression.ZipFile]::OpenRead($Path)
     try {
         foreach ($entry in $archive.Entries) {
-            if ($entry.FullName -notmatch '^(fomod/(info|ModuleConfig)\.xml|(README\.txt|CREDITS\.md|LICENSE)|Core/(BetterSkystoneCastle\.esp|Scripts/BSC_\w+\.pex|(meshes|textures)/bsc/.+\.(nif|dds))|Patches/BetterSkystoneCastle-\w+\.esp)$') {
+            if ($entry.FullName -notmatch '^(fomod/(info|ModuleConfig)\.xml|fomod/images/banner\.jpg|(README\.txt|CREDITS\.md|LICENSE)|Core/(BetterSkystoneCastle\.esp|Scripts/BSC_\w+\.pex|(meshes|textures)/bsc/.+\.(nif|dds))|Patches/BetterSkystoneCastle-\w+\.esp)$') {
                 "$($entry.FullName): not something that the mod ships"
                 continue
             }
@@ -116,6 +150,7 @@ function Get-ArchiveProblems {
             }
             if ($latin.GetString($bytes) -match '(?i)[a-z]:\\(Users|Git)\\') { "$($entry.FullName): holds the path '$($Matches[0])'" }
         }
+        Get-PictureProblems -Archive $archive
     }
     finally { $archive.Dispose() }
 }
