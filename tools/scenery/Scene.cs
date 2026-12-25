@@ -84,7 +84,7 @@ sealed class SceneReader
         Carried = elements.SelectMany(e => e.Carries).ToHashSet();
         themeParents = Parents(ElementMarkers.Keys.Concat(Carried));
         followers = new(() => main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.EnableParent != null)
-            .ToLookup(r => r.EnableParent.Reference.FormKey));
+            .ToLookup(r => Themes.Hall.StandsFor(r.EnableParent.Reference.FormKey)));
         progress = new(ReadProgress);
     }
 
@@ -124,6 +124,9 @@ sealed class SceneReader
             key = parent.Reference.FormKey;
         }
     }
+
+    /// <summary>The rooms of the Collection Hall that show in every state that does not say it (<see cref="ThemeState.Rooms"/>). All of them by default.</summary>
+    public string Rooms { get; init; }
 
     /// <summary>The decoration themes of the main plugin; none in a plugin made before them.</summary>
     public ThemeStates Themes { get; }
@@ -177,6 +180,7 @@ sealed class SceneReader
     public IReadOnlyList<IPlacedObjectGetter> Shown(string cell, ThemeState state = null)
     {
         state ??= new ThemeState.NewGame();
+        state = state.Rooms == null ? state with { Rooms = Rooms } : state;
         var themes = decided.GetOrAdd(state, Themes.Of);
         int style = state is LegacyStyle legacy ? legacy.Number : 0;
         var shown = state.OthersBought ? bought.Concat(styles.Select(s => s[style < s.Count ? style : 0])).ToHashSet() : null;
@@ -226,7 +230,7 @@ sealed class SceneReader
     /// <summary>Every reference of the cell, shown or not.</summary>
     public IReadOnlySet<FormKey> Placed(string cell) => References(cell).Select(r => r.FormKey).ToHashSet();
 
-    /// <summary>The references of our main plugin that a marker shows and hides directly, in every cell.</summary>
+    /// <summary>The references of our main plugin that a marker shows and hides directly, in every cell, those of the rooms of the hall that may close among them.</summary>
     public IReadOnlyList<IPlacedObjectGetter> Followers(FormKey marker) => followers.Value[marker].ToList();
 
     /// <summary>The base object of a reference, null when it is not found.</summary>
@@ -250,7 +254,7 @@ sealed class SceneReader
     IEnumerable<ICellGetter> Cell(string name) => mods.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells).Where(c => c.EditorID == name);
 
     Piece Read(IPlacedObjectGetter reference, bool isOurs, bool withBoxes) => ReadModel(reference, isOurs, withBoxes) is { } piece
-        ? piece with { Parent = reference.EnableParent?.Reference.FormKey.ToString() } : null;
+        ? piece with { Parent = Themes.Hall.Decides(reference.EnableParent)?.ToString() } : null;
 
     Piece ReadModel(IPlacedObjectGetter reference, bool isOurs, bool withBoxes)
     {

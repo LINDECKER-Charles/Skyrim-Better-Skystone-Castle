@@ -40,7 +40,7 @@ static class BareCastleCheck
     static string Shows(ThemeContext themes, IPlacedObjectGetter piece, IReadOnlyDictionary<FormKey, bool> markers)
     {
         if (!themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(piece.FormKey, out var winner) || ThemeContext.IsHidden(winner)) return null;
-        if (winner.EnableParent is not { } parent)
+        if (winner.EnableParent is not { } parent || themes.States.Hall.Decides(parent) is not { } decides)
         {
             // One of the castle's pieces that this mod changes and leaves free: the rooms decided it, as they decide what they move.
             bool changedByRooms = piece.FormKey.ModKey != themes.Plugins.Main.ModKey && themes.Plugins.Records.ContainsKey(piece.FormKey);
@@ -48,6 +48,6 @@ static class BareCastleCheck
         }
         if (!markers.TryGetValue(parent.Reference.FormKey, out bool on)) return null;
         bool shown = on != parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
-        return shown && !themes.States.Fixtures.ContainsKey(parent.Reference.FormKey) ? $"{themes.Name(parent.Reference.FormKey)} is on" : null;
+        return shown && !themes.States.Fixtures.ContainsKey(decides) ? $"{themes.Name(decides)} is on" : null;
     }
 }

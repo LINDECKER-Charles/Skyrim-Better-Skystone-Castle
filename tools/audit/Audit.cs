@@ -36,6 +36,7 @@ static class Audit
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));
         Check("household", HouseholdChecks.Run);
+        Check("rooms of the hall", HallRoomsChecks.Run);
         Check("visits to the gallery", VisitChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);

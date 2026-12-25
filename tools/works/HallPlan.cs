@@ -32,10 +32,15 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Pieces">How many pieces of the collection it shows.</param>
     /// <param name="Shelf">How far the supports along the walls come into the room.</param>
     /// <param name="Centre">Radius of what stands in the middle, with <paramref name="CentrePieces"/> of its own.</param>
+    /// <param name="Stops">Start of the names of the places where a guest stops there (<c>gallery.json</c>), when it is not its key.</param>
     public sealed record Room(string Key, string Label, float[][] Outline, float Height, float Floor = 0, string Patch = null, string Parent = null, string SecondWay = null, bool New = false, float[][] Bays = null, float? Wall = null,
-        int Pieces = 0, IReadOnlyList<Support> Supports = null, float Shelf = 0, float Centre = 0, int CentrePieces = 0, Levels Levels = null, IReadOnlyList<Flight> Flights = null)
+        int Pieces = 0, IReadOnlyList<Support> Supports = null, float Shelf = 0, float Centre = 0, int CentrePieces = 0, Levels Levels = null, IReadOnlyList<Flight> Flights = null, string Stops = null)
     {
         public Outline Inside => new(Outline);
+
+        /// <summary>Whether a guest who stops there is in this room.</summary>
+        /// <param name="stop">Its name: the room, a colon, then what one looks at.</param>
+        public bool Holds(string stop) => stop.StartsWith((Stops ?? Key) + ":", StringComparison.Ordinal);
 
         /// <summary>The panels of a side: middle of each on the inner face, and its scale.</summary>
         public IEnumerable<(float X, float Y, float Width, float Scale)> Panels(int side)
@@ -79,7 +84,14 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Depth">Between the inner faces.</param>
     /// <param name="Pieces">The arches of <c>gallery.json</c> that make it. What a new doorway needs is not written yet.</param>
     /// <param name="Wall">The panel of <c>gallery.json</c> that a new doorway goes through. It becomes the one that closes it, and keeps its FormID.</param>
-    public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null, string Wall = null);
+    /// <param name="Walls">What the wall that closes it looks like, by the room that one sees it from.</param>
+    public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null, string Wall = null,
+        IReadOnlyDictionary<string, Look> Walls = null);
+
+    /// <summary>How the wall that closes a doorway looks from a room: as another one of that room.</summary>
+    /// <param name="Like">A panel of the walls of the room, in <c>gallery.json</c>.</param>
+    /// <param name="With">What hangs on that panel and is hung on this one too. The key of a piece also stands for those that start with it and a colon.</param>
+    public sealed record Look(string Like, string[] With = null);
 
     public static HallPlan Read() => Layout.Read<HallPlan>("hallrooms");
 
@@ -87,6 +99,15 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
 
     /// <summary>The patches that have a room.</summary>
     public IReadOnlyList<string> Patches => Rooms.Select(r => r.Patch).Where(p => p != null).Distinct().ToList();
+
+    /// <summary>The rooms that may close, in the order that the script counts them in: their place gives their FormID, and one that is not built yet has its number.</summary>
+    public IReadOnlyList<Room> Closable => Rooms.Where(r => !AlwaysShown.Contains(r.Key)).ToList();
+
+    /// <summary>The doorways that may close, in their order for the script. Those of the rooms that are built come first (<see cref="HallPlanChecks"/>).</summary>
+    public IReadOnlyList<Doorway> ClosingDoorways => Doorways.Where(d => !d.Rooms.All(AlwaysShown.Contains)).ToList();
+
+    /// <summary>Not built yet: one of its rooms is not.</summary>
+    public bool IsNew(Doorway doorway) => doorway.Rooms.Any(r => this[r].New);
 
     /// <summary>What never closes: the rooms that one comes into, and those on the way to the court.</summary>
     public static readonly IReadOnlySet<string> AlwaysShown = new HashSet<string> { "exhibition", "passage", "court" };

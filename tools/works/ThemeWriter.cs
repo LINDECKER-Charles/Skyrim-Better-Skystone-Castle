@@ -48,7 +48,9 @@ sealed class ThemeWriter
     /// <param name="controller">FormID of the controller, which its script looks up by number (<see cref="Themes.ControllerId"/>).</param>
     /// <param name="delivered">What older saves may hold as hidden: <see cref="Delivered"/> by default, tests give their own.</param>
     /// <param name="levels">Writes the levels of detail, on what the themes and the older saves leave free. None by default.</param>
-    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller, IReadOnlyList<Delivered.Group> delivered = null, DetailWriter levels = null)
+    /// <param name="rooms">Writes the rooms of the hall that may close, on everything the rest has decided, from the markers of the controller and those that start on. None by default.</param>
+    public void Write(IReadOnlyList<Themes.Theme> files, FormKey controller, IReadOnlyList<Delivered.Group> delivered = null, DetailWriter levels = null,
+        Func<IReadOnlySet<FormKey>, IReadOnlySet<FormKey>, HallRoomsWriter.Written> rooms = null)
     {
         delivered ??= Delivered.Read();
         var plans = planner.Plan(files, delivered);
@@ -58,7 +60,7 @@ sealed class ThemeWriter
         airs.Write(themes.SelectMany(t => t.Plan.Elements.Zip(t.Elements).SelectMany(e => e.First.Airs.Select(a => new AirWriter.Air(a.Cell, t.Plan.Theme.Key, e.Second, a.Fog, a.Light)))),
             decor.Fixed("atmosphere", AirWriter.QuestId));
         var carried = themes.SelectMany(t => t.Carried).ToHashSet();
-        WriteController(controller, levels?.Write(decor.Layers.Where(l => carried.Contains(l.Value))) ?? new([], []));
+        WriteController(controller, levels?.Write(decor.Layers.Where(l => carried.Contains(l.Value))) ?? new([], []), rooms);
         showroom.WriteSelector(files.Select(t => t.Title).ToList(), planner.Elements);
         Summarize();
     }
@@ -162,8 +164,8 @@ sealed class ThemeWriter
     }
 
     /// <summary>The controller and its lists: every marker it decides, the fixtures among them, the layers that nothing carries, and the
-    /// markers that the plugin starts on. Those of the levels of detail come last.</summary>
-    void WriteController(FormKey key, DetailWriter.Written levels)
+    /// markers that the plugin starts on. Those of the levels of detail come after them, then the pairs of the rooms of the hall.</summary>
+    void WriteController(FormKey key, DetailWriter.Written levels, Func<IReadOnlySet<FormKey>, IReadOnlySet<FormKey>, HallRoomsWriter.Written> rooms)
     {
         var sets = themes.Select(t => t.Showroom).ToList();
         var fixtures = decor.Fixtures.OrderBy(f => f.Key.Name, StringComparer.Ordinal).Select(f => f.Value).ToList();
@@ -173,6 +175,11 @@ sealed class ThemeWriter
         var markers = sets.Concat(fixtures).Concat(themes.SelectMany(t => t.Markers)).Concat(shown).Concat(levels.Until).Concat(levels.Sets).ToList();
         var idle = layers.Where(l => l.Key.IsOriginal && !carried.Contains(l.Value)).Select(l => l.Value).ToList();
         var startsOn = sets.Take(1).Concat(fixtures).Concat(levels.Until).ToList();
+        if (rooms?.Invoke(markers.ToHashSet(), startsOn.ToHashSet()) is { } pairs)
+        {
+            markers.AddRange(pairs.Markers);
+            startsOn.AddRange(pairs.StartsOn);
+        }
 
         var theme = plugin.Global("glob:DecorTheme", "BSC_DecorTheme", 1);
         var controller = plugin.PlaceHidden(showroom.Cell, showroom.Origin, key, "BSC_DecorThemesRef");

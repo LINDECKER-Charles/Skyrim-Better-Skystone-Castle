@@ -19,6 +19,8 @@ using Mutagen.Bethesda.Skyrim;
 //     What each bay of the Deep Armory holds and what has no place, without a replay. The list of references to draw shows every second piece as its cast.
 //   plan <folder>
 //     Draws the rooms of the Collection Hall there, with every collection patch, with a single one and with none (layouts/hallrooms.json).
+//   rooms [<patch>...]
+//     Called by tools/scenery.ps1: the rooms of the hall that may close and that show with these patches, by commas, as a state of the scenery names them.
 //   detail <plugin>
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
@@ -31,6 +33,15 @@ try
     if (args[0] == "plan")
     {
         HallPlanDrawing.Write(HallPlan.Read(), args[1]);
+        return 0;
+    }
+    if (args[0] == "rooms")
+    {
+        var plan = HallPlan.Read();
+        if (args[1..].FirstOrDefault(p => !plan.Patches.Contains(p) && p != "Skyshards") is { } unknown) throw new InvalidOperationException($"no room of the hall is for the patch {unknown}");
+        var shown = plan.Shown(args[1..].ToHashSet());
+        var open = plan.Closable.Where(r => !r.New && shown.Contains(r.Key)).Select(r => r.Key).ToList();
+        Console.WriteLine(open.Count == 0 ? "none" : string.Join(',', open));
         return 0;
     }
     if (args[0] == "detail")

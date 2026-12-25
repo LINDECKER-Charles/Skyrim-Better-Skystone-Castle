@@ -94,9 +94,9 @@ static class DetailChecks
         {
             var placed = cell.SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>().Where(p => p.Placement != null).ToList();
             var triggers = placed.Where(p => p.VirtualMachineAdapter != null && invisible != null && ModelOf(themes, p.Base.FormKey) == invisible).ToList();
-            foreach (var piece in placed.Where(p => p.EnableParent is { } parent && levels.Until.Contains(parent.Reference.FormKey) && !IsOpposite(p)))
+            foreach (var piece in placed.Where(p => themes.Plugins.ParentOf(p) is { } parent && levels.Until.Contains(parent) && !IsOpposite(p)))
                 if (triggers.FirstOrDefault(t => (t.Placement.Position - piece.Placement.Position).Magnitude <= Reach) is { } trigger)
-                    themes.Report.Problem($"{piece} follows {themes.Name(piece.EnableParent.Reference.FormKey)}, but the player points at it: {trigger} stands over it and stays");
+                    themes.Report.Problem($"{piece} follows {themes.Name(themes.Plugins.ParentOf(piece).Value)}, but the player points at it: {trigger} stands over it and stays");
         }
     }
 
@@ -105,7 +105,7 @@ static class DetailChecks
     static bool IsOpposite(IPlacedObjectGetter piece) => piece.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
 
     static IEnumerable<IPlacedObjectGetter> Patched(ThemeContext themes, FormKey marker) =>
-        themes.Plugins.Ours.Where(m => m != themes.Plugins.Main).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(p => p.EnableParent?.Reference.FormKey == marker);
+        themes.Plugins.Ours.Where(m => m != themes.Plugins.Main).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(p => themes.Plugins.ParentOf(p) == marker);
 
     static void CheckScenery(ThemeContext themes, IPlacedObjectGetter piece, ISkyrimMajorRecordGetter model, string marker)
     {
@@ -117,7 +117,7 @@ static class DetailChecks
     static void CheckDelivered(ThemeContext themes, ThemeStates.Detail levels)
     {
         foreach (var (key, level) in themes.Rules.DeliveredDetail)
-            if (themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(key, out var placed) && (placed.EnableParent?.Reference.FormKey != levels.Until[level - 1] || IsOpposite(placed)))
+            if (themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(key, out var placed) && (themes.Plugins.ParentOf(placed) != levels.Until[level - 1] || IsOpposite(placed)))
                 themes.Report.Problem($"{placed} no longer follows {themes.Name(levels.Until[level - 1])}: a save made at level {level} never shows it again");
     }
 
@@ -143,8 +143,9 @@ static class DetailChecks
         var seen = new HashSet<FormKey>();
         foreach (var copy in parents.Keys.SelectMany(m => themes.Plugins.Followers[m]))
         {
-            var (layer, set) = parents[copy.EnableParent.Reference.FormKey];
-            string marker = themes.Name(copy.EnableParent.Reference.FormKey);
+            var parent = themes.Plugins.ParentOf(copy).Value;
+            var (layer, set) = parents[parent];
+            string marker = themes.Name(parent);
             if (!themes.Plugins.Keys.Names.TryGetValue(copy.FormKey.ID, out string key) || Detail.CopyOf(key) is not { } what)
             {
                 report.Problem($"{copy} follows {marker} without the key of a copy: nothing tells what it stands for");
@@ -152,7 +153,7 @@ static class DetailChecks
             }
             if (what.Set != set) report.Problem($"{copy} is a copy of the set {what.Set} and follows {marker}");
             if (!seen.Add(what.Original)) report.Problem($"{what.Original} is copied twice for the levels of detail");
-            if (!themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(what.Original, out var original) || original.EnableParent?.Reference.FormKey != levels.Layers[layer])
+            if (!themes.Plugins.Links.TryResolve<IPlacedObjectGetter>(what.Original, out var original) || themes.Plugins.ParentOf(original) != levels.Layers[layer])
             {
                 report.Problem($"{copy} stands for {what.Original}, which is no piece of {themes.Name(levels.Layers[layer])}");
                 continue;
