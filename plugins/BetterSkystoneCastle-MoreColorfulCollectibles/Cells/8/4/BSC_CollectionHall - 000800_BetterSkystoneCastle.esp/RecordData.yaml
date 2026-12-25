@@ -1487,7 +1487,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 8683.15, 8272
+    Position: 26476.816, 8683.15, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0009F7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1496,7 +1496,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 8683.15, 8232
+    Position: 26476.816, 8683.15, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009F8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1523,7 +1523,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 8595.85, 8232
+    Position: 26476.816, 8595.85, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0009FB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1541,7 +1541,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25702.243, 8490.834, 8272
+    Position: 25702.242, 8490.834, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1551,7 +1551,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25702.243, 8490.834, 8232
+    Position: 25702.242, 8490.834, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1561,7 +1561,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25798.884, 8588.04, 8272
+    Position: 25798.885, 8588.04, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0009FF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1571,7 +1571,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25798.884, 8588.04, 8232
+    Position: 25798.885, 8588.04, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A00:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1621,7 +1621,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25701.961, 7892.883, 8272
+    Position: 25701.96, 7892.883, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A05:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1631,7 +1631,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25701.961, 7892.883, 8232
+    Position: 25701.96, 7892.883, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A06:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1681,7 +1681,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 7700.45, 8272
+    Position: 26476.816, 7700.45, 8272
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1691,7 +1691,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 7700.45, 8232
+    Position: 26476.816, 7700.45, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -1711,7 +1711,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26476.817, 7787.75, 8232
+    Position: 26476.816, 7787.75, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A0E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -2007,7 +2007,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25777.671, 10231.253, 8272
+    Position: 25777.672, 10231.253, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -2017,7 +2017,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25777.671, 10231.253, 8232
+    Position: 25777.672, 10231.253, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 000A2E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -2087,7 +2087,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 25839.683, 9458.76, 8232
+    Position: 25839.684, 9458.76, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 000A35:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -2127,7 +2127,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26418.329, 9396.747, 8272
+    Position: 26418.328, 9396.747, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A39:BetterSkystoneCastle-MoreColorfulCollectibles.esp
@@ -2137,7 +2137,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 26418.329, 9396.747, 8232
+    Position: 26418.328, 9396.747, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000A3A:BetterSkystoneCastle-MoreColorfulCollectibles.esp

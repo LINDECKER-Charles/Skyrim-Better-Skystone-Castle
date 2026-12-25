@@ -1,0 +1,17 @@
+FormKey: 024EA1:BetterSkystoneCastle.esp
+VersionControl: 2582785
+EditorID: BSC_ClosingLid
+FormVersion: 40
+Version2: 7
+Type: Standard
+Category: 0172A1:Skyrim.esm
+SoundFiles:
+- Sound\FX\DRSc\Crate\Close\DRSc_Crate_Close_01.wav
+- Sound\FX\DRSc\Crate\Close\DRSc_Crate_Close_02.wav
+OutputModel: 0D78B4:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+PercentFrequencyVariance: 3
+Priority: 128
+Variance: 3
+StaticAttenuation: 12

@@ -4795,81 +4795,126 @@ Persistent:
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A57:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E93:BetterSkystoneCastle.esp
   Placement:
-    Position: 7488.7, 5917, -360
+    Position: 7458, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A5A:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A59:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E94:BetterSkystoneCastle.esp
   Placement:
-    Position: 7602, 5917, -360
+    Position: 7565, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A5C:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A5B:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E91:BetterSkystoneCastle.esp
   Placement:
-    Position: 7262, 5917, -360
+    Position: 7291, 5937, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A5E:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A5D:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E92:BetterSkystoneCastle.esp
   Placement:
-    Position: 7375.3, 5917, -360
+    Position: 7363, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A60:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A5F:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E98:BetterSkystoneCastle.esp
   Placement:
-    Position: 7952, 6658.3, -360
+    Position: 7952, 6685, -360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 021A62:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A61:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E99:BetterSkystoneCastle.esp
   Placement:
-    Position: 7952, 6765, -360
+    Position: 7952, 6785, -360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 021A64:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A63:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E96:BetterSkystoneCastle.esp
   Placement:
-    Position: 9008.7, 5917, -360
+    Position: 8497, 5979, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A66:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A65:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E97:BetterSkystoneCastle.esp
   Placement:
-    Position: 9122, 5917, -360
+    Position: 9056, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A68:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
   - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 021A67:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E95:BetterSkystoneCastle.esp
   Placement:
-    Position: 8782, 5917, -360
+    Position: 8634, 5979, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 021A6A:BetterSkystoneCastle.esp
@@ -10909,7 +10954,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7262, 5917, -360
+    Position: 7291, 5937, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022361:BetterSkystoneCastle.esp
@@ -10918,7 +10963,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7375.3, 5917, -360
+    Position: 7363, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022362:BetterSkystoneCastle.esp
@@ -10927,7 +10972,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7488.7, 5917, -360
+    Position: 7458, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022363:BetterSkystoneCastle.esp
@@ -10936,7 +10981,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7602, 5917, -360
+    Position: 7565, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022364:BetterSkystoneCastle.esp
@@ -10945,7 +10990,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 8782, 5917, -360
+    Position: 8634, 5979, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022365:BetterSkystoneCastle.esp
@@ -10963,7 +11008,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 9008.7, 5917, -360
+    Position: 8497, 5979, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022367:BetterSkystoneCastle.esp
@@ -10972,7 +11017,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 9122, 5917, -360
+    Position: 9056, 5917, -360
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022368:BetterSkystoneCastle.esp
@@ -10999,7 +11044,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7952, 6658.3, -360
+    Position: 7952, 6685, -360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 02236B:BetterSkystoneCastle.esp
@@ -11008,7 +11053,7 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 7952, 6765, -360
+    Position: 7952, 6785, -360
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 02236C:BetterSkystoneCastle.esp
@@ -13495,10 +13540,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 022633:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E9A:BetterSkystoneCastle.esp
   Placement:
-    Position: 7629.2056, 6627.116, -294.76913
-    Rotation: 0, 0, -1.5707963
+    Position: 7626.501, 6627.116, -295.35236
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 022639:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536873984
@@ -13506,10 +13556,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 022637:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E9B:BetterSkystoneCastle.esp
   Placement:
-    Position: 7736, 6629, -286.48633
-    Rotation: 0, 0, 1.5707964
+    Position: 7740.3374, 6629, -288.35666
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 02263D:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536873984
@@ -13528,11 +13583,16 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 02263F:BetterSkystoneCastle.esp
-  Scale: 1.5
+  Scale: 0.93
+  LinkedReferences:
+  - Reference: 024E9C:BetterSkystoneCastle.esp
   Placement:
-    Position: 7583.1016, 6921.8403, -297.31754
-    Rotation: 0, 0, -1.5707963
+    Position: 7579.0737, 6921.9014, -298.41687
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 022645:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536873984
@@ -13540,10 +13600,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 022643:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E9D:BetterSkystoneCastle.esp
   Placement:
-    Position: 7578.051, 6848, -297.62756
-    Rotation: 0, 0, -1.5707963
+    Position: 7576.067, 6848, -299.23553
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 022649:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536873984
@@ -13782,10 +13847,16 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 02269B:BetterSkystoneCastle.esp
+  Scale: 0.9
+  LinkedReferences:
+  - Reference: 024E9E:BetterSkystoneCastle.esp
   Placement:
-    Position: 7032, 7141, -305.41727
-    Rotation: 0, 0, 1.5707964
+    Position: 7044.174, 7141, -260.09882
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0226A1:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536873984
@@ -16039,9 +16110,14 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 02293F:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 024E9F:BetterSkystoneCastle.esp
   Placement:
-    Position: 8283.8955, 8823.904, -366.33972
+    Position: 8277.8955, 8831.904, -366.33972
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022946:BetterSkystoneCastle.esp
@@ -16588,6 +16664,141 @@ Persistent:
     Position: 8519.816, 8634, -383.918
     Rotation: 2.4057368E-08, 0.503126, 1.5707964
 - MutagenObjectType: PlacedObject
+  FormKey: 024E91:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7291, 5937, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E92:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7363, 5917, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E93:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7458, 5917, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E94:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7565, 5917, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E95:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 8634, 5979, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E96:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 8497, 5979, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E97:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 9056, 5917, -360
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 024E98:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7952, 6685, -360
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024E99:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7952, 6785, -360
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9A:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7626.501, 6627.116, -295.35236
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9B:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7740.3374, 6629, -288.35666
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7579.0737, 6921.9014, -298.41687
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9D:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7576.067, 6848, -299.23553
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9E:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7044.174, 7141, -260.09882
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 024E9F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 8277.8955, 8831.904, -366.33972
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
   FormKey: 0F0028:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_DeepArmoryMove
@@ -16639,9 +16850,6 @@ Persistent:
     Scripts:
     - Name: BSC_SortShow
       Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Chime
-        Object: 1098A6:Skyrim.esm
       - MutagenObjectType: ScriptObjectProperty
         Name: Gleam
         Object: 10CDC9:Skyrim.esm
@@ -17362,7 +17570,7 @@ Temporary:
   FormKey: 0221F5:BetterSkystoneCastle.esp
   Base: 01F249:Skyrim.esm
   Placement:
-    Position: 7228, 6325, -360
+    Position: 7262, 6300.5, -360
 - MutagenObjectType: PlacedObject
   FormKey: 0221F6:BetterSkystoneCastle.esp
   Base: 84FB0D:SkystoneCastle.esp
@@ -17413,7 +17621,7 @@ Temporary:
   FormKey: 0221FD:BetterSkystoneCastle.esp
   Base: 01F249:Skyrim.esm
   Placement:
-    Position: 9156, 6325, -360
+    Position: 9122, 6300.5, -360
 - MutagenObjectType: PlacedObject
   FormKey: 0221FE:BetterSkystoneCastle.esp
   Base: 08278D:Skyrim.esm
@@ -18421,9 +18629,9 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0222A3:BetterSkystoneCastle.esp
   Base: 052570:Skyrim.esm
-  Scale: 0.62
+  Scale: 1.1
   Placement:
-    Position: 7032, 7141, -369.3
+    Position: 7040, 7141, -374
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0222A4:BetterSkystoneCastle.esp
@@ -19016,7 +19224,7 @@ Temporary:
   Base: 02DDDF:Skyrim.esm
   Scale: 0.8
   Placement:
-    Position: 8100, 8823, -429.7
+    Position: 8106, 8831, -429.7
     Rotation: 0, 0, 0.34906584
 - MutagenObjectType: PlacedObject
   FormKey: 022303:BetterSkystoneCastle.esp
@@ -19029,7 +19237,7 @@ Temporary:
   Base: 02DDDF:Skyrim.esm
   Scale: 0.8
   Placement:
-    Position: 8284, 8823, -429.7
+    Position: 8278, 8831, -429.7
     Rotation: 0, 0, 5.934119
 - MutagenObjectType: PlacedObject
   FormKey: 022305:BetterSkystoneCastle.esp
@@ -21491,8 +21699,8 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7629.2056, 6627.116, -294.76913
-    Rotation: 0, 0, -1.5707963
+    Position: 7626.501, 6627.116, -295.35236
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 02263A:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536870912
@@ -21505,8 +21713,8 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7736, 6629, -286.48633
-    Rotation: 0, 0, 1.5707964
+    Position: 7740.3374, 6629, -288.35666
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 02263E:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536870912
@@ -21527,15 +21735,15 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 022640:BetterSkystoneCastle.esp
-  Scale: 1.5
+  Scale: 0.93
   EnableParent:
     Reference: 022641:BetterSkystoneCastle.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7583.1016, 6921.8403, -297.31754
-    Rotation: 0, 0, -1.5707963
+    Position: 7579.0737, 6921.9014, -298.41687
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 022646:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536870912
@@ -21548,8 +21756,8 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7578.051, 6848, -297.62756
-    Rotation: 0, 0, -1.5707963
+    Position: 7576.067, 6848, -299.23553
+    Rotation: 9.450736E-09, 0.21293016, -1.5707963
 - MutagenObjectType: PlacedObject
   FormKey: 02264A:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536870912
@@ -21850,14 +22058,15 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 02269C:BetterSkystoneCastle.esp
+  Scale: 0.9
   EnableParent:
     Reference: 02269D:BetterSkystoneCastle.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 7032, 7141, -305.41727
-    Rotation: 0, 0, 1.5707964
+    Position: 7044.174, 7141, -260.09882
+    Rotation: -2.5782503E-09, -0.21293016, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 0226A2:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 536870912
@@ -23843,7 +24052,7 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   Placement:
-    Position: 8283.8955, 8823.904, -366.33972
+    Position: 8277.8955, 8831.904, -366.33972
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 022947:BetterSkystoneCastle.esp

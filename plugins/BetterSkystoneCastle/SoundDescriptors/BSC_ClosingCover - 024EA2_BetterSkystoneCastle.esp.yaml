@@ -1,0 +1,15 @@
+FormKey: 024EA2:BetterSkystoneCastle.esp
+VersionControl: 2582785
+EditorID: BSC_ClosingCover
+FormVersion: 40
+Version2: 6
+Type: Standard
+Category: 0172A1:Skyrim.esm
+SoundFiles:
+- Sound\FX\ITM\Book\Close\ITM_Book_Close_01.wav
+- Sound\FX\ITM\Book\Close\ITM_Book_Close_02.wav
+OutputModel: 0D78B4:Skyrim.esm
+LoopAndRumble:
+  Unknown: 2
+PercentFrequencyVariance: 3
+Priority: 128
