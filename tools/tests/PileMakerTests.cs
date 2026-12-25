@@ -67,7 +67,7 @@ public class PileMakerTests
     {
         var ledger = stand.LedgerAt(Room.Origin);
         var furniture = stand.Display switch { Display.Dais => EndTable, Display.Table => Table, _ => Desk };
-        var pieces = new List<Piece> { Put(Floor, Room.Origin), Put(Ledger, ledger.Position, ledger.Rotation.Z, Stand.LedgerScale), Put(furniture, Room.Origin + stand.Furniture.Position, stand.Furniture.Rotation.Z) };
+        var pieces = new List<Piece> { Put(Floor, Room.Origin), Put(Ledger, ledger.Position, ledger.Rotation.Z, stand.LedgerScale), Put(furniture, Room.Origin + stand.Furniture.Position, stand.Furniture.Rotation.Z) };
         void Add(string model, float x, float y, float z, float scale = 1) => pieces.Add(Put(model, Room.Origin + stand.Position + Geometry.Rotated(new P3Float(x, y, z), stand.Rotation), stand.Rotation.Z, scale));
         float size = stand.IsOnWall ? 1 : .83f;
         if (stand.Display == Display.Dais) Add(Dais, 0, stand.Back - 187 * size, 10, size);

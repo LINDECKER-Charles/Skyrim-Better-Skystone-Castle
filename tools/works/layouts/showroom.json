@@ -110,13 +110,13 @@
     {"key": "room:bench2", "base": "831365:SkystoneCastle.esp", "at": [150.0, 1870.0, 0.2], "turn": [0, 0, 270]}
   ],
   "stands": [
-    {"key": "stand:01", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-512, 2202, 0], "turn": [0, 0, 0], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [-658.0, 2012.0, 75.6, 0], "box": [-684.0, 1976.0, 0, -340.0, 2271.0, 340], "isOnWall": true},
+    {"key": "stand:01", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-512, 2202, 0], "turn": [0, 0, 0], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [-658.0, 2012.0, 75.2, 0], "box": [-684.0, 1976.0, 0, -340.0, 2271.0, 340], "isOnWall": true},
     {"key": "stand:02", "display": "Desk", "base": "0D70ED:Skyrim.esm", "at": [512, 2202, 0], "turn": [0, 0, 0], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [512.0, 2176.0, 65.8, 0], "box": [338.0, 1980.0, 0, 686.0, 2271.0, 340], "isOnWall": true},
-    {"key": "stand:03", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 478, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 352.0, 75.6, 270], "box": [-450.0, 326.0, 0, -148.0, 630.0, 142]},
+    {"key": "stand:03", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 478, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 352.0, 75.2, 270], "box": [-450.0, 326.0, 0, -148.0, 630.0, 142]},
     {"key": "stand:04", "display": "Desk", "base": "0D70EC:Skyrim.esm", "at": [331, 1522, 0], "turn": [0, 0, 90], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [305.0, 1522.0, 65.8, 90], "box": [109.0, 1348.0, 0, 400.0, 1696.0, 132]},
     {"key": "stand:05", "display": "Desk", "base": "0D70EC:Skyrim.esm", "at": [331, 1174, 0], "turn": [0, 0, 90], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [305.0, 1174.0, 65.8, 90], "box": [109.0, 1000.0, 0, 400.0, 1348.0, 255], "rack": 254},
     {"key": "stand:06", "display": "Desk", "base": "0D70ED:Skyrim.esm", "at": [-1178, 2048, 0], "turn": [0, 0, 270], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [-1152.0, 2048.0, 65.8, 270], "box": [-1247.0, 1874.0, 0, -956.0, 2222.0, 340], "isOnWall": true},
-    {"key": "stand:07", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 826, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 700.0, 75.6, 270], "box": [-450.0, 674.0, 0, -148.0, 978.0, 142]},
+    {"key": "stand:07", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 826, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 700.0, 75.2, 270], "box": [-450.0, 674.0, 0, -148.0, 978.0, 142]},
     {"key": "stand:08", "display": "Desk", "base": "0D70EC:Skyrim.esm", "at": [469, 1174, 0], "turn": [0, 0, 270], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [495.0, 1174.0, 65.8, 270], "box": [400.0, 1000.0, 0, 691.0, 1348.0, 255], "rack": 254},
     {"key": "stand:09", "display": "Desk", "base": "0D70EC:Skyrim.esm", "at": [-519, 1174, 0], "turn": [0, 0, 90], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [-545.0, 1174.0, 65.8, 90], "box": [-741.0, 1000.0, 0, -450.0, 1348.0, 132]},
     {"key": "stand:10", "display": "Desk", "base": "0D70ED:Skyrim.esm", "at": [-1178, 1536, 0], "turn": [0, 0, 270], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [-1152.0, 1536.0, 65.8, 270], "box": [-1247.0, 1362.0, 0, -956.0, 1710.0, 340], "isOnWall": true},
@@ -130,24 +130,24 @@
     {"key": "stand:18", "display": "Table", "base": "06B28D:Skyrim.esm", "at": [331, 826, 0], "turn": [0, 0, 90], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [293.0, 872.0, 66.9, 90], "box": [109.0, 652.0, 0, 400.0, 1000.0, 132]},
     {"key": "stand:19", "display": "Table", "base": "06B28D:Skyrim.esm", "at": [469, 478, 0], "turn": [0, 0, 270], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [507.0, 432.0, 66.9, 270], "box": [400.0, 304.0, 0, 691.0, 652.0, 132]},
     {"key": "stand:20", "display": "Table", "base": "06B28D:Skyrim.esm", "at": [469, 826, 0], "turn": [0, 0, 270], "desk": [0, 0, 0.2, 0], "back": 69, "ledger": [507.0, 780.0, 66.9, 270], "box": [400.0, 652.0, 0, 691.0, 1000.0, 132]},
-    {"key": "stand:21", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 0, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 146.0, 75.6, 90], "box": [952.0, -172.0, 0, 1247.0, 172.0, 340], "isOnWall": true},
-    {"key": "stand:22", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 512, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 658.0, 75.6, 90], "box": [952.0, 340.0, 0, 1247.0, 684.0, 340], "isOnWall": true},
-    {"key": "stand:23", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 1024, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 1170.0, 75.6, 90], "box": [952.0, 852.0, 0, 1247.0, 1196.0, 340], "isOnWall": true},
-    {"key": "stand:24", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 1536, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 1682.0, 75.6, 90], "box": [952.0, 1364.0, 0, 1247.0, 1708.0, 340], "isOnWall": true},
-    {"key": "stand:25", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 2048, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 2194.0, 75.6, 90], "box": [952.0, 1876.0, 0, 1247.0, 2220.0, 340], "isOnWall": true},
-    {"key": "stand:26", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 1174, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 1048.0, 75.6, 270], "box": [-450.0, 1022.0, 0, -148.0, 1326.0, 142]},
-    {"key": "stand:27", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [512, -154, 0], "turn": [0, 0, 180], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [658.0, 36.0, 75.6, 180], "box": [340.0, -223.0, 0, 684.0, 72.0, 340], "isOnWall": true},
-    {"key": "stand:28", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [440, 1522, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [666.0, 1396.0, 75.6, 270], "box": [400.0, 1370.0, 0, 702.0, 1674.0, 142]},
-    {"key": "stand:29", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 1522, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 1396.0, 75.6, 270], "box": [-450.0, 1370.0, 0, -148.0, 1674.0, 142]},
-    {"key": "stand:30", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-490, 1522, 0], "turn": [0, 0, 90], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-716.0, 1648.0, 75.6, 90], "box": [-752.0, 1370.0, 0, -450.0, 1674.0, 142]}
+    {"key": "stand:21", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 0, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 146.0, 75.2, 90], "box": [952.0, -172.0, 0, 1247.0, 172.0, 340], "isOnWall": true},
+    {"key": "stand:22", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 512, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 658.0, 75.2, 90], "box": [952.0, 340.0, 0, 1247.0, 684.0, 340], "isOnWall": true},
+    {"key": "stand:23", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 1024, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 1170.0, 75.2, 90], "box": [952.0, 852.0, 0, 1247.0, 1196.0, 340], "isOnWall": true},
+    {"key": "stand:24", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 1536, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 1682.0, 75.2, 90], "box": [952.0, 1364.0, 0, 1247.0, 1708.0, 340], "isOnWall": true},
+    {"key": "stand:25", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [1178, 2048, 0], "turn": [0, 0, 90], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [988.0, 2194.0, 75.2, 90], "box": [952.0, 1876.0, 0, 1247.0, 2220.0, 340], "isOnWall": true},
+    {"key": "stand:26", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 1174, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 1048.0, 75.2, 270], "box": [-450.0, 1022.0, 0, -148.0, 1326.0, 142]},
+    {"key": "stand:27", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [512, -154, 0], "turn": [0, 0, 180], "desk": [-146, -190, 10, 0], "back": 69, "ledger": [658.0, 36.0, 75.2, 180], "box": [340.0, -223.0, 0, 684.0, 72.0, 340], "isOnWall": true},
+    {"key": "stand:28", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [440, 1522, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [666.0, 1396.0, 75.2, 270], "box": [400.0, 1370.0, 0, 702.0, 1674.0, 142]},
+    {"key": "stand:29", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-410, 1522, 0], "turn": [0, 0, 270], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-184.0, 1396.0, 75.2, 270], "box": [-450.0, 1370.0, 0, -148.0, 1674.0, 142]},
+    {"key": "stand:30", "display": "Dais", "base": "0D5ACF:Skyrim.esm", "at": [-490, 1522, 0], "turn": [0, 0, 90], "desk": [-126, -226, 10, 0], "back": 40, "ledger": [-716.0, 1648.0, 75.2, 90], "box": [-752.0, 1370.0, 0, -450.0, 1674.0, 142]}
   ],
   "signs": [
     {"key": "sign:hall", "title": "Great hall, walls and carpets", "at": [-330, 262, 0], "text": "On both sides of the hearth, the great pieces of the hall. Along the wall on your left, what hangs: draperies, trophies, paintings and banners. On this island, carpets, statues, gardens and towers. What shows as glass is still for sale: consult its ledger."},
     {"key": "sign:ornaments", "title": "Table and light", "at": [300, 250, 0], "text": "On this island, the table, the books, the cellar and the plants, then the lamps, the chandeliers and the fires."},
-    {"key": "sign:walls", "title": "Rooms, courtyard and towers", "first": 21, "at": [168, -170, 0], "turn": [0, 0, 90], "text": "On the platforms along the wall on your right: what fills whole rooms, from the great hall by the door to the deepest vaults by the hearth. The courtyard and the towers are on the island on your left."}
+    {"key": "sign:walls", "title": "Rooms, courtyard and towers", "first": 21, "at": [140, -144, 0], "turn": [0, 0, 90], "text": "On the platforms along the wall on your right: what fills whole rooms, from the great hall by the door to the deepest vaults by the hearth. The courtyard and the towers are on the island on your left."}
   ],
-  "selector": {"key": "selector", "base": "0F4B4B:Skyrim.esm", "at": [-168, -170, 0], "turn": [0, 0, 270]},
-  "book": {"key": "selector:book", "base": "2904FA:SkystoneCastle.esp", "at": [-166, -170, 101.3], "turn": [0, 330, 270]},
+  "selector": {"key": "selector", "base": "0F4B4B:Skyrim.esm", "at": [-140, -144, 0], "turn": [0, 0, 270]},
+  "book": {"key": "selector:book", "base": "2904FA:SkystoneCastle.esp", "at": [-138, -144, 101.3], "turn": [0, 330, 270]},
   "dressing": [
     [-1250, -250, 400, 1250, 2300, 600]
   ],
