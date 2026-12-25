@@ -140,6 +140,10 @@ A room that closes counts one more in `Closed`, and a sweep that went to its end
 
 A sweep that the player interrupts starts again at the next visit. Not verified: that `GetNumRefs` lists what lies in a closed room as soon as `OnCellAttach`; the last visit waits for it already.
 
+**What is inside a container is not swept.** The sweep collects what lies about and whoever stands there. It opens no chest and empties no stand: before a patch goes, the player has to empty the chest of its collection.
+So nothing else that he can fill may stand in a room or a passage that closes, neither a container, nor a mannequin, nor a rack: only the chest of a collection, in a room of its own patch (`HallRoomsChecks`, whatever the plugin that places it).
+The script may die at any of its calls: a test cuts it at each one and counts everything again.
+
 **Chests.** The main plugin has no container in a room that can close. The chest of a collection belongs to its patch. When the patch goes, the game takes the chest and what it holds out of the save before any script runs:
 nothing can be saved then, today as in 0.4.0, and [the page of the patches](collections.md) says to take everything back first. The same goes for the pieces of a mod that is gone.
 
