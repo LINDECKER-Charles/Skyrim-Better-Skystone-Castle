@@ -153,6 +153,26 @@ public class UniqueWriterTests
     }
 
     [Fact]
+    public void A_register_that_does_not_lie_on_its_desk()
+    {
+        var register = Placed("BSC_Unique_men_Register");
+        register.Placement.Rotation = new(0, 0, register.Placement.Rotation.Z);
+        Finds("does not lie on the desk of");
+    }
+
+    /// <summary>Only what a place of an earlier version held needs a marker.</summary>
+    [Theory]
+    [InlineData("Rock", true), InlineData("Blade", false)]
+    public void A_piece_whose_place_moved_brings_an_older_save_along(string item, bool follows)
+    {
+        var piece = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.Base.FormKey == main.Activators.Single(a => a.EditorID == "BSC_Unique_" + item).FormKey);
+        Assert.Equal(follows, piece.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_Fixture") == true);
+        if (!follows) return;
+        var spot = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.FormKey == piece.LinkedReferences.Single().Reference.FormKey);
+        Assert.Equal((piece.Placement.Position, piece.Placement.Rotation), (spot.Placement.Position, spot.Placement.Rotation));
+    }
+
+    [Fact]
     public void An_item_that_the_general_register_does_not_know()
     {
         Assert.Equal([MiniUniques.Sword, MiniUniques.MagicSword, MiniUniques.Rock, MiniUniques.Duck], List("BSC_UniqueEveryRecord").Items.Select(i => i.FormKey));
@@ -234,7 +254,7 @@ static class MiniUniques
             new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true),
         ]).Checked();
         var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300],
-            Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "men", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "men", [0, 900, 80], [100, 40, 40])],
+            Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "men", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "men", [0, 900, 80], [100, 40, 40], Moved: true)],
             Desks: [new("men", new([400, 400, 0]), new([500, 400, 0]))], Register: Register);
         new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == Rock ? [MiniCastle.RockQuest] : null).Write(room);
     }

@@ -35,7 +35,8 @@ sealed class UniquePacker
         public float Deep => given.Size[1] + (given.Kind == Wall ? StandsOut : 0);
         public float High => given.Size[2];
         public float From => given.From;
-        public Matrix4x4 Turn { get; } = Piece.Rotation(0, 0, (given.Turn?[2] ?? 0) * Geometry.Degree);
+        public float Scale => given.Scale;
+        public Matrix4x4 Turn { get; } = Matrix4x4.CreateRotationX(given.Lean * Geometry.Degree) * Piece.Rotation(0, 0, (given.Turn?[2] ?? 0) * Geometry.Degree);
         public Vector3 InRoom(Vector3 at) => Vector3.Transform(at, Turn) + new Vector3(given.At[0], given.At[1], given.At[2]);
 
         /// <summary>Its fixed places. One, in its middle, when it is made for one thing.</summary>
@@ -131,8 +132,8 @@ sealed class UniquePacker
     static IEnumerable<Placed> PutAt(Bay bay, IReadOnlyList<Shown> pieces, Vector3 at)
     {
         var (low, high) = BoxOf(pieces);
-        var origin = at - new Vector3((low.X + high.X) / 2, (low.Y + high.Y) / 2, low.Z);
-        return pieces.Select(p => new Placed(p.Item, p.Model, bay.InRoom(origin), p.Turn * bay.Turn, p.Scale, bay.Key)).ToList();
+        var origin = at - new Vector3((low.X + high.X) / 2, (low.Y + high.Y) / 2, low.Z) * bay.Scale;
+        return pieces.Select(p => new Placed(p.Item, p.Model, bay.InRoom(origin), p.Turn * bay.Turn, p.Scale * bay.Scale, bay.Key)).ToList();
     }
 
     /// <summary>A place for one lot.</summary>

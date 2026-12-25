@@ -96,6 +96,23 @@ public class UniquePackerTests
         Assert.Single(result.Left);
     }
 
+    /// <summary>On the leaning top of a stand, a piece touches it with its whole underside, smaller when the bay says so.</summary>
+    [Theory]
+    [InlineData(1), InlineData(.5f)]
+    public void What_stands_on_a_leaning_top_leans_with_it(float scale)
+    {
+        var bay = new Bay("p", "pedestal", "men", [0, 0, 100], [40, 40, 40], Lean: 12, Scale: scale);
+        var placed = UniquePacker.Fill([bay], [new("skull", "men", 2, ["case"], null, [Shown("skull", "relic", 20, 20, 10)])]).Placed.Single();
+        Assert.Equal(scale, placed.Scale);
+        foreach (float y in new[] { -10f, 10 })
+        {
+            var foot = Vector3.Transform(new Vector3(0, y, 0) * placed.Scale, placed.Turn) + placed.At;
+            // The top comes down towards the visitor, who stands at -Y, from its back edge at y 0.
+            Assert.Equal(100 + foot.Y * MathF.Tan(12 * MathF.PI / 180), foot.Z, .01f);
+        }
+        Assert.True(placed.At.Y < 0 && placed.At.Z < 100);
+    }
+
     /// <summary>A ring never hangs on a wall, a shield never lies on a table.</summary>
     [Fact]
     public void A_thing_is_never_held_in_a_way_that_it_has_not()

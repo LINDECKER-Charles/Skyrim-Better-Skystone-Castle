@@ -29,6 +29,9 @@ sealed class UniqueWriter
 
     FormKey? stand;
 
+    /// Bays that changed place since an earlier version.
+    IReadOnlySet<string> moved;
+
     const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Stone = "BSC_CastStone", Clear = "BSC_CastClear", Register = "BSC_CollectionRegister";
 
     static readonly FormKey Heading = FormKey.Factory("000034:Skyrim.esm");
@@ -61,6 +64,7 @@ sealed class UniqueWriter
         var (bays, desks, glass) = (shaft.Bays, shaft.Desks, new P3Float(shaft.Glass[0], shaft.Glass[1], shaft.Glass[2]));
         var items = catalogue.Enabled ? catalogue.Items : [];
         var shown = Plan(bays, items);
+        moved = bays.Where(b => b.Moved).Select(b => b.Key).ToHashSet();
         if (shown.Left.Count > 0) throw new InvalidOperationException(Missing(shown.Left));
 
         Template(Plain, "BSC_UniquePlainRef", PlainId, origin + glass);
@@ -138,7 +142,7 @@ sealed class UniqueWriter
         var pieces = shown.OrderBy(p => Array.IndexOf(catalogue.Items, p.Item)).ToList();
         var entries = pieces.ToDictionary(p => p.Item.Key, p => EntryOf(p.Item));
         var hidden = new List<(FormKey Cast, string Shape)>();
-        var made = pieces.Select(p => Write(p, entries[p.Item.Key], vault.FormKey, hidden)).ToList();
+        var made = pieces.Select(p => Write(p, entries[p.Item.Key], vault.FormKey, hidden, moved.Contains(p.Bay))).ToList();
 
         var choices = pieces.Where(p => p.Item.Pair != null).GroupBy(p => p.Item.Pair)
             .Select(pair => plugin.FormList("UniqueChoice:" + pair.Key, $"BSC_UniqueChoice_{Clean(pair.Key)}", pair.GroupBy(p => p.Item.SideOf)
@@ -182,7 +186,8 @@ sealed class UniqueWriter
     FormKey EntryOf(Uniques.Item item) => item.Records.Length == 1 ? item.Forms.Single() : plugin.FormList("Unique:" + item.Key, "BSC_UniqueRecords_" + Clean(item.Key), item.Forms);
 
     /// <returns>The piece itself, hidden until the chest holds it.</returns>
-    FormKey Write(UniquePacker.Placed placed, FormKey entry, FormKey vault, List<(FormKey, string)> hidden)
+    /// <param name="moved">An earlier version had it elsewhere.</param>
+    FormKey Write(UniquePacker.Placed placed, FormKey entry, FormKey vault, List<(FormKey, string)> hidden, bool moved)
     {
         var item = placed.Item;
         string id = "BSC_Unique_" + Clean(item.Key);
@@ -205,6 +210,7 @@ sealed class UniqueWriter
         var turn = Poses.Angles(placed.Turn) is var a ? new P3Float(a.X, a.Y, a.Z) : default;
         var real = plugin.Place(cell, "unique:ref:" + item.Key, piece.FormKey, at, turn, placed.Scale, persistent: true, disabled: true);
         real.MajorRecordFlagsRaw |= HeldInPlace;
+        if (moved) plugin.Fix(cell, real, "unique:fixture:" + item.Key);
         var empty = plugin.Place(cell, "unique:spot:" + item.Key, cast.FormKey, at, turn, placed.Scale);
         empty.MajorRecordFlagsRaw |= HeldInPlace;
         empty.EnableParent = PluginBuilder.Follow(real.FormKey, opposite: true);

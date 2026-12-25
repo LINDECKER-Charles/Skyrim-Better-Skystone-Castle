@@ -52,7 +52,11 @@ sealed class DeepArmoryWriter
     /// <param name="From">Walls only: height above the floor where the usable area starts.</param>
     /// <param name="Holds">What is wanted there first: origins, families, sets or keys of the catalogue.</param>
     /// <param name="Spots">Fixed places, in the axes of the bay.</param>
-    public record Bay(string Key, string Kind, string Stratum, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null);
+    /// <param name="Lean">Degrees by which the surface comes down towards the visitor, about its back edge: the top of a lectern. What stands there leans with it.</param>
+    /// <param name="Scale">Of what stands there, beside its own: a stand smaller than what it shows.</param>
+    /// <param name="Moved">What stands there was elsewhere in an earlier version: a save needs a marker to follow (<see cref="PluginBuilder.Fix"/>).</param>
+    public record Bay(string Key, string Kind, string Stratum, float[] At, float[] Size, float[] Turn = null, float From = 0, string[] Holds = null, float[][] Spots = null,
+        float Lean = 0, float Scale = 1, bool Moved = false);
 
     /// <summary>Where the register of a stratum stands, on its <see cref="Lectern"/>, and the chest that goes with it.</summary>
     public record Desk(string Stratum, Spot Register, Spot Chest);
@@ -73,7 +77,8 @@ sealed class DeepArmoryWriter
     /// <param name="Kind">Name of its record. Chests of a kind share it, each with its own content.</param>
     /// <param name="Model">Built by tools/containers.</param>
     /// <param name="Bounds">Of the model: two opposite corners.</param>
-    public record Chest(string Key, string Kind, string Name, string Model, short[] Bounds, float[] At, float[] Turn = null, float Scale = 1)
+    /// <param name="Moved">It was elsewhere in an earlier version: a save needs a marker to follow (<see cref="PluginBuilder.Fix"/>).</param>
+    public record Chest(string Key, string Kind, string Name, string Model, short[] Bounds, float[] At, float[] Turn = null, float Scale = 1, bool Moved = false)
     {
         public ObjectBounds Box => PluginBuilder.Bounds(Bounds[0], Bounds[1], Bounds[2], Bounds[3], Bounds[4], Bounds[5]);
         public Layout.Piece Piece => new(Key, Model, At, Turn, Scale);
@@ -157,7 +162,12 @@ sealed class DeepArmoryWriter
         void Hold(Holders holders)
         {
             foreach (var shelf in holders.Storage) plugin.Place(cell, "deep", shelf, Origin, shelves[shelf.Base], persistent: true);
-            foreach (var chest in holders.Chests) plugin.Place(cell, "deep", chest.Piece, Origin, chests[chest.Kind], persistent: true);
+            foreach (var chest in holders.Chests)
+            {
+                var placed = plugin.Place(cell, "deep", chest.Piece, Origin, chests[chest.Kind], persistent: true);
+                // ArmoryMoveWriter moves each holder once, in a save that comes from the earlier room: this follows any later change.
+                if (chest.Moved) plugin.Fix(cell, placed, "deep:fixture:" + chest.Key);
+            }
             foreach (var rack in holders.Racks) rooms.PlaceRack(cell, "deep", rack, Origin);
             foreach (var plaque in holders.Plaques) displays.Plaque(plaque);
             foreach (var mannequin in holders.Mannequins) displays.Stand(mannequin, onBase: false);
