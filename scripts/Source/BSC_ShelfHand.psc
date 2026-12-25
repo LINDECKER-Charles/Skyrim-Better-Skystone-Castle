@@ -1,8 +1,8 @@
 ScriptName BSC_ShelfHand Extends ObjectReference
 {One of those who fill and empty the shelves of BSC_StudyShelves, a shelf at a time. The shelves are those of the game, whose script does the rest: it writes each book that comes in or goes out in
 one of its 18 slots, a moment later. Only what it has in the version of the game and in the one of the unofficial patch is used here.
-What stands on a shelf is a copy, made here as the script of the shelf makes it. A copy that goes while the shelf holds such a book takes that book with it, to nowhere: so filling never touches
-one that stands, and emptying waits until the shelf is empty.}
+What stands on a shelf is a copy, made here as the script of the shelf makes it. A copy that goes while the shelf holds such a book takes that book with it, to nowhere: so a book
+always leaves the shelf before its copy does. The triggers that see a copy go are never put to sleep here, as the script of the shelf does while the player has it open: waking them then would lose every book.}
 
 ; None of these relies on an initial value.
 Bool Property AtWork Auto Hidden
@@ -13,6 +13,11 @@ Int LastSteps
 Int Stalled       ; looks without a step
 Bool Again     ; its shelf was begun once already
 PlayerBookShelfContainerScript Shelf
+ObjectReference[] Stood ; the copies that stood on it when it was taken in hand
+Bool Touched   ; something on it changed that this hand did not do
+Bool Placed    ; it has been filled once since it was taken in hand
+Bool Lifted    ; a copy has just been taken off: the triggers hear of it a little later
+Form Extra     ; a book that stands there more often than it is there
 
 ; ---- Begin, go on, stop
 
@@ -40,7 +45,8 @@ Function Look()
 		Return
 	EndIf
 	Stalled = 0
-	If Again
+	If Again && Shelf
+		Shelf.GoToState("")
 		Shelf = None
 	EndIf
 	Again = !Again
@@ -74,7 +80,7 @@ Function SeeTo(BSC_StudyShelves akAll, Int aiRun)
 	Steps += 1
 	If !Shelf.AlreadyLoaded
 		Return ; the game has not told this shelf where its places are
-	ElseIf Job == akAll.Emptying && IsBare()
+	ElseIf Job == akAll.Emptying && !Again && IsBare()
 		Return
 	EndIf
 	Hold()
@@ -83,7 +89,7 @@ Function SeeTo(BSC_StudyShelves akAll, Int aiRun)
 	Else
 		If !IsWhole(False, Again)
 			Utility.Wait(0.3) ; its script may still be writing down what the player has just done
-			IsWhole(True, Again)
+			Mend(Again)
 		EndIf
 		Fill(akAll, aiRun)
 	EndIf
@@ -101,33 +107,47 @@ Function Hold()
 		Tries -= 1
 	EndWhile
 	Shelf.GoToState("PlacingBooks")
+	Stood = ReadShown()
+	Touched = Again
+	Placed = False
 EndFunction
 
 ; A player who opened the shelf meanwhile has blocked its books, and its script has found the shelf held: nobody else shows what he changed, nor gives him the books back.
 Function LetGo()
-	Bool Opened = IsBlocked()
-	If Opened
-		Utility.Wait(1.0) ; that script sets the triggers once more, a quarter of a second after he closes the shelf
-		IsWhole(True, True)
-	EndIf
 	PlaceBooks()
-	Shelf.GoToState("")
-	If Opened
+	Int Tries = 5
+	While Tries > 0 && IsBlocked() ; he may open it again while we look
+		Utility.Wait(1.0) ; that script sets the triggers once more, a quarter of a second after he closes the shelf
 		Shelf.UnBlockActivate()
-	EndIf
+		Mend(True)
+		PlaceBooks()
+		Steps += 1
+		Tries -= 1
+	EndWhile
+	Shelf.GoToState("")
 EndFunction
 
-; The first one that stands answers for the others.
+; Whether the player has opened the shelf since it is held: its script blocks every copy that stands there then. Those placed later are not blocked, so where he changed something every copy is asked;
+; elsewhere those that stood there before, then the first and the last of the others.
 Bool Function IsBlocked()
 	ObjectReference[] Shown = ReadShown()
+	ObjectReference First = None
+	ObjectReference Last = None
 	Int Slot = 0
 	While Slot < Shown.Length
-		If Shown[Slot]
-			Return Shown[Slot].IsActivationBlocked()
+		If Shown[Slot] && (Touched || Stood[Slot])
+			If Shown[Slot].IsActivationBlocked()
+				Return True
+			EndIf
+		ElseIf Shown[Slot]
+			Last = Shown[Slot]
+			If !First
+				First = Last
+			EndIf
 		EndIf
 		Slot += 1
 	EndWhile
-	Return False
+	Return (First && First.IsActivationBlocked()) || (Last && Last != First && Last.IsActivationBlocked())
 EndFunction
 
 ; ---- Fill
@@ -185,8 +205,7 @@ Bool Function PlaceBooks()
 	Int Slot = 0
 	While Slot < Books.Length
 		If Books[Slot] && !Shown[Slot] && Markers[Slot]
-			ObjectReference Placed = Markers[Slot].PlaceAtMe(Books[Slot])
-			Show(Slot, Placed)
+			Show(Slot, Markers[Slot].PlaceAtMe(Books[Slot]))
 			Steps += 1
 			Changed = True
 		ElseIf Shown[Slot] && !Books[Slot]
@@ -194,8 +213,12 @@ Bool Function PlaceBooks()
 		EndIf
 		Slot += 1
 	EndWhile
+	If Changed && Placed
+		Touched = True
+	EndIf
+	Placed = True
 	If Gone
-		IsWhole(True, False)
+		Mend(False)
 	EndIf
 	Return Changed || Gone
 EndFunction
@@ -220,7 +243,6 @@ EndFunction
 Function Clear(BSC_StudyShelves akAll)
 	Form[] Books = ReadBooks()
 	ObjectReference Chest = BSC_Library.Spare()
-	SetTriggers("IgnoreBooks")
 	Bool[] Goes = new Bool[18]
 	Int Going = 0
 	Int Staying = 0
@@ -252,18 +274,20 @@ Function Clear(BSC_StudyShelves akAll)
 	ObjectReference[] Shown = ReadShown()
 	Slot = 0
 	While Slot < Books.Length
-		If Goes[Slot] && Shown[Slot]
-			Show(Slot, None)
-			Shown[Slot].DisableNoWait()
-			Shown[Slot].Delete()
-			Steps += 1
+		If Goes[Slot] && Shown[Slot] && Shown[Slot] == Stood[Slot] ; he may have made the shelf his own meanwhile
+			; The player may just have put that book there again: the shelf itself is asked, for what its script has written down may be another one.
+			If Shelf.GetNumItems() == 0 || Shelf.GetItemCount(Shown[Slot].GetBaseObject()) == 0
+				Show(Slot, None)
+				Shown[Slot].DisableNoWait()
+				Shown[Slot].Delete()
+				Steps += 1
+			EndIf
 		EndIf
 		Slot += 1
 	EndWhile
-	IsWhole(True, False) ; what its script had no time to write off, and what the player has just put there
+	Mend(False) ; what its script had no time to write off, and what the player has just put there
 	Shelf.CurrentBookAmount = CountBooks()
 	akAll.Tell(Going)
-	SetTriggers("WaitForBooks")
 EndFunction
 
 ; What the shelf holds beyond its places: a shelf that has lost count takes too many.
@@ -302,6 +326,51 @@ EndFunction
 
 ; ---- What the shelf holds, what it has written down and what stands there
 
+Function Mend(Bool abClosely)
+	Touched = True
+	Int Tries = 4
+	IsWhole(True, abClosely)
+	While Extra && Tries > 0
+		Renew(Extra)
+		IsWhole(True, abClosely)
+		Tries -= 1
+	EndWhile
+	If Lifted ; the same book put in before then would go with the copy
+		Lifted = False
+		Utility.Wait(0.25)
+		Steps += 1
+	EndIf
+EndFunction
+
+; Takes every copy of a book off, while the spare books keep those of the shelf.
+Function Renew(Form akBook)
+	ObjectReference Chest = BSC_Library.Spare()
+	Int Held = Shelf.GetItemCount(akBook)
+	If Held > 0
+		Shelf.RemoveItem(akBook, Held, True, Chest)
+	EndIf
+	Utility.Wait(0.25) ; its script writes them off
+	Steps += 1
+	ObjectReference[] Shown = ReadShown()
+	Int Slot = 0
+	While Slot < Shown.Length
+		If Shown[Slot] && Shown[Slot].GetBaseObject() == akBook && Shelf.GetItemCount(akBook) == 0
+			Show(Slot, None)
+			Shown[Slot].DisableNoWait()
+			Shown[Slot].Delete()
+		EndIf
+		Slot += 1
+	EndWhile
+	Utility.Wait(0.25) ; the triggers hear of it
+	Steps += 1
+	If Held > 0
+		Int Before = CountBooks()
+		Shelf.CurrentBookAmount = Before
+		Chest.RemoveItem(akBook, Held, True, Shelf)
+		WaitFor(Before + Held)
+	EndIf
+EndFunction
+
 ; Whether the three agree. The script of the game loses count when the player takes a book that stands there twice, and a save may have cut a job. With abMend, what the shelf holds has the last word.
 ; abClosely looks at the copies that have their book too: it costs four questions each.
 Bool Function IsWhole(Bool abMend, Bool abClosely)
@@ -310,6 +379,7 @@ Bool Function IsWhole(Bool abMend, Bool abClosely)
 	Form[] Held = Shelf.GetContainerForms()
 	Int[] Left = new Int[128]
 	Bool Whole = True
+	Extra = None
 	Int Kind = Held.Length
 	If Kind > Left.Length
 		Kind = Left.Length
@@ -349,23 +419,38 @@ Bool Function IsWhole(Bool abMend, Bool abClosely)
 					Copied = Shown[Slot].GetBaseObject()
 				EndIf
 				Kind = -1
+				Int Bare = -1
 				If Copied && !Books[Slot]
 					Kind = Held.Find(Copied)
+					Bare = FindBare(Books, Shown, Copied)
 				EndIf
 				If Kind >= 0 && Kind < Left.Length && Left[Kind] > 0
 					Left[Kind] = Left[Kind] - 1
 					Books[Slot] = Held[Kind]
 					Write(Slot, Held[Kind])
-				ElseIf !Copied || Copied != Books[Slot]
+				ElseIf Bare >= 0
+					Books[Bare] = None
+					Write(Bare, None)
+					Books[Slot] = Copied
+					Write(Slot, Copied)
+				ElseIf !Copied
 					Show(Slot, None)
-					If Copied
-						Discard(Shown[Slot])
-					EndIf
+				ElseIf Copied != Books[Slot] && Shelf.GetItemCount(Copied) == 0 ; asked now: he may have put it back since
+					Lifted = True
+					Show(Slot, None)
+					Shown[Slot].DisableNoWait()
+					Shown[Slot].Delete()
+				ElseIf Copied != Books[Slot]
+					Extra = Copied
 				EndIf
 			EndIf
 		EndIf
 		Slot += 1
 	EndWhile
+
+	If Extra
+		Return False
+	EndIf
 
 	; What is there and is written nowhere.
 	Slot = 0
@@ -388,34 +473,22 @@ Bool Function IsWhole(Bool abMend, Bool abClosely)
 	Return Whole
 EndFunction
 
+; Where a book is written down and does not stand, -1 when there is none.
+Int Function FindBare(Form[] akBooks, ObjectReference[] akShown, Form akBook)
+	Int Slot = akBooks.Length
+	While Slot > 0
+		Slot -= 1
+		If akBooks[Slot] == akBook && !akShown[Slot]
+			Return Slot
+		EndIf
+	EndWhile
+	Return -1
+EndFunction
+
 ; Not in a bag, not on the floor, not taken off by a job that was cut.
 Bool Function StandsAt(Int aiSlot, ObjectReference akShown)
 	ObjectReference[] Markers = ReadMarkers()
 	Return Markers[aiSlot] && akShown.GetParentCell() && !akShown.IsDisabled() && akShown.GetDistance(Markers[aiSlot]) < 40.0
-EndFunction
-
-; Takes off a copy whose book is not there. The shelf may hold others of the same title: its trigger must not see this one go.
-Function Discard(ObjectReference akShown)
-	SetTriggers("IgnoreBooks")
-	akShown.DisableNoWait()
-	akShown.Delete()
-	Utility.Wait(0.25)
-	SetTriggers("WaitForBooks")
-EndFunction
-
-Function SetTriggers(String asState)
-	If Shelf.BookShelfTrigger01Ref
-		Shelf.BookShelfTrigger01Ref.GoToState(asState)
-	EndIf
-	If Shelf.BookShelfTrigger02Ref
-		Shelf.BookShelfTrigger02Ref.GoToState(asState)
-	EndIf
-	If Shelf.BookShelfTrigger03Ref
-		Shelf.BookShelfTrigger03Ref.GoToState(asState)
-	EndIf
-	If Shelf.BookShelfTrigger04Ref
-		Shelf.BookShelfTrigger04Ref.GoToState(asState)
-	EndIf
 EndFunction
 
 ; ---- The 18 slots of a shelf, which the game has as so many properties
