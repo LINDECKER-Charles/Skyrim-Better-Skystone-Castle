@@ -216,16 +216,42 @@ public class ArcanaeumWriterTests
         const float Top = 201.8f, HalfWidth = 41, HalfDepth = 14, Foot = 8, Under = 5;
         var map = ShardMapWriter.Map.Read();
         var bookcases = LibraryWriter.Room.Read().Pieces.Where(p => p.At[2] == 0 && (p.Base == Open || p.Base.EndsWith(Glazed, StringComparison.Ordinal))).ToList();
-        Assert.All(map.Known.Concat(map.Whole), sign => Assert.True(Holds(sign, -Foot) && Holds(sign, Foot), $"{sign.Key} hangs in the air"));
+        Assert.All(map.Known.Concat(map.Whole), sign => Assert.True(bookcases.Any(b => Holds(b, sign, -Foot) && Holds(b, sign, Foot)), $"{sign.Key} hangs in the air"));
 
-        // Each side of the foot on a bookcase: a crystal may stand across the joint of two.
-        bool Holds(Layout.Piece sign, float side) => bookcases.Any(b =>
+        // The whole foot on one bookcase.
+        static bool Holds(Layout.Piece b, Layout.Piece sign, float side)
         {
             var (sin, cos) = MathF.SinCos((b.Turn?[2] ?? 0) * MathF.PI / 180);
             var (x, y) = (sign.At[0] - b.At[0], sign.At[1] - b.At[1]);
             var (across, deep) = (x * cos - y * sin + side, x * sin + y * cos);
             return MathF.Abs(across) <= HalfWidth * b.Scale + 1 && MathF.Abs(deep) <= HalfDepth * b.Scale - Foot && MathF.Abs(sign.At[2] - Top * b.Scale) <= Under;
-        });
+        }
+    }
+
+    /// In 0.3.0, seven of them had their tip in the arch that comes down behind each banner. Measured on the models: an arch is 20 wide on each side of the banner, the tops of the
+    /// bookcases go from 1084 to 1118 out from the middle.
+    [Fact]
+    public void A_great_crystal_stands_clear_of_the_arches_and_of_the_edges_between_its_candles()
+    {
+        const float Arch = 20, Front = 1084, Back = 1118, Crystal = 19.3f, Ahead = 11.6f, Behind = 16, Candle = 15.5f, Margin = 2;
+        var map = ShardMapWriter.Map.Read();
+        foreach (var whole in map.Whole)
+        {
+            Assert.Equal(.55f, whole.Scale);
+            var (along, away) = Seen(whole);
+            Assert.True(MathF.Abs(along) >= Arch + Crystal + Margin, $"{whole.Key} is in the arch");
+            Assert.InRange(away, Front + Ahead + Margin, Back - Behind - Margin);
+            var candles = map.Known.Where(k => k.Key.Split(':')[0] == whole.Key).Select(k => Seen(k)).ToList();
+            Assert.Equal(new[] { -1, 1 }, candles.Select(c => MathF.Sign(c.Along - along)).Order());
+            Assert.All(candles, c => Assert.True(MathF.Abs(c.Along) >= Arch + Candle + Margin && MathF.Abs(c.Along - along) >= Crystal + Candle + Margin, $"{whole.Key}: a candlestick touches the arch or the crystal"));
+
+            // Along and out from the middle of the hall, for who looks at the bay from there: the crystal is turned to him.
+            (float Along, float Out) Seen(Layout.Piece piece)
+            {
+                var (sin, cos) = MathF.SinCos((whole.Turn[2] + 180) * MathF.PI / 180);
+                return (piece.At[0] * cos - piece.At[1] * sin, piece.At[0] * sin + piece.At[1] * cos);
+            }
+        }
     }
 
     // ---- A patch as its first version left it: two Skyshards of one hold, in a room of its own
