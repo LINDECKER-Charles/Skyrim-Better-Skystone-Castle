@@ -710,8 +710,8 @@
     {"key": "dressA:carpet:1:end", "base": "0E9D7D:Skyrim.esm", "at": [662.96, -2245.0, 0.25], "turn": [0, 0, 90], "scale": 0.72},
     {"key": "dressA:carpet:south", "base": "0E9D7E:Skyrim.esm", "at": [0.0, -2780.0, 0.3]},
     {"key": "dressA:carpet:north", "base": "0E9D7D:Skyrim.esm", "at": [0.0, -1500.0, 0.3]},
-    {"key": "dressA:pedestal", "base": "_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif", "at": [0.0, -2245.0, 33.48], "turn": [0, 0, 90], "scale": 0.72},
-    {"key": "dressA:skull", "base": "015BD5:HearthFires.esm", "at": [0.0, -2259.0, 36.42], "turn": [0, 0, 90], "scale": 0.7},
+    {"key": "dressA:pedestal", "base": "_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif", "at": [-748.0, -2245.0, 33.48], "turn": [0, 0, 90], "scale": 0.72},
+    {"key": "dressA:skull", "base": "015BD5:HearthFires.esm", "at": [-748.0, -2259.0, 36.42], "turn": [0, 0, 90], "scale": 0.7},
     {"key": "dressA:cases:rug0", "base": "0B7E3E:Skyrim.esm", "at": [-259.0, -1727.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
     {"key": "dressA:cases:rug1", "base": "0B7E3E:Skyrim.esm", "at": [259.0, -1727.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
     {"key": "dressA:cases:rug2", "base": "0B7E3E:Skyrim.esm", "at": [-259.0, -2763.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
@@ -1356,7 +1356,7 @@
     {"key": "southhall:chandelier", "base": "012DBF:Dawnguard.esm", "at": [0.0, -1132.0, 360.0], "scale": 0.8},
     {"key": "southhall:chandelier:light", "base": "03611F:Skyrim.esm", "at": [0.0, -1132.0, 274.0], "radius": 264},
     {"key": "banquet:hearth:light", "base": "0CD065:Skyrim.esm", "at": [390.0, 1601.0, 60.0], "radius": -6},
-    {"key": "dressA:honour:light", "base": "03611F:Skyrim.esm", "at": [-692.0, -2245.0, 135.0], "radius": -6},
+    {"key": "dressA:honour:light", "base": "03611F:Skyrim.esm", "at": [70.0, -2245.0, 135.0], "radius": -6},
     {"key": "dressA:hall:light", "base": "03611F:Skyrim.esm", "at": [0.0, -1132.0, 180.0], "radius": 44}
   ],
   "racks": [
@@ -1397,7 +1397,7 @@
   ],
   "mannequins": [
     {"key": "stand:11", "base": "089A85:Skyrim.esm", "at": [-762.0, -1727.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
-    {"key": "stand:10", "base": "089A85:Skyrim.esm", "at": [-762.0, -2245.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
+    {"key": "stand:10", "base": "089A85:Skyrim.esm", "at": [0.0, -2245.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
     {"key": "stand:9", "base": "089A85:Skyrim.esm", "at": [-762.0, -2763.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
     {"key": "stand:0", "base": "089A85:Skyrim.esm", "at": [-518.0, -1483.0, 0.0], "turn": [0, 0, 180.0], "scale": 1},
     {"key": "stand:2", "base": "089A85:Skyrim.esm", "at": [518.0, -1483.0, 0.0], "turn": [0, 0, 180.0], "scale": 1},
@@ -1406,8 +1406,13 @@
     {"key": "stand:6", "base": "089A85:Skyrim.esm", "at": [518.0, -3007.0, 0.0], "turn": [0, 0, 0.0], "scale": 1},
     {"key": "stand:8", "base": "089A85:Skyrim.esm", "at": [-518.0, -3007.0, 0.0], "turn": [0, 0, 0.0], "scale": 1}
   ],
+  "movedStands": ["stand:10"],
+  "walled": {
+    "exhibitionWest": ["exhibition:wall10", "exhibition:banner:10", "dressA:sconce-1:10", "dressA:sconce1:10", "dressA:brazier-1:10", "dressA:fire-1:10", "dressA:axe-1:10",
+      "dressA:brazier1:10", "dressA:fire1:10", "dressA:axe1:10", "dressA:head:10", "dressA:pedestal", "dressA:skull"]
+  },
   "strolls": [
-    {"key": "exhibition:suitWest", "at": [-547.0, -2245.0, 0], "turn": 270.0},
+    {"key": "exhibition:suitWest", "at": [215.0, -2245.0, 0], "turn": 270.0},
     {"key": "exhibition:suitNorth", "at": [-518.0, -1698.0, 0], "turn": 0.0},
     {"key": "exhibition:suitEast", "at": [547.0, -2763.0, 0], "turn": 90.0},
     {"key": "exhibition:suitSouth", "at": [-518.0, -2792.0, 0], "turn": 180.0},

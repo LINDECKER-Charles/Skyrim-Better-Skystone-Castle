@@ -148,6 +148,70 @@ public class DisplayTests
 
     // ---- Mannequins
 
+    /// <summary>The suit of honour moved: its script and BSC_Fixture both read the link without a keyword, and there is one.</summary>
+    [Fact]
+    public void A_mannequin_that_an_earlier_version_had_elsewhere()
+    {
+        displays.Stand(new("moved", "089A85:Skyrim.esm", [300, 60, 0], [0, 0, 90]), moved: true);
+        var body = castle.Hall.Persistent.OfType<PlacedNpc>().Last(p => p.Base.FormKey == DisplayWriter.Mannequin);
+        var spot = body.LinkedReferences.Single().Reference.FormKey;
+        Assert.Equal(castle.Keys.Find("test:spot:moved"), spot);
+        Assert.NotEqual(castle.Keys.Find("test:marker:moved"), spot);
+        Assert.Equal("BSC_Fixture", body.VirtualMachineAdapter.Scripts.Single().Name);
+        var box = Placed("0D750D").Last();
+        Assert.Equal((body.ActivateParents.Parents.Single().Reference.FormKey, castle.Keys.Find("test:boxspot:moved").Value), (box.FormKey, box.LinkedReferences.Single().Reference.FormKey));
+        Assert.Empty(Problems());
+        var report = new Report();
+        FixtureChecks.Run(castle.Set(), report);
+        Assert.Empty(report.Problems);
+
+        body.Placement.Position = new(0, 0, 0);
+        FixtureChecks.Run(castle.Set(), report);
+        Assert.Contains(report.Problems, p => p.Contains("but BSC_Fixture moves it to"));
+    }
+
+    /// <summary>A save where the suit stands at its old place, dressed: what loads with the cell goes to the new one, once, and nothing touches what it wears.</summary>
+    [Theory]
+    [InlineData("OnLoad")] // The mannequin, that has a model.
+    [InlineData("OnCellAttach")] // Its box, that has none.
+    public void A_dressed_mannequin_of_an_older_save(string comes)
+    {
+        var game = new Save();
+        game.Suit.Call(comes);
+        Assert.Equal((1, 0.0), (game.Moves, game.Away));
+        game.Suit.Call(comes);
+        Assert.Equal(1, game.Moves);
+    }
+
+    /// <summary>Only what the script may ask of the game: anything else, taking its things or making it vanish, fails the test.</summary>
+    sealed class Save : Papyrus.IHost
+    {
+        readonly object spot = new();
+        public Papyrus.Instance Suit { get; }
+        public double Away { get; private set; } = 762;
+        public int Moves { get; private set; }
+
+        public Save() => Suit = new(File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_Fixture.psc")), this);
+
+        public object Cast(object value, string type) => value;
+
+        public object Call(object target, string function, object[] arguments)
+        {
+            switch (function)
+            {
+                case "GetLinkedRef": return spot;
+                case "GetDistance": return Away;
+                case "GetAngleZ": return 0.0;
+                case "abs" or "Abs": return Math.Abs(Convert.ToDouble(arguments[0]));
+                case "MoveTo":
+                    Assert.Same(spot, arguments[0]);
+                    (Away, Moves) = (0, Moves + 1);
+                    return null;
+                default: throw new InvalidOperationException($"{function} is not for a mannequin that somebody dressed");
+            }
+        }
+    }
+
     [Fact]
     public void A_mannequin_that_starts_hidden()
     {

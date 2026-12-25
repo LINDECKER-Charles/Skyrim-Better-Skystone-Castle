@@ -47,10 +47,13 @@ static class Scripts
 
     public static VirtualMachineAdapter Attach(string script, params ScriptProperty[] properties)
     {
-        var adapter = new VirtualMachineAdapter { Version = 5, ObjectFormat = 2 };
+        var adapter = Empty();
         adapter.Scripts.Add(Entry(script, properties));
         return adapter;
     }
+
+    /// <summary>For scripts that come one by one.</summary>
+    public static VirtualMachineAdapter Empty() => new() { Version = 5, ObjectFormat = 2 };
 
     public static ScriptEntry Entry(string script, params ScriptProperty[] properties)
     {

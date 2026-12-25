@@ -14,15 +14,17 @@ static class FixtureChecks
 
     public static void Run(PluginSet plugins, Report report)
     {
-        var fixtures = plugins.Records.Values.OfType<IPlacedObjectGetter>()
+        // A mannequin is someone, all the rest are things.
+        var fixtures = plugins.Records.Values.OfType<IPlacedObjectGetter>().Select(r => (Piece: (IPlacedGetter)r, r.VirtualMachineAdapter, r.LinkedReferences, r.Placement))
+            .Concat(plugins.Records.Values.OfType<IPlacedNpcGetter>().Select(r => (Piece: (IPlacedGetter)r, r.VirtualMachineAdapter, r.LinkedReferences, r.Placement)))
             .Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Name == Fixture) == true).ToList();
-        foreach (var piece in fixtures)
+        foreach (var (piece, _, links, place) in fixtures)
         {
             // GetLinkedRef() without a keyword.
-            var link = piece.LinkedReferences.FirstOrDefault(l => l.KeywordOrReference.IsNull);
+            var link = links.FirstOrDefault(l => l.KeywordOrReference.IsNull);
             if (link == null || !plugins.Links.TryResolve<IPlacedObjectGetter>(link.Reference.FormKey, out var spot))
                 report.Problem($"{piece}: {Fixture} without a linked reference to bring it back to");
-            else if (spot.Placement is not { } at || piece.Placement is not { } placed)
+            else if (spot.Placement is not { } at || place is not { } placed)
                 report.Problem($"{piece}: {Fixture} links to {spot}, which has no placement");
             else if ((at.Position - placed.Position).Magnitude > Near || Math.Abs(Angle(at.Rotation.Z - placed.Rotation.Z)) > Turned)
                 report.Problem($"{piece}: stands at {placed.Position} turned {placed.Rotation.Z:0.###}, but {Fixture} moves it to {spot} at {at.Position} turned {at.Rotation.Z:0.###}");
