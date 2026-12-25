@@ -59,6 +59,7 @@ static class WorksWriter
             Layout.Read<Layout.Room[]>("rooms"), dressed: gallery.Light());
         decor.Write();
         gallery.Write(rooms);
+        new HallWingWriter(plugin, hall, GalleryWriter.Room.Read().OriginInCell).Write(HallWingWriter.Plan.Read());
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
