@@ -34,8 +34,18 @@ static class HallPlanChecks
             else if (room.Parent is { } parent && !plan.Doorways.Any(d => d.Rooms.SequenceEqual([parent, room.Key]))) yield return $"{room.Key}: no doorway from {parent}";
             if (room.New && room.Parent is { } behind && plan.Rooms.FirstOrDefault(r => r.Key == behind)?.Patch != null) yield return $"{room.Key}: stands behind {behind}, a room of a collection";
             if (!known.Add(room.Key)) yield return $"{room.Key}: twice";
+            if (room.SecondWay is not { } way) continue;
+            if (room.Parent == null || !plan.Doorways.Any(d => d.Rooms.Contains(way) && d.Rooms.Contains(room.Key))) yield return $"{room.Key}: no doorway from its second way {way}";
+            // Two rooms that each count on the other would show with no way to either.
+            if (WayTo(plan, way).Any(r => r.SecondWay != null)) yield return $"{room.Key}: its second way {way} hangs on a room that has one";
         }
         foreach (var entrance in plan.Entrances.Where(e => !HallPlan.AlwaysShown.Contains(e.Room))) yield return $"{entrance.Key}: leads to {entrance.Room}, that may not show";
+    }
+
+    /// <summary>A room and those that one comes through, from its parent on.</summary>
+    static IEnumerable<HallPlan.Room> WayTo(HallPlan plan, string key)
+    {
+        for (var room = plan.Rooms.FirstOrDefault(r => r.Key == key); room != null; room = plan.Rooms.FirstOrDefault(r => r.Key == room.Parent)) yield return room;
     }
 
     static IEnumerable<string> Doorways(HallPlan plan)

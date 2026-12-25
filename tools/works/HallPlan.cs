@@ -5,6 +5,9 @@ namespace CastleWorks;
 /// <param name="Rooms">Each one after its parent.</param>
 sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList<HallPlan.Room> Rooms, IReadOnlyList<HallPlan.Doorway> Doorways)
 {
+    /// A copy with other rooms works its own states out.
+    HallPlan(HallPlan other) => (Entrances, Rooms, Doorways) = (other.Entrances, other.Rooms, other.Doorways);
+
     /// <summary>Side of the wall panel <c>SERuinsRmWallFree01</c>, its thickness, and where its foot and its top are from the origin.</summary>
     public const float PanelWidth = 576, PanelThickness = 136, PanelFoot = 384, PanelTop = 432;
 
@@ -21,6 +24,7 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Label">Its name on the drawing, in French.</param>
     /// <param name="Patch">What follows <c>BetterSkystoneCastle-</c> in the name of the plugin. None for a room that only leads to others.</param>
     /// <param name="Parent">The room that one comes through. None for the root.</param>
+    /// <param name="SecondWay">Another room that leads to it: when that one shows, the room does not need its parent.</param>
     /// <param name="New">Not built yet. Such a room hangs on one that belongs to no patch.</param>
     /// <param name="Outline">Its inner faces, a convex polygon, clockwise.</param>
     /// <param name="Bays">The width of the wall panels along each side, in the order of the outline. An empty list, or none at all: a single one. Panels wider than their side go into the walls beside it.</param>
@@ -28,7 +32,7 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="Pieces">How many pieces of the collection it shows.</param>
     /// <param name="Shelf">How far the supports along the walls come into the room.</param>
     /// <param name="Centre">Radius of what stands in the middle, with <paramref name="CentrePieces"/> of its own.</param>
-    public sealed record Room(string Key, string Label, float[][] Outline, float Height, float Floor = 0, string Patch = null, string Parent = null, bool New = false, float[][] Bays = null, float? Wall = null,
+    public sealed record Room(string Key, string Label, float[][] Outline, float Height, float Floor = 0, string Patch = null, string Parent = null, string SecondWay = null, bool New = false, float[][] Bays = null, float? Wall = null,
         int Pieces = 0, IReadOnlyList<Support> Supports = null, float Shelf = 0, float Centre = 0, int CentrePieces = 0, Levels Levels = null, IReadOnlyList<Flight> Flights = null)
     {
         public Outline Inside => new(Outline);
@@ -87,17 +91,26 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <summary>What never closes: the rooms that one comes into, and those on the way to the court.</summary>
     public static readonly IReadOnlySet<string> AlwaysShown = new HashSet<string> { "exhibition", "passage", "court" };
 
-    /// <summary>A room shows when its patch is installed, or when a room behind it shows.</summary>
+    /// <summary>A room shows when its patch is installed, or when a room behind it shows and has no second way that does.</summary>
     public IReadOnlySet<string> Shown(IReadOnlySet<string> patches)
     {
         var shown = new HashSet<string>(AlwaysShown);
         foreach (var room in Rooms.Reverse())
         {
             if (room.Patch != null && patches.Contains(room.Patch)) shown.Add(room.Key);
-            if (room.Parent != null && shown.Contains(room.Key)) shown.Add(room.Parent);
+            if (room.Parent != null && room.SecondWay == null && shown.Contains(room.Key)) shown.Add(room.Parent);
         }
+        // Once the others are known: whether the second way shows may hang on a room that comes later.
+        foreach (var room in Rooms.Where(r => r.SecondWay != null && shown.Contains(r.Key) && !shown.Contains(r.SecondWay)).ToList())
+            for (string before = room.Parent; before != null; before = this[before].Parent) shown.Add(before);
         return shown;
     }
+
+    IReadOnlyList<IReadOnlySet<string>> states;
+
+    /// <summary>What each set of patches shows.</summary>
+    IReadOnlyList<IReadOnlySet<string>> States => states ??= Enumerable.Range(0, 1 << Patches.Count)
+        .Select(set => Shown(Patches.Where((_, i) => (set >> i & 1) == 1).ToHashSet())).ToList();
 
     /// <summary>A doorway is a wall unless both of its rooms show.</summary>
     public static bool IsOpen(Doorway doorway, IReadOnlySet<string> shown) => doorway.Rooms.All(shown.Contains);
@@ -115,10 +128,10 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     }
 
     /// <summary>The rooms whose side of a doorway can be seen while it is a wall: those that may show without the room on the other side.</summary>
-    public IEnumerable<string> Faces(Doorway doorway) => doorway.Rooms.Where(room => Other(doorway, room) is var other && !AlwaysShown.Contains(other) && !IsBehind(room, other));
+    public IEnumerable<string> Faces(Doorway doorway) => doorway.Rooms.Where(room => Other(doorway, room) is var other && !NeverWithout(room, other));
 
-    /// <summary>One comes to a room through another, however far.</summary>
-    bool IsBehind(string room, string other) => this[room].Parent is { } parent && (parent == other || IsBehind(parent, other));
+    /// <summary>Whatever is installed, a room that shows has the other one shown with it.</summary>
+    bool NeverWithout(string room, string other) => States.All(shown => !shown.Contains(room) || shown.Contains(other));
 
     static string Other(Doorway doorway, string room) => doorway.Rooms[doorway.Rooms[0] == room ? 1 : 0];
 
@@ -131,14 +144,14 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
         return new(doorway.Wall != null && doorway.Rooms[0] == room ? doorway.Wall : $"hall:wall:{doorway.Key}:{room}", Panel, [panel.X + x * half, panel.Y + y * half, this[room].Floor + PanelFoot * panel.Scale], [0, 0, TurnOf(x, y)], panel.Scale);
     }
 
-    /// <summary>The room that a tile of the floor or of the ceiling shows with: of those that it reaches into, the one that shows whenever another does. None for a tile that always shows.</summary>
+    /// <summary>The room that a tile of the floor or of the ceiling shows with: of those that it reaches into, the one that shows whenever another does. None when no room does, or for a tile that always shows.</summary>
     /// <param name="half">Half of its side.</param>
     public string RoomOfTile(float x, float y, float half)
     {
         var tile = new Outline([[x - half, y + half], [x + half, y + half], [x + half, y - half], [x - half, y - half]]);
         var rooms = Rooms.Where(r => tile.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
         if (rooms.Count == 0 || rooms.Any(AlwaysShown.Contains)) return null;
-        return rooms.FirstOrDefault(first => rooms.All(r => r == first || IsBehind(r, first)));
+        return rooms.FirstOrDefault(first => rooms.All(r => NeverWithout(r, first)));
     }
 
     /// <summary>The panel of a room where a doorway goes through; none when they do not meet.</summary>
