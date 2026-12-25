@@ -42,12 +42,17 @@ sealed class HallRoomsWriter
     readonly Cell cell;
     readonly HallPlan plan;
     readonly GalleryWriter.Room gallery;
+
+    /// <summary>What the walls and the arches of the hall are, by their key: the pieces of the gallery and those of the wing, with their name among the FormIDs.</summary>
+    readonly IReadOnlyDictionary<string, (string Name, Layout.Piece Piece)> parts;
     readonly Dictionary<string, FormKey> visited = new();
     int markers;
 
-    public HallRoomsWriter(PluginBuilder plugin, FormKeyStore keys, Cell cell, GalleryWriter.Room gallery = null, HallPlan plan = null)
+    public HallRoomsWriter(PluginBuilder plugin, FormKeyStore keys, Cell cell, GalleryWriter.Room gallery = null, HallPlan plan = null, HallWingWriter.Plan wing = null)
     {
         (this.plugin, this.keys, this.cell, this.gallery, this.plan) = (plugin, keys, cell, gallery ?? GalleryWriter.Room.Read(), plan ?? HallPlan.Read());
+        parts = this.gallery.Pieces.Select(p => (Name: GalleryPrefix + p.Key, Piece: p)).Concat((wing ?? HallWingWriter.Plan.Read()).Pieces.Select(p => (Name: $"{HallWingWriter.Prefix}:{p.Key}", Piece: p)))
+            .ToDictionary(p => p.Piece.Key);
         if (this.plan.Closable.Count > MostRooms || this.plan.ClosingDoorways.Count > MostDoorways) throw new InvalidOperationException("the FormIDs kept for the rooms of the hall do not suffice");
         foreach (var room in Rooms) visited[room.Key] = plugin.Global("glob:hall:" + room.Key, "BSC_HallShows_" + room.Key, 1);
     }
@@ -70,12 +75,12 @@ sealed class HallRoomsWriter
         var rooms = Rooms.ToDictionary(r => r.Key, r => Marker("room:" + r.Key, RoomsFirst + (uint)IndexOf(plan.Closable, r), HallRooms.RoomStart + r.Key));
         var doorways = Doorways.ToDictionary(d => d.Key, d => Marker("doorway:" + d.Key, DoorwaysFirst + (uint)IndexOf(plan.ClosingDoorways, d), HallRooms.DoorwayStart + string.Join('_', d.Rooms)));
         var pairs = new Dictionary<(string Room, FormKey Layer), FormKey>();
-        var parts = gallery.Pieces.Where(p => keys.Find(GalleryPrefix + p.Key) != null).ToDictionary(p => keys.Find(GalleryPrefix + p.Key).Value, p => p.Key);
+        var names = parts.Where(p => keys.Find(p.Value.Name) != null).ToDictionary(p => keys.Find(p.Value.Name).Value, p => p.Key);
         var arches = Doorways.SelectMany(d => (d.Pieces ?? []).SelectMany(p => new[] { (Key: p, Doorway: d), (Key: p + ":above", Doorway: d) })).ToDictionary(p => p.Key, p => p.Doorway.Key);
         var count = (Rooms: 0, Pairs: 0, Doorways: 0);
         foreach (var piece in cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.Placement != null && !IsMarker(p)).ToList())
         {
-            if (parts.TryGetValue(piece.FormKey, out string part) && arches.TryGetValue(part, out string doorway))
+            if (names.TryGetValue(piece.FormKey, out string part) && arches.TryGetValue(part, out string doorway))
             {
                 if (piece.EnableParent != null) throw new InvalidOperationException($"hall: {part} is a part of a doorway, and something else shows or hides it");
                 piece.EnableParent = PluginBuilder.Follow(doorways[doorway]);
@@ -116,8 +121,10 @@ sealed class HallRoomsWriter
 
     static int IndexOf<T>(IReadOnlyList<T> all, T one) => all.ToList().IndexOf(one);
 
-    /// <summary>Someone stops there, or a script looks for it: nothing to show nor to hide.</summary>
-    static bool IsMarker(PlacedObject piece) => piece.Base.FormKey == PluginBuilder.Marker || piece.Base.FormKey == PluginBuilder.Heading || piece.Patrol != null;
+    /// <summary>Someone stops there, a script looks for it, or the game itself reads it: nothing to show nor to hide.</summary>
+    public static bool IsMarker(IPlacedObjectGetter piece) => Markers.Contains(piece.Base.FormKey) || piece.Patrol != null;
+
+    static readonly HashSet<FormKey> Markers = [PluginBuilder.Marker, PluginBuilder.Heading, HallWingWriter.RoomMarker, HallWingWriter.PortalMarker];
 
     /// <summary>The room that may close and that a piece goes with. Null for one that always shows.</summary>
     string RoomOf(PlacedObject piece)
@@ -152,6 +159,11 @@ sealed class HallRoomsWriter
         foreach (string room in plan.Faces(doorway))
         {
             var look = doorway.Walls?.GetValueOrDefault(room) ?? throw new InvalidOperationException($"hall: nothing says what the wall of {doorway.Key} looks like in {room}");
+            if (look.Like == doorway.Wall)
+            {
+                foreach (var piece in (look.With ?? []).SelectMany(Hung).Prepend(Piece(look.Like))) Behind(Standing(piece));
+                continue;
+            }
             var like = Piece(look.Like);
             var wall = plan.Closing(doorway, room);
             Behind(plugin.Place(cell, keys[wall.Key], FormKey.Factory(like.Base), gallery.OriginInCell + wall.Position, wall.Rotation, wall.Scale));
@@ -172,8 +184,16 @@ sealed class HallRoomsWriter
             count++;
         }
 
-        IReadOnlyList<Layout.Piece> Hung(string name) => gallery.Pieces.Where(p => p.Key == name || p.Key.StartsWith(name + ":", StringComparison.Ordinal)).ToList() is { Count: > 0 } pieces ? pieces : [Piece(name)];
+        // The wall that was there before the doorway, and what hangs on it: they keep their numbers.
+        PlacedObject Standing(Layout.Piece piece)
+        {
+            var key = keys.Find(parts[piece.Key].Name);
+            var placed = cell.Temporary.OfType<PlacedObject>().FirstOrDefault(p => p.FormKey == key) ?? throw new InvalidOperationException($"hall: {piece.Key}, on the wall of {doorway.Key}, is not placed");
+            return placed.EnableParent == null ? placed : throw new InvalidOperationException($"hall: {piece.Key} hangs on the wall of {doorway.Key}, and something else shows or hides it");
+        }
 
-        Layout.Piece Piece(string key) => gallery.Pieces.FirstOrDefault(p => p.Key == key) ?? throw new InvalidOperationException($"hall: the gallery has no {key} for the wall of {doorway.Key}");
+        IReadOnlyList<Layout.Piece> Hung(string name) => parts.Values.Select(p => p.Piece).Where(p => p.Key == name || p.Key.StartsWith(name + ":", StringComparison.Ordinal)).ToList() is { Count: > 0 } pieces ? pieces : [Piece(name)];
+
+        Layout.Piece Piece(string key) => parts.TryGetValue(key, out var part) ? part.Piece : throw new InvalidOperationException($"hall: neither the gallery nor its wing has {key} for the wall of {doorway.Key}");
     }
 }

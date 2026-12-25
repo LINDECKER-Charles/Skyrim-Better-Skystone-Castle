@@ -23,7 +23,10 @@ static class HallPlanChecks
     const float Rounding = 1;
 
     public static IReadOnlyList<string> Defects(HallPlan plan, float[] arrival) =>
-        [.. Tree(plan), .. Doorways(plan), .. Places(plan, arrival), .. Kit(plan), .. plan.Rooms.Where(r => r.New).SelectMany(r => Pieces(r).Concat(Walk(r)))];
+        [.. Tree(plan), .. Doorways(plan), .. Places(plan, arrival), .. Kit(plan), .. plan.Rooms.Where(IsMeasured).SelectMany(r => Pieces(r).Concat(Walk(r)))];
+
+    /// <summary>The plan says what stands in it: the rooms of 0.4.0 and those to come. The older ones only have their walls there.</summary>
+    static bool IsMeasured(HallPlan.Room room) => room.New || room.Shelf > 0;
 
     static IEnumerable<string> Tree(HallPlan plan)
     {
@@ -32,7 +35,7 @@ static class HallPlanChecks
         {
             if (room.Parent == null ? known.Count > 0 : !known.Contains(room.Parent)) yield return $"{room.Key}: its parent {room.Parent ?? "is missing"} does not come before it";
             else if (room.Parent is { } parent && !plan.Doorways.Any(d => d.Rooms.SequenceEqual([parent, room.Key]))) yield return $"{room.Key}: no doorway from {parent}";
-            if (room.New && room.Parent is { } behind && plan.Rooms.FirstOrDefault(r => r.Key == behind)?.Patch != null) yield return $"{room.Key}: stands behind {behind}, a room of a collection";
+            if (IsMeasured(room) && room.Parent is { } behind && plan.Rooms.FirstOrDefault(r => r.Key == behind)?.Patch != null) yield return $"{room.Key}: stands behind {behind}, a room of a collection";
             if (!known.Add(room.Key)) yield return $"{room.Key}: twice";
             if (room.SecondWay is not { } way) continue;
             if (room.Parent == null || !plan.Doorways.Any(d => d.Rooms.Contains(way) && d.Rooms.Contains(room.Key))) yield return $"{room.Key}: no doorway from its second way {way}";
@@ -77,8 +80,8 @@ static class HallPlanChecks
             {
                 var (one, other) = (plan.Rooms[i], plan.Rooms[j]);
                 if (one.Span.To <= other.Span.From || other.Span.To <= one.Span.From) continue;
-                // Neighbours share the thickness of the wall between them; two corners of the gallery as it is built also do. A new room shares nothing with a room that it does not open on.
-                bool joined = !one.New && !other.New || plan.Doorways.Any(d => d.Rooms.Contains(one.Key) && d.Rooms.Contains(other.Key));
+                // Neighbours share the thickness of the wall between them; two corners of the older rooms also do. The others share nothing with a room that they do not open on.
+                bool joined = !IsMeasured(one) && !IsMeasured(other) || plan.Doorways.Any(d => d.Rooms.Contains(one.Key) && d.Rooms.Contains(other.Key));
                 float shared = joined ? MathF.Max(one.Inside.Overlap(other.Outside), one.Outside.Overlap(other.Inside)) : one.Outside.Overlap(other.Outside);
                 if (shared > Rounding) yield return $"{one.Key} and {other.Key}: {shared:0} in the same place";
             }

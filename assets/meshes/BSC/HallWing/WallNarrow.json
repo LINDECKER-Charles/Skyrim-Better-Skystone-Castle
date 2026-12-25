@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {"mesh": "dlc01/architecture/snowelfruins/interior/seruinsrmwallfree01", "at": [0, 0, 0], "own": true, "within": [-66, -70, -385, 66, 70, 433]}
+  ],
+  "collision": [
+    [-66, -60, -384, 66, 60, 432]
+  ],
+  "material": "Stone"
+}

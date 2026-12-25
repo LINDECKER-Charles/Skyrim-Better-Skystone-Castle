@@ -1,6 +1,6 @@
 # The rooms of the Collection Hall, and which ones show
 
-Built for the 8 rooms that stand today. The 5 rooms of the west wing are in the plan and in the tables of the script, marked `new`: they take their numbers when they are built, and nothing asks for them until then.
+Thirteen rooms may close: the 8 of 0.3.0 and the 5 of [the west wing](hall-wing.md). A room marked `new` in the plan is one to come: it keeps its number, and nothing asks for it until it is built.
 *Not verified* marks what only the game can tell.
 
 - The plan is data: `tools/works/layouts/hallrooms.json`, read by `HallPlan`, checked by `HallPlanChecks`, tested by `HallPlanTests`.
@@ -43,7 +43,7 @@ walls of the treasury, two courses high. The floors and the flights of the tower
 floor that can be seen from below. Railings: `CasPlatRail64`, `128` and `256`. Tiles of the floor (512 each) exist down to x -3314: the west of the Stolen Goods, of the fish and the whole tower need their own.
 
 **Room for the pieces.** The supports are the pedestals of the other rooms (`BSC_Pedestal02Bare` at 0.9: 210 long, 50 deep), two on a side with tops at 80, and a row of one on a side in front, with tops at 40.
-Pieces stand between 40 and 170, below eyes at 120 or level with them.
+Pieces stand between 40 and 170, below eyes at 120 or level with them. This estimate set the size of the rooms. What was built is in [the west wing](hall-wing.md): the pedestal is really 145 by 87, and the Stolen Goods stand on crates and barrels.
 
 | Room | Supports | Pieces on each, and places | Largest piece, enlarged | Length and depth for each | Left to walk |
 |---|---|---|---|---|---|
@@ -52,15 +52,14 @@ Pieces stand between 40 and 170, below eyes at 120 or level with them.
 | `stolenGoods` | 14, and 4 in front, and a plinth 400 across | 2, so 36 for 30 | 75 x 41, x 1.1 = 83 x 45 | 105 x 50 | 200 |
 | `skullTower` | 25 on four floors, of 62 that the walls take | 4, so 100 for 100 | 17 x 12, x 1.5 = 25 x 18 | 52 x 50 | 170 on the rings, 170 on the stairs |
 
-The plinth of the Stolen Goods takes the horse, the deer and Nocturnal's Raven, too deep for a pedestal. The Fairy Map is 89 across. *Katariah in a Bottle* is not measured: its mesh says 7,964 across, which is not
-the size of what shows. The doubt about BadGremlins was right: one such room has 49 places at this spacing, for 78 pieces.
+The plinth of the Stolen Goods takes the horse, the deer and Nocturnal's Raven, too deep for a pedestal. The Fairy Map is 89 across. *Katariah in a Bottle* is 42 by 80 on what shows, though its mesh says 7,964 across. The doubt about BadGremlins was right: one such room has 49 places at this spacing, for 78 pieces.
 
 Two people side by side ask for 150 (`HallPlanChecks.TwoAbreast`). Each flight of the tower crosses the well: from the north to the south, from the west to the east, then from the north to the south
 again, 340 up for 920 along, 20 degrees. Whoever arrives walks a quarter of the ring to the next one. The ladders are scenery.
 
 ## What shows and hides
 
-| What | How many today | Its enable parent |
+| What | How many in 0.3.0 | Its enable parent |
 |---|---|---|
 | Walls, ceilings, columns, dressing of a room that closes, without a parent so far | 758 | The marker of the **room** |
 | Pieces of a room that closes, which already have one (lights, themes, levels of detail) | 183 | A marker for that layer **and** that room: 45 of them |
@@ -80,8 +79,8 @@ again, 340 up for 920 along, 20 degrees. Whoever arrives walks a quarter of the 
    references of the six patches). A room that does not show has no patch installed, or the pieces of its patch are not in the game. The patches keep `BSC_Shell_CollectionHall`. The three new ones follow it too.
 5. **On is open.** Every marker starts enabled, the arches with it and the closing panels against it. A script that never runs leaves the whole hall open, without a wall in a passage.
 6. **Both faces.** `HallPlan.Faces` says which sides need a panel, `HallPlan.Closing` gives its place, turn and scale: it is the panel that this side would have had, to the unit.
-   What hangs there is copied from a wall of the same room (`walls` in `hallrooms.json`: the panel it looks like, and its pieces): cloth, ivy, boards, a picture.
-   For the doorway of the exhibition it **is** the panel that stands there, `exhibition:wall10` (`0234D2`): the same record gains a parent. It is not replaced. A doorway between neighbours that are not parent and child closes on both sides at once. Its arch goes: no niche is left.
+   What hangs there is copied from a wall of the same room (`walls` in `hallrooms.json`: the panel it looks like, and its pieces): cloth, ivy, boards, a picture; in the connecting room, a sideboard under two candles or a bench under a window. No lamp is copied: its light would shine without one.
+   For the doorway of the exhibition it **is** the panel that stands there, `exhibition:wall10` (`0234D2`): the same record gains a parent, and so does what hangs on it. Nothing is replaced. A doorway between neighbours that are not parent and child closes on both sides at once. Its arch goes: no niche is left.
 7. **The floor is one grid of tiles, not one floor for each room.** Tiles go under the walls: `floor:1:-2` has its middle in the connecting room and its edge in the exhibition. `HallPlan.RoomOfTile` says which room a tile goes
    with: none when it reaches into a room that never closes, otherwise the room nearest to the doors among those it reaches into. A tile that only reaches under a wall counts as reaching into the room: the foot of a wall is a little behind its face, and the floor shows there. No ceiling reaches into two rooms.
    The tiles that lie under no room keep showing, as they do today: nobody sees them.
@@ -93,14 +92,12 @@ markers, which are persistent. A reference that has a parent cannot be disabled 
 
 ### The wall of honour
 
-Not built: the bay stays as it is until the wing comes.
-
-The bay of the new doorway holds the suit of honour: the mannequin `02394A`, its marker `023948`, its click box `023949` and its base `023947`. The player may have dressed it.
+The bay of the new doorway held the suit of honour: the mannequin `02394A`, its marker `023948`, its click box `023949` and its base `023947`. The player may have dressed it.
 
 - The suit moves for good to the middle of the exhibition, (0, -2245), in the place of the dragon skull on its pedestal (`023677`, `023678`, temporary), which goes to the bay and shows while the bay is a wall.
   From the plinth to the arcades there are 219 on each side.
-- The four references keep their FormIDs. The mannequin and its click box are persistent: a save keeps them where they were. Each gets a new marker heading at the new place through `PluginBuilder.Fix`.
-  `MannequinActivatorSCRIPT` also reads the linked reference, but only moves the mannequin when it cannot disable it: the marker linked for `BSC_Fixture` must be the one linked for the mannequin.
+- The four references keep their FormIDs. The mannequin and its click box are persistent: a save keeps them where they were. Each gets a new marker heading at the new place through `PluginBuilder.Fix`: see [the west wing](hall-wing.md#the-suit-of-honour).
+  `MannequinActivatorSCRIPT` also reads the linked reference, but only moves the mannequin when it cannot disable it: the marker linked for `BSC_FixtureBody` is the one linked for the mannequin.
   Not verified with a dressed mannequin in an older save.
 - The banner, the braziers, the axes and the sconces of the bay follow the doorway, opposite. The stop `exhibition:suitWest` turns to the new place of the suit.
 
@@ -187,5 +184,5 @@ What counts for the player is what stands before the camera. Without anything th
 | The end of the tower | | 3,823 |
 
 **No loading door, on one condition.** The heaviest view from both doors stays the one of today, a room that does not show costs nothing, and a player who has one mod gets a lighter hall than today. But with everything, the heaviest view gains 40 %.
-All the new rooms are behind a single doorway: one room marker around them and one portal in that doorway take them out of every view that does not look through it. The roadmap already plans to try both in two rooms; the new wing is where to
-start, before its dressing. Not verified: our generator has never written either. If the trial fails, the same doorway takes a loading door and the new rooms a cell of their own, and nothing else of the plan changes.
+All the new rooms are behind a single doorway: one room marker around them and one portal in that doorway take them out of every view that does not look through it. `HallWingWriter` writes them, and [the west wing](hall-wing.md) says what
+only the game can prove. If the trial fails, the same doorway takes a loading door and the new rooms a cell of their own, and nothing else of the plan changes.

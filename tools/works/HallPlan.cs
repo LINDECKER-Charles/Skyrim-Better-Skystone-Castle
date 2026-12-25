@@ -82,8 +82,8 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     /// <param name="At">Halfway between their inner faces.</param>
     /// <param name="Turn">From the first room to the second: degrees, clockwise from north.</param>
     /// <param name="Depth">Between the inner faces.</param>
-    /// <param name="Pieces">The arches of <c>gallery.json</c> that make it. What a new doorway needs is not written yet.</param>
-    /// <param name="Wall">The panel of <c>gallery.json</c> that a new doorway goes through. It becomes the one that closes it, and keeps its FormID.</param>
+    /// <param name="Pieces">The arches that make it, in <c>gallery.json</c> or <c>hallwing.json</c>. None: not built.</param>
+    /// <param name="Wall">The panel of <c>gallery.json</c> that a doorway of a later version goes through. It becomes the one that closes it, with what hangs on it, and keeps its FormID.</param>
     /// <param name="Walls">What the wall that closes it looks like, by the room that one sees it from.</param>
     public sealed record Doorway(string Key, string[] Rooms, float[] At, float Turn, float Scale, float Width, float Depth, IReadOnlyList<string> Pieces = null, string Wall = null,
         IReadOnlyDictionary<string, Look> Walls = null)
@@ -98,7 +98,7 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
     }
 
     /// <summary>How the wall that closes a doorway looks from a room: as another one of that room.</summary>
-    /// <param name="Like">A panel of the walls of the room, in <c>gallery.json</c>.</param>
+    /// <param name="Like">A panel of the walls of the room, in <c>gallery.json</c> or <c>hallwing.json</c>.</param>
     /// <param name="With">What hangs on that panel and is hung on this one too. The key of a piece also stands for those that start with it and a colon.</param>
     public sealed record Look(string Like, string[] With = null);
 

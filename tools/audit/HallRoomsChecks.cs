@@ -86,15 +86,13 @@ static class HallRoomsChecks
 
     static bool IsOpposite(IPlacedObjectGetter piece) => piece.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
 
-    static bool IsMarker(IPlacedObjectGetter piece) => piece.Base.FormKey == PluginBuilder.Marker || piece.Base.FormKey == PluginBuilder.Heading || piece.Patrol != null;
-
     /// <summary>What stands in a room goes with it, a light above all: a wall does not stop it.</summary>
     static void CheckRooms(Report report, HallRooms hall, HallPlan plan, IReadOnlyList<IPlacedObjectGetter> placed, P3Float origin)
     {
         var rooms = hall.Rooms.Select((r, i) => (r.Marker, r.Key, i)).ToDictionary(r => r.Marker, r => r.Key);
         foreach (var (marker, pair) in hall.Pairs) rooms[marker] = hall.Rooms[pair.Room].Key;
         var doorways = hall.Doorways.Select(d => d.Marker).ToHashSet();
-        foreach (var piece in placed.Where(p => !IsMarker(p) && p.CollisionLayer != NavCut))
+        foreach (var piece in placed.Where(p => !HallRoomsWriter.IsMarker(p) && p.CollisionLayer != NavCut))
         {
             var at = piece.Placement.Position - origin;
             var parent = piece.EnableParent?.Reference.FormKey ?? default;
